@@ -160,7 +160,7 @@ func (h Host) Detect(ctx context.Context) (State, error) {
 		if u.Name == "root" {
 			s.RootLocked = *u.Locked
 		}
-		if s.Admin == "" && completeAdmin(u) {
+		if s.Admin == "" && u.CompleteAdmin() {
 			s.Admin = u.Name
 		}
 	}
@@ -183,10 +183,6 @@ func (h Host) Detect(ctx context.Context) (State, error) {
 	}
 	s.FirewallTrial = firewallTrial(entries)
 	return s, nil
-}
-
-func completeAdmin(u hostadmin.User) bool {
-	return u.UID != 0 && !u.System && u.Admin && !*u.Locked && !*u.Expired && len(u.SSHKeys) > 0
 }
 
 func (h Host) readPorts(s *State, ports []int, entries []hostchange.Entry, entriesErr error) error {

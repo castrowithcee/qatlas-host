@@ -112,6 +112,7 @@ backups        scenario_backup_dumps
 backups        scenario_backup_borg
 backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
+restore-host   scenario_restore_host
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -202,6 +203,7 @@ access         deploy
 tui-sudo       deploy
 backups        install
 backup-archive backups
+restore-host   backups
 heal           deploy
 update         deploy
 window         update
@@ -218,11 +220,12 @@ uninstall      selfupdate rootless backups
 old-release
 '
 
-# The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). Every other
-# section assumes a Debian host: the group sudo, apt, the Debian image of the backup helper. The final check runs
-# these on both Rocky releases; a section joins this list when it runs there.
+# The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). The final check
+# runs these on both Rocky releases; a section joins this list when it runs there.
 scenario_rhel='
+base
 install
+profiles
 packages
 firewalld
 firewalld-containers
@@ -237,7 +240,29 @@ fail2ban
 crowdsec
 backups
 backup-archive
+restore-host
 host-tui
+host-resources
+docker-stack
+instance
+deploy
+proxy-network
+stack-remove
+heal
+host-key
+rootless
+tui-proposals
+sources
+source-local
+source-git
+update
+window
+tui-sudo
+first-setup
+selfupdate
+control
+access
+uninstall
 '
 
 # scenario_sections prints the names of all sections.

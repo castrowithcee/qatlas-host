@@ -14,6 +14,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // actionKind is what a key asks the service to do.
@@ -836,9 +837,5 @@ func (m *Model) summaryLinesOf(width int) []string {
 
 // dialogLines turns plain detail texts into unstyled dialog lines.
 func dialogLines(texts []string) []kittui.DialogLine {
-	lines := make([]kittui.DialogLine, len(texts))
-	for i, text := range texts {
-		lines[i] = kittui.DialogLine{Text: text}
-	}
-	return lines
+	return tuiparts.DialogLines(texts)
 }

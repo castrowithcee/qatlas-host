@@ -10,7 +10,7 @@
 # scenario_tui_sudo proves the actions of the interface started without sudo that need no secret: the interface asks
 # with the exact command and hands the terminal to the real sudo, which asks for the password itself. The rule of
 # $admin lets sudo run a command without the password, so for this scenario it is put aside, and sudo keeps no
-# password between two commands (timestamp_timeout=0); the rule that asks is the one of the group sudo. A Ctrl-C at
+# password between two commands (timestamp_timeout=0); the rule that asks is the one of the admin group. A Ctrl-C at
 # the password prompt of a deploy changes nothing and the interface says so. Then a deploy of demo-cache, the
 # restart of a single container and a change of the maintenance window each run with the password typed in the
 # terminal, with the effect read from the service. A Ctrl-C at the password prompt of a change in the Host area
@@ -625,7 +625,7 @@ ts_watch_stop() {
 # stack secret and Deployment > Credentials stores a registry login. Each asks with the exact command without the value, hands the
 # terminal to the real sudo for the password (sudo -v) and runs the command without a prompt (sudo -n) with the value
 # on standard input. The scenario sets it up like scenario_tui_system and unlike scenario_tui_sudo: the rule of
-# $admin stays, so sudo -v asks (the account is also in the group sudo) and sudo -n runs after it; the timestamp of
+# $admin stays, so sudo -v asks (the account is also in the admin group) and sudo -n runs after it; the timestamp of
 # sudo is removed before each change so that sudo asks again. The password is set for the scenario and locked again
 # at the end. The values must show in no command line, in no captured screen, in no log of the host and no state of
 # the host service; the secret stands in secrets.env and the login is listed. Both are removed afterwards.
@@ -644,7 +644,8 @@ scenario_tui_secrets() {
 	wait_for 'demo-stack idle' 120 stack_idle demo-stack
 	ts_watch_start "$ts_secret" "$ts_reg_token"
 	# The watcher must see a value in a command line at all.
-	docker exec -d "$host" sh -c 'sleep 3' "$ts_secret" || fail 'cannot start the control process of the watcher'
+	# The second command keeps the shell, and with it the value: bash as sh would replace itself with a lone sleep.
+	docker exec -d "$host" sh -c 'sleep 3; :' "$ts_secret" || fail 'cannot start the control process of the watcher'
 	i=0
 	until [ -n "$(docker exec "$host" cat /tmp/qd-ts-hits)" ]; do
 		i=$((i + 1))

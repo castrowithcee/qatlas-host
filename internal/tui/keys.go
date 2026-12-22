@@ -1,37 +1,42 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
 
 // The actions of the key table.
 const (
-	actHelp                      = kittui.ActionHelp
-	actHelpF9                    = kittui.ActionHelpF9
-	actCommand                   = kittui.ActionCommand
-	actBack                      = kittui.ActionBack
-	actForceQuit                 = kittui.ActionForceQuit
-	actQuit                      = kittui.ActionQuit
-	actReload                    = kittui.ActionReload
-	actUp        kittui.ActionID = "up"
-	actDown      kittui.ActionID = "down"
-	actLeft      kittui.ActionID = "left"
-	actRight     kittui.ActionID = "right"
-	actFirst     kittui.ActionID = "first"
-	actLast      kittui.ActionID = "last"
-	actPageUp    kittui.ActionID = "pageup"
-	actPageDown  kittui.ActionID = "pagedown"
-	actEnter     kittui.ActionID = "enter"
-	actSearch                    = kittui.ActionSearch
+	actHelp      = kittui.ActionHelp
+	actHelpF9    = kittui.ActionHelpF9
+	actCommand   = kittui.ActionCommand
+	actBack      = kittui.ActionBack
+	actForceQuit = kittui.ActionForceQuit
+	actQuit      = kittui.ActionQuit
+	actReload    = kittui.ActionReload
+	actUp        = tuiparts.ActUp
+	actDown      = tuiparts.ActDown
+	actLeft      = tuiparts.ActLeft
+	actRight     = tuiparts.ActRight
+	actFirst     = tuiparts.ActFirst
+	actLast      = tuiparts.ActLast
+	actPageUp    = tuiparts.ActPageUp
+	actPageDown  = tuiparts.ActPageDown
+	actEnter     = tuiparts.ActEnter
+	actSearch    = kittui.ActionSearch
 	// actOutline opens the overview of the help pages.
-	actOutline kittui.ActionID = "help.outline"
+	actOutline = tuiparts.ActOutline
 	// actStackOnly limits the Runs area to the stack chosen in Stacks, and lifts the limit again.
 	actStackOnly = kittui.ActionFilter
 	// actToggle ticks a stack in the Stacks list.
-	actToggle kittui.ActionID = "toggle"
+	actToggle = tuiparts.ActToggle
 	// actSelfUpdate is the standard update action of the kit: it updates qhost itself, in every area.
 	actSelfUpdate = kittui.ActionUpdate
 	// The actions on stacks; each opens a confirmation first.
-	actUpdate  kittui.ActionID = "stackupdate"
-	actDeploy  kittui.ActionID = "deploy"
+	actUpdate                  = tuiparts.ActStackUpdate
+	actDeploy                  = tuiparts.ActDeploy
 	actPause   kittui.ActionID = "pause"
 	actUnpause kittui.ActionID = "unpause"
 	actPin     kittui.ActionID = "pin"
@@ -48,12 +53,12 @@ const (
 	// The actions on the containers of a whole stack.
 	actStackStart   kittui.ActionID = "stackstart"
 	actStackStop    kittui.ActionID = "stackstop"
-	actStackRestart kittui.ActionID = "stackrestart"
+	actStackRestart                 = tuiparts.ActStackRestart
 	// The answers of a question, and of a result that started runs.
-	actYes kittui.ActionID = "yes"
+	actYes = tuiparts.ActYes
 	// The keys of the Settings area and of its forms.
-	actNext   kittui.ActionID = "next"
-	actPrev   kittui.ActionID = "prev"
+	actNext                   = tuiparts.ActNext
+	actPrev                   = tuiparts.ActPrev
 	actSave                   = kittui.ActionSave
 	actFetch  kittui.ActionID = "fetch"
 	actAdd                    = kittui.ActionNew
@@ -70,7 +75,7 @@ const (
 	actRemote     kittui.ActionID = "remote"
 	actWithRemote kittui.ActionID = "withremote"
 	actTest       kittui.ActionID = "test"
-	actNo         kittui.ActionID = "no"
+	actNo                         = tuiparts.ActNo
 	// actRestore opens the choice of a backup in the stack detail.
 	actRestore kittui.ActionID = "restore"
 	actShowLog kittui.ActionID = "showlog"
@@ -154,18 +159,12 @@ const (
 )
 
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
-	return kittui.Action{ID: id, Level: level, DefaultKeys: keys, Help: help}
+	return tuiparts.Act(id, level, help, keys...)
 }
 
 // std is the standard action id of the kit with its level and key, under a help text of qhost.
 func std(id kittui.ActionID, help kittui.TextID) kittui.Action {
-	for _, a := range kittui.StandardActions() {
-		if a.ID == id {
-			a.Help = help
-			return a
-		}
-	}
-	panic("tui: no standard action " + string(id))
+	return tuiparts.Std(id, help)
 }
 
 // keyTable is the key table.
@@ -240,7 +239,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(append(cancelKeys(), stackRemoveKeys()...), append(vaultKeys(), append(append(storageKeys(), profileSourceKeys()...), append(append(networkKeys(), append(append(moveCheckKeys(), adoptMultiKeys()...), append(append(stackExportKeys(), stackImportKeys()...), statsKeys()...)...)...), append(vpnKeys(), append(vpnTakeOverKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(assessKeys(), append(backupKeys(), append(controlKeysKeys(), append(keptKeysKeys(), append(logsKeys(), append(append(knownKeys(), banKeys()...), append(backupRegularKeys(), append(controlKeys(), controlGroupKeys()...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(append(cancelKeys(), stackRemoveKeys()...), append(vaultKeys(), append(append(storageKeys(), profileSourceKeys()...), append(append(networkKeys(), append(append(moveCheckKeys(), adoptMultiKeys()...), append(append(stackExportKeys(), stackImportKeys()...), statsKeys()...)...)...), append(vpnKeys(), append(vpnTakeOverKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(assessKeys(), append(backupKeys(), append(controlview.OwnKeys(), append(keptKeysKeys(), append(logsKeys(), append(append(knownKeys(), banKeys()...), append(backupRegularKeys(), nil...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
@@ -270,8 +269,7 @@ func logKeys() kittui.LogViewKeys {
 }
 
 func listKeys() kittui.ListKeys {
-	return kittui.ListKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
-		Last: actLast, Left: actLeft, Right: actRight, Enter: actEnter, Search: actSearch, Back: actBack}
+	return tuiparts.ListKeys()
 }
 
 // stackListKeys are the keys of the Stacks list, which ticks stacks.
@@ -282,16 +280,12 @@ func stackListKeys() kittui.ListKeys {
 }
 
 func helpKeys() kittui.HelpKeys {
-	return kittui.HelpKeys{Left: actLeft, Right: actRight, Up: actUp, Down: actDown, PageUp: actPageUp,
-		PageDown: actPageDown, First: actFirst, Last: actLast, Back: actBack, Help: actHelp,
-		Outline: actOutline, Enter: actEnter, Search: actSearch}
+	return tuiparts.HelpKeys()
 }
 
 // formKeys are the actions of the key table a form reads.
 func formKeys() kittui.FormKeys {
-	return kittui.FormKeys{Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, PageUp: actPageUp,
-		PageDown: actPageDown, Left: actLeft, Right: actRight, First: actFirst, Last: actLast, Enter: actEnter,
-		Toggle: actToggle, Save: actSave, Back: actBack}
+	return tuiparts.FormKeys()
 }
 
 // serviceKeys are the actions of the services page. They follow the keys of the stack actions of the same name; e and

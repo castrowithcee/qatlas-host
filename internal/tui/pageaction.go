@@ -54,7 +54,7 @@ func (m *Model) ownAreaAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case areaBackups:
 		return m.backupsAction(id)
 	case areaControl:
-		return m.controlAction(id)
+		return m.ctl.Action(id)
 	case areaChanges:
 		return m.changesPageAction(id)
 	}

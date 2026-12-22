@@ -111,7 +111,11 @@ func needsGaps(workflow []byte) []string {
 	return gaps
 }
 
-// sectionGaps checks that the parts together run every registered section, with the sections they need.
+// rockyOnly are the sections whose units do nothing on the Debian host.
+var rockyOnly = []string{"firewalld", "firewalld-containers"}
+
+// sectionGaps checks that the parts of the Debian host together run every registered section, with the sections
+// they need; those of rockyOnly are left to rhelGaps.
 func sectionGaps(wf finalCheckFile, needs map[string][]string, registered []string) []string {
 	var gaps []string
 	covered := map[string]bool{}
@@ -131,12 +135,14 @@ func sectionGaps(wf finalCheckFile, needs map[string][]string, registered []stri
 				gaps = append(gaps, fmt.Sprintf("part %q names the unknown section %q", p["part"], s))
 				continue
 			}
-			add(s)
+			if p["host"] == "" {
+				add(s)
+			}
 		}
 	}
 	var missing []string
 	for _, s := range slices.Compact(slices.Sorted(slices.Values(registered))) {
-		if !covered[s] {
+		if !covered[s] && !slices.Contains(rockyOnly, s) {
 			missing = append(missing, s)
 		}
 	}

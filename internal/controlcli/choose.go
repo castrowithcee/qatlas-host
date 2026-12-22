@@ -55,14 +55,18 @@ func (e Env) dir() (string, error) {
 	return ownstation.DefaultDir()
 }
 
+func ownAsRoot() error {
+	return &cli.Failure{Code: output.CodePermission, Message: "the control station of a person does not run as root",
+		NextStep: "Run the command as your own user, without sudo."}
+}
+
 // choose returns who answers the command called name. Root always works with the host service. Without a host service on
 // the machine, or where the caller may not use it, the own station of the person answers, and on a host whose service is
 // not the control station of the host, once it exists or for the first coupling. Everything else keeps the host service.
 func (e Env) choose(c *cobra.Command, name string) (Backend, error) {
 	if e.euid() == 0 {
 		if e.Service == nil {
-			return nil, &cli.Failure{Code: output.CodePermission, Message: "the control station of a person does not run as root",
-				NextStep: "Run the command as your own user, without sudo."}
+			return nil, ownAsRoot()
 		}
 		return e.Service, nil
 	}

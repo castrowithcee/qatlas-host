@@ -14,7 +14,7 @@ func (m *Model) screenZones() []kittui.FocusZone {
 		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.area == areaControl && m.ctl.open:
+	case m.area == areaControl && m.ctl.Open():
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
 	case m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
@@ -42,7 +42,7 @@ func (m *Model) focus() kittui.FocusZone {
 // setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
 func (m *Model) setZone(z kittui.FocusZone) {
 	m.zone = z
-	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.inbox.list, m.ctl.list, m.sec.an.list, m.sec.bn.list)
+	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.inbox.list, m.sec.an.list, m.sec.bn.list)
 	if m.set != nil {
 		lists = append(lists, m.set.credList, m.set.notifyList)
 	}
@@ -52,11 +52,13 @@ func (m *Model) setZone(z kittui.FocusZone) {
 	if m.pick != nil {
 		lists = append(lists, m.pick.list)
 	}
+	inside := z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections
 	for _, l := range lists {
 		if l != nil {
-			l.SetFocused(z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections)
+			l.SetFocused(inside)
 		}
 	}
+	m.ctl.SetFocused(inside)
 	// Of the engine sections only the marked one shows its cursor, so the screen never shows two.
 	for _, s := range m.secs {
 		if s.list != nil && s.list != m.list {
