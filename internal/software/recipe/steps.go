@@ -197,19 +197,19 @@ func (s Source) files() []string {
 }
 
 func (s Source) render(_ Recipe, backend string, values map[string]string) ([]RenderedFile, error) {
-	var b bytes.Buffer
+	b := bytes.NewBufferString(Head)
 	switch {
 	case backend == "apt" && s.hasApt():
 		uris, suites, err := s.aptForm(values)
 		if err != nil {
 			return nil, err
 		}
-		fmt.Fprintf(&b, "Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\nSigned-By: %s\n",
+		fmt.Fprintf(b, "Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\nSigned-By: %s\n",
 			strings.Join(uris, " "), strings.Join(suites, " "), strings.Join(s.Components, " "), KeyPath(s.Name))
 		return []RenderedFile{{SourcePath(s.Name), b.Bytes()}, {KeyPath(s.Name), []byte(strings.TrimRight(s.Key, "\n") + "\n")}}, nil
 	case backend == "dnf" && s.hasRPM():
 		// Packages and the key are checked: gpgcheck=1 refuses a package that the key does not sign.
-		fmt.Fprintf(&b, "[qhost-%s]\nname=qhost %s\nbaseurl=%s\nenabled=1\ngpgcheck=1\ngpgkey=file://%s\n",
+		fmt.Fprintf(b, "[qhost-%s]\nname=qhost %s\nbaseurl=%s\nenabled=1\ngpgcheck=1\ngpgkey=file://%s\n",
 			s.Name, s.Name, s.RPMBaseURL, RPMKeyPath(s.Name))
 		return []RenderedFile{{RepoPath(s.Name), b.Bytes()}, {RPMKeyPath(s.Name), []byte(strings.TrimRight(s.RPMKey, "\n") + "\n")}}, nil
 	}

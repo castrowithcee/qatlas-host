@@ -142,8 +142,10 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 	var gate *cobracli.Gate
 	var proposal, fingerprint string
 	var revertAfter time.Duration
+	var replace []string
 	cmd := &cobra.Command{
-		Use:   "apply <action-id> [args...] [--revert-after <duration>] | apply --proposal <id> [--fingerprint <fingerprint>]",
+		Use: "apply <action-id> [args...] [--revert-after <duration>] | apply --proposal <id> [--fingerprint <fingerprint>]" +
+			" [--replace-changed=<version>:<path>]",
 		Short: "Change the host with a registered action or an approved proposal (needs root)",
 		Long:  hostApplyLong,
 		Args: func(c *cobra.Command, args []string) error {
@@ -171,14 +173,15 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 			// Without --confirm the plan is shown and this error then ends the command; with it the change runs.
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			if proposal != "" {
-				return applyProposal(c, program, state, secrets, proposal, fingerprint, unconfirmed)
+				return applyProposal(c, program, state, secrets, proposal, fingerprint, replaceArgs(replace), unconfirmed)
 			}
-			return applyChange(c, program, secrets, args, revertAfter, unconfirmed)
+			return applyChange(c, program, secrets, append(args, replaceArgs(replace)...), revertAfter, unconfirmed)
 		},
 	}
 	cmd.Flags().StringVar(&proposal, "proposal", "", "id of an open proposal of the host to apply")
 	cmd.Flags().StringVar(&fingerprint, "fingerprint", "", "fingerprint of the proposal as you reviewed it")
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it")
+	addReplaceChangedFlag(cmd, &replace)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
@@ -417,15 +420,29 @@ func refusedChange(c *cobra.Command, program *cobracli.Program, action string, e
 		{Name: "warning", Value: ""},
 		{Name: "revert_at", Value: ""},
 		{Name: "override", Value: refusal.Override},
-	}, extra...)}); emitErr != nil {
+	}, changedExtra(program.Format(), refusal.Changed, extra)...)}); emitErr != nil {
 		return emitErr, true
 	}
 	next := "Nothing was changed. Choose another target or action, or fix what the reason names."
 	if refusal.Override != "" {
 		next += " Or repeat the change as root with the option " + refusal.Override + ", which skips this check; the change then cannot be undone."
 	}
+	agent := "Nothing ran. Do not try to work around the rule; tell the user the reason."
+	if len(refusal.Changed) > 0 {
+		showChangedFiles(c.ErrOrStderr(), refusal.Changed)
+		next = changedNextStep(refusal.Changed)
+		agent = "Nothing ran. Only a person gives up a change made by hand; show the user the files and their differences."
+	}
 	return &cli.Failure{Code: codeChangeRefused, Message: "refused: " + refusal.Msg, Cause: err, NextStep: next,
-		AgentNextStep: "Nothing ran. Do not try to work around the rule; tell the user the reason."}, true
+		AgentNextStep: agent}, true
+}
+
+// changedExtra puts the files changed by hand, where a refusal names any, before the other fields.
+func changedExtra(format output.Format, changed []hostchange.FileChange, extra []output.Field) []output.Field {
+	if len(changed) == 0 {
+		return extra
+	}
+	return append([]output.Field{changedFilesField(format, changed)}, extra...)
 }
 
 // proposalRefusal is the message of a refused proposal, which cannot carry the option that would lift it.

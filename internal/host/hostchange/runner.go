@@ -220,7 +220,7 @@ func (j *job) capture(ctx context.Context, scrub func(string) string) (prev json
 	if j.plan.Capture != nil {
 		if prev, err = j.plan.Capture(ctx); err != nil {
 			if ref, ok := isRefusal(err); ok {
-				return nil, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override}
+				return nil, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override, Changed: ref.Changed}
 			}
 			return nil, fmt.Errorf("record the previous state: %s", scrub(err.Error()))
 		}
