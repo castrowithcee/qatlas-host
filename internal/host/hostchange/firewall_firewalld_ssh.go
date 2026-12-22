@@ -26,8 +26,11 @@ func (h FirewallHost) firewalldServices(ctx context.Context, zone string) (map[s
 }
 
 // zoneEntries are what the change is compared with: the services of the zone where it removes or adds the service of SSH,
-// else its ports.
+// else its ports. It refuses a port that a range of the zone holds.
 func (c *firewallChange) zoneEntries(ctx context.Context, ports map[string][]string, undo bool) (map[string][]string, error) {
+	if err := c.refuseRange(ports); err != nil {
+		return nil, err
+	}
 	switch {
 	case !undo && !c.open && len(c.layersToChange(ports, false)) == 0:
 		return c.sshServiceToClose(ctx)

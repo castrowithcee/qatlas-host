@@ -320,6 +320,9 @@ func (h VPNHost) inverse(prev json.RawMessage) (Plan, error) {
 		if p.Check != nil {
 			checks = append(checks, p.Check)
 		}
+		if js.Parts[i].Kind == vpnPartPort {
+			plan.Capture = p.Capture
+		}
 	}
 	plan.Check = func(ctx context.Context) error {
 		for _, c := range checks {
