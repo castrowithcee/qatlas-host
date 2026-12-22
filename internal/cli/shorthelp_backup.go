@@ -293,6 +293,46 @@ Example:
 
 Example:
   sudo qhost backup restore-stations offsite 1a2b3c4d --confirm`,
+	"backup restore-host": `restore-host shows how far the restore of a whole host is and what comes next. The progress survives an abort, a restart and a new login.
+
+The way on a fresh server, after 'sudo qhost setup':
+
+  1. target: sudo qhost backup target add <t> <kind> ... --existing --confirm
+  2. snapshot: sudo qhost backup restore-host start <t> <s>
+  3. compare: sudo qhost backup compare <t> <s>
+  4. old-server-off: switch the old server off
+  5. packages, 6. recipes, 7. accounts, 8. data, 9. services, 10. qhost, 11. deploy, 12. stacks, 13. firewall, 14. ssh, 15. stations: sudo qhost backup restore-<step> <t> <s>
+  16. backup: sudo qhost backup enable <t> --confirm
+  17. doctor: sudo qhost doctor
+  18. reboot: restart the server and look again
+
+- Steps 5 to 15 list their entries first. Choose with --skip and --add, then run them again with --confirm.
+- Confirm firewall and ssh from a new login in time, or they are taken back.
+- Nothing is locked: 'restore-host skip <step>' leaves a step out, and its command does it later. A step that fails holds back no other.
+- Mark compare, old-server-off and doctor with 'restore-host done <step>'. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-host`,
+	"backup restore-host start": `start notes the target and the snapshot this server is restored from and shows the steps. It restores nothing.
+
+- The same snapshot again keeps the progress. For another one discard the progress first.
+
+Example:
+  sudo qhost backup restore-host start offsite 1a2b3c4d`,
+	"backup restore-host skip": `skip leaves out steps of the guided restore. The command of a step does it later.
+
+Example:
+  sudo qhost backup restore-host skip recipes stations`,
+	"backup restore-host done": `done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran with --confirm.
+
+- 'done compare --skip <part> --add <part>' keeps your choice in the plan. The interface presets the later steps with it.
+
+Example:
+  sudo qhost backup restore-host done old-server-off`,
+	"backup restore-host discard": `discard deletes the progress of the guided restore, also one that is damaged or comes from another server. What was restored stays.
+
+Example:
+  sudo qhost backup restore-host discard --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

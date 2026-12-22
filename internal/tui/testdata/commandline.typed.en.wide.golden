@@ -1,14 +1,14 @@
 ◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ S║ : res_                                                       ║Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Contai║                                                              ║bhooks Backups              
-────────────────────────────║ > do resume             Resume the marked or ticked …      g ║────────────────────────────
-      STACK        CURRENT  ║   do restart stack      Restart the containers of th… ctrl+r ║        FINDINGS            
-      ──────────────────────║   do restore backup     Choose a backup of the stack…      o ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   do resource period    Change the period of the res…      W ║        1 warning           
-  [ ] mail-relay   3.1      ║   go network addresses  Open the page Addresses of t…        ║        none                
-  [ ] old-tool     -        ║                                                              ║        none                
-  [ ] photo-album  2.0.1    ║ enter open or confirm  esc back                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16╚══════════════════════════════════════════════════════════════╝00      none                
-  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
+────────────────────────────║ > do resume                  Resume the marked or ti…      g ║────────────────────────────
+      STACK        CURRENT  ║   do restart stack           Restart the containers … ctrl+r ║        FINDINGS            
+      ──────────────────────║   do restore backup          Choose a backup of the …      o ║──────────────────          
+> [ ] demo-stack   1.4.2    ║   do resource period         Change the period of th…      W ║        1 warning           
+  [ ] mail-relay   3.1      ║   go backups restore a host  Open the page Restore a…        ║        none                
+  [ ] old-tool     -        ║   go network addresses       Open the page Addresses…        ║        none                
+  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ enter open or confirm  esc back                              ║00      none                
+  [ ] wiki         1.41.0   ╚══════════════════════════════════════════════════════════════╝        2 warnings          
 [ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
 [ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        ↑/↓ choose  1/6

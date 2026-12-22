@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
+────────────────────────────────────────────────────────────────────────────────
+  Schritt 5 von 18: Paketquellen und Pakete                                     
+  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren
+  eigenen Quellen.                                                              
+                                                                                
+  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.
+                                                                                
+  EINTRAG            ERGEBNIS             GUT ZU WISSEN                         
+  ──────────────────────────────────────────────────────────────────────────────
+> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers biet…
+  source:demo.list   ✓ wiederhergestellt                                        
+  package:restic       war schon da       dieser Server hat es schon            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  keine Paketquelle dieses Servers bietet es an                                 
+[ enter nächster Schritt ] [ a noch einmal ] [ m Menü ] [ R Neu laden ]         
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen

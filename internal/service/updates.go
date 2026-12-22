@@ -323,21 +323,12 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 		item := control.StackUpdateRun{Name: printable(name), Steps: []control.UpdateStepInfo{}}
 		item.Error = refused[i]
 		if len(plans[i]) > 0 {
-			steps, err := s.eng.Update(ctx, name, plans[i])
+			updated, err := s.runSteps(ctx, name, plans[i], &item)
 			if err != nil {
-				var ce *control.Error
-				if !errors.As(updateAnswer(ctx, err), &ce) {
-					ce = control.NewError(control.CodeInternal, "the update could not be started")
-				}
-				item.Error = ce.Message
-			} else {
-				done = append(done, name)
+				return nil, err
 			}
-			for _, st := range steps {
-				item.Steps = append(item.Steps, control.UpdateStepInfo{
-					Variable: printable(st.Names()), From: printable(st.From), To: printable(st.To), Run: printable(st.Run),
-					Commit: printable(st.Commit), Result: printable(st.Result), Error: printable(st.Error),
-				})
+			if updated {
+				done = append(done, name)
 			}
 		}
 		res.Stacks = append(res.Stacks, item)

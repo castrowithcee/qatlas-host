@@ -1448,8 +1448,8 @@ type StackUpdateRun struct {
 }
 
 // UpdateStepInfo is one version step. Result is a run result, empty for a step that was not attempted
-// because an earlier one failed. Commit is the step's pushed commit, or the deployed one when the step
-// failed before its push.
+// because an earlier one failed or, as Error then says, because the right to the update ended. Commit is the
+// step's pushed commit, or the deployed one when the step failed before its push.
 type UpdateStepInfo struct {
 	Variable string `json:"variable"`
 	From     string `json:"from"`

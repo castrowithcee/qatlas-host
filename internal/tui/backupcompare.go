@@ -110,8 +110,12 @@ func (m *Model) showCompareSheet() {
 	if len(v.selectable()) > 0 {
 		answers = append([]kittui.Answer{{Action: actChoose, Label: textAnswerBkCompareChoose}}, answers...)
 	}
-	m.askSheet(textTitleBkCompare, question, consequence, func(width int) []string { return m.compareLines(v, width) }, answers,
-		func() tea.Cmd { return nil })
+	yes := func() tea.Cmd { return nil }
+	if m.comparesForGuide(v) {
+		answers = append([]kittui.Answer{{Action: actYes, Label: textAnswerGdPlan}}, answers...)
+		yes = func() tea.Cmd { return m.takeGuidePlan(v) }
+	}
+	m.askSheet(textTitleBkCompare, question, consequence, func(width int) []string { return m.compareLines(v, width) }, answers, yes)
 	if m.modal != nil && m.modal.kind == modalSheet && m.modal.question == question {
 		m.modal.choose = func() tea.Cmd { return m.openForm(m.compareForm(v)) }
 	}
@@ -305,6 +309,9 @@ func (m *Model) compareForm(v *compareView) *settingsForm {
 	f := m.newSettingsForm(formBackupCompare, textTitleBkCompare, []kittui.FormField{field})
 	if f != nil {
 		f.form.SetLead(textLeadBkCompare)
+		if m.comparesForGuide(v) {
+			f.form.SetLead(textLeadGdPlan)
+		}
 	}
 	return f
 }

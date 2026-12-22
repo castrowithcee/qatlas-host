@@ -6,6 +6,10 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textFsRowFirewall    kittui.TextID = "fs.row.firewall"
 	textFsRowContainers  kittui.TextID = "fs.row.containers"
+	textFsRowRestore     kittui.TextID = "fs.row.restore"
+	textFsRestore        kittui.TextID = "fs.restore"
+	textFsRestoreThen    kittui.TextID = "fs.restore.then"
+	textKeyFsRestore     kittui.TextID = "key.fsrestore"
 	textFsRowUpdates     kittui.TextID = "fs.row.updates"
 	textFsRowBans        kittui.TextID = "fs.row.bans"
 	textFsRowAreas       kittui.TextID = "fs.row.areas"
@@ -67,6 +71,10 @@ func firstSetupOptEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFsRowFirewall:   "Firewall",
 		textFsRowContainers: "Firewall for containers",
+		textFsRowRestore:    "Restore from a backup",
+		textFsRestore:       "Does this server replace another one? Then restore its backup first, else skip this.",
+		textFsRestoreThen:   "The backup brings back accounts, data, stacks and settings.",
+		textKeyFsRestore:    "restore from a backup",
 		textFsRowUpdates:    "Automatic security updates",
 		textFsRowBans:       "Blocking of failed logins",
 		textFsRowAreas:      "Parts of qhost",
@@ -140,6 +148,10 @@ func firstSetupOptGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFsRowFirewall:   "Firewall",
 		textFsRowContainers: "Firewall für Container",
+		textFsRowRestore:    "Aus einem Backup wiederherstellen",
+		textFsRestore:       "Ersetzt dieser Server einen anderen? Dann hole zuerst sein Backup zurück, sonst überspringen.",
+		textFsRestoreThen:   "Das Backup bringt Konten, Daten, Stacks und Einstellungen zurück.",
+		textKeyFsRestore:    "aus Backup wiederherstellen",
 		textFsRowUpdates:    "Automatische Sicherheitsupdates",
 		textFsRowBans:       "Sperre bei Fehlanmeldungen",
 		textFsRowAreas:      "Bereiche von qhost",

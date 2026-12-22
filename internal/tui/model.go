@@ -247,6 +247,7 @@ type Model struct {
 	hostProps HostProposals
 	orders    OpenOrders  // reads the changes that wait for a confirmation
 	rev       revertState // what orders read
+	restore   restoreOffer
 	// selfCheck asks for a newer release of qhost; nil when the interface cannot; rel is its background check.
 	selfCheck SelfUpdateCheck
 	rel       releaseState
@@ -758,7 +759,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, actBackupKeepKeys,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actRights:
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actGuideNext, actGuideAgain, actRights:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -942,7 +943,7 @@ func (m *Model) reloadAll() tea.Cmd {
 	case m.area == areaSystem:
 		cmds = append(cmds, m.loadSystem(true), m.reloadSystemPage())
 	case m.area == areaNetwork, m.area == areaSecurity, m.area == areaBackups, m.area == areaSoftware:
-		cmds = append(cmds, m.readOwnArea())
+		cmds = append(cmds, m.readOwnArea(), m.reloadGuide())
 	case m.area == areaRuns && m.log.open && !m.log.busy:
 		m.log.busy = true
 		cmds = append(cmds, m.readLog())

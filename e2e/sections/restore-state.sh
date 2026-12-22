@@ -220,12 +220,17 @@ st_first_reset() {
 	sm_remove_stack
 }
 
+# st_own_hosts makes /etc/hosts and /etc/hostname, which Docker mounts, files of $host until its next restart.
+st_own_hosts() {
+	docker exec "$host" sh -ec 'for f in /etc/hosts /etc/hostname; do cp $f /tmp/mounted; umount $f; cat /tmp/mounted >$f; chmod 644 $f; done; rm /tmp/mounted' ||
+		fail 'cannot make /etc/hosts and /etc/hostname files of the second host'
+}
+
 # st_second_host starts the second host with an administrator and a channel of its own, accounts that hold the numbers of
 # the old ones, cron, fail2ban as its package made it, and what the runs of its deploy service need of the environment.
 st_second_host() {
 	sm_second_host
-	docker exec "$host" sh -ec 'for f in /etc/hosts /etc/hostname; do cp $f /tmp/mounted; umount $f; cat /tmp/mounted >$f; chmod 644 $f; done; rm /tmp/mounted' ||
-		fail 'cannot make /etc/hosts and /etc/hostname files of the second host'
+	st_own_hosts
 	rs_second_admin 4201
 	rs_account e2e-st-holder 4202
 	rs_attach

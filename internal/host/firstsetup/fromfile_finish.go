@@ -88,7 +88,8 @@ func takeWhile(acts []Action, keep func(Action) bool) []Action {
 // openSteps adds each step that is still open on the host and that the file does not settle.
 func (b *fileBuilder) openSteps() {
 	for _, st := range slices.Concat(Required, Optional) {
-		if b.s.Done(st) || b.covered[st] {
+		// The restore from a backup is an offer, nothing a setup lacks.
+		if b.s.Done(st) || b.covered[st] || st == StepRestore {
 			continue
 		}
 		reason := b.reasons[st]

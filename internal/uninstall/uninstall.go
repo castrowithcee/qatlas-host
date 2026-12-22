@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
+	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
 
 // The units, users and groups of the two services.
@@ -209,7 +210,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	}
 	out = append(append(out, containerTableFiles()...), sudolink.Path, binaryPath)
 	if purge {
-		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath)
+		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath, guided.DefaultMarker)
 		out = append(out, backupDirs()...)
 		for _, i := range instances {
 			out = append(out, i.StateDir(), i.ConfigDir())
@@ -401,8 +402,10 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 
 	if purge {
 		// The folder /etc/qhost belongs to the host service's unit; only the choice of the areas is removed.
-		if err := file(areas.FilePath); err != nil {
-			return Plan{}, err
+		for _, f := range []string{areas.FilePath, guided.DefaultMarker} {
+			if err := file(f); err != nil {
+				return Plan{}, err
+			}
 		}
 		for _, d := range append([]string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir}, backupDirs()...) {
 			if err := h.dir(&plan, d, "rm -r "+d, exists); err != nil {

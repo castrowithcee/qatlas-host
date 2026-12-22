@@ -50,7 +50,7 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaOverview: {"overview", "proposals"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},
 	areaSoftware: {"software", "routes"},
-	areaBackups:  {"targets", "regular"},
+	areaBackups:  {"targets", "regular", "whole"},
 	areaNetwork:  {"network", "addresses"},
 }
 

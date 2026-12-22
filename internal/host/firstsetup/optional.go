@@ -16,14 +16,16 @@ import (
 const (
 	StepFirewall   Step = "firewall"
 	StepContainers Step = "containers"
+	StepRestore    Step = "restore"
 	StepUpdates    Step = "updates"
 	StepBans       Step = "bans"
 	StepAreas      Step = "areas"
 )
 
 // Optional lists the optional steps in the order they are offered. The firewall comes after the port, so that
-// firewall.enable opens the port SSH listens on then.
-var Optional = []Step{StepPort, StepFirewall, StepContainers, StepUpdates, StepBans, StepAreas}
+// firewall.enable opens the port SSH listens on then. The restore from a backup comes before the steps that set up
+// what it brings back.
+var Optional = []Step{StepPort, StepFirewall, StepContainers, StepRestore, StepUpdates, StepBans, StepAreas}
 
 // BanRecipe is the recipe the step for banning addresses installs.
 const BanRecipe = "fail2ban"
@@ -52,6 +54,8 @@ type Facts struct {
 	NoDeploy bool
 	// AreasOpen says no purpose area has a choice yet and no deploy service is set up.
 	AreasOpen bool
+	// RestoreOffer says that nothing of a backup is set up yet, so this server may replace another one.
+	RestoreOffer bool
 }
 
 // ReadFacts reads the real host except the firewall and the purpose areas, which the command surface reads.
@@ -106,6 +110,8 @@ func (s State) doneOptional(step Step) bool {
 		return s.Leads() || s.OtherFirewall != "" || s.Firewall == ""
 	case StepContainers:
 		return !(s.UFW && s.ContainersOff)
+	case StepRestore:
+		return !s.RestoreOffer
 	case StepUpdates:
 		return !s.Auto.Supported || s.Auto.Active
 	case StepBans:

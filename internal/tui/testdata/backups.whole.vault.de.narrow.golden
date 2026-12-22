@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
+────────────────────────────────────────────────────────────────────────────────
+  Vault des alten Servers öffnen                                                
+                                                                                
+Der Vault kommt mit seiner alten Passphrase verschlossen zurück. qhost gibt sie 
+nur an den Befehl weiter und behält sie nie.                                    
+                                                                                
+                            ╔══════════════════════════════════════════════════╗
+> Öffnen mit                ║ Passphrase                                     ▾ ║
+                            ╚══════════════════════════════════════════════════╝
+                            den Wiederherstellungsschlüssel hast du beim Anlegen
+                            des Vaults gesichert                                
+                            ╭──────────────────────────────────────────────────╮
+  Passphrase oder Schlüssel │ leer                                             │
+                            ╰──────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
+[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

@@ -14,6 +14,7 @@ import (
 func (m *Model) syncOverview() tea.Cmd {
 	var cmds []tea.Cmd
 	if show := m.area == areaOverview; show && !m.ov.visible {
+		m.readRestorePending()
 		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert(), m.showAssess())
 		m.ov.visible = true
 	} else if !show {
@@ -39,6 +40,7 @@ func (m *Model) overviewTick() tea.Cmd {
 	if m.area != areaOverview {
 		return nil
 	}
+	m.readRestorePending()
 	if m.pushing() {
 		return tea.Batch(m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
 	}
@@ -106,6 +108,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	it := m.ov.items[m.ov.idx]
 	if id, ok := strings.CutPrefix(it.key, "revert:"); ok {
 		return m.revertOpen(id)
+	}
+	if it.key == restoreKey {
+		return m.resumeRestore()
 	}
 	if it.stack.name != "" {
 		if id, ok := m.stackOf(it.stack.engine, it.stack.name); ok {

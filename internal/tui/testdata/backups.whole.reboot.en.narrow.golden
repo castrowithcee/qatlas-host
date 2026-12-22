@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+   Targets   Regular backup  (Restore a host)                                   
+────────────────────────────────────────────────────────────────────────────────
+  Step 18 of 18: Restart the server as a test                                   
+  Only a╔═ Change the host ════════════════════════════════════════════╗session.
+  Afterw║ ⚠ Restart the host? Every service and every stack stops for  ║        
+        ║   a short time while it restarts, and everyone who is logged ║        
+  Better║   in is disconnected. They start again by themselves when    ║        
+    Chec║   the host is up.                                            ║        
+        ║                                                              ║        
+        ║ Runs with sudo. The host restarts one minute after you       ║        
+        ║ confirm; as root, 'shutdown -c' cancels it before. This      ║        
+        ║ cannot be undone. Afterwards log in again, start qhost and   ║        
+        ║ open Backups > Restore a host. The restore goes on there.    ║        
+        ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║        
+        ║   updates'                                                   ║        
+        ║                                                              ║        
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+[ ? help ] [ k actions ]                                                        

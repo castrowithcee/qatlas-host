@@ -11,7 +11,7 @@ import (
 )
 
 func TestArchitecture(t *testing.T) {
-	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), commandRules(), interfaceRules(), stationRules()), []archtest.Rule{
+	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), restoreRules(), commandRules(), interfaceRules(), stationRules()), []archtest.Rule{
 		{
 			Name:  "service-stays-below-the-command-surface",
 			Files: archtest.Files{Under: []string{"internal/service"}, Tests: archtest.WithTests},
@@ -318,6 +318,19 @@ func stationRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/controlcli", "internal/controlview", "internal/stationtui"}, Except: []string{"internal/pairclient/pairclienttest"}},
 			Check: archtest.ForbidSelectors("golang.org/x/crypto/ssh", "Dial", "NewClientConn", "InsecureIgnoreHostKey"),
 			Hint:  "stationdial checks the host key on every way to a host and decides about the next way, so no other package of a control station opens a connection",
+		},
+	}
+}
+
+// restoreRules keep the steps that restore a host apart from who leads them.
+func restoreRules() []archtest.Rule {
+	return []archtest.Rule{
+		{
+			Name:  "guided-restore-knows-neither-a-service-nor-a-surface",
+			Files: archtest.Files{Under: []string{"internal/hostrestore"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/backupcompare", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/host/...", "internal/hostdescription", "internal/hostrestore",
+				"internal/nofollow", "internal/security/firewall", "internal/software/recipe", "internal/software/recipes"),
+			Hint: "the steps that restore a host and their progress serve the command line and the terminal interface alike and know neither; they read the changes through the journal and run none",
 		},
 	}
 }

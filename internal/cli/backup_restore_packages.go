@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore"
+	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
 
 // restoreSources and restoreHere read the sources of a snapshot and this server; tests replace both.
@@ -58,6 +59,8 @@ type restoreStep func(ctx context.Context, target, snapshot string) ([]hostresto
 type restoreOptions struct {
 	// secret reads the secret input of the action for the chosen entries once the run is confirmed; nil means none.
 	secret func(c *cobra.Command, chosen []string) ([]byte, error)
+	// scrub removes what secret read from a text.
+	scrub func(string) string
 	// deadline says that the root helper takes the change back unless a new login confirms it; the command then has
 	// --revert-after.
 	deadline bool
@@ -65,9 +68,7 @@ type restoreOptions struct {
 
 // newRestoreStepWith is newRestoreStepCommand with options.
 func newRestoreStepWith(program *cobracli.Program, use, short, long, actionID string, step restoreStep, opts restoreOptions) *cobra.Command {
-	var gate *cobracli.Gate
-	var choice hostrestore.Selection
-	var revertAfter time.Duration
+	s := &restoreStepRun{use: use, action: actionID, step: step, opts: opts}
 	usage := use + " <target> <snapshot> [--skip <id>]... [--add <id>]..."
 	if opts.deadline {
 		usage += " [--revert-after <duration>]"
@@ -77,46 +78,79 @@ func newRestoreStepWith(program *cobracli.Program, use, short, long, actionID st
 		Short: short,
 		Long:  long,
 		Args:  cobra.ExactArgs(2),
-		RunE: func(c *cobra.Command, args []string) error {
-			if err := requireRoot("backup " + use); err != nil {
-				return err
-			}
-			entries, err := step(c.Context(), args[0], args[1])
-			if err != nil {
-				return restoreReadFailure(err)
-			}
-			if entries, err = choice.Apply(entries); err != nil {
-				return usageFailure(err.Error(), "Run the command without --confirm to list the entries with their ids.")
-			}
-			chosen := hostrestore.Chosen(entries)
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			action := append([]string{actionID, args[0], args[1]}, chosen...)
-			switch {
-			case len(chosen) == 0:
-				return printRestoreResults(c, program, hostrestore.Results(entries, nil))
-			case unconfirmed != nil:
-				if err := printRestoreEntries(c, program, entries); err != nil {
-					return err
-				}
-				def, _ := changeEnv.registry().Lookup(action[0])
-				return previewChange(c, program, def, action, revertAfter, unconfirmed)
-			}
-			var input []byte
-			if opts.secret != nil {
-				if input, err = opts.secret(c, chosen); err != nil {
-					return err
-				}
-			}
-			return runRestoreStep(c, program, action, input, revertAfter, entries)
-		},
+		RunE:  func(c *cobra.Command, args []string) error { return s.run(c, program, args[0], args[1]) },
 	}
-	cmd.Flags().StringArrayVar(&choice.Skip, "skip", nil, "leave out the entry with this id (repeatable)")
-	cmd.Flags().StringArrayVar(&choice.Add, "add", nil, "take the entry with this id although it is left out by default (repeatable)")
+	cmd.Flags().StringArrayVar(&s.choice.Skip, "skip", nil, "leave out the entry with this id (repeatable)")
+	cmd.Flags().StringArrayVar(&s.choice.Add, "add", nil, "take the entry with this id although it is left out by default (repeatable)")
+	cmd.Flags().BoolVar(&s.list, "list", false, "only list the entries, also when none is chosen, without the commands and with exit code 0")
 	if opts.deadline {
-		cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it (default 10m)")
+		cmd.Flags().DurationVar(&s.revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it (default 10m)")
 	}
-	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	s.gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// restoreStepRun is one call of the command of a step.
+type restoreStepRun struct {
+	use, action string
+	step        restoreStep
+	opts        restoreOptions
+	gate        *cobracli.Gate
+	choice      hostrestore.Selection
+	revertAfter time.Duration
+	list        bool
+}
+
+func (s *restoreStepRun) run(c *cobra.Command, program *cobracli.Program, target, snapshot string) error {
+	if err := requireRoot("backup " + s.use); err != nil {
+		return err
+	}
+	unconfirmed := s.gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+	if s.list && unconfirmed == nil {
+		return usageFailure("--list changes nothing and takes no --confirm", "Leave one of both out.")
+	}
+	entries, err := s.step(c.Context(), target, snapshot)
+	if err != nil {
+		if unconfirmed == nil {
+			noteGuided(c, s.begin(c, target, snapshot).Fail(err.Error()))
+		}
+		return restoreReadFailure(err)
+	}
+	if entries, err = s.choice.Apply(entries); err != nil {
+		return usageFailure(err.Error(), "Run the command without --confirm to list the entries with their ids.")
+	}
+	if s.list {
+		return printRestoreEntries(c, program, entries)
+	}
+	chosen, action := hostrestore.Chosen(entries), hostrestore.Action(s.action, target, snapshot, entries)
+	switch {
+	case len(chosen) == 0:
+		results := hostrestore.Results(entries, nil)
+		if unconfirmed == nil {
+			noteGuided(c, s.begin(c, target, snapshot).Finish(hostchange.Entry{}, entries, results))
+		}
+		return printRestoreResults(c, program, results)
+	case unconfirmed != nil:
+		if err := printRestoreEntries(c, program, entries); err != nil {
+			return err
+		}
+		def, _ := changeEnv.registry().Lookup(s.action)
+		return previewChange(c, program, def, action, s.revertAfter, unconfirmed)
+	}
+	var input []byte
+	if s.opts.secret != nil {
+		if input, err = s.opts.secret(c, chosen); err != nil {
+			return err
+		}
+	}
+	return s.apply(c, program, action, input, entries)
+}
+
+// begin tells the guided restore, when one leads this snapshot, that the step runs.
+func (s *restoreStepRun) begin(c *cobra.Command, target, snapshot string) *guided.Run {
+	run, err := restoreGuide(s.opts.scrub).Begin(s.action, target, snapshot, s.choice)
+	noteGuided(c, err)
+	return run
 }
 
 func packageStep(ctx context.Context, target, snapshot string) ([]hostrestore.Entry, error) {
@@ -142,24 +176,27 @@ func restoreReadFailure(err error) error {
 		NextStep: "Check the snapshot with 'sudo qhost backup compare', then run the command again."}
 }
 
-// runRestoreStep runs the action of a step of the restore of a host and reports each entry.
-func runRestoreStep(c *cobra.Command, program *cobracli.Program, action []string, secret []byte, revertAfter time.Duration,
-	entries []hostrestore.Entry) error {
+// apply runs the action of the step and reports each entry.
+func (s *restoreStepRun) apply(c *cobra.Command, program *cobracli.Program, action []string, secret []byte, entries []hostrestore.Entry) error {
+	guide := s.begin(c, action[1], action[2])
 	journal, err := changeEnv.openJournal()
 	if err != nil {
+		noteGuided(c, guide.Fail(err.Error()))
 		return changeFailed(fmt.Errorf("%s: %w", action[0], err))
 	}
 	var out bytes.Buffer
 	runner := changeEnv.liveRunner(journal, &out)
-	runner.RevertAfter = revertAfter
+	runner.RevertAfter = s.revertAfter
 	res, err := runner.Apply(c.Context(), action[0], action[1:], secret)
 	if err != nil {
+		noteGuided(c, guide.Fail(err.Error()))
 		if refused, ok := refusedChange(c, program, action[0], err); ok {
 			return refused
 		}
 		return changeFailed(fmt.Errorf("%s: %w", action[0], err))
 	}
 	if res.Entry.Result != hostchange.ResultApplied {
+		noteGuided(c, guide.Fail(res.Entry.Error))
 		_, _ = c.ErrOrStderr().Write(out.Bytes())
 		return finishChange(c, program, res)
 	}
@@ -174,24 +211,23 @@ func runRestoreStep(c *cobra.Command, program *cobracli.Program, action []string
 		}
 		showRevertAt(c, res.Entry)
 	}
-	return printRestoreResults(c, program, hostrestore.Results(entries, outcomes))
+	results := hostrestore.Results(entries, outcomes)
+	noteGuided(c, guide.Finish(res.Entry, entries, results))
+	return printRestoreResults(c, program, results)
 }
 
 func printRestoreEntries(c *cobra.Command, program *cobracli.Program, entries []hostrestore.Entry) error {
-	rows := make([]output.Row, len(entries))
-	for i, e := range entries {
-		rows[i] = output.Row{"id": e.ID, "kind": e.Kind, "name": e.Name, "detail": e.Detail, "state": string(e.State),
-			"selected": compareYesNo(e.Selected), "reason": e.Reason}
-	}
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-		Columns: []string{"id", "kind", "name", "detail", "state", "selected", "reason"}, Rows: rows})
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: hostrestore.EntryColumns, Rows: outputRows(hostrestore.EntryRows(entries))})
 }
 
 func printRestoreResults(c *cobra.Command, program *cobracli.Program, results []hostrestore.Result) error {
-	rows := make([]output.Row, len(results))
-	for i, r := range results {
-		rows[i] = output.Row{"id": r.ID, "kind": r.Kind, "name": r.Name, "status": r.Status, "reason": r.Reason}
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: hostrestore.ResultColumns, Rows: outputRows(hostrestore.ResultRows(results))})
+}
+
+func outputRows(rows []map[string]any) []output.Row {
+	out := make([]output.Row, len(rows))
+	for i, r := range rows {
+		out[i] = r
 	}
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-		Columns: []string{"id", "kind", "name", "status", "reason"}, Rows: rows})
+	return out
 }

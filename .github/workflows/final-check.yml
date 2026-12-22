@@ -37,8 +37,8 @@ jobs:
         # crowdsec, a few minutes, joins docker as the other recipe from a vendor package source that the fakes
         # serve, and web-host, which sets up Docker, Caddy and fail2ban on a second host without Docker, joins it too.
         # stack-move, stack-handover, rootless-move and rootless-handover need only install and start further hosts with
-        # engines of their own, so each has a part of its own, as do restore-host, restore-state and restore-access,
-        # which start a second host too.
+        # engines of their own, so each has a part of its own, as do restore-host, restore-state, restore-access and
+        # restore-guided, which start a second host too.
         # A part with host runs on the simulated Rocky Linux host of that release and only sections of
         # scenario_rhel; the test needs every one of them by name on both releases, also one that another section
         # needs. The backups, host-tui and vpn need only install and have a part of their own. The other Rocky parts are
@@ -76,6 +76,8 @@ jobs:
             sections: restore-state
           - part: e2e-restore-access
             sections: restore-access
+          - part: e2e-restore-guided
+            sections: restore-guided
           - part: e2e-selfupdate
             sections: selfupdate control uninstall
           - part: e2e-old-release
@@ -101,6 +103,9 @@ jobs:
           - part: e2e-rocky9-restore-access
             host: rocky9
             sections: restore-access
+          - part: e2e-rocky9-restore-guided
+            host: rocky9
+            sections: restore-guided
           - part: e2e-rocky10-restore-host
             host: rocky10
             sections: restore-host
@@ -110,6 +115,9 @@ jobs:
           - part: e2e-rocky10-restore-access
             host: rocky10
             sections: restore-access
+          - part: e2e-rocky10-restore-guided
+            host: rocky10
+            sections: restore-guided
           - part: e2e-rocky9-tui
             host: rocky9
             sections: host-tui

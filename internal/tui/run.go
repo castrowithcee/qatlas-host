@@ -72,6 +72,9 @@ type Options struct {
 	HostBackups HostBackupReader
 	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
 	Orders OpenOrders
+	// RestorePending says that a guided restore of this host is not finished, which starts the interface on the offer to
+	// go on; nil never offers it.
+	RestorePending func() bool
 	// FirstSetup starts the interface on the page of the first setup; nil leaves the page without a way to run it.
 	FirstSetup *FirstSetup
 }
@@ -163,6 +166,7 @@ func Run(opts Options) error {
 	m.ts.nw.src = readNetShowSystem
 	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem
+	m.offerRestore(opts.RestorePending)
 	m.startFirstSetup(opts.FirstSetup)
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.

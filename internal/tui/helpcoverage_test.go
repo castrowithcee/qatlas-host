@@ -8,6 +8,8 @@ import (
 	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	"github.com/castrowithcee/qatlas-kit/helppages"
 	"github.com/castrowithcee/qatlas-kit/i18n"
+
+	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
 
 // helpStateTable lists the states of helpState.
@@ -35,6 +37,9 @@ func helpScreenTable() []string {
 		}
 	}
 	ids = append(ids, helpStateTable...)
+	for _, s := range guided.Steps {
+		ids = append(ids, string(areaBackups)+"/"+string(bkWhole)+"/"+string(s.ID))
+	}
 	ids = append(ids, kitview.ScreenID)
 	for id := range catalog()[i18n.English] {
 		if strings.HasPrefix(string(id), "title.") {
