@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Turn on a permission                                                                                                  
+                                                                                                                        
+The control station may then run the actions of this group on this host without an approval. Nothing happens until you  
+confirm with sudo.                                                                                                      
+                                                                                                                        
+                                 ╔═════════════════════════════════════════════════════════════════════════════════════╗
+> Fingerprint of the station key ║ _                                                                                   ║
+                                 ╚═════════════════════════════════════════════════════════════════════════════════════╝
+                                 Read it on the control station itself: station_key in the output of 'qhost control     
+                                 allowed'. Do not take it from this host, whose stored key could have been swapped.     
+                                 ╭─────────────────────────────────────────────────────────────────────────────────────╮
+  Last day                       │ empty                                                                               │
+                                 ╰─────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field

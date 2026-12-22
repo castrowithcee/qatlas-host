@@ -52,6 +52,31 @@ func TestATokenCarriesEitherRoleInTheSameFormat(t *testing.T) {
 	}
 }
 
+func TestATokenForAnOwnServerHasAFormatAnEarlierReleaseRefuses(t *testing.T) {
+	tok := demo()
+	tok.Role, tok.OwnServer = RolePropose, true
+	s, err := Encode(tok)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(s, Prefix))
+	if !strings.HasPrefix(string(raw), `{"v":2,`) {
+		t.Fatalf("token = %s", raw)
+	}
+	if got, err := Decode(s); err != nil || !got.OwnServer {
+		t.Fatalf("%+v, %v", got, err)
+	}
+	for _, change := range [][2]string{{`{"v":2,`, `{"v":1,`}, {`"own_server":true`, `"own_server":false`}, {`"propose"`, `"read"`}, {`{"v":2,`, `{"v":3,`}} {
+		if _, err := Decode(encodeRaw(strings.Replace(string(raw), change[0], change[1], 1))); err == nil {
+			t.Errorf("%v accepted", change)
+		}
+	}
+	tok.Role = RoleRead
+	if _, err := Encode(tok); err == nil {
+		t.Error("encoded for the role read")
+	}
+}
+
 func encodeRaw(json string) string {
 	return Prefix + base64.RawURLEncoding.EncodeToString([]byte(json))
 }

@@ -19,9 +19,12 @@ const (
 	// StationPermissionsCommand asks what this host lets the station run without an approval right now. It takes no
 	// arguments and answers a StationPermissionsResult.
 	StationPermissionsCommand = "station.permissions"
+	// StationOrdersCommand lists the latest orders of the station this host still keeps. It takes no arguments and answers
+	// a StationOrdersResult.
+	StationOrdersCommand = "station.orders"
 )
 
-var stationOrderQuestions = []string{StationOrderCommand, StationOrderStatusCommand, StationPermissionsCommand}
+var stationOrderQuestions = []string{StationOrderCommand, StationOrderStatusCommand, StationPermissionsCommand, StationOrdersCommand}
 
 // StationOrderQuestion reports whether command is a question about orders.
 func StationOrderQuestion(command string) bool {
@@ -46,6 +49,24 @@ type StationOrderResult struct {
 	Number string `json:"number"`
 	State  string `json:"state"`
 }
+
+// StationOrdersResult answers StationOrdersCommand, the newest order first. It holds nothing of this host beyond what the
+// station sent and how it went.
+type StationOrdersResult struct {
+	Orders []StationOrder `json:"orders"`
+}
+
+// StationOrder is one order of the station: the action and its arguments as signed, its state and when it started.
+type StationOrder struct {
+	Number  string    `json:"number"`
+	Action  string    `json:"action"`
+	Args    []string  `json:"args"`
+	State   string    `json:"state"`
+	Started time.Time `json:"started"`
+}
+
+// StationMaxOrders bounds the orders of one list.
+const StationMaxOrders = 20
 
 // The states of an order. An order runs once at most, whatever its state.
 const (

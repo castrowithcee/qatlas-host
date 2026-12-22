@@ -82,6 +82,10 @@ func (r *Runner) serve(ctx context.Context, in io.Reader) (resp response, run fu
 		var rec Record
 		rec, err = r.Records.Find(req.Station, req.Number)
 		result = State{Number: rec.Number, State: rec.State}
+	case TaskList:
+		var orders []control.StationOrder
+		orders, err = r.Records.List(req.Station)
+		result = control.StationOrdersResult{Orders: orders}
 	case TaskOpen:
 		result, err = r.open()
 	case TaskLogged, TaskReported:

@@ -85,6 +85,37 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 	}
 }
 
+func TestAPermissionOfAnInvitationNamesItsKeyAndHostAndAllowsNothingByItself(t *testing.T) {
+	// Repeated letters have the form of a key and are none.
+	blob := "AAAAC3NzaC1lZDI1NTE5AAAAI" + strings.Repeat("B", 43)
+	want := Permission{Station: "desk", Group: GroupServices, Invitation: blob, Host: demoKey}
+	path := tempFile(t)
+	if err := Change(path, owner(), func([]Permission) []Permission { return []Permission{want} }); err != nil {
+		t.Fatal(err)
+	}
+	list, err := Read(path, owner())
+	if err != nil || !slices.Equal(list, []Permission{want}) {
+		t.Fatalf("%v, %v", list, err)
+	}
+	for _, key := range []string{"", demoKey} {
+		if Allowed(list, "desk", key, "service.restart", time.Now()) {
+			t.Errorf("allowed for the key %q", key)
+		}
+	}
+	for name, change := range map[string]func(*Permission){
+		"no host":           func(p *Permission) { p.Host = "" },
+		"a key too":         func(p *Permission) { p.Key = demoKey },
+		"another blob":      func(p *Permission) { p.Invitation = "AAAAexample" },
+		"host without blob": func(p *Permission) { p.Key, p.Invitation = demoKey, "" },
+	} {
+		bad := want
+		change(&bad)
+		if err := Change(path, owner(), func([]Permission) []Permission { return []Permission{bad} }); err == nil {
+			t.Errorf("%s: written", name)
+		}
+	}
+}
+
 func TestADamagedFileAllowsNothing(t *testing.T) {
 	entry := `{"station":"desk","key":"` + demoKey + `","group":"services"}`
 	doc := func(entries string) string { return `{"schema":1,"permissions":[` + entries + `]}` }

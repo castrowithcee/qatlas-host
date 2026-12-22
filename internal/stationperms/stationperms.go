@@ -1,7 +1,8 @@
 // Package stationperms keeps what an administrator of this host allows its control stations to run without an
 // approval: groups of fixed actions, each for one station, in one file that only root writes. A permission holds for
-// one key of the station, so whoever swaps or registers another key for the same id holds none. A file that cannot be
-// trusted or read in full grants nothing.
+// one key of the station, so whoever swaps or registers another key for the same id holds none. That key is named by its
+// fingerprint or, for an invitation, which cannot know it yet, by the single-use key that has to vouch for it. A file that
+// cannot be trusted or read in full grants nothing.
 package stationperms
 
 import (
@@ -41,10 +42,16 @@ var ErrUnusable = errors.New("the file of the permissions of the control station
 
 // Permission lets a control station run the actions of one group.
 type Permission struct {
-	// Station is the id of the station on this host and Key the SHA256 fingerprint of the one key it holds for.
+	// Station is the id of the station on this host and Key the SHA256 fingerprint of the one key it holds for, empty
+	// for a permission of an invitation.
 	Station string `json:"station"`
-	Key     string `json:"key"`
+	Key     string `json:"key,omitempty"`
 	Group   string `json:"group"`
+	// Invitation is the blob of the single-use key of the invitation the permission came with and Host the fingerprint of
+	// the host key in its token. The permission holds for the key of the station that a voucher of both names; until then
+	// it allows nothing.
+	Invitation string `json:"invitation,omitempty"`
+	Host       string `json:"host,omitempty"`
 	// Expires is the last day in DateLayout, empty for a permission without an end.
 	Expires string `json:"expires,omitempty"`
 }
@@ -58,6 +65,8 @@ var (
 	// namePattern is the form of the id of a control station and of the name of a group.
 	namePattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,31}$`)
 	keyPattern  = regexp.MustCompile(`^SHA256:[A-Za-z0-9+/]{43}$`)
+	// blobPattern is the form of the base64 blob of an ssh-ed25519 public key.
+	blobPattern = regexp.MustCompile(`^AAAAC3NzaC1lZDI1NTE5AAAAI[A-Za-z0-9+/]{43}$`)
 )
 
 // ValidKey reports whether s has the form of the SHA256 fingerprint of a key, as a control station shows it.
@@ -84,7 +93,13 @@ func (p Permission) valid() bool {
 			return false
 		}
 	}
-	return namePattern.MatchString(p.Station) && namePattern.MatchString(p.Group) && ValidKey(p.Key)
+	if !namePattern.MatchString(p.Station) || !namePattern.MatchString(p.Group) {
+		return false
+	}
+	if p.Invitation != "" {
+		return p.Key == "" && blobPattern.MatchString(p.Invitation) && ValidKey(p.Host)
+	}
+	return p.Host == "" && ValidKey(p.Key)
 }
 
 // Same reports whether p and o are the permission of one station for one group; the file holds one of them.

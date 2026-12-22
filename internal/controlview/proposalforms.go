@@ -84,7 +84,11 @@ func (m *View) Action(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case ActCtlRecipe:
 		return m.openCtlRecipe(), true
 	case ActCtlService:
-		return m.openCtlForm(formCtlService, textTitleCtlService, textLeadCtlService,
+		title, lead := textTitleCtlService, textLeadCtlService
+		if m.permitted(actionRestartService) {
+			title, lead = textTitleCtlDirectService, textLeadCtlDirectService
+		}
+		return m.openCtlForm(formCtlService, title, lead,
 			[]kittui.FormField{textField("service", textFieldCtlService, textHintCtlService, "")}), true
 	}
 	return m.openCtlWithdraw(), true
@@ -166,6 +170,9 @@ func (m *View) submitCtlForm(f *Form, v map[kittui.FieldID]kittui.FormValue) tea
 		return m.askCtlWithdraw(f, string(v["proposal"].Choice))
 	default:
 		question = m.ctlStackArgs(f.kind, string(v["stack"].Choice), &a)
+	}
+	if d, ok := directOf(a); ok && len(problems) == 0 && validCtlReason(a.Reason) && m.permitted(d.action) {
+		return m.askDirect(a, d)
 	}
 	return m.confirmCtl(f, a, question, problems)
 }

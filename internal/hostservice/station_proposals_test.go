@@ -76,7 +76,8 @@ func TestAStationOfTheRoleReadHasNoQuestionAboutProposalsOrOrders(t *testing.T) 
 		command string
 		args    any
 	}{{control.StationProposeCommand, lock}, {control.StationWithdrawCommand, control.ProposalIDArgs{ID: "h-0123456789abcdef"}}, {control.StationProposalsCommand, nil},
-		{control.StationOrderCommand, control.StationOrderArgs{Order: []byte("{}")}}, {control.StationOrderStatusCommand, control.StationOrderStatusArgs{Number: "0"}}, {control.StationPermissionsCommand, nil}}
+		{control.StationOrderCommand, control.StationOrderArgs{Order: []byte("{}")}}, {control.StationOrderStatusCommand, control.StationOrderStatusArgs{Number: "0"}}, {control.StationPermissionsCommand, nil},
+		{control.StationOrdersCommand, nil}}
 	if len(questions) != len(control.StationProposalQuestions())+len(control.StationOrderQuestions()) {
 		t.Fatal("a question about proposals or orders is not tested")
 	}

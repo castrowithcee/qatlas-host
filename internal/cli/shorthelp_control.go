@@ -23,19 +23,19 @@ Examples:
 Example:
   qhost control list --output json`,
 
-	"control invite": `invite runs the action control.invite of host apply as root and prints a token, once. The token holds the address and SSH port of this host, its host key fingerprint, the id and role the station gets, the end of the invitation and the private key of a single-use login. The public part of that key goes into the key file of the account of the role, qhost-control or qhost-control-propose; it can only register the permanent key of the station, and sshd refuses it after the end time.
+	"control invite": `invite runs the action control.invite of host apply as root and prints a token, once: the address, SSH port and host key fingerprint of this host, the id and role of the station, the end and the private key of a single-use login. The public part of that key goes into the key file of the account of the role; it can only register the permanent key of the station until the end time.
 
-- --role read (the default) lets the station ask for the status, load, alerts, last backup, open updates and stacks of this host. --role propose also lets it send proposals of the kind host-change, list its own and withdraw them; they change nothing until an administrator of this host applies them.
+- --role read (the default) lets the station ask for the status, load, alerts, last backup, open updates and stacks. --role propose also lets it send proposals, which change nothing until an administrator of this host applies them.
+- --own-server, only with --role propose: the station runs the groups of actions of qhost control permission without an approval, or only those named (--own-server=<group>,<group>). Whoever takes over that station can do all of this on this host. An earlier release on the station refuses the token.
 - --expires sets the lifetime (default 1h, at most 24h); --id the id of the station; --address what the station connects to.
-- The station also keeps the backup keys of this host, without access to the targets; --keep-backup-keys=false leaves that out. For existing targets run sudo qhost backup target keep-keys after the coupling.
-- The token is not stored or logged and cannot be shown again; invite again if it is lost.
+- The station also keeps the backup keys of this host, without access to the targets; --keep-backup-keys=false leaves that out.
+- The token is not stored or logged; invite again if it is lost.
 - Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
-- The journal keeps the previous file; sudo qhost host undo <journal-id> takes the invitation back.
-- An agent cannot run it.
+- sudo qhost host undo <journal-id> takes the invitation back. An agent cannot run invite.
 
 Example:
   sudo qhost control invite --id office --expires 30m --confirm
-  sudo qhost control invite --id desk --role propose --confirm`,
+  sudo qhost control invite --id desk --role propose --own-server --confirm`,
 
 	"control stacks-access": `stacks-access shows or switches whether a deploy service answers control stations about its stacks. The deploy service of the system engine and the instance of an administrator always answer; the instance of any other user answers only after on, and until then no control station learns that it exists.
 
@@ -70,7 +70,7 @@ Examples:
   sudo qhost control permission add desk services --key SHA256:... --expires 2030-12-31 --confirm
   sudo qhost control permission remove desk services --confirm`,
 
-	"control permission list": `list shows each permission with the station, the group, its actions, the last day and the state. Only valid allows anything; expired is past its last day, key-changed means the station holds another key now, not-coupled that no station of the role propose has the id.
+	"control permission list": `list shows each permission with the station, the group, its actions, the last day and the state. Only valid allows anything; invited waits for the station to redeem its invitation, expired is past its last day, key-changed means the station holds another key now, not-coupled that no station of the role propose has the id.
 
 - A permission that is not valid stays listed until it is removed or added again.
 - A file that is damaged or that others than root can write allows nothing; list then fails and says why.

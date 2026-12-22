@@ -18,6 +18,8 @@ func init() {
 			object([]string{"host"}, props{"host": str()}), "control allowed"),
 		hostCmd("control.order", ClassChange, "Run the restart of a service on a coupled host without an approval, where that host permits it. Signed with the key of this station and sent once; number is 32 random hexadecimal digits.",
 			object([]string{"host", "restart_service", "number"}, props{"host": str(), "restart_service": str(), "number": str()}), "control propose restart-service"),
+		hostCmd("control.orders", ClassRead, "List the latest orders of this host that a coupled host still keeps, newest first: action, target, state and start. Asks that host over SSH each time.",
+			object([]string{"host"}, props{"host": str()}), "control order"),
 		hostCmd("control.order-status", ClassRead, "Show how an order of this host stands on a coupled host: running, done, failed or unclear.",
 			object([]string{"host", "number"}, props{"host": str(), "number": str()}), "control order"))
 }

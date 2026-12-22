@@ -85,7 +85,7 @@ func TestStationInviteChecksTheEntriesInTheForm(t *testing.T) {
 		}
 		send(m, "esc", "y")
 	}
-	send(m, seq(keys("n", "down", "down"), typed("5"), keys("f2"))...) // 1h5 is no duration
+	send(m, seq(keys("n", "down", "down", "down"), typed("5"), keys("f2"))...) // 1h5 is no duration
 	if m.modal != nil || !strings.Contains(m.render(), "Enter a duration") {
 		t.Fatalf("a bad duration was not refused:\n%s", m.render())
 	}

@@ -43,6 +43,8 @@ type Options struct {
 	HostLog HostLog
 	// HostStations reads the control stations of the host service for the System area; nil shows that they cannot be read.
 	HostStations HostStations
+	// StationGrants reads the permissions of the control stations; nil shows that they cannot be read.
+	StationGrants StationGrants
 	// HostProposals reads the proposals of the host service for the System area; nil shows that they cannot be read.
 	HostProposals HostProposals
 	// Doctor runs the checks of the findings view; nil leaves the view out.
@@ -133,7 +135,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hosts: opts.HostsReader, controlArea: opts.ControlArea, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, stationGrants: opts.StationGrants, hosts: opts.HostsReader, controlArea: opts.ControlArea, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
 	if err != nil {
 		return err
 	}

@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"errors"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -39,12 +40,22 @@ type stationPage struct {
 	byID  map[kittui.ItemID]control.StationInfo
 	items []control.StationInfo
 	gen   int
+	// open is the view of one station, nil while the list shows.
+	open *stationView
 	// access are the instances with a switch for the answers about stacks; accessGen drops an overtaken read.
 	access    []stationAccess
 	accessGen int
 	read      bool
 	stale     bool
 	err       error
+}
+
+// activeList is the list the page shows: the rows of the open view, else the stations.
+func (p *stationPage) activeList() *kittui.List {
+	if p.open != nil {
+		return p.open.list
+	}
+	return p.list
 }
 
 // hostStationsMsg carries a read of the list.
@@ -91,8 +102,22 @@ func (msg hostStationsMsg) applyTo(m *Model) {
 	if msg.err == nil {
 		p.items = msg.res.Stations
 		m.fillStations()
+		p.follow()
 		m.fillBackupTargets() // the keys kept per target name the stations
 	}
+}
+
+// follow keeps the open view on its station: it takes a new role, and closes when the station is gone.
+func (p *stationPage) follow() {
+	if p.open == nil {
+		return
+	}
+	i := slices.IndexFunc(p.items, func(s control.StationInfo) bool { return s.ID == p.open.id })
+	if i < 0 {
+		p.open = nil
+		return
+	}
+	p.open.role = p.items[i].Role
 }
 
 // fillStations sets the rows of the list from what was read last. The host service reports what it found in the
@@ -160,6 +185,9 @@ func (m *Model) stationError(err error) string {
 // stationsView draws the page in width by height cells.
 func (m *Model) stationsView(width, height int) string {
 	p, t := &m.sys.stn, m.text
+	if p.open != nil {
+		return m.permissionsView(p.open, width, height)
+	}
 	var head []string
 	switch {
 	case p.err != nil && len(p.items) == 0:
@@ -195,7 +223,7 @@ func (m *Model) selectedStation() (control.StationInfo, bool) {
 // showStations reads the stations when the page opens for the first time and after a change from here.
 func (m *Model) showStations() tea.Cmd {
 	if p := &m.sys.stn; !p.read || p.stale {
-		return tea.Batch(m.readStations(), m.readStationAccess())
+		return tea.Batch(m.readStations(), m.readStationAccess(), m.readStationView())
 	}
 	return nil
 }
@@ -203,6 +231,9 @@ func (m *Model) showStations() tea.Cmd {
 // stationFooter are the own keys of the page.
 func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	p := &m.sys.stn
+	if p.open != nil {
+		return m.permissionsFooter(own, common, nav)
+	}
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
@@ -213,7 +244,8 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	}
 	own = append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
 	if _, ok := m.selectedStation(); ok {
-		own = append(own, kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
+		own = append(own, kittui.Hint{Action: actEnter, Label: textKeyPermissions, Priority: 3},
+			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
 	}
 	if p.list.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
@@ -222,12 +254,15 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) stationButtons() []kittui.Hint {
+	if m.sys.stn.open != nil {
+		return m.permissionsButtons()
+	}
 	out := []kittui.Hint{pageButton(actAdd, textKeyInvite), pageButton(actPair, controlview.TextKeyPair), pageButton(actStationRekey, controlview.TextKeyRekey)}
 	if len(m.sys.stn.access) > 0 {
 		out = append(out, pageButton(actStationAccess, textKeyStationAccess))
 	}
 	if _, ok := m.selectedStation(); ok {
-		out = append(out, dangerButton(actRemove, textKeyRemove))
+		out = append(out, pageButton(actEnter, textKeyPermissions), dangerButton(actRemove, textKeyRemove))
 	}
 	return out
 }

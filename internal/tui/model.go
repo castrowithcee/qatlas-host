@@ -80,6 +80,8 @@ type config struct {
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
 	hostStations HostStations
+	// stationGrants reads what a control station may run without an approval; nil when the interface cannot read it.
+	stationGrants StationGrants
 	// hosts reads the coupled hosts of the control station; controlArea reads the choice of the purpose area control.
 	hosts       HostsReader
 	controlArea func() bool
@@ -236,6 +238,8 @@ type Model struct {
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
 	hostStations HostStations
+	// stationGrants reads what a control station may run without an approval; nil when the interface cannot read it.
+	stationGrants StationGrants
 	// The Control area: its hosts are read through hosts.
 	hosts HostsReader
 	ctl   controlState
@@ -298,7 +302,7 @@ func newModel(c config) (*Model, error) {
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		inbox: inboxState{tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]inboxRow{}},
 		ticks: map[string]map[propRef]string{},
-		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
+		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}

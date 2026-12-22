@@ -17,9 +17,9 @@ import (
 type StationKeys interface {
 	// Pair replaces the invitation of the station id by its line with the ssh-ed25519 public key blob, while the
 	// invitation is valid at now. recipient, empty for none, is what the backup keys of this host are encrypted to for
-	// the station; only an invitation that lets the station keep them takes one. It returns ErrNoInvitation or
-	// ErrKeyInUse for a refusal.
-	Pair(id, key, role, recipient string, now time.Time) error
+	// the station; only an invitation that lets the station keep them takes one. voucher, empty for none, is kept in the
+	// line as it came; whoever runs an order checks it. It returns ErrNoInvitation or ErrKeyInUse for a refusal.
+	Pair(id, key, role, recipient, voucher string, now time.Time) error
 	// Rekey swaps the key in the one line of the station id for the ssh-ed25519 public key blob. It returns
 	// ErrNoStation or ErrKeyInUse for a refusal.
 	Rekey(id, key, role string) error
@@ -42,13 +42,14 @@ type StationSweep struct {
 }
 
 // stationArgs are the arguments of station-pair and station-rekey. Role is left out for the role read, which is all a
-// host service of an earlier release sends. Escrow, the recipient of the backup keys, belongs to station-pair alone and
-// is left out for none.
+// host service of an earlier release sends. Escrow, the recipient of the backup keys, and Voucher, that of the invitation
+// for the key, belong to station-pair alone and are left out for none.
 type stationArgs struct {
-	ID     string `json:"id"`
-	Key    string `json:"key"`
-	Role   string `json:"role,omitempty"`
-	Escrow string `json:"escrow,omitempty"`
+	ID      string `json:"id"`
+	Key     string `json:"key"`
+	Role    string `json:"role,omitempty"`
+	Escrow  string `json:"escrow,omitempty"`
+	Voucher string `json:"voucher,omitempty"`
 }
 
 var (
@@ -58,6 +59,8 @@ var (
 	ed25519Pattern = regexp.MustCompile(`^AAAAC3NzaC1lZDI1NTE5AAAAI[A-Za-z0-9+/]{43}$`)
 	// recipientPattern is the form of an age X25519 recipient; the writer checks the recipient itself.
 	recipientPattern = regexp.MustCompile(`^age1[02-9ac-hj-np-z]{58}$`)
+	// voucherPattern is the form of the base64 of an ed25519 signature.
+	voucherPattern = regexp.MustCompile(`^[A-Za-z0-9+/]{86}==$`)
 )
 
 // maxSwept bounds the ids of one sweep; the key file has room for fewer.
@@ -68,10 +71,10 @@ func (h *Helper) stationPair(_ context.Context, raw json.RawMessage) (any, error
 	if err != nil {
 		return nil, err
 	}
-	if a.Escrow != "" && !recipientPattern.MatchString(a.Escrow) {
+	if (a.Escrow != "" && !recipientPattern.MatchString(a.Escrow)) || (a.Voucher != "" && !voucherPattern.MatchString(a.Voucher)) {
 		return nil, errInvalid
 	}
-	if err := h.Stations.Pair(a.ID, a.Key, a.Role, a.Escrow, h.Now()); err != nil {
+	if err := h.Stations.Pair(a.ID, a.Key, a.Role, a.Escrow, a.Voucher, h.Now()); err != nil {
 		return nil, err
 	}
 	return struct{}{}, nil
@@ -82,7 +85,7 @@ func (h *Helper) stationRekey(_ context.Context, raw json.RawMessage) (any, erro
 	if err != nil {
 		return nil, err
 	}
-	if a.Escrow != "" {
+	if a.Escrow != "" || a.Voucher != "" {
 		return nil, errInvalid
 	}
 	if err := h.Stations.Rekey(a.ID, a.Key, a.Role); err != nil {
