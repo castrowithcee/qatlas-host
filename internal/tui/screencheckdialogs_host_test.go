@@ -39,6 +39,11 @@ func hostDialogCases() []screenCase {
 			markRecipe(t, m, recipes.TestRecipeName)
 			send(m, "I")
 		})},
+		{id: "title:title.changedbyhand", window: true, open: softwareOpen(func(_ *testing.T, m *Model) {
+			m.offerReplace(hostAsk{id: hostchange.ActionRecipeConfigure, args: []string{recipes.TestRecipeName}},
+				hostReport{Result: hostchange.ResultRefused, ChangedFiles: []hostchange.FileChange{{Path: "/etc/demo/demo.conf",
+					Version: "0123456789abcdef0123456789abcdef", Diff: []string{"-mine = 1", "+theirs = 2"}}}})
+		})},
 		{id: "title:title.route", window: true, open: softwareOpen(func(_ *testing.T, m *Model) { send(m, "tab:software/routes", "n") })},
 		{id: "title:title.netshowdomain", window: true, open: func(_ *testing.T, m *Model) {
 			personHost(m)

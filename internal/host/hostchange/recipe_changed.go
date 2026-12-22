@@ -72,16 +72,46 @@ func (f *recipeFiles) markUncommitted(ctx context.Context, changes []FileChange)
 	return changes
 }
 
+// ChangedByHand is the refusal that Apply would give because of files changed by hand, found without running anything;
+// nil where Apply does not refuse for that reason. It is for a caller that must not spend something, as the approval of a
+// proposal, on a change that cannot go on.
+func (r *Runner) ChangedByHand(ctx context.Context, id string, args []string, secret []byte) *RefusedError {
+	if !ChangesRecipeFiles(id) {
+		return nil
+	}
+	j, err := r.jobOf(id, args, secret)
+	if err != nil || j.plan.Capture == nil {
+		return nil
+	}
+	ctx = context.WithValue(withRecipeVault(withActor(ctx, r.SudoUID), r.Vault), runnerKey{}, r)
+	_, err = j.plan.Capture(ctx)
+	if ref, ok := isRefusal(err); ok && len(ref.Changed) > 0 {
+		return ref
+	}
+	return nil
+}
+
+// ChangesRecipeFiles says the action writes or removes files of a recipe, so it can refuse a change made by hand.
+func ChangesRecipeFiles(id string) bool {
+	return slices.Contains([]string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeRemove, ActionProxySwitch}, id)
+}
+
 // refuseUncommitted refuses a removal before it runs that the deploy service would stop at, because taking it back would
 // then commit the change.
 func refuseUncommitted(given []FileChange) error {
+	var open []FileChange
+	var paths []string
 	for _, c := range given {
 		if c.Uncommitted {
-			return Refusef("the change of %s is not committed, and the deploy service does not stop a stack with such a change. "+
-				"Commit it with qhost source commit or give it up with qhost source discard, then try again. qhost changed nothing", c.Path)
+			open, paths = append(open, c), append(paths, c.Path)
 		}
 	}
-	return nil
+	if len(open) == 0 {
+		return nil
+	}
+	return &RefusedError{Msg: "not committed, and the deploy service does not stop a stack with such a change: " + strings.Join(paths, ", ") +
+		". Commit the change with qhost source commit or give it up with qhost source discard, then try again. qhost changed nothing",
+		Changed: open}
 }
 
 func refuseChanged(changed []FileChange) error {

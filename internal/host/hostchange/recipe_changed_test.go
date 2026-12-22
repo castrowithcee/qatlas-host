@@ -357,6 +357,19 @@ func TestAChangeDuringARemovalIsNotLost(t *testing.T) {
 func TestSwitchProxyAsksForAChangedFileOfTheOldProxy(t *testing.T) {
 	const compose = "srv/stacks/traefik/compose.yaml"
 	w, _, _ := newSwitchWorld(t)
+	written := w.file(compose)
+	w.write(compose, written+"# mine\n")
+	// An open change refuses the switch before anything changes, also with the option.
+	open := w.refused(ActionProxySwitch, recipe.CaddyRecipeName)
+	if again := w.refused(ActionProxySwitch, recipe.CaddyRecipeName, open[0].Option()); !again[0].Uncommitted || w.file(compose) != written+"# mine\n" {
+		t.Fatalf("%+v", again)
+	}
+	// Discarded, the file is what was written and nothing is asked; committed, it is asked for.
+	w.write(compose, written)
+	if _, err := w.apply(ActionProxySwitch, recipe.CaddyRecipeName, "--replace-changed="+open[0].Version+":/nowhere"); err != nil {
+		t.Fatalf("after the discard: %v", err)
+	}
+	w, _, _ = newSwitchWorld(t)
 	w.write(compose, w.file(compose)+"# mine\n")
 	w.commit(compose)
 	shown := w.refused(ActionProxySwitch, recipe.CaddyRecipeName)

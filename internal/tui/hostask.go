@@ -3,6 +3,7 @@ package tui
 import (
 	"bytes"
 	"encoding/json"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -174,7 +175,15 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 // runHostChange runs host apply and shows what it reported. The lists are read again afterwards: the host may
 // have changed even when the run failed and was restored.
 func (m *Model) runHostChange(a hostAsk) tea.Cmd {
-	req := HostRequest{Args: hostApplyArgs(a), Secret: a.secret, EmptyInput: a.emptyInput, Live: a.live}
+	secret, mask := a.secret, a.mask
+	if hostchange.ChangesRecipeFiles(a.id) {
+		// The run wipes what it gets; a second run after a change by hand needs them, so it gets a copy.
+		secret, mask = slices.Clone(secret), make([][]byte, len(a.mask))
+		for i, m := range a.mask {
+			mask[i] = slices.Clone(m)
+		}
+	}
+	req := HostRequest{Args: hostApplyArgs(a), Secret: secret, EmptyInput: a.emptyInput, Live: a.live}
 	if a.output != nil {
 		req.Output = a.output
 	}
@@ -183,7 +192,7 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 		req.Capture, after = a.capture, m.captured(a, after)
 	}
 	if len(a.secret) > 0 || a.emptyInput {
-		return m.runHostSecret(req, a.mask, after)
+		return m.runHostSecret(req, mask, after)
 	}
 	return m.runHost(req, after)
 }
@@ -191,6 +200,9 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 // hostChangeRan takes what a run of host apply printed: the next change of a chain, the result, and the reads after it.
 func (m *Model) hostChangeRan(a hostAsk, out []byte, err error) tea.Cmd {
 	report, ok := parseReport(out)
+	if cmd, open := m.askAboutChangedFiles(a, report); open {
+		return cmd
+	}
 	if ok && m.offerPermanent(a, report) {
 		return nil
 	}

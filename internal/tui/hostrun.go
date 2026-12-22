@@ -11,6 +11,8 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 // What needs root runs as a public qhost command: the interface hands the terminal to `sudo qhost …` and reads the
@@ -304,6 +306,8 @@ type hostReport struct {
 	Warning    string   `json:"warning"`
 	// Override names the option that lifts a refusal.
 	Override string `json:"override"`
+	// ChangedFiles are the files changed by hand that a refusal names.
+	ChangedFiles []hostchange.FileChange `json:"changed_files"`
 }
 
 // parseReport reads the report of a run; false when the output holds none.
