@@ -255,7 +255,7 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 	if m.Internet && st.InternetDevices() == 1 {
 		network, _ := netip.ParsePrefix(st.Hub.Network)
 		parts = append(parts, h.egressParts(network.Masked(), false)...)
-		sentence += egressSentence(network.Masked(), false)
+		sentence += h.egressSentence(network.Masked(), false)
 	}
 	return composePlan(sentence, guard, parts), nil
 }

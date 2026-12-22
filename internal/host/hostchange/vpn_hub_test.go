@@ -70,6 +70,8 @@ func (w *vpnWorld) runOther(ctx context.Context, c Command) ([]byte, error) {
 	switch {
 	case c.Builtin && c.Argv[0] == stepVPNMember:
 		return nil, runVPNMemberStep(c)
+	case c.Builtin && c.Argv[0] == stepVPNFirewalld:
+		return nil, runVPNFirewalldStep(c)
 	case c.Builtin && c.Argv[0] == stepVPNMove:
 		return runVPNMoveStep(c)
 	case c.Builtin && c.Argv[0] == stepVPNDevice:
@@ -506,12 +508,12 @@ func TestVPNStepRefusesWrongArguments(t *testing.T) {
 	}
 }
 
-func TestVPNHubIsRefusedWhereFirewalldIsTheFirewall(t *testing.T) {
+func TestVPNHubIsRefusedOnTheRHELFamilyWithoutAFirewall(t *testing.T) {
 	for name, c := range map[string]struct {
 		kind, osRelease string
 		refused         bool
 	}{
-		"firewalld leads":                   {"firewalld", "ID=debian\n", true},
+		"firewalld leads":                   {"firewalld", "ID=rocky\nVERSION_ID=\"9.4\"\n", false},
 		"RHEL family without a firewall":    {"none", "ID=rocky\nVERSION_ID=\"9.4\"\n", true},
 		"RHEL family with ufw":              {"ufw", "ID=rocky\nVERSION_ID=\"9.4\"\n", false},
 		"another system without a firewall": {"none", "ID=debian\n", false},
@@ -529,7 +531,7 @@ func TestVPNHubIsRefusedWhereFirewalldIsTheFirewall(t *testing.T) {
 				}
 			}
 			_, err := r.Registry.Describe(ActionVPNHubSetup, setupArgs, nil)
-			if refused := err != nil && strings.Contains(err.Error(), "needs ufw"); refused != c.refused {
+			if refused := err != nil && strings.Contains(err.Error(), "needs firewalld"); refused != c.refused {
 				t.Errorf("refused %v, want %v: %v", refused, c.refused, err)
 			}
 		})

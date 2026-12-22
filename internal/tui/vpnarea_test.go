@@ -29,7 +29,7 @@ func vpnModel(t *testing.T, lang i18n.Lang, r vpnRead) (*Model, *fakeRoot) {
 func TestVPNTabOffersTheSetupAndSaysWhatHappens(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{})
 	s := flat(m.render())
-	for _, w := range []string{"not set up", "set up hub", "/etc/wireguard/qhost0.conf", "opens the UDP port in ufw", "Nothing has changed on this host yet"} {
+	for _, w := range []string{"not set up", "set up hub", "/etc/wireguard/qhost0.conf", "opens the UDP port in the firewall", "Nothing has changed on this host yet"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}

@@ -218,6 +218,13 @@ RUN dnf install -y dnf-automatic && dnf clean all
 # it, so that no other section runs behind a firewall, and puts it back stopped.
 # The package enables it; at boot it would race with the first start of Docker, which asks it for a zone.
 RUN dnf install -y firewalld && dnf clean all && systemctl disable firewalld
+# ping and script, which the section vpn needs on its hosts and devices.
+RUN dnf install -y iputils /usr/bin/script && dnf clean all
+# The AppArmor profile of wg-quick on an Ubuntu machine holds inside a privileged container too and knows ip only as
+# /usr/bin/ip, where Debian has it. wg-quick looks in /usr/bin first; a link would count as its target.
+RUN cp /usr/sbin/ip /usr/bin/ip
+# An installed host has this folder, the container image does not.
+RUN mkdir -p /etc/sysctl.d
 RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \

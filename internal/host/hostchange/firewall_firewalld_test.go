@@ -20,9 +20,15 @@ type firewalldWorld struct {
 	changes     int
 	// ssh are the configurations of the zone with the service ssh, which opens port 22.
 	ssh []string
+	// policies plays a firewalld with zones, policies and direct rules in place of the zone public alone
+	// (vpn_firewalld_test.go).
+	policies *policyWorld
 }
 
 func (f *firewalldWorld) run(args []string, change bool) ([]byte, error) {
+	if f.policies != nil {
+		return f.policies.run(args)
+	}
 	layer := layerRuntime
 	if len(args) > 0 && args[0] == "--permanent" {
 		layer, args = layerPermanent, args[1:]
