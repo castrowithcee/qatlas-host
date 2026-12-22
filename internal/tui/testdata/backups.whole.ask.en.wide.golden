@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Targets   Regular backup  (Restore a host)                                                                           
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Step 13 of 18: Open ports of the firewall                                                                             
+  Opens the ports that everyone could reach on the old server. No port is closed, and your SSH access stays.            
+                                                                                                                        
+  Better do these steps first:                                                                                          
+    Jobs, own units and system settings                                                                                 
+    Stacks with their data                                                                                              
+  Compare again (step 3) to see possible conflicts here.                                                                
+                                                                                                                        
+          ENTRY                          WHAT TO KNOW                                                                   
+          ─────────────────────────────────────────────────────                                                         
+  ▾ Ports                                                                                                               
+>     [x] 443/tcp  web of th╔═ Restore this step ══════════════════════════════════════════╗                            
+  ▾ Here already, stays as i║ ⚠ Open ports of the firewall: restore the ticked entries     ║                            
+      [ ] 80/tcp            ║   (1)?                                                       ║                            
+                            ║                                                              ║                            
+                            ║ The change is taken back after 10 minutes unless you confirm ║                            
+                            ║ it from a new SSH login. Open sessions stay open. Have a     ║                            
+                            ║ second terminal ready.                                       ║                            
+                            ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
+                            ║   json --confirm                                             ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  open on the old server                                                                                                
+[ ? help ] [ k actions ]                                                                                                

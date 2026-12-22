@@ -86,10 +86,16 @@ var notFunctions = map[string]string{
 	"root-helper":             "runs one task of the root helper on the connection its socket unit hands over",
 	"station-runner":          "runs an order a control station signed, on the connection its socket unit hands over",
 	"root-helper revert":      "is what the order of a change with a deadline starts when the deadline has passed",
+
+	"backup restore-host":         "leads a person through the restore of the host as root; every step of it is decided by a person alone",
+	"backup restore-host start":   "starts the guided restore, which only a person leads",
+	"backup restore-host skip":    "leaves out a step of the guided restore, which only a person decides",
+	"backup restore-host done":    "says that a person did a step of the guided restore",
+	"backup restore-host discard": "forgets the progress of the guided restore, which only a person decides",
 }
 
 // actingGroups are the commands that have subcommands and act on their own as well.
-var actingGroups = map[string]bool{"audit": true, "update": true, "mcp": true, "root-helper": true}
+var actingGroups = map[string]bool{"audit": true, "update": true, "mcp": true, "root-helper": true, "backup restore-host": true}
 
 // commandLines returns every command line of the tree that does something: each command without
 // subcommands and each acting group. Help and completion are the framework's own.

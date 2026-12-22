@@ -152,6 +152,9 @@ func (m *Model) hostSection(_ []stackRow, _ bool) (ovSection, bool) {
 	if r := m.revertLines(); len(r) > 0 {
 		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovRevert, title: textRevertTitle, lines: r})
 	}
+	if r := m.restoreLines(); len(r) > 0 {
+		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovLines, lines: r})
+	}
 	s.groups = append(s.groups, ovGroup{rank: rankCards, kind: ovLines, lines: append(lines, prop)})
 	if h := m.hostHints(); len(h) > 0 {
 		s.groups = append(s.groups, ovGroup{rank: rankAttention, kind: ovLines, title: textOvTitleAttention, lines: h})

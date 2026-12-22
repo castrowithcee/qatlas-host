@@ -77,7 +77,7 @@ func (m *Model) helpState() string {
 	case m.area == areaRuns && m.log.open:
 		return "log"
 	}
-	return ""
+	return m.guideHelpState()
 }
 
 // stacksState is the state of Stacks or of Changes.

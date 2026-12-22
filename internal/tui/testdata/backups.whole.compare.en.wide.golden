@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Targets   Regular backup  (Restore a host)                                                                           
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ The snapshot 89abcdef of the target disk compared with this server                                                  
+                                                                                                                        
+  Possible conflicts: 1, notes: 1. No finding stops a restore.                                                          
+                                                                                                                        
+  Findings                                                                                                              
+    Possible conflict: Peak memory was 9.2 GiB in 90 days, this server has 4.0 GiB: it may not be enough.               
+      What you can do: Add memory or swap, or start fewer stacks at the same time.                                      
+    Note: The snapshot comes from another server, so a restore to the old place leaves out the parts of /etc that belong
+    to that server.                                                                                                     
+                                                                                                                        
+  What fits                                                                                                             
+    - disk /: up to 3.0 GiB saved, 80.0 GiB free                                                                        
+                                                                                                                        
+  Plan of a restore                                                                                                     
+    [ ] Network configuration (/etc): leave out, because it holds the addresses and the MAC of the network of the old   
+    server (fixed)                                                                                                      
+    [x] Cron jobs and timers of accounts: take over, because account by account                                         
+    [ ] Host name: leave out, because the name of this server stays unless you want the old one                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ y take this plan ] [ c choose parts ] [ n/esc/enter close ] [ ? help ] [ k actions ]                        ↑/↓ scroll

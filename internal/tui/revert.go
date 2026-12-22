@@ -144,6 +144,6 @@ func (m *Model) runRevertConfirm(id string) tea.Cmd {
 		} else {
 			m.result = m.text.Lookup(textRevertDone)
 		}
-		return m.readRevert()
+		return tea.Batch(m.readRevert(), m.refreshGuide())
 	})
 }

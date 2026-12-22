@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+ [Übersicht]Host Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
+  (Übersicht)  Vorschläge                                                       
+────────────────────────────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────────────────────────────
+> Wiederherstellung dieses Hosts ist nicht fertig  weitermachen                 
+  Host-Dienst  -                                                                
+  Vorschläge   -                                                                
+  Überwachung ──────────────────────────────────────────────────────────────────
+  Die Auslastung des Hosts kann nicht gelesen werden.                           
+  Deployment ───────────────────────────────────────────────────────────────────
+╭─ Laufend ────────╮ ╭─ Gestoppt ──────╮ ╭─ Pausiert ──────╮ ╭─ Befunde ───────╮
+│        4         │ │        0        │ │        1        │ │        3        │
+╰──────────────────╯ ╰─────────────────╯ ╰─────────────────╯ ╰─────────────────╯
+╭─ Updates ──────────────╮ ╭─ Nicht gesund ─────────╮ ╭─ Vorschläge ───────────╮
+│           2            │ │           -            │ │           0            │
+╰────────────────────────╯ ╰────────────────────────╯ ╰────────────────────────╯
+  Dienste                                                                       
+  Deploy-Dienst  erreichbar                                                     
+  Hinweise                                                                      
+  photo-album  Rollback                                                         
+  Letzte Läufe                                                                  
+  web-shop  10-30 15:00  läuft                                                  
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             

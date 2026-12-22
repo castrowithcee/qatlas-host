@@ -160,6 +160,8 @@ func (m *Model) submitBackupForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		return m.submitBackupExport(f, v)
 	case formBackupImport:
 		return m.submitBackupImport(f, v)
+	case formGuideVault:
+		return m.submitGuideVault(f, v)
 	case formBackupImportPick:
 		return m.submitBackupImportPick(f, v)
 	}
@@ -269,7 +271,7 @@ func (m *Model) submitBackupKey(f *settingsForm, v map[kittui.FieldID]kittui.For
 	a := hostAsk{id: hostchange.ActionBackupAddTarget, args: append([]string{d.name}, d.target.Args()...), secret: secret,
 		mask:     append(in.Secrets(), secretLines([]byte(d.access.PrivateKey))...),
 		question: m.text.Lookup(textAskBkAdd, d.name, kittui.Escape(d.target.Repository()), d.target.Program()),
-		then:     func(bool) tea.Cmd { return m.readBackupTargets() }}
+		then:     func(bool) tea.Cmd { return tea.Batch(m.readBackupTargets(), m.refreshGuide()) }}
 	if m.askHost(a, f) {
 		m.dropForm()
 	}

@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+   Targets   Regular backup  (Restore a host)                                   
+────────────────────────────────────────────────────────────────────────────────
+  From the snapshot 89abcdef of the target disk.                                
+                                                                                
+  STEP                                        STATE       RESULT                
+  ──────────────────────────────────────────────────────────────────────────────
+   1  Connect the backup target with its key  ✓ done                            
+   2  Choose the snapshot                     ✓ done                            
+   3  Compare the old server with this one    ✓ done                            
+   4  Make sure that the old server is off    ✓ done                            
+   5  Package sources and packages            ✓ done      1 to look at          
+   6  Software recipes and Docker             ✗ failed    the package lists did…
+   7  Accounts and groups                       left out                        
+   8  Files of the accounts and services        open                            
+   9  Jobs, own units and system settings       open                            
+  10  qhost with its vault                      open                            
+  11  Deploy services and sources               open                            
+  12  Stacks with their data                    open                            
+> 13  Open ports of the firewall              ⚠ waits     confirm it until 12:08
+  14  SSH keys and settings of the server       open                            
+[ enter open step ] [ d discard progress ] [ m menu ] [ R reload ] [ q quit ]   
+[ ? help ] [ k actions ]                                              ↑/↓ choose

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Schritt 13 von 18: Offene Ports der Firewall                                                                          
+  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port wird geschlossen, und dein SSH-Zugang      
+  bleibt.                                                                                                               
+                                                                                                                        
+  Mache besser zuerst diese Schritte:                                                                                   
+    Aufträge, eigene Units und Systemwerte                                                                              
+    Stacks mit ihren Daten                                                                                              
+  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                                                   
+                                                                                                                        
+          EINTRAG                        GUT ZU WISSEN                                                                  
+          ─────────────────────────────────────────────────────────────                                                 
+  ▾ Ports                   ╔═ Schritt wiederherstellen ═══════════════════════════════════╗                            
+>     [x] 443/tcp  web of th║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║                            
+  ▾ Schon hier, bleibt unver║   wiederherstellen?                                          ║                            
+      [ ] 80/tcp            ║                                                              ║                            
+                            ║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║                            
+                            ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║                            
+                            ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║                            
+                            ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
+                            ║   json --confirm                                             ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  war auf dem alten Server offen                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

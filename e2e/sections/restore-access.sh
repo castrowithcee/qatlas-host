@@ -235,7 +235,7 @@ ra_first_reset() {
 }
 
 # ra_second_setup starts the second host with the target attached, the firewall on and SSH hardened, and listeners on the
-# ports of the first host.
+# ports of the first host. Another section sets ra_attach to what it does in place of attaching the target.
 ra_second_setup() {
 	sm_second_host
 	# On Debian every host starts with the SSH keys of the image.
@@ -251,7 +251,7 @@ ra_second_setup() {
 	ra_point "$host"
 	rs_second_admin 4301
 	rs_authorize "$admin" "$ra_pub"
-	rs_attach
+	${ra_attach:-rs_attach}
 	ra_action firewall.enable
 	ra_fw=$ra_id
 	wait_for 'Docker to run with the firewall on' 60 docker exec "$host" docker info
@@ -259,12 +259,17 @@ ra_second_setup() {
 	ra_confirm e2e-own "$ra_fw"
 	ra_no_orders || fail 'a change of the setup of the second host still waits for its confirmation'
 
+	ra_listen
+	ra_reach no
+}
+
+# ra_listen starts listeners on the ports of the first host, which a restart ends.
+ra_listen() {
 	docker exec "$host" systemd-run --quiet --unit=e2e-ra-listen systemd-socket-activate \
 		-l "0.0.0.0:$ra_port" -l "0.0.0.0:$ra_in_range" -l "0.0.0.0:$ra_limited" sleep infinity || fail 'cannot start the listeners'
 	for ra_p in $ra_port $ra_in_range $ra_limited; do
 		wait_for "the listener on port $ra_p" 15 docker exec "$host" bash -c "exec 3<>/dev/tcp/127.0.0.1/$ra_p"
 	done
-	ra_reach no
 }
 
 # ra_previews runs each step without --confirm.

@@ -66,6 +66,8 @@ func overviewEnglish() map[kittui.TextID]string {
 		textUsageNoSource:    "The load of the host cannot be read.",
 
 		textOvKeyOpen:           "open",
+		textOvRestore:           "A restore of this host is not finished",
+		textOvRestoreGo:         "continue",
 		textOvCardRunning:       "Running",
 		textOvCardStopped:       "Stopped",
 		textOvCardPaused:        "Paused",
@@ -114,6 +116,8 @@ func overviewGerman() map[kittui.TextID]string {
 		textUsageNoSource:    "Die Auslastung des Hosts kann nicht gelesen werden.",
 
 		textOvKeyOpen:           "öffnen",
+		textOvRestore:           "Wiederherstellung dieses Hosts ist nicht fertig",
+		textOvRestoreGo:         "weitermachen",
 		textOvCardRunning:       "Laufend",
 		textOvCardStopped:       "Gestoppt",
 		textOvCardPaused:        "Pausiert",

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -43,12 +44,16 @@ func TestRestoreStacksGoesOnAfterAStackThatFails(t *testing.T) {
 	restoreTargets(t)
 	useUnpackStage(t)
 	useFakeRestore(t).parts = shopParts
+	calls := recordSource(t)
 	e := &stacksExec{fail: stepStackRestoreData + " broken"}
 	var live strings.Builder
 	r := stacksRunner(t, e, &live)
 	res, err := r.Apply(context.Background(), ActionBackupRestoreStacks, []string{"disk", "0123abcd", "stack:system/broken", "stack:system/shop"}, nil)
 	if err != nil || res.Entry.Result != ResultApplied {
 		t.Fatalf("%+v %v", res.Entry, err)
+	}
+	if !slices.Equal(*calls, []string{stopCutOff}) {
+		t.Errorf("an extract that was cut off is not ended first: %q", *calls)
 	}
 	got := ParseRestoreOutcomes([]byte(live.String()))
 	if len(got) != 2 || got[0].Status != RestoreSkipped || !strings.Contains(got[0].Reason, "exit status 1") || got[1].Status != RestoreApplied {

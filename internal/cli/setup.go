@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/firstsetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
@@ -37,10 +38,12 @@ const setupLong = "Opens the terminal interface on the page Security > First set
 	"6. firewall.enable turns ufw (Debian and Ubuntu) or firewalld (RHEL family) on with SSH open, where no other\n" +
 	"   firewall leads, taken back after 10 minutes unless a new login confirms it ('sudo qhost setup' there). With Docker, firewall.containers follows.\n" +
 	"   Another firewall (nftables, iptables, Plesk) is not taken over here: see Security > Firewall.\n" +
-	"7. updates.auto-setup sets up automatic security updates without restart, at the time of the schedule.\n" +
-	"8. recipe.install fail2ban blocks addresses with repeated failed logins (apt systems; skipped where fail2ban or\n" +
+	"7. On a server without a connected backup target the setup asks whether it replaces another one: it then leads to\n" +
+	"   Backups > Restore a host (see 'qhost backup restore-host --help'). Skip it with s.\n" +
+	"8. updates.auto-setup sets up automatic security updates without restart, at the time of the schedule.\n" +
+	"9. recipe.install fail2ban blocks addresses with repeated failed logins (apt systems; skipped where fail2ban or\n" +
 	"   CrowdSec runs).\n" +
-	"9. The purpose areas: which of Deployment and Control this host shows (see 'qhost help areas').\n\n" +
+	"10. The purpose areas: which of Deployment and Control this host shows (see 'qhost help areas').\n\n" +
 	"The setup ends with a list of what is still open and where to do it, and points to backups and the VPN.\n\n" +
 	"Setup from a file: --file <path> reads a setup file (a regular file of at most 64 KiB, see 'qhost help profiles'),\n" +
 	"and p on the page takes the same text pasted. qhost checks it against the host and shows per entry whether it runs,\n" +
@@ -65,6 +68,7 @@ var firstSetupSource = func() *tui.FirstSetup {
 		f := firstsetup.ReadFacts(ctx)
 		readFirewallFacts(ctx, &f)
 		f.NoDeploy = !deployInstalled()
+		f.RestoreOffer = restoreOfferable()
 		f.AreasOpen = !deployPresent() && !slices.ContainsFunc(areas.Known, func(a string) bool { return readAreaState(a).Chosen })
 		return f
 	}
@@ -85,6 +89,13 @@ var firstSetupSource = func() *tui.FirstSetup {
 		},
 		OpenPorts: setupOpenPorts,
 	}
+}
+
+// restoreOfferable says that this may be the replacement of another server: nothing of a backup is set up yet.
+func restoreOfferable() bool {
+	st, err := backuptarget.Read(backupTargetsFile())
+	on, onErr := guidedBackupOn()
+	return err == nil && onErr == nil && len(st.Targets) == 0 && !on && !restorePending()
 }
 
 // setupOpenPorts lists the ports ufw or firewalld opens for everyone, as firewall.open counts them, and says whether firewall.open

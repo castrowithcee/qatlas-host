@@ -80,7 +80,7 @@ func newHostBackupCommand(program *cobracli.Program, state *notRunning, secrets 
 		newBackupRestoreRecipesCommand(program), newBackupRestoreAccountsCommand(program), newBackupRestoreDataCommand(program),
 		newBackupRestoreServicesCommand(program), newBackupRestoreQhostCommand(program, secrets),
 		newBackupRestoreDeployCommand(program), newBackupRestoreStacksCommand(program), newBackupRestoreFirewallCommand(program), newBackupRestoreSSHCommand(program),
-		newBackupRestoreStationsCommand(program),
+		newBackupRestoreStationsCommand(program), newBackupGuidedCommand(program),
 		newBackupRestoreStackCommand(program, secrets), newBackupExportCommand(program, secrets), newBackupArchiveCommand(program),
 		newBackupImportCommand(program, secrets), newBackupImportStackCommand(program, secrets))
 	return group

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Schritt 4 von 18: Alter Server ist aus                                                                                
+  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander. Schalte den alten aus, bevor du  
+  weitermachst.                                                                                                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Alter Server ═══════════════════════════════════════════════╗                            
+                            ║ ⚠ Ist der alte Server endgültig ausgeschaltet?               ║                            
+                            ║                                                              ║                            
+                            ║ Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-    ║                            
+                            ║ Schlüsseln stören einander. qhost kann es nicht prüfen und   ║                            
+                            ║ merkt sich nur deine Antwort.                                ║                            
+                            ║ $ sudo qhost backup restore-host done old-server-off         ║                            
+                            ║   --output json                                              ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

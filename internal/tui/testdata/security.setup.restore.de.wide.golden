@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
+│ Anmeldung mit dem Schlüssel getestet: erledigt                                                                       │
+│ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                                               │
+│ Passwort von root gesperrt: erledigt                                                                                 │
+│ SSH-Port (optional): 24680                                                                                           │
+│ Firewall: an (ufw)                                                                                                   │
+│ Aus einem Backup wiederherstellen: offen                                                                             │
+│ Automatische Sicherheitsupdates: eingeschaltet                                                                       │
+│ Sperre bei Fehlanmeldungen: fail2ban                                                                                 │
+│ Bereiche von qhost: gewählt                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+  Nächster Schritt                                                                                                      
+                                                                                                                        
+  Ersetzt dieser Server einen anderen? Dann hole zuerst sein Backup zurück, sonst überspringen.                         
+                                                                                                                        
+  Das Backup bringt Konten, Daten, Stacks und Einstellungen zurück.                                                     
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ enter aus Backup wiederherstellen ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von qhost ] [ m Menü ]      
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                   ↑/↓ Auswählen

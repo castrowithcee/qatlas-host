@@ -28,7 +28,7 @@ const (
 
 func backupRegularKeys() []kittui.Action {
 	return append([]kittui.Action{act(actBackupOn, kittui.LevelLetter, textKeyBkOn, "E"), act(actBackupOff, kittui.LevelLetter, textKeyBkOff, "D"),
-		act(actBackupNow, kittui.LevelLetter, textKeyBkNow, "B"), act(actBackupAdopt, kittui.LevelLetter, textKeyBkAdopt, "W")}, backupRestoreKeysAll()...)
+		act(actBackupNow, kittui.LevelLetter, textKeyBkNow, "B"), act(actBackupAdopt, kittui.LevelLetter, textKeyBkAdopt, "W")}, append(backupRestoreKeysAll(), guideKeys()...)...)
 }
 
 // backupRegularKey moves through the list of the snapshots; up from its first row and esc lead to the lines above.
@@ -165,7 +165,7 @@ func (m *Model) submitBackupEnable(f *settingsForm, v map[kittui.FieldID]kittui.
 	args := hostchange.BackupEnableArgs(name, r.place.Days, start, r.zone)
 	a := hostAsk{id: hostchange.ActionBackupEnable, args: args,
 		question: t.Lookup(textAskBkEnable, name, kittui.Escape(target.Repository()), r.placeText()), final: t.Lookup(textWhatBkEnable),
-		then: func(bool) tea.Cmd { return m.readBackupRegular() }}
+		then: func(bool) tea.Cmd { return tea.Batch(m.readBackupRegular(), m.refreshGuide()) }}
 	if m.askHost(a, f) {
 		m.dropForm()
 	}

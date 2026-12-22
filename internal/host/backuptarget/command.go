@@ -31,11 +31,14 @@ func DecryptArgv(cred string) []string {
 	return []string{"systemd-creds", "decrypt", "--name=" + cred, CredentialPath(cred), "-"}
 }
 
-// unitRun is the start of a systemd-run call that runs one program in the transient unit qhost-backup-<name>-<job>
-// with the output on the caller's terminal. systemd decrypts the credentials of the target into the private
-// credential folder of the unit, which the second value names, and removes them when the unit ends.
+// UnitName is the transient unit that runs a job against the target.
+func UnitName(name, job string) string { return credentialPrefix + name + "-" + job }
+
+// unitRun is the start of a systemd-run call that runs one program in the transient unit of the job with the output on
+// the caller's terminal. systemd decrypts the credentials of the target into the private credential folder of the unit,
+// which the second value names, and removes them when the unit ends.
 func unitRun(name, job string, t Target, key bool) ([]string, string) {
-	unit := credentialPrefix + name + "-" + job
+	unit := UnitName(name, job)
 	dir := CredentialFolder(unit + ".service")
 	argv := []string{"systemd-run", "--quiet", "--pipe", "--wait", "--collect", "--unit=" + unit}
 	creds := LoadCredentials(name, t)
