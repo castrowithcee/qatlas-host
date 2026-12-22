@@ -235,6 +235,7 @@ crowdsec
 backups
 backup-archive
 host-tui
+vpn
 '
 
 # scenario_sections prints the names of all sections.

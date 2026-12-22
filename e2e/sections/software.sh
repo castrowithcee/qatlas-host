@@ -9,8 +9,8 @@
 # undone each time. restic and borg install their package on Debian; on the Rocky hosts, where the packages are only
 # in EPEL, the section epel covers them. So it does for fzf; here the work tool is mc on the Rocky hosts, whose
 # distribution has it, and fzf on Debian, each a dummy package. It runs on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
-# There the recipe wireguard installs the package of the distribution, and the hub of the VPN, which needs ufw, is refused
-# before it installs anything; on Debian the section vpn covers both.
+# There the recipe wireguard installs the package of the distribution, and the hub of the VPN, which needs a running
+# firewall, here firewalld, is refused before it installs anything; the section vpn covers the hub.
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -220,9 +220,9 @@ scenario_software() {
 
 	case $host_os in
 	rocky*)
-		step 'the recipe wireguard installs wireguard-tools of the distribution, takes over one that is there and removes it; the hub names ufw'
-		out=$(as_admin 'sudo qhost vpn hub setup vpn.example.org --confirm 2>&1') && fail "vpn hub setup succeeded on a host without ufw: $out"
-		printf '%s' "$out" | grep -q 'needs ufw' || fail "the refused vpn hub setup does not name ufw: $out"
+		step 'the recipe wireguard installs wireguard-tools of the distribution, takes over one that is there and removes it; the hub names firewalld'
+		out=$(as_admin 'sudo qhost vpn hub setup vpn.example.org --confirm 2>&1') && fail "vpn hub setup succeeded on a host without a firewall: $out"
+		printf '%s' "$out" | grep -q 'needs firewalld' || fail "the refused vpn hub setup does not name firewalld: $out"
 		[ -z "$(package_version wireguard-tools)" ] || fail 'the refused vpn hub setup installed wireguard-tools'
 		software_apply install wireguard >/dev/null
 		docker exec "$host" wg --version >/dev/null || fail 'wg does not run after software install wireguard'

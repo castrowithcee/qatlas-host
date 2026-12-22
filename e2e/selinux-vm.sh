@@ -4,7 +4,9 @@
 # that the host service and the deploy service start, turns firewalld on, binds a stack folder whose stack writes into a
 # bound folder from a container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
-# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
+# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, makes the VM the
+# hub of the own VPN and removes it, takes over a WireGuard set up by hand, closes SSH to the outside of that hub and
+# lets the deadline open it again, restores the data of a
 # stack from its local backup by hand and in the rollback of a failed run and from an archive file without labels, moves a stack with a folder, a volume and a
 # database through an encrypted archive into a folder of its own and into the source it came from, sets up the firewall for containers under
 # firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
@@ -141,6 +143,8 @@ Host vm
 	HostKeyAlias qhost-selinux-vm
 	HostKeyAlgorithms ssh-ed25519
 	UserKnownHostsFile $work/known_hosts
+	# A master connection of check_vpn is used while it stands, so the check keeps a login when SSH is closed.
+	ControlPath $work/ssh-master
 	StrictHostKeyChecking yes
 	LogLevel ERROR
 EOF
@@ -436,6 +440,65 @@ check_ssh_port() {
 	wait_vm 'SSH on port 22 again' 30 true
 	ssh_taken_back || fail "the undo left the new port or its SELinux type: $(vm 'semanage port -l -C; ss -Hltn' 2>&1)"
 	log "SSH moved to port $ssh_new and back under SELinux and firewalld"
+}
+
+# vpn_port_open succeeds when the default zone of firewalld has the port $1 (udp) in the running firewall and in the
+# permanent configuration, and vpn_policy_there when both have the policy of the hub.
+vpn_port_open() {
+	vm "firewall-cmd --list-ports | grep -qw '$1/udp' && firewall-cmd --permanent --list-ports | grep -qw '$1/udp'"
+}
+
+vpn_policy_there() {
+	vm 'firewall-cmd --get-policies | grep -qw qhost-vpn && firewall-cmd --permanent --get-policies | grep -qw qhost-vpn'
+}
+
+# vpn_remove removes the hub with the port $1 and requires that nothing of it is left.
+vpn_remove() {
+	out=$(vm 'qhost vpn hub remove --confirm 2>&1') || fail "vpn hub remove failed: $out"
+	if vm 'ip link show qhost0' >/dev/null 2>&1; then fail 'qhost0 is still there after the removal of the hub'; fi
+	if vpn_policy_there || vpn_port_open "$1"; then fail "firewalld still has the policy or the port $1 of the hub"; fi
+}
+
+# vpn_close_ssh closes SSH of the hub to the outside and lets the deadline open it again. A new login from outside is
+# refused while it is closed, so a master connection opened before stays the way in.
+vpn_close_ssh() {
+	ssh -F "$work/ssh_config" -M -N -f vm || fail 'cannot open the connection that stays while SSH is closed'
+	out=$(vm 'qhost vpn ssh close --revert-after 1m --confirm 2>&1') || fail "vpn ssh close failed: $out"
+	vm 'firewall-cmd --list-rich-rules | grep -qF "source address=\"10.77.0.0/24\" port port=\"22\"" && ! firewall-cmd --list-services | grep -qw ssh' ||
+		fail "firewalld does not let only the VPN reach SSH: $(vm 'firewall-cmd --list-all' 2>&1)"
+	vm 'qhost --output json host ssh' | grep -q '"ssh_external": *"vpn"' || fail "qhost host ssh does not say vpn: $(vm 'qhost --output json host ssh' 2>&1)"
+	if timeout 20 ssh -n -F "$work/ssh_config" -o ControlPath=none vm true 2>/dev/null; then
+		fail 'a new login from outside the VPN works while SSH is closed to the outside'
+	fi
+	ssh -F "$work/ssh_config" -O exit vm 2>/dev/null || fail 'the connection that stayed while SSH was closed is gone'
+	deadline=$(($(date +%s) + 180))
+	until timeout 15 ssh -n -F "$work/ssh_config" vm true 2>/dev/null; do
+		[ "$(date +%s)" -lt "$deadline" ] || fail 'the closing of SSH was not taken back at its deadline'
+		sleep 2
+	done
+	wait_vm 'the service ssh in both configurations of firewalld' 30 'firewall-cmd --list-services | grep -qw ssh && firewall-cmd --permanent --list-services | grep -qw ssh'
+	wait_vm 'the rule of the VPN to be gone' 30 '! firewall-cmd --list-rich-rules | grep -qF 10.77.0.0/24 && ! firewall-cmd --permanent --list-rich-rules | grep -qF 10.77.0.0/24'
+}
+
+# check_vpn runs the hub of the own VPN under SELinux and firewalld: setup and removal, the takeover of a WireGuard set
+# up by hand, closing SSH to the outside of that hub until the deadline, and the removal again.
+check_vpn() {
+	out=$(vm 'qhost vpn hub setup vpn.example.org --network 10.99.0.0/24 --port 51820 --confirm 2>&1') || fail "vpn hub setup failed: $out"
+	[ "$(vm systemctl is-active wg-quick@qhost0)" = active ] || fail "wg-quick@qhost0 does not run: $(vm 'journalctl --no-pager -n 20 -u wg-quick@qhost0' 2>&1)"
+	{ vpn_port_open 51820 && vpn_policy_there; } || fail "firewalld lacks the port or the policy of the hub: $(vm 'firewall-cmd --list-all; firewall-cmd --get-policies' 2>&1)"
+	vpn_remove 51820
+	log 'the hub was set up and removed under SELinux and firewalld'
+
+	vm 'umask 077 && mkdir -p /etc/wireguard && key=$(wg genkey) && peer=$(wg genkey | wg pubkey) &&
+		printf "[Interface]\nAddress = 10.77.0.1/24\nListenPort = 51830\nPrivateKey = %s\n\n[Peer]\nPublicKey = %s\nAllowedIPs = 10.77.0.2/32\n" "$key" "$peer" >/etc/wireguard/wg0.conf &&
+		systemctl enable --now wg-quick@wg0' || fail "cannot set wg0 up by hand: $(vm 'journalctl --no-pager -n 20 -u wg-quick@wg0' 2>&1)"
+	out=$(vm 'qhost vpn take-over wg0 --dns-name vpn.example.org --confirm 2>&1') || fail "vpn take-over of wg0 failed: $out"
+	[ "$(vm systemctl is-active wg-quick@qhost0)" = active ] || fail 'wg-quick@qhost0 does not run after the takeover'
+	if vm 'ip link show wg0' >/dev/null 2>&1; then fail 'wg0 is still there after the takeover'; fi
+	{ vpn_port_open 51830 && vpn_policy_there; } || fail "firewalld lacks the port or the policy of the taken over hub: $(vm 'firewall-cmd --list-all; firewall-cmd --get-policies' 2>&1)"
+	vpn_close_ssh
+	vpn_remove 51830
+	log 'wg0 was taken over, SSH closed to the VPN and opened again at the deadline, and the hub removed'
 }
 
 # check_firewall_enable turns firewalld on with firewall.enable, as the first setup does on a host without a firewall: the
@@ -765,6 +828,7 @@ check_labels
 check_doctor
 check_station_login
 check_ssh_port
+check_vpn
 check_restore
 check_move
 check_fail2ban
