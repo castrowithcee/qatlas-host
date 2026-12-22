@@ -39,6 +39,7 @@ const (
 	ServiceGroupWireGuard = "WireGuard"
 	ServiceGroupUnit      = "own unit"
 	ServiceGroupCrontab   = "crontab"
+	ServiceGroupCA        = "certificate authority"
 	// ServiceGroupInfo marks what the step never takes over; it is no entry that can be chosen.
 	ServiceGroupInfo = "not taken over"
 )
@@ -64,6 +65,9 @@ var qhostName = regexp.MustCompile(`^(\d+-?)?qhost($|[-.@])`).MatchString
 
 // servicesEntry is the entry and group of a file of the old server, both empty when it belongs to none.
 func servicesEntry(p string) (entry, group string) {
+	if certEntry(p) {
+		return p, ServiceGroupCA
+	}
 	if rel, ok := strings.CutPrefix(p, cronSpool+"/"); ok {
 		rel = strings.TrimPrefix(rel, "crontabs/")
 		if rel != "crontabs" && !strings.ContainsAny(rel, "/.") {
@@ -173,7 +177,13 @@ func CheckRestoreServices(ctx context.Context, target, snapshot string) ([]Servi
 	}
 	var out []ServiceCheck
 	for _, p := range slices.Sorted(maps.Keys(listed.entries)) {
-		out = append(out, checkServiceEntry(ctx, p, listed, admins))
+		c := checkServiceEntry(ctx, p, listed, admins)
+		if c.Group == ServiceGroupCA {
+			if err := f.checkCert(ctx, &c, pkgmgr.BackendName(restoreEnv()), !listed.notPlain[p]); err != nil {
+				return nil, err
+			}
+		}
+		out = append(out, c)
 	}
 	return append(out, listed.info()...), nil
 }
@@ -184,6 +194,7 @@ var offByDefault = map[string]string{
 	ServiceGroupHostname: "the name of this server stays unless you want the old one",
 	ServiceGroupWireGuard: "only while the old server is off, because two hosts with one key disturb each other; adapt address and DNS " +
 		"name of the hub",
+	ServiceGroupCA:       reasonCA,
 	ServiceGroupPackaged: "files that differ from the package may stop the service: only on your choice; a file changed here stays",
 }
 
@@ -235,12 +246,15 @@ type servicesListing struct {
 	units            map[string]bool
 	never, elsewhere map[string]bool
 	unknown          map[string]bool
+	// notPlain are the entries that are a link or a special file.
+	notPlain map[string]bool
 }
 
 func (f restoreFrom) listServices(ctx context.Context) (servicesListing, error) {
 	l := servicesListing{entries: map[string]string{}, units: map[string]bool{}, never: map[string]bool{},
-		elsewhere: map[string]bool{}, unknown: map[string]bool{}}
-	err := walkSnapshot(ctx, f.name, f.target, f.snapshot, []string{etcDir, cronSpool}, func(e snapshotEntry) {
+		elsewhere: map[string]bool{}, unknown: map[string]bool{}, notPlain: map[string]bool{}}
+	roots := []string{etcDir, cronSpool, certStores["apt"].folder}
+	err := walkSnapshot(ctx, f.name, f.target, f.snapshot, roots, func(e snapshotEntry) {
 		if !e.Dir {
 			l.add(e)
 		}
@@ -255,6 +269,7 @@ func (l *servicesListing) add(e snapshotEntry) {
 	}
 	if entry, group := servicesEntry(e.Path); entry != "" {
 		l.entries[entry] = group
+		l.notPlain[entry] = !e.File
 		if entry == e.Path && group == ServiceGroupUnit {
 			l.units[entry] = true
 		}
@@ -328,7 +343,8 @@ func planBackupRestoreServices(args []string, _ []byte) (Plan, error) {
 		Sentence: fmt.Sprintf("From the snapshot %s of the backup target %s at %s, bring back %s. What is here and differs stays and is named; "+
 			"replaced are only files that a package here still has unchanged, the time zone and language files and, when chosen, the host name, "+
 			"each kept below %s. Own units that were enabled are enabled and started when their program is here. Firewall, SSH and the parts "+
-			"that belong to the old server are never written. One that fails does not hold back the others.",
+			"that belong to the old server are never written. A certificate authority is added to what this server trusts, and "+
+			"update-ca-certificates or update-ca-trust rebuilds its trust store. One that fails does not hold back the others.",
 			snapshot, name, t.Repository(), strings.Join(entries, ", "), path.Join(replacedDir, snapshot)),
 		Commands:      []Command{{Argv: append([]string{stepRestoreServices, name, snapshot}, entries...), Builtin: true}},
 		NotReversible: "what is added, enabled and started is not taken back automatically; replaced files are kept below " + replacedDir,
@@ -375,6 +391,9 @@ func runRestoreServicesStep(ctx context.Context, c Command) ([]byte, error) {
 	if err := s.restoreEtc(ctx, byGroup); err != nil {
 		return formatOutcomes(s.out), err
 	}
+	if err := s.restoreCerts(ctx, byGroup[ServiceGroupCA]); err != nil {
+		return formatOutcomes(s.out), err
+	}
 	if err := s.restoreCrontabs(ctx, byGroup[ServiceGroupCrontab]); err != nil {
 		return formatOutcomes(s.out), err
 	}
@@ -383,7 +402,10 @@ func runRestoreServicesStep(ctx context.Context, c Command) ([]byte, error) {
 
 // restoreEtc extracts /etc once, without what never comes back, and places the chosen entries from there.
 func (s *serviceRestore) restoreEtc(ctx context.Context, byGroup map[string][]string) error {
-	if len(byGroup) == 0 || len(byGroup) == 1 && byGroup[ServiceGroupCrontab] != nil {
+	others := maps.Clone(byGroup)
+	delete(others, ServiceGroupCrontab)
+	delete(others, ServiceGroupCA)
+	if len(others) == 0 {
 		return nil
 	}
 	rules := copyRules{
