@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"path"
 	"slices"
 	"strings"
@@ -167,7 +166,7 @@ func planRootlessRestore(src stackSource, stack string, p stackParts, want []str
 		Resolve: func(context.Context) ([]Command, error) { return rootlessCommands(src, stack, p, origin), nil },
 		// Runs after a failed step as well, so the data of another host never stays behind.
 		Seal: func(ctx context.Context) (json.RawMessage, error) {
-			err := os.RemoveAll(unpackStage)
+			err := dropStage(ctx)
 			if err == nil && len(p.dumps) > 0 {
 				err = inEngine(ctx, p.owner.IDs, ownermap.JobClear, []string{RootlessStageDir(p.owner.User, stack)}, nil)
 			}
@@ -196,11 +195,7 @@ func rootlessPaths(stack string, p stackParts, o stackOrigin) []string {
 // steps that write as the engine in place of those that write as root.
 func rootlessCommands(src stackSource, stack string, p stackParts, o stackOrigin) []Command {
 	paths := rootlessPaths(stack, p, o)
-	cmds := []Command{
-		{Argv: []string{"rm", "-rf", "--", unpackStage}},
-		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", unpackStage}},
-		src.extract(paths, true),
-	}
+	cmds := append(freshStage(unpackStage), src.extract(paths, true))
 	for _, x := range paths {
 		cmds = append(cmds, Command{Argv: []string{"find", unpackStage + x, "-maxdepth", "0"}})
 	}

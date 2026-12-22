@@ -76,7 +76,7 @@ func snapshotFile(ctx context.Context, name string, t backuptarget.Target, snaps
 // snapshotFolder reads files of one folder of a snapshot by their names; one the snapshot lacks is not in the result.
 func snapshotFolder(ctx context.Context, name string, t backuptarget.Target, snapshot, dir string, files ...string) (map[string][]byte, error) {
 	read := func(op func(backuptarget.Repo) []string) ([]byte, error) {
-		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, "browse", op))
+		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, jobRead, op))
 		return out, because("read the snapshot "+snapshot+" of the backup target "+name, err)
 	}
 	list, err := read(func(r backuptarget.Repo) []string { return r.List(snapshot, dir) })

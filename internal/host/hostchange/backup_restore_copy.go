@@ -61,10 +61,29 @@ type ownedCopy struct {
 var restoreChown = os.Lchown
 
 // endCutOff ends the extract of a run that was cut off, as when its login died: systemd runs it on, so it still holds the
-// name of the unit and fills the private folder. The caller holds the lock of the journal, so no other run needs it.
-// Without such a unit the stop fails, which says nothing.
-func endCutOff(ctx context.Context, name string) {
-	_, _ = sourceOutput(ctx, []string{"systemctl", "stop", backuptarget.UnitName(name, "restore") + ".service"})
+// name of its unit and fills the private folder, whatever its target is. The caller holds the lock of the journal, so no
+// other run needs it.
+func endCutOff(ctx context.Context) error {
+	_, err := sourceOutput(ctx, backuptarget.StopArgv("restore"))
+	return because("end the extract of a run that was cut off", err)
+}
+
+// dropStage removes the private folder at the end of a run. When systemd-run fails its unit can still fill it, and that
+// one ends even when the run was canceled.
+func dropStage(ctx context.Context) error {
+	if err := endCutOff(context.WithoutCancel(ctx)); err != nil {
+		return err
+	}
+	return os.RemoveAll(unpackStage)
+}
+
+// freshStage are the commands that end such an extract and make the private folder anew.
+func freshStage(dir string) []Command {
+	return []Command{
+		{Argv: backuptarget.StopArgv("restore")},
+		{Argv: []string{"rm", "-rf", "--", dir}},
+		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", dir}},
+	}
 }
 
 // fetch extracts the path p and gives everything in it the owners of this server. The private folder is made anew, so
@@ -74,7 +93,9 @@ func (f restoreFrom) fetch(ctx context.Context, p string, rules copyRules, only 
 	if len(only) == 0 {
 		only = []string{p}
 	}
-	endCutOff(ctx, f.name)
+	if err := endCutOff(ctx); err != nil {
+		return nil, err
+	}
 	if err := os.RemoveAll(unpackStage); err != nil {
 		return nil, err
 	}

@@ -34,6 +34,11 @@ func DecryptArgv(cred string) []string {
 // UnitName is the transient unit that runs a job against the target.
 func UnitName(name, job string) string { return credentialPrefix + name + "-" + job }
 
+// StopArgv stops the units of the job of every target. Without one it succeeds, unlike a stop by the full name.
+func StopArgv(job string) []string {
+	return []string{"systemctl", "stop", UnitName("*", job) + ".service"}
+}
+
 // unitRun is the start of a systemd-run call that runs one program in the transient unit of the job with the output on
 // the caller's terminal. systemd decrypts the credentials of the target into the private credential folder of the unit,
 // which the second value names, and removes them when the unit ends.

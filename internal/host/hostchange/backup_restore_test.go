@@ -169,7 +169,7 @@ func TestBrowseListsWithTheToolOfTheTarget(t *testing.T) {
 			ref = "qhost-a"
 		}
 		plan, err := planBackupBrowse([]string{target, ref, "/etc"}, nil)
-		if err != nil || !strings.Contains(plan.Commands[0].Display(), want) {
+		if err != nil || !strings.Contains(plan.Commands[1].Display(), want) {
 			t.Errorf("%s: %v %v", target, plan.Commands, err)
 		}
 	}

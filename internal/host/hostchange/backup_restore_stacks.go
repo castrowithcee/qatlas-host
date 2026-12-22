@@ -72,7 +72,9 @@ func runRestoreStacksStep(ctx context.Context, c Command) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	endCutOff(ctx, c.Argv[1])
+	if err := endCutOff(ctx); err != nil {
+		return nil, err
+	}
 	var out []RestoreOutcome
 	for _, e := range entries {
 		if err := ctx.Err(); err != nil {

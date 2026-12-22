@@ -63,7 +63,7 @@ func eachLine(r io.Reader, line func([]byte) error) error {
 // walkSnapshot hands each entry below the paths of the snapshot to visit.
 func walkSnapshot(ctx context.Context, name string, t backuptarget.Target, snapshot string, paths []string, visit func(snapshotEntry)) error {
 	n := 0
-	argv := backuptarget.UnitArgv(name, t, "browse", func(r backuptarget.Repo) []string { return r.ListTree(snapshot, paths...) })
+	argv := backuptarget.UnitArgv(name, t, jobRead, func(r backuptarget.Repo) []string { return r.ListTree(snapshot, paths...) })
 	err := sourceStream(ctx, argv, func(line []byte) error {
 		if n++; n > maxListedEntries {
 			return ErrSourceTooLarge

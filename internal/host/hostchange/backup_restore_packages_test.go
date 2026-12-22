@@ -46,6 +46,9 @@ func (w *restoreWorld) write(t *testing.T, p, content string) {
 }
 
 func (w *restoreWorld) source(_ context.Context, argv []string) ([]byte, error) {
+	if argv[0] == "systemctl" {
+		return nil, nil
+	}
 	p := argv[len(argv)-1]
 	line := strings.Join(argv, " ")
 	if strings.Contains(line, " ls ") {

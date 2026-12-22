@@ -31,6 +31,7 @@ func useUnpackStage(t *testing.T) (stage, outside string) {
 		return backuptarget.Limits{MaxBytes: 1 << 20, MaxEntries: 100}, nil
 	}
 	t.Cleanup(func() { unpackStage, unpackLimits, unpackChown = oldStage, oldLimits, oldChown })
+	recordSource(t)
 	return stage, outside
 }
 
@@ -67,9 +68,9 @@ func TestImportFilesPlanUnpacksAndLooksBeforeItCopies(t *testing.T) {
 		t.Fatal(err)
 	}
 	lines := displays(plan.Commands)
-	want := []string{"rm -rf -- " + RestoreStage, "mkdir -p -m 0700 -- " + RestoreStage, builtinPrefix + stepBackupUnpack + " " + file + " /etc/hosts /srv/app",
+	want := []string{stopRestores, "rm -rf -- " + RestoreStage, "mkdir -p -m 0700 -- " + RestoreStage, builtinPrefix + stepBackupUnpack + " " + file + " /etc/hosts /srv/app",
 		"find " + RestoreStage + "/etc/hosts -maxdepth 0", "find " + RestoreStage + "/srv/app -maxdepth 0"}
-	if !slices.Equal(lines[:5], want) {
+	if !slices.Equal(lines[:6], want) {
 		t.Errorf("start:\n%s", strings.Join(lines, "\n"))
 	}
 	if !slices.Contains(lines, "cp -a --remove-destination -T -- "+RestoreStage+"/srv/app /srv/app") || lines[len(lines)-1] != "rm -rf -- "+RestoreStage {
@@ -92,7 +93,7 @@ func TestImportTakesTheWholeArchiveOnlyIntoAFolder(t *testing.T) {
 		t.Fatal(err)
 	}
 	lines := displays(plan.Commands)
-	if lines[2] != builtinPrefix+stepBackupUnpack+" "+file || !slices.Contains(lines, "cp -a --remove-destination -T -- "+RestoreStage+" /srv/restored") {
+	if lines[3] != builtinPrefix+stepBackupUnpack+" "+file || !slices.Contains(lines, "cp -a --remove-destination -T -- "+RestoreStage+" /srv/restored") {
 		t.Errorf("\n%s", strings.Join(lines, "\n"))
 	}
 	if _, err := planBackupImportFiles([]string{file, "/", "/"}, nil); err == nil {
@@ -239,8 +240,8 @@ func TestImportStackFollowsTheRestoreOfAStack(t *testing.T) {
 		t.Fatal(err)
 	}
 	lines := displays(plan.Commands)
-	if !strings.HasPrefix(lines[2], builtinPrefix+stepBackupUnpack+" "+file+" /srv/stacks/shop/data ") {
-		t.Errorf("extract: %s", lines[2])
+	if !strings.HasPrefix(lines[3], builtinPrefix+stepBackupUnpack+" "+file+" /srv/stacks/shop/data ") {
+		t.Errorf("extract: %s", lines[3])
 	}
 	checkStackOrder(t, append([]string{"systemd-run"}, lines[1:]...))
 	if !strings.Contains(plan.Sentence, "the archive file "+file) || !strings.Contains(plan.Sentence, "stays stopped") {
