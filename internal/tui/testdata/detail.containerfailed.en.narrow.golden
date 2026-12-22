@@ -32,8 +32,7 @@
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
-│ No grants for this stack. z grants a user an action  │
-│ on it.                                               │
+│ No grants for this stack. z grants an action on it.  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ No backups.                                          │
@@ -43,5 +42,6 @@
 │   20261028T031000Z-0000000e                          │
 │   qhost/example-host/mail-relay/20261028T031000Z-00… │
 ╰──────────────────────────────────────────────────────╯
+╭─ Functions ──────────────────────────────────────────╮
 [ l log ] [ s clear settings ] [ G check registries ]   
 [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

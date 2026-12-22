@@ -17,8 +17,8 @@
   einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.                 
   services: Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.   
   stacks: Alle Stacks der System-Engine neu starten und nach ihrer Regel        
-  aktualisieren, auch spätere. Keine rootless Stacks.                           
+  aktualisieren, auch spätere. Rootless Stacks erlaubt ein Admin mit sudo auf   
+  ihrer Instanz.                                                                
   updates: Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts.     
-  Automatische Updates bleiben ein Vorschlag.                                   
-  Zeilen 1-7 von 10                                                             
+  Zeilen 1-7 von 11                                                             
 [ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

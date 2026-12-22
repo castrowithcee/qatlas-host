@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+  Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
+────────────────────────────────────────────────────────────────────────────────
+  Permissions of the control station lab                                        
+                                                                                
+  PERMISSION                        STATE        UNTIL                          
+  ─────────────────────────────────────────────────────                         
+  updates                           off          -                              
+  Access                            never        -                              
+  shop: restart the stack (system)  on           no end                         
+  wiki: update the stack (system)   key changed  no end                         
+  gone: check for updates (system)  stack gone   no end                         
+> all stacks of rootless:demo       off          -                              
+                                                                                
+    Turn on to let this control station run every action on every stack of      
+    rootless:demo, also later ones, without an approval. Only an admin with sudo
+    on this host allows this.                                                   
+    rootless:away was not asked: not running. Its grants and runs are not shown.
+                                                                                
+  Run without an approval                                                       
+    2026-10-29 09:00  restart the stack: shop (system)  done                    
+[ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
+[ k actions ]                                                    ↑/↓ choose  9/9

@@ -17,8 +17,8 @@
   services: Restart services, except those for access and protection, such as   
   SSH.                                                                          
   stacks: Restart all stacks of the system engine and update them within their  
-  rule, also later ones. No rootless stacks.                                    
+  rule, also later ones. Rootless stacks: an admin with sudo allows them on     
+  their instance.                                                               
   updates: Install updates as root. Never a restart of the host. Automatic      
-  updates stay a proposal.                                                      
-  lines 1-8 of 11                                                               
+  lines 1-8 of 12                                                               
 [ y yes, with sudo ] [ n/esc/enter cancel ] [ k actions ]                       

@@ -139,7 +139,7 @@ var keyNotes = []keyNote{
 	{actACL, "Gives one more user or group rights to the folder, changes them or removes them.", "Gibt einem weiteren Benutzer oder einer Gruppe Rechte am Ordner, ändert sie oder entfernt sie."},
 	{actHookAdd, "Adds a command that runs at a step of the stack's update.", "Fügt einen Befehl hinzu, der bei einem Schritt des Stack-Updates läuft."},
 	{actHookRemove, "Removes the chosen command.", "Entfernt den gewählten Befehl."},
-	{actGrantAdd, "Allows a user to run an action on the stack.", "Erlaubt einem Benutzer, eine Aktion auf dem Stack auszuführen."},
+	{actGrantAdd, "Allows a user or a control station to run an action on the stack.", "Erlaubt einem Benutzer oder einer Leitstelle, eine Aktion auf dem Stack auszuführen."},
 	{actGrantRemove, "Withdraws the permission of a user.", "Nimmt die Erlaubnis eines Benutzers zurück."},
 	{actNetJoin, "Lets a service of the stack join its network with the reverse proxy, after asking.", "Lässt einen Dienst des Stacks seinem Netz mit dem Reverse-Proxy beitreten, nach Rückfrage."},
 	{actNetLeave, "Ends the join at once and disconnects the running containers from the network, after asking.", "Beendet den Beitritt sofort und trennt die laufenden Container vom Netz, nach Rückfrage."},

@@ -41,7 +41,7 @@
 │ ║   d          remove                              ║ │
 │ ║ 1-11 of 30                                       ║ │
 │ ║                                                  ║ │
-│ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+╰─║ enter run  / search  esc/k close    ↑ up  ↓ down ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
 [ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

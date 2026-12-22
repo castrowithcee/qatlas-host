@@ -24,8 +24,8 @@
                             ║ services: Dienste neu starten, außer denen für Zugang und    ║                            
                             ║ Schutz, etwa SSH.                                            ║                            
                             ║ stacks: Alle Stacks der System-Engine neu starten und nach   ║                            
-                            ║ ihrer Regel aktualisieren, auch spätere. Keine rootless      ║                            
-                            ║ Stacks.                                                      ║                            
+                            ║ ihrer Regel aktualisieren, auch spätere. Rootless Stacks     ║                            
+                            ║ erlaubt ein Admin mit sudo auf ihrer Instanz.                ║                            
                             ║ updates: Updates mit root-Rechten einspielen. Nie ein        ║                            
                             ║ Neustart des Hosts. Automatische Updates bleiben ein         ║                            
                             ║ Vorschlag.                                                   ║                            

@@ -4,13 +4,13 @@
 ────────────────────────────────────────────────────────────────────────────────
   Permissions of the control station lab                                        
                                                                                 
-  GROUP     STATE  UNTIL                                                        
-  ──────────────────────                                                        
-> recipes   off    -                                                            
-  services  off    -                                                            
-  stacks    off    -                                                            
-  updates   off    -                                                            
-  Access    never  -                                                            
+  PERMISSION  STATE  UNTIL                                                      
+  ────────────────────────                                                      
+> recipes     off    -                                                          
+  services    off    -                                                          
+  stacks      off    -                                                          
+  updates     off    -                                                          
+  Access      never  -                                                          
                                                                                 
     Install and set up software from a fixed list, as root. Never with a secret,
     and no port is opened.                                                      

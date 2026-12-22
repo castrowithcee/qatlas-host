@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Berechtigungen der Leitstelle lab                                                                                     
+                                                                                                                        
+  BERECHTIGUNG                        ZUSTAND              BIS                                                          
+  ──────────────────────────────────────────────────────────────────                                                    
+  recipes                             aus                  -                                                            
+  services                            aus                  -                                                            
+  stacks                              aus                  -                                                            
+  updates                             aus                  -                                                            
+  Zugang                              nie                  -                                                            
+  shop: Stack neu starten (system)    an                   ohne Ende                                                    
+  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende                                                    
+  gone: Updates prüfen (system)       Stack fehlt          ohne Ende                                                    
+> alle Stacks von rootless:demo       aus                  -                                                            
+                                                                                                                        
+    Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von rootless:demo, auch späteren, ohne Freigabe   
+    ausführen darf. Das erlaubt nur ein Admin mit sudo auf diesem Host.                                                 
+    rootless:away wurde nicht gefragt: not running. Freigaben und Ausführungen dort fehlen.                             
+                                                                                                                        
+  Ohne Freigabe ausgeführt                                                                                              
+    2026-10-29 09:00  Stack neu starten: shop (system)  erledigt                                                        
+    2026-10-27 08:15  service.restart  erledigt                                                                         
+    2026-10-26 08:15  service.restart  unklar                                                                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             9/9

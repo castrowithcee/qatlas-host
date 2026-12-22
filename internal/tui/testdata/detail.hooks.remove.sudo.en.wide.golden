@@ -38,7 +38,7 @@
 ╰───────────────────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╯
 ╭─ Grants ──────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
 │ A grant applies to the user and to every agent working under the account of the user.                                │
-│ No grants for this stack. z grants a user an action on it.                                                           │
+│ No grants for this stack. z grants an action on it.                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │

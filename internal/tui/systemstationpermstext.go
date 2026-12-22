@@ -54,13 +54,27 @@ const (
 	textApproveOwn          kittui.TextID = "stations.approveown"
 	textProblemOwnServer    kittui.TextID = "problem.ownserver"
 	textWhatOwnServer       kittui.TextID = "what.ownserver"
+
+	textStationAllStacks       kittui.TextID = "stationperm.stationallstacks"
+	textStationAllStacksOf     kittui.TextID = "stationperm.stationallstacksof"
+	textStationOfferWhy        kittui.TextID = "stationperm.stationofferwhy"
+	textStationAllWhy          kittui.TextID = "stationperm.stationallwhy"
+	textStationGrantWhy        kittui.TextID = "stationperm.stationgrantwhy"
+	textStationGrantsUnread    kittui.TextID = "stationperm.stationgrantsunread"
+	textStationEngineUnread    kittui.TextID = "stationperm.stationengineunread"
+	textStationEngineLogUnread kittui.TextID = "stationperm.stationenginelogunread"
+	textTitleStationAll        kittui.TextID = "title.stationall"
+	textLeadStationAll         kittui.TextID = "stationperm.leadstationall"
+	textAskStationAll          kittui.TextID = "stationperm.askstationall"
+	textWhatStationAll         kittui.TextID = "stationperm.whatstationall"
+	textGrantStackGone         kittui.TextID = "stationperm.grantstackgone"
 )
 
 func stationPermsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyPermissions: "permissions", textKeyPermOn: "turn on", textKeyPermOff: "turn off",
-		textColPermGroup: "group", textColPermUntil: "until",
-		textPermEmpty: "No group.",
+		textColPermGroup: "permission", textColPermUntil: "until",
+		textPermEmpty: "No permission.",
 		textPermTitle: "Permissions of the control station %s", textPermOn: "on", textPermOff: "off", textPermExpired: "expired",
 		textPermKeyChanged: "key changed", textPermNotCoupled: "not coupled", textPermInvited: "invited", textPermNever: "never",
 		textPermNoEnd: "no end", textPermAccess: "Access",
@@ -72,7 +86,7 @@ func stationPermsEnglish() map[kittui.TextID]string {
 		permGroupText("services"): "Restart services, except those for access and protection, such as SSH.",
 		permGroupText("updates"):  "Install updates as root. Never a restart of the host. Automatic updates stay a proposal.",
 		permGroupText("recipes"):  "Install and set up software from a fixed list, as root. Never with a secret, and no port is opened.",
-		permGroupText("stacks"):   "Restart all stacks of the system engine and update them within their rule, also later ones. No rootless stacks.",
+		permGroupText("stacks"):   "Restart all stacks of the system engine and update them within their rule, also later ones. Rootless stacks: an admin with sudo allows them on their instance.",
 		textRunsTitle:             "Run without an approval", textRunsNone: "Nothing yet.", textRunsUnreadable: "The action log cannot be read: %s",
 		textRunDone: "done", textRunFailed: "failed", textRunRestored: "restored", textRunUnclear: "unclear",
 		textTitleStationPerm: "Turn on a permission",
@@ -91,16 +105,29 @@ func stationPermsEnglish() map[kittui.TextID]string {
 		textFieldStationApprove: "Approval",
 		textHintStationApprove:  "Only with the role propose. Own server turns on every permission, for a server you own yourself.",
 		textApproveEvery:        "Approve every change", textApproveOwn: "Own server",
-		textProblemOwnServer: "Own server needs the role propose.",
-		textWhatOwnServer:    "Whoever takes over this control station can do everything listed below on this host.",
+		textProblemOwnServer:       "Own server needs the role propose.",
+		textWhatOwnServer:          "Whoever takes over this control station can do everything listed below on this host.",
+		textStationAllStacks:       "all stacks",
+		textStationAllStacksOf:     "all stacks of %s",
+		textStationOfferWhy:        "Turn on to let this control station run every action on every stack of %s, also later ones, without an approval. Only an admin with sudo on this host allows this.",
+		textStationAllWhy:          "Every action on every stack of %s, also later ones, without an approval.",
+		textStationGrantWhy:        "%s on the stack %s of %s without an approval.",
+		textStationGrantsUnread:    "The grants of this control station cannot be read: %s",
+		textStationEngineUnread:    "%s was not asked: %s. Its grants and runs are not shown.",
+		textStationEngineLogUnread: "The action log of %s cannot be read: %s",
+		textTitleStationAll:        "Allow all stacks",
+		textLeadStationAll:         "The control station may then run every action on every stack of this engine without an approval, also on later ones. Nothing happens until you confirm with sudo.",
+		textAskStationAll:          "Allow the control station %s every action on all stacks of %s?",
+		textWhatStationAll:         "It holds for the key with the fingerprint you entered. Whoever takes over this control station can then do this on all stacks of this engine.",
+		textGrantStackGone:         "stack gone",
 	}
 }
 
 func stationPermsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyPermissions: "Berechtigungen", textKeyPermOn: "einschalten", textKeyPermOff: "ausschalten",
-		textColPermGroup: "Gruppe", textColPermUntil: "bis",
-		textPermEmpty: "Keine Gruppe.",
+		textColPermGroup: "Berechtigung", textColPermUntil: "bis",
+		textPermEmpty: "Keine Berechtigung.",
 		textPermTitle: "Berechtigungen der Leitstelle %s", textPermOn: "an", textPermOff: "aus", textPermExpired: "abgelaufen",
 		textPermKeyChanged: "Schlüssel getauscht", textPermNotCoupled: "nicht gekoppelt", textPermInvited: "eingeladen", textPermNever: "nie",
 		textPermNoEnd: "ohne Ende", textPermAccess: "Zugang",
@@ -112,7 +139,7 @@ func stationPermsGerman() map[kittui.TextID]string {
 		permGroupText("services"): "Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.",
 		permGroupText("updates"):  "Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts. Automatische Updates bleiben ein Vorschlag.",
 		permGroupText("recipes"):  "Software aus einer festen Liste mit root-Rechten installieren und einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.",
-		permGroupText("stacks"):   "Alle Stacks der System-Engine neu starten und nach ihrer Regel aktualisieren, auch spätere. Keine rootless Stacks.",
+		permGroupText("stacks"):   "Alle Stacks der System-Engine neu starten und nach ihrer Regel aktualisieren, auch spätere. Rootless Stacks erlaubt ein Admin mit sudo auf ihrer Instanz.",
 		textRunsTitle:             "Ohne Freigabe ausgeführt", textRunsNone: "Noch nichts.", textRunsUnreadable: "Das Protokoll lässt sich nicht lesen: %s",
 		textRunDone: "erledigt", textRunFailed: "gescheitert", textRunRestored: "zurückgesetzt", textRunUnclear: "unklar",
 		textTitleStationPerm: "Berechtigung einschalten",
@@ -131,7 +158,20 @@ func stationPermsGerman() map[kittui.TextID]string {
 		textFieldStationApprove: "Freigabe",
 		textHintStationApprove:  "Nur mit der Rolle anfragen. Eigener Server schaltet alle Berechtigungen ein, für einen Server, der dir selbst gehört.",
 		textApproveEvery:        "Jede Änderung freigeben", textApproveOwn: "Eigener Server",
-		textProblemOwnServer: "Eigener Server braucht die Rolle anfragen.",
-		textWhatOwnServer:    "Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte auf diesem Host tun.",
+		textProblemOwnServer:       "Eigener Server braucht die Rolle anfragen.",
+		textWhatOwnServer:          "Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte auf diesem Host tun.",
+		textStationAllStacks:       "alle Stacks",
+		textStationAllStacksOf:     "alle Stacks von %s",
+		textStationOfferWhy:        "Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von %s, auch späteren, ohne Freigabe ausführen darf. Das erlaubt nur ein Admin mit sudo auf diesem Host.",
+		textStationAllWhy:          "Alle Aktionen an allen Stacks von %s, auch späteren, ohne Freigabe.",
+		textStationGrantWhy:        "%s am Stack %s von %s ohne Freigabe.",
+		textStationGrantsUnread:    "Die Freigaben dieser Leitstelle lassen sich nicht lesen: %s",
+		textStationEngineUnread:    "%s wurde nicht gefragt: %s. Freigaben und Ausführungen dort fehlen.",
+		textStationEngineLogUnread: "Das Protokoll von %s lässt sich nicht lesen: %s",
+		textTitleStationAll:        "Alle Stacks erlauben",
+		textLeadStationAll:         "Die Leitstelle darf dann alle Aktionen an allen Stacks dieser Engine, auch späteren, ohne Freigabe ausführen. Erst nach deiner Bestätigung mit sudo passiert etwas.",
+		textAskStationAll:          "Die Leitstelle %s alle Aktionen an allen Stacks von %s erlauben?",
+		textWhatStationAll:         "Sie gilt für den Schlüssel mit dem eingegebenen Fingerabdruck. Wer diese Leitstelle übernimmt, kann das dann an allen Stacks dieser Engine tun.",
+		textGrantStackGone:         "Stack fehlt",
 	}
 }

@@ -52,8 +52,7 @@ type Backend interface {
 	Window(ctx context.Context) (control.WindowResult, error)
 	// Secrets lists the key names of the secrets of one stack; never a value.
 	Secrets(ctx context.Context, stack string) (control.SecretListResult, error)
-	// GrantList reads the standing grants of one stack; it needs no root for an administrator.
-	GrantList(ctx context.Context, stack string) (control.GrantListResult, error)
+	grantReads
 	// Containers lists the containers of the host in groups, without readings of CPU and memory.
 	Containers(ctx context.Context) (ContainerList, error)
 	// Container reads one container by name; the result holds the names of its environment variables, never values.
