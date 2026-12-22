@@ -158,6 +158,8 @@ const systemSentence = " This is a system path."
 // writeInput is the standard input of stepFileWrite.
 type writeInput struct {
 	Content []byte `json:"content"`
+	// Was, when set, is the hash of the content the file must still have, "" for a file that must not be there.
+	Was *string `json:"was,omitempty"`
 }
 
 // fileMeta is the identity, owner and permissions of a file at one moment.
@@ -190,6 +192,9 @@ type fileState struct {
 	// After is set once the change ran. An undo overwrites or removes the file only while it is still the
 	// same file with the same content, so that it never destroys what was written after the change.
 	After *fileResult `json:"after,omitempty"`
+	// Wrote is the hash of the content the change writes, set where a file is written only in the state the change
+	// read: taking a failed change back then leaves a file alone that somebody else wrote meanwhile.
+	Wrote string `json:"wrote,omitempty"`
 }
 
 func planFileWrite(args []string, content []byte) (Plan, error) {
@@ -369,10 +374,15 @@ func checkFileState(st fileState) error {
 	if m := st.Meta; m != nil && (m.UID < 0 || m.GID < 0 || m.Mode > 0o7777) {
 		return bad
 	}
-	if a := st.After; a != nil && a.Exists && (a.Meta == nil || len(a.SHA256) != sha256.Size*2) {
+	if !st.After.usable() || (st.Wrote != "" && len(st.Wrote) != sha256.Size*2) {
 		return bad
 	}
 	return nil
+}
+
+// usable says that a recorded result, if there is one, tells which file it is.
+func (r *fileResult) usable() bool {
+	return r == nil || !r.Exists || (r.Meta != nil && len(r.SHA256) == sha256.Size*2)
 }
 
 // folderCreateState is the journaled state of file.create-folder: the folder did not exist.

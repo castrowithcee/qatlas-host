@@ -61,10 +61,10 @@ type eventQuota struct {
 
 // startNotify opens the channels of the host and the pickup of the events of the deploy instances below
 // cfg.InstanceEvents, if set. The returned function waits for the pickup to end with ctx and then sends the
-// open digests.
+// open digests, and the station runner learns which outcomes they carried.
 func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Redactor, now func() time.Time) func() {
 	if s.notify = openNotify(cfg, s.vault, secrets, s.log); s.notify == nil {
-		return func() {}
+		return s.orders.finish
 	}
 	var wg sync.WaitGroup
 	if cfg.RebootCheck != nil {
@@ -99,7 +99,7 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 			p.run(ctx)
 		}
 	})
-	return func() { wg.Wait(); s.notify.close() }
+	return func() { wg.Wait(); s.notify.close(); s.orders.finish() }
 }
 
 // run looks into the drop folders at once, so what waited through a restart goes out first, and then on every

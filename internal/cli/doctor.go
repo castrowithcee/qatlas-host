@@ -188,8 +188,12 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 finding that points to 'sudo qhost vault setup'; the status is read through the service, so it needs\n" +
 	"                 no root. Where /var/lib/qhost-host/vault exists, the folder of the machine key belongs to root with\n" +
 	"                 mode 0700 and the key file to root with mode 0600 (unchecked without root). No finding has a repair\n" +
+	"  station runner the units that run the orders of control stations equal those of this release; as root, what the\n" +
+	"                 stations may run without an approval (/etc/qhost/station-permissions.json) can be read and belongs\n" +
+	"                 to root alone, and so can the time up to which used orders were removed. While one of them is in\n" +
+	"                 doubt, every order of a control station needs an approval\n" +
 	"  host changes   only where /var/lib/qhost-host exists, else no finding: the folder is root-owned and closed to\n" +
-	"                 writes by others; journal and transitions belong to root with mode 0700; the latest 50 journal\n" +
+	"                 writes by others; journal, transitions and station-orders belong to root with mode 0700; the latest 50 journal\n" +
 	"                 entries to root with mode 0600. The repair sets owner and mode and follows no link; a link or\n" +
 	"                 another file type is reported only, to be dealt with by hand. Its journal entry is written afterwards\n" +
 	"  deploy service only when 'deploy-service setup' ran, else one info finding says so: the\n" +
@@ -324,6 +328,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   journal of the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old\n" +
 	"                   name is free. The service that reads it, qhost-deploy, qhost-deploy@<user> or qhost-hook, then\n" +
 	"                   restarts and starts afresh\n" +
+	"  station runner   the units as 'qhost update migrate' writes them; a file of permissions in doubt is set aside as\n" +
+	"                   under 'stored state', without a restart, and nothing is permitted until you permit it again\n" +
 	"A finding without a repair is not named by --fix; naming it is a wrong use."
 
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {

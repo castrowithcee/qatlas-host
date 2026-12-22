@@ -58,7 +58,7 @@ func TestOverviewCardsCountTheData(t *testing.T) {
 		}
 	}
 	// The open proposals of the host service count in the Host section, not in the cards of Deployment.
-	if l := groupOf(m.overviewData(), areaHost, rankCards).lines; len(l) != 2 || l[1].key != "host:proposals" || l[1].word != "1" || l[1].area != areaSystem {
+	if l := groupOf(m.overviewData(), areaHost, rankCards).lines; len(l) != 2 || l[1].key != "host:proposals" || l[1].word != "1" || l[1].area != areaInbox {
 		t.Errorf("host lines: %+v", l)
 	}
 	// Nothing read yet is no zero.
@@ -333,7 +333,11 @@ func TestEveryItemOfASectionLeadsIntoItsArea(t *testing.T) {
 			}
 			for _, l := range lines {
 				n++
-				if got := m.areaOf(l.area); got != s.area {
+				want := s.area
+				if l.area == areaInbox {
+					want = areaOverview // the lines on proposals lead to the common list of all services
+				}
+				if got := m.areaOf(l.area); got != want {
 					t.Errorf("%s in %s leads into %s", l.key, s.area, got)
 				}
 			}

@@ -37,6 +37,7 @@
 # host by name; qhost control proposals lists it as open, the first host rejects it with a reason, and the list shows
 # it as rejected with that reason. A proposal for the updates is withdrawn with qhost control withdraw, the first host
 # shows it as withdrawn and nothing applied it. The area control of the second host goes back to what it was.
+# It restarts a service there, as a proposal or at once where permitted; see control-orders.sh.
 # The station also sees the stacks of the first host and proposes changes to them; see control-stacks.sh.
 # Then a user of the second host without root couples an own control station; see control-own.sh.
 # Then the second host couples the first over a stand-in for qrelay and reaches it by that way; see control-relay.sh.
@@ -446,6 +447,7 @@ scenario_control_propose() {
 		fail "the second host could not withdraw $cp_wid: $(cat "$work/invite.err")"
 	[ "$(station_listed "$cp_wid" state)" = withdrawn ] || fail "the list of the second host does not show $cp_wid as withdrawn"
 	[ "$(prop_state "$cp_wid")" = withdrawn ] || fail "the proposal $cp_wid is $(prop_state "$cp_wid") on the first host, want withdrawn"
+	scenario_control_orders
 	scenario_control_stacks
 	if [ "$cp_area_was" = off ]; then
 		docker exec -u "$admin" "$cp_station" sudo qhost area off control >/dev/null || fail 'cannot turn the area control off on the second host'
@@ -457,6 +459,8 @@ scenario_control_propose() {
 	out=$(as_admin "sudo qhost control remove $cp_prop --confirm 2>&1") || fail "remove failed: $out"
 	control_session_ended
 	station_user=
+	as_admin 'sudo qhost --output json control permission list' | jq -e --arg id "$cp_prop" 'all(.[]; .id != $id)' >/dev/null ||
+		fail 'the removed station still holds a permission'
 	if docker exec "$host" grep -q "$cp_prop" "$propose_keys"; then fail 'the key file of the role propose still holds the station'; fi
 	for c in "$cp_station" "$host"; do
 		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key of the station that proposes"; fi

@@ -14,6 +14,8 @@ import (
 	"syscall"
 	"time"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/castrowithcee/qatlas-kit/filelock"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -25,8 +27,12 @@ const DefaultJournalDir = "/var/lib/qhost-host/journal"
 // journalSchema is the format number of a journal entry.
 const journalSchema = 1
 
-// KeepEntries is the number of latest changes the journal keeps.
+// KeepEntries is the number of latest changes the journal keeps, counted apart for those the orders of control stations
+// made, so that a station never pushes the change of an administrator out.
 const KeepEntries = 50
+
+// MaxEntries is how many entries the journal holds in all.
+const MaxEntries = 2 * KeepEntries
 
 // Results of a change.
 const (
@@ -59,7 +65,10 @@ type Entry struct {
 	Commands []string `json:"commands"`
 	Result   string   `json:"result"`
 	// SudoUID is the human behind the sudo call; 0 when root was not reached through sudo.
-	SudoUID       int    `json:"sudo_uid"`
+	SudoUID int `json:"sudo_uid"`
+	// Station is the id of the control station whose order made the change without an approval; empty for every other
+	// one. Earlier entries have no such field and read as before.
+	Station       string `json:"station,omitempty"`
 	Reversible    bool   `json:"reversible"`
 	NotReversible string `json:"not_reversible,omitempty"`
 	// Exits are the exit codes of the commands of a proposal of free commands that ran, in order; a command
@@ -188,6 +197,33 @@ func (j *Journal) Lock() (func(), error) {
 	return func() { _ = filelock.Unlock(f); f.Close() }, nil
 }
 
+// ErrBusy: another root command holds the lock of the journal.
+var ErrBusy = errors.New("another change of the host is running")
+
+// lockRetry is how often LockWithin tries again.
+const lockRetry = 50 * time.Millisecond
+
+// LockWithin is Lock for a caller that cannot wait for a long change: it gives up with ErrBusy after wait.
+func (j *Journal) LockWithin(wait time.Duration) (func(), error) {
+	f, err := os.OpenFile(filepath.Join(j.dir, ".lock"), os.O_CREATE|os.O_RDWR|syscall.O_CLOEXEC, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	for end := time.Now().Add(wait); ; time.Sleep(lockRetry) {
+		err := unix.Flock(int(f.Fd()), unix.LOCK_EX|unix.LOCK_NB)
+		if err == nil {
+			return func() { _ = filelock.Unlock(f); f.Close() }, nil
+		}
+		if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EINTR) || time.Now().After(end) {
+			f.Close()
+			if errors.Is(err, unix.EWOULDBLOCK) {
+				err = ErrBusy
+			}
+			return nil, err
+		}
+	}
+}
+
 func (j *Journal) path(id string) string { return filepath.Join(j.dir, id+".json") }
 
 // Write stores the entry atomically with mode 0600, replacing an earlier version of the same id.
@@ -311,13 +347,29 @@ func (j *Journal) List() ([]Entry, error) {
 	return entries, nil
 }
 
-// Prune removes the oldest entries beyond keep. An entry with a format number this version does not read stays
-// and counts toward keep, as does one whose deadline is open, because the root helper still needs it.
+// Prune removes the oldest entries beyond keep, those of control stations and all others each on their own. An
+// entry with a format number this version does not read stays and counts toward keep, as does one whose deadline is open,
+// because the root helper still needs it.
 func (j *Journal) Prune(keep int) error {
 	ids, err := j.ids()
 	if err != nil {
 		return err
 	}
+	if len(ids) <= keep {
+		return nil
+	}
+	var stations, others []string
+	for _, id := range ids {
+		if e, err := j.Get(id); err == nil && e.Station != "" {
+			stations = append(stations, id)
+		} else {
+			others = append(others, id)
+		}
+	}
+	return errors.Join(j.pruneOldest(others, keep), j.pruneOldest(stations, keep))
+}
+
+func (j *Journal) pruneOldest(ids []string, keep int) error {
 	left := len(ids)
 	for _, id := range ids {
 		if left <= keep {

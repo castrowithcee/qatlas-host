@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
  [Übersicht]Host Sicherheit Backups Überwachung +4›     
+  (Übersicht)  Vorschläge                               
 ────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────
   Wartet auf deine Bestätigung                          
@@ -9,6 +10,5 @@
                                                         
                                                         
                                                         
-                                                        
-[ enter öffnen ] [ esc Zurück ] [ m Menü ]              
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]    
+[ k Aktionen ]                                          

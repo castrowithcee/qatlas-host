@@ -40,6 +40,8 @@ type recipeStateInput struct {
 	Packages []string          `json:"packages,omitempty"`
 	Journal  string            `json:"journal"`
 	Settings map[string]string `json:"settings,omitempty"`
+	// Files is what this change wrote.
+	Files map[string]recipe.Written `json:"files,omitempty"`
 }
 
 var journalIDPattern = regexp.MustCompile(`^[0-9A-Za-z.-]{1,64}$`)
@@ -52,6 +54,11 @@ func (in recipeStateInput) check() error {
 	for _, p := range in.Packages {
 		if err := pkgmgr.ValidPackage(p); err != nil {
 			return err
+		}
+	}
+	for path, w := range in.Files {
+		if !w.Valid(path) {
+			return errors.New("the recorded state of a file is not valid")
 		}
 	}
 	return nil
@@ -91,6 +98,12 @@ func applyRecipeState(st recipe.State, c Command) (recipe.State, error) {
 	if err := in.check(); err != nil {
 		return st, err
 	}
+	files := maps.Clone(st.Files)
+	if files == nil {
+		files = map[string]recipe.Written{}
+	}
+	maps.Copy(files, in.Files)
+	st.Files = files
 	switch {
 	case c.Argv[1] == stateSet && len(c.Argv) == 4:
 		if in.Origin != recipe.OriginInstalled && in.Origin != recipe.OriginTakenOver {

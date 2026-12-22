@@ -12,7 +12,7 @@ import (
 )
 
 // stationCommand returns the command a control station of role may ask under name. The role is that of the account of
-// the peer, so the questions about proposals are out of reach for every station of the role read. They and the
+// the peer, so the questions about proposals and orders are out of reach for every station of the role read. They and the
 // question for the backup keys are in no registry: nobody but a control station has them.
 func (s *server) stationCommand(role, name string) (control.Command, bool) {
 	if control.StationQuestion(name) {
@@ -29,6 +29,10 @@ func (s *server) stationCommand(role, name string) (control.Command, bool) {
 		control.StationProposeCommand:   s.stationPropose,
 		control.StationWithdrawCommand:  s.stationWithdraw,
 		control.StationProposalsCommand: s.stationProposals,
+
+		control.StationOrderCommand:       s.orders.run,
+		control.StationOrderStatusCommand: s.orders.status,
+		control.StationPermissionsCommand: s.orders.permissions,
 	}[name]
 	return control.Command{Class: control.ClassPropose, Scope: control.ScopeHost, Handle: handler(handle)}, ok
 }
@@ -44,7 +48,8 @@ func (s *server) notifySubmission(p proposals.Submission) {
 // stationArgs reports whether a request of a control station for command carries arguments.
 func stationArgs(command string) bool {
 	switch command {
-	case control.StationPairCommand, control.StationRekeyCommand, control.StationProposeCommand, control.StationWithdrawCommand:
+	case control.StationPairCommand, control.StationRekeyCommand, control.StationProposeCommand, control.StationWithdrawCommand,
+		control.StationOrderCommand, control.StationOrderStatusCommand:
 		return true
 	}
 	return false
@@ -56,6 +61,12 @@ func (s *server) stationAction(command string) string {
 	switch command {
 	case control.StationBackupKeysCommand:
 		return auditlog.OperationBackupKeysRead
+	case control.StationOrderCommand:
+		return auditlog.OperationStationOrder
+	case control.StationOrderStatusCommand:
+		return auditlog.OperationStationOrderStatus
+	case control.StationPermissionsCommand:
+		return auditlog.OperationStationPermissions
 	case control.StationProposeCommand:
 		command = control.ProposalSubmitCommand
 	case control.StationWithdrawCommand:

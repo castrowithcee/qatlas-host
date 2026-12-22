@@ -4,7 +4,7 @@
 # that the host service and the deploy service start, turns firewalld on, binds a stack folder whose stack writes into a
 # bound folder from a container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
-# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
+# of 'qhost doctor' and a login of a control station over SSH, restarts a service on an order of a control station through the station runner, moves SSH to another port and back, restores the data of a
 # stack from its local backup by hand and in the rollback of a failed run and from an archive file without labels, moves a stack with a folder, a volume and a
 # database through an encrypted archive into a folder of its own and into the source it came from, sets up the
 # firewall for containers under firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with
@@ -379,6 +379,36 @@ check_station_login() {
 	done
 }
 
+# check_station_runner couples the host service of the VM with the VM itself as a control station of the role propose,
+# permits it the group services and requires that its order restarts a harmless service, which runs the station runner
+# and its unit under SELinux. The station, the area control and the service are removed again.
+check_station_runner() {
+	id=selinux-vm-order unit=e2e-restart.service
+	vm 'systemctl is-active -q qhost-station-runner.socket' || fail 'the socket of the station runner is not active'
+	vm "printf '[Service]\nExecStart=/bin/sleep infinity\n' >/etc/systemd/system/$unit && systemctl daemon-reload && systemctl start $unit" ||
+		fail "cannot start $unit"
+	first=$(vm systemctl show -p MainPID --value $unit)
+	token=$(vm "qhost control invite --confirm --output json --address 127.0.0.1 --id $id --role propose 2>/dev/null" |
+		sed -n 's/.*"token": *"\([^"]*\)".*/\1/p')
+	[ -n "$token" ] || fail 'the invitation of the VM printed no token'
+	out=$(printf '%s\n' "$token" | ssh -F "$work/ssh_config" vm 'qhost control redeem --stdin --output json 2>&1') ||
+		fail "the VM cannot redeem its own token: $out"
+	vm 'qhost area on control' >/dev/null || fail 'cannot turn on the area control'
+	name=$(vm 'qhost --output json control hosts' | sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' | head -n 1)
+	[ -n "$name" ] || fail 'the VM lists no coupled host'
+	key=$(vm "qhost --output json control allowed --host '$name'" | sed -n 's/.*"station_key": *"\([^"]*\)".*/\1/p')
+	[ -n "$key" ] || fail 'the VM shows no key of its station'
+	out=$(vm "qhost control permission add $id services --key '$key' --confirm 2>&1") || fail "permission add failed: $out"
+	out=$(vm "qhost --output json control propose restart-service $unit --host '$name' --confirm 2>&1") ||
+		fail "the order did not restart $unit: $out
+$(vm "journalctl --no-pager -n 30 -u 'qhost-station-runner@*'" 2>&1)"
+	printf '%s' "$out" | tr -d ' \n' | grep -q '"state":"done"' || fail "the order is not done: $out"
+	[ "$(vm systemctl show -p MainPID --value $unit)" != "$first" ] || fail "$unit was not restarted"
+	vm "qhost control remove $id --confirm >/dev/null && qhost area off control >/dev/null &&
+		systemctl stop $unit && rm -f /etc/systemd/system/$unit && systemctl daemon-reload" || fail 'cannot remove the station and the service again'
+	log 'a control station restarts a service through the station runner under SELinux'
+}
+
 # vm_new runs a command in a new login on the new port of SSH, from outside the VM and through firewalld.
 vm_new() {
 	ssh -n -F "$work/ssh_config" -p "$new_port" vm "$@"
@@ -728,7 +758,7 @@ cleanup() {
 		log 'SELinux records since the boot, for the diagnosis (the one of runcon is the provoked self-check):'
 		vm "ausearch --input-logs -m $avc_types -i 2>&1" || true
 		log 'journal of the qhost units:'
-		vm 'journalctl --no-pager -n 60 -u qhost -u qhost-deploy' || true
+		vm 'journalctl --no-pager -n 60 -u qhost -u qhost-deploy -u "qhost-station-runner@*"' || true
 	fi
 	if [ -f "$work/qemu.pid" ]; then
 		qpid=$(cat "$work/qemu.pid")
@@ -769,6 +799,7 @@ self_update
 check_labels
 check_doctor
 check_station_login
+check_station_runner
 check_ssh_port
 check_restore
 check_move

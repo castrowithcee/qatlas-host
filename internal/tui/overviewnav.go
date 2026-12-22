@@ -33,6 +33,9 @@ func (m *Model) readHostProposalsOnce() tea.Cmd {
 // overviewTick is the part of the periodic refresh that belongs to the overview. The containers come with the
 // change of the deploy service while it pushes, the proposals of the host service never do.
 func (m *Model) overviewTick() tea.Cmd {
+	if m.area == areaInbox {
+		return m.readHostProposalsOnce()
+	}
 	if m.area != areaOverview {
 		return nil
 	}
