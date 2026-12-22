@@ -2,8 +2,6 @@ package hostchange
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -16,7 +14,8 @@ import (
 // The recipe actions install, set up, remove and take over a tool from a recipe (internal/software/recipe).
 // Every one runs the blocks of the recipe as parts of a single action, with one journal entry that the undo
 // reverses. The first argument is the recipe name. Install, configure and take-over then take the settings as
-// key=value arguments; a secret setting is never an argument, it lives in the vault.
+// key=value arguments; a secret setting is never an argument, it lives in the vault. Install, configure and remove also
+// take OptionReplaceChanged for a file that was changed by hand.
 const (
 	ActionRecipeInstall   = "recipe.install"
 	ActionRecipeConfigure = "recipe.configure"
@@ -125,10 +124,11 @@ func (a recipeActions) guard(rec recipe.Recipe, run *recipeRun, want func(recipe
 
 func (a recipeActions) planInstall(args []string) (Plan, error) {
 	args, enable := cutEnableDeploy(args)
-	rec, values, err := a.parse(ActionRecipeInstall, args, false)
+	rec, values, files, err := a.parseFiles(ActionRecipeInstall, args, false)
 	if err != nil {
 		return Plan{}, err
 	}
+	files.install = true
 	if _, container := rec.Stack(); enable && !container {
 		return Plan{}, Argf("%s is for container recipes only; %s is no container", OptionEnableDeploy, rec.Name)
 	}
@@ -141,7 +141,7 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	var parts []recipePart
 	wroteFile := false
 	for _, s := range rec.Steps {
-		ps, err := a.installParts(rec, s, values, run)
+		ps, err := a.installParts(rec, s, values, run, files)
 		if err != nil {
 			return Plan{}, err
 		}
@@ -157,13 +157,13 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		}
 	}
 	state, err := statePlan(stateSet, rec.Name, versionPackage(rec), func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values}
+		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values, Files: files.marks()}
 	})
 	if err != nil {
 		return Plan{}, err
 	}
 	parts = append(parts, recipePart{partState, state})
-	guard := a.guard(rec, run, wantInstallable(rec))
+	guard := files.checked(a.guard(rec, run, wantInstallable(rec)))
 	return composePlan(describe(rec, "Install", values, a.clashTail(rec), parts), guard, parts), nil
 }
 
@@ -197,22 +197,22 @@ func (a recipeActions) clashTail(rec recipe.Recipe) string {
 	return strings.Join(out, " ")
 }
 
-func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun) ([]recipePart, error) {
+func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun, files *recipeFiles) ([]recipePart, error) {
 	switch st := s.(type) {
 	case recipe.Package:
 		p, err := a.pkgInstallPart(st, run)
 		return []recipePart{p}, err
 	case recipe.Source:
-		files, err := fileParts(rec, s, pkgmgr.BackendName(a.env), a.withHost(values), true)
+		parts, err := files.stepParts(s, a.withHost(values))
 		if err != nil {
 			return nil, err
 		}
 		refresh, err := a.refreshPart()
-		return append(files, refresh), err
+		return append(parts, refresh), err
 	case recipe.EPEL:
-		return a.epelParts(rec, st, values)
+		return a.epelParts(rec, st, values, files)
 	case recipe.File:
-		return fileParts(rec, s, pkgmgr.BackendName(a.env), values, true)
+		return files.stepParts(s, values)
 	case recipe.Merge:
 		return nil, nil // only a take-over merges
 	case recipe.Service:
@@ -225,7 +225,7 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
-		return a.stackOrProxyInstallParts(rec, values, run.enableDeploy)
+		return a.stackOrProxyInstallParts(rec, values, run.enableDeploy, files)
 	case recipe.CrowdSecReader:
 		return []recipePart{readerPart(rec)}, nil
 	case recipe.CrowdSecCollections:
@@ -240,44 +240,6 @@ func versionPackage(rec recipe.Recipe) string {
 		return p[0]
 	}
 	return ""
-}
-
-// fileParts writes the files of one step; for an install a file that exists already is refused, because it
-// belongs to a tool qhost does not lead yet.
-func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[string]string, refuseExisting bool) ([]recipePart, error) {
-	var render recipe.Recipe
-	render.Name, render.Templates, render.Settings, render.Steps = rec.Name, rec.Templates, rec.Settings, []recipe.Step{s}
-	files, err := render.Files(backend, values)
-	if errors.Is(err, recipe.ErrNoSource) {
-		return nil, Refusef("%s has no package source for %s", rec.Name, backend)
-	}
-	if errors.Is(err, recipe.ErrUnknownRelease) {
-		return nil, Refusef("%s needs a Debian or Ubuntu release that /etc/os-release names; this host does not", rec.Name)
-	}
-	if err != nil {
-		return nil, Argf("%v", err)
-	}
-	var parts []recipePart
-	for _, f := range files {
-		plan, err := planFileWriteWith(FileArgs(f.Path), f.Content, captureFileOrMissingFolder)
-		if err != nil {
-			return nil, err
-		}
-		plan.Sentence = fmt.Sprintf("Write %s from the recipe.", f.Path)
-		if refuseExisting {
-			capture, path := plan.Capture, f.Path
-			plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
-				if st, err := captureFileOrMissingFolder(path); err != nil {
-					return nil, err
-				} else if st.Existed {
-					return nil, Refusef("%s exists already; it belongs to a tool qhost does not lead, so take that over instead", path)
-				}
-				return capture(ctx)
-			}
-		}
-		parts = append(parts, recipePart{partFile, plan})
-	}
-	return parts, nil
 }
 
 func (a recipeActions) verifyPart(v recipe.Verify) recipePart {
@@ -297,7 +259,7 @@ func (a recipeActions) verifyPart(v recipe.Verify) recipePart {
 }
 
 func (a recipeActions) planConfigure(args []string) (Plan, error) {
-	rec, values, err := a.parse(ActionRecipeConfigure, args, false)
+	rec, values, files, err := a.parseFiles(ActionRecipeConfigure, args, false)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -305,7 +267,7 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 	for _, s := range rec.Steps {
 		switch st := s.(type) {
 		case recipe.File:
-			ps, err := fileParts(rec, s, pkgmgr.BackendName(a.env), values, false)
+			ps, err := files.stepParts(s, values)
 			if err != nil {
 				return Plan{}, err
 			}
@@ -317,7 +279,7 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 		case recipe.TailscaleUp:
 			restarts = append(restarts, loginPart(st, values, true))
 		case recipe.Stack:
-			ps, err := a.stackConfigureParts(rec, st, values)
+			ps, err := stackConfigureParts(rec, st, values, files)
 			if err != nil {
 				return Plan{}, err
 			}
@@ -328,13 +290,13 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 	}
 	run := &recipeRun{}
 	state, err := statePlan(stateConfigure, rec.Name, "", func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Journal: EntryID(ctx), Settings: values}
+		return recipeStateInput{Journal: EntryID(ctx), Settings: values, Files: files.marks()}
 	})
 	if err != nil {
 		return Plan{}, err
 	}
 	parts = append(append(parts, restarts...), recipePart{partState, state})
-	return composePlan(describe(rec, "Apply the settings of", values, "", parts), a.guard(rec, run, wantLed(rec, false)), parts), nil
+	return composePlan(describe(rec, "Apply the settings of", values, "", parts), files.checked(a.guard(rec, run, wantLed(rec, false))), parts), nil
 }
 
 // wantLed refuses a recipe that qhost does not lead, or whose packages are gone; partly gone packages are
@@ -352,12 +314,12 @@ func wantLed(rec recipe.Recipe, partial bool) func(recipe.Detection) error {
 }
 
 func (a recipeActions) planRemove(args []string) (Plan, error) {
-	rec, _, err := a.parse(ActionRecipeRemove, args, true)
+	rec, _, files, err := a.parseFiles(ActionRecipeRemove, args, true)
 	if err != nil {
 		return Plan{}, err
 	}
 	run := &recipeRun{}
-	parts, tail, err := a.removeParts(rec, run)
+	parts, tail, err := a.removeParts(rec, run, files)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -366,16 +328,16 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 		return Plan{}, err
 	}
 	parts = append(parts, recipePart{partState, state})
-	return composePlan(describe(rec, "Remove", nil, tail, parts), a.guard(rec, run, wantLed(rec, true)), parts), nil
+	return composePlan(describe(rec, "Remove", nil, tail, parts), files.checked(a.guard(rec, run, wantLed(rec, true))), parts), nil
 }
 
 // removeParts are the parts that undo the blocks of the recipe, and the closing sentence of the action.
-func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipePart, string, error) {
+func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun, files *recipeFiles) ([]recipePart, string, error) {
 	if _, ok := rec.Stack(); ok {
 		if p, isProxy := proxyOf(rec.Name); isProxy {
-			return proxyRemoveParts(rec, p), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
+			return proxyRemoveParts(rec, p, files), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
 		}
-		return stackRemoveParts(rec), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
+		return stackRemoveParts(rec, files), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
 	}
 	var parts []recipePart
 	for _, s := range rec.Steps {

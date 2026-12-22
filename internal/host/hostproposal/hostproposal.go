@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -131,14 +132,24 @@ func refuseByArgs(action string, args []string) error {
 		return errors.New("user.create cannot be proposed with the admin switch: administrator rights are given by a person")
 	case action == hostchange.ActionUpdatesAutoSetup && len(args) > 1 && args[1] == hostchange.WordReboot:
 		return errors.New("updates.auto-setup cannot be proposed with the automatic restart: a restart stops every service and stack, so a person switches it on")
-	case slices.Contains(args, hostchange.OptionPermanent):
-		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
-			action, hostchange.OptionPermanent)
 	case (action == hostchange.ActionRecipeInstall || action == hostchange.ActionRecipeRemove) && len(args) > 0 && makesSecret(args[0]):
 		return fmt.Errorf("%s of %s cannot be proposed: it makes or deletes a key in the vault of the host service, which a person does", action, args[0])
 	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
 		return fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
 			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
+	}
+	return refuseOptions(action, args)
+}
+
+// refuseOptions refuses the options of a change that skip a protection.
+func refuseOptions(action string, args []string) error {
+	switch {
+	case slices.Contains(args, hostchange.OptionPermanent):
+		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
+			action, hostchange.OptionPermanent)
+	case slices.ContainsFunc(args, func(a string) bool { return strings.HasPrefix(a, hostchange.OptionReplaceChanged) }):
+		return fmt.Errorf("%s cannot be proposed with the option %s: only a person who has seen the difference gives up a change made by hand",
+			action, strings.TrimSuffix(hostchange.OptionReplaceChanged, "="))
 	}
 	return nil
 }

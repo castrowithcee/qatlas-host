@@ -42,6 +42,21 @@ software_apply() {
 	printf '%s' "$out" | tr -d ' \n'
 }
 
+# software_refused runs sudo qhost software $@ --confirm, which has to refuse because a file of the recipe was changed
+# by hand, and prints the JSON report of the refusal.
+software_refused() {
+	if out=$(as_admin "sudo qhost --output json software $* --confirm 2>/dev/null"); then
+		fail "qhost software $* overwrote or removed a file changed by hand: $out"
+	fi
+	printf '%s' "$out"
+}
+
+# software_replace_option prints the option that gives up the first changed file of the refusal $1.
+software_replace_option() {
+	printf '%s' "$1" | jq -er '.changed_files[0] | "--replace-changed=" + .version + ":" + .path' ||
+		fail "the refusal does not name a changed file: $1"
+}
+
 # software_journal_has checks that the journal of the host lists the entry $1 for the action $2.
 software_journal_has() {
 	out=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $out"
@@ -106,6 +121,21 @@ scenario_software() {
 	out=$(as_admin "sudo qhost --output json host undo $configure_id --confirm 2>&1") || fail "undo of software configure failed: $out"
 	docker exec "$host" grep -qx 'mode = quiet' /etc/default/qhost-test-tool || fail 'the undo did not bring the mode back'
 	docker exec "$host" grep -qx 'greeting = howdy' /etc/default/qhost-test-tool || fail 'the undo lost the greeting'
+
+	step 'a settings file changed by hand stays unless the change that shows it is chosen, and the undo brings it back'
+	written=$(docker exec "$host" cat /etc/default/qhost-test-tool)
+	docker exec "$host" sed -i 's/^mode = quiet$/mode = by-hand/' /etc/default/qhost-test-tool || fail 'cannot change the settings file'
+	if out=$(as_admin 'sudo qhost software configure test-tool mode=loud --confirm 2>&1'); then fail "configure overwrote a change by hand: $out"; fi
+	printf '%s' "$out" | grep -qF /etc/default/qhost-test-tool || fail "the refusal does not name the file: $out"
+	printf '%s' "$out" | grep -qF -- '-mode = by-hand' || fail "the refusal does not show the difference: $out"
+	docker exec "$host" grep -qx 'mode = by-hand' /etc/default/qhost-test-tool || fail 'the refused configure changed the file'
+	option=$(software_replace_option "$(software_refused configure test-tool mode=loud)")
+	flat=$(software_apply configure test-tool mode=loud "$option")
+	replace_id=$(json_value "$flat" journal_id)
+	docker exec "$host" grep -qx 'mode = loud' /etc/default/qhost-test-tool || fail 'configure with the choice did not replace the file'
+	out=$(as_admin "sudo qhost --output json host undo $replace_id --confirm 2>&1") || fail "undo of the replacement failed: $out"
+	docker exec "$host" grep -qx 'mode = by-hand' /etc/default/qhost-test-tool || fail 'the undo did not bring the change by hand back'
+	printf '%s\n' "$written" | docker exec -i "$host" sh -c 'cat >/etc/default/qhost-test-tool' || fail 'cannot put the settings file back'
 	if out=$(as_admin 'qhost software configure test-tool token=x --confirm 2>&1'); then fail "a secret setting was accepted as an argument: $out"; fi
 	if docker exec "$host" grep -rq 'token' /etc/qhost/recipes.json /var/lib/qhost-host/journal 2>/dev/null; then
 		fail 'a secret setting reached the state file or the journal'

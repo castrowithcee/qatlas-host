@@ -117,7 +117,7 @@ func TestSourceRendersRepoFileWithTheKeyAndRefusesBadInput(t *testing.T) {
 	if err != nil || len(files) != 2 || files[0].Path != "/etc/yum.repos.d/qhost-demo.repo" || files[1].Path != "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-demo" {
 		t.Fatalf("%v %v", files, err)
 	}
-	want := "[qhost-demo]\nname=qhost demo\nbaseurl=https://repo.example.test/el/$releasever/$basearch\nenabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-demo\n"
+	want := Head + "[qhost-demo]\nname=qhost demo\nbaseurl=https://repo.example.test/el/$releasever/$basearch\nenabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-demo\n"
 	if string(files[0].Content) != want || string(files[1].Content) != key {
 		t.Fatalf("%q", files[0].Content)
 	}
@@ -153,7 +153,7 @@ func TestSourceRendersDeb822WithTheKeyAndRefusesBadInput(t *testing.T) {
 	if err != nil || len(files) != 2 || files[0].Path != "/etc/apt/sources.list.d/qhost-demo.sources" || files[1].Path != "/etc/apt/keyrings/qhost-demo.asc" {
 		t.Fatalf("%v %v", files, err)
 	}
-	want := "Types: deb\nURIs: https://repo.example.test/debian\nSuites: bookworm\nComponents: stable\nSigned-By: /etc/apt/keyrings/qhost-demo.asc\n"
+	want := Head + "Types: deb\nURIs: https://repo.example.test/debian\nSuites: bookworm\nComponents: stable\nSigned-By: /etc/apt/keyrings/qhost-demo.asc\n"
 	if string(files[0].Content) != want || string(files[1].Content) != key {
 		t.Fatalf("%q", files[0].Content)
 	}
@@ -205,10 +205,12 @@ func TestStateRoundTripAndRefusals(t *testing.T) {
 		t.Fatalf("empty file: %v %v", s, err)
 	}
 	for name, doc := range map[string]string{
-		"newer format":  `{"format": 2, "recipes": {}}`,
+		"newer format":  `{"format": 3, "recipes": {}}`,
 		"unknown field": `{"format": 1, "recipes": {}, "extra": 1}`,
 		"bad origin":    `{"format": 1, "recipes": {"demo-tool": {"origin": "root"}}}`,
 		"bad name":      `{"format": 1, "recipes": {"../x": {"origin": "installed"}}}`,
+		"relative file": `{"format": 2, "recipes": {}, "files": {"x": {"sha256": "` + sum(nil) + `"}}}`,
+		"bad file hash": `{"format": 2, "recipes": {}, "files": {"/etc/x": {"sha256": "1"}}}`,
 		"not json":      `nope`,
 	} {
 		if _, err := ParseState([]byte(doc)); err == nil {

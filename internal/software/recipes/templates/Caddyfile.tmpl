@@ -1,4 +1,5 @@
 # Written by qhost. The routes are the files in routes/, which qhost writes; Caddy has no access to Docker here.
+# If you change this file by hand, qhost shows the difference and asks before it replaces or removes it.
 {
 	acme_ca ACME_CA_SERVER
 {{- with index . "acme-email"}}
