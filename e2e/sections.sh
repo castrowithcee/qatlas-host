@@ -112,6 +112,7 @@ backups        scenario_backup_borg
 backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
 restore-host   scenario_restore_host
+restore-state  scenario_restore_state
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -202,6 +203,7 @@ tui-sudo       deploy
 backups        install
 backup-archive backups
 restore-host   backups
+restore-state  backups
 heal           deploy
 update         deploy
 window         update
@@ -237,6 +239,7 @@ crowdsec
 backups
 backup-archive
 restore-host
+restore-state
 host-tui
 '
 

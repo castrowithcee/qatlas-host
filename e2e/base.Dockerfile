@@ -76,8 +76,9 @@ RUN apt-get update \
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
 # the regular suite only. So are the real packages restic and borgbackup of Debian, downloaded here with what borg needs
-# beyond the image, for the recipes of restic and borg and the backup targets, which run them, and so is the real package
-# wireguard-tools of Debian for the recipe wireguard. The build checks that their dependencies are in the image
+# beyond the image, for the recipes of restic and borg and the backup targets, which run them, and so are
+# wireguard-tools for the recipe wireguard and cron for the section restore-state. For restic and wireguard-tools the
+# build checks that their dependencies are in the image
 # already, as the source offers no other package; the recommended kernel module of wireguard-tools is not there, the
 # kernel of the machine brings it. The Rocky source below has none of them.
 # Another, tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that
@@ -94,7 +95,7 @@ RUN set -eu; \
 	apt-get update -qq; \
 	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
-	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" borgbackup >/dev/null; \
+	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" borgbackup cron >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	(cd "$repo/pool/updates" && apt-get download restic wireguard-tools); \
 	for pkg in restic wireguard-tools; do \
