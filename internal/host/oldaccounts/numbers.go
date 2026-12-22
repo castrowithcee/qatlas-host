@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path"
+	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
@@ -18,7 +19,22 @@ type Numbers struct {
 	// SubUIDs and SubGIDs are the ranges of subordinate numbers of the old server.
 	SubUIDs []OldRange `json:"subuids,omitempty"`
 	SubGIDs []OldRange `json:"subgids,omitempty"`
+	// hereUsers and hereGroups are the numbers in use on this server, as At found them; they are never stored.
+	hereUsers, hereGroups taken
 }
+
+// taken are the numbers this server uses: those of its accounts or groups and its ranges of subordinate numbers.
+type taken struct {
+	ids    map[int]bool
+	ranges []Range
+}
+
+// free reports a number that nobody here holds. It is false while At has not looked at this server.
+func (t taken) free(id int) bool {
+	return t.ids != nil && !t.ids[id] && !slices.ContainsFunc(t.ranges, func(r Range) bool { return holds(r, id) })
+}
+
+func holds(r Range, id int) bool { return uint64(id) >= r.Start && uint64(id)-r.Start < r.Count }
 
 // Number is an account or a group of the old server. New is -1 when this server has none of that name.
 type Number struct {
@@ -69,6 +85,13 @@ func (n Numbers) At(here Databases) Numbers {
 	}
 	n.Users, n.Groups = joined(n.Users, users), joined(n.Groups, groups)
 	n.SubUIDs, n.SubGIDs = same(n.SubUIDs, here.SubUIDs, users), same(n.SubGIDs, here.SubGIDs, users)
+	n.hereUsers, n.hereGroups = taken{map[int]bool{}, here.SubUIDs}, taken{map[int]bool{}, here.SubGIDs}
+	for _, a := range here.Accounts {
+		n.hereUsers.ids[a.UID] = true
+	}
+	for _, g := range here.Groups {
+		n.hereGroups.ids[g.GID] = true
+	}
 	return n
 }
 
@@ -92,14 +115,16 @@ func same(old []OldRange, here []Range, users map[string]int) []OldRange {
 	return out
 }
 
-// UID is the number here of the account that had the number old on the old server. ok is false when the account is not
-// here or the old number tells no single account; a file of it then has no owner here.
-func (n Numbers) UID(old int) (id int, ok bool) { return find(n.Users, n.SubUIDs, old) }
+// UID is the number here for the files that had the number old on the old server: that of the account of the same name,
+// or old itself where no account and no range of the old server had it and nobody here holds it. ok is false when the
+// old account is not here, the old number tells no single account or another one holds it here; a file of it then has
+// no owner here.
+func (n Numbers) UID(old int) (id int, ok bool) { return find(n.Users, n.SubUIDs, n.hereUsers, old) }
 
 // GID is UID for a group.
-func (n Numbers) GID(old int) (id int, ok bool) { return find(n.Groups, n.SubGIDs, old) }
+func (n Numbers) GID(old int) (id int, ok bool) { return find(n.Groups, n.SubGIDs, n.hereGroups, old) }
 
-func find(list []Number, ranges []OldRange, old int) (int, bool) {
+func find(list []Number, ranges []OldRange, here taken, old int) (int, bool) {
 	if old == 0 {
 		return 0, true
 	}
@@ -113,14 +138,23 @@ func find(list []Number, ranges []OldRange, old int) (int, bool) {
 		}
 		found = x.New
 	}
-	if found < 0 && old > 0 {
-		for _, r := range ranges {
-			if u := uint64(old); r.Same && u >= r.Start && u-r.Start < r.Count {
+	if found >= 0 || old < 0 || uint64(old) > maxID {
+		return found, found >= 0
+	}
+	// No account had the number: it is that of a range, or of files whose owner was never one, as those of containers.
+	ranged := false
+	for _, r := range ranges {
+		if holds(r.Range, old) {
+			if r.Same {
 				return old, true
 			}
+			ranged = true
 		}
 	}
-	return found, found >= 0
+	if !ranged && here.free(old) {
+		return old, true
+	}
+	return -1, false
 }
 
 // Encode is the file of the numbers.

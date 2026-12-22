@@ -48,6 +48,11 @@ func registerBackupRestoreActions(r *Registry) error {
 		{ID: ActionBackupRestorePackages, Plan: planBackupRestorePackages},
 		{ID: ActionBackupRestoreRecipes, Plan: planBackupRestoreRecipes},
 		{ID: ActionBackupRestoreAccounts, Plan: planBackupRestoreAccounts},
+		{ID: ActionBackupRestoreData, Plan: planBackupRestoreData},
+		{ID: ActionBackupRestoreServices, Plan: planBackupRestoreServices},
+		{ID: ActionBackupRestoreQhost, WantsSecret: true, PreviewSecret: []byte(`{"passphrase":"preview"}`), Plan: planBackupRestoreQhost},
+		{ID: ActionBackupRestoreDeploy, Plan: planBackupRestoreDeploy},
+		{ID: ActionBackupRestoreStacks, Plan: planBackupRestoreStacks},
 	} {
 		if err := r.Register(d); err != nil {
 			return err

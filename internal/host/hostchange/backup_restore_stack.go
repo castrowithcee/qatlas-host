@@ -95,6 +95,10 @@ type stackSource struct {
 	// that is gone or lacks a path. owners keeps the numbers of the owners and the ACLs exactly as the old host had them.
 	extract func(paths []string, owners bool) Command
 	check   func(paths []string) error
+	// numeric is owners for the system engine; foreign, when set, finds it out at capture.
+	numeric bool
+	foreign func(ctx context.Context) (bool, error)
+	notice  func() string
 	// files reads what the source says about the host it comes from, for a stack of a rootless engine.
 	files func(ctx context.Context) (originFiles, error)
 }
@@ -119,6 +123,10 @@ func planBackupRestoreStack(args []string, _ []byte) (Plan, error) {
 		check: func([]string) error { return requireListedTarget(name) },
 		files: func(ctx context.Context) (originFiles, error) { return snapshotFiles(ctx, name, t, snapshot) },
 	}
+	if t.Program() == backuptarget.ToolBorg {
+		src.foreign = func(ctx context.Context) (bool, error) { return fromAnotherHost(ctx, src.files) }
+	}
+	src.notice = func() string { return movedAccountsNote(name, snapshot) }
 	return planStackRestore(ActionBackupRestoreStack, src, args[2:])
 }
 
@@ -143,8 +151,14 @@ func planStackRestore(action string, src stackSource, args []string) (Plan, erro
 			if err := src.check(restoredPaths(stack, p)); err != nil {
 				return nil, err
 			}
-			return nil, requireStackParts(ctx, stack, p, want)
+			if err := requireStackParts(ctx, stack, p, want); err != nil || src.foreign == nil {
+				return nil, err
+			}
+			src.numeric, err = src.foreign(ctx)
+			return nil, err
 		},
+		Resolve: func(context.Context) ([]Command, error) { return restoreStackCommands(src, stack, p), nil },
+		Notice:  src.notice,
 	}, nil
 }
 
@@ -250,7 +264,7 @@ func restoreStackCommands(src stackSource, stack string, p stackParts) []Command
 	cmds := []Command{
 		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
 		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
-		src.extract(paths, false),
+		src.extract(paths, src.numeric),
 	}
 	for _, x := range paths {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
