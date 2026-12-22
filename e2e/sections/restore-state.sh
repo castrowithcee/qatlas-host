@@ -208,7 +208,12 @@ st_first_reset() {
 	docker exec "$host" sh -ec "if [ -e $st_keep/fstab ]; then mv $st_keep/fstab /etc/fstab; else rm -f /etc/fstab; fi
 		rm -f /etc/localtime; mv $st_keep/localtime /etc/localtime
 		grep -vxF '$st_host_line' /etc/hosts >/tmp/hosts.e2e; cat /tmp/hosts.e2e >/etc/hosts; rm -f /tmp/hosts.e2e
-		for u in e2e-st-app e2e-st-peer; do userdel -r \$u >/dev/null 2>&1; ! getent group \$u >/dev/null || groupdel \$u; done
+		# A job of cron leaves the service manager of its account running for some seconds, and userdel refuses then.
+		for u in e2e-st-app e2e-st-peer; do
+			loginctl terminate-user \$u >/dev/null 2>&1 || true
+			i=0; while pkill -KILL -u \$u && [ \$i -lt 20 ]; do i=\$((i + 1)); sleep 0.5; done
+			userdel -r \$u >/dev/null 2>&1; ! getent group \$u >/dev/null || groupdel \$u
+		done
 		rm -r $st_keep" || fail 'cannot put the files of the first host back'
 	for st_d in $br_fx_dirs; do docker exec "$host" rmdir "$st_d" 2>/dev/null || true; done
 	f2b_purge || fail 'cannot purge the packages of the section'
