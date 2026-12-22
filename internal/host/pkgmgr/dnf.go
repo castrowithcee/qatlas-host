@@ -187,6 +187,9 @@ func (dnf) Commands(op Operation, packages []string) ([][]string, error) {
 		argv = append(append(argv, "upgrade"), packages...)
 	case OpInstall:
 		argv = append(append(argv, "install"), packages...)
+	case OpRestore:
+		// Without obsoletes dnf never replaces an installed package by one that claims to succeed it.
+		argv = append(append(argv, "--setopt=obsoletes=False", "install"), packages...)
 	case OpRemove:
 		argv = append(append(argv, "--setopt=clean_requirements_on_remove=0", "remove"), packages...)
 	default:

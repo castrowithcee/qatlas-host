@@ -19,13 +19,15 @@ const (
 	// OpInstall installs the named packages that are not installed yet. A package that is installed already
 	// is never upgraded by it.
 	OpInstall Operation = "install"
+	// OpRestore installs like OpInstall and removes nothing: it fails instead of replacing a package that is here.
+	OpRestore Operation = "restore"
 	// OpRemove removes the named packages; see RemoveKeepsAllConfig for their configuration files.
 	OpRemove Operation = "remove"
 )
 
 // needsPackages reports whether op acts on named packages.
 func (op Operation) needsPackages() bool {
-	return op == OpUpgradeSecurity || op == OpInstall || op == OpRemove
+	return op == OpUpgradeSecurity || op == OpInstall || op == OpRestore || op == OpRemove
 }
 
 // LockWait is how long a command waits for another package manager run to finish before it gives up.
@@ -102,6 +104,8 @@ func (apt) Commands(op Operation, packages []string) ([][]string, error) {
 	case OpInstall:
 		// "--" ends the options, so that no name can act as one.
 		argv = append(append(append(argv, install...), "install", "--no-upgrade", "--"), packages...)
+	case OpRestore:
+		argv = append(append(append(argv, install...), "install", "--no-upgrade", "--no-remove", "--"), packages...)
 	case OpRemove:
 		argv = append(append(append(argv, install...), "remove", "--"), packages...)
 	default:
