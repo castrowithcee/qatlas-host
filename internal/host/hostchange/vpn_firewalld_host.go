@@ -65,7 +65,7 @@ func (h VPNHost) portPlan(leads string, open bool, port int) Plan {
 		return h.Firewall.ufwPortPlan(open, st)
 	}
 	st.Firewall = fwFirewalld
-	return (&firewallChange{h: h.Firewall, open: open, st: st}).plan("")
+	return (&firewallChange{h: h.Firewall, open: open, st: st, pastRanges: !open}).plan("")
 }
 
 // newPortPart opens the port of a new hub and refuses one that is open already; firewalld would also take a port inside a

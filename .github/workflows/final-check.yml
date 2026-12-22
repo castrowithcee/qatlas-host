@@ -77,10 +77,10 @@ jobs:
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker docker-stack traefik-routes fail2ban crowdsec
+            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker docker-stack traefik-routes fail2ban web-host crowdsec
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker docker-stack traefik-routes fail2ban crowdsec
+            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker docker-stack traefik-routes fail2ban web-host crowdsec
           - part: e2e-rocky9-backups
             host: rocky9
             sections: backups backup-archive

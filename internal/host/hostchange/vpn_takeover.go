@@ -334,7 +334,22 @@ func (h VPNHost) inversePort(raw json.RawMessage) (Plan, error) {
 	if string(raw) == noFileState {
 		return Plan{}, nil
 	}
-	return h.Firewall.inverse(true)(raw)
+	p, err := h.Firewall.inverse(true)(raw)
+	p.Capture = func(ctx context.Context) (json.RawMessage, error) { return nil, h.Firewall.keepRange(ctx, raw) }
+	return p, err
+}
+
+// keepRange refuses to take back the opening of a port that a range of firewalld holds since.
+func (h FirewallHost) keepRange(ctx context.Context, raw json.RawMessage) error {
+	var st firewallState
+	if err := decodeState(raw, &st); err != nil || st.Firewall != fwFirewalld {
+		return err
+	}
+	ports, err := h.firewalldPorts(ctx, st.Zone)
+	if err != nil {
+		return Refusef("the rules of the firewall cannot be read: %v", err)
+	}
+	return (&firewallChange{h: h, st: &st}).refuseRange(ports)
 }
 
 // inverseTakeOverPart takes back the parts that only a takeover has.

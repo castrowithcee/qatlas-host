@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // setupExec runs the import and the route steps for real and leaves the rest to the invented firewall.
@@ -205,7 +206,7 @@ func TestStackImportStandsWhenItIsInterruptedWhileItSetsUp(t *testing.T) {
 	w.at = func(step string) {
 		if step == "route a.example.org" {
 			_ = syscall.Kill(os.Getpid(), syscall.SIGTERM)
-			time.Sleep(50 * time.Millisecond)
+			testwait.Until(t, 10*time.Second, "the interrupt of the import", func() bool { return w.running.Err() != nil })
 		}
 	}
 	done, _ := w.applySetup()

@@ -152,7 +152,13 @@ func (h VPNHost) inverseGuarded(prev json.RawMessage) (Plan, error) {
 	if err != nil {
 		return plan, err
 	}
-	plan.Capture = func(ctx context.Context) (json.RawMessage, error) { return nil, h.refuseWhileSSHViaVPN(ctx) }
+	capture := plan.Capture
+	plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
+		if err := h.refuseWhileSSHViaVPN(ctx); err != nil || capture == nil {
+			return nil, err
+		}
+		return capture(ctx)
+	}
 	return plan, nil
 }
 
