@@ -4,6 +4,8 @@ import (
 	"maps"
 	"sync"
 
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
@@ -14,14 +16,14 @@ const (
 	textAreaStacks   kittui.TextID = "area.stacks"
 	textAreaRuns     kittui.TextID = "area.runs"
 	textAreaHost     kittui.TextID = "area.host"
-	textAreaPlatform kittui.TextID = "area.platform"
+	textAreaPlatform               = tuiparts.TextAreaPlatform
 
-	textKeyZone     kittui.TextID = "key.zone"
+	textKeyZone                   = tuiparts.TextKeyZone
 	textKeyPrevArea kittui.TextID = "key.prevarea"
 	textKeyNextArea kittui.TextID = "key.nextarea"
-	textKeyDetails  kittui.TextID = "key.details"
-	textFilterKeep  kittui.TextID = "filter.keep"
-	textFilterClear kittui.TextID = "filter.clear"
+	textKeyDetails                = tuiparts.TextKeyDetails
+	textFilterKeep                = tuiparts.TextFilterKeep
+	textFilterClear               = tuiparts.TextFilterClear
 
 	textColStack     kittui.TextID = "col.stack"
 	textColCurrent   kittui.TextID = "col.current"
@@ -35,18 +37,18 @@ const (
 	textModeManual    kittui.TextID = "mode.manual"
 	textModeNone      kittui.TextID = "mode.none"
 
-	textStateRunning       kittui.TextID = "state.running"
+	textStateRunning                     = tuiparts.TextStateRunning
 	textStateRollbackPause kittui.TextID = "state.rollbackpause"
 	textStateUnreadable    kittui.TextID = "state.unreadable"
-	textStateRemoved       kittui.TextID = "state.removed"
-	textStateStopped       kittui.TextID = "state.stopped"
-	textStatePaused        kittui.TextID = "state.paused"
+	textStateRemoved                     = tuiparts.TextStateRemoved
+	textStateStopped                     = tuiparts.TextStateStopped
+	textStatePaused                      = tuiparts.TextStatePaused
 	textStatePinned        kittui.TextID = "state.pinned"
 	textStateCtrFailed     kittui.TextID = "state.containerfailed"
 	textStateFailed        kittui.TextID = "state.failed"
-	textStatePending       kittui.TextID = "state.pending"
+	textStatePending                     = tuiparts.TextStatePending
 	textStateDeployed      kittui.TextID = "state.deployed"
-	textStateNotDeployed   kittui.TextID = "state.notdeployed"
+	textStateNotDeployed                 = tuiparts.TextStateNotDeployed
 	textStateNeedsDirs     kittui.TextID = "state.needsdirs"
 
 	textResultSucceeded      kittui.TextID = "result.succeeded"
@@ -98,7 +100,7 @@ const (
 	textErrService         kittui.TextID = "error.service"
 	textErrChannel         kittui.TextID = "error.channel"
 	textErrUnshownStacks   kittui.TextID = "error.unshownstacks"
-	textNoValue            kittui.TextID = "value.none"
+	textNoValue                          = tuiparts.TextNoValue
 
 	textKeyStackOnly     kittui.TextID = "key.stackonly"
 	textKeyAllStacks     kittui.TextID = "key.allstacks"
@@ -131,7 +133,7 @@ const (
 	textChangelogMore    kittui.TextID = "changelog.more"
 	textBackupsNone      kittui.TextID = "backups.none"
 	textBackupIncomplete kittui.TextID = "backups.incomplete"
-	textKeyTick          kittui.TextID = "key.tick"
+	textKeyTick                        = tuiparts.TextKeyTick
 	textKeyUpdate        kittui.TextID = "key.update"
 	textKeyDeploy        kittui.TextID = "key.deploy"
 	textKeyPause         kittui.TextID = "key.pause"
@@ -145,9 +147,9 @@ const (
 	textKeyStop          kittui.TextID = "key.stackstop"
 	textKeyRestart       kittui.TextID = "key.stackrestart"
 
-	textAnswerYes    kittui.TextID = "answer.yes"
-	textAnswerCancel kittui.TextID = "answer.cancel"
-	textAnswerClose  kittui.TextID = "answer.close"
+	textAnswerYes                  = tuiparts.TextAnswerYes
+	textAnswerCancel               = tuiparts.TextAnswerCancel
+	textAnswerClose                = tuiparts.TextAnswerClose
 	textAnswerLog    kittui.TextID = "answer.log"
 
 	textAskDeploy   kittui.TextID = "ask.deploy"
@@ -173,7 +175,7 @@ const (
 	textWhatStop    kittui.TextID = "what.stackstop"
 	textWhatRestart kittui.TextID = "what.stackrestart"
 
-	textActionBusy         kittui.TextID = "action.busy"
+	textActionBusy                       = tuiparts.TextActionBusy
 	textActionNoStack      kittui.TextID = "action.nostack"
 	textActionNotResumable kittui.TextID = "action.notresumable"
 	textActionStopped      kittui.TextID = "action.stopped"
@@ -243,8 +245,8 @@ func translator(lang i18n.Lang, charset kittui.CharsetMode, keys kittui.KeyLabel
 
 func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlEnglish(), controlReadingsEnglish(), controlProposalsEnglish(), controlGroupsEnglish(), controlRouteEnglish(), routesEnglish(), failureResourcesEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlGerman(), controlReadingsGerman(), controlProposalsGerman(), controlGroupsGerman(), controlRouteGerman(), routesGerman(), failureResourcesGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -287,8 +289,8 @@ func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.German], joinTexts(fileGerman(), fileChangeGerman(), fileReplaceGerman()))
 	maps.Copy(c[i18n.English], joinTexts(changesEnglish(), proposalSourceChangesEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(changesGerman(), proposalSourceChangesGerman()))
-	maps.Copy(c[i18n.English], joinTexts(proposalHostEnglish(), updatesEnglish(), autoUpdatesEnglish(), stationEnglish(), stationPairEnglish(), stationRekeyEnglish(), stationAccessEnglish(), servicesEnglish(), updatesActionEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(proposalHostGerman(), updatesGerman(), autoUpdatesGerman(), stationGerman(), stationPairGerman(), stationRekeyGerman(), stationAccessGerman(), servicesGerman(), updatesActionGerman()))
+	maps.Copy(c[i18n.English], joinTexts(proposalHostEnglish(), updatesEnglish(), autoUpdatesEnglish(), stationEnglish(), stationPairEnglish(), stationAccessEnglish(), servicesEnglish(), updatesActionEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(proposalHostGerman(), updatesGerman(), autoUpdatesGerman(), stationGerman(), stationPairGerman(), stationAccessGerman(), servicesGerman(), updatesActionGerman()))
 	maps.Copy(c[i18n.English], joinTexts(moveEnglish(), multiEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(moveGerman(), multiGerman()))
 	maps.Copy(c[i18n.English], folderEngineEnglish())
@@ -366,17 +368,12 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 func baseCatalog() i18n.Catalogs[kittui.TextID] {
 	return i18n.Catalogs[kittui.TextID]{
 		i18n.English: {
-			textAreaStacks:   "Stacks",
-			textAreaRuns:     "Runs",
-			textAreaHost:     "Host",
-			textAreaPlatform: "Platform",
+			textAreaStacks: "Stacks",
+			textAreaRuns:   "Runs",
+			textAreaHost:   "Host",
 
-			textKeyZone:     "zone",
 			textKeyPrevArea: "previous area",
 			textKeyNextArea: "next area",
-			textKeyDetails:  "details",
-			textFilterKeep:  "keep filter",
-			textFilterClear: "clear filter",
 
 			textColStack:     "stack",
 			textColCurrent:   "current",
@@ -390,20 +387,15 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textModeManual:    "manual",
 			textModeNone:      "none",
 
-			textStateRunning:        "running",
-			textStateRollbackPause:  "paused after rollback",
-			textStateUnreadable:     "unreadable",
-			textStateNeedsDirs:      "needs data dirs",
-			textStateRemoved:        "removed",
-			textStateStopped:        "stopped",
-			textStatePaused:         "paused",
+			textStateRollbackPause: "paused after rollback",
+			textStateUnreadable:    "unreadable",
+			textStateNeedsDirs:     "needs data dirs",
+
 			textStatePinned:         "pinned",
 			textStateCtrFailed:      "container failed",
 			textStateRepairHalted:   "repair halted",
 			textStateFailed:         "failed",
-			textStatePending:        "pending",
 			textStateDeployed:       "deployed",
-			textStateNotDeployed:    "not deployed",
 			textStateRollbackPauseS: "rollback",
 			textStatePendingS:       "pending",
 			textStateCtrFailedS:     "down",
@@ -452,7 +444,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textErrService:         "the service refused the request: %s",
 			textErrChannel:         "cannot talk to the service: %s",
 			textErrUnshownStacks:   "the stack list could not be shown: %s",
-			textNoValue:            "-",
 
 			textKeyStackOnly:     "this stack",
 			textKeyAllStacks:     "all stacks",
@@ -486,7 +477,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textBackupsNone:      "No backups.",
 			textBackupIncomplete: "incomplete",
 
-			textKeyTick:     "tick",
 			textKeyUpdate:   "update",
 			textKeyDeploy:   "deploy",
 			textKeyPause:    "pause",
@@ -500,10 +490,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textKeyStop:     "stop",
 			textKeyRestart:  "restart",
 
-			textAnswerYes:    "yes, do it",
-			textAnswerCancel: "cancel",
-			textAnswerClose:  "close",
-			textAnswerLog:    "show log",
+			textAnswerLog: "show log",
 
 			textAskDeploy:   "Deploy %s?",
 			textAskUpdate:   "Update %s?",
@@ -528,7 +515,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textWhatStop:    "Stops the containers of the stack without removing them. The stack stays stopped until it is started: commits, the maintenance window and updates leave it out.",
 			textWhatRestart: "Restarts the containers of the stack and checks the stack. A stack stopped through qhost is refused; start it instead.",
 
-			textActionBusy:         "Another action is still running. Wait until it has finished.",
 			textActionNoStack:      "Choose a stack first.",
 			textActionNotResumable: "%s is neither paused after a rollback nor halted in its repair; resume applies only to such a stack.",
 			textActionStopped:      "%s is stopped; restart does not apply. Start it first.",
@@ -567,17 +553,12 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textStepSkipped:   "not attempted",
 		},
 		i18n.German: {
-			textAreaStacks:   "Stacks",
-			textAreaRuns:     "Läufe",
-			textAreaHost:     "Host",
-			textAreaPlatform: "Plattform",
+			textAreaStacks: "Stacks",
+			textAreaRuns:   "Läufe",
+			textAreaHost:   "Host",
 
-			textKeyZone:     "Zone",
 			textKeyPrevArea: "voriger Bereich",
 			textKeyNextArea: "nächster Bereich",
-			textKeyDetails:  "Details",
-			textFilterKeep:  "Filter behalten",
-			textFilterClear: "Filter leeren",
 
 			textColStack:     "Stack",
 			textColCurrent:   "Version",
@@ -591,20 +572,15 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textModeManual:    "manuell",
 			textModeNone:      "keiner",
 
-			textStateRunning:        "läuft",
-			textStateRollbackPause:  "pausiert nach Rollback",
-			textStateUnreadable:     "unlesbar",
-			textStateNeedsDirs:      "Datenordner fehlen",
-			textStateRemoved:        "entfernt",
-			textStateStopped:        "gestoppt",
-			textStatePaused:         "pausiert",
+			textStateRollbackPause: "pausiert nach Rollback",
+			textStateUnreadable:    "unlesbar",
+			textStateNeedsDirs:     "Datenordner fehlen",
+
 			textStatePinned:         "gepinnt",
 			textStateCtrFailed:      "Container ausgefallen",
 			textStateRepairHalted:   "Reparatur angehalten",
 			textStateFailed:         "fehlgeschlagen",
-			textStatePending:        "ausstehend",
 			textStateDeployed:       "deployt",
-			textStateNotDeployed:    "nicht deployt",
 			textStateRollbackPauseS: "Rollback",
 			textStatePendingS:       "offen",
 			textStateCtrFailedS:     "Ausfall",
@@ -653,7 +629,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textErrService:         "der Dienst hat die Anfrage abgelehnt: %s",
 			textErrChannel:         "keine Verbindung zum Dienst: %s",
 			textErrUnshownStacks:   "die Stack-Liste ließ sich nicht anzeigen: %s",
-			textNoValue:            "-",
 
 			textKeyStackOnly:     "dieser Stack",
 			textKeyAllStacks:     "alle Stacks",
@@ -687,7 +662,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textBackupsNone:      "Keine Backups.",
 			textBackupIncomplete: "unvollständig",
 
-			textKeyTick:     "markieren",
 			textKeyUpdate:   "update",
 			textKeyDeploy:   "deploy",
 			textKeyPause:    "pause",
@@ -701,10 +675,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textKeyStop:     "stop",
 			textKeyRestart:  "restart",
 
-			textAnswerYes:    "ja, ausführen",
-			textAnswerCancel: "abbrechen",
-			textAnswerClose:  "schließen",
-			textAnswerLog:    "Log zeigen",
+			textAnswerLog: "Log zeigen",
 
 			textAskDeploy:   "Deploy von %s starten?",
 			textAskUpdate:   "Update von %s ausführen?",
@@ -729,7 +700,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textWhatStop:    "Stoppt die Container des Stacks, ohne sie zu entfernen. Der Stack bleibt gestoppt, bis er gestartet wird: Commits, das Wartungsfenster und Updates lassen ihn aus.",
 			textWhatRestart: "Startet die Container des Stacks neu und prüft den Stack. Ein über qhost gestoppter Stack wird abgelehnt; starte ihn stattdessen.",
 
-			textActionBusy:         "Eine andere Aktion läuft noch. Warte, bis sie fertig ist.",
 			textActionNoStack:      "Wähle zuerst einen Stack.",
 			textActionNotResumable: "%s ist weder nach einem Rollback pausiert noch in der Reparatur angehalten; resume gilt nur für einen solchen Stack.",
 			textActionStopped:      "%s ist gestoppt; restart gilt dafür nicht. Starte ihn zuerst.",

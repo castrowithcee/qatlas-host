@@ -182,8 +182,11 @@ func (m *Model) changesPageFooter(common, nav []kittui.Hint) []kittui.Hint {
 
 // changesPagePosition is the position of the marked row, where the list shows.
 func (m *Model) changesPagePosition() string {
+	if m.area == areaControl {
+		return m.ctl.Position()
+	}
 	if m.area != areaChanges {
-		return m.controlPosition()
+		return ""
 	}
 	if m.setupShown() || m.chg.list == nil || m.chg.diff != nil || m.shownRollout() != nil {
 		return ""

@@ -32,7 +32,7 @@ func (m *Model) detailButtons() []kittui.Hint {
 func (m *Model) stackAction(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
 	case m.area == areaControl:
-		return m.controlAction(id)
+		return m.ctl.Action(id)
 	case m.stackKeyActs(id):
 		return m.beginAction(actionKinds[id]), true
 	case m.area == areaDetail && id == actUpdate && m.pick == nil && !m.formTab():

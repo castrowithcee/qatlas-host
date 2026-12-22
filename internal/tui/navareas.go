@@ -6,6 +6,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 )
 
 // The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens of
@@ -31,7 +33,7 @@ func areas() []kittui.Area {
 		{ID: areaSoftware, Title: textAreaSoftware, Tabs: softwareTabs()},
 		{ID: areaNetwork, Title: textAreaNetwork, Tabs: networkTabs()},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
-		{ID: areaControl, Title: textAreaControl},
+		{ID: areaControl, Title: controlview.TextArea},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
 	}
 }
