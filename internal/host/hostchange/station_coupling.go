@@ -28,3 +28,15 @@ func checkCouplings(id string) error {
 	}
 	return nil
 }
+
+// renewCouplings is renewCoupling for the stations of checked lines a restore adds or, with removing, takes away: as after
+// an invitation, none has the grants an earlier station of its id had.
+func renewCouplings(lines []string, role string, removing bool) error {
+	for _, line := range lines {
+		id, _, _, _ := parseStationLine(line, role)
+		if err := renewCoupling(id); err != nil && (!removing || !couplingsUnusable(err)) {
+			return err
+		}
+	}
+	return nil
+}
