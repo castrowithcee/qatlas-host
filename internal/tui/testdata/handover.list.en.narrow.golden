@@ -2,17 +2,17 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-  KIND                     FROM          REASON        SUBMITTED    STATE       
-  ──────────────────────────────────────────────────────────────────────────────
-> maintenance window       ana           Quiet hours…  10-30 18:00  open        
-  stack settings           ana           -             10-30 17:00  open        
-  stack settings           ana           -             10-30 16:00  open        
-  stack handover: export   control sta…  -             10-30 15:00  open        
-  stack handover: import   control sta…  -             10-30 14:00  open        
-  stack handover: removal  control sta…  -             10-30 13:00  open        
-  stack handover: out      office        shop with h…  10-30 09:00  export-prop…
-  stack handover: in       office        shop with h…  10-30 08:00  needs-admin 
-  stack handover: out      office        blog with h…  10-30 07:00  needs-admin 
+      KIND                     FROM         REASON        SUBMITTED   STATE     
+      ──────────────────────────────────────────────────────────────────────────
+> [ ] maintenance window       ana          Quiet hours…  10-30 18:…  open      
+  [ ] stack settings           ana          -             10-30 17:…  open      
+  [ ] stack settings           ana          -             10-30 16:…  open      
+  [ ] stack handover: export   control st…  -             10-30 15:…  open      
+  [ ] stack handover: import   control st…  -             10-30 14:…  open      
+  [ ] stack handover: removal  control st…  -             10-30 13:…  open      
+  [ ] stack handover: out      office       shop with h…  10-30 09:…  export-pr…
+  [ ] stack handover: in       office       shop with h…  10-30 08:…  needs-adm…
+  [ ] stack handover: out      office       blog with h…  10-30 07:…  needs-adm…
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                    ↑/↓ choose  1/9
+[ enter details ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                         ↑/↓ choose  1/9

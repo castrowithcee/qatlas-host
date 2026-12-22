@@ -169,15 +169,18 @@ scenario_tui_proposals() {
 	list_has_path "$pa" || fail "source list does not show $pa: $(qd --output json source list)"
 	docker exec "$host" test -f "$pa/notes/readme.txt" || fail 'the clone is missing in the folder of the proposal'
 	tui_wait 'applied' 30
+	tui_wait 'No open proposal is left.' 30
 	wait_for 'the proposal to be applied' 30 prop_is "$id1" applied
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
-	step 'a folder that changed between the view and the approval is refused and nothing is bound'
+	step 'Overview > Proposals lists the open proposal of the deploy service and names its number; a folder that changed between the view and the approval is refused and nothing is bound'
 	id2=$(prop_submit "$pb" "$url7")
 	[ -n "$id2" ] || fail 'the second proposal has no id'
 	prop_tui
-	tui_area deployment/proposals
+	tui_area overview/proposals
+	tui_wait 'Proposals (1)' 10
 	tui_wait 'stack folder' 15
+	tui_has 'Deployment' || fail "the page of all proposals does not name the area: $(tui_screen)"
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
 	tui_wait "path: $pb" 10
@@ -336,5 +339,27 @@ scenario_tui_proposal_kinds() {
 	done
 	out=$(qd notify remove --engine system prop-hook --yes) || fail "notify remove prop-hook failed: $out"
 	if qd --output json notify list --engine system | grep -q '"prop-hook"'; then fail 'the channel prop-hook remains'; fi
+
+	step 'two proposals are ticked in Overview > Proposals and rejected together'
+	id=$(prop_submit_kind window '{"start":"03:00"}')
+	[ -n "$id" ] || fail 'the first proposal to reject has no id'
+	prop_tui
+	id2=$(prop_submit_kind window '{"start":"04:00"}')
+	[ -n "$id2" ] || fail 'the second proposal to reject has no id'
+	tui_area overview/proposals
+	tui_send R
+	tui_wait 'Proposals (2)' 15
+	tui_send Space
+	tui_send Down
+	tui_send Space
+	tui_wait '2 selected' 10
+	tui_send x
+	tui_wait 'Reject proposals' 10
+	tui_send F2
+	tui_wait 'Reject 2 proposals?' 30
+	tui_send y
+	tui_wait 'The sequence has ended.' 60
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	[ "$(prop_state "$id")" = rejected ] && [ "$(prop_state "$id2")" = rejected ] || fail 'the two proposals are not rejected'
 	log "scenario: the proposals of a stack's settings, the window and a webhook channel were approved in the interface and applied; settings and window are back, the channel is removed"
 }

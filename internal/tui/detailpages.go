@@ -61,6 +61,14 @@ func detailSections() []kittui.NavSection {
 // the section line at every sub-tab once any has sections, which would cost the other screens a row.
 func (m *Model) frameAreas(set iconSet) []kittui.Area {
 	as := m.filterAreas(areasWith(set))
+	if n := m.openInbox(); n > 0 {
+		for i := range as {
+			if as[i].ID == areaOverview {
+				// The kit looks a title up without arguments and shows an unknown ID as it is.
+				as[i].Tabs[1].Title = kittui.TextID(m.text.Lookup(textTabProposalsCount, n))
+			}
+		}
+	}
 	if m.fwSectionsShown() {
 		for i := range as {
 			for j := range as[i].Tabs {

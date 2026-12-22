@@ -52,7 +52,7 @@ tui_menu_open() {
 	tui_screen | grep -qE 'All areas|Alle Bereiche'
 }
 
-# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security,
+# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, overview/proposals, security,
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
 # groups, folders, proposals, changes, log, updates, stations or services; monitoring/ logs or resources; deployment/
 # stacks, changes, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
@@ -63,7 +63,7 @@ tui_place() {
 	tui_has Übersicht && tp_de=1
 	tp_page=${1#*/}
 	case $1 in
-	overview) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' tp_page= ;;
+	overview | overview/*) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' ;;
 	security) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' tp_page= ;;
 	security/anomalies) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' ;;
 	backups/*) tp_icon=$tui_icon_backups tp_title=Backups ;;
@@ -106,7 +106,9 @@ tui_place() {
 	platform/areas) tp_sub='Areas|Bereiche' ;;
 	platform/profiles) tp_sub='Profiles|Profile' ;;
 	security/anomalies) tp_sub='Unusual activity|Auffälligkeiten' ;;
-	overview | security | software | network) tp_sub= ;;
+	overview) tp_sub='Overview|Übersicht' ;;
+	overview/proposals) tp_sub='Proposals|Vorschläge' ;;
+	security | software | network) tp_sub= ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	# The text to click: the title of the language on the screen.
@@ -142,11 +144,12 @@ tui_page_shown() {
 	esac
 }
 
-# tui_main_shown tells whether the main point $1 (host, security, monitoring, deployment, backups or platform; any
+# tui_main_shown tells whether the main point $1 (overview, host, security, monitoring, deployment, backups or platform; any
 # other has no sub-tab line) is shown, by the line under the main point line: the sub-tab line of that main point,
 # which names its first two pages, or the rule under the main point line where the main point has no sub-tabs.
 tui_main_shown() {
 	case $1 in
+	overview) tm_want='(Overview|Übersicht) .*(Proposals|Vorschläge)' ;;
 	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
 	security) tm_want='SSH .*Firewall' ;;
 	monitoring) tm_want='Logs .*(Alerts|Alarme)' ;;
