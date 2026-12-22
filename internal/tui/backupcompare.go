@@ -231,7 +231,8 @@ func (m *Model) missingText(english string) string {
 }
 
 var (
-	otherFirewallTool   = regexp.MustCompile(`^the old server used (.+) and this one uses (.+), so its rules do not apply$`)
+	otherFirewallTool   = regexp.MustCompile(`^the old server used (.+) and this one uses (.+), so its open ports come over with the firewall that is on here, the SSH port of this server stays open, and it comes last with a time limit$`)
+	fixedFirewallTool   = regexp.MustCompile(`^the old server used (.+) and this one uses (.+), which qhost does not change, so no port is opened$`)
 	packageOtherDistro  = regexp.MustCompile(`^the old server ran (.+) and this one runs (.+), so names, sources and files do not fit$`)
 	packageOtherVersion = regexp.MustCompile(`^the old server ran version (.+) and this one runs (.+), so packages may not fit; choose by hand$`)
 )
@@ -259,7 +260,7 @@ func (m *Model) reasonWords(english string) string {
 	if de, ok := compareFixedReasons[english]; ok {
 		return de
 	}
-	for re, tpl := range map[*regexp.Regexp]string{otherFirewallTool: compareRulesDE, packageOtherDistro: compareDistroDE, packageOtherVersion: compareVersionDE} {
+	for re, tpl := range map[*regexp.Regexp]string{otherFirewallTool: compareRulesDE, fixedFirewallTool: compareRulesFixedDE, packageOtherDistro: compareDistroDE, packageOtherVersion: compareVersionDE} {
 		if g := re.FindStringSubmatch(english); g != nil {
 			return fmt.Sprintf(tpl, g[1], g[2])
 		}

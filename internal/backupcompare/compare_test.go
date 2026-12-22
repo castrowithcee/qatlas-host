@@ -124,7 +124,7 @@ func TestPlanNamesEveryPartWithReason(t *testing.T) {
 		}
 		by[p.ID] = p
 	}
-	for id, want := range map[string]Action{"packages": ActionSkip, "firewall": ActionSkip, "etc-network": ActionSkip, "security-db": ActionRecreate, "stack:system/blog": ActionTake, "accounts": ActionMerge} {
+	for id, want := range map[string]Action{"packages": ActionSkip, "firewall": ActionMerge, "etc-network": ActionSkip, "security-db": ActionRecreate, "stack:system/blog": ActionTake, "accounts": ActionMerge} {
 		if by[id].Action != want {
 			t.Errorf("%s: %+v", id, by[id])
 		}
@@ -242,5 +242,19 @@ func TestHostPortsOnBothServersAreNoConflict(t *testing.T) {
 	old.System.OriginID = here.System.OriginID
 	if r := Compare(Input{Old: &old, Here: here}); slices.Contains(rules(r), "ports") {
 		t.Errorf("the same server: %v", rules(r))
+	}
+}
+
+func TestPlanOfAFirewallThatQhostDoesNotChange(t *testing.T) {
+	old := server(16, 100, 0)
+	old.Network.Firewall = &hostdescription.Firewall{Tool: "ufw"}
+	for tool, want := range map[string]Action{"ufw": ActionMerge, "firewalld": ActionMerge, "none": ActionMerge, "nftables": ActionSkip} {
+		here := server(16, 100, 0)
+		here.Network.Firewall = &hostdescription.Firewall{Tool: tool}
+		for _, p := range Compare(Input{Old: &old, Here: here}).Plan {
+			if p.ID == "firewall" && (p.Action != want || p.Selected != (want == ActionMerge)) {
+				t.Errorf("%s: %+v", tool, p)
+			}
+		}
 	}
 }
