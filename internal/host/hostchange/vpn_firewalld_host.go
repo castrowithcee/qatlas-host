@@ -19,8 +19,9 @@ import (
 func policyForwarding(network string) string {
 	return fmt.Sprintf("the policy %s to firewalld, which forwards traffic only inside the network %s and rejects everything else that the network "+
 		"sends through this host (firewalld reloads for it: open connections stay, what was changed in the running firewall only is made again, "+
-		"Docker writes its rules again, and no zone and no other policy changes; where Docker makes iptables drop forwarded traffic, a direct "+
-		"rule of firewalld lets the same traffic pass there)", vpnPolicy, network)
+		"Docker writes its rules again, and no other policy changes; firewalld 2 or later also gets the interface %s into its default zone, "+
+		"with the policy %s that keeps the other interfaces of the zone out of the VPN; where Docker makes iptables drop forwarded traffic, a direct "+
+		"rule of firewalld lets the same traffic pass there)", vpnPolicy, network, vpnhub.Interface, vpnGuardPolicy)
 }
 
 func (h VPNHost) setupForwarding(n netip.Prefix) string {

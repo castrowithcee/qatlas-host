@@ -23,7 +23,9 @@ type policyWorld struct {
 	drops bool
 	// failReload fails the next reload, once.
 	failReload bool
-	reloads    int
+	// version is that of firewalld.
+	version string
+	reloads int
 }
 
 type policyLayer struct {
@@ -58,6 +60,8 @@ func (f *policyWorld) run(args []string) ([]byte, error) {
 	switch {
 	case args[0] == "--reload":
 		return nil, f.reload()
+	case args[0] == "--version":
+		return []byte(f.version + "\n"), nil
 	case args[0] == "--get-default-zone":
 		return []byte("public\n"), nil
 	case args[0] == "--info-service=ssh":
@@ -101,7 +105,12 @@ func (f *policyWorld) reload() error {
 	f.reloads++
 	interfaces := f.layers[layerRuntime].objects["--zone=public"]["interfaces"]
 	f.layers[layerRuntime] = f.layers[layerPermanent].clone()
-	f.layers[layerRuntime].objects["--zone=public"]["interfaces"] = interfaces // firewalld keeps those itself
+	public := f.layers[layerRuntime].objects["--zone=public"]
+	for _, i := range interfaces { // firewalld keeps those itself
+		if !slices.Contains(public["interfaces"], i) {
+			public["interfaces"] = append(public["interfaces"], i)
+		}
+	}
 	return nil
 }
 
@@ -165,7 +174,7 @@ func change(items map[string][]string, option string) ([]byte, error) {
 		items[strings.TrimPrefix(name, "--set-")] = []string{value}
 		return nil, nil
 	}
-	for _, k := range firewalldKinds {
+	for _, k := range append(slices.Clone(firewalldKinds), struct{ list, option string }{"interfaces", "interface"}) {
 		switch name {
 		case "--add-" + k.option:
 			if !slices.Contains(items[k.list], value) {
@@ -187,7 +196,7 @@ const demoBan = `rule family="ipv4" source address="198.51.100.7" reject`
 func firewalldHost(t *testing.T, w *fwWorld, h VPNHost) (*policyWorld, VPNHost) {
 	t.Helper()
 	w.kind = "firewalld"
-	f := &policyWorld{layers: map[string]*policyLayer{}}
+	f := &policyWorld{version: "1.3.4", layers: map[string]*policyLayer{}}
 	for _, l := range []string{layerRuntime, layerPermanent} {
 		f.layers[l] = &policyLayer{objects: map[string]map[string][]string{
 			"--zone=public":     {"interfaces": {"eth0"}, "services": {"cockpit"}, "ports": {"2222/tcp"}, "forward": {"yes"}},
@@ -281,6 +290,14 @@ func checkPolicyWorld(t *testing.T, step string, f *policyWorld, internet bool) 
 			!slices.Equal(p["priority"], []string{vpnPolicyPriority}) {
 			t.Errorf("%s: policy in the %s configuration: %v", step, l, p)
 		}
+		guard, guarded := now.objects["--policy="+vpnGuardPolicy]
+		named := slices.Contains(now.objects["--zone=public"]["interfaces"], vpnhub.Interface)
+		if want := f.version[0] != '1'; guarded != want || named != want {
+			t.Errorf("%s: %s configuration of firewalld %s: guard %v, interface in the zone %v", step, l, f.version, guarded, named)
+		} else if want && (!slices.Equal(guard["rich rules"], []string{guardRule(demoNetwork)}) || !slices.Equal(guard["ingress-zones"], []string{"public"}) ||
+			!slices.Equal(guard["egress-zones"], []string{"public"})) {
+			t.Errorf("%s: guard in the %s configuration: %v", step, l, guard)
+		}
 		if !slices.Equal(now.direct, direct) {
 			t.Errorf("%s: direct rules in the %s configuration: %v, want %v", step, l, now.direct, direct)
 		}
@@ -288,10 +305,13 @@ func checkPolicyWorld(t *testing.T, step string, f *policyWorld, internet bool) 
 }
 
 func TestVPNHubUnderFirewalldAndItsUndo(t *testing.T) {
-	for name, drops := range map[string]bool{"iptables accepts": false, "Docker drops": true} {
+	for name, c := range map[string]struct {
+		drops   bool
+		version string
+	}{"iptables accepts": {false, "1.3.4"}, "Docker drops": {true, "1.3.4"}, "firewalld 2": {true, "2.4.3"}} {
 		t.Run(name, func(t *testing.T) {
 			w, f, r := newVPNFirewalldFixture(t)
-			f.drops = drops
+			f.drops, f.version = c.drops, c.version
 			before := f.snapshot()
 			e := applyOK(t, r, ActionVPNHubSetup, setupArgs...)
 			checkPolicyWorld(t, "setup", f, false)
@@ -324,7 +344,13 @@ func TestVPNHubUnderFirewalldRefusesBeforeAnythingChanges(t *testing.T) {
 		want    string
 	}{
 		"policy is there": {func(f *policyWorld) { f.layers[layerPermanent].objects["--policy="+vpnPolicy] = map[string][]string{} }, "did not make"},
-		"port is open":    {func(f *policyWorld) { f.open(layerRuntime, "51820/udp"); f.open(layerPermanent, "51820/udp") }, "already open"},
+		"guard is there": {func(f *policyWorld) {
+			f.layers[layerPermanent].objects["--policy="+vpnGuardPolicy] = map[string][]string{}
+		}, "did not make"},
+		"interface in a zone": {func(f *policyWorld) {
+			f.layers[layerRuntime].objects["--zone=public"]["interfaces"] = []string{"eth0", vpnhub.Interface}
+		}, "out of the zone first"},
+		"port is open": {func(f *policyWorld) { f.open(layerRuntime, "51820/udp"); f.open(layerPermanent, "51820/udp") }, "already open"},
 		"port in a range": {func(f *policyWorld) {
 			f.open(layerRuntime, "51000-52000/udp")
 			f.open(layerPermanent, "51000-52000/udp")
