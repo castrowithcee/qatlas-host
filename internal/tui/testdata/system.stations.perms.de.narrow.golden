@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
+────────────────────────────────────────────────────────────────────────────────
+  Berechtigungen der Leitstelle lab                                             
+                                                                                
+  GRUPPE    ZUSTAND  BIS                                                        
+  ──────────────────────                                                        
+> services  aus      -                                                          
+  Zugang    nie      -                                                          
+                                                                                
+    Dienste dieses Hosts neu starten, außer denen, von denen der Zugang zu ihm  
+    oder sein Schutz abhängt, etwa SSH, ein VPN oder die Firewall.              
+                                                                                
+  Ohne Freigabe ausgeführt                                                      
+    2026-10-27 08:15  service.restart  erledigt                                 
+    2026-10-26 08:15  service.restart  unklar                                   
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]   
+[ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Auswählen  1/2

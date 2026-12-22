@@ -23,6 +23,16 @@ func notSetUp(keys ...string) func(*testing.T, *Model) {
 	}
 }
 
+// stationPermissionsCase is the view of what one control station may run.
+func stationPermissionsCase() screenCase {
+	return screenCase{id: "host/stations/permissions", open: func(t *testing.T, m *Model) {
+		send(m, "go:system")
+		m.stationGrants, m.hostLog = fakeGrants{}, demoRuns()
+		toStationsPage(t, m, demoStations())
+		send(m, "down", "enter")
+	}}
+}
+
 // stateCases are the states of an area, a tab or the stack detail that cover its page, and the findings of the
 // doctor: every ID of helpStateTable and the doctor. A screen that is a dialog or a form over a page is a window.
 func stateCases() []screenCase {
@@ -71,6 +81,7 @@ func stateCases() []screenCase {
 		{id: "deployment/proposals/preview", backend: proposalBackend, open: pressKeys("go:proposals", "enter")},
 		{id: "overview/proposals/preview", backend: proposalBackend, open: pressKeys("go:inbox", "enter")},
 		{id: "deployment/proposals/handover", backend: handoverBackend, open: pressKeys(seq(keys("go:proposals"), slices.Repeat(keys("down"), hovFirstRow+4), keys("enter"))...)},
+		stationPermissionsCase(),
 		{id: "host/users/pick", open: pressKeys("go:system", "enter")},
 		{id: "host/folders/rights", open: pressKeys("tab:host/folders", "i")},
 		{id: "host/folders/preview", open: pressKeys(preview...)},

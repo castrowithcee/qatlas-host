@@ -64,6 +64,9 @@ type settingsForm struct {
 	hprop *hostProposalDetail
 	// engine is the deploy service a window form sets the own window of; empty for the host window.
 	engine string
+	// station is what a form of Host > Control stations is about: the group to turn on, or the role the invitation
+	// showed last.
+	station string
 	// titleArg is the name of the host the title of the form names.
 	titleArg string
 	// file is the archive file a restore from a file reads.
@@ -428,6 +431,7 @@ func (m *Model) formKeyStep(msg tea.KeyPressMsg) tea.Cmd {
 
 // formAct runs what a key or a click of the form reported; done is false where the form did not take it.
 func (m *Model) formAct(act kittui.ActionID, handled bool) (cmd tea.Cmd, done bool) {
+	m.resetOwnServer()
 	switch {
 	case act == actSave && handled:
 		return m.submitForm(), true
