@@ -94,8 +94,8 @@ jobs:
   # Targeted scenarios: each entry runs its sections only when a pull request changes a path matching its
   # pattern. The sections of the update path run on changes to that path, the sections of the TUI on changes to
   # internal/tui/, e2e/ or go.mod, source-git on changes to the code of the sources and of the git access,
-  # restore-host and restore-state on changes to the restore of a host and to e2e/lib/. The full scenario runs only in
-  # the final check.
+  # restore-host and restore-state on changes to the restore of a host and to e2e/lib/, restore-access also on changes to
+  # the firewall, to the deadline of a change and to the control stations. The full scenario runs only in the final check.
   scenarios:
     name: scenarios (${{ matrix.part }})
     runs-on: ubuntu-latest
@@ -138,6 +138,9 @@ jobs:
           - part: restore-state
             sections: restore-state
             paths: '^(internal/(hostrestore|hostvault|host/(oldaccounts|ownermap))/|internal/host/hostchange/backup_(restore|origin)|internal/cli/backup_restore|e2e/sections/(restore-(host|state)|stack-move)\.sh$|e2e/lib/)'
+          - part: restore-access
+            sections: restore-access
+            paths: '^(internal/(hostrestore|stationdial|stationquery|host/hostfirewall)/|internal/host/hostchange/(backup_(restore|origin)|firewall_(enable|firewalld|openings|ufw)|revert|ssh_harden|station)|internal/host/roothelper/revert|internal/cli/(backup_restore|hostchange_confirm)|e2e/sections/(restore-(host|access)|stack-(move|handover)|control|firewalld)\.sh$|e2e/lib/)'
     steps:
       # Full history: the changed paths are read against the base, and old-release builds old releases from tags.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

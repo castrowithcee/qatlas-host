@@ -301,6 +301,7 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
 		RegisterNetworkActions,
 		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },
+		func(r *Registry) error { return RegisterFirewallRestoreAction(r, fw) },
 		RegisterRouteActions,
 		func(r *Registry) error { return RegisterSSHExternalActions(r, VPNHost{Firewall: fw}) },
 	} {

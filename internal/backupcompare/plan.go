@@ -35,7 +35,7 @@ const (
 	kindForeign       // belongs to the old server: skipped unless the snapshot comes from this server
 	kindPackage       // needs the same distribution
 	kindDocker        // needs an engine on the old server
-	kindFirewall      // needs the same firewall tool
+	kindFirewall      // needs a firewall on the old server and one here that qhost changes
 	kindSELinux
 )
 
@@ -206,7 +206,14 @@ func firewallPart(p *Part, old *hostdescription.Description, here hostdescriptio
 	switch {
 	case old.Network.Firewall == nil:
 		p.skip("the old server had no firewall rules in the description")
-	case here.Network.Firewall != nil && old.Network.Firewall.Tool != here.Network.Firewall.Tool:
-		p.skip("the old server used " + Mask(old.Network.Firewall.Tool) + " and this one uses " + Mask(here.Network.Firewall.Tool) + ", so its rules do not apply")
+	case here.Network.Firewall == nil || old.Network.Firewall.Tool == here.Network.Firewall.Tool:
+	default:
+		used := "the old server used " + Mask(old.Network.Firewall.Tool) + " and this one uses " + Mask(here.Network.Firewall.Tool)
+		// restore-firewall opens ports with ufw or firewalld only, which a host without a firewall can turn on.
+		if t := here.Network.Firewall.Tool; t != "ufw" && t != "firewalld" && t != "none" {
+			p.skip(used + ", which qhost does not change, so no port is opened")
+			return
+		}
+		p.Reason = used + ", so its open ports come over with the firewall that is on here, the SSH port of this server stays open, and it comes last with a time limit"
 	}
 }

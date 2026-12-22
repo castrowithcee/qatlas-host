@@ -90,3 +90,11 @@ func confirmFailed(id string, err error) error {
 	}
 	return hostError("host confirm", err)
 }
+
+// showRevertAt says how a change with a deadline is confirmed.
+func showRevertAt(c *cobra.Command, e hostchange.Entry) {
+	if !e.RevertAt.IsZero() {
+		fmt.Fprintf(c.ErrOrStderr(), "Unless it is confirmed from a new SSH login with 'sudo qhost host confirm %s', the root helper takes the change back at %s.\n",
+			e.ID, e.RevertAt.Format(time.RFC3339))
+	}
+}

@@ -120,7 +120,10 @@ func TestBackupCompareGermanKnowsWhatTheComparisonReports(t *testing.T) {
 	old := hostdescription.Description{Format: hostdescription.Format, System: hostdescription.System{Architecture: "amd64", OriginID: "aa",
 		Distribution: &hostdescription.Distribution{ID: "debian", Version: "12"}}, Software: hostdescription.Software{PackageManager: "apt",
 		Engines: []hostdescription.Engine{{ID: "system", Version: "27.1.0"}}}, Network: hostdescription.Network{Firewall: &hostdescription.Firewall{Tool: "ufw"}}}
-	for _, in := range []backupcompare.Input{{Here: here}, {Old: &old, Here: here}} {
+	other, nft := here, here
+	other.Network.Firewall = &hostdescription.Firewall{Tool: "firewalld"}
+	nft.Network.Firewall = &hostdescription.Firewall{Tool: "nftables"}
+	for _, in := range []backupcompare.Input{{Here: here}, {Old: &old, Here: here}, {Old: &old, Here: other}, {Old: &old, Here: nft}} {
 		report := backupcompare.Compare(in)
 		for _, p := range report.Plan {
 			if _, ok := comparePartNames[p.ID]; !ok && !strings.HasPrefix(p.ID, "stack:") {

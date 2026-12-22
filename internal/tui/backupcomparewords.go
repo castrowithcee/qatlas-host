@@ -114,7 +114,8 @@ var compareFixedReasons = map[string]string{
 
 // The reasons with the names of the two servers, as the comparison words them, in German.
 const (
-	compareRulesDE   = "der alte Server nutzte %s und dieser nutzt %s, daher gelten seine Regeln nicht"
-	compareDistroDE  = "der alte Server nutzte %s und dieser nutzt %s, daher passen Namen, Quellen und Dateien nicht"
-	compareVersionDE = "der alte Server nutzte Version %s und dieser nutzt %s, daher passen Pakete womöglich nicht: Wähle von Hand"
+	compareRulesDE      = "der alte Server nutzte %s und dieser nutzt %s, daher werden seine offenen Ports mit der Firewall übernommen, die hier an ist. Der SSH-Port dieses Servers bleibt offen, der Schritt kommt zuletzt und hat eine Frist"
+	compareRulesFixedDE = "der alte Server nutzte %s und dieser nutzt %s, die qhost nicht ändert, daher wird kein Port geöffnet"
+	compareDistroDE     = "der alte Server nutzte %s und dieser nutzt %s, daher passen Namen, Quellen und Dateien nicht"
+	compareVersionDE    = "der alte Server nutzte Version %s und dieser nutzt %s, daher passen Pakete womöglich nicht: Wähle von Hand"
 )

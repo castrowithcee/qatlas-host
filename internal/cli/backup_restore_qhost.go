@@ -62,8 +62,8 @@ func newBackupRestoreQhostCommand(program *cobracli.Program, secrets *redact.Red
 		}
 		return json.Marshal(in)
 	}
-	cmd := newSecretRestoreStepCommand(program, "restore-qhost", "Bring the state, the vault and the configuration of qhost back from a snapshot (needs root)",
-		backupRestoreQhostLong, hostchange.ActionBackupRestoreQhost, step, secret)
+	cmd := newRestoreStepWith(program, "restore-qhost", "Bring the state, the vault and the configuration of qhost back from a snapshot (needs root)",
+		backupRestoreQhostLong, hostchange.ActionBackupRestoreQhost, step, restoreOptions{secret: secret})
 	cmd.Flags().BoolVar(&recovery, "recovery-key", false, "open the vault with its recovery key instead of the passphrase")
 	cmd.Flags().BoolVar(&stdin, "stdin", false, "read the secret of the vault from standard input, for a program that hands it over")
 	return cmd
