@@ -40,6 +40,8 @@ var revertCaps = []int{unix.CAP_AUDIT_WRITE, unix.CAP_CHOWN, unix.CAP_DAC_OVERRI
 // socket, so the helper opens no connection.
 const revertService = `[Unit]
 Description=qhost: take back change %[1]s after its deadline
+# A change of firewalld is taken back through its daemon, also at the next start.
+After=firewalld.service
 
 [Service]
 Type=oneshot

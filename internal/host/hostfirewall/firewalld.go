@@ -119,6 +119,29 @@ func FirewalldServices(ctx context.Context, env Env, zone string, permanent bool
 	return strings.Fields(string(out)), nil
 }
 
+// FirewalldServiceInfo lists what a service opens: its ports, its protocols and the services it includes.
+func FirewalldServiceInfo(ctx context.Context, env Env, service string) (ports, protocols, includes []string, err error) {
+	if !serviceName.MatchString(service) {
+		return nil, nil, nil, fmt.Errorf("%q is no service of firewalld", service)
+	}
+	info, err := env.Run(ctx, FirewallCmd, "--info-service="+service)
+	if err != nil {
+		return nil, nil, nil, fmt.Errorf("firewall-cmd --info-service: %w", err)
+	}
+	for _, line := range strings.Split(string(info), "\n") {
+		name, values, _ := strings.Cut(strings.TrimSpace(line), ":")
+		switch name {
+		case "ports":
+			ports = strings.Fields(values)
+		case "protocols":
+			protocols = strings.Fields(values)
+		case "includes":
+			includes = strings.Fields(values)
+		}
+	}
+	return ports, protocols, includes, nil
+}
+
 // FirewalldServicePorts lists the ports a service opens.
 func FirewalldServicePorts(ctx context.Context, env Env, service string) ([]string, error) {
 	if !serviceName.MatchString(service) {

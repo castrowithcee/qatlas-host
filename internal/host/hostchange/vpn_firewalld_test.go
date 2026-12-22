@@ -60,6 +60,10 @@ func (f *policyWorld) run(args []string) ([]byte, error) {
 		return nil, f.reload()
 	case args[0] == "--get-default-zone":
 		return []byte("public\n"), nil
+	case args[0] == "--info-service=ssh":
+		return []byte("ssh\n  ports: 22/tcp\n  includes: \n"), nil
+	case args[0] == "--info-service=cockpit":
+		return []byte("cockpit\n  ports: 9090/tcp\n"), nil
 	case args[0] == "--list-all-zones":
 		return l.list("--zone="), nil
 	case args[0] == "--list-all-policies":
@@ -139,7 +143,20 @@ func (l *policyLayer) directRule(args []string) ([]byte, error) {
 
 func change(items map[string][]string, option string) ([]byte, error) {
 	name, value, _ := strings.Cut(option, "=")
+	// firewalld splits a range around a removed port and joins it again when the port comes back.
+	switch {
+	case name == "--remove-port" && !slices.Contains(items["ports"], value):
+		port, _, _ := hostfirewall.FirewalldPort(value)
+		items["ports"] = withoutPort(items["ports"], port)
+		return nil, nil
+	case name == "--add-port" && value == "2222/tcp" && slices.Contains(items["ports"], "2000-2221/tcp"):
+		items["ports"] = slices.DeleteFunc(items["ports"], func(p string) bool { return p == "2000-2221/tcp" || p == "2223-3000/tcp" })
+		items["ports"] = append(items["ports"], "2000-3000/tcp")
+		return nil, nil
+	}
 	switch name {
+	case "--list-rich-rules":
+		return []byte(strings.Join(items["rich rules"], "\n") + "\n"), nil
 	case "--list-ports":
 		return []byte(strings.Join(items["ports"], " ") + "\n"), nil
 	case "--list-services":

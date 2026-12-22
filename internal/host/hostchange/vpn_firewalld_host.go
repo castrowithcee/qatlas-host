@@ -159,8 +159,7 @@ func (h VPNHost) noFirewalldRuleFor(ctx context.Context, iface string) error {
 		}
 		if z := hostfirewall.FirewalldZoneOf(zones, iface); z != "" {
 			return Refusef("firewalld has the interface %s in the zone %s (%s configuration), which would no longer apply after the rename to %s; "+
-				"take it out of the zone first with firewall-cmd --remove-interface, and add %s to the zone where its rules must stay", iface, z, l,
-				vpnhub.Interface, vpnhub.Interface)
+				"take it out of the zone first", iface, z, l, vpnhub.Interface)
 		}
 		out, err := h.Firewall.Env.Run(ctx, hostfirewall.FirewallCmd, layerArgs(l, "--direct", "--get-all-rules")...)
 		if err != nil {

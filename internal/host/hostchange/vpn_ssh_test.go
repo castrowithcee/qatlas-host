@@ -197,7 +197,6 @@ func TestSSHCloseExternalRefusals(t *testing.T) {
 		"no vpn": {func(f *sshExtFixture) { _ = os.Remove(f.w.path(vpnhub.StatePath)) }, []string{vpnNet},
 			"neither the hub nor a member"},
 		"vpn down":    {func(f *sshExtFixture) { _ = os.Remove(f.w.path("sys/class/net/" + vpnhub.Interface)) }, []string{vpnNet}, "VPN is down"},
-		"firewalld":   {func(f *sshExtFixture) { f.w.kind = "firewalld" }, []string{vpnNet}, "firewalld"},
 		"no firewall": {func(f *sshExtFixture) { f.w.kind = "none" }, []string{vpnNet}, "ufw"},
 		"two ports":   {func(f *sshExtFixture) { f.w.sshPorts = []int{22, 2222} }, []string{vpnNet}, "single port"},
 		"port unknown": {func(f *sshExtFixture) { f.w.sshPorts, f.w.sshErr = nil, errors.New("no sshd") }, []string{vpnNet},
