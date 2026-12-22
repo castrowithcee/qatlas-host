@@ -98,3 +98,49 @@ func TestWhatAStationMayRunNamesContainersOnlyWhereItMayRestartThem(t *testing.T
 		t.Errorf("%d stacks, more %v", len(got.Stacks), got.More)
 	}
 }
+
+func TestNoEngineHidesTheOrdersOfAnother(t *testing.T) {
+	now := time.Now()
+	list := func(engine string, n int, started func(i int) time.Time) StationStackOrdersResult {
+		var r StationStackOrdersResult
+		for i := range n {
+			r.Orders = append(r.Orders, StationOrder{Number: fmt.Sprintf("%032x", i), Action: GrantActionStackRestart, Args: []string{engine, "web"},
+				State: StationOrderDone, Started: started(i)})
+		}
+		return r.Checked(engine)
+	}
+	future := list("rootless:mallory", StationMaxOrders, func(i int) time.Time { return now.Add(time.Hour) })
+	if future.Orders[0].Started.After(now) || future.More {
+		t.Fatalf("%+v", future)
+	}
+	for name, noise := range map[string]StationStackOrdersResult{"future": future,
+		"now": list("rootless:mallory", StationMaxOrders, func(int) time.Time { return time.Now() })} {
+		got := StationStackOrdersResult{Orders: []StationOrder{}}.Join(noise).
+			Join(list(EngineSystem, 3, func(i int) time.Time { return now.Add(-time.Duration(i+1) * time.Hour) })).
+			Join(list("rootless:alice", 1, func(int) time.Time { return now.Add(-24 * time.Hour) })).CheckedHost()
+		seen := map[string]int{}
+		for i, o := range got.Orders {
+			seen[o.Args[0]]++
+			if i > 0 && o.Started.After(got.Orders[i-1].Started) {
+				t.Errorf("%s: order %d is not in its place", name, i)
+			}
+		}
+		if len(got.Orders) != StationMaxOrders || !got.More || seen[EngineSystem] != 3 || seen["rootless:alice"] != 1 {
+			t.Errorf("%s: %v of %d, more %v", name, seen, len(got.Orders), got.More)
+		}
+	}
+}
+
+func TestNoEngineHidesTheStacksOfAnother(t *testing.T) {
+	stacks := func(engine, prefix string, n int) StationStackAllowedResult {
+		var r StationStackAllowedResult
+		for i := range n {
+			r.Stacks = append(r.Stacks, StationStackAllowed{Stack: fmt.Sprintf("%s%d", prefix, i), Actions: []string{GrantActionStackRestart}})
+		}
+		return r.Checked(engine)
+	}
+	may := stacks("rootless:mallory", "a", MaxStationStacks).Join(stacks(EngineSystem, "web", 2))
+	if len(may.Stacks) != MaxStationStacks || !may.More || may.Stacks[MaxStationStacks-1].Engine != EngineSystem || may.Stacks[MaxStationStacks-2].Engine != EngineSystem {
+		t.Errorf("%d stacks, more %v, last %+v", len(may.Stacks), may.More, may.Stacks[len(may.Stacks)-1])
+	}
+}

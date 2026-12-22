@@ -86,10 +86,12 @@ func StackOrderOf(action string, args []string) (StackOrder, bool) {
 }
 
 // StationStackOrdersResult answers StationStackOrdersCommand, the newest order first. The first argument of an order is its
-// engine, see StackOrder.Args. Unanswered says that a deploy service did not answer.
+// engine, see StackOrder.Args. Unanswered says that a deploy service did not answer, More that orders beyond
+// StationMaxOrders were left out.
 type StationStackOrdersResult struct {
 	Orders     []StationOrder `json:"orders"`
 	Unanswered bool           `json:"unanswered,omitempty"`
+	More       bool           `json:"more,omitempty"`
 }
 
 var (
@@ -107,8 +109,15 @@ func (r StationOrderResult) Checked(number string) (StationOrderResult, bool) {
 	return out, ValidStationOrderNumber(number) && r.Number == number && slices.Contains(stationOrderStates, r.State)
 }
 
-// Checked returns r as the answer of the deploy service of engine with the valid orders for its stacks only.
+// Checked returns r as the answer of the deploy service of engine with the valid orders for its stacks only. It runs on the
+// same clock, so a start in the future is none and comes last.
 func (r StationStackOrdersResult) Checked(engine string) StationStackOrdersResult {
+	r.Orders = slices.Clone(r.Orders)
+	for i, o := range r.Orders {
+		if o.Started.After(time.Now()) {
+			r.Orders[i].Started = time.Time{}
+		}
+	}
 	return r.checked(func(e string) bool { return e == engine })
 }
 
@@ -118,7 +127,7 @@ func (r StationStackOrdersResult) CheckedHost() StationStackOrdersResult {
 }
 
 func (r StationStackOrdersResult) checked(own func(engine string) bool) StationStackOrdersResult {
-	out := StationStackOrdersResult{Orders: []StationOrder{}, Unanswered: r.Unanswered}
+	out := StationStackOrdersResult{Orders: []StationOrder{}, Unanswered: r.Unanswered, More: r.More}
 	for _, o := range r.Orders {
 		target, ok := StackOrderOf(o.Action, o.Args)
 		res, valid := StationOrderResult{Number: o.Number, State: o.State, Reason: o.Reason}.Checked(o.Number)
@@ -136,16 +145,40 @@ func (r StationStackOrdersResult) checked(own func(engine string) bool) StationS
 
 // Join adds the orders of other to r.
 func (r StationStackOrdersResult) Join(other StationStackOrdersResult) StationStackOrdersResult {
-	return StationStackOrdersResult{Orders: append(slices.Clip(r.Orders), other.Orders...), Unanswered: r.Unanswered || other.Unanswered}.bounded()
+	return StationStackOrdersResult{Orders: append(slices.Clip(r.Orders), other.Orders...), Unanswered: r.Unanswered || other.Unanswered,
+		More: r.More || other.More}.bounded()
 }
 
-// bounded orders the orders, the newest first, and leaves those beyond StationMaxOrders out.
+// bounded orders the orders, the newest first, and leaves those beyond StationMaxOrders out, see shared.
 func (r StationStackOrdersResult) bounded() StationStackOrdersResult {
 	slices.SortStableFunc(r.Orders, func(a, b StationOrder) int {
 		return cmp.Or(b.Started.Compare(a.Started), strings.Compare(a.Number, b.Number))
 	})
-	r.Orders = r.Orders[:min(len(r.Orders), StationMaxOrders)]
+	kept, cut := shared(r.Orders, StationMaxOrders, func(o StationOrder) string { return o.Args[0] })
+	r.Orders, r.More = kept, r.More || cut
 	return r
+}
+
+// shared keeps max entries of list and their order and tells whether it left any out. Every engine keeps its first ones in
+// turn, so a rootless instance with many, whose user is not trusted, hides none of another engine.
+func shared[T any](list []T, limit int, engineOf func(T) string) (kept []T, cut bool) {
+	if len(list) <= limit {
+		return list, false
+	}
+	type place struct{ turn, at int }
+	places, seen := make([]place, len(list)), map[string]int{}
+	for i, x := range list {
+		engine := engineOf(x)
+		places[i] = place{seen[engine], i}
+		seen[engine]++
+	}
+	slices.SortStableFunc(places, func(a, b place) int { return cmp.Compare(a.turn, b.turn) })
+	places = places[:limit]
+	slices.SortFunc(places, func(a, b place) int { return cmp.Compare(a.at, b.at) })
+	for _, p := range places {
+		kept = append(kept, list[p.at])
+	}
+	return kept, true
 }
 
 // MaxStationStackContainers bounds the containers of one stack in a StationStackAllowed.
@@ -218,8 +251,7 @@ func (r StationStackAllowedResult) bounded() StationStackAllowedResult {
 	slices.SortStableFunc(r.Stacks, func(a, b StationStackAllowed) int {
 		return cmp.Or(strings.Compare(a.Stack, b.Stack), strings.Compare(a.Engine, b.Engine))
 	})
-	if len(r.Stacks) > MaxStationStacks {
-		r.Stacks, r.More = r.Stacks[:MaxStationStacks], true
-	}
+	kept, cut := shared(r.Stacks, MaxStationStacks, func(s StationStackAllowed) string { return s.Engine })
+	r.Stacks, r.More = kept, r.More || cut
 	return r
 }
