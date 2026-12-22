@@ -8,6 +8,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostlogs"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // fillLogs builds the lists of the page from what was read last, with the translator of now, and keeps cursor and
@@ -68,7 +69,7 @@ func refill(l **kittui.List, fresh *kittui.List, items []kittui.ListItem) error 
 		return err
 	}
 	if *l != nil {
-		remember(*l).restore(fresh)
+		tuiparts.Remember(*l).Restore(fresh)
 	}
 	*l = fresh
 	return nil

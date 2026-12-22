@@ -2,7 +2,8 @@
 # Section access: the action log of the deploy service, standing grants and the proposal of a grant. qhost host
 # firewall names the firewall of the host and lists a port that a container publishes with its engine, for root and for
 # the administrator without sudo. host apply firewall.open and firewall.close change ufw, which the section turns on
-# itself and puts back off, without rules, before it checks anything.
+# itself and puts back off, without rules, before it checks anything. On the Rocky Linux hosts, which have firewalld and
+# no ufw, access-firewalld.sh takes the place of the steps with ufw.
 # Needs deploy: demo-stack and demo-cache deployed and running.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -41,7 +42,7 @@ scenario_deploy_audit() {
 scenario_grants() {
 	step 'grant add without --confirm shows the plan and stores nothing'
 	ensure_user e2e-grantee
-	docker exec "$host" usermod -aG qhost,sudo e2e-grantee || fail 'cannot make e2e-grantee an administrator of the group qhost'
+	docker exec "$host" usermod -aG "qhost,$(admin_group)" e2e-grantee || fail 'cannot make e2e-grantee an administrator of the group qhost'
 	if out=$(as_admin 'sudo qhost grant add e2e-grantee stack.restart demo-stack 2>&1 </dev/null'); then fail "grant add without --confirm succeeded: $out"; fi
 	printf '%s' "$out" | grep -q 'e2e-grantee' || fail "the plan does not name the user: $out"
 	printf '%s' "$out" | grep -q 'stack.restart' || fail "the plan does not name the action: $out"
@@ -210,6 +211,10 @@ fwp_restore() {
 # the port from the list, and undo of the opening takes the rule back. ufw is turned off and reset before anything is
 # checked, so a failed check leaves no active firewall to the later sections.
 scenario_firewall_open() {
+	[ "$host_os" = debian ] || {
+		fwa_open
+		return 0
+	}
 	step 'ufw is turned on and a port is opened with a reason, closed, and the opening undone'
 	fwp_port=18082 fwp_reason='e2e demo web port'
 	fwp_restore
@@ -274,6 +279,10 @@ fwr_taken_back() {
 # open ports as before and the revert services ended without an error. Both deadlines run side by side, so the wait is
 # one. The units, the rules and the list are put back before anything is checked.
 scenario_firewall_revert() {
+	[ "$host_os" = debian ] || {
+		fwa_revert
+		return 0
+	}
 	step 'ufw is on, and a port opened and a port closed with a deadline of a minute are taken back at the deadline'
 	fwr_a=18085 fwr_b=18086 fwr_reason='e2e revert port'
 	fwp_restore
@@ -350,20 +359,9 @@ fwt_restore() {
 	fwt_setup_id='' fwt_off_id='' fwt_installed=''
 }
 
-# scenario_firewall_takeover proves the takeover of rules that nftables holds: qhost host firewall maps them to ufw, the
-# first step turns ufw on with them, and the second step, made with a deadline and never confirmed, turns the other
-# firewall off and is taken back at the deadline, so its chain is there again with its rule. nftables is installed from
-# the local package source where the host lacks it. The host is put back as found before anything is checked.
-scenario_firewall_takeover() {
-	step 'rules of nftables are taken over into ufw, and the step that turns nftables off is taken back at its deadline'
-	fwt_setup_id='' fwt_off_id='' fwt_installed=''
-	fwp_restore
-	if ! docker exec "$host" sh -c 'command -v nft >/dev/null'; then
-		packages_provide_updates || fail 'cannot refresh the local package source'
-		fwt_installed=1
-		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get install -y -q nftables >/dev/null || { fwt_restore; fail 'cannot install nftables from the local package source'; }
-	fi
-	docker exec -i "$host" nft -f - <<EOF || { fwt_restore; fail 'cannot load the nftables rules on the simulated host'; }
+# fwt_load loads the rules of the other firewall: a table of nftables that drops all but SSH and port 18090.
+fwt_load() {
+	docker exec -i "$host" nft -f - <<EOF
 table inet qhost_e2e {
 	chain input {
 		type filter hook input priority filter; policy drop;
@@ -374,6 +372,26 @@ table inet qhost_e2e {
 	}
 }
 EOF
+}
+
+# scenario_firewall_takeover proves the takeover of rules that nftables holds: qhost host firewall maps them to ufw, the
+# first step turns ufw on with them, and the second step, made with a deadline and never confirmed, turns the other
+# firewall off and is taken back at the deadline, so its chain is there again with its rule. nftables is installed from
+# the local package source where the host lacks it. The host is put back as found before anything is checked.
+scenario_firewall_takeover() {
+	[ "$host_os" = debian ] || {
+		fwa_takeover
+		return 0
+	}
+	step 'rules of nftables are taken over into ufw, and the step that turns nftables off is taken back at its deadline'
+	fwt_setup_id='' fwt_off_id='' fwt_installed=''
+	fwp_restore
+	if ! docker exec "$host" sh -c 'command -v nft >/dev/null'; then
+		packages_provide_updates || fail 'cannot refresh the local package source'
+		fwt_installed=1
+		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get install -y -q nftables >/dev/null || { fwt_restore; fail 'cannot install nftables from the local package source'; }
+	fi
+	fwt_load || { fwt_restore; fail 'cannot load the nftables rules on the simulated host'; }
 	report=$(as_admin 'sudo qhost --output json host firewall 2>&1') || { fwt_restore; fail "host firewall failed: $report"; }
 	printf '%s' "$report" | jq -e '.takeover.ready == true and (.takeover.allows | map(.low) | sort == [22, 18090])' >/dev/null ||
 		{ fwt_restore; fail "the takeover of the nftables rules is not ready with ports 22 and 18090: $report"; }
@@ -431,6 +449,7 @@ fwc_restore() {
 # until firewall.open opens it, and the undo of the setup takes the block away. The containers and the rules are
 # removed before anything is checked, so a failed check leaves nothing to the later sections.
 scenario_firewall_containers() {
+	[ "$host_os" = debian ] || { log 'scenario: firewall.containers under firewalld is proved by the section firewalld-containers'; return 0; }
 	step 'firewall.containers keeps the published port reachable, keeps a new one closed until it is opened, and the undo removes the block'
 	image=registry.$domain/demo/app:1.0.0
 	fwc_client=$prefix-fwc-client fwc_ct_a=$prefix-fwc-a fwc_ct_b=$prefix-fwc-b fwc_a=18083 fwc_b=18084 fwc_reason=published\ by\ Docker

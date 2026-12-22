@@ -1,8 +1,7 @@
 package tui
 
 import (
-	"strconv"
-
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
@@ -64,16 +63,5 @@ func itemIDs(rows []stackRow) []kittui.ItemID {
 
 // uniqueIDs is itemIDs for any names.
 func uniqueIDs(names []string) []kittui.ItemID {
-	ids := make([]kittui.ItemID, len(names))
-	used := map[kittui.ItemID]bool{}
-	for i, name := range names {
-		base := kittui.Escape(name)
-		id := kittui.ItemID(base)
-		for n := 2; used[id] || id == ""; n++ {
-			id = kittui.ItemID(base + "#" + strconv.Itoa(n))
-		}
-		used[id] = true
-		ids[i] = id
-	}
-	return ids
+	return tuiparts.UniqueIDs(names)
 }

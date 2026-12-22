@@ -1,7 +1,7 @@
 #!/bin/sh
 # Section base: from the simulated host, the demo stacks repository is cloned over SSH and a commit is pushed; the
-# demo image tags are checked and a demo container turns unhealthy on purpose. The package source on disk offers apt
-# a security update without the internet, and automatic updates are off. The rootless Docker engine of a test
+# demo image tags are checked and a demo container turns unhealthy on purpose. The package source on disk offers the
+# package manager a security update without the internet, and automatic updates are off. The rootless Docker engine of a test
 # user runs without a login session, starts a container from the registry mirror under a sub-UID of the user, and the
 # system engine does not see that container. The Docker integration tests of the deployer run inside the host.
 # Needs no other section.
@@ -58,6 +58,11 @@ scenario_environment() {
 # are installed, automatic updates are off, and apt offers the new dummy packages without the internet, the one
 # of the security suite as such.
 scenario_package_source() {
+	case $host_os in rocky*)
+		package_source_dnf
+		return 0
+		;;
+	esac
 	step 'ACL tools and unattended-upgrades are installed, automatic updates are off'
 	docker exec "$host" sh -c 'command -v getfacl && command -v setfacl && command -v unattended-upgrade' >/dev/null ||
 		fail 'getfacl, setfacl or unattended-upgrade is missing on the host'
@@ -78,6 +83,31 @@ scenario_package_source() {
 		fail 'the dummy packages are still upgradable after the reset'
 }
 
+# package_source_dnf is scenario_package_source on a Rocky host, with dnf-automatic in place of unattended-upgrades.
+package_source_dnf() {
+	step 'ACL tools and dnf-automatic are installed, automatic updates are off'
+	docker exec "$host" sh -c 'command -v getfacl && command -v setfacl && command -v dnf-automatic' >/dev/null ||
+		fail 'getfacl, setfacl or dnf-automatic is missing on the host'
+	for unit in dnf-automatic.timer dnf-automatic-install.timer dnf-automatic-download.timer dnf-automatic-notifyonly.timer; do
+		[ "$(docker exec "$host" systemctl is-enabled "$unit" 2>&1)" = disabled ] || fail "$unit is not disabled"
+	done
+	docker exec "$host" test ! -e /etc/dnf/qhost-automatic.conf || fail 'automatic updates are configured'
+
+	step 'dnf lists the security update of the local package source without the internet'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	got=$(docker exec "$host" dnf -q --cacheonly updateinfo list --security 2>/dev/null)
+	printf '%s' "$got" | grep -q ' qhost-e2e-security-1\.1-1\.noarch' ||
+		fail "dnf does not list qhost-e2e-security as a security update: $got"
+	got=$(docker exec "$host" dnf -q --cacheonly repoquery --upgrades --queryformat '%{name} %{version} %{reponame}\n' 2>/dev/null)
+	for p in qhost-e2e-security qhost-e2e-regular; do
+		printf '%s\n' "$got" | grep -qx "$p 1\.1 qhost-e2e" || fail "dnf does not list $p 1.1 as an update: $got"
+	done
+	packages_reset_updates || fail 'cannot reset the package source'
+	for p in qhost-e2e-security qhost-e2e-regular; do
+		[ "$(package_version "$p")" = 1.0 ] || fail "$p is not back at 1.0 after the reset"
+	done
+}
+
 rootless_health_is() {
 	[ "$(as_rootless "docker inspect -f '{{.State.Health.Status}}' $1")" = "$2" ]
 }
@@ -86,11 +116,16 @@ rootless_health_is() {
 scenario_rootless_engine() {
 	step "the rootless Docker engine of $rootless_user runs with lingering and without a login session"
 	groups=$(docker exec "$host" id -nG "$rootless_user")
-	case " $groups " in *" sudo "* | *" docker "* | *" qhost "*) fail "$rootless_user is in a privileged group: $groups" ;; esac
+	case " $groups " in *" $(admin_group) "* | *" docker "* | *" qhost "*) fail "$rootless_user is in a privileged group: $groups" ;; esac
 	[ "$(docker exec "$host" loginctl show-user "$rootless_user" -p Linger --value)" = yes ] ||
 		fail "$rootless_user has no lingering"
-	[ -z "$(docker exec "$host" loginctl show-user "$rootless_user" -p Sessions --value)" ] ||
-		fail "$rootless_user has a login session"
+	for session in $(docker exec "$host" loginctl show-user "$rootless_user" -p Sessions --value); do
+		# logind of systemd 256 and later lists the user manager itself as a session of the class manager.
+		case $(docker exec "$host" loginctl show-session "$session" -p Class --value) in
+		manager*) ;;
+		*) fail "$rootless_user has a login session" ;;
+		esac
+	done
 	[ "$(as_rootless 'systemctl --user is-active docker.service')" = active ] ||
 		fail "the user unit docker.service of $rootless_user is not active"
 	as_rootless "docker info -f '{{.SecurityOptions}}'" | grep -q 'name=rootless' ||

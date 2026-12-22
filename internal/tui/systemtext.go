@@ -1,6 +1,10 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
 
 // The texts of the System area and of the changes of the host. Names of the host, commands and what the root
 // command reports come in as arguments and are escaped where they are drawn; sudo, root, qhost and Docker stay
@@ -183,8 +187,8 @@ const (
 	textLastAdmin     kittui.TextID = "host.lastadmin"
 	textNoKeys        kittui.TextID = "host.nokeys"
 
-	textTitleHostChange  kittui.TextID = "title.hostchange"
-	textTitleHostResult  kittui.TextID = "title.hostresult"
+	textTitleHostChange                = tuiparts.TextTitleHostChange
+	textTitleHostResult                = tuiparts.TextTitleHostResult
 	textAnswerRunChange  kittui.TextID = "answer.runchange"
 	textHostReversible   kittui.TextID = "host.reversible"
 	textHostIrreversible kittui.TextID = "host.irreversible"
@@ -395,8 +399,6 @@ func systemEnglish() map[kittui.TextID]string {
 		textLastAdmin:     "%s is the last administrator with access to qhost and stays one. First make another user an administrator in Host › Users.",
 		textNoKeys:        "%s has no SSH key.",
 
-		textTitleHostChange:  "Change the host",
-		textTitleHostResult:  "Host",
 		textAnswerRunChange:  "yes, with sudo",
 		textHostReversible:   "Runs with sudo, goes into the journal and can be undone.",
 		textHostIrreversible: "Runs with sudo. This cannot be undone.",
@@ -608,8 +610,6 @@ func systemGerman() map[kittui.TextID]string {
 		textLastAdmin:     "%s ist der letzte Administrator mit Zugang zu qhost und bleibt es. Mach zuerst einen anderen Benutzer unter Host › Benutzer zum Administrator.",
 		textNoKeys:        "%s hat keinen SSH-Schlüssel.",
 
-		textTitleHostChange:  "Host ändern",
-		textTitleHostResult:  "Host",
 		textAnswerRunChange:  "ja, mit sudo",
 		textHostReversible:   "Läuft mit sudo, steht im Journal und lässt sich rückgängig machen.",
 		textHostIrreversible: "Läuft mit sudo. Das lässt sich nicht rückgängig machen.",

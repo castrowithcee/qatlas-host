@@ -1,0 +1,65 @@
+package controlview
+
+import (
+	"maps"
+
+	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
+
+// OwnKeys are the actions only the view has. The key table of the program holds them beside the ones the view shares
+// with other pages: rename for a group, and restart, update and deploy of a stack.
+func OwnKeys() []kittui.Action {
+	return []kittui.Action{act(ActCtlUpdates, kittui.LevelLetter, textKeyCtlUpdates, "I"), act(ActCtlRecipe, kittui.LevelLetter, textKeyCtlRecipe, "p"),
+		act(ActCtlService, kittui.LevelLetter, textKeyCtlService, "S"), act(ActCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "x"),
+		act(ActCtlRoute, kittui.LevelLetter, textKeyCtlRoute, "o"), act(ActCtlGroup, kittui.LevelLetter, textKeyCtlGroup, "g"),
+		act(ActCtlShowKeys, kittui.LevelLetter, textKeyCtlShowKeys, "s")}
+}
+
+// SharedKeys are those shared actions with their usual keys and the words of the view, for a program without other
+// pages that have them.
+func SharedKeys() []kittui.Action {
+	return []kittui.Action{tuiparts.Std(actRename, textKeyCtlGroupRename), act(actStackRestart, kittui.LevelCtrl, textKeyCtlStRestart, "ctrl+r"),
+		act(actUpdate, kittui.LevelLetter, textKeyCtlStUpdate, "u"), act(actDeploy, kittui.LevelLetter, textKeyCtlStDeploy, "a")}
+}
+
+// Notes are the one-sentence explanations of OwnKeys.
+var Notes = map[kittui.ActionID]tuiparts.Pair{
+	ActCtlUpdates:  {"Proposes to the coupled host to install all available updates; an administrator there decides.", "Schlägt dem gekoppelten Host vor, alle verfügbaren Updates einzuspielen. Ein Admin dort entscheidet."},
+	ActCtlRecipe:   {"Proposes to the coupled host to install a software recipe; an administrator there decides.", "Schlägt dem gekoppelten Host vor, ein Software-Rezept zu installieren. Ein Admin dort entscheidet."},
+	ActCtlService:  {"Proposes to the coupled host to restart one service; an administrator there decides.", "Schlägt dem gekoppelten Host vor, einen Dienst neu zu starten. Ein Admin dort entscheidet."},
+	ActCtlShowKeys: {"Shows the backup keys this station keeps of the coupled host in plain text, after the sudo password, also when the host cannot be reached.", "Zeigt die Backup-Schlüssel, die diese Leitstelle vom gekoppelten Host verwahrt, im Klartext, nach dem sudo-Passwort, auch wenn der Host nicht erreichbar ist."},
+	ActCtlGroup:    {"Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
+	ActCtlRoute:    {"Sets how this host reaches the marked coupled host: directly at its address, over qrelay or both, or takes the way over qrelay away, after you confirm. Nothing is sent to the host.", "Legt fest, wie dieser Host den markierten gekoppelten Host erreicht: direkt unter seiner Adresse, über qrelay oder beides, oder entfernt den Weg über qrelay, nachdem du bestätigt hast. Es wird nichts an den Host gesendet."},
+	ActCtlWithdraw: {"Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
+}
+
+// SharedNote is the explanation of a shared action under the word it has in the view.
+type SharedNote struct {
+	Action kittui.ActionID
+	Label  kittui.TextID
+	Text   tuiparts.Pair
+}
+
+// SharedNotes are the explanations of SharedKeys.
+var SharedNotes = []SharedNote{
+	{actStackRestart, textKeyCtlStRestart, tuiparts.Pair{"Proposes to the coupled host to restart the stack you choose; nothing happens there until an administrator approves.", "Schlägt dem gekoppelten Host vor, den gewählten Stack neu zu starten. Dort geschieht nichts, bis ein Admin freigibt."}},
+	{actUpdate, textKeyCtlStUpdate, tuiparts.Pair{"Proposes to the coupled host to update the stack you choose within its update rule; nothing happens there until an administrator approves.", "Schlägt dem gekoppelten Host vor, den gewählten Stack innerhalb seiner Update-Regel zu aktualisieren. Dort geschieht nichts, bis ein Admin freigibt."}},
+	{actDeploy, textKeyCtlStDeploy, tuiparts.Pair{"Proposes to the coupled host to roll out the stack you choose from its repository; nothing happens there until an administrator approves.", "Schlägt dem gekoppelten Host vor, den gewählten Stack aus seinem Repository auszurollen. Dort geschieht nichts, bis ein Admin freigibt."}},
+	{actRename, textKeyCtlGroupRename, tuiparts.Pair{"Renames the group of the marked host or the marked group, after you confirm.", "Benennt die Gruppe des markierten Hosts oder die markierte Gruppe um, nachdem du bestätigt hast."}},
+}
+
+// Texts are the texts of the view in lang. The program adds the shared ones of tuiparts.
+func Texts(lang i18n.Lang) map[kittui.TextID]string {
+	all := tuiparts.Pick(backupKeysTexts, lang)
+	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish}
+	if lang == i18n.German {
+		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman}
+	}
+	for _, part := range parts {
+		maps.Copy(all, part())
+	}
+	return all
+}

@@ -12,6 +12,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 )
@@ -29,13 +30,14 @@ const actStationRekey kittui.ActionID = "rekeystation"
 
 // stationKeys are the actions of the control stations page beyond the standard ones.
 func stationKeys() []kittui.Action {
-	return []kittui.Action{act(actPair, kittui.LevelLetter, textKeyPair, "p"), act(actStationRekey, kittui.LevelLetter, textKeyStationRekey, "u"),
+	return []kittui.Action{act(actPair, kittui.LevelLetter, controlview.TextKeyPair, "p"), act(actStationRekey, kittui.LevelLetter, controlview.TextKeyRekey, "u"),
 		act(actStationAccess, kittui.LevelLetter, textKeyStationAccess, "s")}
 }
 
 const (
 	formStationInvite formKind = formHostACL + 1
-	formStationPair   formKind = formStationInvite + 1
+	// formControl is any form of the view of the control station, see settingsForm.ctl.
+	formControl formKind = formStationInvite + 1
 )
 
 // The values of the choice that lets the station keep the backup keys of this host.
@@ -63,15 +65,6 @@ func (m *Model) openStationInvite() tea.Cmd {
 	return m.openForm(f)
 }
 
-func (m *Model) openStationPair() tea.Cmd {
-	f := m.newSettingsForm(formStationPair, textTitleStationPair,
-		append([]kittui.FormField{maskedField("token", textFieldStationToken, textHintStationToken)}, relayFields(nil)...))
-	if f != nil {
-		f.form.SetLead(textLeadStationPair)
-	}
-	return m.openForm(f)
-}
-
 // stationIDTaken reports whether the list read last holds a station with this id.
 func (m *Model) stationIDTaken(id string) bool {
 	for _, s := range m.sys.stn.items {
@@ -82,22 +75,13 @@ func (m *Model) stationIDTaken(id string) bool {
 	return false
 }
 
-// submitStationForm submits the form of the invitation or of the pairing, or of a proposal to a coupled host.
+// submitStationForm submits the form of the invitation or a form of the view of the control station.
 func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	if f.kind == formCtlGroup || f.kind == formCtlGroupRename {
-		return m.submitGroupForm(f, v)
-	}
-	if f.kind == formStationAccess {
+	switch f.kind {
+	case formStationAccess:
 		return m.submitStationAccess(v)
-	}
-	if f.kind == formCtlRoute {
-		return m.submitRouteForm(f, v)
-	}
-	if f.kind >= formCtlUpdates {
-		return m.submitCtlForm(f, v)
-	}
-	if f.kind == formStationPair {
-		return m.submitStationPair(f, v)
+	case formControl:
+		return m.ctl.Submit(f.ctl, v)
 	}
 	return m.submitStationInvite(f, v)
 }
@@ -139,48 +123,11 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if keep {
 		keepText = textWhatStationKeepYes
 	}
-	question := m.text.Lookup(textAskStationInvite, shown, m.stationRoleWord(role), expires)
+	question := m.text.Lookup(textAskStationInvite, shown, controlview.RoleWord(m.text, role), expires)
 	consequence := m.text.Lookup(textWhatStationInvite, stationKeysFile(role)) + " " + m.text.Lookup(keepText)
 	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: consequence, args: args,
 		run: func() tea.Cmd {
 			return m.runStationCommand(HostRequest{Args: args}, textStationInviteFailed, func(out []byte) bool { return m.stationInvited(out, question) })
-		}})
-	return nil
-}
-
-func (m *Model) submitStationPair(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	text := strings.TrimSpace(v["token"].Text)
-	tok, err := pairtoken.Decode(text)
-	flags, relay, only, ps := m.relayFlags(v)
-	switch {
-	case err != nil:
-		ps = append(ps, m.bad("token", textProblemStationToken))
-	case tok.Expired(m.now()):
-		ps = append(ps, m.bad("token", textProblemStationEnded))
-	}
-	if len(ps) > 0 {
-		f.problems(ps...)
-		return nil
-	}
-	m.dropForm()
-	t := m.text
-	args := append([]string{"control", "redeem", "--stdin", "--output", "json"}, flags...)
-	secret := []byte(text + "\n")
-	lead := dialogLines([]string{t.Lookup(textStationPairHost, kittui.Escape(tok.HostKeyType), kittui.Escape(tok.HostKeyFingerprint)),
-		t.Lookup(textStationPairEnds, tok.Expires.UTC().Format("2006-01-02 15:04:05"))})
-	question := t.Lookup(textAskStationPair, kittui.Escape(tok.Address), tok.Port, kittui.Escape(tok.ID))
-	if relay != nil {
-		way := kittui.Escape(relay.Person + "/" + relay.Machine + "/" + relay.Service)
-		lead = append(lead, dialogLines([]string{t.Lookup(textStationPairRelayNote, way)})...)
-		if only {
-			question = t.Lookup(textAskStationPairRelay, kittui.Escape(relay.Machine), kittui.Escape(tok.ID))
-		}
-	}
-	m.askSudo(sudoAsk{title: textTitleHostChange, lead: lead, args: args, drop: func() { zeroAll(secret) },
-		question:    question,
-		consequence: t.Lookup(textWhatStationPair),
-		run: func() tea.Cmd {
-			return m.runStationCommand(HostRequest{Args: args, Secret: secret}, textStationPairFailed, m.stationPaired)
 		}})
 	return nil
 }
@@ -233,37 +180,6 @@ func (m *Model) showStationToken(token string, tok pairtoken.Token) {
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleStationToken), dialog: dialog, full: true}
-}
-
-// stationPaired shows the result of a redemption.
-func (m *Model) stationPaired(out []byte) bool {
-	var v struct {
-		Address     string `json:"address"`
-		Port        int    `json:"port"`
-		ID          string `json:"id"`
-		Role        string `json:"role"`
-		KeyType     string `json:"host_key_type"`
-		Fingerprint string `json:"host_key_fingerprint"`
-		KeepsKeys   bool   `json:"keeps_backup_keys"`
-		Name        string `json:"name"`
-	}
-	if !(sudoRun{out: out}).decode(&v) || (v.Address == "" && v.Name == "") || v.ID == "" {
-		return false
-	}
-	t := m.text
-	kept := textStationPairedNoKeep
-	if v.KeepsKeys {
-		kept = textStationPairedKeep
-	}
-	paired := t.Lookup(textStationPaired, kittui.Escape(v.Address), v.Port)
-	if v.Address == "" {
-		paired = t.Lookup(textStationPairedRelay, kittui.Escape(v.Name))
-	}
-	m.hostNotice(paired, dialogLines([]string{
-		t.Lookup(textStationPairedAs, kittui.Escape(v.ID), kittui.Escape(v.Role)),
-		t.Lookup(textStationPairedKey, kittui.Escape(v.KeyType), kittui.Escape(v.Fingerprint)),
-		t.Lookup(kept), t.Lookup(textStationPairedNote)}))
-	return true
 }
 
 // stationFailed explains a run that gave no answer with the message and the next step that qhost wrote, which

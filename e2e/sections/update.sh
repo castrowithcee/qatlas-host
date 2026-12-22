@@ -805,7 +805,8 @@ scenario_promote() {
 	step 'with promote.compare_images on, a source version whose tag was overwritten in the registry is refused'
 	orig_digest=$(demo_app_digest 3.0.0)
 	case $orig_digest in sha256:*) ;; *) fail "the test registry gives no digest for demo/app:3.0.0: $orig_digest" ;; esac
-	copy_image "registry.$domain/demo/app:1.1.0" demo/app:3.0.0
+	# --all: an image built with buildx is an index, whose digest only the whole copy keeps.
+	copy_image "registry.$domain/demo/app:1.1.0" demo/app:3.0.0 --all
 	[ "$(demo_app_digest 3.0.0)" != "$orig_digest" ] || fail 'overwriting the tag 3.0.0 did not change its digest'
 	runs_before=$(qd stack runs demo-cache | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
 	settings_set demo-cache "$(printf 'version: 1\nupdate:\n  major: direct\n  promote_source: demo-stack\npromote:\n  compare_images: true\n')"
@@ -830,7 +831,7 @@ scenario_promote() {
 	[ "$(as_admin "cd ~/stacks && git show --format= --numstat $commit")" = "$(printf '1\t1\tdemo-cache/.env')" ] || fail 'the promotion commit touches more than one line of demo-cache/.env'
 	[ "$(stack_images demo-cache)" = "$image:3.0.0" ] || fail "demo-cache does not run 3.0.0: $(stack_images demo-cache)"
 	stack_healthy demo-cache || fail 'demo-cache is not healthy after the promotion'
-	copy_image "registry.$domain/demo/app@$orig_digest" demo/app:3.0.0 --preserve-digests
+	copy_image "registry.$domain/demo/app@$orig_digest" demo/app:3.0.0 --all --preserve-digests
 	[ "$(demo_app_digest 3.0.0)" = "$orig_digest" ] || fail "the tag 3.0.0 is not restored: $(demo_app_digest 3.0.0)"
 	out=$(qd stack promote demo-stack demo-cache --confirm --source-commit "$source_commit") || fail "promote of the same version failed: $out"
 	printf '%s' "$out" | grep -q 'Nothing to promote' || fail "the same version is not reported as nothing to do: $out"
