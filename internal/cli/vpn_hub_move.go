@@ -128,10 +128,10 @@ func newVPNHubImportCommand(program *cobracli.Program, secrets *redact.Redactor)
 		Use:   "import <file> [--stdin]",
 		Short: "On the new host: make this host the hub from a moving package (needs root)",
 		Long: "Runs the action vpn.hub-import as root. It opens the package with its password and sets this host up as the hub like\n" +
-			"'qhost vpn hub setup' does (WireGuard recipe if missing, forwarding, one ufw rule inside the network, the port opened with\n" +
+			"'qhost vpn hub setup' does (WireGuard recipe if missing, forwarding, the firewall rule inside the network, the port opened with\n" +
 			"the reason WireGuard, " + vpnhub.Unit + ", " + vpnhub.StatePath + "), but with the private key and the peers of the old hub, so no member and no\n" +
-			"device changes. For devices that send their internet traffic through the hub it also adds the ufw route rule and the NAT\n" +
-			"lines of 'qhost vpn devices add --internet'. It refuses a host that is a hub or a member already or has " + vpnhub.ConfigPath + ".\n" +
+			"device changes. For devices that send their internet traffic through the hub it also adds the firewall rule and the NAT\n" +
+			"of 'qhost vpn devices add --internet'. It refuses a host that is a hub or a member already or has " + vpnhub.ConfigPath + ".\n" +
 			"The package is checked and its password asked before the plan is shown, since the plan names what the package holds. After\n" +
 			"the import it checks whether the DNS name of the hub points to this host. The old hub keeps running with the same key\n" +
 			"until you point the DNS name here and run 'sudo qhost vpn hub remove' there. An agent cannot run it. Without --confirm it\n" +

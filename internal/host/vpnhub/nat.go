@@ -7,9 +7,9 @@ import (
 )
 
 // The hub sends the internet traffic of its devices out and translates their addresses (NAT) only while a device has
-// Internet: one ufw route rule from the interface to the outside, limited to the network, and a MASQUERADE rule of
+// Internet, where ufw leads the firewall: one ufw route rule from the interface to the outside, limited to the network, and a MASQUERADE rule of
 // iptables for traffic of the network that leaves through another interface. ufw needs iptables, so it is there on every
-// hub; ufw keeps its before.rules as they are. wg-quick adds the MASQUERADE rule with PostUp when the interface starts and
+// such hub; ufw keeps its before.rules as they are. wg-quick adds the MASQUERADE rule with PostUp when the interface starts and
 // deletes it with PreDown when it stops, and the change adds or deletes it at once on the running interface.
 const (
 	// InternetRouteComment is the comment of the ufw route rule for the internet traffic of the devices.

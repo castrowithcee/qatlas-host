@@ -40,7 +40,7 @@ jobs:
         # engines of their own, so each has a part of its own, as does restore-host, which starts a second host too.
         # A part with host runs on the simulated Rocky Linux host of that release and only sections of
         # scenario_rhel; the test needs every one of them by name on both releases, also one that another section
-        # needs. The backups and host-tui need only install and have a part of their own. The other Rocky parts are
+        # needs. The backups, host-tui and vpn need only install and have a part of their own. The other Rocky parts are
         # cut by the same run times plus the slower build of the host, at most about 27 min each: heal with rootless,
         # tui-proposals, proxy-network and stack-remove, whose units run while heal waits; update, window and
         # first-setup; source-git with the sources before it; access, tui-sudo and the small sections; selfupdate,
@@ -99,6 +99,12 @@ jobs:
           - part: e2e-rocky10-tui
             host: rocky10
             sections: host-tui
+          - part: e2e-rocky9-vpn
+            host: rocky9
+            sections: vpn
+          - part: e2e-rocky10-vpn
+            host: rocky10
+            sections: vpn
           - part: e2e-rocky9-access
             host: rocky9
             sections: access tui-sudo host-key host-resources profiles

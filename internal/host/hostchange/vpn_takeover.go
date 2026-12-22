@@ -74,7 +74,7 @@ func (h VPNHost) planTakeOver(args []string, _ []byte) (Plan, error) {
 		parts = append(parts, hubParts...)
 	}
 	parts = append(parts, recipePart{vpnPartService, svc}, recipePart{vpnPartState, state})
-	return composePlan(w.sentence(old), h.takeOverGuard(w), parts), nil
+	return composePlan(w.sentence(h.Firewall.leading(), old), h.takeOverGuard(w), parts), nil
 }
 
 // The last argument of the step hub-state: whether qhost opened the port or a rule opened it before.
@@ -83,7 +83,7 @@ const (
 	hubKeepsPort = "keeps-port"
 )
 
-// takeOverHubParts are the parts of the hub that qhost leads, forwarding, the ufw rule inside the network and the
+// takeOverHubParts are the parts of the hub that qhost leads, forwarding, the firewall rule inside the network and the
 // port, which stays as it is where a rule opens it already, and the part that records the hub. The state remembers a
 // port that was open before, so that removing the hub leaves it open; the command of the step says which, once the
 // capture knows.
@@ -104,17 +104,31 @@ func (h VPNHost) takeOverHubParts(s vpnhub.Settings) ([]recipePart, Plan, error)
 		}
 		return []Command{{Argv: append([]string{stepVPNTakeOver}, a...), Builtin: true}}, nil
 	}
-	return []recipePart{{vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()}, {vpnPartRoute, h.routePart(s.Network, true)},
+	return []recipePart{{vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()}, {vpnPartRoute, h.routePart(h.Firewall.leading(), s.Network, true, false)},
 		{vpnPartPort, port}}, state, nil
 }
 
-func (w takeOverWant) sentence(old string) string {
+// network is the network of the hub as text, empty for a member.
+func (w takeOverWant) network() string {
+	if w.hub == nil {
+		return ""
+	}
+	return w.hub.Network.String()
+}
+
+func (w takeOverWant) sentence(leads, old string) string {
 	from := vpnhub.ConfigPathOf(w.iface)
 	keep := fmt.Sprintf("qhost keeps its configuration with the private key, the address and the peers as they are and only gives it the "+
 		"name of qhost: it stops and turns off %s, moves %s to %s (root only; the private key is not read out, shown, journaled or "+
 		"logged) and starts %s now and at every boot. ", old, from, vpnhub.ConfigPath, vpnhub.Unit)
-	rules := fmt.Sprintf(" qhost refuses while ufw has a rule for the interface %s, since it would no longer apply, and while the running "+
-		"interface has peers that its file does not hold, since they would be lost. Undo puts the old name and %s back as they were.", w.iface, old)
+	named, forward := "ufw has a rule for the interface "+w.iface, "one ufw rule that forwards only inside "+w.network()
+	foreign := "a forwarding rule of ufw for the network"
+	if leads == fwFirewalld {
+		named = "a zone or a direct rule of firewalld names the interface " + w.iface
+		forward, foreign = policyForwarding(w.network()), "a policy "+vpnPolicy+" in firewalld"
+	}
+	rules := fmt.Sprintf(" qhost refuses while %s, since it would no longer apply, and while the running "+
+		"interface has peers that its file does not hold, since they would be lost. Undo puts the old name and %s back as they were.", named, old)
 	if w.hub == nil {
 		return fmt.Sprintf("Take over the WireGuard interface %s as a member of the hub that is its only peer. ", w.iface) + keep +
 			"The connection to the hub is down for a moment in between. qhost records the membership with the DNS name, port and public " +
@@ -124,15 +138,16 @@ func (w takeOverWant) sentence(old string) string {
 	return fmt.Sprintf("Take over the WireGuard interface %s as the hub of your own WireGuard network %s with port %d, reachable as %s. ",
 		w.iface, s.Network, s.Port, s.DNSName) + keep + fmt.Sprintf("The VPN is down for a moment in between; the peers connect again by "+
 		"themselves, since key, address and port stay. Each peer becomes a member named after its address, such as peer-%s. Like a new "+
-		"hub, qhost turns on forwarding of IPv4 in %s, adds one ufw rule that forwards only inside %s and opens port %d (udp) with the "+
-		"reason %q, unless a rule opens it already, which then stays as it is, also when the hub is removed later; a forwarding rule of ufw for the network that qhost did not "+
+		"hub, qhost turns on forwarding of IPv4 in %s, adds %s and opens port %d (udp) with the "+
+		"reason %q, unless a rule opens it already, which then stays as it is, also when the hub is removed later; %s that qhost did not "+
 		"make is refused. It writes %s with the hub and its members and no key but the public ones.",
-		strings.ReplaceAll(s.Network.Addr().Next().Next().String(), ".", "-"), vpnhub.SysctlPath, s.Network, s.Port, vpnhub.FirewallReason,
-		vpnhub.StatePath) + rules
+		strings.ReplaceAll(s.Network.Addr().Next().Next().String(), ".", "-"), vpnhub.SysctlPath, forward, s.Port, vpnhub.FirewallReason,
+		foreign, vpnhub.StatePath) + rules
 }
 
 // takeOverGuard refuses a host that has a hub or a membership already, and a configuration that is not there, is
-// readable by others than root, does not fit the model or the arguments, runs without its unit or is named by ufw.
+// readable by others than root, does not fit the model or the arguments, runs without its unit or is named by the
+// firewall.
 func (h VPNHost) takeOverGuard(w takeOverWant) func(context.Context) error {
 	return func(ctx context.Context) error {
 		st, err := vpnhub.Read(h.statePath())
@@ -158,6 +173,9 @@ func (h VPNHost) takeOverGuard(w takeOverWant) func(context.Context) error {
 		}
 		if err := h.noUnsavedPeers(ctx, w.iface, t); err != nil {
 			return err
+		}
+		if h.Firewall.leading() == fwFirewalld {
+			return h.noFirewalldRuleFor(ctx, w.iface)
 		}
 		return h.noUFWRuleFor(w.iface)
 	}

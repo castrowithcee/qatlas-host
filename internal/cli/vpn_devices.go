@@ -51,8 +51,9 @@ const vpnDevicesAddLong = "Runs the action vpn.device-add as root. The device ge
 	"By default only the traffic for the network goes through the hub. With --internet --dns <ip> the device sends all its\n" +
 	"traffic through the hub (AllowedIPs 0.0.0.0/0) and asks the DNS server you name. The hub then forwards the internet\n" +
 	"traffic of such devices and translates their addresses (NAT, they appear on the internet with the address of the hub):\n" +
-	"the first such device adds a ufw route rule from " + vpnhub.Interface + " to the outside for the network, a MASQUERADE rule of\n" +
-	"iptables at once and PostUp and PreDown lines in " + vpnhub.ConfigPath + "; the last one removed takes them away again.\n" +
+	"with ufw the first such device adds a route rule from " + vpnhub.Interface + " to the outside for the network, a MASQUERADE rule of\n" +
+	"iptables at once and PostUp and PreDown lines in " + vpnhub.ConfigPath + ", with firewalld two rules in the policy\n" +
+	"qhost-vpn; the last one removed takes them away again.\n" +
 	"With --output json the field config holds the configuration. The hub must run. Without --confirm it shows the\n" +
 	"sentence and the commands and exits with code 2. 'sudo qhost host undo' takes the device out again."
 

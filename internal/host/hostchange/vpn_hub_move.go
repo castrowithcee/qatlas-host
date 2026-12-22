@@ -117,7 +117,11 @@ func (h VPNHost) planImport(args []string, secret []byte) (Plan, error) {
 		redact = append(redact, []byte(in.Password))
 	}
 	argv := func(kind string) []string { return append([]string{stepVPNMove, kind}, args...) }
-	config := h.configPart(argv("config"), s.Network)
+	kind := "config"
+	if h.Firewall.leading() == fwFirewalld {
+		kind = "config-no-nat" // the policy of firewalld holds the NAT
+	}
+	config := h.configPart(argv(kind), s.Network)
 	config.Commands[0].Secret, config.Commands[0].SecretLabel = secret, label
 	state := h.stateStepPart(stepVPNMove, func(st vpnhub.State) bool {
 		return st.Hub != nil && st.Hub.DNSName == s.DNSName && len(st.Members) == a.hosts+a.devices
@@ -129,22 +133,26 @@ func (h VPNHost) planImport(args []string, secret []byte) (Plan, error) {
 	}
 	sentence := fmt.Sprintf("Move the hub %s to this host from a moving package, so that no member and no device changes. qhost opens the package "+
 		"as root with your password and puts the private key of the old hub into %s (root only; it is never shown, journaled or logged), "+
-		"with the %d hosts and %d devices of the package as its peers. Like a new hub it turns on forwarding of IPv4 in %s, adds one ufw rule "+
-		"that forwards only inside the network %s, opens port %d (udp) with the reason %q, starts %s now and at every boot, and writes %s "+
+		"with the %d hosts and %d devices of the package as its peers. Like a new hub it turns on forwarding of IPv4 in %s, adds %s, "+
+		"opens port %d (udp) with the reason %q, starts %s now and at every boot, and writes %s "+
 		"with the members and no private key. %sOpen invitations stay on the old hub. It refuses while this host has a hub, a membership or "+
 		"a file %s. The old hub keeps running with the same key until you remove it with vpn.hub-remove, once the DNS name %s points to this host. "+
 		"Undo takes all of it back.",
-		s.DNSName, vpnhub.ConfigPath, a.hosts, a.devices, vpnhub.SysctlPath, s.Network, s.Port, vpnhub.FirewallReason, vpnhub.Unit, vpnhub.StatePath,
-		moveInternetSentence(a), vpnhub.ConfigPath, s.DNSName)
+		s.DNSName, vpnhub.ConfigPath, a.hosts, a.devices, vpnhub.SysctlPath, h.moveForwarding(s.Network), s.Port, vpnhub.FirewallReason, vpnhub.Unit, vpnhub.StatePath,
+		h.moveInternetSentence(a), vpnhub.ConfigPath, s.DNSName)
 	plan := composePlan(sentence, nil, parts)
 	plan.Redact = append(plan.Redact, redact...)
 	return plan, nil
 }
 
 // moveInternetSentence tells what the devices with internet need on the new hub, or nothing without such devices.
-func moveInternetSentence(a moveArgs) string {
+func (h VPNHost) moveInternetSentence(a moveArgs) string {
 	if a.internets == 0 {
 		return ""
+	}
+	if h.Firewall.leading() == fwFirewalld {
+		return fmt.Sprintf("%d of the devices send all their traffic through the hub, so it also forwards and translates (NAT) their internet traffic "+
+			"as the first such device does: with two rules in the same policy of firewalld. ", a.internets)
 	}
 	return fmt.Sprintf("%d of the devices send all their traffic through the hub, so it also forwards and translates (NAT) their internet traffic "+
 		"as the first such device does: a ufw route rule from %s to the outside for %s with the comment %q, and PostUp and PreDown lines in %s "+

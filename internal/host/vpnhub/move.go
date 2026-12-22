@@ -121,9 +121,9 @@ func (m Move) Counts() (hosts, devices, internet int) {
 	return hosts, devices, internet
 }
 
-// Config is the configuration file of the new hub: the key of the old one, then each member as a peer, and the NAT lines
-// when a device sends its internet traffic through the hub.
-func (m Move) Config() ([]byte, error) {
+// Config is the configuration file of the new hub: the key of the old one, then each member as a peer, and with nat the
+// NAT lines when a device sends its internet traffic through the hub.
+func (m Move) Config(nat bool) ([]byte, error) {
 	s, err := m.Settings()
 	if err != nil {
 		return nil, err
@@ -134,7 +134,7 @@ func (m Move) Config() ([]byte, error) {
 			return nil, err
 		}
 	}
-	if _, _, internet := m.Counts(); internet > 0 {
+	if _, _, internet := m.Counts(); nat && internet > 0 {
 		conf = SetNAT(conf, s.Network, true)
 	}
 	return conf, nil

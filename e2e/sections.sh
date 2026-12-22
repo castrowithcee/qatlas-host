@@ -239,6 +239,7 @@ backups
 backup-archive
 restore-host
 host-tui
+vpn
 host-resources
 docker-stack
 instance
