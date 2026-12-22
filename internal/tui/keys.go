@@ -150,7 +150,7 @@ const (
 	actUpdatesSecurity kittui.ActionID = "updatessecurity"
 	// actKnown marks the origin of the entry marked on Security > Unusual activity as known.
 	actKnown kittui.ActionID = "known"
-	// actSkip leaves an optional step of the first setup for later.
+	// actSkip leaves an optional step of the first setup, or a step of the restore of a host, for later.
 	actSkip kittui.ActionID = "skip"
 	// actFsFile asks for a setup file on the page of the first setup.
 	actFsFile kittui.ActionID = "fsfile"

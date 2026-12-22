@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/hostrestore"
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
 
@@ -117,12 +118,39 @@ func newBackupGuidedCommand(program *cobracli.Program) *cobra.Command {
 			"skip marks steps as left out, so the restore goes on with the next one. Run the command of a step at any time to do\n"+
 				"it after all. An agent cannot run it.",
 			cobra.MinimumNArgs(1), func(g guided.Guide, args []string) error { return g.Skip(stepIDs(args)...) }),
-		call("done <step>...", "Mark steps of the guided restore as done that only you can tell about (needs root)",
-			"done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran with\n"+
-				"--confirm. An agent cannot run it.",
-			cobra.MinimumNArgs(1), func(g guided.Guide, args []string) error { return g.Finish(stepIDs(args)...) }),
+		newBackupGuidedDoneCommand(program),
 		newBackupGuidedDiscardCommand(program))
 	return group
+}
+
+func newBackupGuidedDoneCommand(program *cobracli.Program) *cobra.Command {
+	var plan hostrestore.Selection
+	cmd := &cobra.Command{
+		Use:   "done <step>...",
+		Short: "Mark steps of the guided restore as done that only you can tell about (needs root)",
+		Long: "done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran with\n" +
+			"--confirm.\n\n" +
+			"With the step compare alone, --skip and --add keep your choice in the plan: parts to leave out and parts to take\n" +
+			"although the plan leaves them out, each by its id. The interface presets the entries of the later steps with it. The\n" +
+			"commands of the steps take --skip and --add of their own. An agent cannot run it.",
+		Args: cobra.MinimumNArgs(1),
+		RunE: func(c *cobra.Command, args []string) error {
+			ids := stepIDs(args)
+			alone := len(ids) == 1 && ids[0] == guided.StepCompare
+			if !alone && len(plan.Skip)+len(plan.Add) > 0 {
+				return usageFailure("--skip and --add belong to the step compare alone", "Run it with 'done compare'.")
+			}
+			return runGuided(c, program, func(g guided.Guide) error {
+				if alone {
+					return g.Compared(plan)
+				}
+				return g.Finish(ids...)
+			})
+		},
+	}
+	cmd.Flags().StringArrayVar(&plan.Skip, "skip", nil, "leave out the part of the plan with this id (repeatable)")
+	cmd.Flags().StringArrayVar(&plan.Add, "add", nil, "take the part of the plan with this id although it is left out by default (repeatable)")
+	return cmd
 }
 
 func newBackupGuidedDiscardCommand(program *cobracli.Program) *cobra.Command {

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Aus dem Stand 89abcdef des Ziels disk.                                                                                
+                                                                                                                        
+  SCHRITT                                     ZUSTAND        ERGEBNIS                                                   
+  ─────────────────────────────────────────────────────────────────────────────────────────                             
+   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                                                                
+   2  Stand wählen                            ✓ erledigt                                                                
+   3  Alten Server mit diesem vergleichen     ✓ erledigt                                                                
+   4  Alter Server ist aus                    ✓ erledigt                                                                
+   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen                                                  
+   6  Software-Rezepte und Docker             ✗ gescheitert  the package lists did not load                             
+   7  Konten und Gruppen                        ausgelassen                                                             
+   8  Dateien der Konten und Dienste            offen                                                                   
+   9  Aufträge, eigene Units und Systemwerte    offen                                                                   
+  10  qhost mit seinem Vault                    offen                                                                   
+  11  Deploy-Dienste und Quellen                offen                                                                   
+  12  Stacks mit ihren Daten                    offen                                                                   
+> 13  Offene Ports der Firewall               ⚠ wartet       bis 12:08 bestätigen                                       
+  14  SSH-Schlüssel und SSH-Einstellungen       offen                                                                   
+  15  Leitstellen                               offen                                                                   
+  16  Regelmäßiges Backup einschalten           offen                                                                   
+  17  Host mit dem Doctor prüfen                offen                                                                   
+  18  Server zur Probe neu starten              offen                                                                   
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ enter Schritt öffnen ] [ d Fortschritt verwerfen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

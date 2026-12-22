@@ -1,14 +1,14 @@
 ◆ ╔═ Commands ═══════════════════════════════════════╗.3
   ║ : res_                                           ║  
  (║                                                  ║  
-──║ > do resume             Resume the marke…      g ║──
-  ║   do restart stack      Restart the cont… ctrl+r ║  
-  ║   do restore backup     Choose a backup …      o ║──
-> ║   do resource period    Change the perio…      W ║g 
-  ║   go network addresses  Open the page Ad…        ║  
+──║ > do resume                  Resume the …      g ║──
+  ║   do restart stack           Restart the… ctrl+r ║  
+  ║   do restore backup          Choose a ba…      o ║──
+> ║   do resource period         Change the …      W ║g 
+  ║   go backups restore a host  Open the pa…        ║  
+  ║   go network addresses       Open the pa…        ║  
   ║                                                  ║  
   ║ enter open or confirm  esc back                  ║  
-  ╚══════════════════════════════════════════════════╝  
-  [ ] wiki         1.41.0   unchecked  pinn…  2 warnings
+  ╚══════════════════════════════════════════════════╝gs
 [ a deploy ] [ u update ] [ p pause ] [ enter details ] 
 [ ? help ] [ k actions ]                                

@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
+────────────────────────────────────────────────────────────────────────────────
+  Schritt 5 von 18: Paketquellen und Pakete                                     
+  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren
+  eigenen Quellen.                                                              
+                                                                                
+  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.           
+                                                                                
+          EINTRAG                   GUT ZU WISSEN                               
+          ──────────────────────────────────────────────────────────────────────
+  ▾ Paketquellen                                                                
+>     [x] demo.list                 repo.example.org                            
+  ▾ Pakete                                                                      
+      [x] htop                                                                  
+  ▾ Schon hier, bleibt unverändert                                              
+      [ ] restic                    dieser Server hat es schon                  
+  ▾ Wird nicht übernommen                                                       
+      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pakete des …
+                                                                                
+  repo.example.org                                                              
+[ enter Angehaktes wiederherstellen ] [ s auslassen ] [ space markieren ]       
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             

@@ -207,6 +207,22 @@ func TestBackupRestoreHostNeedsRootAndAKnownStep(t *testing.T) {
 	}
 }
 
+func TestBackupRestoreHostKeepsTheChoiceInThePlan(t *testing.T) {
+	open := false
+	useRestoreFirewall(t, &open)
+	useGuided(t)
+	ran(t, "backup", "restore-host", "start", "disk", "0123abcd")
+	ran(t, "backup", "restore-host", "done", "compare", "--skip", "cron", "--add", "hostname")
+	if s := wantGuided(t, guided.StepCompare, guided.Done, guided.StepOldOff); !slices.Equal(s.Choice.Skip, []string{"cron"}) || !slices.Equal(s.Choice.Add, []string{"hostname"}) {
+		t.Errorf("choice %+v", s.Choice)
+	}
+	for _, args := range [][]string{{"compare", "--skip", "nothing"}, {"doctor", "--skip", "cron"}, {"compare", "doctor", "--add", "cron"}} {
+		if code, _, _ := run(t, append([]string{"backup", "restore-host", "done"}, args...)...); code != 2 {
+			t.Errorf("%v: code %d", args, code)
+		}
+	}
+}
+
 // The way in the help is the one the steps take.
 func TestTheHelpOfRestoreHostNamesEveryStepInItsOrder(t *testing.T) {
 	for name, text := range map[string]string{"long": backupGuidedLong, "short": backupShortHelp["backup restore-host"]} {

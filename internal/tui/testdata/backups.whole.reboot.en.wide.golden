@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Targets   Regular backup  (Restore a host)                                                                           
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Step 18 of 18: Restart the server as a test                                                                           
+  Only a restart shows that everything comes up by itself. It ends your session. Afterwards log in again and open this  
+  page: the restore goes on here.                                                                                       
+                                                                                                                        
+  Better do these steps first:                                                                                          
+    Check the host with doctor                                                                                          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Restart the host? Every service and every stack stops for  ║                            
+                            ║   a short time while it restarts, and everyone who is logged ║                            
+                            ║   in is disconnected. They start again by themselves when    ║                            
+                            ║   the host is up.                                            ║                            
+                            ║                                                              ║                            
+                            ║ Runs with sudo. The host restarts one minute after you       ║                            
+                            ║ confirm; as root, 'shutdown -c' cancels it before. This      ║                            
+                            ║ cannot be undone. Afterwards log in again, start qhost and   ║                            
+                            ║ open Backups > Restore a host. The restore goes on there.    ║                            
+                            ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
+                            ║   updates'                                                   ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                                

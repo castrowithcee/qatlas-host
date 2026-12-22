@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Schritt 18 von 18: Server zur Probe neu starten                                                                       
+  Erst ein Neustart zeigt, dass alles von selbst hochkommt. Er beendet deine Sitzung. Melde dich danach neu an und öffne
+  diese Seite: Hier geht es weiter.                                                                                     
+                                                                                                                        
+  Mache besser zuerst diese Schritte:                                                                                   
+    Host mit dem Doctor prüfen                                                                                          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Host ändern ════════════════════════════════════════════════╗                            
+                            ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
+                            ║   kurz, solange er neu startet, und alle angemeldeten        ║                            
+                            ║   Personen werden getrennt. Sie starten von allein wieder,   ║                            
+                            ║   sobald der Host oben ist.                                  ║                            
+                            ║                                                              ║                            
+                            ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║                            
+                            ║ Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher    ║                            
+                            ║ ab. Das lässt sich nicht rückgängig machen. Melde dich       ║                            
+                            ║ danach neu an, starte qhost und öffne Backups > Host         ║                            
+                            ║ wiederherstellen. Dort geht es weiter.                       ║                            
+                            ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
+                            ║   updates'                                                   ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

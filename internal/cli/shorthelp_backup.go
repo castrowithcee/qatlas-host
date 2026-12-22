@@ -325,6 +325,8 @@ Example:
   sudo qhost backup restore-host skip recipes stations`,
 	"backup restore-host done": `done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran with --confirm.
 
+- 'done compare --skip <part> --add <part>' keeps your choice in the plan. The interface presets the later steps with it.
+
 Example:
   sudo qhost backup restore-host done old-server-off`,
 	"backup restore-host discard": `discard deletes the progress of the guided restore, also one that is damaged or comes from another server. What was restored stays.

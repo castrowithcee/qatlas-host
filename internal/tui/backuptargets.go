@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
 
 // areaBackups holds the backups of the host. Its first function is the targets the backups go to: their list, which
@@ -50,6 +51,8 @@ type backupState struct {
 	kept keptKeysState
 	// compare is the snapshot last compared with this server.
 	compare *compareView
+	// guide leads through the restore of a whole host.
+	guide guideState
 }
 
 // backupTargetsMsg carries a read of the list.
@@ -90,6 +93,9 @@ func (msg backupTargetsMsg) applyTo(m *Model) {
 		b.st = msg.st
 	}
 	m.fillBackupTargets()
+	if g := &b.guide; g.read && g.open == guided.StepSnapshot && g.step.snaps == nil {
+		m.fillGuideStep()
+	}
 }
 
 // backupList is the list of the screen, built again when the language changed; nil where the kit refused it.

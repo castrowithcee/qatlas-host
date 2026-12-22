@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+   Targets   Regular backup  (Restore a host)                                   
+────────────────────────────────────────────────────────────────────────────────
+  Open the vault of the old server                                              
+                                                                                
+The vault comes back locked with its old passphrase. qhost hands it to the      
+command only and never keeps it.                                                
+                                                                                
+                    ╔══════════════════════════════════════════════════════════╗
+> Open with         ║ passphrase                                             ▾ ║
+                    ╚══════════════════════════════════════════════════════════╝
+                    the recovery key is the one you saved when the vault was    
+                    made                                                        
+                    ╭──────────────────────────────────────────────────────────╮
+  Passphrase or key │ empty                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           

@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
+────────────────────────────────────────────────────────────────────────────────
+  Schritt 13 von 18: Offene Ports der Firewall                                  
+  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port    
+  wird geschlossen, und dein SSH-Zugang bleibt.                                 
+        ╔═ Schritt wiederherstellen ═══════════════════════════════════╗        
+  Mache ║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║        
+    Auft║   wiederherstellen?                                          ║        
+    Stac║                                                              ║        
+  Vergle║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║        
+        ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║        
+        ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║        
+        ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║        
+  ▾ Port║   json --confirm                                             ║        
+>     [x║                                                              ║        
+  ▾ Scho║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+      [ ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+  open on the old server                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                      

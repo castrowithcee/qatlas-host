@@ -40,6 +40,7 @@ const (
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
 	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
+	onWhole         = string(areaBackups) + "/" + string(bkWhole)
 	onControl       = string(areaControl) + "/" + string(areaControl)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
 	onFirewall      = string(areaSecurity) + "/" + string(secFirewall)
@@ -140,8 +141,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUnban: {onFirewall}, actShowBans: {onAssess},
 	// Closing SSH to the VPN and opening it again act on Security > SSH only.
 	actSSHVPN: {onSSH},
-	// Leaving a step of the first setup acts on its page only.
-	actSkip: {onSetup}, actFsFile: {onSetup}, actFsProfile: {onSetup},
+	// Leaving a step acts on the first setup and on the restore of a whole host.
+	actSkip: {onSetup, onWhole}, actFsFile: {onSetup}, actFsProfile: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target, reading its snapshots and showing its key act on the Backups area only.
@@ -149,6 +150,8 @@ var actionPages = map[kittui.ActionID][]string{
 	// Switching the regular backup on and off and running it act on its page only.
 	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular}, actBackupAdopt: {onBackupRegular},
 	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular}, actBackupCompare: {onBackupRegular}, actBackupExport: {onBackupRegular}, actBackupImport: {onBackupRegular},
+	// Going on and doing a step again act on the restore of a whole host only.
+	actGuideNext: {onWhole}, actGuideAgain: {onWhole},
 	// The recipe actions act on Software only.
 	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.

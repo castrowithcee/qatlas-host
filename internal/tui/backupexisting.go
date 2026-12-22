@@ -65,6 +65,9 @@ func (m *Model) submitBackupAttachKey(f *settingsForm, v map[kittui.FieldID]kitt
 			if !applied {
 				return m.readBackupTargets()
 			}
+			if m.guideShown() {
+				return tea.Batch(m.readBackupTargets(), m.guideTargetAdded(name))
+			}
 			return tea.Batch(m.readBackupTargets(), m.runSudo(targetSnapshotsArgs(name), m.showTargetSnapshots(name)))
 		}}
 	if m.askHost(a, f) {
@@ -92,21 +95,31 @@ func (m *Model) askTargetSnapshots(name string) {
 		args: targetSnapshotsArgs(name), done: m.showTargetSnapshots(name)})
 }
 
+// targetReport is what the command that reads the snapshots of a target prints.
+type targetReport struct {
+	Result    string                       `json:"result"`
+	Error     string                       `json:"error"`
+	Snapshots []control.HostBackupSnapshot `json:"snapshots"`
+	Others    []string                     `json:"other_hosts"`
+}
+
+// snapshotsReport reads the report, or says why there is none.
+func snapshotsReport(r sudoRun) (rep targetReport, why string) {
+	if r.decode(&rep) && rep.Result == hostchange.ResultApplied && r.code == "" {
+		return rep, ""
+	}
+	if rep.Error != "" {
+		return rep, kittui.Escape(rep.Error)
+	}
+	return rep, r.problem
+}
+
 // showTargetSnapshots shows the snapshots of the report on the page of the regular backup, whose actions then act on
 // them, until the page is read again.
 func (m *Model) showTargetSnapshots(name string) func(sudoRun) tea.Cmd {
 	return func(r sudoRun) tea.Cmd {
-		var rep struct {
-			Result    string                       `json:"result"`
-			Error     string                       `json:"error"`
-			Snapshots []control.HostBackupSnapshot `json:"snapshots"`
-			Others    []string                     `json:"other_hosts"`
-		}
-		if !r.decode(&rep) || rep.Result != hostchange.ResultApplied || r.code != "" {
-			why := r.problem
-			if rep.Error != "" {
-				why = kittui.Escape(rep.Error)
-			}
+		rep, why := snapshotsReport(r)
+		if why != "" {
 			m.hostNotice(m.text.Lookup(textBkSnapshotsFailed, name), []kittui.DialogLine{{Text: why, Style: kittui.StyleWarn}})
 			return nil
 		}
