@@ -169,15 +169,18 @@ scenario_tui_proposals() {
 	list_has_path "$pa" || fail "source list does not show $pa: $(qd --output json source list)"
 	docker exec "$host" test -f "$pa/notes/readme.txt" || fail 'the clone is missing in the folder of the proposal'
 	tui_wait 'applied' 30
+	tui_wait 'No open proposal is left.' 30
 	wait_for 'the proposal to be applied' 30 prop_is "$id1" applied
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
-	step 'a folder that changed between the view and the approval is refused and nothing is bound'
+	step 'Overview > Proposals lists the open proposal of the deploy service and names its number; a folder that changed between the view and the approval is refused and nothing is bound'
 	id2=$(prop_submit "$pb" "$url7")
 	[ -n "$id2" ] || fail 'the second proposal has no id'
 	prop_tui
-	tui_area deployment/proposals
+	tui_area overview/proposals
+	tui_wait 'Proposals (1)' 10
 	tui_wait 'stack folder' 15
+	tui_has 'Deployment' || fail "the page of all proposals does not name the area: $(tui_screen)"
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
 	tui_wait "path: $pb" 10

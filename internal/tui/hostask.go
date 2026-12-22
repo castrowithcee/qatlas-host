@@ -190,6 +190,9 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 
 // hostChangeRan takes what a run of host apply printed: the next change of a chain, the result, and the reads after it.
 func (m *Model) hostChangeRan(a hostAsk, out []byte, err error) tea.Cmd {
+	if a.apply != nil {
+		m.decided() // only a proposal brings its own arguments
+	}
 	report, ok := parseReport(out)
 	if ok && m.offerPermanent(a, report) {
 		return nil

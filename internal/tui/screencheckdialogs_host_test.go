@@ -110,6 +110,7 @@ func watchDialogCases() []screenCase {
 func proposalDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "y")},
+		{id: "title:title.propfilter", window: true, backend: approveBackend, open: dialog("go:inbox", "f")},
 		{id: "title:title.propreject", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "x")},
 		{id: "title:title.propsecrets", window: true, backend: channelBackend,
 			open: dialogAsRoot(seq(keys("go:proposals"), slices.Repeat(keys("down"), channelHookRow), keys("enter", "y"))...)},

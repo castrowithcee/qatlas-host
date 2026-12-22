@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
  [Übersicht]Host Sicherheit Backups Überwachung +4›     
+  (Übersicht)  Vorschläge                               
 ────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────
 > Host-Dienst  erreichbar                               
@@ -32,7 +33,6 @@
   web-shop     10-30 12:00  zurückgerollt               
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
-                                                        
                                                         
                                                         
                                                         

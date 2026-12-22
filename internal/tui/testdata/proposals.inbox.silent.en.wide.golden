@@ -1,0 +1,40 @@
+◆ qhost                                                                                               v1.2.3  [esc] back
+  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Overview  (Proposals (3))                                                                                            
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  The deploy service rootless:alice does not answer, its proposals are missing: no answer                               
+                                                                                                                        
+  AREA                 KIND                FROM  REASON                                     EXPIRES      STATE          
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────       
+> Host                 host change         ada   -                                          11-13 09:00  open           
+  Deployment (system)  maintenance window  ana   -                                          11-13 12:00  open           
+  Host                 host change         ben   Cleo needs to build images for the demo …  11-13 16:00  open           
+  Host                 host change         ada   -                                          11-12 12:00  applied        
+  Host                 host change         ben   -                                          11-11 08:00  rejected       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ y approve ] [ x reject ] [ f filter ] [ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
+[ k actions ]                                                                                            ↑/↓ choose  1/5

@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	tea "charm.land/bubbletea/v2"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
@@ -32,6 +33,8 @@ func TestRevertNoticeAtStartAndOverviewSection(t *testing.T) {
 	if !strings.Contains(m.notice, "10-30 15:09") || !strings.Contains(m.notice, "new SSH login") {
 		t.Errorf("notice %q", m.notice)
 	}
+	// The two lines of the notice and the sub-tabs leave the explanation one line less than it needs.
+	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: goldenRows + 1})
 	screen := m.render()
 	for _, want := range []string{"Waiting for your confirmation", "9 min left", "enter: confirm", "tmux, screen"} {
 		if !strings.Contains(flat(screen), want) {
