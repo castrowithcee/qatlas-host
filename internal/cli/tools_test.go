@@ -69,6 +69,7 @@ var notFunctions = map[string]string{
 	"stack import":            "sets up a stack from an archive as root, with the rights its files ask for; only a person decides it, the action stack.import is not proposable",
 	"stack handover resolve":  "says as root whether a stack that was handed over runs here, which decides whether it may start on the other host; only a person decides it",
 	"backup archive":          "reads an archive file the person names; an agent has no access to files",
+	"backup restore-packages": "installs packages and their sources from a snapshot as root; only a person decides it, the action backup.restore-packages is not proposable",
 	"backup restore-stack":    "replaces the data of a stack with a snapshot as root; only a person decides it, the action backup.restore-stack is not proposable",
 	"backup adopt":            "a person takes over a backup by typing the key of its repository; an agent never sees the key",
 	"control pair":            "is the forced command of an invitation, which registers the key of a control station read on standard input",

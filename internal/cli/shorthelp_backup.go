@@ -190,6 +190,16 @@ Example:
 Example:
   sudo qhost backup browse offsite 1a2b3c4d /etc --confirm`,
 
+	"backup restore-packages": `restore-packages sets up the foreign package sources of the old server with their keys, then installs the packages chosen there that are missing.
+
+- Without --confirm it lists every entry with its state and whether it is taken over, and changes nothing (exit code 2); --skip and --add change the choice.
+- What is here is never replaced and no package is removed. Packages that no source offers are named; kernels, drivers, the boot loader and packages of the provider are left out.
+- Sources of another distribution or release, and packages of the software recipes, are left out unless named with --add.
+- Each entry ends as applied, present or skipped with the reason. It cannot be undone. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-packages offsite 1a2b3c4d --confirm`,
+
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

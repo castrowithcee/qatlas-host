@@ -53,6 +53,7 @@ var notProposable = map[string]string{
 	hostchange.ActionFirewallOpenFrom:      "the reason of the rule is free text; a route to a port on the host opens it with a fixed reason instead",
 	hostchange.ActionBackupBrowse:          "listing a snapshot decrypts the key and access of the target, which only a person lets happen",
 	hostchange.ActionBackupRestoreFiles:    "restoring overwrites files and decrypts the key and access of the target, which only a person decides",
+	hostchange.ActionBackupRestorePackages: "a restore of packages installs what a snapshot names and decrypts the key of the target, which only a person decides",
 	hostchange.ActionBackupRestoreStack:    "restoring a stack replaces its data and stops it, which only a person decides",
 	hostchange.ActionBackupExport:          "an archive holds every secret of the host in one file, which only a person lets be written",
 	hostchange.ActionBackupImportFiles:     "restoring from an archive file overwrites files, and its content is not trusted, which only a person decides",

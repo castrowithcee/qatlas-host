@@ -75,6 +75,8 @@ func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 		return nil, runStackImportStep(ctx, c)
 	case stepBackupKeys:
 		return nil, runBackupKeysStep(ctx, c, decryptBackupKey, systemFileOps)
+	case stepRestorePackages:
+		return runRestorePackagesStep(ctx, c)
 	case stepBackupOrigin:
 		return runBackupOriginStep(c)
 	case stepVPNDevice:
