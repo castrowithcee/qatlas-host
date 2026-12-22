@@ -30,6 +30,7 @@ type importWorld struct {
 	calls   []string
 	fail    string
 	at      func(step string)
+	running context.Context // of the import since its first run; an interrupt ends it
 	parts   StackImportParts
 	ready   error
 	checked []bool
@@ -110,7 +111,8 @@ func (w *importWorld) Load(context.Context, StackImportParts) error {
 	return w.step("load")
 }
 
-func (w *importWorld) Start(context.Context, string) (string, error) {
+func (w *importWorld) Start(ctx context.Context, _ string) (string, error) {
+	w.running = ctx
 	return "a demo note", w.step("start")
 }
 
