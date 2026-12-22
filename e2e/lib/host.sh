@@ -17,6 +17,8 @@ test_stack_image=registry.${domain:-}/demo/app:1.0.0
 test_traefik_image=registry.${domain:-}/e2e/traefik:test
 # test_caddy_image is the real Caddy image there (run.sh pushes it, caddy_test_path).
 test_caddy_image=registry.${domain:-}/e2e/caddy:test
+# test_netbird_image is the client image of the NetBird recipe in a test release: the sections never run the client.
+test_netbird_image=$test_stack_image
 # test_postgres_image is the real PostgreSQL image in the registry of the environment (run.sh pushes it, postgres_test_path).
 test_postgres_image=registry.${domain:-}/${postgres_test_path:-}
 
@@ -81,11 +83,11 @@ release_trust() {
 release_test_recipe() {
 	sed -e "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
 		-e "s|^var testImage string\$|var testImage = \"$test_stack_image\"|" \
-		-e "s|^var netbirdImage = .*\$|var netbirdImage = \"$test_stack_image\"|" \
+		-e "s|^var netbirdImage = .*\$|var netbirdImage = \"$test_netbird_image\"|" \
 		"$1/internal/software/recipes/recipes.go" >"$2/recipes.go"
 	grep -q "^var testPackage = \"$test_recipe_package\"\$" "$2/recipes.go" || fail "cannot add the test recipe to the build of $1"
 	grep -q "^var testImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot add the container test recipe to the build of $1"
-	grep -q "^var netbirdImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot set the image of the NetBird recipe in the build of $1"
+	grep -q "^var netbirdImage = \"$test_netbird_image\"\$" "$2/recipes.go" || fail "cannot set the image of the NetBird recipe in the build of $1"
 	sed "s|^var traefikImage = .*\$|var traefikImage = \"$test_traefik_image\"|" "$1/internal/software/recipes/traefik.go" >"$2/traefik.go"
 	grep -q "^var traefikImage = \"$test_traefik_image\"\$" "$2/traefik.go" || fail "cannot set the image of the Traefik recipe in the build of $1"
 	sed "s|^var caddyImage = .*\$|var caddyImage = \"$test_caddy_image\"|" "$1/internal/software/recipes/caddy.go" >"$2/caddy.go"

@@ -6,10 +6,12 @@
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
 # stack from its local backup by hand and in the rollback of a failed run and from an archive file without labels, moves a stack with a folder, a volume and a
-# database through an encrypted archive into a folder of its own and into the source it came from, sets up the firewall for containers under
-# firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
-# nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
-# after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
+# database through an encrypted archive into a folder of its own and into the source it came from, sets up the
+# firewall for containers under firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with
+# its recipe and requires a ban in its own nftables table, sets up the collection Web host with Caddy, then Traefik, gets
+# an answer through each and removes them and fail2ban, installs CrowdSec with its recipe and requires a decision in the nftables
+# table of its bouncer, also after a reload of firewalld, installs NetBird without a setup key (the checks of the proxies
+# and of NetBird are in e2e/lib/selinux-web.sh), and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
 # comes from its RHEL repository, as on a real host, with its SELinux support switched on, so that containers run
 # confined (container_t); git comes from the distribution. semanage is not installed by the job: the run shows whether
@@ -18,7 +20,8 @@
 #
 #   e2e/selinux-vm.sh 9|10
 #
-# Needs the internet for the cloud image with its checksum and for Docker CE, EPEL and CrowdSec in the VM, a usable /dev/kvm,
+# Needs the internet for the cloud image with its checksum and for Docker CE, EPEL, CrowdSec and the images of the
+# recipes in the VM, a usable /dev/kvm,
 # qemu-system-x86_64, qemu-img, genisoimage, go with the module cache filled (go mod download), ssh, scp, ssh-keygen,
 # openssl, curl, sha256sum, python3.
 set -eu
@@ -52,6 +55,7 @@ host_arch() {
 }
 
 . "$here/lib/host.sh"
+. "$here/lib/selinux-web.sh"
 
 vm() {
 	ssh -n -F "$work/ssh_config" vm "$@"
@@ -752,6 +756,7 @@ trap 'exit 1' HUP INT TERM
 : >"$work/violations"
 
 fetch_image
+web_images
 build_test_files
 make_seed
 boot
@@ -768,6 +773,8 @@ check_ssh_port
 check_restore
 check_move
 check_fail2ban
+check_web_host
 check_crowdsec
 check_firewall_containers
+check_netbird
 check_avc
