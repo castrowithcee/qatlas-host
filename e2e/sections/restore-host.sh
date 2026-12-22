@@ -198,20 +198,31 @@ rs_backup_reset() {
 	esac
 }
 
-# rs_second_setup prepares the second host and attaches the target of the first.
-rs_second_setup() {
-	sm_second_host
-	# The administrator of the first setup gets the number of e2e-rs-taken and is a complete one: a password and a key.
-	docker exec "$host" sh -ec "usermod -u 4001 $admin && groupmod -g 4001 $admin && chown -R $admin:$admin /home/$admin" ||
+# rs_second_admin makes the administrator of the second host a complete one of the first setup, with a password and a key,
+# and gives it the number $1.
+rs_second_admin() {
+	docker exec "$host" sh -ec "usermod -u $1 $admin && groupmod -g $1 $admin && chown -R $admin:$admin /home/$admin" ||
 		fail 'cannot give the administrator of the second host another number'
 	rs_password "$admin"
 	rs_authorize "$admin" "$(rs_new_key e2e-rs-second-admin)"
+}
+
+# rs_second_setup prepares the second host and attaches the target of the first.
+rs_second_setup() {
+	sm_second_host
+	# The number of e2e-rs-taken.
+	rs_second_admin 4001
 	rs_account e2e-rs-shared 4103
 	rs_password e2e-rs-shared
 	rs_key_second=$(rs_new_key e2e-rs-shared-new)
 	rs_authorize e2e-rs-shared "$rs_key_second"
 	docker exec "$host" usermod --add-subuids 3200000-3265535 --add-subgids 3200000-3265535 e2e-rs-shared || fail 'cannot set the ranges of e2e-rs-shared'
 
+	rs_attach
+}
+
+# rs_attach installs restic on the second host, attaches the target of the first and sets rs_snap to its newest snapshot.
+rs_attach() {
 	bt_source || fail 'cannot refresh the local package source'
 	software_apply install restic >/dev/null
 	bt_source_reset || fail 'cannot reset the package source'
@@ -383,15 +394,15 @@ rs_restore_accounts() {
 	rs_nothing_applied 'restore-accounts --add'
 }
 
-# rs_no_hashes fails when a password hash of either host is in an output or a journal of the second host.
-rs_no_hashes() {
+# rs_no_secrets fails when one of the values $rs_hashes is in an output or a journal of the second host.
+rs_no_secrets() {
 	{
 		cat "$work/restore-host-output.log"
 		docker exec "$host" journalctl --no-pager -q
 		as_admin 'sudo qhost --output json host journal 2>&1'
 	} >"$work/restore-host-journals.log" || fail 'cannot read the journals of the second host'
 	for h in $rs_hashes; do
-		if grep -qF -- "$h" "$work/restore-host-journals.log"; then fail 'a password hash is in an output or a journal'; fi
+		if grep -qF -- "$h" "$work/restore-host-journals.log"; then fail 'a password hash or another secret is in an output or a journal'; fi
 	done
 }
 
@@ -431,7 +442,7 @@ scenario_restore_host() {
 
 	step 'the administrator of the second host is as before and no password hash is in an output or journal'
 	[ "$(rs_admin)" = "$rs_admin_before" ] || fail 'the restore changed the administrator of the first setup'
-	rs_no_hashes
+	rs_no_secrets
 
 	step 'the second host goes'
 	docker rm -f -v "$host" >/dev/null

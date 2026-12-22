@@ -8,6 +8,7 @@ Eine Leitstelle ist ein anderer Rechner, der diesem Host über SSH Fragen stellt
 
 - {up} und {down} markieren eine Leitstelle, {search} filtert die Liste. {back} hebt den Filter auf.
 - {delete} fragt, ob die markierte Leitstelle entfernt werden soll. Die Frage zeigt die genauen Befehle. {yes} führt sie mit sudo aus, {no} verwirft die Änderung.
+- {enter} öffnet die Berechtigungen der markierten Leitstelle: was sie ohne Freigabe ausführen darf, erklärt auf der Seite Berechtigungen.
 - {new} lädt eine Leitstelle ein: Es erzeugt ein Token für die andere Maschine. {pair} koppelt diesen Host per Token mit einem anderen. Beides steht auf der Seite Koppeln. {rekeystation} ersetzt den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host, ohne neu zu koppeln, ebenfalls dort erklärt.
 - {stationaccess} erscheint nur, wenn dieser Host eine rootless Instanz eines Benutzers ohne Admin-Recht hat. Eine solche Instanz antwortet Leitstellen über ihre Stacks erst, nachdem du sie einschaltest, weil sie nicht den Admins des Hosts gehört. Die Seite listet dann jede solche Instanz, mit ja, wenn sie antwortet. {stationaccess} fragt, ob ein Schalter umgelegt werden soll, nach dem genauen Befehl `sudo qhost control stacks-access` mit `--engine rootless:<Benutzer>`. Solange er aus ist, erfährt keine Leitstelle, dass die Instanz existiert. Der Deploy-Dienst der System-Engine und die Instanzen von Admins antworten immer.
 - {reload} liest die Liste neu.

@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
+  ────────────────────────────────────────────────────────────────────────────────────────────────────                  
+> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
+  lab      propose  SHA256:Z╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Invite a control station (id: camp, role: propose, valid   ║                            
+                            ║   for 1h)?                                                   ║                            
+                            ║                                                              ║                            
+                            ║ Whoever takes over this control station can do everything    ║                            
+                            ║ listed below on this host. This host makes a single-use key  ║                            
+                            ║ and adds its public half to /var/lib/qhost-control-          ║                            
+                            ║ propose/.ssh/authorized_keys, with an end time that SSH      ║                            
+                            ║ enforces and a command that can only register the permanent  ║                            
+                            ║ key of the station. The token with the private half is shown ║                            
+                            ║ once on the next screen and kept nowhere. The Changes tab    ║                            
+                            ║ takes the invitation back. The station can also keep the     ║                            
+                            ║ keys of the backups of this host, each encrypted so that     ║                            
+                            ║ only the station reads it. A station that pairs without this ║                            
+                            ║ stays without them.                                          ║                            
+                            ║ recipes: Install and set up software from a fixed list, as   ║                            
+                            ║ root. Never with a secret, and no port is opened.            ║                            
+                            ║ services: Restart services, except those for access and      ║                            
+                            ║ protection, such as SSH.                                     ║                            
+                            ║ updates: Install updates as root. Never a restart of the     ║                            
+                            ║ host. Automatic updates stay a proposal.                     ║                            
+                            ║ $ sudo qhost control invite --confirm --output json          ║                            
+                            ║   --expires=1h --id=camp --role=propose                      ║                            
+                            ║   --own-server=recipes,services,updates                      ║                            
+                            ║   --keep-backup-keys=true                                    ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                             1/2

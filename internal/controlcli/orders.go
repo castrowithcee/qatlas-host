@@ -21,83 +21,17 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// How a sent order is followed; tests shorten both.
+// How a sent order is followed; tests shorten all.
 var (
 	orderPoll = 2 * time.Second
 	orderWait = 2 * time.Minute
+	// longOrderWait is orderWait for a change that installs packages.
+	longOrderWait = 15 * time.Minute
 )
 
-const restartAction = "service.restart"
-
-const (
-	runDirect   = "direct"
-	runProposal = "proposal"
-)
-
-const restartLong = "restart-service restarts one service on a coupled host, named by its full unit name such as nginx.service. It does not\n" +
-	"restart the host.\n\n" +
-	"First it asks that host what it permits this station ('qhost control allowed') and says whether the restart runs\n" +
-	"directly or becomes a proposal. It runs directly only where an administrator of that host permits it with\n" +
-	"'sudo qhost control permission add', with --confirm, on this host as root (with sudo, except for your own control\n" +
-	"station) and never with --agent; without --confirm nothing is sent then. The host decides again about the order, and\n" +
-	"where it needs an approval after all, a proposal is made and the output says so. Where 'proposal' is announced, nothing\n" +
-	"runs directly. --as-proposal always sends a proposal.\n\n" +
-	"A direct order is sent once and followed for up to 2 minutes; 'qhost control order <number>' asks later. An order whose\n" +
-	"answer is lost is never sent again by itself. " + proposeHelp
-
-func newRestartServiceCommand(program *cobracli.Program, env Env) *cobra.Command {
-	var a control.ControlProposeArgs
-	var asProposal bool
-	var gate *cobracli.Gate
-	c := &cobra.Command{Use: "restart-service <unit>", Args: cobra.ExactArgs(1),
-		Short: "Restart a service on a coupled host, directly where it permits that, else as a proposal", Long: restartLong}
-	c.RunE = func(c *cobra.Command, args []string) error {
-		a.RestartService = args[0]
-		b, err := env.openCoupled(c, "propose", a.Host, nil)
-		if err != nil {
-			return err
-		}
-		defer b.Close()
-		key, err := stationKey(c, b, a.Host)
-		if err != nil {
-			return err
-		}
-		why, err := announceDirect(c, b, a.Host)
-		if err != nil {
-			return err
-		}
-		lacking := why != ""
-		switch {
-		case why != "":
-		case env.agent != nil && env.agent():
-			why = "an agent never runs an action directly"
-		case asProposal:
-			why = "--as-proposal asks for one"
-		}
-		w := c.ErrOrStderr()
-		if why != "" {
-			_, _ = fmt.Fprintf(w, "The restart of %s on %s is sent as a proposal: %s.\n", clitext.Plain(a.RestartService), clitext.Plain(a.Host), why)
-			if lacking {
-				writeKeyHint(w, a.Host, key)
-			}
-			return sendRestartProposal(c, program, b, a, key)
-		}
-		_, _ = fmt.Fprintf(w, "The restart of %s on %s runs directly, without an approval there.\n", clitext.Plain(a.RestartService), clitext.Plain(a.Host))
-		if err := b.Allow("control propose restart-service", true); err != nil {
-			return err
-		}
-		return gate.Run(cobracli.Request{Changes: true}, func() error { return sendOrder(c, program, b, a, key) })
-	}
-	addCoupledHostFlag(c, &a.Host)
-	c.Flags().StringVar(&a.Reason, "reason", "", "why the change is proposed, at most 500 characters (optional); a direct run has none")
-	c.Flags().BoolVar(&asProposal, "as-proposal", false, "send a proposal even where the host permits a direct run")
-	gate = program.AddGate(c, cobracli.Gates{Change: true})
-	return c
-}
-
-// announceDirect shows what host permits this station and returns why the restart needs a proposal, empty when it may
-// run directly. A host that cannot say counts as one that permits nothing; a host that cannot be asked fails.
-func announceDirect(c *cobra.Command, b Backend, host string) (why string, err error) {
+// announceDirect shows what host permits this station and returns why ch needs a proposal, empty when it may run
+// directly. A host that cannot say counts as one that permits nothing; a host that cannot be asked fails.
+func announceDirect(c *cobra.Command, b Backend, host string, ch directChange) (why string, err error) {
 	var res control.StationPermissionsResult
 	err = b.Run(c.Context(), control.CoupledTimeout, control.ControlPermissionsCommand, control.ControlPermissionsArgs{Host: host}, &res)
 	var remote *control.Error
@@ -114,8 +48,8 @@ func announceDirect(c *cobra.Command, b Backend, host string) (why string, err e
 	}
 	w := c.ErrOrStderr()
 	writePermissions(w, host, res)
-	if !slices.ContainsFunc(res.Groups, func(g control.StationPermission) bool { return slices.Contains(g.Actions, restartAction) }) {
-		return "that host does not permit this station the restart of services without an approval", nil
+	if !slices.ContainsFunc(res.Groups, func(g control.StationPermission) bool { return slices.Contains(g.Actions, ch.action) }) {
+		return "that host does not permit this station " + ch.kind + " without an approval", nil
 	}
 	return "", nil
 }
@@ -134,13 +68,13 @@ func stationKey(c *cobra.Command, b Backend, host string) (string, error) {
 	return res.KeyFingerprint, nil
 }
 
-// writeKeyHint says how an administrator of host permits the restart of services, naming the key of this station.
-func writeKeyHint(w io.Writer, host, key string) {
+// writeKeyHint says how an administrator of host permits group, naming the key of this station.
+func writeKeyHint(w io.Writer, host, group, key string) {
 	if key == "" {
 		return
 	}
 	_, _ = fmt.Fprintf(w, "To permit it, an administrator on %s runs 'sudo qhost control permission add <id> %s --key %s', where <id> is this station in 'qhost control list' there.\n",
-		clitext.Plain(host), control.StationGroupServices, clitext.Plain(key))
+		clitext.Plain(host), group, clitext.Plain(key))
 }
 
 func writePermissions(w io.Writer, host string, res control.StationPermissionsResult) {
@@ -158,7 +92,7 @@ func writePermissions(w io.Writer, host string, res control.StationPermissionsRe
 	}
 }
 
-func sendRestartProposal(c *cobra.Command, program *cobracli.Program, b Backend, a control.ControlProposeArgs, key string) error {
+func sendProposal(c *cobra.Command, program *cobracli.Program, b Backend, a control.ControlProposeArgs, key string) error {
 	var res control.StationProposal
 	if err := coupledCall(c, b, a.Host, control.ControlProposeCommand, a, &res); err != nil {
 		return err
@@ -170,12 +104,13 @@ func sendRestartProposal(c *cobra.Command, program *cobracli.Program, b Backend,
 	return output.Encode(c.OutOrStdout(), program.Format(), out)
 }
 
-// sendOrder runs the restart of a as an order and reports how it ended. It sends the order once.
-func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control.ControlProposeArgs, key string) error {
+// sendOrder runs ch as an order and reports how it ended. It sends the order once.
+func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control.ControlProposeArgs, ch directChange, key string) error {
 	var raw [16]byte
 	_, _ = rand.Read(raw[:]) // never fails
 	number := hex.EncodeToString(raw[:])
-	args := control.ControlOrderArgs{Host: a.Host, RestartService: a.RestartService, Number: number}
+	args := ch.order
+	args.Host, args.Number = a.Host, number
 	var res control.StationOrderResult
 	err := b.Run(c.Context(), control.CoupledTimeout, control.ControlOrderCommand, args, &res)
 	var remote *control.Error
@@ -186,37 +121,67 @@ func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control
 		res.State = control.StationOrderUnclear
 	case remote.Code == control.CodeOrderNotPermitted || remote.Code == control.CodeOrderNeedsApproval ||
 		remote.Code == control.CodeCoupledUnsupported:
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Nothing ran: %s. The restart is sent as a proposal instead.\n", clitext.Plain(remote.Message))
-		writeKeyHint(c.ErrOrStderr(), a.Host, key)
-		return sendRestartProposal(c, program, b, a, key)
+		if ch.noProposal != "" {
+			writeKeyHint(c.ErrOrStderr(), a.Host, ch.group, key)
+			return noProposal(a.Host, ch, clitext.Plain(remote.Message))
+		}
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Nothing ran: %s. The change is sent as a proposal instead.\n", clitext.Plain(remote.Message))
+		writeKeyHint(c.ErrOrStderr(), a.Host, ch.group, key)
+		return sendProposal(c, program, b, a, key)
 	case remote.Code == control.CodeOrderUsed || remote.Code == control.CodeOrderUnclear:
 		res.State = control.StationOrderUnclear
 	default:
 		return coupledFailure(b, err, a.Host)
 	}
 	if res.State != control.StationOrderDone && res.State != control.StationOrderFailed {
-		res.State = followOrder(c.Context(), b, a.Host, number, res.State)
+		res = followOrder(c.Context(), b, a.Host, number, res, *ch.wait)
 	}
-	out := orderObject(program.Format(), a.Host, number, res.State)
+	res.Number = number
+	out := orderObject(program.Format(), a.Host, res)
+	target := []string{}
+	if ch.target != "" {
+		target = append(target, clitext.Text(program.Format(), ch.target))
+	}
+	for _, s := range ch.settings {
+		target = append(target, clitext.Text(program.Format(), s))
+	}
 	out.Fields = append(out.Fields,
-		output.Field{Name: "action", Value: restartAction},
-		output.Field{Name: "args", Value: clitext.ListValue(program.Format(), []string{clitext.Text(program.Format(), a.RestartService)}, " ")},
+		output.Field{Name: "action", Value: ch.action},
+		output.Field{Name: "args", Value: clitext.ListValue(program.Format(), target, " ")},
 		output.Field{Name: "run", Value: runDirect})
 	if err := output.Encode(c.OutOrStdout(), program.Format(), out); err != nil {
 		return err
 	}
-	return orderEnd(b, a.Host, number, res.State)
+	writeOutcome(c.ErrOrStderr(), a.Host, res)
+	return orderEnd(b, a.Host, res)
 }
 
-// followOrder asks for the state of the order until it ended or orderWait is over, and returns the last one known.
-func followOrder(ctx context.Context, b Backend, host, number, state string) string {
-	ctx, cancel := context.WithTimeout(ctx, orderWait)
+// writeOutcome names what is left to do on host after an order that is done.
+func writeOutcome(w io.Writer, host string, res control.StationOrderResult) {
+	if res.State != control.StationOrderDone {
+		return
+	}
+	if len(res.Ports) > 0 {
+		_, _ = fmt.Fprintf(w, "The software needs %s open on %s. The order opened nothing: an administrator there opens a port with 'sudo qhost host apply firewall.open'.\n",
+			clitext.Plain(strings.Join(res.Ports, ", ")), clitext.Plain(host))
+	}
+	if res.RestartNeeded {
+		_, _ = fmt.Fprintf(w, "%s needs a restart to use the updates. An order never restarts it: an administrator there does.\n", clitext.Plain(host))
+	}
+	if res.Reason == control.OrderReasonNothing {
+		_, _ = fmt.Fprintf(w, "There was nothing to do on %s.\n", clitext.Plain(host))
+	}
+}
+
+// followOrder asks for the order, less and less often, until it ended or wait is over, and returns what is known last.
+func followOrder(ctx context.Context, b Backend, host, number string, last control.StationOrderResult, wait time.Duration) control.StationOrderResult {
+	ctx, cancel := context.WithTimeout(ctx, wait)
 	defer cancel()
-	for {
+	for asked := 0; ; asked++ {
 		select {
 		case <-ctx.Done():
-			return state
-		case <-time.After(orderPoll):
+			return last
+		case <-time.After(orderPoll * time.Duration(min(1+asked/10, 15))):
 		}
 		var res control.StationOrderResult
 		args := control.ControlOrderStatusArgs{Host: host, Number: number}
@@ -224,30 +189,38 @@ func followOrder(ctx context.Context, b Backend, host, number, state string) str
 			// A host that restarts its SSH service, or an order that has not arrived yet: ask again.
 			continue
 		}
-		if state = res.State; state != control.StationOrderRunning {
-			return state
+		if last = res; res.State != control.StationOrderRunning {
+			return last
 		}
 	}
 }
 
 // orderEnd is the failure of an order that did not end well, nil for one that is done.
-func orderEnd(b Backend, host, number, state string) error {
+func orderEnd(b Backend, host string, res control.StationOrderResult) error {
 	message := "the action failed on " + clitext.Plain(host) + "; why is shown on that host only"
-	switch state {
-	case control.StationOrderDone:
+	switch {
+	case res.State == control.StationOrderDone:
 		return nil
-	case control.StationOrderRunning:
+	case res.State == control.StationOrderFailed && res.Reason == control.OrderReasonChanged:
+		return &cli.Failure{Code: output.CodeInvalidRequest, Message: "a file the change would write was changed by hand on " + clitext.Plain(host) + ", so nothing was changed",
+			NextStep: "Send it with --as-proposal: an administrator there sees the difference and decides."}
+	case res.State == control.StationOrderFailed && res.Reason == control.OrderReasonRefused:
+		return &cli.Failure{Code: output.CodeInvalidRequest, Message: "the state or a rule of " + clitext.Plain(host) + " refuses the change, so nothing was changed; why is shown on that host only",
+			NextStep: "Look at that host, or send it with --as-proposal."}
+	case res.State == control.StationOrderRunning:
 		message = "the order is still running on " + clitext.Plain(host)
-	case control.StationOrderUnclear:
+	case res.State == control.StationOrderUnclear:
 		message = "it is unclear whether the action ran on " + clitext.Plain(host)
 	}
-	return &cli.Failure{Code: output.CodeRuntime, Message: message, NextStep: onThisHost(b, "Ask with 'qhost control order "+number+
+	return &cli.Failure{Code: output.CodeRuntime, Message: message, NextStep: onThisHost(b, "Ask with 'qhost control order "+res.Number+
 		" --host "+clitext.Plain(host)+"' or look at that host; do not send it again before you know.")}
 }
 
-func orderObject(format output.Format, host, number, state string) output.Object {
+func orderObject(format output.Format, host string, res control.StationOrderResult) output.Object {
 	return output.Object{Fields: []output.Field{{Name: "host", Value: clitext.Text(format, host)},
-		{Name: "number", Value: clitext.Text(format, number)}, {Name: "state", Value: clitext.Text(format, state)}}}
+		{Name: "number", Value: clitext.Text(format, res.Number)}, {Name: "state", Value: clitext.Text(format, res.State)},
+		{Name: "reason", Value: clitext.Text(format, res.Reason)}, {Name: "ports", Value: clitext.ListValue(format, res.Ports, " ")},
+		{Name: "restart_needed", Value: res.RestartNeeded}}}
 }
 
 func newAllowedCommand(program *cobracli.Program, env Env) *cobra.Command {
@@ -317,8 +290,11 @@ func newOrderCommand(program *cobracli.Program, env Env) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "order <number>",
 		Short: "Show how an order this host sent to a coupled host stands",
-		Long: "order asks a coupled host how the order with <number>, shown by 'qhost control propose restart-service', stands: running,\n" +
-			"done, failed or unclear. Why one failed is shown on that host only. It never sends an order again." + coupledHelp,
+		Long: "order asks a coupled host how the order with <number>, shown by the 'qhost control propose' command that sent it, stands:\n" +
+			"running, done, failed or unclear. reason is changed-by-hand when a file the change would write was changed by hand, refused\n" +
+			"when the state or a rule of that host refuses it, both without any change, and nothing-to-do; everything else about a\n" +
+			"failure is shown on that host only. ports are those the software of a recipe needs open, which no order opens, and\n" +
+			"restart_needed says that the host needs a restart to use its updates. It never sends an order again." + coupledHelp,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			b, err := env.openCoupled(c, "order", host, nil)
@@ -330,7 +306,7 @@ func newOrderCommand(program *cobracli.Program, env Env) *cobra.Command {
 			if err := coupledCall(c, b, host, control.ControlOrderStatusCommand, control.ControlOrderStatusArgs{Host: host, Number: args[0]}, &res); err != nil {
 				return err
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), orderObject(program.Format(), host, res.Number, res.State))
+			return output.Encode(c.OutOrStdout(), program.Format(), orderObject(program.Format(), host, res))
 		},
 	}
 	addCoupledHostFlag(c, &host)

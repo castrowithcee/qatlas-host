@@ -3,19 +3,18 @@
 ────────────────────────────────────────────────────────
   Propose to install updates                            
                                                         
-Proposes to install all updates that are available on   
-the host when an administrator there applies it.        
+Proposes to update the host when an administrator there 
+applies it. Security updates alone are not offered,     
+because they only run directly and the host does not    
+permit that.                                            
                                                         
                     ╔══════════════════════════════════╗
-> Reason (optional) ║ _                                ║
+> Updates           ║ all updates                    ▾ ║
                     ╚══════════════════════════════════╝
-                    Why you propose it, at most 500     
-                    characters. The administrator of the
-                    host reads it first.                
-                                                        
-                                                        
-                                                        
-                                                        
+                    The host is never restarted.        
+                    ╭──────────────────────────────────╮
+  Reason (optional) │ empty                            │
+                    ╰──────────────────────────────────╯
                                                         
                                                         
                                                         
@@ -27,4 +26,5 @@ the host when an administrator there applies it.
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]    
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] 
+[ k actions ]   tab next field  shift+tab previous field

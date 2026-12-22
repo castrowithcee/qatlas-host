@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/cli"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
@@ -38,6 +39,7 @@ type shell struct {
 }
 
 func (s shell) Text() kittui.Translator { return s.m.text }
+func (s shell) Lang() string            { return string(uiprefs.Language(s.m.prefs.Language)) }
 func (s shell) Styles() kittui.Styles   { return s.m.styles }
 func (s shell) Loc() *time.Location     { return s.m.loc }
 func (s shell) Now() time.Time          { return s.m.now() }

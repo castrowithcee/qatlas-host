@@ -1,7 +1,8 @@
 // Package stationorder signs and checks the order of a control station: one action it wants a host to run without an
 // approval. The station signs with the key the host holds of it, so the order proves who gave it, no matter who hands
 // it over. An order names the one host it is for, ends after a short time and carries a number of its own, so that
-// whoever runs it can refuse a second use. Whether the action is allowed is not decided here.
+// whoever runs it can refuse a second use. Whether the action is allowed is not decided here. The package also makes
+// and checks the voucher by which an invitation passes what it allows on to the key of the station; see Vouch.
 package stationorder
 
 import (
@@ -116,6 +117,17 @@ func Sign(key ssh.Signer, o Order) ([]byte, error) {
 		return nil, err
 	}
 	return data, nil
+}
+
+// ActionOf returns the action the signed order in data names, unchecked and empty when there is none. It only helps to
+// choose who gets the order; Verifier.Open decides what it is worth.
+func ActionOf(data []byte) string {
+	var s signed
+	var o Order
+	if len(data) > MaxSize || decode(data, &s) != nil || decode(s.Order, &o) != nil {
+		return ""
+	}
+	return o.Action
 }
 
 func message(order []byte) []byte { return append([]byte(purpose), order...) }

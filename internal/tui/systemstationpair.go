@@ -54,6 +54,7 @@ func (m *Model) openStationInvite() tea.Cmd {
 		textField("id", textFieldStationID, textHintStationID, ""),
 		choiceField("role", textFieldStationRole, textHintStationRole,
 			[]kittui.Choice{choice(pairtoken.RoleRead, textRoleRead), choice(pairtoken.RolePropose, textRolePropose)}, pairtoken.RoleRead),
+		approveField(),
 		textField("expires", textFieldStationExpires, textHintStationExpires, defaultInviteExpiry),
 		textField("address", textFieldStationAddress, textHintStationAddress, ""),
 		choiceField("keep", textFieldStationKeep, textHintStationKeep,
@@ -61,6 +62,7 @@ func (m *Model) openStationInvite() tea.Cmd {
 	})
 	if f != nil {
 		f.form.SetLead(textLeadStationInvite)
+		f.station = pairtoken.RoleRead // the role seen last, see resetOwnServer
 	}
 	return m.openForm(f)
 }
@@ -82,6 +84,8 @@ func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.F
 		return m.submitStationAccess(v)
 	case formControl:
 		return m.ctl.Submit(f.ctl, v)
+	case formStationPerm:
+		return m.submitStationPerm(f, v)
 	}
 	return m.submitStationInvite(f, v)
 }
@@ -100,6 +104,10 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if d, err := time.ParseDuration(expires); err != nil || d <= 0 || d > hostchange.MaxInviteLifetime {
 		ps = append(ps, m.bad("expires", textProblemStationExpires))
 	}
+	own, ok := m.ownServerInvite(role, v)
+	if !ok {
+		ps = append(ps, m.bad("approve", textProblemOwnServer))
+	}
 	if len(ps) > 0 {
 		f.problems(ps...)
 		return nil
@@ -117,15 +125,14 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if role == pairtoken.RolePropose {
 		args = append(args, "--role="+role)
 	}
+	if own.arg != "" {
+		args = append(args, own.arg)
+	}
 	keep := v["keep"].Choice != keepNo
 	args = append(args, "--keep-backup-keys="+strconv.FormatBool(keep))
-	keepText := textWhatStationKeepNo
-	if keep {
-		keepText = textWhatStationKeepYes
-	}
 	question := m.text.Lookup(textAskStationInvite, shown, controlview.RoleWord(m.text, role), expires)
-	consequence := m.text.Lookup(textWhatStationInvite, stationKeysFile(role)) + " " + m.text.Lookup(keepText)
-	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: consequence, args: args,
+	consequence := m.inviteConsequence(own, role, keep)
+	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: consequence, lead: own.lead, danger: own.arg != "", args: args,
 		run: func() tea.Cmd {
 			return m.runStationCommand(HostRequest{Args: args}, textStationInviteFailed, func(out []byte) bool { return m.stationInvited(out, question) })
 		}})

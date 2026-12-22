@@ -1,0 +1,44 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Install or set up a recipe                                                                                            
+                                                                                                                        
+Installs a software recipe or sets up the one on the host. Recipes marked as direct run without an approval, every other
+one becomes a proposal.                                                                                                 
+                                                                                                                        
+                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Recipe            ║ borg (direct)                                                                                  ▾ ║
+                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    Only recipes that can be installed or set up from here are offered.                                 
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Action            │ install                                                                                        ▾ │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Reason (optional) │ empty                                                                                            │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field

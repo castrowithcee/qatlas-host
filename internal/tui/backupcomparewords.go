@@ -86,7 +86,7 @@ var compareReasons = map[string]string{
 	"restored with the service stopped and the owner set to the account of this server":                             "wiederhergestellt bei gestopptem Dienst und mit dem Konto dieses Servers als Besitzer",
 	"opens with the passphrase; the machine key is generated anew":                                                  "öffnet sich mit der Passphrase: Der Maschinenschlüssel wird neu erzeugt",
 	"schedule, areas, domains, reasons and accepted findings; recipes and VPN only with their recipe":               "Zeitplan, Bereiche, Domains, Gründe und akzeptierte Befunde: Rezepte und VPN nur mit ihrem Rezept",
-	"sources, credentials and settings, not the history of runs":                                                    "Quellen, Zugangsdaten und Einstellungen, nicht der Verlauf der Läufe",
+	"sources with their stacks stopped, credentials and settings, not the history of runs or rights":                "Quellen mit gestoppten Stacks, Zugangsdaten und Einstellungen, nicht der Verlauf der Läufe und nicht die Rechte",
 	"only as the source of restore-stack":                                                                           "nur als Quelle von restore-stack",
 	"history only; it needs the service stopped":                                                                    "nur der Verlauf: Der Dienst muss gestoppt sein",
 	"open invitations are left out; without them each station pairs again":                                          "offene Einladungen bleiben draußen: Ohne sie koppelt sich jede Station neu",

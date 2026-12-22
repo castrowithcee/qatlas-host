@@ -220,7 +220,53 @@ Example:
 
 Example:
   sudo qhost backup restore-accounts offsite 1a2b3c4d --confirm`,
+	"backup restore-data": `restore-data brings the files of /home, /srv, /opt, /usr/local and, on your choice, /root back from a snapshot.
+Restore the accounts first, so every file gets the right owner. Only what is missing is added.
 
+- Without --confirm it lists every folder and file with its size and changes nothing (exit code 2); --skip and --add change the choice.
+- A file that differs here stays and is named; only unchanged files of /etc/skel in a home are replaced.
+- A file whose old owner is not here, or whose number is taken here, goes to root, closed to others.
+- authorized_keys and the home of the administrator of the first setup never come. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-data offsite 1a2b3c4d --add /root/.ssh --confirm`,
+	"backup restore-services": `restore-services brings the jobs, own systemd units, kernel values, time zone, host lines and crontabs of the old server back from a snapshot.
+Restore accounts and data first, so units find their programs and crontabs their owners.
+
+- Without --confirm it lists every entry and what stays out, and changes nothing (exit code 2); --skip and --add change the choice.
+- Left out by default: sudo rules (admin rights), WireGuard (the old server must be off), the host name, settings of packaged services such as /etc/nginx, and the crontabs of root and of the administrator of the first setup.
+- A file that differs here stays and is named, unless its package still has it unchanged. Firewall and SSH are not part of it. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-services offsite 1a2b3c4d --add /etc/nginx --confirm`,
+	"backup restore-qhost": `restore-qhost brings the state, the vault and the configuration of qhost of the old server back from a snapshot.
+What this server has of them is REPLACED and kept below /var/lib/qhost-host/replaced; the list names it first.
+
+- Without --confirm it lists every entry and what stays out, and changes nothing (exit code 2); --skip and --add change the choice.
+- It asks for the passphrase of the old vault without echo, or with --recovery-key for its recovery key. A wrong one changes nothing.
+- The host service stops only for the exchange. If anything fails, the previous state comes back and the service runs with it.
+- Backup targets of this server stay, and the regular backup stays off until you switch it on. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-qhost offsite 1a2b3c4d --confirm`,
+	"backup restore-deploy": `restore-deploy sets up the deploy services of the old server and binds their sources, with every stack stopped.
+Restore the accounts, the data and Docker first.
+
+- Without --confirm it lists every engine and source, and changes nothing (exit code 2); --skip and --add change the choice.
+- Channels, credentials, deploy keys and settings come back; what is here and differs stays and is named.
+- The history of runs and the rights of agents and control stations are not taken over. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-deploy offsite 1a2b3c4d --confirm`,
+	"backup restore-stacks": `restore-stacks brings the data of all stopped stacks back from a snapshot and starts them, one after the other.
+Bind the sources with restore-deploy first.
+
+- Without --confirm it lists every stack and changes nothing (exit code 2); --skip and --add change the choice.
+- A stack that runs here is left out unless you name it with --add: its data would be REPLACED.
+- A stack that fails stays stopped and is named; the others go on. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-stacks offsite 1a2b3c4d --skip stack:system/shop --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

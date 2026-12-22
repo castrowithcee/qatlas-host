@@ -12,9 +12,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"syscall"
 	"testing"
-	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/ownermap"
 )
@@ -200,8 +198,7 @@ func TestAnImportIntoARootlessEngineIsTakenBackAfterASignal(t *testing.T) {
 		w := rootlessWorld(t, newImportWorld(t), true)
 		w.at = func(s string) {
 			if s == step {
-				_ = syscall.Kill(os.Getpid(), syscall.SIGTERM)
-				time.Sleep(50 * time.Millisecond)
+				w.interrupt()
 			}
 		}
 		res, err := w.apply()

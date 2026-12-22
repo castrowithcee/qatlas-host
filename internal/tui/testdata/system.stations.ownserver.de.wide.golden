@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
+  ──────────────────────────╔═ Host ändern ════════════════════════════════════════════════╗────────────────────        
+> office   lesen     SHA256:║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║ 2026-10-28 09:30:00        
+  lab      anfragen  SHA256:║   gültig für 1h)?                                            ║ nie                        
+                            ║                                                              ║                            
+                            ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║                            
+                            ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║                            
+                            ║ Schlüssel und trägt dessen öffentlichen Teil in              ║                            
+                            ║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║                            
+                            ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║                            
+                            ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║                            
+                            ║ Token mit dem privaten Teil erscheint einmal auf dem         ║                            
+                            ║ nächsten Bildschirm und wird nirgends gespeichert. Der       ║                            
+                            ║ Reiter Änderungen nimmt die Einladung zurück. Die Leitstelle ║                            
+                            ║ kann außerdem die Schlüssel der Backups dieses Hosts         ║                            
+                            ║ verwahren, jeden so verschlüsselt, dass nur sie ihn liest.   ║                            
+                            ║ Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.        ║                            
+                            ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
+                            ║ installieren und einstellen. Nie mit einem Geheimnis, kein   ║                            
+                            ║ Port wird geöffnet.                                          ║                            
+                            ║ services: Dienste neu starten, außer denen für Zugang und    ║                            
+                            ║ Schutz, etwa SSH.                                            ║                            
+                            ║ updates: Updates mit root-Rechten einspielen. Nie ein        ║                            
+                            ║ Neustart des Hosts. Automatische Updates bleiben ein         ║                            
+                            ║ Vorschlag.                                                   ║                            
+                            ║ $ sudo qhost control invite --confirm --output json          ║                            
+                            ║   --expires=1h --id=camp --role=propose                      ║                            
+                            ║   --own-server=recipes,services,updates                      ║                            
+                            ║   --keep-backup-keys=true                                    ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/2

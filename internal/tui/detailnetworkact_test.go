@@ -64,16 +64,21 @@ var (
 	}
 )
 
-// containsDialog fails when the open dialog lacks a text; the dialog is read on its own, as it stands over the detail.
-func containsDialog(t *testing.T, m *Model, want ...string) {
-	t.Helper()
+// dialogText is the text of the open dialog on its own, as it stands over the page.
+func dialogText(m *Model) string {
 	var parts []string
 	for _, line := range strings.Split(m.render(), "\n") {
 		if first, last := strings.Index(line, "║"), strings.LastIndex(line, "║"); first >= 0 && last > first {
 			parts = append(parts, line[first+len("║"):last])
 		}
 	}
-	text := strings.Join(strings.Fields(strings.Join(parts, " ")), " ")
+	return strings.Join(strings.Fields(strings.Join(parts, " ")), " ")
+}
+
+// containsDialog fails when the open dialog lacks a text.
+func containsDialog(t *testing.T, m *Model, want ...string) {
+	t.Helper()
+	text := dialogText(m)
 	for _, w := range want {
 		if !strings.Contains(text, w) {
 			t.Fatalf("the dialog lacks %q:\n%s", w, m.render())

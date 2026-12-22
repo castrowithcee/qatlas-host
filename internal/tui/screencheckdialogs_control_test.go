@@ -13,6 +13,17 @@ func controlOpen(h func() *fakeHosts, keys ...string) func(*testing.T, *Model) {
 	}
 }
 
+// directOpen opens the view of a host that permits every group and presses keys.
+func directOpen(keys ...string) func(*testing.T, *Model) {
+	return func(_ *testing.T, m *Model) {
+		personHost(m)
+		m.hosts, m.ctl.on = demoAllPermHosts(), true
+		send(m, "go:control")
+		send(m, "enter")
+		send(m, keys...)
+	}
+}
+
 // controlDialogCases are the forms and questions of the Control area, over invented hosts that nothing is sent to.
 func controlDialogCases() []screenCase {
 	return []screenCase{
@@ -21,6 +32,9 @@ func controlDialogCases() []screenCase {
 		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
 		{id: "title:title.ctlrecipe", window: true, open: controlOpen(demoProposeHosts, "enter", "p")},
 		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "S")},
+		{id: "title:title.ctldirectservice", window: true, open: directOpen("S")},
+		{id: "title:title.ctldirectupdates", window: true, open: directOpen("I")},
+		{id: "title:title.ctlrecipeset", window: true, open: directOpen(seq(chooseRecipe("caddy", true), keys("f2"))...)},
 		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "I")},
 		{id: "title:title.ctlstrestart", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
 		{id: "title:title.ctlstupdate", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},

@@ -35,14 +35,14 @@ var builtinSteps = map[string]bool{
 	stepKeysAdd: true, stepKeysRemove: true,
 	stepFileWrite: true, stepFileRestore: true, stepFileReplace: true, stepFolderCreate: true, stepFolderRemove: true,
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
-	stepStationRemove: true, stepStationInvite: true, stepPermissionAdd: true, stepPermissionRemove: true, stepPermissionsClear: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
+	stepStationRemove: true, stepStationInvite: true, stepPermissionAdd: true, stepPermissionRemove: true, stepPermissionsClear: true, stepPermissionsInvite: true, stepPermissionsPrune: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackStart: true, stepStackSecrets: true, stepStackRelease: true,
 	stepBackupTarget: true, stepBackupKeys: true, stepBackupCron: true, stepVPNHub: true, stepVPNMove: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepVPNFirewalld: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 	stepStackRestoreCreate: true, stepStackRestoreFirst: true,
 	stepOwnersCheck: true, stepOwnersStage: true, stepOwnersData: true, stepOwnersClear: true,
-	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepRestorePackages: true, stepRestoreRecipes: true, stepRestoreAccounts: true, stepRestoreCopy: true, stepStackExport: true, stepStackImport: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepRestorePackages: true, stepRestoreRecipes: true, stepRestoreAccounts: true, stepRestoreData: true, stepRestoreServices: true, stepRestoreQhost: true, stepRestoreDeploy: true, stepRestoreStacks: true, stepRestoreCopy: true, stepStackExport: true, stepStackImport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -55,7 +55,7 @@ func systemAccount(name string) (hostadmin.Account, error) {
 
 // commandSteps are the built-in steps that need nothing but their command.
 var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep,
-	stepPermissionAdd: runStationStep, stepPermissionRemove: runStationStep, stepPermissionsClear: runStationStep, stepVPNHub: runVPNHubStep, stepVPNMember: runVPNMemberStep,
+	stepPermissionAdd: runStationStep, stepPermissionRemove: runStationStep, stepPermissionsClear: runStationStep, stepPermissionsInvite: runStationStep, stepPermissionsPrune: runStationStep, stepVPNHub: runVPNHubStep, stepVPNMember: runVPNMemberStep,
 	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
 	stepStackRestoreStart: runStackRestoreStep, stepStackRestoreCreate: runStackRestoreStep, stepStackRestoreFirst: runStackRestoreStep,
 	stepVPNTakeOver: runVPNTakeOverStep, stepVPNFirewalld: runVPNFirewalldStep,

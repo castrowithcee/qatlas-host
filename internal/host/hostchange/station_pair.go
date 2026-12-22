@@ -30,15 +30,19 @@ var errUnchanged = errors.New("nothing to change")
 // PairStation replaces the invitation lines of the station id in the key file of role by the line of the station with
 // the ed25519 public key blob, at the place of the first one, while one of them is valid at now. No other key file of
 // the stations may hold the id or the key. recipient is what the backup keys of this host are encrypted to for the
-// station, empty for none; only an invitation that lets the station keep them takes one. It writes the key file
+// station, empty for none; only an invitation that lets the station keep them takes one. voucher, empty for none, is kept
+// in the line for the permissions of an invitation of the role propose. It writes the key file
 // the way control.remove does. These are not actions of the register: the root helper runs them for the host
 // service, without a person and without the journal, and the host service records them.
-func PairStation(id, blob, role, recipient string, now time.Time) error {
+func PairStation(id, blob, role, recipient, voucher string, now time.Time) error {
 	if !stationIDPattern.MatchString(id) || !validEd25519(blob) {
 		return Argf("pairing needs the id of a control station and the blob of an ssh-ed25519 public key")
 	}
 	if recipient != "" && !keyescrow.ValidRecipient(recipient) {
 		return Argf("the recipient of the backup keys is no age X25519 recipient")
+	}
+	if voucher != "" && (role != StationRolePropose || !stationVoucher.MatchString(voucher)) {
+		return Argf("the voucher has another form than that of an invitation of the role %s", StationRolePropose)
 	}
 	other, err := otherStationKeys(role)
 	if err != nil {
@@ -51,11 +55,11 @@ func PairStation(id, blob, role, recipient string, now time.Time) error {
 		case hasStationID(other, id):
 			return nil, ErrNoInvitation
 		}
-		return pairLines(old, id, blob, role, recipient, now)
+		return pairLines(old, id, blob, role, recipient, voucher, now)
 	})
 }
 
-func pairLines(content []byte, id, blob, role, recipient string, now time.Time) ([]byte, error) {
+func pairLines(content []byte, id, blob, role, recipient, voucher string, now time.Time) ([]byte, error) {
 	var out []byte
 	paired := false
 	for _, line := range strings.SplitAfter(string(content), "\n") {
@@ -74,7 +78,7 @@ func pairLines(content []byte, id, blob, role, recipient string, now time.Time) 
 			if recipient != "" && !inv.keepKeys {
 				return nil, ErrNoInvitation
 			}
-			out = append(out, StationLinePrefix(id)+"ssh-ed25519 "+blob+" "+StationComment(role, recipient)+"\n"...)
+			out = append(out, StationLinePrefix(id)+"ssh-ed25519 "+blob+" "+StationComment(role, recipient)+VoucherComment(voucher)+"\n"...)
 			paired = true
 		}
 	}

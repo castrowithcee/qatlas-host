@@ -17,8 +17,13 @@ import (
 // Prefix starts every token, so that a pasted token is recognised and a pasted something else is not mistaken.
 const Prefix = "qhost-pair-"
 
-// Format is the number of the form of the token; a token of another number is refused.
-const Format = 1
+// The numbers of the forms of the token; a token of another number is refused.
+const (
+	Format = 1
+	// FormatOwnServer is the form of a token with OwnServer. An earlier release, which knows neither that nor a voucher,
+	// refuses it by its number before it connects.
+	FormatOwnServer = 2
+)
 
 // MaxSize bounds an encoded token, the prefix included.
 const MaxSize = 4 << 10
@@ -43,6 +48,9 @@ type Token struct {
 	Expires            time.Time `json:"expires"`
 	// Key is the private key of the single-use login, in OpenSSH PEM form.
 	Key string `json:"key"`
+	// OwnServer says that the invitation allows the station actions without an approval, so the host takes a voucher of
+	// Key for the permanent key of the station. The token itself allows nothing.
+	OwnServer bool `json:"own_server,omitempty"`
 }
 
 // Expired reports whether the invitation has ended at now. The caller passes the clock.
@@ -50,7 +58,7 @@ func (t Token) Expired(now time.Time) bool { return !now.Before(t.Expires) }
 
 // Encode returns the token as one line. It refuses a token that Decode would refuse.
 func Encode(t Token) (string, error) {
-	t.Format = Format
+	t.Format = formatOf(t)
 	if err := t.check(); err != nil {
 		return "", err
 	}
@@ -83,7 +91,7 @@ func Decode(s string) (Token, error) {
 	var probe struct {
 		Format int `json:"v"`
 	}
-	if json.Unmarshal(raw, &probe) == nil && probe.Format != Format {
+	if json.Unmarshal(raw, &probe) == nil && probe.Format != Format && probe.Format != FormatOwnServer {
 		return Token{}, errors.New("the token has another format number than this program reads")
 	}
 	var t Token
@@ -101,9 +109,16 @@ func Decode(s string) (Token, error) {
 	return t, nil
 }
 
+func formatOf(t Token) int {
+	if t.OwnServer {
+		return FormatOwnServer
+	}
+	return Format
+}
+
 func (t Token) check() error {
 	switch {
-	case t.Format != Format:
+	case t.Format != formatOf(t):
 		return errors.New("the token has another format number than this program reads")
 	case t.Address == "" || t.Port < 1 || t.Port > 65535:
 		return errors.New("the token has no usable address or port")
@@ -111,6 +126,8 @@ func (t Token) check() error {
 		return errors.New("the token has no usable host key")
 	case t.ID == "" || (t.Role != RoleRead && t.Role != RolePropose) || t.Key == "" || t.Expires.IsZero():
 		return errors.New("the token is incomplete")
+	case t.OwnServer && t.Role != RolePropose:
+		return errors.New("the token allows actions without an approval to a role that has none")
 	}
 	return nil
 }

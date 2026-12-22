@@ -17,6 +17,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/nofollow"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
@@ -72,6 +73,9 @@ type Record struct {
 	// JournalID and Result are those of the entry in the journal of the host changes, empty when none was completed.
 	JournalID string `json:"journal_id,omitempty"`
 	Result    string `json:"result,omitempty"`
+	// Reason and RestartNeeded are what the control station gets to know beside State.
+	Reason        string `json:"reason,omitempty"`
+	RestartNeeded bool   `json:"restart_needed,omitempty"`
 	// Logged and Reported say that the host service has the outcome in its action log and told the channels.
 	Logged   bool `json:"logged,omitempty"`
 	Reported bool `json:"reported,omitempty"`
@@ -255,6 +259,35 @@ func (r Records) Find(station, number string) (Record, error) {
 		return Record{}, errUnknown
 	}
 	return rec, err
+}
+
+// maxListBytes bounds the orders of one list; the arguments of an order may be large.
+const maxListBytes = 64 << 10
+
+// List returns the latest orders of station that are not older than keepFor, the newest first.
+func (r Records) List(station string) ([]control.StationOrder, error) {
+	dir, done, err := r.open()
+	if err != nil {
+		return nil, err
+	}
+	defer done()
+	recs, _, err := readAll(dir)
+	orders, size := []control.StationOrder{}, 0
+	for _, rec := range slices.Backward(recs) {
+		if rec.Station != station || r.Now().Sub(rec.Started) > keepFor {
+			continue
+		}
+		for _, a := range rec.Args {
+			size += len(a)
+		}
+		if len(orders) == control.StationMaxOrders || size > maxListBytes {
+			break
+		}
+		s := stateOf(rec)
+		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started,
+			Reason: s.Reason, Ports: s.Ports, RestartNeeded: s.RestartNeeded})
+	}
+	return orders, err
 }
 
 // Open returns the records whose outcome the host service has not told yet, the oldest first.

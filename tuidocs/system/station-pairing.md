@@ -12,6 +12,7 @@ On the host to be led, {new} opens the invitation:
 
 - Station id: the name the station gets here. Empty makes one.
 - Role: read, the default, lets the station see status, load, alerts, last backup, open updates and the stacks, and change nothing. Propose lets it see the same and also propose changes: install updates, a recipe or a service restart, and a restart, update or deploy of a stack. Only an admin on this host can run them, in the Proposals lists.
+- Approval: Approve every change, the default, or Own server with the role propose, which turns every permission on. The question lists them and names the consequence.
 - Valid for: such as 30m or 1h, at most 24h. The default is 1h.
 - Address: what the station connects to. Empty takes the first global address of this host.
 - Keep the backup keys: yes, the default, lets the station keep a copy of the key of every backup target of this host, encrypted so that only the station can read it. If this host is lost, the station shows the keys and the backups can be read again. It never gets access to the targets themselves. No keeps none. The question names the choice. Pairings made before this version keep no backup keys: remove the station under Host > Control stations and invite it again.

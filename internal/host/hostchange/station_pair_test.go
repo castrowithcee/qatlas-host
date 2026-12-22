@@ -40,7 +40,7 @@ func TestPairingSwapsTheValidInvitationForTheStationOnce(t *testing.T) {
 	before := "# by hand\n" + stationLine("alpha", demoKeyA) + office + other + "no newline at the end"
 	_, path := stationFixture(t, before)
 	key := newBlob(t)
-	if err := PairStation("office", key, "read", "", now); err != nil {
+	if err := PairStation("office", key, "read", "", "", now); err != nil {
 		t.Fatal(err)
 	}
 	got, _ := os.ReadFile(path)
@@ -52,7 +52,7 @@ func TestPairingSwapsTheValidInvitationForTheStationOnce(t *testing.T) {
 	if info, _ := os.Stat(path); info.Mode().Perm() != 0o644 {
 		t.Fatalf("mode %v", info.Mode())
 	}
-	if err := PairStation("office", newBlob(t), "read", "", now); !errors.Is(err, ErrNoInvitation) {
+	if err := PairStation("office", newBlob(t), "read", "", "", now); !errors.Is(err, ErrNoInvitation) {
 		t.Fatalf("second pairing: %v", err)
 	}
 }
@@ -74,13 +74,13 @@ func TestPairingRefusesWithoutAValidInvitationOrWithAKnownKey(t *testing.T) {
 		"single-use key":   {"office", single, ErrKeyInUse},
 		"key of a station": {"office", known, ErrKeyInUse},
 	} {
-		if err := PairStation(c.id, c.key, "read", "", now); !errors.Is(err, c.want) {
+		if err := PairStation(c.id, c.key, "read", "", "", now); !errors.Is(err, c.want) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
 	var ae *ArgumentError
 	for _, bad := range [][2]string{{"Office", newBlob(t)}, {"office", "AAAA"}, {"office", demoKeyA}} {
-		if err := PairStation(bad[0], bad[1], "read", "", now); !errors.As(err, &ae) {
+		if err := PairStation(bad[0], bad[1], "read", "", "", now); !errors.As(err, &ae) {
 			t.Errorf("%q: %v", bad, err)
 		}
 	}

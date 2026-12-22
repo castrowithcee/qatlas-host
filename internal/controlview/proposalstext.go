@@ -101,18 +101,18 @@ const (
 
 func ctlFormsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlUpdates: "install updates", textKeyCtlRecipe: "install a recipe", textKeyCtlService: "restart a service", textKeyCtlWithdraw: "withdraw",
+		textKeyCtlUpdates: "install updates", textKeyCtlRecipe: "recipe", textKeyCtlService: "restart a service", textKeyCtlWithdraw: "withdraw",
 
-		textTitleCtlUpdates: "Propose to install updates", textTitleCtlRecipe: "Propose to install a recipe",
+		textTitleCtlUpdates: "Propose to install updates", textTitleCtlRecipe: "Install or set up a recipe",
 		textTitleCtlService: "Propose to restart a service", textTitleCtlWithdraw: "Withdraw a proposal",
 
 		textFieldCtlReason: "Reason (optional)",
 		textHintCtlReason:  "Why you propose it, at most 500 characters. The administrator of the host reads it first.",
-		textFieldCtlRecipe: "Recipe", textHintCtlRecipe: "Only recipes that can be installed without settings are offered.",
+		textFieldCtlRecipe: "Recipe", textHintCtlRecipe: "Only recipes that can be installed or set up from here are offered.",
 		textFieldCtlService: "Service", textHintCtlService: "The full name of the service, such as nginx.service. It does not restart the host.",
 		textFieldCtlPropFor: "Proposal", textHintCtlPropFor: "Only open proposals can be withdrawn.",
-		textLeadCtlUpdates:   "Proposes to install all updates that are available on the host when an administrator there applies it.",
-		textLeadCtlRecipe:    "Proposes to install a software recipe with its default settings.",
+		textLeadCtlUpdates:   "Proposes to update the host when an administrator there applies it. Security updates alone are not offered, because they only run directly and the host does not permit that.",
+		textLeadCtlRecipe:    "Proposes to install a software recipe, or to set up the one that is installed on the host.",
 		textLeadCtlService:   "Proposes to restart one service: it stops and starts again when an administrator of the host applies the proposal.",
 		textLeadCtlWithdraw:  "Closes an open proposal of this station on the host. A proposal that an administrator decided already stays as it is.",
 		textProblemCtlReason: "The reason is text of at most 500 characters without control characters.",
@@ -132,7 +132,7 @@ func ctlFormsEnglish() map[kittui.TextID]string {
 		textCtlWithdrawnTitle: "Proposal withdrawn on %s.",
 		textCtlWithdrawnNote:  "It stays in the list as withdrawn.",
 		textCtlFailTitle:      "The request to %s failed.",
-		textCtlNoRecipes:      "No recipe can be proposed without settings.",
+		textCtlNoRecipes:      "No recipe can be installed or set up from here.",
 		textCtlNoOpen:         "This station has no open proposal on the host.",
 	}
 }
@@ -187,18 +187,18 @@ func ctlViewEnglish() map[kittui.TextID]string {
 
 func ctlFormsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyCtlUpdates: "Updates einspielen", textKeyCtlRecipe: "Rezept installieren", textKeyCtlService: "Einen Dienst neu starten", textKeyCtlWithdraw: "Zurückziehen",
+		textKeyCtlUpdates: "Updates einspielen", textKeyCtlRecipe: "Rezept", textKeyCtlService: "Einen Dienst neu starten", textKeyCtlWithdraw: "Zurückziehen",
 
-		textTitleCtlUpdates: "Vorschlag: Updates einspielen", textTitleCtlRecipe: "Vorschlag: Rezept installieren",
+		textTitleCtlUpdates: "Vorschlag: Updates einspielen", textTitleCtlRecipe: "Rezept installieren oder einstellen",
 		textTitleCtlService: "Vorschlag: Einen Dienst neu starten", textTitleCtlWithdraw: "Vorschlag zurückziehen",
 
 		textFieldCtlReason: "Grund (optional)",
 		textHintCtlReason:  "Warum du es vorschlägst, höchstens 500 Zeichen. Der Admin des Hosts liest ihn zuerst.",
-		textFieldCtlRecipe: "Rezept", textHintCtlRecipe: "Angeboten werden nur Rezepte, die sich ohne Einstellungen installieren lassen.",
+		textFieldCtlRecipe: "Rezept", textHintCtlRecipe: "Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.",
 		textFieldCtlService: "Dienst", textHintCtlService: "Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird nicht neu gestartet.",
 		textFieldCtlPropFor: "Vorschlag", textHintCtlPropFor: "Nur offene Vorschläge lassen sich zurückziehen.",
-		textLeadCtlUpdates:   "Schlägt vor, alle Updates einzuspielen, die auf dem Host bereitstehen, sobald ein Admin dort den Vorschlag übernimmt.",
-		textLeadCtlRecipe:    "Schlägt vor, ein Software-Rezept mit seinen Standardeinstellungen zu installieren.",
+		textLeadCtlUpdates:   "Schlägt vor, den Host zu aktualisieren, sobald ein Admin dort den Vorschlag übernimmt. Sicherheitsupdates allein stehen nicht zur Wahl, weil sie nur direkt laufen und der Host das nicht erlaubt.",
+		textLeadCtlRecipe:    "Schlägt vor, ein Software-Rezept zu installieren oder das auf dem Host installierte einzustellen.",
 		textLeadCtlService:   "Schlägt vor, einen Dienst neu zu starten: Er hält an und startet wieder, sobald ein Admin des Hosts den Vorschlag übernimmt.",
 		textLeadCtlWithdraw:  "Schließt einen offenen Vorschlag dieser Leitstelle auf dem Host. Ein Vorschlag, über den ein Admin schon entschieden hat, bleibt, wie er ist.",
 		textProblemCtlReason: "Der Grund ist Text von höchstens 500 Zeichen ohne Steuerzeichen.",
@@ -218,7 +218,7 @@ func ctlFormsGerman() map[kittui.TextID]string {
 		textCtlWithdrawnTitle: "Vorschlag auf %s zurückgezogen.",
 		textCtlWithdrawnNote:  "Er bleibt als zurückgezogen in der Liste.",
 		textCtlFailTitle:      "Die Anfrage an %s ist fehlgeschlagen.",
-		textCtlNoRecipes:      "Kein Rezept lässt sich ohne Einstellungen vorschlagen.",
+		textCtlNoRecipes:      "Kein Rezept lässt sich von hier installieren oder einstellen.",
 		textCtlNoOpen:         "Diese Leitstelle hat auf dem Host keinen offenen Vorschlag.",
 	}
 }

@@ -40,5 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.service                                                              │
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ I install updates ] [ p install a recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]        
+[ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
 [ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]

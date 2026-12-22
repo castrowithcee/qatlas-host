@@ -37,14 +37,15 @@ jobs:
         # crowdsec, a few minutes, joins docker as the other recipe from a vendor package source that the fakes
         # serve, and web-host, which sets up Docker, Caddy and fail2ban on a second host without Docker, joins it too.
         # stack-move, stack-handover, rootless-move and rootless-handover need only install and start further hosts with
-        # engines of their own, so each has a part of its own, as does restore-host, which starts a second host too.
+        # engines of their own, so each has a part of its own, as do restore-host and restore-state, which
+        # start a second host too.
         # A part with host runs on the simulated Rocky Linux host of that release and only sections of
         # scenario_rhel; the test needs every one of them by name on both releases, also one that another section
         # needs. The backups, host-tui and vpn need only install and have a part of their own. The other Rocky parts are
         # cut by the same run times plus the slower build of the host, at most about 27 min each: heal with rootless,
         # tui-proposals, proxy-network and stack-remove, whose units run while heal waits; update, window and
         # first-setup; source-git with the sources before it; access, tui-sudo and the small sections; selfupdate,
-        # control and uninstall, which bring backups and rootless with them.
+        # control and uninstall, which bring backups and rootless with them; control-software, which starts a second host.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -54,7 +55,7 @@ jobs:
           - part: e2e-tui
             sections: tui-sudo access host-key host-tui host-resources profiles software epel tailscale packages backups backup-archive
           - part: e2e-docker
-            sections: docker docker-stack crowdsec web-host
+            sections: docker docker-stack crowdsec web-host control-software
           - part: e2e-rootless
             sections: rootless tui-proposals host-setup
           - part: e2e-sources
@@ -71,6 +72,8 @@ jobs:
             sections: rootless-handover
           - part: e2e-restore-host
             sections: restore-host
+          - part: e2e-restore-state
+            sections: restore-state
           - part: e2e-selfupdate
             sections: selfupdate control uninstall
           - part: e2e-old-release
@@ -90,9 +93,15 @@ jobs:
           - part: e2e-rocky9-restore-host
             host: rocky9
             sections: restore-host
+          - part: e2e-rocky9-restore-state
+            host: rocky9
+            sections: restore-state
           - part: e2e-rocky10-restore-host
             host: rocky10
             sections: restore-host
+          - part: e2e-rocky10-restore-state
+            host: rocky10
+            sections: restore-state
           - part: e2e-rocky9-tui
             host: rocky9
             sections: host-tui
@@ -132,9 +141,15 @@ jobs:
           - part: e2e-rocky9-selfupdate
             host: rocky9
             sections: selfupdate control uninstall
+          - part: e2e-rocky9-control-software
+            host: rocky9
+            sections: control-software
           - part: e2e-rocky10-selfupdate
             host: rocky10
             sections: selfupdate control uninstall
+          - part: e2e-rocky10-control-software
+            host: rocky10
+            sections: control-software
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

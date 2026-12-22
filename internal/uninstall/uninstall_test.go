@@ -54,8 +54,8 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/usr/local/lib/systemd/system/qhost-hook.service",
 		"/usr/local/lib/systemd/system/qhost-heavy-turn@.service",
 		"/etc/tmpfiles.d/qhost-hook.conf",
-		"/run/qhost-hook",
-		"/usr/local/lib/systemd/system/qhost-station-runner.socket", deploysetup.StationRunnerTemplatePath(),
+		"/run/qhost-hook", deploysetup.StationRunners()[0].SocketPath, deploysetup.StationRunners()[0].TemplatePath,
+		deploysetup.StationRunners()[1].SocketPath, deploysetup.StationRunners()[1].TemplatePath,
 		"/etc/qhost/station-permissions.json",
 		"/usr/local/lib/systemd/system/qhost-helper.socket",
 		"/usr/local/lib/systemd/system/qhost-helper@.service",
@@ -90,7 +90,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 47 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 49 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -360,7 +360,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 			t.Errorf("%s was removed", p)
 		}
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-control-propose", "groupdel qhost-deploy"}
@@ -401,7 +401,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 			t.Errorf("%s was removed", p)
 		}
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
@@ -454,7 +454,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	if strings.Contains(plan.Sentence(), "qhost-deploy of an earlier setup") {
 		t.Errorf("the sentence names an account that is not there: %q", plan.Sentence())
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "groupdel qhost-control", "groupdel qhost-control-propose"}
 	if !slices.Equal(f.ran, want) {

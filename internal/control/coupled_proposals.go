@@ -35,8 +35,13 @@ type ControlProposeArgs struct {
 	Host string `json:"host"`
 	// Updates proposes to install all available updates.
 	Updates bool `json:"updates,omitempty"`
-	// Recipe proposes to install the software recipe of this name, without settings.
+	// Refresh proposes to load the list of packages and to install nothing.
+	Refresh bool `json:"refresh,omitempty"`
+	// Recipe proposes to install the software recipe of this name, with Configure to set the one that is installed.
 	Recipe string `json:"recipe,omitempty"`
+	// Settings are the settings of Recipe as key=value, none of them a secret.
+	Settings  []string `json:"settings,omitempty"`
+	Configure bool     `json:"configure,omitempty"`
 	// RestartService proposes to restart one service, named by its full unit name such as nginx.service.
 	RestartService string `json:"restart_service,omitempty"`
 	// Stack proposes StackAction for the stack of that name, in the Docker engine Engine: EngineSystem, which an empty

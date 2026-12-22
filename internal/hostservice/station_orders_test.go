@@ -125,7 +125,7 @@ func TestAnOrderRunsAndIsLoggedAndToldOnce(t *testing.T) {
 	h, sender := newOrderHost(t), &fakeSender{}
 	e := h.serve(sender, nil, notifier.EventStationAction)
 	res, err := h.order(e, "office", order(t, "office", restartAction))
-	if err != nil || res != (control.StationOrderResult{Number: orderNumber, State: control.StationOrderRunning}) {
+	if err != nil || !reflect.DeepEqual(res, control.StationOrderResult{Number: orderNumber, State: control.StationOrderRunning}) {
 		t.Fatalf("%+v, %v", res, err)
 	}
 	entry := changes(t, e)[0]
@@ -308,5 +308,28 @@ func TestAStationSeesOnlyItsOwnValidPermissions(t *testing.T) {
 		if err := ask(context.Background(), e.endpoint, id, control.StationPermissionsCommand, nil, &got); err != nil || !reflect.DeepEqual(got.Groups, want) {
 			t.Errorf("%s: %+v, %v", id, got, err)
 		}
+	}
+}
+
+func TestTheChannelsNameNoSettingOfARecipe(t *testing.T) {
+	for want, out := range map[string]stationrun.Outcome{
+		"caddy":            {Action: "recipe.configure", Args: []string{"caddy", "acme-email=example"}},
+		"":                 {Action: "packages.upgrade", Args: []string{}},
+		"demo-web.service": {Action: restartAction, Args: []string{"demo-web.service"}},
+	} {
+		if got := targetOf(out); got != want {
+			t.Errorf("%s: %q, want %q", out.Action, got, want)
+		}
+	}
+}
+
+func TestAnOrderThatFoundNothingToDoIsNoChange(t *testing.T) {
+	audit := &memoryAudit{}
+	s := &server{log: slog.New(slog.DiscardHandler), audit: audit, now: time.Now, drift: &profileWatch{}}
+	s.orders = newStationOrders(Config{}, s)
+	out := stationrun.Outcome{Number: orderNumber, Station: "office", Action: "packages.upgrade-security", State: control.StationOrderDone,
+		Reason: control.OrderReasonNothing, Logged: true}
+	if !s.orders.settle(t.Context(), out) || audit.calls.Load() != 0 {
+		t.Errorf("%d entries", audit.calls.Load())
 	}
 }

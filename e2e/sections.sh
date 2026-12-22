@@ -47,6 +47,7 @@ host-setup     scenario_host_setup_file
 host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
+control-software scenario_control_software
 epel           scenario_epel
 tailscale      scenario_tailscale
 docker         scenario_docker
@@ -112,6 +113,7 @@ backups        scenario_backup_borg
 backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
 restore-host   scenario_restore_host
+restore-state  scenario_restore_state
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -180,6 +182,7 @@ host-tui       install
 host-setup     install
 host-resources install
 software       install
+control-software install
 epel           install
 tailscale      install
 docker         install
@@ -202,6 +205,7 @@ tui-sudo       deploy
 backups        install
 backup-archive backups
 restore-host   backups
+restore-state  backups
 heal           deploy
 update         deploy
 window         update
@@ -229,6 +233,7 @@ firewalld
 firewalld-containers
 host-setup
 software
+control-software
 epel
 tailscale
 docker
@@ -239,6 +244,7 @@ crowdsec
 backups
 backup-archive
 restore-host
+restore-state
 host-tui
 vpn
 host-resources

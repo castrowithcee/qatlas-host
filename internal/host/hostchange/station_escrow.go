@@ -23,6 +23,7 @@ func StationComment(role, recipient string) string {
 
 // pairedComment reports whether comment is one pairing writes for role.
 func pairedComment(comment, role string) bool {
+	comment = cutVoucher(comment)
 	if comment == StationComment(role, "") {
 		return true
 	}
@@ -101,7 +102,7 @@ func parseKeepingStation(line, role string) (keepingStation, bool) {
 	_, rest, _ := strings.Cut(line, " control serve ")
 	id, rest, _ := strings.Cut(rest, `" ssh-ed25519 `)
 	blob, comment, _ := strings.Cut(rest, " ")
-	_, recipient, _ := strings.Cut(comment, " escrow=")
+	_, recipient, _ := strings.Cut(cutVoucher(comment), " escrow=")
 	if recipient == "" || !stationIDPattern.MatchString(id) || !pairedComment(comment, role) || !validEd25519(blob) ||
 		StationLinePrefix(id)+"ssh-ed25519 "+blob+" "+comment != line {
 		return keepingStation{}, false

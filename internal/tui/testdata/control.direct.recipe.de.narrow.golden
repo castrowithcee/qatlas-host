@@ -1,0 +1,44 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  Rezept installieren oder einstellen                   
+                                                        
+Installiert ein Software-Rezept oder stellt das auf dem 
+Host ein. Als direkt markierte Rezepte laufen ohne      
+Genehmigung, jedes andere wird ein Vorschlag.           
+                                                        
+                   ╔═══════════════════════════════════╗
+> Rezept           ║ borg (direkt)                   ▾ ║
+                   ╚═══════════════════════════════════╝
+                   Angeboten werden nur Rezepte, die    
+                   sich von hier installieren oder      
+                   einstellen lassen.                   
+                   ╭───────────────────────────────────╮
+  Aktion           │ installieren                    ▾ │
+                   ╰───────────────────────────────────╯
+                   ╭───────────────────────────────────╮
+  Grund (optional) │ leer                              │
+                   ╰───────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
+[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld

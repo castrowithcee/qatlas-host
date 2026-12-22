@@ -35,6 +35,7 @@ type ctlProps struct {
 	sending bool
 	err     error
 	list    []control.CoupledProposal
+	direct  ctlDirect
 	// more says older proposals are left out; stacksGone, stacksMore and stacksPart say the same of the proposals for
 	// stacks: the host gave none, left older ones out, or a deploy service did not answer.
 	more, stacksGone, stacksMore, stacksPart bool
@@ -75,7 +76,7 @@ func (m *View) startProposals() tea.Cmd {
 	m.props = ctlProps{gen: m.props.gen + 1}
 	if h, ok := m.openHostEntry(); ok && canPropose(h) {
 		m.props.host = h.Name
-		return m.readProposals()
+		return tea.Batch(m.readProposals(), m.readDirect())
 	}
 	return nil
 }
@@ -199,14 +200,28 @@ func (m *View) ctlKind(p control.CoupledProposal) string {
 		return t.Lookup(id, stackLabel(p.Stack, p.Engine))
 	}
 	switch {
-	case p.Action == "packages.upgrade":
+	case p.Action == actionUpgrade:
 		return t.Lookup(textCtlKindUpdates)
-	case p.Action == "recipe.install" && arg != "":
-		return t.Lookup(textCtlKindRecipe, arg)
-	case p.Action == "service.restart" && arg != "":
+	case p.Action == actionSecurity && arg == "":
+		return t.Lookup(textCtlKindSecurity)
+	case p.Action == actionRefresh:
+		return t.Lookup(textCtlKindRefresh)
+	case p.Action == actionInstall && arg != "":
+		return m.withSettings(t.Lookup(textCtlKindRecipe, arg), p.Args[1:])
+	case p.Action == actionConfigure && arg != "":
+		return m.withSettings(t.Lookup(textCtlKindRecipeSet, arg), p.Args[1:])
+	case p.Action == actionRestartService && arg != "":
 		return t.Lookup(textCtlKindService, arg)
 	}
 	return t.Lookup(textCtlKindOther, kittui.Escape(p.Action+" "+strings.Join(p.Args, " ")))
+}
+
+// withSettings adds the settings of a recipe to its change in words.
+func (m *View) withSettings(kind string, settings []string) string {
+	if len(settings) == 0 {
+		return kind
+	}
+	return kind + " (" + kittui.Escape(strings.Join(settings, ", ")) + ")"
 }
 
 // stackKinds are the changes of a proposal for a stack, by the action Merged gives it.
@@ -243,6 +258,7 @@ func (m *View) controlProposalLines(h control.HostEntry, w int) []string {
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlPropRead), w)
 	}
 	out := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropNote), w)
+	out = append(out, m.ctlOrderRows(w)...)
 	if pr.err != nil {
 		why, next := m.ctlFailure(pr.err)
 		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleFail, why, w)...)

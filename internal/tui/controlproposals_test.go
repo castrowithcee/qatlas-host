@@ -97,7 +97,7 @@ func TestControlProposalsRoleReadHasNoFormsAndNoRead(t *testing.T) {
 func TestControlProposeUpdatesAsksNamingTheHostAndSendsOnYes(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("I"), typed("patchday"), keys("f2"))...)
+	send(m, seq(keys("I", "down"), typed("patchday"), keys("f2"))...)
 	contains(t, m, "Propose to web.example.org to install", "Reason: patchday", "Nothing changes on web.example.org")
 	send(m, "n")
 	if len(h.proposed) != 0 || m.modal != nil {
@@ -146,7 +146,7 @@ func TestControlProposeServiceNeedsTheFullName(t *testing.T) {
 func TestControlProposeReasonIsChecked(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("I"), typed(strings.Repeat("a", 501)), keys("f2"))...)
+	send(m, seq(keys("I", "down"), typed(strings.Repeat("a", 501)), keys("f2"))...)
 	contains(t, m, "at most 500 characters")
 	if len(h.proposed) != 0 || m.modal != nil {
 		t.Fatal("a reason that is too long went on")
