@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
 )
 
@@ -68,7 +69,7 @@ func (e Env) stationPermissions(context.Context) ([]kit.Finding, error) {
 }
 
 func (e Env) stationOrders(context.Context) ([]kit.Finding, error) {
-	err := stationrun.CheckMark(filepath.Join(e.Root, stationrun.DefaultDir))
+	err := stationrecords.CheckMark(filepath.Join(e.Root, stationrun.DefaultDir))
 	if err == nil {
 		return nil, nil
 	}

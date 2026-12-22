@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
 )
 
@@ -94,7 +95,7 @@ func newStationRunner(network bool, log io.Writer) (*stationrun.Runner, error) {
 		Check:    stationgate.System().Check,
 		Network:  network,
 		Packages: pkgmgr.SystemEnv(),
-		Records:  stationrun.Records{Dir: stationrun.DefaultDir, Now: time.Now},
+		Records:  stationrecords.Records{Dir: stationrun.DefaultDir, Now: time.Now},
 		Services: services,
 		Journal:  changeEnv.openJournal,
 		Changes: func(j *hostchange.Journal, station string) *hostchange.Runner {
