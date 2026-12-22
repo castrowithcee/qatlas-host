@@ -274,6 +274,22 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 	case control.ControlBackupKeysCommand:
 		return decoded(raw, func(a control.ControlBackupKeysArgs) (any, error) { return s.BackupKeys(a) })
 	}
+	return askOrder(s, command, raw)
+}
+
+// askOrder is ask for the commands about what a coupled host permits and about orders, and hands on the rest.
+func askOrder(s *station.Station, command string, raw json.RawMessage) (any, error) {
+	none := func(string) {}
+	switch command {
+	case control.ControlPermissionsCommand:
+		return decoded(raw, func(a control.ControlPermissionsArgs) (any, error) { return s.Permissions(a, none) })
+	case control.ControlStationKeyCommand:
+		return decoded(raw, func(a control.ControlPermissionsArgs) (any, error) { return s.StationKey(a, none) })
+	case control.ControlOrderCommand:
+		return decoded(raw, func(a control.ControlOrderArgs) (any, error) { return s.Order(a, none) })
+	case control.ControlOrderStatusCommand:
+		return decoded(raw, func(a control.ControlOrderStatusArgs) (any, error) { return s.OrderStatus(a, none) })
+	}
 	return askHandover(s, command, raw)
 }
 

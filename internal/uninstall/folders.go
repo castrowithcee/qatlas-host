@@ -6,9 +6,12 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path/filepath"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 // planFolders adds the removal of what the webhook receiver, the drop folders for events and the channels for the
@@ -61,8 +64,12 @@ func (h Host) planDropIns(plan *Plan, reload *bool, exists func(string) (bool, e
 
 // planStations adds the removal of the files of the control stations: for each account the rule of its channel goes
 // first, so the directory is not made again at boot, then the directory and the home with the keys of the stations,
-// and last the link of the login shell. The accounts follow in planAccounts.
+// and last the link of the login shell. The accounts follow in planAccounts. What the stations may do goes before
+// them.
 func (h Host) planStations(plan *Plan, exists func(string) (bool, error), file func(string) error) error {
+	if err := file(stationPermissions); err != nil {
+		return err
+	}
 	for _, a := range control.StationAccounts() {
 		if err := file(a.TmpfilesConf()); err != nil {
 			return err
@@ -85,6 +92,10 @@ func (h Host) planStations(plan *Plan, exists func(string) (bool, error), file f
 	return nil
 }
 
+// stationPermissions names what the control stations may run without an approval; it goes with them, also without
+// --purge.
+const stationPermissions = stationperms.FilePath
+
 // stationDirs are the folders of an account of the control stations that go with everything in them.
 func stationDirs(a control.StationAccount) []string { return []string{a.Endpoint().Dir, a.Home()} }
 
@@ -100,4 +111,10 @@ func (h Host) removeLink(p string) error {
 		return fmt.Errorf("%s is not a link", p)
 	}
 	return os.Remove(h.path(p))
+}
+
+// overlaps reports whether a and b are the same path or one lies inside the other.
+func overlaps(a, b string) bool {
+	a, b = filepath.Clean(a), filepath.Clean(b)
+	return a == b || strings.HasPrefix(a, b+"/") || strings.HasPrefix(b, a+"/")
 }

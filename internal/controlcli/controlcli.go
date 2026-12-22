@@ -1,5 +1,5 @@
 // Package controlcli holds the commands of 'qhost control' that a control station runs: redeem, hosts, group, route,
-// rekey, stacks, propose, proposals, withdraw, handover and backup-keys. They ask a Backend, the host service of this host or the own control
+// rekey, stacks, propose, proposals, withdraw, allowed, order, handover and backup-keys. They ask a Backend, the host service of this host or the own control
 // station of the person, and show the same output either way. It builds for every system.
 package controlcli
 
@@ -76,7 +76,7 @@ func Commands(program *cobracli.Program, env Env) []*cobra.Command {
 	env.agent = program.Agent
 	return []*cobra.Command{newRedeemCommand(program, env), newHostsCommand(program, env), newRekeyCommand(program, env),
 		newBackupKeysCommand(program, env), newStacksCommand(program, env), newGroupCommand(program, env), newRouteCommand(program, env), newProposeCommand(program, env), newProposalsCommand(program, env),
-		newWithdrawCommand(program, env), newHandoverCommand(program, env), newPassphraseCommand(program, env)}
+		newWithdrawCommand(program, env), newAllowedCommand(program, env), newOrderCommand(program, env), newHandoverCommand(program, env), newPassphraseCommand(program, env)}
 }
 
 // open chooses the backend of the command called name and checks who may run it. The caller closes it.

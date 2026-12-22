@@ -103,6 +103,14 @@ func reportHelper(ctx context.Context, root string, w io.Writer) {
 	}
 }
 
+// reportStationRunner is reportHelper for the units of the station runner: without them every order of a control station
+// needs an approval.
+func reportStationRunner(ctx context.Context, root string, w io.Writer) {
+	if err := deployHost(root).RefreshStationRunner(ctx); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: set up the station runner: %v\n", err)
+	}
+}
+
 // reportSudoLink makes the link that lets sudo find the program on the RHEL family. A failure is a warning: the
 // doctor names it.
 func reportSudoLink(root string, w io.Writer) {

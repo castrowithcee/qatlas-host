@@ -73,6 +73,7 @@ var notFunctions = map[string]string{
 	"backup adopt":            "a person takes over a backup by typing the key of its repository; an agent never sees the key",
 	"control pair":            "is the forced command of an invitation, which registers the key of a control station read on standard input",
 	"root-helper":             "runs one task of the root helper on the connection its socket unit hands over",
+	"station-runner":          "runs an order a control station signed, on the connection its socket unit hands over",
 	"root-helper revert":      "is what the order of a change with a deadline starts when the deadline has passed",
 }
 

@@ -33,6 +33,8 @@ own_start() {
 	own_tmux kill-server >/dev/null 2>&1 || true
 	own_exec 'rm -f out code'
 	own_tmux new-session -d -s own -x 200 -y 50 "sh -c 'qhost $1 >out; echo \$? >code; sleep 600'" || fail 'cannot start tmux for the own control station'
+	# tmux 3.2 of Rocky Linux 9 gives a detached session 80 columns, see tui_tmux.
+	own_tmux resize-window -t own -x 200 -y 50 || fail 'cannot size the tmux window of the own control station'
 }
 
 # own_type waits for the prompt $1 and types $2.

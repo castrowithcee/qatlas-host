@@ -81,7 +81,10 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
 			"install installs only the missing packages, configure writes the files again with new settings, remove\n" +
 			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
-			"already there. switch replaces the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe: it stops and\n" +
+			"already there. A file of a recipe changed by hand is never overwritten or removed\n" +
+			"silently: install, configure, remove and switch refuse, show the file and its difference, and go on only with\n" +
+			"--replace-changed=<version>:<path> for exactly the content shown.\n" +
+			"switch replaces the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe: it stops and\n" +
 			"removes the old proxy, because both need the ports 80 and 443, starts the new one with a file for every route and keeps\n" +
 			"the list of routes, the networks of your apps and the data of both proxies. A tool that is there stays as it is until you take it over.\n" +
 			"install also takes the collection web-host: Docker, the reverse proxy of proxy=<traefik|caddy> and fail2ban in this order, each as its\n" +
@@ -251,6 +254,7 @@ func settingLines(rec recipe.Recipe, stored map[string]string) []string {
 func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor, verb, action string, settings bool, short string) *cobra.Command {
 	var gate *cobracli.Gate
 	var secretsStdin, enableDeploy bool
+	var replace []string
 	use, args := verb+" <recipe>", exactlyOne("recipe name")
 	if settings {
 		use = verb + " <recipe> [key=value...] [--secrets-stdin]"
@@ -259,13 +263,16 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 		}
 		args = cobra.MinimumNArgs(1)
 	}
+	if hostchange.ChangesRecipeFiles(action) {
+		use += " [--replace-changed=<version>:<path>]"
+	}
 	cmd := &cobra.Command{
 		Use:   use,
 		Short: short,
 		Args:  args,
 		RunE: func(c *cobra.Command, args []string) error {
 			if col, ok := softwareEnv.collections().Get(args[0]); ok && verb == "install" {
-				return installCollection(c, program, col, args[1:], collectionFlags{secretsStdin, enableDeploy}, gate)
+				return installCollection(c, program, col, args[1:], collectionFlags{secretsStdin, enableDeploy, replaceArgs(replace)}, gate)
 			}
 			secret, err := givenSecrets(verb, settings, secretsStdin, args, secrets)
 			if err != nil {
@@ -286,6 +293,7 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 			if enableDeploy {
 				args = append(args, hostchange.OptionEnableDeploy)
 			}
+			args = append(args, replaceArgs(replace)...)
 			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
 		},
 	}
@@ -296,6 +304,9 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 	if verb == "install" {
 		cmd.Flags().BoolVar(&enableDeploy, "enable-deploy", false,
 			"for a container recipe on a host without a deploy service: set it up first and turn the area deploy on, as part of the change")
+	}
+	if hostchange.ChangesRecipeFiles(action) {
+		addReplaceChangedFlag(cmd, &replace)
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd

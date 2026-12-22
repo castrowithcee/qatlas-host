@@ -18,12 +18,12 @@ import (
 // administers no host, it only controls others.
 var HostCommands = []string{"agent-guide", "area", "audit", "backup", "container", "credential", "deploy-service", "diagnose", "doctor", "grant",
 	"heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "mcp", "network", "notify", "profile", "proposal", "repo", "root-helper",
-	"route", "run", "schedule", "security", "service", "setup", "software", "source", "stack", "status", "storage", "uninstall", "update",
+	"route", "run", "schedule", "security", "service", "setup", "software", "source", "stack", "station-runner", "status", "storage", "uninstall", "update",
 	"vault", "vpn", "window"}
 
 // HostControlCommands are the commands of 'qhost control' that concern the host that is led: its stations, its
 // invitations and the forced command of a station.
-var HostControlCommands = []string{"list", "invite", "remove", "stacks-access", "serve", "pair"}
+var HostControlCommands = []string{"list", "invite", "remove", "stacks-access", "permission", "serve", "pair"}
 
 // Run is the program for macOS: 'qhost control' with the own control station of the user, and nothing that administers a
 // host. open shows the interface of that station on a terminal. It returns the exit code.
@@ -52,7 +52,7 @@ func Run(args []string, stdout, stderr io.Writer, version string, open func(in, 
 			"your home folder, which a passphrase opens, and needs no root. redeem couples a host with a token from 'qhost control\n" +
 			"invite' on that host. hosts asks the coupled hosts, group orders them, route\n" +
 			"sets how a host is reached, directly or over qrelay, propose, proposals and withdraw send and\n" +
-			"follow a proposal, rekey swaps the key of the station on every host, backup-keys shows the kept backup keys and\n" +
+			"follow a proposal, allowed and order show what a host permits without an approval and how such an order stands, rekey swaps the key of the station on every host, backup-keys shows the kept backup keys and\n" +
 			"passphrase changes the passphrase of the vault.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}

@@ -567,7 +567,7 @@ scenario_control_station() {
 		fail "the key file of the control stations that propose: $(docker exec "$host" stat -c '%U:%G %a' /var/lib/qhost-control-propose/.ssh/authorized_keys 2>&1)"
 	docker exec "$host" test -f /etc/tmpfiles.d/qhost-control-propose.conf || fail 'the rule of the channel of the control stations that propose is missing'
 	wait_for 'the channel of the control stations that propose' 20 docker exec "$host" sh -c 'ls /run/qhost-control-propose | grep -q sock'
-	docker exec "$host" systemctl start ssh || fail 'cannot start sshd'
+	docker exec "$host" systemctl start "$(ssh_unit)" || fail 'cannot start sshd'
 
 	step 'a station added by hand reads status and usage over SSH'
 	docker exec -u "$admin" "$host" sh -ec "rm -f $cs_key $cs_key.pub && ssh-keygen -q -t ed25519 -N '' -C e2e-station -f $cs_key" || fail 'cannot make the key of the station'
@@ -739,6 +739,10 @@ scenario_root_helper() {
 	[ "$(docker exec "$host" systemctl is-enabled qhost-helper.socket)" = enabled ] || fail 'the socket of the root helper is not enabled'
 	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock)" = qhost:qhost:600 ] ||
 		fail "the helper socket is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock), want qhost:qhost:600"
+	[ "$(docker exec "$host" systemctl is-active qhost-station-runner.socket)" = active ] || fail 'the socket of the station runner is not active after the update'
+	[ "$(docker exec "$host" systemctl is-enabled qhost-station-runner.socket)" = enabled ] || fail 'the socket of the station runner is not enabled'
+	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-station-runner.sock)" = qhost:qhost:600 ] || fail 'the socket of the station runner is not of qhost alone'
+	if docker exec "$host" test -e /etc/qhost/station-permissions.json; then fail 'the update permits a control station something'; fi
 	if helper_raw "$admin" '{"task":"ssh-keys"}' >/dev/null 2>&1; then fail 'a user outside root and qhost reached the root helper'; fi
 
 	step 'the helper refuses an unknown task and input outside the schema of its task'
@@ -761,7 +765,7 @@ scenario_root_helper() {
 		cat >/home/e2e-sshprobe/.ssh/authorized_keys
 		chown e2e-sshprobe:e2e-sshprobe /home/e2e-sshprobe/.ssh/authorized_keys
 		chmod 600 /home/e2e-sshprobe/.ssh/authorized_keys' || fail 'cannot write authorized_keys of e2e-sshprobe'
-	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet ssh
+	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet "$(ssh_unit)"
 	as_admin "ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -i /home/$admin/.ssh/id_ed25519 e2e-sshprobe@127.0.0.1 true" ||
 		fail 'the SSH login of e2e-sshprobe on the host failed'
 	wait_for 'the login to show in host auth-events' 30 login_listed e2e-sshprobe "$keyfp"

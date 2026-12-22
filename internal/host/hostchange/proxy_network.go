@@ -155,8 +155,8 @@ func proxyDownPart(p proxy, sentence string) recipePart {
 
 // proxyRemoveParts are the parts of a removal of a proxy recipe: the stack stops, its containers and network go before its
 // files do, because 'docker compose down' reads them. The undo puts the files back and starts the stack again.
-func proxyRemoveParts(rec recipe.Recipe, p proxy) []recipePart {
-	parts := stackRemoveParts(rec)
+func proxyRemoveParts(rec recipe.Recipe, p proxy, files *recipeFiles) []recipePart {
+	parts := stackRemoveParts(rec, files)
 	capture := parts[0].plan.Capture
 	parts[0].plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
 		raw, err := capture(ctx)
@@ -177,8 +177,8 @@ func proxyRemoveParts(rec recipe.Recipe, p proxy) []recipePart {
 
 // stackOrProxyInstallParts are the parts of the install of a container recipe; a reverse proxy gets the part that clears
 // a network left behind after the part that binds the source, because that one refuses a host without Docker first.
-func (a recipeActions) stackOrProxyInstallParts(rec recipe.Recipe, values map[string]string, enable bool) ([]recipePart, error) {
-	parts, err := a.stackInstallParts(rec, values, enable)
+func (a recipeActions) stackOrProxyInstallParts(rec recipe.Recipe, values map[string]string, enable bool, files *recipeFiles) ([]recipePart, error) {
+	parts, err := stackInstallParts(rec, values, enable, files)
 	p, isProxy := proxyOf(rec.Name)
 	if !isProxy || err != nil {
 		return parts, err

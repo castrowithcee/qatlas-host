@@ -5,7 +5,7 @@
 # setting and its secret (the secret is in secrets.env, not in Git). Removing stops the stack, removes the files with a
 # commit and keeps secrets.env. Installed again with the same settings the stack runs again; the source is released
 # afterwards, so later sections see the host as before.
-# Debian only. Needs install: the host service and the release with the recipe; the helpers of the section software.
+# Needs install: the host service and the release with the recipe; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
 # recipe_stack_git runs git in the local source of the container recipes as root, which owns its .git.
@@ -96,6 +96,26 @@ scenario_software_stack() {
 	printf '%s\n' "$files" | grep -q 'secrets.env' && fail "the secret is in Git: $files"
 	recipe_stack_git log -p | grep -q "$stack_token" && fail 'the secret is in the history of the stack source'
 	qd --output json source list | grep -q '"path": *"/srv/qhost/stacks"' || fail 'the source /srv/qhost/stacks is not bound'
+
+	step 'a compose.yaml changed by hand stays unless the change that shows it is chosen, and the undo brings it back'
+	compose=$stack_dir/compose.yaml
+	docker exec "$host" sh -c "printf '# changed by hand\n' >>'$compose'" || fail 'cannot change the compose file'
+	if out=$(as_admin 'sudo qhost software remove test-stack --confirm 2>&1'); then fail "remove took a change by hand away: $out"; fi
+	printf '%s' "$out" | grep -qF 'source discard' || fail "the refused removal does not name the way out: $out"
+	recipe_stack_running || fail 'the refused removal stopped the stack'
+	option=$(software_replace_option "$(software_refused configure test-stack greeting=hi)")
+	docker exec "$host" grep -qx '# changed by hand' "$compose" || fail 'the refused configure changed the compose file'
+	flat=$(software_apply configure test-stack greeting=hi "$option")
+	replace_id=$(json_value "$flat" journal_id)
+	docker exec "$host" grep -qx '# changed by hand' "$compose" && fail 'configure with the choice kept the change by hand'
+	recipe_stack_wait 'the stack to run after the replacement' 180 recipe_stack_running
+	out=$(as_admin "sudo qhost --output json host undo $replace_id --confirm 2>&1") || fail "undo of the replacement failed: $out"
+	docker exec "$host" grep -qx '# changed by hand' "$compose" || fail 'the undo did not bring the change by hand back'
+	recipe_stack_wait 'the stack to run after the undo' 180 recipe_stack_running
+	# replaced again, so the stack goes on with the file of the recipe
+	option=$(software_replace_option "$(software_refused configure test-stack greeting=hi)")
+	software_apply configure test-stack greeting=hi "$option" >/dev/null
+	recipe_stack_wait 'the stack to run with the file of the recipe' 180 recipe_stack_running
 	commits_before=$(recipe_stack_git rev-list --count HEAD)
 
 	step 'software remove stops the stack, removes its files with a commit and keeps its data'

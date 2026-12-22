@@ -66,7 +66,8 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"last backup, open updates and stacks of this host, and\n" +
 			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kind host-change and, to the\n" +
 			"deploy services, restart, update (within the update rule) or deploy of a stack, list them and withdraw them, each station its own only, or lead the handover of a stack to or from this host; an administrator of this host decides on them as on any other\n" +
-			"('qhost help proposals'). The role comes from the account alone. The host service records every request with the\n" +
+			"('qhost help proposals'). An administrator may allow such a station groups of fixed actions without an approval\n" +
+			"(permission, needs sudo to change). The role comes from the account alone. The host service records every request with the\n" +
 			"id of the station in the action log ('qhost audit'). list shows the stations of both key files with their role,\n" +
 			"the fingerprint of their key and the time of their latest request; it needs no sudo for an administrator. invite\n" +
 			"prints a token, once, that a control station pastes to couple with this host: it holds a single-use key that is\n" +
@@ -94,7 +95,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
-		newControlInviteCommand(program, state, secrets), newControlStacksAccessCommand(program, state), newControlPairCommand(), newControlServeCommand())
+		newControlInviteCommand(program, state, secrets), newControlStacksAccessCommand(program, state), newControlPermissionCommand(program, secrets), newControlPairCommand(), newControlServeCommand())
 	group.AddCommand(controlCommands(program, state, secrets)...)
 	return group
 }
