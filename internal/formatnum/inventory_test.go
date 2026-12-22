@@ -82,6 +82,7 @@ var stores = []store{
 	{"handover", "handover/store.go", "handover/<id>/record.json", "format", true, number{Const: "recordFormat", Current: 1}},
 	{"grants", "grants/grants.go", "grants.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"oldaccounts", "host/oldaccounts/numbers.go", "restore-accounts/<snapshot>.json", "format", true, number{Const: "numbersFormat", Current: 1}},
+	{"guided", "hostrestore/guided/progress.go", "restore-host/progress.json", "format", true, number{Const: "progressFormat", Current: 1}},
 	{"hostchange", "host/hostchange/journal.go", "journal/<id>.json", "schema", true, number{Const: "journalSchema", Current: 1}},
 	{"service", "service/logstore.go", "service-log/<id>.jsonl (first line)", "schema", true, number{Const: "logSchema", Current: 1}},
 	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},

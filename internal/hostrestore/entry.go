@@ -38,7 +38,10 @@ type Entry struct {
 }
 
 // Selection is the choice of a person: entries to leave out and entries to take that are left out by default.
-type Selection struct{ Skip, Add []string }
+type Selection struct {
+	Skip []string `json:"skip,omitempty"`
+	Add  []string `json:"add,omitempty"`
+}
 
 // Apply returns the entries with the choice. It refuses an ID that no entry has and adding an unusable one.
 func (s Selection) Apply(entries []Entry) ([]Entry, error) {
@@ -80,9 +83,33 @@ func Chosen(entries []Entry) []string {
 	return ids
 }
 
+// Action is the action of a step with the arguments that take the chosen entries over.
+func Action(id, target, snapshot string, entries []Entry) []string {
+	return append([]string{id, target, snapshot}, Chosen(entries)...)
+}
+
+// Choose is the choice that makes exactly the entries with these ids chosen, compared with what the step presets.
+func Choose(preset []Entry, ids []string) Selection {
+	var s Selection
+	for _, e := range preset {
+		switch want := slices.Contains(ids, e.ID); {
+		case e.State != New || want == e.Selected:
+		case want:
+			s.Add = append(s.Add, e.ID)
+		default:
+			s.Skip = append(s.Skip, e.ID)
+		}
+	}
+	return s
+}
+
 // Result is what became of one entry: Status is hostchange.RestoreApplied, RestorePresent or RestoreSkipped.
 type Result struct {
-	ID, Kind, Name, Status, Reason string
+	ID     string `json:"id"`
+	Kind   string `json:"kind,omitempty"`
+	Name   string `json:"name,omitempty"`
+	Status string `json:"status"`
+	Reason string `json:"reason,omitempty"`
 }
 
 // Results joins the entries with the outcomes of the action.
