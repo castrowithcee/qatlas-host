@@ -37,7 +37,7 @@
 ╰───────────────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╯
 ╭─ Freigaben ───────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╮
 │ Eine Freigabe gilt für den╚══════════════════════════════════════════════════════════════╝.                          │
-│ Keine Freigaben für diesen Stack. z gibt einem Benutzer eine Aktion darauf frei.                                     │
+│ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │

@@ -23,6 +23,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
@@ -78,7 +79,7 @@ func newWorld(t *testing.T) *world {
 		t.Fatal(err)
 	}
 	w.runner = &Runner{Check: w.gate.Check, Services: services, Log: t.Output(), Allowed: []uint32{owner},
-		Records: Records{Dir: filepath.Join(root, "host", "station-orders"), Owner: owner, Now: w.clock},
+		Records: stationrecords.Records{Dir: filepath.Join(root, "host", "station-orders"), Owner: owner, Now: w.clock},
 		Journal: func() (*hostchange.Journal, error) {
 			return hostchange.OpenJournal(filepath.Join(root, "host", "journal"), os.Getuid())
 		},

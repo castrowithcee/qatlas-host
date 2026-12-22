@@ -64,9 +64,12 @@ func (w *askWaits) take(key string, wait time.Duration, skip bool) bool {
 	return true
 }
 
-// skipsWait tells whether the caller of the request may ask without the wait: root, or a user whose grant for
-// update.check covers the request. The access check has let the caller in already; any doubt means no.
+// skipsWait tells whether the caller of the request may ask without the wait: root, a user whose grant for
+// update.check covers the request, or a control station whose order runs under one. The access check has let the caller in already; any doubt means no.
 func (s *updatesService) skipsWait(ctx context.Context, command string, raw json.RawMessage) bool {
+	if g, ok := grantOf(ctx); ok && g.Action == control.GrantActionUpdateCheck {
+		return true
+	}
 	uid, ok := control.PeerUID(ctx)
 	if !ok {
 		return false

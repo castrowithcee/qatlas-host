@@ -348,7 +348,7 @@ func TestUpdateWhileBeginsNoStepOnceToldToStop(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if res[0].Result != ResultSucceeded || res[0].Commit != commit(2001) || res[1].Run != "" || res[1].Result != "" || res[1].To != "2.3.0" || asked != 2 {
+	if res[0].Result != ResultSucceeded || res[0].Commit != commit(2001) || res[1].Run != "" || res[1].Result != "" || res[1].To != "2.3.0" || asked != 3 {
 		t.Fatalf("results = %+v, asked %d", res, asked)
 	}
 	wantSteps(t, r, "pull", "stop", "backup", "up", "check")

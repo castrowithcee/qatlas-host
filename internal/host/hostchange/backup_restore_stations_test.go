@@ -208,3 +208,19 @@ func TestRestoreStationsNeedsTheAccounts(t *testing.T) {
 		t.Errorf("%+v", c)
 	}
 }
+
+func TestARestoredStationStartsWithoutTheGrantsOfAnEarlierOne(t *testing.T) {
+	f, snap, _ := restoreStationsFixture(t, "")
+	snapshotKeys(snap, StationRolePropose, stationLineOf("beta", demoStationBlob(t), StationRolePropose, ""))
+	res, err := applyStations(t, f.runner, "station:beta")
+	if err != nil {
+		t.Fatal(err)
+	}
+	added := couplingOf(t, "beta")
+	if _, err := f.runner.Undo(t.Context(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if undone := couplingOf(t, "beta"); added == "" || undone == "" || undone == added {
+		t.Errorf("marks %q, after the undo %q", added, undone)
+	}
+}

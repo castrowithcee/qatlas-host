@@ -18,8 +18,6 @@ func (m *Model) settingsFormFor(op settingOp, res control.StackSettingsResult) t
 		return m.composeFormFor(res)
 	case opStackSettingsCheck:
 		return m.checkFormFor(res)
-	case opStackSettingsGrant:
-		return m.grantFormFor(res)
 	}
 	return m.updateFormFor(res)
 }

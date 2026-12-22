@@ -134,7 +134,7 @@ func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control
 		return coupledFailure(b, err, a.Host)
 	}
 	if res.State != control.StationOrderDone && res.State != control.StationOrderFailed {
-		res = followOrder(c.Context(), b, a.Host, number, res, *ch.wait)
+		res = followOrder(c.Context(), b, control.ControlOrderStatusCommand, control.ControlOrderStatusArgs{Host: a.Host, Number: number}, res, *ch.wait)
 	}
 	res.Number = number
 	out := orderObject(program.Format(), a.Host, res)
@@ -174,7 +174,7 @@ func writeOutcome(w io.Writer, host string, res control.StationOrderResult) {
 }
 
 // followOrder asks for the order, less and less often, until it ended or wait is over, and returns what is known last.
-func followOrder(ctx context.Context, b Backend, host, number string, last control.StationOrderResult, wait time.Duration) control.StationOrderResult {
+func followOrder(ctx context.Context, b Backend, command string, args any, last control.StationOrderResult, wait time.Duration) control.StationOrderResult {
 	ctx, cancel := context.WithTimeout(ctx, wait)
 	defer cancel()
 	for asked := 0; ; asked++ {
@@ -184,8 +184,7 @@ func followOrder(ctx context.Context, b Backend, host, number string, last contr
 		case <-time.After(orderPoll * time.Duration(min(1+asked/10, 15))):
 		}
 		var res control.StationOrderResult
-		args := control.ControlOrderStatusArgs{Host: host, Number: number}
-		if b.Run(ctx, control.CoupledTimeout, control.ControlOrderStatusCommand, args, &res) != nil {
+		if b.Run(ctx, control.CoupledTimeout, command, args, &res) != nil {
 			// A host that restarts its SSH service, or an order that has not arrived yet: ask again.
 			continue
 		}
@@ -229,7 +228,7 @@ func newAllowedCommand(program *cobracli.Program, env Env) *cobra.Command {
 		Use:   "allowed",
 		Short: "Show what a coupled host permits this host to run without an approval",
 		Long: "allowed asks a coupled host which groups of actions it permits this station without an approval, with their actions and\n" +
-			"the last day of each, and shows station_key, the fingerprint of the key the host holds of this station. An administrator\n" +
+			"the last day of each, what it permits on single stacks as stacks, and shows station_key, the fingerprint of the key the host holds of this station. An administrator\n" +
 			"there gives a group with 'sudo qhost control permission add', naming that fingerprint with --key, and takes it with\n" +
 			"'sudo qhost control permission remove'. permitted is some, none when every action needs an approval, or unknown when\n" +
 			"the host does not answer the question; station_key is shown in each case." + coupledHelp,
@@ -246,10 +245,14 @@ func newAllowedCommand(program *cobracli.Program, env Env) *cobra.Command {
 			}
 			var res control.StationPermissionsResult
 			failed := coupledCall(c, b, host, control.ControlPermissionsCommand, control.ControlPermissionsArgs{Host: host}, &res)
-			if failed == nil && len(res.Groups) == 0 {
+			var stacks control.StationStackAllowedResult
+			if failed == nil {
+				stacks = allowedStacks(c, b, host)
+			}
+			if failed == nil && len(res.Groups) == 0 && len(stacks.Stacks) == 0 {
 				writePermissions(c.ErrOrStderr(), host, res)
 			}
-			if err := output.Encode(c.OutOrStdout(), program.Format(), allowedObject(program.Format(), host, key, res, failed == nil)); err != nil {
+			if err := output.Encode(c.OutOrStdout(), program.Format(), allowedObject(program.Format(), host, key, res, stacks, failed == nil)); err != nil {
 				return err
 			}
 			return failed
@@ -260,12 +263,12 @@ func newAllowedCommand(program *cobracli.Program, env Env) *cobra.Command {
 }
 
 // allowedObject is what host permits this station; without known its groups are unknown, not empty.
-func allowedObject(format output.Format, host, key string, res control.StationPermissionsResult, known bool) output.Object {
-	var groups, actions, expires any
+func allowedObject(format output.Format, host, key string, res control.StationPermissionsResult, stacks control.StationStackAllowedResult, known bool) output.Object {
+	var groups, actions, expires, perStack any
 	// permitted says which of the three it is, since empty lists are left out of the output.
 	permitted := "unknown"
 	if known {
-		if permitted = "none"; len(res.Groups) > 0 {
+		if permitted = "none"; len(res.Groups) > 0 || len(stacks.Stacks) > 0 {
 			permitted = "some"
 		}
 		var g, a, e []string
@@ -278,37 +281,45 @@ func allowedObject(format output.Format, host, key string, res control.StationPe
 				e = append(e, clitext.Text(format, p.Group)+" "+p.Expires.Format(time.DateOnly))
 			}
 		}
+		perStack = clitext.ListValue(format, stackAllowedEntries(format, stacks), "; ")
 		groups, actions, expires = clitext.ListValue(format, g, " "), clitext.ListValue(format, a, " "), clitext.ListValue(format, e, ", ")
 	}
 	return output.Object{Fields: []output.Field{{Name: "host", Value: clitext.Text(format, host)},
-		{Name: "permitted", Value: permitted}, {Name: "groups", Value: groups}, {Name: "actions", Value: actions}, {Name: "expires", Value: expires},
+		{Name: "permitted", Value: permitted}, {Name: "groups", Value: groups}, {Name: "actions", Value: actions}, {Name: "expires", Value: expires}, {Name: "stacks", Value: perStack},
 		{Name: "station_key", Value: clitext.Text(format, key)}}}
 }
 
 func newOrderCommand(program *cobracli.Program, env Env) *cobra.Command {
-	var host string
+	var host, engine string
 	c := &cobra.Command{
-		Use:   "order <number>",
-		Short: "Show how an order this host sent to a coupled host stands",
-		Long: "order asks a coupled host how the order with <number>, shown by the 'qhost control propose' command that sent it, stands:\n" +
-			"running, done, failed or unclear. reason is changed-by-hand when a file the change would write was changed by hand, refused\n" +
-			"when the state or a rule of that host refuses it, both without any change, and nothing-to-do; everything else about a\n" +
-			"failure is shown on that host only. ports are those the software of a recipe needs open, which no order opens, and\n" +
-			"restart_needed says that the host needs a restart to use its updates. It never sends an order again." + coupledHelp,
-		Args: cobra.ExactArgs(1),
+		Use:   "order [number]",
+		Short: "Show the direct actions of this host on a coupled host, or how one of them stands",
+		Long: "order without a number lists the latest actions this host ran directly on a coupled host, for the host and for its stacks,\n" +
+			"the newest first; started is empty where the host gives no time. order with <number>, shown by the 'qhost control propose'\n" +
+			"command that sent it, asks how that order stands: running, done, failed or unclear. reason is changed-by-hand when a file\n" +
+			"the change would write was changed by hand, refused when the state or a rule of that host, or a permission that is gone,\n" +
+			"refuses it, both without any change, and nothing-to-do; everything else about a failure is shown on that host only. ports\n" +
+			"are those the software of a recipe needs open, which no order opens, and restart_needed says that the host needs a restart\n" +
+			"to use its updates. --engine names the engine of an order for a stack; without it the list of that host says it. It never\n" +
+			"sends an order again." + coupledHelp,
+		Args: cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			b, err := env.openCoupled(c, "order", host, nil)
 			if err != nil {
 				return err
 			}
 			defer b.Close()
-			var res control.StationOrderResult
-			if err := coupledCall(c, b, host, control.ControlOrderStatusCommand, control.ControlOrderStatusArgs{Host: host, Number: args[0]}, &res); err != nil {
+			if len(args) == 0 {
+				return listOrders(c, program, b, host)
+			}
+			res, err := orderStatus(c, b, host, engine, args[0])
+			if err != nil {
 				return err
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), orderObject(program.Format(), host, res))
 		},
 	}
 	addCoupledHostFlag(c, &host)
+	c.Flags().StringVar(&engine, "engine", "", "Docker engine of an order for a stack: "+engineIDs)
 	return c
 }

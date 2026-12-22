@@ -370,6 +370,9 @@ func runRestoreStationsStep(_ context.Context, c Command) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if err := renewCouplings(lines, role, verb == "drop"); err != nil {
+		return nil, err
+	}
 	var out []RestoreOutcome
 	err = rewriteStationKeys(systemFileOps, role, func(old []byte) (content []byte, err error) {
 		if verb == "drop" {

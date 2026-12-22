@@ -21,4 +21,4 @@
 │ qhost-proxy-demo-stack  qhost file                   │
 │ Services: app                                        │
 │ File: /var/lib/qhost/join/demo-stack.yaml            │
-[ ? help ] [ k actions ]                           18/85
+[ ? help ] [ k actions ]                           18/84

@@ -6,16 +6,16 @@
   Grant an action                                                               
                                                                                 
            ╔═══════════════════════════════════════════════════════════════════╗
-> User  ╔═ Grant an action ════════════════════════════════════════════╗     ▾ ║
+> Who   ╔═ Grant an action ════════════════════════════════════════════╗     ▾ ║
         ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║═══════╝
-        ║                                                              ║        
-        ║ The stack has neither a backup nor a check set up.           ║───────╮
-  Action║ The grant does not expire.                                   ║     ▾ │
-        ║ $ sudo qhost grant add --confirm --output json -- ada        ║───────╯
-        ║   stack.restart demo-stack                                   ║───────╮
-  Last d║                                                              ║       │
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                                                              ║le      
+        ║ The stack has neither a backup nor a check set up.           ║        
+        ║ The grant does not expire.                                   ║───────╮
+  Action║ $ sudo qhost grant add --confirm --output json -- ada        ║     ▾ │
+        ║   stack.restart demo-stack                                   ║───────╯
+        ║                                                              ║───────╮
+  Last d║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
+        ║ y yes, with sudo  n/esc/enter cancel                         ║───────╯
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 

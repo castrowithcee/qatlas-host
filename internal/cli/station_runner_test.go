@@ -29,7 +29,7 @@ func TestStationRunnerKnowsTheActionsOfItsGroupsOnly(t *testing.T) {
 		var want []string
 		for _, g := range stationperms.Groups() {
 			for _, action := range stationperms.Actions(g) {
-				if (g == stationperms.GroupUpdates || g == stationperms.GroupRecipes) == network {
+				if g != stationperms.GroupStacks && (g == stationperms.GroupUpdates || g == stationperms.GroupRecipes) == network {
 					want = append(want, action)
 				}
 			}

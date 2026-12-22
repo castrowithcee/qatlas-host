@@ -24,7 +24,6 @@ func deployUnitLines() []string {
 		// Its own drop folder for events, nothing else of the host service's tree: the lock below stays.
 		"ReadWritePaths=-" + eventdrop.Dir(eventdrop.DefaultRoot, eventdrop.SystemInstance),
 		"InaccessiblePaths=-/var/lib/qhost",
-		"InaccessiblePaths=-/etc/qhost",
 		"InaccessiblePaths=-/var/lib/qhost-host",
 		"InaccessiblePaths=-/run/qhost",
 		"StateDirectory=" + Service,
@@ -51,6 +50,10 @@ func startedLine() string {
 	return "ExecStartPost=-+" + sysservice.ServicePaths(Program, "").Program + " deploy-service started"
 }
 
+// earlierLock is a line of the unit of an earlier release. The service of this one reads what control stations may do from
+// this folder, which ProtectSystem=strict keeps read-only.
+const earlierLock = "InaccessiblePaths=-/etc/qhost"
+
 // stationLines are the writable folders of the channels for the control stations; a unit of an earlier release lacks them.
 func stationLines() []string {
 	var out []string
@@ -67,7 +70,7 @@ func stationLines() []string {
 // line but the one that prepares the service and any ExecStartPost= line but the step after the start.
 func ValidateDeployUnit(unit []byte) error {
 	want := deployUnitLines()
-	allowed := append(append(slices.Clone(want), startedLine()), stationLines()...)
+	allowed := append(append(slices.Clone(want), startedLine(), earlierLock), stationLines()...)
 	var got []string
 	for _, l := range strings.Split(string(unit), "\n") {
 		got = append(got, strings.TrimSpace(l))

@@ -28,8 +28,8 @@
 │     Fixes a crash ║   d          remove              Deletes the selected item, after asking.    ║                   │
 │   more at https://║   o          restore backup      Brings back the data of a backup of the     ║                   │
 ╰───────────────────║                                  stack.                                      ║───────────────────╯
-╭─ Secrets ─────────║   z          grant               Allows a user to run an action on the       ║───────────────────╮
-│ API_SIGNING_KEY   ║                                  stack.                                      ║                   │
+╭─ Secrets ─────────║   z          grant               Allows a user or a control station to run   ║───────────────────╮
+│ API_SIGNING_KEY   ║                                  an action on the stack.                     ║                   │
 │ DB_PASSWORD       ║   X          move check          Shows what moving the stack to another host ║                   │
 ╰───────────────────║                                  takes along and what stops it. It only      ║───────────────────╯
 ╭─ Webhooks ────────║                                  reads.                                      ║───────────────────╮

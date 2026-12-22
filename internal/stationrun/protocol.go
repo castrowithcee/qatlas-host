@@ -13,6 +13,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 )
 
+// DefaultDir holds the records of the orders. It lies beside the journal of the host changes, out of reach of every
+// service.
+const DefaultDir = "/var/lib/qhost-host/station-orders"
+
 const (
 	// DefaultSocket is where systemd listens for the runner without network, which also answers every question.
 	DefaultSocket = "/run/qhost-station-runner.sock"
@@ -38,13 +42,10 @@ const (
 
 // The states of an order.
 const (
-	stateRunning = control.StationOrderRunning
 	stateDone    = control.StationOrderDone
 	stateFailed  = control.StationOrderFailed
 	stateUnclear = control.StationOrderUnclear
 )
-
-var states = []string{stateRunning, stateDone, stateFailed, stateUnclear}
 
 const (
 	// maxRequest bounds a request: a signed order in base64 or the numbers of maxOpen outcomes, with the frame around it.

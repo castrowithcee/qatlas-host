@@ -60,6 +60,16 @@ func (h *HostChannel) ControlOrders(ctx context.Context, host string) (res contr
 	return res, err
 }
 
+func (h *HostChannel) ControlStackAllowed(ctx context.Context, host string) (res control.StationStackAllowedResult, err error) {
+	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlStackAllowedCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (h *HostChannel) ControlStackOrders(ctx context.Context, host string) (res control.StationStackOrdersResult, err error) {
+	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlStackOrdersCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
 // controlState is the view with what decides whether it is shown. areaSrc reads the choice of the purpose area; nil
 // keeps the area hidden.
 type controlState struct {

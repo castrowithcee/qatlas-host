@@ -30,15 +30,15 @@
 ╰───────────────────║                                  Rückfrage.                                  ║───────────────────╯
 ╭─ Geheimnisse ─────║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║───────────────────╮
 │ API_SIGNING_KEY   ║                                  wieder her.                                 ║                   │
-│ DB_PASSWORD       ║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
-╰───────────────────║                                  Stack auszuführen.                          ║───────────────────╯
-╭─ Webhooks ────────║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║───────────────────╮
-│ Kein Webhook-Empfä║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
-╰───────────────────║                                  Das liest nur.                              ║───────────────────╯
-╭─ Freigaben ───────║   Q          Export              Schreibt den Stack in eine neue             ║───────────────────╮
-│ Eine Freigabe gilt║                                  verschlüsselte Datei, um ihn auf einen      ║                   │
-│ Keine Freigaben fü║                                  anderen Host zu ziehen: fragt nach der      ║                   │
-╰───────────────────║                                  Datei, prüft den Stack, zeigt einmal eine   ║───────────────────╯
+│ DB_PASSWORD       ║   z          freigeben           Erlaubt einem Benutzer oder einer           ║                   │
+╰───────────────────║                                  Leitstelle, eine Aktion auf dem Stack       ║───────────────────╯
+╭─ Webhooks ────────║                                  auszuführen.                                ║───────────────────╮
+│ Kein Webhook-Empfä║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║                   │
+╰───────────────────║                                  anderen Host mitnimmt und was ihn aufhält.  ║───────────────────╯
+╭─ Freigaben ───────║                                  Das liest nur.                              ║───────────────────╮
+│ Eine Freigabe gilt║   Q          Export              Schreibt den Stack in eine neue             ║                   │
+│ Keine Freigaben fü║                                  verschlüsselte Datei, um ihn auf einen      ║                   │
+╰───────────────────║                                  anderen Host zu ziehen: fragt nach der      ║───────────────────╯
 ╭─ Backups ─────────║ 1-15 von 30                                                                  ║───────────────────╮
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │

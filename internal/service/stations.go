@@ -47,13 +47,15 @@ type stationService struct {
 	// handovers keeps the handovers of stacks they lead, and stacks is what it knows of the stacks.
 	handovers *handover.Manager
 	stacks    *handoverStacks
-	check     PeerCheck
-	log       *slog.Logger
+	// orders runs what a control station may do without an approval.
+	orders *stationOrders
+	check  PeerCheck
+	log    *slog.Logger
 	// audit is set before run; nil records nothing.
 	audit auditSink
 }
 
-func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.Store, log *slog.Logger) *stationService {
+func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.Store, g *grantService, log *slog.Logger) *stationService {
 	s := &stationService{
 		engine: cfg.Engine, endpoints: cfg.StationEndpoints, check: peerCheck(cfg), log: log,
 		db: db.database(), accounts: stationkeys.NewAccounts(db.database(), cfg.stationHomes, cfg.stationOwner),
@@ -65,6 +67,8 @@ func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.
 	now, _ := clockNows(cfg.Clock)
 	s.handovers = handover.New(handover.Config{StateDir: cfg.StateDir, Rootless: rootlessEngine(cfg.Engine), Stacks: s.stacks,
 		Proposals: handoverProposals{props}, Now: now, Log: log})
+	s.orders = newStationOrders(cfg, eng, s.accounts, g, log)
+	maps.Copy(s.commands, s.orders.commands())
 	maps.Copy(s.commands, stationProposalCommands(props))
 	maps.Copy(s.commands, s.handoverCommands())
 	return s
@@ -76,12 +80,15 @@ func (s *stationService) register(r *control.Registry, stateDir string) (err err
 	if s.access, err = openStationAccess(stateDir); err != nil {
 		return err
 	}
+	s.orders.lookup, s.orders.open = r.Lookup, s.open
 	return errors.Join(registerHandoverCommands(r, s.handovers), r.Register(control.StationAccessShowCommand, reading(s.handleAccessShow)),
 		r.Register(control.StationAccessSetCommand, changing(s.handleAccessSet)))
 }
 
-// run opens the channels and serves them until ctx ends.
+// run opens the channels and serves them until ctx ends and the orders have too.
 func (s *stationService) run(ctx context.Context) {
+	s.orders.begin(ctx, &server{log: s.log, audit: s.audit})
+	defer s.orders.running.Wait()
 	serving := []func(context.Context){s.syncStations, s.handovers.Run}
 	for _, a := range s.accounts.List {
 		if ep, ok := s.endpoints[a.Role]; ok {
@@ -178,6 +185,9 @@ func (s *stationService) dispatch(ctx context.Context, srv *server, uid uint32, 
 	fields.Command, fields.Class, fields.Scope = req.Command, access.Class, access.Scope
 	if deploylog.ValidStack(access.Stack) {
 		fields.Stack = access.Stack
+	}
+	if order, ok := claimedOrder(req.Args); ok && req.Command == control.StationStackOrderCommand {
+		fields.Action = order.Action
 	}
 	if !s.open() {
 		return fields, errorResponse(control.ErrStationsOff()), true

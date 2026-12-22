@@ -1,60 +1,74 @@
-package stationrun
+// Package stationrecords keeps the orders of control stations that were used, so that each runs once at most, also after a
+// restart, and its outcome can be asked for. The station runner and each deploy service have a folder of their own.
+package stationrecords
 
 import (
-	"bytes"
-	"cmp"
 	"encoding/json"
 	"errors"
-	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
-	"strings"
 	"time"
 
 	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/nofollow"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
-// DefaultDir holds one record for each order that was used. It lies beside the journal of the host changes, out of
-// reach of every service.
-const DefaultDir = "/var/lib/qhost-host/station-orders"
-
 const (
 	recordSchema = 1
 	markSchema   = 1
-	// markFile holds the latest end of an order whose record was removed.
-	markFile = "removed-until.json"
+	// MarkFile holds the latest end of an order whose record was removed.
+	MarkFile = "removed-until.json"
 	lockFile = ".lock"
 	// tempPrefix begins the name of a file that is not complete yet.
 	tempPrefix = ".new-"
 
-	// keepFor is how long the outcome of an order can be asked for.
-	keepFor = 7 * 24 * time.Hour
-	// maxPerStation bounds the records of one station and maxRecords those of all.
-	maxPerStation = 100
+	// KeepFor is how long the outcome of an order can be asked for.
+	KeepFor = 7 * 24 * time.Hour
+	// MaxPerStation bounds the records of one station and maxRecords those of all.
+	MaxPerStation = 100
 	maxRecords    = 1000
+	// MaxGap is how long the record of an order is kept at least, so a longer gap cannot be told from the records.
+	MaxGap = time.Hour
 	// maxFile bounds a record, whose largest part is the arguments of an order.
 	maxFile = stationorder.MaxSize + 4<<10
 )
 
 // The reasons a valid order is not claimed.
 var (
-	errUsed    = errors.New("the order was used before")
-	errRemoved = errors.New("the order ends before one whose record was removed; the clock of this host may have been set back")
-	errFull    = errors.New("too many orders are kept that have not ended yet")
-	errRecent  = errors.New("another order did the same a short while ago")
-	// errUnknown: there is no such record for the station that asks.
-	errUnknown = errors.New("no such order")
+	ErrUsed    = errors.New("the order was used before")
+	ErrRemoved = errors.New("the order ends before one whose record was removed; the clock of this host may have been set back")
+	ErrFull    = errors.New("too many orders are kept that have not ended yet")
+	ErrRecent  = errors.New("another order did the same a short while ago")
+	// ErrUnknown: there is no such record for the station that asks.
+	ErrUnknown = errors.New("no such order")
 )
+
+var codes = map[error]string{
+	stationorder.ErrDamaged: control.CodeOrderInvalid, stationorder.ErrStation: control.CodeOrderInvalid,
+	stationorder.ErrSignature: control.CodeOrderInvalid, stationorder.ErrHost: control.CodeOrderInvalid,
+	stationorder.ErrExpired: control.CodeOrderExpired, stationorder.ErrTooFar: control.CodeOrderExpired, ErrRemoved: control.CodeOrderExpired,
+	ErrUsed: control.CodeOrderUsed, ErrFull: control.CodeOrderBusy, ErrRecent: control.CodeOrderBusy, ErrUnknown: control.CodeOrderUnknown,
+}
+
+// CodeOf is the fixed code of an error of this package or of internal/stationorder, empty for any other. The text of the
+// error can name paths and never leaves the host.
+func CodeOf(err error) string {
+	for known, code := range codes {
+		if errors.Is(err, known) {
+			return code
+		}
+	}
+	return ""
+}
+
+var states = []string{control.StationOrderRunning, control.StationOrderDone, control.StationOrderFailed, control.StationOrderUnclear}
 
 // Record is one used order and how it went. It is on disk before the action starts.
 type Record struct {
@@ -66,7 +80,7 @@ type Record struct {
 	// Expires is the end of the order in seconds of Unix time; until then the number must be known.
 	Expires int64     `json:"expires"`
 	Started time.Time `json:"started"`
-	// State is one of states. A record that says running while nobody holds its lock is of a run
+	// State is one of the control.StationOrder states. A record that says running while nobody holds its lock is of a run
 	// that broke off, and reads as unclear.
 	State string    `json:"state"`
 	Ended time.Time `json:"ended,omitzero"`
@@ -79,6 +93,11 @@ type Record struct {
 	// Logged and Reported say that the host service has the outcome in its action log and told the channels.
 	Logged   bool `json:"logged,omitempty"`
 	Reported bool `json:"reported,omitempty"`
+}
+
+// Answer is what a control station gets to know about the order.
+func (rec Record) Answer() control.StationOrderResult {
+	return control.StationOrderResult{Number: rec.Number, State: rec.State, Reason: rec.Reason, RestartNeeded: rec.RestartNeeded}
 }
 
 // last is the latest known time at which the run did something.
@@ -125,19 +144,20 @@ func (r Records) open() (dir *nofollow.Dir, close func(), err error) {
 	return dir, func() { _ = lock.Close(); _ = dir.Close() }, nil
 }
 
-// claim is the one run of an order: its record and the lock on it, which ends with the process at the latest.
-type claim struct {
-	rec  Record
+// Claimed is the one run of an order: its record and the lock on it, which ends with the process at the latest.
+type Claimed struct {
+	Rec  Record
 	lock *os.File
 }
 
-func (c *claim) release() { _ = c.lock.Close() }
+// Release gives up the lock without an outcome, so that the order reads as unclear.
+func (c *Claimed) Release() { _ = c.lock.Close() }
 
 // Claim makes o the order of this run alone: when it returns without an error, the record is on disk, and every other
 // claim of the number fails from then on. An order that ends before the end of a removed record is refused, so no clock
 // that is set back makes a removed number new again. Within gap after an order of any station did the same, the order is
 // refused and its number stays unused; the lock of the folder holds that check and the claim together.
-func (r Records) Claim(o stationorder.Order, args []string, gap time.Duration) (*claim, error) {
+func (r Records) Claim(o stationorder.Order, args []string, gap time.Duration) (*Claimed, error) {
 	dir, done, err := r.open()
 	if err != nil {
 		return nil, err
@@ -149,12 +169,12 @@ func (r Records) Claim(o stationorder.Order, args []string, gap time.Duration) (
 	}
 	// A record that this version cannot read still blocks its number and counts.
 	if _, err := dir.Lstat(o.Number + ".json"); err == nil {
-		return nil, errUsed
+		return nil, ErrUsed
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return nil, err
 	}
 	if o.Expires <= until {
-		return nil, errRemoved
+		return nil, ErrRemoved
 	}
 	recs, unreadable, err := readAll(dir)
 	if err != nil {
@@ -163,19 +183,19 @@ func (r Records) Claim(o stationorder.Order, args []string, gap time.Duration) (
 	if slices.ContainsFunc(recs, func(rec Record) bool {
 		return rec.Action == o.Action && slices.Equal(rec.Args, args) && r.Now().Sub(rec.last()) < gap
 	}) {
-		return nil, errRecent
+		return nil, ErrRecent
 	}
 	if err := r.makeRoom(dir, recs, unreadable, o.Station, until); err != nil {
 		return nil, err
 	}
 	rec := Record{Schema: recordSchema, Number: o.Number, Station: o.Station, Action: o.Action, Args: args, Expires: o.Expires,
-		Started: r.Now().UTC(), State: stateRunning}
+		Started: r.Now().UTC(), State: control.StationOrderRunning}
 	return create(dir, rec)
 }
 
 // create writes the record under a name of its own, takes its lock and only then links it to its final name, which
 // fails when that exists. So a record is never seen in part or without its lock.
-func create(dir *nofollow.Dir, rec Record) (*claim, error) {
+func create(dir *nofollow.Dir, rec Record) (*Claimed, error) {
 	f, err := writeTemp(dir, rec)
 	if err != nil {
 		return nil, err
@@ -190,11 +210,11 @@ func create(dir *nofollow.Dir, rec Record) (*claim, error) {
 	if err != nil {
 		_ = f.Close()
 		if errors.Is(err, fs.ErrExist) {
-			err = errUsed
+			err = ErrUsed
 		}
 		return nil, err
 	}
-	return &claim{rec: rec, lock: f}, nil
+	return &Claimed{Rec: rec, lock: f}, nil
 }
 
 // writeTemp writes v to a new file of the folder and flushes it to disk.
@@ -233,21 +253,21 @@ func replace(dir *nofollow.Dir, name string, v any) error {
 
 // Finish stores the outcome of a claimed order and gives up its lock. Without a stored outcome the order reads as
 // unclear.
-func (r Records) Finish(c *claim, state, journalID, result string) error {
-	defer c.release()
+func (r Records) Finish(c *Claimed, state, journalID, result string) error {
+	defer c.Release()
 	dir, done, err := r.open()
 	if err != nil {
 		return err
 	}
 	defer done()
-	c.rec.State, c.rec.Ended, c.rec.JournalID, c.rec.Result = state, r.Now().UTC(), journalID, result
-	return replace(dir, c.rec.Number+".json", c.rec)
+	c.Rec.State, c.Rec.Ended, c.Rec.JournalID, c.Rec.Result = state, r.Now().UTC(), journalID, result
+	return replace(dir, c.Rec.Number+".json", c.Rec)
 }
 
 // Find returns the record of the order number of station.
 func (r Records) Find(station, number string) (Record, error) {
 	if !numberPattern.MatchString(number) {
-		return Record{}, errUnknown
+		return Record{}, ErrUnknown
 	}
 	dir, done, err := r.open()
 	if err != nil {
@@ -256,7 +276,7 @@ func (r Records) Find(station, number string) (Record, error) {
 	defer done()
 	rec, err := readRecord(dir, number)
 	if errors.Is(err, fs.ErrNotExist) || err == nil && rec.Station != station {
-		return Record{}, errUnknown
+		return Record{}, ErrUnknown
 	}
 	return rec, err
 }
@@ -264,7 +284,7 @@ func (r Records) Find(station, number string) (Record, error) {
 // maxListBytes bounds the orders of one list; the arguments of an order may be large.
 const maxListBytes = 64 << 10
 
-// List returns the latest orders of station that are not older than keepFor, the newest first.
+// List returns the latest orders of station that are not older than KeepFor, the newest first.
 func (r Records) List(station string) ([]control.StationOrder, error) {
 	dir, done, err := r.open()
 	if err != nil {
@@ -274,7 +294,7 @@ func (r Records) List(station string) ([]control.StationOrder, error) {
 	recs, _, err := readAll(dir)
 	orders, size := []control.StationOrder{}, 0
 	for _, rec := range slices.Backward(recs) {
-		if rec.Station != station || r.Now().Sub(rec.Started) > keepFor {
+		if rec.Station != station || r.Now().Sub(rec.Started) > KeepFor {
 			continue
 		}
 		for _, a := range rec.Args {
@@ -283,9 +303,8 @@ func (r Records) List(station string) ([]control.StationOrder, error) {
 		if len(orders) == control.StationMaxOrders || size > maxListBytes {
 			break
 		}
-		s := stateOf(rec)
 		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started,
-			Reason: s.Reason, Ports: s.Ports, RestartNeeded: s.RestartNeeded})
+			Reason: rec.Reason, RestartNeeded: rec.RestartNeeded})
 	}
 	return orders, err
 }
@@ -314,7 +333,7 @@ func (r Records) Note(numbers []string, reported bool) error {
 		}
 		rec, err := readRecord(dir, n)
 		switch {
-		case errors.Is(err, fs.ErrNotExist) || err == nil && rec.State == stateRunning:
+		case errors.Is(err, fs.ErrNotExist) || err == nil && rec.State == control.StationOrderRunning:
 			continue
 		case err != nil:
 			return err
@@ -332,7 +351,7 @@ func (r Records) Note(numbers []string, reported bool) error {
 func (r Records) makeRoom(dir *nofollow.Dir, recs []Record, unreadable int, station string, until int64) error {
 	gone, full := surplus(recs, unreadable, station, r.Now())
 	if full {
-		return errFull
+		return ErrFull
 	}
 	if len(gone) == 0 {
 		return nil
@@ -340,7 +359,7 @@ func (r Records) makeRoom(dir *nofollow.Dir, recs []Record, unreadable int, stat
 	for _, rec := range gone {
 		until = max(until, rec.Expires)
 	}
-	if err := replace(dir, markFile, mark{Schema: markSchema, Until: until}); err != nil {
+	if err := replace(dir, MarkFile, mark{Schema: markSchema, Until: until}); err != nil {
 		return err
 	}
 	for _, rec := range gone {
@@ -351,8 +370,8 @@ func (r Records) makeRoom(dir *nofollow.Dir, recs []Record, unreadable int, stat
 	return nil
 }
 
-// surplus returns the records to remove for one more of station: those older than keepFor, and the oldest that are told
-// where the station or all together have too many. An order that has not expired, still runs or ended within maxGap is
+// surplus returns the records to remove for one more of station: those older than KeepFor, and the oldest that are told
+// where the station or all together have too many. An order that has not expired, still runs or ended within MaxGap is
 // never one of them. full says that there is no room even so.
 func surplus(recs []Record, unreadable int, station string, now time.Time) (gone []Record, full bool) {
 	own, all := 0, len(recs)+unreadable
@@ -363,10 +382,10 @@ func surplus(recs []Record, unreadable int, station string, now time.Time) (gone
 	}
 	for _, rec := range recs {
 		mine := rec.Station == station
-		if rec.State == stateRunning || rec.Expires >= now.Unix() || now.Sub(rec.last()) <= maxGap {
+		if rec.State == control.StationOrderRunning || rec.Expires >= now.Unix() || now.Sub(rec.last()) <= MaxGap {
 			continue
 		}
-		if now.Sub(rec.Started) <= keepFor && !(rec.Reported && (all >= maxRecords || mine && own >= maxPerStation)) {
+		if now.Sub(rec.Started) <= KeepFor && !(rec.Reported && (all >= maxRecords || mine && own >= MaxPerStation)) {
 			continue
 		}
 		gone = append(gone, rec)
@@ -375,102 +394,7 @@ func surplus(recs []Record, unreadable int, station string, now time.Time) (gone
 			own--
 		}
 	}
-	return gone, own >= maxPerStation || all >= maxRecords
-}
-
-// readAll returns the records by their start and how many cannot be read, which no run changes or removes. Under the lock
-// of the folder a new file of a record is one that a crash left, and goes.
-func readAll(dir *nofollow.Dir) (recs []Record, unreadable int, err error) {
-	names, err := dir.Names()
-	if err != nil {
-		return nil, 0, err
-	}
-	for _, name := range names {
-		if strings.HasPrefix(name, tempPrefix) {
-			_ = dir.Remove(name)
-		}
-		number, ok := strings.CutSuffix(name, ".json")
-		if !ok || !numberPattern.MatchString(number) {
-			continue
-		}
-		rec, err := readRecord(dir, number)
-		if err != nil {
-			unreadable++
-			continue
-		}
-		recs = append(recs, rec)
-	}
-	slices.SortStableFunc(recs, func(a, b Record) int { return cmp.Or(a.Started.Compare(b.Started), cmp.Compare(a.Number, b.Number)) })
-	return recs, unreadable, nil
-}
-
-// readRecord returns the record of number. One that says running is looked at again once its lock is free, since the
-// run stores its outcome before it gives up the lock.
-func readRecord(dir *nofollow.Dir, number string) (Record, error) {
-	rec, free, err := readOnce(dir, number)
-	if err == nil && rec.State == stateRunning && free {
-		if rec, _, err = readOnce(dir, number); err == nil && rec.State == stateRunning {
-			rec.State = stateUnclear
-		}
-	}
-	return rec, err
-}
-
-func readOnce(dir *nofollow.Dir, number string) (rec Record, free bool, err error) {
-	f, err := openPlain(dir, number+".json")
-	if err != nil {
-		return Record{}, false, err
-	}
-	defer func() { _ = f.Close() }()
-	if err = decodeFile(f, recordSchema, &rec); err != nil {
-		return Record{}, false, err
-	}
-	if rec.Number != number || !slices.Contains(states, rec.State) {
-		return Record{}, false, &formatnum.DamagedError{File: f.Name()}
-	}
-	return rec, unix.Flock(int(f.Fd()), unix.LOCK_SH|unix.LOCK_NB) == nil, nil
-}
-
-func readMark(dir *nofollow.Dir) (int64, error) {
-	f, err := openPlain(dir, markFile)
-	if errors.Is(err, fs.ErrNotExist) {
-		return 0, nil
-	}
-	if err != nil {
-		return 0, err
-	}
-	defer func() { _ = f.Close() }()
-	var m mark
-	err = decodeFile(f, markSchema, &m)
-	return m.Until, err
-}
-
-func openPlain(dir *nofollow.Dir, name string) (*os.File, error) {
-	f, err := dir.OpenFile(name, unix.O_RDONLY|unix.O_NONBLOCK, 0)
-	if err != nil {
-		return nil, err
-	}
-	if info, err := f.Stat(); err != nil || !info.Mode().IsRegular() {
-		_ = f.Close()
-		return nil, cmp.Or(err, fmt.Errorf("%s is not a plain file", f.Name()))
-	}
-	return f, nil
-}
-
-func decodeFile(f *os.File, schema int, v any) error {
-	data, err := io.ReadAll(io.LimitReader(f, maxFile+1))
-	if err != nil {
-		return err
-	}
-	if err := formatnum.CheckJSON(f.Name(), "schema", data, schema); err != nil {
-		return err
-	}
-	dec := json.NewDecoder(bytes.NewReader(data))
-	dec.DisallowUnknownFields()
-	if len(data) > maxFile || dec.Decode(v) != nil {
-		return &formatnum.DamagedError{File: f.Name()}
-	}
-	return nil
+	return gone, own >= MaxPerStation || all >= maxRecords
 }
 
 // CheckMark reads the mark in the folder dir and changes nothing. While it cannot be read, no order runs. A missing one

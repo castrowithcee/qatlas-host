@@ -283,10 +283,16 @@ func stationRules() []archtest.Rule {
 			Hint:  "whether an order runs without an approval is decided from what only root writes, never from an answer of a service",
 		},
 		{
+			Name:  "stationrecords-knows-the-order-and-its-folder-only",
+			Files: archtest.Files{Under: []string{"internal/stationrecords"}},
+			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/nofollow", "internal/stationorder", "internal/stationperms"),
+			Hint:  "the records of used orders are shared by the station runner and the deploy services and know neither",
+		},
+		{
 			Name:  "stationrun-runs-only-the-journaled-actions-of-a-checked-order",
 			Files: archtest.Files{Under: []string{"internal/stationrun"}, Tests: archtest.SkipTests},
 			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/host/hostchange", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/stationrun",
-				"internal/nofollow", "internal/software/recipes", "internal/stationgate", "internal/stationorder", "internal/stationperms"),
+				"internal/nofollow", "internal/software/recipes", "internal/stationgate", "internal/stationorder", "internal/stationperms", "internal/stationrecords"),
 			Hint: "the station runner is root for an order it did not write: it knows the check of the order, the registered actions with their journal, the readers of the services and packages and the recipes, and no service or network",
 		},
 		{

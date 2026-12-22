@@ -137,6 +137,9 @@ func planStationInvite(args []string, _ []byte) (Plan, error) {
 			if _, err := readPermissions(); err != nil {
 				return nil, err
 			}
+			if err := checkCouplings(a.id); err != nil {
+				return nil, err
+			}
 			state, want = st, sha256Hex(appendLine(st.Content, a.line()))
 			return json.Marshal(st)
 		},
@@ -196,6 +199,9 @@ func runStationInvite(id, expiry, blob, role string, keepKeys bool, ops fileOps)
 	}
 	other, err := otherStationKeys(role)
 	if err != nil {
+		return err
+	}
+	if err := renewCoupling(id); err != nil {
 		return err
 	}
 	return rewriteStationKeys(ops, role, func(old []byte) ([]byte, error) {

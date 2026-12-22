@@ -30,6 +30,8 @@ type Gate struct {
 	Home string
 	// Permissions is the file of the permissions.
 	Permissions string
+	// Couplings is the file of the marks of the couplings.
+	Couplings string
 	// Owner must own the files and their folders.
 	Owner uint32
 	// HostKeys returns the SHA256 fingerprints of the host keys of this host.
@@ -40,22 +42,73 @@ type Gate struct {
 // System is the gate of this host.
 func System() Gate {
 	account, _ := control.StationAccountOf(control.StationRolePropose)
-	return Gate{Home: account.Home(), Permissions: stationperms.FilePath, Now: time.Now,
-		HostKeys: func(ctx context.Context) ([]string, error) {
-			out, err := sshdinfo.Config(ctx)
-			if err != nil {
-				return nil, err
-			}
-			return sshdinfo.HostKeys(out, 0), nil
-		}}
+	return Gate{Home: account.Home(), Permissions: stationperms.FilePath, Couplings: stationperms.CouplingsPath, Now: time.Now, HostKeys: HostKeys}
 }
+
+// HostKeys are the host keys of the SSH server of this host by its configuration, which only root can read.
+func HostKeys(ctx context.Context) ([]string, error) {
+	out, err := sshdinfo.Config(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return sshdinfo.HostKeys(out, 0), nil
+}
+
+// UsualHostKeys are the host keys in the files the SSH server uses unless its configuration names others, for a service
+// that is not root. On a host that names others none matches, and no order runs.
+func UsualHostKeys(context.Context) ([]string, error) { return sshdinfo.UsualHostKeys(0), nil }
 
 // Check returns the order in data if a control station of the role propose signed it for this host, it has not ended
 // and a permission of that station covers its action. The caller refuses a number it has seen before.
 func (g Gate) Check(ctx context.Context, data []byte) (stationorder.Order, error) {
-	keys, _, err := g.keys()
+	order, holder, err := g.Open(ctx, data)
 	if err != nil {
 		return stationorder.Order{}, err
+	}
+	if allowed, err := g.Allowed(holder, order.Action); err != nil {
+		return stationorder.Order{}, err
+	} else if !allowed {
+		return stationorder.Order{}, ErrNotAllowed
+	}
+	return order, nil
+}
+
+// Holder is a control station of the role propose as one reading of the key file had it. What it may do is decided on this
+// reading alone: the host service can have the root helper swap the key for a moment, so the signature of one reading and
+// the permission of another would prove nothing.
+type Holder struct {
+	ID string
+	// Key is the SHA256 fingerprint of its key, empty when no single line holds the id.
+	Key  string
+	line stationkeys.Key
+}
+
+func holderOf(keys []stationkeys.Key, id string) Holder {
+	line, key := stationOf(keys, id)
+	return Holder{ID: id, Key: fingerprint(key), line: line}
+}
+
+// Holder returns the control station with the id as the key file has it now.
+func (g Gate) Holder(id string) (Holder, error) {
+	keys, _, err := g.keys()
+	if err != nil {
+		return Holder{ID: id}, err
+	}
+	return holderOf(keys, id), nil
+}
+
+// Coupling returns the mark of the coupling of the control station, which its removal and every invitation change. A caller
+// that also needs the Holder gets that first.
+func (g Gate) Coupling(id string) (string, error) {
+	return stationperms.Coupling(g.Couplings, g.Owner, id)
+}
+
+// Open is Check without the permission: whether the station may give the order is still open. The holder has the key that
+// checked the signature.
+func (g Gate) Open(ctx context.Context, data []byte) (stationorder.Order, Holder, error) {
+	keys, _, err := g.keys()
+	if err != nil {
+		return stationorder.Order{}, Holder{}, err
 	}
 	order, err := stationorder.Verifier{
 		Key: func(station string) ssh.PublicKey { return keyOf(keys, station) },
@@ -66,19 +119,21 @@ func (g Gate) Check(ctx context.Context, data []byte) (stationorder.Order, error
 		Now: g.Now,
 	}.Open(data)
 	if err != nil {
-		return stationorder.Order{}, err
+		return stationorder.Order{}, Holder{}, err
 	}
+	return order, holderOf(keys, order.Station), nil
+}
+
+// Allowed reports whether a permission covers action right now for the key and the voucher of h.
+func (g Gate) Allowed(h Holder, action string) (bool, error) {
 	list, err := stationperms.Read(g.Permissions, g.Owner)
 	if err != nil {
-		return stationorder.Order{}, err
+		return false, err
 	}
 	for i := range list {
-		list[i] = vouched(list[i], keys)
+		list[i] = vouched(list[i], h)
 	}
-	if !stationperms.Allowed(list, order.Station, fingerprint(keyOf(keys, order.Station)), order.Action, g.Now()) {
-		return stationorder.Order{}, ErrNotAllowed
-	}
-	return order, nil
+	return stationperms.Allowed(list, h.ID, h.Key, action, g.Now()), nil
 }
 
 // The states of a permission; only StateValid allows anything.
@@ -113,9 +168,10 @@ func (g Gate) List() ([]Held, error) {
 	}
 	out := make([]Held, len(list))
 	for i, p := range list {
-		p = vouched(p, keys)
+		h := holderOf(keys, p.Station)
+		p = vouched(p, h)
 		out[i] = Held{p, StateValid}
-		switch key := fingerprint(keyOf(keys, p.Station)); {
+		switch key := h.Key; {
 		case key == "" && g.redeemable(p, invs):
 			out[i].State = StateInvited
 		case key == "":
@@ -157,13 +213,13 @@ func (g Gate) redeemable(p stationperms.Permission, invs []stationkeys.Invitatio
 // vouched sets the key of a permission of an invitation to the one the station holds now, if the invitation vouched for
 // exactly this key. The voucher is in the key file, where the host service can have the root helper write one, so it
 // counts for nothing but its signature.
-func vouched(p stationperms.Permission, keys []stationkeys.Key) stationperms.Permission {
+func vouched(p stationperms.Permission, h Holder) stationperms.Permission {
 	if p.Invitation == "" {
 		return p
 	}
-	if line, key := stationOf(keys, p.Station); key != nil &&
-		stationorder.Vouched(p.Invitation, p.Host, p.Station, line.Key, line.Voucher(control.StationRolePropose)) {
-		p.Key = fingerprint(key)
+	if h.ID == p.Station && h.Key != "" &&
+		stationorder.Vouched(p.Invitation, p.Host, p.Station, h.line.Key, h.line.Voucher(control.StationRolePropose)) {
+		p.Key = h.Key
 	}
 	return p
 }

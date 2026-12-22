@@ -24,6 +24,24 @@ type fakePermHosts struct {
 	permsErr  error
 	orders    []control.StationOrder
 	ordersErr error
+	// allowed and stacks are what the host permits and keeps on its stacks.
+	allowed, fresh control.StationStackAllowedResult
+	allowedErr     error
+	allowedReads   int
+	stacks         control.StationStackOrdersResult
+}
+
+// ControlStackAllowed answers allowed to the first question and fresh, where set, to every later one.
+func (f *fakePermHosts) ControlStackAllowed(context.Context, string) (control.StationStackAllowedResult, error) {
+	f.allowedReads++
+	if f.allowedReads > 1 && f.fresh.Stacks != nil {
+		return f.fresh, f.allowedErr
+	}
+	return f.allowed, f.allowedErr
+}
+
+func (f *fakePermHosts) ControlStackOrders(context.Context, string) (control.StationStackOrdersResult, error) {
+	return f.stacks, nil
 }
 
 const demoStationKey = "SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765"

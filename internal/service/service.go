@@ -27,6 +27,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	registryclient "github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/stacksize"
+	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -44,6 +45,8 @@ type Config struct {
 	// stationHomes are the homes of the control station accounts by role and stationOwner the owner of their key
 	// files; tests set them. Nothing means the real homes and root.
 	stationHomes map[string]string
+	// stationGate, when set, changes the check of the orders of the control stations. Tests only.
+	stationGate  func(*stationgate.Gate)
 	stationOwner uint32
 	// StateDir holds the credential store; it is required. DefaultStateDir in production.
 	StateDir string
@@ -301,7 +304,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
-	stations := newStationService(cfg, db, eng, props, log)
+	stations := newStationService(cfg, db, eng, props, grantSvc, log)
 	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves), stations.register(registry, cfg.StateDir)); err != nil {
 		return err
 	}
@@ -330,7 +333,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers, stations.orders.own = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers, containers.ownContainers
 	eng.history.Store(metrics.history)
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {

@@ -10,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 )
 
 // restartProperties are read of a service before an order restarts it.
@@ -47,18 +48,14 @@ func directRestart(ctx context.Context, r *Runner, args []string) ([]string, tim
 	return []string{id}, gap, nil
 }
 
-const (
-	minGap = time.Minute
-	// maxGap is how long the record of an order is kept at least, so a longer gap cannot be told from the records.
-	maxGap = time.Hour
-)
+const minGap = time.Minute
 
 // restartGap is how long a service is not restarted by another order: the time in which systemd counts its starts, so
 // that orders never use up the starts it allows and leave the service down. limit is that time as systemd prints it.
 func restartGap(limit string) (time.Duration, error) {
 	// Days and more, "infinity" and a property this systemd does not have are no duration here and fail.
 	d, err := time.ParseDuration(strings.ReplaceAll(strings.ReplaceAll(limit, "min", "m"), " ", ""))
-	if err != nil || d > maxGap {
+	if err != nil || d > stationrecords.MaxGap {
 		return 0, fmt.Errorf("its starts are counted within %q", limit)
 	}
 	return max(d, minGap), nil

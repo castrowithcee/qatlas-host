@@ -13,6 +13,9 @@ const (
 	GroupUpdates = "updates"
 	// GroupRecipes installs and sets up software from a recipe, one that never touches what no group may hold.
 	GroupRecipes = "recipes"
+	// GroupStacks acts on every stack of the system engine, also on later ones. Its deploy service runs these orders, never a
+	// station runner. A stack of a rootless engine belongs to its user, who allows it there.
+	GroupStacks = "stacks"
 )
 
 // groups maps each group to the actions of the host it holds. The mapping is part of the program and never read from
@@ -22,6 +25,7 @@ var groups = map[string][]string{
 	GroupServices: {"service.restart"},
 	GroupUpdates:  {"packages.refresh", "packages.upgrade", "packages.upgrade-security"},
 	GroupRecipes:  {"recipe.install", "recipe.configure"},
+	GroupStacks:   {"stack.restart", "container.restart", "update.check", "update.run"},
 }
 
 // networked are the groups whose actions download something, so that only they run with the network.

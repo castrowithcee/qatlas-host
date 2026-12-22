@@ -20,8 +20,8 @@ func (p *proposalHooks) normalizeNotifyRemove(content json.RawMessage) (any, *co
 }
 
 // normalizeGrantRemove checks a proposal of kind grant-remove: the ID must name a grant that is stored now. The
-// stored content carries the user, action and stack of that grant, so the approval can tell a replaced grant. It
-// removes nothing.
+// stored content carries the user, action and stack of that grant, so the approval can tell a replaced grant. The
+// grant of a control station is refused. It removes nothing.
 func (p *proposalHooks) normalizeGrantRemove(content json.RawMessage) (any, *control.Error) {
 	if p.grants == nil {
 		return nil, control.NewError(control.CodeInternal, "internal error")
@@ -43,6 +43,9 @@ func (p *proposalHooks) normalizeGrantRemove(content json.RawMessage) (any, *con
 	}
 	for _, g := range list {
 		if g.ID == c.ID {
+			if g.Station != "" {
+				return nil, invalid("the grant of a control station is no matter of a proposal; root removes it with 'qhost grant remove'")
+			}
 			return control.ProposalGrantRemove{ID: g.ID, User: g.User, Action: g.Action, Stack: g.Stack}, nil
 		}
 	}

@@ -6,7 +6,6 @@
 package stationperms
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -148,11 +147,21 @@ func Read(path string, owner uint32) ([]Permission, error) {
 }
 
 func readIn(dir *nofollow.Dir, path string, owner uint32) ([]Permission, error) {
-	// O_NONBLOCK so that a FIFO in its place cannot hold the reader; it is refused below.
-	f, err := dir.OpenFile(filepath.Base(path), unix.O_RDONLY|unix.O_NONBLOCK, 0)
+	data, err := readAlone(dir, path, owner, maxSize)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	}
+	if err != nil {
+		return nil, err
+	}
+	return parse(path, data)
+}
+
+// readAlone returns the content of the file at path in dir, one byte more than limit at most; the file must be a plain one
+// that owner owns alone.
+func readAlone(dir *nofollow.Dir, path string, owner uint32, limit int64) ([]byte, error) {
+	// O_NONBLOCK so that a FIFO in its place cannot hold the reader; it is refused below.
+	f, err := dir.OpenFile(filepath.Base(path), unix.O_RDONLY|unix.O_NONBLOCK, 0)
 	if err != nil {
 		return nil, err
 	}
@@ -167,11 +176,7 @@ func readIn(dir *nofollow.Dir, path string, owner uint32) ([]Permission, error) 
 	if err := ownedAlone(path, info, owner); err != nil {
 		return nil, err
 	}
-	data, err := io.ReadAll(io.LimitReader(f, maxSize+1))
-	if err != nil {
-		return nil, err
-	}
-	return parse(path, data)
+	return io.ReadAll(io.LimitReader(f, limit+1))
 }
 
 func parse(path string, data []byte) ([]Permission, error) {
@@ -183,14 +188,7 @@ func parse(path string, data []byte) ([]Permission, error) {
 	}
 	damaged := fmt.Errorf("%w: %s is damaged", ErrUnusable, path)
 	var d document
-	if json.Unmarshal(data, &d) != nil {
-		return nil, damaged
-	}
-	// Only the very document this package writes passes, but for white space: a repeated, unknown or otherwise
-	// spelled member, or anything after the end, would differ from what was decoded.
-	var compact bytes.Buffer
-	want, err := json.Marshal(d)
-	if err != nil || json.Compact(&compact, data) != nil || !bytes.Equal(compact.Bytes(), want) {
+	if !sameDocument(data, &d) {
 		return nil, damaged
 	}
 	for i, p := range d.Permissions {
@@ -230,7 +228,7 @@ func Change(path string, owner uint32, edit func([]Permission) []Permission) err
 }
 
 func replace(dir *nofollow.Dir, name string, data []byte) error {
-	tmp, err := dir.CreateTemp(".station-permissions-*", 0o600)
+	tmp, err := dir.CreateTemp("."+name+"-*", 0o600)
 	if err != nil {
 		return err
 	}

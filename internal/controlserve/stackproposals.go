@@ -46,7 +46,8 @@ func StackProposals(ctx context.Context, question string, args any, sources []St
 		}
 		return checkedProposal(p, a.Engine)
 	}
-	list, err := listStackProposals(ctx, sources)
+	list, err := askAll(ctx, question, sources, control.StationStackProposalsResult{Proposals: []control.StationStackProposal{}},
+		control.StationStackProposalsResult{Unanswered: true})
 	if err != nil {
 		return nil, err
 	}
@@ -98,31 +99,37 @@ func checkedProposal(p control.StationStackProposal, engine string) (json.RawMes
 	return json.Marshal(p)
 }
 
-// listStackProposals asks every source at the same time and joins what they answer. A source that does not answer in
-// time marks the result as incomplete; one that does not answer control stations leaves no trace.
-func listStackProposals(ctx context.Context, sources []StackSource) (control.StationStackProposalsResult, error) {
+// stackList is an answer that every deploy service gives for its own stacks and that is joined for the host.
+type stackList[T any] interface {
+	Checked(engine string) T
+	Join(other T) T
+}
+
+// askAll asks every source at the same time and joins what they answer to none. A source that does not answer in
+// time counts as unanswered; one that does not answer control stations leaves no trace.
+func askAll[T stackList[T]](ctx context.Context, question string, sources []StackSource, none, unanswered T) (T, error) {
 	ctx, ended := context.WithCancelCause(ctx)
 	defer ended(nil)
 	ctx, cancel := context.WithTimeout(ctx, StacksTimeout)
 	defer cancel()
-	answers := make(chan control.StationStackProposalsResult, len(sources))
+	answers := make(chan T, len(sources))
 	for _, s := range sources {
-		go func() { answers <- listFrom(ctx, s, ended) }()
+		go func() { answers <- askOne(ctx, question, s, none, unanswered, ended) }()
 	}
-	out := control.StationStackProposalsResult{Proposals: []control.StationStackProposal{}}
+	out := none
 	for range sources {
 		out = out.Join(<-answers)
 	}
 	return out, refusedStation(ctx)
 }
 
-func listFrom(ctx context.Context, s StackSource, ended context.CancelCauseFunc) control.StationStackProposalsResult {
+func askOne[T stackList[T]](ctx context.Context, question string, s StackSource, none, unanswered T, ended context.CancelCauseFunc) T {
 	if s.Call == nil {
-		return control.StationStackProposalsResult{}
+		return none
 	}
-	raw, err := s.Call(ctx, control.StationStackProposalsCommand, nil)
+	raw, err := s.Call(ctx, question, nil)
 	notCoupled(s, err, ended)
-	var res control.StationStackProposalsResult
+	var res T
 	if err == nil {
 		err = json.Unmarshal(raw, &res)
 	}
@@ -131,7 +138,7 @@ func listFrom(ctx context.Context, s StackSource, ended context.CancelCauseFunc)
 	case err == nil:
 		return res.Checked(s.Engine)
 	case s.Private, errors.As(err, &refused) && refused.Code == control.CodeStationsOff:
-		return control.StationStackProposalsResult{}
+		return none
 	}
-	return control.StationStackProposalsResult{Unanswered: true}
+	return unanswered
 }
