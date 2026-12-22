@@ -476,10 +476,7 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 	if res.Warning != "" {
 		fmt.Fprintf(c.ErrOrStderr(), "warning: %s\n", res.Warning)
 	}
-	if !e.RevertAt.IsZero() {
-		fmt.Fprintf(c.ErrOrStderr(), "Unless it is confirmed from a new SSH login with 'sudo qhost host confirm %s', the root helper takes the change back at %s.\n",
-			e.ID, e.RevertAt.Format(time.RFC3339))
-	}
+	showRevertAt(c, e)
 	switch e.Result {
 	case hostchange.ResultApplied:
 		return nil

@@ -77,6 +77,7 @@ var notFunctions = map[string]string{
 	"backup restore-qhost":    "replaces the channels, credentials and vault of qhost with a snapshot as root; only a person decides it, the action backup.restore-qhost is not proposable",
 	"backup restore-deploy":   "sets up deploy services with the credentials and sources of a snapshot as root; only a person decides it, the action backup.restore-deploy is not proposable",
 	"backup restore-stacks":   "replaces the data of stacks with a snapshot as root and starts them; only a person decides it, the action backup.restore-stacks is not proposable",
+	"backup restore-firewall": "opens ports of a snapshot to everyone as root. Only a person decides it and confirms it from a new login, the action backup.restore-firewall is not proposable",
 	"backup restore-stack":    "replaces the data of a stack with a snapshot as root; only a person decides it, the action backup.restore-stack is not proposable",
 	"backup adopt":            "a person takes over a backup by typing the key of its repository; an agent never sees the key",
 	"control pair":            "is the forced command of an invitation, which registers the key of a control station read on standard input",

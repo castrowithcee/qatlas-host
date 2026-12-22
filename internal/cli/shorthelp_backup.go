@@ -267,6 +267,14 @@ Bind the sources with restore-deploy first.
 
 Example:
   sudo qhost backup restore-stacks offsite 1a2b3c4d --skip stack:system/shop --confirm`,
+	"backup restore-firewall": `restore-firewall opens the ports of the old server in the firewall of this one, whatever firewall each has. Run it last.
+
+- Without --confirm it lists every port and every rule that does not come along, and changes nothing (exit code 2). --skip and --add change the choice.
+- Rules that are here stay, and SSH of this server stays open. The SSH port of the old server is left out unless you name it.
+- All ports are one change: log in anew and run 'sudo qhost host confirm <id>', or it is taken back after 10 minutes (--revert-after). An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-firewall offsite 1a2b3c4d --skip 8080/tcp --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
