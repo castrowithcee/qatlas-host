@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -240,6 +241,19 @@ func TestEveryFileOfARecipeSaysWhatHappensToAChangeByHand(t *testing.T) {
 		data, err := fs.ReadFile(templates, "templates/"+e.Name())
 		if err != nil || !bytes.HasPrefix(data, []byte("# Written by qhost.")) || !bytes.Contains(data, []byte(recipe.ChangeNotice)) {
 			t.Errorf("%s has no head: %v", e.Name(), err)
+		}
+	}
+}
+
+func TestNetbirdLoadsWireguardOnRHEL9Only(t *testing.T) {
+	rec := netbirdRecipe()
+	for major, want := range map[string]bool{"9": true, "10": false} {
+		files, err := rec.Files("dnf", map[string]string{"management-url": "https://netbird.example.org", recipe.HostRHELMajor: major})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := slices.ContainsFunc(files, func(f recipe.RenderedFile) bool { return f.Path == recipe.ModulePath("wireguard") }); got != want {
+			t.Errorf("RHEL %s: module file %v, want %v", major, got, want)
 		}
 	}
 }

@@ -214,6 +214,12 @@ RUN dnf install -y rpm-build createrepo_c systemd-resolved && dnf clean all
 # reaches no package source of the internet when the tests run.
 RUN dnf install -y dnf-automatic && dnf clean all
 
+# A container has no kernel of its own and lacks what a Rocky Linux server has for its modules, the folder
+# /etc/modules-load.d and modprobe: the recipe netbird writes there and calls it on Rocky Linux 9. The stand-in only notes
+# its call; the SELinux VM loads the real module.
+RUN mkdir -p /etc/modules-load.d && test ! -e /usr/sbin/modprobe \
+	&& printf '#!/bin/sh\necho "$*" >>/var/log/e2e-modprobe\n' >/usr/sbin/modprobe && chmod 755 /usr/sbin/modprobe
+
 # firewalld with its default backend nftables, installed and stopped like ufw on Debian: only the section firewalld starts
 # it, so that no other section runs behind a firewall, and puts it back stopped.
 # The package enables it; at boot it would race with the first start of Docker, which asks it for a zone.

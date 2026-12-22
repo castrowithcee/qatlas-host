@@ -23,8 +23,8 @@ func fail2banFiles(t *testing.T, backend string, values map[string]string) strin
 	}
 	checked[recipe.HostRHELMajor] = "9"
 	files, err := rec.Files(backend, checked)
-	if backend == "dnf" && len(files) == 4 {
-		files = files[2:] // after the source of EPEL and its key
+	if backend == "dnf" && len(files) == 5 {
+		files = append(files[3:4:4], files[4]) // after the source of EPEL, its key and the own action
 	}
 	if err != nil || len(files) != 2 || files[0].Path != "/etc/fail2ban/jail.d/qhost.local" || files[1].Path != "/etc/fail2ban/fail2ban.d/qhost.local" {
 		t.Fatalf("%v %v", files, err)
@@ -32,13 +32,27 @@ func fail2banFiles(t *testing.T, backend string, values map[string]string) strin
 	return string(files[1].Content) + string(files[0].Content)
 }
 
-// The template does not depend on the system: apt (Debian 12, Ubuntu) and dnf (RHEL family) get the same file.
-func TestFail2banRendersTheSameFileOnEverySystem(t *testing.T) {
-	want := "[sshd]\nenabled = true\nbanaction = nftables-multiport\nbackend = systemd\n" +
-		"bantime = 10m\nbantime.increment = true\nbantime.factor = 1\nbantime.maxtime = 1w\nfindtime = 10m\nmaxretry = 5\nignoreip = 127.0.0.1/8 ::1\n"
-	for _, backend := range []string{"apt", "dnf"} {
+// The RHEL family differs in the ban action only: its own one, without grep -P, which SELinux denies fail2ban.
+func TestFail2banUsesAnOwnActionOnTheRHELFamilyOnly(t *testing.T) {
+	for backend, action := range map[string]string{"apt": "nftables-multiport", "dnf": "qhost-nftables"} {
+		want := "[sshd]\nenabled = true\nbanaction = " + action + "\nbackend = systemd\n" +
+			"bantime = 10m\nbantime.increment = true\nbantime.factor = 1\nbantime.maxtime = 1w\nfindtime = 10m\nmaxretry = 5\nignoreip = 127.0.0.1/8 ::1\n"
 		if got := fail2banFiles(t, backend, nil); !strings.HasSuffix(got, want) || !strings.Contains(got, "\n[Definition]\ndbpurgeage = 2w\n") {
 			t.Errorf("%s: %q", backend, got)
+		}
+	}
+	rec := Fail2ban()
+	values, err := rec.Check(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := rec.Files("apt", values)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range files {
+		if strings.Contains(f.Path, "action.d") || strings.Contains(f.Path, "yum") {
+			t.Errorf("apt writes %s", f.Path)
 		}
 	}
 }

@@ -1,0 +1,13 @@
+# Written by qhost.
+# If you change this file by hand, qhost shows the difference and asks before it replaces or removes it.
+# The action nftables-multiport of fail2ban for the jail sshd of qhost, with its two searches without grep -P:
+# the SELinux policy of fail2ban denies the memory that grep -P needs. No file of fail2ban changes.
+
+[INCLUDES]
+before = nftables-multiport.conf
+
+[Definition]
+_nft_get_handle_id = sed -n 's/.*@<addr_set>[[:space:]]\{1,\}.*[[:space:]]\(handle[[:space:]]\{1,\}[0-9]\{1,\}\)$/\1/p'
+_nft_shutdown_table = { <nftables> list table <table_family> <table> | grep -q '^[[:space:]]\{1,\}set[[:space:]]\{1,\}'; } || {
+                        <nftables> delete table <table_family> <table>
+                      }

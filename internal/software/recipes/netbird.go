@@ -58,13 +58,18 @@ func netbirdRecipe() recipe.Recipe {
 					DE: "Ein Schlüssel aus Ihrer NetBird-Verwaltung, mit dem dieser Host ohne Web-Anmeldung beitritt. Er liegt im Tresor und in secrets.env des Stacks, das Git nie enthält, und wird nie angezeigt oder protokolliert. Leer lassen, um nur den Client einzurichten und den Schlüssel später nachzutragen.",
 				}},
 		},
-		Steps: []recipe.Step{recipe.Stack{
-			Files: []recipe.StackFile{
-				{Name: "compose.yaml", Template: "netbird.compose.yaml.tmpl"},
-				{Name: ".env", Template: "netbird.env.tmpl"},
+		Steps: []recipe.Step{
+			// The client makes a WireGuard interface from its container. On RHEL 9 the SELinux policy refuses a container
+			// to load the module (boolean domain_kernel_load_modules, off there and on since RHEL 10).
+			recipe.KernelModule{Name: "wireguard", RHELMajors: []string{"9"}},
+			recipe.Stack{
+				Files: []recipe.StackFile{
+					{Name: "compose.yaml", Template: "netbird.compose.yaml.tmpl"},
+					{Name: ".env", Template: "netbird.env.tmpl"},
+				},
+				Conflict: recipe.NetbirdRunning,
 			},
-			Conflict: recipe.NetbirdRunning,
-		}},
+		},
 		Templates: imageFS{sub},
 	}
 }

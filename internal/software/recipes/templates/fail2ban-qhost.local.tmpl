@@ -4,7 +4,7 @@
 
 [sshd]
 enabled = {{if eq .sshd "on"}}true{{else}}false{{end}}
-banaction = nftables-multiport
+banaction = {{if eq (index . "host.backend") "dnf"}}qhost-nftables{{else}}nftables-multiport{{end}}
 backend = systemd
 bantime = {{.bantime}}
 bantime.increment = {{if eq .increment "on"}}true{{else}}false{{end}}
