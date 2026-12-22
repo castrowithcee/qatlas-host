@@ -66,14 +66,27 @@ func (s *inspectService) handleProject(ctx context.Context, raw json.RawMessage)
 	return control.SourceProjectResult{Path: a.Path, Project: st.Name, Action: a.Action}, nil
 }
 
-// projectLog keeps the output of the last Compose call, whose last line says why a call failed.
-type projectLog struct{ output string }
+// projectLog keeps the output of the last Compose call, whose last line says why a call failed. A call that is logged
+// while it runs has "output:" as an entry of its own and then one entry per line, of which only the last is kept.
+type projectLog struct {
+	output string
+	live   bool
+}
 
 func (*projectLog) Step(string) {}
 
 func (l *projectLog) Printf(format string, args ...any) {
-	if text, ok := strings.CutPrefix(fmt.Sprintf(format, args...), "output:\n"); ok {
-		l.output = text
+	entry := fmt.Sprintf(format, args...)
+	text, whole := strings.CutPrefix(entry, "output:\n")
+	switch {
+	case whole:
+		l.output, l.live = text, false
+	case strings.HasPrefix(entry, "run: "):
+		l.live = false
+	case entry == "output:":
+		l.output, l.live = "", true
+	case l.live && strings.TrimSpace(entry) != "":
+		l.output = entry
 	}
 }
 
