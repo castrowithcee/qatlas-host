@@ -13,9 +13,10 @@ import (
 // (export) or MoveInput (config, state); never an argument. It returns output only for export.
 //
 //	export                                              reads the key and state of the hub and returns the package
-//	config|state <dns-name> <network> <port> <hosts> <devices> <internet>
+//	config|config-no-nat|state <dns-name> <network> <port> <hosts> <devices> <internet>
 //	                                                    opens the package and creates the configuration of the new hub
-//	                                                    with the key and the peers of the package (config) or the state
+//	                                                    with the key and the peers of the package (config, or
+//	                                                    config-no-nat where the firewall does the NAT) or the state
 //	                                                    file with the members (state), after checking that the package
 //	                                                    holds what the arguments say
 const stepVPNMove = "vpn-hub-move"
@@ -25,15 +26,15 @@ func runVPNMoveStep(c Command) ([]byte, error) {
 	switch {
 	case len(a) == 1 && a[0] == "export":
 		return exportMove(c.Secret)
-	case len(a) == 7 && (a[0] == "config" || a[0] == "state"):
+	case len(a) == 7 && (a[0] == "config" || a[0] == "config-no-nat" || a[0] == "state"):
 		m, err := openMoveInput(c.Secret, a[1:])
 		if err != nil {
 			return nil, err
 		}
-		if a[0] == "config" {
-			return nil, writeMoveConfig(m)
+		if a[0] == "state" {
+			return nil, writeMoveState(m)
 		}
-		return nil, writeMoveState(m)
+		return nil, writeMoveConfig(m, a[0] == "config")
 	}
 	return nil, fmt.Errorf("built-in step %s has the wrong arguments", stepVPNMove)
 }
@@ -76,8 +77,8 @@ func openMoveInput(secret []byte, args []string) (vpnhub.Move, error) {
 	return m, nil
 }
 
-func writeMoveConfig(m vpnhub.Move) error {
-	conf, err := m.Config()
+func writeMoveConfig(m vpnhub.Move, nat bool) error {
+	conf, err := m.Config(nat)
 	if err != nil {
 		return err
 	}

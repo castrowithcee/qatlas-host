@@ -9,7 +9,6 @@ import (
 	"net/netip"
 	"os"
 	"os/exec"
-	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
@@ -20,13 +19,14 @@ import (
 
 // The VPN actions make this host the hub of the own WireGuard network and take it away again, as root. The hub is one
 // interface (vpnhub.Interface) with its key only in /etc/wireguard/qhost0.conf (root, 0600), turned on as wg-quick@qhost0,
-// forwarding between the members through a file in /etc/sysctl.d, one forwarding rule that ufw keeps, limited to the
-// network of the VPN, the port opened through the firewall actions with the reason WireGuard, and the state file
-// vpnhub.StatePath without any key. The package wireguard-tools comes first, from the recipe "wireguard".
+// forwarding between the members through a file in /etc/sysctl.d, one forwarding rule that ufw keeps, or one policy of
+// firewalld (vpn_firewalld.go), limited to the network of the VPN, the port opened through the firewall actions with the
+// reason WireGuard, and the state file vpnhub.StatePath without any key. The package wireguard-tools comes first, from the
+// recipe "wireguard".
 //
-// The forwarding rule is a ufw route rule, so ufw keeps it in its own user rules and the policy for forwarded traffic
+// In ufw the forwarding rule is a route rule, so ufw keeps it in its own user rules and the policy for forwarded traffic
 // (DEFAULT_FORWARD_POLICY) and the files before.rules and after.rules stay as they are. Like the opening of a port, the
-// actions change the firewall only when ufw leads it, and refuse otherwise.
+// actions change the firewall only when ufw or firewalld leads it, and refuse otherwise.
 const (
 	// ActionVPNHubSetup is "vpn.hub-setup <dns-name> <network> <port>"; an empty network or port means the default.
 	ActionVPNHubSetup = "vpn.hub-setup"
@@ -133,32 +133,31 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 	}
 	sentence := fmt.Sprintf("Make this host the hub of your own WireGuard network, reachable as %s. qhost makes the private key of the hub "+
 		"on this host with wg genkey and keeps it only in %s (root only); it is never shown, journaled or logged. It turns on forwarding "+
-		"of IPv4 in %s so that members reach each other through the hub, adds one ufw rule that forwards traffic only inside the network %s "+
-		"(ufw keeps it; the forwarding policy of ufw and its before.rules and after.rules stay as they are), opens port %d (udp) in the "+
+		"of IPv4 in %s so that members reach each other through the hub, adds %s, opens port %d (udp) in the "+
 		"firewall with the reason %q, starts the interface %s as %s now and at every boot, and writes %s without any key. "+
 		"The hub has the address %s. Undo takes all of it back.",
-		s.DNSName, vpnhub.ConfigPath, vpnhub.SysctlPath, s.Network, s.Port, vpnhub.FirewallReason, vpnhub.Interface, vpnhub.Unit,
+		s.DNSName, vpnhub.ConfigPath, vpnhub.SysctlPath, h.setupForwarding(s.Network), s.Port, vpnhub.FirewallReason, vpnhub.Interface, vpnhub.Unit,
 		vpnhub.StatePath, s.HubAddress().Addr())
 	return composePlan(sentence, nil, parts), nil
 }
 
-// CheckHubFirewall refuses a host that cannot be the hub because firewalld is its firewall: one that firewalld leads, or
-// one of the RHEL family without ufw. It reads what every user may read, so the plan of a hub refuses before WireGuard is
-// installed. Any other host without ufw is refused when the change reads the firewall.
+// CheckHubFirewall refuses a host of the RHEL family that neither ufw nor firewalld leads. It reads what every user may
+// read, so the plan of a hub refuses before WireGuard is installed. Any other host without a firewall is refused when the
+// change reads the firewall.
 func (h VPNHost) CheckHubFirewall(ctx context.Context) error {
 	env := h.Firewall.Env
 	if env.FS == nil || hostfirewall.UFWEnabled(ctx, env) {
 		return nil
 	}
-	if rhel, _ := pkgmgr.RHELFacts(env.FS); rhel == "" && !hostfirewall.FirewalldLeads(ctx, env) {
+	if rhel, _ := pkgmgr.RHELFacts(env.FS); rhel == "" || hostfirewall.FirewalldLeads(ctx, env) {
 		return nil
 	}
-	return Refusef("the hub of your own VPN needs ufw as the firewall of its host, and ufw is not on here: a host with firewalld, " +
-		"the firewall of RHEL, Rocky Linux and AlmaLinux, cannot be the hub. Set the hub up on a host with Debian or Ubuntu; this host can join it with qhost vpn join")
+	return Refusef("the hub of your own VPN needs firewalld as the firewall of this host, and firewalld does not run here; turn it on first " +
+		"with sudo qhost host apply firewall.enable")
 }
 
 // hubParts are the parts of a new hub around the part that makes its configuration with the key and the part that records
-// it: forwarding, the ufw rule inside the network, with internet the one to the outside, the port and the unit.
+// it: forwarding, the firewall rule inside the network, with internet the one to the outside, the port and the unit.
 func (h VPNHost) hubParts(s vpnhub.Settings, config, state Plan, internet bool) ([]recipePart, error) {
 	if err := h.CheckHubFirewall(context.Background()); err != nil {
 		return nil, err
@@ -171,12 +170,12 @@ func (h VPNHost) hubParts(s vpnhub.Settings, config, state Plan, internet bool) 
 	if err != nil {
 		return nil, err
 	}
-	port := h.Firewall.ufwPortPlan(true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
-	parts := []recipePart{{vpnPartConfig, config}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()}, {vpnPartRoute, h.routePart(s.Network, true)}}
+	leads := h.Firewall.leading()
+	parts := []recipePart{{vpnPartConfig, config}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()}, {vpnPartRoute, h.routePart(leads, s.Network, true, false)}}
 	if internet {
-		parts = append(parts, recipePart{vpnPartInternetRoute, h.ufwRoutePart(s.Network, true, true)})
+		parts = append(parts, recipePart{vpnPartInternetRoute, h.routePart(leads, s.Network, true, true)})
 	}
-	return append(parts, recipePart{vpnPartPort, port}, recipePart{vpnPartService, svc}, recipePart{vpnPartState, state}), nil
+	return append(parts, recipePart{vpnPartPort, h.newPortPart(s.Port)}, recipePart{vpnPartService, svc}, recipePart{vpnPartState, state}), nil
 }
 
 // configPart makes the key and the configuration with the built-in step argv, of a hub or of a member. It refuses
@@ -266,22 +265,18 @@ func (h VPNHost) serviceUpPart() (Plan, error) {
 // closed already, as after a rule taken away by hand or one an admin made before a takeover: nothing changes then and
 // no other rule is touched. skipped says, after the capture, that it passed over the port.
 func (h VPNHost) portOrSkip(open bool, port int) (p Plan, skipped func() bool) {
-	p = h.Firewall.ufwPortPlan(open, &firewallState{Port: port, Protocol: "udp", Reason: vpnhub.FirewallReason})
+	leads := h.Firewall.leading()
+	p = h.portPlan(leads, open, port)
 	capture, resolve, seal, check := p.Capture, p.Resolve, p.Seal, p.Check
 	missing := false // the port is as wanted already
 	p.Capture = func(ctx context.Context) (json.RawMessage, error) {
-		if err := h.Firewall.ufwLeads(ctx); err != nil {
+		var err error
+		if missing, err = h.portAsWanted(ctx, leads, port, open); err != nil {
 			return nil, err
 		}
-		ports, err := ufwPorts{h.Firewall.Env}.openPorts()
-		if err != nil {
-			return nil, Refusef("the rules of the firewall cannot be read: %v", err)
-		}
-		if slices.ContainsFunc(ports, func(o hostfirewall.OpenPort) bool { return o.Port == port && o.Protocol == "udp" }) == open {
-			missing = true
+		if missing {
 			return json.RawMessage(noFileState), nil
 		}
-		missing = false
 		return capture(ctx)
 	}
 	p.Resolve = func(ctx context.Context) ([]Command, error) {
@@ -361,7 +356,7 @@ func (h VPNHost) inversePart(ps recipePartState) (Plan, error) {
 		if err != nil {
 			return Plan{}, err
 		}
-		return h.routePart(n, false), nil
+		return h.routePart(st.Firewall, n, false, false), nil
 	case vpnPartPort:
 		return h.inversePort(ps.State)
 	case vpnPartPeerConfig, vpnPartPeerLive:
@@ -382,6 +377,9 @@ func decodeVPNNetwork(raw json.RawMessage, st *vpnRouteState) (netip.Prefix, err
 	n, err := vpnhub.CheckNetwork(st.Network)
 	if err != nil {
 		return netip.Prefix{}, fmt.Errorf("the recorded network cannot be restored: %w", err)
+	}
+	if st.Firewall != "" && st.Firewall != fwFirewalld {
+		return netip.Prefix{}, errors.New("the recorded firewall of the forwarding is not known")
 	}
 	return n, nil
 }
@@ -434,20 +432,21 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 				return nil
 			}}
 	}
+	leads := h.Firewall.leading()
 	port, portPart := h.removePortPart(*st.Hub)
-	parts := append([]recipePart{{vpnPartService, down}, {vpnPartRoute, h.routePart(s.Network, false)}}, portPart...)
+	parts := append([]recipePart{{vpnPartService, down}, {vpnPartRoute, h.routePart(leads, s.Network, false, false)}}, portPart...)
 	parts = append(parts, []recipePart{
 		{vpnPartSysctl, gone(vpnFileSysctl, "")},
 		{vpnPartConfig, gone(vpnFileConfig, "the private key of the hub is deleted with its configuration and not kept; setting the hub up "+
 			"again makes a new key, which every member has to learn")},
 		{vpnPartState, gone(vpnFileState, "")},
 	}...)
-	sentence := fmt.Sprintf("Remove the WireGuard hub %s from this host: stop and turn off %s, delete the ufw forwarding rule for %s, %s, "+
+	sentence := fmt.Sprintf("Remove the WireGuard hub %s from this host: stop and turn off %s, delete the %s for %s, %s, "+
 		"and delete %s, %s (with the private key of the hub) and %s. Forwarding of IPv4 stays on, since other services may need it. "+
 		"Members can no longer connect, and a new hub makes a new key. Members whose SSH is open only through the VPN lose their access.",
-		st.Hub.DNSName, vpnhub.Unit, s.Network, port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
-	extra, more := h.hubRemoveEgress(st, s.Network)
-	return composePlan(sentence+more, h.refuseWhileSSHViaVPN, slices.Insert(parts, 2, extra...)), nil
+		st.Hub.DNSName, vpnhub.Unit, forwardingRule(leads), s.Network, port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
+	parts, more := h.withoutEgress(leads, st, s.Network, parts)
+	return composePlan(sentence+more, h.refuseWhileSSHViaVPN, parts), nil
 }
 
 // removePortPart closes the port of the hub, unless a rule opened it before qhost took the hub over; it returns what

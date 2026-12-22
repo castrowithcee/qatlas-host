@@ -31,7 +31,7 @@ A firewall of your provider, for example in its web panel, is outside this host:
 
 ## Close SSH to the outside
 
-SSH is open to everyone until you close it, and nothing here closes it on its own. On a host that is the hub or a member of your own VPN, where ufw leads the firewall and SSH listens on one port, the page shows the section "SSH from outside": open to everyone, only through the VPN, or closed and waiting for confirmation. {sshvpn} ("SSH via VPN only") asks first and shows the exact commands. qhost then adds a ufw rule that lets only the network of your VPN reach the SSH port and removes the rule that lets everyone in. Logins that are open stay open.
+SSH is open to everyone until you close it, and nothing here closes it on its own. On a host that is the hub or a member of your own VPN, where ufw or firewalld leads the firewall and SSH listens on one port, the page shows the section "SSH from outside": open to everyone, only through the VPN, or closed and waiting for confirmation. {sshvpn} ("SSH via VPN only") asks first and shows the exact commands. qhost then adds a firewall rule that lets only the network of your VPN reach the SSH port and removes the rule that lets everyone in. Logins that are open stay open.
 
 If the VPN stops working, nobody can log in over the network any more: only the console of your provider gets you back in. So the change is taken back after 10 minutes unless you confirm it. Open a new SSH login through the VPN, one that began after the change, and run `sudo qhost host confirm <journal-id>` there, or confirm in the Overview of that login. A login from outside the VPN cannot confirm. The page shows the time left.
 

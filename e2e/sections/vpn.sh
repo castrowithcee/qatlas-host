@@ -1,10 +1,10 @@
 #!/bin/sh
 # Section vpn: the hub of the own WireGuard network. On a host without a hub qhost vpn hub show says so without sudo,
-# and sudo qhost vpn hub setup without --confirm changes nothing. With ufw turned on, setup with --confirm installs the
+# and sudo qhost vpn hub setup without --confirm changes nothing. With the firewall turned on, setup with --confirm installs the
 # recipe wireguard first, with the real package wireguard-tools of the local package source (see base.Dockerfile), and
 # makes this host the hub: wg-quick@qhost0 runs and is enabled, the interface qhost0 has the first address of the
 # network and listens on the port, ufw opens the port with the reason WireGuard as its comment and keeps the one
-# forwarding rule inside the network with its comment, forwarding of IPv4 is on through the file in /etc/sysctl.d, and
+# forwarding rule inside the network with its comment (the Rocky Linux hosts see below), forwarding of IPv4 is on through the file in /etc/sysctl.d, and
 # qhost vpn hub show reads the hub as running without sudo. The private key stands only in /etc/wireguard/qhost0.conf
 # (root, 0600): not in /etc/qhost/vpn.json (root:qhost, 0640), the outputs, the journal or the logs of qhost. sudo qhost
 # vpn hub remove takes all of it back but the forwarding, and removing the recipe leaves the packages as they were.
@@ -53,10 +53,16 @@
 # C restarts the interface (wg-quick down and up) to resolve again, as an app would at its next connect; its configuration
 # file stays as it was, and B shows a handshake with C. Then sudo qhost vpn hub remove takes A out of service, its key is
 # gone, and C still reaches the hub. B and C run only for this section.
-# Debian only: the hub needs ufw.
+# On the Rocky Linux hosts firewalld leads the firewall instead of ufw, with the helpers of vpn-firewall.sh: the port
+# is in the default zone with its reason in /etc/qhost/port-reasons.json, the forwarding is the policy qhost-vpn, the
+# internet of the devices is two more rules of it, and closing SSH is a rich rule of the default zone. There the running
+# and the permanent configuration stay the same, rules somebody set in the running firewall only outlive the reload of
+# setup and removal, a member reaches no other network through the hub until a device uses the internet, no other network
+# reaches a member, and the policy is gone with the hub.
 # Needs install: the host service, the release, the journal of the host changes and /etc/qhost-deploy of the deploy
-# service, where the firewall actions keep the list of open ports, and the release the second host installs. ufw is
-# turned on here and put back off at the end when it was off. It uses the helpers of the section software.
+# service, where the firewall actions keep the list of open ports, and the release the second host installs. The
+# firewall is turned on here and put back as found at the end. It uses the helpers of the sections software and
+# firewalld.
 # Sourced by run.sh; defines only functions and constants.
 
 vpn_conf=/etc/wireguard/qhost0.conf
@@ -246,7 +252,9 @@ vpn_taken_over() {
 		.port == 51830 and .interface == "qhost0"' >/dev/null || fail "qhost vpn hub show does not read the taken over hub: $(vpn_show)"
 	vpn_member peer-10-77-0-2 '' | jq -e '.kind == "member" and .address == "10.77.0.2"' >/dev/null ||
 		fail "the list does not show the peer as a member: $(docker exec -u "$admin" "$host" qhost --output json vpn members list)"
-	docker exec "$host" ufw status | grep -F '51830/udp' | grep -qF '# WireGuard' || fail "ufw does not open 51830/udp for WireGuard: $(docker exec "$host" ufw status 2>&1)"
+	vpn_fw_port_open "$host" 51830 || fail "the firewall does not open 51830/udp for WireGuard: $(vpn_fw_show)"
+	if vpn_rocky; then vpn_fw_hub 10.77.0.0/24 51830; fi
+	vpn_fw_same
 	out=$(vpn_detect sudo)
 	vpn_wg "$out" qhost0 | jq -e '.led_by_qhost == true and .can_take_over == false' >/dev/null || fail "detect does not show qhost0 as led by qhost: $out"
 }
@@ -265,7 +273,9 @@ vpn_undone() {
 		docker exec "$host" test ! -e "$f" || fail "$f is still there after the undo"
 	done
 	vpn_show | jq -e '.hub == false' >/dev/null || fail "qhost vpn hub show still names a hub after the undo: $(vpn_show)"
-	if docker exec "$host" ufw status | grep -qF '51830/udp'; then fail 'ufw still opens 51830/udp after the undo'; fi
+	vpn_fw_port_gone 51830 || fail "the firewall still opens 51830/udp after the undo: $(vpn_fw_show)"
+	if vpn_rocky; then vpn_fw_hub_gone 51830; fi
+	vpn_fw_same
 	out=$(vpn_detect sudo)
 	vpn_wg "$out" wg0 | jq -e --arg k "$tk_pub" '.role == "hub" and .can_take_over == true and .public_key == $k' >/dev/null ||
 		fail "detect does not show wg0 as a hub to take over after the undo: $out"
@@ -277,13 +287,12 @@ scenario_vpn_takeover() {
 	(umask 077 && : >"$work/vpn-seen")
 	step 'WireGuard by hand: wireguard-tools from the local source, a key, wg0.conf with a peer, wg-quick runs wg0'
 	[ -z "$(package_version wireguard-tools)" ] || fail 'wireguard-tools is installed before the section'
-	tk_dir_was=no tk_ports_was=no
+	tk_dir_was=no
 	docker exec "$host" test -e /etc/wireguard && tk_dir_was=yes
-	docker exec "$host" test -e "$vpn_ports" && tk_ports_was=yes
-	tk_ufw_was=$(docker exec "$host" sh -c 'ufw status | head -n 1')
+	vpn_fw_save
 	packages_provide_updates || fail 'cannot refresh the local package source'
-	docker exec "$host" apt-get install -y wireguard-tools >/dev/null 2>&1 || fail 'cannot install wireguard-tools from the local source'
-	docker exec "$host" ufw --force enable >/dev/null || fail 'ufw could not be turned on on the simulated host'
+	vpn_pkg_install "$host" || fail 'cannot install wireguard-tools from the local source'
+	vpn_fw_on "$host"
 	vpn_by_hand
 
 	step 'qhost vpn detect without sudo shows wg0 with a note, with sudo as a hub with its peer that can be taken over'
@@ -340,12 +349,9 @@ $(vpn_diagnose)"
 	docker exec "$host" systemctl daemon-reload
 	if docker exec "$host" ip link show wg0 >/dev/null 2>&1; then fail 'the interface wg0 is still there after its unit stopped'; fi
 	vpn_detect sudo | jq -e '(.wireguard | length) == 0 and (.other_vpns | length) == 0' >/dev/null || fail "detect still shows a VPN after the removal: $(vpn_detect sudo)"
-	docker exec "$host" apt-get purge -y wireguard-tools >/dev/null 2>&1 || fail 'cannot remove wireguard-tools'
+	vpn_pkg_purge || fail 'cannot remove wireguard-tools'
 	[ "$tk_dir_was" = yes ] || docker exec "$host" rm -rf /etc/wireguard
-	if [ "$tk_ufw_was" = 'Status: inactive' ]; then
-		docker exec "$host" ufw --force disable >/dev/null || fail 'cannot turn ufw off again'
-	fi
-	[ "$tk_ports_was" = yes ] || docker exec "$host" rm -f "$vpn_ports"
+	vpn_fw_restore
 	packages_reset_updates || fail 'cannot reset the package source'
 	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
 	log 'scenario: WireGuard by hand was shown, a hub that did not fit stayed shown with its reason, wg0 was taken over with its key and port and its peer became a member, and the undo brought wg0 back'
@@ -365,7 +371,7 @@ vpn_device_start() {
 		fail "cannot start the device $1"
 	docker exec "$1" sh -c "echo '$2 $3' >>/etc/hosts" || fail "cannot name the hub on the device $1"
 	(host=$1; packages_provide_updates) || fail "cannot refresh the local package source of the device $1"
-	docker exec "$1" apt-get install -y -qq --no-install-recommends wireguard-tools >/dev/null 2>&1 || fail "cannot install wireguard-tools on the device $1"
+	vpn_pkg_install "$1" || fail "cannot install wireguard-tools on the device $1"
 }
 
 # vpn_device_up brings up qdev on the container $1 with the configuration $2.
@@ -394,13 +400,14 @@ vpn_devices() {
 	step 'two containers stand in as devices with wireguard-tools and the DNS name of the hub'
 	vpn_device_start "$vd1" "$hub_ip" "$vd_dns"
 	vpn_device_start "$vd2" "$hub_ip" "$vd_dns"
-	if docker exec "$host" iptables -w -t nat -S POSTROUTING | grep -qF -e '-s 10.99.0.0/24'; then fail 'the hub translates the network before a device uses the internet'; fi
+	if vpn_fw_translates; then fail 'the hub translates the network before a device uses the internet'; fi
 
 	step 'sudo qhost vpn devices add makes the key of the first device, prints its configuration and writes it to a new file of the admin'
 	vpn_device_add e2e-phone --file "$vd_file"
 	printf '%s' "$vd_out" | jq -e --arg f "$vd_file" '.device == "e2e-phone" and .file == $f' >/dev/null || fail "the report does not name the device and the file: $(printf '%s' "$vd_out" | jq 'del(.config)')"
 	printf '%s\n' "$vd_conf" | grep -q '^PrivateKey = ' || fail 'the configuration of the device holds no private key'
 	printf '%s\n' "$vd_conf" | grep -qF "Endpoint = $vd_dns:51820" || fail 'the configuration of the device does not name the hub'
+	vd1_address=$vd_address
 	dev1_key=$(printf '%s\n' "$vd_conf" | sed -n 's/^PrivateKey = //p')
 	[ "$(docker exec "$host" stat -c '%U %a' "$vd_file")" = "$admin 600" ] || fail "$vd_file is $(docker exec "$host" stat -c '%U %a' "$vd_file"), want $admin 600"
 	[ "$(docker exec "$host" cat "$vd_file")" = "$vd_conf" ] || fail 'the file differs from the configuration in the report'
@@ -430,17 +437,31 @@ vpn_devices() {
 	wait_for 'the second device to reach the hub' 30 vpn_ping "$vd2" 10.99.0.1
 	if vpn_key_leak "$host" "$dev2_key" || vpn_state_leak "$host" "$dev2_key"; then fail 'the private key of the second device stands on the hub'; fi
 
-	step 'a device with --internet --dns shows in the list, and ufw and iptables hold the rules for the internet through the hub'
+	step 'the two devices reach each other through the hub'
+	wait_for 'the second device to reach the first one' 30 vpn_ping "$vd2" "$vd1_address"
+
+	if vpn_rocky; then
+		step 'a member reaches no other network through the hub, and no other network reaches a member'
+		vpn_other_start "$vd1"
+		if vpn_ping "$vpn_other" "$vd1_address"; then fail "a machine of another network reaches $vd1_address through the hub: $(vpn_fw_show)"; fi
+		if vpn_ping "$vd1" "$vpn_other_ip"; then fail "the first device reaches $vpn_other_ip through the hub: $(vpn_fw_show)"; fi
+	fi
+
+	step 'a device with --internet --dns shows in the list, and the firewall holds the rules for the internet through the hub'
 	vpn_device_add e2e-gateway --internet --dns 192.0.2.53
 	printf '%s\n' "$vd_conf" | grep -qx 'DNS = 192.0.2.53' || fail 'the configuration lacks the DNS server'
 	printf '%s\n' "$vd_conf" | grep -qx 'AllowedIPs = 0.0.0.0/0' || fail 'the configuration does not send all traffic through the hub'
 	vpn_member e2e-gateway '' | jq -e '.kind == "device"' >/dev/null || fail "the list does not show the device with internet: $(vpn_member e2e-gateway '')"
 	[ "$(docker exec -u "$admin" "$host" qhost --output json vpn members list | jq '[.[] | select(.kind == "device")] | length')" = 3 ] || fail 'the list does not show the three devices'
-	status=$(docker exec "$host" ufw status 2>&1)
-	printf '%s\n' "$status" | grep -F 'ALLOW FWD' | grep -F '10.99.0.0/24' | grep -qF '# WireGuard VPN internet' || fail "ufw status lacks the route rule with its comment: $status"
-	docker exec "$host" iptables -w -t nat -S POSTROUTING | grep -qF -e '-s 10.99.0.0/24 ! -o qhost0 -j MASQUERADE' ||
-		fail "iptables holds no MASQUERADE rule for the network: $(docker exec "$host" iptables -w -t nat -S POSTROUTING 2>&1)"
-	docker exec "$host" grep -q '^PostUp = iptables .*MASQUERADE' "$vpn_conf" || fail "$vpn_conf lacks the PostUp line of the NAT"
+	vpn_fw_internet_on
+	# With the rules for the internet every member gets out, which shows that only they were in the way before.
+	if vpn_rocky; then
+		vd_until=$(($(date +%s) + 30))
+		until vpn_ping "$vd1" "$vpn_other_ip"; do
+			[ "$(date +%s)" -lt "$vd_until" ] || fail "the first device does not reach $vpn_other_ip through the hub: $(vpn_fw_show)"
+			sleep 1
+		done
+	fi
 
 	step 'the devices are members of the hub: remove cuts the first two off, and the last device with internet takes the rules with it'
 	out=$(vpn_run "$host" vpn devices remove e2e-phone) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
@@ -449,13 +470,12 @@ vpn_devices() {
 	vpn_ping "$vd2" 10.99.0.1 || fail 'removing the first device cut the second one off'
 	out=$(vpn_run "$host" vpn devices remove e2e-laptop) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
 	if vpn_ping "$vd2" 10.99.0.1; then fail 'the second device still reaches the hub after the removal'; fi
-	docker exec "$host" ufw status | grep -qF 'WireGuard VPN internet' || fail 'the rules of the internet went before the last device with internet'
+	vpn_fw_internet_there || fail 'the rules of the internet went before the last device with internet'
 	out=$(vpn_run "$host" vpn devices remove e2e-gateway) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
-	if docker exec "$host" ufw status | grep -qF 'WireGuard VPN internet'; then fail 'the ufw route rule is still there after the last device with internet'; fi
-	if docker exec "$host" iptables -w -t nat -S POSTROUTING | grep -qF -e '-s 10.99.0.0/24'; then fail 'the MASQUERADE rule is still there after the last device with internet'; fi
-	if docker exec "$host" grep -q 'MASQUERADE' "$vpn_conf"; then fail "$vpn_conf still holds the NAT lines after the last device with internet"; fi
+	vpn_fw_internet_gone
 	[ "$(docker exec -u "$admin" "$host" qhost --output json vpn members list | jq '[.[] | select(.kind == "device")] | length')" = 0 ] || fail 'the list still shows a device'
 
+	vpn_other_remove
 	docker rm -f -v "$vd1" "$vd2" >/dev/null || fail 'cannot remove the devices'
 	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
 }
@@ -536,10 +556,10 @@ vpn_move() {
 	vpn_host_start "$mv_b" qhost-e2e-new-hub "$mv_dns"
 	# Like hub A, B runs the deploy service: the firewall actions of a hub write the list of open ports into its folder
 	# /etc/qhost-deploy, which only its setup makes, and the setup needs Docker running.
+	vpn_fw_on "$mv_b"
 	docker exec "$mv_b" systemctl start docker >/dev/null || fail 'Docker does not start on the new host'
 	out=$(docker exec -u "$admin" "$mv_b" sudo qhost --output json deploy-service setup --confirm --yes 2>&1) ||
 		fail "the setup of the deploy service failed on the new host: $out"
-	docker exec "$mv_b" ufw --force enable >/dev/null || fail 'ufw could not be turned on on the new host'
 	vpn_addr "$mv_b"
 	mv_b_ip=$vpn_ip
 	docker cp "$host:$mv_file" "$work/move.pkg" && docker cp "$work/move.pkg" "$mv_b:$mv_file" && rm -f "$work/move.pkg" &&
@@ -563,7 +583,10 @@ $(host=$mv_b; vpn_diagnose)"
 	[ "$(docker exec "$mv_b" systemctl is-enabled "$vpn_unit")" = enabled ] || fail "$vpn_unit is not enabled on B"
 	docker exec "$mv_b" ip -4 -o addr show dev qhost0 2>&1 | grep -qF 'inet 10.99.0.1/24' || fail 'qhost0 of B lacks the address 10.99.0.1/24'
 	[ "$(docker exec "$mv_b" wg show qhost0 listen-port)" = 51820 ] || fail 'qhost0 of B does not listen on 51820'
-	docker exec "$mv_b" ufw status | grep -F '51820/udp' | grep -qF '# WireGuard' || fail "ufw of B does not open 51820/udp for WireGuard: $(docker exec "$mv_b" ufw status 2>&1)"
+	vpn_fw_port_open "$mv_b" 51820 || fail "the firewall of B does not open 51820/udp for WireGuard: $(host=$mv_b; vpn_fw_show)"
+	if vpn_rocky; then
+		vpn_fw_policy_has "$mv_b" 10.99.0.0/24 || fail "the policy of B lacks the forwarding rules: $(host=$mv_b; vpn_fw_show)"
+	fi
 	docker exec "$mv_b" cat "$vpn_ports" | jq -e '[.ports[] | select(.port == 51820 and .protocol == "udp" and .reason == "WireGuard")] | length == 1' >/dev/null ||
 		fail "the list of open ports of B does not hold 51820/udp with the reason WireGuard: $(docker exec "$mv_b" cat "$vpn_ports" 2>&1)"
 	[ "$(docker exec "$mv_b" stat -c '%U:%G %a' "$vpn_conf")" = 'root:root 600' ] || fail "$vpn_conf of B is not root:root 600"
@@ -609,7 +632,9 @@ vpn_move_finish() {
 
 # scenario_vpn_hub runs the section; see its head.
 scenario_vpn_hub() {
-	step 'on a host without a hub show says so, and setup without --confirm changes nothing'
+	step 'on a host without a hub and with the firewall on show says so, and setup without --confirm changes nothing'
+	vpn_fw_save
+	vpn_fw_on "$host"
 	[ -z "$(package_version wireguard-tools)" ] || fail 'wireguard-tools is installed before the section, so the recipe would not run'
 	vpn_show | jq -e '.hub == false' >/dev/null || fail "qhost vpn hub show names a hub on a fresh host: $(vpn_show)"
 	packages_provide_updates || fail 'cannot refresh the local package source'
@@ -622,11 +647,8 @@ scenario_vpn_hub() {
 	[ -z "$(package_version wireguard-tools)" ] || fail 'vpn hub setup without --confirm installed wireguard-tools'
 	docker exec "$host" test ! -e "$vpn_conf" || fail "vpn hub setup without --confirm wrote $vpn_conf"
 
-	step 'with ufw on, sudo qhost vpn hub setup installs wireguard-tools and makes this host the hub'
-	vpn_ufw_was=$(docker exec "$host" sh -c 'ufw status | head -n 1')
-	vpn_ports_was=no
-	docker exec "$host" test -e "$vpn_ports" && vpn_ports_was=yes
-	docker exec "$host" ufw --force enable >/dev/null || fail 'ufw could not be turned on on the simulated host'
+	step 'sudo qhost vpn hub setup installs wireguard-tools and makes this host the hub'
+	vpn_fw_foreign_add
 	setup_out=$(as_admin 'sudo qhost --output json vpn hub setup vpn.example.org --network 10.99.0.0/24 --port 51820 --confirm 2>&1') ||
 		fail "vpn hub setup failed: $setup_out
 $(vpn_diagnose)"
@@ -640,13 +662,10 @@ $(vpn_diagnose)"
 	printf '%s' "$out" | grep -qF 'inet 10.99.0.1/24' || fail "qhost0 lacks the address 10.99.0.1/24: $out"
 	[ "$(docker exec "$host" wg show qhost0 listen-port)" = 51820 ] || fail "qhost0 does not listen on 51820: $(docker exec "$host" wg show qhost0 2>&1)"
 
-	step 'ufw opens 51820/udp with the reason WireGuard and keeps the forwarding rule inside the network'
-	status=$(docker exec "$host" ufw status 2>&1)
-	printf '%s\n' "$status" | grep -F '51820/udp' | grep -qF '# WireGuard' || fail "ufw status does not show 51820/udp with the reason WireGuard: $status"
-	printf '%s\n' "$status" | grep -F 'ALLOW FWD' | grep -F '10.99.0.0/24 on qhost0' | grep -qF '# WireGuard VPN forwarding' ||
-		fail "ufw status does not show the forwarding rule inside 10.99.0.0/24 on qhost0: $status"
-	docker exec "$host" grep -qF 'route:allow any any 10.99.0.0/24 any 10.99.0.0/24 in_qhost0!out_qhost0' /etc/ufw/user.rules ||
-		fail "user.rules lacks the forwarding rule: $(docker exec "$host" grep tuple /etc/ufw/user.rules)"
+	step 'the firewall opens 51820/udp with the reason WireGuard and forwards inside the network only'
+	vpn_fw_hub 10.99.0.0/24 51820
+	vpn_fw_foreign_check
+	vpn_fw_same
 	docker exec "$host" cat "$vpn_ports" | jq -e '[.ports[] | select(.port == 51820 and .protocol == "udp" and .reason == "WireGuard")] | length == 1' >/dev/null ||
 		fail "the list of open ports does not hold 51820/udp with the reason WireGuard: $(docker exec "$host" cat "$vpn_ports" 2>&1)"
 	docker exec "$host" grep -qx 'net.ipv4.ip_forward = 1' /etc/sysctl.d/90-qhost-vpn.conf || fail 'the file in /etc/sysctl.d does not turn on forwarding'
@@ -677,6 +696,7 @@ $(vpn_diagnose)"
 	vpn_move
 
 	step 'sudo qhost vpn hub remove takes the hub back, and the recipe is removed'
+	vpn_fw_foreign_add
 	out=$(as_admin 'sudo qhost --output json vpn hub remove --confirm 2>&1') || fail "vpn hub remove failed: $out"
 	if docker exec "$host" ip link show qhost0 >/dev/null 2>&1; then fail 'the interface qhost0 is still there after the removal'; fi
 	[ "$(docker exec "$host" systemctl is-active "$vpn_unit")" != active ] || fail "$vpn_unit still runs after the removal"
@@ -684,9 +704,9 @@ $(vpn_diagnose)"
 	for f in "$vpn_conf" /etc/sysctl.d/90-qhost-vpn.conf /etc/qhost/vpn.json; do
 		docker exec "$host" test ! -e "$f" || fail "$f is still there after the removal"
 	done
-	status=$(docker exec "$host" ufw status 2>&1)
-	if printf '%s' "$status" | grep -qE '51820/udp|WireGuard'; then fail "ufw still holds a rule of the hub after the removal: $status"; fi
-	if docker exec "$host" grep -qF 'in_qhost0!out_qhost0' /etc/ufw/user.rules; then fail 'user.rules still holds the forwarding rule after the removal'; fi
+	vpn_fw_foreign_check
+	vpn_fw_hub_gone 51820
+	vpn_fw_same
 	docker exec "$host" cat "$vpn_ports" | jq -e '[.ports[] | select(.port == 51820)] | length == 0' >/dev/null ||
 		fail "the list of open ports still holds 51820 after the removal: $(docker exec "$host" cat "$vpn_ports" 2>&1)"
 	vpn_show | jq -e '.hub == false' >/dev/null || fail "qhost vpn hub show still names a hub after the removal: $(vpn_show)"
@@ -694,10 +714,7 @@ $(vpn_diagnose)"
 	software_apply remove wireguard >/dev/null
 	[ -z "$(package_version wireguard-tools)" ] || fail 'wireguard-tools is still installed after software remove wireguard'
 
-	if [ "$vpn_ufw_was" = 'Status: inactive' ]; then
-		docker exec "$host" ufw --force disable >/dev/null || fail 'cannot turn ufw off again'
-	fi
-	[ "$vpn_ports_was" = yes ] || docker exec "$host" rm -f "$vpn_ports"
+	vpn_fw_restore
 	docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, took devices with a key made by qhost and with a key of their own, routed the internet of one, kept its key in its file, moved with a package to a new host that took over the key and the device while the DNS name changed, and was removed again'
@@ -710,12 +727,6 @@ vpn_ssh_ext() {
 
 # vpn_ssh_ext_is succeeds when qhost host ssh says $1.
 vpn_ssh_ext_is() { [ "$(vpn_ssh_ext)" = "$1" ]; }
-
-# vpn_ssh_world succeeds when ufw has the rule that lets everyone in on port 22.
-vpn_ssh_world() { docker exec "$host" ufw status | grep -Eq '^22/tcp( \(v6\))? +ALLOW +Anywhere'; }
-
-# vpn_ssh_vpnrule succeeds when ufw has the rule for the network of the VPN on port 22 with its reason.
-vpn_ssh_vpnrule() { docker exec "$host" ufw status | grep -E '^22/tcp +ALLOW +10\.99\.0\.0/24' | grep -qF '# SSH from the VPN only'; }
 
 # vpn_ssh_login runs the command $3 in a new SSH login of the admin on the address $2 from the container $1 with the
 # key of the device, with a terminal, and prints what it wrote; an unreachable address ends it after 5 seconds.
@@ -736,7 +747,7 @@ vpn_ssh_close() {
 	vpn_ssh_world && vs_world_was=yes
 
 	step 'a device with a key of the admin logs in over the test network and over the VPN while SSH is open to everyone'
-	[ "$vs_world_was" = yes ] || docker exec "$host" ufw allow 22/tcp comment 'SSH server' >/dev/null || fail 'cannot open port 22 in ufw'
+	[ "$vs_world_was" = yes ] || vpn_ssh_world_open || fail 'cannot open port 22 in the firewall'
 	vpn_device_start "$vs_dev" "$vs_ip" "$vs_dns"
 	vpn_device_add e2e-ssh
 	vpn_device_up "$vs_dev" "$vd_conf"
@@ -749,12 +760,14 @@ vpn_ssh_close() {
 	printf '%s' "$out" | grep -q '^10\.99\.0\.' || fail "the login over the VPN does not come from the network of the VPN: $out"
 	vpn_ssh_ext_is everyone || fail "qhost host ssh does not say everyone while SSH is open: $(vpn_ssh_ext)"
 
-	step 'closing SSH without a confirmation leaves ufw the rule of the VPN only, and a login from outside is refused'
+	step 'closing SSH without a confirmation leaves the firewall the rule of the VPN only, and a login from outside is refused'
 	out=$(vpn_run "$host" vpn ssh close --revert-after 1m) || fail "vpn ssh close failed: $out $(cat "$work/vpn.err")"
 	vs_id=$(printf '%s' "$out" | jq -r '.journal_id // empty')
 	[ -n "$vs_id" ] || fail "vpn ssh close reports no journal entry: $out"
-	vpn_ssh_vpnrule || fail "ufw lacks the rule of the VPN for port 22: $(docker exec "$host" ufw status)"
-	if vpn_ssh_world; then fail "ufw still lets everyone in on port 22: $(docker exec "$host" ufw status)"; fi
+	vpn_ssh_vpnrule || fail "the firewall lacks the rule of the VPN for port 22: $(vpn_fw_show)"
+	vpn_ssh_reason || fail "the rule of the VPN lacks its reason: $(docker exec "$host" cat "$vpn_reasons")"
+	if vpn_ssh_world; then fail "the firewall still lets everyone in on port 22: $(vpn_fw_show)"; fi
+	vpn_fw_same
 	vpn_ssh_ext_is vpn || fail "qhost host ssh does not say vpn: $(vpn_ssh_ext)"
 	docker exec "$host" qhost --output json host ssh | jq -e --arg id "$vs_id" '.vpn_network == "10.99.0.0/24" and .ssh_close_id == $id' >/dev/null ||
 		fail "qhost host ssh does not name the network and the change: $(docker exec "$host" qhost --output json host ssh)"
@@ -763,8 +776,9 @@ vpn_ssh_close() {
 
 	step 'the unconfirmed closing is taken back at its deadline'
 	wait_for 'SSH to be open to everyone again' 150 vpn_ssh_ext_is everyone
-	vpn_ssh_world || fail "ufw has no rule for everyone on port 22 after the take-back: $(docker exec "$host" ufw status)"
+	vpn_ssh_world || fail "the firewall has no rule for everyone on port 22 after the take-back: $(vpn_fw_show)"
 	if vpn_ssh_vpnrule; then fail 'the rule of the VPN is still there after the take-back'; fi
+	vpn_fw_same
 	vpn_ssh_login "$vs_dev" "$vs_ip" true >/dev/null || fail 'a login over the test network failed after the take-back'
 
 	step 'closing again, a new SSH login over the VPN confirms it, and SSH stays reachable over the VPN only after the deadline'
@@ -780,19 +794,20 @@ vpn_ssh_close() {
 	printf '%s' "$out" | tr -d ' \r\n' | grep -q "\"journal_id\":\"$vs_id\"" || fail "the confirmation does not name $vs_id: $out"
 	wait_for 'the deadline of the closing to pass' 90 vpn_ssh_past $((vs_until + 10))
 	vpn_ssh_ext_is vpn || fail "SSH is not closed to the outside after the deadline of a confirmed closing: $(vpn_ssh_ext)"
-	vpn_ssh_vpnrule && ! vpn_ssh_world || fail "ufw does not hold the rule of the VPN only after the deadline: $(docker exec "$host" ufw status)"
+	vpn_ssh_vpnrule && ! vpn_ssh_world || fail "the firewall does not hold the rule of the VPN only after the deadline: $(vpn_fw_show)"
 	if out=$(vpn_ssh_login "$vs_dev" "$vs_ip" true); then fail "a login over the test network worked after the confirmed closing: $out"; fi
 	vpn_ssh_login "$vs_dev" "$vs_hub" true >/dev/null || fail 'a login over the VPN failed after the confirmed closing'
 
 	step 'vpn ssh open puts the rule for everyone back and deletes the rule of the VPN'
 	out=$(vpn_run "$host" vpn ssh open) || fail "vpn ssh open failed: $out $(cat "$work/vpn.err")"
-	vpn_ssh_world || fail "ufw has no rule for everyone on port 22 after the opening: $(docker exec "$host" ufw status)"
+	vpn_ssh_world || fail "the firewall has no rule for everyone on port 22 after the opening: $(vpn_fw_show)"
 	if vpn_ssh_vpnrule; then fail 'the rule of the VPN is still there after the opening'; fi
+	vpn_fw_same
 	vpn_ssh_ext_is everyone || fail "qhost host ssh does not say everyone after the opening: $(vpn_ssh_ext)"
 	vpn_ssh_login "$vs_dev" "$vs_ip" true >/dev/null || fail 'a login over the test network failed after the opening'
 
 	as_admin "sed -i '/e2e-vpn-ssh/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys"
-	[ "$vs_world_was" = yes ] || docker exec "$host" ufw delete allow 22/tcp >/dev/null || fail 'cannot close port 22 in ufw again'
+	[ "$vs_world_was" = yes ] || vpn_ssh_world_close || fail 'cannot close port 22 in the firewall again'
 	out=$(vpn_run "$host" vpn devices remove e2e-ssh) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
 	docker rm -f -v "$vs_dev" >/dev/null || fail 'cannot remove the device'
 	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"

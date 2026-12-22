@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/netip"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
@@ -14,7 +15,8 @@ import (
 // The hub forwards and translates (NAT) the internet traffic of its devices only while at least one device has Internet:
 // the first such device turns it on, the last one taken away turns it off, and the removal of the hub leaves nothing (see
 // vpnhub.SetNAT). Three parts do it: the ufw route rule to the outside, the PostUp and PreDown lines in the configuration
-// of the hub, which keep the NAT rule over every start, and the NAT rule on the running interface at once.
+// of the hub, which keep the NAT rule over every start, and the NAT rule on the running interface at once. Under firewalld
+// the forwarding and the NAT are both rules of the policy of the hub, so the first part does it alone (vpn_firewalld.go).
 const (
 	vpnPartInternetRoute = "vpn-internet-route"
 	vpnPartNATConfig     = "vpn-nat-config"
@@ -29,7 +31,11 @@ type vpnNATState struct {
 
 // egressParts turn the internet traffic of the devices on, or off in the reverse order.
 func (h VPNHost) egressParts(n netip.Prefix, on bool) []recipePart {
-	parts := []recipePart{{vpnPartInternetRoute, h.ufwRoutePart(n, on, true)}, {vpnPartNATConfig, natConfigPart(n, on)}, {vpnPartNATLive, natLivePart(n, on)}}
+	leads := h.Firewall.leading()
+	if leads == fwFirewalld {
+		return []recipePart{{vpnPartInternetRoute, h.routePart(leads, n, on, true)}}
+	}
+	parts := []recipePart{{vpnPartInternetRoute, h.routePart(leads, n, on, true)}, {vpnPartNATConfig, natConfigPart(n, on)}, {vpnPartNATLive, natLivePart(n, on)}}
 	if !on {
 		parts[0], parts[2] = parts[2], parts[0]
 	}
@@ -37,7 +43,10 @@ func (h VPNHost) egressParts(n netip.Prefix, on bool) []recipePart {
 }
 
 // egressSentence tells what turning the internet traffic on or off does on the hub.
-func egressSentence(n netip.Prefix, on bool) string {
+func (h VPNHost) egressSentence(n netip.Prefix, on bool) string {
+	if h.Firewall.leading() == fwFirewalld {
+		return firewalldEgressSentence(n, on)
+	}
 	if !on {
 		return fmt.Sprintf(" It is the last device that uses the internet through the hub, so qhost also stops forwarding and translating "+
 			"that traffic: it deletes the NAT rule (%s) on the running interface, its PostUp and PreDown lines in %s and the ufw route rule "+
@@ -98,7 +107,7 @@ func (h VPNHost) inverseDevicePart(ps recipePartState) (Plan, error) {
 		if err != nil {
 			return Plan{}, err
 		}
-		return h.ufwRoutePart(n, !st.Add, true), nil
+		return h.routePart(st.Firewall, n, !st.Add, true), nil
 	}
 	var st vpnNATState
 	if err := decodeState(ps.State, &st); err != nil {
@@ -114,13 +123,18 @@ func (h VPNHost) inverseDevicePart(ps recipePartState) (Plan, error) {
 	return natLivePart(n, !st.On), nil
 }
 
-// hubRemoveEgress is what the removal of a hub adds while a device uses the internet through it: the ufw route rule goes,
-// the NAT rule goes when the interface stops (PreDown), and its lines go with the configuration.
-func (h VPNHost) hubRemoveEgress(st vpnhub.State, n netip.Prefix) ([]recipePart, string) {
+// withoutEgress adds to the parts of the removal of a hub what goes while a device uses the internet through it: the ufw
+// route rule goes, the NAT rule goes when the interface stops (PreDown), and its lines go with the configuration.
+func (h VPNHost) withoutEgress(leads string, st vpnhub.State, n netip.Prefix, parts []recipePart) ([]recipePart, string) {
 	if st.InternetDevices() == 0 {
-		return nil, ""
+		return parts, ""
 	}
-	return []recipePart{{vpnPartInternetRoute, h.ufwRoutePart(n, false, true)}},
+	egress := recipePart{vpnPartInternetRoute, h.routePart(leads, n, false, true)}
+	if leads == fwFirewalld {
+		// Its rules are in the policy, so they go before it and come back after it.
+		return slices.Insert(parts, 1, egress), " Devices use the internet through the hub, so the rules of the policy for their internet traffic (forwarding and NAT) go too."
+	}
+	return slices.Insert(parts, 2, egress),
 		fmt.Sprintf(" Devices use the internet through the hub, so qhost also deletes the ufw route rule from %s to the outside for %s; "+
 			"the NAT rule goes when the interface stops.", vpnhub.Interface, n)
 }

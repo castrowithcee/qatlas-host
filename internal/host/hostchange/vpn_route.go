@@ -21,8 +21,15 @@ func internetSpec(n netip.Prefix) []string {
 	return []string{"route", "allow", "in", "on", vpnhub.Interface, "from", n.String()}
 }
 
-// routePart adds (add) or deletes the one ufw rule that forwards inside the network of the VPN, with its comment.
-func (h VPNHost) routePart(n netip.Prefix, add bool) Plan { return h.ufwRoutePart(n, add, false) }
+// routePart adds (add) or deletes what forwards inside the network of the VPN in the firewall that leads, or with internet
+// what forwards the traffic of the devices to the outside. A firewall that is not firewalld is ufw, also the empty one of
+// a state from before firewalld.
+func (h VPNHost) routePart(leads string, n netip.Prefix, add, internet bool) Plan {
+	if leads == fwFirewalld {
+		return h.policyPart(n, add, internet)
+	}
+	return h.ufwRoutePart(n, add, internet)
+}
 
 // ufwRoutePart adds (add) or deletes a ufw route rule of the network with its comment: the one inside the network, or
 // with internet the one to the outside. ufw deletes a route rule as "ufw route delete allow ...": "ufw delete route ..."
@@ -65,10 +72,12 @@ func (h VPNHost) ufwRoutePart(n netip.Prefix, add, internet bool) Plan {
 	}
 }
 
-// vpnRouteState is a route rule that a part added (Add) or deleted.
+// vpnRouteState is a route rule that a part added (Add) or deleted. Firewall is fwFirewalld for rules in its policy; empty
+// is ufw.
 type vpnRouteState struct {
-	Network string `json:"network"`
-	Add     bool   `json:"add,omitempty"`
+	Network  string `json:"network"`
+	Add      bool   `json:"add,omitempty"`
+	Firewall string `json:"firewall,omitempty"`
 }
 
 // hasUFWRoute reads user.rules for the route rule that ufwRoutePart makes, e.g.
