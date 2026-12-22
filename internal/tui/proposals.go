@@ -39,6 +39,9 @@ type proposalState struct {
 type proposalView struct {
 	open, loading, loaded bool
 	id                    string
+	// src is the engine that stores the proposal as the list named it, and home the page the view was opened on.
+	src  string
+	home kittui.AreaID
 	// engine is the engine of the deploy service that stores the proposal; empty on a host with one engine.
 	engine string
 	// gen tells the answer of the proposal that was left from that of the current one.
@@ -95,7 +98,7 @@ func proposalColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []k
 }
 
 func (m *Model) newProposalList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: proposalColumns(text, m.propTones), Keys: listKeys(),
+	l, err := kittui.NewList(kittui.ListSpec{Columns: proposalColumns(text, m.propTones), Keys: stackListKeys(), Ticks: true,
 		Search: kittui.SearchByKey, Empty: textPropEmpty}, m.keys.Page(onProposals), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -212,6 +215,8 @@ func (m *Model) fillProposals() {
 	if err := m.propList.SetItems(append(items, m.handoverItems()...)); err != nil {
 		m.prop.err = err
 	}
+	m.applyTicks(string(areaProposals))
+	m.fillInbox()
 }
 
 // noteProposals tells the person once about the open proposals of both services, when both have answered. A
@@ -233,21 +238,11 @@ func (m *Model) noteProposals() {
 	if n == 0 || m.notice != "" {
 		return
 	}
-	var text string
-	switch {
-	case deploy > 0 && host > 0:
-		text = m.text.Lookup(textPropNoticeBoth, n, deploy, m.place(textAreaDeployment, textAreaProposals), host, m.place(textAreaHost, textPageProposals))
-	default:
-		id, area := textPropNotice, m.place(textAreaDeployment, textAreaProposals)
-		if n == 1 {
-			id = textPropNoticeOne
-		}
-		if deploy == 0 {
-			area = m.place(textAreaHost, textPageProposals)
-		}
-		text = m.text.Lookup(id, n, area)
+	id := textPropNotice
+	if n == 1 {
+		id = textPropNoticeOne
 	}
-	m.notice = m.text.Lookup(kittui.TextWarning, text)
+	m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(id, n, m.place(textAreaOverview, textAreaProposals)))
 }
 
 func (m *Model) proposalTime(t time.Time) string {
@@ -266,7 +261,13 @@ func (m *Model) openProposal(id kittui.ItemID) tea.Cmd {
 	if !ok {
 		return nil
 	}
-	m.pv = proposalView{open: true, loading: true, id: p.ID, engine: m.flowEngine(p.Engine), gen: m.pv.gen + 1}
+	return m.showProposal(p)
+}
+
+// showProposal opens the view of the proposal p of a deploy service, read at once.
+func (m *Model) showProposal(p control.ProposalInfo) tea.Cmd {
+	m.pv = proposalView{open: true, loading: true, id: p.ID, engine: m.flowEngine(p.Engine), src: p.Engine, home: m.area,
+		gen: m.pv.gen + 1}
 	return m.readProposal()
 }
 
@@ -354,7 +355,8 @@ func (m *Model) proposalsView(width, height int) string {
 	case m.prop.err != nil:
 		return strings.Join(m.wrapped(2, kittui.StyleFail, m.errorText(m.prop.err), width), "\n")
 	}
-	return m.listView(m.propList, width, height, 0)
+	head := m.tickedHead(width)
+	return strings.Join(append(head, m.listView(m.propList, width, max(height-len(head), 1), len(head))), "\n")
 }
 
 func (m *Model) proposalDetailView(width, height int) string {

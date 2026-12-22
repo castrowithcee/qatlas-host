@@ -180,6 +180,7 @@ func parseFreeRun(out []byte) (freeRunReport, bool) {
 // through the interface: it only reads the report.
 func (m *Model) runFree(id string, n int, args []string) tea.Cmd {
 	return m.runHost(HostRequest{Args: args}, func(out []byte, err error) tea.Cmd {
+		m.decided()
 		report, ok := parseFreeRun(out)
 		if !ok {
 			m.hostFailed(out, err, true)

@@ -110,6 +110,14 @@ func watchDialogCases() []screenCase {
 func proposalDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "y")},
+		{id: "title:title.batchapprove", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "y")},
+		{id: "title:title.batchreject", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "x", "f2")},
+		{id: "title:title.batchresult", window: true, backend: kindsBackend, open: func(_ *testing.T, m *Model) {
+			rootHost(m)
+			m.root = (&fakeRoot{root: true, report: `{"id":"p-0001"}`}).hook()
+			send(m, "go:proposals", "space", "y", "y")
+		}},
+		{id: "title:title.propfilter", window: true, backend: approveBackend, open: dialog("go:inbox", "f")},
 		{id: "title:title.propreject", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "x")},
 		{id: "title:title.propsecrets", window: true, backend: channelBackend,
 			open: dialogAsRoot(seq(keys("go:proposals"), slices.Repeat(keys("down"), channelHookRow), keys("enter", "y"))...)},

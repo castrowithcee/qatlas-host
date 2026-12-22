@@ -183,6 +183,7 @@ func (m *Model) proposalAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if id != actApprove && id != actReject {
 		return nil, false
 	}
+	m.decideShown()
 	switch {
 	case m.settingsBusy():
 		m.warn(m.text.Lookup(textActionBusy))
@@ -271,6 +272,7 @@ func (m *Model) proposalDecided(d *proposalDone) tea.Cmd {
 	if d == nil {
 		return nil
 	}
+	m.decided()
 	m.set.add = nil
 	if d.resultErr != nil {
 		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textPropResultLost, m.serviceText(d.resultErr)))
@@ -283,7 +285,7 @@ func (m *Model) proposalDecided(d *proposalDone) tea.Cmd {
 // was decided; elsewhere the list is marked so that it is read when it is shown.
 func (m *Model) rereadHostProposals() tea.Cmd {
 	m.sys.prop.stale = true
-	if m.area == areaSystem && m.sys.page == pageProposals {
+	if m.area == areaInbox || m.area == areaSystem && m.sys.page == pageProposals {
 		return m.readHostProposals()
 	}
 	return nil

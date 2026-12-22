@@ -54,8 +54,8 @@ func (m *Model) areaButtons() []kittui.Hint {
 		return m.containerButtons()
 	case m.area == areaRuns:
 		return m.runsButtons()
-	case m.area == areaProposals && m.pv.open:
-		return m.proposalButtons()
+	case m.proposalsPage():
+		return m.proposalsPageButtons()
 	case m.area == areaSettings:
 		return m.settingsButtons()
 	case m.area == areaSystem:

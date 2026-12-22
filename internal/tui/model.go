@@ -257,6 +257,13 @@ type Model struct {
 	usageSrc HostUsage
 	send     func(tea.Msg)
 	ov       overviewState
+	inbox    inboxState
+	// ticks are the ticked proposals of each list with their fingerprint; batch decides them together.
+	ticks    map[string]map[propRef]string
+	batch    *propBatch
+	batchGen int
+	// decision is the decision about a proposal under way, after which the next open one is shown.
+	decision *propDecision
 	// dv is the findings view of the doctor.
 	dv doctorState
 	// free is the switch for proposals of free commands as last read from the host service.
@@ -289,7 +296,9 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
+		inbox: inboxState{tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]inboxRow{}},
+		ticks: map[string]map[propRef]string{},
+		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -631,14 +640,14 @@ func (m *Model) input() kittui.InputFocus {
 			return m.log.view.Input()
 		}
 		return m.runsList.Input()
-	case areaProposals:
+	case areaProposals, areaInbox:
 		if m.set.form != nil {
 			return m.set.form.input()
 		}
 		if m.pv.open {
 			return kittui.InputNavigation
 		}
-		return m.propList.Input()
+		return m.pageList().Input()
 	}
 	return kittui.InputNavigation
 }
@@ -729,7 +738,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				m.toggleStackOnly()
 				return nil
 			}
-			if m.area == areaSystem {
+			if m.area == areaSystem || m.area == areaInbox {
 				return m.pageActionOnly(id)
 			}
 		case actContainerLogs:
@@ -798,12 +807,12 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					m.back(m.runsList, msg)
 				}
 				return nil
-			case areaProposals:
+			case areaProposals, areaInbox:
 				if m.pv.open {
 					m.pv = proposalView{gen: m.pv.gen}
 					return nil
 				}
-				m.back(m.propList, msg)
+				m.back(m.pageList(), msg)
 				return nil
 			case areaControl:
 				m.ctl.Escape(msg)
@@ -830,7 +839,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			m.ctl.Scroll(id)
 			return nil
 		}
-		if m.area == areaProposals && m.pv.open {
+		if m.proposalsPage() && m.pv.open {
 			if id == actUp && m.pv.top <= 0 {
 				m.setZone(m.above())
 				return nil
@@ -856,10 +865,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		open, handled := m.runsList.Update(msg)
 		m.topEdge(handled, msg)
 		return m.openLog(open)
-	case m.area == areaProposals && !m.pv.open:
-		open, handled := m.propList.Update(msg)
-		m.topEdge(handled, msg)
-		return m.openProposal(open)
+	case m.proposalsPage() && !m.pv.open:
+		return m.proposalsKey(msg)
 	case m.area == areaControl && !m.ctl.Open():
 		cmd, handled := m.ctl.Update(msg)
 		m.topEdge(handled, msg)
@@ -935,7 +942,7 @@ func (m *Model) reloadAll() tea.Cmd {
 	case m.area == areaRuns && m.log.open && !m.log.busy:
 		m.log.busy = true
 		cmds = append(cmds, m.readLog())
-	case m.area == areaProposals && m.pv.open:
+	case (m.area == areaProposals || m.area == areaInbox) && m.pv.open:
 		cmds = append(cmds, m.readProposal())
 	}
 	return tea.Batch(append(cmds, m.reloadPlain())...)
@@ -948,6 +955,9 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.enter(area) })
 	}
 	m.keepTab()
+	if (area == areaInbox || area == areaProposals) && m.pv.open && m.pv.home != area {
+		m.pv = proposalView{gen: m.pv.gen} // the view belongs to the other page of proposals
+	}
 	m.setZone(kittui.ZoneRows)
 	if m.clog.open && area != m.clog.area {
 		m.closeContainerLog()
@@ -966,6 +976,8 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 	switch area {
 	case areaDetail:
 		return tea.Batch(m.loadDetail(false), m.readContainers())
+	case areaInbox:
+		return m.readHostProposalsOnce()
 	case areaContainers:
 		return tea.Batch(m.startContainers(), m.followContainerLog())
 	case areaRuns:
@@ -985,72 +997,6 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 		return m.ctl.Read(false)
 	}
 	return nil
-}
-
-// screenZones are the focus zones of the screen in their fixed order: the tab line and the content.
-func (m *Model) screenZones() []kittui.FocusZone {
-	switch {
-	case m.formShown() && m.set.form.isPage():
-		// A page is its form, and the focus can leave it for the lines above.
-		return m.set.form.pageZones()
-	case m.formShown():
-		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.area == areaControl && m.ctl.Open():
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
-	case m.area == areaOverview, m.area == areaControl:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
-	case m.clogShown(), m.doctorShown():
-	case m.area == areaDetail && m.pick == nil:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, kittui.ZoneDetail}
-	case m.area == areaSettings && m.set.activeList() == nil,
-		m.area == areaStacks && m.set.keyOpen,
-		m.area == areaContainers && m.ctv.open,
-		m.area == areaProposals && m.pv.open:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
-	}
-	return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneRows}
-}
-
-// focus is the zone that has the focus: the chosen one, or the content when the screen has no such zone.
-func (m *Model) focus() kittui.FocusZone {
-	zones := m.zones()
-	if slices.Contains(zones, m.zone) {
-		return m.zone
-	}
-	return zones[len(zones)-1]
-}
-
-// setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
-func (m *Model) setZone(z kittui.FocusZone) {
-	m.zone = z
-	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.sec.an.list, m.sec.bn.list)
-	if m.set != nil {
-		lists = append(lists, m.set.credList, m.set.notifyList)
-	}
-	if m.sys != nil {
-		lists = append(lists, m.sys.userList, m.sys.groupList, m.sys.changes, m.sys.jrnl.list, m.sys.hlog.list, m.sys.hlog.dlist, m.sys.upd.list)
-	}
-	if m.pick != nil {
-		lists = append(lists, m.pick.list)
-	}
-	inside := z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections
-	for _, l := range lists {
-		if l != nil {
-			l.SetFocused(inside)
-		}
-	}
-	m.ctl.SetFocused(inside)
-	// Of the engine sections only the marked one shows its cursor, so the screen never shows two.
-	for _, s := range m.secs {
-		if s.list != nil && s.list != m.list {
-			s.list.SetFocused(false)
-		}
-	}
-	for _, s := range m.ct.secs {
-		if s.list != nil && s.list != m.ctList {
-			s.list.SetFocused(false)
-		}
-	}
 }
 
 // navKey handles the keys that switch the area or the focus zone, for every screen alike, once the list of Software
@@ -1115,7 +1061,7 @@ func (m *Model) footer() []kittui.Hint {
 			common...), nav...)
 	case m.area == areaDetail:
 		return m.detailFooter(common)
-	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware, m.area == areaChanges:
+	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware, m.area == areaChanges, m.area == areaInbox:
 		return m.listAreaFooter(common, nav)
 	case m.area == areaRuns && m.log.open:
 		if m.log.view.Searching() || m.log.view.FilterOpen() {
@@ -1203,9 +1149,9 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	case m.area == areaContainers:
 		spec.Position = m.ctPosition()
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
-	case m.area == areaProposals:
+	case m.area == areaProposals, m.area == areaInbox:
 		if !m.pv.open {
-			spec.Position = m.propList.Position()
+			spec.Position = m.pageList().Position()
 		}
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	default:

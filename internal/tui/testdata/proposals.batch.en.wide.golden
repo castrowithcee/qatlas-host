@@ -1,0 +1,40 @@
+◆ qhost                                                                                               v1.2.3  [esc] back
+  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Overview  (Proposals (4))                                                                                            
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Approve 2 proposals, one after another?                                                                             
+                                                                                                                        
+  Each one is applied as root in the order shown. The first failure stops the rest, which stays open.                   
+  Deployment (rootless:alice) · maintenance window · p-0001                                                             
+    From ana                                                                                                            
+  Host · host change · h-0002: not included, approving it needs your input                                              
+  Deployment (system) · maintenance window · p-0001                                                                     
+    From ana                                                                                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                              ↑/↓ scroll

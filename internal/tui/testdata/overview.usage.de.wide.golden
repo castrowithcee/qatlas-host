@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+  (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   CPU              42 %                                                                                                 
@@ -10,5 +11,4 @@
   Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   Hinweise                                                                                                              
 > photo-album  Rollback                                                                                                 
-  demo-stack   ⚠ Warnungen                                                                                              
 [ enter öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]        ↑/↓ Auswählen

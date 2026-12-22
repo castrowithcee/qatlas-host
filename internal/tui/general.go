@@ -136,7 +136,7 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	text, err := translator(lang, m.charset, m.keys)
 	var set *settingsState
-	var stacks, runs, containers, proposals *kittui.List
+	var stacks, runs, containers, proposals, inbox *kittui.List
 	if err == nil {
 		set, err = newSettings(m.keys, text)
 	}
@@ -150,7 +150,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		containers, err = m.newContainerList(text)
 	}
 	if err == nil {
-		proposals, err = m.newProposalList(text)
+		proposals, inbox, err = m.newProposalLists(text)
 	}
 	var sys *systemState
 	if err == nil {
@@ -161,9 +161,9 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		return nil
 	}
 	s := m.set
-	old := []**kittui.List{&m.list, &m.runsList, &m.ctList, &m.propList, &s.credList, &s.notifyList, &m.sys.userList, &m.sys.groupList,
+	old := []**kittui.List{&m.list, &m.runsList, &m.ctList, &m.propList, &m.inbox.list, &s.credList, &s.notifyList, &m.sys.userList, &m.sys.groupList,
 		&m.sys.jrnl.list, &m.sys.hlog.list, &m.sys.hlog.dlist}
-	fresh := []*kittui.List{stacks, runs, containers, proposals, set.credList, set.notifyList, sys.userList, sys.groupList,
+	fresh := []*kittui.List{stacks, runs, containers, proposals, inbox, set.credList, set.notifyList, sys.userList, sys.groupList,
 		sys.jrnl.list, sys.hlog.list, sys.hlog.dlist}
 	mem := make([]tuiparts.ListMemory, len(old))
 	for i, l := range old {

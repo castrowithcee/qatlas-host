@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
  [Overview]Host Security Backups Monitoring Software +3›
+  (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────
   Waiting for your confirmation                         
@@ -9,6 +10,5 @@
                                                         
                                                         
                                                         
-                                                        
-[ enter open ] [ esc back ] [ m menu ] [ R reload ]     
-[ q quit ] [ ? help ] [ k actions ]           ↑/↓ choose
+[ m menu ] [ R reload ] [ q quit ] [ ? help ]           
+[ k actions ]                                           

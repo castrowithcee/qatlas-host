@@ -203,6 +203,7 @@ var labelNotes = []labelNote{
 	{actNext, textKeyZone, "Moves the focus to the next part of the screen.", "Setzt den Fokus auf den nächsten Teil des Bildschirms."},
 	{actPrev, textKeyZone, "Moves the focus to the previous part of the screen.", "Setzt den Fokus auf den vorigen Teil des Bildschirms."},
 	{actNext, kittui.TextKeyComplete, "Completes the path typed in the field.", "Ergänzt den im Feld getippten Pfad."},
+	{actStackOnly, textKeyPropFilter, "Narrows the list to an area or a sender.", "Grenzt die Liste auf einen Bereich oder Absender ein."},
 	{actEnter, textKeyDetails, "Opens the details of the marked entry.", "Öffnet die Details des markierten Eintrags."},
 	{actEnter, textKeyLog, "Opens the log of the marked run.", "Öffnet das Log des markierten Laufs."},
 	{actEnter, textKeyChgFiles, "Shows or hides the changed files of the marked entry.", "Zeigt oder verbirgt die geänderten Dateien des markierten Eintrags."},
@@ -285,7 +286,7 @@ func (m *Model) detailsExplain(a kittui.ActionID, label, row kittui.TextID) kitt
 		return explainOpenStack
 	case areaContainers:
 		return explainOpenContainer
-	case areaProposals:
+	case areaProposals, areaInbox:
 		return explainOpenProposal
 	}
 	return ""

@@ -140,7 +140,7 @@ func (m *Model) hostSection(_ []stackRow, _ bool) (ovSection, bool) {
 		lines = append(lines, ovLine{key: "host:name", label: t.Lookup(textOvDisplayName), word: kittui.Escape(d.info.Name), tone: kittui.StyleText, area: areaPlatform})
 	}
 	lines = append(lines, ovLine{key: "svc:host", label: t.Lookup(textOvServiceHost), word: t.Lookup(word), tone: tone, area: areaSystem})
-	prop := ovLine{key: "host:proposals", label: t.Lookup(textOvCardProposals), word: t.Lookup(textNoValue), tone: kittui.StyleHint, area: areaSystem}
+	prop := ovLine{key: "host:proposals", label: t.Lookup(textOvCardProposals), word: t.Lookup(textNoValue), tone: kittui.StyleHint, area: areaInbox}
 	if hp := &m.sys.prop; hp.read && hp.err == nil {
 		n := openProposals(hp.items)
 		prop.word = strconv.Itoa(n)
@@ -200,7 +200,7 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 		{"findings", textOvCardFindings, count(read, issues), areaStacks},
 		{"updates", textOvCardUpdates, count(read, updates), areaStacks},
 		{"unhealthy", textOvCardUnhealthy, count(m.ct.loaded, m.unhealthyContainers()), areaContainers},
-		{"proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaProposals},
+		{"proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaInbox},
 	}
 }
 
