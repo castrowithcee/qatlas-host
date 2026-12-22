@@ -8,9 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"syscall"
 	"testing"
-	"time"
 )
 
 // newIntoWorld is an importWorld whose import goes into the source w.into, which has a stack of its own.
@@ -165,8 +163,7 @@ func TestStackImportIntoASourceIsTakenBackAfterASignal(t *testing.T) {
 		w := newIntoWorld(t)
 		w.at = func(s string) {
 			if s == step {
-				_ = syscall.Kill(os.Getpid(), syscall.SIGTERM)
-				time.Sleep(50 * time.Millisecond)
+				w.interrupt()
 			}
 		}
 		res, err := w.apply()
