@@ -33,8 +33,13 @@ func (m *Model) listAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 			common = append(append([]kittui.Hint{containerLogsHint()}, append(append(containerActionHints(), m.adoptHints()...), m.stackDetailHints()...)...), append(m.multiOpenHints(), common...)...)
 		}
 		return m.listFooter(m.ctList, len(m.ctRows), textKeyDetails, common, nav)
+	case m.area == areaInbox && !m.pv.open:
+		return m.inboxFooter(common, nav)
 	case m.pv.open:
 		return append(append(append([]kittui.Hint{back}, m.proposalHints()...), common...), scrollHints()...)
+	}
+	if len(m.propByID) > 0 {
+		common = append(append([]kittui.Hint{m.tickHint()}, m.batchHints()...), common...)
 	}
 	return m.listFooter(m.propList, len(m.propByID)+len(m.prop.hov), textKeyDetails, common, nav)
 }

@@ -56,7 +56,7 @@ func (m *Model) handoverKindWord(side string) string {
 
 // openHandover shows the handover of a row; nothing is read, since the list holds all of it.
 func (m *Model) openHandover(id kittui.ItemID, h control.HandoverInfo) tea.Cmd {
-	m.pv = proposalView{open: true, loaded: true, id: h.ID, hov: id, engine: m.flowEngine(h.Engine), gen: m.pv.gen + 1, foldAt: -1}
+	m.pv = proposalView{open: true, loaded: true, id: h.ID, hov: id, home: m.area, engine: m.flowEngine(h.Engine), gen: m.pv.gen + 1, foldAt: -1}
 	return nil
 }
 

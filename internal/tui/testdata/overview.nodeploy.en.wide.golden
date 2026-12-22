@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Overview)  Proposals                                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > Host service  reachable                                                                                               
@@ -24,7 +25,6 @@
   web-shop     10-30 12:00  rolled back                                                                                 
   photo-album  10-29 03:10  rollback failed                                                                             
   demo-stack   10-29 02:00  failed                                                                                      
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -35,6 +35,9 @@ type Event struct {
 	// Action, Sentence and JournalID name the change of the host for EventChangeTakenBack: the action, the sentence
 	// of the change that was taken back and its journal ID. Time is when the take-back ended.
 	Action, Sentence, JournalID string
+	// Station is the control station of EventStationAction. Action, Unit and JournalID name what it ran and Time is when
+	// that ended.
+	Station string
 	// Packages are the packages that ask for the restart, for EventRebootRequired, when the system names them.
 	Packages []string
 	// Unit is the system service of EventServiceFailed, EventServiceRecovered and, when the kernel names it,
@@ -123,6 +126,8 @@ type body struct {
 	Items        []Item `json:"items,omitempty"`
 	// Patches is set on patch-available.
 	Patches []PatchItem `json:"patches,omitempty"`
+	// Station is set on station-action, with the action, the unit and the journal ID.
+	Station string `json:"station,omitempty"`
 	// Action, Sentence and JournalID are set on change-taken-back.
 	Action    string `json:"action,omitempty"`
 	Sentence  string `json:"sentence,omitempty"`
@@ -359,8 +364,8 @@ func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
 		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, Proposal: ev.Proposal, DisplayName: ev.DisplayName}
 	switch ev.Type {
-	case EventChangeTakenBack:
-		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)
+	case EventChangeTakenBack, EventStationAction:
+		b.Station, b.Action, b.Unit, b.Sentence, b.JournalID, b.At = ev.Station, ev.Action, ev.Unit, ev.Sentence, ev.JournalID, utc(ev.Time)
 	case EventOOMKilled, EventServiceFailed, EventServiceRecovered:
 		b.Unit, b.Program = ev.Unit, ev.Program
 		if !ev.Since.IsZero() {

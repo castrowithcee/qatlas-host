@@ -14,7 +14,7 @@ import (
 // stackRemoveParts takes the stack down and removes the files the recipe wrote, then lets the deploy service
 // commit that. The stack folder stays, with whatever else is in it: the data of the stack is not the recipe's to
 // delete.
-func stackRemoveParts(rec recipe.Recipe) []recipePart {
+func stackRemoveParts(rec recipe.Recipe, files *recipeFiles) []recipePart {
 	st, _ := rec.Stack()
 	names := stackNames(st)
 	run := &stackRun{}
@@ -32,7 +32,7 @@ func stackRemoveParts(rec recipe.Recipe) []recipePart {
 	if p, ok := proxyOf(rec.Name); ok {
 		commit = proxyLeavePart(commit, p, names)
 	}
-	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run), commit}
+	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run, files), commit}
 }
 
 func existingOf(paths []string) []string {
@@ -54,21 +54,21 @@ func filesOf(paths []string, name string) []string {
 	return out
 }
 
-// stackRemoveFilesPart removes the files that are there; the journal keeps their content for the undo.
-func stackRemoveFilesPart(paths []string, run *stackRun) recipePart {
-	remove := func(list []string) []Command {
-		var cmds []Command
-		for _, p := range list {
-			cmds = append(cmds, Command{Argv: []string{stepFileRemove, p}, Builtin: true})
-		}
-		return cmds
+// stackRemoveFilesPart removes the files that are there, each only as the check of the files read it; the journal keeps
+// their content for the undo.
+func stackRemoveFilesPart(paths []string, run *stackRun, files *recipeFiles) recipePart {
+	var preview []Command
+	for _, p := range paths {
+		files.list = append(files.list, &recipeFile{path: p})
+		preview = append(preview, Command{Argv: []string{stepFileRemove, p}, Builtin: true})
 	}
+	var states []removeState
 	return recipePart{partStackFiles, Plan{
-		Sentence: "Remove the files the recipe wrote to the stack folder. The journal keeps their content, so that undo can put them back.",
-		Commands: remove(paths),
-		Resolve:  func(context.Context) ([]Command, error) { return remove(run.existing), nil },
+		Sentence: files.sentence("Remove the files the recipe wrote to the stack folder. The journal keeps their content, so that undo can put them back.", paths...),
+		Commands: preview,
+		Resolve:  func(context.Context) ([]Command, error) { return files.removeCommands(run.existing) },
 		Capture: func(context.Context) (json.RawMessage, error) {
-			states := []removeState{}
+			states = []removeState{}
 			for _, p := range run.existing {
 				st, err := captureRemove(p, false)
 				if err != nil {
@@ -77,6 +77,13 @@ func stackRemoveFilesPart(paths []string, run *stackRun) recipePart {
 				states = append(states, st)
 			}
 			return json.Marshal(states)
+		},
+		Seal: func(context.Context) (json.RawMessage, error) {
+			kept, err := sealRemoved(states)
+			if err != nil {
+				return nil, err
+			}
+			return json.Marshal(kept)
 		},
 		Check: func(context.Context) error {
 			for _, p := range run.existing {

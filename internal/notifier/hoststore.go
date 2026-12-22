@@ -16,11 +16,11 @@ const (
 	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event,
 	// number 2 no change-taken-back, number 3 no oom-killed, service-failed and service-recovered, number 4 none of
 	// the security events, number 5 no backup events, number 6 no resource events and number 7 no security-alert,
-	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted; all are still read, see upgradeHostDoc, and only the newest is written.
-	hostSettingsSchema = 13
+	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted and number 13 no station-action; all are still read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 14
 )
 
-var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}
+var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}
 
 // The events each format added to the channels of the host.
 var (
@@ -32,6 +32,7 @@ var (
 	format8Events  = []string{EventSecurityAlert, EventSecurityFinding}
 	format9Events  = []string{EventBackupCheckFailed}
 	format10Events = []string{EventResourceLimitNear}
+	format14Events = []string{EventStationAction}
 )
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
@@ -108,6 +109,18 @@ func upgradeHostDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 9 {
 		d.Channels, d.Schema = withHostEvents(d.Channels, had, format10Events...), 10
 	}
+	d = upgradeHostDocFrom10(d, append(had, format10Events...))
+	// A channel without the setting, which is every one of an older format, gets the default.
+	for i := range d.Channels {
+		if d.Channels[i].Report == "" {
+			d.Channels[i].Report = ReportWeekly
+		}
+	}
+	return d
+}
+
+// upgradeHostDocFrom10 takes the steps after format 10; had are the events that format knew.
+func upgradeHostDocFrom10(d settingsDoc, had []string) settingsDoc {
 	if d.Schema == 10 {
 		// Not only for a channel with every event: the single failures it selected are no longer sent one by one.
 		d = addEventsFor(d, EventContainerFailed, EventRecurringFailure)
@@ -117,11 +130,8 @@ func upgradeHostDoc(d settingsDoc) settingsDoc {
 		// Format 13 only knows proposal-submitted, which no channel of an older format selected and none gets.
 		d.Schema = 13
 	}
-	// A channel without the setting, which is every one of an older format, gets the default.
-	for i := range d.Channels {
-		if d.Channels[i].Report == "" {
-			d.Channels[i].Report = ReportWeekly
-		}
+	if d.Schema == 13 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, append(had, EventRecurringFailure), format14Events...), 14
 	}
 	return d
 }

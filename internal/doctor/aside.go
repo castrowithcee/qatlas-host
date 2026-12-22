@@ -36,7 +36,7 @@ func (e Env) asideName(file string) string {
 }
 
 // asideRepair sets a stored file that this version refuses aside next to itself and restarts the service that
-// reads it (the receiver for its own configuration file). It is offered only when the code of the command can
+// reads it (the receiver for its own configuration file). An empty service means that nothing keeps the file open. It is offered only when the code of the command can
 // make the change, which journals it for 'host undo'.
 func (e Env) asideRepair(file, service string) *kit.Repair {
 	if e.SetAside == nil {
@@ -46,10 +46,15 @@ func (e Env) asideRepair(file, service string) *kit.Repair {
 	if file == hookservice.DefaultConfigPath {
 		service = hookService
 	}
+	aside := "qhost host apply " + hostchange.ActionStateAside + " " + file + " " + name
+	if service == "" {
+		return &kit.Repair{Summary: "Move the file " + file + " aside to " + name + "; the file is kept and 'qhost host undo' moves it back",
+			Display: []string{aside}, NeedsRoot: true, Run: func(ctx context.Context) error { return e.SetAside(ctx, file, name) }}
+	}
 	return &kit.Repair{
 		Summary: "Move the file " + file + " aside to " + name + " and restart " + service + ", which then starts afresh; " +
 			"the file is kept and 'qhost host undo' moves it back",
-		Display:   []string{"qhost host apply " + hostchange.ActionStateAside + " " + file + " " + name, "systemctl restart " + service},
+		Display:   []string{aside, "systemctl restart " + service},
 		NeedsRoot: true,
 		Run: func(ctx context.Context) error {
 			if err := e.waitNoRun(ctx, service); err != nil {

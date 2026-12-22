@@ -1,12 +1,14 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
 
 	"github.com/spf13/cobra"
 
+	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
@@ -14,7 +16,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-type collectionFlags struct{ secretsStdin, enableDeploy bool }
+type collectionFlags struct {
+	secretsStdin, enableDeploy bool
+	// replace are the arguments that give up changes by hand; every install step gets them, and each only takes
+	// those that name one of its files.
+	replace []string
+}
 
 // installCollection sets up a collection as one change per recipe, in order: recipe.install for a missing tool,
 // recipe.take-over for one that is there, nothing for one qhost leads. One change per recipe is deliberate: a
@@ -41,6 +48,11 @@ func installCollection(c *cobra.Command, program *cobracli.Program, col recipe.C
 		return usageFailure(err.Error(), "Run 'qhost help software-recipes' for the questions of "+col.Name+".")
 	}
 	steps := collectionSteps(reg, members, flags.enableDeploy)
+	for i := range steps {
+		if steps[i].action == hostchange.ActionRecipeInstall {
+			steps[i].args = append(steps[i].args, flags.replace...)
+		}
+	}
 	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	if unconfirmed != nil {
 		return previewCollection(c, program, col, steps, unconfirmed)
@@ -139,6 +151,7 @@ func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.
 	var rows, ids []string
 	var done []string
 	var stop error
+	var changed []hostchange.FileChange
 	for i, s := range steps {
 		result, id, problem := "kept", "", ""
 		if s.do != recipe.DoKeep {
@@ -146,6 +159,9 @@ func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.
 			switch {
 			case err != nil:
 				result, problem = hostchange.ResultFailed, err.Error()
+				if refusal := new(hostchange.RefusedError); errors.As(err, &refusal) {
+					changed = refusal.Changed
+				}
 			default:
 				result, id, problem = res.Entry.Result, res.Entry.ID, res.Entry.Error
 			}
@@ -167,7 +183,7 @@ func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.
 		result, problem = hostchange.ResultFailed, stop.Error()
 	}
 	// The fields of a single change, so that the interface reads the report as any other, plus one line per step.
-	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: changedExtra(program.Format(), changed, []output.Field{
 		{Name: "journal_id", Value: strings.Join(ids, ", ")},
 		{Name: "action", Value: "software.install " + col.Name},
 		{Name: "sentence", Value: "Set up " + col.Title.EN + "."},
@@ -175,13 +191,23 @@ func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.
 		{Name: "reversible", Value: len(ids) > 0},
 		{Name: "error", Value: problem},
 		{Name: "steps", Value: listValueSep(program.Format(), rows, "; ")},
-	}}); err != nil {
+	})}); err != nil {
 		return err
 	}
-	if stop != nil {
+	return collectionStopped(c, stop, changed)
+}
+
+// collectionStopped is the error of a run that a step stopped, with the differences where it was a change by hand.
+func collectionStopped(c *cobra.Command, stop error, changed []hostchange.FileChange) error {
+	switch {
+	case stop == nil:
+		return nil
+	case len(changed) == 0:
 		return changeFailed(stop)
 	}
-	return nil
+	showChangedFiles(c.ErrOrStderr(), changed)
+	return &cli.Failure{Code: codeChangeRefused, Message: stop.Error(), Cause: stop, NextStep: changedNextStep(changed),
+		AgentNextStep: "Only a person gives up a change made by hand; show the user the files and their differences."}
 }
 
 func recipeNames(steps []collectionStep) []string {

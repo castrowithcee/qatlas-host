@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"maps"
 	"os"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
@@ -15,8 +16,8 @@ import (
 const (
 	// StatePath is the state file of the recipes: root:qhost, 0640. It does not exist before the first recipe.
 	StatePath = "/etc/qhost/recipes.json"
-	// StateFormat is the format number of the state file.
-	StateFormat = 1
+	// StateFormat is the format number of the state file. Format 1 has no Files and is read as it is.
+	StateFormat = 2
 )
 
 // Origin says how qhost came to lead a tool.
@@ -48,6 +49,9 @@ const MaxJournalIDs = 10
 type State struct {
 	Format  int              `json:"format"`
 	Recipes map[string]Entry `json:"recipes"`
+	// Files is what qhost last wrote to the files of recipes, by path. It outlives the entry of a recipe whose files
+	// stay when it is removed.
+	Files map[string]Written `json:"files,omitempty"`
 }
 
 // NewState is an empty state.
@@ -71,7 +75,7 @@ func ParseState(data []byte) (State, error) {
 	if len(bytes.TrimSpace(data)) == 0 {
 		return NewState(), nil
 	}
-	if err := formatnum.CheckJSON(StatePath, "format", data, StateFormat); err != nil {
+	if err := formatnum.CheckJSON(StatePath, "format", data, StateFormat, 1); err != nil {
 		return State{}, err
 	}
 	var s State
@@ -88,6 +92,11 @@ func ParseState(data []byte) (State, error) {
 			return State{}, fmt.Errorf("%s holds an entry that is not valid", StatePath)
 		}
 	}
+	for path, w := range s.Files {
+		if !w.Valid(path) {
+			return State{}, fmt.Errorf("%s holds a file that is not valid", StatePath)
+		}
+	}
 	return s, nil
 }
 
@@ -98,14 +107,16 @@ func (s State) Marshal() ([]byte, error) {
 	return append(b, '\n'), err
 }
 
-// With returns a copy of the state with the entry set; a nil entry removes it.
+// With returns a copy of the state with the entry set; a nil entry removes it. The files of a removed package recipe
+// stay on the host and in the state, those of a container recipe go.
 func (s State) With(name string, e *Entry) State {
-	out := State{Format: StateFormat, Recipes: maps.Clone(s.Recipes)}
+	out := State{Format: StateFormat, Recipes: maps.Clone(s.Recipes), Files: maps.Clone(s.Files)}
 	if out.Recipes == nil {
 		out.Recipes = map[string]Entry{}
 	}
 	if e == nil {
 		delete(out.Recipes, name)
+		maps.DeleteFunc(out.Files, func(path string, _ Written) bool { return strings.HasPrefix(path, StackDir(name)+"/") })
 	} else {
 		out.Recipes[name] = *e
 	}

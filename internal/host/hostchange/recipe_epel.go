@@ -33,7 +33,7 @@ type recipeCRBState struct {
 
 // epelParts returns the parts that set EPEL up, or none when the host is no RHEL, Rocky Linux or AlmaLinux host
 // (Fedora ships the tools itself) or has EPEL already.
-func (a recipeActions) epelParts(rec recipe.Recipe, st recipe.EPEL, values map[string]string) ([]recipePart, error) {
+func (a recipeActions) epelParts(rec recipe.Recipe, st recipe.EPEL, values map[string]string, files *recipeFiles) ([]recipePart, error) {
 	distro, major := pkgmgr.RHELFacts(a.env.FS)
 	if pkgmgr.BackendName(a.env) != "dnf" || distro == "" {
 		return nil, nil
@@ -46,23 +46,23 @@ func (a recipeActions) epelParts(rec recipe.Recipe, st recipe.EPEL, values map[s
 	if a.epelPresent() {
 		return nil, nil
 	}
-	files, err := fileParts(rec, st, "dnf", a.withHost(values), true)
+	parts, err := files.stepParts(st, a.withHost(values))
 	if err != nil {
 		return nil, err
 	}
-	files[0].plan.Sentence = fmt.Sprintf("Set up EPEL %s (Extra Packages for Enterprise Linux), a package source of the Fedora project, "+
+	parts[0].plan.Sentence = fmt.Sprintf("Set up EPEL %s (Extra Packages for Enterprise Linux), a package source of the Fedora project, "+
 		"because %s is only there: write %s, which reads the list of mirrors at %s, from which dnf chooses a mirror of the Fedora project, and checks every package against the EPEL key. "+
 		"EPEL then applies to all packages of this host, not only to %s: any package it offers can be installed, "+
 		"and later updates of the host can take packages from it too.",
 		major, rec.Name, recipe.RepoPath(recipe.EPELName), recipe.EPELMetalink(major), rec.Name)
-	files[1].plan.Sentence = fmt.Sprintf("Write %s, the signing key of EPEL %s, which is built into qhost; nothing is downloaded for it.",
+	parts[1].plan.Sentence = fmt.Sprintf("Write %s, the signing key of EPEL %s, which is built into qhost; nothing is downloaded for it.",
 		recipe.RPMKeyPath(recipe.EPELName), major)
 	crb, err := a.crbPart(distro, major)
 	if err != nil {
 		return nil, err
 	}
 	refresh, err := a.refreshPart()
-	return append(files, crb, refresh), err
+	return append(parts, crb, refresh), err
 }
 
 // epelPresent says the host has EPEL: the file of epel-release or of an earlier run of qhost is there, or the

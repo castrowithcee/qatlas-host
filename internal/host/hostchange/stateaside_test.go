@@ -35,6 +35,7 @@ func TestStateAsideRenamesJournalsAndUndoes(t *testing.T) {
 	for i, rel := range []string{
 		"var/lib/qhost-deploy/sources.json", "var/lib/qhost-deploy-alice/grants.json", "etc/qhost-hook/config.json",
 		"etc/qhost-deploy/window.json", "var/lib/qhost-deploy/sources/ab12/engine.json", "var/lib/qhost-deploy/notify.json",
+		"etc/qhost/station-permissions.json",
 	} {
 		text := `{"version":99}`
 		if i == 5 {
@@ -63,8 +64,8 @@ func TestStateAsideRenamesJournalsAndUndoes(t *testing.T) {
 			t.Fatalf("%s: the undo must bring the same file back", rel)
 		}
 	}
-	if len(f.audited) != 12 {
-		t.Errorf("audited %d entries, want 12", len(f.audited))
+	if len(f.audited) != 14 {
+		t.Errorf("audited %d entries, want 14", len(f.audited))
 	}
 }
 
@@ -126,7 +127,7 @@ func TestStateAsideReplacesNothing(t *testing.T) {
 func TestStateAsideRefusesWhatIsNoStoredStateFile(t *testing.T) {
 	f := asideFixture(t)
 	for _, rel := range []string{
-		"etc/passwd", "etc/qhost-host/x.json", "etc/qhost-deploy-alice/x.json", "etc/qhost-hook", "etc/qhost-hook/sub/../../passwd",
+		"etc/passwd", "etc/qhost/areas.json", "etc/qhost-host/x.json", "etc/qhost-deploy-alice/x.json", "etc/qhost-hook", "etc/qhost-hook/sub/../../passwd",
 		"var/lib/qhost/audit.json", "var/lib/qhost-host/journal/x", "var/lib/qhost-deploy", "var/lib/qhost-deploy-/x.json",
 		"var/lib/qhost-deployx/x.json", "home/alice/x.json", "usr/bin/qhost",
 	} {

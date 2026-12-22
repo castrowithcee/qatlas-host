@@ -285,6 +285,26 @@ func TestJournalKeepsTheLatest50(t *testing.T) {
 	}
 }
 
+func TestChangesOfStationsNeverPushOutThoseOfAPerson(t *testing.T) {
+	f := newFixture(t, false)
+	person, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "v"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.runner.Station = "desk"
+	for range KeepEntries + 5 {
+		if _, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "v"}, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := f.journal.Get(person.Entry.ID); err != nil {
+		t.Errorf("the change of a person: %v", err)
+	}
+	if list, err := f.journal.List(); err != nil || len(list) != KeepEntries+1 {
+		t.Errorf("%d entries, %v", len(list), err)
+	}
+}
+
 func TestUndoRestoresAndMarksTheOriginal(t *testing.T) {
 	f := newFixture(t, false)
 	res, _ := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)

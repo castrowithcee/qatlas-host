@@ -192,15 +192,15 @@ func TestHostJournalReadsOnlyTheNewestEntries(t *testing.T) {
 	f := newFixture(t)
 	f.journal()
 	dir := filepath.Join(f.root, testJournal)
-	for i := 0; i < hostchange.KeepEntries+5; i++ {
+	for i := 0; i < hostchange.MaxEntries+5; i++ {
 		id := "2025" + "0101T000000." + strconv.Itoa(100000+i) + "Z-abcdef"
 		if err := os.WriteFile(filepath.Join(dir, id+".json"), []byte("{}"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
-	// 55 entries open to others, but only the newest 50 are examined.
-	if got := f.journalFindings(); len(got) != hostchange.KeepEntries {
-		t.Errorf("%d findings, want %d", len(got), hostchange.KeepEntries)
+	// Every entry is open to others, but only as many as the journal holds are examined.
+	if got := f.journalFindings(); len(got) != hostchange.MaxEntries {
+		t.Errorf("%d findings, want %d", len(got), hostchange.MaxEntries)
 	}
 }
 

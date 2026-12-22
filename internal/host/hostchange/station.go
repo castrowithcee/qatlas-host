@@ -116,7 +116,10 @@ func removeStationLines(content []byte, id string) (kept []byte, removed int) {
 
 func registerStationActions(r *Registry) error {
 	// The undo is the one of file.write: the previous content goes back in place while the file is unchanged.
-	if err := r.Register(Definition{ID: ActionControlRemove, Plan: planStationRemove, Inverse: inverseFileWrite}); err != nil {
+	if err := r.Register(Definition{ID: ActionControlRemove, Plan: planStationRemove, Inverse: inverseStationRemove}); err != nil {
+		return err
+	}
+	if err := registerPermissionActions(r); err != nil {
 		return err
 	}
 	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseFileWrite})
@@ -142,9 +145,11 @@ func planStationRemove(args []string, _ []byte) (Plan, error) {
 	var want string
 	return Plan{
 		Sentence: fmt.Sprintf("Remove the control station %s%s: its lines leave the key file %s, so its SSH key is not accepted "+
-			"any more, also not in a session that is open. Other lines of the file stay as they are. The journal keeps the "+
-			"previous file, so that undo can bring the station back while the file is unchanged since.", id, roleNote(role), path) + again,
-		Commands: []Command{{Argv: stationArgv(role, stepStationRemove, id), Builtin: true}},
+			"any more, also not in a session that is open. Other lines of the file stay as they are. Its permissions to run "+
+			"actions without an approval are removed too. The journal keeps the previous file, so that undo can bring the "+
+			"station back, without permissions, while the file is unchanged since.", id, roleNote(role), path) + again,
+		Commands: []Command{{Argv: stationArgv(role, stepStationRemove, id), Builtin: true}, clearPermissions(id)},
+		Notice:   permissionsNotice,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			st, err := captureFile(path)
 			if err != nil {
@@ -167,6 +172,13 @@ func planStationRemove(args []string, _ []byte) (Plan, error) {
 		},
 		Check: func(context.Context) error { return checkStationRewritten(state, want) },
 	}, nil
+}
+
+// inverseStationRemove brings the lines of the station back and leaves its permissions removed.
+func inverseStationRemove(prev json.RawMessage) (Plan, error) {
+	plan, err := inverseFileWrite(prev)
+	plan.Sentence += " The station has no permission then to run actions without an approval."
+	return plan, err
 }
 
 // checkStationRewritten confirms the new file holds exactly the expected content, with the
@@ -279,6 +291,9 @@ func writeNewFile(dir int, name string, content []byte, meta fileMeta, ops fileO
 func runStationStep(c Command) error { return runStationStepWith(c, systemFileOps) }
 
 func runStationStepWith(c Command, ops fileOps) error {
+	if permissionSteps[c.Argv[0]] != nil {
+		return permissionSteps[c.Argv[0]](c.Argv[1:])
+	}
 	args, keepKeys := cutKeepKeys(c.Argv[0], c.Argv[1:])
 	role := StationRoleRead
 	if n := len(args); n > 0 && args[n-1] == StationRolePropose && (n == 2 || n == 4) {

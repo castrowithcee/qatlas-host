@@ -16,7 +16,9 @@ func (m *Model) activeTab() kittui.TabID {
 	case areaBackups:
 		return kittui.TabID(m.bk.page)
 	case areaOverview:
-		return ""
+		return kittui.TabID(areaOverview)
+	case areaInbox:
+		return kittui.TabID(areaProposals)
 	}
 	return m.screenTab()
 }

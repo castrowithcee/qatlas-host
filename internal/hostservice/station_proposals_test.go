@@ -70,14 +70,15 @@ func (p proposing) list(t *testing.T, id string) []control.StationProposal {
 
 var lock = control.StationProposeArgs{Action: "user.lock", Args: []string{"example-reader"}, Reason: "has left\nthe team"}
 
-func TestAStationOfTheRoleReadHasNoQuestionAboutProposals(t *testing.T) {
+func TestAStationOfTheRoleReadHasNoQuestionAboutProposalsOrOrders(t *testing.T) {
 	e := start(t, stationUID)
 	questions := []struct {
 		command string
 		args    any
-	}{{control.StationProposeCommand, lock}, {control.StationWithdrawCommand, control.ProposalIDArgs{ID: "h-0123456789abcdef"}}, {control.StationProposalsCommand, nil}}
-	if len(questions) != len(control.StationProposalQuestions()) {
-		t.Fatal("a question about proposals is not tested")
+	}{{control.StationProposeCommand, lock}, {control.StationWithdrawCommand, control.ProposalIDArgs{ID: "h-0123456789abcdef"}}, {control.StationProposalsCommand, nil},
+		{control.StationOrderCommand, control.StationOrderArgs{Order: []byte("{}")}}, {control.StationOrderStatusCommand, control.StationOrderStatusArgs{Number: "0"}}, {control.StationPermissionsCommand, nil}}
+	if len(questions) != len(control.StationProposalQuestions())+len(control.StationOrderQuestions()) {
+		t.Fatal("a question about proposals or orders is not tested")
 	}
 	for _, q := range questions {
 		var out json.RawMessage
@@ -104,7 +105,7 @@ func TestAStationOfTheRoleReadHasNoQuestionAboutProposals(t *testing.T) {
 func TestNobodyOfTheHostHasTheQuestionsOfTheStations(t *testing.T) {
 	for _, uid := range []uint32{0, 4100} {
 		e := start(t, uid)
-		for _, q := range control.StationProposalQuestions() {
+		for _, q := range append(control.StationProposalQuestions(), control.StationOrderQuestions()...) {
 			wantCode(t, e.do(q, nil, nil), control.CodeUnknownCommand)
 		}
 	}

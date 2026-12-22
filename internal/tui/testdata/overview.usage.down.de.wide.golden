@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+  (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > Host-Dienst  unerreichbar                                                                                             
@@ -10,5 +11,4 @@
   Hinweise                                                                                                              
   photo-album  Rollback                                                                                                 
   demo-stack   ⚠ Warnungen                                                                                              
-  wiki         ⚠ Warnungen                                                                                              
 [ enter öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]        ↑/↓ Auswählen

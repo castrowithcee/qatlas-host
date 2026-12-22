@@ -39,6 +39,11 @@ func hostDialogCases() []screenCase {
 			markRecipe(t, m, recipes.TestRecipeName)
 			send(m, "I")
 		})},
+		{id: "title:title.changedbyhand", window: true, open: softwareOpen(func(_ *testing.T, m *Model) {
+			m.offerReplace(hostAsk{id: hostchange.ActionRecipeConfigure, args: []string{recipes.TestRecipeName}},
+				hostReport{Result: hostchange.ResultRefused, ChangedFiles: []hostchange.FileChange{{Path: "/etc/demo/demo.conf",
+					Version: "0123456789abcdef0123456789abcdef", Diff: []string{"-mine = 1", "+theirs = 2"}}}})
+		})},
 		{id: "title:title.route", window: true, open: softwareOpen(func(_ *testing.T, m *Model) { send(m, "tab:software/routes", "n") })},
 		{id: "title:title.netshowdomain", window: true, open: func(_ *testing.T, m *Model) {
 			personHost(m)
@@ -110,6 +115,14 @@ func watchDialogCases() []screenCase {
 func proposalDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "y")},
+		{id: "title:title.batchapprove", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "y")},
+		{id: "title:title.batchreject", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "x", "f2")},
+		{id: "title:title.batchresult", window: true, backend: kindsBackend, open: func(_ *testing.T, m *Model) {
+			rootHost(m)
+			m.root = (&fakeRoot{root: true, report: `{"id":"p-0001"}`}).hook()
+			send(m, "go:proposals", "space", "y", "y")
+		}},
+		{id: "title:title.propfilter", window: true, backend: approveBackend, open: dialog("go:inbox", "f")},
 		{id: "title:title.propreject", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "x")},
 		{id: "title:title.propsecrets", window: true, backend: channelBackend,
 			open: dialogAsRoot(seq(keys("go:proposals"), slices.Repeat(keys("down"), channelHookRow), keys("enter", "y"))...)},

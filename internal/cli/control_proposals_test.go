@@ -28,7 +28,9 @@ func TestControlProposeSendsOneChange(t *testing.T) {
 		{[]string{"restart-service", "nginx.service"}, `{"host":"` + coupledName + `","restart_service":"nginx.service"}`},
 	} {
 		useHostFixture(t, 1000)
-		svc := startFakeHostService(t, fakeHandlers{control.ControlProposeCommand: func(json.RawMessage) any { return exampleProposal(control.ProposalOpen) }})
+		svc := startFakeHostService(t, fakeHandlers{control.ControlProposeCommand: func(json.RawMessage) any { return exampleProposal(control.ProposalOpen) },
+			control.ControlPermissionsCommand: func(json.RawMessage) any { return control.StationPermissionsResult{} },
+			control.ControlStationKeyCommand:  func(json.RawMessage) any { return control.ControlStationKeyResult{KeyFingerprint: "SHA256:invented"} }})
 		code, stdout, stderr := run(t, append(append([]string{"control", "propose"}, c.line...), "--host", coupledName, "--output", "json")...)
 		if code != 0 || !strings.Contains(stderr, "Nothing changes there until an administrator") {
 			t.Fatalf("%v: code %d, stderr %q", c.line, code, stderr)
