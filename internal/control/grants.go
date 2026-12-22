@@ -61,7 +61,8 @@ const (
 	GrantUserChanged = "user-changed"
 	// GrantKeyChanged means the control station holds another key today than the one the grant is for.
 	GrantKeyChanged = "key-changed"
-	// GrantNotCoupled means no single control station of the role propose has the id of the grant today.
+	// GrantNotCoupled means no single control station of the role propose has the id of the grant today, or the one that has it
+	// was coupled after the grant was made.
 	GrantNotCoupled = "not-coupled"
 )
 
@@ -76,6 +77,9 @@ type Grant struct {
 	// Station is the id of the control station that has the grant, and Key the SHA256 fingerprint of the key it is for.
 	Station string `json:"station,omitempty"`
 	Key     string `json:"key,omitempty"`
+	// Coupling is the mark of the coupling the grant is for, empty for one of an earlier release; a removal or a new
+	// invitation ends it.
+	Coupling string `json:"coupling,omitempty"`
 	// AllStacks: the control station may run every action a grant can name on every stack of the instance, also on later
 	// ones. Action and Stack are empty then. Only an instance for a rootless engine has such a grant.
 	AllStacks bool `json:"all_stacks,omitempty"`

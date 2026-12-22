@@ -112,7 +112,7 @@ func TestAGrantOfAControlStationIsReplacedWithItsKey(t *testing.T) {
 
 func TestTheGrantsOfAControlStationEndWithItOrWithTheStack(t *testing.T) {
 	s := filled(t)
-	if gone, err := s.RemoveStations(func(id string) bool { return id == "desk" }); err != nil || len(gone) != 2 {
+	if gone, err := s.RemoveStations(func(g control.Grant) bool { return g.Station == "desk" }); err != nil || len(gone) != 2 {
 		t.Fatalf("gone %+v, %v", gone, err)
 	}
 	if list, _ := s.List(); len(list) != 2 || list[0].Station != "lab" || list[1].User != "u" {
@@ -129,12 +129,12 @@ func TestTheGrantsOfAControlStationEndWithItOrWithTheStack(t *testing.T) {
 
 func TestAGrantOfAControlStationHoldsForItsKeyOnly(t *testing.T) {
 	now := time.Date(2031, 1, 1, 0, 0, 0, 0, time.UTC)
-	key := exampleKey
-	known := Known{Stack: func(s string) bool { return s == "web" }, User: func(uint32) (string, bool) { return "", true }, StationKey: func(id string) string {
+	key, coupling := exampleKey, ""
+	known := Known{Stack: func(s string) bool { return s == "web" }, User: func(uint32) (string, bool) { return "", true }, Station: func(id string) (string, string) {
 		if id != "desk" {
-			return ""
+			return "", ""
 		}
-		return key
+		return key, coupling
 	}}
 	g := stationGrant("desk", "stack.restart", "web")
 	want := func(name string, g control.Grant, reason string) {
@@ -147,6 +147,10 @@ func TestAGrantOfAControlStationHoldsForItsKeyOnly(t *testing.T) {
 	want("other stack", stationGrant("desk", "stack.restart", "gone"), control.GrantStackMissing)
 	want("all stacks", control.Grant{Station: "desk", Key: exampleKey, AllStacks: true}, "")
 	want("not coupled", stationGrant("lab", "stack.restart", "web"), control.GrantNotCoupled)
+	coupling = "second"
+	want("coupled again with the same key", g, control.GrantNotCoupled)
+	g.Coupling = "second"
+	want("made for the new coupling", g, "")
 	key = otherKey
 	want("other key", g, control.GrantKeyChanged)
 	g.Expires = "2030-12-31"

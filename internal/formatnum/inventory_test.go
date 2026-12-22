@@ -68,6 +68,7 @@ var stores = []store{
 	{"schedule", "schedule/file.go", "/etc/qhost/schedule.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"stationrecords", "stationrecords/records.go", "station-orders/<number>.json", "schema", true, number{Const: "recordSchema", Current: 1}},
 	{"stationrecords", "stationrecords/records.go", "station-orders/removed-until.json", "schema", true, number{Const: "markSchema", Current: 1}},
+	{"stationperms", "stationperms/couplings.go", "/etc/qhost-deploy/station-couplings.json", "schema", true, number{Const: "couplingSchema", Current: 1}},
 	{"stationperms", "stationperms/stationperms.go", "/etc/qhost/station-permissions.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true, number{Const: "hostSchema", Current: 1}},
 	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept", 3: "TestStateInFormat3IsReadAndKept", 4: "TestStateInFormat4IsReadAndKept"}}},

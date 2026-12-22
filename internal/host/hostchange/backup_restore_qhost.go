@@ -94,6 +94,7 @@ var otherConfigFiles = map[string]string{
 	qhostConfigDir + "/backup-regular.json":      "switch the regular backup on with 'backup enable'",
 	qhostConfigDir + "/station-permissions.json": "give the permissions of control stations again",
 	qhostConfigDir + "/firewall-containers.nft":  "firewall comes last",
+	deployConfigDir + "/station-couplings.json":  "give the permissions and grants of control stations again",
 	deployConfigDir + "/firewall-ports.json":     "firewall comes last",
 	deployConfigDir + "/firewall-containers.nft": "firewall comes last",
 }

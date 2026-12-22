@@ -33,17 +33,38 @@ func registerStationRunner(reg *kit.Registry, env Env) error {
 		func(ctx context.Context) (deploysetup.Plan, error) { return env.deployHost().PlanStationRunner(ctx) }),
 		kit.Check{ID: "station-permissions", Title: "what the control stations may run without an approval", Area: areaStationRunner,
 			NeedsRoot: true, Run: env.stationPermissions},
+		kit.Check{ID: "station-couplings", Title: "which grants belong to the present control stations", Area: areaStationRunner,
+			NeedsRoot: true, Run: env.stationCouplings},
 		kit.Check{ID: "station-orders", Title: "used orders of the control stations", Area: areaStationRunner,
 			NeedsRoot: true, Run: env.stationOrders})
 }
 
+func (e Env) rootID() (uint32, error) {
+	if e.LookupUser == nil {
+		return 0, nil
+	}
+	return e.LookupUser("root")
+}
+
+func (e Env) stationCouplings(context.Context) ([]kit.Finding, error) {
+	owner, err := e.rootID()
+	if err != nil {
+		return nil, err
+	}
+	if _, err := stationperms.Coupling(filepath.Join(e.Root, stationperms.CouplingsPath), owner, ""); err != nil {
+		return []kit.Finding{{ID: "station-couplings.file", Severity: kit.SeverityError, Subject: stationperms.CouplingsPath,
+			Cause: "no grant of a control station counts and none can be invited: " + e.strip(err),
+			NextStep: "Set the file aside with 'sudo qhost doctor --fix', which keeps it, then grant again with 'qhost grant add'. If the " +
+				"folder is the cause, give it to root and take the right to write from everybody else.",
+			Repair: e.asideRepair(stationperms.CouplingsPath, "")}}, nil
+	}
+	return nil, nil
+}
+
 func (e Env) stationPermissions(context.Context) ([]kit.Finding, error) {
-	owner := uint32(0)
-	if e.LookupUser != nil {
-		var err error
-		if owner, err = e.LookupUser("root"); err != nil {
-			return nil, err
-		}
+	owner, err := e.rootID()
+	if err != nil {
+		return nil, err
 	}
 	finding := func(id, subject string, err error) kit.Finding {
 		return kit.Finding{ID: "station-permissions." + id, Severity: kit.SeverityError, Subject: subject,

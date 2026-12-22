@@ -38,6 +38,15 @@ const rootlessExample = "rootless:example-owner"
 type orderDocker struct {
 	*fakeDocker
 	all atomic.Pointer[[]docker.Container]
+	// looked, when set, is called before each look at one container.
+	looked atomic.Pointer[func()]
+}
+
+func (d *orderDocker) Inspect(ctx context.Context, ref string) (docker.Details, error) {
+	if f := d.looked.Load(); f != nil {
+		(*f)()
+	}
+	return d.fakeDocker.Inspect(ctx, ref)
 }
 
 func (d *orderDocker) List(context.Context) ([]docker.Container, error) {
@@ -55,7 +64,10 @@ type orderRig struct {
 	engine string
 	host   string
 	perms  string
+	marks  string
 	keys   map[string]ssh.Signer
+	// asked, when set, is called when the host keys are read, in the middle of the check of an order.
+	asked atomic.Pointer[func()]
 }
 
 func newStationKey(t *testing.T) ssh.Signer {
@@ -78,7 +90,7 @@ func startOrders(t *testing.T, engine string, opts ...func(*service.Config)) *or
 		t.Fatal(err)
 	}
 	r := &orderRig{dep: &fakeDeployer{}, docker: &orderDocker{fakeDocker: &fakeDocker{details: map[string]docker.Details{}}}, engine: engine,
-		host: ssh.FingerprintSHA256(newStationKey(t).PublicKey()), perms: filepath.Join(etc, "station-permissions.json"),
+		host: ssh.FingerprintSHA256(newStationKey(t).PublicKey()), perms: filepath.Join(etc, "station-permissions.json"), marks: filepath.Join(etc, "station-couplings.json"),
 		keys: map[string]ssh.Signer{"desk": newStationKey(t), "lab": newStationKey(t)}}
 	if engine == "" {
 		r.engine = control.EngineSystem
@@ -87,8 +99,13 @@ func startOrders(t *testing.T, engine string, opts ...func(*service.Config)) *or
 	r.stationRig = startStations(t, engine, append([]func(*service.Config){withRegistry(srv.URL), func(c *service.Config) {
 		c.Docker, c.Deployer = r.docker, r.dep
 		service.StationGate(c, func(g *stationgate.Gate) {
-			g.Permissions = r.perms
-			g.HostKeys = func(context.Context) ([]string, error) { return []string{"SHA256:other", r.host}, nil }
+			g.Permissions, g.Couplings = r.perms, r.marks
+			g.HostKeys = func(context.Context) ([]string, error) {
+				if f := r.asked.Load(); f != nil {
+					(*f)()
+				}
+				return []string{"SHA256:other", r.host}, nil
+			}
 		})
 	}}, opts...)...)
 	for role, home := range r.homes {
@@ -265,6 +282,9 @@ func TestAGrantOfAControlStationRunsItsActionOnItsStackOnly(t *testing.T) {
 	}
 	container := control.StackOrder{Action: control.GrantActionContainerRestart, Stack: "demo-stack", Container: "plain-stack-app-1"}
 	r.refused("a container of another stack", second(r.order("desk", container)), control.CodeOrderNotPermitted)
+	// The engine takes an ID and the start of one too, but each spelling would pass as another order.
+	container.Container = "id-demo-stack-app-1"
+	r.refused("the ID of a container", second(r.order("desk", container)), control.CodeOrderNotPermitted)
 	container.Container = "no-such-container"
 	r.refused("no container", second(r.order("desk", container)), control.CodeOrderNotPermitted)
 	r.refused("another stack", second(r.order("desk", restartOf("plain-stack"))), control.CodeOrderNotPermitted)
@@ -292,6 +312,16 @@ func TestAGrantOfAControlStationRunsItsActionOnItsStackOnly(t *testing.T) {
 	raw, err = r.ask(exampleStationPropose, control.StationRolePropose, "lab", control.StationStackOrdersCommand, nil)
 	if err != nil || json.Unmarshal(raw, &list) != nil || len(list.Orders) != 0 {
 		t.Fatalf("another station sees %s, %v", raw, err)
+	}
+}
+
+// eventually waits until ok answers true.
+func (r *orderRig) eventually(what string, ok func() bool) {
+	r.t.Helper()
+	for deadline := testwait.Deadline(5 * time.Second); !ok(); time.Sleep(10 * time.Millisecond) {
+		if time.Now().After(deadline) {
+			r.t.Fatalf("no %s", what)
+		}
 	}
 }
 

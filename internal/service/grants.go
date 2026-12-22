@@ -36,10 +36,10 @@ type grantService struct {
 	stackSetup func(ctx context.Context, name string) (settings, backup, check bool)
 	// containerStack returns the stack of this instance a container belongs to; nil knows none.
 	containerStack func(ctx context.Context, ref string) (string, bool)
-	// stationKey returns the fingerprint of the key the host holds of a control station of the role propose, empty for none,
-	// and rootless tells that the instance is for a rootless engine.
-	stationKey func(id string) string
-	rootless   bool
+	// station returns the fingerprint of the key the host holds of a control station of the role propose, empty for none, with
+	// the mark of its coupling, and rootless tells that the instance is for a rootless engine.
+	station  func(id string) (key, coupling string)
+	rootless bool
 	// mu keeps a grant from changing while an order of a control station is accepted.
 	mu  sync.Mutex
 	log *slog.Logger

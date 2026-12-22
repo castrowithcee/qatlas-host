@@ -11,10 +11,10 @@ func (s *Store) RemoveStack(stack string) ([]control.Grant, error) {
 	return s.removeAll(func(g control.Grant) bool { return !g.AllStacks && g.Stack == stack })
 }
 
-// RemoveStations deletes every grant of a control station that gone names and returns them. A file without one is not
+// RemoveStations deletes every grant of a control station that gone reports and returns them. A file without one is not
 // written.
-func (s *Store) RemoveStations(gone func(station string) bool) ([]control.Grant, error) {
-	return s.removeAll(func(g control.Grant) bool { return g.Station != "" && gone(g.Station) })
+func (s *Store) RemoveStations(gone func(control.Grant) bool) ([]control.Grant, error) {
+	return s.removeAll(func(g control.Grant) bool { return g.Station != "" && gone(g) })
 }
 
 func (s *Store) removeAll(match func(control.Grant) bool) ([]control.Grant, error) {

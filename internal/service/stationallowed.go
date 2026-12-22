@@ -21,7 +21,11 @@ func (o *stationOrders) handleAllowed(ctx context.Context, raw json.RawMessage) 
 	}
 	owned, _, err := o.eng.ownedStacks()
 	res := control.StationStackAllowedResult{Unanswered: err != nil && len(o.eng.sources()) > 0}
-	rights := o.rights(proposals.SubmitterOf(ctx).Station)
+	holder, err := o.gate.Holder(proposals.SubmitterOf(ctx).Station)
+	if err != nil {
+		return nil, o.refusal(err)
+	}
+	rights := o.rights(holder)
 	restarts := false
 	for _, ref := range owned {
 		st := control.StationStackAllowed{Stack: ref.st.Name}

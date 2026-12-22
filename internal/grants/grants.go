@@ -82,7 +82,9 @@ func CheckFormat(stateDir string) error {
 }
 
 // ofStation reports whether g carries anything of a grant of a control station.
-func ofStation(g control.Grant) bool { return g.Station != "" || g.Key != "" || g.AllStacks }
+func ofStation(g control.Grant) bool {
+	return g.Station != "" || g.Key != "" || g.Coupling != "" || g.AllStacks
+}
 
 // Same reports whether two grants are for the same holder, action and stack, so that only one of them is stored. The key of
 // a control station does not make another grant.
@@ -152,14 +154,14 @@ func (s *Store) List() ([]control.Grant, error) {
 	return d.Grants, nil
 }
 
-// Upsert stores g. A grant that is the same by Same keeps its ID and its origin and takes the user name, the key of the
-// control station and the expiry of g, and replaced is true. A new grant gets a new ID.
+// Upsert stores g. A grant that is the same by Same keeps its ID and its origin and takes the user name, the key and the
+// coupling of the control station and the expiry of g, and replaced is true. A new grant gets a new ID.
 func (s *Store) Upsert(g control.Grant) (stored control.Grant, replaced bool, err error) {
 	_, err = s.store.Update(func(d document) (document, error) {
 		d.Schema = fileSchema
 		for i, x := range d.Grants {
 			if Same(x, g) {
-				d.Grants[i].User, d.Grants[i].Key, d.Grants[i].Expires = g.User, g.Key, g.Expires
+				d.Grants[i].User, d.Grants[i].Key, d.Grants[i].Coupling, d.Grants[i].Expires = g.User, g.Key, g.Coupling, g.Expires
 				stored, replaced = d.Grants[i], true
 				return d, nil
 			}
@@ -218,9 +220,9 @@ type Known struct {
 	Stack func(string) bool
 	// User returns the name the user ID has and false for nobody.
 	User func(uint32) (string, bool)
-	// StationKey returns the SHA256 fingerprint of the key the host holds of a control station of the role propose, empty for
-	// none.
-	StationKey func(id string) string
+	// Station returns the SHA256 fingerprint of the key the host holds of a control station of the role propose, empty for
+	// none, and the mark of its coupling.
+	Station func(id string) (key, coupling string)
 }
 
 // Invalid returns why g does not hold at now, one of the control.Grant reasons, or "" for a valid grant. The
@@ -241,11 +243,11 @@ func Invalid(g control.Grant, now time.Time, known Known) string {
 		}
 		return ""
 	}
-	switch key := known.StationKey(g.Station); key {
-	case g.Key:
-		return ""
-	case "":
+	switch key, coupling := known.Station(g.Station); {
+	case key == "" || key == g.Key && coupling != g.Coupling:
 		return control.GrantNotCoupled
+	case key != g.Key:
+		return control.GrantKeyChanged
 	}
-	return control.GrantKeyChanged
+	return ""
 }

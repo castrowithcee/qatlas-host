@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 
@@ -46,6 +47,8 @@ type stationOrders struct {
 	// lookup finds the commands an order stands for and own the containers of the stacks; both are set before run.
 	lookup func(command string) (control.Command, bool)
 	own    func(ctx context.Context) ([]docker.Container, error)
+	// open tells whether the instance answers control stations at all; set before run.
+	open func() bool
 	// server runs and records them, base ends with the service; both are set by begin.
 	server  *server
 	base    context.Context
@@ -74,18 +77,35 @@ func newStationOrders(cfg Config, eng *sourceSet, accounts stationkeys.Accounts,
 	if cfg.StateDir != "" {
 		o.records.Dir = filepath.Join(cfg.StateDir, stationOrdersDir)
 	}
-	g.stationKey, g.rootless = o.stationKey, rootlessEngine(cfg.Engine)
+	g.station, g.rootless = o.station, rootlessEngine(cfg.Engine)
 	return o
 }
 
-// stationKey returns the fingerprint of the key the host holds of a control station of the role propose; any doubt about
-// the key file means none.
-func (o *stationOrders) stationKey(id string) string {
-	key, err := o.gate.Key(id)
+// station returns the fingerprint of the key the host holds of a control station of the role propose with the mark of its
+// coupling; any doubt about a file means none.
+func (o *stationOrders) station(id string) (key, coupling string) {
+	holder, err := o.gate.Holder(id)
 	if err != nil {
 		o.log.Warn("the key file of the control stations cannot be used; none of their grants counts", "error", err.Error())
+		return "", ""
 	}
-	return key
+	return o.coupled(holder)
+}
+
+// coupled returns the key of h with the mark of its coupling, no key when the marks cannot be used.
+func (o *stationOrders) coupled(h stationgate.Holder) (key, coupling string) {
+	coupling, err := o.gate.Coupling(h.ID)
+	if err != nil {
+		o.log.Warn("the couplings of the control stations cannot be used; none of their grants counts", "error", err.Error())
+		return "", ""
+	}
+	return h.Key, coupling
+}
+
+// coupledAgain reports whether the control station of g was removed or invited since, which its mark proves.
+func (o *stationOrders) coupledAgain(g control.Grant) bool {
+	mark, err := o.gate.Coupling(g.Station)
+	return err == nil && mark != "" && mark != g.Coupling
 }
 
 // commands are the commands about orders for a control station of the role propose.
@@ -115,16 +135,17 @@ func orderedStack(raw json.RawMessage) []string {
 	return nil
 }
 
-// accepted is a checked order with the grant it runs under.
+// accepted is a checked order with the station that signed it and the grant it runs under.
 type accepted struct {
 	stationorder.Order
+	holder stationgate.Holder
 	target control.StackOrder
 	grant  control.Grant
 }
 
 // permitted returns the order in data if station signed it for this host and this deploy service and may run it right now.
 func (o *stationOrders) permitted(ctx context.Context, station string, data []byte) (accepted, error) {
-	order, err := o.gate.Open(ctx, data)
+	order, holder, err := o.gate.Open(ctx, data)
 	if err != nil {
 		return accepted{}, err
 	}
@@ -135,21 +156,36 @@ func (o *stationOrders) permitted(ctx context.Context, station string, data []by
 	if !ok || target.Engine != o.engine {
 		return accepted{}, errOrderTarget
 	}
-	grant, ok := o.rights(station)(target.Action, target.Stack)
+	grant, ok := o.rights(holder)(target.Action, target.Stack)
 	if !ok || !o.eng.hasStack(target.Stack) {
 		return accepted{}, stationgate.ErrNotAllowed
 	}
-	return accepted{order, target, grant}, nil
+	return accepted{order, holder, target, grant}, nil
 }
 
-// rights reads once what station may run right now and returns the grant for an action on a stack. A permission of the
-// host counts as one without an ID.
-func (o *stationOrders) rights(station string) func(action, stack string) (control.Grant, bool) {
-	held := o.grants.heldBy(station)
+// stands reports whether the control station that signed the order still may give it, by the key that signed it. An accepted
+// order asks this again before each thing it begins, since it can wait long for its turn.
+func (o *stationOrders) stands(a accepted) bool {
+	now, err := o.gate.Holder(a.holder.ID)
+	if err != nil || now.Key != a.holder.Key {
+		return false
+	}
+	_, ok := o.rights(now)(a.target.Action, a.target.Stack)
+	return ok
+}
+
+// rights reads once what h may run right now and returns the grant for an action on a stack. A permission of the host counts
+// as one without an ID. Nothing is read of the key file: what holds is held against the key of h.
+func (o *stationOrders) rights(h stationgate.Holder) func(action, stack string) (control.Grant, bool) {
+	if !o.open() {
+		return func(string, string) (control.Grant, bool) { return control.Grant{}, false }
+	}
+	key, coupling := o.coupled(h)
+	held := o.grants.heldBy(h.ID, key, coupling)
 	group := map[string]bool{}
 	if o.gate.Permissions != "" {
 		for _, action := range control.GrantActions {
-			allowed, err := o.gate.Allowed(station, action)
+			allowed, err := o.gate.Allowed(h, action)
 			if err != nil {
 				o.log.Warn("the permissions of the control stations cannot be used; none counts", "error", err.Error())
 				break
@@ -164,7 +200,7 @@ func (o *stationOrders) rights(station string) func(action, stack string) (contr
 				return g, true
 			}
 		}
-		return control.Grant{Station: station, Action: action, Stack: stack}, group[action]
+		return control.Grant{Station: h.ID, Action: action, Stack: stack}, group[action]
 	}
 }
 
@@ -206,7 +242,7 @@ func (o *stationOrders) accept(ctx context.Context, station string, data []byte)
 		return none, err
 	}
 	command, args := requestOf(order.target)
-	if action, stack, ok := o.grants.narrow(ctx, command, args); !ok || action != order.target.Action || stack != order.target.Stack {
+	if action, stack, ok := o.grants.narrow(ctx, command, args); !ok || action != order.target.Action || stack != order.target.Stack || !o.named(ctx, order.target) {
 		return none, stationgate.ErrNotAllowed
 	}
 	handler, ok := o.lookup(command)
@@ -225,14 +261,24 @@ func (o *stationOrders) accept(ctx context.Context, station string, data []byte)
 		return none, err
 	}
 	res := claimed.Rec.Answer()
-	o.running.Go(func() { o.carryOut(claimed, order.grant, command, handler.Handle, args) })
+	o.running.Go(func() { o.carryOut(claimed, order, command, handler.Handle, args) })
 	return res, nil
 }
 
+// named reports whether the container of t, if it has one, is the exact name of a container of the stack. The engine also
+// takes an ID or the start of one, and each spelling would be another order to the gap between two of the same.
+func (o *stationOrders) named(ctx context.Context, t control.StackOrder) bool {
+	if t.Container == "" {
+		return true
+	}
+	own, err := o.own(ctx)
+	return err == nil && slices.ContainsFunc(own, func(ct docker.Container) bool { return ct.Name == t.Container && ct.Labels[projectLabel] == t.Stack })
+}
+
 // carryOut runs the request of a claimed order and stores and records how it went.
-func (o *stationOrders) carryOut(c *stationrecords.Claimed, g control.Grant, command string, handle control.Handler, args json.RawMessage) {
-	start := time.Now()
-	ctx := engine.OrderedBy(withGrant(o.base, g), "the control station "+g.Station)
+func (o *stationOrders) carryOut(c *stationrecords.Claimed, order accepted, command string, handle control.Handler, args json.RawMessage) {
+	start, g := time.Now(), order.grant
+	ctx := engine.OrderedBy(withGrant(o.base, g), "the control station "+g.Station, func() bool { return o.stands(order) })
 	state, reason, code := orderOutcome(g.Action, o.server.run(ctx, handle, args))
 	if state != control.StationOrderDone && o.base.Err() != nil {
 		state, reason, code = control.StationOrderUnclear, "", control.CodeOrderUnclear
@@ -347,7 +393,7 @@ const codeOrderFailed = "action-failed"
 var orderRefusals = map[string]bool{
 	control.CodeRunActive: true, control.CodeBusy: true, control.CodeLocalChanges: true, control.CodeNoSuchStack: true, control.CodeUnreadable: true,
 	control.CodeNoRepo: true, control.CodePaused: true, control.CodePinned: true, control.CodeStackStopped: true, control.CodeNameCollision: true,
-	control.CodeNotUpdatable: true, control.CodeNotRoot: true, control.CodeNotFound: true, control.CodeGitUnsafe: true, control.CodeNoDeployer: true,
+	control.CodeNotUpdatable: true, control.CodeNotRoot: true, control.CodeNotFound: true, control.CodeGitUnsafe: true, control.CodeNoDeployer: true, control.CodeOrderNotPermitted: true,
 }
 
 // checkedAll reports whether the registries answered for every version of the stack.
@@ -375,7 +421,13 @@ func updateOutcome(raw json.RawMessage) (state, reason, code string) {
 	case len(res.Stacks[0].Steps) == 0:
 		return control.StationOrderDone, control.OrderReasonNothing, ""
 	}
-	for _, step := range res.Stacks[0].Steps {
+	for i, step := range res.Stacks[0].Steps {
+		switch {
+		case step.Result == "" && step.Error == "" && i == 0: // not begun: the order did not stand any more
+			return control.StationOrderFailed, control.OrderReasonRefused, control.CodeOrderNotPermitted
+		case step.Result == "" && step.Error == "":
+			return control.StationOrderFailed, "", control.CodeOrderNotPermitted
+		}
 		if step.Result != engine.ResultSucceeded {
 			return control.StationOrderFailed, "", codeOrderFailed
 		}

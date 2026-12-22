@@ -208,6 +208,10 @@ func runStationRemove(id, role string, ops fileOps) error {
 	if !stationIDPattern.MatchString(id) {
 		return errors.New("the id of the control station is not valid")
 	}
+	// A file that cannot be used keeps nobody from removing a station: no grant counts by it.
+	if err := renewCoupling(id); err != nil && !couplingsUnusable(err) {
+		return err
+	}
 	return rewriteStationKeys(ops, role, func(old []byte) ([]byte, error) {
 		kept, n := removeStationLines(old, id)
 		if n == 0 {

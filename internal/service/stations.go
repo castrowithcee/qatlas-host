@@ -80,7 +80,7 @@ func (s *stationService) register(r *control.Registry, stateDir string) (err err
 	if s.access, err = openStationAccess(stateDir); err != nil {
 		return err
 	}
-	s.orders.lookup = r.Lookup
+	s.orders.lookup, s.orders.open = r.Lookup, s.open
 	return errors.Join(registerHandoverCommands(r, s.handovers), r.Register(control.StationAccessShowCommand, reading(s.handleAccessShow)),
 		r.Register(control.StationAccessSetCommand, changing(s.handleAccessSet)))
 }

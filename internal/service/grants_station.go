@@ -10,7 +10,7 @@ import (
 
 // known is what the grants are held against, read at every question.
 func (g *grantService) known() grants.Known {
-	return grants.Known{Stack: g.stackKnown, User: g.nameOf, StationKey: g.stationKey}
+	return grants.Known{Stack: g.stackKnown, User: g.nameOf, Station: g.station}
 }
 
 // stationGrant returns the grant a asks for a control station. The key is the one a person read on the control station; a
@@ -36,7 +36,8 @@ func (g *grantService) stationGrant(a control.GrantAddArgs, now time.Time) (cont
 	} else if err := g.checkShape(a.Action, a.Stack, a.Expires, now); err != nil {
 		return control.Grant{}, err
 	}
-	switch key := g.stationKey(a.Station); key {
+	key, coupling := g.station(a.Station)
+	switch key {
 	case a.Key:
 	case "":
 		return control.Grant{}, control.NewError(control.CodeNoSuchStation, "no single control station of the role propose has this id")
@@ -44,20 +45,22 @@ func (g *grantService) stationGrant(a control.GrantAddArgs, now time.Time) (cont
 		return control.Grant{}, control.NewError(control.CodeStationKey,
 			"this host holds another key of the control station; read the fingerprint again on the control station itself, and remove and invite it again if it still differs")
 	}
-	return control.Grant{Station: a.Station, Key: a.Key, AllStacks: a.AllStacks, Action: a.Action, Stack: a.Stack}, nil
+	return control.Grant{Station: a.Station, Key: a.Key, Coupling: coupling, AllStacks: a.AllStacks, Action: a.Action, Stack: a.Stack}, nil
 }
 
-// heldBy returns the valid grants of the control station; a file that cannot be read holds none. One for all stacks counts
-// for a rootless engine only.
-func (g *grantService) heldBy(station string) []control.Grant {
+// heldBy returns the grants of the control station that hold for the key and the coupling; a file that cannot be read holds
+// none. One for all stacks counts for a rootless engine only.
+func (g *grantService) heldBy(station, key, coupling string) []control.Grant {
 	list, err := g.store.List()
 	if err != nil {
 		g.log.Warn("the grants file cannot be read; no grant counts", "error", printable(err.Error()))
 		return nil
 	}
+	known := g.known()
+	known.Station = func(string) (string, string) { return key, coupling }
 	var held []control.Grant
 	for _, x := range list {
-		if x.Station == station && (g.rootless || !x.AllStacks) && grants.Invalid(x, g.now(), g.known()) == "" {
+		if x.Station == station && (g.rootless || !x.AllStacks) && grants.Invalid(x, g.now(), known) == "" {
 			held = append(held, x)
 		}
 	}
@@ -70,8 +73,8 @@ func (g *grantService) hasStations() bool {
 	return slices.ContainsFunc(list, func(x control.Grant) bool { return x.Station != "" })
 }
 
-// endStations removes the grants of every control station that gone names, so one that gets the same id later has none.
-func (g *grantService) endStations(gone func(id string) bool) error {
+// endStations removes every grant of a control station that gone reports, so one that gets the same id later has none.
+func (g *grantService) endStations(gone func(control.Grant) bool) error {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	list, err := g.store.RemoveStations(gone)

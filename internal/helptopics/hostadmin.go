@@ -98,7 +98,7 @@ Actions (a secret input is marked with stdin):
   firewall.takeover-setup <nftables|iptables|plesk> [panel-stops-leading] <port>/<tcp|udp>...  (step 1 of taking the firewall over into ufw: turns ufw on with the ports the other firewall lets in)
   firewall.takeover-other-off <nftables|iptables|plesk> [panel-stops-leading]  (step 2: turns the other firewall off; only with --revert-after)
   security.accept <finding-id> <reason>, security.unaccept <finding-id>  (accepts a finding of the security assessment on purpose, or counts it again; see 'qhost help security-assessment')
-  state.set-aside <file> <file>.aside-<UTC time stamp>  (only stored state files of the deploy service and the webhook receiver and /etc/qhost/station-permissions.json; run by qhost doctor --fix)
+  state.set-aside <file> <file>.aside-<UTC time stamp>  (only stored state files of the deploy service and the webhook receiver, /etc/qhost/station-permissions.json and /etc/qhost-deploy/station-couplings.json; run by qhost doctor --fix)
   backup.add-target <name> <kind> [key=value]...  (stdin: JSON {"key": "...", "confirm": "<last group of the key>", "access": {...}}; run by qhost backup target add)
   backup.attach-target <name> <kind> [key=value]...  (stdin: JSON {"key": "...", "access": {...}}; run by qhost backup target add --existing: uses a repository that exists, creates none; not proposable)
   backup.check-target <name>, backup.list-snapshots <name>, backup.show-key <name>, backup.remove-target <name>  (run by qhost backup target check, snapshots, show-key and remove)

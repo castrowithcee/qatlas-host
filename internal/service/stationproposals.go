@@ -138,7 +138,9 @@ func (s *stationService) endRemovedStations() {
 		}
 	}
 	gone := func(id string) bool { return !slices.Contains(listed, id) }
-	err = errors.Join(s.handovers.EndStations(gone), s.orders.grants.endStations(gone))
+	err = errors.Join(s.handovers.EndStations(gone), s.orders.grants.endStations(func(g control.Grant) bool {
+		return gone(g.Station) || s.orders.coupledAgain(g)
+	}))
 	for _, id := range ids {
 		if gone(id) {
 			err = errors.Join(err, s.proposals.EndStation(id))
