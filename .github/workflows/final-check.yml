@@ -39,8 +39,12 @@ jobs:
         # stack-move, stack-handover, rootless-move and rootless-handover need only install and start further hosts with
         # engines of their own, so each has a part of its own.
         # A part with host runs on the simulated Rocky Linux host of that release and only sections of
-        # scenario_rhel; the test needs every one of them on both releases. The backups and host-tui need only install and
-        # have a part of their own.
+        # scenario_rhel; the test needs every one of them by name on both releases, also one that another section
+        # needs. The backups and host-tui need only install and have a part of their own. The other Rocky parts are
+        # cut by the same run times plus the slower build of the host, at most about 27 min each: heal with rootless,
+        # tui-proposals, proxy-network and stack-remove, whose units run while heal waits; update, window and
+        # first-setup; source-git with the sources before it; access, tui-sudo and the small sections; selfupdate,
+        # control and uninstall, which bring backups and rootless with them.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -71,10 +75,10 @@ jobs:
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker traefik-routes fail2ban crowdsec
+            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker docker-stack traefik-routes fail2ban crowdsec
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker traefik-routes fail2ban crowdsec
+            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker docker-stack traefik-routes fail2ban crowdsec
           - part: e2e-rocky9-backups
             host: rocky9
             sections: backups backup-archive
@@ -87,6 +91,36 @@ jobs:
           - part: e2e-rocky10-tui
             host: rocky10
             sections: host-tui
+          - part: e2e-rocky9-access
+            host: rocky9
+            sections: access tui-sudo host-key host-resources profiles
+          - part: e2e-rocky10-access
+            host: rocky10
+            sections: access tui-sudo host-key host-resources profiles
+          - part: e2e-rocky9-heal
+            host: rocky9
+            sections: base instance deploy heal rootless tui-proposals proxy-network stack-remove
+          - part: e2e-rocky10-heal
+            host: rocky10
+            sections: base instance deploy heal rootless tui-proposals proxy-network stack-remove
+          - part: e2e-rocky9-first-setup
+            host: rocky9
+            sections: update window first-setup
+          - part: e2e-rocky10-first-setup
+            host: rocky10
+            sections: update window first-setup
+          - part: e2e-rocky9-sources
+            host: rocky9
+            sections: sources source-local source-git
+          - part: e2e-rocky10-sources
+            host: rocky10
+            sections: sources source-local source-git
+          - part: e2e-rocky9-selfupdate
+            host: rocky9
+            sections: selfupdate control uninstall
+          - part: e2e-rocky10-selfupdate
+            host: rocky10
+            sections: selfupdate control uninstall
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

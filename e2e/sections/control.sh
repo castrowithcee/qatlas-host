@@ -171,6 +171,8 @@ scenario_control_pairing() {
 		sudo sh /tmp/install.sh && rm -f /tmp/install.sh' >/dev/null 2>&1 || fail 'the installer failed on the second host'
 	wait_for 'the host service of the second host' 30 docker exec "$cp_station" sh -c 'ls /run/qhost | grep -q sock'
 	wait_for 'the host service of the second host to serve' 30 docker exec "$cp_station" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
+	# dnf counts updates only from a source it has read once, which the fresh host cannot do without the internet.
+	case $host_os in rocky*) (host=$cp_station && packages_provide_updates) || fail 'cannot set the local package source up on the second host' ;; esac
 
 	step 'an invitation on the first host adds one single-use line to the key file and no station'
 	token=$(station_invite --id "$cp_id") || fail "the invitation failed: $(cat "$work/invite.err")"
@@ -508,7 +510,12 @@ scenario_control_keys() {
 	docker exec "$host" test -e /etc/qhost/backup.json || ck_list=1
 	docker exec "$host" test -e /etc/credstore.encrypted || ck_creds=1
 	if [ -n "$ck_restic" ]; then
-		docker exec "$host" sh -c 'dpkg -i /srv/e2e-apt/pool/updates/restic_*.deb' >/dev/null || fail 'cannot install restic on the first host'
+		# On Rocky the package of the copy of EPEL, without the source, whose key is not imported.
+		case $host_os in
+		rocky*) ck_install='rpm -i --nosignature /srv/e2e-epel/pub/epel/*/Everything/*/restic-*.rpm' ;;
+		*) ck_install='dpkg -i /srv/e2e-apt/pool/updates/restic_*.deb' ;;
+		esac
+		docker exec "$host" sh -c "$ck_install" >/dev/null || fail 'cannot install restic on the first host'
 	fi
 
 	step 'a backup target set up on the first host has its key encrypted for the station, which the sentence names'
@@ -560,6 +567,9 @@ scenario_control_keys_end() {
 	docker exec "$host" rm -rf "$ck_repo" "$ck_file" || fail 'cannot remove the repository of the target'
 	if [ -n "$ck_list" ]; then docker exec "$host" rm -f /etc/qhost/backup.json; fi
 	if [ -n "$ck_creds" ]; then docker exec "$host" rmdir /etc/credstore.encrypted || fail 'the folder of the credentials is not empty'; fi
-	if [ -n "$ck_restic" ]; then docker exec "$host" dpkg -P restic >/dev/null || fail 'cannot remove restic from the first host'; fi
+	if [ -n "$ck_restic" ]; then
+		case $host_os in rocky*) ck_remove='rpm -e restic' ;; *) ck_remove='dpkg -P restic' ;; esac
+		docker exec "$host" sh -c "$ck_remove" >/dev/null || fail 'cannot remove restic from the first host'
+	fi
 	log "scenario: the station $cp_id kept the key of $ck_target, showed it after the swap of its SSH key and after the target was gone"
 }

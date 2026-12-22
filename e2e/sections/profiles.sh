@@ -64,8 +64,10 @@ pf_undo() {
 # pf_drift proves the comparison of the base profile, which wants automatic updates, with the host, which has them off.
 pf_drift() {
 	step 'qhost profile compare names the automatic updates as a difference with the change that fixes it'
-	pf_timer=apt-daily-upgrade.timer
-	pf_conf=/etc/apt/apt.conf.d/52qhost-unattended-upgrades
+	case $host_os in
+	rocky*) pf_timer=dnf-automatic.timer pf_conf=/etc/dnf/qhost-automatic.conf ;;
+	*) pf_timer=apt-daily-upgrade.timer pf_conf=/etc/apt/apt.conf.d/52qhost-unattended-upgrades ;;
+	esac
 	docker exec "$host" test ! -e "$pf_conf" || fail "$pf_conf exists before the section"
 	out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
 	printf '%s' "$out" | jq -e '.[] | select(.block == "updates") | .status == "differs" and .layer == "base" and .steps[0].action == "updates.auto-setup"' >/dev/null ||
