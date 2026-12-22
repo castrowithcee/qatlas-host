@@ -90,24 +90,46 @@ check_web_host() {
 	log 'the collection Web host, Caddy and Traefik were set up, answered and removed'
 }
 
+# web_module_loaded succeeds when the WireGuard module of the VM is loaded.
+web_module_loaded() {
+	vm 'test -d /sys/module/wireguard'
+}
+
 # check_netbird installs the recipe NetBird without a setup key, which needs no account: the client starts confined with
 # the capabilities of its stack, and the check does in its container what a connected client does with the kernel, a
 # WireGuard interface and a rule of netfilter. A refusal goes to the violations, next to the denials of the audit log.
-# Without a key the client joins no network, so a connection is not proven. It runs last, so that the WireGuard module
-# is loaded only if an earlier step needed it; the log says whether it was.
+# On Rocky Linux 9 the recipe loads the WireGuard module on the host, because a confined container may not, and writes
+# the file that loads it at boot; the check unloads the module and has systemd read that file again, as at boot. On
+# Rocky Linux 10 it writes no such file. Without a key the client joins no network, so a connection is not proven.
 check_netbird() {
-	log 'installing the recipe netbird in the VM'
+	file=/etc/modules-load.d/qhost-wireguard.conf
+	log "installing the recipe netbird in the VM; WireGuard module before: $(web_module_loaded && echo loaded || echo not loaded)"
 	web_software 'install netbird'
+	if [ "$rocky" = 9 ]; then
+		vm "test -f $file" || fail "the recipe netbird did not write $file"
+		web_module_loaded || fail 'the recipe netbird did not load the WireGuard module'
+	else
+		vm "test ! -e $file" || fail "the recipe netbird wrote $file on Rocky Linux $rocky"
+	fi
 	nb="\$(docker ps -q --filter label=com.docker.compose.project=netbird --filter status=running)"
 	wait_vm 'the client of NetBird' 120 "test -n \"$nb\""
 	label=$(vm "docker inspect --format '{{.ProcessLabel}}' $nb") || fail 'cannot read the label of the container of NetBird'
 	case $label in *:container_t:*) ;; *) fail "the container of NetBird does not run confined as container_t: $label" ;; esac
-	log "NetBird runs confined as $label; WireGuard module before the check: $(vm 'test -d /sys/module/wireguard && echo loaded || echo not loaded')"
 	if out=$(vm "docker exec $nb sh -ec 'ip link add qhoste2e type wireguard; ip link del qhoste2e
 		iptables -N QHOSTE2E; iptables -X QHOSTE2E' 2>&1"); then
-		log 'the container of NetBird makes a WireGuard interface and a netfilter chain'
+		log "NetBird runs confined as $label, and its container makes a WireGuard interface and a netfilter chain"
 	else
 		printf 'NetBird cannot make a WireGuard interface or a netfilter chain in its container: %s\n' "$out" >>"$work/violations"
 	fi
 	web_remove netbird
+	vm "test ! -e $file" || fail "the removal of netbird left $file"
+	[ "$rocky" = 9 ] || return 0
+	# The removal unloads no module; an install after it writes the file again.
+	web_module_loaded || fail 'the removal of netbird unloaded the WireGuard module'
+	web_software 'install netbird'
+	vm 'modprobe -r wireguard' || fail 'cannot unload the WireGuard module'
+	vm 'systemctl restart systemd-modules-load.service' || fail 'systemd cannot load the modules of modules-load.d'
+	web_module_loaded || fail "systemd did not load the WireGuard module of $file"
+	web_remove netbird
+	log 'the WireGuard module is loaded at boot through the file of the recipe'
 }

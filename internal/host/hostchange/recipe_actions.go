@@ -224,6 +224,8 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{spacePart(st, values)}, nil
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
+	case recipe.KernelModule:
+		return a.moduleParts(st, values, files)
 	case recipe.Stack:
 		return a.stackOrProxyInstallParts(rec, values, run.enableDeploy, files)
 	case recipe.CrowdSecReader:
@@ -274,6 +276,12 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 			parts = append(parts, ps...)
 		case recipe.Space:
 			parts = append(parts, spacePart(st, values))
+		case recipe.KernelModule:
+			ps, err := a.moduleParts(st, values, files)
+			if err != nil {
+				return Plan{}, err
+			}
+			parts = append(parts, ps...)
 		case recipe.Service:
 			restarts = append(restarts, restartPart(st.Unit))
 		case recipe.TailscaleUp:
@@ -334,10 +342,12 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 // removeParts are the parts that undo the blocks of the recipe, and the closing sentence of the action.
 func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun, files *recipeFiles) ([]recipePart, string, error) {
 	if _, ok := rec.Stack(); ok {
+		const stays = "The volumes and the data the stack keeps in its folder stay, and so does its folder."
 		if p, isProxy := proxyOf(rec.Name); isProxy {
-			return proxyRemoveParts(rec, p, files), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
+			return proxyRemoveParts(rec, p, files), stays, nil
 		}
-		return stackRemoveParts(rec, files), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
+		modules, err := a.moduleRemoveParts(rec, files)
+		return append(stackRemoveParts(rec, files), modules...), stays, err
 	}
 	var parts []recipePart
 	for _, s := range rec.Steps {
