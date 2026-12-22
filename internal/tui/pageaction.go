@@ -17,10 +17,8 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch m.area {
 	case areaSystem:
 		return m.systemAction(id)
-	case areaProposals:
-		if m.pv.open {
-			return m.proposalAction(id)
-		}
+	case areaProposals, areaInbox:
+		return m.proposalsPageAction(id)
 	case areaSettings:
 		return m.settingsAction(id)
 	case areaDetail:
@@ -56,7 +54,7 @@ func (m *Model) ownAreaAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case areaBackups:
 		return m.backupsAction(id)
 	case areaControl:
-		return m.controlAction(id)
+		return m.ctl.Action(id)
 	case areaChanges:
 		return m.changesPageAction(id)
 	}

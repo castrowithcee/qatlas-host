@@ -58,7 +58,7 @@ jobs:
           GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -o /dev/null .
           GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -o /dev/null .
 
-  # The program for macOS holds the commands of a control station only. It is vetted and tested on a macOS runner for
+  # The program for macOS holds the commands and the interface of a control station only. It is vetted and tested on a macOS runner for
   # the packages it contains, which scripts/test-run does not run there, and then called as built.
   macos:
     name: macos

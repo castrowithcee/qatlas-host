@@ -4,6 +4,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The texts of Host > Control stations. Ids and fingerprints come from the host service and are escaped where
@@ -22,8 +23,8 @@ const (
 	textStationStale     kittui.TextID = "stations.stale"
 	textStationNever     kittui.TextID = "stations.never"
 	textAskStationRemove kittui.TextID = "ask.stationremove"
-	textRoleRead         kittui.TextID = "stations.roleread"
-	textRolePropose      kittui.TextID = "stations.rolepropose"
+	textRoleRead                       = tuiparts.TextRoleRead
+	textRolePropose                    = tuiparts.TextRolePropose
 )
 
 // stationKeyFiles names the key files of both roles.
@@ -49,8 +50,7 @@ func stationEnglish() map[kittui.TextID]string {
 		textStationNoChannel: "The control stations cannot be read here: the interface does not reach the host service.",
 		textStationStale:     "The host changed since the list was read. Press {reload} to read it again.",
 		textStationNever:     "never",
-		textRoleRead:         "read",
-		textRolePropose:      "propose",
+
 		textAskStationRemove: "Remove control station %s? Its line leaves %s, so its key is not accepted any more and a session that is open ends.",
 	}
 }
@@ -71,8 +71,7 @@ func stationGerman() map[kittui.TextID]string {
 		textStationNoChannel: "Die Leitstellen lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
 		textStationStale:     "Der Host hat sich geändert, seit die Liste gelesen wurde. Drücke {reload}, um sie neu zu lesen.",
 		textStationNever:     "nie",
-		textRoleRead:         "lesen",
-		textRolePropose:      "anfragen",
+
 		textAskStationRemove: "Leitstelle %s entfernen? Ihre Zeile verschwindet aus %s, ihr Schlüssel wird nicht mehr angenommen und eine offene Sitzung endet.",
 	}
 }

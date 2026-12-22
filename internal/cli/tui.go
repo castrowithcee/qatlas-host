@@ -149,29 +149,36 @@ func newTUICommand() *cobra.Command {
 			"the defaults. Change them in Platform > General (theme, start area, language, icons and mouse)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
 		Args: cobra.NoArgs,
-		RunE: func(c *cobra.Command, _ []string) error {
-			in, out, ok := terminalStreams(c.OutOrStdout())
-			if !ok {
-				return usageFailure("the terminal interface needs a terminal on standard input and standard output",
-					"Run 'qhost tui' in a terminal, or use the commands such as 'qhost status' in scripts.")
-			}
-			backend := newEngineBackend().withVersion(version)
-			// The interface refuses before it takes the terminal, so missing rights fail as every channel command
-			// does. A deploy service that does not answer is no failure: it is the case where the interface is
-			// needed. It shows the cause in the areas that need the service and offers the setup or the repair.
-			if _, err := backend.Status(client.WithCaller(client.WithOrigin(c.Context(), control.OriginTUI), true, false)); err != nil && !deployUnanswered(err) {
-				if handled, failed := regroup(err, c.ErrOrStderr()); handled {
-					return failed
-				}
-				return failureOf(err)
-			}
-			opts, err := interfaceOptions(backend, in, out)
-			if err != nil {
-				return err
-			}
-			return startInterface(opts, "qhost tui")
-		},
+		RunE: func(c *cobra.Command, _ []string) error { return openInterface(c) },
 	}
+}
+
+// openInterface opens the interface of the host, or first that of the own control station of a person where qhost does
+// not administer this computer.
+func openInterface(c *cobra.Command) error {
+	in, out, ok := terminalStreams(c.OutOrStdout())
+	if !ok {
+		return usageFailure("the terminal interface needs a terminal on standard input and standard output",
+			"Run 'qhost tui' in a terminal, or use the commands such as 'qhost status' in scripts.")
+	}
+	if host, err := openStationInterface(in, out); err != nil || !host {
+		return err
+	}
+	backend := newEngineBackend().withVersion(version)
+	// The interface refuses before it takes the terminal, so missing rights fail as every channel command
+	// does. A deploy service that does not answer is no failure: it is the case where the interface is
+	// needed. It shows the cause in the areas that need the service and offers the setup or the repair.
+	if _, err := backend.Status(client.WithCaller(client.WithOrigin(c.Context(), control.OriginTUI), true, false)); err != nil && !deployUnanswered(err) {
+		if handled, failed := regroup(err, c.ErrOrStderr()); handled {
+			return failed
+		}
+		return failureOf(err)
+	}
+	opts, err := interfaceOptions(backend, in, out)
+	if err != nil {
+		return err
+	}
+	return startInterface(opts, "qhost tui")
 }
 
 // interfaceOptions are the options of the terminal interface on the terminal in and out, with the preferences of

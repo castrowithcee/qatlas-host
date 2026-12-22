@@ -18,7 +18,7 @@ func (m *Model) pageButtons() []kittui.Hint {
 		m.input() == kittui.InputText, m.shownBrowser() != nil:
 		return nil
 	case m.area == areaControl:
-		return m.controlHints()
+		return m.ctl.Hints()
 	case m.area == areaChanges:
 		return m.changesPageHints()
 	}
@@ -54,8 +54,8 @@ func (m *Model) areaButtons() []kittui.Hint {
 		return m.containerButtons()
 	case m.area == areaRuns:
 		return m.runsButtons()
-	case m.area == areaProposals && m.pv.open:
-		return m.proposalButtons()
+	case m.proposalsPage():
+		return m.proposalsPageButtons()
 	case m.area == areaSettings:
 		return m.settingsButtons()
 	case m.area == areaSystem:

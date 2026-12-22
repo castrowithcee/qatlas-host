@@ -16,6 +16,8 @@ Bei einem offenen Vorschlag für Stack-Einstellungen oder ein Wartungsfenster st
 - {reload} liest den Vorschlag neu.
 - {back} führt zurück zur Liste.
 
+Nach einer Entscheidung öffnet sich der nächste offene Vorschlag der Liste. Ist keiner mehr offen, schließt die Ansicht mit einem Satz.
+
 Bei einer Stack-Aktion Update von einer Leitstelle listet die Wirkung die Variable mit der geltenden und der Version, die das Update setzen würde, wie die gespeicherte Update-Prüfung sie jetzt anbietet. Bietet sie keine an, wird die Freigabe verweigert. Die Wirkung wird nur gelesen, nie angewendet. Lies jeden Wert, besonders einen Backup-Befehl, der später auf dem Host läuft.
 Ohne Root wird die Wirkung eines Stack-Ordners erst bei der Freigabe berechnet, und das sudo-Passwort wird dann gefragt.
 {approve} und {reject} werden mit einem Hinweis abgewiesen, wenn der Vorschlag nicht mehr offen ist oder diese Version ihn nicht freigeben kann. Ist der Inhalt nicht lesbar oder kann diese Version die Art nicht zeigen, sagt der Bildschirm das.

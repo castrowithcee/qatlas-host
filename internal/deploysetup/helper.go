@@ -18,41 +18,11 @@ const (
 func HelperSocketPath() string   { return path.Join(path.Dir(UnitPath()), HelperSocket) }
 func HelperTemplatePath() string { return path.Join(path.Dir(UnitPath()), helperServiceTemplate) }
 
-// PlanHelper returns the steps that bring the units of the root helper to this program: write each unit that is
-// missing or differs, reload systemd, enable and start the socket, and restart it when its unit changed, because a
-// running socket keeps its old settings. The helper belongs to every host, so nothing but the units decides.
+// PlanHelper returns the steps that bring the units of the root helper to this program, see planSocket.
 func (h Host) PlanHelper(ctx context.Context) (Plan, error) {
-	plan := Plan{sentence: "Set up the root helper: a socket that only root and the user qhost may connect to, which starts " +
-		"one locked-down helper process as root for each connection to read the logins and SSH key fingerprints of the host."}
-	add := func(command string, do func(ctx context.Context) error) {
-		plan.Steps = append(plan.Steps, Step{Command: command, do: do})
-	}
-	changed := false
-	for _, u := range []struct {
-		path string
-		want []byte
-	}{{HelperTemplatePath(), packaging.HelperServiceUnit}, {HelperSocketPath(), packaging.HelperSocketUnit}} {
-		if h.differs(u.path, u.want) {
-			changed = true
-			add("write "+u.path+" (mode 0644)", func(context.Context) error { return h.write(u.path, u.want) })
-		}
-	}
-	if changed {
-		add("systemctl daemon-reload", func(ctx context.Context) error { return h.run(ctx, "systemctl", "daemon-reload") })
-	}
-	enabled := h.run(ctx, "systemctl", "is-enabled", "--quiet", HelperSocket) == nil
-	active := h.run(ctx, "systemctl", "is-active", "--quiet", HelperSocket) == nil
-	if changed || !enabled || !active {
-		add("systemctl enable --now "+HelperSocket, func(ctx context.Context) error {
-			return h.run(ctx, "systemctl", "enable", "--now", HelperSocket)
-		})
-	}
-	if active && changed {
-		add("systemctl restart "+HelperSocket, func(ctx context.Context) error {
-			return h.run(ctx, "systemctl", "restart", HelperSocket)
-		})
-	}
-	return plan, nil
+	return h.planSocket(ctx, "Set up the root helper: a socket that only root and the user qhost may connect to, which starts "+
+		"one locked-down helper process as root for each connection to read the logins and SSH key fingerprints of the host.",
+		unitFile{HelperTemplatePath(), packaging.HelperServiceUnit}, unitFile{HelperSocketPath(), packaging.HelperSocketUnit}), nil
 }
 
 // RefreshHelper carries out PlanHelper. An update calls it from the newly installed program, which alone knows
@@ -63,4 +33,39 @@ func (h Host) RefreshHelper(ctx context.Context) error {
 		return err
 	}
 	return plan.Apply(ctx)
+}
+
+type unitFile struct {
+	path string
+	want []byte
+}
+
+// planSocket returns the steps that bring a socket and the template unit it starts for each connection to this program:
+// write each unit that is missing or differs, reload systemd, enable and start the socket, and restart it when a unit
+// changed, because a running socket keeps its old settings. Both belong to every host, so nothing but the units decides.
+func (h Host) planSocket(ctx context.Context, sentence string, template, socket unitFile) Plan {
+	plan := Plan{sentence: sentence}
+	add := func(command string, do func(ctx context.Context) error) {
+		plan.Steps = append(plan.Steps, Step{Command: command, do: do})
+	}
+	name := path.Base(socket.path)
+	changed := false
+	for _, u := range []unitFile{template, socket} {
+		if h.differs(u.path, u.want) {
+			changed = true
+			add("write "+u.path+" (mode 0644)", func(context.Context) error { return h.write(u.path, u.want) })
+		}
+	}
+	if changed {
+		add("systemctl daemon-reload", func(ctx context.Context) error { return h.run(ctx, "systemctl", "daemon-reload") })
+	}
+	enabled := h.run(ctx, "systemctl", "is-enabled", "--quiet", name) == nil
+	active := h.run(ctx, "systemctl", "is-active", "--quiet", name) == nil
+	if changed || !enabled || !active {
+		add("systemctl enable --now "+name, func(ctx context.Context) error { return h.run(ctx, "systemctl", "enable", "--now", name) })
+	}
+	if active && changed {
+		add("systemctl restart "+name, func(ctx context.Context) error { return h.run(ctx, "systemctl", "restart", name) })
+	}
+	return plan
 }

@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
  [Overview]Host Security Backups Monitoring Software +3›
+  (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
   Monitoring ───────────────────────────────────────────
   CPU           42 %                                    
@@ -8,7 +9,6 @@
   Swap          1.0 GiB / 2.0 GiB  50 %                 
   /srv/example  95.0 GiB / 100.0 GiB  95 %              
   Read every 30 s: the host service has no live stream. 
-                                                        
                                                         
 [ enter open ] [ esc back ] [ m menu ] [ R reload ]     
 [ q quit ] [ ? help ] [ k actions ]           ↑/↓ choose

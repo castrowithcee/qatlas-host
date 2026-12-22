@@ -37,6 +37,8 @@ func newFixture(t *testing.T) *fixture {
 	f.write(HostUnitPath, packaging.HostUnit, 0o644)
 	f.write(deploysetup.HelperSocketPath(), packaging.HelperSocketUnit, 0o644)
 	f.write(deploysetup.HelperTemplatePath(), packaging.HelperServiceUnit, 0o644)
+	f.write(deploysetup.StationRunnerSocketPath(), packaging.StationRunnerSocketUnit, 0o644)
+	f.write(deploysetup.StationRunnerTemplatePath(), packaging.StationRunnerServiceUnit, 0o644)
 	f.write(ProgramPath, []byte("program"), 0o755)
 	f.write("/etc/group", []byte("root:x:0:\nsudo:x:27:\nqhost:x:990:\n"), 0o644)
 	f.dir(HostRunDir, 0o750)
@@ -145,7 +147,7 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 24 || r.HasError() {
+	if len(r.Findings) != 27 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

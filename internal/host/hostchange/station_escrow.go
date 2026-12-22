@@ -69,7 +69,7 @@ func cutKeepKeys(step string, args []string) (rest []string, keepKeys bool) {
 // keepingStation is a control station that keeps the backup keys of this host, with what they are encrypted to.
 type keepingStation struct{ id, recipient string }
 
-// stationKeysOwner owns the key files; a variable so that tests run without root.
+// stationKeysOwner owns the key files and the file of the permissions; a variable so that tests run without root.
 var stationKeysOwner = 0
 
 // keepingStations returns the control stations that keep the backup keys of this host, by the lines pairing wrote in

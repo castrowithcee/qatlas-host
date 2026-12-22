@@ -2,7 +2,7 @@
 title: Reading a proposal
 order: 1
 keywords: [proposal, content, effect, approve, reject, note, reason]
-screens: [deployment/proposals/preview]
+screens: [deployment/proposals/preview, overview/proposals/preview]
 ---
 # Reading a proposal
 
@@ -17,6 +17,8 @@ For an open stack settings or window proposal the effect comes first and lists o
 - {up} and {down} scroll.
 - {reload} reads the proposal again.
 - {back} returns to the list.
+
+After a decision the next open proposal of the list opens. When none is left the view closes and says so.
 
 For a stack action from a control station to update, the effect lists the variable with the version in force and the version the update would set, as the stored update check offers it now. If it offers none, approving is refused. The effect is only read, never applied. Read every value, especially a backup command, which runs on the host later.
 Without root, the effect of a stack folder is worked out when you approve it, and the sudo password is asked then.

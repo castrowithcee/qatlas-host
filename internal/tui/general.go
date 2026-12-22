@@ -8,6 +8,8 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // generalSettings are the preferences every tool on the kit offers, with their fields and texts from the kit.
@@ -128,34 +130,13 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 	return tea.Batch(cmds...)
 }
 
-// listMemory is the state of a list that outlives a rebuild.
-type listMemory struct {
-	selected kittui.ItemID
-	ticked   []kittui.ItemID
-	query    string
-}
-
-func remember(l *kittui.List) listMemory {
-	sel, _ := l.Selected()
-	return listMemory{selected: sel, ticked: l.Ticked(), query: l.Query()}
-}
-
-// restore puts the state back once the rows are set again; what no longer exists is dropped.
-func (mem listMemory) restore(l *kittui.List) {
-	l.SetFilter(mem.query)
-	_ = l.SetTicked(mem.ticked)
-	if mem.selected != "" {
-		l.Select(mem.selected)
-	}
-}
-
 // relocalize switches the interface to lang. Every component that holds the translator is built again and
 // filled from what was read before, keeping cursor, ticks and filter of the lists. The returned command reads
 // again what cannot be rebuilt from memory.
 func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	text, err := translator(lang, m.charset, m.keys)
 	var set *settingsState
-	var stacks, runs, containers, proposals *kittui.List
+	var stacks, runs, containers, proposals, inbox *kittui.List
 	if err == nil {
 		set, err = newSettings(m.keys, text)
 	}
@@ -169,7 +150,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		containers, err = m.newContainerList(text)
 	}
 	if err == nil {
-		proposals, err = m.newProposalList(text)
+		proposals, inbox, err = m.newProposalLists(text)
 	}
 	var sys *systemState
 	if err == nil {
@@ -180,13 +161,13 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		return nil
 	}
 	s := m.set
-	old := []**kittui.List{&m.list, &m.runsList, &m.ctList, &m.propList, &s.credList, &s.notifyList, &m.sys.userList, &m.sys.groupList,
+	old := []**kittui.List{&m.list, &m.runsList, &m.ctList, &m.propList, &m.inbox.list, &s.credList, &s.notifyList, &m.sys.userList, &m.sys.groupList,
 		&m.sys.jrnl.list, &m.sys.hlog.list, &m.sys.hlog.dlist}
-	fresh := []*kittui.List{stacks, runs, containers, proposals, set.credList, set.notifyList, sys.userList, sys.groupList,
+	fresh := []*kittui.List{stacks, runs, containers, proposals, inbox, set.credList, set.notifyList, sys.userList, sys.groupList,
 		sys.jrnl.list, sys.hlog.list, sys.hlog.dlist}
-	mem := make([]listMemory, len(old))
+	mem := make([]tuiparts.ListMemory, len(old))
 	for i, l := range old {
-		mem[i] = remember(*l)
+		mem[i] = tuiparts.Remember(*l)
 		*l = fresh[i]
 	}
 	m.lang, m.text = lang, text
@@ -213,7 +194,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	// The choice of a change holds its rows only inside its list; e opens it again.
 	m.sys.changes = nil
 	for i, l := range fresh {
-		mem[i].restore(l)
+		mem[i].Restore(l)
 	}
 	// A picker keeps its rows only inside its list; the detail opens it again.
 	m.pick = nil

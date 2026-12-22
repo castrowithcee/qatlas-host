@@ -34,6 +34,8 @@ func (m *Model) independentView(width, height int) (string, bool) {
 		return m.securityView(width, height), true
 	case areaOverview:
 		return m.overviewView(width, height), true
+	case areaInbox:
+		return m.inboxView(width, height), true
 	case areaNetwork:
 		return m.networkView(width, height), true
 	case areaBackups:
@@ -41,7 +43,7 @@ func (m *Model) independentView(width, height int) (string, bool) {
 	case areaSoftware:
 		return m.softwareView(width, height), true
 	case areaControl:
-		return m.controlView(width, height), true
+		return m.ctl.Draw(width, height), true
 	case areaChanges:
 		return m.changesPageView(width, height), true
 	}

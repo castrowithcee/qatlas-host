@@ -19,6 +19,7 @@ Example:
 	"host apply": `apply runs one registered action as root: it records the previous state in the journal, runs the commands, checks the result and restores the previous state if the change or its check fails.
 
 - It first shows the sentence and the commands on standard error; without --confirm it stops there with exit code 2 and changes nothing. A protection rule refuses a change before anything runs.
+- A change that would lose a change made by hand to a file of a recipe refuses and shows the difference; --replace-changed=<version>:<path> gives up exactly that content.
 - A secret input (a password, an SSH key) is read from standard input only, never from an argument; file.write takes its content, up to 1 MiB, the same way.
 - With --proposal it applies an open host-change proposal: it checks it again, applies nothing if it differs from what was shown, and keeps the result on the proposal. --fingerprint binds the run to the proposal as you reviewed it.
 - Only a person at a terminal may apply a proposal; --agent and a process without a terminal are refused.

@@ -212,6 +212,7 @@ func (m *Model) askServiceCmdSudo(eff *kindEffect, shown *proposalCtx) {
 // approveHostChannel starts the approval of a proposal of the host service that is shown with its channels: a
 // channel to add asks for its secret parts first, a test asks for the command.
 func (m *Model) approveHostChannel(eff *kindEffect, shown *proposalCtx) tea.Cmd {
+	m.decide(propRef{host: true, id: shown.id})
 	if isServiceCmdKind(eff.kind) {
 		m.askServiceCmdSudo(eff, shown)
 		return nil

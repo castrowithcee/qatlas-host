@@ -1,0 +1,187 @@
+package stationtui
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
+
+	"github.com/castrowithcee/qatlas-kit/cli"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
+
+// stationMsg carries what an answer of the open station changes. out is what a command printed, which may be a secret.
+type stationMsg struct {
+	gen   int
+	apply func() tea.Cmd
+	out   []byte
+}
+
+// takeStation applies the answer, or drops one of a station that was locked since.
+func (m *model) takeStation(msg stationMsg) tea.Cmd {
+	if msg.gen != m.gen {
+		clear(msg.out)
+		return nil
+	}
+	return msg.apply()
+}
+
+// shell is the interface around the view of the station. A change runs in this process, so no question names a command.
+// It belongs to one opening of the station, gen, so that what a command brings after the lock is known as late.
+type shell struct {
+	m   *model
+	gen int
+}
+
+func (s shell) Text() kittui.Translator { return s.m.text }
+func (s shell) Styles() kittui.Styles   { return s.m.styles }
+func (s shell) Loc() *time.Location     { return s.m.loc }
+func (s shell) Now() time.Time          { return s.m.now() }
+
+func (s shell) Ctx() context.Context {
+	if s.m.live == nil {
+		return s.m.ctx
+	}
+	return s.m.live
+}
+
+func (s shell) Source() controlview.Reader {
+	if s.m.session == nil {
+		return nil
+	}
+	return s.m.session
+}
+
+func (s shell) Deliver(apply func()) tea.Msg {
+	return stationMsg{gen: s.gen, apply: func() tea.Cmd { apply(); return nil }}
+}
+
+func (s shell) AreaOn(bool) (left bool) { return false }
+
+func (s shell) ListView(list *kittui.List, width, height, y int) string {
+	view, targets := list.View(s.m.styles, width, height)
+	s.m.body, s.m.wheel = append(s.m.body, kittui.OffsetTargets(targets, 0, y)...), list.Wheel
+	return view
+}
+
+func (s shell) TextPart(scroll func(steps int), width, height, y int) {
+	s.m.wheel = scroll
+	s.m.body = append(s.m.body, kittui.Target{Rect: kittui.Rect{Y: y, Width: width, Height: height}, Zone: kittui.ZoneDetail})
+}
+
+func (s shell) ScrollNote(note string) { s.m.position = note }
+
+func (s shell) Leave() { s.m.move(tuiparts.ActUp) }
+
+func (s shell) Back(list *kittui.List, msg tea.KeyPressMsg) {
+	if _, handled := list.Update(msg); !handled {
+		s.m.move(tuiparts.ActUp)
+	}
+}
+
+func (s shell) Fail(err error) { s.m.failed(err) }
+
+func (s shell) Warn(text string) {
+	s.m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: s.m.text.Lookup(kittui.TextWarning, text)}
+}
+
+func (s shell) Note(text string) {
+	s.m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: text}
+}
+
+func (s shell) OpenForm(f *controlview.Form) {
+	s.m.openWindowForm(f.Title, f.Lead, f.Fields, func(form *kittui.Form) tea.Cmd {
+		s.m.formOpen = form
+		return s.m.ctl.Submit(f, form.Values())
+	})
+}
+
+func (s shell) DropForm() {
+	s.m.form.Close()
+	s.m.formOpen = nil
+}
+
+func (s shell) Problems(ps ...kittui.FormProblem) {
+	if s.m.formOpen != nil {
+		s.m.formOpen.SetProblems(ps)
+	}
+}
+
+func (s shell) Confirm(q controlview.Question, yes func() tea.Cmd) { s.confirm(q, yes, func() {}) }
+
+func (s shell) confirm(q controlview.Question, yes func() tea.Cmd, no func()) {
+	answer := q.Answer
+	if answer == "" {
+		answer = tuiparts.TextAnswerYes
+	}
+	s.m.openDialog(kittui.DialogSpec{Title: q.Title, Question: q.Text, Consequence: q.Consequence, Details: q.Lead,
+		Answers: []kittui.Answer{{Action: tuiparts.ActYes, Label: answer}, {Action: tuiparts.ActNo, Label: tuiparts.TextAnswerCancel}},
+		Default: tuiparts.ActNo, CloseOutside: tuiparts.ActNo}, func(act kittui.ActionID) (tea.Cmd, bool) {
+		if act == tuiparts.ActYes {
+			return yes(), true
+		}
+		no()
+		return nil, true
+	})
+}
+
+func (s shell) AskCommand(q controlview.Question, c controlview.Command) {
+	s.m.secret = c.Secret
+	drop := func() { clear(c.Secret) }
+	s.confirm(q, func() tea.Cmd {
+		if s.m.busy != "" {
+			drop()
+			s.m.warn(tuiparts.TextActionBusy)
+			return nil
+		}
+		s.m.busy, s.m.secret = textBusyCommand, nil // the command owns it now and wipes it at its end
+		session := s.m.session
+		return func() tea.Msg {
+			out, err := session.Command(c.Args, c.Secret)
+			drop()
+			return stationMsg{gen: s.gen, out: out, apply: func() tea.Cmd {
+				s.m.busy = ""
+				return c.Done(out, err)
+			}}
+		}
+	}, drop)
+}
+
+func (s shell) notice(title kittui.TextID, question string, lines []kittui.DialogLine) {
+	s.m.openDialog(kittui.DialogSpec{Title: title, Question: question, Notice: true, Details: lines, Default: tuiparts.ActNo, CloseOutside: tuiparts.ActNo,
+		Answers: []kittui.Answer{{Action: tuiparts.ActNo, Label: tuiparts.TextAnswerClose}}}, nil)
+}
+
+func (s shell) Notice(title string, lines []kittui.DialogLine) {
+	s.notice(tuiparts.TextTitleHostResult, title, lines)
+}
+
+func (s shell) Show(title kittui.TextID, question string, lines []kittui.DialogLine) {
+	s.notice(title, question, lines)
+}
+
+func (s shell) CommandFailed(title kittui.TextID, out []byte, err error) {
+	lines := []kittui.DialogLine{{Text: s.Problem(out, err), Style: kittui.StyleWarn}}
+	var f *cli.Failure
+	if errors.As(err, &f) && f.NextStep != "" {
+		lines = append(lines, kittui.DialogLine{Text: kittui.Escape(f.NextStep), Style: kittui.StyleHint})
+	}
+	s.Notice(s.m.text.Lookup(title), lines)
+}
+
+func (s shell) Problem(_ []byte, err error) string {
+	var f *cli.Failure
+	switch {
+	case err == nil:
+		return s.m.text.Lookup(textNoAnswer)
+	case errors.As(err, &f):
+		return kittui.Escape(f.Message)
+	}
+	return kittui.Escape(err.Error())
+}
+
+func (s shell) AfterCommand() tea.Cmd { return s.m.ctl.Read(false) }

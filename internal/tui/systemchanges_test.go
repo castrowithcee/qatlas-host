@@ -177,3 +177,13 @@ func TestAChangeFromTheInterfaceMarksTheJournalOlderThanTheHost(t *testing.T) {
 		t.Errorf("an interface without root read the journal unasked: %v", f.reqs[reads:])
 	}
 }
+
+func TestAChangeOfAControlStationNamesTheStation(t *testing.T) {
+	m, f := systemModel(t, i18n.English, wideWidth, 40)
+	toChangesPage(t, m)
+	f.report = strings.Replace(demoJournal, `"sudo_uid":0,`, `"sudo_uid":0,"station":"desk",`, 1)
+	send(m, "R")
+	if screen := m.render(); !strings.Contains(screen, "control station desk") {
+		t.Fatalf("the station is not named:\n%s", screen)
+	}
+}

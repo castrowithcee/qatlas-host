@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Overview)  Proposals                                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Waiting for your confirmation                                                                                         
@@ -9,6 +10,5 @@
 > Change 10-30 14:50  being taken back now                                                                              
   Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   The load of the host cannot be read.                                                                                  
-                                                                                                                        
                                                                                                                         
 [ enter open ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                       ↑/↓ choose

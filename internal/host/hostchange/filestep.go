@@ -55,6 +55,9 @@ func runFileStep(c Command, ops fileOps) error {
 	if len(c.Argv) == 3 && c.Argv[0] == stepFileReplace {
 		return runReplaceStep(c.Argv[1], c.Argv[2])
 	}
+	if len(c.Argv) == 2 && c.Argv[0] == stepFileRemove && len(c.Secret) > 0 {
+		return removeFileIf(c)
+	}
 	if len(c.Argv) > 0 && treeSteps[c.Argv[0]] {
 		return runTreeStep(c, ops)
 	}
@@ -67,20 +70,9 @@ func runFileStep(c Command, ops fileOps) error {
 	}
 	switch c.Argv[0] {
 	case stepFileWrite:
-		var in writeInput
-		if err := decodeState(c.Secret, &in); err != nil {
-			return err
-		}
-		return writeFile(path, in.Content, ops)
+		return runWriteStep(path, c.Secret, ops)
 	case stepFileRestore:
-		var st fileState
-		if err := decodeState(c.Secret, &st); err != nil {
-			return err
-		}
-		if err := checkFileState(st); err != nil || st.Path != path {
-			return errors.New("the recorded state of the file is not usable")
-		}
-		return restoreFile(st, ops)
+		return runRestoreStep(path, c.Secret, ops)
 	case stepFolderCreate:
 		return createFolder(path, ops)
 	case stepFolderRemove:
@@ -336,6 +328,18 @@ func sameAsAfter(fd int, after *fileResult, path string) error {
 	return err
 }
 
+// runRestoreStep runs a stepFileRestore with its fileState.
+func runRestoreStep(path string, input []byte, ops fileOps) error {
+	var st fileState
+	if err := decodeState(input, &st); err != nil {
+		return err
+	}
+	if err := checkFileState(st); err != nil || st.Path != path {
+		return errors.New("the recorded state of the file is not usable")
+	}
+	return restoreFile(st, ops)
+}
+
 func restoreFile(st fileState, ops fileOps) error {
 	if !st.Existed {
 		return restoreAbsentFile(st)
@@ -347,12 +351,18 @@ func restoreFile(st fileState, ops fileOps) error {
 	defer unix.Close(dir)
 	fd, now, err := openFileAt(dir, name, st.Path, unix.O_RDWR)
 	if errors.Is(err, errNoEntry) {
+		if st.unfinished() {
+			return nil
+		}
 		return fmt.Errorf("%s no longer exists; it is not created again", st.Path)
 	}
 	if err != nil {
 		return err
 	}
 	defer unix.Close(fd)
+	if others, err := st.writtenByOthers(fd); err != nil || others {
+		return err
+	}
 	// Without After the restore follows the failed change right away, which left the file in an unknown state.
 	if st.After != nil {
 		if err := sameAsAfter(fd, st.After, st.Path); err != nil {
@@ -362,6 +372,11 @@ func restoreFile(st fileState, ops fileOps) error {
 	if err := writeInPlace(fd, st.Content); err != nil {
 		return fmt.Errorf("%s: %w", st.Path, err)
 	}
+	return restoreMeta(fd, now, st, ops)
+}
+
+// restoreMeta gives the open file its recorded owner, group and permissions back.
+func restoreMeta(fd int, now fileMeta, st fileState, ops fileOps) error {
 	was := st.Meta
 	chowned := false
 	if now.UID != was.UID || now.GID != was.GID {
@@ -402,6 +417,9 @@ func removeCreatedFile(dir int, name string, st fileState) error {
 		return err
 	}
 	defer unix.Close(fd)
+	if others, err := st.writtenByOthers(fd); err != nil || others {
+		return err
+	}
 	if st.After == nil {
 		return fmt.Errorf("the state of %s after the change is unknown; it is left in place", st.Path)
 	}
