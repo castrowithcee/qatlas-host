@@ -129,7 +129,10 @@ func plain(texts []string) bool {
 }
 
 // store reads and writes the progress in its folder.
-type store struct{ dir, host string }
+type store struct {
+	dir, host string
+	mark      func(pending bool) error
+}
 
 func (s store) path() string { return filepath.Join(s.dir, progressFile) }
 
@@ -274,7 +277,11 @@ func (s store) save(dir *nofollow.Dir, p *progress) error {
 		_ = dir.Remove(name)
 		return err
 	}
-	return dir.Sync()
+	if err := dir.Sync(); err != nil {
+		return err
+	}
+	// Read takes the marker away again once nothing is left to do.
+	return s.mark(true)
 }
 
 // edit changes the progress under its lock. change gets nil when there is none and answers what to store.

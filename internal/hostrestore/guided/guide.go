@@ -24,8 +24,8 @@ var (
 
 // Guide leads the restore of this server. Only root can use it.
 type Guide struct {
-	// Dir holds the progress.
-	Dir string
+	// Dir holds the progress and Marker says that it is not finished; an empty Marker is none.
+	Dir, Marker string
 	// MachineID is the ID of this server and BootID that of its present boot; only a hash of the first is stored.
 	MachineID, BootID string
 	Now               func() time.Time
@@ -39,10 +39,10 @@ type Guide struct {
 
 func (g Guide) store() store {
 	sum := sha256.Sum256([]byte("qhost guided restore\n" + strings.TrimSpace(g.MachineID)))
-	return store{dir: g.Dir, host: hex.EncodeToString(sum[:8])}
+	return store{dir: g.Dir, host: hex.EncodeToString(sum[:8]), mark: g.mark}
 }
 
-// Read is the restore as it stands now. It changes nothing.
+// Read is the restore as it stands now. It changes nothing but the marker of a restore that turns out to be finished.
 func (g Guide) Read() (View, error) {
 	s := g.store()
 	p, err := s.load()
@@ -61,7 +61,13 @@ func (g Guide) Read() (View, error) {
 			return View{}, err
 		}
 	}
-	return view(p, f), nil
+	v := view(p, f)
+	if p != nil && !v.pending() {
+		if err := g.mark(false); err != nil {
+			return View{}, fmt.Errorf("remove the mark of the guided restore: %w", err)
+		}
+	}
+	return v, nil
 }
 
 func (g Guide) settle(s store, p *progress) error {
@@ -104,7 +110,7 @@ func (g Guide) Start(target, snapshot string) error {
 
 // Skip leaves steps out. A skipped step can be run at any time.
 func (g Guide) Skip(ids ...ID) error {
-	return g.mark(Skipped, ids, func(s Step) error {
+	return g.set(Skipped, ids, func(s Step) error {
 		if s.ID == StepTarget || s.ID == StepSnapshot {
 			return hostchange.Argf("every step needs the step %s", s.ID)
 		}
@@ -114,7 +120,7 @@ func (g Guide) Skip(ids ...ID) error {
 
 // Finish marks steps as done that only a person can tell about.
 func (g Guide) Finish(ids ...ID) error {
-	return g.mark(Done, ids, func(s Step) error {
+	return g.set(Done, ids, func(s Step) error {
 		if !s.Manual {
 			return hostchange.Argf("the step %s is done once its command ran", s.ID)
 		}
@@ -122,7 +128,7 @@ func (g Guide) Finish(ids ...ID) error {
 	})
 }
 
-func (g Guide) mark(state State, ids []ID, check func(Step) error) error {
+func (g Guide) set(state State, ids []ID, check func(Step) error) error {
 	for _, id := range ids {
 		s, ok := Lookup(id)
 		if !ok {
@@ -157,7 +163,12 @@ func (g Guide) mark(state State, ids []ID, check func(Step) error) error {
 }
 
 // Discard forgets the progress, also one that cannot be used. It changes nothing else on the server.
-func (g Guide) Discard() error { return g.store().discard() }
+func (g Guide) Discard() error {
+	if err := g.store().discard(); err != nil {
+		return err
+	}
+	return g.mark(false)
+}
 
 var hexSnapshot = regexp.MustCompile(`^[0-9a-f]+$`)
 

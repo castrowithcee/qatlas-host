@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
@@ -18,6 +19,9 @@ func (m *Model) fsOptionalRows() []fsRow {
 	rows := []fsRow{{textFsRowFirewall, m.fsOptValue(firstsetup.StepFirewall), s.st.Done(firstsetup.StepFirewall)}}
 	if !s.st.Done(firstsetup.StepContainers) {
 		rows = append(rows, fsRow{textFsRowContainers, m.fsOptValue(firstsetup.StepContainers), false})
+	}
+	if !s.st.Done(firstsetup.StepRestore) {
+		rows = append(rows, fsRow{textFsRowRestore, m.fsOptValue(firstsetup.StepRestore), false})
 	}
 	return append(rows,
 		fsRow{textFsRowUpdates, m.fsOptValue(firstsetup.StepUpdates), s.st.Done(firstsetup.StepUpdates)},
@@ -70,6 +74,8 @@ func (m *Model) fsOfferTexts(acts []firstsetup.Action) []string {
 		return []string{t.Lookup(textFsFirewall, st.Firewall, m.fsSSHPorts()), t.Lookup(textFsFirewallThen, sshRevertAfter)}
 	case firstsetup.StepContainers:
 		return []string{t.Lookup(textFsContainers), t.Lookup(textFsContainersThen)}
+	case firstsetup.StepRestore:
+		return []string{t.Lookup(textFsRestore), t.Lookup(textFsRestoreThen)}
 	case firstsetup.StepUpdates:
 		if len(acts) == 0 {
 			return []string{t.Lookup(textFsUpdatesNoPlace, m.sec.setup.sched.Problem), t.Lookup(textFsUpdatesLater)}
@@ -90,6 +96,8 @@ func (m *Model) fsOfferKey(runnable bool) kittui.TextID {
 		return textKeyFsFirewall
 	case firstsetup.StepContainers:
 		return textKeyFsContainers
+	case firstsetup.StepRestore:
+		return textKeyFsRestore
 	case firstsetup.StepUpdates:
 		if runnable {
 			return textKeyFsUpdates
@@ -114,7 +122,8 @@ var fsOpenWays = map[firstsetup.Step]kittui.TextID{
 func (m *Model) fsSummary() []string {
 	t, st := m.text, m.sec.setup.st
 	out := []string{t.Lookup(textFsComplete, st.Admin)}
-	open := st.Open()
+	// The restore from a backup is an offer, nothing the setup still lacks.
+	open := slices.DeleteFunc(st.Open(), func(step firstsetup.Step) bool { return step == firstsetup.StepRestore })
 	if len(open) == 0 {
 		out = append(out, t.Lookup(textFsNothing))
 	} else {

@@ -88,7 +88,7 @@ func (m *Model) guideStatus(s guided.StepView) []guideText {
 		out = m.guideOutcome(s)
 	}
 	if g.step.problem != "" {
-		out = append(out, guideText{kittui.StyleFail, g.step.problem, false})
+		out = append(out, guideText{kittui.StyleFail, m.text.Lookup(textGdCommandSays, g.step.problem), false})
 	}
 	return append(out, m.guideOwnStatus(s)...)
 }
@@ -283,7 +283,7 @@ func (m *Model) guideFoot(width int) []string {
 	if g.step.read {
 		for _, e := range g.step.entries {
 			if e.ID == string(id) {
-				texts = append(guideParagraphs(e.Detail), m.guideReasons(e.Reason)...)
+				texts = append(m.guideDetail(e.Detail), m.guideReasons(e.Reason)...)
 			}
 		}
 	} else {

@@ -9,8 +9,8 @@
   Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.
                                                                                 
   EINTRAG            ERGEBNIS             GUT ZU WISSEN                         
-  ──────────────────────────────────────────────────────────────────────────    
-> package:demo-tool  ⚠ nicht zurück       no source of this server offers it    
+  ──────────────────────────────────────────────────────────────────────────────
+> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers biet…
   source:demo.list   ✓ wiederhergestellt                                        
   package:restic       war schon da       dieser Server hat es schon            
                                                                                 
@@ -19,6 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-  no source of this server offers it                                            
+  keine Paketquelle dieses Servers bietet es an                                 
 [ enter nächster Schritt ] [ a noch einmal ] [ m Menü ] [ R Neu laden ]         
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen

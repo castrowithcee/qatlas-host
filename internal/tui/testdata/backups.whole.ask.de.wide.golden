@@ -12,7 +12,7 @@
   Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                                                   
                                                                                                                         
           EINTRAG                        GUT ZU WISSEN                                                                  
-          ─────────────────────────────────────────────────────                                                         
+          ─────────────────────────────────────────────────────────────                                                 
   ▾ Ports                   ╔═ Schritt wiederherstellen ═══════════════════════════════════╗                            
 >     [x] 443/tcp  web of th║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║                            
   ▾ Schon hier, bleibt unver║   wiederherstellen?                                          ║                            
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  open on the old server                                                                                                
+  war auf dem alten Server offen                                                                                        
 [ ? Hilfe ] [ k Aktionen ]                                                                                              

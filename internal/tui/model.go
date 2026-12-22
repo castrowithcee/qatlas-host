@@ -247,6 +247,7 @@ type Model struct {
 	hostProps HostProposals
 	orders    OpenOrders  // reads the changes that wait for a confirmation
 	rev       revertState // what orders read
+	restore   restoreOffer
 	// selfCheck asks for a newer release of qhost; nil when the interface cannot; rel is its background check.
 	selfCheck SelfUpdateCheck
 	rel       releaseState

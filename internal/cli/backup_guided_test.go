@@ -21,13 +21,17 @@ const guidedTargets = `{"format":1,"targets":{"disk":{"kind":"local","path":"/mn
 // useGuided gives the commands a progress of their own and the connected target disk.
 func useGuided(t *testing.T) {
 	t.Helper()
-	oldDir, oldOn, oldFile, oldBoot := guidedDir, guidedBackupOn, backupTargetsFile, guidedBootID
-	t.Cleanup(func() { guidedDir, guidedBackupOn, backupTargetsFile, guidedBootID = oldDir, oldOn, oldFile, oldBoot })
+	oldDir, oldMarker, oldOn, oldFile, oldBoot := guidedDir, guidedMarker, guidedBackupOn, backupTargetsFile, guidedBootID
+	t.Cleanup(func() {
+		guidedDir, guidedMarker, guidedBackupOn, backupTargetsFile, guidedBootID = oldDir, oldMarker, oldOn, oldFile, oldBoot
+	})
 	list := filepath.Join(t.TempDir(), "backup.json")
 	if err := os.WriteFile(list, []byte(guidedTargets), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	guidedDir = filepath.Join(t.TempDir(), "qhost-host", "restore-host")
+	root := t.TempDir()
+	guidedDir = filepath.Join(root, "qhost-host", "restore-host")
+	guidedMarker = filepath.Join(root, "restore-pending")
 	guidedBackupOn = func() (bool, error) { return false, nil }
 	guidedBootID = func() string { return "boot-1" }
 	backupTargetsFile = func() string { return list }

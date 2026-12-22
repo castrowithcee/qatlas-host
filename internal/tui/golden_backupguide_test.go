@@ -26,6 +26,10 @@ func TestGoldenBackupGuide(t *testing.T) {
 	} {
 		goldenGuide(t, "backups.whole."+name, open)
 	}
+	goldenGuide(t, "overview.restore", func(_ *testing.T, m *Model) { m.offerRestore(pendingRestore) })
+	restore := securedBasics()
+	restore.RestoreOffer, restore.AreasOpen = true, false
+	goldenGuide(t, "security.setup.restore", setupOpen(1001, &fakeSetup{st: restore}, func(*testing.T, *Model) {}))
 	goldenGuide(t, "backups.whole.unusable", func(t *testing.T, m *Model) {
 		guideOpen(fresh, "")(t, m)
 		m.root = (&fakeRoot{runErr: errors.New("exit status 1"), stderr: "qhost: config-invalid: the progress of the guided restore cannot be used: it is damaged\n"}).hook()

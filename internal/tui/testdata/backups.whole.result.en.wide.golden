@@ -8,8 +8,8 @@
   Done, but not everything you ticked came back (missing: 1). It stands first.                                          
                                                                                                                         
   ENTRY              RESULT          WHAT TO KNOW                                                                       
-  ─────────────────────────────────────────────────────────────────────                                                 
-> package:demo-tool  ⚠ not restored  no source of this server offers it                                                 
+  ─────────────────────────────────────────────────────────────────────────────                                         
+> package:demo-tool  ⚠ not restored  no package source of this server offers it                                         
   source:demo.list   ✓ restored                                                                                         
   package:restic       was here      this server has it already                                                         
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  no source of this server offers it                                                                                    
+  no package source of this server offers it                                                                            
 [ enter next step ] [ a do it again ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]             ↑/↓ choose

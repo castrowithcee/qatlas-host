@@ -41,7 +41,7 @@ func newWorld(t *testing.T) *world {
 		t.Fatal(err)
 	}
 	w := &world{t: t, journal: j, now: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC), targets: []string{target}}
-	w.g = Guide{Dir: filepath.Join(root, "restore-host"), MachineID: "machine-a", BootID: "boot-1",
+	w.g = Guide{Dir: filepath.Join(root, "restore-host"), Marker: filepath.Join(filepath.Dir(root), "restore-pending"), MachineID: "machine-a", BootID: "boot-1",
 		Now:      func() time.Time { w.now = w.now.Add(time.Second); return w.now },
 		Journal:  func() (Journal, error) { return j, nil },
 		Targets:  func() ([]string, error) { return w.targets, nil },
@@ -495,4 +495,37 @@ func TestOnlyTheLedSnapshotIsRecorded(t *testing.T) {
 	var none *Run
 	w.must(none.Finish(hostchange.Entry{}, nil, nil))
 	w.must(none.Fail("no"))
+}
+
+func TestTheMarkerStaysUntilNothingIsLeft(t *testing.T) {
+	w := newWorld(t)
+	marked := func(want bool) {
+		t.Helper()
+		fi, err := os.Lstat(w.g.Marker)
+		if got := err == nil; got != want || got && (fi.Size() != 0 || fi.Mode() != 0o644) {
+			t.Errorf("marker %v %v, want %v", fi, err, want)
+		}
+	}
+	marked(false)
+	w.must(w.g.Start(target, snapshot))
+	marked(true)
+	for _, s := range Steps[2:] {
+		w.must(w.g.Skip(s.ID))
+	}
+	w.view()
+	marked(false)
+	w.do(StepData)
+	marked(true)
+	w.must(w.g.Discard())
+	marked(false)
+	for _, p := range backuprun.DefaultInclude {
+		if ok, _ := filepath.Match(p, DefaultMarker); ok || strings.HasPrefix(DefaultMarker, p+"/") {
+			t.Errorf("a regular backup saves the marker with %s", p)
+		}
+	}
+	for _, p := range []string{hostchange.RestoreQhostState, hostchange.RestoreQhostJournal, hostchange.RestoreStage, "/etc"} {
+		if strings.HasPrefix(DefaultMarker, p+"/") {
+			t.Errorf("a restore writes the marker with %s", p)
+		}
+	}
 }

@@ -136,6 +136,7 @@ var guideKindTexts = map[kittui.TextID][2]string{
 	"gd.kind.WireGuard":              {"WireGuard", "WireGuard"},
 	"gd.kind.own unit":               {"Own systemd units", "Eigene systemd-Units"},
 	"gd.kind.crontab":                {"Crontabs", "Crontabs"},
+	"gd.kind.not taken over":         {"Not taken over", "Nicht übernommen"},
 	"gd.kind.state":                  {"State of qhost", "Zustand von qhost"},
 	"gd.kind.vault":                  {"Vault", "Vault"},
 	"gd.kind.history":                {"Load history", "Lastverlauf"},
@@ -189,10 +190,12 @@ func guideParagraphs(text string) []string {
 	return out
 }
 
-// guideReasons are the reasons of an entry, each in the language of the interface where it knows the words. The hint at
-// an option of the command line names the tick instead.
+// guideReasons are the reasons of an entry in the language of the interface. A text without words is the message of a
+// command, which stays English behind a sentence that says so. The hint at an option of the command line names the tick
+// instead.
 func (m *Model) guideReasons(reason string) []string {
 	var out []string
+	told := m.lang != i18n.German
 	for _, p := range guideParagraphs(reason) {
 		if before, _, ok := strings.Cut(p, ": add it with --add "); ok {
 			_, more, _ := strings.Cut(before, "left out by default, ")
@@ -201,16 +204,35 @@ func (m *Model) guideReasons(reason string) []string {
 				continue
 			}
 		}
-		out = append(out, m.guideReason(p))
+		text, known := m.guideWords(p)
+		if !known && !told && strings.Contains(p, " ") {
+			text, told = m.text.Lookup(textGdCommandSays, p), true
+		}
+		out = append(out, text)
 	}
 	return out
 }
 
 func (m *Model) guideReason(english string) string {
-	if de, ok := guideReasonsDE[english]; ok && m.lang == i18n.German {
-		return de
+	text, _ := m.guideWords(english)
+	return text
+}
+
+// guideWords is a text of the commands in the language of the interface, and whether there are words for it.
+func (m *Model) guideWords(english string) (string, bool) {
+	if m.lang != i18n.German {
+		return english, true
 	}
-	return english
+	return guideGerman(english)
+}
+
+// guideDetail are the parts of the detail of an entry in the language of the interface.
+func (m *Model) guideDetail(detail string) []string {
+	out := guideParagraphs(detail)
+	for i, p := range out {
+		out[i] = m.guideReason(p)
+	}
+	return out
 }
 
 // guideFirst is the reason the row shows; all of them stand below the list. That an entry is left out shows its tick, so
@@ -228,13 +250,14 @@ func (m *Model) guideFirst(reason string) string {
 
 // guideName names an entry in its row: a port with its reason, a stack and a source of another engine with that engine.
 func (m *Model) guideName(id, kind, name string) string {
+	shown := m.guideReason(name)
 	switch {
 	case name == "" || name == id:
 		return id
 	case kind == hostchange.RestoreGroupOpening:
-		return id + "  " + name
+		return id + "  " + shown
 	case kind != hostrestore.KindStack && (kind != hostrestore.KindSource || m.bk.guide.open != guided.StepDeploy):
-		return name
+		return shown
 	}
 	_, engine, _ := strings.Cut(id, ":")
 	if engine = strings.TrimRight(strings.TrimSuffix(engine, name), ":/"); engine == "" || engine == "system" {
@@ -251,36 +274,5 @@ func (m *Model) guideKnow(e hostrestore.Entry) string {
 	if first := m.guideFirst(e.Reason); first != "" {
 		return first
 	}
-	return strings.Join(guideParagraphs(e.Detail), ", ")
-}
-
-// guideReasonsDE are the common reasons of the steps in German. Any other stays as the command words it.
-var guideReasonsDE = map[string]string{
-	"left out unless you tick it":                       "ausgelassen, wenn du es nicht anhakst",
-	"here already":                                      "schon hier",
-	"here already: only what is missing is added":       "schon hier: Nur was fehlt, kommt dazu",
-	"left out by you":                                   "von dir ausgelassen",
-	"the step did not reach it":                         "der Schritt kam nicht bis dahin",
-	"is stopped here":                                   "ist hier gestoppt",
-	"its data comes from the snapshot, then it starts":  "seine Daten kommen aus dem Stand, dann startet er",
-	"runs here already: restoring it REPLACES its data": "läuft hier schon: Die Wiederherstellung ERSETZT seine Daten",
-	"its data is back and it runs":                      "seine Daten sind zurück, und er läuft",
-	"no deploy service here has it: bind its source with restore-deploy first":        "kein Deploy-Dienst hier hat ihn: Binde zuerst seine Quelle im Schritt Deploy-Dienste und Quellen",
-	"its name is too long or not printable":                                           "sein Name ist zu lang oder nicht darstellbar",
-	"the administrator of the first setup stays as it is":                             "der Admin der Ersteinrichtung bleibt, wie er ist",
-	"it is the home of the administrator of the first setup, which stays as it is":    "es ist der Ordner des Admins der Ersteinrichtung und bleibt, wie er ist",
-	"it was not installed on the old server any more":                                 "es war auf dem alten Server nicht mehr installiert",
-	"whoever holds an old key could log in":                                           "wer einen alten Schlüssel hat, könnte sich anmelden",
-	"an account of the system: the package that uses it creates it":                   "ein Konto des Systems: Das Paket, das es braucht, legt es an",
-	"a group of the system: the package that uses it creates it":                      "eine Gruppe des Systems: Das Paket, das sie braucht, legt sie an",
-	"kernel, drivers, boot loader and packages of the provider belong to this server": "Kernel, Treiber, Bootloader und Pakete des Anbieters gehören zu diesem Server",
-	"this server has it already":                                                      "dieser Server hat es schon",
-	"bound here already":                                                              "hier schon gebunden",
-	"this server keeps the address and port that SSH listens on":                      "dieser Server behält Adresse und Port, auf denen SSH hört",
-	"it lets everything in, which is no opening of a port":                            "sie lässt alles herein, das ist keine Freigabe eines Ports",
-	"it blocks, and this step only opens ports":                                       "sie sperrt, und dieser Schritt öffnet nur Ports",
-	"its package is not installed here":                                               "sein Paket ist hier nicht installiert",
-	"a file of this name is here with other content":                                  "eine Datei dieses Namens ist hier mit anderem Inhalt",
-	"it belongs to the old server":                                                    "es gehört zum alten Server",
-	"a link never comes back here":                                                    "ein Link kommt hier nie zurück",
+	return strings.Join(m.guideDetail(e.Detail), ", ")
 }

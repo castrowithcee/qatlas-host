@@ -38,6 +38,7 @@ func TestMain(m *testing.M) {
 	controlOwnDir = filepath.Join(dir, "own-control")
 	// No test reads or writes the progress of a guided restore of the machine.
 	guidedDir = filepath.Join(dir, "guided", "restore-host")
+	guidedMarker = filepath.Join(dir, "guided", "restore-pending")
 	// No test makes a real account; one that needs the setup sets its own host.
 	controlSetup.Run = func(context.Context, string, ...string) error { return errors.New("no account tools in tests") }
 	// No test reaches the real systemd; a test that checks the commands sets its own runner.

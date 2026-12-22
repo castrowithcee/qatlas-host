@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Administrator with SSH key: demo-admin                                                                               │
+│ Login with the key tested: done                                                                                      │
+│ SSH: keys only, no login as root: done                                                                               │
+│ Password of root locked: done                                                                                        │
+│ SSH port (optional): 24680                                                                                           │
+│ Firewall: on (ufw)                                                                                                   │
+│ Restore from a backup: open                                                                                          │
+│ Automatic security updates: switched on                                                                              │
+│ Blocking of failed logins: fail2ban                                                                                  │
+│ Parts of qhost: chosen                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+  Next step                                                                                                             
+                                                                                                                        
+  Does this server replace another one? Then restore its backup first, else skip this.                                  
+                                                                                                                        
+  The backup brings back accounts, data, stacks and settings.                                                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ enter restore from a backup ] [ s skip ] [ p setup file ] [ P shipped profile ] [ m menu ] [ R reload ] [ q quit ]    
+[ ? help ] [ k actions ]                                                                                      ↑/↓ choose

@@ -24,10 +24,11 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
 
-// guidedDir holds the progress of the guided restore and guidedBackupOn tells whether the regular backup is on; tests
-// replace both.
+// guidedDir holds the progress of the guided restore, guidedMarker says that it is not finished and guidedBackupOn tells
+// whether the regular backup is on; tests replace them.
 var (
 	guidedDir      = guided.DefaultDir
+	guidedMarker   = guided.DefaultMarker
 	guidedBackupOn = func() (bool, error) {
 		_, err := os.Stat(backuprun.ServicePath)
 		if errors.Is(err, fs.ErrNotExist) {
@@ -45,7 +46,7 @@ func lineOf(path string) string {
 
 // restoreGuide leads the restore of this server; scrub removes the secret input of the present run, nil without one.
 func restoreGuide(scrub func(string) string) guided.Guide {
-	return guided.Guide{Dir: guidedDir, MachineID: lineOf("/etc/machine-id"), BootID: guidedBootID(), Now: changeEnv.now, Scrub: scrub,
+	return guided.Guide{Dir: guidedDir, Marker: guidedMarker, MachineID: lineOf("/etc/machine-id"), BootID: guidedBootID(), Now: changeEnv.now, Scrub: scrub,
 		Journal: func() (guided.Journal, error) {
 			j, err := changeEnv.openJournal()
 			if err != nil {
@@ -61,6 +62,12 @@ func restoreGuide(scrub func(string) string) guided.Guide {
 	}
 }
 
+// restorePending says that a guided restore is not finished. Every user can ask.
+func restorePending() bool {
+	_, err := os.Lstat(guidedMarker)
+	return err == nil
+}
+
 // noteGuided warns when the progress of the guided restore could not be kept. The step itself goes on.
 func noteGuided(c *cobra.Command, err error) {
 	if err != nil {
@@ -71,7 +78,8 @@ func noteGuided(c *cobra.Command, err error) {
 const backupGuidedLong = "restore-host shows how far the restore of a whole host is and what comes next. Nothing is locked: each step can be\n" +
 	"left out and run later, and one that fails holds back no other. The progress survives an abort, a restart and a new\n" +
 	"login. It lies in " + guided.DefaultDir + ", readable by root only, holds no key and no passphrase, and is\n" +
-	"never taken to another server.\n\n" +
+	"never taken to another server. While a step is open, the empty file " + guided.DefaultMarker + " lets the\n" +
+	"interface offer to go on; it says nothing else.\n\n" +
 	"state is open, running, done, skipped, failed or waiting. waiting means that the change stands and is taken back\n" +
 	"unless a new login confirms it in time. A step that was cut off is open again: run it once more, it reads its\n" +
 	"entries anew and changes nothing twice. note says what became of the last run. The command below the table goes on\n" +

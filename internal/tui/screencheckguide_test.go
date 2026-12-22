@@ -37,7 +37,7 @@ func guideMiddle() string {
 		guided.StepView{ID: guided.StepPackages, State: guided.Done, Counts: guided.Counts{Applied: 1, Present: 1, Skipped: 1, Missed: 1}, Results: []guided.Result{
 			guideResult("source:demo.list", hostrestore.KindSource, hostchange.RestoreApplied, "", true),
 			guideResult("package:restic", hostrestore.KindPackage, hostchange.RestorePresent, "this server has it already", false),
-			guideResult("package:demo-tool", hostrestore.KindPackage, hostchange.RestoreSkipped, "no source of this server offers it", true)}},
+			guideResult("package:demo-tool", hostrestore.KindPackage, hostchange.RestoreSkipped, "no package source of this server offers it", true)}},
 		guided.StepView{ID: guided.StepRecipes, State: guided.Failed, Error: "the package lists did not load"},
 		guided.StepView{ID: guided.StepAccounts, State: guided.Skipped},
 		guided.StepView{ID: guided.StepFirewall, State: guided.Waiting, Entry: "20260304T120000.000000Z-000001", RevertAt: regularNow.Add(8 * time.Minute),
@@ -58,4 +58,20 @@ func guideCases() []screenCase {
 		screenCase{id: "title:" + string(textTitleGdVault), window: true, open: guideOpen(fresh, guided.StepQhost, "enter")},
 		screenCase{id: "title:" + string(textTitleGdOldOff), window: true, open: guideOpen(fresh, guided.StepOldOff, "enter")},
 		screenCase{id: "title:" + string(textTitleGdStart), window: true, open: guideOpen(guideUnstarted(), guided.StepSnapshot, "enter", "enter")})
+}
+
+// withRestoreOffer shows the offers of the restore on the screens that carry them: the overview with its line and the
+// first setup with its step.
+func withRestoreOffer(cases []screenCase) []screenCase {
+	st := securedBasics()
+	st.RestoreOffer, st.AreasOpen = true, false
+	for i, c := range cases {
+		switch c.id {
+		case string(areaOverview):
+			cases[i].open = func(_ *testing.T, m *Model) { m.offerRestore(pendingRestore) }
+		case string(areaSecurity) + "/" + string(secSetup):
+			cases[i].open = setupOpen(1001, &fakeSetup{st: st}, func(*testing.T, *Model) {})
+		}
+	}
+	return cases
 }

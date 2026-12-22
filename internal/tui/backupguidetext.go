@@ -49,6 +49,7 @@ const (
 	textGdNoteApplied    kittui.TextID = "gd.noteapplied"
 	textGdNoteNothing    kittui.TextID = "gd.notenothing"
 	textGdReading        kittui.TextID = "gd.reading"
+	textGdCommandSays    kittui.TextID = "gd.commandsays"
 	textGdIntro          kittui.TextID = "gd.intro"
 	textGdBegin          kittui.TextID = "gd.begin"
 	textGdComplete       kittui.TextID = "gd.complete"
@@ -176,6 +177,7 @@ var guideTexts = map[kittui.TextID][2]string{
 	textGdNoteMissed:  {"%d to look at", "%d ansehen"},
 	textGdNoteApplied: {"%d restored", "%d wiederhergestellt"},
 	textGdNoteNothing: {"nothing was left to do", "es war nichts mehr zu tun"},
+	textGdCommandSays: {"%s", "Meldung des Befehls: %s"},
 	textGdReading:     {"Reading the state of the restore...", "Der Stand der Wiederherstellung wird gelesen..."},
 	textGdIntro: {
 		"Bring everything that fits from an old server back onto this one, step by step from its backup. You can stop at any time and go on later. Reading the state needs your sudo password.",

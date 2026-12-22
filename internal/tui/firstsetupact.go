@@ -41,6 +41,10 @@ func (m *Model) fsRun() tea.Cmd {
 			return m.fsPortForm()
 		case firstsetup.StepAreas:
 			return m.fsAreasForm()
+		case firstsetup.StepRestore:
+			m.fsLeave(firstsetup.StepRestore)
+			m.bk.page = bkWhole
+			return m.enter(areaBackups)
 		}
 	}
 	if len(acts) == 0 {

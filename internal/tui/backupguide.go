@@ -85,6 +85,9 @@ func (m *Model) changeGuide(args []string, then func() tea.Cmd) tea.Cmd {
 	}
 	cmd := m.runGuide(args, func(r sudoRun) tea.Cmd {
 		g.reading = false
+		resume := m.restore.resume
+		m.restore.resume = false
+		m.readRestorePending()
 		var v guided.View
 		if !r.decode(&v) || r.code != "" || len(v.Steps) == 0 {
 			g.err, g.unusable = r.problem, r.code == string(output.CodeConfigInvalid)
@@ -94,6 +97,9 @@ func (m *Model) changeGuide(args []string, then func() tea.Cmd) tea.Cmd {
 		m.fillGuide()
 		if g.open != "" && !g.step.read {
 			m.fillGuideStep()
+		}
+		if resume {
+			return m.openGuideStep(v.Next)
 		}
 		if then == nil {
 			return nil
