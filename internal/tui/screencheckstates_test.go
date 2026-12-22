@@ -69,6 +69,7 @@ func stateCases() []screenCase {
 			send(m, "go:containers", "M")
 		}},
 		{id: "deployment/proposals/preview", backend: proposalBackend, open: pressKeys("go:proposals", "enter")},
+		{id: "overview/proposals/preview", backend: proposalBackend, open: pressKeys("go:inbox", "enter")},
 		{id: "deployment/proposals/handover", backend: handoverBackend, open: pressKeys(seq(keys("go:proposals"), slices.Repeat(keys("down"), hovFirstRow+4), keys("enter"))...)},
 		{id: "host/users/pick", open: pressKeys("go:system", "enter")},
 		{id: "host/folders/rights", open: pressKeys("tab:host/folders", "i")},

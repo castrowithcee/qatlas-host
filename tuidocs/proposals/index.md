@@ -11,6 +11,7 @@ Proposals are changes that people without root submitted for you to review. Noth
 - {up} and {down} choose a row.
 - {enter} opens the proposal to read its content and effect.
 - {search} filters the rows by what you type. {back} clears the filter.
+- {toggle} ticks an open proposal. With ticks, {approve} and {reject} decide them together. A line above the list says how many are ticked.
 - {reload} reads the list again.
 - {menu} switches to another area and {quit} leaves.
 

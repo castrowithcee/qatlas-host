@@ -4,7 +4,7 @@ keywords: [Übersicht, Bereiche, Host, Überwachung, Deployment, Auslastung, CPU
 ---
 # Übersicht
 
-Der erste Bereich und der Startbildschirm der Oberfläche. Er zeigt, wie es dem Host geht, und startet selbst nichts: Jede Karte und Zeile führt nur dorthin, wohin sie gehört.
+Der erste Bereich und der Startbildschirm der Oberfläche, mit den Unterreitern Übersicht und Vorschläge. Der Name Vorschläge trägt die Zahl der offenen Vorschläge. Er zeigt, wie es dem Host geht, und startet selbst nichts: Jede Karte und Zeile führt nur dorthin, wohin sie gehört.
 
 Der Bildschirm hat je Bereich mit Inhalt einen Abschnitt unter dem Titel des Bereichs, in der Reihenfolge der Bereiche: Host, Überwachung und, solange es eingeschaltet ist, Deployment. Ist Deployment ausgeschaltet, hat es keinen Abschnitt. Ein Bereich, der etwas zu zeigen bekommt, rückt an seinen Platz. Von oben nach unten:
 
@@ -22,6 +22,6 @@ Die Gruppen der Abschnitte:
 
 Ein kleines Terminal gibt Gruppen in fester Reihenfolge auf, gleich zu welchem Abschnitt sie gehören: zuerst die letzten Läufe, dann die Dienste, dann die Karten und die Host-Zeilen. Die Auslastung, eine Änderung, die auf Bestätigung wartet, und Hinweise bleiben am längsten, und ein Abschnitt, dessen Gruppen alle aufgegeben sind, verliert auch seinen Titel.
 
-- {enter} auf einer Karte oder Zeile öffnet die Seite ihres Bereichs. Auf einem Stack oder Lauf öffnet es die Stack-Details. {back} führt von dort zurück in die Übersicht, auf dieselbe Zeile, und in einem Bereich, den du aus einer Karte geöffnet hast, an der Stelle, an der es sonst zur Reiterzeile führt. Wer den Bereich anders wechselt, vergisst, woher er kam.
-- {up}, {down}, {left}, {right}, {first} und {last} bewegen die Auswahl, die mit ">" und einem Rahmen markiert ist. {up} auf der ersten Zeile führt zur Reiterzeile, {down} oder {enter} von dort in den Inhalt. Ein Klick wählt eine Karte oder Zeile, ein Klick auf die gewählte öffnet sie.
+- {enter} auf einer Karte oder Zeile öffnet die Seite ihres Bereichs, die Zeilen zu Vorschlägen öffnen Übersicht > Vorschläge. Auf einem Stack oder Lauf öffnet es die Stack-Details. {back} führt von dort zurück in die Übersicht, auf dieselbe Zeile, und in einem Bereich, den du aus einer Karte geöffnet hast, an der Stelle, an der es sonst zur Reiterzeile führt. Wer den Bereich anders wechselt, vergisst, woher er kam.
+- {up}, {down}, {left}, {right}, {first} und {last} bewegen die Auswahl, die mit ">" und einem Rahmen markiert ist. {up} auf der ersten Zeile führt zur Zeile der Unterreiter, {down} führt von der Reiterzeile über sie in den Inhalt. Ein Klick wählt eine Karte oder Zeile, ein Klick auf die gewählte öffnet sie.
 - {reload} liest den Dienst neu, {menu} wechselt den Bereich.

@@ -2,17 +2,17 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ART                        VON                BEGRÜNDUNG                     EINGEREICHT  LÄUFT AB     ZUSTAND        
-  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Wartungsfenster            ana                Quiet hours for the demo tea…  10-30 18:00  11-13 18:00  offen          
-  Stack-Einstellungen        ana                -                              10-30 17:00  11-13 17:00  offen          
-  Stack-Einstellungen        ana                -                              10-30 16:00  11-13 16:00  offen          
-  Stack-Übergabe: Export     Leitstelle office  -                              10-30 15:00  11-13 15:00  offen          
-  Stack-Übergabe: Import     Leitstelle office  -                              10-30 14:00  11-13 14:00  offen          
-  Stack-Übergabe: Entfernen  Leitstelle office  -                              10-30 13:00  11-13 13:00  offen          
-  Stack-Übergabe: ab         office             shop mit host-b                10-30 09:00  10-31 09:00  export-proposed
-  Stack-Übergabe: an         office             shop mit host-a                10-30 08:00  10-31 08:00  needs-admin    
-  Stack-Übergabe: ab         office             blog mit host-c                10-30 07:00  10-31 07:00  needs-admin    
+      ART                        VON                BEGRÜNDUNG                 EINGEREICHT  LÄUFT AB     ZUSTAND        
+      ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> [ ] Wartungsfenster            ana                Quiet hours for the demo…  10-30 18:00  11-13 18:00  offen          
+  [ ] Stack-Einstellungen        ana                -                          10-30 17:00  11-13 17:00  offen          
+  [ ] Stack-Einstellungen        ana                -                          10-30 16:00  11-13 16:00  offen          
+  [ ] Stack-Übergabe: Export     Leitstelle office  -                          10-30 15:00  11-13 15:00  offen          
+  [ ] Stack-Übergabe: Import     Leitstelle office  -                          10-30 14:00  11-13 14:00  offen          
+  [ ] Stack-Übergabe: Entfernen  Leitstelle office  -                          10-30 13:00  11-13 13:00  offen          
+  [ ] Stack-Übergabe: ab         office             shop mit host-b            10-30 09:00  10-31 09:00  export-proposed
+  [ ] Stack-Übergabe: an         office             shop mit host-a            10-30 08:00  10-31 08:00  needs-admin    
+  [ ] Stack-Übergabe: ab         office             blog mit host-c            10-30 07:00  10-31 07:00  needs-admin    
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    ↑/↓ Auswählen  1/9
+[ enter Details ] [ / Suchen ] [ space markieren ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  
