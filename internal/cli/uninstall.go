@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/uninstall"
 )
@@ -43,6 +44,12 @@ func manpageNames(root *cobra.Command) []string {
 	return out
 }
 
+// uninstallSocketsHelp is what the help of uninstall says about the socket units and the permissions of the stations.
+var uninstallSocketsHelp = "The sockets of the station runner and of the root helper are stopped and disabled first, and their units\n" +
+	"qhost-station-runner.socket, " + ownunits.Template(ownunits.StationRunner) + ", qhost-helper.socket and qhost-helper@.service\n" +
+	"are deleted with the others. What the control stations may run without an approval,\n" +
+	"/etc/qhost/station-permissions.json, is deleted with their accounts, also without --purge.\n"
+
 func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 	var purge bool
 	var gate *cobracli.Gate
@@ -67,8 +74,7 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"/run/qhost-deploy-<user>, drop folder /var/spool/qhost-events/<user> and drop-in directory (only if empty) are deleted, and last the template unit\n" +
 			"qhost-deploy@.service; with --purge also /var/lib/qhost-deploy-<user> and /etc/qhost-deploy-<user>. The users,\n" +
 			"their homes, their rootless engines and containers always stay.\n" +
-			"The socket of the root helper is stopped and disabled first, and its units qhost-helper.socket and\n" +
-			"qhost-helper@.service are deleted with the others.\n" +
+			uninstallSocketsHelp +
 			"Each open order that would take a change of the journal back after its deadline has its timer qhost-revert-<id>.timer stopped, and that\n" +
 			"timer, its service, its link in timers.target.wants and its stamp in /var/lib/systemd/timers are deleted; these changes then stay.\n" +
 			"Where the webhook receiver is set up, it is stopped and disabled too, and its unit, /etc/tmpfiles.d/qhost-hook.conf and\n" +

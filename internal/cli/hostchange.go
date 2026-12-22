@@ -362,13 +362,13 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 			}
 			registry := changeEnv.registry()
 			result := output.Collection{Columns: []string{"id", "time", "action", "sentence", "result", "reversible",
-				"sudo_uid", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
+				"sudo_uid", "station", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
 			for _, e := range entries {
 				reversible := e.Reversible && e.Result == hostchange.ResultApplied && e.UndoneBy == ""
 				undoSentence, undoCommands := undoPlan(registry, e, reversible)
 				result.Rows = append(result.Rows, output.Row{
 					"id": e.ID, "time": e.Time.UTC().Format(time.RFC3339), "action": e.Action, "sentence": e.Sentence,
-					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID),
+					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID), "station": e.Station,
 					"undo_sentence": undoSentence, "undo_commands": listValueSep(program.Format(), undoCommands, "; "),
 					"revert_at": timeField(e.RevertAt), "confirmed_at": timeField(e.ConfirmedAt),
 				})

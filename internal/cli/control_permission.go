@@ -43,7 +43,11 @@ func newControlPermissionCommand(program *cobracli.Program, secrets *redact.Reda
 			"and the restart of the host are in no group and always need an approval. A permission holds for one key of the\n" +
 			"station: when its key is swapped, or when it is removed and invited again, it starts without one, and an undo of\n" +
 			"a removal brings it back without one. The permissions are the file " + stationperms.FilePath + ",\n" +
-			"which only root writes; a file that is damaged or that others can write allows nothing. list needs no sudo for\n" +
+			"which only root writes; a file that is damaged or that others can write allows nothing.\n" +
+			"A service is restarted without an approval only while it runs or after it failed. One that is stopped, that runs\n" +
+			"once and ends, whose restart can restart the host or that opens a console on it needs an approval all the same,\n" +
+			"and the services of qhost cannot be restarted this way. Each run is in the action log and the journal with the id\n" +
+			"of the station, and the channels of the host tell of it (event station-action). list needs no sudo for\n" +
 			"an administrator in the group qhost; add and remove need sudo and cannot be proposed.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}

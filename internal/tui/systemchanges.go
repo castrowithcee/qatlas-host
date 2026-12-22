@@ -30,6 +30,7 @@ type journalEntry struct {
 	Result       string   `json:"result"`
 	Reversible   bool     `json:"reversible"`
 	SudoUID      int      `json:"sudo_uid"`
+	Station      string   `json:"station"`
 	UndoSentence string   `json:"undo_sentence"`
 	UndoCommands []string `json:"undo_commands"`
 }
@@ -107,7 +108,11 @@ func (m *Model) fillJournal() {
 		if e.undoable() {
 			undo = t.Lookup(textUndoPossible)
 		}
-		items = append(items, kittui.ListItem{ID: id, Cells: []string{m.journalTime(e.Time), m.uidName(e.SudoUID), e.Sentence,
+		who := m.uidName(e.SudoUID)
+		if e.Station != "" {
+			who = t.Lookup(textPropFromStation, e.Station)
+		}
+		items = append(items, kittui.ListItem{ID: id, Cells: []string{m.journalTime(e.Time), who, e.Sentence,
 			m.journalResult(e.Result), undo}, SearchText: e.Action})
 	}
 	if err := j.list.SetItems(items); err != nil {

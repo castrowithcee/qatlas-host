@@ -110,6 +110,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	defer s.startResources(ctx, cfg, now)()
 	defer s.startProfiles(ctx, cfg, now)()
 	defer s.startProfileSource(ctx, cfg, now)()
+	defer s.orders.start(ctx)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
 	s.station = s.newStation(cfg, log)
@@ -152,7 +153,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	if s.newSampler == nil {
 		s.newSampler = newKitSampler
 	}
-	s.hub = usageHub{s: s}
+	s.hub, s.orders = usageHub{s: s}, newStationOrders(cfg, s)
 	return s
 }
 
@@ -210,7 +211,9 @@ type server struct {
 	security *securityWatch
 	// drift compares the assigned profiles with the host.
 	drift *profileWatch
-	vault *hostvault.Store
+	// orders are the orders of the control stations.
+	orders *stationOrders
+	vault  *hostvault.Store
 	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
 	// instance at a time. It is held over network work and never together with the lock inside hostwatch.Watch.
 	keyMu sync.Mutex

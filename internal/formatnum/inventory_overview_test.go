@@ -65,6 +65,8 @@ var overview = map[string]struct {
 	"backup-check-notified.json (host service)":                                         {Reason: "the end of the last result of the weekly check reported, one number that no list or storage view shows"},
 	"resource-alerts.json":                                                              {Reason: "the thresholds of the resource alerts, a few numbers that the commands show, not a store to size or trim"},
 	"resource-alerts-state.json":                                                        {Reason: "the situations already reported, a few lines that no list or storage view shows"},
+	"station-orders/<number>.json":                                                      {Reason: "the used orders are below /var/lib/qhost-host, root 0700, which no service may read; their number is bounded"},
+	"station-orders/removed-until.json":                                                 {Reason: "one number below /var/lib/qhost-host, root 0700, which no service may read"},
 	"journal/<id>.json":                                                                 {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},
 	"stacks-repo.json (earlier format, read for the transition)":                        {Reason: "a format of an earlier release that is only read"},
 	"control-pairings.json":                                                             {Reason: "the hosts this instance is coupled to; no list or storage view shows them yet"},

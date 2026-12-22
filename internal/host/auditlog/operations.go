@@ -97,6 +97,12 @@ const (
 	OperationUpdatesRead = "updates.read"
 	// OperationBackupKeysRead is the question of a control station for the backup keys encrypted to it.
 	OperationBackupKeysRead = "backup.keys-read"
+	// OperationStationOrder is an order of a control station handed to the station runner, with the code of a refusal.
+	// What the order did is an entry of OperationHostChange once it ended. OperationStationOrderStatus is the question how
+	// one stands and OperationStationPermissions the one what the station may run without an approval.
+	OperationStationOrder       = "station.order"
+	OperationStationOrderStatus = "station.order-status"
+	OperationStationPermissions = "station.permissions"
 	// OperationProfileRead is the read of how the host differs from its assigned profiles.
 	OperationProfileRead = "profile.read"
 	// OperationProfileSourceRead is a read of the profile source or of one of its files, OperationProfileSourceChange
@@ -126,6 +132,7 @@ var knownOperations = map[string]bool{
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
 	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationBackupKeysRead: true, OperationProfileRead: true,
+	OperationStationOrder: true, OperationStationOrderStatus: true, OperationStationPermissions: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,

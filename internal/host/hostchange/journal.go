@@ -14,6 +14,8 @@ import (
 	"syscall"
 	"time"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/castrowithcee/qatlas-kit/filelock"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -59,7 +61,10 @@ type Entry struct {
 	Commands []string `json:"commands"`
 	Result   string   `json:"result"`
 	// SudoUID is the human behind the sudo call; 0 when root was not reached through sudo.
-	SudoUID       int    `json:"sudo_uid"`
+	SudoUID int `json:"sudo_uid"`
+	// Station is the id of the control station whose order made the change without an approval; empty for every other
+	// one. Earlier entries have no such field and read as before.
+	Station       string `json:"station,omitempty"`
 	Reversible    bool   `json:"reversible"`
 	NotReversible string `json:"not_reversible,omitempty"`
 	// Exits are the exit codes of the commands of a proposal of free commands that ran, in order; a command
@@ -186,6 +191,33 @@ func (j *Journal) Lock() (func(), error) {
 		return nil, err
 	}
 	return func() { _ = filelock.Unlock(f); f.Close() }, nil
+}
+
+// ErrBusy: another root command holds the lock of the journal.
+var ErrBusy = errors.New("another change of the host is running")
+
+// lockRetry is how often LockWithin tries again.
+const lockRetry = 50 * time.Millisecond
+
+// LockWithin is Lock for a caller that cannot wait for a long change: it gives up with ErrBusy after wait.
+func (j *Journal) LockWithin(wait time.Duration) (func(), error) {
+	f, err := os.OpenFile(filepath.Join(j.dir, ".lock"), os.O_CREATE|os.O_RDWR|syscall.O_CLOEXEC, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	for end := time.Now().Add(wait); ; time.Sleep(lockRetry) {
+		err := unix.Flock(int(f.Fd()), unix.LOCK_EX|unix.LOCK_NB)
+		if err == nil {
+			return func() { _ = filelock.Unlock(f); f.Close() }, nil
+		}
+		if !errors.Is(err, unix.EWOULDBLOCK) && !errors.Is(err, unix.EINTR) || time.Now().After(end) {
+			f.Close()
+			if errors.Is(err, unix.EWOULDBLOCK) {
+				err = ErrBusy
+			}
+			return nil, err
+		}
+	}
 }
 
 func (j *Journal) path(id string) string { return filepath.Join(j.dir, id+".json") }

@@ -34,16 +34,9 @@ func (r Reader) Show(ctx context.Context, unit string) (Service, error) {
 	if err := ValidUnit(unit); err != nil {
 		return Service{}, err
 	}
-	out, _, err := r.run(ctx, "systemctl", "show", "--no-pager", "--timestamp=unix",
-		"--property=LoadState,ActiveState,SubState,UnitFileState,Description,StateChangeTimestamp,Type", "--", unit)
+	p, err := r.Properties(ctx, unit, "LoadState", "ActiveState", "SubState", "UnitFileState", "Description", "StateChangeTimestamp", "Type")
 	if err != nil {
 		return Service{}, err
-	}
-	p := map[string]string{}
-	for _, line := range strings.Split(string(out), "\n") {
-		if k, v, ok := strings.Cut(line, "="); ok {
-			p[k] = v
-		}
 	}
 	if p["LoadState"] == "not-found" || p["ActiveState"] == "" {
 		return Service{}, fmt.Errorf("%s: %w", unit, ErrNotFound)
@@ -55,6 +48,25 @@ func (r Reader) Show(ctx context.Context, unit string) (Service, error) {
 		s.Since = time.Unix(sec, 0).UTC()
 	}
 	return s, nil
+}
+
+// Properties reads the given properties of a service as systemd prints them. One that this version of systemd does not
+// know is missing. An alias answers with the properties of the service it stands for, whose name is the property Id.
+func (r Reader) Properties(ctx context.Context, unit string, names ...string) (map[string]string, error) {
+	if err := ValidUnit(unit); err != nil {
+		return nil, err
+	}
+	out, _, err := r.run(ctx, "systemctl", "show", "--no-pager", "--timestamp=unix", "--property="+strings.Join(names, ","), "--", unit)
+	if err != nil {
+		return nil, err
+	}
+	p := map[string]string{}
+	for _, line := range strings.Split(string(out), "\n") {
+		if k, v, ok := strings.Cut(line, "="); ok {
+			p[k] = v
+		}
+	}
+	return p, nil
 }
 
 // Failed returns the services in the state failed, by name, each with the time of its failure when systemd

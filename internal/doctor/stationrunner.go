@@ -1,0 +1,85 @@
+package doctor
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io/fs"
+	"path"
+	"path/filepath"
+	"strings"
+
+	kit "github.com/castrowithcee/qatlas-kit/doctor"
+
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/stationrun"
+	"github.com/castrowithcee/qatlas-host/packaging"
+)
+
+const areaStationRunner = "station runner"
+
+// registerStationRunner checks the units of the station runner as registerHelper does those of the root helper, and
+// that its files can be read. A file in doubt permits nothing, so it never makes the host less safe; the control
+// stations then only propose.
+func registerStationRunner(reg *kit.Registry, env Env) error {
+	units := kit.Check{ID: "station-runner-unit", Title: "units of the station runner", Area: areaStationRunner,
+		Run: env.socketUnits("station-runner-unit.content", "the unit is missing, so every order of a control station needs an approval",
+			unitContent{deploysetup.StationRunnerSocketPath(), packaging.StationRunnerSocketUnit},
+			unitContent{deploysetup.StationRunnerTemplatePath(), packaging.StationRunnerServiceUnit})}
+	return register(reg, withPlan(units, "Bring the units of the station runner to this release",
+		func(ctx context.Context) (deploysetup.Plan, error) { return env.deployHost().PlanStationRunner(ctx) }),
+		kit.Check{ID: "station-permissions", Title: "what the control stations may run without an approval", Area: areaStationRunner,
+			NeedsRoot: true, Run: env.stationPermissions},
+		kit.Check{ID: "station-orders", Title: "used orders of the control stations", Area: areaStationRunner,
+			NeedsRoot: true, Run: env.stationOrders})
+}
+
+func (e Env) stationPermissions(context.Context) ([]kit.Finding, error) {
+	owner := uint32(0)
+	if e.LookupUser != nil {
+		var err error
+		if owner, err = e.LookupUser("root"); err != nil {
+			return nil, err
+		}
+	}
+	finding := func(id, subject string, err error) kit.Finding {
+		return kit.Finding{ID: "station-permissions." + id, Severity: kit.SeverityError, Subject: subject,
+			Cause: "no control station may run anything without an approval: " + e.strip(err)}
+	}
+	folder, err := stationperms.OpenFolder(filepath.Join(e.Root, path.Dir(stationperms.FilePath)), owner)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		f := finding("folder", path.Dir(stationperms.FilePath), err)
+		f.NextStep = "Give the folder to root and take the right to write from everybody else, then run 'qhost doctor' again."
+		return []kit.Finding{f}, nil
+	}
+	_ = folder.Close()
+	if _, err := stationperms.Read(filepath.Join(e.Root, stationperms.FilePath), owner); err != nil {
+		f := finding("file", stationperms.FilePath, err)
+		f.NextStep = "Set the file aside with 'sudo qhost doctor --fix', which keeps it, then permit again with 'qhost control permission add'."
+		f.Repair = e.asideRepair(stationperms.FilePath, "")
+		return []kit.Finding{f}, nil
+	}
+	return nil, nil
+}
+
+func (e Env) stationOrders(context.Context) ([]kit.Finding, error) {
+	err := stationrun.CheckMark(filepath.Join(e.Root, stationrun.DefaultDir))
+	if err == nil {
+		return nil, nil
+	}
+	return []kit.Finding{{ID: "station-orders.removed-until", Severity: kit.SeverityError, Subject: stationrun.DefaultDir,
+		Cause: "every order of a control station needs an approval, because the time up to which used orders were removed cannot be read: " + e.strip(err),
+		NextStep: "Use the qhost version that wrote the file. If it is damaged, make sure that the clock of this host is right, then move " +
+			"the file away by hand."}}, nil
+}
+
+func (e Env) strip(err error) string {
+	if e.Root == "" {
+		return err.Error()
+	}
+	return strings.ReplaceAll(fmt.Sprint(err), e.Root, "")
+}
