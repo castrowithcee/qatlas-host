@@ -1,0 +1,17 @@
+[Unit]
+Description=qhost station runner socket for updates and recipes
+
+[Socket]
+ListenStream=/run/qhost-station-runner-net.sock
+Accept=yes
+# Only the user of the host service and root may connect; the runner checks the caller again, and no caller may do more
+# than hand over what a control station signed.
+SocketUser=qhost
+SocketGroup=qhost
+SocketMode=0600
+MaxConnections=16
+# Stopping the socket, as the uninstall does, removes its file too.
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

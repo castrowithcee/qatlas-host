@@ -12,7 +12,7 @@ func (s *systemState) readList() (l *kittui.List, ok bool) {
 	case s.page == pageProposals:
 		return s.prop.shown(), true
 	case s.page == pageStations:
-		return s.stn.list, true
+		return s.stn.activeList(), true
 	case s.page == pageChanges:
 		return s.jrnl.shown(), true
 	case s.page == pageLog:
@@ -134,7 +134,7 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 	case pageUpdates:
 		return m.readUpdates()
 	case pageStations:
-		return tea.Batch(m.readStations(), m.readStationAccess())
+		return tea.Batch(m.readStations(), m.readStationAccess(), m.readStationView())
 	case pageServices:
 		return m.reloadServices()
 	case pageFolders:

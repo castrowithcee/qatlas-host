@@ -40,5 +40,5 @@
 │ The version of qhost on that host does not know proposals from a control station.                                    │
 │ Next step: Update qhost on that host, then press R.                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ I install updates ] [ p install a recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]        
+[ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
 [ a deploy stack ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

@@ -311,16 +311,33 @@ func TestSecurityAcceptActionsCanBeProposed(t *testing.T) {
 func TestARecipeForAnotherHostIsRefusedOnlyForWhatItNeeds(t *testing.T) {
 	for _, name := range recipes.Default().Names() {
 		_, err := Default().Check(hostchange.ActionRecipeInstall, []string{name}, nil)
-		if got := recipes.CheckElsewhere(name); got == nil && err != nil {
+		if got := recipes.CheckElsewhereSettings(name, nil, false); got == nil && err != nil {
 			t.Errorf("%s passes here, but a host refuses it: %v", name, err)
 		}
 	}
-	if err := recipes.CheckElsewhere("crowdsec"); err == nil || !strings.Contains(err.Error(), "key in the vault") {
+	if err := recipes.CheckElsewhereSettings("crowdsec", nil, false); err == nil || !strings.Contains(err.Error(), "key in the vault") {
 		t.Errorf("crowdsec: %v", err)
 	}
 	for _, name := range []string{"restic", "a-recipe-of-a-newer-version"} {
-		if err := recipes.CheckElsewhere(name); err != nil {
+		if err := recipes.CheckElsewhereSettings(name, nil, false); err != nil {
 			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
+func TestTheUpdateAndRecipeProposalsAControlStationSends(t *testing.T) {
+	for _, c := range []struct {
+		action string
+		args   []string
+		ok     bool
+	}{
+		{"packages.refresh", nil, true},
+		{"packages.upgrade-security", nil, false},
+		{"recipe.configure", []string{"caddy", "acme-email="}, true},
+		{"recipe.configure", []string{"caddy", "colour=blue"}, false},
+	} {
+		if _, err := Default().Check(c.action, c.args, nil); (err == nil) != c.ok {
+			t.Errorf("%s %q: %v", c.action, c.args, err)
 		}
 	}
 }

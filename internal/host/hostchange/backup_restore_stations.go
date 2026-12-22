@@ -69,6 +69,12 @@ func parseStationLine(line, role string) (id, blob, recipient string, problem st
 	if !validEd25519(blob) {
 		return "", "", "", "its public key is no valid ssh-ed25519 key"
 	}
+	// The voucher stands for permissions of an invitation, which do not come along.
+	voucher := strings.TrimPrefix(comment, cutVoucher(comment))
+	if voucher != "" && role != StationRolePropose {
+		return "", "", "", "it has a voucher, which only a station that proposes gets"
+	}
+	line, comment = strings.TrimSuffix(line, voucher), cutVoucher(comment)
 	recipient, _ = strings.CutPrefix(comment, StationComment(role, "")+" escrow=")
 	if recipient == comment {
 		recipient = ""

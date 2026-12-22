@@ -62,6 +62,7 @@ type keeper interface {
 type source interface {
 	controlview.Reader
 	controlview.Proposer
+	controlview.Permitter
 	Command(args []string, secret []byte) (out []byte, err error)
 }
 

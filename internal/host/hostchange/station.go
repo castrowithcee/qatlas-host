@@ -125,7 +125,7 @@ func registerStationActions(r *Registry) error {
 	if err := r.Register(Definition{ID: ActionBackupRestoreStations, Plan: planRestoreStations, Inverse: inverseRestoreStations}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseFileWrite})
+	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseStationInvite})
 }
 
 func planStationRemove(args []string, _ []byte) (Plan, error) {

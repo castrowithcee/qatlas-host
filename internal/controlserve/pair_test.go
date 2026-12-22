@@ -20,12 +20,13 @@ import (
 type fakeRegistry struct {
 	keys       []string
 	recipients []string
+	vouchers   []string
 	err        error
 }
 
-func (r *fakeRegistry) register(_ context.Context, key, recipient string) (json.RawMessage, error) {
+func (r *fakeRegistry) register(_ context.Context, key, recipient, voucher string) (json.RawMessage, error) {
 	r.keys = append(r.keys, key)
-	r.recipients = append(r.recipients, recipient)
+	r.recipients, r.vouchers = append(r.recipients, recipient), append(r.vouchers, voucher)
 	return json.RawMessage(`{"id":"office"}`), r.err
 }
 
@@ -105,6 +106,26 @@ func TestPairingHandsOverTheRecipientOfTheBackupKeysOnlyInItsForm(t *testing.T) 
 	}
 	for _, bad := range []string{"yes", strings.ToUpper(to), to + " x"} {
 		if resp, _ := pairOnce(t, r, line(bad)); resp.Error == nil || resp.Error.Code != control.CodeBadRequest || len(r.recipients) != 1 {
+			t.Errorf("%q: %+v", bad, resp)
+		}
+	}
+}
+
+func TestPairingHandsOverTheVoucherOnlyInItsForm(t *testing.T) {
+	voucher := strings.Repeat("A", 86) + "=="
+	k, err := keyescrow.NewKey()
+	if err != nil {
+		t.Fatal(err)
+	}
+	line := func(voucher string) string {
+		return `{"v":1,"key":"` + authorizedKey(t) + `","escrow":"` + k.Recipient() + `","voucher":"` + voucher + `"}` + "\n"
+	}
+	r := &fakeRegistry{}
+	if resp, out := pairOnce(t, r, line(voucher)); !resp.OK || len(r.vouchers) != 1 || r.vouchers[0] != voucher {
+		t.Fatalf("answer %s, vouchers %v", out, r.vouchers)
+	}
+	for _, bad := range []string{"x", voucher[1:], voucher + " x"} {
+		if resp, _ := pairOnce(t, r, line(bad)); resp.Error == nil || resp.Error.Code != control.CodeBadRequest || len(r.vouchers) != 1 {
 			t.Errorf("%q: %+v", bad, resp)
 		}
 	}

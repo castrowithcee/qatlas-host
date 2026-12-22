@@ -45,7 +45,7 @@ jobs:
         # cut by the same run times plus the slower build of the host, at most about 27 min each: heal with rootless,
         # tui-proposals, proxy-network and stack-remove, whose units run while heal waits; update, window and
         # first-setup; source-git with the sources before it; access, tui-sudo and the small sections; selfupdate,
-        # control and uninstall, which bring backups and rootless with them.
+        # control and uninstall, which bring backups and rootless with them; control-software, which starts a second host.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -55,7 +55,7 @@ jobs:
           - part: e2e-tui
             sections: tui-sudo access host-key host-tui host-resources profiles software epel tailscale packages backups backup-archive
           - part: e2e-docker
-            sections: docker docker-stack crowdsec web-host
+            sections: docker docker-stack crowdsec web-host control-software
           - part: e2e-rootless
             sections: rootless tui-proposals host-setup
           - part: e2e-sources
@@ -149,9 +149,15 @@ jobs:
           - part: e2e-rocky9-selfupdate
             host: rocky9
             sections: selfupdate control uninstall
+          - part: e2e-rocky9-control-software
+            host: rocky9
+            sections: control-software
           - part: e2e-rocky10-selfupdate
             host: rocky10
             sections: selfupdate control uninstall
+          - part: e2e-rocky10-control-software
+            host: rocky10
+            sections: control-software
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

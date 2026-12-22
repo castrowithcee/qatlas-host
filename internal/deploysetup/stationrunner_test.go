@@ -3,10 +3,9 @@ package deploysetup
 import (
 	"context"
 	"path"
+	"slices"
 	"strings"
 	"testing"
-
-	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
 func TestRefreshStationRunnerInstallsItsUnitsAndPermitsNothing(t *testing.T) {
@@ -14,10 +13,21 @@ func TestRefreshStationRunnerInstallsItsUnitsAndPermitsNothing(t *testing.T) {
 	if err := f.host.RefreshStationRunner(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	if f.read(StationRunnerSocketPath()) != string(packaging.StationRunnerSocketUnit) || f.read(StationRunnerTemplatePath()) != string(packaging.StationRunnerServiceUnit) {
-		t.Fatal("the units were not written as embedded")
+	if len(StationRunners()) != 2 {
+		t.Fatalf("runners %+v", StationRunners())
 	}
-	if want := "systemctl daemon-reload|systemctl enable --now " + StationRunnerSocket; strings.Join(*calls, "|") != want {
+	var want []string
+	for _, r := range StationRunners() {
+		if f.read(r.SocketPath) != string(r.SocketUnit) || f.read(r.TemplatePath) != string(r.TemplateUnit) {
+			t.Errorf("the units of %s were not written as embedded", r.Socket)
+		}
+		want = append(want, "systemctl daemon-reload", "systemctl enable --now "+r.Socket)
+		// The socket finds its template by the name alone.
+		if path.Base(r.TemplatePath) != strings.TrimSuffix(r.Socket, ".socket")+"@"+".service" {
+			t.Errorf("template %s does not belong to %s", r.TemplatePath, r.Socket)
+		}
+	}
+	if !slices.Equal(*calls, want) {
 		t.Fatalf("commands %q, want %q", *calls, want)
 	}
 	plan, err := f.host.PlanStationRunner(context.Background())
@@ -28,9 +38,5 @@ func TestRefreshStationRunnerInstallsItsUnitsAndPermitsNothing(t *testing.T) {
 		if strings.Contains(c, "station-permissions") {
 			t.Errorf("the plan touches the permissions: %s", c)
 		}
-	}
-	// The socket finds its template by the name alone.
-	if path.Base(StationRunnerTemplatePath()) != strings.TrimSuffix(StationRunnerSocket, ".socket")+"@"+".service" {
-		t.Errorf("template %s does not belong to %s", StationRunnerTemplatePath(), StationRunnerSocket)
 	}
 }

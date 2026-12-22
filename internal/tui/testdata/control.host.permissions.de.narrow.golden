@@ -1,0 +1,44 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+╭─ Backup-Schlüssel ───────────────────────────────────╮
+│ Dieser Host hat eine ältere Version und bietet nicht │
+│ an, seine Backup-Schlüssel zu verwahren. Entferne    │
+│ diese Leitstelle nach dem Update auf jenem Host und  │
+│ lade sie dort neu ein.                               │
+╰──────────────────────────────────────────────────────╯
+╭─ Berechtigungen ─────────────────────────────────────╮
+│ Das läuft direkt, ohne Genehmigung auf dem Host.     │
+│ Alles andere wird ein Vorschlag.                     │
+│ services  Dienste neu starten                        │
+│                                                      │
+│ Schlüssel dieser Leitstelle, den der Admin des Hosts │
+│ zum Einschalten einer Gruppe unter Host >            │
+│ Leitstellen > Berechtigungen eingibt:                │
+│ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765   │
+╰──────────────────────────────────────────────────────╯
+╭─ Vorschläge ─────────────────────────────────────────╮
+│ Auf dem Host ändert sich nichts, bis dort ein Admin  │
+│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
+│ vom Host.                                            │
+│                                                      │
+│ Direkte Aktionen:                                    │
+│ 10-28 09:04  läuft: Den Dienst demo-app.service neu… │
+│ 10-28 09:03  erledigt: Den Dienst demo-app.service … │
+│ 10-28 09:02  fehlgeschlagen: Den Dienst demo-app.se… │
+│ 10-28 09:01  unklar: Den Dienst demo-app.service ne… │
+│                                                      │
+│ 10-28 10:00  offen: Den Stack web aktualisieren      │
+│ 10-28 09:00  offen: Den Dienst demo-app.service neu… │
+│ 10-27 09:00  übernommen: Alle verfügbaren Updates e… │
+│ 10-26 09:00  übernommen: Den Stack blog (rootless:a… │
+│ 10-26 09:00  abgelehnt: Das Rezept fail2ban install… │
+│   Grund des Admins: Not before the maintenance       │
+│   window.                                            │
+│ 10-25 09:00  zurückgezogen: Alle verfügbaren Update… │
+│ 10-24 09:00  fehlgeschlagen: Den Dienst worker.serv… │
+│ Warum eine Änderung fehlschlug, zeigt nur der Host   │
+│ selbst.                                              │
+╰──────────────────────────────────────────────────────╯
+[ I Updates einspielen ] [ p Rezept ] [ ? Hilfe ]       
+[ k Aktionen ]                                          

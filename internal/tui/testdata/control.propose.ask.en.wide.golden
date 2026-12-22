@@ -22,11 +22,11 @@
 ╰───────────────────────────║ Nothing changes on web.example.org until an administrator    ║───────────────────────────╯
 ╭─ File systems ────────────║ there applies the proposal. That host checks it with its own ║───────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  4║ rules and may refuse it.                                     ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Alerts: out of memory, la║ [ yes, send the proposal ]  [ enter cancel ]                 ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║ y yes, send the proposal  n/esc/enter cancel                 ║                           │
-│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╰───────────────────────────║ The host is not restarted.                                   ║───────────────────────────╯
+╭─ Alerts: out of memory, la║                                                              ║───────────────────────────╮
+│ 2026-10-28 03:40:00  worke║ [ yes, send the proposal ]  [ enter cancel ]                 ║                           │
+│ 2026-10-27 22:15:00  demo ║ y yes, send the proposal  n/esc/enter cancel                 ║                           │
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  failing                                                                                                        │
 │   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2; last run: failed 10-28 03:05                                       │

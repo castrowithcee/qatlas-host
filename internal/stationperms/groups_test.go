@@ -14,7 +14,12 @@ import (
 // grouped is what a control station may ever run without an approval. An action is added here and in the program on
 // purpose only; every other action of the registry, a new one included, needs an approval.
 var grouped = map[string]string{
-	"service.restart": stationperms.GroupServices,
+	"service.restart":           stationperms.GroupServices,
+	"packages.refresh":          stationperms.GroupUpdates,
+	"packages.upgrade":          stationperms.GroupUpdates,
+	"packages.upgrade-security": stationperms.GroupUpdates,
+	"recipe.install":            stationperms.GroupRecipes,
+	"recipe.configure":          stationperms.GroupRecipes,
 }
 
 // accessAreas are the areas of the actions that decide who reaches the host with which rights or that hold secrets,

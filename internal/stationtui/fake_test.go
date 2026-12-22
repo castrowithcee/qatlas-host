@@ -38,6 +38,8 @@ type fakeStation struct {
 	closed   bool
 	commands [][]string
 	proposed []control.ControlProposeArgs
+	// permits says the hosts permit the restart of services and updates without an approval.
+	permits bool
 }
 
 func (s *fakeStation) Create(pass string) (string, error) { s.pass = pass; return recoveryKey, nil }
@@ -87,6 +89,23 @@ func (s *fakeStation) ControlPropose(_ context.Context, a control.ControlPropose
 
 func (s *fakeStation) ControlWithdraw(context.Context, control.ControlWithdrawArgs) (control.StationProposal, error) {
 	return s.open[0], nil
+}
+
+func (s *fakeStation) ControlPermissions(context.Context, string) (control.StationPermissionsResult, error) {
+	if !s.permits {
+		return control.StationPermissionsResult{}, nil
+	}
+	return control.StationPermissionsResult{Groups: []control.StationPermission{{Group: "services", Actions: []string{"service.restart"}},
+		{Group: "updates", Actions: []string{"packages.upgrade", "packages.upgrade-security"}}}}, nil
+}
+
+func (s *fakeStation) ControlStationKey(context.Context, string) (control.ControlStationKeyResult, error) {
+	return control.ControlStationKeyResult{KeyFingerprint: "SHA256:" + strings.Repeat("Zy9", 14) + "Z"}, nil
+}
+
+func (s *fakeStation) ControlOrders(context.Context, string) (control.StationOrdersResult, error) {
+	return control.StationOrdersResult{Orders: []control.StationOrder{{Number: strings.Repeat("a", 32), Action: "service.restart",
+		Args: []string{"demo-app.service"}, State: control.StationOrderDone, Started: clock}}}, nil
 }
 
 func (s *fakeStation) Command(args []string, _ []byte) ([]byte, error) {

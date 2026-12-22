@@ -105,7 +105,8 @@ func TestRestoreStationsTakesBothAccountsAndUndoRemovesOnlyThem(t *testing.T) {
 	beta := stationLineOf("beta", demoStationBlob(t), StationRolePropose, "")
 	invite := InviteLine("gamma", "20300101000000Z", demoStationBlob(t), StationRoleRead, true)
 	snapshotKeys(snap, StationRoleRead, invite, alpha)
-	snapshotKeys(snap, StationRolePropose, beta)
+	voucher := VoucherComment(base64.StdEncoding.EncodeToString(make([]byte, ed25519.SignatureSize)))
+	snapshotKeys(snap, StationRolePropose, beta+voucher)
 
 	wantStationList(t)
 	res, err := applyStations(t, f.runner, "station:alpha", "station:beta")
@@ -153,6 +154,7 @@ func TestRestoreStationsTakesNoForeignLine(t *testing.T) {
 		"ssh-ed25519 " + blob,
 		strings.Replace(good, blob, "AAAA", 1),
 		good + " escrow=nothing",
+		good + VoucherComment(base64.StdEncoding.EncodeToString(make([]byte, ed25519.SignatureSize))),
 	}
 	snapshotKeys(snap, StationRoleRead, bad...)
 	got := stationChecks(t)

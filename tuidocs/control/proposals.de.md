@@ -10,15 +10,29 @@ Ein Vorschlag ändert von sich aus nichts. Ein Admin auf dem Host liest ihn mit 
 
 Die Tasten erscheinen nur, wenn der Host dieser Leitstelle die Rolle anfragen gegeben hat:
 
-- {ctlupdates} schlägt vor, alle verfügbaren Updates einzuspielen.
+- {ctlupdates} spielt alle verfügbaren Updates ein oder frischt nur die Paketliste auf: direkt, wo der Host es erlaubt, sonst als Vorschlag. Sicherheitsupdates allein stehen nur dort zur Wahl, wo der Host sie erlaubt, weil es dafür keinen Vorschlag gibt. Der Host wird nie neu gestartet.
 - {stackrestart} schlägt vor, alle Container eines Stacks neu zu starten, {stackupdate}, einen Stack auf die Versionen zu setzen, die seine Update-Regel erlaubt, und {deploy}, einen Stack aus seinem Repository auszurollen. Das Formular listet die Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist. Update bietet nur Stacks an, für die der Host ein Update meldet, und fehlt, solange es keins gibt. Die Tasten sind die der gleichen Aktionen unter Deployment > Stacks.
-- {ctlrecipe} schlägt vor, ein Software-Rezept mit seinen Standardeinstellungen zu installieren. Angeboten werden nur Rezepte ohne Einstellungen und ohne Geheimnis.
-- {ctlservice} schlägt vor, einen Dienst neu zu starten, mit seinem vollen Namen wie nginx.service. Der Host selbst startet nicht neu.
+- {ctlrecipe} installiert ein Software-Rezept oder stellt das auf dem Host installierte ein. Hat ein Rezept Einstellungen, zeigt sie ein zweites Formular. Geheime erscheinen nie, die gibt ein Admin auf dem Host ein. Ein als direkt markiertes Rezept läuft direkt, jedes andere wird ein Vorschlag.
+- {ctlservice} startet einen Dienst neu, mit seinem vollen Namen wie nginx.service: direkt, wo der Host es erlaubt (siehe Berechtigungen), sonst als Vorschlag. Der Host selbst startet nicht neu.
 - {ctlwithdraw} schließt einen offenen Vorschlag dieser Leitstelle, von beiden Arten. Einer, über den ein Admin entschieden hat, bleibt, wie er ist.
 
 Ein Vorschlag zu einem Stack geht an den Deploy-Dienst der Engine des Stacks. Auf dem Host erscheint er unter Übersicht > Vorschläge und Deployment > Vorschläge als von dieser Leitstelle, und bei der Freigabe eines Updates stehen die Versionen, die es setzen würde. Am Stack geschieht nichts, bevor dort ein Admin freigibt.
 
 Jedes Formular hat einen optionalen Grund von höchstens 500 Zeichen. {save} führt zu einer Frage, die den Host nennt. Erst {yes} sendet, und zwar einmal.
+
+## Berechtigungen und direkte Aktionen
+
+Die Ansicht eines Hosts hat den Abschnitt Berechtigungen. Er listet, was der Host dieser Leitstelle ohne Genehmigung erlaubt, gelesen vom Host beim Öffnen der Ansicht und bei {reload}, und den Fingerabdruck des Schlüssels dieser Leitstelle, den ein Admin des Hosts unter Host > Leitstellen > Berechtigungen eingibt, um eine Gruppe einzuschalten. Ein Host einer früheren Version kennt keine Berechtigungen. Die Gruppen sind:
+
+- services startet Dienste neu, außer denen, von denen der Zugang zum Host oder sein Schutz abhängt.
+- updates spielt Updates ein und frischt die Paketliste auf.
+- recipes installiert Rezepte aus einer festen Liste von qhost und stellt sie ein. Keines davon hat ein Geheimnis, und kein Port wird geöffnet. Die Meldung am Ende nennt die Ports, die ein Rezept braucht.
+
+Beim Installieren eines Rezepts wird eine Einstellung, die du auf der Voreinstellung lässt, nicht gesendet, und der Host nimmt seine Voreinstellung. Beim Einstellen weiß diese Leitstelle nicht, was dort gerade gilt: Das Formular zeigt die Voreinstellungen, alle werden gesendet, und sie ersetzen jede Einstellung auf dem Host. Wurde dort eine Datei des Rezepts von Hand geändert, ändert ein direkter Lauf nichts und sagt das.
+
+Formular und Frage sagen vor dem Senden, ob die Aktion direkt läuft oder ein Vorschlag wird. Eine direkte Aktion fragt zuerst und führt dann den angezeigten Befehl `sudo qhost control propose` mit `--confirm` aus. Sie wird genau einmal gesendet, und die Ansicht wartet auf den Ausgang, bei einem Dienst bis zu 2 Minuten, bei Updates und Rezepten bis zu 15 Minuten. Der Host entscheidet erneut: Verlangt er doch eine Genehmigung, wird ein Vorschlag gesendet, und eine Meldung sagt das. Sicherheitsupdates allein werden dann gar nicht gesendet. Ist der Ausgang unklar, sieh in die Liste oder auf den Host, bevor du erneut sendest. War ein Vorschlag angekündigt, läuft nichts direkt.
+
+Der Abschnitt Vorschläge listet auch die direkten Aktionen, die der Host für diese Leitstelle noch hält, bis zu 7 Tage: läuft, erledigt, fehlgeschlagen oder unklar, mit einem kurzen Grund, wo es einen gibt, den Ports, die ein Rezept braucht, und ob der Host einen Neustart brauchte. Mehr zu einem Fehler zeigt nur dieser Host.
 
 Ein Hinweis unter der Liste sagt, wenn der Host keine Vorschläge zu Stacks listet (ältere Version), wenn ältere weggelassen sind oder wenn ein Deploy-Dienst nicht antwortete und die Liste daher unvollständig sein kann.
 

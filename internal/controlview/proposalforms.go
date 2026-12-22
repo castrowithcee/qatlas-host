@@ -13,7 +13,6 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // The actions of the view of a coupled host that may be proposed to. Each opens a form, the form leads to a question
@@ -80,11 +79,15 @@ func (m *View) Action(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case actUpdate, actDeploy, actStackRestart:
 		return m.openCtlStack(id), true
 	case ActCtlUpdates:
-		return m.openCtlForm(formCtlUpdates, textTitleCtlUpdates, textLeadCtlUpdates, nil), true
+		return m.openCtlUpdates(), true
 	case ActCtlRecipe:
 		return m.openCtlRecipe(), true
 	case ActCtlService:
-		return m.openCtlForm(formCtlService, textTitleCtlService, textLeadCtlService,
+		title, lead := textTitleCtlService, textLeadCtlService
+		if m.permitted(actionRestartService) {
+			title, lead = textTitleCtlDirectService, textLeadCtlDirectService
+		}
+		return m.openCtlForm(formCtlService, title, lead,
 			[]kittui.FormField{textField("service", textFieldCtlService, textHintCtlService, "")}), true
 	}
 	return m.openCtlWithdraw(), true
@@ -95,23 +98,8 @@ func (m *View) openCtlForm(kind formKind, title, lead kittui.TextID, fields []ki
 	if kind != formCtlWithdraw {
 		fields = append(fields, textField("reason", textFieldCtlReason, textHintCtlReason, ""))
 	}
-	return m.ask(kind, title, lead, fields)
-}
-
-// openCtlRecipe offers the recipes that can be proposed without settings.
-func (m *View) openCtlRecipe() tea.Cmd {
-	var choices []kittui.Choice
-	for _, name := range recipes.Default().Names() {
-		if recipes.CheckElsewhere(name) == nil {
-			choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(name), Label: dataLabel(name)})
-		}
-	}
-	if len(choices) == 0 {
-		m.Warn(m.Text().Lookup(textCtlNoRecipes))
-		return nil
-	}
-	return m.openCtlForm(formCtlRecipe, textTitleCtlRecipe, textLeadCtlRecipe,
-		[]kittui.FormField{choiceField("recipe", textFieldCtlRecipe, textHintCtlRecipe, choices, string(choices[0].ID))})
+	m.OpenForm(&Form{kind: kind, Title: title, Lead: lead, Fields: fields, direct: m.permittedActions()})
+	return nil
 }
 
 // openCtlWithdraw offers the open proposals.
@@ -142,51 +130,58 @@ func validCtlReason(s string) bool {
 	return utf8.RuneCountInString(s) <= control.ProposalMaxReasonChars && strings.IndexFunc(s, unicode.IsControl) < 0
 }
 
-// submitCtlForm checks a saved form and opens the question that names the host.
+// submitCtlForm takes the values of a saved form of a change or a withdrawal.
 func (m *View) submitCtlForm(f *Form, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	t, host := m.Text(), m.props.host
-	shown := kittui.Escape(host)
+	t, host := m.Text(), kittui.Escape(m.props.host)
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
-	a := control.ControlProposeArgs{Host: host, Reason: text("reason")}
-	var question string
-	var problems []kittui.FormProblem
+	a := control.ControlProposeArgs{Host: m.props.host, Reason: text("reason")}
 	switch f.kind {
-	case formCtlUpdates:
-		a.Updates, question = true, t.Lookup(textAskCtlUpdates, shown)
-	case formCtlRecipe:
-		a.Recipe = string(v["recipe"].Choice)
-		question = t.Lookup(textAskCtlRecipe, shown, kittui.Escape(a.Recipe))
-	case formCtlService:
-		a.RestartService = text("service")
-		question = t.Lookup(textAskCtlService, shown, kittui.Escape(a.RestartService))
-		if !ValidUnit(a.RestartService) {
-			problems = append(problems, m.bad("service", textProblemCtlUnit))
-		}
 	case formCtlWithdraw:
 		return m.askCtlWithdraw(f, string(v["proposal"].Choice))
-	default:
-		question = m.ctlStackArgs(f.kind, string(v["stack"].Choice), &a)
+	case formCtlUpdates:
+		return m.askChange(f, m.updatesChange(a, string(v["what"].Choice)))
+	case formCtlRecipe:
+		return m.submitCtlRecipe(f, a, string(v["recipe"].Choice), v["what"].Choice == recipeConfigure)
+	case formCtlRecipeSet:
+		return m.submitRecipeSettings(f, v)
+	case formCtlService:
+		a.RestartService = text("service")
+		c := ctlChange{args: a, question: t.Lookup(textAskCtlService, host, kittui.Escape(a.RestartService))}
+		if !ValidUnit(a.RestartService) {
+			c.problems = append(c.problems, m.bad("service", textProblemCtlUnit))
+		}
+		return m.askChange(f, c)
 	}
-	return m.confirmCtl(f, a, question, problems)
+	question := m.ctlStackArgs(f.kind, string(v["stack"].Choice), &a)
+	return m.askChange(f, ctlChange{args: a, question: question})
 }
 
-// confirmCtl checks the reason and opens the question of a proposal that names the host.
-func (m *View) confirmCtl(f *Form, a control.ControlProposeArgs, question string, problems []kittui.FormProblem) tea.Cmd {
-	t, host := m.Text(), a.Host
-	shown := kittui.Escape(host)
-	if !validCtlReason(a.Reason) {
-		problems = append(problems, m.bad("reason", textProblemCtlReason))
+// askChange opens the question before a change runs directly or is proposed, or shows what is wrong in the form.
+func (m *View) askChange(f *Form, c ctlChange) tea.Cmd {
+	t := m.Text()
+	d, ok := m.directOf(c)
+	ok = ok && m.mayRun(f, d.action)
+	if !validCtlReason(c.args.Reason) {
+		c.problems = append(c.problems, m.bad("reason", textProblemCtlReason))
 	}
-	if len(problems) > 0 {
-		m.Problems(problems...)
+	if !ok && c.question == "" {
+		c.problems = append(c.problems, m.bad("what", textProblemCtlSecurity))
+	}
+	switch {
+	case len(c.problems) > 0:
+		m.Problems(c.problems...)
 		return nil
+	case ok:
+		return m.askDirect(f.Title, c, d)
 	}
 	m.DropForm()
-	var lead []kittui.DialogLine
-	if a.Reason != "" {
-		lead = dialogLines([]string{t.Lookup(textCtlReasonLine, kittui.Escape(a.Reason))})
+	lead := c.lead
+	if c.args.Reason != "" {
+		lead = append(lead, t.Lookup(textCtlReasonLine, kittui.Escape(c.args.Reason)))
 	}
-	m.askCtl(f.Title, question, t.Lookup(textWhatCtlSend, shown), textAnswerCtlSend, lead, func() tea.Cmd { return m.sendCtl(host, false, a, "", "") })
+	host := c.args.Host
+	m.askCtl(f.Title, c.question, t.Lookup(textWhatCtlSend, kittui.Escape(host)), textAnswerCtlSend, dialogLines(lead),
+		func() tea.Cmd { return m.sendCtl(host, false, c.args, "", "") })
 	return nil
 }
 

@@ -8,22 +8,15 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 )
 
-// direct holds for each action what must be true of its target for an order to run it, on top of the rules the plan of
-// the action has. It returns the arguments the action runs with and how long no other order may do the same again. An
-// action that is missing here never runs.
-var direct = map[string]func(ctx context.Context, rd hostservices.Reader, args []string) (run []string, gap time.Duration, err error){
-	hostchange.ActionServiceRestart: directRestart,
-}
-
 // restartProperties are read of a service before an order restarts it.
 var restartProperties = slices.Concat([]string{"Id", "Type", "StartLimitIntervalUSec"}, reachProperties)
 
-func directRestart(ctx context.Context, rd hostservices.Reader, args []string) ([]string, time.Duration, error) {
+func directRestart(ctx context.Context, r *Runner, args []string) ([]string, time.Duration, error) {
+	rd := r.Services
 	if len(args) != 1 || hostservices.ValidUnit(args[0]) != nil {
 		return nil, 0, &Error{control.CodeOrderInvalid}
 	}
@@ -52,11 +45,6 @@ func directRestart(ctx context.Context, rd hostservices.Reader, args []string) (
 		return nil, 0, needsApproval(err)
 	}
 	return []string{id}, gap, nil
-}
-
-// needsApproval is the refusal of an order that may be fine but was not shown to be, with the reason for the log.
-func needsApproval(reason error) error {
-	return fmt.Errorf("%w: %w", &Error{control.CodeOrderNeedsApproval}, reason)
 }
 
 const (

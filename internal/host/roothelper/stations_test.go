@@ -22,8 +22,8 @@ type fakeStations struct {
 	removed []string
 }
 
-func (s *fakeStations) Pair(id, key, role, recipient string, now time.Time) error {
-	s.pairs = append(s.pairs, strings.TrimSpace(role+" "+id+" "+key+" "+now.Format(time.RFC3339)+" "+recipient))
+func (s *fakeStations) Pair(id, key, role, recipient, voucher string, now time.Time) error {
+	s.pairs = append(s.pairs, strings.TrimSpace(role+" "+id+" "+key+" "+now.Format(time.RFC3339)+" "+recipient+" "+voucher))
 	return s.err
 }
 

@@ -90,7 +90,7 @@ func (m *View) Read(refresh bool) tea.Cmd {
 }
 
 // Reload asks the hosts now and reads the proposals of the open one.
-func (m *View) Reload() tea.Cmd { return tea.Batch(m.Read(true), m.readProposals()) }
+func (m *View) Reload() tea.Cmd { return tea.Batch(m.Read(true), m.readProposals(), m.readDirect()) }
 
 // take takes a read; a failed read keeps the hosts read before. A control station that was switched off leaves the screen.
 func (m *View) take(res control.HostsResult, err error) {

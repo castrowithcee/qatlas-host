@@ -57,7 +57,7 @@ func (s *server) stationPair(fields auditlog.Fields, account stationkeys.Account
 	}
 	ctx, cancel := helperContext()
 	defer cancel()
-	if err := s.helper.PairStation(ctx, req.Station, a.Key, account.Role, a.Escrow); err != nil {
+	if err := s.helper.PairStation(ctx, req.Station, a.Key, account.Role, a.Escrow, a.Voucher); err != nil {
 		var he *roothelper.Error
 		switch {
 		case errors.As(err, &he) && he.Code == roothelper.CodeNoInvitation:
@@ -78,7 +78,7 @@ func (s *server) stationPair(fields auditlog.Fields, account stationkeys.Account
 func pairArgs(raw json.RawMessage) (control.StationPairArgs, bool) {
 	var a control.StationPairArgs
 	ok := control.DecodeStrict(raw, &a) == nil && stationkeys.ValidEd25519(a.Key) &&
-		(a.Escrow == "" || keyescrow.ValidRecipient(a.Escrow))
+		(a.Escrow == "" || keyescrow.ValidRecipient(a.Escrow)) && (a.Voucher == "" || stationkeys.ValidVoucher(a.Voucher))
 	return a, ok
 }
 

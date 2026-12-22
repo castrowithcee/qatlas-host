@@ -2,6 +2,7 @@ package cli
 
 import (
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -15,23 +16,27 @@ func TestStationRunnerNeedsRootAndTheConnectionOfItsSocket(t *testing.T) {
 	}
 }
 
-// The runner knows the actions of the groups and no other one, whatever a permission says.
-func TestStationRunnerKnowsTheActionsOfTheGroupsOnly(t *testing.T) {
-	r, err := newStationRunner(nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	registry := r.Changes(nil, "desk").Registry
-	for _, g := range stationperms.Groups() {
-		for _, action := range stationperms.Actions(g) {
-			if _, ok := registry.Lookup(action); !ok {
-				t.Errorf("no action %s", action)
+// Each runner knows the actions of its own groups and no other one, whatever a permission says.
+func TestStationRunnerKnowsTheActionsOfItsGroupsOnly(t *testing.T) {
+	for _, network := range []bool{false, true} {
+		r, err := newStationRunner(network, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if r.Network != network {
+			t.Errorf("network %v", r.Network)
+		}
+		var want []string
+		for _, g := range stationperms.Groups() {
+			for _, action := range stationperms.Actions(g) {
+				if (g == stationperms.GroupUpdates || g == stationperms.GroupRecipes) == network {
+					want = append(want, action)
+				}
 			}
 		}
-	}
-	for _, action := range []string{"user.add", "control.permission-add", "state.set-aside", "file.write"} {
-		if _, ok := registry.Lookup(action); ok {
-			t.Errorf("the runner knows %s", action)
+		slices.Sort(want)
+		if got := r.Changes(nil, "desk").Registry.IDs(); !slices.Equal(got, want) {
+			t.Errorf("network %v: actions %v, want %v", network, got, want)
 		}
 	}
 }

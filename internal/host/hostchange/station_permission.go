@@ -35,6 +35,7 @@ const (
 
 var permissionSteps = map[string]func(args []string) error{
 	stepPermissionAdd: runPermissionAdd, stepPermissionRemove: runPermissionRemove, stepPermissionsClear: runPermissionsClear,
+	stepPermissionsInvite: runPermissionsInvite, stepPermissionsPrune: runPermissionsPrune,
 }
 
 // permissionsFile is the file the actions change; a variable so that tests can point it at a temporary file.
@@ -61,8 +62,29 @@ func readPermissions() ([]stationperms.Permission, error) {
 	return list, nil
 }
 
+// editPermissions changes the file and drops what is left of invitations that ended unused along with it, unless the key
+// file cannot be read: that must keep nobody from taking a permission away.
 func editPermissions(edit func([]stationperms.Permission) []stationperms.Permission) error {
-	return stationperms.Change(permissionsFile, uint32(stationKeysOwner), edit)
+	keys, err := captureFileOrMissingFolder(stationKeysFiles[StationRolePropose])
+	return stationperms.Change(permissionsFile, uint32(stationKeysOwner), func(list []stationperms.Permission) []stationperms.Permission {
+		if list = edit(list); err == nil {
+			list = dropEnded(list, keys.Content)
+		}
+		return list
+	})
+}
+
+// editUsablePermissions is editPermissions for a step that must not fail over a file that cannot be used: such a file
+// allows nothing and stays as it is.
+func editUsablePermissions(edit func([]stationperms.Permission) []stationperms.Permission) error {
+	list, err := stationperms.Read(permissionsFile, uint32(stationKeysOwner))
+	if err != nil || len(list) == 0 {
+		return nil
+	}
+	if err := editPermissions(edit); !errors.Is(err, stationperms.ErrUnusable) {
+		return err
+	}
+	return nil
 }
 
 // proposingStationKey returns the SHA256 fingerprint of the key in the one line of the station id in the key file of
@@ -270,21 +292,12 @@ func runPermissionRemove(args []string) error {
 	})
 }
 
-// runPermissionsClear leaves a file that cannot be used as it is: it allows nothing, and it must not keep a station
-// from being removed.
+// runPermissionsClear must not keep a station from being removed.
 func runPermissionsClear(args []string) error {
 	if len(args) != 1 || !stationIDPattern.MatchString(args[0]) {
 		return fmt.Errorf("built-in step %s has the wrong arguments", stepPermissionsClear)
 	}
-	list, err := stationperms.Read(permissionsFile, uint32(stationKeysOwner))
-	if err != nil || len(list) == 0 {
-		return nil
-	}
-	err = editPermissions(func(list []stationperms.Permission) []stationperms.Permission {
+	return editUsablePermissions(func(list []stationperms.Permission) []stationperms.Permission {
 		return slices.DeleteFunc(list, func(p stationperms.Permission) bool { return p.Station == args[0] })
 	})
-	if errors.Is(err, stationperms.ErrUnusable) {
-		return nil
-	}
-	return err
 }

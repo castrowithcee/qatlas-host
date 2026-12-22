@@ -22,11 +22,11 @@
 ╰───────────────────────────║ Auf web.example.org ändert sich nichts, bis dort ein Admin   ║───────────────────────────╯
 ╭─ Dateisysteme ────────────║ den Vorschlag übernimmt. Der Host prüft ihn mit seinen       ║───────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  4║ eigenen Regeln und kann ihn ablehnen.                        ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Alarme: Speicher voll, le║ [ ja, Vorschlag senden ]  [ enter abbrechen ]                ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║ y ja, Vorschlag senden  n/esc/enter abbrechen                ║                           │
-│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╰───────────────────────────║ Der Host wird nicht neu gestartet.                           ║───────────────────────────╯
+╭─ Alarme: Speicher voll, le║                                                              ║───────────────────────────╮
+│ 2026-10-28 03:40:00  worke║ [ ja, Vorschlag senden ]  [ enter abbrechen ]                ║                           │
+│ 2026-10-27 22:15:00  demo ║ y ja, Vorschlag senden  n/esc/enter abbrechen                ║                           │
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  gestört                                                                                                        │
 │   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2; letzter Lauf: failed 10-28 03:05                                  │

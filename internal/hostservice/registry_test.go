@@ -55,6 +55,7 @@ var commandClasses = map[string]control.Class{
 	control.ControlStationKeyCommand:          control.ClassRead,
 	control.ControlOrderCommand:               control.ClassChange,
 	control.ControlOrderStatusCommand:         control.ClassRead,
+	control.ControlOrdersCommand:              control.ClassRead,
 	control.ControlWithdrawCommand:            control.ClassPropose,
 	control.ControlProposalsCommand:           control.ClassRead,
 	control.ControlHandoverStartCommand:       control.ClassPropose,

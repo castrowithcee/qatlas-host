@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"regexp"
 	"slices"
 	"time"
 
@@ -48,7 +49,36 @@ func OrderStatus(ctx context.Context, p pairings.Pairing, keys pairings.Keys, nu
 
 func readOrder(raw json.RawMessage, number string) (got control.StationOrderResult, ok bool) {
 	ok = json.Unmarshal(raw, &got) == nil && got.Number == number && slices.Contains(orderStates, got.State)
-	return got, ok
+	return got.Bounded(), ok
+}
+
+var orderNumber = regexp.MustCompile(`^[0-9a-f]{32}$`)
+
+// Orders asks the host of p for the latest orders of this station. The error is a *ProposalError; ReasonUnsupported is a
+// host of an earlier release, which lists none.
+func Orders(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (control.StationOrdersResult, error) {
+	res := control.StationOrdersResult{Orders: []control.StationOrder{}}
+	raw, err := askOnce(ctx, p, keys, control.StationOrdersCommand, nil, false)
+	if err != nil {
+		return res, err
+	}
+	var got control.StationOrdersResult
+	if json.Unmarshal(raw, &got) != nil || len(got.Orders) > control.StationMaxOrders {
+		return res, &ProposalError{Reason: ReasonInvalidAnswer}
+	}
+	for _, o := range got.Orders {
+		if !orderNumber.MatchString(o.Number) || !slices.Contains(orderStates, o.State) {
+			return control.StationOrdersResult{}, &ProposalError{Reason: ReasonInvalidAnswer}
+		}
+		end := control.StationOrderResult{Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded}.Bounded()
+		out := control.StationOrder{Number: o.Number, State: o.State, Action: cleanText(o.Action), Args: []string{}, Started: plausibleTime(o.Started),
+			Reason: end.Reason, Ports: end.Ports, RestartNeeded: end.RestartNeeded}
+		for _, a := range o.Args[:min(len(o.Args), maxActions)] {
+			out.Args = append(out.Args, cleanText(a))
+		}
+		res.Orders = append(res.Orders, out)
+	}
+	return res, nil
 }
 
 // The bounds of what a host may claim about its permissions.

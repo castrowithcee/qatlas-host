@@ -41,7 +41,7 @@ func TestAnInvitationSaysWhetherTheStationKeepsTheBackupKeys(t *testing.T) {
 }
 
 func TestPairedReadsTheRecipientOnlyFromACommentOfItsRole(t *testing.T) {
-	to := newRecipient(t)
+	to, voucher := newRecipient(t), strings.Repeat("A", 86)+"=="
 	for comment, want := range map[string]struct {
 		recipient string
 		ok        bool
@@ -55,11 +55,23 @@ func TestPairedReadsTheRecipientOnlyFromACommentOfItsRole(t *testing.T) {
 		"role=read  escrow=" + to:            {"", false},
 		"role=read escrow=" + to[:len(to)-1]: {"", false},
 		"laptop":                             {"", false},
-		"":                                   {"", false},
+
+		"role=read voucher=" + voucher:                       {"", true},
+		"role=read escrow=" + to + " voucher=" + voucher:     {to, true},
+		"role=read voucher=" + voucher + " escrow=" + to:     {"", false},
+		"role=read voucher=":                                 {"", false},
+		"role=read voucher=" + voucher[1:]:                   {"", false},
+		"role=read voucher=" + voucher + " x":                {"", false},
+		"role=propose voucher=" + voucher:                    {"", false},
+		"role=read escrow=" + to + " voucher=" + voucher[1:]: {"", false},
+		"": {"", false},
 	} {
 		k, parsed := Parse(Key{ID: "office", Type: "ssh-ed25519", Key: exampleKey, Comment: comment}.Line())
 		if got, ok := k.Paired("read"); !parsed || got != want.recipient || ok != want.ok {
 			t.Errorf("%q: %q, %v", comment, got, ok)
+		}
+		if got, want := k.Voucher("read"), want.ok && strings.HasSuffix(comment, voucher); (got == voucher) != want || (got == "") == want {
+			t.Errorf("%q: voucher %q", comment, got)
 		}
 	}
 }

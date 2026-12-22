@@ -2,9 +2,12 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"io"
 	"net"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -14,14 +17,18 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
 )
 
 const stationRunnerCommand = "station-runner"
 
 func newStationRunnerCommand() *cobra.Command {
-	return &cobra.Command{
+	var network bool
+	cmd := &cobra.Command{
 		Use:    stationRunnerCommand,
 		Short:  "Run one order of a control station on the connection systemd hands over",
 		Hidden: true,
@@ -36,7 +43,11 @@ func newStationRunnerCommand() *cobra.Command {
 			"it runs or after it failed and not twice within a minute; the services of qhost and those whose restart can\n" +
 			"restart the host or touches an access to it never are. The action then goes through the journal and the rules of 'qhost host apply'.\n" +
 			"The number is on disk below " + stationrun.DefaultDir + " before the action starts,\n" +
-			"so an order whose run breaks off is unclear and never runs again. Needs root.",
+			"so an order whose run breaks off is unclear and never runs again.\n" +
+			"With --network it is the other runner, on " + stationrun.DefaultNetSocket + ". It runs only the orders for updates\n" +
+			"and recipes, which download packages, and the runner without the flag never runs those. It answers nothing else.\n" +
+			"An update never restarts the host, a recipe never changes the firewall. A run may take hours, and no signal ends\n" +
+			"it: a package run that breaks off leaves the host half updated. Needs root.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			const byHand = "The unit of the station runner starts it for each request; it is not run by hand."
@@ -51,27 +62,38 @@ func newStationRunnerCommand() *cobra.Command {
 			defer func() { _ = unix.Close() }()
 			// A client that never ends its request must not keep the process.
 			_ = unix.SetDeadline(time.Now().Add(stationrun.AnswerTimeout))
-			ctx, cancel := context.WithTimeout(c.Context(), stationrun.RunTimeout)
+			timeout := stationrun.RunTimeout
+			if network {
+				timeout = stationrun.NetRunTimeout
+				// Nobody reads the channel. Unlike an ignored signal, one that is caught here is not ignored by the programs a
+				// run starts.
+				signal.Notify(make(chan os.Signal, 1), syscall.SIGTERM, syscall.SIGHUP, syscall.SIGINT)
+			}
+			ctx, cancel := context.WithTimeout(c.Context(), timeout)
 			defer cancel()
-			r, err := newStationRunner(c.ErrOrStderr())
+			r, err := newStationRunner(network, c.ErrOrStderr())
 			if err != nil {
 				return err
 			}
 			return r.ServeConn(ctx, unix)
 		},
 	}
+	cmd.Flags().BoolVar(&network, "network", false, "run only the orders that need the network, updates and recipes")
+	return cmd
 }
 
-// newStationRunner is the runner of this host. Its registry holds the actions on services and nothing else, so no order
-// reaches another one whatever a permission says.
-func newStationRunner(log io.Writer) (*stationrun.Runner, error) {
+// newStationRunner is the runner of this host without network or, with network, the one with it. Its registry holds the
+// actions of its own groups and nothing else, so no order reaches another one whatever a permission says.
+func newStationRunner(network bool, log io.Writer) (*stationrun.Runner, error) {
 	services := hostservices.Reader{}
-	registry := hostchange.NewRegistry()
-	if err := hostchange.RegisterServiceActions(registry, services); err != nil {
+	registry, err := stationRunnerActions(network, services)
+	if err != nil {
 		return nil, err
 	}
 	return &stationrun.Runner{
 		Check:    stationgate.System().Check,
+		Network:  network,
+		Packages: pkgmgr.SystemEnv(),
 		Records:  stationrun.Records{Dir: stationrun.DefaultDir, Now: time.Now},
 		Services: services,
 		Journal:  changeEnv.openJournal,
@@ -81,4 +103,22 @@ func newStationRunner(log io.Writer) (*stationrun.Runner, error) {
 		Log:     log,
 		Allowed: serviceUIDs(),
 	}, nil
+}
+
+func stationRunnerActions(network bool, services hostservices.Reader) (*hostchange.Registry, error) {
+	all, registry := hostchange.NewRegistry(), hostchange.NewRegistry()
+	err := errors.Join(hostchange.RegisterServiceActions(all, services), hostchange.RegisterPackageActions(all, pkgmgr.SystemEnv()),
+		hostchange.RegisterRecipeActions(all, hostchange.RecipeHost{Env: pkgmgr.SystemEnv(), Services: services, Recipes: recipes.Default()}))
+	for _, g := range stationperms.Groups() {
+		for _, id := range stationperms.Actions(g) {
+			d, ok := all.Lookup(id)
+			switch {
+			case !ok:
+				err = errors.Join(err, errors.New("the station runner has no action "+id))
+			case stationperms.NeedsNetwork(id) == network:
+				err = errors.Join(err, registry.Register(d))
+			}
+		}
+	}
+	return registry, err
 }

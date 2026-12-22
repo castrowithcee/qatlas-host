@@ -235,6 +235,7 @@ func (w *world) socket() Client {
 	if err != nil {
 		w.t.Fatal(err)
 	}
+	runner := w.runner
 	var wg sync.WaitGroup
 	ctx, cancel := context.WithTimeout(context.Background(), testwait.Scale(20*time.Second))
 	wg.Go(func() {
@@ -245,7 +246,7 @@ func (w *world) socket() Client {
 			}
 			wg.Go(func() {
 				defer func() { _ = conn.Close() }()
-				if err := w.runner.ServeConn(ctx, conn.(*net.UnixConn)); err != nil && !errors.Is(err, net.ErrClosed) {
+				if err := runner.ServeConn(ctx, conn.(*net.UnixConn)); err != nil && !errors.Is(err, net.ErrClosed) {
 					w.t.Logf("serve: %v", err)
 				}
 			})

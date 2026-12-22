@@ -28,6 +28,10 @@ func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 	switch {
 	case m.sys.page == pageProposals:
 		return m.hostProposalKey(id)
+	case m.sys.page == pageStations && m.sys.stn.open != nil:
+		if id == actRemove {
+			return m.askStationPermOff
+		}
 	case m.sys.page == pageStations && id == actRemove:
 		return m.askStationRemove
 	case m.sys.page == pageStations && id == actAdd:

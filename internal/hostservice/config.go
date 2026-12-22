@@ -72,11 +72,11 @@ type Config struct {
 	// files; none and 0 mean those of control.StationAccounts and root. Tests set them.
 	stationHomes map[string]string
 	stationOwner uint32
-	// stationPermissions and stationRunnerSocket are the file of what the control stations may run and the socket of the
-	// station runner, orderPoll the first wait while an order runs; empty means those of the packages and a second. Tests
+	// stationPermissions is the file of what the control stations may run, stationRunnerSocket and stationRunnerNetSocket
+	// are the sockets of the station runners without and with network, orderPoll the first wait while an order runs; empty means those of the packages and a second. Tests
 	// set them.
-	stationPermissions, stationRunnerSocket string
-	orderPoll                               time.Duration
+	stationPermissions, stationRunnerSocket, stationRunnerNetSocket string
+	orderPoll                                                       time.Duration
 	// areaFile is the file of the purpose areas; empty means areas.FilePath. hostsTicker is the clock of the rounds
 	// that ask the coupled hosts; nil means time.NewTicker. Tests set them.
 	areaFile    string

@@ -77,6 +77,10 @@ func groupDialogCases() []screenCase {
 			m.backend = accessBackend{m.backend.(*fakeBackend), map[string]control.StationAccessInfo{"rootless:alice": {}, "rootless:bob": {On: true}}}
 			send(m, "R", "s")
 		})},
+		{id: "title:title.stationperm", window: true, open: station(func(t *testing.T, m *Model) {
+			m.stationGrants = fakeGrants{}
+			send(m, "down", "enter", "enter")
+		})},
 		{id: "title:title.stationinvite", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "n") })},
 		{id: "title:title.stationtoken", window: true, open: station(func(t *testing.T, m *Model) {
 			m.root = (&fakeRoot{report: inviteReport(demoPairToken(t, testNow.Add(time.Hour)))}).hook()

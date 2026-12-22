@@ -52,6 +52,19 @@ func screens(t *testing.T) []tuitest.Screen {
 			return p
 		}
 	}
+	// permitted is the form key opens for a host that permits what fakeStation.permits says.
+	permitted := func(id, key string) tuitest.Screen {
+		return tuitest.Screen{ID: "title:title." + id, Window: true, Open: func(t testing.TB, env tuitest.Env) *tuitest.Program {
+			st := demoStation()
+			st.permits = true
+			p := start(t, env, testConfig(t, env, existing, st))
+			paste(p, passphrase)
+			for _, k := range []string{"enter", "enter", key} {
+				p.Press(k)
+			}
+			return p
+		}}
+	}
 	absent := t.TempDir()
 	page := func(id, dir string, unlock bool, keys ...string) tuitest.Screen {
 		return tuitest.Screen{ID: id, Open: at("", dir, unlock, keys...)}
@@ -71,7 +84,8 @@ func screens(t *testing.T) []tuitest.Screen {
 		window("ctlgroup", existing, true, "g"), window("ctlgrouprename", existing, true, "r"), window("ctlroute", existing, true, "o"),
 		window("ctlshowkeys", existing, true, "enter", "s"), window("ctlkeysshown", existing, true, "enter", "s", "y"),
 		window("ctlupdates", existing, true, "enter", "I"), window("ctlrecipe", existing, true, "enter", "p"),
-		window("ctlservice", existing, true, "enter", "S"), window("ctlwithdraw", existing, true, "enter", "x"),
+		window("ctlservice", existing, true, "enter", "S"), permitted("ctldirectservice", "S"), permitted("ctldirectupdates", "I"),
+		window("ctlrecipeset", existing, true, "enter", "p", "right", "down", "right", "f2"), window("ctlwithdraw", existing, true, "enter", "x"),
 		window("ctlstrestart", existing, true, "enter", "ctrl+r"), window("ctlstupdate", existing, true, "enter", "u"),
 		window("ctlstdeploy", existing, true, "enter", "a"),
 	}

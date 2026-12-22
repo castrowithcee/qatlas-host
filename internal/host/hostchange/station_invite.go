@@ -14,7 +14,8 @@ import (
 // ActionControlInvite appends the invitation line of a single-use key to the key file of a control station account.
 // Its arguments are the future id of the station, the expiry as sshd writes it (UTC, YYYYMMDDHHMMSSZ), the base64
 // blob of an ed25519 public key, the role, which may be left out and is read then, and behind a role InviteKeepKeys,
-// without which the station keeps no backup keys. The caller makes the key pair
+// without which the station keeps no backup keys, and InviteOwnServer, without which it needs an approval for every
+// change. The caller makes the key pair
 // and keeps the private part; it never reaches this action, the journal or the log. The line has the form
 // stationkeys.Invitation writes; this package may not import it, so a test of the command line holds both to each
 // other.
@@ -50,69 +51,93 @@ func hasStationID(content []byte, id string) bool {
 	return false
 }
 
-func parseInviteArgs(args []string) (expiry time.Time, role string, err error) {
-	role = StationRoleRead
-	if len(args) >= 4 {
-		role = args[3]
+// inviteArgs are the arguments of the action; groups is empty for a station that needs an approval for every change.
+type inviteArgs struct {
+	id, stamp, blob, role string
+	expires               time.Time
+	keepKeys              bool
+	host                  string
+	groups                []string
+}
+
+func parseInviteArgs(args []string) (inviteArgs, error) {
+	if len(args) < 3 || !stationIDPattern.MatchString(args[0]) {
+		return inviteArgs{}, Argf("%s needs the id of the station (1 to 32 lowercase letters, digits and dashes), the expiry and an ed25519 public key, and may name the role", ActionControlInvite)
 	}
-	if len(args) < 3 || len(args) > 5 || !stationIDPattern.MatchString(args[0]) {
-		return time.Time{}, "", Argf("%s needs the id of the station (1 to 32 lowercase letters, digits and dashes), the expiry and an ed25519 public key, and may name the role", ActionControlInvite)
+	a := inviteArgs{id: args[0], stamp: args[1], blob: args[2], role: StationRoleRead}
+	rest := args[3:]
+	if len(rest) > 0 {
+		a.role, rest = rest[0], rest[1:]
 	}
-	if len(args) == 5 && args[4] != InviteKeepKeys {
-		return time.Time{}, "", Argf("the argument after the role can only be %s", InviteKeepKeys)
+	if !slices.Contains(stationRoles, a.role) {
+		return inviteArgs{}, Argf("the role of a control station is %s", strings.Join(stationRoles, " or "))
 	}
-	if !slices.Contains(stationRoles, role) {
-		return time.Time{}, "", Argf("the role of a control station is %s", strings.Join(stationRoles, " or "))
+	if len(rest) > 0 && rest[0] == InviteKeepKeys {
+		a.keepKeys, rest = true, rest[1:]
 	}
-	if !inviteExpiryPattern.MatchString(args[1]) {
-		return time.Time{}, "", Argf("the expiry is UTC in the form YYYYMMDDHHMMSSZ")
+	var err error
+	if len(rest) > 0 {
+		if rest[0] != InviteOwnServer {
+			return inviteArgs{}, Argf("behind the role can only stand %s and then %s", InviteKeepKeys, InviteOwnServer)
+		}
+		if a.host, a.groups, err = parseOwnServer(a.role, rest[1:]); err != nil {
+			return inviteArgs{}, err
+		}
 	}
-	if expiry, err = time.Parse(inviteExpiryLayout, args[1]); err != nil {
-		return time.Time{}, "", Argf("the expiry is not a valid time")
+	if !inviteExpiryPattern.MatchString(a.stamp) {
+		return inviteArgs{}, Argf("the expiry is UTC in the form YYYYMMDDHHMMSSZ")
 	}
-	if !validEd25519(args[2]) {
-		return time.Time{}, "", Argf("the key is no ssh-ed25519 public key in base64")
+	if a.expires, err = time.Parse(inviteExpiryLayout, a.stamp); err != nil {
+		return inviteArgs{}, Argf("the expiry is not a valid time")
 	}
-	return expiry, role, nil
+	if !validEd25519(a.blob) {
+		return inviteArgs{}, Argf("the key is no ssh-ed25519 public key in base64")
+	}
+	return a, nil
+}
+
+func (a inviteArgs) line() string { return InviteLine(a.id, a.stamp, a.blob, a.role, a.keepKeys) }
+
+func (a inviteArgs) sentence() string {
+	return fmt.Sprintf("Invite the control station %s: one line with a single-use SSH key is added to the key file %s. "+
+		"The key works until %s UTC at the latest, can only register the permanent key of the station (%s role, "+
+		"no shell, no other command) and is not a control station for the host service, so it answers no question. %s"+
+		"Other lines of the file stay as they are. %sThe private part of the key is in the token you are shown once; "+
+		"the journal keeps the previous file, so that undo takes the invitation back while the file is unchanged since.",
+		a.id, stationKeysFiles[a.role], a.expires.Format("2006-01-02 15:04:05"), a.role, keepKeysSentence(a.keepKeys), a.permissionsSentence())
 }
 
 func planStationInvite(args []string, _ []byte) (Plan, error) {
-	expiry, role, err := parseInviteArgs(args)
+	a, err := parseInviteArgs(args)
 	if err != nil {
 		return Plan{}, err
 	}
-	id, path, keep := args[0], stationKeysFiles[role], len(args) == 5
+	path := stationKeysFiles[a.role]
 	if err := checkFilePath(path); err != nil {
 		return Plan{}, err
 	}
 	var state fileState
 	var want string
 	return Plan{
-		Sentence: fmt.Sprintf("Invite the control station %s: one line with a single-use SSH key is added to the key file %s. "+
-			"The key works until %s UTC at the latest, can only register the permanent key of the station (%s role, "+
-			"no shell, no other command) and is not a control station for the host service, so it answers no question. %s"+
-			"Other lines of the file stay as they are. The station starts without a permission to run actions without an approval; "+
-			"what an earlier station of this id held is removed. The private part of the key is in the token you are shown once; "+
-			"the journal keeps the previous file, so that undo takes the invitation back while the file is unchanged since.",
-			id, path, expiry.Format("2006-01-02 15:04:05"), role, keepKeysSentence(keep)),
-		Commands: []Command{{Argv: inviteArgv(role, keep, args[0], args[1], args[2]), Builtin: true}, clearPermissions(id)},
+		Sentence: a.sentence(),
+		Commands: []Command{{Argv: inviteArgv(a.role, a.keepKeys, a.id, a.stamp, a.blob), Builtin: true}, a.permissionsStep()},
 		Capture: func(context.Context) (json.RawMessage, error) {
 			st, err := captureFile(path)
 			if err != nil {
 				return nil, err
 			}
-			other, err := otherStationKeys(role)
+			other, err := otherStationKeys(a.role)
 			if err != nil {
 				return nil, err
 			}
-			if err := checkInvitable(st, other, id, args[2], expiry); err != nil {
+			if err := checkInvitable(st, other, a.id, a.blob, a.expires); err != nil {
 				return nil, err
 			}
 			// What a file that cannot be read says about the id would count again once somebody repairs the file.
 			if _, err := readPermissions(); err != nil {
 				return nil, err
 			}
-			state, want = st, sha256Hex(appendLine(st.Content, InviteLine(id, args[1], args[2], role, keep)))
+			state, want = st, sha256Hex(appendLine(st.Content, a.line()))
 			return json.Marshal(st)
 		},
 		Seal: func(context.Context) (json.RawMessage, error) {
@@ -123,8 +148,20 @@ func planStationInvite(args []string, _ []byte) (Plan, error) {
 			state.After = &after
 			return json.Marshal(state)
 		},
-		Check: func(context.Context) error { return checkStationRewritten(state, want) },
+		Check: func(context.Context) error {
+			if err := checkStationRewritten(state, want); err != nil {
+				return err
+			}
+			return a.checkPermissions()
+		},
 	}, nil
+}
+
+// inverseStationInvite takes the invitation back with the permissions that came with it.
+func inverseStationInvite(prev json.RawMessage) (Plan, error) {
+	plan, err := inverseFileWrite(prev)
+	plan.Commands = append(plan.Commands, Command{Argv: []string{stepPermissionsPrune}, Builtin: true})
+	return plan, err
 }
 
 // checkInvitable refuses an invitation that could not work or whose id or key the key file st or other, those of the
@@ -154,7 +191,7 @@ func appendLine(content []byte, line string) []byte {
 }
 
 func runStationInvite(id, expiry, blob, role string, keepKeys bool, ops fileOps) error {
-	if _, _, err := parseInviteArgs([]string{id, expiry, blob, role}); err != nil {
+	if _, err := parseInviteArgs([]string{id, expiry, blob, role}); err != nil {
 		return err
 	}
 	other, err := otherStationKeys(role)

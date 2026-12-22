@@ -42,13 +42,17 @@ func newControlPermissionCommand(program *cobracli.Program, secrets *redact.Reda
 			"Administrators, users, SSH keys and settings, the firewall, the VPN, secrets, control stations, free commands\n" +
 			"and the restart of the host are in no group and always need an approval. A permission holds for one key of the\n" +
 			"station: when its key is swapped, or when it is removed and invited again, it starts without one, and an undo of\n" +
-			"a removal brings it back without one. The permissions are the file " + stationperms.FilePath + ",\n" +
+			"a removal brings it back without one. 'qhost control invite --own-server' gives a new station of your own its\n" +
+			"permissions with the invitation; they then hold for the key it couples. The permissions are the file " + stationperms.FilePath + ",\n" +
 			"which only root writes; a file that is damaged or that others can write allows nothing.\n" +
 			"A service is restarted without an approval only while it runs or after it failed, and at most once a minute or in\n" +
 			"the time in which systemd counts its starts. One that is stopped, that runs once and ends, whose restart can\n" +
 			"restart the host, that opens a console or a session on it or that belongs to SSH, a VPN, the firewall, fail2ban\n" +
 			"or CrowdSec needs an approval all the same, and so does one whose restart reaches such a service. The services of\n" +
-			"qhost cannot be restarted this way. Each run is in the action log and the journal with the id of the station, and\n" +
+			"qhost cannot be restarted this way. Updates never restart the host. A recipe runs without an approval only when it\n" +
+			"has no secret and changes neither the firewall, a VPN, bans nor who is worth root (tmux, mc, fzf, micro, restic, borg,\n" +
+			"traefik and caddy); it opens no port and never replaces a file that was changed by hand. Updates and recipes run as\n" +
+			"root with the network, so give them only to a station you trust with that. Each run is in the action log and the journal with the id of the station, and\n" +
 			"the channels of the host tell of it (event station-action). list needs no sudo for an administrator in the group\n" +
 			"qhost; add and remove need sudo and cannot be proposed.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
@@ -71,8 +75,10 @@ func newPermissionList(program *cobracli.Program) *cobra.Command {
 		Short: "List what control stations may run on this host without an approval",
 		Long: "Lists each permission with the id of the station, the SHA256 fingerprint of the key it holds for, the group, its\n" +
 			"actions, the last day (UTC, empty for no end) and the state. Only a permission in the state valid allows\n" +
-			"anything: expired is past its last day, key-changed means that the station holds another key now, and\n" +
-			"not-coupled that no station of the role propose has the id. It stays listed until it is removed or added again.\n" +
+			"anything: invited waits for the station to redeem its invitation (it has no fingerprint until then), expired is past\n" +
+			"its last day, key-changed means that the station holds another key now, and not-coupled that no station of the role\n" +
+			"propose has the id, also after an invitation that ended unused. It stays listed until it is removed or added again;\n" +
+			"what is left of an unused invitation goes with the next change of the permissions.\n" +
 			"A file that cannot be used allows nothing, and the command then fails and says why.",
 		Args:    cobra.NoArgs,
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
