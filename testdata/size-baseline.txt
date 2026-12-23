@@ -117,7 +117,6 @@ cx internal/envfile/envfile.go:valueSpan 18
 cx internal/formatnum/inventory_test.go:writerFiles 22
 cx internal/gitrepo/commit.go:Repo.CommitFile 30
 cx internal/gitrepo/commit_test.go:TestCommitFileChangesOnlyTheFileOnTheRemoteHead 20
-cx internal/gitrepo/commitpaths.go:Repo.CommitPaths 23
 cx internal/gitrepo/gitrepo_test.go:TestCloneFetchStatusChangedFolders 17
 cx internal/gitrepo/gitrepo_test.go:TestEnvironmentIsFresh 19
 cx internal/gitrepo/gitrepo_test.go:TestFastForwardStopsAtTheNamedCommit 18
@@ -373,7 +372,6 @@ len internal/engine/run.go:run.secured 83
 len internal/engine/update_test.go:TestUpdateRefusals 75
 len internal/formatnum/inventory_test.go:writerFiles 68
 len internal/gitrepo/commit.go:Repo.CommitFile 90
-len internal/gitrepo/commitpaths.go:Repo.CommitPaths 64
 len internal/gitrepo/gitrepo_test.go:TestFastForwardStopsAtTheNamedCommit 63
 len internal/gitrepo/init_test.go:TestInitStartsARepositoryWithExactlyTheGivenFiles 89
 len internal/gitrepo/remote.go:Repo.compare 111

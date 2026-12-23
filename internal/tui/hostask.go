@@ -137,7 +137,12 @@ func (m *Model) confirmHost(p hostPlanned) {
 	if a.risk != "" {
 		consequence, irreversible, danger = a.risk+" "+consequence, true, true
 	}
-	m.askChange(a.question, consequence, irreversible, danger, a.lead, p.commands, func() tea.Cmd { return m.runHostChange(a) }, a.wipe)
+	yes := func() tea.Cmd { return m.runHostChange(a) }
+	if installsRecipe(a) {
+		run := yes
+		yes = func() tea.Cmd { return m.beforeInstall(run, a.wipe) }
+	}
+	m.askChange(a.question, consequence, irreversible, danger, a.lead, p.commands, yes, a.wipe)
 }
 
 // askChange shows the question of a change of the host: the sentence, the consequence, the lead lines and the exact
