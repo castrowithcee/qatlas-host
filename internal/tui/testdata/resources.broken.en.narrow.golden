@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups[Monitoring]Software Network Deployment Platform
-   Logs  (Alerts)                                                               
+   Usage   Logs  (Alerts)                                                       
 ────────────────────────────────────────────────────────────────────────────────
     error: the settings file /var/lib/qhost/resource-alerts.json of the resource
     alerts cannot be used (invalid). Fix or remove the file; until then the     

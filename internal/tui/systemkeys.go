@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strconv"
+
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -12,6 +14,9 @@ import (
 // on a change picks it, and on a group opens its members.
 func (m *Model) systemTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	s := m.sys
+	if s.page == pageUsage {
+		return m.usageTyped(msg)
+	}
 	l := s.activeList()
 	if l == nil {
 		return m.foldersTyped(msg)
@@ -69,6 +74,8 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		act = m.logsAction(id)
 	case s.page == pageResources:
 		act = m.resourcesAction(id)
+	case s.page == pageUsage:
+		act = m.usageAction(id)
 	default:
 		return nil, false
 	}
@@ -134,6 +141,8 @@ func (m *Model) systemFooter(common []kittui.Hint) []kittui.Hint {
 		}
 		return append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
 			common...)
+	case s.page == pageUsage:
+		return m.usageFooter(own, common)
 	case !s.loaded:
 		return append(own, common...)
 	case s.page == pageFolders:
@@ -159,6 +168,9 @@ func (m *Model) systemFooter(common []kittui.Hint) []kittui.Hint {
 
 // systemPosition is the position text of the header.
 func (m *Model) systemPosition() string {
+	if p := &m.sys.use; m.sys.page == pageUsage && p.total > p.rows && p.rows > 0 {
+		return strconv.Itoa(min(p.top+p.rows, p.total)) + "/" + strconv.Itoa(p.total)
+	}
 	l := m.sys.activeList()
 	if !m.sys.loaded || l == nil {
 		return ""

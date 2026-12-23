@@ -18,7 +18,8 @@
 # Host > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
 # of the host at once and named on the Overview, and its recovery is reported too. A transient unit that ends with
 # exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
-# and enter on it shows only its entries. The recipe tailscale installs a stand-in
+# and enter on it shows only its entries. Monitoring > Usage draws the load and opens by a click on the usage line.
+# The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and no more after
 # the removal. The tab Addresses of Network shows a domain whose DNS record in the test network points to this host and
 # one whose record points to another host, from the list entered by hand, and the public address as not asked. The
@@ -1363,6 +1364,31 @@ scenario_tui_logs() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	docker exec "$host" systemctl reset-failed "$tl_unit" >/dev/null 2>&1 || true
 	log "scenario: the failure of $tl_unit showed on Monitoring > Logs with its explanation, and its filter showed only it"
+}
+
+# scenario_tui_usage proves the page Usage of Monitoring: it opens on the CPU chart, and a click on the memory
+# value of the usage line under the header opens it with the memory chart, also from another page.
+scenario_tui_usage() {
+	tui_log=$work/tui-usage-screens.log
+	: >"$tui_log"
+	step 'Monitoring > Usage draws the load, and a click on a value of the usage line opens it with that value'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area monitoring/usage
+	tui_wait '[CPU]' 10
+	tui_area monitoring/logs
+	tui_wait 'R ' 30
+	cell=$(tui_screen | LC_ALL=C awk 'NR == 2 { if (i = index($0, "R ")) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR } }')
+	[ -n "$cell" ] || fail "the usage line shows no memory value: $(tui_screen)"
+	set -- $cell
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+	tui_wait '[Memory]' 10
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	log 'scenario: Monitoring > Usage opened, and the memory value of the usage line led to its chart'
 }
 
 # tn_tab_has_network succeeds when the tab line of the interface offers the Network area.

@@ -35,6 +35,7 @@ host-tui       scenario_free_command_proposal
 host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_logs
+host-tui       scenario_tui_usage
 host-tui       scenario_tui_network
 host-tui       scenario_tui_addresses
 host-tui       scenario_tui_software
