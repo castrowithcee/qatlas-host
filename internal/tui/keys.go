@@ -138,7 +138,7 @@ const (
 	actWork kittui.ActionID = "work"
 	// actCancelRun ends the run of a stack that is going.
 	actCancelRun kittui.ActionID = "cancelrun"
-	// actStorageClean applies the retention of every store on Platform > Storage.
+	// actStorageClean applies the retention of every store on Settings > Storage.
 	actStorageClean kittui.ActionID = "storageclean"
 	// The actions on the service marked in Host > Services.
 	actServiceStart   kittui.ActionID = "servicestart"

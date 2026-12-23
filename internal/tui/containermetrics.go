@@ -13,7 +13,7 @@ import (
 )
 
 // Each deploy service keeps the history of the container resources of its stacks and the retention of its hourly
-// values. The field sits in Platform > General after the usage history of the host, one per service, and is read
+// values. The field sits in Settings > General after the usage history of the host, one per service, and is read
 // with the free switch. Changing it is `sudo qhost container metrics-settings set` on that service's instance.
 
 // fieldMetrics is the start of the ID of a field; the engine follows it.

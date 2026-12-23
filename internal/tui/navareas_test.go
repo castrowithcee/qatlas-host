@@ -22,8 +22,8 @@ func tabLine(t *testing.T, m *Model) string {
 
 func TestTheTabLineShowsTheAreasInTheirOrder(t *testing.T) {
 	for name, want := range map[string][]string{
-		"with deployment":    {"Overview", "Host", "Deployment", "Platform"},
-		"without deployment": {"Overview", "Host", "Platform"},
+		"with deployment":    {"Overview", "Host", "Deployment", "Settings"},
+		"without deployment": {"Overview", "Host", "Settings"},
 	} {
 		m := areaNavModels(t)[name]
 		line, at := tabLine(t, m), -1

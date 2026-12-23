@@ -78,7 +78,7 @@ func (e Env) newTUICommand(stdout io.Writer, open func(in, out *os.File) error) 
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface of your own control station",
-		Long: "tui opens the terminal interface of your own control station, with the main points Control and Platform. The first start sets\n" +
+		Long: "tui opens the terminal interface of your own control station, with the main points Control and Settings. The first start sets\n" +
 			"the station up with a passphrase you choose and shows its recovery key once. Every later start asks for the passphrase, and\n" +
 			"ctrl+l locks the station again. It asks the hosts only while it is open. ? opens the help, q quits.\n\n" +
 			"It needs a terminal on standard input and output, runs as your own user without sudo, and an agent cannot run it.",

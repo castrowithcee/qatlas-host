@@ -6,13 +6,13 @@
 # from: a higher layer replaces a block as a whole. sudo qhost profile unassign removes a layer, and the block of the
 # lower layer is the wanted state again. qhost profile compare names the automatic updates, which the host has off and the
 # base wants on, as a difference with its step; sudo qhost profile apply sets them up only with --confirm, and the host then
-# matches. A timer switched off by hand is a difference again: the Overview names it, and Platform > Profiles brings the
+# matches. A timer switched off by hand is a difference again: the Overview names it, and Settings > Profiles brings the
 # host back after its question. The undo of both changes leaves the host as it was. The section sets the host without a profile folder as it started, with the
 # folder and the files it found put back.
 # scenario_profile_source proves the profile source: a Git repository as a folder on the host and one with a remote on
 # the git server of the environment. The host service reads both, shows a new state as a deviation of the layer that took
 # the file, changes no layer before a confirmation with the commit that was shown, and the change can be undone.
-# Platform > Profiles shows the source and the new state. It leaves the state folder of the host service, the profile
+# Settings > Profiles shows the source and the new state. It leaves the state folder of the host service, the profile
 # folder and the keys of the git server as it found them.
 # Needs install: the host service, the group qhost and the folder /etc/qhost of the installation. The git server is
 # started by run.sh up with the environment and the admin reaches it from the first step, so the section needs no
@@ -81,7 +81,7 @@ pf_drift() {
 	docker exec "$host" test -f "$pf_conf" || fail "profile apply wrote no $pf_conf: $out"
 	[ "$(pf_status updates)" = fits ] || fail "updates are '$(pf_status updates)' after profile apply, want fits"
 
-	step 'a timer switched off by hand is named on the Overview, and Platform > Profiles brings the host back after its question'
+	step 'a timer switched off by hand is named on the Overview, and Settings > Profiles brings the host back after its question'
 	docker exec "$host" systemctl disable --now "$pf_timer" >/dev/null 2>&1 || fail "cannot switch $pf_timer off"
 	[ "$(pf_status updates)" = differs ] || fail "updates are '$(pf_status updates)' with the timer off, want differs"
 	tui_tmux kill-server >/dev/null 2>&1 || true
@@ -160,7 +160,7 @@ scenario_profiles() {
 		fail "the value of updates is not the structure of the deviation: $(pf_show)"
 	if pf_show | grep -q 'demo-tool'; then fail "the replaced list of the base is shown: $(pf_show)"; fi
 
-	step 'Platform > Profiles shows the layers with their profile and each block with the layer it comes from'
+	step 'Settings > Profiles shows the layers with their profile and each block with the layer it comes from'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -247,7 +247,7 @@ ps_pushed() {
 		git push -q origin HEAD:main" || fail "cannot push the commit '$3' to profiles.git"
 }
 
-# ps_tui_open shows Platform > Profiles in the terminal interface of the admin; ps_tui_close leaves it.
+# ps_tui_open shows Settings > Profiles in the terminal interface of the admin; ps_tui_close leaves it.
 ps_tui_open() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 50 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
@@ -325,7 +325,7 @@ scenario_profile_source() {
 	out=$(as_admin 'qhost profile source show role.yaml --layer role 2>&1') || fail "show --layer failed: $out"
 	printf '%s' "$out" | grep -q '+  - demo-new-tool' || fail "show does not name the new recipe: $out"
 
-	step 'Platform > Profiles shows the folder, the commit and the new state, and offers to take it'
+	step 'Settings > Profiles shows the folder, the commit and the new state, and offers to take it'
 	ps_tui_open
 	tui_wait 'a new state is available' 10
 	tui_has "Source: $ps_dir (a folder on this host)" || fail "the Profiles page does not show the source: $(tui_screen)"
@@ -388,7 +388,7 @@ scenario_profile_source() {
 	out=$(as_admin "sudo qhost profile source take base role.yaml --commit $r1 --confirm 2>&1") || fail "take from the remote failed: $out"
 	[ "$(ps_layer base commit)" = "$r1" ] && [ "$(ps_layer base state)" = unchanged ] || fail "the base is not unchanged at $r1: $(ps_status)"
 
-	step 'a new commit at the remote shows as a new state, the layer stays, and Platform > Profiles shows the server, its keys and the new state'
+	step 'a new commit at the remote shows as a new state, the layer stays, and Settings > Profiles shows the server, its keys and the new state'
 	ps_pushed role.yaml "$ps_role_v2" 'Add a recipe'
 	r2=$(remote_head "$ps_url")
 	[ "$r2" != "$r1" ] || fail 'the push made no new commit'

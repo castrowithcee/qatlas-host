@@ -108,7 +108,7 @@ func TestControlAreaAppearsOnlyWithTheAreaOn(t *testing.T) {
 	got := areaIDs(m)
 	i := slices.Index(got, areaControl)
 	if i < 0 || got[i-1] != areaDeployment || got[i+1] != areaPlatform {
-		t.Fatalf("areas %v: Control belongs between Deployment and Platform", got)
+		t.Fatalf("areas %v: Control belongs between Deployment and Settings", got)
 	}
 	contains(t, m, "Control")
 	m.ctl.areaSrc = func() bool { return false }
