@@ -54,6 +54,7 @@ func (f *filter) events(w http.ResponseWriter, r *http.Request, version string) 
 	if !send(nil) {
 		return
 	}
+	f.watched()
 	lines := bufio.NewScanner(resp.Body)
 	lines.Buffer(make([]byte, 64<<10), maxEventBytes)
 	for lines.Scan() {

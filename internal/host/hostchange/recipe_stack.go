@@ -258,7 +258,7 @@ func stackConfigureParts(rec recipe.Recipe, st recipe.Stack, values map[string]s
 		return json.Marshal(stackHeadState{Recipe: rec.Name, Files: names})
 	}}
 	parts := append([]recipePart{{partStackHead, head}}, writes...)
-	parts = append(parts, stackCommitPart(rec.Name, names))
+	parts = append(parts, labelsCommitPart(stackCommitPart(rec.Name, names), rec.Name, names, values))
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
 	}

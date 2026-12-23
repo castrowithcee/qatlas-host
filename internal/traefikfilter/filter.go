@@ -12,18 +12,27 @@ import (
 	"net/url"
 	"regexp"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 const (
 	// Dir is the folder a proxy container mounts. The folder, not the socket, so that a running container
 	// reaches the socket of a restarted service.
-	Dir = "/run/qhost-traefik"
+	Dir = routes.LabelsSocketDir
 	// SocketName is the name of the socket in Dir.
-	SocketName = "docker.sock"
+	SocketName = routes.LabelsSocketName
 )
 
-// enableLabel marks the containers the proxy may see.
-const enableLabel = "traefik.enable"
+const (
+	// enableLabel marks the containers the proxy may see.
+	enableLabel = "traefik.enable"
+	// networkLabel names the network the proxy reaches a container over.
+	networkLabel = "traefik.docker.network"
+	projectLabel = "com.docker.compose.project"
+	// proxyProject is the stack of the proxy itself.
+	proxyProject = "traefik"
+)
 
 const (
 	maxListBytes    = 16 << 20
@@ -40,10 +49,12 @@ var apiVersion = regexp.MustCompile(`^1\.[0-9]{1,3}$`)
 type filter struct {
 	engine *http.Client
 	log    *slog.Logger
+	// watched is called each time the provider starts to watch the containers.
+	watched func()
 }
 
-func newFilter(dockerSocket string, log *slog.Logger) *filter {
-	return &filter{log: log, engine: &http.Client{
+func newFilter(dockerSocket string, log *slog.Logger, watched func()) *filter {
+	return &filter{log: log, watched: watched, engine: &http.Client{
 		Transport: &http.Transport{
 			DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
 				return (&net.Dialer{}).DialContext(ctx, "unix", dockerSocket)

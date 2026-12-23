@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -24,7 +25,9 @@ var secret = rand.Text()
 
 var listBody = `[
  {"Id":"aaa","Names":["/web"],"State":"running","Command":"run ` + secret + `","Mounts":[{"Source":"/` + secret + `"}],
+  "NetworkSettings":{"Networks":{"edge":{"NetworkID":"` + secret + `"}}},
   "Labels":{"traefik.enable":"true","traefik.http.routers.web.rule":"Host(x)","com.docker.compose.project":"p","com.docker.compose.service":"web","other.token":"` + secret + `"}},
+ {"Id":"ccc","Names":["/old"],"State":"running","Labels":{"traefik.enable":"true","com.docker.compose.project":"q"},"NetworkSettings":{"Networks":{"q_default":{}}}},
  {"Id":"bbb","Names":["/db"],"State":"running","Labels":{"traefik.enable":"false"}}]`
 
 var inspectBody = `{"Id":"aaa","Name":"/web","Args":["` + secret + `"],"Mounts":[{"Source":"/` + secret + `"}],"Image":"` + secret + `","Unknown":"` + secret + `",
@@ -90,7 +93,7 @@ func serve(t *testing.T, dir, engine string) (stop func()) {
 	t.Helper()
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
-	go func() { done <- Serve(ctx, dir, engine, slog.New(slog.DiscardHandler)) }()
+	go func() { done <- Serve(ctx, dir, engine, slog.New(slog.DiscardHandler), func() {}) }()
 	stop = sync.OnceFunc(func() {
 		cancel()
 		if err := <-done; err != nil {
@@ -239,7 +242,50 @@ func TestRestartKeepsTheFolderAndRepairsItsMode(t *testing.T) {
 	if status, _, _ := call(t, dir, "GET", "/_ping"); status != http.StatusOK {
 		t.Errorf("status %d after the restart", status)
 	}
-	if err := Serve(context.Background(), dir, engine.socket, slog.New(slog.DiscardHandler)); err == nil {
+	if err := Serve(context.Background(), dir, engine.socket, slog.New(slog.DiscardHandler), func() {}); err == nil {
 		t.Error("a second filter took over a served socket")
+	}
+}
+
+func TestContainersFromBeforeTheLabelsWereReadStayHidden(t *testing.T) {
+	for name, c := range map[string]struct {
+		labels   map[string]string
+		networks []string
+		want     bool
+	}{
+		"own network only":          {map[string]string{projectLabel: "shop"}, []string{"shop_default"}, true},
+		"network of a route":        {map[string]string{projectLabel: "shop"}, []string{"edge", "qhost-proxy-shop"}, true},
+		"rolled out":                {map[string]string{projectLabel: "shop", networkLabel: "qhost-proxy-shop"}, []string{"shop_default", "qhost-proxy-shop"}, false},
+		"network the user names":    {map[string]string{projectLabel: "shop", networkLabel: "edge"}, []string{"shop_default"}, false},
+		"network of the user":       {map[string]string{projectLabel: "shop"}, []string{"traefik_default"}, false},
+		"network of the host":       {map[string]string{projectLabel: "shop"}, []string{"host"}, false},
+		"stack of the proxy itself": {map[string]string{projectLabel: "traefik"}, []string{"traefik_default"}, false},
+		"no stack":                  {nil, []string{"bridge"}, false},
+	} {
+		networks := map[string]*network{}
+		for _, n := range c.networks {
+			networks[n] = nil
+		}
+		if got := waiting(c.labels, networks); got != c.want {
+			t.Errorf("%s: hidden %v, want %v", name, got, c.want)
+		}
+	}
+}
+
+func TestAProxyThatStartsToWatchIsReported(t *testing.T) {
+	watched := 0
+	f := newFilter(startEngine(t).socket, slog.New(slog.DiscardHandler), func() { watched++ })
+	defer f.engine.CloseIdleConnections()
+	for _, path := range []string{"/containers/json", "/events"} {
+		srv := httptest.NewServer(f)
+		resp, err := http.Get(srv.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = resp.Body.Close()
+		srv.Close()
+	}
+	if watched != 1 {
+		t.Errorf("reported %d times, want once for the events alone", watched)
 	}
 }

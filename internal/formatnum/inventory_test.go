@@ -112,6 +112,7 @@ var stores = []store{
 // exceptions are source files that write below a state folder or to the host but hold no document of this
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
+	{"appnet/labels.go", "the compose file that joins the services with labels to the proxy; every rollout writes it anew and qhost never reads it back"},
 	{"notifier/look.go", "the logo of an email channel, a copy of an image file that is checked again on every read"},
 	{"backup/archive.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
 	{"backup/purge.go", "deletes the backups of a removed stack and writes nothing"},

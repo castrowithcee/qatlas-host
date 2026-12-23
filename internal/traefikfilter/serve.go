@@ -19,13 +19,14 @@ import (
 const maxConnections = 32
 
 // Serve answers on the socket in dir from the engine at dockerSocket until ctx ends and then returns nil. The
-// folder stays: a running container has it mounted.
-func Serve(ctx context.Context, dir, dockerSocket string, log *slog.Logger) error {
+// folder stays: a running container has it mounted. watched is called each time the provider starts to watch the
+// containers, which a proxy that was started or lost the socket does, and must not block.
+func Serve(ctx context.Context, dir, dockerSocket string, log *slog.Logger, watched func()) error {
 	l, err := listen(dir)
 	if err != nil {
 		return err
 	}
-	f := newFilter(dockerSocket, log)
+	f := newFilter(dockerSocket, log, watched)
 	defer f.engine.CloseIdleConnections()
 	srv := &http.Server{
 		Handler:                      f,

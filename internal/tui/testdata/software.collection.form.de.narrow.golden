@@ -15,9 +15,9 @@ die genauen Befehle, bevor etwas läuft.
                            brauchen dieselben Ports 80 und 443, deshalb wird nur
                            einer eingerichtet. Seine Einstellungen werden danach
                            abgefragt.                                           
-                           ╭───────────────────────────────────────────────────╮
-  E-Mail für Let's Encrypt │ leer                                              │
-                           ╰───────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 [ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              

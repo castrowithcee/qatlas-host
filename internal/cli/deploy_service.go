@@ -27,7 +27,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/service"
-	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
 // stateDir names the credential store of the deploy service; tests replace it.
@@ -63,6 +63,14 @@ type runTarget struct {
 	hookDir string
 	// eventDir is where this instance drops its events for the host service.
 	eventDir string
+}
+
+// proxyDir is the folder of the Traefik that qhost leads, which only the system engine has.
+func (t runTarget) proxyDir() string {
+	if t.engine != control.EngineSystem {
+		return ""
+	}
+	return recipe.StackDir(recipe.TraefikRecipeName)
 }
 
 // instanceTarget derives channel, state and engine of the instance of user from the instance alone. The instance
@@ -122,9 +130,9 @@ func newDeployRunCommand() *cobra.Command {
 			ctx, stop := signal.NotifyContext(c.Context(), syscall.SIGTERM, syscall.SIGINT)
 			defer stop()
 			backups := backup.NewManager(filepath.Join(target.stateDir, "backups"), target.stateDir, target.socket)
-			backups.Image, backups.Exec.HelperImage = backupImage, backupImage
+			backups.Image, backups.Exec.HelperImage, backups.Exec.ProxyDir = backupImage, backupImage, target.proxyDir()
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
-			deployer.Exec.HelperImage, deployer.Checker.Rootless = backupImage, target.engine != control.EngineSystem
+			deployer.Exec.HelperImage, deployer.Exec.ProxyDir, deployer.Checker.Rootless = backupImage, target.proxyDir(), target.engine != control.EngineSystem
 			log := slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid())
 			// The one place the host-wide backup switch enters the service; the file is read at every call.
 			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)
@@ -136,7 +144,7 @@ func newDeployRunCommand() *cobra.Command {
 			}
 			cfg.Sizes, deployer.Space = sizes, sizes.Warn
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.EventDir, cfg.HeavyLine = target.socket, target.engine, target.hookDir, target.eventDir, heavy.DefaultName
-			return runDeployService(ctx, log, withStationChannels(cfg))
+			return runDeployService(ctx, log, withStationChannels(cfg), deployer.Exec)
 		},
 	}
 	cmd.Flags().StringVar(&instance, "instance", "", "run the instance for the rootless engine of this user")
@@ -149,25 +157,11 @@ func newDeployRunCommand() *cobra.Command {
 }
 
 // runDeployService runs the service; the one of the system engine serves the socket for the proxy beside it.
-func runDeployService(ctx context.Context, log *slog.Logger, cfg service.Config) error {
+func runDeployService(ctx context.Context, log *slog.Logger, cfg service.Config, exec *compose.Executor) error {
 	if cfg.Engine == control.EngineSystem {
-		defer serveProxySocket(ctx, cfg.DockerSocket, log)()
+		defer serveProxySocket(ctx, cfg.DockerSocket, exec, log)()
 	}
 	return service.Run(ctx, log, cfg)
-}
-
-// serveProxySocket runs the filter through which the proxy reads containers, beside the service: when it fails,
-// the service goes on. The returned function stops it and waits.
-func serveProxySocket(ctx context.Context, engineSocket string, log *slog.Logger) (stop func()) {
-	ctx, cancel := context.WithCancel(ctx)
-	done := make(chan struct{})
-	go func() {
-		defer close(done)
-		if err := traefikfilter.Serve(ctx, traefikfilter.Dir, engineSocket, log); err != nil {
-			log.Error("the socket for the proxy is not served; routes from labels are missing", "error", err)
-		}
-	}()
-	return func() { cancel(); <-done }
 }
 
 // hostBackupOff returns the function that tells whether the host switched backups off for all stacks. A file

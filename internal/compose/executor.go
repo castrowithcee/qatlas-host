@@ -87,6 +87,9 @@ type Executor struct {
 	// Joins, when set, adds the file that joins a stack to its proxy network as the last compose file of every
 	// call of a stack that has one. A nil Joins leaves every call as it is.
 	Joins *appnet.Store
+	// ProxyDir is the folder of the Traefik stack that qhost leads on this engine, empty for an engine without one.
+	// While that proxy reads labels, Up joins it to the network of each stack with active ones; see withLabels.
+	ProxyDir string
 	// SysRoot is the root of the file system below which proc and sys are read, "/" when empty.
 	SysRoot string
 	statfs  func(path string) (fsUse, error)
@@ -106,10 +109,18 @@ func (x *Executor) Pull(ctx context.Context, st stacks.Stack, log Logger) error 
 
 // Up starts the stack detached and removes containers of services that are gone.
 func (x *Executor) Up(ctx context.Context, st stacks.Stack, log Logger) error {
+	st, settle, err := x.withLabels(ctx, st, log)
+	if err != nil {
+		return err
+	}
 	if err := x.EnsureProxyNetwork(ctx, st, log); err != nil {
 		return err
 	}
-	return x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--remove-orphans")
+	if err := x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--remove-orphans"); err != nil {
+		return err
+	}
+	settle()
+	return nil
 }
 
 // Stop stops the containers of the stack without removing them.
