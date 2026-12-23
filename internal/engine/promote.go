@@ -114,7 +114,7 @@ func checkSource(s StackState) error {
 		return ErrSourceRun
 	case s.FailedCommit != "":
 		return ErrSourceFailed
-	case s.Failure != nil, s.Repair != nil && s.Repair.Halted != nil, s.Paused != nil, s.Stopped != nil:
+	case s.Failure != nil, s.Repair != nil && s.Repair.Halted != nil, s.Paused != nil, s.Down():
 		return ErrSourceUnhealthy
 	}
 	return nil

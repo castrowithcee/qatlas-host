@@ -12,7 +12,7 @@ import (
 var ErrNotRepairable = errors.New("the stack may not be repaired")
 
 func repairable(st StackState) bool {
-	return st.Deployed != "" && !st.Removed && st.Stopped == nil && st.Paused == nil && st.OperatorPause == nil &&
+	return st.Deployed != "" && !st.Removed && !st.Down() && st.Paused == nil && st.OperatorPause == nil &&
 		(st.Repair == nil || st.Repair.Halted == nil)
 }
 

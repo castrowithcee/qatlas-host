@@ -46,14 +46,19 @@ func (c engineClient) Events(ctx context.Context, opts docker.EventOptions) (eve
 	return st, nil
 }
 
-// monitorEvents is what the event stream tells the readings: the own stacks as the last reading found them and
-// the recent oom kills by container ID. The stream and the readings run in separate goroutines.
+// monitorEvents is what the event stream tells the readings: the own stacks as the last reading found them, the
+// recent oom kills and the stops by container ID. The stream and the readings run in separate goroutines.
 type monitorEvents struct {
 	mu  sync.Mutex
 	own map[string]bool // nil until the first reading
 	oom map[string]time.Time
 	// exits are the last exit codes by container ID: a container in a restart loop may run again when it is read.
 	exits map[string]exitRecord
+	// stops are the open stops and started the latest starts, see takeStop. opened is when the first stream was open
+	// and lost since when there is none, zero while there is.
+	stops        map[string]stopRecord
+	started      map[string]time.Time
+	opened, lost time.Time
 }
 
 type exitRecord struct {
@@ -73,7 +78,7 @@ func (e *monitorEvents) setOwn(dirs map[string]string) {
 
 // take records an event and tells whether it calls for a reading. An event is untrusted: only its container
 // ID, its action word from a fixed list, its time, its exit code as a number and its project label, as a key, are
-// used.
+// used. A kill alone calls for none: it may be any signal.
 func (e *monitorEvents) take(ev docker.Event, now time.Time) bool {
 	if !monitoredAction(ev.Action) || ev.ActorID == "" || len(ev.ActorID) > maxEventID {
 		return false
@@ -99,12 +104,13 @@ func (e *monitorEvents) take(ev docker.Event, now time.Time) bool {
 	if ev.Action == "die" {
 		e.takeExit(ev, now)
 	}
-	return true
+	e.takeStop(ev, now)
+	return ev.Action != "kill"
 }
 
 func monitoredAction(a string) bool {
 	switch a {
-	case "start", "die", "oom", "restart":
+	case "start", "die", "oom", "restart", "kill", "stop", "destroy":
 		return true
 	}
 	return strings.HasPrefix(a, "health_status")
@@ -158,18 +164,21 @@ func (m *containerMonitor) run(ctx context.Context) {
 }
 
 // watch follows the event stream until ctx ends. When it cannot be opened or ends, the readings go on every
-// interval and the stream is opened again after a growing wait, from the time of the last event received.
+// interval and the stream is opened again after a growing wait, from the time of the last event received or, when a
+// stop is open, from its begin.
 func (m *containerMonitor) watch(ctx context.Context, src eventSource, wake chan<- struct{}) {
 	var since time.Time
 	delay, down := eventRetryMin, false
 	for {
-		st, err := src.Events(ctx, docker.EventOptions{Since: since})
+		st, err := src.Events(ctx, docker.EventOptions{Since: m.events.resumeFrom(since)})
 		if err == nil {
+			m.events.streamOpened(m.Clock.Now())
 			if since.IsZero() {
 				since = m.Clock.Now()
 			}
 			var n int
 			n, err = m.follow(ctx, st, wake, &since)
+			m.events.streamLost(m.Clock.Now())
 			if n > 0 {
 				delay = eventRetryMin
 				if down {

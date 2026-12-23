@@ -27,9 +27,10 @@ func newStackActionCommand(program *cobracli.Program, state *notRunning, verb st
 			"containers that the repository has changed since: deploy it with 'qhost stack deploy'.",
 		"stop": "stop stops the containers of the stack without removing them and sets the stopped mark: new commits\n" +
 			"of the stacks repository, the maintenance window and updates leave the stack stopped, and 'qhost status'\n" +
-			"and 'qhost stack list' show it. Only 'qhost stack start' clears the mark.",
-		"restart": "restart restarts the containers of the stack and runs the stack's check. A stack stopped through\n" +
-			"qhost is refused: use start.",
+			"and 'qhost stack list' show it. Only 'qhost stack start' clears the mark. A stop or removal of containers\n" +
+			"outside qhost is taken as wanted as well, see 'qhost help containers'.",
+		"restart": "restart restarts the containers of the stack and runs the stack's check. A stack that is stopped,\n" +
+			"through qhost or as a whole outside it, is refused: use start.",
 	}[verb]
 	cmd := &cobra.Command{
 		Use:   verb + " <stack> [--yes]",

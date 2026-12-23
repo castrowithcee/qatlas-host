@@ -314,12 +314,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeRuntime()
 	repo.limits = metrics.limits
-	repo.stopped = func(name string) *control.HoldInfo {
-		if st, ok, err := eng.Stack(name); err == nil && ok && st.Stopped != nil {
-			return &control.HoldInfo{Since: st.Stopped.Since}
-		}
-		return nil
-	}
+	repo.stopped = eng.stopMarks
 	if err := registerSecretCommands(registry, eng, secrets, book, log); err != nil {
 		return err
 	}
