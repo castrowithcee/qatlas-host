@@ -37,7 +37,7 @@ func stackOpen(keys ...string) func(*testing.T, *Model) {
 
 // controlDialogCases are the forms and questions of the Control area, over invented hosts that nothing is sent to.
 func controlDialogCases() []screenCase {
-	return []screenCase{
+	return append(deviceDialogCases(), []screenCase{
 		{id: "title:title.ctlgroup", window: true, open: controlOpen(demoGroupHosts, "end", "g")},
 		{id: "title:title.ctlgrouprename", window: true, open: controlOpen(demoGroupHosts, "home", "r")},
 		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
@@ -62,5 +62,5 @@ func controlDialogCases() []screenCase {
 				`","kept_at":"2026-11-20T08:00:00Z","coupled":true,"host_key_fingerprint":"SHA256:demo"}]`}).hook()
 			send(m, "s", "y")
 		}},
-	}
+	}...)
 }

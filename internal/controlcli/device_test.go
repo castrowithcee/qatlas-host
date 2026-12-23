@@ -151,6 +151,9 @@ func TestEachHostThatTakesNoDeviceNamesItsNextStepWithoutTheTextOfTheHost(t *tes
 			t.Errorf("%s: %q, want %q", hosts[i].Name, step, want[i])
 		}
 	}
+	if rows[5]["code"] != control.CodeCoupledRefused {
+		t.Errorf("code = %q", rows[5]["code"])
+	}
 	if strings.Contains(rows[5]["reason"].(string), "\x1b") {
 		t.Errorf("reason = %q", rows[5]["reason"])
 	}

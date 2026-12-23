@@ -19,6 +19,6 @@
 ╰───────║ lines 1-8 of 12                                              ║───────╯
   Press ║                                                              ║. Step 1
   turns ║ [ yes, with sudo ]  [ enter cancel ]                         ║s       
-  nftabl║ y yes, with sudo  n/esc/enter cancel                         ║takes   
+  nftabl║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║takes   
   the st╚══════════════════════════════════════════════════════════════╝        
 [ ? help ] [ k actions ]                                                        

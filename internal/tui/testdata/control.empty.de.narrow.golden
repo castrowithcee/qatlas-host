@@ -4,11 +4,11 @@
   Keine Hosts mit dieser Leitstelle gekoppelt. Zum      
   Koppeln öffne Host > Leitstellen und wähle dort 'mit  
   Host koppeln'. Den Einladungstext gibt dir der Host,  
-  du fügst ihn dort ein.                                
+  du fügst ihn dort ein. Ist eine andere deiner         
+  Leitstellen schon gekoppelt, bringt A deren Hosts     
+  hierher.                                              
                                                         
   Dieser Host meldet sich bei jedem Host der Liste alle 
   5 Minuten per SSH mit seinem eigenen Schlüssel an und 
-  stellt nur feste Lesefragen: Version, Auslastung,     
-  Alarme, letztes Backup, offene Updates, Stacks und die
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]    
-[ k Aktionen ]                                          
+[ A Gerät hinzufügen ] [ m Menü ] [ R Neu laden ]       
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                

@@ -3,6 +3,7 @@ package controlview
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -34,6 +35,7 @@ type View struct {
 	top, total, rows int
 	props            ctlProps
 	grp              ctlGroupWork
+	dev              ctlDevice
 	route            string // the host the open route form is about
 }
 
@@ -72,8 +74,16 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 	return l, err
 }
 
-// Read reads the hosts off the event loop. A read under way is not started twice; refresh asks the hosts.
+// Read reads the hosts off the event loop. A read under way is not started twice; refresh asks the hosts. An open host that
+// let this station in since the view opened gives its proposals now.
 func (m *View) Read(refresh bool) tea.Cmd {
+	if h, ok := m.openHostEntry(); ok && canPropose(h) && m.props.host == "" {
+		return tea.Batch(m.startProposals(), m.readHosts(refresh))
+	}
+	return m.readHosts(refresh)
+}
+
+func (m *View) readHosts(refresh bool) tea.Cmd {
 	if m.reading {
 		return nil
 	}
@@ -151,12 +161,26 @@ func (m *View) controlWord(h control.HostEntry) string {
 	case control.HostReachable:
 		return t.Lookup(textCtlReachable)
 	case control.HostWaiting:
-		return t.Lookup(textCtlWaiting)
+		return t.Lookup(textCtlWaiting) + ": " + m.admissionWord(h.Admission)
 	case control.HostUnreachable:
-		short, _, _ := controlReason(h.Reason)
-		return t.Lookup(textCtlUnreachable) + ": " + t.Lookup(short)
+		return m.unreachableWord(h.Reason)
 	}
 	return t.Lookup(textCtlNotChecked)
+}
+
+func (m *View) unreachableWord(reason string) string {
+	short, _, _ := controlReason(reason)
+	return m.Text().Lookup(textCtlUnreachable) + ": " + m.Text().Lookup(short)
+}
+
+// reasonText is the explanation and the next step of a reason of the host service.
+func (m *View) reasonText(reason string) (why, next string) {
+	t := m.Text()
+	_, w, n := controlReason(reason)
+	if w == textCtlWhyOther {
+		return t.Lookup(w, kittui.Escape(reason)), t.Lookup(n)
+	}
+	return t.Lookup(w), t.Lookup(n)
 }
 
 // controlReason is the short cause, the explanation and the next step of a reason of the host service.
@@ -277,11 +301,11 @@ func (m *View) Draw(width, height int) string {
 	case m.refresh:
 		head = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlAsking), width)
 	}
-	for _, h := range m.entries {
-		if h.KeySwapOpen {
-			head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlSwapList), width)...)
-			break
-		}
+	if slices.ContainsFunc(m.entries, func(h control.HostEntry) bool { return h.KeySwapOpen }) {
+		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlSwapList), width)...)
+	}
+	if slices.ContainsFunc(m.entries, waiting) {
+		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlWaitList), width)...)
 	}
 	if len(head) > 0 {
 		head = append(head, "")

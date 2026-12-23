@@ -1,0 +1,50 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /        
+      ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
+  ▾ ■ Customers (1)                                                                                                     
+>     web.example.org      reachable                      -         not available  v1.4.0   12 %    25 %    40 %        
+  ▾ ■ Family (1)                                                                                                        
+      db.example.org:2222  unreachable: host key changed  -         not available  -           -       -       -        
+  ▾ ■ Without a group (1)                                                                                               
+      new.example.org      not checked yet                -         not available  -           -       -       -        
+                            ╔═ Take over the hosts ════════════════════════════════════════╗                            
+                            ║ ⚠ Take over the hosts of this list? New ones: 2.             ║                            
+                            ║                                                              ║                            
+                            ║ New hosts come with their group and wait here until they let ║                            
+                            ║ this control station in. A host that is coupled already is   ║                            
+                            ║ never changed. Each host is asked now and has to show the    ║                            
+                            ║ host key of the list, otherwise nothing is sent.             ║                            
+                            ║ The list is for the key of this control station:             ║                            
+                            ║ SHA256:demoDemoDemo                                          ║                            
+                            ║                                                              ║                            
+                            ║ new: web.example.org, bad.example.org                        ║                            
+                            ║                                                              ║                            
+                            ║ stays out, another host key at this address:                 ║                            
+                            ║ other.example.org                                            ║                            
+                            ║ This control station is coupled with a host at this address  ║                            
+                            ║ that has another host key. That one stays.                   ║                            
+                            ║ Next step: Find out which of the two host keys is right      ║                            
+                            ║ before you use either host.                                  ║                            
+                            ║                                                              ║                            
+                            ║ stays out, rejected: no.example.org                          ║                            
+                            ║ Next step: To couple it anyway, an administrator of the host ║                            
+                            ║ makes a token there under Host > Control stations, and you   ║                            
+                            ║ pair here with it under Host > Control stations.             ║                            
+                            ║ $ sudo qhost control device import --stdin --output json     ║                            
+                            ║   --confirm                                                  ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
+  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
+  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
+  Press R to ask them now.                                                                                              
+[ ? help ] [ k actions ]                                                                                             1/3

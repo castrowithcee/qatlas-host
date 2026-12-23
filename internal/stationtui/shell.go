@@ -135,22 +135,27 @@ func (s shell) AskCommand(q controlview.Question, c controlview.Command) {
 	s.m.secret = c.Secret
 	drop := func() { clear(c.Secret) }
 	s.confirm(q, func() tea.Cmd {
-		if s.m.busy != "" {
-			drop()
-			s.m.warn(tuiparts.TextActionBusy)
-			return nil
-		}
-		s.m.busy, s.m.secret = textBusyCommand, nil // the command owns it now and wipes it at its end
-		session := s.m.session
-		return func() tea.Msg {
-			out, err := session.Command(c.Args, c.Secret)
-			drop()
-			return stationMsg{gen: s.gen, out: out, apply: func() tea.Cmd {
-				s.m.busy = ""
-				return c.Done(out, err)
-			}}
-		}
+		s.m.secret = nil // the command owns it now
+		return s.RunCommand(c)
 	}, drop)
+}
+
+func (s shell) RunCommand(c controlview.Command) tea.Cmd {
+	if s.m.busy != "" {
+		clear(c.Secret)
+		s.m.warn(tuiparts.TextActionBusy)
+		return nil
+	}
+	s.m.busy = textBusyCommand
+	session := s.m.session
+	return func() tea.Msg {
+		out, err := session.Command(c.Args, c.Secret)
+		clear(c.Secret)
+		return stationMsg{gen: s.gen, out: out, apply: func() tea.Cmd {
+			s.m.busy = ""
+			return c.Done(out, err)
+		}}
+	}
 }
 
 func (s shell) notice(title kittui.TextID, question string, lines []kittui.DialogLine) {
@@ -164,6 +169,17 @@ func (s shell) Notice(title string, lines []kittui.DialogLine) {
 
 func (s shell) Show(title kittui.TextID, question string, lines []kittui.DialogLine) {
 	s.notice(title, question, lines)
+}
+
+func (s shell) ShowText(title kittui.TextID, question string, lines []kittui.DialogLine, text string) {
+	s.m.openWholeDialog(kittui.DialogSpec{Title: title, Question: question, Notice: true, Details: lines, Default: tuiparts.ActNo, Answers: []kittui.Answer{
+		{Action: kittui.ActionCopy, Label: kittui.TextKeyCopy}, {Action: tuiparts.ActNo, Label: tuiparts.TextAnswerClose}}}, func(act kittui.ActionID) (tea.Cmd, bool) {
+		if act != kittui.ActionCopy {
+			return nil, true
+		}
+		s.m.message = &kittui.Message{Kind: kittui.MessageResult, Text: s.m.text.Lookup(kittui.TextCopyHandedOver)}
+		return tea.SetClipboard(text), false
+	})
 }
 
 func (s shell) CommandFailed(title kittui.TextID, out []byte, err error) {

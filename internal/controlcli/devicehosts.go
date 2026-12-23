@@ -50,12 +50,13 @@ func deviceHostStep(b Backend, h control.DeviceHost) string {
 	return strings.TrimSpace(onThisHost(b, r.next) + deviceAgain)
 }
 
-// deviceHosts are the hosts of a coupled control station with how a new device stands there.
+// deviceHosts are the hosts of a coupled control station with how a new device stands there. The structured formats also hold the
+// code behind the reason.
 func deviceHosts(b Backend, format output.Format, hosts []control.DeviceHost) output.Collection {
 	out := output.Collection{Columns: []string{"name", "group", "id", "role", "state", "submitted", "keeps_backup_keys", "reason", "next_step"}}
 	for _, h := range hosts {
 		out.Rows = append(out.Rows, output.Row{"name": clitext.Text(format, h.Name), "group": clitext.Text(format, h.Group), "id": h.StationID, "role": h.Role, "state": h.State,
-			"submitted": h.Submitted, "keeps_backup_keys": h.KeepsBackupKeys, "reason": clitext.Text(format, h.Message), "next_step": deviceHostStep(b, h)})
+			"submitted": h.Submitted, "keeps_backup_keys": h.KeepsBackupKeys, "code": h.Code, "reason": clitext.Text(format, h.Message), "next_step": deviceHostStep(b, h)})
 	}
 	return out
 }
@@ -86,7 +87,7 @@ func importedHosts(b Backend, format output.Format, hosts []control.DeviceImport
 	out := output.Collection{Columns: []string{"name", "relay", "group", "id", "role", "host_key_fingerprint", "outcome", "state", "reason", "next_step"}}
 	for _, h := range hosts {
 		out.Rows = append(out.Rows, output.Row{"name": clitext.Text(format, h.Name), "relay": clitext.Text(format, relayCell(h.Relay)), "group": clitext.Text(format, h.Group),
-			"id": h.StationID, "role": h.Role, "host_key_fingerprint": h.Fingerprint, "outcome": h.Outcome, "state": h.State,
+			"id": h.StationID, "role": h.Role, "host_key_fingerprint": h.Fingerprint, "outcome": h.Outcome, "state": h.State, "code": h.Reason,
 			"reason":    clitext.Text(format, cmp.Or(unreachableReasons[h.Reason], control.RelayText(h.Reason, h.ReasonDetail, h.Address != ""))),
 			"next_step": importedStep(b, h)})
 	}

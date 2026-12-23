@@ -1,0 +1,50 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+      HOST                 ZUSTAND       SCHLÜSSELTAUSCH
+  ╔═ Gerät den Hosts vorschlagen ════════════════════╗──
+  ║ ⚠ Das Gerät laptop mit der Rolle lesen           ║  
+> ║   vorschlagen? Hosts, die den Vorschlag          ║  
+  ║   bekommen: 2.                                   ║  
+  ║                                                  ║  
+  ║ Ein Vorschlag gibt keinen Zugang: Ein Admin      ║  
+  ║ jedes Hosts entscheidet dort. Danach erscheint   ║  
+  ║ die Liste der Hosts, mit Adressen, Host-         ║  
+  ║ Schlüsseln und Gruppen und ohne Geheimnis.       ║  
+  ║ Berechtigungen und verwahrte Backup-Schlüssel    ║  
+  ║ dieser Leitstelle gehen nicht mit.               ║  
+  ║ Schlüssel des Geräts:                            ║  
+  ║ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FY ║  
+  ║ jo                                               ║  
+  ║                                                  ║  
+  ║ bekommt den Vorschlag: web.example.org,          ║  
+  ║ new.example.org                                  ║  
+  ║                                                  ║  
+  ║ nur mit einem Token: db.example.org:2222         ║  
+  ║ Der Host hat dieser Leitstelle die Rolle lesen   ║  
+  ║ gegeben, die nichts vorschlagen darf.            ║  
+  ║ Nächster Schritt: Ein Admin des Hosts erzeugt    ║  
+  ║ dort unter Host > Leitstellen ein Token für das  ║  
+  ║ Gerät, und du koppelst das Gerät damit.          ║  
+  ║                                                  ║  
+  ║ nur mit einem Token: old.example.org             ║  
+  ║ Jener Host hat eine frühere Version von qhost,   ║  
+  ║ die kein Gerät von einer Leitstelle annimmt.     ║  
+  ║ Nächster Schritt: Aktualisiere qhost dort und    ║  
+  ║ wiederhole diesen Schritt. Ein Admin des Hosts   ║  
+  ║ erzeugt dort unter Host > Leitstellen ein Token  ║  
+  ║ für das Gerät, und du koppelst das Gerät damit.  ║  
+  ║                                                  ║  
+  ║ abgelehnt: no.example.org                        ║  
+  ║ Grund des Admins: not known here                 ║  
+  ║ Nächster Schritt: Ein Admin des Hosts erzeugt    ║  
+  ║ dort unter Host > Leitstellen ein Token für das  ║e 
+  ║ Gerät, und du koppelst das Gerät damit.          ║d 
+  ║ $ sudo qhost control device propose --stdin      ║  
+  ║   --output json --role=read --confirm            ║ie
+  ║                                                  ║le
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║n 
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║er
+  ╚══════════════════════════════════════════════════╝  
+  sofort ab.                                            
+[ ? Hilfe ] [ k Aktionen ]                           1/3

@@ -28,22 +28,31 @@ const (
 	routeChoiceClear = "clear"
 )
 
-// controlHostHints are the keys that act on the host in focus without a proposal: its group and its way.
+// controlHostHints are the keys that act on the host in focus without a proposal, its group and its way, and in the list the
+// one that adds a device.
 func (m *View) controlHostHints() []kittui.Hint {
 	hints := m.controlGroupHints()
 	if _, ok := m.groupSubject(); ok {
 		hints = append(hints, kittui.Hint{Action: ActCtlRoute, Label: textKeyCtlRoute, Priority: 3})
 	}
+	if !m.open {
+		hints = append(hints, DeviceHint())
+	}
 	return hints
 }
 
-// controlOrderAction runs a key that orders or routes the host in focus; handled is false for another key.
+// controlOrderAction runs a key that orders or routes the host in focus or adds a device; handled is false for another key.
 func (m *View) controlOrderAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch id {
 	case ActCtlGroup, actRename:
 		return m.controlGroupAction(id), true
 	case ActCtlRoute:
 		return m.openRouteForm(), true
+	case ActCtlDevice:
+		if m.open {
+			return nil, true
+		}
+		return m.openDevice(), true
 	}
 	return nil, false
 }
