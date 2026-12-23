@@ -16,7 +16,7 @@ const (
 	outsideGrace = 30 * time.Second
 	// stoppingMax is how long a signal may be the begin of a stop that is still going on.
 	stoppingMax = 2 * time.Minute
-	// ownSettle is how late after its work Docker may still report what qhost did.
+	// ownSettle is how late after its work Docker may still report an end without a signal that qhost caused.
 	ownSettle = 2 * time.Second
 	// stopMemory bounds how long the events of a container are kept without a new one.
 	stopMemory     = 15 * time.Minute
@@ -142,9 +142,11 @@ func (v stopView) open(now time.Time) bool {
 	return false
 }
 
-// own tells whether qhost worked on the stack at one of the signals.
+// own tells whether the stop is the work of qhost: it began while qhost worked on the stack. An end without a signal,
+// such as the removal of a container that was off already, may be reported a moment after that work.
 func (r stopRecord) own(snap engine.Snapshot) bool {
-	return slices.ContainsFunc(r.signals, func(at time.Time) bool { return snap.WorkedAt(r.stack, at, ownSettle) })
+	return len(r.signals) > 0 && snap.WorkedAt(r.stack, r.signals[0], 0) ||
+		!r.killed && slices.ContainsFunc(r.signals, func(at time.Time) bool { return snap.WorkedAt(r.stack, at, ownSettle) })
 }
 
 // pending tells whether the stop is still going on: the container got a signal and has not ended yet, or it ended a

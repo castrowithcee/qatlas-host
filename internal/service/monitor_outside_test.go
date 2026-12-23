@@ -430,6 +430,23 @@ func TestMonitorNoRunOrStopThroughQhostIsAStopOutside(t *testing.T) {
 	})
 }
 
+func TestMonitorAStopRightAfterARunIsAStopOutside(t *testing.T) {
+	r := outsideRig(t)
+	r.work(time.Second)
+	st := r.eng.states["web"]
+	st.Services = nil // no reading found the stack running since the run
+	r.eng.states["web"] = st
+	r.clock.now = r.clock.now.Add(1500 * time.Millisecond)
+	r.end("1", "kill", "stop", "die")
+	r.remove("1", "destroy")
+	r.end("2", "kill", "stop", "die")
+	r.remove("2", "destroy")
+	r.settle()
+	r.settle()
+	r.wantStopped(true, 1, "app", "db")
+	r.wantEvents(0, 0)
+}
+
 func TestMonitorTheEndOfDockerIsNoStopOutside(t *testing.T) {
 	r := outsideRig(t)
 	r.end("1", "kill", "stop", "die")

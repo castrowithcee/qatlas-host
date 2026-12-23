@@ -73,9 +73,29 @@ od_notices() {
 
 od_reported() { [ "$(od_notices)" = "$1" ]; }
 
+od_diagnose() {
+	log "scenario: status: $(qd --output json status | tr ',' '\n' | grep 'outside-demo')"
+	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Status}}' 2>&1)"
+	log "scenario: events: $(docker exec "$host" docker events --since 5m --until 0s --filter type=container --filter label=com.docker.compose.project=outside-demo --format '{{.TimeNano}} {{.Action}}' 2>&1 | tail -n 40)"
+	log "scenario: deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager -o cat 2>&1)"
+}
+
+# od_wait_mark waits for the mark and writes the diagnosis when it does not come.
+od_wait_mark() {
+	od_i=0
+	until od_marked; do
+		od_i=$((od_i + 1))
+		if [ "$od_i" -ge 240 ]; then
+			od_diagnose
+			fail 'outside-demo does not show as stopped outside qhost'
+		fi
+		sleep 0.5
+	done
+}
+
 # od_stays_off proves that outside-demo is marked as stopped as a whole and that nothing started or repaired it.
 od_stays_off() {
-	wait_for 'outside-demo to show as stopped outside qhost' 120 od_marked
+	od_wait_mark
 	stack_field outside-demo stopped_outside | grep -q '^stopped outside qhost since ' || fail "status: $(stack_field outside-demo stopped_outside)"
 	[ -z "$(od_containers)" ] || fail 'a container of outside-demo runs after the stop outside qhost'
 	[ -z "$(repair_text outside-demo)" ] || fail "a repair of outside-demo: $(repair_text outside-demo)"
