@@ -36,6 +36,7 @@ type Container struct {
 	State    string `json:"State"`
 	Health   string `json:"Health"`
 	ExitCode int    `json:"ExitCode"`
+	Labels   string `json:"Labels"`
 }
 
 func (c Container) String() string {

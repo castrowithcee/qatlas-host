@@ -168,6 +168,26 @@ func (d redactingDeployer) Start(ctx context.Context, st stacks.Stack, log *engi
 	return d.next.Start(ctx, st, log)
 }
 
+// MissingContainers implements engine.ContainerCreator; a deployer without it misses none.
+func (d redactingDeployer) MissingContainers(ctx context.Context, st stacks.Stack, log *engine.Log) (bool, error) {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return false, nil
+	}
+	d.r.register(st)
+	return c.MissingContainers(ctx, st, log)
+}
+
+// Create implements engine.ContainerCreator; it is only called after MissingContainers found some.
+func (d redactingDeployer) Create(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return d.Start(ctx, st, log)
+	}
+	d.r.register(st)
+	return c.Create(ctx, st, log)
+}
+
 func (d redactingDeployer) Restart(ctx context.Context, st stacks.Stack, log *engine.Log) error {
 	d.r.register(st)
 	return d.next.Restart(ctx, st, log)
