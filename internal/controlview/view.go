@@ -150,6 +150,8 @@ func (m *View) controlWord(h control.HostEntry) string {
 	switch h.State {
 	case control.HostReachable:
 		return t.Lookup(textCtlReachable)
+	case control.HostWaiting:
+		return t.Lookup(textCtlWaiting)
 	case control.HostUnreachable:
 		short, _, _ := controlReason(h.Reason)
 		return t.Lookup(textCtlUnreachable) + ": " + t.Lookup(short)

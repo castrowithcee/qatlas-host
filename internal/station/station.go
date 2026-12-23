@@ -101,6 +101,9 @@ func (s *Station) Rekey() (control.RekeyResult, error) {
 		r := results[hostwatch.Key(p)]
 		res.Hosts = append(res.Hosts, control.RekeyHost{Name: stationquery.Name(p), StationID: p.ID, Fingerprint: p.HostKeyFingerprint,
 			Swapped: r.Swapped, Reason: string(r.Reason), Code: r.Code, Detail: r.Detail, Direct: p.Address != ""})
+		if p.Waiting() {
+			res.Hosts[len(res.Hosts)-1].Reason = control.HostWaiting
+		}
 	}
 	return res, nil
 }

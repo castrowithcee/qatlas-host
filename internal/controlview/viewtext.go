@@ -19,6 +19,7 @@ const (
 
 	textCtlReachable   kittui.TextID = "control.state.reachable"
 	textCtlNotChecked  kittui.TextID = "control.state.notchecked"
+	textCtlWaiting     kittui.TextID = "control.state.waiting"
 	textCtlUnreachable kittui.TextID = "control.state.unreachable"
 	textCtlNever       kittui.TextID = "control.never"
 	textCtlNotAvail    kittui.TextID = "control.notavailable"
@@ -81,7 +82,7 @@ func controlEnglish() map[kittui.TextID]string {
 		textColCtlMemory: "Memory", textColCtlDisk: "Disk /", textColCtlAlerts: "Alerts", textColCtlBackup: "Last backup",
 		textColCtlUpdates: "Open updates", textColCtlChecked: "Checked",
 
-		textCtlReachable: "reachable", textCtlNotChecked: "not checked yet", textCtlUnreachable: "unreachable",
+		textCtlReachable: "reachable", textCtlNotChecked: "not checked yet", textCtlWaiting: "waiting for admission", textCtlUnreachable: "unreachable",
 		textCtlNever: "never", textCtlNotAvail: "not available",
 
 		textCtlShortNoConn: "no connection", textCtlShortHostKey: "host key changed", textCtlShortReject: "access refused",
@@ -132,7 +133,7 @@ func controlGerman() map[kittui.TextID]string {
 		textColCtlMemory: "Speicher", textColCtlDisk: "Platte /", textColCtlAlerts: "Alarme", textColCtlBackup: "Letztes Backup",
 		textColCtlUpdates: "Offene Updates", textColCtlChecked: "Abgefragt",
 
-		textCtlReachable: "erreichbar", textCtlNotChecked: "noch nicht abgefragt", textCtlUnreachable: "nicht erreichbar",
+		textCtlReachable: "erreichbar", textCtlNotChecked: "noch nicht abgefragt", textCtlWaiting: "wartet auf Zulassung", textCtlUnreachable: "nicht erreichbar",
 		textCtlNever: "nie", textCtlNotAvail: "nicht verfügbar",
 
 		textCtlShortNoConn: "keine Verbindung", textCtlShortHostKey: "Host-Key geändert", textCtlShortReject: "Zugang abgewiesen",
