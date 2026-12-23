@@ -273,6 +273,10 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 	default:
 		title, note = t.Lookup(textHostFailed, a.question), kittui.DialogLine{Text: t.Lookup(textHostFailedNote), Style: kittui.StyleWarn}
 	}
+	if r.NotRestored != "" {
+		title = t.Lookup(textHostNotRestored, a.question)
+		note = kittui.DialogLine{Text: m.notRestoredNext(r.NotRestored, r.SecondAttemptAt), Style: kittui.StyleWarn}
+	}
 	details := []kittui.DialogLine{note}
 	if more := m.resultMore(r, a); len(more) > 0 {
 		details = append(append(details, kittui.DialogLine{}), more...)

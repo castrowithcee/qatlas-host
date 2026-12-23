@@ -33,6 +33,18 @@ type journalEntry struct {
 	Station      string   `json:"station"`
 	UndoSentence string   `json:"undo_sentence"`
 	UndoCommands []string `json:"undo_commands"`
+	// NotRestored marks a change that did not succeed and was not taken back; SecondAttemptAt is empty once no
+	// further attempt follows.
+	NotRestored     bool   `json:"not_restored"`
+	SecondAttemptAt string `json:"second_attempt_at"`
+}
+
+// notRestoredNext says that the change with the journal id is not taken back and what comes next.
+func (m *Model) notRestoredNext(id, secondAttemptAt string) string {
+	if secondAttemptAt == "" {
+		return m.text.Lookup(textNotRestoredEnded, id)
+	}
+	return m.text.Lookup(textNotRestoredAgain, m.journalTime(secondAttemptAt), id)
 }
 
 // undoable reports whether the entry offers an undo.
@@ -58,9 +70,9 @@ func (j *journalPage) shown() *kittui.List {
 }
 
 func newJournalList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
-	failed, restored := text.Lookup(textJrnFailed), text.Lookup(textJrnRestored)
+	failed, restored, stands := text.Lookup(textJrnFailed), text.Lookup(textJrnRestored), text.Lookup(textJrnNotRestored)
 	tone := func(cell string) kittui.TextStyle {
-		if cell == failed || cell == restored {
+		if cell == failed || cell == restored || cell == stands {
 			return kittui.StyleWarn
 		}
 		return kittui.StyleText
@@ -112,8 +124,12 @@ func (m *Model) fillJournal() {
 		if e.Station != "" {
 			who = t.Lookup(textPropFromStation, e.Station)
 		}
-		items = append(items, kittui.ListItem{ID: id, Cells: []string{m.journalTime(e.Time), who, e.Sentence,
-			m.journalResult(e.Result), undo}, SearchText: e.Action})
+		result := m.journalResult(e.Result)
+		if e.NotRestored {
+			result = t.Lookup(textJrnNotRestored)
+		}
+		items = append(items, kittui.ListItem{ID: id, Cells: []string{m.journalTime(e.Time), who, e.Sentence, result, undo},
+			SearchText: e.Action})
 	}
 	if err := j.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
@@ -228,7 +244,7 @@ func (m *Model) markUndone(id string) {
 	j := &m.sys.jrnl
 	for i := range j.entries {
 		if j.entries[i].ID == id {
-			j.entries[i].Reversible, j.entries[i].Result = false, hostchange.ResultUndone
+			j.entries[i].Reversible, j.entries[i].Result, j.entries[i].NotRestored = false, hostchange.ResultUndone, false
 			j.entries[i].UndoSentence, j.entries[i].UndoCommands = "", nil
 		}
 	}
@@ -278,7 +294,11 @@ func (m *Model) journalDetailLines(e journalEntry, width int) []string {
 	if !e.undoable() {
 		return m.wrapped(detailIndent, kittui.StyleHint, m.noUndoReason(e), width)
 	}
-	lines := m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textJournalUndo, e.UndoSentence), width)
+	var lines []string
+	if e.NotRestored {
+		lines = m.wrapped(detailIndent, kittui.StyleWarn, m.notRestoredNext(e.ID, e.SecondAttemptAt), width)
+	}
+	lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textJournalUndo, e.UndoSentence), width)...)
 	for _, c := range e.UndoCommands {
 		lines = append(lines, m.line(detailIndent, kittui.StyleHint, "$ "+c, width))
 	}

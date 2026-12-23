@@ -65,6 +65,12 @@ func restoreFile(st fileState, ops fileOps) error {
 	if others, err := st.writtenByOthers(fd); err != nil || others {
 		return err
 	}
+	// A file that holds its previous content again, as after a restore that stopped halfway, needs only its owner and mode.
+	if sum, err := hashFD(fd); err != nil {
+		return err
+	} else if sum == sha256Hex(st.Content) {
+		return restoreMeta(fd, now, st, ops)
+	}
 	// Without After the restore follows the failed change right away, which left the file in an unknown state.
 	if st.After != nil {
 		if err := sameAsAfter(fd, st.After, st.Path); err != nil {
