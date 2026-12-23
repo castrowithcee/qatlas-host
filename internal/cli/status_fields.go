@@ -64,6 +64,9 @@ func entryFields(prefix, engine string, e control.EngineStatus) []output.Field {
 		if s.Stopped != nil {
 			out = append(out, output.Field{Name: p + "stopped", Value: "since " + s.Stopped.Since.UTC().Format(time.RFC3339)})
 		}
+		if o := s.StoppedOutside; o != nil {
+			out = append(out, output.Field{Name: p + "stopped_outside", Value: outsideStatus(s.Name, o)})
+		}
 		if r := s.Repair; r != nil {
 			out = append(out, output.Field{Name: p + "repair", Value: repairText(r)})
 		}

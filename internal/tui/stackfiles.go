@@ -244,12 +244,17 @@ func (m *Model) stacksBack(msg tea.KeyPressMsg) tea.Cmd {
 	return nil
 }
 
-// stacksPosition is the position and the back key of the header in the Stacks area.
-func (m *Model) stacksPosition() (string, *kittui.Hint) {
-	if m.shownStackFiles() != nil || m.shownChanges() != nil || m.shownHistory() != nil || m.shownProgress() != nil {
-		return "", &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
+// stackViewShown tells whether a view of a stack or folder covers the list of the Stacks area.
+func (m *Model) stackViewShown() bool {
+	return m.shownStackFiles() != nil || m.shownChanges() != nil || m.shownHistory() != nil || m.shownProgress() != nil
+}
+
+// stacksPosition is the position of the list in the Stacks area.
+func (m *Model) stacksPosition() string {
+	if m.stackViewShown() {
+		return ""
 	}
-	return m.list.Position(), nil
+	return m.list.Position()
 }
 
 // reloadStackFiles reads what the browser shows again, as on R, with the mounts of the running containers; over it the

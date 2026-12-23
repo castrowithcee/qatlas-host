@@ -1,4 +1,4 @@
-◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host               ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicher║ : Befehl suchen oder ausführen…                              ║  Plattform                 
  (Stacks)Änderungen Läufe Co║                                                              ║ngen Webhooks Backups       
 ────────────────────────────║ > go übersicht    Den Bereich Übersicht öffnen               ║────────────────────────────
@@ -8,7 +8,7 @@
   [ ] mail-relay   3.1      ║   go überwachung  Den Bereich Überwachung öffnen             ║10              keine       
   [ ] old-tool     -        ║   go software     Den Bereich Software öffnen                ║                keine       
   [ ] photo-album  2.0.1    ║   go netzwerk     Den Bereich Netzwerk öffnen                ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ 1-7 von 143                                                  ║2:00            keine       
+  [ ] web-shop     5.2.0, 16║ 1-7 von 144                                                  ║2:00            keine       
   [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
 [ a deploy ] [ u update ] [ ║ enter Öffnen oder bestätigen  esc Zurück                     ║ils ] [ / Suchen ]          
 [ space markieren ] [ n hinz╚══════════════════════════════════════════════════════════════╝ ? Hilfe ] [ k Aktionen ]   

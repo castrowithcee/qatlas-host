@@ -1,4 +1,4 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
   The list of the hosts for laptop                      
@@ -22,12 +22,12 @@
   and you pair the device with it.                      
                                                         
   only with a token: old.example.org                    
-  That host has an earlier release of qhost, which takes
-  no device from a control station.                     
-  Next step: Update qhost there and do this step again. 
-  An administrator of the host makes a token for the    
-  device there under Host > Control stations, and you   
-  pair the device with it.                              
+  That host has an earlier release of Qatlas Host, which
+  takes no device from a control station.               
+  Next step: Update Qatlas Host there and do this step  
+  again. An administrator of the host makes a token for 
+  the device there under Host > Control stations, and   
+  you pair the device with it.                          
                                                         
   rejected: no.example.org                              
   Reason of the administrator: not known here           

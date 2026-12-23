@@ -26,7 +26,7 @@ func takeoverFixture(unclear bool) hostfirewall.Takeover {
 			{Family: "both", Place: "nftables inet filter input", Existing: "tcp dport 443 accept", UFW: []string{"allow 443/tcp"}},
 			{Family: "both", Place: "nftables inet filter input", Existing: "ct state established accept", Note: "not needed: ufw does this already", Code: "policy"}}}
 	if unclear {
-		t.Rules = append(t.Rules, hostfirewall.TakeoverRule{Family: "both", Place: "nftables inet filter input", Existing: `jump demo-chain`, Unclear: "qhost cannot read this rule to the end", Code: "unread"})
+		t.Rules = append(t.Rules, hostfirewall.TakeoverRule{Family: "both", Place: "nftables inet filter input", Existing: `jump demo-chain`, Unclear: "Qatlas Host cannot read this rule to the end", Code: "unread"})
 	}
 	return t
 }
@@ -73,7 +73,7 @@ func TestEveryTakeoverCodeHasAnEnglishAndAGermanText(t *testing.T) {
 func TestTakeoverReasonsAreGermanAndAnUnknownCodeShowsTheReportText(t *testing.T) {
 	m, _ := takeoverModel(t, i18n.German, true)
 	s := flat(m.render())
-	if !strings.Contains(s, "qhost kann diese Regel nicht bis zum Ende lesen") || strings.Contains(s, "cannot read this rule to the end") {
+	if !strings.Contains(s, "Qatlas Host kann diese Regel nicht bis zum Ende lesen") || strings.Contains(s, "cannot read this rule to the end") {
 		t.Errorf("the reason is not German:\n%s", s)
 	}
 	r := hostfirewall.TakeoverRule{Code: "from-a-newer-version"}
@@ -84,7 +84,7 @@ func TestTakeoverReasonsAreGermanAndAnUnknownCodeShowsTheReportText(t *testing.T
 
 func TestFirewallPageNamesAnUnclearRuleAndOffersNoTakeover(t *testing.T) {
 	for lang, want := range map[i18n.Lang]string{i18n.English: "because it would have to guess", i18n.German: "weil es raten müsste"} {
-		reason := map[i18n.Lang]string{i18n.English: "qhost cannot read this rule to the end", i18n.German: "qhost kann diese Regel nicht bis zum Ende lesen"}[lang]
+		reason := map[i18n.Lang]string{i18n.English: "Qatlas Host cannot read this rule to the end", i18n.German: "Qatlas Host kann diese Regel nicht bis zum Ende lesen"}[lang]
 		m, f := takeoverModel(t, lang, true)
 		s := flat(m.render())
 		for _, w := range []string{"jump demo-chain", reason, want} {

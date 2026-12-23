@@ -214,7 +214,7 @@ var deviceTexts = map[kittui.TextID]tuiparts.Pair{
 	textCtlDevUnclear:     {"unclear", "unklar"},
 	textCtlDevTokenOnly:   {"only with a token", "nur mit einem Token"},
 	textCtlDevAdmitted:    {"lets this control station in", "lässt diese Leitstelle zu"},
-	textCtlDevWhyOld:      {"That host has an earlier release of qhost, which takes no device from a control station.", "Jener Host hat eine frühere Version von qhost, die kein Gerät von einer Leitstelle annimmt."},
+	textCtlDevWhyOld:      {"That host has an earlier release of Qatlas Host, which takes no device from a control station.", "Jener Host hat eine frühere Version von Qatlas Host, die kein Gerät von einer Leitstelle annimmt."},
 	textCtlDevWhyConflict: {
 		"This control station is coupled with a host at this address that has another host key. That one stays.",
 		"Diese Leitstelle ist unter dieser Adresse mit einem Host gekoppelt, der einen anderen Host-Schlüssel hat. Der bleibt.",
@@ -248,7 +248,7 @@ var deviceTexts = map[kittui.TextID]tuiparts.Pair{
 		"Propose this device again on the control station that made the list, and take its new list here.",
 		"Schlage dieses Gerät auf der Leitstelle, die die Liste erzeugt hat, noch einmal vor und übernimm hier ihre neue Liste.",
 	},
-	textCtlDevNextUpdate: {"Update qhost there and do this step again.", "Aktualisiere qhost dort und wiederhole diesen Schritt."},
+	textCtlDevNextUpdate: {"Update Qatlas Host there and do this step again.", "Aktualisiere Qatlas Host dort und wiederhole diesen Schritt."},
 	textCtlDevNextRefused: {
 		"Correct what the message names. If the name is taken there, make a new text on the device with another name. Then do this step again.",
 		"Behebe, was die Meldung nennt. Ist der Name dort vergeben, erzeuge auf dem Gerät einen neuen Text mit einem anderen Namen. Wiederhole dann diesen Schritt.",

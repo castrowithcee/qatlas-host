@@ -200,12 +200,12 @@ func (m *Model) guideButtons() []kittui.Hint {
 	return out
 }
 
-func (m *Model) guideFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) guideFooter(common []kittui.Hint) []kittui.Hint {
 	own := m.guideButtons()
 	if m.bk.guide.step.ticks() && m.bk.guide.open != "" {
 		own = append(own, m.tickHint())
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // guideAction runs a key of the page; handled is false for a key it offers no action for.

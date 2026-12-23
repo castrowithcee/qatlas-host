@@ -1,4 +1,4 @@
-◆ qhost                                                                    ⠋ Lauf web-shop 3:00:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                            ⠋ Lauf web-shop 3:00:00  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -10,5 +10,5 @@ Noch keine Zeilen.
                                                                                                                         
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t Zeitstempel aus ]                 
 Log gespeichert unter /home/demo/qhost/qhost-container-legacy-blog-db-1-20261030-180000.log                             
-[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ A Log speichern ] [ m Menü ]     
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen
+[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ A Log speichern ] [ esc Zurück ] 
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                         ↑/↓ Scrollen

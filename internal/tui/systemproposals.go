@@ -213,7 +213,7 @@ func (m *Model) hostProposalsView(width, height int) string {
 }
 
 // hostProposalFooter are the own keys of the proposals page.
-func (m *Model) hostProposalFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) hostProposalFooter(own, common []kittui.Hint) []kittui.Hint {
 	p := &m.sys.prop
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
@@ -231,7 +231,7 @@ func (m *Model) hostProposalFooter(own, common, nav []kittui.Hint) []kittui.Hint
 	if p.list.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // hostListDecisions are the keys that decide in the list: the ticked proposals, or else the one under the cursor.

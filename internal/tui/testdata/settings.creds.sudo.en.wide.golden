@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -16,7 +16,7 @@
                 ╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Token         ║ ••••••••••╔═ Set a credential ═══════════════════════════════════════════╗                           ║
                 ╚═══════════║ ⚠ Store the credential registry.registry.example.test-5000?  ║═══════════════════════════╝
-                hidden; the ║                                                              ║                            
+                hidden: the ║                                                              ║                            
                             ║ The service stores the value and never shows it again. A     ║                            
                             ║ credential of that name is replaced.                         ║                            
                             ║ $ sudo qhost credential set --output json --                 ║                            

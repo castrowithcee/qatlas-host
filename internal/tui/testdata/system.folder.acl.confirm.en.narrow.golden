@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@
 │ Mode: ║   ).                                                         ║       │
 │ Extra ║                                                              ║       │
 │ User b║ If the entry needs more than the group level allows now, the ║ts     │
-│ this t║ group level is raised to match; it is never lowered. Runs    ║       │
+│ this t║ group level is raised to match. It is never lowered. Runs    ║       │
 │ Group ║ with sudo, goes into the journal and can be undone.          ║       │
 │ New fi║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
 │ User a║   access:user:ben=---                                        ║       │

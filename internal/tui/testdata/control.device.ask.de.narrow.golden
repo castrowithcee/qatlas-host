@@ -1,11 +1,10 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
-      HOST                 ZUSTAND       SCHLÜSSELTAUSCH
-  ╔═ Gerät den Hosts vorschlagen ════════════════════╗──
-  ║ ⚠ Das Gerät laptop mit der Rolle lesen           ║  
-> ║   vorschlagen? Hosts, die den Vorschlag          ║  
-  ║   bekommen: 2.                                   ║  
+  ╔═ Gerät den Hosts vorschlagen ════════════════════╗CH
+  ║ ⚠ Das Gerät laptop mit der Rolle lesen           ║──
+  ║   vorschlagen? Hosts, die den Vorschlag          ║  
+> ║   bekommen: 2.                                   ║  
   ║                                                  ║  
   ║ Ein Vorschlag gibt keinen Zugang: Ein Admin      ║  
   ║ jedes Hosts entscheidet dort. Danach erscheint   ║  
@@ -28,23 +27,24 @@
   ║ Gerät, und du koppelst das Gerät damit.          ║  
   ║                                                  ║  
   ║ nur mit einem Token: old.example.org             ║  
-  ║ Jener Host hat eine frühere Version von qhost,   ║  
-  ║ die kein Gerät von einer Leitstelle annimmt.     ║  
-  ║ Nächster Schritt: Aktualisiere qhost dort und    ║  
-  ║ wiederhole diesen Schritt. Ein Admin des Hosts   ║  
-  ║ erzeugt dort unter Host > Leitstellen ein Token  ║  
-  ║ für das Gerät, und du koppelst das Gerät damit.  ║  
+  ║ Jener Host hat eine frühere Version von Qatlas   ║  
+  ║ Host, die kein Gerät von einer Leitstelle        ║  
+  ║ annimmt.                                         ║  
+  ║ Nächster Schritt: Aktualisiere Qatlas Host dort  ║  
+  ║ und wiederhole diesen Schritt. Ein Admin des     ║  
+  ║ Hosts erzeugt dort unter Host > Leitstellen ein  ║  
+  ║ Token für das Gerät, und du koppelst das Gerät   ║  
+  ║ damit.                                           ║  
   ║                                                  ║  
   ║ abgelehnt: no.example.org                        ║  
   ║ Grund des Admins: not known here                 ║  
-  ║ Nächster Schritt: Ein Admin des Hosts erzeugt    ║  
-  ║ dort unter Host > Leitstellen ein Token für das  ║e 
-  ║ Gerät, und du koppelst das Gerät damit.          ║d 
-  ║ $ sudo qhost control device propose --stdin      ║  
-  ║   --output json --role=read --confirm            ║ie
-  ║                                                  ║le
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║n 
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║er
+  ║ Nächster Schritt: Ein Admin des Hosts erzeugt    ║e 
+  ║ dort unter Host > Leitstellen ein Token für das  ║d 
+  ║ Gerät, und du koppelst das Gerät damit.          ║  
+  ║ $ sudo qhost control device propose --stdin      ║ie
+  ║   --output json --role=read --confirm            ║le
+  ║                                                  ║n 
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║er
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
   ╚══════════════════════════════════════════════════╝  
-  sofort ab.                                            
 [ ? Hilfe ] [ k Aktionen ]                           1/3

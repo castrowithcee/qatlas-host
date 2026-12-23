@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
   Overview Host Security[Backups]Monitoring Software Network Deployment Platform
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
   12  Stacks with their data                    open                            
 > 13  Open ports of the firewall              ⚠ waits     confirm it until 12:08
   14  SSH keys and settings of the server       open                            
-[ enter open step ] [ d discard progress ] [ m menu ] [ R reload ] [ q quit ]   
-[ ? help ] [ k actions ]                                              ↑/↓ choose
+[ enter open step ] [ d discard progress ] [ esc back ] [ m menu ] [ R reload ] 
+[ q quit ] [ ? help ] [ k actions ]                                             

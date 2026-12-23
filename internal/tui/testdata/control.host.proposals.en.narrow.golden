@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
 │   1.2.3, update to 1.3.0; last run: ok 10-28 03:05   │
@@ -40,5 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.ser… │
 │ Why a change failed is shown on that host only.      │
 ╰──────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ]                      
-[ S restart a service ] [ ? help ] [ k actions ]        
+[ I install updates ] [ p recipe ] [ esc back ]         
+[ ? help ] [ k actions ]                                

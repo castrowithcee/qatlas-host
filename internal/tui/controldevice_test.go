@@ -142,7 +142,7 @@ func TestAddDeviceProposesOnlyAfterTheAnswerAndGroupsTheHosts(t *testing.T) {
 	}
 	screen := flat(m.render())
 	for _, words := range []string{"Propose the device laptop with the role propose? Hosts that get the proposal: 2.", "gets the proposal: web.example.org, new.example.org", "only with a token: db.example.org:2222",
-		"which cannot propose", "an earlier release of qhost", "Reason of the administrator: not known here", "--confirm"} {
+		"which cannot propose", "an earlier release of Qatlas Host", "Reason of the administrator: not known here", "--confirm"} {
 		if !strings.Contains(screen, words) {
 			t.Fatalf("the question lacks %q:\n%s", words, screen)
 		}

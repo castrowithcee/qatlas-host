@@ -1,0 +1,47 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+ (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
+────────────────────────────────────────────────────────
+  mail-relay                                            
+                                                        
+  Modus    manuell                                      
+  Zustand  extern gestoppt 10-29 16:40                  
+  Befunde  keine                                        
+                                                        
+╭─ Außerhalb von qhost gestoppt ───────────────────────╮
+│ außerhalb von qhost gestoppt seit 10-29 16:40        │
+│ mail-relay-relay-1                                   │
+│ spool (gelöscht)                                     │
+│ Der Stack bleibt aus: Commits, das Wartungsfenster   │
+│ und Updates lassen ihn aus. s in Deployment > Stacks │
+│ startet ihn und hebt die Markierung auf.             │
+╰──────────────────────────────────────────────────────╯
+╭─ Image-Versionen ────────────────────────────────────╮
+│ RELAY_VERSION  example/relay                         │
+│   3.1  aktuell                                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────╮
+│ Keine Container dieses Stacks. Sein Deploy legt sie  │
+│ an.                                                  │
+╰──────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────╮
+│ Nie auf Updates geprüft, daher gibt es keine         │
+│ Release-Notes.                                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Geheimnisse ────────────────────────────────────────╮
+│ Keine Geheimnisse.                                   │
+╰──────────────────────────────────────────────────────╯
+╭─ Webhooks ───────────────────────────────────────────╮
+│ Kein Webhook-Empfänger eingerichtet. Richte ihn      │
+│ unter Deployment > Webhooks ein.                     │
+╰──────────────────────────────────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────╮
+│ Eine Freigabe gilt für den Benutzer und für jeden    │
+│ Agenten, der unter seinem Konto arbeitet.            │
+│ Keine Freigaben für diesen Stack. z gibt eine Aktion │
+│ darauf frei.                                         │
+╰──────────────────────────────────────────────────────╯
+╭─ Backups ────────────────────────────────────────────╮
+[ l Log ] [ s Einstellungen entfernen ] [ esc Zurück ]  
+[ ? Hilfe ] [ k Aktionen ]                              

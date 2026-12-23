@@ -35,6 +35,7 @@ host-tui       scenario_free_command_proposal
 host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_logs
+host-tui       scenario_tui_usage
 host-tui       scenario_tui_network
 host-tui       scenario_tui_addresses
 host-tui       scenario_tui_software
@@ -146,6 +147,7 @@ heal           scenario_ready_end
 heal           scenario_repair_end
 heal           scenario_cancel
 heal           demo_leftovers_clean
+heal           scenario_outside_stop
 source-local   scenario_source_local
 source-local   scenario_private_registry
 source-local   scenario_source_files

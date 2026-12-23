@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
@@ -6,10 +6,10 @@
 ╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗─ ufw ─╮
 │ Firewa║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║       │
 │ Wer si║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║       │
-│ Regeln║   mit dem Grund "published by Docker" geöffnet, und qhost    ║       │
-│ Docker║   schreibt Regeln für die Kette DOCKER-USER in die Dateien   ║       │
-│ Firewa║   von ufw und lädt ufw neu. Ports, die Container später      ║i durc │
-╰───────║   veröffentlichen, bleiben zu, bis du sie öffnest.           ║───────╯
+│ Regeln║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║       │
+│ Docker║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║       │
+│ Firewa║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║i durc │
+╰───────║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║───────╯
   Docker║                                                              ║orbei,  
   darum ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║en      
   Contai║ machen.                                                      ║by      

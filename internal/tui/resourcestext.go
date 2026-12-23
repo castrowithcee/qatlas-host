@@ -84,7 +84,7 @@ func resourcesEnglish() map[kittui.TextID]string {
 			"Warning and critical each apply once the share stayed at or above the threshold for the time held.",
 		textResAboutInodes: "Every file and folder uses one inode, and a file system holds a fixed number of them. It can be full of many small files while " +
 			"much space is free, and then nothing new can be created. Measured per file system like disk space.",
-		textResAboutMemory: "RAM and swap together. When both run out, the kernel ends programs; the Overview names the ones it ended. " +
+		textResAboutMemory: "RAM and swap together. When both run out, the kernel ends programs. The Overview names the ones it ended. " +
 			"Swap in use means the host already lacks memory, so the share counts both.",
 		textResAboutLoad: "The load of the last minute divided by the number of CPU cores. 1x means every core is busy, 1.5x means work waits for a core. " +
 			"A peak of a few minutes is normal, so the default holds for 15 minutes.",

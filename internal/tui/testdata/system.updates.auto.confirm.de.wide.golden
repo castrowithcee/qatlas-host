@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -10,14 +10,15 @@
                             ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║                            
   Die Paketliste wurde vor 2║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║n hier.                     
   Dieser Host braucht einen ║ steht im Journal und lässt sich rückgängig machen.           ║laufen noch die alten       
-  Versionen. qhost startet i║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║ngerichtet sind. Verlangt   
-  von: linux-image-demo.    ║ des Zeitplans.                                               ║                            
-                            ║ qhost schreibt drei eigene Dateien. Dateien des Systems,     ║                            
-  PAKET        INSTALLIERT  ║ etwa die Einstellungen des Pakets, bleiben unverändert:      ║                            
-  ──────────────────────────║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
-> libdemo1     1.2.3-1      ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
-  demo-tools   2.0-1        ║   f                                                          ║                            
-  demo-server  3.1-2        ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
+  Versionen. Qatlas Host sta║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║ so eingerichtet sind.      
+  Verlangt von: linux-image-║ des Zeitplans.                                               ║                            
+                            ║ Qatlas Host schreibt drei eigene Dateien. Dateien des        ║                            
+  PAKET        INSTALLIERT  ║ Systems, etwa die Einstellungen des Pakets, bleiben          ║                            
+  ──────────────────────────║ unverändert:                                                 ║                            
+> libdemo1     1.2.3-1      ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
+  demo-tools   2.0-1        ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
+  demo-server  3.1-2        ║   f                                                          ║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
                             ║   onf                                                        ║                            
                             ║ Das Paket unattended-upgrades ist nicht installiert. Es wird ║                            
                             ║ jetzt aus den Paketquellen dieses Hosts installiert.         ║                            
@@ -31,8 +32,7 @@
                             ║ $ mkdir -p --                                                ║                            
                             ║   /etc/systemd/system/apt-daily-upgrade.service.d            ║                            
                             ║ $ [builtin] file-write                                       ║                            
-                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades <          ║                            
-                            ║ Zeilen 1-22 von 33                                           ║                            
+                            ║ Zeilen 1-22 von 34                                           ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen  ↑/↓ Scrollen          ║                            

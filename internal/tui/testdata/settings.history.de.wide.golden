@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Verlauf der Auslastung ║ an                                                                                        ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         zeichnet die Last des Hosts auf; aus beendet das Aufzeichnen, vorhandene Daten altern aus      
+                         zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene Daten altern aus    
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Rohwerte behalten      │ 1d                                                                                          │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯

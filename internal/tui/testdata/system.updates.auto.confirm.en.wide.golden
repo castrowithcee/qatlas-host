@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -9,14 +9,15 @@
   backup and the deployment.║ The restart stops all services and all stacks of this host.  ║                            
                             ║ A late update run can hit the window of the deployment while ║                            
   The list of packages was r║ it is still running. Runs with sudo, goes into the journal   ║                            
-  This host needs a restart ║ and can be undone.                                           ║rsions keep running. qhost  
-  restarts it by itself only║ They start sun at 05:00 (UTC), in the place "Updates of the  ║mage-demo.                  
+  This host needs a restart ║ and can be undone.                                           ║rsions keep running. Qatlas 
+  Host restarts it by itself║ They start sun at 05:00 (UTC), in the place "Updates of the  ║nux-image-demo.             
                             ║ host" of the schedule.                                       ║                            
-  PACKAGE      INSTALLED  AV║ qhost writes three files of its own. Files of the system,    ║                            
-  ──────────────────────────║ such as the settings of the package, stay as they are:       ║                            
-> libdemo1     1.2.3-1    1.║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
-  demo-tools   2.0-1      2.║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
-  demo-server  3.1-2      3.║   f                                                          ║                            
+  PACKAGE      INSTALLED  AV║ Qatlas Host writes three files of its own. Files of the      ║                            
+  ──────────────────────────║ system, such as the settings of the package, stay as they    ║                            
+> libdemo1     1.2.3-1    1.║ are:                                                         ║                            
+  demo-tools   2.0-1      2.║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
+  demo-server  3.1-2      3.║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
+                            ║   f                                                          ║                            
                             ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
                             ║   onf                                                        ║                            
                             ║ The package unattended-upgrades is not installed. It is      ║                            
@@ -31,8 +32,7 @@
                             ║ $ mkdir -p --                                                ║                            
                             ║   /etc/systemd/system/apt-daily-upgrade.service.d            ║                            
                             ║ $ [builtin] file-write                                       ║                            
-                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades <          ║                            
-                            ║ lines 1-22 of 33                                             ║                            
+                            ║ lines 1-22 of 34                                             ║                            
                             ║                                                              ║                            
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║                            

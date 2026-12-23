@@ -11,8 +11,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
-const productName = "qhost"
-
 const (
 	textPageGeneral kittui.TextID = "page.general"
 

@@ -95,7 +95,7 @@ func TestBansListNamesToolJailAddressAndTimes(t *testing.T) {
 func TestBansSectionSaysWhatIsWrongWithATool(t *testing.T) {
 	for _, tc := range []struct{ state, want string }{
 		{"not-running", "CrowdSec is not running or cannot be read"},
-		{"no-read-key", "qhost has no read key that CrowdSec accepts"},
+		{"no-read-key", "Qatlas Host has no read key that CrowdSec accepts"},
 		{"vault-locked", "The read key for CrowdSec is in the vault of the host service, which is locked"},
 		{"not-installed", "CrowdSec is not installed"},
 	} {
@@ -184,7 +184,7 @@ func TestBansLiftIsNotOfferedForARangeAndSaysWhy(t *testing.T) {
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("a question for a range:\n%s", screen)
 	}
-	if !strings.Contains(screen, "qhost lifts single addresses only") || strings.Contains(screen, "lift ban") {
+	if !strings.Contains(screen, "Qatlas Host lifts single addresses only") || strings.Contains(screen, "lift ban") {
 		t.Errorf("the reason is missing or the key is offered:\n%s", screen)
 	}
 }

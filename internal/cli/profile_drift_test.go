@@ -21,7 +21,7 @@ func useDrift(t *testing.T, uid int) (root string, steps *[]profile.Step) {
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		t.Fatal(err)
 	}
-	for layer, text := range map[profile.Layer]string{profile.LayerBase: "format: 1\nupdates: {automatic: true}\n", profile.LayerRole: "format: 1\nareas: [deploy]\n"} {
+	for layer, text := range map[profile.Layer]string{profile.LayerBase: "format: 1\nupdates: {automatic: true}\n", profile.LayerRole: "format: 1\nfirewall: {ports: []}\n"} {
 		if err := os.WriteFile(filepath.Join(dir, layer.File()), []byte(text), 0o640); err != nil {
 			t.Fatal(err)
 		}

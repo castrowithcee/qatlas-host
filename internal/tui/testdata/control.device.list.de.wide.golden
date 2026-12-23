@@ -1,4 +1,4 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Die Liste der Hosts für laptop                                                                                        
@@ -17,9 +17,9 @@
   das Gerät damit.                                                                                                      
                                                                                                                         
   nur mit einem Token: old.example.org                                                                                  
-  Jener Host hat eine frühere Version von qhost, die kein Gerät von einer Leitstelle annimmt.                           
-  Nächster Schritt: Aktualisiere qhost dort und wiederhole diesen Schritt. Ein Admin des Hosts erzeugt dort unter Host >
-  Leitstellen ein Token für das Gerät, und du koppelst das Gerät damit.                                                 
+  Jener Host hat eine frühere Version von Qatlas Host, die kein Gerät von einer Leitstelle annimmt.                     
+  Nächster Schritt: Aktualisiere Qatlas Host dort und wiederhole diesen Schritt. Ein Admin des Hosts erzeugt dort unter 
+  Host > Leitstellen ein Token für das Gerät, und du koppelst das Gerät damit.                                          
                                                                                                                         
   abgelehnt: no.example.org                                                                                             
   Grund des Admins: not known here                                                                                      

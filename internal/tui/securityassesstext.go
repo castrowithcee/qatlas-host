@@ -65,7 +65,7 @@ func assessEnglish() map[kittui.TextID]string {
 		textColAsNote:     "Fix or reason",
 		textAsEmpty:       "Nothing found.",
 		textAsNotRead:     "Not checked yet. Press r to check the host.",
-		textAsNeedRoot: "Some checks can only be made as root. Press r: qhost shows the exact command, sudo qhost security assess, and runs it only after you confirm. " +
+		textAsNeedRoot: "Some checks can only be made as root. Press r: Qatlas Host shows the exact command, sudo qhost security assess, and runs it only after you confirm. " +
 			"It only reads, nothing is changed.",
 		textAskAssess:     "Check the host with root? Some checks read what only root can read.",
 		textWhatAssess:    "sudo asks for your password. Nothing is changed.",
@@ -83,7 +83,7 @@ func assessEnglish() map[kittui.TextID]string {
 		textAsAccepted:    "Accepted",
 		textAsFixable:     "can be fixed here",
 		textAsNoFix:       "fix it by hand",
-		textAsFixWhat:     "Fix: qhost runs the host change %s with sudo, after you confirm. You can undo it in Host > Changes.",
+		textAsFixWhat:     "Fix: Qatlas Host runs the host change %s with sudo, after you confirm. You can undo it in Host > Changes.",
 		textAsAcceptedWhy: "Accepted on %s. Reason: %s",
 		textAskAsFix:      "Fix this finding: %s?",
 		textAskAsAccept:   "Accept the finding %s? Reason: %s. It stays in the list as accepted and no longer counts.",
@@ -91,9 +91,9 @@ func assessEnglish() map[kittui.TextID]string {
 		textAskAsWithdraw: "Withdraw the acceptance of %s? The finding counts again.",
 		textTitleAsAccept: "Accept: %s",
 		textTitleAsReason: "Fix: %s",
-		textLeadAsAccept: "Accepting says you know about this finding and want it to stay. qhost saves your reason and the finding in its own file, /etc/qhost/security.json. " +
+		textLeadAsAccept: "Accepting says you know about this finding and want it to stay. Qatlas Host saves your reason and the finding in its own file, /etc/qhost/security.json. " +
 			"Nothing else on the host changes. The finding stays in the list as accepted and no longer counts for the score. You can withdraw it again.",
-		textLeadAsReason:  "This fix needs a reason that only you can give. qhost saves it with the change; the question shows the exact command.",
+		textLeadAsReason:  "This fix needs a reason that only you can give. Qatlas Host saves it with the change. The question shows the exact command.",
 		textFieldAsReason: "Reason",
 		textHintAsReason:  "A sentence that tells the next person why, for example: only reachable over the company VPN.",
 	}
@@ -166,7 +166,7 @@ func assessGerman() map[kittui.TextID]string {
 		textColAsNote:     "Behebung oder Grund",
 		textAsEmpty:       "Nichts gefunden.",
 		textAsNotRead:     "Noch nicht geprüft. Drücke r, um den Host zu prüfen.",
-		textAsNeedRoot: "Manche Prüfungen gehen nur mit root. Drücke r: qhost zeigt den genauen Befehl, sudo qhost security assess, und führt ihn erst nach deiner Bestätigung aus. " +
+		textAsNeedRoot: "Manche Prüfungen gehen nur mit root. Drücke r: Qatlas Host zeigt den genauen Befehl, sudo qhost security assess, und führt ihn erst nach deiner Bestätigung aus. " +
 			"Er liest nur, nichts wird geändert.",
 		textAskAssess:     "Den Host mit root prüfen? Manche Prüfungen lesen, was nur root lesen darf.",
 		textWhatAssess:    "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
@@ -184,7 +184,7 @@ func assessGerman() map[kittui.TextID]string {
 		textAsAccepted:    "Akzeptiert",
 		textAsFixable:     "hier behebbar",
 		textAsNoFix:       "von Hand beheben",
-		textAsFixWhat:     "Behebung: qhost führt die Host-Änderung %s mit sudo aus, nach deiner Bestätigung. Du kannst sie unter Host > Änderungen rückgängig machen.",
+		textAsFixWhat:     "Behebung: Qatlas Host führt die Host-Änderung %s mit sudo aus, nach deiner Bestätigung. Du kannst sie unter Host > Änderungen rückgängig machen.",
 		textAsAcceptedWhy: "Akzeptiert am %s. Grund: %s",
 		textAskAsFix:      "Diesen Befund beheben: %s?",
 		textAskAsAccept:   "Den Befund %s akzeptieren? Grund: %s. Er bleibt als akzeptiert in der Liste und zählt nicht mehr.",
@@ -192,9 +192,9 @@ func assessGerman() map[kittui.TextID]string {
 		textAskAsWithdraw: "Die Akzeptanz von %s zurücknehmen? Der Befund zählt wieder.",
 		textTitleAsAccept: "Akzeptieren: %s",
 		textTitleAsReason: "Beheben: %s",
-		textLeadAsAccept: "Akzeptieren heißt: Du kennst diesen Befund und willst ihn so lassen. qhost speichert deinen Grund und den Befund in seiner eigenen Datei /etc/qhost/security.json. " +
+		textLeadAsAccept: "Akzeptieren heißt: Du kennst diesen Befund und willst ihn so lassen. Qatlas Host speichert deinen Grund und den Befund in seiner eigenen Datei /etc/qhost/security.json. " +
 			"Sonst ändert sich nichts am Host. Der Befund bleibt als akzeptiert in der Liste und zählt nicht mehr für die Punktzahl. Du kannst ihn wieder zurücknehmen.",
-		textLeadAsReason:  "Diese Behebung braucht einen Grund, den nur du geben kannst. qhost speichert ihn mit der Änderung, die Rückfrage zeigt den genauen Befehl.",
+		textLeadAsReason:  "Diese Behebung braucht einen Grund, den nur du geben kannst. Qatlas Host speichert ihn mit der Änderung, die Rückfrage zeigt den genauen Befehl.",
 		textFieldAsReason: "Grund",
 		textHintAsReason:  "Ein Satz, der der nächsten Person sagt, warum, zum Beispiel: nur über das Firmen-VPN erreichbar.",
 	}

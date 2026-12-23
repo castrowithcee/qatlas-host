@@ -1,4 +1,4 @@
-◆ qhost   ◎ Host ▾          ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host   ◎ Host ▾    ⠋ Lauf web-shop 0:42  v1.2.3
 >(Benutzer)Gruppen Ordner Vorschläge Änderungen +4›     
 ────────────────────────────────────────────────────────
       NAME          UID    ADMIN       DOCKER  LOGIN    
@@ -11,4 +11,4 @@
 │ Primäre Gruppe: ada                                  │
 ╰──────────────────────────────────────────────────────╯
 [ n neuer Benutzer ] [ e/enter ändern ] [ d löschen ]   
-[ / Suchen ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   
+[ / Suchen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]  

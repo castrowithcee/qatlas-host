@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
       HOST                 ZUSTAND       SCHLÜSSELTAUSCH
@@ -16,5 +16,5 @@
   Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der
   Ansicht eines Hosts sendest. Mit R fragst du sie      
   sofort ab.                                            
-[ g Gruppe ] [ r Gruppe umbenennen ] [ o Weg ]          
-[ enter Details ] [ ? Hilfe ] [ k Aktionen ]            
+[ g Gruppe ] [ r Gruppe umbenennen ] [ enter Details ]  
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
@@ -9,7 +9,7 @@
          ╚═════════════════════════════════════════════╝
          > ● /srv/example/blog/                         
            ● /srv/example/wiki/                         
-         absoluter Pfad; er wird nur geprüft, vor den   
+         absoluter Pfad. Er wird nur geprüft, vor den   
          Fragen ändert sich nichts                      
          ╭─────────────────────────────────────────────╮
   Stacks │ starten                                   ▾ │

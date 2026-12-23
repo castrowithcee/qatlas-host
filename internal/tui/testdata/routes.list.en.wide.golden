@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
 >  Recipes  (Routes)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -13,9 +13,9 @@
 │ legacy/app: traefik.enable=true, no rule (running container legacy-app-1)                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   the labels of container odd-1 could not be read: no such container                                                    
-  qhost writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks        
+  Qatlas Host writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks  
   repository. Your compose files are never changed. The labels above belong to stacks and containers that already tell  
-  Traefik what to do themselves: qhost shows them and leaves them alone.                                                
+  Traefik what to do themselves: Qatlas Host shows them and leaves them alone.                                          
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add route ] [ d remove route ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                ↑/↓ choose
+[ n add route ] [ d remove route ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]             
