@@ -97,6 +97,9 @@ func (m *model) newHelp(screens ...string) *kittui.Help {
 	if m.area == areaControl && m.phase != phaseOpen {
 		page = "start"
 	}
+	if state := m.ctl.HelpState(); state != "" && page == string(areaControl) {
+		screens = append(screens, page+"/"+state)
+	}
 	h.OpenScreen(append(screens, page)...)
 	return h
 }

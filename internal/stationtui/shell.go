@@ -62,6 +62,12 @@ func (s shell) Deliver(apply func()) tea.Msg {
 	return stationMsg{gen: s.gen, apply: func() tea.Cmd { apply(); return nil }}
 }
 
+func (s shell) Then(apply func() tea.Cmd) tea.Msg { return stationMsg{gen: s.gen, apply: apply} }
+
+func (s shell) After(d time.Duration, apply func() tea.Cmd) tea.Cmd {
+	return s.m.after(d, func(time.Time) tea.Msg { return stationMsg{gen: s.gen, apply: apply} })
+}
+
 func (s shell) AreaOn(bool) (left bool) { return false }
 
 func (s shell) ListView(list *kittui.List, width, height, y int) string {

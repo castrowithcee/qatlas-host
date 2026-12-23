@@ -4,6 +4,9 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/helppages"
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -88,7 +91,19 @@ func screens(t *testing.T) []tuitest.Screen {
 		window("ctlrecipeset", existing, true, "enter", "p", "right", "down", "right", "f2"), window("ctlwithdraw", existing, true, "enter", "x"),
 		window("ctlstrestart", existing, true, "enter", "ctrl+r"), window("ctlstupdate", existing, true, "enter", "u"),
 		window("ctlstdeploy", existing, true, "enter", "a"),
-	}, permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))
+	}, append(moveScreens(page, window, existing), permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))...)
+}
+
+// moveScreens are the pages and questions of a move of stacks.
+func moveScreens(page, window func(id, dir string, unlock bool, keys ...string) tuitest.Screen, dir string) []tuitest.Screen {
+	return []tuitest.Screen{
+		page("control/moves", dir, true, "V"), page("control/moveselect", dir, true, "enter", "v"),
+		page("control/movetarget", dir, true, "enter", "v", "space", "enter"),
+		page("control/movepreview", dir, true, "enter", "v", "space", "enter", "enter"),
+		page("control/moveprogress", dir, true, "V", "enter"),
+		window("ctlmovestart", dir, true, "enter", "v", "space", "enter", "enter", "enter"),
+		window("ctlmovecancel", dir, true, "V", "enter", "X"),
+	}
 }
 
 func TestScreens(t *testing.T) {
@@ -101,7 +116,8 @@ func TestHelpCoverage(t *testing.T) {
 	for _, a := range keyTable(false) {
 		known[string(a.ID)] = true
 	}
-	ids := []string{"start", string(areaControl), string(areaPlatform)}
+	ids := []string{"start", string(areaControl), string(areaPlatform), "control/moveselect", "control/movetarget", "control/movepreview",
+		"control/moveprogress", "control/moves"}
 	checked := screens(t)
 	for id := range catalog()[i18n.English] {
 		if name, is := strings.CutPrefix(string(id), "title."); is {
@@ -114,5 +130,23 @@ func TestHelpCoverage(t *testing.T) {
 	if err := helppages.CheckCoverage(helppages.Coverage{Pages: own.FS, Screens: ids, Languages: []i18n.Lang{i18n.English, i18n.German},
 		Placeholder: func(name string) bool { return known[name] }}); err != nil {
 		t.Fatalf("the help pages do not cover the screens:\n%v", err)
+	}
+}
+
+// TestAnOpenedStationGoesOnWithItsOpenMoves asks for the next step of a move left open without any key of the person.
+func TestAnOpenedStationGoesOnWithItsOpenMoves(t *testing.T) {
+	st := demoStation()
+	c := testConfig(t, english, existingDir(t), st)
+	var due []func(time.Time) tea.Msg
+	c.after = func(_ time.Duration, fn func(time.Time) tea.Msg) tea.Cmd { due = append(due, fn); return nil }
+	p := start(t, english, c)
+	paste(p, passphrase)
+	p.Press("enter")
+	if len(due) != 1 {
+		t.Fatalf("%d steps timed after the unlock, want one", len(due))
+	}
+	p.Send(due[0](clock))
+	if st.continued != 1 || len(due) != 2 {
+		t.Fatalf("%d steps asked, %d timed", st.continued, len(due))
 	}
 }

@@ -16,7 +16,9 @@ func OwnKeys() []kittui.Action {
 		act(ActCtlService, kittui.LevelLetter, textKeyCtlService, "S"), act(ActCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "x"),
 		act(ActCtlRoute, kittui.LevelLetter, textKeyCtlRoute, "o"), act(ActCtlGroup, kittui.LevelLetter, textKeyCtlGroup, "g"),
 		act(ActCtlShowKeys, kittui.LevelLetter, textKeyCtlShowKeys, "s"),
-		act(ActCtlContainer, kittui.LevelLetter, textKeyCtlContainer, "t"), act(ActCtlCheck, kittui.LevelLetter, textKeyCtlCheck, "G")}
+		act(ActCtlContainer, kittui.LevelLetter, textKeyCtlContainer, "t"), act(ActCtlCheck, kittui.LevelLetter, textKeyCtlCheck, "G"),
+		act(ActCtlMove, kittui.LevelLetter, textKeyMove, "v"), act(ActCtlMoves, kittui.LevelLetter, textKeyMoves, "V"),
+		act(ActCtlMoveCancel, kittui.LevelLetter, textKeyMoveCancel, "X")}
 }
 
 // SharedKeys are those shared actions with their usual keys and the words of the view, for a program without other
@@ -28,15 +30,18 @@ func SharedKeys() []kittui.Action {
 
 // Notes are the one-sentence explanations of OwnKeys.
 var Notes = map[kittui.ActionID]tuiparts.Pair{
-	ActCtlUpdates:   {"Installs updates on the coupled host or refreshes its package list: directly where that host permits it, else as a proposal an administrator there decides.", "Spielt Updates auf dem gekoppelten Host ein oder frischt seine Paketliste auf: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
-	ActCtlRecipe:    {"Installs a software recipe on the coupled host or sets it up: directly where that host permits it, else as a proposal an administrator there decides.", "Installiert ein Software-Rezept auf dem gekoppelten Host oder stellt es ein: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
-	ActCtlService:   {"Restarts one service on the coupled host: directly where that host permits it, else as a proposal an administrator there decides.", "Startet einen Dienst auf dem gekoppelten Host neu: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
-	ActCtlShowKeys:  {"Shows the backup keys this station keeps of the coupled host in plain text, after the sudo password, also when the host cannot be reached.", "Zeigt die Backup-Schlüssel, die diese Leitstelle vom gekoppelten Host verwahrt, im Klartext, nach dem sudo-Passwort, auch wenn der Host nicht erreichbar ist."},
-	ActCtlGroup:     {"Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
-	ActCtlRoute:     {"Sets how this host reaches the marked coupled host: directly at its address, over qrelay or both, or takes the way over qrelay away, after you confirm. Nothing is sent to the host.", "Legt fest, wie dieser Host den markierten gekoppelten Host erreicht: direkt unter seiner Adresse, über qrelay oder beides, oder entfernt den Weg über qrelay, nachdem du bestätigt hast. Es wird nichts an den Host gesendet."},
-	ActCtlContainer: {"Restarts one container of a stack on the coupled host directly, where that host permits it; there is no proposal for it.", "Startet einen Container eines Stacks auf dem gekoppelten Host direkt neu, wo der Host es erlaubt; dafür gibt es keinen Vorschlag."},
-	ActCtlCheck:     {"Checks a stack of the coupled host for updates again, where that host permits it; there is no proposal for it.", "Prüft einen Stack des gekoppelten Hosts erneut auf Updates, wo der Host es erlaubt; dafür gibt es keinen Vorschlag."},
-	ActCtlWithdraw:  {"Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
+	ActCtlUpdates:    {"Installs updates on the coupled host or refreshes its package list: directly where that host permits it, else as a proposal an administrator there decides.", "Spielt Updates auf dem gekoppelten Host ein oder frischt seine Paketliste auf: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
+	ActCtlRecipe:     {"Installs a software recipe on the coupled host or sets it up: directly where that host permits it, else as a proposal an administrator there decides.", "Installiert ein Software-Rezept auf dem gekoppelten Host oder stellt es ein: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
+	ActCtlService:    {"Restarts one service on the coupled host: directly where that host permits it, else as a proposal an administrator there decides.", "Startet einen Dienst auf dem gekoppelten Host neu: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
+	ActCtlShowKeys:   {"Shows the backup keys this station keeps of the coupled host in plain text, after the sudo password, also when the host cannot be reached.", "Zeigt die Backup-Schlüssel, die diese Leitstelle vom gekoppelten Host verwahrt, im Klartext, nach dem sudo-Passwort, auch wenn der Host nicht erreichbar ist."},
+	ActCtlGroup:      {"Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
+	ActCtlRoute:      {"Sets how this host reaches the marked coupled host: directly at its address, over qrelay or both, or takes the way over qrelay away, after you confirm. Nothing is sent to the host.", "Legt fest, wie dieser Host den markierten gekoppelten Host erreicht: direkt unter seiner Adresse, über qrelay oder beides, oder entfernt den Weg über qrelay, nachdem du bestätigt hast. Es wird nichts an den Host gesendet."},
+	ActCtlContainer:  {"Restarts one container of a stack on the coupled host directly, where that host permits it; there is no proposal for it.", "Startet einen Container eines Stacks auf dem gekoppelten Host direkt neu, wo der Host es erlaubt; dafür gibt es keinen Vorschlag."},
+	ActCtlCheck:      {"Checks a stack of the coupled host for updates again, where that host permits it; there is no proposal for it.", "Prüft einen Stack des gekoppelten Hosts erneut auf Updates, wo der Host es erlaubt; dafür gibt es keinen Vorschlag."},
+	ActCtlMove:       {"Moves stacks of this host to another coupled host, one after the other. You tick them, choose the target and see the comparison before anything is started.", "Zieht Stacks dieses Hosts auf einen anderen gekoppelten Host um, einen nach dem anderen. Du hakst sie an, wählst das Ziel und siehst den Vergleich, bevor etwas beginnt."},
+	ActCtlMoves:      {"Shows the moves of stacks this station keeps, running and over.", "Zeigt die Umzüge von Stacks, die diese Leitstelle führt, laufende und beendete."},
+	ActCtlMoveCancel: {"Cancels the shown move after a question that says what happens to each stack.", "Bricht den gezeigten Umzug ab, nach einer Rückfrage, die sagt, was mit jedem Stack geschieht."},
+	ActCtlWithdraw:   {"Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
 }
 
 // SharedNote is the explanation of a shared action under the word it has in the view.
@@ -58,6 +63,7 @@ var SharedNotes = []SharedNote{
 func Texts(lang i18n.Lang) map[kittui.TextID]string {
 	all := tuiparts.Pick(backupKeysTexts, lang)
 	maps.Copy(all, tuiparts.Pick(softwareTexts, lang))
+	maps.Copy(all, tuiparts.Pick(moveTexts(), lang))
 	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish, ctlDirectEnglish, ctlStackDirectEnglish}
 	if lang == i18n.German {
 		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman, ctlDirectGerman, ctlStackDirectGerman}

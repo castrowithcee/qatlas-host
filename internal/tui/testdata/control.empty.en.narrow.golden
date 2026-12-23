@@ -10,5 +10,5 @@
   every 5 minutes with its own key and asks only fixed  
   read questions: version, load, alerts, last backup,   
   open updates, stacks and the encrypted backup keys    
-[ m menu ] [ R reload ] [ q quit ] [ ? help ]           
-[ k actions ]                                           
+[ V moves ] [ m menu ] [ R reload ] [ q quit ]          
+[ ? help ] [ k actions ]                                

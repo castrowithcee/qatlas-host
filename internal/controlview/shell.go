@@ -36,6 +36,10 @@ type Shell interface {
 
 	// Deliver is a message that runs apply in the event loop.
 	Deliver(apply func()) tea.Msg
+	// Then is a message that runs apply in the event loop and then its command.
+	Then(apply func() tea.Cmd) tea.Msg
+	// After runs apply in the event loop once d has passed.
+	After(d time.Duration, apply func() tea.Cmd) tea.Cmd
 	// AreaOn takes whether the control station is on there and reports whether the view left the screen for that.
 	AreaOn(on bool) (left bool)
 
