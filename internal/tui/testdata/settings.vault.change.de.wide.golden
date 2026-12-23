@@ -7,7 +7,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ändern                 ║ streng an: nur ein Mensch öffnet ihn                                                      ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         jede Änderung fragt die Passphrase ab; Passphrase und Wiederherstellungsschlüssel werden nicht 
+                         jede Änderung fragt die Passphrase ab. Passphrase und Wiederherstellungsschlüssel werden nicht 
                          auf dem Server gespeichert                                                                     
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Passphrase             │ leer                                                                                        │

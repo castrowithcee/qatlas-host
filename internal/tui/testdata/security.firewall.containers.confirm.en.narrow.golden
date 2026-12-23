@@ -6,10 +6,10 @@
 ╭─ Firew╔═ Change the host ════════════════════════════════════════════╗─ ufw ─╮
 │ Firewa║ ⚠ Let ufw decide for the ports of containers too? Every port ║       │
 │ Who le║   that Docker publishes now is opened in ufw with the reason ║       │
-│ Rules:║   "published by Docker", and qhost writes rules for the      ║       │
-│ Docker║   chain DOCKER-USER into the files of ufw and reloads ufw.   ║       │
-│ Firewa║   Ports that containers publish later stay closed until you  ║ ufw   │
-╰───────║   open them.                                                 ║───────╯
+│ Rules:║   "published by Docker", and Qatlas Host writes rules for    ║       │
+│ Docker║   the chain DOCKER-USER into the files of ufw and reloads    ║       │
+│ Firewa║   ufw. Ports that containers publish later stay closed until ║ ufw   │
+╰───────║   you open them.                                             ║───────╯
   Docker║                                                              ║ does   
   not pr║ Runs with sudo, goes into the journal and can be undone.     ║ublish  
   now is║ $ ufw allow '<port>/<protocol>' comment 'published by        ║ stops  

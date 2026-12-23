@@ -5,8 +5,8 @@
 ╭─ Teststack ──────────────────────────────────────────────────────────────────────────────────────────── installiert ─╮
 │ Betreibt einen Testcontainer als Stack. Nur für Tests.                                                               │
 │                                                                                                                      │
-│ Läuft als Stack /srv/qhost/stacks/test-stack und wird von qhost geführt. Entfernen stoppt den Stack, seine Volumes   │
-│ und Daten bleiben.                                                                                                   │
+│ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen stoppt den Stack, seine     │
+│ Volumes und Daten bleiben.                                                                                           │
 │                                                                                                                      │
 │ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-stack/.env                                │
 │                                                                                                                      │

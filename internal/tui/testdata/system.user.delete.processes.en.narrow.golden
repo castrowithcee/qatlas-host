@@ -2,8 +2,8 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ───────────────────────────────────────────────────────────────────       
   ▾ ■ Us╔═ Change the host ════════════════════════════════════════════╗        
       ad║ ⚠ Lock cleo and end its running processes first, which       ║        
       be║   cannot be undone. Delete the user cleo. The home and its   ║        

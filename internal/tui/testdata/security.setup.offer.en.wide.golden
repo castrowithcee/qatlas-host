@@ -11,15 +11,15 @@
 │ Firewall: open                                                                                                       │
 │ Automatic security updates: open                                                                                     │
 │ Blocking of failed logins: open                                                                                      │
-│ Parts of qhost: open                                                                                                 │
+│ Parts of Qatlas Host: open                                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Next step                                                                                                             
                                                                                                                         
-  Turn on the firewall ufw. It blocks every incoming connection except the ports you open. qhost opens SSH on port 24680
-  first, so your login keeps working.                                                                                   
+  Turn on the firewall ufw. It blocks every incoming connection except the ports you open. Qatlas Host opens SSH on port
+  24680 first, so your login keeps working.                                                                             
                                                                                                                         
-  Then confirm it from a new SSH login: without that, qhost turns the firewall off again after 10m.                     
+  Then confirm it from a new SSH login: without that, Qatlas Host turns the firewall off again after 10m.               
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -9,7 +9,7 @@
 >     [ ] demo-stack        ║   ssh://git.example.test/ops/stacks.git?                     ║ning                        
       [ ] mail-relay        ║                                                              ║                            
       [ ] old-tool          ║ Compare the fingerprint with the git platform first. Nothing ║                            
-      [ ] photo-album       ║ is stored yet; the key is passed on only after the last      ║or                          
+      [ ] photo-album       ║ is stored yet. The key is passed on only after the last      ║or                          
       [ ] web-shop          ║ question.                                                    ║                            
       [ ] wiki              ║ host: example.test                                           ║nings                       
                             ║ key type: ssh-ed25519                                        ║                            

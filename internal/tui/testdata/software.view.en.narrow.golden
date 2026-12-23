@@ -5,8 +5,8 @@
 ╭─ Test stack ───────────────────────────────────────────────────── installed ─╮
 │ Runs one test container as a stack. Only for tests.                          │
 │                                                                              │
-│ Runs as the stack /srv/qhost/stacks/test-stack and is led by qhost. Removing │
-│ it stops the stack; its volumes and data stay.                               │
+│ Runs as the stack /srv/qhost/stacks/test-stack and is led by Qatlas Host.    │
+│ Removing it stops the stack. Its volumes and data stay.                      │
 │                                                                              │
 │ Files: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-    │
 │ stack/.env                                                                   │

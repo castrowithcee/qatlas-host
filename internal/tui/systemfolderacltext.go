@@ -72,7 +72,7 @@ func aclEnglish() map[kittui.TextID]string {
 		textHintACLWho:     "One entry at a time. Run the form again for more.",
 		textHintACLMay:     "nothing, read, read and write, or remove the entry.",
 		textAskACL:         "Change who may use %s: for %s, %s. Now: %s. Afterwards: %s.",
-		textACLMaskNote:    "If the entry needs more than the group level allows now, the group level is raised to match; it is never lowered.",
+		textACLMaskNote:    "If the entry needs more than the group level allows now, the group level is raised to match. It is never lowered.",
 		textACLNoNames:     "There is no user or group to give rights to.",
 		textACLNoSuchEntry: "%s has no entry to remove.",
 		textACLFix:         "Choose another entry or another setting.",

@@ -17,7 +17,7 @@
       sudo        27     ada║ ⚠ Rename the group media to studio.                          ║                            
       users       100       ║                                                              ║                            
       qhost       998    ada║ Configurations such as sudoers address a group by its name   ║                            
-      docker      999    ada║ and keep the old one; they stop working until they are       ║                            
+      docker      999    ada║ and keep the old one. They stop working until they are       ║                            
       nogroup     65534  nob║ changed too. Runs with sudo, goes into the journal and can   ║                            
                             ║ be undone.                                                   ║                            
                             ║ $ groupmod -n studio media                                   ║                            

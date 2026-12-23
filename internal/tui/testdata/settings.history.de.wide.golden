@@ -18,7 +18,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Verlauf der Auslastung ║ an                                                                                        ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         zeichnet die Last des Hosts auf; aus beendet das Aufzeichnen, vorhandene Daten altern aus      
+                         zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene Daten altern aus    
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Rohwerte behalten      │ 1d                                                                                          │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯

@@ -3,10 +3,10 @@
    Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   SERVICE             STATE    AT BOOT      DESCRIPTION                                                                 
-  ─────────────────────────────────────────────────────────────────────────────────────                                 
+  ───────────────────────────────────────────────────────────────────────────────────────────                           
   demo-batch.service  failed   when needed  Demo nightly batch job                                                      
   demo-web.service    running  yes          Demo web server                                                             
-> qhost-hook.service  running  yes          managed by qhost, Webhook receiver of qhost                                 
+> qhost-hook.service  running  yes          managed by Qatlas Host, Webhook receiver of qhost                           
   ssh.service         running  yes          OpenBSD Secure Shell server                                                 
   demo-idle.service   stopped  no           Demo idle service                                                           
                                                                                                                         
@@ -35,6 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  qhost-hook.service is a service of qhost. qhost manages it itself (see qhost doctor and qhost update), so this page   
-  offers no action for it.                                                                                              
+  qhost-hook.service is a service of Qatlas Host. Qatlas Host manages it itself (see qhost doctor and qhost update), so 
+  this page offers no action for it.                                                                                    
 [ enter open ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                 3/5

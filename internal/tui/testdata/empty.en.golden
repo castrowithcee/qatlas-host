@@ -2,7 +2,7 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-  No stack folders yet. n adds one; on the command line:
+  No stack folders yet. n adds one. On the command line:
   sudo qhost source add <path>                          
                                                         
                                                         

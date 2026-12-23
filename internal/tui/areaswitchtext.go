@@ -36,14 +36,14 @@ func areasEnglish() map[kittui.TextID]string {
 		textAreaOff:         "hidden",
 		textAreaUnusable:    "file not usable",
 		textAreaOnBody:      "Deployment is shown: the stacks, changes, runs, containers and proposals and the settings of the deploy service instances.",
-		textAreaOnNoService: "No deploy service is set up yet; Deployment > Stacks offers the setup.",
+		textAreaOnNoService: "No deploy service is set up yet. Deployment > Stacks offers the setup.",
 		textAreaOffBody: "Deployment is hidden: no stacks, changes, runs, containers, proposals or settings of the deploy service instances. A deploy service that " +
 			"is set up keeps running and keeps deploying on its schedule, and nothing is removed.",
 		textAreaProblem: "The choice of this host cannot be used: %s. The file is left as it is. Fix it or move it aside.",
 		textTitleAreas:  "Deployment",
 		textAskAreaOff:  "Hide Deployment?",
 		textWhatAreaOff: "The deploy service keeps running and keeps deploying on its schedule. Stacks, changes, runs, containers, proposals and the settings of the " +
-			"instances are only hidden; nothing is stopped or removed.",
+			"instances are only hidden. Nothing is stopped or removed.",
 		textWhatAreaOffNoService: "Stacks, changes, runs, containers, proposals and the settings of the instances are hidden. Nothing is removed.",
 		textAskAreaOn:            "Show Deployment?",
 		textWhatAreaOn:           "Stacks, changes, runs, containers, proposals and the settings of the instances are shown again.",
@@ -64,14 +64,14 @@ func areasGerman() map[kittui.TextID]string {
 		textAreaOff:         "ausgeblendet",
 		textAreaUnusable:    "Datei nicht nutzbar",
 		textAreaOnBody:      "Deployment ist eingeblendet: Stacks, Änderungen, Läufe, Container, Vorschläge und die Einstellungen der Instanzen des Deploy-Dienstes.",
-		textAreaOnNoService: "Es ist noch kein Deploy-Dienst eingerichtet; Deployment > Stacks bietet die Einrichtung an.",
+		textAreaOnNoService: "Es ist noch kein Deploy-Dienst eingerichtet. Deployment > Stacks bietet die Einrichtung an.",
 		textAreaOffBody: "Deployment ist ausgeblendet: keine Stacks, Änderungen, Läufe, Container, Vorschläge und keine Einstellungen der Instanzen des Deploy-Dienstes. Ein " +
 			"eingerichteter Deploy-Dienst läuft weiter und deployt im Zeitplan, und nichts wird entfernt.",
 		textAreaProblem: "Die Wahl dieses Hosts ist nicht nutzbar: %s. Die Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.",
 		textTitleAreas:  "Deployment",
 		textAskAreaOff:  "Deployment ausblenden?",
 		textWhatAreaOff: "Der Deploy-Dienst läuft weiter und deployt im Zeitplan. Stacks, Änderungen, Läufe, Container, Vorschläge und die Einstellungen der Instanzen " +
-			"werden nur ausgeblendet; nichts wird gestoppt oder entfernt.",
+			"werden nur ausgeblendet. Nichts wird gestoppt oder entfernt.",
 		textWhatAreaOffNoService: "Stacks, Änderungen, Läufe, Container, Vorschläge und die Einstellungen der Instanzen werden ausgeblendet. Nichts wird entfernt.",
 		textAskAreaOn:            "Deployment einblenden?",
 		textWhatAreaOn:           "Stacks, Änderungen, Läufe, Container, Vorschläge und die Einstellungen der Instanzen werden wieder eingeblendet.",

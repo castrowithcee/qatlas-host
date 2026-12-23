@@ -10,7 +10,7 @@
                         ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
 > Repeat the passphrase ║ ••••••••••••••••••••••••_                                                                    ║
                         ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
-                        hidden; needed to change the vault later. The recovery key opens it if you forget it            
+                        hidden, needed to change the vault later. The recovery key opens it if you forget it            
                         ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
   Opens after a restart │ machine key                                                                                ▾ │
                         ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -18,7 +18,7 @@
                             ║ ⚠ Set up the vault with this passphrase?                     ║                            
                             ║                                                              ║                            
                             ║ The credentials of the host move into the vault and are      ║                            
-                            ║ removed unencrypted. The recovery key is shown once; keep it ║                            
+                            ║ removed unencrypted. The recovery key is shown once. Keep it ║                            
                             ║ where the server does not hold it.                           ║                            
                             ║ $ sudo qhost vault setup --stdin --output json               ║                            
                             ║                                                              ║                            

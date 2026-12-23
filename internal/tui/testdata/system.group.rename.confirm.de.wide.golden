@@ -17,7 +17,7 @@
       sudo         27     ad║ ⚠ Die Gruppe media in studio umbenennen.                     ║                            
       users        100      ║                                                              ║                            
       qhost        998    ad║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║                            
-      docker       999    ad║ Namen an und behalten den alten; sie wirken nicht mehr, bis  ║                            
+      docker       999    ad║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║                            
       nogroup      65534  no║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║                            
                             ║ Journal und lässt sich rückgängig machen.                    ║                            
                             ║ $ groupmod -n studio media                                   ║                            

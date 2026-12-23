@@ -6,12 +6,12 @@
   ────────────────────────────────────                  
 > registry.docker.io  2026-10-30 09:00                  
   github.com          2026-10-29 09:00                  
-                                                        
   ╔═ Zugangsdaten ═══════════════════════════════════╗  
   ║ ⚠ Die Zugangsdaten registry.docker.io löschen?   ║  
   ║                                                  ║  
-  ║ Ohne sie arbeitet qhost bei diesem Dienst        ║  
-  ║ anonym. Der Wert ist nicht wiederherstellbar.    ║  
+  ║ Ohne sie fragt Qatlas Host diesen Dienst ohne    ║  
+  ║ Anmeldung ab. Der Wert ist nicht                 ║  
+  ║ wiederherstellbar.                               ║  
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  

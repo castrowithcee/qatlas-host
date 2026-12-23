@@ -16,7 +16,7 @@
                 ╔═══════════║ [ yes, do it ]  [ enter cancel ]                             ║═══════════════════════════╗
 > Token         ║ ••••••••••║ y yes, do it  n/esc/enter cancel                             ║                           ║
                 ╚═══════════╚══════════════════════════════════════════════════════════════╝═══════════════════════════╝
-                hidden; the registry token, or the GitHub token                                                         
+                hidden: the registry token, or the GitHub token                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         

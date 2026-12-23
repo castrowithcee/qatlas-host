@@ -4,8 +4,8 @@
 ────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                             
                                                                                 
-The host installs updates by itself at the time of the schedule. qhost sets this
-up, or takes over what is already there.                                        
+The host installs updates by itself at the time of the schedule. Qatlas Host    
+sets this up, or takes over what is already there.                              
                                                                                 
                              ╔═════════════════════════════════════════════════╗
 > Install                    ║ security updates only                         ▾ ║

@@ -3,14 +3,14 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Automatische Updates                                                                                                  
-  Von qhost eingerichtet. Sie installieren alle Updates, und der Host wird nicht neu gestartet.                         
+  Von Qatlas Host eingerichtet. Sie installieren alle Updates, und der Host wird nicht neu gestartet.                   
   Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und dem Deployment     
   kommt.                                                                                                                
                                                                                                                         
   Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.                     
   Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten       
-  Versionen. qhost startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind. Verlangt   
-  von: linux-image-demo.                                                                                                
+  Versionen. Qatlas Host startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind.      
+  Verlangt von: linux-image-demo.                                                                                       
                                                                                                                         
   PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
   ──────────────────────────────────────────────────────────────────────────                                            

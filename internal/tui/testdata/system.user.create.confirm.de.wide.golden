@@ -2,15 +2,15 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
-      ───────────────────────────────────────────────────────────────                                                   
+      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                                             
+      ─────────────────────────────────────────────────────────────────────                                             
   ▾ ■ Benutzer (3)                                                                                                      
->     ada           1000   ja              ja      unbekannt                                                            
-      ben           1001   ja, ohne qhost  nein    unbekannt                                                            
-      cleo          1002   nein            nein    unbekannt  media                                                     
+>     ada           1000   ja                    ja      unbekannt                                                      
+      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                      
+      cleo          1002   nein                  nein    unbekannt  media                                               
   ▾ ■ Systemkonten (3)                                                                                                  
-      root          0      nein            nein    unbekannt                                                            
-      daemon        1      nein            nein    unbekannt                                                            
+      root          0      nein                  nein    unbekannt                                                      
+      daemon        1      nein                  nein    unbekannt                                                      
       nobody        65534  n╔═ Host ändern ════════════════════════════════════════════════╗                            
                             ║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║                            
                             ║   beim ersten Login zu ändern ist.                           ║                            
@@ -33,7 +33,7 @@
 │ Home: /home/ada                                                                                                      │
 │ Primäre Gruppe: ada                                                                                                  │
 │ Weitere Gruppen: -                                                                                                   │
-│ Zugang: Administrator mit Zugang zu qhost                                                                            │
+│ Zugang: Administrator mit Zugang zu Qatlas Host                                                                      │
 │ Login: unbekannt                                                                                                     │
 │ Login-Zustand und SSH-Schlüssel sieht nur root.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

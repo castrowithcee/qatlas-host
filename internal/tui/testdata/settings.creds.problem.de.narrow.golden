@@ -10,7 +10,7 @@
                     ╔══════════════════════════════════╗
 > Registry-Host     ║ _                                ║
                     ╚══════════════════════════════════╝
-                    nur beim Registry-Login; mit Port   
+                    nur beim Registry-Login. Mit Port   
                     als host:port, Docker Hub als       
                     docker.io                           
                     [!] Das ist kein Registry-Host. -   

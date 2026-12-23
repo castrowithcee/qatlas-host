@@ -18,7 +18,7 @@
   Effect if applied now                                                                                                 
                                                                                                                         
     folder: /srv/files-example                                                                                          
-    case: files (files without a repository; a first commit takes the listed files)                                     
+    case: files (files without a repository: a first commit takes the listed files)                                     
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
     permissions are set: yes                                                                                            

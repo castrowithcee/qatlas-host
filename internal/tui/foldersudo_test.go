@@ -369,7 +369,7 @@ func TestFolderAddWithoutRootShowsOtherFailures(t *testing.T) {
 	f.stderr = "qhost: invalid-request: example refusal of the command\n"
 	f.runErr = exitCode(t, "1")
 	send(m, "y")
-	contains(t, m, "qhost reported: example refusal of the command")
+	contains(t, m, "Qatlas Host reported: example refusal of the command")
 }
 
 // An inspection that gives no answer, as when the password prompt was given up, stays in the form and changes
@@ -383,7 +383,7 @@ func TestFolderAddWithoutRootFailedInspection(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formFolder || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
 	}
-	contains(t, m, "qhost reported: the path must be absolute and clean")
+	contains(t, m, "Qatlas Host reported: the path must be absolute and clean")
 	untouched(t, b)
 }
 

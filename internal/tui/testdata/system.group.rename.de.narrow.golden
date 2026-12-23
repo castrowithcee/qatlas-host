@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   media umbenennen                                                              
                                                                                 
-Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an; sie       
+Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie       
 behalten den alten Namen.                                                       
                                                                                 
              ╔═════════════════════════════════════════════════════════════════╗

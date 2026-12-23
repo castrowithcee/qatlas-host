@@ -10,7 +10,7 @@ leeres Feld schränkt nichts ein.
           ╔════════════════════════════════════════════════════════════════════╗
 > Dienst  ║ demo-failing.service_                                              ║
           ╚════════════════════════════════════════════════════════════════════╝
-          die systemd-Unit, etwa ssh.service oder ssh; leer für alle Dienste    
+          die systemd-Unit, etwa ssh.service oder ssh. Leer für alle Dienste    
           ╭────────────────────────────────────────────────────────────────────╮
   Schwere │ alle                                                             ▾ │
           ╰────────────────────────────────────────────────────────────────────╯

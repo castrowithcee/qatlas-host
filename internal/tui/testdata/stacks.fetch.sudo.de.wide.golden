@@ -9,7 +9,7 @@
       [ ] mail-relay        ╔═ Stack-Ordner ═══════════════════════════════════════════════╗                            
       [ ] old-tool          ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt abrufen?        ║                            
       [ ] photo-album       ║                                                              ║ler                         
-      [ ] web-shop          ║ Aktualisiert den Remote-Zweig; die Arbeitskopie bleibt       ║                            
+      [ ] web-shop          ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie bleibt       ║                            
       [ ] wiki              ║ unverändert.                                                 ║nungen                      
                             ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
                             ║   json                                                       ║                            

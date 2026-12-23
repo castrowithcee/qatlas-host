@@ -6,7 +6,7 @@
   ──────────────────────────────────────────────────────────────────────────────
   demo-batch.service  failed   when needed  Demo nightly batch job              
   demo-w╔═ Change the host ════════════════════════════════════════════╗        
-  qhost-║ ⚠ Stop ssh.service now?                                      ║ceiver …
+  qhost-║ ⚠ Stop ssh.service now?                                      ║ook rec…
 > ssh.se║                                                              ║        
   demo-i║ Stopping SSH can end your own connection if you are          ║        
         ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        

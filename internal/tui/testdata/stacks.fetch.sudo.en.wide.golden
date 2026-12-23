@@ -9,7 +9,7 @@
       [ ] mail-relay        ╔═ Stack folders ══════════════════════════════════════════════╗                            
       [ ] old-tool          ║ ⚠ Fetch the stack folder /srv/stacks-example now?            ║                            
       [ ] photo-album       ║                                                              ║or                          
-      [ ] web-shop          ║ Updates the remote-tracking branch; the working copy stays   ║                            
+      [ ] web-shop          ║ Updates the remote-tracking branch. The working copy stays   ║                            
       [ ] wiki              ║ as it is.                                                    ║nings                       
                             ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
                             ║   json                                                       ║                            

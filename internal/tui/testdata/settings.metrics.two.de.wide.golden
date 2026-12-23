@@ -22,7 +22,7 @@
 > Container-Metriken behalten (system)     ║ 90d_                                                                      ║
                                            ╚═══════════════════════════════════════════════════════════════════════════╝
                                            Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d, etwa
-                                           90d; Minutenwerte bleiben immer 48 Stunden                                   
+                                           90d. Minutenwerte bleiben immer 48 Stunden                                   
                                            ╭───────────────────────────────────────────────────────────────────────────╮
   Container-Metriken behalten              │ 30d                                                                       │
   (rootless:alice)                         │                                                                           │

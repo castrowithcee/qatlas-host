@@ -8,7 +8,7 @@
 > Change             ║ strict on: only a person ope… ▾ ║
                      ╚═════════════════════════════════╝
                      every change asks for the          
-                     passphrase; the passphrase and     
+                     passphrase. The passphrase and     
                      recovery key are not stored on the 
                      server                             
                      ╭─────────────────────────────────╮

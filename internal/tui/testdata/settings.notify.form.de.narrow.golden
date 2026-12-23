@@ -10,7 +10,7 @@
              ║  [ ] rolled-back  [ ] rollback-failed   ║
              ║  [ ] container-failed  [ ] recovered    ║
              ║  [ ] recovery-failed                    ║
-             ║  [ ] stopped-outside (außerhalb von qho ║
+             ║  [ ] stopped-outside (außerhalb von Qat ║
              ║  [ ] update-available                   ║
              ║  [ ] patch-available  [ ] not-ready     ║
              ║  [ ] ready  [ ] check-failed            ║
@@ -18,7 +18,7 @@
              ║  [ ] recurring-failure (wiederkehrend)  ║
              ║  [ ] proposal-submitted (Vorschlag)     ║
              ╚═════════════════════════════════════════╝
-             Leertaste hakt an; nichts angehakt heißt   
+             Leertaste hakt an. Nichts angehakt heißt   
              alle außer proposal-submitted              
 [ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] 
 [ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld

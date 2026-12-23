@@ -4,12 +4,12 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-  [ ] mail-relay   3.1      ╔═ restart ════════════════════════════════════════════════════╗        none                
-  [ ] old-tool     -        ║ ⚠ Restart demo-stack?                                        ║        none                
-  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ Restarts the containers of the stack and checks the stack. A ║00      none                
-  [ ] wiki         1.41.0   ║ stack stopped through qhost is refused; start it instead.    ║        2 warnings          
+> [ ] demo-stack   1.4.2    ╔═ restart ════════════════════════════════════════════════════╗        1 warning           
+  [ ] mail-relay   3.1      ║ ⚠ Restart demo-stack?                                        ║        none                
+  [ ] old-tool     -        ║                                                              ║        none                
+  [ ] photo-album  2.0.1    ║ Restarts the containers of the stack and checks the stack. A ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ stack stopped through Qatlas Host is refused. Start it       ║00      none                
+  [ ] wiki         1.41.0   ║ instead.                                                     ║        2 warnings          
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            

@@ -5,7 +5,7 @@
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                │
-│ Who leads it: qhost can lead it                                              │
+│ Who leads it: Qatlas Host can lead it                                        │
 │ Rules: read                                                                  │
 │ Docker uses: iptables                                                        │
 │ Firewall for containers: off: Docker lets container ports through past ufw   │

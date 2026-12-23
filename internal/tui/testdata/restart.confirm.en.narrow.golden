@@ -8,8 +8,8 @@
   ║ ⚠ Restart demo-stack?                            ║  
   ║                                                  ║  
   ║ Restarts the containers of the stack and checks  ║  
-  ║ the stack. A stack stopped through qhost is      ║  
-  ║ refused; start it instead.                       ║gs
+  ║ the stack. A stack stopped through Qatlas Host   ║  
+  ║ is refused. Start it instead.                    ║gs
   ║                                                  ║  
   ║ [ yes, do it ]  [ enter cancel ]                 ║  
   ║ y yes, do it  n/esc/enter cancel                 ║  

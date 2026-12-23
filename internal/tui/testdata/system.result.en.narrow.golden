@@ -2,8 +2,8 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ───────────────────────────────────────────────────────────────────       
   ▾ ■ Users (3)                                                                 
       ad╔═ Host ═══════════════════════════════════════════════════════╗        
       be║ Done: Lock cleo: no login is possible any more, with a       ║        

@@ -14,7 +14,7 @@
                                                                                                                         
                             ╔═ Change the host ════════════════════════════════════════════╗                            
                             ║ ⚠ Change /srv/media and everything below it: owner cleo,     ║                            
-                            ║   group media; the owner may read and write, the group read, ║                            
+                            ║   group media. The owner may read and write, the group read, ║                            
                             ║   everyone else nothing.                                     ║                            
                             ║                                                              ║                            
                             ║ 42 entries change: the folder and everything below it. Runs  ║                            

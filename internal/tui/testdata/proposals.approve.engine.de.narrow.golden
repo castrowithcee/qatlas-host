@@ -12,10 +12,10 @@
   angewendet, wenn eines von beiden vom Gezeigten abweicht. Das Ergebnis bleibt 
   am Vorschlag. Der Ordner gehört zur Engine rootless:alice. Container dieser   
   Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und 
-  deren Ports doppelt belegen. qhost warnt nur.                                 
+  deren Ports doppelt belegen. Qatlas Host warnt nur.                           
                                                                                 
     Ordner: /srv/files-example                                                  
-    Fall: files (Dateien ohne Repository; ein erster Commit nimmt die           
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die           
     aufgeführten Dateien)                                                       
     Engine: rootless:alice                                                      
     Container des Ordners laufen in der Engine system, nicht in rootless:alice. 

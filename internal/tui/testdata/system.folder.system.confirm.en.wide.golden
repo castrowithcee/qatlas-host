@@ -13,7 +13,7 @@
                                                                                                                         
                                                                                                                         
                             ╔═ Change the host ════════════════════════════════════════════╗                            
-                            ║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║                            
+                            ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
                             ║   read and write, the group read, everyone else nothing.     ║                            
                             ║                                                              ║                            
                             ║ This is a system path: wrong owners or permissions here can  ║                            

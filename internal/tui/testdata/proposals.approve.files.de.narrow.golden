@@ -11,14 +11,14 @@
   werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird           
   angewendet, wenn eines von beiden vom Gezeigten abweicht. Das Ergebnis bleibt 
   am Vorschlag. Container dieser Stacks laufen bereits, ein Deploy würde daher  
-  doppelte Container erzeugen und deren Ports doppelt belegen. qhost warnt nur. 
+  doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt
+  nur.                                                                          
                                                                                 
     Ordner: /srv/files-example                                                  
-    Fall: files (Dateien ohne Repository; ein erster Commit nimmt die           
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die           
     aufgeführten Dateien)                                                       
     Eigentümer: root, Gruppe: root, Modus: 0755                                 
     der Dienst kann ihn schreiben: nein                                         
     Rechte werden gesetzt: ja                                                   
-                                                                                
 [ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ ? Hilfe ]      
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/47
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/48

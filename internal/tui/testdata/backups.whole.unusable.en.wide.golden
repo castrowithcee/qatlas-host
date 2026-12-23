@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   The noted progress of the restore cannot be used.                                                                     
                                                                                                                         
-  qhost reported: the progress of the guided restore cannot be used: it is damaged                                      
+  Qatlas Host reported: the progress of the guided restore cannot be used: it is damaged                                
                                                                                                                         
   Discard it and begin again. What is restored stays, and each step finds out what is left.                             
                                                                                                                         

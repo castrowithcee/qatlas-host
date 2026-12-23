@@ -11,7 +11,7 @@
   behalten (system)          ║                                                 ║
                              ╚═════════════════════════════════════════════════╝
                              Stundenwerte von CPU, Speicher und Prozessen je    
-                             Container, 7d bis 1825d, etwa 90d; Minutenwerte    
+                             Container, 7d bis 1825d, etwa 90d. Minutenwerte    
                              bleiben immer 48 Stunden                           
                              ╭─────────────────────────────────────────────────╮
   Container-Metriken         │ 30d                                             │

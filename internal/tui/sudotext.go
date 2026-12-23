@@ -31,10 +31,10 @@ const (
 
 func sudoEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textSudoErrCommand:       "qhost reported: %s",
-		textSudoErrAborted:       "The run was interrupted before qhost answered. If the password prompt was cancelled, nothing was changed.",
+		textSudoErrCommand:       "Qatlas Host reported: %s",
+		textSudoErrAborted:       "The run was interrupted before Qatlas Host answered. If the password prompt was cancelled, nothing was changed.",
 		textSudoErrExit:          "The command ended with exit code %d and no answer.",
-		textSudoErrOutput:        "The answer of qhost could not be read.",
+		textSudoErrOutput:        "The answer of Qatlas Host could not be read.",
 		textSudoRemoteRegistry:   "This asks the registries of the images, so the requests leave the host.",
 		textSudoMoreCommands:     "%d more commands of the same form follow, one after another.",
 		textAskKeyGenerate:       "Generate the deploy key for %s?",
@@ -58,10 +58,10 @@ func sudoEnglish() map[kittui.TextID]string {
 
 func sudoGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textSudoErrCommand:       "qhost meldet: %s",
-		textSudoErrAborted:       "Der Lauf wurde unterbrochen, bevor qhost antwortete. Wurde die Passwortabfrage abgebrochen, wurde nichts geändert.",
+		textSudoErrCommand:       "Qatlas Host meldet: %s",
+		textSudoErrAborted:       "Der Lauf wurde unterbrochen, bevor Qatlas Host antwortete. Wurde die Passwortabfrage abgebrochen, wurde nichts geändert.",
 		textSudoErrExit:          "Der Befehl endete mit Exit-Code %d und ohne Antwort.",
-		textSudoErrOutput:        "Die Antwort von qhost ließ sich nicht lesen.",
+		textSudoErrOutput:        "Die Antwort von Qatlas Host ließ sich nicht lesen.",
 		textSudoRemoteRegistry:   "Dafür werden die Registries der Images angefragt, die Anfragen verlassen also den Host.",
 		textSudoMoreCommands:     "%d weitere Befehle derselben Form folgen nacheinander.",
 		textAskKeyGenerate:       "Den Deploy-Schlüssel für %s erzeugen?",

@@ -10,7 +10,7 @@
         ║ ⚠ Set up the vault with this passphrase?                     ║═══════╗
 > Repeat║                                                              ║       ║
         ║ The credentials of the host move into the vault and are      ║═══════╝
-        ║ removed unencrypted. The recovery key is shown once; keep it ║covery  
+        ║ removed unencrypted. The recovery key is shown once. Keep it ║covery  
         ║ where the server does not hold it.                           ║        
         ║ $ sudo qhost vault setup --stdin --output json               ║───────╮
   Opens ║                                                              ║     ▾ │

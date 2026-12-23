@@ -8,10 +8,10 @@
   Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so wie das Hinzufügen des      
   Ordners von Hand. Direkt davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird angewendet, wenn   
   eines von beiden vom Gezeigten abweicht. Das Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits, ein
-  Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. qhost warnt nur.                      
+  Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur.                
                                                                                                                         
     Ordner: /srv/files-example                                                                                          
-    Fall: files (Dateien ohne Repository; ein erster Commit nimmt die aufgeführten Dateien)                             
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
     Rechte werden gesetzt: nein                                                                                         
@@ -35,6 +35,6 @@
   Änderungen nach Ja                                                                                                    
     Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien als qhost angelegt. Es wird
     als lokaler Stack-Ordner übernommen.                                                                                
-    Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von qhost markierten Block angelegt, und der erste     
-    Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                                  
+    Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von Qatlas Host markierten Block angelegt, und der     
+    erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                            
 [ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]            ↑/↓ Scrollen  35/40

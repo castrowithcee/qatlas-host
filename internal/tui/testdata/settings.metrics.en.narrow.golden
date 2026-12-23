@@ -10,7 +10,7 @@
 > Keep container metrics ║ 90d_                                                ║
                          ╚═════════════════════════════════════════════════════╝
                          hourly values of CPU, memory and processes per         
-                         container, 7d to 1825d, such as 90d; minute values     
+                         container, 7d to 1825d, such as 90d. Minute values     
                          always stay 48 hours                                   
                          ╭─────────────────────────────────────────────────────╮
   Display name           │ empty                                               │

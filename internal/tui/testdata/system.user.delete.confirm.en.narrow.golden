@@ -2,10 +2,10 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ───────────────────────────────────────────────────────────────────       
   ▾ ■ Users (3)                                                                 
-      ada        1000   yes                 yes     unknown                     
+      ada        1000   yes                       yes     unknown               
       be╔═ Change the host ════════════════════════════════════════════╗        
 >     cl║ ⚠ Delete the user cleo together with the home and the mail   ║        
   ▾ ■ Sy║   spool.                                                     ║        

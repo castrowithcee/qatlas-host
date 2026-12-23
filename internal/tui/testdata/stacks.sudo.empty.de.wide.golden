@@ -10,7 +10,7 @@
                                                                                                                         
     Ordner: /srv/empty-example                                                                                          
     Fall: leer (der Ordner fehlt oder ist leer; er wird ein leerer Stack-Ordner ohne Remote oder bekommt einen Klon)    
-    der Ordner fehlt; der nächste vorhandene Ordner ist /srv                                                            
+    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                                            
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
     Rechte werden gesetzt: nein                                                                                         

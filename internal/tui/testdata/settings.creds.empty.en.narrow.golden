@@ -2,8 +2,8 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+4 Proposals |(Credentials)Maintenance window +3›    
 ────────────────────────────────────────────────────────
-  No credentials stored; qhost works anonymously. n adds
-  one.                                                  
+  No credentials stored. Registries and GitHub are      
+  queried without login. n adds one.                    
                                                         
                                                         
                                                         

@@ -27,8 +27,8 @@ const (
 func firstSetupProfileEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyFsProfile:   "shipped profile",
-		textTitleFsProfile: "Setup from a profile of qhost",
-		textLeadFsProfile: "Choose the base every host needs and, if you like, a role for its purpose. qhost shows per entry what it would do " +
+		textTitleFsProfile: "Setup from a profile of Qatlas Host",
+		textLeadFsProfile: "Choose the base every host needs and, if you like, a role for its purpose. Qatlas Host shows per entry what it would do " +
 			"and every change with its commands, and runs nothing before you confirm. The profiles hold no administrator and no password: " +
 			"yours exists already. 'qhost profile show <name>' prints one as a file to change.",
 		textFieldFsBase: "Base",
@@ -53,9 +53,9 @@ func firstSetupProfileEnglish() map[kittui.TextID]string {
 
 func firstSetupProfileGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyFsProfile:   "Profil von qhost",
-		textTitleFsProfile: "Einrichtung aus einem Profil von qhost",
-		textLeadFsProfile: "Wähle die Grundlage, die jeder Host braucht, und auf Wunsch eine Rolle für seinen Zweck. qhost zeigt je Eintrag, " +
+		textKeyFsProfile:   "Profil von Qatlas Host",
+		textTitleFsProfile: "Einrichtung aus einem Profil von Qatlas Host",
+		textLeadFsProfile: "Wähle die Grundlage, die jeder Host braucht, und auf Wunsch eine Rolle für seinen Zweck. Qatlas Host zeigt je Eintrag, " +
 			"was es täte, und jede Änderung mit ihren Befehlen, und führt nichts aus, bevor du bestätigst. Die Profile enthalten keinen " +
 			"Administrator und kein Passwort: Deiner besteht schon. 'qhost profile show <Name>' gibt eines als Datei zum Ändern aus.",
 		textFieldFsBase: "Grundlage",
