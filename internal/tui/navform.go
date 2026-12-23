@@ -249,6 +249,8 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 	res := m.mouseMap.Handle(msg)
 	switch {
+	case m.usageBarClick(res):
+		return m.openUsagePage(res.Item)
 	case m.navOpen():
 		if res.WheelSteps != 0 {
 			m.pnav.Wheel(res.WheelSteps)
@@ -265,6 +267,12 @@ func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 		return nil
 	}
 	return m.mouse(msg)
+}
+
+// usageBarClick reports whether res is a click on a value of the usage line while the screen takes clicks.
+func (m *Model) usageBarClick(res kittui.MouseResult) bool {
+	return res.Handled && res.Action == actOpenUsage && !m.navOpen() && m.modal == nil && !m.helpOpen && !m.overlayOpen() &&
+		!m.doctorConfirming()
 }
 
 // navTarget reports whether res is a click on the path or on the choice field while the screen takes clicks.

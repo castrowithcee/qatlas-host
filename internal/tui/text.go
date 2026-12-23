@@ -245,8 +245,8 @@ func translator(lang i18n.Lang, charset kittui.CharsetMode, keys kittui.KeyLabel
 
 func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish(), usagePageEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman(), usagePageGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())

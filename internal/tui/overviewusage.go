@@ -61,7 +61,7 @@ type usageMsg struct {
 // syncUsage opens the stream when the overview or the usage line becomes visible and closes it when neither is.
 func (m *Model) syncUsage() tea.Cmd {
 	u := &m.ov.usage
-	want := m.usageSrc != nil && (m.area == areaOverview || m.usageShown())
+	want := m.usageSrc != nil && (m.area == areaOverview || m.usageShown() || m.usagePageShown())
 	switch {
 	case want && !u.shown:
 		u.shown, u.err, u.reason = true, nil, ""

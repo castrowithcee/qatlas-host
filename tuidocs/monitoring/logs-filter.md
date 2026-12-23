@@ -1,6 +1,6 @@
 ---
 title: Filter the system log
-order: 2
+order: 3
 keywords: [filter, logs, journal, service, severity, since, until, text]
 screens: ["title:title.logsfilter"]
 ---

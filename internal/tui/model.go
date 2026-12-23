@@ -1125,7 +1125,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, FooterRows: m.prefs.FooterRows, Position: m.changesPagePosition(),
+		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, Position: m.changesPagePosition(),
 	}
 	switch {
 	case m.clogShown(), m.doctorShown(), m.pageFormArea() && m.set.form != nil, m.area == areaStacks && m.set.keyOpen:

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups[Monitoring]Software Network Deployment Platform
-   Logs  (Alerts)                                                               
+   Usage   Logs  (Alerts)                                                       
 ────────────────────────────────────────────────────────────────────────────────
   The host service measures every 10 seconds. A level applies only after a value
   stayed beyond its threshold for the time in Held for, and ends after it stayed

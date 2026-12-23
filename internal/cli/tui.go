@@ -126,6 +126,8 @@ func newTUICommand() *cobra.Command {
 			"accounts, groups and paths in red, and y approves through sudo qhost host apply --proposal, x rejects.\n" +
 			"Log shows the action log of the host service with the result of\n" +
 			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on R.\n\n" +
+			"Monitoring > Usage draws the load of the host in large charts, live and from the stored history. A click on the\n" +
+			"usage line opens it.\n" +
 			"Monitoring > Logs shows the system log of the host: a summary of the errors and warnings per service with\n" +
 			"explanations of known patterns, and all entries with filters (see qhost help host-tui). Only root may read it,\n" +
 			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +

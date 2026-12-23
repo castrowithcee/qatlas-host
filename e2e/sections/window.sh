@@ -351,8 +351,8 @@ scenario_tui() {
 	tui_send Right
 	tui_wait 'The backups of this host go to these targets' 10
 	tui_send Right
-	# Started with sudo, Logs reads at once and names qhost logs without sudo.
-	tui_wait 'Read with: qhost logs' 30
+	# Monitoring opens on Usage, which draws the load in charts.
+	tui_wait '7 days' 30
 	tui_send Right
 	tui_wait software 10 tui_main_shown
 	tui_send Right
