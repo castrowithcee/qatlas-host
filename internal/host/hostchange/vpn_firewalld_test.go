@@ -152,16 +152,15 @@ func (l *policyLayer) directRule(args []string) ([]byte, error) {
 
 func change(items map[string][]string, option string) ([]byte, error) {
 	name, value, _ := strings.Cut(option, "=")
-	// firewalld splits a range around a removed port and joins it again when the port comes back.
-	switch {
-	case name == "--remove-port" && !slices.Contains(items["ports"], value):
-		port, _, _ := hostfirewall.FirewalldPort(value)
-		items["ports"] = withoutPort(items["ports"], port)
-		return nil, nil
-	case name == "--add-port" && value == "2222/tcp" && slices.Contains(items["ports"], "2000-2221/tcp"):
-		items["ports"] = slices.DeleteFunc(items["ports"], func(p string) bool { return p == "2000-2221/tcp" || p == "2223-3000/tcp" })
-		items["ports"] = append(items["ports"], "2000-3000/tcp")
-		return nil, nil
+	for _, k := range []struct{ list, option string }{{"ports", "port"}, {"source-ports", "source-port"}} {
+		switch name {
+		case "--add-" + k.option:
+			items[k.list] = withPortSpan(items[k.list], value)
+			return nil, nil
+		case "--remove-" + k.option:
+			items[k.list] = withoutPortSpan(items[k.list], value)
+			return nil, nil
+		}
 	}
 	switch name {
 	case "--list-rich-rules":
