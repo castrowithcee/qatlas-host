@@ -36,7 +36,7 @@ var builtinSteps = map[string]bool{
 	stepFileWrite: true, stepFileRestore: true, stepFileReplace: true, stepFolderCreate: true, stepFolderRemove: true,
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepPermissionAdd: true, stepPermissionRemove: true, stepPermissionsClear: true, stepPermissionsInvite: true, stepPermissionsPrune: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
-	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackStart: true, stepStackSecrets: true, stepStackRelease: true,
+	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackStart: true, stepStackSecrets: true, stepStackRelease: true, stepStackHold: true, stepStackRestore: true,
 	stepBackupTarget: true, stepBackupKeys: true, stepBackupCron: true, stepVPNHub: true, stepVPNMove: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepVPNFirewalld: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
