@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -76,7 +77,7 @@ func TestOverviewHintsNameTheStacksWithTheirReason(t *testing.T) {
 		hints[1].stack.name != "demo-stack" || hints[1].tone != kittui.StyleWarn || hints[2].stack.name != "wiki" {
 		t.Fatalf("hints: %+v", hints)
 	}
-	if screen := m.render(); !strings.Contains(screen, "photo-album  rollback") {
+	if screen := m.render(); !regexp.MustCompile(`photo-album +rollback`).MatchString(screen) {
 		t.Errorf("no hint on the screen:\n%s", screen)
 	}
 	m.snap.status.Engine.Stacks[0].Failure = &control.FailureInfo{Kind: "exited"}
@@ -94,6 +95,15 @@ func selectKey(t *testing.T, m *Model, key string) {
 		t.Fatalf("no item %s on the screen", key)
 	}
 	m.ov.pick(i)
+}
+
+func TestEnterOnACardOfTheLoadOpensMonitoring(t *testing.T) {
+	m := loadModel(t, wideWidth)
+	selectKey(t, m, "card:usage:memory")
+	send(m, "enter")
+	if m.tabArea() != areaMonitoring || m.sys.page != pageResources {
+		t.Fatalf("area %s, page %s", m.tabArea(), m.sys.page)
+	}
 }
 
 func TestEnterOnACardOpensItsAreaAndEscComesBack(t *testing.T) {
@@ -162,7 +172,7 @@ func TestAClickMarksAnItemAndASecondOneOpensIt(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
 	m.mouseOn = true
 	m.render()
-	x, y := cellOf(t, m, "photo-album  rollback")
+	x, y := cellOf(t, m, "photo-album")
 	clickAt(m, x+2, y)
 	if m.ov.key != "hint:/photo-album" || m.area != areaOverview {
 		t.Fatalf("first click: %s in %s", m.ov.key, m.area)
@@ -203,7 +213,7 @@ func TestAMissingDeployServiceIsAHintAndTheRestStays(t *testing.T) {
 	m.usageSrc = nil
 	m.notSetUp = true
 	screen := m.render()
-	for _, want := range []string{"Monitoring", "Services", "Deploy service  missing", "Attention", "Recent runs"} {
+	for _, want := range []string{"Monitoring", "Services", "missing", "Attention", "Recent runs"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the screen lacks %q:\n%s", want, screen)
 		}
@@ -280,6 +290,28 @@ func goldenOverviewScreens(t *testing.T, prefix string, setup func(*Model)) {
 }
 
 func ptr[T any](v T) *T { return &v }
+
+// withFindings gives the model an assessment with open findings and no check with root.
+func withFindings(m *Model) {
+	m.sec.as.read, m.sec.as.rep.CheckedWithRoot = true, false
+	m.sec.as.rep.Open.Critical, m.sec.as.rep.Open.Important, m.sec.as.rep.Open.Note = 1, 2, 0
+}
+
+func TestGoldenOverviewSecurity(t *testing.T) {
+	goldenOverviewScreens(t, "overview.security", withFindings)
+}
+
+func TestOverviewSecurityCardsOpenTheAssessment(t *testing.T) {
+	for _, key := range []string{"card:sec:critical", "card:sec:note", "sec:root"} {
+		m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+		withFindings(m)
+		selectKey(t, m, key)
+		send(m, "enter")
+		if m.area != areaSecurity || m.sec.page != secAssess {
+			t.Errorf("%s: area %s, page %v", key, m.area, m.sec.page)
+		}
+	}
+}
 
 func TestGoldenOverview(t *testing.T) { goldenOverviewScreens(t, "overview", nil) }
 

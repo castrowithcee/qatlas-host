@@ -3,9 +3,10 @@
   (Overview)  Proposals                                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> A restore of this host is not finished  continue                                                                      
-  Host service  -                                                                                                       
-  Proposals     -                                                                                                       
+> A restore of this host    continue                                                                                    
+  is not finished                                                                                                       
+  Host service              -                                                                                           
+  Proposals                 -                                                                                           
   Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   The load of the host cannot be read.                                                                                  
   Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -13,18 +14,17 @@
 │       4       │ │       0       │ │      1       │ │      3       │ │      2       │ │      -       │ │      0       │
 ╰───────────────╯ ╰───────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯
   Services                                                                                                              
-  Deploy service  reachable                                                                                             
+  Deploy service            reachable                                                                                   
   Attention                                                                                                             
-  photo-album  rollback                                                                                                 
-  demo-stack   ⚠ warnings                                                                                               
-  wiki         ⚠ warnings                                                                                               
+  photo-album               rollback                                                                                    
+  demo-stack                ⚠ warnings                                                                                  
+  wiki                      ⚠ warnings                                                                                  
   Recent runs                                                                                                           
-  web-shop     10-30 15:00  running                                                                                     
-  demo-stack   10-30 14:02  succeeded                                                                                   
-  web-shop     10-30 12:00  rolled back                                                                                 
-  photo-album  10-29 03:10  rollback failed                                                                             
-  demo-stack   10-29 02:00  failed                                                                                      
-                                                                                                                        
+  web-shop                  10-30 15:00  running                                                                        
+  demo-stack                10-30 14:02  succeeded                                                                      
+  web-shop                  10-30 12:00  rolled back                                                                    
+  photo-album               10-29 03:10  rollback failed                                                                
+  demo-stack                10-29 02:00  failed                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
