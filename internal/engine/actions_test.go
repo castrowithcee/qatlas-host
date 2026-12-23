@@ -210,3 +210,34 @@ func TestStartCreatesMissingContainersOnlyFromTheDeployedState(t *testing.T) {
 	}
 	r.eng.Wait()
 }
+
+func TestADeployByAPersonBringsUpAStackStoppedOutsideThatAStartCannot(t *testing.T) {
+	ctx := context.Background()
+	r := newRig(t, "web")
+	r.deployAll()
+	r.cfg.Deployer = &creatingDeployer{fakeDeployer: r.dep, missing: true}
+	r.eng = r.start()
+	markOutside(t, r, "web", true)
+	r.copy.set(func(f *fakeCopy) {
+		f.head, f.remote = commit(2), commit(2)
+		f.folders[[2]string{commit(1), commit(2)}] = []string{"web"}
+	})
+	if err := r.eng.StackAction(ctx, "web", ActionStart); !errors.Is(err, ErrStartNeedsDeploy) {
+		t.Fatalf("start: %v", err)
+	}
+	release, err := r.eng.claim("web", "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.eng.FirstRun(ctx, "web"); !errors.Is(err, ErrRunActive) || r.stack("web").Outside == nil {
+		t.Fatalf("deploy beside a run: %v, outside %+v", err, r.stack("web").Outside)
+	}
+	release()
+	if _, err := r.eng.FirstRun(ctx, "web"); err != nil {
+		t.Fatalf("deploy: %v", err)
+	}
+	r.eng.Wait()
+	if st := r.stack("web"); st.Down() || st.Outside != nil || st.Deployed != commit(2) {
+		t.Fatalf("after the deploy: %+v", st)
+	}
+}

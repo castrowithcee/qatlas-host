@@ -15,7 +15,7 @@ const observeLayout = "15:04"
 // setState takes the state of the status entry and, for a running observation, its end.
 func (r *stackRow) setState(st control.StackStatus) {
 	r.state = stateOf(st)
-	r.window = st.Window
+	r.window, r.outside = st.Window, st.StoppedOutside
 	if r.state == stateObserving {
 		r.observeUntil = st.Observe.Until
 	}
@@ -25,6 +25,9 @@ func (r *stackRow) setState(st control.StackStatus) {
 func (r stackRow) stateCell(t kittui.Translator, loc *time.Location) string {
 	if r.state == stateObserving {
 		return t.Lookup(textStateObserving, r.observeUntil.In(loc).Format(observeLayout))
+	}
+	if r.state == stateStoppedOutside {
+		return t.Lookup(textStateStoppedOutside, r.outside.Since.In(loc).Format(lastRunLayout))
 	}
 	return t.Lookup(stateTexts[r.state])
 }

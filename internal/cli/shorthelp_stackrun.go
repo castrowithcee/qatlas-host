@@ -74,6 +74,7 @@ Example:
 	"stack stop": `stop stops the containers of the stack without removing them and sets the stopped mark.
 
 - New commits, the maintenance window and updates leave the stack stopped, and 'qhost status' and 'qhost stack list' show it. Only 'qhost stack start' clears the mark.
+- A stop or removal outside qhost counts as wanted too, see 'qhost help containers'.
 - It is refused while a run is active. It asks first (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
 - During the observation after an update it turns off the monitoring and with it the automatic return.
 
@@ -82,7 +83,7 @@ Example:
 
 	"stack restart": `restart restarts the containers of the stack and runs the stack's check.
 
-- A stack stopped through qhost is refused: use start.
+- A stack that is stopped, through qhost or as a whole outside it, is refused: use start.
 - It is refused while a run is active. It asks first (default no); without a terminal it needs --yes, with --agent always.
 - Run it with sudo, or without when a grant for stack.restart covers the stack. During the observation after an update it interrupts a data migration that still runs.
 

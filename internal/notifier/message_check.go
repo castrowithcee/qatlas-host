@@ -35,7 +35,7 @@ func laterMessage(ev Event) (string, []string) {
 	case EventCheckFailed:
 		return checkFailedMessage(ev)
 	}
-	return readinessMessage(ev)
+	return noticeMessage(ev)
 }
 
 func checkFailedMessage(ev Event) (string, []string) {

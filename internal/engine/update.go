@@ -215,8 +215,8 @@ func (e *Engine) updateBase(ctx context.Context, b Binding, name, folder, head s
 		return "", err
 	case cur.Paused != nil:
 		return "", ErrPaused
-	case cur.Stopped != nil:
-		return "", ErrStackStopped
+	case cur.Down():
+		return "", cur.downError()
 	case cur.Pin != nil && !pinOK:
 		return "", ErrPinned
 	case cur.Deployed == "":

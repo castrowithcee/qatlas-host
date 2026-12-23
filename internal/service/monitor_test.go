@@ -21,6 +21,7 @@ type monEngine struct {
 	states map[string]engine.StackState
 	active map[string]string
 	claims map[string]uint64
+	work   map[string][]engine.Span
 	err    error
 	// repairs are the attempts made; stackRestarts counts those that restarted the whole stack.
 	repairs       []engine.Repair
@@ -62,7 +63,7 @@ func (e *monEngine) Repair(ctx context.Context, stack string, rec engine.Repair,
 		return false, engine.ErrRunActive
 	}
 	cur, ok := e.states[stack]
-	if !ok || cur.Deployed == "" || cur.Removed || cur.Stopped != nil || cur.Paused != nil || cur.OperatorPause != nil ||
+	if !ok || cur.Deployed == "" || cur.Removed || cur.Down() || cur.Paused != nil || cur.OperatorPause != nil ||
 		(cur.Repair != nil && cur.Repair.Halted != nil) {
 		return false, engine.ErrNotRepairable
 	}
@@ -105,7 +106,7 @@ func (e *monEngine) Snapshot() (engine.Snapshot, error) {
 	for k, v := range e.active {
 		act[k] = v
 	}
-	return engine.Snapshot{State: engine.State{Stacks: st}, Active: act, Claims: maps.Clone(e.claims)}, nil
+	return engine.Snapshot{State: engine.State{Stacks: st}, Active: act, Claims: maps.Clone(e.claims), Work: e.work}, nil
 }
 
 func (e *monEngine) RecordMonitor(stack string, f *engine.Failure, services []string) error {
@@ -170,6 +171,20 @@ func (e *monEngine) UpdateStoppedContainers(stack string, add, remove []string) 
 	cur.StoppedContainers = append(ids, add...)
 	e.states[stack] = cur
 	return nil
+}
+
+// RecordOutside mirrors the engine: a busy slot and a stop through qhost refuse without an error.
+func (e *monEngine) RecordOutside(stack string, _ time.Time, o *engine.OutsideStop) (bool, error) {
+	if e.err != nil {
+		return false, e.err
+	}
+	cur, ok := e.states[stack]
+	if _, busy := e.active[stack]; busy || !ok || (o != nil && cur.Stopped != nil) {
+		return false, nil
+	}
+	cur.Outside = o
+	e.states[stack] = cur
+	return true, nil
 }
 
 type monDocker struct {
@@ -253,6 +268,7 @@ func (r *monRig) restart() {
 func (r *monRig) failedEvents() (failed, recovered int) {
 	for _, ev := range r.events {
 		switch {
+		case ev.Outside != nil:
 		case ev.Recovered:
 			recovered++
 		case !ev.Halted:
@@ -435,14 +451,11 @@ func TestMonitorMissingContainer(t *testing.T) {
 	r.dock.list = []docker.Container{app}
 	r.poll(30 * time.Second)
 	r.poll(30 * time.Second)
-	r.wantEvents(1, 0)
-	if ev := r.events[0]; ev.Kind != engine.FailureMissing || ev.Container != "db" {
-		t.Fatalf("event %+v", ev)
-	}
+	r.wantEvents(0, 0) // removed outside qhost, see TestMonitorTakesARemovalNoEventToldOfForWanted
 	r.dock.list = []docker.Container{app, db}
 	r.poll(30 * time.Second)
 	r.poll(30 * time.Second)
-	r.wantEvents(1, 1)
+	r.wantEvents(0, 0)
 
 	// no container at all for a deployed stack, without a baseline
 	z := newMonRig(t)
@@ -450,6 +463,14 @@ func TestMonitorMissingContainer(t *testing.T) {
 	z.wantEvents(1, 0)
 	if z.events[0].Kind != engine.FailureMissing {
 		t.Fatalf("event %+v", z.events[0])
+	}
+	// it is reported, never repaired: a crash removes no container
+	for range 60 {
+		z.poll(30 * time.Second)
+	}
+	z.wantEvents(1, 0)
+	if len(z.eng.repairs) != 0 || z.eng.stackRestarts != 0 || z.halts() != 0 {
+		t.Fatalf("repairs %+v, restarts %d, halts %d", z.eng.repairs, z.eng.stackRestarts, z.halts())
 	}
 }
 
@@ -664,16 +685,16 @@ func TestMonitorCompletedOneShotIsNoFailure(t *testing.T) {
 		r.poll(30 * time.Second)
 	}
 	r.wantEvents(0, 0)
-	if got := r.eng.states["web"].Services; len(got) != 2 {
-		t.Fatalf("a one-shot blocks or leaves the baseline: %v", got)
+	if got := r.eng.states["web"].Services; !slices.Equal(got, []string{"app"}) {
+		t.Fatalf("a one-shot blocks or joins the baseline: %v", got)
 	}
-	// the one-shot is present for the missing rule, and gone is missing
+	// its work is done, so its container may be cleaned up
 	r.dock.list = []docker.Container{app}
-	r.poll(30 * time.Second)
-	r.wantEvents(1, 0)
-	if ev := r.events[0]; ev.Kind != engine.FailureMissing || ev.Container != "migrate" {
-		t.Fatalf("event %+v", ev)
+	for range 4 {
+		r.poll(30 * time.Second)
 	}
+	r.wantEvents(0, 0)
+	r.wantUnmarked()
 }
 
 func TestMonitorExitedWithErrorOrUnparseableStatusIsFailure(t *testing.T) {
