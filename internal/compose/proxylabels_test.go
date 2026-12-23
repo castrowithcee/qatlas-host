@@ -279,6 +279,16 @@ func TestLabelsJoinAStackToTheProxyAndEndTheJoinWithThem(t *testing.T) {
 	}
 }
 
+func TestAStartThatCreatesContainersJoinsThemForTheirLabels(t *testing.T) {
+	w := newLabelWorld(t)
+	w.define("shop", map[string]simService{"web": {labels: webLabels}})
+	if err := w.x.Create(context.Background(), w.stack("shop"), w.log); err != nil {
+		t.Fatal(err)
+	}
+	w.want("a start", "shop-web", "shop_default", "qhost-proxy-shop")
+	w.want("a start", proxyID, "qhost-proxy-shop")
+}
+
 func TestLabelsLeaveANetworkOfTheUserAlone(t *testing.T) {
 	w := newLabelWorld(t)
 	own := maps.Clone(webLabels)

@@ -57,6 +57,10 @@ func (r *fakeRunner) Run(_ context.Context, c Command) (Result, error) {
 	if r.failOn != "" && verb == r.failOn {
 		return Result{Output: []byte("boom")}, &ExitError{Code: 1}
 	}
+	if c.Stdout != nil {
+		_, err := io.WriteString(c.Stdout, r.outputs[verb])
+		return Result{}, err
+	}
 	return Result{Output: []byte(r.outputs[verb])}, nil
 }
 

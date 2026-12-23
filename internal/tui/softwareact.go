@@ -32,7 +32,8 @@ const (
 // to the log views, so take over takes o.
 func recipeKeys() []kittui.Action {
 	return []kittui.Action{act(actRecipeInstall, kittui.LevelLetter, textKeyRcpInstall, "I"),
-		act(actRecipeTakeOver, kittui.LevelLetter, textKeyRcpTakeOver, "o")}
+		act(actRecipeTakeOver, kittui.LevelLetter, textKeyRcpTakeOver, "o"),
+		act(actInstallAnyway, kittui.LevelConfirm, textAnswerInstallAnyway, "i")}
 }
 
 // recipeAct is one action on a recipe: its key, the host action, the verb of `qhost software`, the label of its key,
