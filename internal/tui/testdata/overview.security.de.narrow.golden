@@ -1,0 +1,40 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+ [Übersicht]Host Sicherheit Backups Überwachung +4›     
+  (Übersicht)  Vorschläge                               
+────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────
+> Host-Dienst         erreichbar                        
+  Vorschläge          -                                 
+  Sicherheit ───────────────────────────────────────────
+╭─ Kritische Befunde ──────╮ ╭─ Wichtige Befunde ──────╮
+│            1             │ │            2            │
+╰──────────────────────────╯ ╰─────────────────────────╯
+╭─ Hinweise ───────────────────────────────────────────╮
+│                          0                           │
+╰──────────────────────────────────────────────────────╯
+  Prüfungen, die      ⚠ Sicherheit > Bewertung öffnen   
+  root brauchen,      und r drücken                     
+  liefen nicht                                          
+  Überwachung ──────────────────────────────────────────
+╭─ CPU ────────────────────╮ ╭─ Last ──────────────────╮
+│           42 %           │ │          1.00           │
+│                          │ │         4 Kerne         │
+╰──────────────────────────╯ ╰─────────────────────────╯
+╭─ Arbeitsspeicher ────────╮ ╭─ Swap ──────────────────╮
+│           25 %           │ │            -            │
+│       2.0/8.0 GiB        │ │                         │
+╰──────────────────────────╯ ╰─────────────────────────╯
+╭─ /srv/example ───────────────────────────────────────╮
+│                         95 %                         │
+│                    95.0/100.0 GiB                    │
+╰──────────────────────────────────────────────────────╯
+  Deployment ───────────────────────────────────────────
+  Hinweise                                              
+  photo-album         Rollback                          
+  demo-stack          ⚠ Warnungen                       
+  wiki                ⚠ Warnungen                       
+                                                        
+                                                        
+                                                        
+[ enter öffnen ] [ esc Zurück ] [ m Menü ]              
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
