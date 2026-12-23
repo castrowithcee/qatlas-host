@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   demo-server  3.1-2      3.2-1      held back: rolled out in stages            
                                                                                 
 [ l refresh list ] [ I install all ] [ s install security ] [ B restart host ]  
-[ e automatic updates ] [ / search ] [ q quit ] [ ? help ] [ k actions ]        
+[ e automatic updates ] [ / search ] [ esc back ] [ ? help ] [ k actions ]      

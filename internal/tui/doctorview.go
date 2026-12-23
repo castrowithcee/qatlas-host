@@ -241,7 +241,7 @@ func (m *Model) doctorScreen(screen string) (string, []kittui.Target) {
 	if over, ts, ok := v.ModalOverlay(m.styles, screen, m.width, m.height, room); ok {
 		return over, ts
 	}
-	spec.Footer, spec.Input, spec.Position, spec.Back = v.Hints(), kittui.InputNavigation, "", nil
+	spec.Footer, spec.Input, spec.Position = v.Hints(), kittui.InputNavigation, ""
 	room = m.frame().Workspace(spec)
 	body, targets := v.ModalView(m.styles, room.Width, room.Height)
 	spec.Workspace = body

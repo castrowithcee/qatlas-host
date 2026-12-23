@@ -699,7 +699,7 @@ func (m *Model) askNotifyTest() tea.Cmd {
 }
 
 // settingsFooter is the key line of the Settings area.
-func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.set
 	if s.form != nil && m.formFocused() {
 		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
@@ -737,11 +737,7 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case pageProfiles:
 		own = append(own, m.profileHints()...)
 	}
-	hints := append(own, back)
-	if s.activeList() != nil {
-		hints = append(hints, nav...)
-	}
-	return append(hints, common...)
+	return append(append(own, back), common...)
 }
 
 // settingsView draws the Settings area in width by height cells.

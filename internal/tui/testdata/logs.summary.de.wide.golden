@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups  [Überwachung]  Software   Netzwerk   Deployment   Plattform                 
   (Logs)  Alarme                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -26,7 +26,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 ╭─ demo-failing.service ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Zuerst um 2026-03-02 08:00:00, zuletzt um 2026-03-02 09:00:00.                                                       │
 │ Beispiel (Fehler): demo-failing.service: Failed with result 'exit-code'.                                             │
@@ -37,4 +36,5 @@
 │ rechtzeitig) oder start-limit-hit (es scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht  │
 │ im Log des Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ f Filter ] [ enter Einträge ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     1/2
+[ f Filter ] [ enter Einträge ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]        
+[ k Aktionen ]                                                                                                       1/2

@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n open port ] [ e firewall for containers ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     ↑/↓ choose
+[ n open port ] [ e firewall for containers ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

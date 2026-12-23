@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
    Assessment   SSH   Firewall  (Unusual activity)  First setup                 
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
   administrator, a new SSH key or a newly opened port. Each finding is listed   
   here and sent to your notification channels. The first look only learns what  
   is normal and reports nothing.                                                
-[ M mark known ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]     
-[ k actions ]                                                    ↑/↓ choose  1/4
+[ M mark known ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]   
+[ ? help ] [ k actions ]                                                     1/4

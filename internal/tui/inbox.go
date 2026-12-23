@@ -304,14 +304,14 @@ func (m *Model) inboxFilterHints() []kittui.Hint {
 	return []kittui.Hint{{Action: actStackOnly, Label: textKeyPropFilter, Priority: 2}}
 }
 
-func (m *Model) inboxFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) inboxFooter(common []kittui.Hint) []kittui.Hint {
 	own := append(m.inboxFilterHints(), common...)
 	own = append(own, m.tickHint())
 	for _, h := range m.inboxDecisions() {
 		h.Priority = 3
 		own = append(own, h)
 	}
-	return m.listFooter(m.inbox.list, len(m.inbox.rows), textKeyDetails, own, nav)
+	return m.listFooter(m.inbox.list, len(m.inbox.rows), textKeyDetails, own)
 }
 
 // inboxAction gives a key to the open proposal or to the list of the page.

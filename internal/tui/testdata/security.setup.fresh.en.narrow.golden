@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   Overview Host[Security]Backups Monitoring Software +3›
   Assessment SSH Firewall Unusual activity(First setup) 
 ────────────────────────────────────────────────────────
@@ -29,4 +29,4 @@
                                                         
                                                         
 [ enter create administrator ] [ p setup file ]         
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

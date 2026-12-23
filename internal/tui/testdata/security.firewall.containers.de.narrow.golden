@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
@@ -20,5 +20,5 @@
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────── 2 ─╮
 │ und 2 weitere, qhost host firewall listet alle auf                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ n Port öffnen ] [ e Firewall für Container ] [ m Menü ] [ R Neu laden ]       
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen
+[ n Port öffnen ] [ e Firewall für Container ] [ esc Zurück ] [ m Menü ]        
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        

@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
@@ -44,4 +44,4 @@
 ╰───────────────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮
 [ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
-[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+[ b backup ] [ p compose ] [ n set secret ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               

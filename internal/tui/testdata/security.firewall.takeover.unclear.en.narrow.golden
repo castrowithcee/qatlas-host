@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
@@ -20,5 +20,5 @@
 │ nftables inet filter input (both): ct state established accept               │
 │   -> not needed: ufw blocks incoming connections by default too              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-  qhost does not take this firewall over, because it would have to guess what   
-[ e port reason ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   
+[ e port reason ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
+[ k actions ]                                                                   

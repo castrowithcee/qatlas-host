@@ -280,7 +280,7 @@ func (m *Model) navOverlay(spec kittui.FrameSpec, view string, room kittui.Rect)
 	if over, ot, ok := m.pnav.Overlay(m.styles, view, m.width, m.height, room); ok {
 		return over, ot
 	}
-	spec.Footer, spec.Input, spec.Position, spec.Back = m.pnav.Hints(), kittui.InputNavigation, "", nil
+	spec.Footer, spec.Input, spec.Position = m.pnav.Hints(), kittui.InputNavigation, ""
 	room = m.frame().Workspace(spec)
 	wv, wt := m.pnav.View(m.styles, room.Width, room.Height)
 	spec.Workspace = wv
@@ -294,7 +294,7 @@ func (m *Model) logFilterOverlay(lv *kittui.LogView, spec kittui.FrameSpec, view
 	if over, ot, ok := lv.ModalOverlay(m.styles, view, m.width, m.height, room); ok {
 		return over, ot
 	}
-	spec.Footer, spec.Input, spec.Position, spec.Back = lv.Hints(), lv.Input(), "", nil
+	spec.Footer, spec.Input, spec.Position = lv.Hints(), lv.Input(), ""
 	room = m.frame().Workspace(spec)
 	wv, wt := lv.ModalView(m.styles, room.Width, room.Height)
 	spec.Workspace = wv

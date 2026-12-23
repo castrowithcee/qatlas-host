@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
@@ -17,8 +17,8 @@
   and runs it only after you confirm. You can run it yourself in another        
   terminal as well. It only reads, nothing is changed.                          
 ╭─ Ports that can be reached ────────────────────────────────────────────── 2 ─╮
-│ 22/tcp    0.0.0.0         host: sshd (root)  unknown                         │
-│ 8080/tcp  0.0.0.0         container web (docker)  unknown                    │
+│ and 2 more, qhost host firewall lists all of them                            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
-[ n open port ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     
+[ n open port ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]      
+[ k actions ]                                                                   

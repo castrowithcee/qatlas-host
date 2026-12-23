@@ -168,10 +168,10 @@ func (m *Model) keyFromOverview(msg tea.KeyPressMsg) tea.Cmd {
 }
 
 // overviewFooter is the key line of the overview, and of every area without one of its own.
-func (m *Model) overviewFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) overviewFooter(common []kittui.Hint) []kittui.Hint {
 	if m.area != areaOverview || m.focus() != kittui.ZoneRows || len(m.ov.items) == 0 {
 		return common
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
-	return append(append([]kittui.Hint{{Action: actEnter, Label: textOvKeyOpen}, back}, common...), nav...)
+	return append([]kittui.Hint{{Action: actEnter, Label: textOvKeyOpen}, back}, common...)
 }
