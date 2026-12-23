@@ -66,7 +66,7 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 		case st.Err != nil:
 			info.Error = printable(st.Err.Error())
 		case !blocked && s.stopped != nil:
-			info.Stopped = s.stopped(st.Name)
+			info.Stopped, info.StoppedOutside = s.stopped(st.Name)
 		}
 		res.Stacks = append(res.Stacks, info)
 	}

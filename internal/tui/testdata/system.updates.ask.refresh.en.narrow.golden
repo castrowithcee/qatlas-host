@@ -1,15 +1,15 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  Automatic updates: running without qhost. Time of their place: sun at 05:00   
-  (UTC).                                                                        
+  Automatic updates: running without Qatlas Host. Time of their place: sun at   
+  05:00 (UTC).                                                                  
                                                                                 
   The li╔═ Change the host ════════════════════════════════════════════╗ince are
   not sh║ ⚠ Refresh the list of available packages?                    ║        
   This h║                                                              ║ntil    
-  then t║ The package manager asks the package sources, over the       ║hen the 
-  automa║ network, which updates exist. Nothing is installed. Its      ║        
+  then t║ The package manager asks the package sources, over the       ║only    
+  when t║ network, which updates exist. Nothing is installed. Its      ║mo.     
         ║ output shows here while it runs. If another update is        ║        
   PACKAG║ running, it waits up to 10 minutes for it to finish.         ║        
   ──────║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        

@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n Leitstelle einladen ] [ p mit Host koppeln ] [ u Schlüssel ersetzen ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+[ n Leitstelle einladen ] [ p mit Host koppeln ] [ u Schlüssel ersetzen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]     
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                                

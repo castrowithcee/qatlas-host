@@ -123,7 +123,7 @@ func TestCollectionWithALedProxyAsksNothingAndKeepsIt(t *testing.T) {
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
 	send(m, "I")
 	screen := strings.Join(strings.Fields(flat(m.render())), " ")
-	for _, want := range []string{"Set up Web host?", "2. Traefik: is led by qhost and stays as it is"} {
+	for _, want := range []string{"Set up Web host?", "2. Traefik: is led by Qatlas Host and stays as it is"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the question lacks %q:\n%s", want, screen)
 		}

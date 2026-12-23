@@ -125,9 +125,12 @@ func (m *model) navHints() []kittui.Hint {
 	return append(hints, nav(tuiparts.ActDown, kittui.TextKeyDown), nav(tuiparts.ActEnter, kittui.TextKeyEnter))
 }
 
-// everywhere are the hints of every page.
+// everywhere are the hints of every page, with the way back off the navigation.
 func (m *model) everywhere() []kittui.Hint {
 	var hints []kittui.Hint
+	if !m.onNav() {
+		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack})
+	}
 	if m.phase != phaseAbsent {
 		hints = append(hints, kittui.Hint{Action: kittui.ActionLock, Label: kittui.TextKeyLock, Priority: 1})
 	}
@@ -160,16 +163,16 @@ func (m *model) footerHints() []kittui.Hint {
 	case m.onNav():
 		return slices.Concat(stationHints(), m.navHints(), m.everywhere())
 	case m.ctl.Open():
-		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}, nil), m.navHints()[:1], m.everywhere())
+		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}), m.navHints()[:1], m.everywhere())
 	case m.ctl.Input() == kittui.InputText:
-		return m.ctl.Footer(nil, nil)
+		return m.ctl.Footer(nil)
 	}
-	return slices.Concat(m.ctl.Hints(), m.ctl.Footer(stationHints(), m.navHints()), m.everywhere())
+	return slices.Concat(m.ctl.Hints(), m.ctl.Footer(stationHints()), m.navHints(), m.everywhere())
 }
 
 func (m *model) frameSpec() kittui.FrameSpec {
 	icons := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
-	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: productName, Icon: icons[m.prefs.Icons],
+	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
 		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(), Message: m.message,
 		Footer: unique(m.footerHints()), Position: m.position}
 	if m.Version != "" {
@@ -179,13 +182,10 @@ func (m *model) frameSpec() kittui.FrameSpec {
 		word := m.text.Lookup(m.busy)
 		spec.Status = append(spec.Status, kittui.StatusMark{Kind: kittui.StatusBusy, Text: word, Short: []string{word}})
 	}
-	if !m.onNav() {
-		spec.Back = &kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack}
-	}
 	return spec
 }
 
-// unique keeps the first hint of every action.
+// unique keeps the first hint of every action, and the way back at every width.
 func unique(hints []kittui.Hint) []kittui.Hint {
 	var out []kittui.Hint
 	for _, h := range hints {
@@ -193,6 +193,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 			out = append(out, h)
 		}
 	}
+	tuiparts.KeepBack(out)
 	return out
 }
 

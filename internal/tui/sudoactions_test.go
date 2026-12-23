@@ -186,7 +186,7 @@ func TestStackActionFailureOfTheCommandIsShownAndEndsTheSequence(t *testing.T) {
 	f.reports = func([]string) string { return "" }
 	send(m, "home", "space", "down", "space", "S", "y")
 	screen := flat(m.render())
-	for _, want := range []string{"qhost reported: a run of stack demo-stack is active", "0 ok, 1 failed", "not run"} {
+	for _, want := range []string{"Qatlas Host reported: a run of stack demo-stack is active", "0 ok, 1 failed", "not run"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the result lacks %q:\n%s", want, m.render())
 		}
@@ -355,7 +355,7 @@ func TestSettingsSaveWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 	f.stderr = "qhost: invalid: stack settings: update.observe: too large\n"
 	f.runErr = exitCode(t, "1")
 	send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
-	contains(t, m, "qhost reported: stack settings: update.observe: too large", "Correct the form")
+	contains(t, m, "Qatlas Host reported: stack settings: update.observe: too large", "Correct the form")
 	if m.set.form == nil || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
 	}
@@ -436,7 +436,7 @@ func TestDetailChangeWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 	f.stderr = "qhost: not-found: no such backup\n"
 	f.runErr = exitCode(t, "1")
 	send(m, seq(toRestore, keys("enter", "y"))...)
-	contains(t, m, "qhost reported: no such backup")
+	contains(t, m, "Qatlas Host reported: no such backup")
 }
 
 // Cancelling a change of the detail runs nothing.

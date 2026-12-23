@@ -98,6 +98,7 @@ const (
 	stateRepairHalted
 	statePaused
 	stateStopped
+	stateStoppedOutside
 	stateRemoved
 	stateUnreadable
 	stateRollbackPause
@@ -140,6 +141,8 @@ type stackRow struct {
 	state         stackState
 	// observeUntil is the end of the running observation; set with stateObserving only.
 	observeUntil time.Time
+	// outside is set while containers of the stack are stopped or removed outside qhost.
+	outside *control.OutsideStopInfo
 	// lastResult is the result of the last finished run, lastAt its start; zero when only the status knew it.
 	lastResult string
 	lastAt     time.Time
@@ -274,6 +277,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateRemoved
 	case st.Stopped != nil:
 		return stateStopped
+	case st.StoppedOutside.AsAWhole():
+		return stateStoppedOutside
 	case st.OperatorPause != nil:
 		return statePaused
 	case st.Pinned != nil:

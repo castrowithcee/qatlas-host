@@ -82,7 +82,7 @@ func assertDeviceText(t *testing.T, m *Model, capture *bytes.Buffer) {
 	t.Helper()
 	send(m, keys("pgdown")...)
 	s := flat(m.render())
-	for _, w := range []string{"[Interface]", "PrivateKey = " + deviceDemoPrivate, "only time qhost shows the private key"} {
+	for _, w := range []string{"[Interface]", "PrivateKey = " + deviceDemoPrivate, "only time Qatlas Host shows the private key"} {
 		if !strings.Contains(s, w) {
 			t.Fatalf("the screen lacks %q:\n%s", w, s)
 		}

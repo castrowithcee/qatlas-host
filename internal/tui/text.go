@@ -175,19 +175,20 @@ const (
 	textWhatStop    kittui.TextID = "what.stackstop"
 	textWhatRestart kittui.TextID = "what.stackrestart"
 
-	textActionBusy                       = tuiparts.TextActionBusy
-	textActionNoStack      kittui.TextID = "action.nostack"
-	textActionNotResumable kittui.TextID = "action.notresumable"
-	textActionStopped      kittui.TextID = "action.stopped"
-	textErrStackStopped    kittui.TextID = "err.stackstopped"
-	textErrRunActive       kittui.TextID = "err.runactive"
-	textErrStackAction     kittui.TextID = "err.stackaction"
-	textAllStacks          kittui.TextID = "action.allstacks"
-	textStackCount         kittui.TextID = "action.stackcount"
-	textTargetsMore        kittui.TextID = "action.more"
-	textBusyRun            kittui.TextID = "action.busyrun"
-	textPreviewNoUpdate    kittui.TextID = "preview.noupdate"
-	textPreviewMajor       kittui.TextID = "preview.major"
+	textActionBusy                        = tuiparts.TextActionBusy
+	textActionNoStack       kittui.TextID = "action.nostack"
+	textActionNotResumable  kittui.TextID = "action.notresumable"
+	textActionStopped       kittui.TextID = "action.stopped"
+	textErrStackStopped     kittui.TextID = "err.stackstopped"
+	textErrStartNeedsDeploy kittui.TextID = "err.startneedsdeploy"
+	textErrRunActive        kittui.TextID = "err.runactive"
+	textErrStackAction      kittui.TextID = "err.stackaction"
+	textAllStacks           kittui.TextID = "action.allstacks"
+	textStackCount          kittui.TextID = "action.stackcount"
+	textTargetsMore         kittui.TextID = "action.more"
+	textBusyRun             kittui.TextID = "action.busyrun"
+	textPreviewNoUpdate     kittui.TextID = "preview.noupdate"
+	textPreviewMajor        kittui.TextID = "preview.major"
 
 	textSummaryTitle  kittui.TextID = "summary.title"
 	textSummaryNote   kittui.TextID = "summary.note"
@@ -245,8 +246,8 @@ func translator(lang i18n.Lang, charset kittui.CharsetMode, keys kittui.KeyLabel
 
 func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish(), stoppedOutsideEnglish(), usagePageEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman(), stoppedOutsideGerman(), usagePageGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -435,12 +436,12 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textHeaderPollFailed:   "repository poll failed",
 			textHeaderPollFailedS:  "poll failed",
 			textStacksLoading:      "Loading the stacks…",
-			textStacksEmpty:        "No stack folders yet. {new} adds one; on the command line: sudo qhost source add <path>",
+			textStacksEmpty:        "No stack folders yet. {new} adds one. On the command line: sudo qhost source add <path>",
 			textDetailNone:         "No stack chosen. Choose one in Stacks and press {enter}.",
-			textErrNotRunning:      "the qhost service is not running; start it, then press {reload}",
-			textErrNoAccess:        "this user may not use the qhost service; join the group qhost or run qhost with sudo",
-			textErrNotRoot:         "this needs root; quit and run sudo qhost",
-			textErrReserved:        "qhost is reserved for administrators (sudo)",
+			textErrNotRunning:      "the Qatlas Host service is not running: start it, then press {reload}",
+			textErrNoAccess:        "this user may not use the Qatlas Host service: join the group qhost or run Qatlas Host with sudo",
+			textErrNotRoot:         "this needs root: quit and run sudo qhost",
+			textErrReserved:        "Qatlas Host is reserved for administrators (sudo)",
 			textErrService:         "the service refused the request: %s",
 			textErrChannel:         "cannot talk to the service: %s",
 			textErrUnshownStacks:   "the stack list could not be shown: %s",
@@ -504,29 +505,30 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAskStop:     "Stop %s and keep it stopped until it is started?",
 			textAskRestart:  "Restart %s?",
 			textWhatDeploy:  "Starts a run at once: it pulls the images first while the stack keeps running, then a stack with backup rules is stopped and backed up, and the run starts and checks the stack and rolls back if a later step fails. Without backup rules the stack keeps running and only changed containers are recreated.",
-			textWhatUpdate:  "Each stack is backed up, committed and deployed step by step, one stack after another; a failed step is rolled back. The versions shown are from the last check, the service asks the registries again.",
+			textWhatUpdate:  "Each stack is backed up, committed and deployed step by step, one stack after another. A failed step is rolled back. The versions shown are from the last check, the service asks the registries again.",
 			textWhatPause:   "The maintenance window starts no run of the stack until you unpause it. Manual runs are not affected.",
 			textWhatUnpause: "The maintenance window may run the stack again.",
 			textWhatPin:     "The maintenance window and update leave the image versions of the stack as they are until you unpin it.",
 			textWhatUnpin:   "The maintenance window and update may change the image versions of the stack again.",
-			textWhatResume:  "Clears the pause a failed rollback left on the stack or the halt of its automatic repair and starts nothing; a paused stack runs again on a new commit or a deploy, a released repair acts on the next failure.",
+			textWhatResume:  "Clears the pause a failed rollback left on the stack or the halt of its automatic repair and starts nothing. A paused stack runs again on a new commit or a deploy, a released repair acts on the next failure.",
 			textWhatCheck:   "Asks the registries for newer image versions now. This can take minutes and changes nothing in the stacks.",
-			textWhatStart:   "Starts the existing containers of the stack, removes the stopped mark and checks the stack. It creates no containers; a stack that was never deployed needs a deploy.",
+			textWhatStart:   "Starts the containers of the stack, removes the stopped mark and checks the stack. Missing containers are created from the last rollout, without an update or a backup. A stack that was never deployed needs a deploy.",
 			textWhatStop:    "Stops the containers of the stack without removing them. The stack stays stopped until it is started: commits, the maintenance window and updates leave it out.",
-			textWhatRestart: "Restarts the containers of the stack and checks the stack. A stack stopped through qhost is refused; start it instead.",
+			textWhatRestart: "Restarts the containers of the stack and checks the stack. A stack stopped through Qatlas Host is refused. Start it instead.",
 
-			textActionNoStack:      "Choose a stack first.",
-			textActionNotResumable: "%s is neither paused after a rollback nor halted in its repair; resume applies only to such a stack.",
-			textActionStopped:      "%s is stopped; restart does not apply. Start it first.",
-			textErrStackStopped:    "the stack is stopped; start it instead of restarting it",
-			textErrRunActive:       "a run of the stack is active; try again when it has finished",
-			textErrStackAction:     "the stack action failed: %s",
-			textAllStacks:          "all stacks",
-			textStackCount:         "%d stacks",
-			textTargetsMore:        "… and %d more",
-			textBusyRun:            "%s %d/%d: %s",
-			textPreviewNoUpdate:    "The stored detection shows no update. The service asks the registries again once you confirm.",
-			textPreviewMajor:       "A newer version beyond the rules is not installed automatically.",
+			textActionNoStack:       "Choose a stack first.",
+			textActionNotResumable:  "%s is neither paused after a rollback nor halted in its repair, and resume applies only to such a stack.",
+			textActionStopped:       "%s is stopped, so restart does not apply. Start it first.",
+			textErrStackStopped:     "the stack is stopped: start it instead of restarting it",
+			textErrStartNeedsDeploy: "containers of the stack are missing and the repository has changed it since its last rollout, so nothing was started. Roll it out with deploy.",
+			textErrRunActive:        "a run of the stack is active: try again when it has finished",
+			textErrStackAction:      "the stack action failed: %s",
+			textAllStacks:           "all stacks",
+			textStackCount:          "%d stacks",
+			textTargetsMore:         "… and %d more",
+			textBusyRun:             "%s %d/%d: %s",
+			textPreviewNoUpdate:     "The stored detection shows no update. The service asks the registries again once you confirm.",
+			textPreviewMajor:        "A newer version beyond the rules is not installed automatically.",
 
 			textSummaryTitle:  "%s finished: %d ok, %d failed",
 			textSummaryNote:   "The result per stack.",
@@ -620,12 +622,12 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textHeaderPollFailed:   "Abruf des Repositorys fehlgeschlagen",
 			textHeaderPollFailedS:  "Abruf fehlgeschlagen",
 			textStacksLoading:      "Stacks werden geladen…",
-			textStacksEmpty:        "Noch keine Stack-Ordner. {new} fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>",
+			textStacksEmpty:        "Noch keine Stack-Ordner. {new} fügt einen hinzu. Auf der Kommandozeile: sudo qhost source add <path>",
 			textDetailNone:         "Kein Stack gewählt. Wähle einen unter Stacks und drücke {enter}.",
-			textErrNotRunning:      "der qhost-Dienst läuft nicht; starte ihn und drücke dann {reload}",
-			textErrNoAccess:        "dieser Benutzer darf den qhost-Dienst nicht nutzen; tritt der Gruppe qhost bei oder starte qhost mit sudo",
-			textErrNotRoot:         "das braucht root; beende und starte sudo qhost",
-			textErrReserved:        "qhost ist Administratoren (sudo) vorbehalten",
+			textErrNotRunning:      "der Qatlas-Host-Dienst läuft nicht: starte ihn und drücke dann {reload}",
+			textErrNoAccess:        "dieser Benutzer darf den Qatlas-Host-Dienst nicht nutzen: tritt der Gruppe qhost bei oder starte Qatlas Host mit sudo",
+			textErrNotRoot:         "das braucht root: beende und starte sudo qhost",
+			textErrReserved:        "Qatlas Host ist Administratoren (sudo) vorbehalten",
 			textErrService:         "der Dienst hat die Anfrage abgelehnt: %s",
 			textErrChannel:         "keine Verbindung zum Dienst: %s",
 			textErrUnshownStacks:   "die Stack-Liste ließ sich nicht anzeigen: %s",
@@ -689,29 +691,30 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAskStop:     "%s stoppen (stop) und gestoppt lassen, bis er gestartet wird?",
 			textAskRestart:  "%s neu starten (restart)?",
 			textWhatDeploy:  "Startet sofort einen Lauf: er lädt zuerst die Images, während der Stack weiterläuft, dann wird ein Stack mit Backup-Regeln gestoppt und gesichert, und der Lauf startet und prüft den Stack und macht bei einem später fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln läuft der Stack weiter und nur geänderte Container werden neu erzeugt.",
-			textWhatUpdate:  "Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein Stack nach dem anderen; ein fehlgeschlagener Schritt wird zurückgerollt. Die gezeigten Versionen stammen aus der letzten Prüfung, der Dienst fragt die Registries erneut ab.",
+			textWhatUpdate:  "Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein Stack nach dem anderen. Ein fehlgeschlagener Schritt wird zurückgerollt. Die gezeigten Versionen stammen aus der letzten Prüfung, der Dienst fragt die Registries erneut ab.",
 			textWhatPause:   "Das Wartungsfenster startet keinen Lauf des Stacks, bis du die Pause aufhebst. Manuelle Läufe bleiben möglich.",
 			textWhatUnpause: "Das Wartungsfenster darf den Stack wieder ausführen.",
 			textWhatPin:     "Wartungsfenster und update lassen die Image-Versionen des Stacks unverändert, bis du den Pin aufhebst.",
 			textWhatUnpin:   "Wartungsfenster und update dürfen die Image-Versionen des Stacks wieder ändern.",
-			textWhatResume:  "Hebt die Pause auf, die ein fehlgeschlagener Rollback hinterlassen hat, oder gibt die angehaltene automatische Reparatur frei und startet nichts; ein pausierter Stack läuft bei einem neuen Commit oder per deploy wieder, eine freigegebene Reparatur greift beim nächsten Ausfall.",
+			textWhatResume:  "Hebt die Pause auf, die ein fehlgeschlagener Rollback hinterlassen hat, oder gibt die angehaltene automatische Reparatur frei und startet nichts. Ein pausierter Stack läuft bei einem neuen Commit oder per deploy wieder, eine freigegebene Reparatur greift beim nächsten Ausfall.",
 			textWhatCheck:   "Fragt die Registries jetzt nach neueren Image-Versionen. Das kann Minuten dauern und ändert nichts an den Stacks.",
-			textWhatStart:   "Startet die vorhandenen Container des Stacks, hebt die Markierung „gestoppt“ auf und prüft den Stack. Es entstehen keine neuen Container; ein nie ausgerollter Stack braucht ein deploy.",
+			textWhatStart:   "Startet die Container des Stacks, hebt die Markierung „gestoppt“ auf und prüft den Stack. Fehlende Container werden aus dem letzten Rollout angelegt, ohne Update und ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.",
 			textWhatStop:    "Stoppt die Container des Stacks, ohne sie zu entfernen. Der Stack bleibt gestoppt, bis er gestartet wird: Commits, das Wartungsfenster und Updates lassen ihn aus.",
-			textWhatRestart: "Startet die Container des Stacks neu und prüft den Stack. Ein über qhost gestoppter Stack wird abgelehnt; starte ihn stattdessen.",
+			textWhatRestart: "Startet die Container des Stacks neu und prüft den Stack. Ein über Qatlas Host gestoppter Stack wird abgelehnt. Starte ihn stattdessen.",
 
-			textActionNoStack:      "Wähle zuerst einen Stack.",
-			textActionNotResumable: "%s ist weder nach einem Rollback pausiert noch in der Reparatur angehalten; resume gilt nur für einen solchen Stack.",
-			textActionStopped:      "%s ist gestoppt; restart gilt dafür nicht. Starte ihn zuerst.",
-			textErrStackStopped:    "der Stack ist gestoppt; starte ihn, statt ihn neu zu starten",
-			textErrRunActive:       "ein Lauf des Stacks ist aktiv; versuche es nach seinem Ende erneut",
-			textErrStackAction:     "die Stack-Aktion ist fehlgeschlagen: %s",
-			textAllStacks:          "alle Stacks",
-			textStackCount:         "%d Stacks",
-			textTargetsMore:        "… und %d weitere",
-			textBusyRun:            "%s %d/%d: %s",
-			textPreviewNoUpdate:    "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
-			textPreviewMajor:       "Eine neuere Version außerhalb der Regeln wird nicht automatisch installiert.",
+			textActionNoStack:       "Wähle zuerst einen Stack.",
+			textActionNotResumable:  "%s ist weder nach einem Rollback pausiert noch in der Reparatur angehalten, und resume gilt nur für einen solchen Stack.",
+			textActionStopped:       "%s ist gestoppt, daher gilt restart dafür nicht. Starte ihn zuerst.",
+			textErrStackStopped:     "der Stack ist gestoppt: starte ihn, statt ihn neu zu starten",
+			textErrStartNeedsDeploy: "Container des Stacks fehlen, und das Repository hat ihn seit dem letzten Rollout geändert, deshalb wurde nichts gestartet. Rolle ihn mit deploy aus.",
+			textErrRunActive:        "ein Lauf des Stacks ist aktiv: versuche es nach seinem Ende erneut",
+			textErrStackAction:      "die Stack-Aktion ist fehlgeschlagen: %s",
+			textAllStacks:           "alle Stacks",
+			textStackCount:          "%d Stacks",
+			textTargetsMore:         "… und %d weitere",
+			textBusyRun:             "%s %d/%d: %s",
+			textPreviewNoUpdate:     "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
+			textPreviewMajor:        "Eine neuere Version außerhalb der Regeln wird nicht automatisch installiert.",
 
 			textSummaryTitle:  "%s beendet: %d ok, %d fehlgeschlagen",
 			textSummaryNote:   "Das Ergebnis je Stack.",

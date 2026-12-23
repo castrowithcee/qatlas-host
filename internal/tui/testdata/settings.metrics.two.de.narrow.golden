@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Plattform]    
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
 ────────────────────────────────────────────────────────────────────────────────
@@ -11,7 +11,7 @@
   behalten (system)          ║                                                 ║
                              ╚═════════════════════════════════════════════════╝
                              Stundenwerte von CPU, Speicher und Prozessen je    
-                             Container, 7d bis 1825d, etwa 90d; Minutenwerte    
+                             Container, 7d bis 1825d, etwa 90d. Minutenwerte    
                              bleiben immer 48 Stunden                           
                              ╭─────────────────────────────────────────────────╮
   Container-Metriken         │ 30d                                             │

@@ -1,16 +1,16 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
-      ──────────────────────────────────────────────────
-  ╔═ start ══════════════════════════════════════════╗g 
-> ║ ⚠ Start mail-relay?                              ║  
-  ║                                                  ║  
-  ║ Starts the existing containers of the stack,     ║  
-  ║ removes the stopped mark and checks the stack.   ║  
-  ║ It creates no containers; a stack that was never ║gs
-  ║ deployed needs a deploy.                         ║  
+  ╔═ start ══════════════════════════════════════════╗──
+  ║ ⚠ Start mail-relay?                              ║g 
+> ║                                                  ║  
+  ║ Starts the containers of the stack, removes the  ║  
+  ║ stopped mark and checks the stack. Missing       ║  
+  ║ containers are created from the last rollout,    ║  
+  ║ without an update or a backup. A stack that was  ║gs
+  ║ never deployed needs a deploy.                   ║  
   ║                                                  ║  
   ║ [ yes, do it ]  [ enter cancel ]                 ║  
   ║ y yes, do it  n/esc/enter cancel                 ║  

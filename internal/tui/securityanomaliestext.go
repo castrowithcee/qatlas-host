@@ -30,12 +30,12 @@ func anomaliesEnglish() map[kittui.TextID]string {
 		textKeyKnown:      "mark known",
 		textTitleKnown:    "Mark as known",
 		textAskKnown:      "Mark %s as a place you know? A later login from there is no longer reported as new.",
-		textWhatKnown:     "sudo asks for your password. qhost only adds this address to its list of known places.",
+		textWhatKnown:     "sudo asks for your password. Qatlas Host only adds this address to its list of known places.",
 		textAnoColWhat:    "what happened",
 		textAnoColFrom:    "from or detail",
 		textAnoColKnown:   "known place",
 		textAnoEmpty:      "Nothing unusual was found.",
-		textAnoExplain: "Every minute qhost looks for unusual activity on this host: a login from a place it has not seen before, many failed logins, " +
+		textAnoExplain: "Every minute Qatlas Host looks for unusual activity on this host: a login from a place it has not seen before, many failed logins, " +
 			"a login as root, a new administrator, a new SSH key or a newly opened port. Each finding is listed here and sent to your notification channels. " +
 			"The first look only learns what is normal and reports nothing.",
 		textAnoAttempts:                  "%d attempts",
@@ -59,14 +59,14 @@ func anomaliesGerman() map[kittui.TextID]string {
 		textKeyKnown:      "als bekannt markieren",
 		textTitleKnown:    "Als bekannt markieren",
 		textAskKnown:      "%s als bekannten Ort markieren? Eine spätere Anmeldung von dort wird nicht mehr als neu gemeldet.",
-		textWhatKnown:     "sudo fragt nach deinem Passwort. qhost trägt nur diese Adresse in seine Liste bekannter Orte ein.",
+		textWhatKnown:     "sudo fragt nach deinem Passwort. Qatlas Host trägt nur diese Adresse in seine Liste bekannter Orte ein.",
 		textAnoColWhat:    "was geschah",
 		textAnoColFrom:    "von oder Detail",
 		textAnoColKnown:   "bekannter Ort",
 		textAnoEmpty:      "Nichts Auffälliges gefunden.",
-		textAnoExplain: "qhost sucht jede Minute nach Auffälligem auf diesem Host: einer Anmeldung von einem Ort, den es noch nicht kennt, vielen fehlgeschlagenen Anmeldungen, " +
+		textAnoExplain: "Qatlas Host sucht jede Minute nach Auffälligem auf diesem Host: einer Anmeldung von einem Ort, den es noch nicht kennt, vielen fehlgeschlagenen Anmeldungen, " +
 			"einer Anmeldung als root, einem neuen Administrator, einem neuen SSH-Schlüssel oder einem neu geöffneten Port. Jeder Fund steht hier und geht an deine Benachrichtigungskanäle. " +
-			"Beim ersten Blick lernt qhost nur, was normal ist, und meldet nichts.",
+			"Beim ersten Blick lernt Qatlas Host nur, was normal ist, und meldet nichts.",
 		textAnoAttempts:                  "%d Versuche",
 		textAnoMarked:                    "%s ist jetzt ein bekannter Ort.",
 		textAnoNotRunning:                "Der Host-Dienst läuft nicht, darum konnte nichts gelesen werden. Führe qhost doctor aus, um die Ursache zu finden.",

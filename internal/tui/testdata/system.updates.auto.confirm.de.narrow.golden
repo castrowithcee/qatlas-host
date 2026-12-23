@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
@@ -11,12 +11,12 @@
   Die Pa║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║schienen
   sind, ║ steht im Journal und lässt sich rückgängig machen.           ║        
   Dieser║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║u       
-  nutzen║ des Zeitplans.                                               ║ur dann 
-  von al║ qhost schreibt drei eigene Dateien. Dateien des Systems,     ║erlangt 
-  von: l║ etwa die Einstellungen des Pakets, bleiben unverändert:      ║        
-        ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-  PAKET ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║        
-  ──────║ Zeilen 1-6 von 33                                            ║────    
+  nutzen║ des Zeitplans.                                               ║ ihn nur
+  dann v║ Qatlas Host schreibt drei eigene Dateien. Dateien des        ║nd.     
+  Verlan║ Systems, etwa die Einstellungen des Pakets, bleiben          ║        
+        ║ unverändert:                                                 ║        
+  PAKET ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
+  ──────║ Zeilen 1-6 von 34                                            ║────    
 > libdem║                                                              ║        
   demo-t║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
   demo-s║ y ja, mit sudo  n/esc/enter abbrechen                        ║eilt    

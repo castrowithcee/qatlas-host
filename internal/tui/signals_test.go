@@ -71,7 +71,7 @@ func TestSigintOfTheHandoverDoesNotEndTheInterface(t *testing.T) {
 	if len(f.execs) != 1 {
 		t.Fatalf("handovers %d", len(f.execs))
 	}
-	if screen := flat(r.model.(*Model).render()); !strings.Contains(screen, "The run was interrupted before qhost answered.") ||
+	if screen := flat(r.model.(*Model).render()); !strings.Contains(screen, "The run was interrupted before Qatlas Host answered.") ||
 		!strings.Contains(screen, "0 ok, 1 failed") {
 		t.Fatalf("the interruption is not reported:\n%s", r.model.(*Model).render())
 	}

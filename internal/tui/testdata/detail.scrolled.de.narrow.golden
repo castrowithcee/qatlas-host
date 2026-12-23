@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
@@ -13,4 +13,4 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
 │   Quelle example/app                                 │
 [ l Log ] [ u update ] [ B zurück auf Stand davor ]     
-[ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

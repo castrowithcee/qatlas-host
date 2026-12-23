@@ -212,7 +212,7 @@ func (m *Model) updatesView(width, height int) string {
 
 // updatesFooter are the keys of the updates page: its actions, the setup of the automatic updates and the search of
 // its list.
-func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) updatesFooter(own, common []kittui.Hint) []kittui.Hint {
 	l := m.sys.updatesList()
 	if l != nil && l.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
@@ -230,7 +230,7 @@ func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if l.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // applyTo takes a read of the updates.

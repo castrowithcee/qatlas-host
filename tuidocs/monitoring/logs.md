@@ -1,6 +1,6 @@
 ---
 title: Logs
-order: 1
+order: 2
 keywords: [logs, journal, system log, journalctl, errors, warnings, failed service, out of memory, disk full, crash, filter, sudo]
 screens: [monitoring/logs]
 ---

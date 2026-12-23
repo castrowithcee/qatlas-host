@@ -117,8 +117,8 @@ func TestProfilesPageNamesTheRecipesThatDifferAndWhereToSetThemUp(t *testing.T) 
 		lang i18n.Lang
 		want []string
 	}{
-		{i18n.English, []string{"recipe docker is missing", "recipe tmux is there without qhost", "recipe netbird is set up under Software > Recipes"}},
-		{i18n.German, []string{"Rezept docker fehlt", "Rezept tmux ist ohne qhost vorhanden", "Rezept netbird wird unter Software > Rezepte eingerichtet"}},
+		{i18n.English, []string{"recipe docker is missing", "recipe tmux is there without Qatlas Host", "recipe netbird is set up under Software > Recipes"}},
+		{i18n.German, []string{"Rezept docker fehlt", "Rezept tmux ist ohne Qatlas Host vorhanden", "Rezept netbird wird unter Software > Rezepte eingerichtet"}},
 	} {
 		m, _ := driftModel(t, tt.lang, &fakeCompare{res: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
 			drift("recipes", profile.StatusDiffers, message)}}})

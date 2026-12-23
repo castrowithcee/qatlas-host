@@ -57,7 +57,7 @@ func TestProposalActionsShowButtonsInTheFooterAndAClickActs(t *testing.T) {
 }
 
 func TestProposalFooterKeepsTheFirstOnANarrowWidth(t *testing.T) {
-	m := proposalModel(t, i18n.English, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true, 40, 30)
+	m := proposalModel(t, i18n.English, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true, narrowWidth, 30)
 	m.prefs.FooterRows = 1
 	send(m, "go:proposals", "enter")
 	screen := m.render()

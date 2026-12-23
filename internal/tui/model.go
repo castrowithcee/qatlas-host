@@ -52,9 +52,6 @@ const (
 	minHeight = 10
 )
 
-// productName stands at the left of the header.
-const productName = "qhost"
-
 // config is what a Model is built from.
 type config struct {
 	ctx      context.Context
@@ -1028,10 +1025,6 @@ func (m *Model) footer() []kittui.Hint {
 		// The keys of the screen behind a question do nothing; the question shows its own.
 		return nil
 	}
-	nav := []kittui.Hint{
-		{Action: actUp, Label: kittui.TextKeyChoose, Kind: kittui.HintNavigation},
-		{Action: actDown, Label: kittui.TextKeyChoose, Kind: kittui.HintNavigation},
-	}
 	common := []kittui.Hint{
 		{Action: actReload, Label: kittui.TextKeyReload, Priority: 2},
 		{Action: actQuit, Label: kittui.TextKeyQuit, Priority: 1},
@@ -1052,7 +1045,7 @@ func (m *Model) footer() []kittui.Hint {
 		}
 		return append(m.clog.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaSettings:
-		return m.settingsFooter(common, nav)
+		return m.settingsFooter(common)
 	case m.formFocused():
 		if e := m.set.form.editor; e != nil {
 			return m.editorHints(e)
@@ -1062,12 +1055,12 @@ func (m *Model) footer() []kittui.Hint {
 		return append([]kittui.Hint{{Action: actEdit, Label: textKeySetKey, Priority: 3},
 			{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}}, common...)
 	case m.area == areaDetail && m.pick != nil:
-		return append(append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
-			common...), nav...)
+		return append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
+			common...)
 	case m.area == areaDetail:
 		return m.detailFooter(common)
 	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware, m.area == areaChanges, m.area == areaInbox:
-		return m.listAreaFooter(common, nav)
+		return m.listAreaFooter(common)
 	case m.area == areaRuns && m.log.open:
 		if m.log.view.Searching() || m.log.view.FilterOpen() {
 			return m.log.view.Hints()
@@ -1076,15 +1069,15 @@ func (m *Model) footer() []kittui.Hint {
 	case m.area == areaRuns:
 		own := append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...)
 		own = append(own, m.cancelHints()...)
-		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...), nav)
+		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...))
 	case m.area == areaStacks:
-		return m.stacksFooter(common, nav)
+		return m.stacksFooter(common)
 	case m.area == areaSystem:
-		return m.systemFooter(common, nav)
+		return m.systemFooter(common)
 	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl, m.area == areaNetwork:
-		return m.ownAreaFooter(common, nav)
+		return m.ownAreaFooter(common)
 	}
-	return m.overviewFooter(common, nav)
+	return m.overviewFooter(common)
 }
 
 func saveLogHint() kittui.Hint {
@@ -1108,8 +1101,8 @@ func (m *Model) stackOnlyHint() kittui.Hint {
 }
 
 // listFooter is the key line of a screen that is a list: enter opens the marked row.
-func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, common, nav []kittui.Hint) []kittui.Hint {
-	return tuiparts.ListHints(list, rows, enter, common, nav)
+func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, common []kittui.Hint) []kittui.Hint {
+	return tuiparts.ListHints(list, rows, enter, common)
 }
 
 func (m *Model) message() *kittui.Message {
@@ -1129,38 +1122,27 @@ func (m *Model) message() *kittui.Message {
 func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
-		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
+		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, FooterRows: m.prefs.FooterRows, Position: m.changesPagePosition(),
+		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, Position: m.changesPagePosition(),
 	}
 	switch {
-	case m.clogShown(), m.doctorShown():
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
-	case m.pageFormArea() && m.set.form != nil,
-		m.area == areaStacks && m.set.keyOpen:
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
+	case m.clogShown(), m.doctorShown(), m.pageFormArea() && m.set.form != nil, m.area == areaStacks && m.set.keyOpen:
 	case m.onSystemLists():
 		spec.Position = m.sectionPosition()
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaStacks:
-		spec.Position, spec.Back = m.stacksPosition()
+		spec.Position = m.stacksPosition()
 	case m.area == areaRuns && !m.log.open:
 		spec.Position = m.runsList.Position()
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaSettings:
 		spec.Position = m.settingsPosition()
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaContainers:
 		spec.Position = m.ctPosition()
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaProposals, m.area == areaInbox:
 		if !m.pv.open {
 			spec.Position = m.pageList().Position()
 		}
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
-	default:
-		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	}
 	return spec
 }
@@ -1220,7 +1202,7 @@ func (m *Model) render() string {
 		if ok {
 			view, targets = over, ot
 		} else {
-			spec.Footer, spec.Input, spec.Position, spec.Back = m.modal.dialog.Hints(), kittui.InputNavigation, "", nil
+			spec.Footer, spec.Input, spec.Position = m.modal.dialog.Hints(), kittui.InputNavigation, ""
 			room = m.frame().Workspace(spec)
 			var wt []kittui.Target
 			spec.Workspace, wt = m.modal.dialog.View(m.styles, room.Width, room.Height)
@@ -1236,7 +1218,7 @@ func (m *Model) render() string {
 		if over, ot, ok := m.helpPart().Overlay(m.styles, view, m.width, m.height, room); ok {
 			view, targets = over, ot
 		} else {
-			spec.Footer, spec.Input, spec.Position, spec.Back = m.helpPart().Hints(), m.helpPart().Input(), "", nil
+			spec.Footer, spec.Input, spec.Position = m.helpPart().Hints(), m.helpPart().Input(), ""
 			room = m.frame().Workspace(spec)
 			var wt []kittui.Target
 			spec.Workspace, wt = m.helpPart().View(m.styles, room.Width, room.Height)

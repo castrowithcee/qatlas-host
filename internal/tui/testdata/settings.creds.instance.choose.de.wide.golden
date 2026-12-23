@@ -1,4 +1,4 @@
-◆ qhost                                                                                             v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                                                     v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
 [ I Instanz ] [ n hinzufügen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
-[ k Aktionen ]                                                                                             ↑/↓ Auswählen
+[ k Aktionen ]                                                                                                          

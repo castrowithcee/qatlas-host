@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
   Keine Hosts mit dieser Leitstelle gekoppelt. Zum      
@@ -10,5 +10,5 @@
   5 Minuten per SSH mit seinem eigenen Schlüssel an und 
   stellt nur feste Lesefragen: Version, Auslastung,     
   Alarme, letztes Backup, offene Updates, Stacks und die
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]    
-[ k Aktionen ]                                          
+[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] 
+[ ? Hilfe ] [ k Aktionen ]                              

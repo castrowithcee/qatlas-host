@@ -1,11 +1,11 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                 │
 │ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
-│ Group ║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║       │
+│ Group ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
 │ Everyo║   read and write, the group read, everyone else nothing.     ║       │
 │ Mode: ║                                                              ║       │
 │ This i║ This is a system path: wrong owners or permissions here can  ║host.  │

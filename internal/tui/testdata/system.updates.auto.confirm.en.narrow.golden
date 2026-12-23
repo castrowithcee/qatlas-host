@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -11,12 +11,12 @@
   The li║ it is still running. Runs with sudo, goes into the journal   ║ince are
   not sh║ and can be undone.                                           ║        
   This h║ They start sun at 05:00 (UTC), in the place "Updates of the  ║ntil    
-  then t║ host" of the schedule.                                       ║hen the 
-  automa║ qhost writes three files of its own. Files of the system,    ║        
-        ║ such as the settings of the package, stay as they are:       ║        
-  PACKAG║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-  ──────║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║        
-> libdem║ lines 1-6 of 33                                              ║        
+  then t║ host" of the schedule.                                       ║only    
+  when t║ Qatlas Host writes three files of its own. Files of the      ║mo.     
+        ║ system, such as the settings of the package, stay as they    ║        
+  PACKAG║ are:                                                         ║        
+  ──────║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
+> libdem║ lines 1-6 of 34                                              ║        
   demo-t║                                                              ║        
   demo-s║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        

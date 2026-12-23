@@ -372,19 +372,19 @@ func (m *Model) serviceHints() []kittui.Hint {
 }
 
 // servicesFooter is the key line of the services page.
-func (m *Model) servicesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) servicesFooter(own, common []kittui.Hint) []kittui.Hint {
 	p := &m.sys.svc
 	switch {
 	case !p.read:
 		return append(own, common...)
 	case p.open != nil:
 		own = append(append(own, m.serviceHints()...), kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1})
-		return append(append(own, common...), nav...)
+		return append(own, common...)
 	}
 	if p.list.Searching() {
-		return m.listFooter(p.list, len(p.items), textKeySvcView, nil, nil)
+		return m.listFooter(p.list, len(p.items), textKeySvcView, nil)
 	}
-	return m.listFooter(p.list, len(p.items), textKeySvcView, append(append(own, m.serviceHints()...), common...), nav)
+	return m.listFooter(p.list, len(p.items), textKeySvcView, append(append(own, m.serviceHints()...), common...))
 }
 
 // servicesView draws the services page in width by height cells.

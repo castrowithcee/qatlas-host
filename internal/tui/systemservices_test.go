@@ -86,7 +86,7 @@ func TestServicesListFailedFirstInPlainWords(t *testing.T) {
 		t.Fatalf("order %v, want %v:\n%s", order, want, screen)
 	}
 	flatScreen := flat(screen)
-	for _, want := range []string{"failed", "running", "stopped", "when needed", "managed by qhost, Webhook receiver of qhost"} {
+	for _, want := range []string{"failed", "running", "stopped", "when needed", "managed by Qatlas Host, Webhook receiver of qhost"} {
 		if !strings.Contains(flatScreen, want) {
 			t.Errorf("no %q:\n%s", want, screen)
 		}
@@ -97,7 +97,7 @@ func TestServicesOfQhostOfferNoAction(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toServicesPage(t, m, &fakeServices{})
 	selectService(t, m, "qhost-hook.service")
-	if screen := flat(m.render()); !strings.Contains(screen, "qhost manages it itself") || strings.Contains(screen, "boot off") {
+	if screen := flat(m.render()); !strings.Contains(screen, "Qatlas Host manages it itself") || strings.Contains(screen, "boot off") {
 		t.Fatalf("no note, or an action is offered:\n%s", screen)
 	}
 	send(m, "S", "ctrl+r")
