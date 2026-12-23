@@ -3,11 +3,11 @@
   (Übersicht)  Vorschläge                               
 ────────────────────────────────────────────────────────
   Überwachung ──────────────────────────────────────────
-  CPU              42 %                                 
-  Last             1.00 0.50 0.25 (4 Kerne)             
-  Arbeitsspeicher  2.0 GiB / 8.0 GiB  25 %              
-  Swap             -                                    
-  /srv/example     95.0 GiB / 100.0 GiB  95 %           
+> CPU            42 %                                   
+  Last           1.00                                   
+  Arbeitsspeich  25 %                                   
+  Swap           -                                      
+  /srv/example   95 %                                   
                                                         
                                                         
 [ enter öffnen ] [ esc Zurück ] [ m Menü ]              

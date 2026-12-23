@@ -120,7 +120,7 @@ func (m *Model) overviewOpen() tea.Cmd {
 	switch {
 	case it.key == rebootKey:
 		m.sys.page = pageUpdates
-	case strings.HasPrefix(it.key, resourcesKey):
+	case strings.HasPrefix(it.key, resourcesKey), strings.HasPrefix(it.key, "card:"+usageKey):
 		m.sys.page = pageResources
 	case it.key == profileKey:
 		m.set.page, m.set.form = pageProfiles, nil

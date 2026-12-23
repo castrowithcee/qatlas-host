@@ -103,12 +103,12 @@ func (m *Model) revertExplain(width int) []string {
 
 // revertBlock is the section of the overview: its title, what happens without a confirmation and a line per order,
 // as many of them as rows allow. The explanation drops out first.
-func (m *Model) revertBlock(lines []ovLine, rows, width int, sel string) ovBlock {
+func (m *Model) revertBlock(lines []ovLine, rows, width, labelW int, sel string) ovBlock {
 	explain := m.revertExplain(width)
 	if rows < 1+len(explain)+1 {
 		explain = nil
 	}
-	b := m.lineSection(textRevertTitle, "", lines, rows-1-len(explain), width, sel)
+	b := m.lineSection(textRevertTitle, "", lines, rows-1-len(explain), width, labelW, sel)
 	// The explanation sits between the title and the lines.
 	for i := range b.items {
 		b.items[i].rect.Y += len(explain)

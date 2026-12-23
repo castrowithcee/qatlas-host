@@ -114,6 +114,8 @@ const (
 	actSetupDeploy kittui.ActionID = "setupdeploy"
 	// actRootless is the answer that sets up the service of a rootless engine.
 	actRootless kittui.ActionID = "rootless"
+	// actInstallAnyway is the answer that installs although a newer release is out.
+	actInstallAnyway kittui.ActionID = "installanyway"
 	// actMajor starts the one-time update to the newest major version from the stack detail.
 	actMajor kittui.ActionID = "updatemajor"
 	// actStackDetail opens the detail of the stack of the container or run marked in Containers or Runs.
