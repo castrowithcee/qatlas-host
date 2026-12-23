@@ -666,6 +666,8 @@ func (m *Model) stackActionError(kind actionKind, err error) string {
 		switch remote.Code {
 		case control.CodeStackStopped:
 			return m.text.Lookup(textErrStackStopped)
+		case control.CodeStartNeedsDeploy:
+			return m.text.Lookup(textErrStartNeedsDeploy)
 		case control.CodeRunActive:
 			return m.text.Lookup(textErrRunActive)
 		case control.CodeStackAction:
