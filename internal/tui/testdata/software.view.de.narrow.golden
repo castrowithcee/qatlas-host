@@ -2,7 +2,7 @@
   ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
   (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Teststack ──────────────────────────────────────────────────── installiert ─╮
+╭─ Teststack ──────────────────────────────────────────────────────────────────╮
 │ Betreibt einen Testcontainer als Stack. Nur für Tests.                       │
 │                                                                              │
 │ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host        │

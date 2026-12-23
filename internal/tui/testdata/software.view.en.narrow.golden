@@ -2,7 +2,7 @@
   Overview Host Security Backups Monitoring[Software]Network Deployment Settings
   (Recipes)  Routes                                                             
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Test stack ───────────────────────────────────────────────────── installed ─╮
+╭─ Test stack ─────────────────────────────────────────────────────────────────╮
 │ Runs one test container as a stack. Only for tests.                          │
 │                                                                              │
 │ Runs as the stack /srv/qhost/stacks/test-stack and is led by Qatlas Host.    │

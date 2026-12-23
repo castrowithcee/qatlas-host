@@ -43,9 +43,9 @@ func routesModel(t *testing.T, lang i18n.Lang, width, height int) (*Model, *fake
 func TestRoutesListsTheRoutesAndTheLabelsFoundAndSaysTheyStayAsTheyAre(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{
 		i18n.English: {"Recipes", "Routes", "DOMAIN", "app.example.org", "service web of stack shop, port 8080", "made by the proxy", "Let's Encrypt",
-			"Found labels", "never changed", "wiki/web: Host(`wiki.example.org`)", "compose file and running container wiki-web-1",
+			"Found labels", "leaves them alone", "wiki/web: Host(`wiki.example.org`)", "compose file and running container wiki-web-1",
 			"legacy/app: traefik.enable=true, no rule", "could not be read", "add route", "remove route"},
-		i18n.German: {"Rezepte", "Routen", "Dienst web von Stack shop, Port 8080", "vom Proxy erzeugt", "Gefundene Labels", "nie geändert",
+		i18n.German: {"Rezepte", "Routen", "Dienst web von Stack shop, Port 8080", "vom Proxy erzeugt", "Gefundene Labels", "lässt sie in Ruhe",
 			"laufender Container legacy-app-1", "Route anlegen"},
 	} {
 		m, _ := routesModel(t, lang, wideWidth, 40)

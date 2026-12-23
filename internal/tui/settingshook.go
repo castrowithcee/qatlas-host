@@ -35,7 +35,8 @@ func (m *Model) hookLines(width int) []string {
 		return m.partLines(s.hooks, width)
 	}
 	info := s.hookInfo
-	state := t.Lookup(textHookNotSetUp)
+	// A receiver that is not set up says so in the body.
+	state := ""
 	switch {
 	case info.SetUp && info.Running:
 		state = t.Lookup(textHookRunning)

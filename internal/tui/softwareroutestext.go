@@ -17,7 +17,6 @@ const (
 	textRtTargetStack    kittui.TextID = "routes.target.stack"
 	textRtTargetHost     kittui.TextID = "routes.target.host"
 	textRtFoundTitle     kittui.TextID = "routes.found.title"
-	textRtFoundNote      kittui.TextID = "routes.found.note"
 	textRtFoundRule      kittui.TextID = "routes.found.rule"
 	textRtFoundEnable    kittui.TextID = "routes.found.enable"
 	textRtFoundCaddy     kittui.TextID = "routes.found.caddy"
@@ -68,7 +67,6 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtTargetStack:  "service %s of stack %s, port %d",
 		textRtTargetHost:   "port %d on this host",
 		textRtFoundTitle:   "Found labels",
-		textRtFoundNote:    "shown only, never changed",
 		textRtFoundRule:    "%s: %s (%s)",
 		textRtFoundEnable:  "%s: traefik.enable=%s, no rule (%s)",
 		textRtFoundCaddy:   "%s: Caddy, %s (%s)",
@@ -128,7 +126,6 @@ func routesGerman() map[kittui.TextID]string {
 		textRtTargetStack:  "Dienst %s von Stack %s, Port %d",
 		textRtTargetHost:   "Port %d auf diesem Host",
 		textRtFoundTitle:   "Gefundene Labels",
-		textRtFoundNote:    "nur angezeigt, nie geändert",
 		textRtFoundRule:    "%s: %s (%s)",
 		textRtFoundEnable:  "%s: traefik.enable=%s, keine Regel (%s)",
 		textRtFoundCaddy:   "%s: Caddy, %s (%s)",

@@ -3,7 +3,7 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firew╔═ Change the host ════════════════════════════════════════════╗ables ─╮
+╭─ Firew╔═ Change the host ════════════════════════════════════════════╗───────╮
 │ Firewa║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║       │
 │ Who le║   ufw on with the rules shown?                               ║       │
 │ Rules:║                                                              ║       │
@@ -21,4 +21,4 @@
   turns ║ [ yes, with sudo ]  [ enter cancel ]                         ║s       
   nftabl║ y yes, with sudo  n/esc/enter cancel                         ║ Host   
   takes ╚══════════════════════════════════════════════════════════════╝        
-[ ? help ] [ k actions ]                                                        
+[ ? help ] [ k actions ]                                                   18/24

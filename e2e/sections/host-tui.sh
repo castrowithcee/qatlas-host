@@ -1455,7 +1455,7 @@ scenario_tui_network() {
 	step 'the Network area says that the host is not signed in and names the command that signs it in'
 	tn_start
 	tui_area network
-	tui_wait 'not signed in' 15
+	tui_wait 'has not joined a network yet' 15
 	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
 	tui_has '--secrets-stdin' || fail "the page does not name the sign-in command: $(tui_screen)"
 
@@ -1530,7 +1530,7 @@ scenario_tui_addresses() {
 	tui_wait "the row of $ta_self with '$ta_want_text'" 20 ta_ready
 	ta_want_domain=$ta_other ta_want_text='points elsewhere'
 	tui_wait "the row of $ta_other with '$ta_want_text'" 20 ta_ready
-	tui_has 'not asked' || fail "the page does not say that the public address is not asked: $(tui_screen)"
+	tui_has 'does not ask for the public address' || fail "the page does not say that the public address is not asked: $(tui_screen)"
 	tui_area overview
 	ta_want_domain=$ta_other ta_want_text='DNS elsewhere'
 	tui_wait "the line of $ta_other with '$ta_want_text' on the Overview" 10 ta_ready

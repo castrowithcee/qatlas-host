@@ -2,7 +2,7 @@
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+7 Benachrichtigungen Webhooks(Backups)              
 ────────────────────────────────────────────────────────
-╭─ Backups ─────────────────────────────────────── an ─╮
+╭─ Backups ────────────────────────────────────────────╮
 │ Backups auf diesem Host sind an. Vor einem Lauf, der │
 │ einen Stack ändert, werden seine Daten gesichert.    │
 │ Ein Stack kann seine Backups im Formular Backup      │

@@ -377,7 +377,7 @@ func (m *Model) routeTail(width int) []string {
 	p, t := &m.sw.rt, m.text
 	out := []string{""}
 	if len(p.data.found) > 0 {
-		out = append(out, m.framed(t.Lookup(textRtFoundTitle), t.Lookup(textRtFoundNote), width, 0, func(w int) []string {
+		out = append(out, m.framed(t.Lookup(textRtFoundTitle), "", width, 0, func(w int) []string {
 			var lines []string
 			for _, f := range p.data.found {
 				lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, m.foundText(f), w)...)

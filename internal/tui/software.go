@@ -321,7 +321,7 @@ func (m *Model) softwareView(width, height int) string {
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
 	if r, ok := m.selectedRecipe(); ok && p.open != "" {
-		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), width, 0, func(w int) []string {
+		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), "", width, 0, func(w int) []string {
 			return m.recipeLines(r, w)
 		})...)
 		return strings.Join(lines[:min(len(lines), height)], "\n")

@@ -8,7 +8,7 @@
   blog.example.org  service web of stack blog, port 80    Let's Encrypt         
                                                                                 
                                                                                 
-╭─ Found labels ─────────────────────────────────── shown only, never changed ─╮
+╭─ Found labels ───────────────────────────────────────────────────────────────╮
 │ wiki/web: Host(`wiki.example.org`) (compose file and running container wiki- │
 │ web-1)                                                                       │
 │ legacy/app: traefik.enable=true, no rule (running container legacy-app-1)    │

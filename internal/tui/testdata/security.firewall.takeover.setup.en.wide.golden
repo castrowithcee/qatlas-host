@@ -3,7 +3,7 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                                                                   │
 │ Who leads it: another tool leads it, Qatlas Host only assesses it                                                    │
 │ Rules: read                                                                                                          │

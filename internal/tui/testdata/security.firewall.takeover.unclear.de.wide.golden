@@ -3,13 +3,13 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                                                                   │
 │ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur                                          │
 │ Regeln: gelesen                                                                                                      │
 │ Docker nutzt: Docker ist nicht installiert                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Firewall nach ufw übernehmen ─────────────────────────────────────────────────────────────────── nicht übernehmbar ─╮
+╭─ Firewall nach ufw übernehmen ───────────────────────────────────────────────────────────────────────────────────────╮
 │ nftables inet filter input (both): jump demo-chain                                                                   │
 │   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum Ende lesen, etwa einen Sprung in eine andere      │
 │   Kette oder eine Bedingung, die es nicht kennt                                                                      │
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ e Port-Grund ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     
+[ e Port-Grund ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]         ↑/↓ Scrollen
