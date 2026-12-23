@@ -24,13 +24,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/release"
+	"github.com/castrowithcee/qatlas-host/internal/userinstall"
 )
 
 const (
-	// releaseAPI is the GitHub API base of the public repository the releases come from.
-	releaseAPI = "https://api.github.com/repos/castrowithcee/qatlas-host"
-	// minimumVersion is the oldest release that can be installed.
-	minimumVersion = "v0.1.0"
+	releaseAPI     = userinstall.ReleaseAPI
+	minimumVersion = userinstall.MinimumVersion
 	// programName is the executable, the service and the release archive prefix.
 	programName = "qhost"
 	// manEntry is the main manpage inside the release archive; manPath is where the installer puts it.
@@ -345,31 +344,12 @@ func runSelfUpdate(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 	if updater.ArchiveName("v0.0.0") == "" {
 		return selfUpdateFailure(fmt.Errorf("no release is published for architecture %s", runtime.GOARCH))
 	}
-	ctx := c.Context()
-	if tag == "" {
-		check, err := updater.Check(ctx)
-		if err != nil {
-			return selfUpdateFailure(err)
-		}
-		if !check.UpdateAvailable {
-			return emitSelfUpdate(c, program, version, version, false, false)
-		}
-		tag = check.Latest
-	}
-	target, err := updater.Target(ctx, tag)
+	target, found, err := userinstall.Resolve(c.Context(), updater, version, tag)
 	if err != nil {
-		var te *selfupdate.TargetError
-		if errors.As(err, &te) {
-			return usageFailure(err.Error(), "Run 'qhost update status' to see the latest stable release.")
-		}
-		return selfUpdateFailure(err)
+		return err
 	}
-	if target.Current {
+	if !found {
 		return emitSelfUpdate(c, program, version, version, false, false)
-	}
-	if target.Older {
-		return usageFailure("release "+target.Version+" is older than the running version "+version+"; update never installs an older release",
-			"Run 'qhost update status' to see the latest stable release.")
 	}
 	question := fmt.Sprintf("Update qhost from %s to %s. The service restarts.", version, target.Version)
 	return gate.Run(cobracli.Request{Question: question, Changes: true}, func() error {
@@ -438,14 +418,7 @@ func checkRequirements(prepared *selfupdate.Prepared) error {
 }
 
 // selfUpdateFailure is a failed update or release lookup; the message says whether the installation changed.
-func selfUpdateFailure(err error) error {
-	message := "update: " + err.Error()
-	if errors.Is(err, selfupdate.ErrDevelopmentBuild) {
-		message = "update: self-update is unavailable in a development build; install a tagged release first"
-	}
-	return &cli.Failure{Code: output.CodeRuntime, Message: message, Cause: err,
-		NextStep: "Read the message: the installation is unchanged unless it says otherwise. Fix the cause, then run the command again."}
-}
+func selfUpdateFailure(err error) error { return userinstall.Failure(err) }
 
 func emitSelfUpdate(c *cobra.Command, program *cobracli.Program, previous, current string, updated, restarted bool) error {
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{

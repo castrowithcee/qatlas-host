@@ -731,7 +731,7 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
 	case pageStorage:
-		own = append(own, m.storageHints()...)
+		own = append(own, m.storageFooter()...)
 	case pageAreas:
 		own = append(own, m.areaHints()...)
 	case pageProfiles:
@@ -781,8 +781,8 @@ func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 		return cmd, true
 	}
 	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		// The lists of the pages open nothing.
-		_, handled := l.Update(msg)
+		open, handled := l.Update(msg)
+		m.openStore(open)
 		return nil, handled
 	}
 	return nil, false

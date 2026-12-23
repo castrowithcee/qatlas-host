@@ -3,8 +3,8 @@
    General   Schedule   Host channels  (Storage)  Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
   SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION      
-  ──────────────────────────────────────────────────────────────────────────────
-> Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minut…
+  ─────────────────────────────────────────────────────────────────────────     
+> Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule       
   Host           Host change records  4.0 KiB  -                 none           
   Deploy╔═ Done ═══════════════════════════════════════════════════════╗        
   Deploy║ Cleaned up. 1.0 KiB given back.                              ║ies     

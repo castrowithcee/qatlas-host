@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────
   DIENST         NAME                GRÖßE  AUFBEWAHRUNG
   ──────────────────────────────────────────────────────
-> Host           Usage history     3.0 MiB  raw 24h, mi…
+> Host           Usage history     3.0 MiB  eigene Regel
   Host           Host change rec…  4.0 KiB  keine       
   Deploy system  Action log        2.0 KiB  90d         
   Deploy system  Run history          10 B  50 Einträge 
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-[ u aufräumen ] [ esc Zurück ] [ m Menü ]               
+[ u aufräumen ] [ enter Details ] [ esc Zurück ]        
 [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

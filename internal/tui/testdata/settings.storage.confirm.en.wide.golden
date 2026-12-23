@@ -3,8 +3,8 @@
    General   Schedule   Host channels  (Storage)  Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                                              
-  ──────────────────────────────────────────────────────────────────────────────────────────────                        
-> Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minutes 7d, hours 365d                        
+  ─────────────────────────────────────────────────────────────────────────                                             
+> Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule                                               
   Host           Host change╔═ Clean up stored data ═══════════════════════════════════════╗                            
   Deploy system  Action log ║ ⚠ Delete everything that is older than its retention in      ║                            
   Deploy system  Run history║   every store, and give the space back?                      ║                            

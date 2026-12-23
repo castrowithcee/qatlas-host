@@ -1,0 +1,24 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
+   Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche   Profile                                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  DIENST                 NAME                             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                         
+  ──────────────────────────────────────────────────────────────────────────────────────────────                        
+> Host                   Usa╔═ Gespeicherte Daten ═════════════════════════════════════════╗                            
+  Deploy rootless:alice  Ord║ Was dieser Speicher enthält und wie lange er es aufbewahrt.  ║räge                        
+  Deploy rootless:alice  Sta║                                                              ║gel                         
+                            ║ Dienst            Host                                       ║                            
+                            ║ Name              Usage history                              ║                            
+                            ║ Größe             3.0 MiB                                    ║                            
+                            ║ Ältester Eintrag  2026-10-02 03:04                           ║                            
+                            ║ Aufbewahrung      365d                                       ║                            
+                            ║                   1000 Einträge                              ║                            
+                            ║                   raw 24h, minutes 7d                        ║                            
+                            ║                                                              ║                            
+                            ║ [ enter schließen ]  [ aufräumen ]                           ║                            
+                            ║ n/esc/enter schließen  u aufräumen                           ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/3

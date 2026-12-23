@@ -2,12 +2,12 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule Host channels(Storage)Areas Profiles 
 ────────────────────────────────────────────────────────
-  SERVICE        NAME                 SIZE  RETENTION   
+  SERVICE        NAME                   SIZE  RETENTION 
   ──────────────────────────────────────────────────────
-> Host           Usage history     3.0 MiB  raw 24h, mi…
-  Host           Host change rec…  4.0 KiB  none        
-  Deploy system  Action log        2.0 KiB  90d         
-  Deploy system  Run history          10 B  50 entries  
+> Host           Usage history       3.0 MiB  own rule  
+  Host           Host change recor…  4.0 KiB  none      
+  Deploy system  Action log          2.0 KiB  90d       
+  Deploy system  Run history            10 B  50 entries
                                                         
                                                         
                                                         
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-[ u clean up ] [ esc back ] [ m menu ] [ R reload ]     
-[ q quit ] [ ? help ] [ k actions ]                  1/4
+[ u clean up ] [ enter details ] [ esc back ] [ m menu ]
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]     1/4
