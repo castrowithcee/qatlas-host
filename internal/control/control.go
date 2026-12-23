@@ -1515,6 +1515,8 @@ const (
 	NotifyEventContainerFailed = "container-failed"
 	NotifyEventRecovered       = "recovered"
 	NotifyEventRecoveryFailed  = "recovery-failed"
+	// NotifyEventStoppedOutside is a notice that containers were stopped or removed outside qhost, no failure.
+	NotifyEventStoppedOutside  = "stopped-outside"
 	NotifyEventUpdateAvailable = "update-available"
 )
 

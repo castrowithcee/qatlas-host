@@ -75,7 +75,7 @@ func stackWarning(r stackRow) (kittui.TextID, bool) {
 func stackCounts(rows []stackRow) (running, stopped, paused, updates int) {
 	for _, r := range rows {
 		switch r.state {
-		case stateStopped:
+		case stateStopped, stateStoppedOutside:
 			stopped++
 		case statePaused, stateRollbackPause:
 			paused++
@@ -296,7 +296,7 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 				tone: kittui.StyleWarn, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}
-	return out
+	return append(out, m.outsideHints(rows)...)
 }
 
 // stackLabel is the name of a stack, with its engine where the host has several.

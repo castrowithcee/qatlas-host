@@ -12,8 +12,8 @@
          ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
          ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered       ║
-         ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready  [ ] check-failed ║
-         ║  [ ] resource-limit-near  [ ] recurring-failure  [ ] proposal-submitted                                     ║
+         ║  [ ] recovery-failed  [ ] stopped-outside  [ ] update-available  [ ] patch-available  [ ] not-ready         ║
+         ║  [ ] ready  [ ] check-failed  [ ] resource-limit-near  [ ] recurring-failure  [ ] proposal-submitted        ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
          space ticks; none ticked means all but proposal-submitted                                                      
                                                                                                                         
