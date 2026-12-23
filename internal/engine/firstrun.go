@@ -43,9 +43,10 @@ func (e *Engine) AwaitsFirstRun(name string) error {
 	return err
 }
 
-// FirstRun clears the stopped mark of a stack that a start cannot bring up and starts its run as Trigger does, in one
-// step: no poll comes between the two. That is a stack that was never deployed, or one StartHeld refuses with
-// ErrStartNeedsDeploy. When the run does not start, the mark stays. Every other stack is refused with ErrRanBefore.
+// FirstRun clears the stop marks of a stack that is Down and that a start cannot bring up and starts its run as
+// Trigger does, in one step: no poll comes between the two. That is a stack that was never deployed, or one
+// StartHeld refuses with ErrStartNeedsDeploy. When the run does not start, the marks stay. Every other stack is
+// refused with ErrRanBefore.
 func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 	if e.cfg.Deployer == nil {
 		return RunInfo{}, ErrNoDeployer
@@ -66,7 +67,7 @@ func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 	if err != nil {
 		return RunInfo{}, err
 	}
-	if cur.Stopped == nil {
+	if !cur.Down() {
 		return RunInfo{}, ErrRanBefore
 	}
 	if !cur.NeverDeployed() {
@@ -78,12 +79,21 @@ func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 			return RunInfo{}, ErrRanBefore
 		}
 	}
-	if err := e.MarkStopped([]string{name}, false); err != nil {
+	marks := func(stopped *Hold, outside *OutsideStop) error {
+		return e.update(func(s State) (State, error) {
+			s = normalize(s)
+			c := s.Stacks[name]
+			c.Stopped, c.Outside = stopped, outside
+			s.Stacks[name] = c
+			return s, nil
+		})
+	}
+	if err := marks(nil, nil); err != nil {
 		return RunInfo{}, err
 	}
 	info, err := e.start(b, st, head, TriggerManual, nil)
 	if err != nil {
-		return info, errors.Join(err, e.MarkStopped([]string{name}, true))
+		return info, errors.Join(err, marks(cur.Stopped, cur.Outside))
 	}
 	return info, nil
 }

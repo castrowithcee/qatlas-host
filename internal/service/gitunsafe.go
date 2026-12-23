@@ -28,7 +28,7 @@ func stackStateAnswer(err error) error {
 	case errors.Is(err, engine.ErrPinned):
 		return control.NewError(control.CodePinned, "the stack is pinned; unpin it first")
 	case errors.Is(err, engine.ErrStoppedOutside):
-		return control.NewError(control.CodeStackStopped, "the stack was stopped outside qhost; start it with start first")
+		return control.NewError(control.CodeStackStopped, "the stack was stopped outside qhost; start it with start first, or with deploy when a start asks for it")
 	case errors.Is(err, engine.ErrStackStopped):
 		return control.NewError(control.CodeStackStopped, "the stack was stopped through qhost; start it with start first, or with deploy when it was never deployed")
 	case errors.Is(err, engine.ErrStartNeedsDeploy):
