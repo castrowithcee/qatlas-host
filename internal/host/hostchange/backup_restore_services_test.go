@@ -285,3 +285,15 @@ func md5Of(s string) string {
 	sum := md5.Sum([]byte(s))
 	return hex.EncodeToString(sum[:])
 }
+
+func TestRestoreServicesNamesAHostsFileThatCloudInitManages(t *testing.T) {
+	w := newServicesWorld(t, map[string]string{"/etc/hosts": "10.0.0.5 db.example.test\n"})
+	for content, want := range map[string]bool{"127.0.0.1 localhost\n": false,
+		"# Your system has configured 'manage_etc_hosts' as True.\n127.0.0.1 localhost\n": true} {
+		w.write(t, "/etc/hosts", content)
+		checks, err := CheckRestoreServices(context.Background(), "disk", "0123abcd")
+		if err != nil || len(checks) != 1 || strings.Contains(strings.Join(checks[0].Notes, " "), "cloud-init") != want {
+			t.Errorf("%q: %+v, %v", content, checks, err)
+		}
+	}
+}

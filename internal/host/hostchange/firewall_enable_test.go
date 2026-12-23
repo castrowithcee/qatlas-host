@@ -19,6 +19,7 @@ type enableWorld struct {
 	*fwWorld
 	installed bool // the package ufw is installed
 	on        bool // ufw is turned on
+	started   bool // the unit of ufw was started
 	unit      string
 	iptables  string // answer of iptables -S INPUT
 	orders    []time.Duration
@@ -60,6 +61,8 @@ func (w *enableWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	case len(c.Argv) > 1 && c.Argv[0] == "systemctl":
 		w.calls = append(w.calls, line)
 		w.unit = c.Argv[1] + "d"
+		// The package of Debian enables its unit but does not start it.
+		w.started = slices.Contains(c.Argv, "--now")
 		return nil, nil
 	}
 	return w.fwWorld.Run(ctx, c)
@@ -121,7 +124,7 @@ func (w *enableWorld) enableHost() FirewallHost {
 	h.Env.Run = func(ctx context.Context, name string, args ...string) ([]byte, error) {
 		switch {
 		case name == "systemctl" && args[0] == "is-active" && args[1] == "ufw":
-			if w.on {
+			if w.on && w.started {
 				return []byte("active\n"), nil
 			}
 			return []byte("inactive\n"), errors.New("exit status 3")
@@ -148,7 +151,7 @@ func TestFirewallEnableInstallsOpensSSHAndTurnsOn(t *testing.T) {
 		"env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -o DPkg::Lock::Timeout=600 -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install --no-upgrade -- ufw",
 		"ufw allow 2222/tcp comment 'SSH server'",
 		"ufw default deny incoming",
-		"systemctl enable -- ufw",
+		"systemctl enable --now -- ufw",
 		"ufw --force enable",
 	}
 	if got := w.calls[:5]; !slices.Equal(got, want) {
@@ -187,7 +190,7 @@ func TestFirewallEnableRefusals(t *testing.T) {
 		want string
 	}{
 		"ufw on already": {func(w *enableWorld) {
-			w.installed, w.on = true, true
+			w.installed, w.on, w.started = true, true, true
 			_ = w.setup()
 			_ = os.WriteFile(w.path("etc/ufw/ufw.conf"), []byte("ENABLED=yes\n"), 0o644)
 		}, "already"},

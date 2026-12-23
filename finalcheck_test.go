@@ -300,7 +300,12 @@ func TestFinalCheckGapsDetected(t *testing.T) {
 			return strings.Replace(s, "E2E_HOST: ${{ matrix.host }}", "E2E_HOST: debian", 1)
 		},
 		"sections unused": func(s string) string { return strings.Replace(s, "just test-e2e $SECTIONS", "just test-e2e", 1) },
-		"job not awaited": func(s string) string { return strings.Replace(s, "needs: [part, selinux-vm]", "needs: part", 1) },
+		"selinux-vm not awaited": func(s string) string {
+			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm]", "needs: [part, restore-vm]", 1)
+		},
+		"restore-vm not awaited": func(s string) string {
+			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm]", "needs: [part, selinux-vm]", 1)
+		},
 		"report on every branch": func(s string) string {
 			return strings.Replace(s, " && github.ref == 'refs/heads/main'", "", 1)
 		},

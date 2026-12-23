@@ -74,7 +74,7 @@ var templates = []template{
 	{"qhost-units", "Units and files that qhost writes", ActionRecreate, kindPlain, "the installer, 'deploy-service setup' and 'backup enable' write them again", false},
 	{"firewall-containers", "Firewall rules for containers", ActionRecreate, kindPlain, "the action firewall.containers writes them again", false},
 	{"recipe-tools", "Recipe tools and their files", ActionRecreate, kindPlain, "install the recipe again and take its settings from the old file", false},
-	{"ca-certificates", "System certificate store", ActionRecreate, kindPlain, "update-ca-certificates or update-ca-trust builds it; own CAs come with /usr/local or the anchors folder", false},
+	{"ca-certificates", "System certificate store", ActionRecreate, kindPlain, "update-ca-certificates or update-ca-trust builds it; restore-services brings your own authorities back on your choice", false},
 	{"security-db", "Security baseline of qhost", ActionRecreate, kindPlain, "it records accounts, keys and ports of the old server and would raise alerts here", false},
 	{"journal", "Journal of host changes", ActionSkip, kindPlain, "it shows the old changes as own, and undoing them would write the old state onto this server; keep it as an archive", false},
 	{"description", "Description of the old host", ActionSkip, kindPlain, "it is only read for this comparison", false},

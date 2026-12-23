@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
+	"github.com/castrowithcee/qatlas-host/internal/selinux"
 )
 
 // Limits bound the reading, so a source that hangs holds the backup only for a while.
@@ -64,6 +65,7 @@ func SystemHost(version string, deployPresent func() bool, s backuprun.Settings)
 }
 
 func runSystem(ctx context.Context, name string, args ...string) ([]byte, error) {
+	name, args = selinux.Host{}.KeepDomain(name, args)
 	cmd := exec.CommandContext(ctx, name, args...)
 	cmd.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
 	cmd.WaitDelay = time.Second

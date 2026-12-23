@@ -30,6 +30,16 @@ func (h BackupHost) DescriptionMissing() (bool, error) {
 	return err == nil && cur.Existed && !backuprun.Describes(string(cur.Content)), err
 }
 
+// PackageDomainMissing reports whether the regular backup is switched on with a service an earlier release wrote,
+// whose package list SELinux answers with a denial in the audit log.
+func (h BackupHost) PackageDomainMissing() (bool, error) {
+	if _, err := os.Lstat(h.path(backuprun.ServicePath)); errors.Is(err, fs.ErrNotExist) {
+		return false, nil
+	}
+	cur, err := captureFile(h.path(backuprun.ServicePath))
+	return err == nil && cur.Existed && !backuprun.KeepsPackageDomain(string(cur.Content)), err
+}
+
 // RenewService writes the service of the regular backup anew from its settings and target. It runs as root, from
 // the update that changes what the service does, and returns how to take that back.
 func (h BackupHost) RenewService(ctx context.Context) (undo func(context.Context) error, err error) {

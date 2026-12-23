@@ -276,6 +276,7 @@ func TestDataRulesLeaveOut(t *testing.T) {
 	r := dataRules{admins: []string{"/home/setup"}, volumes: []string{"/srv/volumes"}}
 	for p, out := range map[string]bool{
 		"/home/setup": true, "/home/setup/x": true, "/home/setup2": false, "/root/.ssh/authorized_keys": true, "/root/.ssh/known_hosts": false,
+		"/usr/local/share/ca-certificates/own.crt": true, "/usr/local/share/other": false,
 		"/opt/containerd/x": true, "/usr/local/share/man/man1/qhost-x.1": true, "/usr/local/lib/systemd/system/qhost-hook.service": true,
 		"/home/a/.local/share/docker/volumes": true, "/root/.local/share/docker": true, "/srv/.local/share/docker": false, "/srv/volumes/v": true,
 	} {

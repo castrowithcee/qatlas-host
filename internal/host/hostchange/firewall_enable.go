@@ -110,7 +110,7 @@ func (c *enableChange) commands(preview bool) []Command {
 		cmds = append(cmds, ufwPorts{}.openCommand(p, "tcp", SSHPortReason))
 	}
 	cmds = append(cmds, Command{Argv: []string{"ufw", "default", "deny", "incoming"}},
-		Command{Argv: []string{"systemctl", "enable", "--", ufwPackage}}, Command{Argv: []string{"ufw", "--force", "enable"}})
+		Command{Argv: []string{"systemctl", "enable", "--now", "--", ufwPackage}}, Command{Argv: []string{"ufw", "--force", "enable"}})
 	if preview || c.want != nil {
 		in, _ := json.Marshal(writeInput{Content: c.want})
 		cmds = append(cmds, Command{Argv: []string{stepFileWrite, c.h.listPath()}, Builtin: true, Secret: in, SecretLabel: contentLabel})

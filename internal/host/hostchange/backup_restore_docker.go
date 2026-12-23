@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path"
 	"slices"
@@ -202,7 +203,11 @@ func restoreDockerConfig(ctx context.Context, name string, t backuptarget.Target
 	}
 	full := path.Join(restoreRoot, dockerConfigPath)
 	if c.previous == nil {
-		err = createFile(dockerConfigPath, c.data)
+		if err = createFile(dockerConfigPath, c.data); err == nil {
+			if err = settleNew(ctx, dockerConfigPath); err != nil {
+				err = errors.Join(err, os.Remove(full))
+			}
+		}
 	} else {
 		err = os.WriteFile(full, c.data, 0o644)
 	}

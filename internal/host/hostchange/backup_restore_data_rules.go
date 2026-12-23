@@ -142,6 +142,8 @@ func (r dataRules) leftOut(p string, mode fs.FileMode) string {
 		return "a .ssh that is a link could bring old SSH keys along"
 	case lexicallyUnder(containerdDir, p):
 		return "it belongs to the package of containerd"
+	case certEntry(p):
+		return "a certificate authority is a trust anchor: restore-services brings it back on your choice"
 	case qhostFile(p):
 		return reasonQhost
 	case rootlessDocker(p):

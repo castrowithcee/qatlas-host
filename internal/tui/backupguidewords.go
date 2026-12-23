@@ -136,6 +136,7 @@ var guideKindTexts = map[kittui.TextID][2]string{
 	"gd.kind.WireGuard":              {"WireGuard", "WireGuard"},
 	"gd.kind.own unit":               {"Own systemd units", "Eigene systemd-Units"},
 	"gd.kind.crontab":                {"Crontabs", "Crontabs"},
+	"gd.kind.certificate authority":  {"Certificate authorities", "Zertifizierungsstellen"},
 	"gd.kind.not taken over":         {"Not taken over", "Nicht übernommen"},
 	"gd.kind.state":                  {"State of qhost", "Zustand von qhost"},
 	"gd.kind.vault":                  {"Vault", "Vault"},

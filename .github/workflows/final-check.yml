@@ -246,9 +246,52 @@ jobs:
           go mod download
           just test-selinux "$ROCKY"
 
+  # Disks, network, the identity of a machine, cloud-init and a real restart cannot be simulated in a container, so two
+  # virtual machines of the official cloud image prove the restore of a whole server: one saves, the other is restored.
+  # They run one after the other. About 25 min each.
+  restore-vm:
+    name: restore-vm (${{ matrix.os }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "12G"
+      TEST_TIMEOUT: "15m"
+      TEST_TIMEOUT_E2E: "40m"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [debian, ubuntu, rocky9, rocky10]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install just, QEMU and the SFTP server
+        run: |
+          scripts/install-just
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86 qemu-utils genisoimage openssh-server jq
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Restore of a server in virtual machines
+        env:
+          OS: ${{ matrix.os }}
+        run: |
+          go mod download
+          just test-restore-vm "$OS"
+
   final-check:
     name: final-check
-    needs: [part, selinux-vm]
+    needs: [part, selinux-vm, restore-vm]
     if: always()
     runs-on: ubuntu-latest
     steps:

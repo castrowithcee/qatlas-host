@@ -7,5 +7,5 @@ package cli
 // start step: it relies on the restart of the host service that follows migrate. So do controlAccountTransition and
 // controlProposeAccountTransition, which the deploy service has no use for. stationChannelsTransition needs both
 // accounts and stays out too: a service cannot change the units it started from.
-var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, backupCheckTransition, backupRuntimeTransition, backupOwnHostTransition, backupCredentialsTransition, backupDescriptionTransition, controlAccountTransition, revertUnitTransition,
+var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, backupCheckTransition, backupRuntimeTransition, backupOwnHostTransition, backupCredentialsTransition, backupDescriptionTransition, backupPackageListTransition, controlAccountTransition, revertUnitTransition,
 	controlProposeAccountTransition, stationChannelsTransition}

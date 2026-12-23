@@ -276,3 +276,17 @@ func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {
 		}
 	}
 }
+
+func TestTheRpmPackageListKeepsTheDomainOfTheService(t *testing.T) {
+	s, tg := NewSettings(), target(t, "local", "path=/srv/backup")
+	s.Target = "disk"
+	for _, backend := range []string{"apt", "dnf"} {
+		unit, err := Service(s, tg, PackageList(backend))
+		if err != nil || !KeepsPackageDomain(unit) {
+			t.Errorf("%s: %v, %v", backend, KeepsPackageDomain(unit), err)
+		}
+	}
+	if KeepsPackageDomain("ExecStartPre=/bin/sh -c x packages /out rpm --query --all\n") {
+		t.Error("the unit of an earlier release counted as current")
+	}
+}

@@ -234,7 +234,7 @@ Example:
 Restore accounts and data first, so units find their programs and crontabs their owners.
 
 - Without --confirm it lists every entry and what stays out, and changes nothing (exit code 2); --skip and --add change the choice.
-- Left out by default: sudo rules (admin rights), WireGuard (the old server must be off), the host name, settings of packaged services such as /etc/nginx, and the crontabs of root and of the administrator of the first setup.
+- Left out by default: sudo rules (admin rights), WireGuard (the old server must be off), the host name, settings of packaged services such as /etc/nginx, own certificate authorities (trust anchors), and the crontabs of root and of the administrator of the first setup.
 - A file that differs here stays and is named, unless its package still has it unchanged. Firewall and SSH are not part of it. An agent cannot run it.
 
 Example:
