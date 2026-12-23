@@ -137,10 +137,11 @@ lbl_separation() {
 		in_d=$(docker exec "$host" docker ps -q --filter "network=$net_name" --filter label=com.docker.compose.project=lbl-d)
 		[ -z "$in_b" ] || [ -z "$in_d" ] || fail "the network $net_name holds containers of lbl-b and lbl-d"
 	done
-	# The probe finds what can be reached: the stack itself, and both stacks from the proxy.
+	# The probe finds what can be reached: the stack itself, and lbl-d from the proxy in the network they share.
 	lbl_probe "$b" app | grep -q 'lbl-b 1.0.0' || fail "the probe does not reach lbl-b from itself: $(lbl_probe "$b" app || true)"
+	d_ip=$(docker exec "$host" docker inspect -f '{{(index .NetworkSettings.Networks "qhost-proxy-lbl-d").IPAddress}}' "$d")
+	lbl_probe "$proxy" "$d_ip" | grep -q 'lbl-d 1.0.0' || fail "the probe does not reach lbl-d at $d_ip from the proxy"
 	for ip in $(lbl_ips lbl-d); do
-		lbl_probe "$proxy" "$ip" | grep -q 'lbl-d 1.0.0' || fail "the probe does not reach lbl-d at $ip from the proxy"
 		out=$(lbl_probe "$b" "$ip") && fail "lbl-b reaches lbl-d at $ip: $out"
 	done
 	for name in lbl-d-app-1 "$d"; do
