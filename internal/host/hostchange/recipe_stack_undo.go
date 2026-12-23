@@ -254,7 +254,7 @@ func installsStack(after []recipePartState) bool {
 func unchangedSince(parts []recipePartState) error {
 	for _, ps := range parts {
 		var st fileState
-		if ps.Kind != partFile && ps.Kind != partState || json.Unmarshal(ps.State, &st) != nil || st.After == nil || st.unfinished() {
+		if ps.Kind != partFile && ps.Kind != partState || json.Unmarshal(ps.State, &st) != nil || st.After == nil || st.Left || st.unfinished() {
 			continue
 		}
 		now, err := resultOf(st.Path)

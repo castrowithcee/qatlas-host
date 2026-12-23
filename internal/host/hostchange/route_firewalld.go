@@ -110,6 +110,8 @@ func (h FirewallHost) reasonCommands(open bool, r fromRule) []Command {
 // commands open or close the port for the proxy, in the firewall the rule belongs to.
 func (r routeRule) commands(h FirewallHost, open bool) []Command {
 	switch {
+	case r.OnlyReason:
+		return h.reasonCommands(open, r.Rule)
 	case r.Zone != "":
 		return append(richRuleCommands(r.Zone, r.Layers, open, r.Rule), h.reasonCommands(open, r.Rule)...)
 	case open:

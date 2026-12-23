@@ -156,23 +156,14 @@ func switchParts(oldFiles *recipeFiles, old proxy, newFiles *recipeFiles, target
 // switchStatePart is one part for both changes of the state file: it is captured before and sealed after both, so the
 // undo restores the file once.
 func switchStatePart(old, target proxy, values map[string]string, files *recipeFiles) (recipePart, error) {
+	del, err := stateCommand(stateDelete, old.recipe, "", nil)
+	if err != nil {
+		return recipePart{}, err
+	}
 	set, err := statePlan(stateSet, target.recipe, "", func(ctx context.Context) recipeStateInput {
 		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Revision: files.rec.Revision, Files: files.marks()}
-	})
-	if err != nil {
-		return recipePart{}, err
-	}
-	del, err := statePlan(stateDelete, old.recipe, "", nil)
-	if err != nil {
-		return recipePart{}, err
-	}
-	resolveSet := set.Resolve
-	set.Commands = append(set.Commands, del.Commands...)
-	set.Resolve = func(ctx context.Context) ([]Command, error) {
-		cmds, err := resolveSet(ctx)
-		return append(cmds, del.Commands...), err
-	}
-	return recipePart{partState, set}, nil
+	}, del)
+	return recipePart{partState, set}, err
 }
 
 // switchSentence is what the admin confirms.

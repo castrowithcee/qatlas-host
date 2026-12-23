@@ -40,11 +40,11 @@ func runRestoreStep(path string, input []byte, ops fileOps) error {
 }
 
 func restoreFile(st fileState, ops fileOps) error {
-	if st.Left {
-		return nil
-	}
 	if !st.Existed {
 		return restoreAbsentFile(st)
+	}
+	if st.Left {
+		return nil
 	}
 	dir, name, err := openParentDir(st.Path)
 	if err != nil {
@@ -112,6 +112,9 @@ func restoreAbsentFile(st fileState) error {
 		return err
 	}
 	defer unix.Close(dir)
+	if err := removeUnfinished(dir, st.Path); err != nil || st.Left {
+		return err
+	}
 	return removeCreatedFile(dir, name, st)
 }
 

@@ -98,7 +98,9 @@ func (w *recipeWorld) apt(argv []string) error {
 			}
 		case slicesContains(argv, "remove"):
 			delete(w.installed, p)
-			delete(w.sd.units, demoUnit)
+			if p == "demo-tool" { // the service goes with its own package only
+				delete(w.sd.units, demoUnit)
+			}
 		}
 	}
 	return nil

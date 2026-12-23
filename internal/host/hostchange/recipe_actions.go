@@ -46,7 +46,7 @@ func RegisterRecipeActions(r *Registry, h RecipeHost) error {
 	} {
 		if err := r.Register(Definition{ID: d.id,
 			Plan:    func(args []string, _ []byte) (Plan, error) { return d.plan(args) },
-			Inverse: a.inverseParts}); err != nil {
+			Inverse: a.inverseParts, CutOff: cutOff(a.cutOffParts)}); err != nil {
 			return err
 		}
 	}

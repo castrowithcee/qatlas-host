@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
+	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
 
 // stopped is what ends a run in these tests at one point, like the end of its process: nothing after it runs, but the
@@ -72,19 +73,30 @@ type cutHost struct {
 	root   string
 	action string
 	args   []string
+	secret []byte
 	// noDefault: the action has no deadline of its own.
 	noDefault bool
-	state     func(t *testing.T) string
+	// with, if set, adds to the context of the change.
+	with  func(context.Context) context.Context
+	state func(t *testing.T) string
 }
 
 func (h cutHost) apply(t *testing.T) {
 	t.Helper()
+	if res, err := h.run(t); err != nil || res.Entry.Result != ResultApplied {
+		t.Fatalf("%s: %s: %s %s %v", h.action, res.Entry.Result, res.Entry.Error, res.Entry.CheckError, err)
+	}
+}
+
+func (h cutHost) run(t *testing.T) (Result, error) {
 	if h.r.RevertAfter = 0; h.noDefault {
 		h.r.RevertAfter = 10 * time.Minute
 	}
-	if res, err := h.r.Apply(t.Context(), h.action, h.args, nil); err != nil || res.Entry.Result != ResultApplied {
-		t.Fatalf("%s: %+v %v", h.action, res.Entry, err)
+	ctx := t.Context()
+	if h.with != nil {
+		ctx = h.with(ctx)
 	}
+	return h.r.Apply(ctx, h.action, h.args, h.secret)
 }
 
 // files is every file below root with its rights and content; the lines of a rule file of ufw in a fixed order, because
@@ -94,6 +106,11 @@ func files(t *testing.T, root string) string {
 	out := map[string]string{}
 	err := filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
+			return err
+		}
+		if d.Type() == fs.ModeSymlink {
+			to, err := os.Readlink(p)
+			out[strings.TrimPrefix(p, root)] = "link to " + to
 			return err
 		}
 		data, err := os.ReadFile(p)
@@ -199,6 +216,23 @@ func closeZoneCutHost(t *testing.T, services ...string) cutHost {
 	}}
 }
 
+// changedLines are the lines that only one of two states has.
+func changedLines(before, after string) string {
+	var out strings.Builder
+	was, is := strings.Split(before, "\n"), strings.Split(after, "\n")
+	for _, side := range []struct {
+		mark          string
+		lines, others []string
+	}{{"-", was, is}, {"+", is, was}} {
+		for _, l := range side.lines {
+			if !slices.Contains(side.others, l) {
+				fmt.Fprintf(&out, "%s %s\n", side.mark, l)
+			}
+		}
+	}
+	return out.String()
+}
+
 func sortedLines(s string) string {
 	lines := strings.Split(s, "\n")
 	slices.Sort(lines)
@@ -270,7 +304,17 @@ func restoreSSHCutHost(t *testing.T, before string) cutHost {
 
 var zoneBefore = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<zone>\n  <short>Public</short>\n  <port protocol=\"tcp\" port=\"9443\"/>\n</zone>\n"
 
+// cutHosts are the invented hosts by "<action>" or "<action>, <what is special>".
 func cutHosts() map[string]func(t *testing.T) cutHost {
+	out := deadlineCutHosts()
+	for _, more := range []map[string]func(t *testing.T) cutHost{userCutHosts(), fileCutHosts(), firewallCutHosts(), firewallSetupCutHosts(),
+		reasonCutHosts(), serviceCutHosts(), backupCutHosts(), recipeCutHosts(), stackCutHosts(), vpnCutHosts()} {
+		maps.Copy(out, more)
+	}
+	return out
+}
+
+func deadlineCutHosts() map[string]func(t *testing.T) cutHost {
 	reasons := string(hostfirewall.ReasonsFileContent([]hostfirewall.PortReason{{Port: 443, Protocol: "tcp", Reason: "kept from before"}}))
 	return map[string]func(t *testing.T) cutHost{
 		"ssh.port":                                   func(t *testing.T) cutHost { return portCutHost(t, false, false, false, false) },
@@ -306,22 +350,32 @@ func TestChangeWithADeadlineStopsAnywhere(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			at := 0
 			for more := true; more; at++ {
-				for back, again := 0, true; more && again; back++ {
+				first, step := pairsOf(at)
+				for back, again := first, true; more && again; back += step {
 					h := build(t)
 					before := h.state(t)
 					if more = stopAt(h.r, at, func() { h.apply(t) }); more {
 						again = takeBackStopped(t, h, back)
 						if after := h.state(t); after != before {
-							t.Fatalf("the change stopped at %d, the take-back at %d (%v): before\n%s\nafter\n%s", at, back, again, before, after)
+							t.Fatalf("the change stopped at %d, the take-back at %d (%v):\n%s", at, back, again, changedLines(before, after))
 						}
 					}
 				}
 			}
+			// Before the one command, after it and after the deadline moved.
 			if at < 4 {
 				t.Errorf("only %d points", at)
 			}
 		})
 	}
+}
+
+// pairsOf keeps the pairs of a point of a long change and one of its take-back from growing with the square of its length:
+// late points try only every step-th point of the take-back, each from another first one. TestTakeBackThatStoppedIsRepeated
+// stops the take-back at all of them.
+func pairsOf(at int) (first, step int) {
+	step = 1 + at/2
+	return at % step, step
 }
 
 // takeBackStopped takes the one change of h back that did not finish, first in a process that ends at the point back. It
@@ -363,7 +417,7 @@ func takeBackNow(t *testing.T, r *Runner, id string) Result {
 	t.Helper()
 	res, err := r.RevertDue(t.Context(), id)
 	if err != nil || res.Entry.Result != ResultApplied {
-		t.Fatalf("take-back: %+v %v", res.Entry, err)
+		t.Fatalf("take-back: %s: %s %v; commands %q", res.Entry.Result, res.Entry.Error, err, res.Entry.Commands)
 	}
 	return res
 }
@@ -383,7 +437,7 @@ func TestTakeBackThatStoppedIsRepeated(t *testing.T) {
 					takeBackNow(t, h.r, e.ID)
 				}
 				if after := h.state(t); after != before {
-					t.Fatalf("stopped at %d: before\n%s\nafter\n%s", back, before, after)
+					t.Fatalf("stopped at %d:\n%s", back, changedLines(before, after))
 				}
 			}
 		})
@@ -405,6 +459,8 @@ func TestTakeBackLeavesWhatOthersWroteSince(t *testing.T) {
 		"defaults of ufw":  {func(t *testing.T) cutHost { return enableCutHost(t, true) }, "/etc/default/ufw", "IPV6=no\n"},
 		"zone":             {func(t *testing.T) cutHost { return enableRHELCutHost(t, true, "") }, "/" + zoneFile, "<!-- x --><port port=\"1\"/>"},
 		"list":             {closeCutHost, hostfirewall.PortsFile, "\n\n"},
+		"VPN state":        {vpnSetupCutHost, vpnhub.StatePath, "{}"},
+		"VPN forwarding":   {vpnSetupCutHost, vpnhub.SysctlPath, mine},
 		"restored drop-in": {func(t *testing.T) cutHost { return restoreSSHCutHost(t, "") }, SSHRestoredDropIn, mine},
 	} {
 		t.Run(name, func(t *testing.T) {

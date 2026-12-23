@@ -41,7 +41,7 @@ type TakeoverHost struct {
 
 // RegisterFirewallTakeoverActions adds the two steps of the takeover, reading the host through h.
 func RegisterFirewallTakeoverActions(r *Registry, h TakeoverHost) error {
-	if err := r.Register(Definition{ID: ActionFirewallTakeoverSetup, Plan: h.planSetup, Inverse: h.inverseSetup}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallTakeoverSetup, Plan: h.planSetup, Inverse: h.inverseSetup, CutOff: cutOff(h.cutOffSetup)}); err != nil {
 		return err
 	}
 	return r.Register(Definition{ID: ActionFirewallTakeoverOff, Plan: h.planOff, Inverse: h.inverseOff, CutOff: cutOff(h.sealOff)})
