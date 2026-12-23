@@ -145,6 +145,7 @@ heal           scenario_ready_end
 heal           scenario_repair_end
 heal           scenario_cancel
 heal           demo_leftovers_clean
+heal           scenario_outside_stop
 source-local   scenario_source_local
 source-local   scenario_private_registry
 source-local   scenario_source_files

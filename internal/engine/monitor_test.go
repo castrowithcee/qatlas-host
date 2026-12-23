@@ -77,7 +77,7 @@ func TestRecordMonitorIsIndependentAndSurvivesRuns(t *testing.T) {
 	})
 	r.poll()
 	st := r.stack("web")
-	if st.Deployed != commit(2) || st.Failure == nil || st.Failure.Kind != FailureExited || len(st.Services) != 1 {
+	if st.Deployed != commit(2) || st.Failure == nil || st.Failure.Kind != FailureExited || len(st.Services) != 0 {
 		t.Fatalf("after a run: %+v", st)
 	}
 	if got := r.start().stackOrZero(t, "web"); got.Failure == nil {

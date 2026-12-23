@@ -46,8 +46,8 @@ func runsAnswer(err error) error {
 	return err
 }
 
-// deployStack starts a manual run. A stopped stack is refused, but with a.First one that was never deployed starts its
-// first run.
+// deployStack starts a manual run. A stopped stack is refused, but with a.First one that a start cannot bring up starts
+// its run, see engine.FirstRun.
 func deployStack(ctx context.Context, eng *sourceSet, a control.DeployArgs) (engine.RunInfo, error) {
 	info, err := eng.Trigger(ctx, a.Stack)
 	if !a.First || !errors.Is(err, engine.ErrStackStopped) {
@@ -282,7 +282,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		item.Observe = runningObserve(s, time.Now())
-		item.Window = windowInfo(s.Window)
+		item.Window, item.StoppedOutside = windowInfo(s.Window), outsideInfo(s.Outside)
 		res = append(res, item)
 	}
 	return res

@@ -23,8 +23,8 @@ func (b *ChannelBackend) DeployFirst(ctx context.Context, stack string) (res con
 	return res, err
 }
 
-// deployByPerson rolls the stack out, also one that was bound stopped and never deployed. The approval of a proposal
-// does not go this way.
+// deployByPerson rolls the stack out, also a stopped one that a start cannot bring up. The approval of a proposal does
+// not go this way.
 func deployByPerson(ctx context.Context, b Backend, stack string) (control.DeployResult, error) {
 	res, err := b.Deploy(ctx, stack)
 	var remote *control.Error
