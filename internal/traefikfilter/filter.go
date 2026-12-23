@@ -26,12 +26,8 @@ const (
 
 const (
 	// enableLabel marks the containers the proxy may see.
-	enableLabel = "traefik.enable"
-	// networkLabel names the network the proxy reaches a container over.
-	networkLabel = "traefik.docker.network"
+	enableLabel  = "traefik.enable"
 	projectLabel = "com.docker.compose.project"
-	// proxyProject is the stack of the proxy itself.
-	proxyProject = "traefik"
 )
 
 const (

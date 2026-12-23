@@ -135,6 +135,7 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 		return usageFailure("the proposal cannot be applied: "+shortText(err.Error()), "Reject it with 'sudo qhost proposal reject "+plainText(id)+"'.")
 	}
 	showHostProposal(c.ErrOrStderr(), first.ProposalInfo, content.Action, plan, keys)
+	showLabelNote(c, append([]string{content.Action}, content.Args...))
 	if unconfirmed != nil {
 		return unconfirmed
 	}

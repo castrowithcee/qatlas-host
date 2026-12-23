@@ -13,7 +13,8 @@ Example:
 
 	"route list": `list prints each route: the domain, the certificate (acme or internal), and the target, a service of a stack with its port, or a port on the host.
 
-- It reads the list and changes nothing; it needs no sudo for an administrator of the group qhost.
+- It also shows the Traefik and Caddy labels of the stacks and containers. For a rule in Traefik labels state is active, inactive or unknown, and note says why; a route of qhost is replaced when labels serve its domain, or blocked when labels that do not work take it.
+- It reads only and changes nothing; it needs no sudo for an administrator of the group qhost.
 
 Example:
   qhost route list --output json`,

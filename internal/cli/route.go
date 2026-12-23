@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"path/filepath"
+	"slices"
 
 	"github.com/spf13/cobra"
 
@@ -12,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/routefound"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -21,12 +23,15 @@ import (
 var routeListFile = func() string { return filepath.Join(recipe.StackRoot, routes.ListRel) }
 
 func init() {
-	tools.Register("route.list", func(context.Context, json.RawMessage) (json.RawMessage, error) {
+	tools.Register("route.list", func(ctx context.Context, _ json.RawMessage) (json.RawMessage, error) {
 		if err := hostEnv.requireAdmin(); err != nil {
 			return nil, err
 		}
-		r, err := routeList()
-		return encodeResult(r, err)
+		l, err := readRouteList()
+		if err != nil {
+			return nil, err
+		}
+		return encodeResult(allRoutes(l, foundRoutes(quietCommand(ctx), &notRunning{})), nil)
 	})
 }
 
@@ -53,40 +58,65 @@ func newRouteListCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 		Short: "List the routes from a domain to an app (reads only)",
 		Long: "list prints each route: the domain, the certificate (acme from Let's Encrypt, or internal made by the proxy itself), and\n" +
 			"the target, a service of a stack with its port, or a port on the host. It reads the list in the stacks repository and\n" +
-			"changes nothing. In the table it also lists the Traefik labels (traefik.enable and the rule of each router) and Caddy site\n" +
-			"labels that compose files of stacks and running containers already carry, and running Caddy containers that qhost did not\n" +
-			"set up (with the Caddyfile they read, as far as the container shows it), as found labels: qhost only shows them and never\n" +
-			"replaces or changes them. The Traefik of the recipe reads Traefik labels where its setting stack-labels is on, and a rule in\n" +
-			"them goes before a route for the same domain (qhost help software-recipes). It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
+			"changes nothing. It also lists the Traefik labels (traefik.enable and the rule of each router) and Caddy site labels that\n" +
+			"compose files of stacks and running containers already carry, and in the table running Caddy containers that qhost did not\n" +
+			"set up (with the Caddyfile they read, as far as the container shows it): qhost only shows them and never replaces or\n" +
+			"changes them. The other formats have a row of kind label for each domain of a rule in labels.\n" +
+			"For each rule in Traefik labels state says whether Traefik serves it: active, inactive or unknown, with the reason as a\n" +
+			"fixed word and note as a sentence. active does not say that the app answers. unknown means that qhost cannot tell, for\n" +
+			"example because it cannot read the configuration of a Traefik that it did not install. A route of qhost has the state\n" +
+			"replaced when labels serve its domain, and blocked when labels that do not work take it; it has none otherwise.\n" +
+			"The Traefik of the recipe reads Traefik labels where its setting stack-labels is on, and a rule in them goes before a\n" +
+			"route for the same domain (qhost help software-recipes). It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			r, err := routeList()
+			l, err := readRouteList()
 			if err != nil {
 				return err
 			}
-			if err := output.Encode(c.OutOrStdout(), program.Format(), r); err != nil {
+			found := foundRoutes(c, state)
+			if program.Format() != output.FormatTable {
+				return output.Encode(c.OutOrStdout(), program.Format(), allRoutes(l, found))
+			}
+			own := output.Collection{Columns: append(slices.Clone(routeColumns), "state", "note"), Rows: routeRows(l, found)}
+			if err := output.Encode(c.OutOrStdout(), output.FormatTable, own); err != nil {
 				return err
 			}
-			return printFoundRoutes(c, state, program.Format())
+			return writeFound(c.OutOrStdout(), found.Found)
 		},
 	}
 }
 
-func routeList() (output.Collection, error) {
+func readRouteList() (routes.List, error) {
 	data, err := routes.ReadFile(routeListFile())
 	if err != nil {
-		return output.Collection{}, hostError("route list", err)
+		return routes.List{}, hostError("route list", err)
 	}
 	l, err := routes.Decode(data)
 	if err != nil {
-		return output.Collection{}, hostError("route list", err)
+		return routes.List{}, hostError("route list", err)
 	}
-	out := output.Collection{Columns: []string{"domain", "cert", "kind", "stack", "service", "port"}}
+	return l, nil
+}
+
+var routeColumns = []string{"domain", "cert", "kind", "stack", "service", "port"}
+
+// allRoutes are the routes of qhost and then the rules in labels, in one list.
+func allRoutes(l routes.List, found routefound.Result) output.Collection {
+	return output.Collection{Columns: append(slices.Clone(routeColumns), "state", "reason", "note", "router", "rule", "container", "proxy"),
+		Rows: append(routeRows(l, found), labelRows(found.Found)...)}
+}
+
+func routeRows(l routes.List, found routefound.Result) []output.Row {
+	var out []output.Row
 	for _, r := range l.Routes {
-		out.Rows = append(out.Rows, output.Row{"domain": r.Domain, "cert": r.Cert, "kind": r.Target.Kind,
-			"stack": r.Target.Stack, "service": r.Target.Service, "port": r.Target.Port})
+		row := output.Row{"domain": r.Domain, "cert": r.Cert, "kind": r.Target.Kind, "stack": r.Target.Stack, "service": r.Target.Service, "port": r.Target.Port}
+		if s := found.Route(r.Domain); s.State != "" {
+			row["state"], row["note"] = string(s.State), s.Text()
+		}
+		out = append(out, row)
 	}
-	return out, nil
+	return out
 }
 
 func newRouteAddCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
@@ -107,8 +137,8 @@ func newRouteAddCommand(program *cobracli.Program, secrets *redact.Redactor) *co
 			"service as <service>.<stack>.qhost, so equal service names in two stacks stay apart. A target on the host is reached on\n" +
 			"the gateway of the proxy network (10.213.42.1): qhost opens the port in ufw or firewalld for that network only, with\n" +
 			"the reason \"reverse proxy route to <domain>\", and refuses when neither is on or the host uses that range already. It\n" +
-			"first shows the sentence and the exact commands on standard error; without --confirm it stops there with exit code 2.\n" +
-			"'qhost host undo' takes the change back.\n\n" + routeNote,
+			"first shows the sentence and the exact commands on standard error, and whether labels serve the domain already; without\n" +
+			"--confirm it stops there with exit code 2. 'qhost host undo' takes the change back.\n\n" + routeNote,
 		Args:    cobra.MinimumNArgs(3),
 		Example: "  sudo qhost route add app.example.org stack shop web 8080 --confirm\n  sudo qhost route add admin.example.org host 9000 --confirm",
 		RunE: func(c *cobra.Command, args []string) error {

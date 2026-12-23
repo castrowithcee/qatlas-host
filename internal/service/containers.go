@@ -415,6 +415,7 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 	for _, n := range d.EnvNames {
 		res.EnvNames = append(res.EnvNames, s.ident(n))
 	}
+	res.Traefik = s.traefikCommand(ctx, d, value)
 	return res, fitAnswer(res, "the container details are too large for one answer")
 }
 
