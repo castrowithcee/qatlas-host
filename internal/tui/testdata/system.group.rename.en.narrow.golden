@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   Rename media                                                                  
                                                                                 
-Configurations such as sudoers address a group by its name; they keep the old   
+Configurations such as sudoers address a group by its name. They keep the old   
 name.                                                                           
                                                                                 
            ╔═══════════════════════════════════════════════════════════════════╗

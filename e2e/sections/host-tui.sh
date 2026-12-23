@@ -528,7 +528,7 @@ scenario_tui_services() {
 	step 'a service of qhost is refused with a note and no question'
 	tui_services_mark qhost.service
 	tui_send S
-	tui_wait 'qhost manages it itself' 10
+	tui_wait 'Qatlas Host manages it itself' 10
 	if tui_has "Stop qhost.service"; then fail "a service of qhost was offered a stop: $(tui_screen)"; fi
 
 	step 'Host > Changes undoes the last switch: the service does not start at boot any more'
@@ -699,7 +699,7 @@ scenario_tui_auto_updates() {
 	tui_wait 'Set up automatic updates: security updates only,' 10
 	tui_has 'security updates only, no' && tui_has 'restart?' || fail "the question does not say that the host is not restarted: $(tui_screen)"
 	tui_has "$au_start" || fail "the question does not show the time $au_start of the place: $(tui_screen)"
-	tui_has 'qhost writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
+	tui_has 'Qatlas Host writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
 	if tui_has 'installed now'; then fail "the question offers an installation: $(tui_screen)"; fi
 	tui_send y
 	tui_wait 'Done: Set up automatic updates' 120
@@ -708,7 +708,7 @@ scenario_tui_auto_updates() {
 	docker exec "$host" test -f "$au_dropin" || fail "the setup wrote no $au_dropin"
 	docker exec "$host" test -f "$au_service_dropin" || fail "the setup wrote no $au_service_dropin"
 
-	step 'systemd reports the time of the place for the timer of the run, and the page says set up by qhost'
+	step 'systemd reports the time of the place for the timer of the run, and the page says set up by Qatlas Host'
 	au_cal=$(docker exec "$host" systemctl show -p TimersCalendar "$au_timer") || fail "systemctl show failed: $au_cal"
 	printf '%s' "$au_cal" | grep -qF "$au_start:00" || fail "the timer does not run at $au_start: $au_cal"
 	# days lists the weekdays Monday first (mon,tue,...); systemd leaves the weekday out for all seven and else
@@ -721,7 +721,7 @@ scenario_tui_auto_updates() {
 		printf '%s' "$au_cal" | grep -qF "OnCalendar=$au_day" || fail "the timer does not run on $au_day: $au_cal"
 	fi
 	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
-	tui_wait 'Set up by qhost' 30
+	tui_wait 'Set up by Qatlas Host' 30
 
 	step 'Host > Changes undoes the setup: the files are gone and the timers are as before'
 	tui_page Changes

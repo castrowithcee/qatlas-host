@@ -3,10 +3,10 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                                                     
-  ───────────────────────────────────────────────────────────────────────────────────────────────────                   
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────             
   demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                                           
   demo-web.service    läuft           ja               Demo web server                                                  
-  qhost-hook.service  läuft           ja               von qhost verwaltet, Webhook receiver of qhost                   
+  qhost-hook.service  läuft           ja               von Qatlas Host verwaltet, Webhook receiver of qhost             
 > ssh.service         läuft           ja               OpenBSD Secure Shell server                                      
   demo-idle.service   gestoppt        nein             Demo idle service                                                
                                                                                                                         

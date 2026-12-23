@@ -1,11 +1,11 @@
 ◆ Qatlas Host   ◎ Host ▾                                                                    ⠋ Lauf web-shop 0:42  v1.2.3
 > (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
-      ───────────────────────────────────────────────────────────────                                                   
+      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                                             
+      ─────────────────────────────────────────────────────────────────────                                             
   ▾ ■ Benutzer (3)                                                                                                      
-      ada           1000   ja              ja      unbekannt                                                            
-      ben           1001   ja, ohne qhost  nein    unbekannt                                                            
+      ada           1000   ja                    ja      unbekannt                                                      
+      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                      
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
 │ Primäre Gruppe: ada                                                                                                  │

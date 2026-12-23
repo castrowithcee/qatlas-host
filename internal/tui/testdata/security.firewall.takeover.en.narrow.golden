@@ -5,7 +5,7 @@
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
-│ Who leads it: another tool leads it, qhost only assesses it                  │
+│ Who leads it: another tool leads it, Qatlas Host only assesses it            │
 │ Rules: read                                                                  │
 │ Docker uses: Docker is not installed                                         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
@@ -19,6 +19,6 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
   Press N to take nftables over in two steps, each with its own question. Step 1
   turns ufw on with the rules above while nftables stays on. Step 2 turns       
-  nftables off. If you do not log in anew and confirm within 10m, qhost takes   
+  nftables off. If you do not log in anew and confirm within 10m, Qatlas Host   
 [ n take over firewall ] [ e port reason ] [ esc back ] [ m menu ] [ R reload ] 
 [ q quit ] [ ? help ] [ k actions ]                                             

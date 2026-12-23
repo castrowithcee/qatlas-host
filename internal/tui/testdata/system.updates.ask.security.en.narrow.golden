@@ -2,14 +2,14 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  Automa╔═ Change the host ════════════════════════════════════════════╗05:00   
-  (UTC).║ ⚠ Install the security updates listed below?                 ║        
+  Automa╔═ Change the host ════════════════════════════════════════════╗un at   
+  05:00 ║ ⚠ Install the security updates listed below?                 ║        
         ║                                                              ║        
   The li║ Only these packages are updated, nothing else. This can take ║ince are
   not sh║ several minutes, and the previous versions are not kept, so  ║        
-  This h║ it cannot be undone. Programs that are updated may restart;  ║ntil    
-  then t║ some updates only take effect after the host restarts, and   ║hen the 
-  automa║ this page says so afterwards. The output of the package      ║        
+  This h║ it cannot be undone. Programs that are updated may restart.  ║ntil    
+  then t║ Some updates only take effect after the host restarts, and   ║only    
+  when t║ this page says so afterwards. The output of the package      ║mo.     
         ║ manager shows here while it runs. If another update is       ║        
   PACKAG║ running, it waits up to 10 minutes for it to finish.         ║        
   ──────║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        

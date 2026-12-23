@@ -6,7 +6,7 @@
   ──────────────────────────────────────────────────────────────────────────────
   demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job   
   demo-web.service    läuft           ja               Demo web server          
-> qhost-hook.service  läuft           ja               von qhost verwaltet, Web…
+> qhost-hook.service  läuft           ja               von Qatlas Host verwalte…
   ssh.service         läuft           ja               OpenBSD Secure Shell ser…
   demo-idle.service   gestoppt        nein             Demo idle service        
                                                                                 
@@ -17,8 +17,8 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-  qhost-hook.service ist ein Dienst von qhost. qhost verwaltet ihn selbst (siehe
-  qhost doctor und qhost update), deshalb bietet diese Seite dafür keine Aktion.
+  qhost-hook.service ist ein Dienst von Qatlas Host. Qatlas Host verwaltet ihn  
+  selbst (siehe qhost doctor und qhost update), deshalb bietet diese Seite dafür
+  keine Aktion.                                                                 
 [ enter öffnen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]         
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                     3/5

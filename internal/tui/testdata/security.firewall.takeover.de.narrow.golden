@@ -5,7 +5,7 @@
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
-│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur        │
+│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur  │
 │ Regeln: gelesen                                                              │
 │ Docker nutzt: Docker ist nicht installiert                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯

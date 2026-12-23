@@ -2,12 +2,12 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
  (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
-      ───────────────────────────────────────────────────────────────           
+      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN     
+      ─────────────────────────────────────────────────────────────────────     
   ▾ ■ Benutzer (3)                                                              
-      ada           1000   ja              ja      unbekannt                    
+      ada           1000   ja                    ja      unbekannt              
       be╔═ Host ändern ════════════════════════════════════════════════╗        
->     cl║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║        
+>     cl║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║a       
   ▾ ■ Sy║                                                              ║        
       ro║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║        
       da║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║        

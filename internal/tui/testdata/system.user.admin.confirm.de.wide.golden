@@ -2,20 +2,20 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
-      ───────────────────────────────────────────────────────────────                                                   
+      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                                             
+      ─────────────────────────────────────────────────────────────────────                                             
   ▾ ■ Benutzer (3)                                                                                                      
-      ada           1000   ja              ja      unbekannt                                                            
-      ben           1001   ja, ohne qhost  nein    unbekannt                                                            
->     cleo          1002   nein            nein    unbekannt  media                                                     
+      ada           1000   ja                    ja      unbekannt                                                      
+      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                      
+>     cleo          1002   nein                  nein    unbekannt  media                                               
   ▾ ■ Systemkonten (3)                                                                                                  
-      root          0      nein            nein    unbekannt                                                            
-      daemon        1      nein            nein    unbekannt                                                            
-      nobody        65534  nein            nein    unbekannt                                                            
+      root          0      nein                  nein    unbekannt                                                      
+      daemon        1      nein                  nein    unbekannt                                                      
+      nobody        65534  nein                  nein    unbekannt                                                      
                                                                                                                         
                                                                                                                         
                             ╔═ Host ändern ════════════════════════════════════════════════╗                            
-                            ║ ⚠ cleo zum Administrator mit Zugang zu qhost machen.         ║                            
+                            ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║                            
                             ║                                                              ║                            
                             ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
                             ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            

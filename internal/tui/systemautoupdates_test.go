@@ -54,10 +54,10 @@ func TestAutoUpdatesShowWhatWasFoundAndTheTimeOfThePlace(t *testing.T) {
 		auto pkgmgr.AutoUpdates
 		want []string
 	}{
-		"set up by qhost": {demoAutoOwn(true), []string{"Set up by qhost. They install all updates", "restarts by itself",
+		"set up by Qatlas Host": {demoAutoOwn(true), []string{"Set up by Qatlas Host. They install all updates", "restarts by itself",
 			"start sun at 05:00 (UTC)", "\"Updates of the host\""}},
-		"there without qhost": {demoAutoForeign(), []string{"Already running here without qhost", "unattended-upgrades",
-			"Set before qhost: the daily run is switched on", "Once set up, they start sun at 05:00"}},
+		"there without Qatlas Host": {demoAutoForeign(), []string{"Already running here without Qatlas Host", "unattended-upgrades",
+			"Set before Qatlas Host: the daily run is switched on", "Once set up, they start sun at 05:00"}},
 		"not installed": {demoAutoMissing(), []string{"Not set up. The system's service for them, unattended-upgrades, is not installed"}},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -86,7 +86,7 @@ func TestAutoUpdatesAskInPlainWordsAndRunTheSetup(t *testing.T) {
 	}
 	screen := flat(m.render())
 	for _, want := range []string{"Set up automatic updates: security updates only,",
-		"They start sun at 05:00 (UTC)", "qhost writes three files of its own", "52qhost-unattended-upgrades", "The package unattended-upgrades is not installed. It is installed now"} {
+		"They start sun at 05:00 (UTC)", "Qatlas Host writes three files of its own", "52qhost-unattended-upgrades", "The package unattended-upgrades is not installed. It is installed now"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the confirmation lacks %q:\n%s", want, screen)
 		}

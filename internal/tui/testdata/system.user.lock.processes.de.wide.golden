@@ -9,7 +9,7 @@ Dieser Benutzer hat laufende Prozesse. Sperren lässt sie weiterlaufen, bis sie 
                      ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Laufende Sitzungen ║ offen lassen                                                                                  ▾ ║
                      ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝
-                     offen lassen oder nach dem Sperren alle Prozesse des Benutzers beenden; das Beenden lässt sich     
+                     offen lassen oder nach dem Sperren alle Prozesse des Benutzers beenden: Das Beenden lässt sich     
                      nicht rückgängig machen                                                                            
                                                                                                                         
                                                                                                                         

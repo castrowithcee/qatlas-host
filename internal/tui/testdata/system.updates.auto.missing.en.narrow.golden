@@ -11,8 +11,8 @@
   The list of packages was refreshed 2 days ago. Updates that came out since are
   not shown.                                                                    
   This host needs a restart to use software that is already installed. Until    
-  then the old versions keep running. qhost restarts it by itself only when the 
-  automatic updates are set up to. Asked for by: linux-image-demo.              
+  then the old versions keep running. Qatlas Host restarts it by itself only    
+  when the automatic updates are set up to. Asked for by: linux-image-demo.     
                                                                                 
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                     
   ──────────────────────────────────────────────────────────────────            

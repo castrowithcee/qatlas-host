@@ -18,7 +18,7 @@
 │ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
-│ error: this needs root; quit and run sudo qhost      │
+│ error: this needs root: quit and run sudo qhost      │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                      │

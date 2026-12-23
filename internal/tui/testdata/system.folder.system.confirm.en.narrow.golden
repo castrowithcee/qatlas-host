@@ -5,7 +5,7 @@
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                 │
 │ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
-│ Group ║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║       │
+│ Group ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
 │ Everyo║   read and write, the group read, everyone else nothing.     ║       │
 │ Mode: ║                                                              ║       │
 │ This i║ This is a system path: wrong owners or permissions here can  ║host.  │

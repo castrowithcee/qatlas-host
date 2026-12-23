@@ -4,7 +4,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Automatische Updates                                                                                                  
                                                                                                                         
-Der Host installiert Updates von selbst zur Zeit des Zeitplans. qhost richtet das ein oder übernimmt, was schon da ist. 
+Der Host installiert Updates von selbst zur Zeit des Zeitplans. Qatlas Host richtet das ein oder übernimmt, was schon da
+ist.                                                                                                                    
                                                                                                                         
                               ╔════════════════════════════════════════════════════════════════════════════════════════╗
 > Installieren                ║ nur Sicherheitsupdates                                                               ▾ ║
@@ -14,7 +15,6 @@ Der Host installiert Updates von selbst zur Zeit des Zeitplans. qhost richtet da
                               ╭────────────────────────────────────────────────────────────────────────────────────────╮
   Host von selbst neu starten │ nein                                                                                 ▾ │
                               ╰────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

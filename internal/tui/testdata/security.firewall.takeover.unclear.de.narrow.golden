@@ -5,15 +5,15 @@
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
-│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur        │
+│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur  │
 │ Regeln: gelesen                                                              │
 │ Docker nutzt: Docker ist nicht installiert                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Firewall nach ufw übernehmen ─────────────────────────── nicht übernehmbar ─╮
 │ nftables inet filter input (both): jump demo-chain                           │
-│   -> nicht übernehmbar: qhost kann diese Regel nicht bis zum Ende lesen,     │
-│   etwa einen Sprung in eine andere Kette oder eine Bedingung, die es nicht   │
-│   kennt                                                                      │
+│   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum Ende      │
+│   lesen, etwa einen Sprung in eine andere Kette oder eine Bedingung, die es  │
+│   nicht kennt                                                                │
 │ nftables inet filter input (both): tcp dport 22 accept                       │
 │   -> ufw allow 22/tcp                                                        │
 │ nftables inet filter input (both): tcp dport 443 accept                      │

@@ -15,8 +15,8 @@
   Teste jetzt die Anmeldung: Öffne auf deinem Rechner   
   ein neues Terminal und melde dich mit deinem Schlüssel
   als demo-admin an, zum Beispiel ssh demo-admin@<dieser
-  Host>. qhost wartet hier und geht weiter, sobald diese
-  Anmeldung klappt.                                     
+  Host>. Qatlas Host wartet hier und geht weiter, sobald
+  diese Anmeldung klappt.                               
                                                         
   Bei der ersten Anmeldung muss demo-admin ein neues    
   Passwort wählen. SSH schließt danach eventuell die    

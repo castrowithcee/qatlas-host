@@ -124,7 +124,7 @@ func TestSetupFileEachPasteNeedsItsOwnConfirmationAndListsWhatStaysOpen(t *testi
 		t.Fatalf("ran %q", got)
 	}
 	send(m, "esc")
-	lacks(t, "page", flat(m.render()), "Not done by the setup file", "Entry updates2 (unknown entry", "Parts of qhost: Platform > Areas")
+	lacks(t, "page", flat(m.render()), "Not done by the setup file", "Entry updates2 (unknown entry", "Parts of Qatlas Host: Platform > Areas")
 	pasteFile(t, m, data)
 	if m.modal == nil || len(applyActions(f)) != 2 {
 		t.Fatalf("a third file ran without a question: %q", applyActions(f))
@@ -265,7 +265,7 @@ func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(
 	if m.set.form == nil || m.set.form.kind != formFsProfile {
 		t.Fatalf("no form for the profiles:\n%s", m.render())
 	}
-	lacks(t, "form", flat(m.render()), "Setup from a profile of qhost", "Base", "Role")
+	lacks(t, "form", flat(m.render()), "Setup from a profile of Qatlas Host", "Base", "Role")
 	// The base is preselected, and the first step of the role is Traefik.
 	send(m, "tab", "right")
 	if form := flat(m.render()); !strings.Contains(form, "Role Web host with Docker and Traefik") {
@@ -273,7 +273,7 @@ func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(
 	}
 	send(m, "f2")
 	screen := flat(m.render())
-	lacks(t, "overview", screen, "Setup from a profile of qhost", "Set up the host from the profiles?", "What the profiles ask for:",
+	lacks(t, "overview", screen, "Setup from a profile of Qatlas Host", "Set up the host from the profiles?", "What the profiles ask for:",
 		"- firewall: runs", "- recipes: runs", "Turn on the firewall")
 	fsHasNot(t, "overview", screen, "the setup file", "the file", "Setup from a file", "Give the file")
 	// The firewall waits for a confirmation from a new login: the page says to choose the profiles again.

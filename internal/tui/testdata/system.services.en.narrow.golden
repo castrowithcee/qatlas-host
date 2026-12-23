@@ -6,7 +6,7 @@
   ──────────────────────────────────────────────────────────────────────────────
 > demo-batch.service  failed   when needed  Demo nightly batch job              
   demo-web.service    running  yes          Demo web server                     
-  qhost-hook.service  running  yes          managed by qhost, Webhook receiver …
+  qhost-hook.service  running  yes          managed by Qatlas Host, Webhook rec…
   ssh.service         running  yes          OpenBSD Secure Shell server         
   demo-idle.service   stopped  no           Demo idle service                   
                                                                                 

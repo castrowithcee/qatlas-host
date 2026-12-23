@@ -11,7 +11,7 @@
 │ Firewall: auf diesem System nicht angeboten                                                                          │
 │ Automatische Sicherheitsupdates: auf diesem System nicht angeboten                                                   │
 │ Sperre bei Fehlanmeldungen: auf diesem System nicht angeboten                                                        │
-│ Bereiche von qhost: gewählt                                                                                          │
+│ Bereiche von Qatlas Host: gewählt                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Nächster Schritt                                                                                                      
@@ -28,5 +28,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter Port ändern ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von qhost ] [ esc Zurück ] [ m Menü ]       
+[ enter Port ändern ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von Qatlas Host ] [ esc Zurück ] [ m Menü ] 
 [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                

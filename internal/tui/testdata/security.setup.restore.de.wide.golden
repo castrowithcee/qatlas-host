@@ -12,7 +12,7 @@
 │ Aus einem Backup wiederherstellen: offen                                                                             │
 │ Automatische Sicherheitsupdates: eingeschaltet                                                                       │
 │ Sperre bei Fehlanmeldungen: fail2ban                                                                                 │
-│ Bereiche von qhost: gewählt                                                                                          │
+│ Bereiche von Qatlas Host: gewählt                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Nächster Schritt                                                                                                      
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter aus Backup wiederherstellen ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von qhost ] [ esc Zurück ]  
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                     
+[ enter aus Backup wiederherstellen ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von Qatlas Host ]           
+[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                      

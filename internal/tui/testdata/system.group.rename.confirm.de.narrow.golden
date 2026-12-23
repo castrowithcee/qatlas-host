@@ -9,7 +9,7 @@
       be║ ⚠ Die Gruppe media in studio umbenennen.                     ║        
       cl║                                                              ║        
 >     me║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║        
-      ba║ Namen an und behalten den alten; sie wirken nicht mehr, bis  ║        
+      ba║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║        
   ▾ ■ Sy║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║        
       ro║ Journal und lässt sich rückgängig machen.                    ║        
       da║ $ groupmod -n studio media                                   ║        
