@@ -142,7 +142,7 @@ func TestTheStreamRunsOnlyWhileTheOverviewIsShown(t *testing.T) {
 	f.emit <- sample()
 	take(t, m, sent)
 	screen := m.render()
-	for _, want := range []string{"CPU", "42 %", "Load", "(4 cores)", "Memory", "2.0 GiB / 8.0 GiB", "25 %", "Swap", "/srv/example", "95 %"} {
+	for _, want := range []string{"CPU", "42 %", "Load", "4 cores", "Memory", "2.0/8.0 GiB", "25 %", "Swap", "/srv/example", "95 %"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the screen lacks %q:\n%s", want, screen)
 		}

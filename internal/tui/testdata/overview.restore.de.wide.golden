@@ -3,9 +3,10 @@
   (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Wiederherstellung dieses Hosts ist nicht fertig  weitermachen                                                         
-  Host-Dienst  -                                                                                                        
-  Vorschläge   -                                                                                                        
+> Wiederherstellung dieses Hosts ist nicht  weitermachen                                                                
+  fertig                                                                                                                
+  Host-Dienst                               -                                                                           
+  Vorschläge                                -                                                                           
   Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   Die Auslastung des Hosts kann nicht gelesen werden.                                                                   
   Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -16,18 +17,17 @@
 │                  2                   │ │                  -                  │ │                  0                  │
 ╰──────────────────────────────────────╯ ╰─────────────────────────────────────╯ ╰─────────────────────────────────────╯
   Dienste                                                                                                               
-  Deploy-Dienst  erreichbar                                                                                             
+  Deploy-Dienst                             erreichbar                                                                  
   Hinweise                                                                                                              
-  photo-album  Rollback                                                                                                 
-  demo-stack   ⚠ Warnungen                                                                                              
-  wiki         ⚠ Warnungen                                                                                              
+  photo-album                               Rollback                                                                    
+  demo-stack                                ⚠ Warnungen                                                                 
+  wiki                                      ⚠ Warnungen                                                                 
   Letzte Läufe                                                                                                          
-  web-shop     10-30 15:00  läuft                                                                                       
-  demo-stack   10-30 14:02  erfolgreich                                                                                 
-  web-shop     10-30 12:00  zurückgerollt                                                                               
-  photo-album  10-29 03:10  Rollback fehlgeschlagen                                                                     
-  demo-stack   10-29 02:00  fehlgeschlagen                                                                              
-                                                                                                                        
+  web-shop                                  10-30 15:00  läuft                                                          
+  demo-stack                                10-30 14:02  erfolgreich                                                    
+  web-shop                                  10-30 12:00  zurückgerollt                                                  
+  photo-album                               10-29 03:10  Rollback fehlgeschlagen                                        
+  demo-stack                                10-29 02:00  fehlgeschlagen                                                 
                                                                                                                         
                                                                                                                         
                                                                                                                         
