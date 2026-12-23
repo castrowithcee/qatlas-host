@@ -199,7 +199,7 @@ func TestSetupFileRunsItsRecipesInOrderBeforeThePorts(t *testing.T) {
 	st.Recipes = map[string]recipe.Detection{"tmux": {Status: recipe.Foreign}}
 	m, f := setupModel(t, i18n.English, wideWidth, 120, 1001, &fakeSetup{st: st, login: 24680})
 	pasteFile(t, m, setupFile(t, "firewall:\n  ports: [{port: 443, reason: web}]", "recipes: [traefik, tmux, docker]"))
-	lacks(t, "overview", flat(m.render()), "- recipes: runs", "1. Install docker?", "2. Hand tmux to qhost?", "3. Install traefik?",
+	lacks(t, "overview", flat(m.render()), "- recipes: runs", "1. Install docker?", "2. Hand tmux to Qatlas Host?", "3. Install traefik?",
 		"This host has no deploy service yet", "4. Open port 443")
 	send(m, "y")
 	want := []string{"recipe.install docker", "recipe.take-over tmux", "recipe.install traefik --enable-deploy", "firewall.open 443 tcp web"}

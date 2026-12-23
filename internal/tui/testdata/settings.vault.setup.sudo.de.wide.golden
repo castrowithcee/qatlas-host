@@ -10,7 +10,7 @@
                              ╔═════════════════════════════════════════════════════════════════════════════════════════╗
 > Passphrase wiederholen     ║ ••••••••••••••••••••••••_                                                               ║
                              ╚═════════════════════════════════════════════════════════════════════════════════════════╝
-                             verborgen; später nötig, um den Tresor zu ändern. Der Wiederherstellungsschlüssel öffnet   
+                             verborgen, später nötig, um den Tresor zu ändern. Der Wiederherstellungsschlüssel öffnet   
                              ihn, wenn du sie vergisst                                                                  
                              ╭─────────────────────────────────────────────────────────────────────────────────────────╮
   Öffnet nach einem Neustart╔═ Tresor ändern ══════════════════════════════════════════════╗                         ▾ │

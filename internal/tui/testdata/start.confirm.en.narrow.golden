@@ -9,7 +9,7 @@
   ║                                                  ║  
   ║ Starts the existing containers of the stack,     ║  
   ║ removes the stopped mark and checks the stack.   ║  
-  ║ It creates no containers; a stack that was never ║gs
+  ║ It creates no containers. A stack that was never ║gs
   ║ deployed needs a deploy.                         ║  
   ║                                                  ║  
   ║ [ yes, do it ]  [ enter cancel ]                 ║  

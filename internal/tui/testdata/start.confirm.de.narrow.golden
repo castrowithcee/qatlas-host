@@ -9,7 +9,7 @@
   ║                                                  ║  
   ║ Startet die vorhandenen Container des Stacks,    ║er
   ║ hebt die Markierung „gestoppt“ auf und prüft den ║  
-  ║ Stack. Es entstehen keine neuen Container; ein   ║u…
+  ║ Stack. Es entstehen keine neuen Container. Ein   ║u…
   ║ nie ausgerollter Stack braucht ein deploy.       ║  
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  

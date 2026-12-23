@@ -43,7 +43,7 @@ func TestSelfUpdateKeysAreTheStandardOnes(t *testing.T) {
 func TestSelfUpdateWithoutNewerVersionSaysSo(t *testing.T) {
 	m, f := selfUpdateModel(t, SelfUpdateStatus{Installed: "1.2.0", Latest: "1.2.0"}, nil, "")
 	send(m, "U")
-	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.result, "qhost 1.2.0 is up to date") {
+	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.result, "Qatlas Host 1.2.0 is up to date") {
 		t.Fatalf("modal %v, requests %v, result %q", m.modal != nil, f.reqs, m.result)
 	}
 }
@@ -53,7 +53,7 @@ func TestSelfUpdateInstallsAfterTheQuestionAndOffersToQuit(t *testing.T) {
 		`{"previous":"1.2.0","version":"1.3.0","updated":true,"restarted":true}`)
 	send(m, "U")
 	screen := flat(m.render())
-	for _, want := range []string{"Update qhost from 1.2.0 to 1.3.0?", "downloads a release from GitHub", "deploy service restarts"} {
+	for _, want := range []string{"Update Qatlas Host from 1.2.0 to 1.3.0?", "downloads a release from GitHub", "deploy service restarts"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the question lacks %q:\n%s", want, m.render())
 		}
@@ -66,7 +66,7 @@ func TestSelfUpdateInstallsAfterTheQuestionAndOffersToQuit(t *testing.T) {
 		t.Fatalf("commands %v, want %v", got, wantSelfUpdate)
 	}
 	screen = flat(m.render())
-	for _, want := range []string{"qhost is now at version 1.3.0", "Restart the interface"} {
+	for _, want := range []string{"Qatlas Host is now at version 1.3.0", "Restart the interface"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the result lacks %q:\n%s", want, m.render())
 		}
@@ -134,12 +134,12 @@ func TestRefreshFailureAfterInstallingShowsTheRestartHint(t *testing.T) {
 	b.statusErr = fmt.Errorf("dial: %w", client.ErrNotRunning)
 	load(t, m)
 	screen := flat(m.render())
-	if m.failure != "" || strings.Contains(screen, "error:") || !strings.Contains(screen, "qhost 1.3.0 is installed") {
+	if m.failure != "" || strings.Contains(screen, "error:") || !strings.Contains(screen, "Qatlas Host 1.3.0 is installed") {
 		t.Fatalf("failure %q, screen:\n%s", m.failure, m.render())
 	}
 	b.statusErr = nil
 	load(t, m)
-	if screen = flat(m.render()); !strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "qhost 1.3.0 is installed") {
+	if screen = flat(m.render()); !strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "Qatlas Host 1.3.0 is installed") {
 		t.Fatalf("a good refresh lost the rows or the hint:\n%s", m.render())
 	}
 }

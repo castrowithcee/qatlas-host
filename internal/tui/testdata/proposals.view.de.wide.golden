@@ -18,7 +18,7 @@
   Wirkung bei Anwendung jetzt                                                                                           
                                                                                                                         
     Ordner: /srv/files-example                                                                                          
-    Fall: files (Dateien ohne Repository; ein erster Commit nimmt die aufgeführten Dateien)                             
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
     Rechte werden gesetzt: ja                                                                                           

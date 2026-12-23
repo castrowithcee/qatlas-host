@@ -10,8 +10,8 @@
                             ╔═ Credentials ════════════════════════════════════════════════╗                            
                             ║ ⚠ Delete the credential registry.docker.io?                  ║                            
                             ║                                                              ║                            
-                            ║ Without it qhost works anonymously for this service. The     ║                            
-                            ║ value cannot be recovered.                                   ║                            
+                            ║ Without it Qatlas Host queries this service without login.   ║                            
+                            ║ The value cannot be recovered.                               ║                            
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            

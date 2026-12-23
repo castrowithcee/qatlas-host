@@ -36,7 +36,7 @@ func displayNameModel(t *testing.T, info DisplayNameInfo) (*Model, *fakeRoot) {
 
 func TestDisplayNameShowsTheNameAndSaysChangingNeedsSudo(t *testing.T) {
 	m, _ := displayNameModel(t, DisplayNameInfo{Name: "Shop production"})
-	containsFlat(t, m, "Shop production", "changing it needs sudo")
+	containsFlat(t, m, "Shop production", "Changing it needs sudo")
 }
 
 func TestDisplayNameSetAsksAndRunsTheSetCommandOverSudo(t *testing.T) {

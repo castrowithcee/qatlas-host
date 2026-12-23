@@ -10,7 +10,7 @@
             ╔══════════════════════════════════════════╗
 > Anchor    ║ 01:00_                                   ║
             ╚══════════════════════════════════════════╝
-            HH:MM, the start of the backup; deployment  
+            HH:MM, the start of the backup. Deployment  
             and updates follow                          
             ╭──────────────────────────────────────────╮
   Gap       │ 2h                                       │

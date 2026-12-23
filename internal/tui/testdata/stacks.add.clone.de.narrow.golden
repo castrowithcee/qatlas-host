@@ -11,7 +11,7 @@
     Ordner: /srv/new-example                            
     Fall: clone (der Ordner fehlt oder ist leer und     
     bekommt einen Klon eines Repositorys)               
-    der Ordner fehlt; der nächste vorhandene Ordner ist 
+    der Ordner fehlt. Der nächste vorhandene Ordner ist 
     /srv                                                
     Eigentümer: root, Gruppe: root, Modus: 0755         
     der Dienst kann ihn schreiben: nein                 

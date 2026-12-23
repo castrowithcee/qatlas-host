@@ -9,7 +9,7 @@
          ╚═════════════════════════════════════════════╝
          > ● /srv/example/blog/                         
            ● /srv/example/wiki/                         
-         absolute path; it is only inspected, nothing   
+         absolute path. It is only inspected, nothing   
          changes before the questions                   
          ╭─────────────────────────────────────────────╮
   Stacks │ start                                     ▾ │

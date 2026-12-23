@@ -4,13 +4,13 @@
 ────────────────────────────────────────────────────────────────────────────────
   Filter the system log                                                         
                                                                                 
-The entries are read with sudo qhost logs --full and these values; an empty     
+The entries are read with sudo qhost logs --full and these values. An empty     
 field limits nothing.                                                           
                                                                                 
            ╔═══════════════════════════════════════════════════════════════════╗
 > Service  ║ demo-failing.service_                                             ║
            ╚═══════════════════════════════════════════════════════════════════╝
-           the systemd unit, such as ssh.service or ssh; empty for all services 
+           the systemd unit, such as ssh.service or ssh. Empty for all services 
            ╭───────────────────────────────────────────────────────────────────╮
   Severity │ all                                                             ▾ │
            ╰───────────────────────────────────────────────────────────────────╯

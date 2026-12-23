@@ -8,8 +8,8 @@
 > [ ] mail-relay   3.1      ║ ⚠ Start mail-relay?                                          ║        none                
   [ ] old-tool     -        ║                                                              ║        none                
   [ ] photo-album  2.0.1    ║ Starts the existing containers of the stack, removes the     ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ stopped mark and checks the stack. It creates no containers; ║00      none                
-  [ ] wiki         1.41.0   ║ a stack that was never deployed needs a deploy.              ║        2 warnings          
+  [ ] web-shop     5.2.0, 16║ stopped mark and checks the stack. It creates no containers. ║00      none                
+  [ ] wiki         1.41.0   ║ A stack that was never deployed needs a deploy.              ║        2 warnings          
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            

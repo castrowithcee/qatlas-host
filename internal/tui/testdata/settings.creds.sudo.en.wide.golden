@@ -16,7 +16,7 @@
                 ╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Token         ║ ••••••••••╔═ Set a credential ═══════════════════════════════════════════╗                           ║
                 ╚═══════════║ ⚠ Store the credential registry.registry.example.test-5000?  ║═══════════════════════════╝
-                hidden; the ║                                                              ║                            
+                hidden: the ║                                                              ║                            
                             ║ The service stores the value and never shows it again. A     ║                            
                             ║ credential of that name is replaced.                         ║                            
                             ║ $ sudo qhost credential set --output json --                 ║                            

@@ -16,7 +16,7 @@
              ║  [ ] check-failed  [ ] resource-limit-near (Container nahe an einem Limit)                              ║
              ║  [ ] recurring-failure (wiederkehrend)  [ ] proposal-submitted (Vorschlag)                              ║
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-             Leertaste hakt an; nichts angehakt heißt alle außer proposal-submitted                                     
+             Leertaste hakt an. Nichts angehakt heißt alle außer proposal-submitted                                     
                                                                                                                         
                                                                                                                         
                                                                                                                         

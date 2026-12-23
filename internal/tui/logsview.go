@@ -97,7 +97,7 @@ func (m *Model) logsMeaning(g hostlogs.Group) string {
 	if len(titles) == 0 {
 		return m.text.Lookup(textNoValue)
 	}
-	return strings.Join(titles, "; ")
+	return strings.Join(titles, " · ")
 }
 
 // selectedLogsGroup is the group under the cursor of the summary.

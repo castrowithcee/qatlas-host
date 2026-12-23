@@ -15,7 +15,7 @@
          ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready  [ ] check-failed ║
          ║  [ ] resource-limit-near  [ ] recurring-failure  [ ] proposal-submitted                                     ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-         space ticks; none ticked means all but proposal-submitted                                                      
+         space ticks. None ticked means all but proposal-submitted                                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         

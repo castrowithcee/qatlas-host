@@ -10,7 +10,7 @@
     folder: /srv/new-example                            
     case: clone (the folder is missing or empty and gets
     a clone of a repository)                            
-    the folder is missing; the nearest existing folder  
+    the folder is missing. The nearest existing folder  
     is /srv                                             
     owner: root, group: root, mode: 0755                
     the service can write it: no                        
