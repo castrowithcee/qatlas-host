@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
       Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der Engine system                    
       Konflikt: Der Container demo-web-1 des Projekts demo läuft im Ordner, in der Engine system                        
                                                                                                                         
-[ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]            ↑/↓ Scrollen  35/42
+[ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]           35/42

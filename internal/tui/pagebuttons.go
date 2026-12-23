@@ -38,7 +38,22 @@ func (m *Model) footerHints() []kittui.Hint {
 	rest := slices.DeleteFunc(slices.Clone(m.footer()), func(h kittui.Hint) bool {
 		return slices.ContainsFunc(buttons, func(b kittui.Hint) bool { return b.Action == h.Action })
 	})
-	return append(buttons, rest...)
+	return m.withBack(append(buttons, rest...))
+}
+
+// withBack adds the way back before the keys every screen has, unless a hint already uses its key. Behind a question
+// the key belongs to the question, and the list of the stacks leads nowhere back.
+func (m *Model) withBack(hints []kittui.Hint) []kittui.Hint {
+	covered := m.clogShown() || m.doctorShown() || m.pageFormArea() && m.set.form != nil || m.set.keyOpen || m.stackViewShown()
+	if m.modal != nil && !m.modal.sheet() || m.area == areaStacks && !covered ||
+		slices.ContainsFunc(hints, func(h kittui.Hint) bool { return h.Action == actBack }) {
+		return hints
+	}
+	at := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actMenu || h.Action == actReload })
+	if at < 0 {
+		at = len(hints)
+	}
+	return slices.Insert(hints, at, kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1})
 }
 
 // areaButtons are the actions of the area's own screen, once no page covers it.

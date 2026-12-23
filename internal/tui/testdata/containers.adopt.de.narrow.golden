@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
                                                                                 
   Stacks (1)                                                                    
     legacy-blog (Ordner .)                                                      
-      funktioniert: deploy                                                      
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/26
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/26

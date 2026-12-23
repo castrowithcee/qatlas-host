@@ -839,7 +839,7 @@ scenario_tui() {
 	tui_wait 'Läufe' 10
 	tui_wait_action 'q Beenden' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
-	tui_excerpt 'qhost' 4
+	tui_excerpt 'Qatlas Host' 4
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true

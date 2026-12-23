@@ -1,4 +1,4 @@
-◆ qhost            ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
+◆ Qatlas Host                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
     nicht zurückholen.                                                          
     Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne  
     diese Oberfläche als root oder führe sudo qhost source diff aus.            
-                                                                                
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/21
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/21

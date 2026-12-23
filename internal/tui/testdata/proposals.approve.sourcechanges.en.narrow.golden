@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted  [esc] back
+◆ Qatlas Host                         ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
     interface as root, or run sudo qhost source diff.                           
                                                                                 
     $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm      
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]           19/20
+[ y yes, do it ] [ n/esc/enter cancel ] [ esc back ] [ ? help ] [ k actions ]   

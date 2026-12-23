@@ -238,7 +238,7 @@ func (m *Model) logsExplanationLines(es []hostlogs.Explanation, width int) []str
 }
 
 // logsFooter is the key line of the page.
-func (m *Model) logsFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) logsFooter(own, common []kittui.Hint) []kittui.Hint {
 	p := &m.sys.logs
 	l := p.shown()
 	if l == nil {
@@ -246,7 +246,7 @@ func (m *Model) logsFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	}
 	own = append(own, m.logsHints()...)
 	if !p.showFull {
-		return m.listFooter(l, len(p.sum.Groups), textKeyLogsEntries, append(own, common...), nav)
+		return m.listFooter(l, len(p.sum.Groups), textKeyLogsEntries, append(own, common...))
 	}
 	switch {
 	case l.Searching():
@@ -257,7 +257,7 @@ func (m *Model) logsFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, kittui.Hint{Action: actBack, Label: textKeyLogsSummary, Priority: 1})
 	}
 	own = append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // logsHints are the keys of the page that act now: the filter, and the pages of the full view.

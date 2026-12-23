@@ -135,3 +135,34 @@ func TestEveryMainActionIsInTheFooterOrTheActionOverview(t *testing.T) {
 		}
 	}
 }
+
+// The header names the product without a key, the way back is a button of the footer that a click and esc both take.
+func TestBackIsAButtonOfTheFooterOnly(t *testing.T) {
+	for _, back := range []func(*testing.T, *Model){
+		func(t *testing.T, m *Model) { clickOn(t, m, "[ esc back ]") },
+		func(_ *testing.T, m *Model) { send(m, "esc") },
+	} {
+		m := newTestModel(t, i18n.English, containersBackend(), wideWidth, 40)
+		m.mouseOn = true
+		send(m, "go:runs")
+		if h := headerLine(m); !strings.Contains(h, "Qatlas Host") || strings.Contains(h, "esc") {
+			t.Fatalf("header %q, want the product without a key", h)
+		}
+		before := m.focus()
+		back(t, m)
+		if m.focus() == before {
+			t.Fatalf("back did not leave the content\n%s", m.render())
+		}
+	}
+}
+
+func TestNoFooterNamesTheArrowsToChoose(t *testing.T) {
+	for _, st := range commandStates() {
+		m := commandModel(t, i18n.English, st)
+		for _, h := range m.frameSpec().Footer {
+			if (h.Action == actUp || h.Action == actDown) && h.Label == kittui.TextKeyChoose {
+				t.Errorf("%s: the footer names %s to choose", st.name, h.Action)
+			}
+		}
+	}
+}

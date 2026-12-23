@@ -94,7 +94,7 @@ func ScrollHints() []kittui.Hint {
 }
 
 // ListHints is the key line of a screen that is a list of rows rows: enter opens the marked one.
-func ListHints(list *kittui.List, rows int, enter kittui.TextID, common, nav []kittui.Hint) []kittui.Hint {
+func ListHints(list *kittui.List, rows int, enter kittui.TextID, common []kittui.Hint) []kittui.Hint {
 	if rows == 0 {
 		return common
 	}
@@ -111,7 +111,7 @@ func ListHints(list *kittui.List, rows int, enter kittui.TextID, common, nav []k
 	if list.Query() != "" {
 		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: TextFilterClear})
 	}
-	return append(append(hints, common...), nav...)
+	return append(hints, common...)
 }
 
 // ExplainID is the text of the sentence of an action.

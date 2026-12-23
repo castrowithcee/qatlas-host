@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
     Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.           
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                    
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal 
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/20
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/20

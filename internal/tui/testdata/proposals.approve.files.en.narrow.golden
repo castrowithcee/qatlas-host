@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
     the service can write it: no                                                
     permissions are set: yes                                                    
                                                                                 
-[ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ]          
-[ k actions ]                                                  ↑/↓ scroll  18/46
+[ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ esc back ]        
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/46

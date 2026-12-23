@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
@@ -43,5 +43,5 @@
       Concerns: hook-1                                  
                                                         
   Routes that go along (1)                              
-    demo.example.org leads to the service web           
-[ n/esc/enter close ] [ ? help ] [ k actions ]     41/59
+[ n/esc/enter close ] [ esc back ] [ ? help ]           
+[ k actions ]                          ↑/↓ scroll  40/59

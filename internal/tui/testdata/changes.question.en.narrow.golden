@@ -1,4 +1,4 @@
-◆ qhost      ⠋ Run web-shop 19:00:30  v1.2.3  [esc] back
+◆ Qatlas Host            ⠋ Run web-shop 19:00:30  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks(Changes)Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
     mail-relay/.env  modified                           
                                                         
   shop, shop-worker  /srv/stacks-example                
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
-[ k actions ]                          ↑/↓ scroll  18/33
+[ y yes, do it ] [ n/esc/enter cancel ] [ esc back ]    
+[ ? help ] [ k actions ]               ↑/↓ scroll  18/33

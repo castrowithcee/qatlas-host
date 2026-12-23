@@ -1,4 +1,4 @@
-◆ qhost                                                ⠋ Lauf web-shop 19:00:30  v1.2.3  ● nicht committet  [esc] Zurück
+◆ Qatlas Host                                                        ⠋ Lauf web-shop 19:00:30  v1.2.3  ● nicht committet
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks(Änderungen)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   Andere Dateien  /srv/stacks-example                                                                                   
     README.md  geändert                                                                                                 
                                                                                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]                             ↑/↓ Scrollen  19/24
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]              ↑/↓ Scrollen  19/24

@@ -120,7 +120,7 @@ func (m *Model) systemBack(msg tea.KeyPressMsg) tea.Cmd {
 }
 
 // systemFooter is the key line of the System area.
-func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) systemFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.sys
 	var own []kittui.Hint
 	if m.stepsPages() {
@@ -132,21 +132,21 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 		if s.changes.Searching() {
 			return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 		}
-		return append(append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
-			common...), nav...)
+		return append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
+			common...)
 	case !s.loaded:
 		return append(own, common...)
 	case s.page == pageFolders:
 		return append(append(own, m.foldersFooter()...), common...)
 	case s.page != pageUsers && s.page != pageGroups:
-		return m.readPageFooter(own, common, nav)
+		return m.readPageFooter(own, common)
 	case s.page == pageUsers:
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyNewUser, Priority: 3})
 		if _, ok := m.selectedUser(); ok {
 			own = append(own, kittui.Hint{Action: actEdit, Label: textKeyChange, Priority: 3},
 				kittui.Hint{Action: actRemove, Label: textKeyDelete, Priority: 3})
 		}
-		return m.listFooter(s.userList, len(s.users), textKeyChange, append(own, common...), nav)
+		return m.listFooter(s.userList, len(s.users), textKeyChange, append(own, common...))
 	}
 	own = append(own, kittui.Hint{Action: actAdd, Label: textKeyNewGroup, Priority: 3})
 	if _, ok := m.selectedGroup(); ok {
@@ -154,7 +154,7 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRename, Label: textKeyRename, Priority: 3},
 			kittui.Hint{Action: actRemove, Label: textKeyDelete, Priority: 3})
 	}
-	return m.listFooter(s.groupList, len(s.groups), textKeyMembers, append(own, common...), nav)
+	return m.listFooter(s.groupList, len(s.groups), textKeyMembers, append(own, common...))
 }
 
 // systemPosition is the position text of the header.
@@ -167,24 +167,24 @@ func (m *Model) systemPosition() string {
 }
 
 // readPageFooter is the key line of a System page that reads its own data.
-func (m *Model) readPageFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) readPageFooter(own, common []kittui.Hint) []kittui.Hint {
 	switch m.sys.page {
 	case pageChanges:
-		return m.changesFooter(own, common, nav)
+		return m.changesFooter(own, common)
 	case pageLog:
-		return m.hostLogFooter(own, common, nav)
+		return m.hostLogFooter(own, common)
 	case pageProposals:
-		return m.hostProposalFooter(own, common, nav)
+		return m.hostProposalFooter(own, common)
 	case pageUpdates:
-		return m.updatesFooter(own, common, nav)
+		return m.updatesFooter(own, common)
 	case pageStations:
-		return m.stationFooter(own, common, nav)
+		return m.stationFooter(own, common)
 	case pageServices:
-		return m.servicesFooter(own, common, nav)
+		return m.servicesFooter(own, common)
 	case pageLogs:
-		return m.logsFooter(own, common, nav)
+		return m.logsFooter(own, common)
 	case pageResources:
-		return m.resourcesFooter(own, common, nav)
+		return m.resourcesFooter(own, common)
 	}
 	return append(own, common...)
 }

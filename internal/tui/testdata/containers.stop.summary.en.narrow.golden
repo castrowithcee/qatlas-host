@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded  v1.2.3
+◆ Qatlas Host    ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded  v1.2.3
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ n/esc/enter close ] [ ? help ] [ k actions ]                        ↑/↓ scroll
+[ n/esc/enter close ] [ esc back ] [ ? help ] [ k actions ]           ↑/↓ scroll

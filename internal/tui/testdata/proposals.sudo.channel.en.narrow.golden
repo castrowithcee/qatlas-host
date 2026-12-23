@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+2 Runs Containers(Proposals)| Credentials +4›       
 ────────────────────────────────────────────────────────
@@ -36,5 +36,5 @@
                                                         
                                                         
                                                         
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
-[ k actions ]                                 ↑/↓ scroll
+[ y yes, do it ] [ n/esc/enter cancel ] [ esc back ]    
+[ ? help ] [ k actions ]                      ↑/↓ scroll

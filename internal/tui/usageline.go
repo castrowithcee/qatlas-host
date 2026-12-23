@@ -108,6 +108,9 @@ func (m *Model) setUsageValues(snap hostmetrics.Snapshot) {
 		charset = kittui.CharsetASCII
 	}
 	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
+	for i := range m.usage.values {
+		m.usage.values[i].Label = m.usage.values[i].Short
+	}
 }
 
 // feedUsage shows a measurement of the host service in the line. The disk is the root file system, which is

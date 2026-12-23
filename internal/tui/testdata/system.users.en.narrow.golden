@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ m menu ]          
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                 ↑/↓ choose  1/6
+[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ esc back ]        
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                  1/6

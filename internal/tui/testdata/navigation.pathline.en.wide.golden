@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
 >  Host ▾ ›[Users ▾]                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
@@ -10,5 +10,5 @@
 │ Home: /home/ada                                                                                                      │
 │ Primary group: ada                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ tab zone ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]  
-[ k actions ]                                                                     enter open or confirm  ↑/↓ choose  1/6
+[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ tab zone ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                                                      enter open or confirm  1/6

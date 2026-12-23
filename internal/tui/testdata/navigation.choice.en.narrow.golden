@@ -1,4 +1,4 @@
-◆ qhost   ◎ Host ▾           ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host   ◎ Host ▾     ⠋ Run web-shop 0:42  v1.2.3
 >(Users)Groups Folders Proposals Changes Log Updates +2›
 ────────────────────────────────────────────────────────
       NAME       UID    ADMIN            DOCKER  LOGIN  
@@ -11,4 +11,4 @@
 │ Primary group: ada                                   │
 ╰──────────────────────────────────────────────────────╯
 [ n new user ] [ e/enter change ] [ d delete ]          
-[ / search ] [ q quit ] [ ? help ] [ k actions ]        
+[ / search ] [ esc back ] [ ? help ] [ k actions ]      

@@ -1,4 +1,4 @@
-◆ qhost                                                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
+◆ Qatlas Host                                                            ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Scrollen
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen

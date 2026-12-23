@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +4›     
 ────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
                                                         
                                                         
 [ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]   ↑/↓ Scrollen

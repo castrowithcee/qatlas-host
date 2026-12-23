@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   read                                                                          
     target:   host-b (the name the control station gives it; nothing proves it) 
   Move check:                                                                   
-[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ] ↑/↓ scroll  19/23
+[ y continue ] [ n/esc/enter cancel ] [ esc back ] [ ? help ] [ k actions ]     

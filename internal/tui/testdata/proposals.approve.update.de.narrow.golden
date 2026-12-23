@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
     Schritte: Die neue Version wird geholt, der Stack wird gestoppt und         
     gesichert, wenn er Backup-Regeln hat, die Änderung der .env-Datei wird      
     committet und gepusht, dann wird der Stack gestartet und geprüft. Ein       
-    Schritt, der fehlschlägt, wird zurückgesetzt.                               
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/23
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/23

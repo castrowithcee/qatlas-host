@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
@@ -44,4 +44,4 @@
     Pfade, die von einer Variable ohne Wert abhängen, daher sind sie nicht geprüft: ${DATA}/db                          
       Hier kann sich eine Sperre verbergen, der Umzug ist daher erst nach der Prüfung klar.                             
     Firewall-Ports: Die Liste ließ sich nicht lesen, oder der Host hat keine.                                           
-[ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]                                                        ↑/↓ Scrollen
+[ n/esc/enter schließen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]                                         ↑/↓ Scrollen

@@ -346,12 +346,12 @@ func (m *View) Escape(msg tea.KeyPressMsg) {
 }
 
 // Footer is the key line of the area.
-func (m *View) Footer(common, nav []kittui.Hint) []kittui.Hint {
+func (m *View) Footer(common []kittui.Hint) []kittui.Hint {
 	if m.open {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 		return append(append(append([]kittui.Hint{back}, m.Hints()...), common...), tuiparts.ScrollHints()...)
 	}
-	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(m.controlHostHints(), common...), nav)
+	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(m.controlHostHints(), common...))
 }
 
 // Scroll moves the open view by a scroll key; it leads to the tab line from the top.

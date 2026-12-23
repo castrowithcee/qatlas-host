@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
     der Unit dieses Programms neu zu starten.                                   
                                                                                 
   Wirkung bei Anwendung jetzt                                                   
-    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet,
-[ y freigeben ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]       19/23
+[ y freigeben ] [ n/esc/enter schließen ] [ esc Zurück ] [ ? Hilfe ]            
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/23

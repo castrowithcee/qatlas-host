@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
  [Overview]Host Security Backups Monitoring Software Network Deployment Platform
   (Overview)  Proposals                                                         
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   photo-album  rollback                                                         
   Recent runs                                                                   
   web-shop  10-30 15:00  running                                                
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                     
+[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

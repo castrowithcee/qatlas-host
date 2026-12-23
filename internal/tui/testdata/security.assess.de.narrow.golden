@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
   (Bewertung)  SSH   Firewall   Auffälligkeiten   Ersteinrichtung               
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ Behebung: qhost führt die Host-Änderung ssh.harden mit sudo aus, nach deiner │
 │ Bestätigung. Du kannst sie unter Host > Änderungen rückgängig machen.        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ F beheben ] [ y akzeptieren ] [ m Menü ] [ R Neu laden ] [ q Beenden ]        
-[ ? Hilfe ] [ k Aktionen ]                                         ↑/↓ Auswählen
+[ F beheben ] [ y akzeptieren ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]       
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                        

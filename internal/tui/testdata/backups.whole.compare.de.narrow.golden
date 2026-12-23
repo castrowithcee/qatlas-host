@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:00  v1.2.3
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
                                                                                 
   Was passt                                                                     
     - disk /: up to 3.0 GiB saved, 80.0 GiB free                                
-[ y Plan übernehmen ] [ c Teile wählen ] [ n/esc/enter schließen ] [ ? Hilfe ]  
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/25
+[ y Plan übernehmen ] [ c Teile wählen ] [ n/esc/enter schließen ]              
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]                    ↑/↓ Scrollen  18/25

@@ -1,4 +1,4 @@
-◆ qhost                                                ⠋ Lauf web-shop 19:00:30  v1.2.3  ● nicht committet  [esc] Zurück
+◆ Qatlas Host                                                        ⠋ Lauf web-shop 19:00:30  v1.2.3  ● nicht committet
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks(Änderungen)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ /srv/stacks-example                                                                                                  │
 │ + committet diese Dateien als einen Commit, pusht ihn bei einem Ordner mit Remote und rollt den Stack aus.           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ + committen ] [ a alle bereiten ] [ N Ordner ] [ enter Dateien ] [ / Suchen ] [ space markieren ] [ m Menü ]          
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                              ↑/↓ Auswählen  1/7
+[ + committen ] [ a alle bereiten ] [ N Ordner ] [ enter Dateien ] [ / Suchen ] [ space markieren ] [ esc Zurück ]      
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                  1/7

@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+2 Runs Containers(Proposals)| Credentials +4›       
 ────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
       warning secrets-env-not-ignored: secrets.env is   
       not listed in .gitignore                          
 [ y yes, do it ] [ w with a remote ]                    
-[ n/esc/enter cancel ] [ ? help ] [ k actions ]    34/55
+[ n/esc/enter cancel ] [ ? help ] [ k actions ]         
