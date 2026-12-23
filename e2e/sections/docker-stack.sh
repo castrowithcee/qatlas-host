@@ -3,8 +3,9 @@
 # the test recipe test-stack shows its plan without a change, then software install writes its files to
 # /srv/qhost/stacks, which qhost creates as a local source, the deploy service commits them and the stack runs with its
 # setting and its secret (the secret is in secrets.env, not in Git). Removing stops the stack, removes the files with a
-# commit and keeps secrets.env. Installed again with the same settings the stack runs again; the source is released
-# afterwards, so later sections see the host as before.
+# commit and keeps secrets.env. A start brings the stack back with its data after its containers were removed, and
+# refuses once the source changed it, until a deploy rolls it out. Installed again with the same settings the stack runs
+# again; the source is released afterwards, so later sections see the host as before.
 # Needs install: the host service and the release with the recipe; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -58,6 +59,22 @@ recipe_stack_stopped() {
 	[ -z "$(recipe_stack_containers)" ] && stack_free test-stack
 }
 
+# recipe_stack_marker prints the file the test keeps in the volume of the test stack.
+recipe_stack_marker() {
+	docker exec "$host" sh -ec "docker cp '$1':/data/marker - | tar -xO"
+}
+
+# recipe_stack_mounted succeeds when the running container of the test stack has the volume at /data.
+recipe_stack_mounted() {
+	recipe_stack_running && docker exec "$host" sh -ec "docker inspect -f '{{range .Mounts}}{{.Destination}}{{end}}' $(recipe_stack_containers) | grep -qx /data"
+}
+
+# recipe_stack_down stops the test stack through qhost and then removes its containers and network by hand.
+recipe_stack_down() {
+	out=$(qd stack stop test-stack --yes) || fail "stack stop of test-stack failed: $out"
+	docker exec "$host" docker compose -p test-stack down >/dev/null 2>&1 || fail 'cannot take the containers of the stack away'
+}
+
 scenario_software_stack() {
 	stack_dir=/srv/qhost/stacks/test-stack
 	# binding /srv/qhost/stacks writes the stack folders drop-in of the deploy service, and source remove keeps the
@@ -96,6 +113,31 @@ scenario_software_stack() {
 	printf '%s\n' "$files" | grep -q 'secrets.env' && fail "the secret is in Git: $files"
 	recipe_stack_git log -p | grep -q "$stack_token" && fail 'the secret is in the history of the stack source'
 	qd --output json source list | grep -q '"path": *"/srv/qhost/stacks"' || fail 'the source /srv/qhost/stacks is not bound'
+
+	step 'a start creates the removed containers from what was rolled out, keeps existing ones and the data'
+	docker exec "$host" sh -ec "cd '$stack_dir' && sed -i 's/^    restart: unless-stopped$/&\n    volumes:\n      - data:\/data/' compose.yaml && printf 'volumes:\n  data:\n' >>compose.yaml" ||
+		fail 'cannot give the test stack a volume'
+	recipe_stack_git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Give the test stack a volume' || fail 'cannot commit the volume'
+	recipe_stack_wait 'the stack to run with its volume' 180 recipe_stack_mounted
+	id=$(recipe_stack_containers)
+	docker exec "$host" sh -ec "echo kept >/tmp/e2e-marker && docker cp /tmp/e2e-marker '$id':/data/marker && rm /tmp/e2e-marker" || fail 'cannot write into the volume'
+	out=$(qd stack stop test-stack --yes) || fail "stack stop of test-stack failed: $out"
+	out=$(qd stack start test-stack --yes) || fail "stack start of the stopped test-stack failed: $out"
+	[ "$(recipe_stack_containers)" = "$id" ] || fail 'the start replaced an existing container'
+	recipe_stack_down
+	out=$(qd stack start test-stack --yes) || fail "stack start without containers failed: $out"
+	recipe_stack_running || fail 'the stack does not run with its rolled out version after the start'
+	[ "$(recipe_stack_marker "$(recipe_stack_containers)")" = kept ] || fail 'the start lost the data of the volume'
+
+	step 'a start refuses to create containers of a stack the source changed since, a deploy rolls it out'
+	recipe_stack_down
+	recipe_stack_git -c user.name='E2E Root' -c user.email=root.qhoste2e.test revert --no-edit HEAD >/dev/null || fail 'cannot take the volume out again'
+	if out=$(qd stack start test-stack --yes); then fail "stack start created containers of a changed stack: $out"; fi
+	printf '%s' "$out" | grep -qF 'qhost stack deploy' || fail "the refused start does not name the deploy: $out"
+	[ -z "$(docker exec "$host" docker ps -aq --filter label=com.docker.compose.project=test-stack)" ] || fail 'the refused start created a container'
+	out=$(qd stack deploy test-stack) || fail "stack deploy of the stopped test-stack failed: $out"
+	recipe_stack_wait 'the stack to run after the deploy' 180 recipe_stack_running
+	docker exec "$host" docker volume rm test-stack_data >/dev/null || fail 'cannot remove the volume of the test'
 
 	step 'a compose.yaml changed by hand stays unless the change that shows it is chosen, and the undo brings it back'
 	compose=$stack_dir/compose.yaml
