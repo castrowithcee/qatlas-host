@@ -121,6 +121,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actACL:            {onFolders},
 	actApprove:        {onProposals, onHostProposals, onInbox},
 	actHostReboot:     {onUpdates},
+	actRebootList:     {onUpdates},
 	actReject:         {onProposals, onHostProposals, onInbox},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations}, actStationAccess: {onStations},

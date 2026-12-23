@@ -2,15 +2,15 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Automatische Updates                                                                                                  
-  Laufen hier schon ohne Qatlas Host, über den Dienst des Systems unattended-upgrades. Beim Übernehmen bleibt dieser    
-  Dienst in Gebrauch, und Qatlas Host legt seine eigenen Einstellungen darüber. Dateien des Systems bleiben unverändert.
-  Vor Qatlas Host eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer apt-daily-upgrade.timer ist active.       
-  Nach dem Einrichten starten sie so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und
-  dem Deployment kommt.                                                                                                 
+  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                                               
+  Die Paketliste der Quelle demo-baseos ist noch nicht geladen. Mit l auffrischen.                                      
                                                                                                                         
-  Die Paketliste der Quelle demo-baseos ist noch nicht geladen, daher ist nicht bekannt, welche Updates verfügbar sind. 
-  Auf einem neuen Server ist das normal. Drücken Sie l, um die Liste aufzufrischen.                                     
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

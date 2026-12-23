@@ -96,6 +96,8 @@ const (
 	actDiagnose kittui.ActionID = "diagnose"
 	// actHostReboot restarts the host from Host > Updates.
 	actHostReboot kittui.ActionID = "hostreboot"
+	// actRebootList lists the packages that ask for the restart on Host > Updates.
+	actRebootList kittui.ActionID = "rebootlist"
 	// actSaveLog saves the lines a log view holds as a file.
 	actSaveLog kittui.ActionID = "savelog"
 	// actBackup and actCompose open the backup and the compose file forms in the stack detail.
@@ -314,5 +316,6 @@ func updatesKeys() []kittui.Action {
 	return []kittui.Action{act(actUpdatesRefresh, kittui.LevelLetter, textKeyUpdRefresh, "l"),
 		act(actUpdatesInstall, kittui.LevelLetter, textKeyUpdInstall, "I"),
 		act(actUpdatesSecurity, kittui.LevelLetter, textKeyUpdSecurity, "s"),
-		act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B")}
+		act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B"),
+		act(actRebootList, kittui.LevelLetter, textKeyRebootList, "p")}
 }

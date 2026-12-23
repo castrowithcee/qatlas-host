@@ -49,6 +49,7 @@ var keyNotes = []keyNote{
 	{actOpenPort, "Opens a port of the stack that the firewall blocks.", "Gibt einen Port des Stacks frei, den die Firewall sperrt."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
+	{actRebootList, "Lists the packages that ask for the restart of the host, one per line.", "Listet die Pakete, die den Neustart des Hosts verlangen, je eines pro Zeile."},
 	{actHostReboot, "Restarts the whole host after you confirm. Every service and stack stops while it restarts.", "Startet den ganzen Host nach Ihrer Bestätigung neu. Alle Dienste und Stacks stoppen, während er neu startet."},
 	{actServiceStart, "Starts the marked service now.", "Startet den markierten Dienst jetzt."},
 	{actServiceStop, "Stops the marked service now.", "Stoppt den markierten Dienst jetzt."},

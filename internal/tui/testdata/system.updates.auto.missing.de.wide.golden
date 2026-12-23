@@ -2,16 +2,9 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Automatische Updates                                                                                                  
-  Nicht eingerichtet. Der Dienst des Systems dafür, unattended-upgrades, ist nicht installiert. Das Einrichten          
-  installiert ihn nach deiner Bestätigung.                                                                              
-  Nach dem Einrichten starten sie so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und
-  dem Deployment kommt.                                                                                                 
-                                                                                                                        
-  Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.                     
-  Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten       
-  Versionen. Qatlas Host startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind.      
-  Verlangt von: linux-image-demo.                                                                                       
+  Automatische Updates sind nicht eingerichtet.                                                                         
+  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
+  Neustart nötig für 1 Paket.                                                                                           
                                                                                                                         
   PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
   ──────────────────────────────────────────────────────────────────────────                                            
@@ -36,5 +29,12 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ l Liste auffrischen ] [ I alle einspielen ] [ s Sicherheit einspielen ] [ B Host neu starten ]                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ l Liste auffrischen ] [ I alle einspielen ] [ s Sicherheit einspielen ] [ p Neustart-Pakete ] [ B Host neu starten ]  
 [ e automatische Updates ] [ / Suchen ] [ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]         
