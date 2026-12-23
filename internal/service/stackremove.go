@@ -252,7 +252,7 @@ func listedTarget(ref stackRef) (removeTarget, error) {
 // goneTarget takes a stack the engine only remembers. Its folder goes too unless another stack has it now or it
 // was the root of the source, where nobody can tell any more what was the stack's.
 func goneTarget(src *source, name string, state engine.StackState) (removeTarget, error) {
-	list, err := stacks.Load(src.conf.Path)
+	list, err := src.load()
 	if err != nil {
 		return removeTarget{}, control.NewError(control.CodeUnreadable, "the stack folder cannot be read, so it is not certain whether the stack is gone; nothing was removed")
 	}

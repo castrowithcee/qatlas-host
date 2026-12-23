@@ -22,6 +22,12 @@ func (s *sourceSet) add(c sourceConfig, conf sourcesConfig, rev configfile.Revis
 			return nil, errors.New("the engine state of the source cannot be written")
 		}
 	}
+	// Who binds the folder confirmed the stacks it holds now, whatever the limits say.
+	if list, err := stacks.Load(c.Path); err == nil {
+		if err := src.eng.Confirm(list...); err != nil {
+			return nil, errors.New("the engine state of the source cannot be written")
+		}
+	}
 	conf.Sources = append(slices.Clone(conf.Sources), c)
 	if _, err := s.store.SaveIfUnchanged(conf, rev); err != nil {
 		err = errors.New("the source configuration cannot be written")

@@ -77,7 +77,7 @@ func (s *inspectService) handleFolderCommit(ctx context.Context, raw json.RawMes
 	if err := plan.ignore.Apply(root); err != nil {
 		return nil, control.NewError(control.CodeInvalid, "the .gitignore of the folder could not be written: "+printable(err.Error()))
 	}
-	commit, err := src.eng.CommitChanges(ctx, a.Head, paths, committer(a.SudoUID), false)
+	commit, err := commitFolder(ctx, src, a, paths)
 	if err != nil {
 		if !s.headMoved(ctx, src, a.Head) {
 			_ = plan.ignore.Revert(root)
@@ -89,6 +89,19 @@ func (s *inspectService) handleFolderCommit(ctx context.Context, raw json.RawMes
 		res.Committed[i] = shown(p, false)
 	}
 	return res, nil
+}
+
+// commitFolder commits the folder. Its stack counts as confirmed, so no limit holds it back.
+func commitFolder(ctx context.Context, src *source, a control.SourceFolderCommitArgs, paths []string) (string, error) {
+	list, err := src.load()
+	if err != nil {
+		return "", err
+	}
+	list = slices.DeleteFunc(list, func(st stacks.Stack) bool { return st.Folder != a.Folder })
+	if err := src.eng.Confirm(list...); err != nil {
+		return "", err
+	}
+	return src.eng.CommitChanges(ctx, a.Head, paths, committer(a.SudoUID), false)
 }
 
 // pathsIn are the files a commit of the planned folder holds once it lies at folder in a source.

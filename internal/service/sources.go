@@ -2,7 +2,6 @@ package service
 
 import (
 	"bytes"
-	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -252,6 +251,9 @@ type sourceSet struct {
 	keys     *credentials.Store
 	git      Git
 	store    *configfile.Store[sourcesConfig]
+	// limits are the limits for the stacks Git brings in; limitsMu serializes setting them.
+	limits   *configfile.Store[stackLimitsConfig]
+	limitsMu sync.Mutex
 	// engine is what every source's engine starts from; StateDir, Source, Lock, Refs and Logger are its own.
 	engine engine.Config
 	log    *slog.Logger
@@ -276,6 +278,9 @@ func openSources(stateDir string, keys *credentials.Store, git Git, tmpl engine.
 		git = realGit{}
 	}
 	s := &sourceSet{stateDir: stateDir, keys: keys, git: git, store: store, engine: tmpl, log: log}
+	if err := s.openLimits(); err != nil {
+		return nil, err
+	}
 	if err := migrateLegacy(stateDir, store, log); err != nil {
 		return nil, err
 	}
@@ -504,93 +509,6 @@ func (s *sourceSet) start(src *source) {
 			s.log.Error("engine stopped", "source", src.conf.ID, "error", err)
 		}
 	}()
-}
-
-// stackRef is a stack of the working copy of a source.
-type stackRef struct {
-	src *source
-	st  stacks.Stack
-}
-
-// resolution is who owns which stack name across the sources.
-type resolution struct {
-	// all are the stacks of every readable working copy in source order, owned or not; owned are those that
-	// own their name, by name.
-	all, owned []stackRef
-	// owner maps a name to its source, also a name only a source's state still deploys.
-	owner map[string]*source
-	// blocked maps a source to its stacks whose name another source owns, with the reason.
-	blocked map[*source]map[string]string
-	// readable counts the sources whose working copy could be read.
-	readable int
-}
-
-// resolve decides the owner of every stack name. Compose separates containers, networks and volumes by project
-// name only, so a name is deployed from one source alone. A source competes for a name it lists, and for one
-// its state still has deployed and not removed, so a working copy that cannot be read for a while loses
-// nothing. The deployed stack wins, then one that has run, and among equals the source bound first. The
-// decision rests on the persisted state and the source order alone, so it is the same after a restart.
-func (s *sourceSet) resolve() resolution {
-	r := resolution{owner: map[string]*source{}, blocked: map[*source]map[string]string{}}
-	type candidate struct {
-		src  *source
-		rank int
-		st   *stacks.Stack
-	}
-	cands := map[string][]candidate{}
-	for _, src := range s.sources() {
-		snap, _ := src.eng.Snapshot()
-		rank := func(name string) int {
-			st := snap.State.Stacks[name]
-			switch {
-			case st.Deployed != "":
-				return 2
-			case st.LastRun != nil || snap.Active[name] != "":
-				return 1
-			}
-			return 0
-		}
-		list, err := stacks.Load(src.conf.Path)
-		if err == nil {
-			r.readable++
-		}
-		listed := map[string]bool{}
-		for i := range list {
-			st := &list[i]
-			listed[st.Name] = true
-			r.all = append(r.all, stackRef{src, *st})
-			cands[st.Name] = append(cands[st.Name], candidate{src, rank(st.Name), st})
-		}
-		for name, st := range snap.State.Stacks {
-			if !listed[name] && st.Deployed != "" && !st.Removed {
-				cands[name] = append(cands[name], candidate{src, 2, nil})
-			}
-		}
-	}
-	for name, cs := range cands {
-		best := cs[0]
-		for _, c := range cs[1:] {
-			if c.rank > best.rank {
-				best = c
-			}
-		}
-		r.owner[name] = best.src
-		if best.st != nil {
-			r.owned = append(r.owned, stackRef{best.src, *best.st})
-		}
-		for _, c := range cs {
-			if c.src == best.src || c.st == nil {
-				continue
-			}
-			if r.blocked[c.src] == nil {
-				r.blocked[c.src] = map[string]string{}
-			}
-			r.blocked[c.src][name] = fmt.Sprintf("the stack folder %s already uses the name %s; this stack is not "+
-				"deployed while that name is taken: give one of them another Compose project name", best.src.conf.Path, name)
-		}
-	}
-	slices.SortStableFunc(r.owned, func(a, b stackRef) int { return cmp.Compare(a.st.Name, b.st.Name) })
-	return r
 }
 
 // ownedStacks returns the stacks that own their name, by name; CodeNoRepo without a source or when no working

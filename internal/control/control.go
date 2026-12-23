@@ -48,6 +48,9 @@ func HostEndpoint() localipc.ServiceEndpoint {
 const (
 	MaxRequestBytes  = 64 << 10
 	MaxResponseBytes = 1 << 20
+	// MaxStacksResponseBytes is what a client accepts and the deploy service sends: a status and a stack list with as
+	// many stacks as the limits allow need more than MaxResponseBytes, the budget of every other answer.
+	MaxStacksResponseBytes = 4 << 20
 
 	// ReadTimeout bounds how long one request may take from its first byte to its end of line.
 	ReadTimeout = 10 * time.Second
@@ -276,6 +279,8 @@ type EngineStatus struct {
 	RemoteHead string         `json:"remote_head,omitempty"`
 	Sources    []SourceStatus `json:"sources"`
 	Stacks     []StackStatus  `json:"stacks"`
+	// Limits are the limits for the stacks Git brings in; nil from a service that has none.
+	Limits *StackLimits `json:"limits,omitempty"`
 }
 
 // StackStatus is the engine's view of one stack. Source is the id of the stack folder it comes from.
