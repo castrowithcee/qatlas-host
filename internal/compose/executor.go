@@ -109,6 +109,11 @@ func (x *Executor) Pull(ctx context.Context, st stacks.Stack, log Logger) error 
 
 // Up starts the stack detached and removes containers of services that are gone.
 func (x *Executor) Up(ctx context.Context, st stacks.Stack, log Logger) error {
+	return x.upWith(ctx, st, log, "--remove-orphans")
+}
+
+// upWith creates and starts containers with the networks that the stack shares with the proxy.
+func (x *Executor) upWith(ctx context.Context, st stacks.Stack, log Logger, flags ...string) error {
 	st, settle, err := x.withLabels(ctx, st, log)
 	if err != nil {
 		return err
@@ -116,7 +121,7 @@ func (x *Executor) Up(ctx context.Context, st stacks.Stack, log Logger) error {
 	if err := x.EnsureProxyNetwork(ctx, st, log); err != nil {
 		return err
 	}
-	if err := x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--remove-orphans"); err != nil {
+	if err := x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", append([]string{"up", "-d"}, flags...)...); err != nil {
 		return err
 	}
 	settle()
