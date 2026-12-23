@@ -131,3 +131,14 @@ func TestProfilesPageNamesTheRecipesThatDifferAndWhereToSetThemUp(t *testing.T) 
 		}
 	}
 }
+
+func TestProfilesPageNamesAnAreaThatIsOffInBothLanguages(t *testing.T) {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "purpose area deploy is off", i18n.German: "Zweckbereich deploy ist aus"} {
+		m, _ := driftModel(t, lang, &fakeCompare{res: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
+			drift("areas", profile.StatusDiffers, profile.AreaOff+"deploy")}}})
+		m.set.profilePage.eff.Blocks = []profile.Source{{Block: "areas", Layer: profile.LayerBase}}
+		if text := strings.Join(m.driftLines("areas", 400), " "); !strings.Contains(text, want) {
+			t.Errorf("%q is missing in %q", want, text)
+		}
+	}
+}

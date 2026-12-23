@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
@@ -62,8 +64,8 @@ func (m *Model) driftLines(block string, width int) []string {
 	case profile.StatusDiffers:
 		if id, known := driftTexts[d.Message]; known {
 			text = t.Lookup(id)
-		} else if block == "recipes" {
-			text = m.recipeDrift(d.Message)
+		} else if block == "recipes" || block == "areas" {
+			text = m.namedDrift(d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
 		if len(d.Steps) == 0 {
@@ -79,13 +81,15 @@ func (m *Model) driftLines(block string, width int) []string {
 	return m.wrapped(detailIndent+2, style, text, width)
 }
 
-// recipeDrift translates the differences of the recipes; the reason why one has no step is left to the Software page.
-func (m *Model) recipeDrift(message string) string {
+// namedDrift translates the differences that end in a name, of recipes and areas; the reason why a recipe has no step
+// is left to the Software page.
+func (m *Model) namedDrift(message string) string {
 	parts := strings.Split(message, "; ")
 	for i, p := range parts {
 		parts[i] = kittui.Escape(p)
 		for prefix, id := range map[string]kittui.TextID{profile.RecipeMissing: textDriftRecipeMissing,
-			profile.RecipeForeign: textDriftRecipeForeign, profile.RecipeByHand: textDriftRecipeByHand} {
+			profile.RecipeForeign: textDriftRecipeForeign, profile.RecipeByHand: textDriftRecipeByHand,
+			profile.AreaOff: textDriftAreaOff, profile.AreaNeedsDocker: textDriftAreaDocker} {
 			if name, ok := strings.CutPrefix(p, prefix); ok {
 				name, _, _ = strings.Cut(name, " (")
 				parts[i] = m.text.Lookup(id, kittui.Escape(name))
@@ -113,10 +117,18 @@ func (m *Model) askDrift() {
 		return
 	}
 	t := m.text
+	lead := []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}}
+	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
+	}
 	m.askHost(hostAsk{id: step.Action, args: step.Args,
 		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
-		lead:     []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}},
-		then:     func(bool) tea.Cmd { return m.loadPage(true) }}, nil)
+		lead:     lead,
+		then: func(bool) tea.Cmd {
+			// A step can show or hide an area of the interface.
+			m.readChoice()
+			return m.loadPage(true)
+		}}, nil)
 }
 
 // profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.
@@ -152,6 +164,8 @@ const (
 	textDriftRecipeMissing      kittui.TextID = "drift.recipe.missing"
 	textDriftRecipeForeign      kittui.TextID = "drift.recipe.foreign"
 	textDriftRecipeByHand       kittui.TextID = "drift.recipe.byhand"
+	textDriftAreaOff            kittui.TextID = "drift.area.off"
+	textDriftAreaDocker         kittui.TextID = "drift.area.docker"
 	textKeyProfileApply         kittui.TextID = "key.profileapply"
 	textAskDrift                kittui.TextID = "ask.drift"
 	textWhatDrift               kittui.TextID = "what.drift"
@@ -175,6 +189,8 @@ func profileDriftEnglish() map[kittui.TextID]string {
 		textDriftRecipeMissing:      "recipe %s is missing",
 		textDriftRecipeForeign:      "recipe %s is there without qhost",
 		textDriftRecipeByHand:       "recipe %s is set up under Software > Recipes",
+		textDriftAreaOff:            "purpose area %s is off",
+		textDriftAreaDocker:         "purpose area %s needs Docker first: install the recipe docker under Software > Recipes",
 		textKeyProfileApply:         "match host",
 		textAskDrift:                "Bring %s on this host to the profile of the layer %s?",
 		textWhatDrift:               "This is one change of the host. The page then compares again and offers the next difference.",
@@ -199,6 +215,8 @@ func profileDriftGerman() map[kittui.TextID]string {
 		textDriftRecipeMissing:      "Rezept %s fehlt",
 		textDriftRecipeForeign:      "Rezept %s ist ohne qhost vorhanden",
 		textDriftRecipeByHand:       "Rezept %s wird unter Software > Rezepte eingerichtet",
+		textDriftAreaOff:            "Zweckbereich %s ist aus",
+		textDriftAreaDocker:         "Zweckbereich %s braucht zuerst Docker: Rezept docker unter Software > Rezepte installieren",
 		textKeyProfileApply:         "Host angleichen",
 		textAskDrift:                "%s auf diesem Host an das Profil der Ebene %s angleichen?",
 		textWhatDrift:               "Das ist eine einzelne Änderung am Host. Danach vergleicht die Seite neu und bietet die nächste Abweichung an.",

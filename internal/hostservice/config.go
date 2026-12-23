@@ -66,6 +66,8 @@ type Config struct {
 	HookSetUp func() bool
 	// DeploySetUp says the deploy service of the system engine is set up; nil means it is not.
 	DeploySetUp func() bool
+	// DeployPresent says any deploy service is set up, also one of a rootless engine; nil means none is.
+	DeployPresent func() bool
 	// Hooks lists the webhooks the receiver has, as ID, stack and instance without any hash, from its configuration,
 	// which everybody may read; nil means it has none.
 	Hooks func() ([]control.ProposalHookRemove, error)
