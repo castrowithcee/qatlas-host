@@ -9,9 +9,8 @@
 # matches. A timer switched off by hand is a difference again: the Overview names it, and Platform > Profiles brings the
 # host back after its question. The undo of both changes leaves the host as it was. A profile with the recipe tmux, which
 # the image has without qhost, and the area deploy, switched off, is two differences with their steps; apply takes tmux
-# over and switches the area on, and the undo of both brings the differences back. A host without a deploy service shows
-# the step that sets it up first; the section does not run that one and stands in the unit file of the service, so that
-# the area has nothing to set up. The section sets the host without a profile folder as it started, with the
+# over and switches the area on, and the undo of both brings the differences back. While the unit of the deploy service is
+# set aside, the step names its setup too; the section does not run that one. The section sets the host without a profile folder as it started, with the
 # folder and the files it found put back.
 # scenario_profile_source proves the profile source: a Git repository as a folder on the host and one with a remote on
 # the git server of the environment. The host service reads both, shows a new state as a deviation of the layer that took
@@ -24,7 +23,7 @@
 # Sourced by run.sh; defines only functions and constants.
 
 pf_dir=/etc/qhost/profile pf_save=/var/tmp/e2e-profile-before
-pf_state=/var/tmp/e2e-profile-state-before pf_unit=/etc/systemd/system/qhost-deploy.service
+pf_state=/var/tmp/e2e-profile-state-before pf_unit=/usr/local/lib/systemd/system/qhost-deploy.service
 pf_files='/etc/qhost/areas.json /etc/qhost/recipes.json'
 
 # pf_prepare keeps the folder that was found, with its files, and leaves the host without an assignment.
@@ -54,8 +53,8 @@ pf_keep_state() {
 		done" || fail 'cannot keep the files of the areas and the recipes'
 }
 
-# pf_restore_state puts those files back, or removes them when they were not there, and removes the stand-in of the
-# deploy service; it does nothing without a kept state.
+# pf_restore_state puts those files back, or removes them when they were not there, and the unit of the deploy service
+# when it is set aside; it does nothing without a kept state.
 pf_restore_state() {
 	docker exec "$host" sh -c "
 		[ -d '$pf_state' ] || exit 0
@@ -63,7 +62,7 @@ pf_restore_state() {
 			rm -f \"\$p\"
 			if [ -e \"$pf_state/\${p##*/}\" ]; then cp -a \"$pf_state/\${p##*/}\" \"\$p\"; fi
 		done
-		if [ -e '$pf_state/stand-in' ]; then rm -f '$pf_unit'; fi
+		if [ -e '$pf_state/unit' ]; then mv '$pf_state/unit' '$pf_unit'; fi
 		rm -rf '$pf_state'" || true
 }
 
@@ -147,13 +146,11 @@ pf_recipes_areas() {
 	as_admin "printf 'format: 1\nrecipes:\n  - tmux\nareas:\n  - deploy\n' >~/e2e-profile-host.yaml" || fail 'cannot write the invented profile'
 	as_admin 'sudo qhost area off deploy' >/dev/null || fail 'cannot turn the area deploy off'
 	out=$(as_admin 'sudo qhost profile assign base ~/e2e-profile-host.yaml --confirm 2>&1') || fail "profile assign failed: $out"
-	if ! docker exec "$host" test -f "$pf_unit"; then
-		out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
-		printf '%s' "$out" | jq -e '.[] | select(.block == "areas") | .steps[0].args == ["deploy", "--enable-deploy"]' >/dev/null ||
-			fail "the area on a host without a deploy service is not planned with its setup: $out"
-		docker exec "$host" sh -c "printf '# stand-in of the section profiles\n' >'$pf_unit' && touch '$pf_state/stand-in'" ||
-			fail 'cannot stand in the unit of the deploy service'
-	fi
+	docker exec "$host" mv "$pf_unit" "$pf_state/unit" || fail 'cannot set the unit of the deploy service aside'
+	out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
+	docker exec "$host" mv "$pf_state/unit" "$pf_unit" || fail 'cannot put the unit of the deploy service back'
+	printf '%s' "$out" | jq -e '.[] | select(.block == "areas") | .steps[0].args == ["deploy", "--enable-deploy"]' >/dev/null ||
+		fail "the area on a host without a deploy service is not planned with its setup: $out"
 	out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
 	printf '%s' "$out" | jq -e '.[] | select(.block == "recipes") | .status == "differs" and .steps[0].action == "recipe.take-over" and .steps[0].args == ["tmux"]' >/dev/null ||
 		fail "qhost profile compare does not name tmux as a difference with its step: $out"
