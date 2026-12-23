@@ -731,6 +731,9 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
 	case pageStorage:
+		if _, ok := s.storeList.Selected(); ok && m.storageReady() {
+			own = append(own, kittui.Hint{Action: actEnter, Label: textKeyDetails})
+		}
 		own = append(own, m.storageHints()...)
 	case pageAreas:
 		own = append(own, m.areaHints()...)
@@ -785,8 +788,10 @@ func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 		return cmd, true
 	}
 	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		// The lists of the pages open nothing.
-		_, handled := l.Update(msg)
+		open, handled := l.Update(msg)
+		if open != "" && m.set.page == pageStorage {
+			m.openStore(open)
+		}
 		return nil, handled
 	}
 	return nil, false

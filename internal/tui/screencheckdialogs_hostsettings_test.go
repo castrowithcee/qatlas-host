@@ -29,6 +29,7 @@ func settingsDialogCases() []screenCase {
 		{id: "title:title.notifyedit", window: true, backend: settingsBackend, open: dialog(seq(toNotify, keys("down", "e"))...)},
 		{id: "title:title.schedule", window: true, backend: settingsBackend, open: dialog(seq(toSchedule, retype("02:30"), keys("f2"))...)},
 		{id: "title:title.storageclean", window: true, backend: storageBackend, open: dialog(seq(toStorage, keys("u"))...)},
+		{id: "title:title.storageentry", window: true, backend: storageBackend, open: dialog(seq(toStorage, keys("enter"))...)},
 		{id: "title:title.vaultunlock", window: true, backend: vaultBackend(lockedStrict), open: dialog(seq(toHostNotify, keys("$"))...)},
 		{id: "title:title.vaultchange", window: true, backend: vaultBackend(control.VaultStatusResult{State: control.VaultOpen}),
 			open: dialog(seq(toHostNotify, keys("$"))...)},
