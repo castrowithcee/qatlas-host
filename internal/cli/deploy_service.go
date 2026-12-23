@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -26,6 +27,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 )
 
 // stateDir names the credential store of the deploy service; tests replace it.
@@ -134,7 +136,7 @@ func newDeployRunCommand() *cobra.Command {
 			}
 			cfg.Sizes, deployer.Space = sizes, sizes.Warn
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.EventDir, cfg.HeavyLine = target.socket, target.engine, target.hookDir, target.eventDir, heavy.DefaultName
-			return service.Run(ctx, log, withStationChannels(cfg))
+			return runDeployService(ctx, log, withStationChannels(cfg))
 		},
 	}
 	cmd.Flags().StringVar(&instance, "instance", "", "run the instance for the rootless engine of this user")
@@ -144,6 +146,28 @@ func newDeployRunCommand() *cobra.Command {
 		"socket of the container engine for every Docker access of the service")
 	timing.addFlags(cmd)
 	return cmd
+}
+
+// runDeployService runs the service; the one of the system engine serves the socket for the proxy beside it.
+func runDeployService(ctx context.Context, log *slog.Logger, cfg service.Config) error {
+	if cfg.Engine == control.EngineSystem {
+		defer serveProxySocket(ctx, cfg.DockerSocket, log)()
+	}
+	return service.Run(ctx, log, cfg)
+}
+
+// serveProxySocket runs the filter through which the proxy reads containers, beside the service: when it fails,
+// the service goes on. The returned function stops it and waits.
+func serveProxySocket(ctx context.Context, engineSocket string, log *slog.Logger) (stop func()) {
+	ctx, cancel := context.WithCancel(ctx)
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		if err := traefikfilter.Serve(ctx, traefikfilter.Dir, engineSocket, log); err != nil {
+			log.Error("the socket for the proxy is not served; routes from labels are missing", "error", err)
+		}
+	}()
+	return func() { cancel(); <-done }
 }
 
 // hostBackupOff returns the function that tells whether the host switched backups off for all stacks. A file

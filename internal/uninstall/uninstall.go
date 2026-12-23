@@ -23,6 +23,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 )
 
 // The units, users and groups of the two services.
@@ -194,7 +195,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir)
 	out = append(append(out, stationRunnerUnits()...), stationPermissions, deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
-		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir,
+		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir, deploysetup.ProxySocketTmpfilesConf, traefikfilter.Dir,
 		control.StationShell)
 	for _, a := range control.StationAccounts() {
 		out = append(append(out, a.TmpfilesConf()), stationDirs(a)...)

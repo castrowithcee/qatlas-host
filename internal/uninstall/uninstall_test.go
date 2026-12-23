@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -62,7 +63,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/etc/tmpfiles.d/qhost-events.conf",
 		"/var/spool/qhost-events/system",
 		"/etc/tmpfiles.d/qhost-stations.conf",
-		"/run/qhost-stations",
+		"/run/qhost-stations", "/etc/tmpfiles.d/qhost-traefik.conf", "/run/qhost-traefik",
 		"/usr/local/bin/qhost-control-shell",
 		"/etc/tmpfiles.d/qhost-control.conf",
 		"/run/qhost-control",
@@ -90,7 +91,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 49 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 51 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -265,7 +266,7 @@ func TestUninstallLeavesALinkForSudoThatIsNotItsOwn(t *testing.T) {
 
 // isDirectoryTarget reports whether the target is a directory or a socket path that newHost fills by hand.
 func isDirectoryTarget(p string) bool {
-	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.StationsDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
+	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.StationsDir || p == traefikfilter.Dir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
 }
 
 func tree(t *testing.T, root string) []string {
@@ -306,7 +307,7 @@ func apply(t *testing.T, f *fakeHost, purge bool, keep ...string) Plan {
 func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool) {
 	t.Helper()
 	targets := Targets(purge, testPages)
-	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir}
+	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir, traefikfilter.Dir}
 	for _, a := range control.StationAccounts() {
 		dirs = append(dirs, stationDirs(a)...)
 	}

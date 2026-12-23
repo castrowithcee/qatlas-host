@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 )
 
 // planFolders adds the removal of what the webhook receiver, the drop folders for events and the channels for the
@@ -20,12 +21,12 @@ import (
 // so a folder is not made again at boot. The root of the drop folders is the spool of the host service and goes
 // with --purge only.
 func (h Host) planFolders(plan *Plan, instances []deploysetup.Instance, exists func(string) (bool, error), file func(string) error) error {
-	for _, p := range []string{deploysetup.HookTmpfilesConf, deploysetup.EventsTmpfilesConf, deploysetup.StationsTmpfilesConf} {
+	for _, p := range []string{deploysetup.HookTmpfilesConf, deploysetup.EventsTmpfilesConf, deploysetup.StationsTmpfilesConf, deploysetup.ProxySocketTmpfilesConf} {
 		if err := file(p); err != nil {
 			return err
 		}
 	}
-	dirs := []string{deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir}
+	dirs := []string{traefikfilter.Dir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir}
 	for _, i := range instances {
 		dirs = append(dirs, i.EventsDir())
 	}
