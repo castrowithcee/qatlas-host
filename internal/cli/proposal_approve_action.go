@@ -171,7 +171,7 @@ func stackActionSentence(action string) string {
 	case control.StackActionUpdate:
 		return "the stack would be updated within its update rule like 'qhost stack update' does: one step per version, each pulls the new version, stops and backs up the stack if it has backup rules, pushes the .env commit, then starts and checks it; a failed step is rolled back."
 	case control.StackActionStart:
-		return "the existing, stopped containers of the stack would be started, the stopped mark cleared and the check of the stack run. No container is created: a stack that was never deployed fails."
+		return "the stopped containers of the stack would be started, missing ones created from the last rollout, the stopped mark cleared and the check of the stack run. A stack that was never deployed fails."
 	case control.StackActionStop:
 		return "the containers of the stack would be stopped, not removed, and the stack marked stopped: new commits, the maintenance window and updates leave it stopped until someone starts it. The stack is offline meanwhile."
 	case control.StackActionRestart:
