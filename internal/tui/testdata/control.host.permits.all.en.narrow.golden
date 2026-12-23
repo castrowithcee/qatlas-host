@@ -40,5 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.ser… │
 │ Why a change failed is shown on that host only.      │
 ╰──────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ]                      
-[ S restart a service ] [ ? help ] [ k actions ]        
+[ I install updates ] [ p recipe ] [ esc back ]         
+[ ? help ] [ k actions ]                                

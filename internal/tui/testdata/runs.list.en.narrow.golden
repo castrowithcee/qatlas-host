@@ -11,4 +11,4 @@
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
 [ x cancel run ] [ l service log ] [ f this stack ]     
-[ enter log ] [ / search ] [ ? help ] [ k actions ]     
+[ enter log ] [ esc back ] [ ? help ] [ k actions ]     

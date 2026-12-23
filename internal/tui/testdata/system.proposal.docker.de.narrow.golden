@@ -20,5 +20,5 @@
                                                                                 
   Befehle, wie von Hand eingegeben                                              
     $ usermod -aG docker cleo                                                   
-[ y freigeben ] [ n/esc/enter schließen ] [ esc Zurück ] [ ? Hilfe ]            
-[ k Aktionen ]                                                      ↑/↓ Scrollen
+                                                                                
+[ y freigeben ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]            

@@ -20,5 +20,5 @@
     !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die  
     Quelle des Stacks.                                                          
                                                                                 
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/20
+    $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires      
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/20

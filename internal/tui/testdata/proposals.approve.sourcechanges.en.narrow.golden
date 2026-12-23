@@ -21,4 +21,4 @@
     interface as root, or run sudo qhost source diff.                           
                                                                                 
     $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm      
-[ y yes, do it ] [ n/esc/enter cancel ] [ esc back ] [ ? help ] [ k actions ]   
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]           19/20

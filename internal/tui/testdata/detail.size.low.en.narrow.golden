@@ -21,4 +21,4 @@
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
 [ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+[ esc back ] [ ? help ] [ k actions ]                   

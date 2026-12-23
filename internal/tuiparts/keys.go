@@ -2,6 +2,7 @@ package tuiparts
 
 import (
 	"fmt"
+	"slices"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
@@ -91,6 +92,15 @@ func ScrollHints() []kittui.Hint {
 		{Action: ActUp, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation},
 		{Action: ActDown, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation},
 	}
+}
+
+// KeepBack makes the way back stay in a footer that runs short and reports whether hints name it.
+func KeepBack(hints []kittui.Hint) bool {
+	i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == kittui.ActionBack })
+	if i >= 0 && hints[i].Kind == kittui.HintNormal {
+		hints[i].Kind = kittui.HintAlways
+	}
+	return i >= 0
 }
 
 // ListHints is the key line of a screen that is a list of rows rows: enter opens the marked one.

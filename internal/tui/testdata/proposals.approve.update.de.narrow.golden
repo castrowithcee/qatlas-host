@@ -20,5 +20,5 @@
     Schritte: Die neue Version wird geholt, der Stack wird gestoppt und         
     gesichert, wenn er Backup-Regeln hat, die Änderung der .env-Datei wird      
     committet und gepusht, dann wird der Stack gestartet und geprüft. Ein       
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/23
+    Schritt, der fehlschlägt, wird zurückgesetzt.                               
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/23

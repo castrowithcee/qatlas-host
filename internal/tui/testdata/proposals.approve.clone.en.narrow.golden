@@ -21,4 +21,4 @@
     The folder is added to the systemd drop-in of the service, which restarts   
     once.                                                                       
                                                                                 
-[ y yes, do it ] [ n/esc/enter cancel ] [ esc back ] [ ? help ] [ k actions ]   
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]      ↑/↓ scroll

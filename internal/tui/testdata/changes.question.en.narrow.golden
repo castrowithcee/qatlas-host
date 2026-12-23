@@ -20,5 +20,5 @@
     mail-relay/.env  modified                           
                                                         
   shop, shop-worker  /srv/stacks-example                
-[ y yes, do it ] [ n/esc/enter cancel ] [ esc back ]    
-[ ? help ] [ k actions ]               ↑/↓ scroll  18/33
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
+[ k actions ]                          ↑/↓ scroll  18/33

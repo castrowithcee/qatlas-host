@@ -21,4 +21,4 @@
 Warnung: Der Stack demo-stack hat keine Einstellungen. Er ist schon nur Deploy; 
 es wurde nichts entfernt.                                                       
 [ l Log ] [ u update ] [ B zurück auf Stand davor ]                             
-[ s Einstellungen entfernen ] [ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]
+[ s Einstellungen entfernen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]         

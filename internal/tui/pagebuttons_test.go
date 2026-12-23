@@ -166,3 +166,23 @@ func TestNoFooterNamesTheArrowsToChoose(t *testing.T) {
 		}
 	}
 }
+
+// The way back stays in the footer where the room runs short, and a question shows only its own answers.
+func TestBackStaysInANarrowFooter(t *testing.T) {
+	for _, st := range commandStates() {
+		m := commandModel(t, i18n.English, st)
+		m.width, m.height = narrowWidth, 30
+		var keys []string
+		for _, h := range m.footerHints() {
+			if h.Action == actBack {
+				keys = append(keys, m.text.Lookup(h.Label))
+			}
+		}
+		if len(keys) > 1 || len(keys) == 1 && !strings.Contains(footerText(m), "esc "+keys[0]) {
+			t.Errorf("%s: the footer lacks the way back %v\n%s", st.name, keys, footerText(m))
+		}
+	}
+	m := newTestModel(t, i18n.English, containersBackend(), narrowWidth, 30)
+	send(m, "go:runs")
+	contains(t, m, "[ esc back ]")
+}

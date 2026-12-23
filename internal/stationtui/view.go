@@ -129,7 +129,7 @@ func (m *model) navHints() []kittui.Hint {
 func (m *model) everywhere() []kittui.Hint {
 	var hints []kittui.Hint
 	if !m.onNav() {
-		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack, Priority: 1})
+		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack})
 	}
 	if m.phase != phaseAbsent {
 		hints = append(hints, kittui.Hint{Action: kittui.ActionLock, Label: kittui.TextKeyLock, Priority: 1})
@@ -185,7 +185,7 @@ func (m *model) frameSpec() kittui.FrameSpec {
 	return spec
 }
 
-// unique keeps the first hint of every action.
+// unique keeps the first hint of every action, and the way back at every width.
 func unique(hints []kittui.Hint) []kittui.Hint {
 	var out []kittui.Hint
 	for _, h := range hints {
@@ -193,6 +193,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 			out = append(out, h)
 		}
 	}
+	tuiparts.KeepBack(out)
 	return out
 }
 

@@ -40,5 +40,5 @@
 │ proposals from a control station.                    │
 │ Next step: Update qhost on that host, then press R.  │
 ╰──────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ]                      
-[ S restart a service ] [ ? help ] [ k actions ]        
+[ I install updates ] [ p recipe ] [ esc back ]         
+[ ? help ] [ k actions ]                                

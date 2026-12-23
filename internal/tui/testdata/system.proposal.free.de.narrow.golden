@@ -20,5 +20,5 @@
      2. echo cleanup done                                                       
      3. rm -f /var/tmp/demo-cache.tmp                                           
                                                                                 
-[ y ausführen ] [ n/esc/enter schließen ] [ esc Zurück ] [ ? Hilfe ]            
-[ k Aktionen ]                                                      ↑/↓ Scrollen
+                                                                                
+[ y ausführen ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]            

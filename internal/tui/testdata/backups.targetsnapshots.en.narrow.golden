@@ -21,4 +21,4 @@
   01234567  web   2026-03-02 01:00  -        -                                  
                                                                                 
 [ E switch on ] [ b browse ] [ F restore files ] [ s restore stack ]            
-[ P compare ] [ B run now ] [ D switch off ] [ ? help ] [ k actions ]           
+[ P compare ] [ B run now ] [ esc back ] [ ? help ] [ k actions ]               

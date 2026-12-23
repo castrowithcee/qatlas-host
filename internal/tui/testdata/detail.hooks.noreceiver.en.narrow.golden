@@ -61,4 +61,4 @@
 │ Deploy  works                                        │
 │   Compose starts the stack from compose.yaml         │
 [ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+[ esc back ] [ ? help ] [ k actions ]                   

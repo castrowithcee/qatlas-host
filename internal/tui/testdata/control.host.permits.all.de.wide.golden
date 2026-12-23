@@ -41,4 +41,4 @@
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ I Updates einspielen ] [ p Rezept ] [ S Einen Dienst neu starten ] [ ctrl+r Stack neu starten ]                       
-[ u Stack aktualisieren ] [ a Stack ausrollen ] [ x Zurückziehen ] [ g Gruppe ] [ o Weg ] [ ? Hilfe ] [ k Aktionen ]    
+[ u Stack aktualisieren ] [ a Stack ausrollen ] [ x Zurückziehen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]            

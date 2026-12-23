@@ -21,4 +21,4 @@
 │   example.invalid/db:16  1m                                                  │
 │   Kommando: pg_isready -h localhost                                          │
 [ l Log ] [ u update ] [ B zurück auf Stand davor ]                             
-[ s Einstellungen entfernen ] [ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]
+[ s Einstellungen entfernen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]         

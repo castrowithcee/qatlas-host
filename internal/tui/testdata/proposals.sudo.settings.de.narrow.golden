@@ -37,4 +37,4 @@
     $ sudo qhost proposal approve p-0011 --fingerprint  
       fp-p-0011 --confirm --output json                 
 [ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]   ↑/↓ Scrollen
+[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen

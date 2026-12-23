@@ -21,4 +21,4 @@
     folder: /srv/shop                                                           
     route: shop.example.test                                                    
     port 8080/tcp                                                               
-[ y continue ] [ n/esc/enter cancel ] [ esc back ] [ ? help ] [ k actions ]     
+[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ] ↑/↓ scroll  19/20

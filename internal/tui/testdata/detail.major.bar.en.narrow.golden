@@ -21,4 +21,4 @@
 │   source example/app                                                         │
 │   1.5.0  Spring release                                                      │
 [ l log ] [ u update ] [ N Update to newest ] [ B back to before update ]       
-[ s clear settings ] [ G check registries ] [ ? help ] [ k actions ]            
+[ s clear settings ] [ esc back ] [ ? help ] [ k actions ]                      

@@ -61,4 +61,4 @@
 ╭─ Functions ──────────────────────────────────────────╮
 │ Deploy  works                                        │
 [ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+[ esc back ] [ ? help ] [ k actions ]                   

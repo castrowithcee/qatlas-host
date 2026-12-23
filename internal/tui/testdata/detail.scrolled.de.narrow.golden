@@ -13,4 +13,4 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
 │   Quelle example/app                                 │
 [ l Log ] [ u update ] [ B zurück auf Stand davor ]     
-[ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

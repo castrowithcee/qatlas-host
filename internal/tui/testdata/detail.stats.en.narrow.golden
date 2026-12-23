@@ -47,4 +47,4 @@
 │   A limit was reached: memory limit 3 times (2       │
 │   processes ended); 5 new processes refused; CPU     │
 [ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+[ esc back ] [ ? help ] [ k actions ]                   

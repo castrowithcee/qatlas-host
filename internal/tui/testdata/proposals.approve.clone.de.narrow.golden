@@ -20,5 +20,5 @@
     Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.           
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                    
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ esc Zurück ] [ ? Hilfe ]        
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/20
+    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal 
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/20

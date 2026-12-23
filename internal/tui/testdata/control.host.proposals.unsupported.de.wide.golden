@@ -41,4 +41,4 @@
 │ Nächster Schritt: Aktualisiere qhost auf dem Host und drücke dann R.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ I Updates einspielen ] [ p Rezept ] [ S Einen Dienst neu starten ] [ ctrl+r Stack neu starten ]                       
-[ u Stack aktualisieren ] [ a Stack ausrollen ] [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ ? Hilfe ] [ k Aktionen ]
+[ u Stack aktualisieren ] [ a Stack ausrollen ] [ g Gruppe ] [ o Weg ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]        

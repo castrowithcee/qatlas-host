@@ -20,5 +20,5 @@
 │ N öffnet den Ordner. Dort lässt sich eine Änderung   │
 │ verwerfen und ein Konflikt lösen.                    │
 ╰──────────────────────────────────────────────────────╯
-[ + committen ] [ a alle bereiten ] [ N Ordner ]        
-[ enter Dateien ] [ ? Hilfe ] [ k Aktionen ]            
+[ + committen ] [ a alle bereiten ] [ enter Dateien ]   
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

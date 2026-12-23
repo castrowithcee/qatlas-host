@@ -21,4 +21,4 @@
   read                                                                          
     target:   host-b (the name the control station gives it; nothing proves it) 
   Move check:                                                                   
-[ y continue ] [ n/esc/enter cancel ] [ esc back ] [ ? help ] [ k actions ]     
+[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ] ↑/↓ scroll  19/23

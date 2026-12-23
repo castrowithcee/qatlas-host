@@ -21,4 +21,4 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 [ l log ] [ u update ] [ B back to before update ]      
-[ D create data directories ] [ ? help ] [ k actions ]  
+[ esc back ] [ ? help ] [ k actions ]                   
