@@ -175,19 +175,20 @@ const (
 	textWhatStop    kittui.TextID = "what.stackstop"
 	textWhatRestart kittui.TextID = "what.stackrestart"
 
-	textActionBusy                       = tuiparts.TextActionBusy
-	textActionNoStack      kittui.TextID = "action.nostack"
-	textActionNotResumable kittui.TextID = "action.notresumable"
-	textActionStopped      kittui.TextID = "action.stopped"
-	textErrStackStopped    kittui.TextID = "err.stackstopped"
-	textErrRunActive       kittui.TextID = "err.runactive"
-	textErrStackAction     kittui.TextID = "err.stackaction"
-	textAllStacks          kittui.TextID = "action.allstacks"
-	textStackCount         kittui.TextID = "action.stackcount"
-	textTargetsMore        kittui.TextID = "action.more"
-	textBusyRun            kittui.TextID = "action.busyrun"
-	textPreviewNoUpdate    kittui.TextID = "preview.noupdate"
-	textPreviewMajor       kittui.TextID = "preview.major"
+	textActionBusy                        = tuiparts.TextActionBusy
+	textActionNoStack       kittui.TextID = "action.nostack"
+	textActionNotResumable  kittui.TextID = "action.notresumable"
+	textActionStopped       kittui.TextID = "action.stopped"
+	textErrStackStopped     kittui.TextID = "err.stackstopped"
+	textErrStartNeedsDeploy kittui.TextID = "err.startneedsdeploy"
+	textErrRunActive        kittui.TextID = "err.runactive"
+	textErrStackAction      kittui.TextID = "err.stackaction"
+	textAllStacks           kittui.TextID = "action.allstacks"
+	textStackCount          kittui.TextID = "action.stackcount"
+	textTargetsMore         kittui.TextID = "action.more"
+	textBusyRun             kittui.TextID = "action.busyrun"
+	textPreviewNoUpdate     kittui.TextID = "preview.noupdate"
+	textPreviewMajor        kittui.TextID = "preview.major"
 
 	textSummaryTitle  kittui.TextID = "summary.title"
 	textSummaryNote   kittui.TextID = "summary.note"
@@ -245,8 +246,8 @@ func translator(lang i18n.Lang, charset kittui.CharsetMode, keys kittui.KeyLabel
 
 func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish(), usagePageEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman(), usagePageGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish(), stoppedOutsideEnglish(), usagePageEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman(), stoppedOutsideGerman(), usagePageGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -511,22 +512,23 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textWhatUnpin:   "The maintenance window and update may change the image versions of the stack again.",
 			textWhatResume:  "Clears the pause a failed rollback left on the stack or the halt of its automatic repair and starts nothing. A paused stack runs again on a new commit or a deploy, a released repair acts on the next failure.",
 			textWhatCheck:   "Asks the registries for newer image versions now. This can take minutes and changes nothing in the stacks.",
-			textWhatStart:   "Starts the existing containers of the stack, removes the stopped mark and checks the stack. It creates no containers. A stack that was never deployed needs a deploy.",
+			textWhatStart:   "Starts the containers of the stack, removes the stopped mark and checks the stack. Missing containers are created from the last rollout, without an update or a backup. A stack that was never deployed needs a deploy.",
 			textWhatStop:    "Stops the containers of the stack without removing them. The stack stays stopped until it is started: commits, the maintenance window and updates leave it out.",
 			textWhatRestart: "Restarts the containers of the stack and checks the stack. A stack stopped through Qatlas Host is refused. Start it instead.",
 
-			textActionNoStack:      "Choose a stack first.",
-			textActionNotResumable: "%s is neither paused after a rollback nor halted in its repair, and resume applies only to such a stack.",
-			textActionStopped:      "%s is stopped, so restart does not apply. Start it first.",
-			textErrStackStopped:    "the stack is stopped: start it instead of restarting it",
-			textErrRunActive:       "a run of the stack is active: try again when it has finished",
-			textErrStackAction:     "the stack action failed: %s",
-			textAllStacks:          "all stacks",
-			textStackCount:         "%d stacks",
-			textTargetsMore:        "… and %d more",
-			textBusyRun:            "%s %d/%d: %s",
-			textPreviewNoUpdate:    "The stored detection shows no update. The service asks the registries again once you confirm.",
-			textPreviewMajor:       "A newer version beyond the rules is not installed automatically.",
+			textActionNoStack:       "Choose a stack first.",
+			textActionNotResumable:  "%s is neither paused after a rollback nor halted in its repair, and resume applies only to such a stack.",
+			textActionStopped:       "%s is stopped, so restart does not apply. Start it first.",
+			textErrStackStopped:     "the stack is stopped: start it instead of restarting it",
+			textErrStartNeedsDeploy: "containers of the stack are missing and the repository has changed it since its last rollout, so nothing was started. Roll it out with deploy.",
+			textErrRunActive:        "a run of the stack is active: try again when it has finished",
+			textErrStackAction:      "the stack action failed: %s",
+			textAllStacks:           "all stacks",
+			textStackCount:          "%d stacks",
+			textTargetsMore:         "… and %d more",
+			textBusyRun:             "%s %d/%d: %s",
+			textPreviewNoUpdate:     "The stored detection shows no update. The service asks the registries again once you confirm.",
+			textPreviewMajor:        "A newer version beyond the rules is not installed automatically.",
 
 			textSummaryTitle:  "%s finished: %d ok, %d failed",
 			textSummaryNote:   "The result per stack.",
@@ -696,22 +698,23 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textWhatUnpin:   "Wartungsfenster und update dürfen die Image-Versionen des Stacks wieder ändern.",
 			textWhatResume:  "Hebt die Pause auf, die ein fehlgeschlagener Rollback hinterlassen hat, oder gibt die angehaltene automatische Reparatur frei und startet nichts. Ein pausierter Stack läuft bei einem neuen Commit oder per deploy wieder, eine freigegebene Reparatur greift beim nächsten Ausfall.",
 			textWhatCheck:   "Fragt die Registries jetzt nach neueren Image-Versionen. Das kann Minuten dauern und ändert nichts an den Stacks.",
-			textWhatStart:   "Startet die vorhandenen Container des Stacks, hebt die Markierung „gestoppt“ auf und prüft den Stack. Es entstehen keine neuen Container. Ein nie ausgerollter Stack braucht ein deploy.",
+			textWhatStart:   "Startet die Container des Stacks, hebt die Markierung „gestoppt“ auf und prüft den Stack. Fehlende Container werden aus dem letzten Rollout angelegt, ohne Update und ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.",
 			textWhatStop:    "Stoppt die Container des Stacks, ohne sie zu entfernen. Der Stack bleibt gestoppt, bis er gestartet wird: Commits, das Wartungsfenster und Updates lassen ihn aus.",
 			textWhatRestart: "Startet die Container des Stacks neu und prüft den Stack. Ein über Qatlas Host gestoppter Stack wird abgelehnt. Starte ihn stattdessen.",
 
-			textActionNoStack:      "Wähle zuerst einen Stack.",
-			textActionNotResumable: "%s ist weder nach einem Rollback pausiert noch in der Reparatur angehalten, und resume gilt nur für einen solchen Stack.",
-			textActionStopped:      "%s ist gestoppt, daher gilt restart dafür nicht. Starte ihn zuerst.",
-			textErrStackStopped:    "der Stack ist gestoppt: starte ihn, statt ihn neu zu starten",
-			textErrRunActive:       "ein Lauf des Stacks ist aktiv: versuche es nach seinem Ende erneut",
-			textErrStackAction:     "die Stack-Aktion ist fehlgeschlagen: %s",
-			textAllStacks:          "alle Stacks",
-			textStackCount:         "%d Stacks",
-			textTargetsMore:        "… und %d weitere",
-			textBusyRun:            "%s %d/%d: %s",
-			textPreviewNoUpdate:    "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
-			textPreviewMajor:       "Eine neuere Version außerhalb der Regeln wird nicht automatisch installiert.",
+			textActionNoStack:       "Wähle zuerst einen Stack.",
+			textActionNotResumable:  "%s ist weder nach einem Rollback pausiert noch in der Reparatur angehalten, und resume gilt nur für einen solchen Stack.",
+			textActionStopped:       "%s ist gestoppt, daher gilt restart dafür nicht. Starte ihn zuerst.",
+			textErrStackStopped:     "der Stack ist gestoppt: starte ihn, statt ihn neu zu starten",
+			textErrStartNeedsDeploy: "Container des Stacks fehlen, und das Repository hat ihn seit dem letzten Rollout geändert, deshalb wurde nichts gestartet. Rolle ihn mit deploy aus.",
+			textErrRunActive:        "ein Lauf des Stacks ist aktiv: versuche es nach seinem Ende erneut",
+			textErrStackAction:      "die Stack-Aktion ist fehlgeschlagen: %s",
+			textAllStacks:           "alle Stacks",
+			textStackCount:          "%d Stacks",
+			textTargetsMore:         "… und %d weitere",
+			textBusyRun:             "%s %d/%d: %s",
+			textPreviewNoUpdate:     "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
+			textPreviewMajor:        "Eine neuere Version außerhalb der Regeln wird nicht automatisch installiert.",
 
 			textSummaryTitle:  "%s beendet: %d ok, %d fehlgeschlagen",
 			textSummaryNote:   "Das Ergebnis je Stack.",

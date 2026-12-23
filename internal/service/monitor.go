@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"maps"
 	"regexp"
 	"slices"
 	"sort"
@@ -55,6 +56,7 @@ type monitorEngine interface {
 	RecordMonitor(stack string, failure *engine.Failure, services []string) error
 	RecordFailureCause(stack string, f engine.Failure) (bool, error)
 	UpdateStoppedContainers(stack string, add, remove []string) error
+	RecordOutside(stack string, seen time.Time, o *engine.OutsideStop) (bool, error)
 	Repair(ctx context.Context, stack string, rec engine.Repair, restart func(ctx context.Context) error) (bool, error)
 	RecordRepair(stack string, rec *engine.Repair) (bool, error)
 	RollbackUpdate(ctx context.Context, stack, commit string, f engine.Failure) (engine.RunInfo, error)
@@ -97,8 +99,8 @@ type restartSample struct {
 // repair when they do not help. A failure in the observation time of an update gets one restart and then the
 // rollback of the update. It holds no engine lock while it talks to Docker. A stack is evaluated only if
 // it was deployed, is not stopped, not paused (a failed rollback or 'qhost stack pause' alike) and has no run
-// or action active; a failed reading marks nothing. After each reading it checks the readiness of the stacks
-// with an HTTP check, see readiness.
+// or action active; a failed reading marks nothing. Containers stopped or removed outside qhost are no failure, see
+// outside. After each reading it checks the readiness of the stacks with an HTTP check, see readiness.
 type containerMonitor struct {
 	monitorConfig
 	// Per container ID, only for containers evaluated in the last reading.
@@ -111,6 +113,11 @@ type containerMonitor struct {
 	// repairErr is the last refusal of a repair attempt per stack, so a lasting one is logged once.
 	repairErr map[string]string
 	events    monitorEvents
+	// seen is when the reading in progress began. known are the containers of the own stacks as last seen, by ID, and
+	// missing since when a stack lacks a service.
+	seen    time.Time
+	known   map[string]knownContainer
+	missing map[string]map[string]time.Time
 	// cur is the engine state of the reading in progress, for the work that went on during an event.
 	cur    engine.Snapshot
 	digest containerDigest
@@ -145,7 +152,8 @@ func newContainerMonitor(cfg monitorConfig) *containerMonitor {
 		cfg.Hook = func(MonitorEvent) {}
 	}
 	return &containerMonitor{monitorConfig: cfg, unhealthySince: map[string]time.Time{},
-		restarts: map[string][]restartSample{}, clean: map[string]int{}, repairErr: map[string]string{}, failedIn: map[string]failedContainers{}}
+		restarts: map[string][]restartSample{}, clean: map[string]int{}, repairErr: map[string]string{}, failedIn: map[string]failedContainers{},
+		missing: map[string]map[string]time.Time{}}
 }
 
 func (m *containerMonitor) streak(err error, what string) {
@@ -168,6 +176,7 @@ func (m *containerMonitor) step(ctx context.Context) {
 		// No binding or an unreadable working copy: nothing is known to be own, so nothing is touched.
 		return
 	}
+	m.seen = m.Clock.Now()
 	before, err := m.Engine.Snapshot()
 	if err != nil {
 		m.streak(err, "the engine state")
@@ -202,11 +211,6 @@ func (m *containerMonitor) step(ctx context.Context) {
 
 func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, states map[string]engine.StackState,
 	busy map[string]bool, all []docker.Container) []repairAttempt {
-	running := make(map[string]bool, len(all))
-	for _, c := range all {
-		running[c.ID] = c.State == "running"
-	}
-
 	projects, _ := docker.Group(all)
 	byStack := map[string][]docker.Container{}
 	for _, p := range projects {
@@ -215,6 +219,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 		}
 	}
 
+	m.remember(byStack)
 	oldUnhealthy, oldRestarts := m.unhealthySince, m.restarts
 	m.unhealthySince, m.restarts = map[string]time.Time{}, map[string][]restartSample{}
 
@@ -226,51 +231,35 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 	sort.Strings(names)
 	for _, name := range names {
 		st := states[name]
-		var stopped map[string]bool
-		if !busy[name] {
-			// A marker ends when the container runs again or is gone.
-			var drop []string
-			stopped = map[string]bool{}
-			for _, id := range st.StoppedContainers {
-				if run, ok := running[id]; ok && !run {
-					stopped[id] = true
-				} else {
-					drop = append(drop, id)
-				}
-			}
-			if len(drop) > 0 {
-				if err := m.Engine.UpdateStoppedContainers(name, nil, drop); err != nil {
-					m.Log.Warn("container monitor cannot store its record", "stack", name, "error", err)
-					for _, id := range drop {
-						stopped[id] = true
-					}
-				}
-			}
-		}
 		if busy[name] {
 			// What a run or action leaves behind is a new baseline; the open failure stays as it is.
 			delete(m.clean, name)
+			delete(m.missing, name)
 			if len(st.Services) > 0 {
 				m.record(name, st.Failure, nil)
 			}
 			continue
 		}
+		stopped := m.stoppedByQhost(name, st, all)
 		_, own := dirs[name]
-		if !own || st.Deployed == "" || st.Removed || st.Stopped != nil || st.Paused != nil || st.OperatorPause != nil {
-			delete(m.clean, name)
-			if st.Failure != nil {
-				m.record(name, nil, st.Services)
-			}
-			// The repair ends without a word; its count stays, so a stop and start does not lift the limit.
-			if r := st.Repair; r != nil && r.Halted == nil && !r.Next.IsZero() {
-				next := *r
-				next.Next = time.Time{}
-				m.recordRepair(name, &next)
-			}
+		var out outsideView
+		if own && st.Deployed != "" && !st.Removed && st.Stopped == nil {
+			out = m.outside(name, st, byStack[name])
+			maps.Copy(stopped, out.quiet)
+		}
+		if !own || st.Deployed == "" || st.Removed || st.Stopped != nil || st.Paused != nil || st.OperatorPause != nil || out.whole() {
+			m.rest(name, st)
 			continue
 		}
 		cs := byStack[name]
-		kind, container, failed := m.detect(now, cs, st.Services, stopped, st.Failure, oldUnhealthy, oldRestarts)
+		if out.covers(st.Failure) {
+			// It was stopped on purpose meanwhile: the failure ends without a word.
+			if !m.record(name, nil, st.Services) {
+				continue
+			}
+			st.Failure = nil
+		}
+		kind, container, failed := m.detect(now, cs, stopped, out.any(), st.Failure, oldUnhealthy, oldRestarts)
 		open := st.Failure
 		switch {
 		case kind != "" && st.Failure == nil:
@@ -283,6 +272,9 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 		case kind != "":
 			m.clean[name] = 0
 			m.noteFailed(now, name, *st.Failure, cs, failed)
+		case out.waiting:
+			// Whether the stack is stopped on purpose shows later; nothing is a recovery or a new baseline until then.
+			delete(m.clean, name)
 		case st.Failure != nil:
 			m.clean[name]++
 			if m.clean[name] >= recoverPolls && m.record(name, nil, st.Services) {
@@ -300,8 +292,10 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 			}
 		}
 		switch {
+		case kind == engine.FailureMissing:
+			m.endAttempts(name, st.Repair)
 		case kind != "":
-			if a, ok := m.planRepair(now, name, st.Repair, observing(st, *open), *open, kind, container, failed); ok {
+			if a, ok := m.planBeside(now, name, st, out, *open, kind, container, failed); ok {
 				a.cover(cs)
 				due = append(due, a)
 			}
@@ -356,7 +350,6 @@ func (m *containerMonitor) planRepair(now time.Time, name string, cur *engine.Re
 		a.rec.Next = now.Add(m.RepairDelays[a.rec.Attempts]).UTC()
 	}
 	if r.Attempts == 0 {
-		// Without a failed container, as for a missing service, the first attempt restarts the stack too.
 		a.containers = failed
 	}
 	return a, true
@@ -523,15 +516,18 @@ func (m *containerMonitor) record(name string, f *engine.Failure, services []str
 	return true
 }
 
-// healthyServices returns the sorted Compose services of the stack if every container that is not stopped
-// through qhost and not a completed one-shot runs and is not unhealthy or starting; nil otherwise.
+// healthyServices returns the sorted Compose services of the stack, without completed one-shots, if every container
+// that is not stopped on purpose runs and is not unhealthy or starting; nil otherwise.
 func (m *containerMonitor) healthyServices(cs []docker.Container, stopped map[string]bool) []string {
 	set := map[string]bool{}
 	for _, c := range cs {
-		if !stopped[c.ID] && !completedOneShot(c) && (c.State != "running" || (c.Health != "" && c.Health != "healthy")) {
+		if completedOneShot(c) {
+			continue // cleaning it up later is no loss
+		}
+		if !stopped[c.ID] && (c.State != "running" || (c.Health != "" && c.Health != "healthy")) {
 			return nil
 		}
-		if s := c.Labels[serviceLabel]; s != "" {
+		if s := serviceOf(c); s != "" {
 			set[s] = true
 		}
 	}
@@ -550,9 +546,9 @@ func (m *containerMonitor) healthyServices(cs []docker.Container, stopped map[st
 }
 
 // detect returns the failure of one stack's containers, by priority exited, restart loop, unhealthy, missing;
-// empty if none. failed are the IDs of the containers that fail. It also carries the per-container timers
-// forward.
-func (m *containerMonitor) detect(now time.Time, cs []docker.Container, expected []string, stopped map[string]bool,
+// empty if none. failed are the IDs of the containers that fail. A stopped container is not judged, and with
+// outside, a stop outside qhost, no container at all is no failure. It also carries the per-container timers forward.
+func (m *containerMonitor) detect(now time.Time, cs []docker.Container, stopped map[string]bool, outside bool,
 	open *engine.Failure, oldUnhealthy map[string]time.Time, oldRestarts map[string][]restartSample) (kind, container string, failed []string) {
 	sorted := slices.Clone(cs)
 	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Name < sorted[j].Name })
@@ -568,12 +564,11 @@ func (m *containerMonitor) detect(now time.Time, cs []docker.Container, expected
 			failed = append(failed, c.ID)
 		}
 	}
-	services := map[string]bool{}
 	for _, c := range sorted {
-		if s := c.Labels[serviceLabel]; s != "" {
-			services[s] = true
+		if stopped[c.ID] {
+			continue
 		}
-		if (c.State == "exited" || c.State == "dead") && !stopped[c.ID] && !completedOneShot(c) {
+		if (c.State == "exited" || c.State == "dead") && !completedOneShot(c) {
 			fail(engine.FailureExited, c)
 		}
 		samples := oldRestarts[c.ID]
@@ -590,16 +585,8 @@ func (m *containerMonitor) detect(now time.Time, cs []docker.Container, expected
 			fail(engine.FailureUnhealthy, c)
 		}
 	}
-	switch {
-	case len(cs) == 0 && len(expected) == 0:
+	if len(cs) == 0 && !outside {
 		set(engine.FailureMissing, "")
-	default:
-		for _, s := range expected {
-			if !services[s] {
-				set(engine.FailureMissing, s)
-				break
-			}
-		}
 	}
 	for _, k := range []string{engine.FailureExited, engine.FailureRestartLoop, engine.FailureUnhealthy, engine.FailureMissing} {
 		if c, ok := found[k]; ok {

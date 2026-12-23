@@ -7,14 +7,14 @@
   [ ] demo-stack   1.4.2    ╔═ start ══════════════════════════════════════════════════════╗        1 warning           
 > [ ] mail-relay   3.1      ║ ⚠ Start mail-relay?                                          ║        none                
   [ ] old-tool     -        ║                                                              ║        none                
-  [ ] photo-album  2.0.1    ║ Starts the existing containers of the stack, removes the     ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ stopped mark and checks the stack. It creates no containers. ║00      none                
-  [ ] wiki         1.41.0   ║ A stack that was never deployed needs a deploy.              ║        2 warnings          
+  [ ] photo-album  2.0.1    ║ Starts the containers of the stack, removes the stopped mark ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ and checks the stack. Missing containers are created from    ║00      none                
+  [ ] wiki         1.41.0   ║ the last rollout, without an update or a backup. A stack     ║        2 warnings          
+                            ║ that was never deployed needs a deploy.                      ║                            
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
 [ ? help ] [ k actions ]                                                                                             2/6

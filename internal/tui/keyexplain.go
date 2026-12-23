@@ -178,6 +178,7 @@ var keyNotes = []keyNote{
 	{actRollbackData, "Returns the data of the stack as well as its version.", "Setzt neben der Version auch die Daten des Stacks zurück."},
 	{actRollbackKeep, "Returns the version only and keeps the data as it is.", "Setzt nur die Version zurück und lässt die Daten, wie sie sind."},
 	{actRootless, "Sets the service up for a rootless engine.", "Richtet den Dienst für eine rootless Engine ein."},
+	{actInstallAnyway, "Installs although a newer release of Qatlas Host is out.", "Installiert, obwohl es ein neueres Release von Qatlas Host gibt."},
 	{actShowLog, "Shows the log of the runs just started.", "Zeigt das Log der eben gestarteten Läufe."},
 	{actShowChanges, "Opens the uncommitted changes of the stack folder.", "Öffnet die nicht committeten Änderungen des Stack-Ordners."},
 }

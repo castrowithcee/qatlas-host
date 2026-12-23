@@ -58,6 +58,8 @@ func stackRows(engine string, stacks []control.StackInfo, promoted map[engineSta
 		state := ""
 		if s.Stopped != nil {
 			state = "stopped since " + s.Stopped.Since.UTC().Format(time.RFC3339)
+		} else if o := s.StoppedOutside; o != nil {
+			state = outsideState(s.Name, o)
 		}
 		errText := s.Error
 		if s.Collision != "" {

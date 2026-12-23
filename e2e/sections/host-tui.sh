@@ -1550,9 +1550,16 @@ tsw_row_has() {
 	tui_screen | grep -F -- 'Test tool' | grep -qF -- "$1"
 }
 
+# tsw_offer_release puts an invented release $1 into the releases fake, enough to be listed and not to be installed.
+tsw_offer_release() {
+	docker exec "${prefix:-}-releases" sh -c "mkdir -p /srv/releases/$1 && cd /srv/releases/$1 &&
+		touch qhost_$1_linux_$(host_arch).tar.gz checksums.txt $signature_asset" || fail "cannot offer the release $1"
+}
+
 # scenario_tui_software proves the main point Software with the test recipe: the list shows it as missing, I opens
 # the form of its settings, F2 the question with the settings and the commands, y runs the install through the root
-# hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again. The token,
+# hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again.
+# With a newer release both the command line and the interface name it before they install. The token,
 # a secret, stays empty, since it needs the vault.
 scenario_tui_software() {
 	tui_log=$work/tui-software-screens.log
@@ -1593,6 +1600,27 @@ scenario_tui_software() {
 	[ -z "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is still installed after the removal of the interface"
 	[ "$(software_status)" = missing ] || fail "software list shows $(software_status) after the removal of the interface, want missing"
 	tn_stop
+
+	step 'with a newer release the command line names it and the interface asks first; install anyway installs'
+	tsw_offer_release v9.0.0
+	out=$(as_admin 'sudo qhost software install test-tool 2>&1 || true')
+	printf '%s' "$out" | grep -q 'hint: qhost v9.0.0 is available' || fail "software install does not name the newer release: $out"
+	tn_start
+	tui_area software
+	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
+	tui_send I
+	tui_wait 'Settings of Test tool' 10
+	tui_send F2
+	tui_wait 'Install Test tool?' 10
+	tui_send y
+	tui_wait 'Qatlas Host v9.0.0 is available' 15
+	tui_send i
+	tui_wait 'Done: Install Test tool?' 60
+	tui_send Enter
+	[ -n "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is not installed after install anyway"
+	tn_stop
+	docker exec "${prefix:-}-releases" rm -rf /srv/releases/v9.0.0 || fail 'cannot take the invented release back'
+	as_admin 'sudo qhost software remove test-tool --confirm 2>&1' >/dev/null || fail 'cannot remove the test recipe'
 
 	docker exec "$host" sh -c 'rm -f /etc/qhost/recipes.json /etc/default/qhost-test-tool'
 	packages_reset_updates || fail 'cannot reset the package source'

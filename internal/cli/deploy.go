@@ -26,8 +26,9 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"stack with a run in progress, with local changes, that cannot be read or that is paused is refused. The stack\n" +
 			"is named by its Compose project (see 'qhost help stack-capabilities'); for a stack with the finding\n" +
 			"project-renamed this decides to start the new project, next to the old one, which keeps running. A stack that is\n" +
-			"stopped is refused, except one that was never deployed, such as after 'qhost source add --stopped': its first\n" +
-			"run starts it, without the data of a backup. Only a person can do that, not an agent.\n\n" +
+			"stopped, through qhost or as a whole outside it, is refused, except one that was never deployed, such as after\n" +
+			"'qhost source add --stopped' (its first run starts it, without the data of a backup), and one whose start asks\n" +
+			"for a deploy because containers are missing. Only a person can do that, not an agent.\n\n" +
 			"A run first pulls the images while the stack keeps running; a failed pull fails it before anything stops.\n" +
 			"Then a deployed stack with backup rules is stopped and its data backed up; any other run leaves it running.\n" +
 			"It starts and checks the new version, and starting recreates only the containers whose configuration or\n" +
