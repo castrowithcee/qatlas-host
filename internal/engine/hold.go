@@ -15,7 +15,7 @@ const (
 	BlockPause = "paused"
 	// BlockPin is the operator's pin: the window never changes the stack's versions.
 	BlockPin = "pinned"
-	// BlockStopped is a stack the operator stopped through qhost; only a start clears it.
+	// BlockStopped is a stack that was stopped as a whole, through qhost or outside it; only a start clears it.
 	BlockStopped = "stopped"
 	// BlockRemoved is a stack whose folder is gone from the repository.
 	BlockRemoved = "removed"
@@ -50,7 +50,7 @@ func windowVerdict(st StackState) WindowVerdict {
 	if st.Pin != nil {
 		reasons = append(reasons, BlockPin)
 	}
-	if st.Stopped != nil {
+	if st.Down() {
 		reasons = append(reasons, BlockStopped)
 	}
 	if st.Removed {
@@ -84,12 +84,16 @@ func (e *Engine) setHold(ctx context.Context, name string, on bool, field func(*
 			return s, nil
 		}
 		slot := field(&cur)
+		if slot == &cur.Stopped && cur.Outside != nil {
+			// A stop or start through qhost takes the place of a stop outside it.
+			cur.Outside, changed = nil, true
+		}
 		switch {
 		case on && *slot == nil:
 			*slot, changed = &Hold{Since: now}, true
 		case !on && *slot != nil:
 			*slot, changed = nil, true
-		default:
+		case !changed:
 			return s, nil
 		}
 		s.Stacks[name] = cur

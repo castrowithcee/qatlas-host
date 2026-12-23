@@ -37,6 +37,8 @@ const (
 	EventContainerFailed = "container-failed"
 	EventRecovered       = "recovered"
 	EventRecoveryFailed  = "recovery-failed"
+	// EventStoppedOutside is a stack with containers that were stopped or removed outside qhost: a notice, no failure.
+	EventStoppedOutside  = "stopped-outside"
 	EventUpdateAvailable = "update-available"
 	// EventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
 	EventPatchAvailable = "patch-available"
@@ -114,7 +116,7 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure, EventProposalSubmitted}
+	EventRecoveryFailed, EventStoppedOutside, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure, EventProposalSubmitted}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
