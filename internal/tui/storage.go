@@ -154,8 +154,12 @@ func (m *Model) setStores(reads storageList) {
 	}
 }
 
-// openStore shows every value of the store id, one per line, with the cleanup as its action.
+// openStore shows every value of the store id, one per line, with the cleanup as its action. The lists of the other
+// pages open nothing.
 func (m *Model) openStore(id kittui.ItemID) {
+	if id == "" || m.set.page != pageStorage {
+		return
+	}
 	for _, r := range m.set.stores {
 		for _, st := range r.res.Stores {
 			if storeID(r.service, st.Key) == id {
@@ -212,6 +216,15 @@ func (m *Model) storageHints() []kittui.Hint {
 		return nil
 	}
 	return []kittui.Hint{{Action: actStorageClean, Label: textKeyStorageClean, Priority: 3}}
+}
+
+// storageFooter are the hints of the page: enter opens the marked store.
+func (m *Model) storageFooter() []kittui.Hint {
+	hints := m.storageHints()
+	if _, ok := m.set.storeList.Selected(); ok && hints != nil {
+		hints = append([]kittui.Hint{{Action: actEnter, Label: textKeyDetails}}, hints...)
+	}
+	return hints
 }
 
 func (m *Model) storageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
