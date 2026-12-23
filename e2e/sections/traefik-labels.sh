@@ -9,6 +9,8 @@
 # stay, also over a restart of Traefik, which then lacks those from labels until the service is back. Labels go before a
 # route for the same domain, the route takes over once they are gone, and a network stays only for a route. All of it
 # answers again after the proxy was made anew and after a restart of Docker.
+# A second unit proves the state route list gives labels and their faults, the previews of a route for their domain
+# and of the switch to Caddy, and that Caddy does not answer them.
 # Needs install: the host service and the release with the recipe. Uses the helpers of the section traefik-routes.
 # Leaves the host as before, as that section does.
 # Sourced by run.sh; defines only functions and constants.
@@ -239,4 +241,95 @@ scenario_label_routes() {
 	rt_cleanup
 	docker exec "$host" test ! -e /srv/qhost || fail '/srv/qhost is still there after the cleanup'
 	[ "$(software_status traefik)" = missing ] || fail "software list shows $(software_status traefik) after the cleanup, want missing"
+}
+
+# lbl_stack commits the compose file of the stack $1 with a router for the domain $2 (none for empty) and the further
+# label lines $3, written without the "traefik." in front.
+lbl_stack() {
+	extra=
+	if [ -n "$2" ]; then
+		extra="    expose: [\"8080\"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.$1.rule=Host(\`$2\`)
+"
+		for label in ${3:-}; do
+			extra="$extra      - traefik.$label
+"
+		done
+	fi
+	rt_app_compose "$1" "$extra" | rt_commit "$1"
+}
+
+# lbl_state prints state and reason of the labels of the stack $1 for the domain $2, as route list shows them.
+lbl_state() {
+	as_admin 'qhost --output json route list 2>/dev/null' |
+		jq -r --arg s "$1" --arg d "$2" '.. | objects | select(.kind == "label" and .stack == $s and .domain == $d) | "\(.state) \(.reason // "")"'
+}
+
+# lbl_is succeeds when the labels of the stack $1 for the domain $2 have the state and reason $3.
+lbl_is() {
+	[ "$(lbl_state "$1" "$2")" = "$3" ]
+}
+
+# lbl_expect waits for the labels of the stack $1 for the domain $2.$rt_domain to have the state and reason $3.
+lbl_expect() {
+	wait_for "the labels of $1 to be '$3'" 90 lbl_is "$1" "$2.$rt_domain" "$3"
+}
+
+scenario_label_state() {
+	rt_begin 'lbs-a lbs-b lbs-c lbs-d lbs-e lbs-f' 'a'
+	step 'route list says why the labels of a stack do not work before and after the rollout'
+	out=$(as_admin 'sudo qhost --output json software install traefik --confirm 2>&1') || fail "software install traefik failed: $out"
+	wait_for 'the proxy stack to run' 180 rt_proxy_running
+	lbl_stack lbs-a ''
+	lbl_rollout lbs-a
+	lbl_stack lbs-a a.$rt_domain
+	lbl_expect lbs-a a 'inactive not-rolled-out'
+	lbl_rollout lbs-a
+	lbl_expect lbs-a a 'active '
+
+	step 'each fault of labels has its reason'
+	lbl_stack lbs-b b.$rt_domain "http.routers.lbs-b.entrypoints=nope"
+	lbl_stack lbs-c c.$rt_domain "http.routers.lbs-c.tls.certresolver=nope"
+	lbl_stack lbs-d d.$rt_domain "docker.network=lbs-d_default"
+	lbl_stack lbs-e e.$rt_domain
+	lbl_stack lbs-f e.$rt_domain
+	for name in lbs-b lbs-c lbs-d lbs-e lbs-f; do lbl_rollout "$name"; done
+	lbl_expect lbs-b b 'inactive entrypoint-unknown'
+	lbl_expect lbs-c c 'inactive resolver-unknown'
+	lbl_expect lbs-d d 'inactive no-network'
+	lbl_expect lbs-e e 'inactive domain-duplicate'
+	lbl_expect lbs-f e 'inactive domain-duplicate'
+
+	step 'the preview of a route for a domain of labels names them, and the added route is replaced'
+	add="sudo qhost route add a.$rt_domain stack lbs-a app 8080 --cert internal"
+	out=$(as_admin "$add 2>&1") && fail "route add without --confirm went through: $out"
+	printf '%s\n' "$out" | grep -q 'labels of lbs-a/app already serve' || fail "the preview does not name the labels: $out"
+	out=$(as_admin "$add --confirm 2>&1") || fail "route add failed: $out"
+	wait_for 'the route files to be committed' 120 rt_git_clean
+	out=$(as_admin 'qhost --output json route list 2>/dev/null') || fail "route list failed: $out"
+	printf '%s' "$out" | jq -e --arg d "a.$rt_domain" '[.. | objects | select(.kind == "stack" and .domain == $d and .state == "replaced")] | length == 1' >/dev/null ||
+		fail "the route is not shown as replaced: $out"
+	out=$(as_admin "sudo qhost route remove a.$rt_domain --confirm 2>&1") || fail "route remove failed: $out"
+	wait_for 'the route files to be committed' 120 rt_git_clean
+
+	step 'with the setting off the labels are not read'
+	lbl_configure off
+	lbl_expect lbs-a a 'inactive labels-off'
+	lbl_configure on
+	lbl_expect lbs-a a 'active '
+	lbl_answers_all a lbs-a
+
+	step 'the preview of the switch to Caddy names the domain that only labels lead to, and after it Caddy does not answer it'
+	out=$(as_admin 'sudo qhost software switch caddy 2>&1') && fail "software switch without --confirm went through: $out"
+	printf '%s\n' "$out" | grep 'stop working' | grep -qF "a.$rt_domain" || fail "the preview does not name a.$rt_domain: $out"
+	wait_for 'the proxy to be free' 240 stack_free traefik
+	out=$(as_admin 'sudo qhost --output json software switch caddy --confirm 2>&1') || fail "software switch caddy failed: $out"
+	wait_for 'Caddy to run' 180 sh -c "docker exec '$host' docker ps --format '{{.Names}}' | grep -qx caddy-caddy-1"
+	lbl_expect lbs-a a 'inactive caddy'
+	rt_unanswered a.$rt_domain || fail "Caddy answers a.$rt_domain from labels: $(rt_get a.$rt_domain)"
+
+	rt_cleanup
+	docker exec "$host" test ! -e /srv/qhost || fail '/srv/qhost is still there after the cleanup'
 }

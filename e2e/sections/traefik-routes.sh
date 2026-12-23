@@ -494,6 +494,7 @@ scenario_traefik_labels() {
 	printf '%s\n' "$out" | grep -F 'route-l' | grep -qF 'Host(`legacy.routes.test`)' || fail "route list does not show the rule of route-l: $out"
 	printf '%s\n' "$out" | grep -F 'route-l' | grep -q 'compose file' || fail "route list does not say the label stands in the compose file: $out"
 	printf '%s\n' "$out" | grep -F 'route-l' | grep -q 'running container' || fail "route list does not say the label is on a running container: $out"
+	printf '%s\n' "$out" | grep -F 'route-l' | grep -F 'running container' | grep -qw 'active' || fail "route list does not show the labels of route-l as active: $out"
 
 	step 'nothing changes at the stack with the labels'
 	[ "$(rt_git rev-parse HEAD:route-l)" = "$before_tree" ] || fail 'the files of route-l changed'
