@@ -281,7 +281,9 @@ func (m *Model) askCollection(c recipe.Collection, choice, plain map[string]stri
 	ask := hostAsk{id: "software.install", args: args, question: question,
 		apply: append(append([]string{"software", "install"}, args...), "--confirm", "--output", "json"),
 		then:  func(bool) tea.Cmd { return m.readSoftware() }}
-	m.askChange(question, t.Lookup(textColConsequence), false, false, lead, commands, func() tea.Cmd { return m.runHostChange(ask) }, nil)
+	run := func() tea.Cmd { return m.runHostChange(ask) }
+	m.askChange(question, t.Lookup(textColConsequence), false, false, lead, commands,
+		func() tea.Cmd { return m.beforeInstall(run, nil) }, nil)
 	return m.modal != nil
 }
 

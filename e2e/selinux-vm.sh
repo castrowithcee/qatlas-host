@@ -10,7 +10,8 @@
 # stack from its local backup by hand and in the rollback of a failed run and from an archive file without labels, moves a stack with a folder, a volume and a
 # database through an encrypted archive into a folder of its own and into the source it came from, sets up the
 # firewall for containers under firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with
-# its recipe and requires a ban in its own nftables table, sets up the collection Web host with Caddy, then Traefik, gets
+# its recipe and requires a ban in its own nftables table, runs the regular backup with restic and its weekly check
+# (e2e/lib/selinux-backup.sh), sets up the collection Web host with Caddy, then Traefik, gets
 # an answer through each and removes them and fail2ban, installs CrowdSec with its recipe and requires a decision in the nftables
 # table of its bouncer, also after a reload of firewalld, installs NetBird without a setup key (the checks of the proxies
 # and of NetBird are in e2e/lib/selinux-web.sh), and fails on every SELinux denial of the audit log since the first boot.
@@ -57,6 +58,7 @@ host_arch() {
 . "$here/lib/host.sh"
 . "$here/lib/vm.sh"
 . "$here/lib/selinux-web.sh"
+. "$here/lib/selinux-backup.sh"
 
 # prepare_vm checks that SELinux enforces and the audit daemon records, installs Docker CE, then starts the releases fake.
 prepare_vm() {
@@ -687,6 +689,7 @@ check_vpn
 check_restore
 check_move
 check_fail2ban
+check_regular_backup
 check_web_host
 check_crowdsec
 check_firewall_containers

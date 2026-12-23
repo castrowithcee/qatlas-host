@@ -7,6 +7,8 @@ import (
 	"testing/fstest"
 	"time"
 
+	tea "charm.land/bubbletea/v2"
+
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -105,6 +107,15 @@ func watchDialogCases() []screenCase {
 				return SelfUpdateStatus{Installed: "1.2.0", Latest: "1.3.0", Available: true}, nil
 			}
 			send(m, "U")
+		}},
+		{id: "title:title.releasehint", window: true, open: func(_ *testing.T, m *Model) {
+			personHost(m)
+			m.rel = releaseState{version: "v1.2.3", latest: "v1.3.0", checked: true}
+			m.prefs.ReleaseCheck = true
+			m.selfCheck = func(context.Context) (SelfUpdateStatus, error) {
+				return SelfUpdateStatus{Installed: "v1.2.3", Latest: "v1.3.0", Available: true}, nil
+			}
+			m.beforeInstall(func() tea.Cmd { return nil }, nil)
 		}},
 		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toGeneral, keys("right", "ctrl+c"))...)},
 	}

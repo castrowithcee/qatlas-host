@@ -7,6 +7,8 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/charmbracelet/x/ansi"
+
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
@@ -85,7 +87,7 @@ func (m *Model) storageReader() func() (any, error) {
 func newStorageList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColStorageService}, {Title: textColName},
 		{Title: textColSize, Right: true}, {Title: textColOldest, Optional: true}, {Title: textColRetention, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStorageEmpty}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStorageEmpty, ClickOpens: true}, keys, text)
 	if err == nil {
 		l.SetFocused(true)
 	}
@@ -100,10 +102,11 @@ func (m *Model) serviceLabel(service string) string {
 	return strings.TrimSpace(m.text.Lookup(textStorageDeploy, service))
 }
 
-// retentionText says how long a store keeps its data, or none.
-func (m *Model) retentionText(r control.StorageRetention) string {
+// retentionParts are what limits how long a store keeps its data, one text each: the time, the number of entries and
+// what the store says beside them.
+func (m *Model) retentionParts(r control.StorageRetention) []string {
 	if r.None() {
-		return m.text.Lookup(textStorageNone)
+		return []string{m.text.Lookup(textStorageNone)}
 	}
 	var parts []string
 	if r.Seconds > 0 {
@@ -115,8 +118,25 @@ func (m *Model) retentionText(r control.StorageRetention) string {
 	if r.Detail != "" {
 		parts = append(parts, r.Detail)
 	}
-	return strings.Join(parts, ", ")
+	return parts
 }
+
+// retentionShort is the one value the list has room for; a retention only told in words is a rule of its own there.
+func (m *Model) retentionShort(r control.StorageRetention) string {
+	if r.Detail != "" && r.Seconds <= 0 && r.Count <= 0 {
+		return m.text.Lookup(textStorageRule)
+	}
+	return m.retentionParts(r)[0]
+}
+
+func (m *Model) oldestText(st control.StorageInfo) string {
+	if st.Oldest == nil {
+		return m.text.Lookup(textNoValue)
+	}
+	return st.Oldest.In(m.loc).Format(modifiedLayout)
+}
+
+func storeID(service, key string) kittui.ItemID { return kittui.ItemID(service + "/" + key) }
 
 // setStores takes the answer of the read: the stores of the services that answered fill the list.
 func (m *Model) setStores(reads storageList) {
@@ -125,17 +145,56 @@ func (m *Model) setStores(reads storageList) {
 	var items []kittui.ListItem
 	for _, r := range reads {
 		for _, st := range r.res.Stores {
-			oldest := m.text.Lookup(textNoValue)
-			if st.Oldest != nil {
-				oldest = st.Oldest.In(m.loc).Format(modifiedLayout)
-			}
-			items = append(items, kittui.ListItem{ID: kittui.ItemID(r.service + "/" + st.Key),
-				Cells: []string{m.serviceLabel(r.service), st.Name, humanSize(max(st.SizeBytes, 0)), oldest, m.retentionText(st.Retention)}})
+			items = append(items, kittui.ListItem{ID: storeID(r.service, st.Key),
+				Cells: []string{m.serviceLabel(r.service), st.Name, humanSize(max(st.SizeBytes, 0)), m.oldestText(st), m.retentionShort(st.Retention)}})
 		}
 	}
 	if err := s.storeList.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 	}
+}
+
+// openStore shows every value of the store id, one per line, with the cleanup as its action. The lists of the other
+// pages open nothing.
+func (m *Model) openStore(id kittui.ItemID) {
+	if id == "" || m.set.page != pageStorage {
+		return
+	}
+	for _, r := range m.set.stores {
+		for _, st := range r.res.Stores {
+			if storeID(r.service, st.Key) == id {
+				m.showStore(r.service, st)
+				return
+			}
+		}
+	}
+}
+
+func (m *Model) showStore(service string, st control.StorageInfo) {
+	rows := [][2]string{{m.text.Lookup(textColStorageService), m.serviceLabel(service)}, {upperFirst(m.text.Lookup(textColName)), st.Name},
+		{upperFirst(m.text.Lookup(textColSize)), humanSize(max(st.SizeBytes, 0))}, {m.text.Lookup(textColOldest), m.oldestText(st)}}
+	label := m.text.Lookup(textColRetention)
+	for _, part := range m.retentionParts(st.Retention) {
+		rows = append(rows, [2]string{label, part})
+		label = ""
+	}
+	column := 0
+	for _, row := range rows {
+		column = max(column, ansi.StringWidth(row[0]))
+	}
+	lines := make([]kittui.DialogLine, len(rows))
+	for i, row := range rows {
+		lines[i] = kittui.DialogLine{Prefix: row[0] + strings.Repeat(" ", column-ansi.StringWidth(row[0])+2), Text: kittui.Escape(row[1])}
+	}
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleStorageEntry, Question: m.text.Lookup(textStorageEntry), Notice: true,
+		Details: lines, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actStorageClean, Label: textKeyStorageClean}},
+		Default: actNo, Keys: fsScrollKeys()})
+	if err != nil {
+		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		return
+	}
+	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleStorageEntry), dialog: dialog,
+		on: map[kittui.ActionID]func() tea.Cmd{actStorageClean: func() tea.Cmd { cmd, _ := m.storageAction(actStorageClean); return cmd }}}
 }
 
 // storageHead names the services that could not be read.
@@ -157,6 +216,15 @@ func (m *Model) storageHints() []kittui.Hint {
 		return nil
 	}
 	return []kittui.Hint{{Action: actStorageClean, Label: textKeyStorageClean, Priority: 3}}
+}
+
+// storageFooter are the hints of the page: enter opens the marked store.
+func (m *Model) storageFooter() []kittui.Hint {
+	hints := m.storageHints()
+	if _, ok := m.set.storeList.Selected(); ok && hints != nil {
+		hints = append([]kittui.Hint{{Action: actEnter, Label: textKeyDetails}}, hints...)
+	}
+	return hints
 }
 
 func (m *Model) storageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
