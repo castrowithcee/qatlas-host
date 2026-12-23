@@ -31,7 +31,7 @@ func stackActionBackend() *fakeBackend {
 
 func TestActionViewShowsTheEffectInPlainWords(t *testing.T) {
 	want := map[string]string{
-		control.StackActionStart:   "existing, stopped containers",
+		control.StackActionStart:   "last rollout",
 		control.StackActionStop:    "It is offline until",
 		control.StackActionRestart: "briefly unavailable",
 		control.StackActionDeploy:  "a run starts at the commit",

@@ -117,6 +117,9 @@ scenario_software_stack() {
 	step 'a start creates the removed containers from what was rolled out, keeps existing ones and the data'
 	docker exec "$host" sh -ec "cd '$stack_dir' && sed -i 's/^    restart: unless-stopped$/&\n    volumes:\n      - data:\/data/' compose.yaml && printf 'volumes:\n  data:\n' >>compose.yaml" ||
 		fail 'cannot give the test stack a volume'
+	# The backup before the run saves the volumes of the stack and fails on one that does not exist yet.
+	docker exec "$host" docker volume create --label com.docker.compose.project=test-stack --label com.docker.compose.volume=data test-stack_data >/dev/null ||
+		fail 'cannot create the volume of the test'
 	recipe_stack_git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Give the test stack a volume' || fail 'cannot commit the volume'
 	recipe_stack_wait 'the stack to run with its volume' 180 recipe_stack_mounted
 	id=$(recipe_stack_containers)
