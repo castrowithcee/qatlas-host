@@ -90,7 +90,9 @@ func parseCerts(backend string, data []byte) ([]*x509.Certificate, string) {
 		out = append(out, c)
 	}
 	switch {
-	case bytes.Contains(rest, []byte("-----BEGIN")):
+	// The tools of the system find a block that does not begin its line, which Decode passes over, and p11-kit reads
+	// its own format out of any file: neither may add what the entry does not name.
+	case bytes.Count(data, []byte("-----BEGIN")) != len(out), bytes.Contains(data, []byte("[p11-kit")):
 		return nil, none
 	case len(out) > 0:
 		return out, ""

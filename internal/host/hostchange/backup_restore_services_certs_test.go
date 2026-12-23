@@ -41,6 +41,8 @@ func TestParseCertsTakesOnlyCertificates(t *testing.T) {
 	}{
 		"pem": {"apt", asPEM, true}, "der on dnf": {"dnf", asDER, true}, "der on apt": {"apt", asDER, false},
 		"with a key": {"dnf", asPEM + private, false}, "text": {"dnf", "hello", false}, "broken block": {"apt", asPEM + "-----BEGIN CERTIFICATE-----\n", false},
+		"with a comment": {"apt", "Demo Root CA\n" + asPEM, true}, "two": {"dnf", asPEM + asPEM, true},
+		"hidden block": {"dnf", "x" + asPEM + asPEM, false}, "format of p11-kit": {"dnf", "[p11-kit-object-v1]\n" + asPEM, false},
 	} {
 		if _, problem := parseCerts(c.backend, []byte(c.data)); (problem == "") != c.ok {
 			t.Errorf("%s: %q", name, problem)
