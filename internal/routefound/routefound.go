@@ -95,6 +95,16 @@ func (r Result) NewRoute(domain string) RouteStatus {
 	return RouteStatus{}
 }
 
+// Serving are the labels of an active router at the Traefik of qhost for exactly the domain.
+func (r Result) Serving(domain string) (Found, bool) {
+	for _, f := range r.Found {
+		if f.Status.Own && slices.ContainsFunc(f.Status.Domains, func(d DomainStatus) bool { return d.Domain == domain && d.State == StateActive }) {
+			return f, true
+		}
+	}
+	return Found{}, false
+}
+
 // passing are the reasons that go away without a change of the labels.
 var passing = []Code{NotRunning, NotRolledOut, Unhealthy, ProxyDown, ProxyOutdated}
 

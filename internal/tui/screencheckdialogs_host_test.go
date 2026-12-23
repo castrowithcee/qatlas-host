@@ -18,7 +18,8 @@ func softwareOpen(steps func(*testing.T, *Model)) func(*testing.T, *Model) {
 	return func(t *testing.T, m *Model) {
 		personHost(m)
 		m.sw.src = demoSoftware(t)
-		m.sw.rt.src = func(context.Context) (routeRead, error) { return demoRoutes(), nil }
+		data := demoRoutes(t)
+		m.sw.rt.src = func(context.Context) (routeRead, error) { return data, nil }
 		r := hostchange.NewRegistry()
 		host := hostchange.RecipeHost{Env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\nVERSION_CODENAME=bookworm\n")}}},
 			Recipes: softwareRegistry(t)}
@@ -29,6 +30,22 @@ func softwareOpen(steps func(*testing.T, *Model)) func(*testing.T, *Model) {
 		send(m, "go:software")
 		steps(t, m)
 	}
+}
+
+// markedLabels opens the Routes page on the labels that offer a route.
+func markedLabels(t *testing.T, m *Model) {
+	send(m, "tab:software/routes")
+	markLabels(t, m, "legacy.example.org")
+}
+
+// withRoutePage gives the Routes page its routes from labels, with one that does not work marked.
+func withRoutePage(cases []screenCase) []screenCase {
+	for i, c := range cases {
+		if c.id == "software/routes" {
+			cases[i].open = softwareOpen(markedLabels)
+		}
+	}
+	return cases
 }
 
 // hostDialogCases are the dialogs and forms of the recipes and routes, the addresses, the SSH port and the anomalies.
@@ -44,7 +61,10 @@ func hostDialogCases() []screenCase {
 				hostReport{Result: hostchange.ResultRefused, ChangedFiles: []hostchange.FileChange{{Path: "/etc/demo/demo.conf",
 					Version: "0123456789abcdef0123456789abcdef", Diff: []string{"-mine = 1", "+theirs = 2"}}}})
 		})},
-		{id: "title:title.route", window: true, open: softwareOpen(func(_ *testing.T, m *Model) { send(m, "tab:software/routes", "n") })},
+		{id: "title:title.route", window: true, open: softwareOpen(func(t *testing.T, m *Model) {
+			markedLabels(t, m)
+			drain(m, m.addRouteInstead())
+		})},
 		{id: "title:title.netshowdomain", window: true, open: func(_ *testing.T, m *Model) {
 			personHost(m)
 			m.now = func() time.Time { return netNow }

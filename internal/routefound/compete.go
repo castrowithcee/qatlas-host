@@ -10,7 +10,7 @@ const probe = "qhost-probe"
 
 // settle turns the verdict into the status, and asks for each domain whether another router takes it.
 func (c *candidate) settle(p *proxy, all []*candidate) {
-	c.status = Status{Proxy: p.name, Own: p.own, Hints: c.hints}
+	c.status = Status{Proxy: p.name, Own: p.own, Port: c.port, Hints: c.hints}
 	state, reasons := StateActive, []Reason(nil)
 	switch {
 	case len(c.inactive) > 0:

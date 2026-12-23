@@ -253,6 +253,7 @@ type candidate struct {
 	def  *router
 	// service is the one of the container it leads to.
 	service  string
+	port     int
 	rule     rule
 	parsed   bool
 	priority int
@@ -308,9 +309,35 @@ func (p *proxy) routers(i *instance, instances []*instance) []*candidate {
 		case p.unread:
 			p.knownEntryPoints(c)
 		}
+		c.port = i.knownPort(c.def)
 		out = append(out, c)
 	}
 	return out
+}
+
+// knownPort is the port Traefik takes for a router: the one the labels name, else the only one the container exposes.
+func (i *instance) knownPort(def *router) int {
+	services := i.services()
+	name := ""
+	switch {
+	case def == nil:
+		return 0
+	case def.service != "":
+		name, _, _ = strings.Cut(def.service, "@")
+	case len(services) == 1:
+		name = services[0]
+	}
+	if s := i.def.services[name]; s != nil && s.port != "" {
+		n, err := strconv.Atoi(s.port)
+		if err != nil || n < 1 || n > 65535 {
+			return 0
+		}
+		return n
+	}
+	if name != "" && len(i.ports) == 1 {
+		return i.ports[0]
+	}
+	return 0
 }
 
 // knownEntryPoints is all that can be said when only the names of the entry points are known.

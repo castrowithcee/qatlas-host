@@ -61,13 +61,9 @@ func newRouteNote(found routefound.Result, domain string) string {
 		return fmt.Sprintf("The Traefik labels of %s take %s before a route although they do not work (%s): the route has no effect until they are corrected or gone.",
 			s.By.Owner(), domain, routefound.ReasonText(s.By.Status.Reasons...))
 	}
-	for _, f := range found.Found {
-		for _, d := range f.Status.Domains {
-			if f.Status.Own && d.Domain == domain && d.State == routefound.StateActive {
-				return fmt.Sprintf("The Traefik labels of %s already serve %s, by the rule %.200s. With the route, Traefik gives each request to the rule with the higher priority, "+
-					"which is the longer one unless a label sets it.", f.Owner(), domain, f.Rule)
-			}
-		}
+	if f, ok := found.Serving(domain); ok {
+		return fmt.Sprintf("The Traefik labels of %s already serve %s, by the rule %.200s. With the route, Traefik gives each request to the rule with the higher priority, "+
+			"which is the longer one unless a label sets it.", f.Owner(), domain, f.Rule)
 	}
 	return ""
 }

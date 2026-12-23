@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring[Software]Network Deployment Platform
+   Recipes  (Routes)                                                            
+────────────────────────────────────────────────────────────────────────────────
+  DOMAIN              GOES TO                    CERTIFICATE        STATE       
+  ──────────────────────────────────────────────────────────────────────────────
+  app.example.org     service web of stack sho…  made by the proxy              
+  blog.example.org    service web of stack blo…  Let's Encrypt      replaced    
+  blog.example.org    labels of blog/web                            active      
+  files.example.org   labels of files/web                           cannot check
+> legacy.example.org  labels of legacy/web                          not active  
+  wiki.example.org    labels of wiki/web                            active      
+                                                                                
+                                                                                
+╭─ legacy.example.org ─────────────────────────────────────────────────────────╮
+│ Labels of legacy/web. Found in: running container legacy-web-1               │
+│ Rule: Host(`legacy.example.org`)                                             │
+│ · the label traefik.enable=true is missing                                   │
+│ You can add a route in qhost instead.                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  the stacks could not be read: no answer                                       
+                                                                                
+[ n add route ] [ enter route instead ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                              ↑/↓ choose

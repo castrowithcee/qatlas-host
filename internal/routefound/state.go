@@ -136,6 +136,9 @@ var texts = map[Code]string{
 // Codes lists every code.
 func Codes() []Code { return sortedKeys(texts) }
 
+// Template is the English text of a code with a %s for each argument, for interfaces that translate it.
+func Template(c Code) string { return texts[c] }
+
 // Reason says why a router has its state, or a Hint what to know about it. Args are the names its text needs, in the
 // order of its places. They come from labels, so they are masked and cut.
 type Reason struct {
@@ -160,6 +163,9 @@ func reason(code Code, args ...string) Reason {
 }
 
 const maxArgRunes = 100
+
+// Clip masks what cannot be printed and cuts a text that comes from labels.
+func Clip(s string) string { return clip(s) }
 
 func clip(s string) string {
 	s = strings.Map(func(r rune) rune {
@@ -186,6 +192,8 @@ type Status struct {
 	// qhost, where a route of qhost can replace the labels.
 	Proxy string
 	Own   bool
+	// Port is the port of the container that Traefik sends to, zero where it is not known.
+	Port int
 }
 
 // DomainStatus is the state of one domain of a router.

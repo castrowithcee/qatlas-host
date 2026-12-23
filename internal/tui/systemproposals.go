@@ -534,10 +534,7 @@ func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
 		f.form.SetLead(textLeadNewUser)
 		return m.openForm(f)
 	}
-	if problem := m.confirmHostProposal(d, ""); problem != "" {
-		m.failure = m.text.Lookup(kittui.TextError, problem)
-	}
-	return nil
+	return m.askProposal(d)
 }
 
 // submitProposalPassword checks the two entries of the initial password and asks to apply the proposal.
@@ -546,7 +543,7 @@ func (m *Model) submitProposalPassword(f *settingsForm, v map[kittui.FieldID]kit
 		f.problems(ps...)
 		return nil
 	}
-	if problem := m.confirmHostProposal(*f.hprop, v[fieldUserFirst].Text); problem != "" {
+	if problem := m.confirmHostProposal(*f.hprop, v[fieldUserFirst].Text, nil); problem != "" {
 		f.problem(problem, m.text.Lookup(textFormFix))
 		return nil
 	}
@@ -557,7 +554,7 @@ func (m *Model) submitProposalPassword(f *settingsForm, v map[kittui.FieldID]kit
 // confirmHostProposal plans the proposal again and shows the confirmation of applying it; the text of a refusal
 // is returned. The initial password goes only to the standard input of the root command as {"password": ...}: the
 // keys come from the proposal.
-func (m *Model) confirmHostProposal(d hostProposalDetail, password string) string {
+func (m *Model) confirmHostProposal(d hostProposalDetail, password string, lead []kittui.DialogLine) string {
 	check := hostproposal.New(m.hostRegistry())
 	plan, secret, err := check.Plan(d.change.Action, d.change.Args, d.change.Keys, password)
 	clear(secret)
@@ -579,7 +576,7 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string) strin
 		commands[i] = c.Display()
 	}
 	id := d.info.ID
-	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask,
+	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask, lead: lead,
 		question: m.text.Lookup(textAskHostProposal, proposalShort(id), plan.Sentence),
 		risk:     m.hostProposalRisk(d.change.Action, d.change.Args),
 		apply:    []string{"host", "apply", "--proposal", id, "--fingerprint", d.info.Fingerprint, "--confirm", "--output", "json"}}
