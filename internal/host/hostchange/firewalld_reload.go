@@ -83,17 +83,22 @@ func runtimeOnlyChanges(ctx context.Context, env hostfirewall.Env) ([][]string, 
 	return out, nil
 }
 
+// firewalldDifference removes before it adds: firewalld skips a port that a range still contains, and removing the port
+// afterwards would split the range just added.
 func firewalldDifference(object string, running, permanent map[string][]string) [][]string {
 	var out [][]string
 	for _, k := range firewalldKinds {
-		for _, v := range running[k.list] {
-			if !slices.Contains(permanent[k.list], v) {
-				out = append(out, []string{object, "--add-" + k.option + "=" + v})
-			}
-		}
+		removed := false
 		for _, v := range permanent[k.list] {
 			if !slices.Contains(running[k.list], v) {
-				out = append(out, []string{object, "--remove-" + k.option + "=" + v})
+				out, removed = append(out, []string{object, "--remove-" + k.option + "=" + v}), true
+			}
+		}
+		// firewalld takes a removed port or range out of every range around it, so each one is added again.
+		again := removed && (k.list == "ports" || k.list == "source-ports")
+		for _, v := range running[k.list] {
+			if again || !slices.Contains(permanent[k.list], v) {
+				out = append(out, []string{object, "--add-" + k.option + "=" + v})
 			}
 		}
 	}
