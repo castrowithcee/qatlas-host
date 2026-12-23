@@ -10,7 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 )
 
-// deployByPerson starts a run of the stack. A stack that is stopped and was never deployed gets its first run, but only
+// deployByPerson starts a run of the stack. A stopped stack that a start cannot bring up gets its run too, but only
 // when a person asks: an agent gets the refusal.
 func deployByPerson(c *cobra.Command, state *notRunning, stack string) (res control.DeployResult, err error) {
 	err = credentialCall(c, state, control.DeployCommand, control.DeployArgs{Stack: stack}, &res)

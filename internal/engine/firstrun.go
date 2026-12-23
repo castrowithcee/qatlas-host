@@ -43,9 +43,9 @@ func (e *Engine) AwaitsFirstRun(name string) error {
 	return err
 }
 
-// FirstRun clears the stopped mark of a stack that was never deployed and starts its run as Trigger does, in one step: no
-// poll comes between the two. When the run does not start, the mark stays. A stack that is not stopped or was deployed
-// before is refused with ErrRanBefore.
+// FirstRun clears the stopped mark of a stack that a start cannot bring up and starts its run as Trigger does, in one
+// step: no poll comes between the two. That is a stack that was never deployed, or one StartHeld refuses with
+// ErrStartNeedsDeploy. When the run does not start, the mark stays. Every other stack is refused with ErrRanBefore.
 func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 	if e.cfg.Deployer == nil {
 		return RunInfo{}, ErrNoDeployer
@@ -66,8 +66,17 @@ func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 	if err != nil {
 		return RunInfo{}, err
 	}
-	if cur.Stopped == nil || !cur.NeverDeployed() {
+	if cur.Stopped == nil {
 		return RunInfo{}, ErrRanBefore
+	}
+	if !cur.NeverDeployed() {
+		needed, err := e.startNeedsDeploy(ctx, b, st, cur)
+		if err != nil {
+			return RunInfo{}, err
+		}
+		if !needed {
+			return RunInfo{}, ErrRanBefore
+		}
 	}
 	if err := e.MarkStopped([]string{name}, false); err != nil {
 		return RunInfo{}, err

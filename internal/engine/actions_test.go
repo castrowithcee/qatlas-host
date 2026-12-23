@@ -5,6 +5,8 @@ import (
 	"errors"
 	"slices"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 func TestStopMarksStackAndOnlyStartClearsIt(t *testing.T) {
@@ -149,4 +151,62 @@ func TestStackActionCountsItsClaimOfTheSlot(t *testing.T) {
 			t.Fatalf("%s: claims %d -> %d, want two more", a, before, got)
 		}
 	}
+}
+
+// creatingDeployer is a fakeDeployer that can create the containers a start misses.
+type creatingDeployer struct {
+	*fakeDeployer
+	missing bool
+}
+
+func (d *creatingDeployer) MissingContainers(context.Context, stacks.Stack, *Log) (bool, error) {
+	return d.missing, nil
+}
+
+func (d *creatingDeployer) Create(ctx context.Context, st stacks.Stack, _ *Log) error {
+	return d.do(ctx, "create", st)
+}
+
+func TestStartCreatesMissingContainersOnlyFromTheDeployedState(t *testing.T) {
+	ctx := context.Background()
+	r := newRig(t, "web")
+	r.deployAll()
+	dep := &creatingDeployer{fakeDeployer: r.dep}
+	r.cfg.Deployer = dep
+	r.eng = r.start()
+	stopStart := func() error {
+		t.Helper()
+		if err := r.eng.StackAction(ctx, "web", ActionStop); err != nil {
+			t.Fatal(err)
+		}
+		return r.eng.StackAction(ctx, "web", ActionStart)
+	}
+	last := func() []string { s := r.dep.stepsOf("web"); return s[len(s)-2:] }
+
+	if err := stopStart(); err != nil || !slices.Equal(last(), []string{"start", "check"}) {
+		t.Fatalf("none missing: %v, %v", last(), err)
+	}
+	dep.missing = true
+	if err := stopStart(); err != nil || !slices.Equal(last(), []string{"create", "check"}) {
+		t.Fatalf("missing: %v, %v", last(), err)
+	}
+	if _, err := r.eng.FirstRun(ctx, "web"); !errors.Is(err, ErrRanBefore) {
+		t.Fatalf("deploy of a started stack: %v", err)
+	}
+
+	r.copy.set(func(f *fakeCopy) {
+		f.head, f.remote = commit(2), commit(2)
+		f.folders[[2]string{commit(1), commit(2)}] = []string{"web"}
+	})
+	if err := stopStart(); !errors.Is(err, ErrStartNeedsDeploy) || !slices.Equal(last()[1:], []string{"stop"}) {
+		t.Fatalf("changed: %v, %v", last(), err)
+	}
+	if r.stack("web").Stopped == nil {
+		t.Fatal("a refused start cleared the mark")
+	}
+	// the way out is the deploy by a person
+	if _, err := r.eng.FirstRun(ctx, "web"); err != nil {
+		t.Fatalf("deploy: %v", err)
+	}
+	r.eng.Wait()
 }
