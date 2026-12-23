@@ -203,7 +203,8 @@ scenario_control_device() {
 	step 'the first host applies the proposal for the key it shows, the second one rejects it'
 	cd_open "$host"
 	cd_applied=$cd_pid
-	out=$(timeout 120 docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cd_applied" --confirm 2>&1) || fail "the first host could not apply the proposal: $out"
+	cd_reviewed=$(printf '%s' "$out" | jq -r .fingerprint)
+	out=$(timeout 120 docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cd_applied" --fingerprint "$cd_reviewed" --confirm 2>&1) || fail "the first host could not apply the proposal: $out"
 	cd_open "$cd_second"
 	timeout 60 docker exec -t -u "$admin" "$cd_second" sudo qhost proposal reject "$cd_pid" --reason 'e2e: not known here' >"$work/device.err" 2>&1 ||
 		fail "the second host could not reject the proposal: $(cat "$work/device.err")"
