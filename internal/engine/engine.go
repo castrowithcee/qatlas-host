@@ -247,6 +247,7 @@ type Engine struct {
 	runs   map[string]string   // stack to the id of its run in progress, a subset of active
 	stops  map[string]*stopper // stack to what Cancel ends, see Cancel
 	claims map[string]uint64   // takes and frees of claim per stack, see Snapshot.Claims
+	work   map[string][]Span   // when the slot of a stack was taken, latest last, see occupy
 	closed bool
 	wg     sync.WaitGroup
 	// holds counts the runs and claims that rely on the working copy staying where it is; idle is closed and
@@ -292,7 +293,7 @@ func New(cfg Config) (*Engine, error) {
 	}
 	e := &Engine{
 		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, stops: map[string]*stopper{}, claims: map[string]uint64{}, idle: make(chan struct{}),
+		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, stops: map[string]*stopper{}, claims: map[string]uint64{}, work: map[string][]Span{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {
 		e.lock = &sync.Mutex{}
@@ -526,7 +527,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 			v.start = false
 			v.findings = append([]Finding{{Kind: FindingPaused, Detail: e.pauseDetail(old.Paused)}}, v.findings...)
 		}
-		if old.Stopped != nil {
+		if old.Down() {
 			v.start = false
 			v.findings = append([]Finding{stoppedFinding(old)}, v.findings...)
 		}
@@ -555,7 +556,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 				delete(s.Stacks, name)
 				continue
 			}
-			cur.Removed, cur.Pending, cur.Stopped = true, "", stopAfterRemoval(cur.Stopped, cur.folder(name), unreadable, renamed)
+			cur.leave(name, unreadable, renamed)
 			cur.Findings = []Finding{e.removedFinding(cur, name, unreadable, renamed)}
 			s.Stacks[name] = cur
 		}
@@ -775,7 +776,7 @@ type RunInfo struct {
 // Trigger starts a manual run of the stack at the commit the working copy has; it does not fetch. It returns
 // as soon as the run is started. A second trigger while a run of the stack is active is dropped with
 // ErrRunActive and noted in the state. A stack with local changes is refused with ErrLocalChanges, a paused
-// stack with ErrPaused, a stack stopped through qhost with ErrStackStopped.
+// stack with ErrPaused, a stack stopped as a whole with ErrStackStopped, also when that was outside qhost.
 func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 	if e.cfg.Deployer == nil {
 		return RunInfo{}, ErrNoDeployer
@@ -855,10 +856,10 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 		e.mu.Unlock()
 		return RunInfo{}, ErrPaused
 	}
-	// Every run ends in up, which would start a stack the operator stopped; only a start clears the mark.
-	if cur.Stopped != nil {
+	// Every run ends in up, which would start a stack that was stopped on purpose; only a start clears the mark.
+	if err := cur.downError(); err != nil {
 		e.mu.Unlock()
-		return RunInfo{}, ErrStackStopped
+		return RunInfo{}, err
 	}
 	deployed := cur.Deployed
 	if u != nil {
@@ -874,7 +875,7 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 		e.mu.Unlock()
 		return RunInfo{}, fmt.Errorf("create the run log: %w", err)
 	}
-	e.active[st.Name], e.runs[st.Name] = id, id
+	e.occupyRun(st.Name, id)
 	e.holds++
 	e.wg.Add(1)
 	stop := e.arm(st.Name, u != nil)
@@ -978,30 +979,6 @@ func (e *Engine) RecordMonitor(stack string, failure *Failure, services []string
 			return s, nil
 		}
 		cur.Failure, cur.Services = f, services
-		s.Stacks[stack] = cur
-		return s, nil
-	})
-	return err
-}
-
-// UpdateStoppedContainers adds and removes container IDs of the stack's stop marker in one step, so a stop
-// through qhost and the monitor's cleanup never overwrite each other. A stack the engine has no state for is
-// ignored.
-func (e *Engine) UpdateStoppedContainers(stack string, add, remove []string) error {
-	_, err := e.store.Update(func(s State) (State, error) {
-		s = normalize(s)
-		cur, ok := s.Stacks[stack]
-		if !ok {
-			return s, nil
-		}
-		ids := slices.DeleteFunc(slices.Clone(cur.StoppedContainers), func(id string) bool {
-			return slices.Contains(remove, id) || slices.Contains(add, id)
-		})
-		ids = append(ids, add...)
-		if err := validateMonitor(StackState{StoppedContainers: ids}); err != nil {
-			return s, err
-		}
-		cur.StoppedContainers = ids
 		s.Stacks[stack] = cur
 		return s, nil
 	})

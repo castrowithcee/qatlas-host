@@ -71,7 +71,7 @@ func (s *updatesService) handlePromoteSource(ctx context.Context, raw json.RawMe
 	}
 	st := src.State
 	res := control.PromoteSource{Stack: printable(src.Name), Commit: printable(st.Deployed), FailedCommit: printable(st.FailedCommit),
-		Unhealthy: st.Failure != nil || st.Repair != nil && st.Repair.Halted != nil || st.Paused != nil || st.Stopped != nil,
+		Unhealthy: st.Failure != nil || st.Repair != nil && st.Repair.Halted != nil || st.Paused != nil || st.Down(),
 		Versions:  make([]control.PromoteVersion, 0, len(images))}
 	if st.LastRun != nil {
 		res.LastResult = printable(st.LastRun.Result)

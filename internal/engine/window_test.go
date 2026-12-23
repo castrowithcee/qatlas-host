@@ -147,7 +147,7 @@ func TestStateInFormat3IsReadAndKept(t *testing.T) {
 		t.Fatal(err)
 	}
 	flat := strings.ReplaceAll(string(b), " ", "")
-	if !strings.Contains(flat, `"schema":5`) || !strings.Contains(flat, `"window"`) || !strings.Contains(flat, `"updates"`) {
+	if !strings.Contains(flat, `"schema":6`) || !strings.Contains(flat, `"window"`) || !strings.Contains(flat, `"updates"`) {
 		t.Fatalf("written state:\n%s", b)
 	}
 	if runs, err := r.eng.Runs(""); err != nil || len(runs) != 1 {

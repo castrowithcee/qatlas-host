@@ -12,7 +12,6 @@ import (
 	"fmt"
 	"io"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
@@ -278,31 +277,6 @@ type EngineStatus struct {
 	Stacks     []StackStatus  `json:"stacks"`
 }
 
-// FindingNameCollision is the finding of a stack whose name a stack of another source already uses; it is
-// never deployed.
-const FindingNameCollision = "name-collision"
-
-// Primary reports whether stacks[i] stands for its name: when several sources list a name, the entry that is
-// neither blocked by FindingNameCollision nor removed, else the first one not blocked, else the first.
-func Primary(stacks []StackStatus, i int) bool {
-	rank := func(s StackStatus) int {
-		switch {
-		case slices.ContainsFunc(s.Findings, func(f FindingInfo) bool { return f.Kind == FindingNameCollision }):
-			return 0
-		case s.Removed:
-			return 1
-		}
-		return 2
-	}
-	best := i
-	for j, s := range stacks {
-		if s.Name == stacks[i].Name && (rank(s) > rank(stacks[best]) || rank(s) == rank(stacks[best]) && j < best) {
-			best = j
-		}
-	}
-	return best == i
-}
-
 // StackStatus is the engine's view of one stack. Source is the id of the stack folder it comes from.
 // ActiveRun is the id of the run in progress: a run that has a log and has not ended, never a label of other
 // work. Busy is what holds the stack without a run of its own, a short English word such as update (also while
@@ -328,6 +302,8 @@ type StackStatus struct {
 	Pinned        *HoldInfo `json:"pinned,omitempty"`
 	// Stopped is set while the stack was stopped through qhost and gets no runs until it is started.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
+	// StoppedOutside is set while containers of the stack are stopped or removed outside qhost.
+	StoppedOutside *OutsideStopInfo `json:"stopped_outside,omitempty"`
 	// Failure is the container failure the monitoring found; it is cleared when the monitoring finds it recovered.
 	Failure *FailureInfo `json:"failure,omitempty"`
 	// Recurring are the containers that fail again and again at the same time of day.

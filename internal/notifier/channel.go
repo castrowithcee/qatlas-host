@@ -37,6 +37,8 @@ const (
 	EventContainerFailed = "container-failed"
 	EventRecovered       = "recovered"
 	EventRecoveryFailed  = "recovery-failed"
+	// EventStoppedOutside is a stack with containers that were stopped or removed outside qhost: a notice, no failure.
+	EventStoppedOutside  = "stopped-outside"
 	EventUpdateAvailable = "update-available"
 	// EventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
 	EventPatchAvailable = "patch-available"

@@ -15,8 +15,8 @@ const (
 	ActionRestart = "restart"
 )
 
-// ErrStackStopped means a restart or a run was refused because the operator stopped the stack; only a start clears the
-// mark.
+// ErrStackStopped means a restart or a run was refused because the stack was stopped; only a start clears the mark. It
+// also matches ErrStoppedOutside.
 var ErrStackStopped = errors.New("the stack was stopped by the operator")
 
 // StackAction starts, stops or restarts the containers of a stack under its run slot, so it never overlaps a
@@ -43,8 +43,8 @@ func (e *Engine) StackAction(ctx context.Context, name, action string) error {
 		if err != nil {
 			return err
 		}
-		if cur.Stopped != nil {
-			return ErrStackStopped
+		if err := cur.downError(); err != nil {
+			return err
 		}
 		if err := d.Restart(ctx, st, noLog); err != nil {
 			return err

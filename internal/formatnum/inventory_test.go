@@ -71,7 +71,7 @@ var stores = []store{
 	{"stationperms", "stationperms/couplings.go", "/etc/qhost-deploy/station-couplings.json", "schema", true, number{Const: "couplingSchema", Current: 1}},
 	{"stationperms", "stationperms/stationperms.go", "/etc/qhost/station-permissions.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true, number{Const: "hostSchema", Current: 1}},
-	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept", 3: "TestStateInFormat3IsReadAndKept", 4: "TestStateInFormat4IsReadAndKept"}}},
+	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 6, Older: []int{1, 2, 3, 4, 5}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept", 3: "TestStateInFormat3IsReadAndKept", 4: "TestStateInFormat4IsReadAndKept", 5: "TestStateInFormat5IsReadAndKept"}}},
 	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true, number{Const: "runLogSchema", Current: 1}},
 	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false, number{Const: "ConfigVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestUpdateConfigLiftsFormatOneToCurrentAndKeepsHooksWithoutTime"}}},
 	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 3, Older: []int{2}, Tests: map[int]string{2: "TestVersion2CacheCountsAsEmptyAndIsReplaced"}}},

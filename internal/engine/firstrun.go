@@ -82,6 +82,10 @@ func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 // stoppedFinding says since when the stack is stopped and what starts it. One that was never deployed may have no
 // containers to start.
 func stoppedFinding(s StackState) Finding {
+	if s.Stopped == nil {
+		return Finding{Kind: FindingStopped, Detail: "stopped outside qhost since " + s.Outside.Since.UTC().Format(time.RFC3339) +
+			"; no run starts until 'qhost stack start'"}
+	}
 	way := "no run starts until 'qhost stack start'"
 	if s.NeverDeployed() {
 		way = "it was never deployed: restore its data from a backup, or start it without with 'qhost stack deploy'"

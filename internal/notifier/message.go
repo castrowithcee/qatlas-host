@@ -67,6 +67,10 @@ type Event struct {
 	// found.
 	Kind, Container string
 	Since, Time     time.Time
+	// Stopped are the containers of EventStoppedOutside, or the services of unknown ones; WholeStack says nothing of the
+	// stack is left running.
+	Stopped    []string
+	WholeStack bool
 	// Restarted is set on a recovery that followed a restart by the repair.
 	Restarted bool
 	// Attempts is how many restarts did not help, for EventRecoveryFailed.
