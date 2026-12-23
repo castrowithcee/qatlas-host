@@ -295,6 +295,10 @@ func (m *Model) fsOverview(plan firstsetup.FilePlan, password []byte, random boo
 		}
 		return m.runHostChange(run.asks[0])
 	}
+	if slices.ContainsFunc(run.asks, installsRecipe) {
+		apply := yes
+		yes = func() tea.Cmd { return m.beforeInstall(apply, run.wipe) }
+	}
 	m.fsAskFile(m.fsWording(textAskFsFile, textAskFsProfile), t.Lookup(textFsFileWhat, len(run.asks)+len(run.areas)), run, lead, yes)
 }
 

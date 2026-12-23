@@ -82,17 +82,27 @@ func (m *containerMonitor) judgeAll(ctx context.Context, before engine.Snapshot,
 }
 
 // readinessCheckable tells whether the readiness of a stack is checked: it was deployed and is not stopped
-// through qhost or paused. An open container failure goes first, its repair restarts the stack. A run or an
+// as a whole or paused. An open container failure goes first, its repair restarts the stack. A run or an
 // action through qhost holds the stack's slot and suspends the check as well.
 func readinessCheckable(st engine.StackState) bool {
-	return st.Deployed != "" && !st.Removed && st.Stopped == nil && st.Paused == nil && st.OperatorPause == nil &&
+	return st.Deployed != "" && !st.Removed && !st.Down() && st.Paused == nil && st.OperatorPause == nil &&
 		st.Failure == nil
+}
+
+// stoppedInPart tells whether containers of the stack are, or may be, stopped outside qhost. That the stack is not ready
+// is then no loss and no reason to roll an update back.
+func (m *containerMonitor) stoppedInPart(c readyCheck) bool {
+	return c.snap.State.Stacks[c.name].Outside != nil || len(m.missing[c.name]) > 0 ||
+		m.events.stopsOf(c.name, c.snap, m.Clock.Now()).open(m.Clock.Now())
 }
 
 // judgeReadiness stores the answer of one check and reports a change. A stack without a stored readiness
 // counts as ready, as its last run left it. The engine refuses the answer when a run or action took the
 // stack meanwhile; then nothing is reported, and the next reading checks again.
 func (m *containerMonitor) judgeReadiness(ctx context.Context, now time.Time, c readyCheck) {
+	if !c.ready && m.stoppedInPart(c) {
+		return
+	}
 	prev := c.st.Readiness
 	was := prev == nil || prev.Ready
 	next := engine.Readiness{Ready: c.ready, Checked: now, Since: now}

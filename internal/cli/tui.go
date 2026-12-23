@@ -50,8 +50,10 @@ func prefsPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return uiprefs.Path(filepath.Join(home, ".qatlas", "qhost")), nil
+	return prefsPathIn(home), nil
 }
+
+func prefsPathIn(home string) string { return uiprefs.Path(filepath.Join(home, ".qatlas", "qhost")) }
 
 func newTUICommand() *cobra.Command {
 	return &cobra.Command{
