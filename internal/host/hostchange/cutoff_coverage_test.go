@@ -65,6 +65,7 @@ func (f *failing) Run(ctx context.Context, c Command) ([]byte, error) {
 // take-back, so that a part of the change is back and the rest stands. The one more attempt at the deadline takes back the
 // rest.
 func TestChangeThatFailedAnywhereIsTakenBackAtTheDeadline(t *testing.T) {
+	hostsInMemory(t)
 	for name, build := range cutHosts() {
 		t.Run(name, func(t *testing.T) {
 			for at, more := 0, true; more; at++ {
