@@ -12,7 +12,7 @@
 # firewall for containers under firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with
 # its recipe and requires a ban in its own nftables table, runs the regular backup with restic and its weekly check
 # (e2e/lib/selinux-backup.sh), sets up the collection Web host with Caddy, then Traefik, gets
-# an answer through each and removes them and fail2ban, installs CrowdSec with its recipe and requires a decision in the nftables
+# an answer through each, also for the labels of a stack through Traefik, and removes them and fail2ban, installs CrowdSec with its recipe and requires a decision in the nftables
 # table of its bouncer, also after a reload of firewalld, installs NetBird without a setup key (the checks of the proxies
 # and of NetBird are in e2e/lib/selinux-web.sh), and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE

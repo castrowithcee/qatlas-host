@@ -35,6 +35,7 @@ func (h Host) planFolders(plan *Plan, instances []deploysetup.Instance, exists f
 			return err
 		}
 	}
+	h.planSELinux(plan)
 	return nil
 }
 

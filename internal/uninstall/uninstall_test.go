@@ -943,3 +943,25 @@ func TestPurgeDeletesTheFoldersOfTheBackupAndRemovalWithoutPurgeKeepsThem(t *tes
 		}
 	}
 }
+
+func TestUnderSELinuxTheRemovalTakesTheRuleOfTheSocket(t *testing.T) {
+	root := t.TempDir()
+	for path, content := range map[string]string{
+		"sys/fs/selinux/enforce":                                  "1",
+		"etc/selinux/targeted/contexts/files/file_contexts.local": "/run/qhost-traefik(/.*)?    system_u:object_r:container_file_t:s0\n",
+	} {
+		full := filepath.Join(root, path)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var plan Plan
+	Host{Root: root}.planSELinux(&plan)
+	want := []string{"semanage fcontext --delete '/run/qhost-traefik(/.*)?'"}
+	if got := plan.Commands(); !slices.Equal(got, want) || plan.seLinuxSentence() == "" {
+		t.Fatalf("plan %q", got)
+	}
+}
