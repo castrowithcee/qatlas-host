@@ -2,13 +2,13 @@
  [Overview]Host Security Backups Monitoring Software +3›
   (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────
+> Host service    unreachable                           
   Monitoring ───────────────────────────────────────────
   The host service cannot be reached. error: cannot talk
   to the service: connection refused                    
   Deployment ───────────────────────────────────────────
   Attention                                             
-> photo-album  rollback                                 
-  demo-stack   ⚠ warnings                               
-  wiki         ⚠ warnings                               
+  photo-album     rollback                              
 [ enter open ] [ esc back ] [ m menu ] [ R reload ]     
 [ q quit ] [ ? help ] [ k actions ]                     

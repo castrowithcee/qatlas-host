@@ -3,18 +3,23 @@
   (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────
-> Host service  reachable                               
-  Proposals     -                                       
+> Host service    reachable                             
   Attention                                             
-  crit  ⚠ Disk space /srv at 96.5 % (limit 95 %), since 
-  warn  ⚠ disk /var full in 3.2 days (limit 7), since 03
-  warn  ⚠ CPU load at 1.7x (limit 1.5x), since 03-04 11:
+  critical        ⚠ Disk space /srv at 96.5 % (limit 95 
+                  %), since 03-04 09:30                 
+  warning         ⚠ disk /var full in 3.2 days (limit   
+                  7), since 03-04 10:30                 
+  warning         ⚠ CPU load at 1.7x (limit 1.5x), since
+                  03-04 11:30                           
   Monitoring ───────────────────────────────────────────
-  CPU           42 %                                    
-  Load          1.00 0.50 0.25 (4 cores)                
-  Memory        2.0 GiB / 8.0 GiB  25 %                 
-  Swap          -                                       
-  /srv/example  95.0 GiB / 100.0 GiB  95 %              
+╭─ CPU ──────────╮ ╭─ Load ─────────╮ ╭─ Memory ───────╮
+│      42 %      │ │      1.00      │ │      25 %      │
+│                │ │    4 cores     │ │  2.0/8.0 GiB   │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Swap ───────────────────╮ ╭─ /srv/example ──────────╮
+│            -             │ │          95 %           │
+│                          │ │     95.0/100.0 GiB      │
+╰──────────────────────────╯ ╰─────────────────────────╯
   Deployment ───────────────────────────────────────────
 ╭─ Running ──────╮ ╭─ Stopped ──────╮ ╭─ Paused ───────╮
 │       4        │ │       0        │ │       1        │
@@ -28,13 +33,8 @@
   Services                                              
   Deploy service  reachable                             
   Attention                                             
-  photo-album  rollback                                 
-  demo-stack   ⚠ warnings                               
-  wiki         ⚠ warnings                               
+  photo-album     rollback                              
   Recent runs                                           
-  web-shop     10-30 15:00  running                     
-  demo-stack   10-30 14:02  succeeded                   
-  web-shop     10-30 12:00  rolled back                 
-  photo-album  10-29 03:10  rollback failed             
+  web-shop        10-30 15:00  running                  
 [ enter open ] [ esc back ] [ m menu ] [ R reload ]     
 [ q quit ] [ ? help ] [ k actions ]                     

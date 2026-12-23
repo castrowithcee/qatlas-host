@@ -8,7 +8,6 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -46,7 +45,6 @@ type ovUsageState struct {
 	cur    *control.HostUsageResult
 	err    error
 	reason kittui.TextID // why single reads replace the stream; empty while the stream is used
-	lines  lineState     // the lines beside the values
 }
 
 // usageMsg is a measurement or the end of the stream of generation gen; single marks a read of one measurement.
@@ -65,7 +63,6 @@ func (m *Model) syncUsage() tea.Cmd {
 	switch {
 	case want && !u.shown:
 		u.shown, u.err, u.reason = true, nil, ""
-		u.lines = lineState{}
 		return m.openUsage()
 	case !want && u.shown:
 		u.shown = false
@@ -147,7 +144,6 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 	}
 	if msg.err == nil && !msg.done && !msg.single {
 		u.cur, u.err, u.reason, u.live = &msg.res, nil, "", true
-		u.lines.record(msg.res)
 		m.feedUsage(msg.res)
 		return nil
 	}
@@ -157,7 +153,6 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 			return nil
 		}
 		u.cur, u.err = &msg.res, nil
-		u.lines.record(msg.res)
 		return nil
 	}
 	// The stream ended. Only a service that cannot offer it again changes to single reads for good.
@@ -184,121 +179,85 @@ const (
 	usageFailAt = 90
 )
 
-// usageSection is the lines of the load, without a title: the section of the overview has it.
-func (m *Model) usageSection(width int) []string {
+// usageKey begins the key of every card of the load.
+const usageKey = "usage:"
+
+// usageCards is a card per value of the load, none before the first measurement; notes say why there are none or
+// why the values may be old. A card of the load opens Monitoring > Alerts.
+func (m *Model) usageCards(width int) (cards []ovCard, notes []string) {
 	u := &m.ov.usage
 	t := m.text
-	var lines []string
+	hint := func(s string) []string {
+		return m.wrapped(2, kittui.StyleHint, s, width)
+	}
 	switch {
 	case u.cur == nil && u.err != nil:
-		return append(lines, m.wrapped(2, kittui.StyleWarn, t.Lookup(textUsageUnreachable, m.errorText(u.err)), width)...)
+		return nil, m.wrapped(2, kittui.StyleWarn, t.Lookup(textUsageUnreachable, m.errorText(u.err)), width)
 	case u.cur == nil && m.usageSrc == nil:
-		return append(lines, "  "+m.styles.Render(kittui.StyleHint, kittui.Clip(t.Lookup(textUsageNoSource), max(width-2, 1))))
+		return nil, hint(t.Lookup(textUsageNoSource))
 	case u.cur == nil:
-		return append(lines, "  "+m.styles.Render(kittui.StyleHint, t.Lookup(textUsageLoading)))
+		return nil, hint(t.Lookup(textUsageLoading))
 	}
 	cur := u.cur
-	rows := []usageRow{m.emptyRow(m.text.Lookup(textUsageCPU)), m.emptyRow(m.text.Lookup(textUsageLoad))}
+	cpuCard := m.emptyCard("cpu", t.Lookup(textUsageCPU))
 	if cur.CPUPercent != nil {
-		rows[0] = m.percentRow(textUsageCPU, *cur.CPUPercent, fmt.Sprintf("%.0f %%", *cur.CPUPercent), "cpu", 100)
+		cpuCard.value, cpuCard.tone = fmt.Sprintf("%.0f %%", *cur.CPUPercent), usageTone(*cur.CPUPercent)
 	}
+	load := m.emptyCard("load", t.Lookup(textUsageLoad))
 	if l := cur.Load; l != nil {
-		// The line shows the load of one minute against the cores, which says nothing about the longer ones.
-		text := fmt.Sprintf("%.2f %.2f %.2f", l.One, l.Five, l.Fifteen)
+		load.value = fmt.Sprintf("%.2f", l.One)
 		if cur.Cores > 0 {
-			rows[1] = m.percentRow(textUsageLoad, l.One/float64(cur.Cores)*100, t.Lookup(textUsageCores, text, cur.Cores), "load", float64(cur.Cores))
-		} else {
-			rows[1] = usageRow{label: t.Lookup(textUsageLoad), text: text}
+			load.note, load.tone = t.Lookup(textUsageCores, cur.Cores), usageTone(l.One/float64(cur.Cores)*100)
 		}
 	}
-	rows = append(rows, m.memoryRow(textUsageMemory, "memory", cur.Memory), m.memoryRow(textUsageSwap, "swap", cur.Swap))
+	cards = []ovCard{cpuCard, load, m.memoryCard("memory", textUsageMemory, cur.Memory), m.memoryCard("swap", textUsageSwap, cur.Swap)}
 	for _, fs := range cur.Filesystems {
-		label := kittui.Escape(fs.Mount)
-		if fs.TotalBytes == 0 {
-			rows = append(rows, m.emptyRow(label))
-			continue
-		}
-		rows = append(rows, m.sizedRow(label, "fs:"+fs.Mount, fs.UsedBytes, fs.TotalBytes))
+		cards = append(cards, m.sizedCard("fs:"+fs.Mount, kittui.Escape(fs.Mount), fs.UsedBytes, fs.TotalBytes))
 	}
-	lines = append(lines, m.usageRows(rows, width)...)
+	for i := range cards {
+		cards[i].key, cards[i].area = usageKey+cards[i].key, areaSystem
+	}
 	switch {
 	case u.reason != "":
-		lines = append(lines, "  "+m.styles.Render(kittui.StyleHint, kittui.Clip(t.Lookup(u.reason, int(refreshInterval.Seconds())), max(width-2, 1))))
+		notes = hint(t.Lookup(u.reason, int(refreshInterval.Seconds())))
 	case u.err != nil:
-		lines = append(lines, m.wrapped(2, kittui.StyleWarn, t.Lookup(textUsageStale, m.errorText(u.err)), width)...)
+		notes = m.wrapped(2, kittui.StyleWarn, t.Lookup(textUsageStale, m.errorText(u.err)), width)
 	}
-	return lines
+	return cards, notes
 }
 
-// usageRow is one line of the section: a label, the value as text and, when the value has a series, its line.
-type usageRow struct {
-	label string
-	frac  float64 // the value against its scale, for the warning levels
-	text  string
-	key   string  // the series of its line
-	hi    float64 // the value at the top of its line; the bottom is 0
-}
-
-func (m *Model) emptyRow(label string) usageRow {
-	return usageRow{label: label, text: m.text.Lookup(textNoValue)}
-}
-
-func (m *Model) percentRow(label kittui.TextID, percent float64, text, key string, hi float64) usageRow {
-	return usageRow{label: m.text.Lookup(label), frac: percent / 100, text: text, key: key, hi: hi}
-}
-
-// memoryRow is empty for a value the host does not provide, as without swap.
-func (m *Model) memoryRow(label kittui.TextID, key string, mem *usage.Memory) usageRow {
-	if mem == nil || mem.TotalBytes == 0 {
-		return m.emptyRow(m.text.Lookup(label))
+// usageTone is the style of a value at its warning level, the standard one below.
+func usageTone(percent float64) kittui.TextStyle {
+	switch {
+	case percent >= usageFailAt:
+		return kittui.StyleFail
+	case percent >= usageWarnAt:
+		return kittui.StyleWarn
 	}
-	return m.sizedRow(m.text.Lookup(label), key, mem.UsedBytes, mem.TotalBytes)
+	return kittui.StyleText
 }
 
-func (m *Model) sizedRow(label, key string, used, total uint64) usageRow {
-	frac := float64(used) / float64(total)
-	return usageRow{label: label, frac: frac, key: key, hi: float64(total),
-		text: fmt.Sprintf("%s / %s  %.0f %%", humanSize(int64(used)), humanSize(int64(total)), frac*100)}
+func (m *Model) emptyCard(key, title string) ovCard {
+	return ovCard{key: key, title: title, value: m.text.Lookup(textNoValue)}
 }
 
-func (m *Model) usageRows(rows []usageRow, width int) []string {
-	label, textW := 0, 0
-	for _, r := range rows {
-		label = max(label, lipgloss.Width(r.label))
-		if r.key != "" {
-			textW = max(textW, lipgloss.Width(r.text))
-		}
+// memoryCard is empty for a value the host does not provide, as without swap.
+func (m *Model) memoryCard(key string, title kittui.TextID, mem *usage.Memory) ovCard {
+	if mem == nil {
+		return m.emptyCard(key, m.text.Lookup(title))
 	}
-	label = min(label, max(width/3, 8))
-	// The lines share one start, behind the widest text, and take what is left up to lineMaxCells.
-	lineW := min(lineMaxCells, width-(2+label+2+textW+2))
-	out := make([]string, 0, len(rows))
-	for _, r := range rows {
-		line := "  " + kittui.Pad(kittui.Clip(r.label, label), label) + "  "
-		if r.key == "" || lineW < lineMinCells {
-			out = append(out, kittui.Clip(line+m.usageText(r), width))
-			continue
-		}
-		text := m.usageText(r)
-		line += text + strings.Repeat(" ", textW-lipgloss.Width(r.text)) + "  "
-		line += m.styles.SparklineWith(m.ov.usage.lines[r.key], 0, r.hi, lineW, lineOptions)
-		out = append(out, kittui.Clip(line, width))
-	}
-	return out
+	return m.sizedCard(key, m.text.Lookup(title), mem.UsedBytes, mem.TotalBytes)
 }
 
-// lineOptions draw a single dot per measurement, coloured by its own value, so the line is no filled bar.
-var lineOptions = kittui.ChartOptions{Fill: kittui.ChartLine, Color: kittui.ChartColorValue}
-
-// usageText is the value of a row, in the style of its warning level.
-func (m *Model) usageText(r usageRow) string {
-	switch pct := r.frac * 100; {
-	case r.key == "":
-		return r.text
-	case pct >= usageFailAt:
-		return m.styles.Render(kittui.StyleFail, r.text)
-	case pct >= usageWarnAt:
-		return m.styles.Render(kittui.StyleWarn, r.text)
+func (m *Model) sizedCard(key, title string, used, total uint64) ovCard {
+	if total == 0 {
+		return m.emptyCard(key, title)
 	}
-	return r.text
+	percent := float64(used) / float64(total) * 100
+	u, t := humanSize(int64(used)), humanSize(int64(total))
+	// The unit stands once when both sizes share it, so the note fits a narrow card.
+	if n, unit, ok := strings.Cut(u, " "); ok && strings.HasSuffix(t, " "+unit) {
+		u = n
+	}
+	return ovCard{key: key, title: title, value: fmt.Sprintf("%.0f %%", percent), note: u + "/" + t, tone: usageTone(percent)}
 }

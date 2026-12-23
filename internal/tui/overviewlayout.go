@@ -54,19 +54,22 @@ type ovData struct {
 	sections []ovSection
 }
 
-// ovPart is a group placed in the layout: its lines at the least and at the most, and the lines it got.
+// ovPart is a group placed in the layout: its lines at the least and at the most, and the lines it got. The load
+// keeps its cards and the notes below them.
 type ovPart struct {
 	sec, grp int
 	lo, hi   int
 	got      int
-	usage    []string
+	cards    []ovCard
+	notes    []string
 }
 
 // overviewLayout stacks the sections in the order of the areas, each under its title. A small terminal gives up
 // groups from the highest rank down, whatever the section: the runs, the services, the cards, then what needs
 // attention. The load stays longest and gives up lines only to leave the title of its section and one line.
 func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock {
-	parts := m.layoutParts(d, width, height)
+	labelW := labelWidth(d, width)
+	parts := m.layoutParts(d, width, height, labelW)
 	paid := allocate(d, parts, height)
 	var out ovBlock
 	for si, s := range d.sections {
@@ -76,7 +79,7 @@ func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock 
 		out.add(ovBlock{lines: []string{m.sectionTitle(s.title, width)}})
 		for _, p := range parts {
 			if p.sec == si && p.got > 0 {
-				out.add(m.groupBlock(s.groups[p.grp], p, width, sel))
+				out.add(m.groupBlock(s.groups[p.grp], p, width, labelW, sel))
 			}
 		}
 	}
@@ -84,27 +87,39 @@ func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock 
 }
 
 // layoutParts measures every group of every section: the lines it takes at the least and at the most.
-func (m *Model) layoutParts(d ovData, width, height int) []ovPart {
+func (m *Model) layoutParts(d ovData, width, height, labelW int) []ovPart {
 	var parts []ovPart
 	for si, s := range d.sections {
 		for gi, g := range s.groups {
 			p := ovPart{sec: si, grp: gi}
 			switch g.kind {
 			case ovUsage:
-				p.usage = m.usageSection(width)
-				p.hi, p.lo = len(p.usage), min(len(p.usage), max(height-3, 1))
+				p.cards, p.notes = m.usageCards(width)
+				p.hi = m.cardsHeight(p.cards, width) + len(p.notes)
+				p.lo = min(p.hi, max(height-3, 1))
 			case ovCards:
 				p.hi = m.cardsHeight(g.cards, width)
 				p.lo = p.hi
 			case ovRevert:
-				p.hi = 1 + len(m.revertExplain(width)) + len(g.lines)
+				p.hi = 1 + len(m.revertExplain(width))
+				for _, h := range m.lineHeights(g.lines, width, labelW) {
+					p.hi += h
+				}
 				p.lo = p.hi
 			default:
-				p.hi = len(g.lines)
-				if g.title != "" {
-					p.hi = 1 + max(len(g.lines), 1)
+				heights := m.lineHeights(g.lines, width, labelW)
+				for _, h := range heights {
+					p.hi += h
 				}
-				p.lo = min(2, p.hi)
+				first := 1
+				if len(heights) > 0 {
+					first = heights[0]
+				}
+				if g.title != "" {
+					p.hi = 1 + max(p.hi, 1)
+					first++
+				}
+				p.lo = min(first, p.hi)
 			}
 			parts = append(parts, p)
 		}
@@ -153,21 +168,55 @@ func allocate(d ovData, parts []ovPart, height int) []bool {
 	return paid
 }
 
+// lineHeights is the number of lines each line of a group takes.
+func (m *Model) lineHeights(lines []ovLine, width, labelW int) []int {
+	midW := midWidth(lines)
+	out := make([]int, len(lines))
+	for i, l := range lines {
+		out[i] = len(m.lineRows(l, false, labelW, midW, width))
+	}
+	return out
+}
+
 // groupBlock draws a group in the lines it got.
-func (m *Model) groupBlock(g ovGroup, p ovPart, width int, sel string) ovBlock {
+func (m *Model) groupBlock(g ovGroup, p ovPart, width, labelW int, sel string) ovBlock {
 	switch g.kind {
 	case ovUsage:
-		return ovBlock{lines: p.usage[:p.got]}
+		return m.usageBlock(p, width, labelW, sel)
 	case ovCards:
 		return m.cardsBlock(g.cards, width, sel)
 	case ovRevert:
-		return m.revertBlock(g.lines, p.got, width, sel)
+		return m.revertBlock(g.lines, p.got, width, labelW, sel)
 	}
 	rows := p.got
 	if g.title != "" {
 		rows--
 	}
-	return m.lineSection(g.title, g.empty, g.lines, rows, width, sel)
+	return m.lineSection(g.title, g.empty, g.lines, rows, width, labelW, sel)
+}
+
+// usageBlock draws the load in the lines it got: whole rows of cards, or a line per value where that shows more of
+// the values.
+func (m *Model) usageBlock(p ovPart, width, labelW int, sel string) ovBlock {
+	rows, shown := 0, 0
+	if len(p.cards) > 0 {
+		h := cardHeight(p.cards)
+		per, all := m.cardGrid(p.cards, width)
+		rows = min(p.got/h, all)
+		shown = min(rows*per, len(p.cards))
+	}
+	b := m.cardsBlock(p.cards[:shown], width, sel)
+	if fit := min(len(p.cards), p.got); shown < fit {
+		b = ovBlock{}
+		for i, c := range p.cards[:fit] {
+			key := "card:" + c.key
+			line := ovLine{label: c.title, word: c.value, tone: c.tone}
+			b.lines = append(b.lines, m.lineRows(line, sel == key, labelW, 0, width)[0])
+			b.items = append(b.items, ovItem{key: key, area: c.area, rect: kittui.Rect{Y: i, Width: width, Height: 1}})
+		}
+	}
+	b.lines = append(b.lines, p.notes[:max(min(len(p.notes), p.got-len(b.lines)), 0)]...)
+	return b
 }
 
 // sectionTitle is the title of an area, with a rule to the end of the line so that it reads apart from the titles
@@ -175,5 +224,5 @@ func (m *Model) groupBlock(g ovGroup, p ovPart, width int, sel string) ovBlock {
 func (m *Model) sectionTitle(title kittui.TextID, width int) string {
 	text := m.text.Lookup(title)
 	rule := max(width-lipgloss.Width(text)-3, 0)
-	return "  " + m.styles.Render(kittui.StyleTitle, text) + " " + strings.Repeat("─", rule)
+	return "  " + m.styles.Render(kittui.StyleTitle, text) + " " + m.styles.Render(kittui.StyleBorder, strings.Repeat("─", rule))
 }

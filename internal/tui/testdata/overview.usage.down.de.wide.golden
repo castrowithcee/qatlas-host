@@ -3,12 +3,12 @@
   (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Host-Dienst  unerreichbar                                                                                             
-  Vorschläge   -                                                                                                        
+> Host-Dienst    unerreichbar                                                                                           
   Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection refused                         
   Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   Hinweise                                                                                                              
-  photo-album  Rollback                                                                                                 
-  demo-stack   ⚠ Warnungen                                                                                              
+  photo-album    Rollback                                                                                               
+  demo-stack     ⚠ Warnungen                                                                                            
+  wiki           ⚠ Warnungen                                                                                            
 [ enter öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     
