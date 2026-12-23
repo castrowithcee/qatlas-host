@@ -3,14 +3,17 @@
   (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────
-> Host service  reachable                               
-  Proposals     -                                       
+> Host service    reachable                             
+  Proposals       -                                     
   Monitoring ───────────────────────────────────────────
-  CPU           42 %                                    
-  Load          1.00 0.50 0.25 (4 cores)                
-  Memory        2.0 GiB / 8.0 GiB  25 %                 
-  Swap          -                                       
-  /srv/example  95.0 GiB / 100.0 GiB  95 %              
+╭─ CPU ──────────╮ ╭─ Load ─────────╮ ╭─ Memory ───────╮
+│      42 %      │ │      1.00      │ │      25 %      │
+│                │ │    4 cores     │ │  2.0/8.0 GiB   │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Swap ───────────────────╮ ╭─ /srv/example ──────────╮
+│            -             │ │          95 %           │
+│                          │ │     95.0/100.0 GiB      │
+╰──────────────────────────╯ ╰─────────────────────────╯
   Deployment ───────────────────────────────────────────
 ╭─ Running ──────╮ ╭─ Stopped ──────╮ ╭─ Paused ───────╮
 │       3        │ │       1        │ │       1        │
@@ -24,17 +27,14 @@
   Services                                              
   Deploy service  reachable                             
   Attention                                             
-  photo-album  rollback                                 
-  demo-stack   ⚠ warnings                               
-  wiki         ⚠ warnings                               
-  mail-relay   ⚠ stopped outside qhost since 10-29 16:40
+  photo-album     rollback                              
+  demo-stack      ⚠ warnings                            
+  wiki            ⚠ warnings                            
+  mail-relay      ⚠ stopped outside qhost since 10-29   
+                  16:40                                 
   Recent runs                                           
-  web-shop     10-30 15:00  running                     
-  demo-stack   10-30 14:02  succeeded                   
-  web-shop     10-30 12:00  rolled back                 
-  photo-album  10-29 03:10  rollback failed             
-  demo-stack   10-29 02:00  failed                      
-                                                        
-                                                        
+  web-shop        10-30 15:00  running                  
+  demo-stack      10-30 14:02  succeeded                
+  web-shop        10-30 12:00  rolled back              
 [ enter open ] [ esc back ] [ m menu ] [ R reload ]     
 [ q quit ] [ ? help ] [ k actions ]           ↑/↓ choose

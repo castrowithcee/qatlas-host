@@ -3,14 +3,20 @@
   (Übersicht)  Vorschläge                               
 ────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────
-> Host-Dienst  erreichbar                               
-  Vorschläge   -                                        
+> Host-Dienst    erreichbar                             
   Überwachung ──────────────────────────────────────────
-  CPU              42 %                                 
-  Last             1.00 0.50 0.25 (4 Kerne)             
-  Arbeitsspeicher  2.0 GiB / 8.0 GiB  25 %              
-  Swap             -                                    
-  /srv/example     95.0 GiB / 100.0 GiB  95 %           
+╭─ CPU ────────────────────╮ ╭─ Last ──────────────────╮
+│           42 %           │ │          1.00           │
+│                          │ │         4 Kerne         │
+╰──────────────────────────╯ ╰─────────────────────────╯
+╭─ Arbeitsspeicher ────────╮ ╭─ Swap ──────────────────╮
+│           25 %           │ │            -            │
+│       2.0/8.0 GiB        │ │                         │
+╰──────────────────────────╯ ╰─────────────────────────╯
+╭─ /srv/example ───────────────────────────────────────╮
+│                         95 %                         │
+│                    95.0/100.0 GiB                    │
+╰──────────────────────────────────────────────────────╯
   Deployment ───────────────────────────────────────────
 ╭─ Laufend ──────╮ ╭─ Gestoppt ─────╮ ╭─ Pausiert ─────╮
 │       3        │ │       1        │ │       1        │
@@ -24,17 +30,11 @@
   Dienste                                               
   Deploy-Dienst  erreichbar                             
   Hinweise                                              
-  photo  Rollback                                       
-  demo-  ⚠ Warnungen                                    
-  wiki   ⚠ Warnungen                                    
-  mail-  ⚠ außerhalb von qhost gestoppt seit 10-29 16:40
+  photo-album    Rollback                               
+  demo-stack     ⚠ Warnungen                            
+  wiki           ⚠ Warnungen                            
   Letzte Läufe                                          
-  web-shop     10-30 15:00  läuft                       
-  demo-stack   10-30 14:02  erfolgreich                 
-  web-shop     10-30 12:00  zurückgerollt               
-  photo-album  10-29 03:10  Rollback fehlgeschlagen     
-  demo-stack   10-29 02:00  fehlgeschlagen              
-                                                        
+  web-shop       10-30 15:00  läuft                     
                                                         
 [ enter öffnen ] [ esc Zurück ] [ m Menü ]              
 [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
