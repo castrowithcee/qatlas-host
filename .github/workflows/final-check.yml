@@ -62,6 +62,8 @@ jobs:
             sections: source-git
           - part: e2e-proxy-network
             sections: proxy-network stack-remove traefik-routes fail2ban vpn
+          - part: e2e-traefik-labels
+            sections: traefik-labels
           - part: e2e-stack-move
             sections: stack-move
           - part: e2e-stack-handover
