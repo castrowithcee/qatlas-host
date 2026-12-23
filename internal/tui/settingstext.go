@@ -130,6 +130,7 @@ const (
 	textEventContainerFailed   kittui.TextID = "event.containerfailed"
 	textEventRecovered         kittui.TextID = "event.recovered"
 	textEventRecoveryFailed    kittui.TextID = "event.recoveryfailed"
+	textEventStoppedOutside    kittui.TextID = "event.stoppedoutside"
 	textEventUpdateAvailable   kittui.TextID = "event.updateavailable"
 	textEventCheckFailed       kittui.TextID = "event.checkfailed"
 	textEventLimitNear         kittui.TextID = "event.limitnear"
@@ -427,6 +428,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventContainerFailed:   "container-failed",
 		textEventRecovered:         "recovered",
 		textEventRecoveryFailed:    "recovery-failed",
+		textEventStoppedOutside:    "stopped-outside",
 		textEventUpdateAvailable:   "update-available",
 		textEventCheckFailed:       "check-failed",
 		textEventLimitNear:         "resource-limit-near",
@@ -727,6 +729,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventContainerFailed:   "container-failed",
 		textEventRecovered:         "recovered",
 		textEventRecoveryFailed:    "recovery-failed",
+		textEventStoppedOutside:    "stopped-outside (außerhalb von qhost gestoppt)",
 		textEventUpdateAvailable:   "update-available",
 		textEventCheckFailed:       "check-failed",
 		textEventLimitNear:         "resource-limit-near (Container nahe an einem Limit)",

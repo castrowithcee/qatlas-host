@@ -125,6 +125,10 @@ func notifyFinding(f engine.ContainerFinding) notifier.Finding {
 // monitorEvent queues the notice of a failed or recovered container, of a halted repair or of a change of the
 // readiness. It only queues, so it never holds the monitor.
 func (n *notifyService) monitorEvent(ev MonitorEvent) {
+	if ev.Outside != nil {
+		n.submit(stoppedOutsideEvent(ev))
+		return
+	}
 	typ := notifier.EventContainerFailed
 	switch {
 	case ev.Kind == engine.FailureNotReady && ev.Recovered:

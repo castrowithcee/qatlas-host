@@ -21,7 +21,7 @@ func TestSettingsInFormat5GiveContainerFailedChannelsResourceLimitNear(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "alerts"); !slices.Equal(got, []string{"failed", "container-failed", "resource-limit-near", "recurring-failure"}) {
+	if got := eventsOf(t, s, "alerts"); !slices.Equal(got, []string{"failed", "container-failed", "stopped-outside", "resource-limit-near", "recurring-failure"}) {
 		t.Fatalf("alerts = %v", got)
 	}
 	if got := eventsOf(t, s, "quiet"); !slices.Equal(got, []string{"failed"}) {
