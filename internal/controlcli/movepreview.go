@@ -21,10 +21,10 @@ func newHandoverPreviewCommand(program *cobracli.Program, env Env) *cobra.Comman
 		Short: "Compare what moving several stacks takes with what the target host has",
 		Long: "preview asks the host --from and the host --to and changes nothing: nothing is proposed. It names for each stack what\n" +
 			"its move check blocks ('qhost stack move-check' on --from tells why), and compares the whole selection with the free\n" +
-			"space, memory, cores, published ports and Docker engines of --to. A finding of the level possible-conflict is a hint\n" +
+			"space, memory, cores, published ports, Docker engines and stack names of --to. A finding of the level possible-conflict is a hint\n" +
 			"and stops nothing; a value that is not known is named as unknown, never taken as enough. Both hosts must have given\n" +
 			"this host the role propose and run qhost " + control.StationMovePreviewSince + " or newer; a host that cannot take part is named with the\n" +
-			"reason. Neither host learns of the other. Up to 30 stacks, one handover each ('qhost control handover start').\n" +
+			"reason. Neither host learns of the other. Up to 30 stacks, moved together with 'qhost control move start'.\n" +
 			"--engine is the engine of all stacks on --from; without it each stack has the engine its name is found in, as for\n" +
 			"start. --to-engine is the one on --to, by default of the same name.\n" +
 			"This host needs the purpose area control ('sudo qhost area on control'). An administrator in the group qhost needs\n" +
@@ -36,12 +36,8 @@ func newHandoverPreviewCommand(program *cobracli.Program, env Env) *cobra.Comman
 		}
 		defer b.Close()
 		call := a
-		for _, stack := range args {
-			source, err := stackEngine(c.Context(), b, a.Source, stack, engine)
-			if err != nil {
-				return err
-			}
-			call.Stacks = append(call.Stacks, control.ControlMoveStack{Stack: stack, SourceEngine: source, TargetEngine: cmp.Or(targetEngine, source)})
+		if call.Stacks, err = moveSelection(c, b, a.Source, args, engine, targetEngine); err != nil {
+			return err
 		}
 		var res control.ControlMovePreview
 		if err := b.Run(c.Context(), control.ControlMovePreviewTimeout, control.ControlMovePreviewCommand, call, &res); err != nil {
@@ -59,14 +55,10 @@ func movePreviewObject(format output.Format, res control.ControlMovePreview) out
 		stacks = append(stacks, clitext.Text(format, moveStackLine(s)))
 	}
 	for _, f := range res.Findings {
-		line := f.Level + ": " + f.Text
-		if f.Basis != "" {
-			line += " Based on " + f.Basis + "."
-		}
-		findings = append(findings, clitext.Text(format, line))
+		findings = append(findings, clitext.Text(format, f.Level+": "+f.Text+" Based on "+f.Basis.Text+"."))
 	}
 	for _, f := range res.Fits {
-		fits = append(fits, clitext.Text(format, f))
+		fits = append(fits, clitext.Text(format, f.Text))
 	}
 	return output.Object{Fields: []output.Field{
 		{Name: "source", Value: clitext.Text(format, moveHostLine(res.Source))},

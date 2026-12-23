@@ -21,16 +21,9 @@ func (s *Station) PreviewMove(a control.ControlMovePreviewArgs, named func(id st
 	if err != nil {
 		return none, err
 	}
-	source, err := s.moveSide(a.Source, named)
+	source, target, err := s.moveSides(a, named)
 	if err != nil {
 		return none, err
-	}
-	target, err := s.moveSide(a.Target, func(string) {})
-	if err != nil {
-		return none, err
-	}
-	if source.p.HostKeyFingerprint == target.p.HostKeyFingerprint {
-		return none, control.NewError(control.CodeInvalid, "the two hosts are the same one; a move needs two")
 	}
 	var of []control.StationMovePreviewArgs
 	for _, v := range stacks {
@@ -47,13 +40,27 @@ func (s *Station) PreviewMove(a control.ControlMovePreviewArgs, named func(id st
 	wg.Go(func() { source.ask(s, of, false) })
 	wg.Go(func() { target.ask(s, to, true) })
 	wg.Wait()
-	res := control.ControlMovePreview{Source: source.host, Target: target.host, Stacks: stacks, Findings: []control.MoveFinding{}, Fits: []string{}}
+	res := control.ControlMovePreview{Source: source.host, Target: target.host, Stacks: stacks, Findings: []control.MoveFinding{}, Fits: []control.MoveText{}}
 	source.fill(res.Stacks)
 	if source.host.Reason == "" && target.host.Reason == "" {
 		report := movepreview.Compare(res.Stacks, target.target(to))
 		res.Findings, res.Fits = report.Findings, report.Fits
 	}
 	return res, nil
+}
+
+// moveSides finds the two hosts of a, which must not be the same one.
+func (s *Station) moveSides(a control.ControlMovePreviewArgs, named func(id string)) (source, target *moveSide, err error) {
+	if source, err = s.moveSide(a.Source, named); err != nil {
+		return nil, nil, err
+	}
+	if target, err = s.moveSide(a.Target, func(string) {}); err != nil {
+		return nil, nil, err
+	}
+	if source.p.HostKeyFingerprint == target.p.HostKeyFingerprint {
+		return nil, nil, control.NewError(control.CodeInvalid, "the two hosts are the same one; a move needs two")
+	}
+	return source, target, nil
 }
 
 // moveStacks checks the selection and fills in the engines left empty.
@@ -88,6 +95,8 @@ type moveSide struct {
 	p       pairings.Pairing
 	host    control.ControlMoveHost
 	answers stationquery.MoveAnswers
+	// err is why the host gave no answer.
+	err error
 }
 
 // moveSide finds the coupled host called name. One with the role read is a side that cannot take part.
@@ -109,7 +118,7 @@ func (m *moveSide) ask(s *Station, calls []control.StationMovePreviewArgs, usage
 	}
 	got, err := s.Hosts.MovePreview(m.p, calls, usage)
 	if err != nil {
-		m.host.Reason = control.MoveHostUnreachable
+		m.err, m.host.Reason = err, control.MoveHostUnreachable
 		var e *stationquery.ProposalError
 		if errors.As(err, &e) {
 			m.host.Detail = string(e.Reason)
@@ -146,7 +155,7 @@ func (m *moveSide) fill(stacks []control.ControlMoveStackView) {
 
 // target is what the target answered to its questions calls.
 func (m *moveSide) target(calls []control.StationMovePreviewArgs) movepreview.Target {
-	out := movepreview.Target{Usage: m.answers.Usage, Engines: map[string]*control.StationMoveHost{}}
+	out := movepreview.Target{Usage: m.answers.Usage, Stacks: m.answers.Stacks, Engines: map[string]*control.StationMoveHost{}}
 	for i := range min(len(calls), len(m.answers.Answers)) {
 		switch got := m.answers.Answers[i]; {
 		case got != nil:

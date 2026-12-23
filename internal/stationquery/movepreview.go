@@ -20,13 +20,15 @@ type MoveAnswers struct {
 	Version string
 	Old     bool
 	Usage   *control.HostUsageResult
+	// Stacks are those the host lists, nil when it did not or was not asked.
+	Stacks  *control.StationStacksResult
 	Answers []*control.StationMovePreview
 	Codes   []string
 }
 
-// MovePreview asks the host of p the questions calls in one session, after its release and, with usage, its load. It
-// only reads. The error is a *ProposalError; an answer that is no valid one ends the session with it.
-func MovePreview(ctx context.Context, p pairings.Pairing, keys pairings.Keys, calls []control.StationMovePreviewArgs, usage bool) (MoveAnswers, error) {
+// MovePreview asks the host of p the questions calls in one session, after its release and, with target, its load and
+// before its stacks. It only reads. The error is a *ProposalError; an answer that is no valid one ends the session with it.
+func MovePreview(ctx context.Context, p pairings.Pairing, keys pairings.Keys, calls []control.StationMovePreviewArgs, target bool) (MoveAnswers, error) {
 	var out MoveAnswers
 	ctx, cancel := context.WithTimeout(ctx, MoveLimit)
 	defer cancel()
@@ -41,13 +43,13 @@ func MovePreview(ctx context.Context, p pairings.Pairing, keys pairings.Keys, ca
 		return out, &ProposalError{Reason: reasonOf(ctx, err)}
 	}
 	defer sh.close()
-	if err := askMove(sh, calls, usage, &out); err != nil {
+	if err := askMove(sh, calls, target, &out); err != nil {
 		return MoveAnswers{}, &ProposalError{Reason: reasonOf(ctx, err)}
 	}
 	return out, nil
 }
 
-func askMove(sh *shell, calls []control.StationMovePreviewArgs, usage bool, out *MoveAnswers) error {
+func askMove(sh *shell, calls []control.StationMovePreviewArgs, target bool, out *MoveAnswers) error {
 	status, err := roundTrip(sh.in, sh.br, control.StatusCommand)
 	if err != nil {
 		return err
@@ -59,7 +61,7 @@ func askMove(sh *shell, calls []control.StationMovePreviewArgs, usage bool, out 
 		return reasonError(ReasonInvalidAnswer)
 	}
 	out.Version = pairclient.Clean(s.Version)
-	if usage {
+	if target {
 		raw, err := roundTrip(sh.in, sh.br, control.HostUsageCommand)
 		if err != nil {
 			return err
@@ -77,6 +79,14 @@ func askMove(sh *shell, calls []control.StationMovePreviewArgs, usage bool, out 
 		if err := askMoveOne(sh, call, out); err != nil || out.Old {
 			return err
 		}
+	}
+	if target {
+		var res Result
+		askStacks(sh.in, sh.br, &res)
+		if res.Stacks.Available {
+			out.Stacks = &res.Stacks.Value
+		}
+		return nil
 	}
 	if sh.br.Buffered() > 0 {
 		return reasonError(ReasonInvalidAnswer)

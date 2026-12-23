@@ -1,14 +1,12 @@
 package movepreview
 
 import (
-	"slices"
+	"fmt"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/loadrules"
 )
-
-const diskBasis = "the data folders, volumes and images as the source last measured them; images that share layers count more than once"
 
 // disk compares the space of the stacks of each target engine with the free space there.
 // shortcut: engines that share a disk are compared one by one; add them up once a host tells its mounts.
@@ -23,11 +21,11 @@ func (r *Report) disk(stacks []control.ControlMoveStackView, t Target) {
 		}
 	}
 	if len(unmeasured) > 0 {
-		r.add(control.MoveInfo, "disk-unknown", "disk", "the source has no measurement of these stacks",
+		r.add(control.MoveInfo, "disk-unknown", "disk", basisNoSizes,
 			"The space needed is unknown for %s.", strings.Join(unmeasured, ", "))
 	}
 	if len(partial) > 0 {
-		r.add(control.MoveInfo, "disk-partial", "disk", "the source could not measure these stacks in full",
+		r.add(control.MoveInfo, "disk-partial", "disk", basisSizesPartly,
 			"%s may need more space than measured.", strings.Join(partial, ", "))
 	}
 	whole := len(unmeasured) == 0 && len(partial) == 0
@@ -47,30 +45,38 @@ func (r *Report) space(engine string, folder, data float64, host *control.Statio
 	if host == nil {
 		return // the engine has its own finding
 	}
-	places := []struct {
-		name string
-		need float64
-		free *uint64
-	}{{"the stack folders", folder, host.FolderFreeBytes}, {"the data of the engine " + engine, data, host.DataFreeBytes}}
+	places := []place{{control.MovePlaceFolders, "the stack folders", folder, host.FolderFreeBytes}, {control.MovePlaceData, "the data of the engine " + engine, data, host.DataFreeBytes}}
 	if host.SameDisk {
-		places = slices.Delete(places, 1, 2)
-		places[0].name, places[0].need = "the stacks of the engine "+engine, folder+data
+		places = []place{{control.MovePlaceAll, "the stacks of the engine " + engine, folder + data, host.FolderFreeBytes}}
 	}
 	for _, p := range places {
 		if p.free == nil {
-			r.add(control.MoveInfo, "disk-free-unknown", "disk", "the target could not read the file system", "The free space for %s on the target is unknown.", p.name)
+			r.disks(control.MoveInfo, "disk-free-unknown", basisNoFileSystem, fmt.Sprintf("The free space for %s on the target is unknown.", p.name), p.code, engine)
 			continue
 		}
-		args := []any{loadrules.Size(p.need), p.name, loadrules.Size(float64(*p.free))}
+		need, free := loadrules.Size(p.need), loadrules.Size(float64(*p.free))
+		values := []string{need, p.code, engine, free}
+		uses := fmt.Sprintf("The selection uses %s for %s, the target has %s free there: ", need, p.name, free)
 		switch loadrules.Disk(p.need, float64(*p.free)) {
 		case loadrules.Over:
-			r.add(control.MoveConflict, "disk", "disk", diskBasis, "The selection uses %s for %s, the target has %s free there: it may not fit.", args...)
+			r.disks(control.MoveConflict, "disk", basisSizes, uses+"it may not fit.", values...)
 		case loadrules.Tight:
-			r.add(control.MoveInfo, "disk-tight", "disk", diskBasis, "The selection uses %s for %s, the target has %s free there: it nearly fills it.", args...)
+			r.disks(control.MoveInfo, "disk-tight", basisSizes, uses+"it nearly fills it.", values...)
 		default:
 			if whole {
-				r.fit("disk: %s for %s, %s free", args...)
+				r.Fits = append(r.Fits, control.MoveText{Rule: "disk", Text: fmt.Sprintf("disk: %s for %s, %s free", need, p.name, free), Values: values})
 			}
 		}
 	}
+}
+
+// place is a part of the disk of the target that takes need bytes.
+type place struct {
+	code, name string
+	need       float64
+	free       *uint64
+}
+
+func (r *Report) disks(level, rule string, basis control.MoveText, words string, values ...string) {
+	r.Findings = append(r.Findings, control.MoveFinding{MoveText: control.MoveText{Rule: rule, Text: words, Values: values}, Topic: "disk", Level: level, Basis: basis})
 }

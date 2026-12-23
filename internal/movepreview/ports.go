@@ -49,26 +49,26 @@ func (r *Report) ports(stacks []control.ControlMoveStackView, t Target) {
 		if host := t.Engines[s.TargetEngine]; host != nil {
 			if busy := clashes(s.Data.Ports, host.Ports); len(busy) > 0 {
 				clear = false
-				r.add(control.MoveConflict, "ports", "network", "the published ports of the compose files and the sockets that listen on the target",
+				r.add(control.MoveConflict, "ports", "network", basisPorts,
 					"The stack %s publishes %s, which something on the target already uses.", s.Stack, strings.Join(busy, ", "))
 			}
 		}
 		clear = r.within(s, stacks[i+1:]) && clear
 	}
 	if len(unknown) > 0 {
-		r.add(control.MoveInfo, "ports-unknown", "network", "a compose file could not be read in full or the source did not answer",
+		r.add(control.MoveInfo, "ports-unknown", "network", basisPortsPartly,
 			"The published ports are not all known for %s.", strings.Join(unknown, ", "))
 	}
 	for _, engine := range targetEngines(stacks) {
 		host := t.Engines[engine]
 		if host == nil || !host.PortsComplete {
-			r.add(control.MoveInfo, "ports-target-unknown", "network", "the target did not give its ports in full",
+			r.add(control.MoveInfo, "ports-target-unknown", "network", basisNoPorts,
 				"The ports in use on the target are not all known for the engine %s.", engine)
 			clear = false
 		}
 	}
 	if clear && len(unknown) == 0 {
-		r.fit("ports: no published port is in use on the target or twice in the selection")
+		r.fit("ports", "ports: no published port is in use on the target or twice in the selection")
 	}
 }
 
@@ -81,7 +81,7 @@ func (r *Report) within(s control.ControlMoveStackView, later []control.ControlM
 		}
 		if both := clashes(s.Data.Ports, o.Data.Ports); len(both) > 0 {
 			clear = false
-			r.add(control.MoveConflict, "ports-selection", "network", "the published ports of the compose files",
+			r.add(control.MoveConflict, "ports-selection", "network", basisPortsDeclared,
 				"The stacks %s and %s both publish %s.", s.Stack, o.Stack, strings.Join(both, ", "))
 		}
 	}

@@ -21,7 +21,7 @@ func stack(name string, memory uint64, port int) control.ControlMoveStackView {
 func target(memory uint64) Target {
 	free := uint64(100 * gib)
 	load := &control.HostUsageResult{Cores: 2, Memory: &usage.Memory{TotalBytes: memory * gib, UsedBytes: gib}}
-	return Target{Usage: load, Engines: map[string]*control.StationMoveHost{"system": {FolderFreeBytes: &free, DataFreeBytes: &free, SameDisk: true,
+	return Target{Usage: load, Stacks: &control.StationStacksResult{}, Engines: map[string]*control.StationMoveHost{"system": {FolderFreeBytes: &free, DataFreeBytes: &free, SameDisk: true,
 		PortsComplete: true, Ports: []control.StationMovePort{{Protocol: "tcp", From: 22, To: 22}}}}}
 }
 
@@ -36,7 +36,7 @@ func rules(r Report, level string) (out []string) {
 
 func TestASelectionThatFitsASmallerTargetHasNoFinding(t *testing.T) {
 	r := Compare([]control.ControlMoveStackView{stack("web", gib, 80), stack("blog", gib, 81)}, target(8))
-	if len(r.Findings) != 0 || len(r.Fits) != 5 {
+	if len(r.Findings) != 0 || len(r.Fits) != 6 {
 		t.Fatalf("findings %+v, fits %v", r.Findings, r.Fits)
 	}
 }
@@ -58,15 +58,28 @@ func TestPortsClashWithTheTargetAndWithinTheSelection(t *testing.T) {
 	}
 }
 
+func TestANameTheTargetHasInTheSameEngineIsAPossibleConflict(t *testing.T) {
+	to := target(8)
+	to.Stacks.Stacks = []control.StationStack{{Name: "web", Engine: "system"}, {Name: "blog", Engine: "rootless:bob"}}
+	r := Compare([]control.ControlMoveStackView{stack("web", gib, 80), stack("blog", gib, 81)}, to)
+	if got := rules(r, control.MoveConflict); !slices.Equal(got, []string{"name-taken"}) || !slices.Equal(r.Findings[0].Values, []string{"web", "system"}) {
+		t.Fatalf("conflicts %v, %+v", got, r.Findings)
+	}
+	to.Stacks.Unanswered = true
+	if got := rules(Compare([]control.ControlMoveStackView{stack("web", gib, 80), stack("blog", gib, 81)}, to), control.MoveInfo); !slices.Equal(got, []string{"name-unknown"}) {
+		t.Fatalf("info %v", got)
+	}
+}
+
 func TestMissingValuesAreUnknownAndNeverFit(t *testing.T) {
 	bare := control.ControlMoveStackView{ControlMoveStack: control.ControlMoveStack{Stack: "web", SourceEngine: "system", TargetEngine: "system"}}
 	r := Compare([]control.ControlMoveStackView{bare}, Target{Engines: map[string]*control.StationMoveHost{}})
-	want := []string{"engine-unknown", "load-unknown", "disk-unknown", "ports-unknown", "ports-target-unknown"}
+	want := []string{"engine-unknown", "name-unknown", "load-unknown", "disk-unknown", "ports-unknown", "ports-target-unknown"}
 	if got := rules(r, control.MoveInfo); !slices.Equal(got, want) || len(r.Fits) != 0 {
 		t.Fatalf("info %v, fits %v", got, r.Fits)
 	}
 	r = Compare([]control.ControlMoveStackView{stack("web", gib, 80)}, Target{Engines: map[string]*control.StationMoveHost{"system": {}}})
-	want = []string{"memory-unknown", "cpu-unknown", "disk-free-unknown", "disk-free-unknown", "ports-target-unknown"}
+	want = []string{"name-unknown", "memory-unknown", "cpu-unknown", "disk-free-unknown", "disk-free-unknown", "ports-target-unknown"}
 	if got := rules(r, control.MoveInfo); !slices.Equal(got, want) || len(r.Fits) != 1 {
 		t.Fatalf("info %v, fits %v", got, r.Fits)
 	}

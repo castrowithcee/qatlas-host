@@ -81,23 +81,36 @@ const (
 	MoveInfo     = "info"
 )
 
-// MoveFinding is one result of the comparison. Rule is its stable name and Values fill its text in order, so a screen
-// can word it in another language. Basis says what the finding rests on.
-type MoveFinding struct {
+// MoveText is a text with its stable name Rule and the Values in it, so a screen can word it in another language. They
+// are in the order of the text, but for the rules disk and disk-tight: the space needed, MovePlaceFolders, MovePlaceData
+// or MovePlaceAll, the engine and the free space. The rule disk-free-unknown has the place and the engine.
+type MoveText struct {
 	Rule   string   `json:"rule"`
-	Topic  string   `json:"topic"`
-	Level  string   `json:"level"`
 	Text   string   `json:"text"`
-	Basis  string   `json:"basis,omitempty"`
 	Values []string `json:"values,omitempty"`
 }
 
-// ControlMovePreview answers ControlMovePreviewCommand. Fits is what matches, in short lines; Findings and Fits are
+// The places of a disk rule on the target: the stack folders, the data of the engine, or both on one file system.
+const (
+	MovePlaceFolders = "folders"
+	MovePlaceData    = "data"
+	MovePlaceAll     = "all"
+)
+
+// MoveFinding is one result of the comparison. Basis says what it rests on.
+type MoveFinding struct {
+	MoveText
+	Topic string   `json:"topic"`
+	Level string   `json:"level"`
+	Basis MoveText `json:"basis"`
+}
+
+// ControlMovePreview answers ControlMovePreviewCommand. Fits is what matches; Findings and Fits are
 // empty unless both hosts can take part.
 type ControlMovePreview struct {
 	Source   ControlMoveHost        `json:"source"`
 	Target   ControlMoveHost        `json:"target"`
 	Stacks   []ControlMoveStackView `json:"stacks"`
 	Findings []MoveFinding          `json:"findings"`
-	Fits     []string               `json:"fits"`
+	Fits     []MoveText             `json:"fits"`
 }
