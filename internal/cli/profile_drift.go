@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -100,6 +101,9 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 				return usageFailure(err.Error(), "Run 'qhost profile show' for the building blocks of this host.")
 			}
 			nameUnplanned(c.ErrOrStderr(), drifts, strings.Join(args, ""))
+			if slices.ContainsFunc(steps, func(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }) {
+				hintNewerRelease(c.Context(), c.ErrOrStderr())
+			}
 			if len(steps) > 0 {
 				if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
 					return previewProfileSteps(c, program, steps, unconfirmed)
