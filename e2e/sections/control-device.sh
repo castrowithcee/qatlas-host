@@ -116,7 +116,7 @@ cd_open() {
 }
 
 # cd_devices_start couples device one, the control station of the third host, with all three hosts, and makes the text of
-# device two in $work/device-request and its fingerprint in $cd_print.
+# device two in $work/device-request and its fingerprint in $cd_print. $cd_first is the name of the first host in the lists.
 cd_devices_start() {
 	step 'the control station of the third host couples with three hosts, one of them with the role read'
 	cd_invite "$host" --id "$cd_one" --role propose
@@ -126,7 +126,11 @@ cd_devices_start() {
 	cd_invite "$cp_station" --id "$cd_one" --role read
 	out=$(station_redeem "$cd_token") || fail "redeem failed: $out"
 	out=$(cd_admin "$cp_station" 'sudo qhost area on control 2>&1') || fail "cannot turn on the area control on the third host: $out"
-	out=$(cd_admin "$cp_station" "sudo qhost control group set Family --host '$host' 2>&1") || fail "cannot set the group: $out"
+	# The name ends with the port where the SSH server of the scenario's host does not listen on 22.
+	cd_first=$(cd_admin "$cp_station" 'qhost control hosts --output json' |
+		jq -r --arg host "$host" '[.. | objects | .name? // empty | select(. == $host or startswith($host + ":"))] | first // empty')
+	[ -n "$cd_first" ] || fail 'the control station does not list the first host'
+	out=$(cd_admin "$cp_station" "sudo qhost control group set Family --host '$cd_first' 2>&1") || fail "cannot set the group: $out"
 
 	step 'a user without root makes the text of device two, which holds its name and public keys only'
 	docker exec "$cp_station" useradd -m -s /bin/bash "$own_user" || fail 'cannot make the user of device two'
@@ -155,7 +159,7 @@ scenario_control_device() {
 
 	step 'a look says where a proposal would go and where only a token helps, and sends nothing'
 	if out=$(cd_propose ''); then fail "a look without --confirm ended with success: $out"; fi
-	[ "$(cd_state "$host" state "$out")" = not-proposed ] && [ "$(cd_state "$cd_second" state "$out")" = not-proposed ] &&
+	[ "$(cd_state "$cd_first" state "$out")" = not-proposed ] && [ "$(cd_state "$cd_second" state "$out")" = not-proposed ] &&
 		[ "$(cd_state "$cp_station" state "$out")" = token-only ] || fail "the look shows other states: $out $(cat "$work/device.err")"
 	for c in "$host" "$cd_second"; do
 		[ "$(cd_proposals "$c" | jq '[.[] | select(.state == "open")] | length')" = 0 ] || fail "the look left a proposal on $c"
@@ -163,7 +167,7 @@ scenario_control_device() {
 
 	step 'the coupled control station proposes the device, and the list for it holds no secret'
 	out=$(cd_propose --confirm) || fail "propose failed: $out $(cat "$work/device.err")"
-	[ "$(cd_state "$host" state "$out")" = open ] && [ "$(cd_state "$cd_second" state "$out")" = open ] || fail "a proposal is not open: $out"
+	[ "$(cd_state "$cd_first" state "$out")" = open ] && [ "$(cd_state "$cd_second" state "$out")" = open ] || fail "a proposal is not open: $out"
 	cd_state "$cp_station" next_step "$out" | grep -qF 'control invite' || fail "the host of the role read names no token: $out"
 	cd_import "$out"
 	cd_content "$work/device-list" | jq -e '(keys == ["device", "hosts", "v"]) and (.hosts | length == 3) and
@@ -174,10 +178,10 @@ scenario_control_device() {
 	done
 
 	step 'without an approval device two waits on both hosts, and no key file holds it'
-	[ "$(cd_state "$host" outcome "$out")" = new ] && [ "$(cd_state "$cp_station" outcome "$out")" = skipped ] || fail "the import took other hosts: $out"
+	[ "$(cd_state "$cd_first" outcome "$out")" = new ] && [ "$(cd_state "$cp_station" outcome "$out")" = skipped ] || fail "the import took other hosts: $out"
 	cd_hosts
-	[ "$(cd_state "$host" state "$out")" = waiting ] && [ "$(cd_state "$cd_second" state "$out")" = waiting ] || fail "a host does not wait: $out"
-	[ "$(cd_state "$host" group "$out")" = Family ] || fail "the group did not come along: $out"
+	[ "$(cd_state "$cd_first" state "$out")" = waiting ] && [ "$(cd_state "$cd_second" state "$out")" = waiting ] || fail "a host does not wait: $out"
+	[ "$(cd_state "$cd_first" group "$out")" = Family ] || fail "the group did not come along: $out"
 	for c in "$host" "$cd_second" "$cp_station"; do
 		if cd_two_admitted "$c"; then fail "$c lets device two in without an approval"; fi
 	done
@@ -185,11 +189,11 @@ scenario_control_device() {
 	step 'the first host applies the proposal for the key it shows, the second one rejects it'
 	cd_open "$host"
 	cd_applied=$cd_pid
-	out=$(as_admin "sudo qhost host apply --proposal $cd_applied --confirm 2>&1") || fail "the first host could not apply the proposal: $out"
+	out=$(docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cd_applied" --confirm 2>&1) || fail "the first host could not apply the proposal: $out"
 	cd_open "$cd_second"
 	docker exec -t -u "$admin" "$cd_second" sudo qhost proposal reject "$cd_pid" --reason 'e2e: not known here' >"$work/device.err" 2>&1 ||
 		fail "the second host could not reject the proposal: $(cat "$work/device.err")"
-	wait_for 'device two to reach the host that let it in' 5 cd_reaches "$host"
+	wait_for 'device two to reach the host that let it in' 5 cd_reaches "$cd_first"
 	out=$(cat "$work/device-hosts")
 	[ "$(cd_state "$cd_second" state "$out")" = waiting ] || fail "device two does not wait on the host that rejected it: $out"
 	as_admin 'qhost --output json control list' | jq -e --arg id "$cd_two" --arg fp "$cd_print" '.[] | select(.id == $id) | .fingerprint == $fp' >/dev/null ||
@@ -199,11 +203,11 @@ scenario_control_device() {
 	step 'a second run sends nothing again, and its list shows the rejection on device two'
 	cd_count=$(cd_proposals "$host" | jq length)
 	out=$(cd_propose --confirm) || fail "the second propose failed: $out $(cat "$work/device.err")"
-	[ "$(cd_state "$host" state "$out")" = applied ] && [ "$(cd_state "$cd_second" state "$out")" = rejected ] || fail "the second run shows other states: $out"
+	[ "$(cd_state "$cd_first" state "$out")" = applied ] && [ "$(cd_state "$cd_second" state "$out")" = rejected ] || fail "the second run shows other states: $out"
 	[ "$(cd_proposals "$host" | jq length)" = "$cd_count" ] && [ "$(cd_proposals "$cd_second" | jq '[.[] | select(.state == "open")] | length')" = 0 ] ||
 		fail 'the second run sent a proposal again'
 	cd_import "$out"
-	[ "$(cd_state "$host" outcome "$out")" = kept ] && [ "$(cd_state "$cd_second" state "$out")" = rejected ] || fail "the second import shows other states: $out"
+	[ "$(cd_state "$cd_first" outcome "$out")" = kept ] && [ "$(cd_state "$cd_second" state "$out")" = rejected ] || fail "the second import shows other states: $out"
 
 	step 'a token of its own brings device two to the host of the role read'
 	cd_invite "$cp_station" --id "$cd_two" --role read
@@ -214,8 +218,8 @@ scenario_control_device() {
 	step 'removing device one from the first host leaves device two its access'
 	out=$(as_admin "sudo qhost control remove $cd_one --confirm 2>&1") || fail "remove failed: $out"
 	out=$(cd_admin "$cp_station" 'qhost control hosts --refresh --output json') || fail "device one cannot list its hosts: $out"
-	[ "$(cd_state "$host" state "$out")" = unreachable ] || fail "the first host still answers device one: $out"
-	wait_for 'device two to reach the first host without device one' 5 cd_reaches "$host"
+	[ "$(cd_state "$cd_first" state "$out")" = unreachable ] || fail "the first host still answers device one: $out"
+	wait_for 'device two to reach the first host without device one' 5 cd_reaches "$cd_first"
 	wait_for 'device two to reach the third host with its token' 5 cd_reaches "$cp_station"
 
 	step 'device two and the two hosts are removed again'
