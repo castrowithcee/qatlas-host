@@ -91,6 +91,7 @@ const (
 	CodePinned           = "pinned"
 	CodeStackStopped     = "stack-stopped"
 	CodeStackAction      = "stack-action-failed"
+	CodeStartNeedsDeploy = "start-needs-deploy"
 	CodeNameCollision    = "name-collision"
 	CodeNoSettings       = "no-settings"
 	// CodeGitUnsafe answers a command on a folder whose .git root does not trust; the message gives the reason.
@@ -486,8 +487,8 @@ type ResumeResult struct {
 // DeployArgs are the arguments of DeployCommand.
 type DeployArgs struct {
 	Stack string `json:"stack"`
-	// First also starts the first run of a stack that is stopped and was never deployed. Only the explicit deploy of a
-	// person sets it, never a proposal, a grant or an agent.
+	// First also starts the run of a stopped stack that a start cannot bring up, see engine.FirstRun. Only the explicit
+	// deploy of a person sets it, never a proposal, a grant or an agent.
 	First bool `json:"first,omitempty"`
 }
 

@@ -141,7 +141,7 @@ type Deployer interface {
 	Pull(ctx context.Context, stack stacks.Stack, set map[string]string, log *Log) error
 	// Up starts the stack.
 	Up(ctx context.Context, stack stacks.Stack, log *Log) error
-	// Start starts the existing, stopped containers of the stack without recreating them.
+	// Start starts the existing, stopped containers of the stack; it creates none, see ContainerCreator.
 	Start(ctx context.Context, stack stacks.Stack, log *Log) error
 	// Restart restarts the containers of the stack without recreating them.
 	Restart(ctx context.Context, stack stacks.Stack, log *Log) error
