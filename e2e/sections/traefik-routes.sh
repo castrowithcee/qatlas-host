@@ -362,6 +362,11 @@ ps_serves() {
 	rt_answers a.$rt_domain 'route-a 1.0.0' && rt_answers h.$rt_domain 'host-svc 1.0.0'
 }
 
+# ps_own_routes prints the routes of qhost without the labels found, whose state follows the proxy.
+ps_own_routes() {
+	as_admin 'qhost route list' | sed '/^Found labels/,$d' | grep -F routes.test
+}
+
 # ps_proxy_is checks which proxy runs after a switch: the container of $1 runs the image $2, the other proxy has no
 # container and no stack file in the source, and the new proxy is in the network of route-a and answers both routes.
 ps_proxy_is() {
@@ -405,7 +410,7 @@ scenario_proxy_switch() {
 	wait_for 'the run of the proxy that the commit started' 240 stack_free traefik
 	rt_deploy traefik
 	wait_for 'Traefik to answer both routes' 90 ps_serves
-	routes_before=$(as_admin 'qhost route list')
+	routes_before=$(ps_own_routes)
 
 	step 'a second proxy is refused while Traefik is led, with the way to switch'
 	out=$(as_admin 'sudo qhost software install caddy --confirm 2>&1') && fail "install caddy was accepted beside Traefik: $out"
@@ -419,7 +424,7 @@ scenario_proxy_switch() {
 	rt_git ls-tree -r --name-only HEAD | grep -qx 'caddy/routes/qhost-h.routes.test.caddy' || fail 'the commit lacks the file of the route h'
 	rt_git show HEAD:caddy/routes/qhost-h.routes.test.caddy | grep -qF 'http://10.213.42.1:8080' || fail 'the route h does not lead to the gateway of the proxy network'
 	rt_fw_for_proxy
-	[ "$(as_admin 'qhost route list' | grep -F routes.test)" = "$(printf '%s\n' "$routes_before" | grep -F routes.test)" ] || fail 'qhost route list shows other routes after the switch'
+	[ "$(ps_own_routes)" = "$routes_before" ] || fail 'qhost route list shows other routes after the switch'
 	as_admin 'qhost route list' | grep -F 'running container caddy-caddy-1' && fail 'route list shows the Caddy of qhost as a Caddy it did not set up'
 
 	step 'a route removed and added again while Caddy runs is served again'
