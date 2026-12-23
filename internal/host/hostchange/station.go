@@ -116,7 +116,7 @@ func removeStationLines(content []byte, id string) (kept []byte, removed int) {
 
 func registerStationActions(r *Registry) error {
 	// The undo is the one of file.write: the previous content goes back in place while the file is unchanged.
-	if err := r.Register(Definition{ID: ActionControlRemove, Plan: planStationRemove, Inverse: inverseStationRemove}); err != nil {
+	if err := r.Register(Definition{ID: ActionControlRemove, Plan: planStationRemove, Inverse: inverseStationRemove, CutOff: cutOff(cutOffFile)}); err != nil {
 		return err
 	}
 	if err := registerPermissionActions(r); err != nil {
@@ -125,7 +125,7 @@ func registerStationActions(r *Registry) error {
 	if err := r.Register(Definition{ID: ActionBackupRestoreStations, Plan: planRestoreStations, Inverse: inverseRestoreStations}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseStationInvite})
+	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseStationInvite, CutOff: cutOff(cutOffFile)})
 }
 
 func planStationRemove(args []string, _ []byte) (Plan, error) {
@@ -153,7 +153,7 @@ func planStationRemove(args []string, _ []byte) (Plan, error) {
 			"station back, without permissions, while the file is unchanged since.", id, roleNote(role), path) + again,
 		Commands: []Command{{Argv: stationArgv(role, stepStationRemove, id), Builtin: true}, clearPermissions(id)},
 		Notice:   permissionsNotice,
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			st, err := captureFile(path)
 			if err != nil {
 				return nil, err
@@ -162,6 +162,7 @@ func planStationRemove(args []string, _ []byte) (Plan, error) {
 			if !st.Existed || n == 0 {
 				return nil, Refusef("no control station %s is in the key file; nothing is changed", id)
 			}
+			st.writes(ctx, kept)
 			state, want = st, sha256Hex(kept)
 			return json.Marshal(st)
 		},

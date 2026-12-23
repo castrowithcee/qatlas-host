@@ -42,6 +42,8 @@ var tailscaleState = func(ctx context.Context) (recipe.TailscaleStatus, error) {
 // recipeLoginState is the journal state of a login part: whether it signed the host in, which the undo ends.
 type recipeLoginState struct {
 	Ran bool `json:"ran"`
+	// Before is loginIdentity before the change.
+	Before string `json:"before,omitempty"`
 }
 
 func loginArgv(server string, force bool) []string {
@@ -67,7 +69,7 @@ func loginPart(st recipe.TailscaleUp, values map[string]string, force bool) reci
 	command := func(key []byte) Command {
 		return Command{Argv: argv, Secret: key, SecretLabel: "<auth key>"}
 	}
-	ran := false
+	var state recipeLoginState
 	return recipePart{partLogin, Plan{
 		Sentence: fmt.Sprintf("If an auth key is given, sign this host in to %s with 'tailscale up'. The key goes to the program on "+
 			"standard input, not as an argument, and is never shown or logged. The DNS settings of the host stay as they are.", where),
@@ -79,11 +81,20 @@ func loginPart(st recipe.TailscaleUp, values map[string]string, force bool) reci
 			return nil, nil
 		},
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			ran = recipeSecret(ctx, st.KeySetting) != ""
-			return json.Marshal(recipeLoginState{Ran: ran})
+			if state = (recipeLoginState{Ran: recipeSecret(ctx, st.KeySetting) != ""}); state.Ran {
+				state.Before = loginIdentity(ctx)
+			}
+			return json.Marshal(state)
+		},
+		Seal: func(ctx context.Context) (json.RawMessage, error) {
+			sealed := state
+			if err := cutOffLogin(ctx, &sealed); err != nil {
+				return nil, err
+			}
+			return json.Marshal(sealed)
 		},
 		Check: func(ctx context.Context) error {
-			if !ran {
+			if !state.Ran {
 				return nil
 			}
 			s, err := tailscaleState(ctx)
