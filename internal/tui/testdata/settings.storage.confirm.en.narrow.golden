@@ -2,12 +2,12 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule Host channels(Storage)Areas Profiles 
 ────────────────────────────────────────────────────────
-  SERVICE        NAME                 SIZE  RETENTION   
+  SERVICE        NAME                   SIZE  RETENTION 
   ──────────────────────────────────────────────────────
-> ╔═ Clean up stored data ═══════════════════════════╗i…
+> ╔═ Clean up stored data ═══════════════════════════╗  
   ║ ⚠ Delete everything that is older than its       ║  
   ║   retention in every store, and give the space   ║  
-  ║   back?                                          ║  
+  ║   back?                                          ║es
   ║                                                  ║  
   ║ Only expired data goes, and it is gone for good. ║  
   ║ A store with no retention keeps all it has.      ║  

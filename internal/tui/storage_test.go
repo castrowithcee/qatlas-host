@@ -42,8 +42,68 @@ func TestStoragePageShowsEveryStoreOfEveryService(t *testing.T) {
 	if m.set.page != pageStorage {
 		t.Fatalf("page %q", m.set.page)
 	}
-	contains(t, m, "Usage history", "3.0 MiB", "2026-10-02 03:04", "raw 24h, minutes 7d, hours 365d",
+	contains(t, m, "Usage history", "3.0 MiB", "2026-10-02 03:04", "own rule",
 		"Host change records", "4.0 KiB", "none", "Action log", "90d", "Run history", "50 entries", "Host", "Deploy", "clean up")
+}
+
+// longStoreBackend has the longest names and retentions a host shows.
+func longStoreBackend() *fakeBackend {
+	b := storageBackend()
+	b.engines = []string{control.EngineSystem, "rootless:alice"}
+	b.setStorage(fakeStorage{
+		host: control.StorageResult{Stores: []control.StorageInfo{
+			{Key: "metrics.db", Name: "Usage history", SizeBytes: 3 << 20, Oldest: oldestAt(2),
+				Retention: control.StorageRetention{Seconds: 365 * 86400, Count: 1000, Detail: "raw 24h, minutes 7d"}},
+		}},
+		by: map[string]control.StorageResult{"rootless:alice": {Stores: []control.StorageInfo{
+			{Key: "station-orders/", Name: "Orders of control stations", SizeBytes: 1023 << 10, Oldest: oldestAt(5),
+				Retention: control.StorageRetention{Count: 1000, Detail: "runs per stack, their logs with them"}},
+			{Key: "handover/", Name: "Stack handovers", SizeBytes: 10, Retention: control.StorageRetention{Detail: "until the handover ends"}},
+		}}},
+	})
+	return b
+}
+
+func TestStorageListCutsNoValue(t *testing.T) {
+	for lang, want := range map[i18n.Lang][]string{i18n.English: {"1000 entries", "own rule"}, i18n.German: {"1000 Einträge", "eigene Regel"}} {
+		for _, width := range []int{80, 100, 120} {
+			m := newTestModel(t, lang, longStoreBackend(), width, 24)
+			send(m, toStorage...)
+			contains(t, m, append(want, "Orders of control stations", "Deploy rootless:alice", "365d")...)
+			if strings.Contains(m.render(), "…") {
+				t.Errorf("%s at %d columns cuts a value:\n%s", lang, width, m.render())
+			}
+		}
+	}
+}
+
+func TestEnterShowsEveryValueOfAStore(t *testing.T) {
+	for _, width := range []int{80, 120} {
+		m := newTestModel(t, i18n.English, longStoreBackend(), width, 24)
+		send(m, seq(toStorage, keys("enter"))...)
+		contains(t, m, "Service       Host", "Name          Usage history", "Size          3.0 MiB", "Oldest entry  2026-10-02 03:04",
+			"Retention     365d", "              1000 entries", "              raw 24h, minutes 7d")
+		send(m, "esc")
+		if m.modal != nil {
+			t.Fatal("esc did not close the values")
+		}
+	}
+}
+
+func TestAClickOnAStoreShowsItsValues(t *testing.T) {
+	m := listClickModel(t, storageBackend(), toStorage...)
+	clickOn(t, m, "Run history")
+	contains(t, m, "Name          Run history", "Retention     50 entries")
+}
+
+func TestTheValuesOfAStoreOfferTheCleanup(t *testing.T) {
+	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
+	send(m, seq(toStorage, keys("enter", "u"))...)
+	contains(t, m, "older than its retention")
+	send(m, "y")
+	if got := commandsOf(f); len(got) != 1 || !slices.Equal(got[0], storageCleanArgs) {
+		t.Fatalf("commands %v", got)
+	}
 }
 
 func TestStoragePageNamesAServiceThatCannotBeReadAndShowsTheOthers(t *testing.T) {
@@ -130,6 +190,10 @@ func TestStorageCleanIsNotOfferedBeforeTheStoresAreRead(t *testing.T) {
 
 func TestGoldenSettingsStorage(t *testing.T) {
 	goldenScreens(t, "settings.storage", settingsRows, storageBackend, toStorage...)
+}
+
+func TestGoldenSettingsStorageEntry(t *testing.T) {
+	goldenScreens(t, "settings.storage.entry", settingsRows, longStoreBackend, seq(toStorage, keys("enter"))...)
 }
 
 func TestGoldenSettingsStorageUnreadable(t *testing.T) {
