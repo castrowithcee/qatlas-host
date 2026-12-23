@@ -12,6 +12,7 @@ import (
 	"io/fs"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 )
 
@@ -53,13 +54,15 @@ func exists(fsys fs.FS, name string) bool {
 	return err == nil
 }
 
-// UFWEnabled reads /etc/ufw/ufw.conf, which anyone can read, and falls back on the service.
+// UFWEnabled reads /etc/ufw/ufw.conf, which anyone can read, and falls back on the service. "ufw enable" loads the
+// rules without starting the unit, so ufw is on too while its unit is enabled and has not run since the boot.
 func UFWEnabled(ctx context.Context, env Env) bool {
 	if data, err := fs.ReadFile(env.FS, "etc/ufw/ufw.conf"); err == nil {
 		sc := bufio.NewScanner(bytes.NewReader(data))
 		for sc.Scan() {
 			if k, v, ok := strings.Cut(strings.TrimSpace(sc.Text()), "="); ok && k == "ENABLED" {
-				return strings.EqualFold(strings.Trim(v, `"' `), "yes") && ServiceActive(ctx, env, "ufw")
+				return strings.EqualFold(strings.Trim(v, `"' `), "yes") &&
+					(ServiceActive(ctx, env, "ufw") || waitsForFirstStart(ctx, env, "ufw"))
 			}
 		}
 	}
@@ -73,4 +76,19 @@ func ServiceActive(ctx context.Context, env Env, unit string) bool {
 	}
 	out, _ := env.Run(ctx, "systemctl", "is-active", unit)
 	return strings.TrimSpace(string(out)) == "active"
+}
+
+// waitsForFirstStart reports a unit that starts at boot and has not run since the last one. A unit that was stopped or
+// failed has a time at which it became inactive.
+func waitsForFirstStart(ctx context.Context, env Env, unit string) bool {
+	if env.Run == nil {
+		return false
+	}
+	out, err := env.Run(ctx, "systemctl", "show", "--property=ActiveState,UnitFileState,InactiveEnterTimestampMonotonic", unit)
+	if err != nil {
+		return false
+	}
+	lines := strings.Fields(string(out))
+	return slices.Contains(lines, "ActiveState=inactive") && slices.Contains(lines, "UnitFileState=enabled") &&
+		slices.Contains(lines, "InactiveEnterTimestampMonotonic=0")
 }
