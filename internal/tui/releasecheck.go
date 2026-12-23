@@ -8,14 +8,14 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/releasehint"
 )
 
 const (
 	// releaseEvery is the least time between two checks of a session; releaseTimeout bounds one check.
 	releaseEvery   = 24 * time.Hour
 	releaseTimeout = 5 * time.Second
-	// developmentVersion is what a build without a release version reports; it is never checked.
-	developmentVersion = "dev"
 )
 
 // releaseState is what the header knows about releases. last lives in memory only, so every session checks once.
@@ -27,6 +27,8 @@ type releaseState struct {
 	latest  string
 	last    time.Time
 	running bool
+	// checked says the release server has answered once; asking is the lookup before an installation.
+	checked, asking bool
 }
 
 // releaseMsg is the answer of a background check; releaseTickMsg wakes the session for the next one.
@@ -42,7 +44,7 @@ type (
 // switch of the environment.
 func (m *Model) releaseWanted() bool {
 	r := &m.rel
-	return m.selfCheck != nil && r.version != "" && r.version != developmentVersion && !r.off && m.prefs.ReleaseCheck
+	return m.selfCheck != nil && releasehint.Wanted(r.version, r.off, m.prefs.ReleaseCheck)
 }
 
 // releaseCmd starts a check in the background when one is wanted and the last is 24 hours old or there was none.
@@ -70,8 +72,12 @@ func (m *Model) releaseTick() tea.Cmd {
 // step keeps a newer release; an error leaves everything as it was, and the interface says nothing.
 func (r releaseMsg) step(m *Model) tea.Cmd {
 	m.rel.running = false
-	if r.err == nil && r.status.Available {
-		m.rel.latest = r.status.Latest
+	if r.err != nil {
+		return nil
+	}
+	m.rel.checked = true
+	if latest := releasehint.Newer(r.status.Latest, r.status.Available); latest != "" {
+		m.rel.latest = latest
 	}
 	return nil
 }
