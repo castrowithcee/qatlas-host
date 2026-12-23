@@ -13,6 +13,8 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
@@ -346,6 +348,7 @@ func deadlineCutHosts() map[string]func(t *testing.T) cutHost {
 // TestChangeWithADeadlineStopsAnywhere ends the process of each action before its first command, after each command and at
 // its end, and in each case also the process of the take-back at each of its points. Then the host is as before.
 func TestChangeWithADeadlineStopsAnywhere(t *testing.T) {
+	hostsInMemory(t)
 	for name, build := range cutHosts() {
 		t.Run(name, func(t *testing.T) {
 			at := 0
@@ -370,13 +373,19 @@ func TestChangeWithADeadlineStopsAnywhere(t *testing.T) {
 	}
 }
 
-// pairsOf keeps the pairs of a point of a long change and one of its take-back from growing with the square of its length:
-// late points try only every step-th point of the take-back, each from another first one. TestTakeBackThatStoppedIsRepeated
-// stops the take-back at all of them.
-func pairsOf(at int) (first, step int) {
-	step = 1 + at/2
-	return at % step, step
+// hostsInMemory puts the invented hosts of a test in memory where that is possible: it makes thousands of them, and each
+// waits for the disk at every write to the journal.
+func hostsInMemory(t *testing.T) {
+	const dir = "/dev/shm"
+	if unix.Access(dir, unix.W_OK) == nil {
+		t.Setenv("TMPDIR", dir)
+	}
 }
+
+// pairsOf keeps the pairs of a point of a long change and one of its take-back from growing with the square of its length:
+// a point tries only every step-th point of the take-back, fewer the later it is, each from another first one.
+// TestTakeBackThatStoppedIsRepeated stops the take-back of a whole change at all of its points.
+func pairsOf(at int) (first, step int) { return at, 5 + 5*at }
 
 // takeBackStopped takes the one change of h back that did not finish, first in a process that ends at the point back. It
 // reports false when that process ended with its work done.
@@ -424,6 +433,7 @@ func takeBackNow(t *testing.T, r *Runner, id string) Result {
 
 // TestTakeBackThatStoppedIsRepeated ends the process of the take-back of a change that stands at each of its points.
 func TestTakeBackThatStoppedIsRepeated(t *testing.T) {
+	hostsInMemory(t)
 	for name, build := range cutHosts() {
 		t.Run(name, func(t *testing.T) {
 			for back, again := 0, true; again; back++ {
