@@ -36,6 +36,9 @@ cd_host_start() {
 		fail "cannot start the host $1"
 	wait_for "the host $1 to boot" 90 docker exec "$1" sh -c 'systemctl is-system-running | grep -qE "^(running|degraded)$"'
 	docker exec "$1" systemctl stop docker.socket docker containerd >/dev/null 2>&1 || true
+	# The hosts may start from one image, and a station tells its hosts apart by their SSH host keys.
+	docker exec "$1" sh -ec "rm -f /etc/ssh/ssh_host_* && ssh-keygen -A >/dev/null && systemctl restart $(ssh_unit)" ||
+		fail "cannot renew the host keys of $1"
 	docker cp "$work/ctx/certs/ca.crt" "$1:$ca_dir/$prefix-ca.crt" && docker exec "$1" $ca_update >/dev/null ||
 		fail "cannot trust the test CA on $1"
 	cd_admin "$1" 'curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/latest/download/install.sh
@@ -99,6 +102,17 @@ cd_hosts() {
 # cd_reaches succeeds when device two lists the host $1 as reachable, and leaves the list in $work/device-hosts.
 cd_reaches() {
 	own_run 'control hosts --output json' >"$work/device-hosts" && [ "$(cd_state "$1" state "$(cat "$work/device-hosts")")" = reachable ]
+}
+
+# cd_reach waits until device two reaches the host $1. It counts itself: wait_for cannot hold another wait_for, and the
+# command of device two waits for its prompts.
+cd_reach() {
+	cd_try=0
+	until cd_reaches "$1"; do
+		cd_try=$((cd_try + 1))
+		[ "$cd_try" -lt 8 ] || fail "device two does not reach $1: $(cat "$work/device-hosts") $(own_screen | grep -v '^ *$')"
+		sleep 1
+	done
 }
 
 # cd_proposals prints the proposals of a device on the host $1 as JSON.
@@ -189,11 +203,11 @@ scenario_control_device() {
 	step 'the first host applies the proposal for the key it shows, the second one rejects it'
 	cd_open "$host"
 	cd_applied=$cd_pid
-	out=$(docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cd_applied" --confirm 2>&1) || fail "the first host could not apply the proposal: $out"
+	out=$(timeout 120 docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cd_applied" --confirm 2>&1) || fail "the first host could not apply the proposal: $out"
 	cd_open "$cd_second"
-	docker exec -t -u "$admin" "$cd_second" sudo qhost proposal reject "$cd_pid" --reason 'e2e: not known here' >"$work/device.err" 2>&1 ||
+	timeout 60 docker exec -t -u "$admin" "$cd_second" sudo qhost proposal reject "$cd_pid" --reason 'e2e: not known here' >"$work/device.err" 2>&1 ||
 		fail "the second host could not reject the proposal: $(cat "$work/device.err")"
-	wait_for 'device two to reach the host that let it in' 5 cd_reaches "$cd_first"
+	cd_reach "$cd_first"
 	out=$(cat "$work/device-hosts")
 	[ "$(cd_state "$cd_second" state "$out")" = waiting ] || fail "device two does not wait on the host that rejected it: $out"
 	as_admin 'qhost --output json control list' | jq -e --arg id "$cd_two" --arg fp "$cd_print" '.[] | select(.id == $id) | .fingerprint == $fp' >/dev/null ||
@@ -219,8 +233,8 @@ scenario_control_device() {
 	out=$(as_admin "sudo qhost control remove $cd_one --confirm 2>&1") || fail "remove failed: $out"
 	out=$(cd_admin "$cp_station" 'qhost control hosts --refresh --output json') || fail "device one cannot list its hosts: $out"
 	[ "$(cd_state "$cd_first" state "$out")" = unreachable ] || fail "the first host still answers device one: $out"
-	wait_for 'device two to reach the first host without device one' 5 cd_reaches "$cd_first"
-	wait_for 'device two to reach the third host with its token' 5 cd_reaches "$cp_station"
+	cd_reach "$cd_first"
+	cd_reach "$cp_station"
 
 	step 'device two and the two hosts are removed again'
 	own_tmux kill-server >/dev/null 2>&1 || true
