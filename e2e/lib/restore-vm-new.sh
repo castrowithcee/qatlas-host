@@ -43,11 +43,11 @@ new_state() {
 new_failed() { vm 'systemctl list-units --failed --plain --no-legend --no-pager | cut -d " " -f 1 | sort'; }
 
 # labels prints what of the restored places has another SELinux type than the policy sets for it. restorecon also names, as
-# "not reset", files with a type for containers of the same rule and another user; new_confined checks those.
+# "not reset", files with a type for containers and another user than the rule; new_confined checks those of the stacks.
 labels() {
 	vm "for p in /home /srv /usr/local /etc/cron.d /etc/sysctl.d /etc/systemd/system /etc/hosts /etc/ssh /etc/pki/ca-trust /etc/fail2ban /etc/docker \
 		/etc/qhost /etc/qhost-deploy /etc/yum.repos.d /etc/pki/rpm-gpg /var/spool/cron /var/lib/qhost /var/lib/qhost-deploy \
-		/var/lib/qhost-control /var/lib/qhost-control-propose; do [ ! -e \$p ] || restorecon -n -v -R \$p; done 2>&1 | grep -v ' not reset as customized by admin to ' | sort"
+		/var/lib/qhost-control /var/lib/qhost-control-propose; do [ ! -e \$p ] || restorecon -n -v -R \$p; done 2>&1 | grep -v '^$stacks.* not reset as customized by admin to ' | sort"
 }
 
 new_baseline() {
