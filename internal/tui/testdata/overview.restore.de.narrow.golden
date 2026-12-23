@@ -3,9 +3,9 @@
   (Übersicht)  Vorschläge                                                       
 ────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────
-> Wiederherstellung dieses Hosts ist nicht fertig  weitermachen                 
-  Host-Dienst  -                                                                
-  Vorschläge   -                                                                
+> Wiederherstellung dieses    weitermachen                                      
+  Hosts ist nicht fertig                                                        
+  Host-Dienst                 -                                                 
   Überwachung ──────────────────────────────────────────────────────────────────
   Die Auslastung des Hosts kann nicht gelesen werden.                           
   Deployment ───────────────────────────────────────────────────────────────────
@@ -16,9 +16,9 @@
 │           2            │ │           -            │ │           0            │
 ╰────────────────────────╯ ╰────────────────────────╯ ╰────────────────────────╯
   Dienste                                                                       
-  Deploy-Dienst  erreichbar                                                     
+  Deploy-Dienst               erreichbar                                        
   Hinweise                                                                      
-  photo-album  Rollback                                                         
-  demo-stack   ⚠ Warnungen                                                      
+  photo-album                 Rollback                                          
+  demo-stack                  ⚠ Warnungen                                       
 [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]             
 [ k Aktionen ]                                                                  
