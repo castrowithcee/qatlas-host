@@ -152,7 +152,7 @@ func (m *Model) fillHostProposals() {
 		word, tone := m.proposalStateWord(it.State)
 		p.tones[word] = tone
 		kind := m.text.Lookup(textPropKindHostChange)
-		if isHostChannelKind(it.Kind) {
+		if isHostChannelKind(it.Kind) || it.Kind == control.ProposalKindStationDevice {
 			kind = m.proposalKindWord(it.Kind)
 		}
 		if it.Kind == control.ProposalKindCommand {
@@ -330,7 +330,7 @@ func (m *Model) hostProposalDetail(res control.ProposalShowResult) hostProposalD
 		}
 		return d
 	}
-	if res.Kind != control.ProposalKindHostChange {
+	if !isHostChangeKind(res.Kind) {
 		d.err = errors.New("this version cannot show a proposal of the kind " + res.Kind)
 		return d
 	}
@@ -339,7 +339,7 @@ func (m *Model) hostProposalDetail(res control.ProposalShowResult) hostProposalD
 		return d
 	}
 	check := hostproposal.New(m.hostRegistry())
-	keys, err := check.Check(d.change.Action, d.change.Args, d.change.Keys)
+	keys, err := checkHostContent(check, res, d.change)
 	if err == nil && !slices.Equal(keys, d.change.Keys) {
 		err = errors.New("its SSH keys are not in canonical form")
 	}
@@ -418,6 +418,7 @@ func (m *Model) hostProposalLines(d hostProposalDetail, width int) []string {
 		lines = append(lines, "")
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, m.styles.Glyph(kittui.GlyphWarning)+" "+risk, width)...)
 	}
+	lines = append(lines, m.deviceLines(d.change, width)...)
 	lines = append(lines, "", m.heading(textHostPropHeadCommands, width))
 	for _, c := range d.plan.Commands {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, "$ "+c.Display(), width)...)
@@ -506,7 +507,7 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string) strin
 		commands[i] = c.Display()
 	}
 	id := d.info.ID
-	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask,
+	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask, lead: m.deviceLead(d.change),
 		question: m.text.Lookup(textAskHostProposal, proposalShort(id), plan.Sentence),
 		risk:     m.hostProposalRisk(d.change.Action, d.change.Args),
 		apply:    []string{"host", "apply", "--proposal", id, "--fingerprint", d.info.Fingerprint, "--confirm", "--output", "json"}}

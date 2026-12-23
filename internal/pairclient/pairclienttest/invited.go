@@ -1,6 +1,7 @@
 package pairclienttest
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -59,7 +60,7 @@ func (h *Invited) answer(line string) []byte {
 		return h.pair(req.Key, req.Escrow)
 	case req.Question == control.StationBackupKeysCommand:
 		return h.sealed()
-	case req.Question == control.StationProposeCommand, req.Question == control.StationWithdrawCommand, req.Question == control.StationProposalsCommand:
+	case req.Question == control.StationProposeCommand, req.Question == control.StationDeviceCommand, req.Question == control.StationWithdrawCommand, req.Question == control.StationProposalsCommand:
 		return h.propose(req.Question, req.Args)
 	}
 	return h.Station.answer(line)
@@ -103,6 +104,19 @@ func (h *Invited) propose(question string, args json.RawMessage) []byte {
 			Action: a.Action, Args: a.Args, Reason: a.Reason, Submitted: time.Now().UTC(), Expires: time.Now().Add(time.Hour).UTC()}
 		h.proposals = append(h.proposals, p)
 		return result(p)
+	case control.StationDeviceCommand:
+		var a control.StationDeviceArgs
+		_ = json.Unmarshal(args, &a)
+		raw, _ := base64.StdEncoding.DecodeString(a.Key)
+		k, err := ssh.ParsePublicKey(raw)
+		if err != nil {
+			return refuse("invalid-argument")
+		}
+		p := control.StationProposal{ID: fmt.Sprintf("%s%016d", control.HostProposalIDPrefix, len(h.proposals)), State: control.ProposalOpen,
+			Action: "control.admit", Args: []string{a.Name, a.Role}, Reason: a.Reason, Submitted: time.Now().UTC(), Expires: time.Now().Add(time.Hour).UTC(),
+			Device: &control.StationDevice{Name: a.Name, Role: a.Role, Fingerprint: ssh.FingerprintSHA256(k), KeepsBackupKeys: a.Escrow != ""}}
+		h.proposals = append(h.proposals, p)
+		return result(p)
 	case control.StationWithdrawCommand:
 		var a control.ProposalIDArgs
 		_ = json.Unmarshal(args, &a)
@@ -114,7 +128,7 @@ func (h *Invited) propose(question string, args json.RawMessage) []byte {
 		}
 		return refuse("no-such-proposal")
 	}
-	return result(control.StationProposalsResult{Proposals: h.proposals})
+	return result(control.StationProposalsResult{Proposals: h.proposals, Devices: true})
 }
 
 func result(v any) []byte {

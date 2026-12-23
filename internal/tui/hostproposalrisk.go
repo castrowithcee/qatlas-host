@@ -68,6 +68,8 @@ func (m *Model) hostProposalRisk(action string, args []string) string {
 		if hostchange.IsSystemPath(args[0]) {
 			add(t.Lookup(textRiskFolderSystem))
 		}
+	case hostchange.ActionControlAdmit:
+		add(m.deviceRisk(args))
 	default:
 		account()
 	}
