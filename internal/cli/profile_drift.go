@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -102,6 +103,9 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 				if (d.Status == profile.StatusDiffers || d.Status == profile.StatusUnread) && len(d.Steps) == 0 && (len(args) == 0 || args[0] == d.Block) {
 					_, _ = fmt.Fprintf(c.ErrOrStderr(), "%s stays as it is: %s\n", d.Block, d.Message)
 				}
+			}
+			if slices.ContainsFunc(steps, func(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }) {
+				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
 			if len(steps) > 0 {
 				if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {

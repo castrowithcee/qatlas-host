@@ -12,11 +12,13 @@ import (
 // overviewRuns is the most runs the overview lists.
 const overviewRuns = 5
 
-// ovCard is a count of the overview and the area it opens.
+// ovCard is a value of the overview and the area it opens.
 type ovCard struct {
 	key   string
-	title kittui.TextID
+	title string
 	value string
+	note  string
+	tone  kittui.TextStyle // of the value; StyleText draws it highlighted, as any card
 	area  kittui.AreaID
 }
 
@@ -196,14 +198,17 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 	if m.prop.loaded && m.prop.err == nil {
 		proposals = openProposals(m.prop.list)
 	}
+	card := func(key string, title kittui.TextID, value string, area kittui.AreaID) ovCard {
+		return ovCard{key: key, title: m.text.Lookup(title), value: value, area: area}
+	}
 	return []ovCard{
-		{"running", textOvCardRunning, count(read, running), areaStacks},
-		{"stopped", textOvCardStopped, count(read, stopped), areaStacks},
-		{"paused", textOvCardPaused, count(read, paused), areaStacks},
-		{"findings", textOvCardFindings, count(read, issues), areaStacks},
-		{"updates", textOvCardUpdates, count(read, updates), areaStacks},
-		{"unhealthy", textOvCardUnhealthy, count(m.ct.loaded, m.unhealthyContainers()), areaContainers},
-		{"proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaInbox},
+		card("running", textOvCardRunning, count(read, running), areaStacks),
+		card("stopped", textOvCardStopped, count(read, stopped), areaStacks),
+		card("paused", textOvCardPaused, count(read, paused), areaStacks),
+		card("findings", textOvCardFindings, count(read, issues), areaStacks),
+		card("updates", textOvCardUpdates, count(read, updates), areaStacks),
+		card("unhealthy", textOvCardUnhealthy, count(m.ct.loaded, m.unhealthyContainers()), areaContainers),
+		card("proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaInbox),
 	}
 }
 
@@ -332,25 +337,26 @@ func (m *Model) overviewRunLines() []ovLine {
 	return out
 }
 
-// securitySection is the number of open findings of the assessment by urgency, with a line that says so while the checks
-// that need root did not run. It is left out until the assessment was read. A line opens the Assessment page.
+// securitySection is a card per urgency with the number of open findings of the assessment, with a line that says so
+// while the checks that need root did not run. It is left out until the assessment was read. Both open the Assessment page.
 func (m *Model) securitySection(_ []stackRow, _ bool) (ovSection, bool) {
 	a := &m.sec.as
 	if !a.read {
 		return ovSection{}, false
 	}
 	t, o := m.text, a.rep.Open
-	line := func(key string, label kittui.TextID, n int, tone kittui.TextStyle) ovLine {
+	card := func(key string, title kittui.TextID, n int, tone kittui.TextStyle) ovCard {
 		if n == 0 {
 			tone = kittui.StyleText
 		}
-		return ovLine{key: key, label: t.Lookup(label), word: strconv.Itoa(n), tone: tone, area: areaSecurity}
+		return ovCard{key: key, title: t.Lookup(title), value: strconv.Itoa(n), tone: tone, area: areaSecurity}
 	}
-	lines := []ovLine{line("sec:critical", textOvAsCritical, o.Critical, kittui.StyleFail), line("sec:important", textOvAsImportant, o.Important, kittui.StyleWarn),
-		line("sec:note", textOvAsNote, o.Note, kittui.StyleHint)}
+	s := ovSection{area: areaSecurity, title: textAreaSecurity, groups: []ovGroup{{rank: rankCards, kind: ovCards, cards: []ovCard{
+		card("sec:critical", textOvAsCritical, o.Critical, kittui.StyleFail), card("sec:important", textOvAsImportant, o.Important, kittui.StyleWarn),
+		card("sec:note", textOvAsNote, o.Note, kittui.StyleText)}}}}
 	if !a.rep.CheckedWithRoot {
-		lines = append(lines, ovLine{key: "sec:root", label: t.Lookup(textOvAsNotChecked), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(textOvAsRootHint),
-			tone: kittui.StyleWarn, area: areaSecurity})
+		s.groups = append(s.groups, ovGroup{rank: rankCards, kind: ovLines, lines: []ovLine{{key: "sec:root", label: t.Lookup(textOvAsNotChecked),
+			word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(textOvAsRootHint), tone: kittui.StyleWarn, area: areaSecurity}}})
 	}
-	return ovSection{area: areaSecurity, title: textAreaSecurity, groups: []ovGroup{{rank: rankCards, kind: ovLines, lines: lines}}}, true
+	return s, true
 }
