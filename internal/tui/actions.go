@@ -199,7 +199,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 	if kind == kindRestart {
 		// A stopped stack is started, not restarted; the whole action is refused like resume.
 		for i, name := range p.stacks {
-			if m.rowOf(p.engineAt(i), name).state == stateStopped {
+			if s := m.rowOf(p.engineAt(i), name).state; s == stateStopped || s == stateStoppedOutside {
 				m.warn(m.text.Lookup(textActionStopped, name))
 				return nil
 			}

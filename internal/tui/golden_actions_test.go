@@ -80,3 +80,26 @@ func TestGoldenContainerFailedStack(t *testing.T) {
 func TestGoldenContainerFailedStackDetail(t *testing.T) {
 	goldenScreens(t, "detail.containerfailed", detailRows, failedContainerBackend, "down", "enter")
 }
+
+// outsideBackend is the demo host with mail-relay stopped outside qhost as a whole.
+func outsideBackend() *fakeBackend {
+	b := demoBackend()
+	b.status.Engine.Stacks[1].StoppedOutside = &control.OutsideStopInfo{Since: at(29, 16, 40), Whole: true,
+		Containers: []control.OutsideContainerInfo{{Service: "relay", Name: "mail-relay-relay-1", Since: at(29, 16, 40)},
+			{Service: "spool", Removed: true, Since: at(29, 16, 40)}}}
+	return b
+}
+
+func TestGoldenStackStoppedOutside(t *testing.T) {
+	goldenScreens(t, "stacks.outside", goldenRows, outsideBackend)
+}
+
+func TestGoldenStackStoppedOutsideDetail(t *testing.T) {
+	goldenScreens(t, "detail.outside", detailRows, outsideBackend, "down", "enter")
+}
+
+func TestGoldenOverviewStoppedOutside(t *testing.T) {
+	goldenOverviewScreens(t, "overview.outside", func(m *Model) {
+		m.snap.status.Engine.Stacks[1].StoppedOutside = outsideBackend().status.Engine.Stacks[1].StoppedOutside
+	})
+}

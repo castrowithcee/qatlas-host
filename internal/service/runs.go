@@ -282,7 +282,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		item.Observe = runningObserve(s, time.Now())
-		item.Window = windowInfo(s.Window)
+		item.Window, item.StoppedOutside = windowInfo(s.Window), outsideInfo(s.Outside)
 		res = append(res, item)
 	}
 	return res

@@ -37,7 +37,7 @@ func TestStateInFormat4IsReadAndKept(t *testing.T) {
 	}
 	formatnumtest.Unchanged(t, path, stateFormat4)
 
-	// the next change writes format 5 with the cause and keeps what format 4 held
+	// the next change writes the current format with the cause and keeps what format 4 held
 	f := *st.Failure
 	f.Cause, f.Finding = "oom", &ContainerFinding{Service: "app", State: "running", Health: "unhealthy",
 		Probes: []HealthProbe{{ExitCode: 1, Output: "refused"}}, Lines: []string{"last line"}}
@@ -45,7 +45,7 @@ func TestStateInFormat4IsReadAndKept(t *testing.T) {
 		t.Fatalf("stored = %v, %v", stored, err)
 	}
 	b, err := os.ReadFile(path)
-	if err != nil || !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":5`) {
+	if err != nil || !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":6`) {
 		t.Fatalf("written state: %v\n%s", err, b)
 	}
 	if st, _, err = r.eng.Stack("web"); err != nil || !reflect.DeepEqual(*st.Failure, f) {

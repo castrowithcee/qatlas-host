@@ -9,7 +9,7 @@ import (
 
 // MonitorEvent is one transition of the container monitor: a stack's containers failed, run again, or its
 // repair was halted. Exactly one failed event is sent per failure and one recovered event when it ends; a
-// halted event is sent once per halt. A stack that stops passing its HTTP check is a failure of kind
+// halted event is sent once per halt. A stop outside qhost is one notice, see Outside. A stack that stops passing its HTTP check is a failure of kind
 // engine.FailureNotReady, one that passes it again its recovery; neither is a container failure.
 type MonitorEvent struct {
 	Stack string
@@ -37,9 +37,18 @@ type MonitorEvent struct {
 	Since, Time time.Time
 	// During is work of another stack that ran, or ended within one reading, when the event was found.
 	During During
+	// Outside is set on the notice of kind engine.StoppedOutside, which is neither a failure nor a recovery: the mark of
+	// the stack after it. Stopped are the containers it is about; Container is the name of the only one, else empty.
+	Outside *engine.OutsideStop
+	Stopped []engine.OutsideContainer
 }
 
 func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
+	if ev.Outside != nil {
+		log.Info("containers stopped outside qhost", "stack", ev.Stack, "whole", ev.Outside.Whole, "containers", len(ev.Stopped),
+			"container", ev.Container, "since", ev.Since.UTC().Format(time.RFC3339))
+		return
+	}
 	if ev.Kind == engine.FailureNotReady {
 		since := ev.Since.UTC().Format(time.RFC3339)
 		switch {

@@ -1,0 +1,14 @@
+◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND                      BEFUNDE                       
+      ───────────────────────────────────────────────────────────────────────────────────────────────                   
+> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt                      1 Warnung                     
+  [ ] mail-relay   3.1          aktuell        man · major   extern gestoppt 10-29 16:40  keine                         
+  [ ] old-tool     -            ungeprüft      -             entfernt                     keine                         
+  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback                     1 Fehler                      
+  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft                        keine                         
+  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt                      2 Warnungen                   
+[ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ] [ / Suchen ]          
+[ space markieren ] [ n hinzufügen ] [ Q Import ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   
