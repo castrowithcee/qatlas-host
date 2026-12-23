@@ -44,6 +44,7 @@ type fakeDocker struct {
 	mu       sync.Mutex
 	acts     []string
 	actErr   error
+	slowActs int // the first actions the engine does not answer in time
 	waitOpts docker.WaitOptions
 	waitFn   func(ctx context.Context) ([]docker.WaitResult, error)
 }
@@ -61,6 +62,10 @@ func (f *fakeDocker) record(verb, ref string, state string) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.acts = append(f.acts, verb+" "+ref)
+	if f.slowActs > 0 {
+		f.slowActs--
+		return &docker.Error{Code: output.CodeTimeout, Message: "x"}
+	}
 	if f.actErr != nil {
 		return f.actErr
 	}

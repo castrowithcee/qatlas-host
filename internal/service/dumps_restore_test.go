@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/docker"
+	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/service"
@@ -143,5 +144,44 @@ func TestDumpLoadStartsTheDatabaseAndFeedsItTheStagedDump(t *testing.T) {
 	}
 	if err := h.call(control.BackupDumpLoadCommand, args, &res); codeOf(t, err) != control.CodeNoSuchBackup {
 		t.Errorf("a link was followed: %v", err)
+	}
+}
+
+func TestDumpLoadAsksAnEngineAgainThatDoesNotAnswerInTime(t *testing.T) {
+	for name, tc := range map[string]struct {
+		slowStarts, slowWaits, starts int
+		code                          string
+	}{
+		"late start":     {slowStarts: 2, starts: 3},
+		"late wait":      {slowWaits: 2, starts: 1},
+		"no answer ever": {slowStarts: 9, starts: 3, code: control.CodeDockerTimeout},
+	} {
+		waits := 0
+		fd := &fakeDocker{details: map[string]docker.Details{}, slowActs: tc.slowStarts}
+		fd.waitFn = func(context.Context) ([]docker.WaitResult, error) {
+			if waits++; waits <= tc.slowWaits {
+				return nil, &docker.Error{Code: output.CodeTimeout, Message: "x"}
+			}
+			return []docker.WaitResult{{OK: true}}, nil
+		}
+		f := &fakeLoad{}
+		h := restoreHarness(t, fd, f)
+		db := dbContainer("0000000000c1", "demo-stack", "db", "postgres:16", filepath.Join(h.dir, "demo-stack"))
+		db.State = "exited"
+		fd.list = []docker.Container{db}
+		stage := filepath.Join(h.state, "restore", "demo-stack")
+		if err := os.MkdirAll(stage, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(stage, "db.sql"), []byte("-- the dump"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		err := h.call(control.BackupDumpLoadCommand, control.DumpLoadArgs{Stack: "demo-stack", Service: "db"}, &control.DumpLoadArgs{})
+		if tc.code == "" && (err != nil || len(f.calls) != 1) || tc.code != "" && (codeOf(t, err) != tc.code || len(f.calls) != 0) {
+			t.Errorf("%s: error %v, loads %q", name, err, f.calls)
+		}
+		if n := len(fd.calls()); n != tc.starts {
+			t.Errorf("%s: %d starts, want %d", name, n, tc.starts)
+		}
 	}
 }
