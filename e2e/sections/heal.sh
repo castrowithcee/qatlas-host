@@ -63,6 +63,8 @@ od_containers() {
 
 od_marked() { [ -n "$(stack_field outside-demo stopped_outside)" ]; }
 od_unmarked() { ! od_marked; }
+# od_deployed succeeds when the run of the pending commit, the one after od_run, is over.
+od_deployed() { [ "$(newest_run outside-demo)" != "$od_run" ] && stack_settled outside-demo succeeded; }
 od_pending() { [ -n "$(stack_field outside-demo pending)" ]; }
 
 # od_notices prints how many stopped-outside notices of outside-demo the webhook receiver recorded.
@@ -143,7 +145,7 @@ $hook_signing_value
 	od_compose 'up -d'
 	wait_for 'the mark of outside-demo to end' 60 od_unmarked
 	restart_service
-	wait_for 'outside-demo to be idle' 180 stack_settled outside-demo succeeded
+	wait_for 'the run of the pending commit of outside-demo' 180 od_deployed
 	wait_for 'outside-demo healthy' 90 stack_healthy outside-demo
 	docker exec "$host" docker stop "$(od_containers)" >/dev/null || fail 'cannot stop the container of outside-demo'
 	od_stays_off
