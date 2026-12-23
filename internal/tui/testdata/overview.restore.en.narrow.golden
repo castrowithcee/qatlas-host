@@ -3,9 +3,9 @@
   (Overview)  Proposals                                                         
 ────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────
-> A restore of this host    continue                                            
-  is not finished                                                               
-  Host service              -                                                   
+> A restore of this host is   continue                                          
+  not finished                                                                  
+  Host service                -                                                 
   Monitoring ───────────────────────────────────────────────────────────────────
   The load of the host cannot be read.                                          
   Deployment ───────────────────────────────────────────────────────────────────
@@ -16,9 +16,9 @@
 │           2            │ │           -            │ │           0            │
 ╰────────────────────────╯ ╰────────────────────────╯ ╰────────────────────────╯
   Services                                                                      
-  Deploy service            reachable                                           
+  Deploy service              reachable                                         
   Attention                                                                     
-  photo-album               rollback                                            
+  photo-album                 rollback                                          
   Recent runs                                                                   
-  web-shop                  10-30 15:00  running                                
+  web-shop                    10-30 15:00  running                              
 [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                     

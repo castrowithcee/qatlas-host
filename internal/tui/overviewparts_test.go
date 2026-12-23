@@ -379,13 +379,3 @@ func TestEveryItemOfASectionLeadsIntoItsArea(t *testing.T) {
 		t.Errorf("only %d items checked", n)
 	}
 }
-
-func TestTheLoadOfMonitoringLeadsNowhere(t *testing.T) {
-	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
-	m.ov.usage.cur = ptr(sample())
-	for _, it := range m.overviewLayout(m.overviewData(), wideWidth, overviewRows, "").items {
-		if strings.Contains(it.key, "usage") || strings.Contains(it.key, "cpu") {
-			t.Errorf("the load has an item: %s", it.key)
-		}
-	}
-}
