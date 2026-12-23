@@ -19,7 +19,7 @@ func (m *Model) recipeLines(r recipeRow, width int) []string {
 	for _, pkg := range slices.Sorted(maps.Keys(r.det.TooOld)) {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textRcpTooOld, pkg, r.det.TooOld[pkg]), width)...)
 	}
-	out = append(out, "")
+	out = append(append(out, m.correctionView(r.pending, width)...), "")
 	field := func(label kittui.TextID, values []string) {
 		if len(values) > 0 {
 			out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(label)+": "+strings.Join(values, ", "), width)...)

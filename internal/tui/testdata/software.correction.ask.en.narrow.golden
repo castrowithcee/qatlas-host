@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring[Software]Network Deployment Platform
+  (Recipes)  Routes                                                             
+────────────────────────────────────────────────────────────────────────────────
+  RECIPE       STATE             VERSION  DESCRIPTION                           
+  ──────╔═ Change the host ════════════════════════════════════════════╗────────
+  Demo v║ ⚠ Apply the correction of Test tool?                         ║.       
+  Test s║                                                              ║tack. O…
+> Test t║ Runs with sudo, goes into the journal and can be undone.     ║y for t…
+        ║ qhost brings the tool to what this release sets up. The      ║        
+        ║ stored settings stay as they are.                            ║        
+        ║   The tool keeps its log for a week.                         ║        
+        ║   Restarts: demo-tool.service                                ║        
+        ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        
+        ║   <content>                                                  ║        
+        ║ $ systemctl try-restart -- demo-tool.service                 ║        
+        ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
+        ║   state>                                                     ║        
+        ║                                                              ║        
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+[ ? help ] [ k actions ]                                                        

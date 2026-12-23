@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Recipes)  Routes                                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  RECIPE       STATE             VERSION  DESCRIPTION                                                                   
+  ───────────────────────────────────────────────────────────────────────────────────────────                           
+  Demo viewer  installed         2.0-1    An invented tool for the tests.                                               
+  Test stack   correction ready           Runs one test container as a stack. Only for tests.                           
+> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Apply the correction of Test tool?                         ║                            
+                            ║                                                              ║                            
+                            ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+                            ║ qhost brings the tool to what this release sets up. The      ║                            
+                            ║ stored settings stay as they are.                            ║                            
+                            ║   The tool keeps its log for a week.                         ║                            
+                            ║   Restarts: demo-tool.service                                ║                            
+                            ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║                            
+                            ║   <content>                                                  ║                            
+                            ║ $ systemctl try-restart -- demo-tool.service                 ║                            
+                            ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
+                            ║   state>                                                     ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                                

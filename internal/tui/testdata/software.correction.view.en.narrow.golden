@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring[Software]Network Deployment Platform
+  (Recipes)  Routes                                                             
+────────────────────────────────────────────────────────────────────────────────
+╭─ Test tool ─────────────────────────────────────────────── correction ready ─╮
+│ Installs one test package. Only for tests.                                   │
+│                                                                              │
+│ Installed and led by qhost. Removing it removes only the packages qhost      │
+│ installed.                                                                   │
+│                                                                              │
+│ Correction of this release                                                   │
+│ The tool keeps its log for a week.                                           │
+│ Restarts: demo-tool.service                                                  │
+│                                                                              │
+│ Packages: demo-tool                                                          │
+│ Installed: demo-tool 1.0-1                                                   │
+│ Services: demo-tool.service                                                  │
+│                                                                              │
+│ Settings                                                                     │
+│ Greeting (greeting): hi                                                      │
+│ Mode (mode): loud                                                            │
+│ Token (token): secret, kept in the vault and never shown                     │
+[ F correct ] [ e settings ] [ d remove ] [ esc back ] [ m menu ] [ R reload ]  
+[ q quit ] [ ? help ] [ k actions ]                                   ↑/↓ choose

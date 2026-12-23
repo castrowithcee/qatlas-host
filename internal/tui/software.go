@@ -165,7 +165,7 @@ func (m *Model) fillSoftware() {
 	items := m.collectionItems()
 	for _, r := range p.found.rows {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(r.rec.Name),
-			Cells: []string{r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), recipeVersion(r), r.rec.Summary.In(string(m.lang))}})
+			Cells: []string{r.rec.Title.In(string(m.lang)), m.recipeWord(r), recipeVersion(r), r.rec.Summary.In(string(m.lang))}})
 	}
 	if err := p.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
@@ -182,7 +182,7 @@ func (m *Model) newSoftwareList() (*kittui.List, error) {
 		switch cell {
 		case t.Lookup(textRcpInstalled), t.Lookup(textRcpTakenOver):
 			return kittui.StyleOK
-		case t.Lookup(textRcpPartial), t.Lookup(textRcpStale):
+		case t.Lookup(textRcpPartial), t.Lookup(textRcpStale), t.Lookup(textRcpCorrection):
 			return kittui.StyleWarn
 		}
 		return kittui.StyleText
@@ -326,7 +326,7 @@ func (m *Model) softwareView(width, height int) string {
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
 	if r, ok := m.selectedRecipe(); ok && p.open != "" {
-		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), width, 0, func(w int) []string {
+		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), m.recipeWord(r), width, 0, func(w int) []string {
 			return m.recipeLines(r, w)
 		})...)
 		return strings.Join(lines[:min(len(lines), height)], "\n")

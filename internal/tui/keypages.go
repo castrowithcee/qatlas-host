@@ -153,7 +153,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Going on and doing a step again act on the restore of a whole host only.
 	actGuideNext: {onWhole}, actGuideAgain: {onWhole},
 	// The recipe actions act on Software only.
-	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
+	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware}, actRecipeCorrect: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
 	// Joining a hub, taking an answer, adding a device, taking a WireGuard over and removing a member act on Network > VPN only.
