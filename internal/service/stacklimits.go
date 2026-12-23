@@ -280,6 +280,16 @@ func (s *sourceSet) handleAdmit(ctx context.Context, raw json.RawMessage) (any, 
 	return control.AdmitStacksResult{Source: a.Source, Admitted: len(got.Names), Starts: got.Starts, Left: got.Left}, nil
 }
 
+// tellHeld passes on that the source at dir began to hold stacks back.
+func (s *sourceSet) tellHeld(dir string, h engine.Held) {
+	if s.onHeld == nil {
+		return
+	}
+	// The defaults apply while the file cannot be read, which admission logs.
+	limits, _ := s.stackLimits()
+	s.onHeld(dir, h, limits)
+}
+
 // withLimits adds the limits to the status of the engine.
 func (s *sourceSet) withLimits(st control.EngineStatus) control.EngineStatus {
 	if l, err := s.stackLimits(); err == nil {

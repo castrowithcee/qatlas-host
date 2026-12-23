@@ -261,6 +261,8 @@ type sourceSet struct {
 	history atomic.Pointer[failurehistory.Store]
 	// changes counts the changes of the engine state and of the containers, see changeSignal.
 	changes changeSignal
+	// onHeld is told of the new stacks a source holds back; set before the first poll.
+	onHeld func(dir string, h engine.Held, limits engine.Limits)
 
 	mu     sync.Mutex // guards list, ctx, closed and wg.Add
 	list   []*source
@@ -319,6 +321,7 @@ func (s *sourceSet) newSource(c sourceConfig) (*source, error) {
 	cfg.Source = func() (engine.Binding, error) { return s.binding(src) }
 	cfg.Lock, cfg.Refs = &src.mu, &src.refs
 	cfg.Logger = s.log.With("source", c.ID)
+	cfg.Held = func(h engine.Held) { s.tellHeld(c.Path, h) }
 	eng, err := engine.New(cfg)
 	if err != nil {
 		return nil, err

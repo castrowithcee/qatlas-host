@@ -1521,7 +1521,9 @@ const (
 	NotifyEventRecovered       = "recovered"
 	NotifyEventRecoveryFailed  = "recovery-failed"
 	// NotifyEventStoppedOutside is a notice that containers were stopped or removed outside qhost, no failure.
-	NotifyEventStoppedOutside  = "stopped-outside"
+	NotifyEventStoppedOutside = "stopped-outside"
+	// NotifyEventStacksHeld is new stacks that a limit holds back.
+	NotifyEventStacksHeld      = "stacks-held"
 	NotifyEventUpdateAvailable = "update-available"
 )
 

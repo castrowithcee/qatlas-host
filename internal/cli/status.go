@@ -48,7 +48,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"for example update (also while an update step waits for its turn and between two steps), backup, restore or secret; the value is a short word\n" +
 			"and the list of words is not closed. A stack is free only when both active_run and busy are empty.\n" +
 			"A stack folder of the system engine with the finding git-unsafe shows the reason in git_unsafe and the next step in\n" +
-			"git_unsafe_fix: 'sudo qhost source secure <path>' (see 'Git in a stack folder' in 'qhost help sources').\n" +
+			"git_unsafe_fix: 'sudo qhost source secure <path>' (see 'Git in a stack folder' in 'qhost help sources'). Its new stacks that a limit holds back show with number, limit and next step in held; they are listed nowhere else.\n" +
 			"Every stack folder and stack has the field engine, system here. Every instance for the rootless engine of a user that is\n" +
 			"set up is listed as instance.<user>, with its unit, whether it runs and, when it does, its version and start time,\n" +
 			"and its stack folders and stacks as instance.<user>.source.<id> and instance.<user>.stack.<name>, in the same form\n" +
@@ -260,6 +260,9 @@ var refusals = map[string]refusal{
 	control.CodeStackStopped:     {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost stack start <stack>' to start it and clear the mark, then run the command again."},
 	control.CodeStackAction:      {code: output.CodeRuntime, next: "Check the containers with 'qhost container list' and the service log. A stack that was never deployed needs 'qhost stack deploy <stack>'."},
 	control.CodeStartNeedsDeploy: {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost stack deploy <stack>' to roll out the current state of the stack."},
+	control.CodeStackHeld:        {code: output.CodeInvalidRequest, usage: true, next: "Let the stack in with 'sudo qhost stack admit <stack>' (see 'qhost stack held'), then run the command again."},
+	control.CodeNotHeld:          {code: output.CodeInvalidRequest, usage: true, next: "List the stacks held back with 'qhost stack held'."},
+	control.CodeHeldChanged:      {code: output.CodeRuntime, next: "List the stacks held back again with 'qhost stack held' and repeat the command."},
 	control.CodeNotPaused:        {code: output.CodeInvalidRequest, next: "Check the stack with 'qhost status'; only a paused stack can be resumed."},
 	control.CodeLocalChanges:     {code: output.CodeRuntime, next: "Resolve the local changes in the working copy of the stack; the stack is skipped until then."},
 	control.CodeNoMetrics:        {code: output.CodeRuntime, next: "Run 'qhost doctor' to find why the runtime database cannot be used."},

@@ -241,6 +241,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return fmt.Errorf("prepare the stack folders: %w", err)
 	}
 	notifier.bindRunLog(eng.AppendLog)
+	eng.onHeld = notifier.stacksHeld
 	if err := registerCredentialCommands(registry, store, eng); err != nil {
 		return err
 	}

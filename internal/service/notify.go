@@ -122,6 +122,20 @@ func notifyFinding(f engine.ContainerFinding) notifier.Finding {
 	return out
 }
 
+// stacksHeld queues the notice of new stacks of the source at dir that a limit holds back. The engine calls it
+// once for each incident and keeps the incident in its state, so a restart does not repeat it.
+func (n *notifyService) stacksHeld(dir string, h engine.Held, limits engine.Limits) {
+	notice := &notifier.HeldNotice{Source: printable(dir), Count: h.Count}
+	for _, name := range h.Limits {
+		value := limits.Stacks
+		if name == engine.LimitNew {
+			value = limits.New
+		}
+		notice.Limits = append(notice.Limits, notifier.HeldLimit{Name: name, Max: value})
+	}
+	n.submit(notifier.Event{Type: notifier.EventStacksHeld, Held: notice, Time: h.Since})
+}
+
 // monitorEvent queues the notice of a failed or recovered container, of a halted repair or of a change of the
 // readiness. It only queues, so it never holds the monitor.
 func (n *notifyService) monitorEvent(ev MonitorEvent) {
