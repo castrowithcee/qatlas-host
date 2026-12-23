@@ -62,6 +62,8 @@ func (m *Model) driftLines(block string, width int) []string {
 	case profile.StatusDiffers:
 		if id, known := driftTexts[d.Message]; known {
 			text = t.Lookup(id)
+		} else if block == "recipes" {
+			text = m.recipeDrift(d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
 		if len(d.Steps) == 0 {
@@ -75,6 +77,22 @@ func (m *Model) driftLines(block string, width int) []string {
 		text, style = t.Lookup(textDriftUnread, text), kittui.StyleWarn
 	}
 	return m.wrapped(detailIndent+2, style, text, width)
+}
+
+// recipeDrift translates the differences of the recipes; the reason why one has no step is left to the Software page.
+func (m *Model) recipeDrift(message string) string {
+	parts := strings.Split(message, "; ")
+	for i, p := range parts {
+		parts[i] = kittui.Escape(p)
+		for prefix, id := range map[string]kittui.TextID{profile.RecipeMissing: textDriftRecipeMissing,
+			profile.RecipeForeign: textDriftRecipeForeign, profile.RecipeByHand: textDriftRecipeByHand} {
+			if name, ok := strings.CutPrefix(p, prefix); ok {
+				name, _, _ = strings.Cut(name, " (")
+				parts[i] = m.text.Lookup(id, kittui.Escape(name))
+			}
+		}
+	}
+	return strings.Join(parts, "; ")
 }
 
 // driftStep is the next change that brings the host to its profiles, with its building block.
@@ -131,6 +149,9 @@ const (
 	textDriftUpdatesOff         kittui.TextID = "drift.updates.off"
 	textDriftUpdatesOn          kittui.TextID = "drift.updates.on"
 	textDriftUpdatesUnsupported kittui.TextID = "drift.updates.unsupported"
+	textDriftRecipeMissing      kittui.TextID = "drift.recipe.missing"
+	textDriftRecipeForeign      kittui.TextID = "drift.recipe.foreign"
+	textDriftRecipeByHand       kittui.TextID = "drift.recipe.byhand"
 	textKeyProfileApply         kittui.TextID = "key.profileapply"
 	textAskDrift                kittui.TextID = "ask.drift"
 	textWhatDrift               kittui.TextID = "what.drift"
@@ -151,6 +172,9 @@ func profileDriftEnglish() map[kittui.TextID]string {
 		textDriftUpdatesOff:         "automatic updates are off",
 		textDriftUpdatesOn:          "automatic updates are on, the profile wants them off",
 		textDriftUpdatesUnsupported: "this host has no package manager with automatic updates that qhost knows",
+		textDriftRecipeMissing:      "recipe %s is missing",
+		textDriftRecipeForeign:      "recipe %s is there without qhost",
+		textDriftRecipeByHand:       "recipe %s is set up under Software > Recipes",
 		textKeyProfileApply:         "match host",
 		textAskDrift:                "Bring %s on this host to the profile of the layer %s?",
 		textWhatDrift:               "This is one change of the host. The page then compares again and offers the next difference.",
@@ -172,6 +196,9 @@ func profileDriftGerman() map[kittui.TextID]string {
 		textDriftUpdatesOff:         "automatische Updates sind aus",
 		textDriftUpdatesOn:          "automatische Updates sind an, das Profil will sie aus",
 		textDriftUpdatesUnsupported: "dieser Host hat keine Paketverwaltung mit automatischen Updates, die qhost kennt",
+		textDriftRecipeMissing:      "Rezept %s fehlt",
+		textDriftRecipeForeign:      "Rezept %s ist ohne qhost vorhanden",
+		textDriftRecipeByHand:       "Rezept %s wird unter Software > Rezepte eingerichtet",
 		textKeyProfileApply:         "Host angleichen",
 		textAskDrift:                "%s auf diesem Host an das Profil der Ebene %s angleichen?",
 		textWhatDrift:               "Das ist eine einzelne Änderung am Host. Danach vergleicht die Seite neu und bietet die nächste Abweichung an.",

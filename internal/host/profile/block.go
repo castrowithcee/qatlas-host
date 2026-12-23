@@ -45,10 +45,12 @@ type Env struct {
 	// SetUpUpdates returns the step that sets the automatic updates up on a host in the given state, at the place of
 	// the updates in the schedule.
 	SetUpUpdates func(ctx context.Context, have pkgmgr.AutoUpdates) (Step, error)
+	// Recipes reads what the host has of the recipes, without root, and returns what plans wanted ones against it.
+	Recipes func(ctx context.Context) (RecipePlanner, error)
 }
 
-// blocks lists the building blocks, in the order of the template. Only updates implements Planner; for the others
-// reading the host and the actions that apply them are still missing.
+// blocks lists the building blocks, in the order of the template. Only updates and recipes implement
+// Planner; for the others reading the host and the actions that apply them are still missing.
 var blocks = []Block{adminBlock{}, sshBlock{}, firewallBlock{}, updatesBlock{}, recipesBlock{}, areasBlock{}}
 
 // BlockNames returns the names of the building blocks of the current format.

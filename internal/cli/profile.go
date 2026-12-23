@@ -105,7 +105,7 @@ func profileHost() profile.Env {
 		}
 		p := s.HostUpdates()
 		return profilehost.Place{Days: p.Days.Names(), Start: p.Start, Zone: s.Zone}, nil
-	})
+	}, deployInstalled)
 	e.Root = hostEnv.euid() == 0
 	return e
 }

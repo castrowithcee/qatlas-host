@@ -110,3 +110,24 @@ func TestOverviewNamesADifferenceFromTheProfilesAndOpensThePage(t *testing.T) {
 		t.Fatalf("opened %s/%s", m.area, m.set.page)
 	}
 }
+
+func TestProfilesPageNamesTheRecipesThatDifferAndWhereToSetThemUp(t *testing.T) {
+	message := profile.RecipeMissing + "docker; " + profile.RecipeForeign + "tmux; " + profile.RecipeByHand + "netbird (demo reason)"
+	for _, tt := range []struct {
+		lang i18n.Lang
+		want []string
+	}{
+		{i18n.English, []string{"recipe docker is missing", "recipe tmux is there without qhost", "recipe netbird is set up under Software > Recipes"}},
+		{i18n.German, []string{"Rezept docker fehlt", "Rezept tmux ist ohne qhost vorhanden", "Rezept netbird wird unter Software > Rezepte eingerichtet"}},
+	} {
+		m, _ := driftModel(t, tt.lang, &fakeCompare{res: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
+			drift("recipes", profile.StatusDiffers, message)}}})
+		m.set.profilePage.eff.Blocks = []profile.Source{{Block: "recipes", Layer: profile.LayerBase}}
+		text := strings.Join(m.driftLines("recipes", 400), " ")
+		for _, w := range tt.want {
+			if !strings.Contains(text, w) {
+				t.Errorf("%q is missing in %q", w, text)
+			}
+		}
+	}
+}

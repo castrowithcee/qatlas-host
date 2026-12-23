@@ -64,6 +64,8 @@ type Config struct {
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool
+	// DeploySetUp says the deploy service of the system engine is set up; nil means it is not.
+	DeploySetUp func() bool
 	// Hooks lists the webhooks the receiver has, as ID, stack and instance without any hash, from its configuration,
 	// which everybody may read; nil means it has none.
 	Hooks func() ([]control.ProposalHookRemove, error)

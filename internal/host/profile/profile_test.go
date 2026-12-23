@@ -46,7 +46,7 @@ func TestValidEntriesOfBlocksWithoutPlannerAreNotSupportedYet(t *testing.T) {
 	}
 	for _, e := range r.Entries {
 		want := StatusUnsupported
-		if e.Name == "updates" {
+		if e.Name == "updates" || e.Name == "recipes" {
 			want = StatusFits
 		}
 		if e.Status != want {
