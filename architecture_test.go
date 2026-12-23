@@ -245,6 +245,12 @@ func commandRules() []archtest.Rule {
 				"internal/pairtoken", "internal/software/recipes", "internal/station"),
 			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
 		},
+		{
+			Name:  "user-installation-builds-for-every-system",
+			Files: archtest.Files{Under: []string{"internal/userinstall"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/clitext", "internal/ownstation", "internal/release"),
+			Hint:  "the update and the removal of a user installation also run in the program for macOS, so they know no package of the host administration",
+		},
 	}
 }
 

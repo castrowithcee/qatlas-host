@@ -91,3 +91,31 @@ func TestAServiceOfAnEarlierReleaseIsRenewedToDescribeTheHost(t *testing.T) {
 		t.Fatalf("undo: %v", err)
 	}
 }
+
+// The package list of a release before runcon leaves a denial of SELinux; the service is renewed once and keeps the
+// settings of a person, and a host without the backup is left alone.
+func TestAServiceOfAnEarlierReleaseIsRenewedOnceToListPackagesWithoutADenial(t *testing.T) {
+	f := newRegularFixture(t)
+	ctx := context.Background()
+	if missing, err := f.host.PackageDomainMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v while the backup is off", missing, err)
+	}
+	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	s := backuprun.NewSettings()
+	s.Include, s.Exclude = []string{"/data"}, []string{"/srv/scratch"}
+	f.apply(t, ActionBackupSettings, s.Args()...)
+	want := f.read(t, backuprun.ServicePath)
+	old := want + "ExecStartPre=/bin/sh -c x packages /out rpm --query --all\n"
+	if err := os.WriteFile(f.host.path(backuprun.ServicePath), []byte(old), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if missing, err := f.host.PackageDomainMissing(); !missing || err != nil {
+		t.Fatalf("missing = %v, %v for an old service", missing, err)
+	}
+	if _, err := f.host.RenewService(ctx); err != nil || f.read(t, backuprun.ServicePath) != want {
+		t.Fatalf("renew: %v", err)
+	}
+	if missing, err := f.host.PackageDomainMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v after the renewal", missing, err)
+	}
+}
