@@ -76,13 +76,14 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Use:   "software",
 		Short: "List, install, set up, remove and take over the tools of the recipes",
 		Long: "A recipe installs and sets up one tool from fixed steps: packages, files from a template, a service and a\n" +
-			"check. The commands list, show and bans read the host live and change nothing; install, configure, remove,\n" +
+			"check. The commands list, show and bans read the host live and change nothing; install, configure, correct, remove,\n" +
 			"take-over, switch and unban change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
 			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
-			"install installs only the missing packages, configure writes the files again with new settings, remove\n" +
+			"install installs only the missing packages, configure writes the files again with new settings, correct\n" +
+			"brings a tool that is installed already to what this release of qhost sets up, with its stored settings, remove\n" +
 			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
 			"already there. A file of a recipe changed by hand is never overwritten or removed\n" +
-			"silently: install, configure, remove and switch refuse, show the file and its difference, and go on only with\n" +
+			"silently: install, configure, correct, remove and switch refuse, show the file and its difference, and go on only with\n" +
 			"--replace-changed=<version>:<path> for exactly the content shown.\n" +
 			"switch replaces the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe: it stops and\n" +
 			"removes the old proxy, because both need the ports 80 and 443, starts the new one with a file for every route and keeps\n" +
@@ -101,6 +102,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 			"Install the tool of a recipe, or a collection such as web-host, and set it up (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "configure", hostchange.ActionRecipeConfigure, true,
 			"Change the settings of a tool that qhost leads (needs root)"),
+		newSoftwareCorrectCommand(program, state, secrets),
 		newSoftwareChangeCommand(program, state, secrets, "remove", hostchange.ActionRecipeRemove, false,
 			"Remove a tool that qhost leads (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "take-over", hostchange.ActionRecipeTakeOver, true,
@@ -131,15 +133,22 @@ func softwareList(ctx context.Context, f output.Format) (output.Collection, erro
 	if err != nil {
 		return output.Collection{}, hostError("software list", err)
 	}
-	result := output.Collection{Columns: []string{"name", "title", "status", "versions", "summary"}}
+	result := output.Collection{Columns: []string{"name", "title", "status", "correction", "versions", "summary"}}
+	if f != output.FormatTable { // there show has the details, so that the lines stay short
+		result.Columns = append(result.Columns, "correction_changes", "correction_restarts", "correction_unread")
+	}
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
 		d, err := recipe.Detect(ctx, softwareReader{softwareEnv.pkg()}, rec, st)
 		if err != nil {
 			return output.Collection{}, hostError("software list", err)
 		}
-		result.Rows = append(result.Rows, output.Row{"name": name, "title": rec.Title.EN, "status": string(d.Status),
-			"versions": listValueSep(f, versionList(d), ", "), "summary": rec.Summary.EN})
+		row := output.Row{"name": name, "title": rec.Title.EN, "status": string(d.Status),
+			"versions": listValueSep(f, versionList(d), ", "), "summary": rec.Summary.EN}
+		for _, field := range correctionFields(f, rec.Pending(d, st, softwareEnv.pkg())) {
+			row[field.Name] = field.Value
+		}
+		result.Rows = append(result.Rows, row)
 	}
 	return result, nil
 }
@@ -199,13 +208,16 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 	if d.Entry != nil {
 		origin, settings = string(d.Entry.Origin), d.Entry.Settings
 	}
-	return output.Object{Fields: []output.Field{
+	fields := []output.Field{
 		{Name: "name", Value: rec.Name},
 		{Name: "title", Value: rec.Title.EN},
 		{Name: "summary", Value: rec.Summary.EN},
 		{Name: "status", Value: string(d.Status)},
 		{Name: "origin", Value: origin},
 		{Name: "stale", Value: d.Stale},
+	}
+	fields = append(fields, correctionFields(f, rec.Pending(d, st, softwareEnv.pkg()))...)
+	return output.Object{Fields: append(fields, []output.Field{
 		{Name: "packages", Value: listValue(f, rec.Packages())},
 		{Name: "installable", Value: be == "" || rec.InstallableOn(be)},
 		{Name: "versions", Value: listValueSep(f, versionList(d), ", ")},
@@ -213,7 +225,7 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 		{Name: "files", Value: listValue(f, recipeFiles(rec, be))},
 		{Name: "services", Value: listValue(f, rec.Units())},
 		{Name: "settings", Value: listValueSep(f, settingLines(rec, settings), "; ")},
-	}}, nil
+	}...)}, nil
 }
 
 func recipeFiles(rec recipe.Recipe, backend string) []string {

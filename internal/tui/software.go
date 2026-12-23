@@ -31,6 +31,8 @@ const softwareReadTimeout = 30 * time.Second
 type recipeRow struct {
 	rec recipe.Recipe
 	det recipe.Detection
+	// pending is what this release corrects on the host.
+	pending recipe.Pending
 }
 
 // softwareRead is what one read finds: the recipes in the order of their names and the package manager of the host.
@@ -91,6 +93,9 @@ func readSoftwareSystem(ctx context.Context) (softwareRead, error) {
 	env := pkgmgr.SystemEnv()
 	found, err := detectRecipes(ctx, recipes.Default(), pkgReader{env}, st, pkgmgr.BackendName(env))
 	found.cols = recipes.Collections()
+	for i, r := range found.rows {
+		found.rows[i].pending = r.rec.Pending(r.det, st, env)
+	}
 	return found, err
 }
 

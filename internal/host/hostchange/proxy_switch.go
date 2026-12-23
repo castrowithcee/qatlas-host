@@ -157,7 +157,7 @@ func switchParts(oldFiles *recipeFiles, old proxy, newFiles *recipeFiles, target
 // undo restores the file once.
 func switchStatePart(old, target proxy, values map[string]string, files *recipeFiles) (recipePart, error) {
 	set, err := statePlan(stateSet, target.recipe, "", func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Files: files.marks()}
+		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Revision: files.rec.Revision, Files: files.marks()}
 	})
 	if err != nil {
 		return recipePart{}, err
