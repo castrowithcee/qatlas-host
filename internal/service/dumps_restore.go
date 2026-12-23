@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-kit/docker"
+	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -222,8 +223,8 @@ func (d *dumpService) handleLoad(ctx context.Context, raw json.RawMessage) (any,
 func (d *dumpService) loadInto(ctx context.Context, stack, service string) (kind dbdump.Kind, err error) {
 	ctx, cancel := context.WithTimeout(ctx, dumpTimeout)
 	defer cancel()
-	all, err := d.c.docker.List(ctx)
-	if err != nil {
+	var all []docker.Container
+	if err := d.patiently(ctx, func() (err error) { all, err = d.c.docker.List(ctx); return err }); err != nil {
 		return kind, d.c.dockerAnswer(err)
 	}
 	i := slices.IndexFunc(all, func(ct docker.Container) bool {
@@ -240,15 +241,34 @@ func (d *dumpService) loadInto(ctx context.Context, stack, service string) (kind
 	}
 	defer f.Close()
 	if ct.State != "running" {
-		if err := d.c.docker.Start(ctx, ct.ID); err != nil {
+		if err := d.patiently(ctx, func() error { return d.c.docker.Start(ctx, ct.ID) }); err != nil {
 			return kind, d.c.dockerAnswer(err)
 		}
 		// The script waits until the database answers; the wait for health only spares it the start.
-		if _, err := d.c.docker.WaitHealthy(ctx, []string{ct.ID}, docker.WaitOptions{Deadline: d.c.wait}); err != nil {
+		if err := d.patiently(ctx, func() error {
+			_, err := d.c.docker.WaitHealthy(ctx, []string{ct.ID}, docker.WaitOptions{Deadline: d.c.wait})
+			return err
+		}); err != nil {
 			return kind, d.c.dockerAnswer(err)
 		}
 	}
 	return kind, d.load(ctx, ct.ID, dbdump.LoadCommand(kind), f)
+}
+
+// engineTries is how often a request of the restore is sent to an engine that does not answer in time.
+const engineTries = 3
+
+// patiently repeats do while the engine does not answer in time, because giving up here leaves the stack stopped with
+// its data partly restored. do must be safe to repeat, as starting a container that runs is.
+func (d *dumpService) patiently(ctx context.Context, do func() error) error {
+	for try := 1; ; try++ {
+		err := do()
+		var de *docker.Error
+		if try == engineTries || ctx.Err() != nil || !errors.As(err, &de) || de.Code != output.CodeTimeout {
+			return err
+		}
+		d.c.log.Warn("container engine did not answer in time during a restore, asking again", "try", try)
+	}
 }
 
 // stagedDump opens the file name the restore left for stack, never through a link.

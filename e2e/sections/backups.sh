@@ -1075,7 +1075,11 @@ EOF
 
 	step 'the table is dropped and the stack is restored from the snapshot: it runs and the table is back'
 	bd_sql 'drop table e2e_dump' >/dev/null || fail 'cannot drop the table'
-	out=$(as_admin "sudo qhost backup restore-stack e2e-regular $snapshot $bd_stack --confirm 2>&1") || fail "backup restore-stack failed: $out"
+	out=$(as_admin "sudo qhost backup restore-stack e2e-regular $snapshot $bd_stack --confirm 2>&1") || {
+		log 'scenario: the journal of the engine and the deploy service during the failed restore follows'
+		docker exec "$host" journalctl --no-pager -o short-precise --since '-3 min' -u docker -u containerd -u qhost-deploy | tail -n 80
+		fail "backup restore-stack failed: $out"
+	}
 	wait_for 'the stack to run again' 120 bd_sql 'select 1'
 	[ "$(bd_sql 'select note from e2e_dump')" = "$bd_row" ] || fail 'the row is not back after restore-stack'
 	as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -e --arg s "$bd_stack" '[.. | objects | select(.action? == "backup.restore-stack" and .result? == "applied" and (.sentence | contains($s)))] | length > 0' >/dev/null ||
