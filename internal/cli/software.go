@@ -290,10 +290,10 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 				// The values are known to this process alone; a step that needs one reads it from the context.
 				c.SetContext(hostchange.WithRecipeSecrets(c.Context(), secret))
 			}
-			if enableDeploy {
-				args = append(args, hostchange.OptionEnableDeploy)
+			if verb == "install" {
+				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
-			args = append(args, replaceArgs(replace)...)
+			args = changeArgs(args, enableDeploy, replace)
 			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
 		},
 	}
@@ -310,6 +310,14 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// changeArgs adds the options of the command to the arguments of its change.
+func changeArgs(args []string, enableDeploy bool, replace []string) []string {
+	if enableDeploy {
+		args = append(args, hostchange.OptionEnableDeploy)
+	}
+	return append(args, replaceArgs(replace)...)
 }
 
 // givenSecrets checks root and the arguments of a change and reads the secret settings from standard input when asked.

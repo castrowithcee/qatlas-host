@@ -21,9 +21,10 @@ func newStackActionCommand(program *cobracli.Program, state *notRunning, verb st
 	var gate *cobracli.Gate
 	var engine string
 	long := map[string]string{
-		"start": "start starts the existing, stopped containers of the stack, clears the stopped mark and runs the\n" +
-			"stack's check. It never creates containers: a stack that was never deployed or whose containers are\n" +
-			"removed fails; deploy it with 'qhost stack deploy'.",
+		"start": "start starts the containers of the stack, clears the stopped mark and runs the stack's check.\n" +
+			"Missing containers and networks are created from the last rollout, without an update or a backup. Existing\n" +
+			"containers are not recreated. A stack that was never deployed fails, and so does one with missing\n" +
+			"containers that the repository has changed since: deploy it with 'qhost stack deploy'.",
 		"stop": "stop stops the containers of the stack without removing them and sets the stopped mark: new commits\n" +
 			"of the stacks repository, the maintenance window and updates leave the stack stopped, and 'qhost status'\n" +
 			"and 'qhost stack list' show it. Only 'qhost stack start' clears the mark.",

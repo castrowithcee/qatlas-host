@@ -3,14 +3,14 @@
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-      ──────────────────────────────────────────────────
-  ╔═ start ══════════════════════════════════════════╗u…
-> ║ ⚠ mail-relay starten (start)?                    ║  
-  ║                                                  ║  
-  ║ Startet die vorhandenen Container des Stacks,    ║er
-  ║ hebt die Markierung „gestoppt“ auf und prüft den ║  
-  ║ Stack. Es entstehen keine neuen Container; ein   ║u…
-  ║ nie ausgerollter Stack braucht ein deploy.       ║  
+  ╔═ start ══════════════════════════════════════════╗──
+  ║ ⚠ mail-relay starten (start)?                    ║u…
+> ║                                                  ║  
+  ║ Startet die Container des Stacks, hebt die       ║  
+  ║ Markierung „gestoppt“ auf und prüft den Stack.   ║er
+  ║ Fehlende Container werden aus dem letzten        ║  
+  ║ Rollout angelegt, ohne Update und ohne Backup.   ║u…
+  ║ Ein nie ausgerollter Stack braucht ein deploy.   ║  
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  
