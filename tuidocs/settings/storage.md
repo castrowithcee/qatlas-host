@@ -2,12 +2,13 @@
 title: Storage
 order: 7
 keywords: [storage, stored data, size, oldest entry, retention, clean up, disk space]
-screens: ["platform/storage", "title:title.storageclean"]
+screens: ["platform/storage", "title:title.storageentry", "title:title.storageclean"]
 ---
 # Storage
 
 This tab lists every store of the host service and of each deploy service: its name, its size, its oldest entry and its retention, which is how long it keeps its data. A store with the retention none keeps everything it has. No raw data is shown.
 
+- {enter} or a click on a row shows every value of that store, one per line. A retention that is a rule of its own, such as the rules of each stack, is written out there.
 - {storageclean} asks, then deletes in every store what is older than its retention and hands the space back. {yes} confirms, {no} cancels. It needs root, so a further question with the command follows when you are not root. A result lists what each store gave back.
 - {reload} reads the stores again.
 - {up} and {down} move through the list.
