@@ -1,5 +1,7 @@
 package controlcli
 
+import "github.com/castrowithcee/qatlas-host/internal/control"
+
 // ShortHelp is the short form of the commands of a control station, keyed by their path in 'qhost'.
 var ShortHelp = map[string]string{
 	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both and stacks show not available for a host that does not answer. Backup keys shows how many keys of its backup targets are kept here and which are open, or off. Stacks shows how many exist and fail.
@@ -261,7 +263,7 @@ Example:
 
 	"control handover": `handover leads the move of a stack from one coupled host (source) to another (target). The target makes a key for this one move, the source encrypts the stack for it, and this host passes the archive on through its memory without being able to read it. An administrator approves three steps: the export on the source, the import on the target and the removal from the source.
 
-- start begins, continue does the next step, show tells how it stands, cancel ends it.
+- preview compares several stacks with the target, start begins, continue does the next step, show tells how it stands, cancel ends it.
 - After a failure, a rejection or an expiry the source starts the stack again, never while it may run on the target.
 - Both hosts need the role propose for this host. It keeps nothing itself: id, hosts and engines are enough to go on.
 - Compare the fingerprint of the key and the checksum of the archive on both hosts before you approve: qhost stack handover list. More: qhost help stack-move.
@@ -269,6 +271,13 @@ Example:
 Examples:
   qhost control handover start shop --from 198.51.100.7 --to 203.0.113.7
   qhost control handover continue --id <id> --from 198.51.100.7 --to 203.0.113.7 --wait 2h`,
+
+	"control handover preview": `preview changes nothing. It names what the move check of --from blocks for each stack and compares the whole selection with the free space, memory, cores, published ports and engines of --to. possible-conflict is a hint and stops nothing; what is not known is named as unknown.
+- Both hosts need the role propose and qhost ` + control.StationMovePreviewSince + ` or newer; a host that cannot take part is named with the reason.
+- More: qhost help stack-move.
+
+Example:
+  qhost control handover preview shop blog --from 198.51.100.7 --to 203.0.113.7`,
 
 	"control handover start": `start has the host --to make a key for the move and proposes the export of the stack to the host --from. Nothing changes until an administrator there approves; then the stack stops and stays stopped until the handover ends. The output names the id, standard error the command that goes on.
 

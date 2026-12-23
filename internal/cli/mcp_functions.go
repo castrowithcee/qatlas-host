@@ -24,7 +24,7 @@ const (
 var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand,
 	control.ControlPermissionsCommand, control.ControlStationKeyCommand, control.ControlOrderCommand, control.ControlOrderStatusCommand, control.ControlOrdersCommand,
 	control.ControlStackAllowedCommand, control.ControlStackOrderCommand, control.ControlStackOrderStatusCommand, control.ControlStackOrdersCommand,
-	control.ControlHandoverStartCommand, control.ControlHandoverContinueCommand, control.ControlHandoverShowCommand, control.ControlHandoverCancelCommand,
+	control.ControlMovePreviewCommand, control.ControlHandoverStartCommand, control.ControlHandoverContinueCommand, control.ControlHandoverShowCommand, control.ControlHandoverCancelCommand,
 	control.HandoverListCommand, control.HandoverOpenCommand, control.HandoverBeginCommand, control.HandoverDoneCommand}
 
 func isCoupled(e tools.Entry) bool {

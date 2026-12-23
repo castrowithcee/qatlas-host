@@ -48,6 +48,7 @@ const (
 	OperationControlHandoverStart    = "control.handover.start"
 	OperationControlHandoverContinue = "control.handover.continue"
 	OperationControlHandoverShow     = "control.handover.show"
+	OperationControlHandoverPreview  = "control.handover.preview"
 	OperationControlHandoverCancel   = "control.handover.cancel"
 
 	// OperationHostChange is a change of the host that root made with a registered action. Its entry names
@@ -143,7 +144,7 @@ var knownOperations = map[string]bool{
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,
-	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
+	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true, OperationControlHandoverPreview: true,
 }
 
 // stationSide are the actions this host takes as a control station: their entries name its id on another host, so
@@ -151,7 +152,7 @@ var knownOperations = map[string]bool{
 var stationSide = map[string]bool{
 	OperationControlRedeem: true, OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,
-	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
+	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true, OperationControlHandoverPreview: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

@@ -315,6 +315,8 @@ func askStackOrder(s *station.Station, command string, raw json.RawMessage) (any
 func askHandover(s *station.Station, command string, raw json.RawMessage) (any, error) {
 	none := func(string) {}
 	switch command {
+	case control.ControlMovePreviewCommand:
+		return decoded(raw, func(a control.ControlMovePreviewArgs) (any, error) { return s.PreviewMove(a, none) })
 	case control.ControlHandoverStartCommand:
 		return decoded(raw, func(a control.ControlHandoverStartArgs) (any, error) { return s.StartHandover(a, none) })
 	case control.ControlHandoverContinueCommand:

@@ -65,6 +65,7 @@ var commandClasses = map[string]control.Class{
 	control.ControlHandoverStartCommand:       control.ClassPropose,
 	control.ControlHandoverContinueCommand:    control.ClassPropose,
 	control.ControlHandoverShowCommand:        control.ClassRead,
+	control.ControlMovePreviewCommand:         control.ClassRead,
 	control.ControlHandoverCancelCommand:      control.ClassPropose,
 	control.StorageCommand:                    control.ClassRead,
 	control.StorageCleanupCommand:             control.ClassChange,
