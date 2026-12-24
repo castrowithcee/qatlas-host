@@ -78,6 +78,8 @@ type firewallState struct {
 	Firewall string      `json:"firewall,omitempty"`
 	// SSH lets the change close the port of the SSH server; only ssh.close-external sets it, with a rule for the VPN.
 	SSH bool `json:"ssh,omitempty"`
+	// ReasonOnly gives the open port another reason and opens nothing (firewall_reason_ufw.go).
+	ReasonOnly bool `json:"reason_only,omitempty"`
 	firewalldState
 }
 
@@ -305,6 +307,9 @@ func (c *firewallChange) portCommands() []Command {
 	if c.st.Firewall == fwFirewalld {
 		return c.firewalldCommands()
 	}
+	if c.st.ReasonOnly {
+		return []Command{ufwPorts{}.reasonCommand(c.st.Port, c.st.Protocol, c.st.Reason)}
+	}
 	if c.open {
 		return []Command{ufwPorts{}.openCommand(c.st.Port, c.st.Protocol, c.st.Reason)}
 	}
@@ -370,7 +375,7 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 		return nil, err
 	}
 	c.st.Rules = nil
-	if on {
+	if on && !c.st.ReasonOnly {
 		c.st.Rules = files
 	}
 	c.recordWrites(ctx)
@@ -382,6 +387,8 @@ func (c *firewallChange) apply(ctx context.Context, ports []hostfirewall.OpenPor
 	st := c.st
 	at := c.indexIn(ports)
 	switch {
+	case st.ReasonOnly:
+		return c.applyReason(ports, at)
 	case c.open && at >= 0:
 		return nil, Refusef("port %d (%s) is already open; its reason is %q", st.Port, st.Protocol, ports[at].Reason)
 	case c.open:

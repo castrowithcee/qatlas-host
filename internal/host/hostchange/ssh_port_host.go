@@ -92,12 +92,15 @@ type sshListen struct {
 	port int
 }
 
-// socketListens reads where ssh.socket listens. Anything but an address with a port is refused, since qhost could
+// sshSocket is the socket of systemd that starts SSH on Ubuntu from 22.10.
+const sshSocket = "ssh.socket"
+
+// socketListens reads where the socket listens. Anything but an address with a port is refused, since qhost could
 // not move it to another port.
-func (h SSHHost) socketListens(ctx context.Context) ([]sshListen, error) {
-	out, err := h.Env.Run(ctx, "systemctl", "show", "-p", "Listen", "--value", "ssh.socket")
+func (h SSHHost) socketListens(ctx context.Context, socket string) ([]sshListen, error) {
+	out, err := h.Env.Run(ctx, "systemctl", "show", "-p", "Listen", "--value", socket)
 	if err != nil {
-		return nil, Refusef("the addresses of ssh.socket cannot be read with systemctl show")
+		return nil, Refusef("the addresses of %s cannot be read with systemctl show", socket)
 	}
 	var listens []sshListen
 	for _, line := range strings.Split(strings.TrimSpace(string(out)), "\n") {
@@ -105,7 +108,7 @@ func (h SSHHost) socketListens(ctx context.Context) ([]sshListen, error) {
 		i := strings.LastIndexByte(addr, ':')
 		port, err := strconv.Atoi(addr[i+1:])
 		if !ok || i <= 0 || err != nil {
-			return nil, Refusef("ssh.socket listens on %q, which is no address with a port; qhost leaves such a socket as it is", line)
+			return nil, Refusef("%s listens on %q, which is no address with a port; qhost leaves such a socket as it is", socket, line)
 		}
 		listens = append(listens, sshListen{host: addr[:i], port: port})
 	}
@@ -114,7 +117,7 @@ func (h SSHHost) socketListens(ctx context.Context) ([]sshListen, error) {
 
 // socketHosts are the addresses ssh.socket listens on, once each, when it listens on the ports of sshd_config.
 func (h SSHHost) socketHosts(ctx context.Context, ports []int) ([]string, error) {
-	listens, err := h.socketListens(ctx)
+	listens, err := h.socketListens(ctx, sshSocket)
 	if err != nil {
 		return nil, err
 	}
