@@ -177,12 +177,26 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	}
 	var done []hostchange.StackImportSetup
 	c.SetContext(hostchange.WithStackImportSetup(c.Context(), &done))
-	return gate.Run(cobracli.Request{Question: "Import the stack " + p.Stack + " and let it do on this host what the preview lists?", Changes: true}, func() error {
+	return gate.Run(cobracli.Request{Question: importQuestion(c, p), Changes: true}, func() error {
 		return applyChangeTo(c, program, secrets, action, 0, nil,
 			changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field {
 				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}, {Name: "engine", Value: p.Engine}, importSetupField(program.Format(), done)}
 			}})
 	})
+}
+
+// importQuestion is what the person confirms; with a deploy service to ask it names the limits the stack goes over.
+func importQuestion(c *cobra.Command, p stackimport.Preview) string {
+	question := "Import the stack " + p.Stack + " and let it do on this host what the preview lists?"
+	if !p.HostChecked {
+		return question
+	}
+	t, err := folders.namedEngine(p.Engine)
+	if err != nil {
+		return question
+	}
+	c.SetContext(withEngine(c.Context(), t))
+	return questionWithOver(c, question, 1)
 }
 
 func importUnreadable(err error) error {

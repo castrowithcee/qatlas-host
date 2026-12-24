@@ -1,0 +1,26 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  New stacks held back in /srv/stacks-example                                                                           
+  300 new stacks wait for your decision, none of them runs. Held back since Fri 2026-10-30 14:00. Over the limit: 10 new
+  stacks at once.                                                                                                       
+  Let them start once, raise the limit or leave them as they are. The other stacks run as before.                       
+                                                                                                                        
+      STACK    FOLDER        WHEN LET IN                                                                                
+      ────────────────────────────────────────────────────────                                                          
+  [-] all (300)                                                                                                         
+  [ ] new-001  apps/new-001  cannot start: not readable                                                                 
+  [ ] new-002  apps/new-002  cannot start: uncommitted changes                                                          
+> [x] new-003  apps/new-003  cannot start: name already taken                                                           
+  [ ] new-004  apps/new-004  starts                                                                                     
+  [ ] new-005  apps/new-005  starts                                                                                     
+  [ ] new-006  apps/new-006  starts                                                                                     
+  [ ] new-007  apps/new-007  starts                                                                                     
+  [ ] new-008  apps/new-008  starts                                                                                     
+  [ ] new-009  apps/new-009  starts                                                                                     
+  [ ] new-010  apps/new-010  starts                                                                                     
+  [ ] new-011  apps/new-011  starts                                                                                     
+  [ ] new-012  apps/new-012  starts                                                                                     
+[ l let ticked start ] [ z let all start ] [ e raise limit ] [ enter/space tick ] [ / search ] [ esc leave as it is ]   
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                        3/300

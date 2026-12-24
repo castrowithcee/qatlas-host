@@ -14,7 +14,7 @@ func (m *Model) stacksButtonsShown() bool {
 	case m.set.keyOpen:
 		return true
 	}
-	return m.shownProgress() == nil && m.shownHistory() == nil && m.shownStackFiles() == nil && m.shownChanges() == nil
+	return m.shownProgress() == nil && m.shownHistory() == nil && m.shownStackFiles() == nil && m.shownChanges() == nil && m.shownHeld() == nil
 }
 
 // stacksButtons are the actions of the marked row of the Stacks area that work now, the most important
@@ -23,9 +23,17 @@ func (m *Model) stacksButtons() []kittui.Hint {
 	if c := m.shownChanges(); c != nil {
 		return m.changesButtons(c)
 	}
+	if v := m.shownHeld(); v != nil {
+		return m.heldButtons(v)
+	}
 	if !m.stacksButtonsShown() {
 		return nil
 	}
+	return append(m.heldListHint(), m.stackListButtons()...)
+}
+
+// stackListButtons are the actions of the marked row, or of the deploy key view.
+func (m *Model) stackListButtons() []kittui.Hint {
 	if m.set.keyOpen {
 		return []kittui.Hint{pageButton(actEdit, textKeySetKey)}
 	}

@@ -1,0 +1,26 @@
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
+────────────────────────────────────────────────────────
+  ⚠ 300 new stacks in /srv/stacks-example are held back 
+  and wait for your decision. Over the limit: 10 new    
+  stacks at once.                                       
+          STACK                    CURRENT  AVAILABLE  S
+          ──────────────────────────────────────────────
+  ▾ [ ] ■ /srv/local-example (0)   local               …
+  ▾ [ ] ■ /srv/stacks-example (6)  clone               …
+>     [ ] demo-stack               1.4.2    1.5.0      …
+      [ ] mail-relay               3.1      up to da…  …
+      [ ] old-tool                 -        unchecked  …
+      [ ] photo-album              2.0.1    error      …
+      [ ] web-shop                 5.2.0,…  6.0.0 (n…  …
+      [ ] wiki                     1.41.0   unchecked  …
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ W held back stacks ] [ a deploy ] [ u update ]        
+[ p pause ] [ enter details ] [ ? help ] [ k actions ]  

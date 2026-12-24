@@ -13,6 +13,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // The comparison of the assigned profiles with the host, as the host service makes it without root: a line of the
@@ -111,24 +113,32 @@ func (m *Model) driftStep() (profile.Source, control.ProfileStep, bool) {
 
 // askDrift asks for that change with its exact commands. Each change is asked on its own; the page then compares again
 // and offers the next one.
-func (m *Model) askDrift() {
+func (m *Model) askDrift() tea.Cmd {
 	b, step, ok := m.driftStep()
 	if !ok {
-		return
+		return nil
+	}
+	var brings []recipe.Recipe
+	if step.Action == hostchange.ActionRecipeInstall && len(step.Args) > 0 {
+		rec, _ := recipes.Default().Get(step.Args[0])
+		brings = append(brings, rec)
 	}
 	t := m.text
 	lead := []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}}
 	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
-	m.askHost(hostAsk{id: step.Action, args: step.Args,
-		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
-		lead:     lead,
-		then: func(bool) tea.Cmd {
-			// A step can show or hide an area of the interface.
-			m.readChoice()
-			return m.loadPage(true)
-		}}, nil)
+	return m.withRecipesOver(brings, func(over []kittui.DialogLine) tea.Cmd {
+		m.askHost(hostAsk{id: step.Action, args: step.Args,
+			question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
+			lead:     append(lead, over...),
+			then: func(bool) tea.Cmd {
+				// A step can show or hide an area of the interface.
+				m.readChoice()
+				return m.loadPage(true)
+			}}, nil)
+		return nil
+	})
 }
 
 // profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.

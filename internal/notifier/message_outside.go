@@ -2,11 +2,14 @@ package notifier
 
 import "strings"
 
-// noticeMessage writes the notification of a stopped-outside event and, for any other event, the one of
-// readinessMessage.
+// noticeMessage writes the notification of a stopped-outside or stacks-held event and, for any other event, the one
+// of readinessMessage.
 func noticeMessage(ev Event) (string, []string) {
-	if ev.Type == EventStoppedOutside {
+	switch ev.Type {
+	case EventStoppedOutside:
 		return stoppedOutsideMessage(ev)
+	case EventStacksHeld:
+		return stacksHeldMessage(ev)
 	}
 	return readinessMessage(ev)
 }

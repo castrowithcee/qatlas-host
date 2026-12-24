@@ -42,7 +42,7 @@ const (
 )
 
 // schemaOlder are the older numbers that are still read: format 2 only added the healthcheck results of a
-// finding, format 3 the resource-limit-near event with its resource and limit, format 4 the recurring-failure event, format 5 the proposal-submitted event, format 6 the stopped-outside event.
+// finding, format 3 the resource-limit-near event with its resource and limit, format 4 the recurring-failure event, format 5 the proposal-submitted event, format 6 the stopped-outside and stacks-held events.
 var schemaOlder = []int{1, 2, 3, 4, 5}
 
 var (
@@ -87,6 +87,7 @@ type record struct {
 	Recurring    *notifier.RecurringInfo `json:"recurring,omitempty"`
 	Proposal     *notifier.ProposalInfo  `json:"proposal,omitempty"`
 	Stopped      []string                `json:"stopped,omitempty"`
+	Held         *notifier.HeldNotice    `json:"held,omitempty"`
 	WholeStack   bool                    `json:"whole_stack,omitempty"`
 }
 
@@ -144,6 +145,11 @@ func newRecord(ev notifier.Event, secrets *redact.Redactor) record {
 	r.Recurring = ev.Recurring // times only, no text of the container
 	r.Proposal = ev.Proposal   // forms the notifier checks again when it reads them
 	r.WholeStack = ev.WholeStack
+	if h := ev.Held; h != nil {
+		c := *h
+		c.Source = red(c.Source)
+		r.Held = &c
+	}
 	for _, n := range ev.Stopped {
 		r.Stopped = append(r.Stopped, red(n))
 	}
@@ -197,7 +203,7 @@ func Decode(name string, data []byte) (notifier.Event, error) {
 		Items: r.Items, Patches: r.Patches, Kind: r.Kind, Container: r.Container, Since: r.Since, Time: r.Time,
 		Restarted: r.Restarted, Attempts: r.Attempts, Cause: r.Cause, Findings: r.Findings,
 		FindingsMore: r.FindingsMore, DuringStack: r.DuringStack, DuringRun: r.DuringRun, DuringAction: r.DuringAction,
-		Resource: r.Resource, Limit: r.Limit, Recurring: r.Recurring, Proposal: r.Proposal,
+		Resource: r.Resource, Limit: r.Limit, Recurring: r.Recurring, Proposal: r.Proposal, Held: r.Held,
 		Stopped: r.Stopped, WholeStack: r.WholeStack,
 	}, nil
 }

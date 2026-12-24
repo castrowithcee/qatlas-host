@@ -225,9 +225,15 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 	case p.Rootless():
 		note = t.Lookup(textAskImportRootless, kittui.Escape(p.Engine))
 	}
-	a := hostAsk{id: hostchange.ActionStackImport, args: args, secret: secret, mask: [][]byte{[]byte(d.passphrase)}, danger: true, live: true,
-		question: t.Lookup(ask, askArgs...), note: note, final: t.Lookup(textWhatImport),
-		then: func(bool) tea.Cmd { return m.reloadNow() }}
-	m.askHost(a, nil)
-	return nil
+	adding := 1
+	if !p.HostChecked {
+		adding = 0
+	}
+	return m.withOver(p.Engine, adding, func(over string) tea.Cmd {
+		a := hostAsk{id: hostchange.ActionStackImport, args: args, secret: secret, mask: [][]byte{[]byte(d.passphrase)}, danger: true, live: true,
+			question: t.Lookup(ask, askArgs...), note: strings.TrimSpace(over + " " + note), final: t.Lookup(textWhatImport),
+			then: func(bool) tea.Cmd { return m.reloadNow() }}
+		m.askHost(a, nil)
+		return nil
+	})
 }

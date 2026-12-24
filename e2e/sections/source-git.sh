@@ -1,6 +1,7 @@
 #!/bin/sh
 # Section source-git: a local stack folder gets a remote: an empty repository receives its history, a differing one
-# is shown and left alone without the confirmation, also in the terminal interface; stacks move between sources.
+# is shown and left alone without the confirmation, also in the terminal interface; stacks move between sources,
+# and the new stacks of a commit wait for a decision when they go over a limit.
 # Needs source-local: scenario_source_remote turns its folder of files /srv/qd-files/web into a remote source; the
 # clone /opt/stacks3 comes from sources, which source-local needs.
 # Sourced by run.sh; defines only functions and constants.
@@ -898,4 +899,110 @@ scenario_source_resolve() {
 	restart_service
 	source_follows 'the source to drop the note' "$into" "$(remote_head "$merge_url")" 180
 	log 'scenario: a merge left open was resolved with source resolve and pushed as a merge commit with source commit-merge'
+}
+
+# ln_stack writes the stack $1 of the image tag 1.0.0 into the folder of scenario_source_limits.
+ln_stack() {
+	cat <<EOF2 | docker exec -i "$host" sh -ec "umask 022; mkdir -p '$ln_dir/$1'; cat >'$ln_dir/$1/compose.yaml'"
+services:
+  app:
+    image: registry.$domain/demo/app:\${DEMO_APP_VERSION}
+    restart: unless-stopped
+    environment:
+      DEMO_NAME: $1
+      DEMO_VERSION: \${DEMO_APP_VERSION}
+      DEMO_HEALTH: ok
+EOF2
+	printf 'DEMO_APP_VERSION=1.0.0\n' | docker exec -i "$host" sh -ec "umask 022; cat >'$ln_dir/$1/.env'" || fail "cannot write the stack $1"
+}
+
+# ln_commit commits all of that folder with the message $1, outside qhost as a person does.
+ln_commit() {
+	docker exec "$host" sh -ec "umask 022; cd '$ln_dir' && git add -A &&
+		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m '$1'" || fail "cannot commit: $1"
+}
+
+# ln_limit sets the limit of new stacks at once to $1, which also makes the service poll now, and keeps the answer in
+# ln_set.
+ln_limit() {
+	ln_set=$(qd_stdout --output json stack limits set --max-new "$1" --yes) ||
+		fail "stack limits set --max-new $1 failed: $(cat "$work/qd-stderr.log")"
+}
+
+# ln_held succeeds when stack held lists exactly the stacks $@ of that folder, given in the order of their names.
+ln_held() {
+	[ "$(qd_stdout --output json stack held | jq -r --arg p "$ln_dir" '[.[] | select(.path == $p) | .stack] | join(" ")')" = "$*" ]
+}
+
+# ln_all_held is ln_held for the three new stacks, of which none may have a container.
+ln_all_held() {
+	ln_held limit-a limit-b limit-c || return 1
+	for ln_name in limit-a limit-b limit-c; do [ "$(running_containers "$ln_name")" -eq 0 ] || return 1; done
+}
+
+# ln_updated succeeds when the known stack runs 1.1.0 and no run holds it.
+ln_updated() {
+	[ "$(stack_images limit-old)" = "registry.$domain/demo/app:1.1.0" ] && stack_settled limit-old succeeded
+}
+
+# scenario_source_limits proves the limit of new stacks at once, here two. A commit with three new stacks starts none of
+# them; stack held and status name them. Meanwhile a commit for the known stack rolls out. stack admit lets one of the
+# three in, and the other two start once the limit is raised. The limits are put back as they were found.
+scenario_source_limits() {
+	ln_dir=/srv/qd-limits
+	ln_file=/var/lib/qhost-deploy/stack-limits.json
+	ln_before=$(docker exec "$host" sh -c "cat '$ln_file' 2>/dev/null || true")
+
+	step 'a source with one stack is bound and at most two new stacks may come at once'
+	docker exec "$host" sh -ec "umask 022; rm -rf '$ln_dir' && mkdir -p '$ln_dir' && git init -q -b main '$ln_dir'" || fail "cannot create $ln_dir"
+	ln_stack limit-old
+	ln_commit 'Add a stack'
+	out=$(qd --output json source add "$ln_dir" --yes) || fail "source add of $ln_dir failed: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	wait_for 'the first run of limit-old' 180 stack_settled limit-old succeeded
+	ln_limit 2
+	printf '%s' "$ln_set" | jq -e '.max_new == 2 and .held == 0' >/dev/null || fail "unexpected limits: $ln_set"
+
+	step 'a commit with three new stacks starts none of them; stack held and status name them'
+	for ln_name in limit-a limit-b limit-c; do ln_stack "$ln_name"; done
+	ln_commit 'Add three stacks'
+	ln_limit 2
+	wait_for 'the three new stacks to be held back' 60 ln_all_held
+	out=$(qd status) || fail "status failed: $out"
+	printf '%s' "$out" | grep -qF '3 new stacks held back' || fail "status does not name the new stacks held back: $out"
+
+	step 'meanwhile a commit for the known stack rolls out and the new ones keep waiting'
+	docker exec "$host" sed -i 's/1\.0\.0/1.1.0/' "$ln_dir/limit-old/.env" || fail 'cannot change the version of limit-old'
+	ln_commit 'Update the known stack'
+	ln_limit 2
+	wait_for 'the update of limit-old' 180 ln_updated
+	ln_all_held || fail "a new stack is not held back any more: $(qd stack held)"
+
+	step 'stack admit lets one of them in and the others keep waiting'
+	out=$(qd_stdout --output json stack admit limit-b --yes) || fail "stack admit failed: $(cat "$work/qd-stderr.log")"
+	printf '%s' "$out" | jq -e 'length == 1 and .[0].admitted == 1 and .[0].starts == 1 and .[0].left == 2' >/dev/null ||
+		fail "unexpected stack admit result: $out"
+	wait_for 'the run of limit-b' 180 stack_settled limit-b succeeded
+	ln_held limit-a limit-c || fail "not exactly limit-a and limit-c are held back: $(qd stack held)"
+
+	step 'the others start once the limit is raised'
+	ln_limit 10
+	printf '%s' "$ln_set" | jq -e '.starts == 2 and .left == 0' >/dev/null || fail "the raised limit does not start both stacks: $ln_set"
+	wait_for 'the run of limit-a' 180 stack_settled limit-a succeeded
+	wait_for 'the run of limit-c' 180 stack_settled limit-c succeeded
+	ln_held || fail "stacks are still held back: $(qd stack held)"
+
+	step 'the source, its stacks and the limits are taken back'
+	out=$(qd --output json source remove "$ln_dir" --yes) || fail "source remove of $ln_dir failed: $out"
+	for ln_name in limit-old limit-a limit-b limit-c; do
+		docker exec "$host" docker compose -p "$ln_name" down >/dev/null 2>&1 || fail "cannot remove the containers of $ln_name"
+	done
+	docker exec "$host" rm -rf /srv/qd-limits
+	if [ -n "$ln_before" ]; then
+		printf '%s\n' "$ln_before" | docker exec -i "$host" sh -ec "cat >'$ln_file'" || fail 'cannot put the limits back'
+	else
+		docker exec "$host" rm -f "$ln_file" "$ln_file.lock"
+	fi
+	wait_for 'the deploy service to answer' 30 qd status
+	log 'scenario: new stacks over a limit waited for a decision while the known stack was updated'
 }

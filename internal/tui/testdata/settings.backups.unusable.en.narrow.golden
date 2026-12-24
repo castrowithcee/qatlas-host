@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+6 Maintenance window Notifications Webhooks(Backups)
+  ‹+7 Notifications Webhooks(Backups)Limits             
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────────────╮
 │ The backup switch of this host cannot be used: the   │

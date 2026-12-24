@@ -4,8 +4,6 @@ import (
 	"context"
 	"slices"
 	"strings"
-
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // BusyError is ErrBusy with what kept the working copy busy: the stacks with an active run, or none when the
@@ -57,7 +55,7 @@ func (e *Engine) SettingsHold(ctx context.Context, name string) (runs []string, 
 	if err != nil {
 		return nil, "", err
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return nil, "", err
 	}
