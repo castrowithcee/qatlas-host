@@ -16,7 +16,7 @@
                            ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
 > Volumes                  ║ >[x] app-data  [x] old-volume (!)  [ ] db-data                                            ║
                            ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-                           (!) ist gespeichert, steht aber nicht in den Compose-Dateien; Leertaste hakt ab              
+                           (!) ist gespeichert, steht aber nicht in den Compose-Dateien. Leertaste hakt ab              
                            [!] der Dienst hat die Anfrage abgelehnt: stack settings: backup.volumes[1]: "old volume" is 
                            not a volume name - Korrigiere das Feld.                                                     
                            ╭───────────────────────────────────────────────────────────────────────────────────────────╮

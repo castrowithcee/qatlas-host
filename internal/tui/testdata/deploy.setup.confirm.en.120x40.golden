@@ -2,8 +2,8 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  The deploy service is not set up yet. It rolls out and updates your stacks and runs as its own system user, apart from
-  the host service, with access to Docker. O sets it up; on the command line: sudo qhost deploy-service setup           
+  The deploy service is not set up yet. O sets it up.                                                                   
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -95,7 +95,7 @@ func TestHostChannelProposalIsShownAndAsksForTheSecrets(t *testing.T) {
 	toProposalsPage(t, m, hp)
 	contains(t, m, "host notification channel")
 	send(m, "enter")
-	contains(t, m, "host-chat", "no channel of this name exists now")
+	contains(t, m, "host-chat", "No channel of this name exists now")
 	send(m, "y")
 	contains(t, m, "Secret parts of the channel")
 	if got := b.proposalEngines; len(got) == 0 || got[0] != "show:h-0009@host" {

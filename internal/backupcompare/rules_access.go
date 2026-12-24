@@ -31,7 +31,7 @@ func accountRule(c *collector, old, here hostdescription.Description) {
 			len(taken), nameList(taken))
 	}
 	if len(moved) > 0 {
-		c.info("account-uid", "accounts", "The account keeps this server's number; owners of restored files are rewritten.",
+		c.info("account-uid", "accounts", "The account keeps this server's number. Owners of restored files are rewritten.",
 			"%d accounts exist here with other numbers (%s).", len(moved), nameList(moved))
 	}
 }
@@ -72,7 +72,7 @@ func portRule(c *collector, old, here hostdescription.Description) {
 			"The old server listened on %s, which something here already uses: a restored stack may not start.", nameList(busy))
 	}
 	if len(old.Access.SSHPorts) > 0 && len(here.Access.SSHPorts) > 0 && !slices.Equal(old.Access.SSHPorts, here.Access.SSHPorts) {
-		c.info("ssh-port", "network", "Keep this server's SSH port open; the firewall rules come back last, with a time to take them back.",
+		c.info("ssh-port", "network", "Keep this server's SSH port open. The firewall rules come back last, with a time to take them back.",
 			"SSH listened on %v on the old server and listens on %v here.", old.Access.SSHPorts, here.Access.SSHPorts)
 	}
 }

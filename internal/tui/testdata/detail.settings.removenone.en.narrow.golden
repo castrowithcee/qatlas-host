@@ -18,7 +18,7 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-warning: The stack demo-stack has no settings. It is already deploy only;       
-nothing was removed.                                                            
+warning: The stack demo-stack has no settings. It is already deploy only.       
+Nothing was removed.                                                            
 [ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
 [ G check registries ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]         

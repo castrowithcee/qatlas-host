@@ -8,7 +8,7 @@
   Quelle umbenannt, committet (und gepusht, wenn die Quelle ein Remote hat) und 
   dort deployt. Vor jedem Projekt wird die Vorschau neu genommen, ein dann      
   gesperrtes Projekt wird übersprungen. Ein gescheitertes Projekt wird          
-  zurückgenommen, das nächste folgt; ein Rückweg, der nicht fertig wird, hält   
+  zurückgenommen, das nächste folgt. Ein Rückweg, der nicht fertig wird, hält   
   den Rest an. Daten werden nie kopiert oder gelöscht.                          
                                                                                 
   /srv/demo-foreign -> /srv/stacks-example/demo-foreign (kein Container läuft)  

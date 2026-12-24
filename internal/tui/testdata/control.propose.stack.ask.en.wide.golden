@@ -29,9 +29,9 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  failing                                                                                                        │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2; last run: failed 10-28 03:05                                       │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05                                       │
 │ web  running                                                                                                         │
-│   1.2.3, update to 1.3.0; last run: ok 10-28 03:05                                                                   │
+│   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                                                   │
 │ blog  rootless:alice  paused                                                                                         │
 │ mail  rootless:alice  blocked                                                                                        │
 │   4.1                                                                                                                │
@@ -41,4 +41,4 @@
 │ Port                            22                                                                                   │
 │ Over qrelay                     -                                                                                    │
 │ Way used last                   -                                                                                    │
-[ ? help ] [ k actions ]                                                                                           40/66
+[ ? help ] [ k actions ]                                                                                           40/65

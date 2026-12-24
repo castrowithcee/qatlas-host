@@ -20,7 +20,7 @@
                             ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║                            
                             ║ Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher    ║                            
                             ║ ab. Das lässt sich nicht rückgängig machen. Melde dich       ║                            
-                            ║ danach neu an, starte qhost und öffne Backups > Host         ║                            
+                            ║ danach neu an, starte Qatlas Host und öffne Backups > Host   ║                            
                             ║ wiederherstellen. Dort geht es weiter.                       ║                            
                             ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
                             ║   updates'                                                   ║                            

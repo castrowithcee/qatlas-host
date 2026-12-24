@@ -12,8 +12,8 @@
                          ╔═════════════════════════════════════════════════════╗
 > Trigger                ║ Maintenance window                                ▾ ║
                          ╚═════════════════════════════════════════════════════╝
-                         what makes qhost look for updates: the maintenance     
-                         window, a regular poll or only a webhook               
+                         what makes Qatlas Host look for updates: the           
+                         maintenance window, a regular poll or only a webhook   
                          ╭─────────────────────────────────────────────────────╮
   Interval (seconds)     │ 60                                                  │
                          ╰─────────────────────────────────────────────────────╯

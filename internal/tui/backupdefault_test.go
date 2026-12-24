@@ -32,7 +32,7 @@ func TestBackupFormStartsFromTheEffectiveDefaultAndSavesItAsOwn(t *testing.T) {
 	b := defaultBackupBackend()
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
-	contains(t, m, "Default backup: data directories: data; volumes: app-data; keep the newest 3", "[x] app-data", "[ ] db-data")
+	contains(t, m, "Default backup: data directories: data, volumes: app-data, keep the newest 3", "[x] app-data", "[ ] db-data")
 	send(m, "f2", "y")
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)

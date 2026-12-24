@@ -21,9 +21,9 @@
                                                                                                                         
   Optional: SSH von Port 22 auf einen anderen Port legen. Das hält Bots fern, die nur Port 22 probieren.                
                                                                                                                         
-  Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und qhost kann sie weder sehen 
-  noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und   
-  die Änderung wird nach ihrer Frist zurückgenommen.                                                                    
+  Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und Qatlas Host kann sie weder 
+  sehen noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, 
+  und die Änderung wird nach ihrer Frist zurückgenommen.                                                                
                                                                                                                         
                                                                                                                         
                                                                                                                         

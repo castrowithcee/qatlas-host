@@ -36,7 +36,7 @@ func proposalStackKindEnglish() map[kittui.TextID]string {
 			"A stack with backup rules is then stopped and its data backed up, which takes it offline for that time. " +
 			"All versions are committed to its .env in one commit and pushed, the stack is started and checked. " +
 			"If a step fails, the run is rolled back and the data restored from the backup of the run.",
-		textPropPromoteNothing: "The stack already has the versions of the source, or the source cannot be promoted from now. The proposal cannot be approved; reject it.",
+		textPropPromoteNothing: "The stack already has the versions of the source, or the source cannot be promoted from now. The proposal cannot be approved. Reject it.",
 		textAskProposalPromote: "Approve proposal %s and promote the versions of %s to the stack %s?",
 		textWhatProposalPromoteSudo: "Yes runs the command shown. It marks the proposal as approved and then runs the same command as qhost stack promote does by hand, " +
 			"bound to the source commit you saw. It refuses and applies nothing if the proposal or that commit differs from what you saw. The result is kept on the proposal.",
@@ -47,8 +47,8 @@ func proposalStackKindEnglish() map[kittui.TextID]string {
 		textPropDatadirEffect: "No existing directory is changed and nothing outside the stack folder is touched. " +
 			"Then a run of the stack starts at the commit of the working copy. A deployed stack with backup rules is stopped for its backup and offline meanwhile, " +
 			"and a failed run is rolled back.",
-		textPropDatadirNone:    "The stack has no missing data directory now. The proposal cannot be approved; reject it.",
-		textPropDatadirNoOwner: "The finding proposes no single owner and the proposal names none. The proposal cannot be approved; reject it.",
+		textPropDatadirNone:    "The stack has no missing data directory now. The proposal cannot be approved. Reject it.",
+		textPropDatadirNoOwner: "The finding proposes no single owner and the proposal names none. The proposal cannot be approved. Reject it.",
 		textAskProposalDatadir: "Approve proposal %s and create the missing data directories as %s with mode %s and deploy the stack %s?",
 		textWhatProposalDatadirSudo: "Yes runs the command shown. It marks the proposal as approved, creates the directories as root and starts a run of the stack, " +
 			"like qhost stack datadir does by hand. It refuses and applies nothing if the proposal or the list of directories differs from what you saw. The result is kept on the proposal.",

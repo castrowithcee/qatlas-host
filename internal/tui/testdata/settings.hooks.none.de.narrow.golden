@@ -4,10 +4,10 @@
 ────────────────────────────────────────────────────────
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
-│ lässt den Aufruf einer geheimen Adresse qhost sofort │
-│ einen Stack prüfen. Eine erste Einrichtung lauscht   │
-│ nur auf diesem Host, auf 127.0.0.1:8480, wenn unten  │
-│ keine andere Adresse steht.                          │
+│ lässt den Aufruf einer geheimen Adresse Qatlas Host  │
+│ sofort einen Stack prüfen. Eine erste Einrichtung    │
+│ lauscht nur auf diesem Host, auf 127.0.0.1:8480,     │
+│ wenn unten keine andere Adresse steht.               │
 ╰──────────────────────────────────────────────────────╯
                                                         
           ╭────────────────────────────────────────────╮

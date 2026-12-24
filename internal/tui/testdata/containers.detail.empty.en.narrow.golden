@@ -4,12 +4,12 @@
 ────────────────────────────────────────────────────────────────────────────────
   legacy-blog-db-1                                                              
                                                                                 
-  group                       foreign project legacy-blog                       
-  state                       stopped (exited)                                  
-  image                       example.invalid/db:15                             
-  uptime                      -                                                 
-  restarts                    0                                                 
-  restarts by qhost (7 days)  -                                                 
+  group                             foreign project legacy-blog                 
+  state                             stopped (exited)                            
+  image                             example.invalid/db:15                       
+  uptime                            -                                           
+  restarts                          0                                           
+  restarts by Qatlas Host (7 days)  -                                           
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │

@@ -3,9 +3,9 @@
   Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks(Backups)Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Backups on this host are off for all stacks. No run saves a stack's data first, and a rollback restores only the     │
-│ commit. A backup you create yourself and a restore still work.                                                       │
+│ Backups on this host are off for all stacks, so a rollback restores only the commit.                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

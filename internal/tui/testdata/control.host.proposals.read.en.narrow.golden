@@ -11,8 +11,8 @@
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
-│ This host does not report its stacks. Update qhost   │
-│ there to see them.                                   │
+│ This host does not report its stacks. Update Qatlas  │
+│ Host there to see them.                              │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │
@@ -37,7 +37,7 @@
 │ can only look. To propose changes, an administrator  │
 │ of that host removes this station under Host >       │
 │ Control stations and invites it again with the role  │
-│ propose; then pair again under Host > Control        │
+│ propose. Then pair again under Host > Control        │
 │ stations.                                            │
 ╰──────────────────────────────────────────────────────╯
 [ g group ] [ o way ] [ s show keys ] [ esc back ]      

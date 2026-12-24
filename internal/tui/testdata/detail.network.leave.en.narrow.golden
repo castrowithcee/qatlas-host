@@ -18,7 +18,7 @@
 │ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
 ╰─║ y yes, do it  n/esc/enter cancel                 ║─╯
 ╭─╚══════════════════════════════════════════════════╝─╮
-│ qhost-proxy-demo-stack  qhost file                   │
+│ qhost-proxy-demo-stack  Qatlas Host file             │
 │ Services: app                                        │
 │ File: /var/lib/qhost/join/demo-stack.yaml            │
 [ ? help ] [ k actions ]                           18/84

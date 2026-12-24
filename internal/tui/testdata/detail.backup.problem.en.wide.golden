@@ -16,7 +16,7 @@
                          folders below the stack folder that are saved                                                  
                          [!] A backup needs at least one data directory, volume or command. - Correct the field.        
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Volumes                │ none in the compose files (named volumes of the compose files; space ticks)                 │
+  Volumes                │ none in the compose files (named volumes of the compose files. Space ticks)                 │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Command                │ none                                                                                        │

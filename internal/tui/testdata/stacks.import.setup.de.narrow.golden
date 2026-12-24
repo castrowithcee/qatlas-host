@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-    abababababab                                        
                                                         
   WARNUNG: Was der Stack auf diesem Host darf           
     Jeder kann ein Archiv erzeugen. Lies jede Zeile,    
@@ -22,7 +21,7 @@
     eingerichtet                                        
       Die Domain hat keinen DNS-Eintrag. Das Zertifikat 
       gelingt erst, wenn einer auf diesen Host zeigt.   
-      qhost setzt keine DNS-Einträge.                   
+      Qatlas Host setzt keine DNS-Einträge.             
     Route b.example.org zum Dienst web: KONFLIKT, wird  
     nicht eingerichtet                                  
       Die Domain hat auf diesem Host schon eine andere  
@@ -33,7 +32,8 @@
       Von Hand: sudo qhost route add b.example.org ...  
     Route c.example.org zum Dienst web: nicht           
     einrichtbar                                         
-      Dieser Host hat keinen Reverse Proxy von qhost.   
+      Dieser Host hat keinen Reverse Proxy von Qatlas   
+      Host.                                             
       Zu tun: Installiere einen mit 'sudo qhost software
       install traefik' oder 'sudo qhost software install
       caddy', vor dem Import oder danach, dann füge die 
@@ -57,4 +57,4 @@
       Die Firewall des alten Hosts hatte ihn nicht      
       offen.                                            
 [ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  72/72
+[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  73/73

@@ -15,7 +15,7 @@
     Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
     Engine: rootless:alice                                                                                              
     Container des Ordners laufen in der Engine system, nicht in rootless:alice. Ein Deploy würde in rootless:alice eine 
-    zweite Gruppe starten und die anderen weiterlaufen lassen; nichts verschiebt sie.                                   
+    zweite Gruppe starten und die anderen weiterlaufen lassen. Nichts verschiebt sie.                                   
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
     Rechte werden gesetzt: ja                                                                                           

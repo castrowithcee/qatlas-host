@@ -12,7 +12,7 @@
                          ╔═════════════════════════════════════════════════════╗
 > Keep (number)          ║ 0_                                                  ║
                          ╚═════════════════════════════════════════════════════╝
-                         the newest backups kept, at least 1; empty keeps 7     
+                         the newest backups kept, at least 1. Empty keeps 7     
                          unless an age is set                                   
                          [!] Keep is a whole number of at least 1, or empty. -  
                          Correct the field.                                     

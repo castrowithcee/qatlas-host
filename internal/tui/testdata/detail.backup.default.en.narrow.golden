@@ -7,14 +7,14 @@
                                                                                 
   Backup of the stack demo-stack. Update rules, check and compose files stay as 
   they are.                                                                     
-  Default backup: data directories: data; volumes: app-data; keep the newest 3. 
+  Default backup: data directories: data, volumes: app-data, keep the newest 3. 
   Saving stores it as the stack's own setting.                                  
                                                                                 
                          ╔═════════════════════════════════════════════════════╗
 > Backups for this stack ║ on                                                ▾ ║
                          ╚═════════════════════════════════════════════════════╝
                          off stops the automatic backups of this stack before a 
-                         run; the lists below stay as they are                  
+                         run. The lists below stay as they are                  
                          ╭─────────────────────────────────────────────────────╮
   Data directories       │ data                                                │
                          ╰─────────────────────────────────────────────────────╯

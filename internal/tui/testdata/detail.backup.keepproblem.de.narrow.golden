@@ -12,7 +12,7 @@
                            ╔═══════════════════════════════════════════════════╗
 > Aufbewahren (Anzahl)     ║ 0_                                                ║
                            ╚═══════════════════════════════════════════════════╝
-                           so viele neueste Backups bleiben, mindestens 1; leer 
+                           so viele neueste Backups bleiben, mindestens 1. Leer 
                            behält 7, wenn kein Alter gesetzt ist                
                            [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. - 
                            Korrigiere das Feld.                                 

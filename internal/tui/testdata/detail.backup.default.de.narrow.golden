@@ -7,14 +7,14 @@
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
-  Standard-Backup: Datenordner: data; Volumes: app-data; die neuesten 3         
+  Standard-Backup: Datenordner: data, Volumes: app-data, die neuesten 3         
   behalten. Beim Speichern wird es zur eigenen Einstellung des Stacks.          
                                                                                 
                            ╔═══════════════════════════════════════════════════╗
 > Backups für diesen Stack ║ an                                              ▾ ║
                            ╚═══════════════════════════════════════════════════╝
                            aus stoppt die automatischen Backups dieses Stacks   
-                           vor einem Lauf; die Listen unten bleiben erhalten    
+                           vor einem Lauf. Die Listen unten bleiben erhalten    
   …                                                                             
                                                                                 
                                                                                 

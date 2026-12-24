@@ -12,7 +12,7 @@
     project: legacy-blog                                                                                                
     compose files (labels): /srv/demo-foreign/compose.yaml                                                              
     env files (labels): /srv/elsewhere/blog.env                                                                         
-    reason: /srv/elsewhere/blog.env lies outside the working directory /srv/demo-foreign; a stack folder holds all files
+    reason: /srv/elsewhere/blog.env lies outside the working directory /srv/demo-foreign. A stack folder holds all files
     of its stack                                                                                                        
                                                                                                                         
                                                                                                                         

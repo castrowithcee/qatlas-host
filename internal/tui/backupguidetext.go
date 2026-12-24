@@ -180,8 +180,8 @@ var guideTexts = map[kittui.TextID][2]string{
 	textGdCommandSays: {"%s", "Meldung des Befehls: %s"},
 	textGdReading:     {"Reading the state of the restore...", "Der Stand der Wiederherstellung wird gelesen..."},
 	textGdIntro: {
-		"Bring everything that fits from an old server back onto this one, step by step from its backup. You can stop at any time and go on later. Reading the state needs your sudo password.",
-		"Hole Schritt für Schritt alles, was passt, aus dem Backup eines alten Servers auf diesen zurück. Du kannst jederzeit aufhören und später weitermachen. Zum Lesen des Stands braucht es dein sudo-Passwort.",
+		"Restore an old server onto this one, step by step from its backup. Reading its state needs your sudo password.",
+		"Stelle einen alten Server Schritt für Schritt aus seinem Backup auf diesem wieder her. Zum Lesen des Stands braucht es dein sudo-Passwort.",
 	},
 	textGdBegin: {
 		"Each step can be left out and done later. None of them locks another.",
@@ -207,8 +207,8 @@ var guideTexts = map[kittui.TextID][2]string{
 		"Die Änderung gilt, wird aber um %s zurückgenommen, wenn keine neue Anmeldung sie bestätigt (%s).",
 	},
 	textGdWaitsHow: {
-		"Keep this session open. Log in again over SSH from a second terminal, start qhost there, open Backups > Restore a host and confirm this step.",
-		"Lass diese Sitzung offen. Melde dich in einem zweiten Terminal neu über SSH an, starte dort qhost, öffne Backups > Host wiederherstellen und bestätige diesen Schritt.",
+		"Keep this session open. Log in again over SSH from a second terminal, start Qatlas Host there, open Backups > Restore a host and confirm this step.",
+		"Lass diese Sitzung offen. Melde dich in einem zweiten Terminal neu über SSH an, starte dort Qatlas Host, öffne Backups > Host wiederherstellen und bestätige diesen Schritt.",
 	},
 	textGdTakenBack: {
 		"The change was taken back, because no new login confirmed it in time. The server is as before this step.",
@@ -236,8 +236,8 @@ var guideTexts = map[kittui.TextID][2]string{
 		"Im Repository liegen Stände mehrerer Hosts. Wähle einen des alten Servers.",
 	},
 	textGdService: {
-		"The host service starts with the old state. qhost connects again on its own...",
-		"Der Host-Dienst startet mit dem alten Zustand. qhost verbindet sich von selbst neu...",
+		"The host service starts with the old state. Qatlas Host connects again on its own...",
+		"Der Host-Dienst startet mit dem alten Zustand. Qatlas Host verbindet sich von selbst neu...",
 	},
 	textGdServiceLost: {
 		"The host service does not answer yet. Look at it under Host > Services.",
@@ -289,8 +289,8 @@ var guideTexts = map[kittui.TextID][2]string{
 	},
 	textTitleGdVault: {"Open the vault of the old server", "Vault des alten Servers öffnen"},
 	textLeadGdVault: {
-		"The vault comes back locked with its old passphrase. qhost hands it to the command only and never keeps it.",
-		"Der Vault kommt mit seiner alten Passphrase verschlossen zurück. qhost gibt sie nur an den Befehl weiter und behält sie nie.",
+		"The vault comes back locked with its old passphrase. Qatlas Host hands it to the command only and never keeps it.",
+		"Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an den Befehl weiter und behält sie nie.",
 	},
 	textFieldGdWay:     {"Open with", "Öffnen mit"},
 	textHintGdWay:      {"the recovery key is the one you saved when the vault was made", "den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults gesichert"},
@@ -307,17 +307,17 @@ var guideTexts = map[kittui.TextID][2]string{
 	textTitleGdStart: {"Use this snapshot", "Diesen Stand nehmen"},
 	textAskGdStart:   {"Restore this server from the snapshot %s of %s (%s)?", "Diesen Server aus dem Stand %s von %s (%s) wiederherstellen?"},
 	textWhatGdStart: {
-		"Nothing is restored yet. qhost only notes the choice, and every step asks before it changes something.",
-		"Noch wird nichts wiederhergestellt. qhost merkt sich nur die Wahl, und jeder Schritt fragt, bevor er etwas ändert.",
+		"Nothing is restored yet. Qatlas Host only notes the choice, and every step asks before it changes something.",
+		"Noch wird nichts wiederhergestellt. Qatlas Host merkt sich nur die Wahl, und jeder Schritt fragt, bevor er etwas ändert.",
 	},
 	textTitleGdOldOff: {"Old server", "Alter Server"},
 	textAskGdOldOff:   {"Is the old server switched off for good?", "Ist der alte Server endgültig ausgeschaltet?"},
 	textWhatGdOldOff: {
-		"Two servers with the same stacks, VPN keys and SSH keys disturb each other. qhost cannot check it and only notes your answer.",
-		"Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander. qhost kann es nicht prüfen und merkt sich nur deine Antwort.",
+		"Two servers with the same stacks, VPN keys and SSH keys disturb each other. Qatlas Host cannot check it and only notes your answer.",
+		"Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander. Qatlas Host kann es nicht prüfen und merkt sich nur deine Antwort.",
 	},
 	textGdRebootThen: {
-		"Afterwards log in again, start qhost and open Backups > Restore a host. The restore goes on there.",
-		"Melde dich danach neu an, starte qhost und öffne Backups > Host wiederherstellen. Dort geht es weiter.",
+		"Afterwards log in again, start Qatlas Host and open Backups > Restore a host. The restore goes on there.",
+		"Melde dich danach neu an, starte Qatlas Host und öffne Backups > Host wiederherstellen. Dort geht es weiter.",
 	},
 }

@@ -9,8 +9,8 @@
   state     stopped outside 10-29 16:40                                                                                 
   findings  none                                                                                                        
                                                                                                                         
-╭─ Stopped outside qhost ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ stopped outside qhost since 10-29 16:40                                                                              │
+╭─ Stopped outside Qatlas Host ────────────────────────────────────────────────────────────────────────────────────────╮
+│ stopped outside Qatlas Host since 10-29 16:40                                                                        │
 │ mail-relay-relay-1                                                                                                   │
 │ spool (removed)                                                                                                      │
 │ The stack stays off: commits, the maintenance window and updates leave it out. s in Deployment > Stacks starts it    │

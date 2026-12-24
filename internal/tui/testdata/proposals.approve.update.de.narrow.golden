@@ -14,7 +14,7 @@
     Wechsel: 1.4.0 -> 2.1.0                                                     
     !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln    
     würden sie von allein nicht nehmen.                                         
-    !! qhost erkennt keine Änderungen daran, wie die App aufgebaut oder         
+    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder   
     konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes oder eine     
     geänderte Datenbank. Lies die Release Notes, bevor du freigibst.            
     Schritte: Die neue Version wird geholt, der Stack wird gestoppt und         

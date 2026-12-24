@@ -45,6 +45,6 @@
 │   100%, 80% used                                     │
 │   Processes  peak 12, usually at most 10, no limit   │
 │   A limit was reached: memory limit 3 times (2       │
-│   processes ended); 5 new processes refused; CPU     │
+│   processes ended), 5 new processes refused, CPU     │
 [ l log ] [ u update ] [ B back to before update ]      
 [ esc back ] [ ? help ] [ k actions ]                   

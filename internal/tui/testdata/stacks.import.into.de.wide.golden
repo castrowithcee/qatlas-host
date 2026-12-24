@@ -11,7 +11,7 @@
     Stack demo-stack, Ordner /srv/stacks-example/demo-stack                                                             
     Der Ordner kommt in einem Commit in die Quelle /srv/stacks-example, der nach ssh://git.example.test/ops/stacks.git  
     gepusht wird.                                                                                                       
-    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3 auf amd64.       
+    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von Qatlas Host v1.2.3 auf amd64. 
     Der Stack stand beim Export still.                                                                                  
     SHA-256 der Datei: abababababababababababababababababababababababababababababababab                                 
                                                                                                                         
