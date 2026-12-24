@@ -9,8 +9,6 @@ const (
 	textKeySSHHarden kittui.TextID = "key.sshharden"
 	textSecNotRead   kittui.TextID = "sec.notread"
 	textSecReading   kittui.TextID = "sec.reading"
-	textSecHardened  kittui.TextID = "sec.hardened"
-	textSecOpen      kittui.TextID = "sec.open"
 	textSecPassword  kittui.TextID = "sec.password"
 	textSecKbd       kittui.TextID = "sec.kbd"
 	textSecRoot      kittui.TextID = "sec.root"
@@ -30,8 +28,6 @@ func securityEnglish() map[kittui.TextID]string {
 		textKeySSHHarden: "harden SSH",
 		textSecNotRead:   "not read yet",
 		textSecReading:   "reading",
-		textSecHardened:  "keys only, no root login",
-		textSecOpen:      "passwords or root login allowed",
 		textSecPassword:  "Login with a password",
 		textSecKbd:       "Login with a typed answer (keyboard-interactive)",
 		textSecRoot:      "Login as root",
@@ -55,8 +51,6 @@ func securityGerman() map[kittui.TextID]string {
 		textKeySSHHarden: "SSH härten",
 		textSecNotRead:   "noch nicht gelesen",
 		textSecReading:   "wird gelesen",
-		textSecHardened:  "nur Schlüssel, keine Anmeldung als root",
-		textSecOpen:      "Passwort oder Anmeldung als root erlaubt",
 		textSecPassword:  "Anmeldung mit Passwort",
 		textSecKbd:       "Anmeldung mit getippter Antwort (keyboard-interactive)",
 		textSecRoot:      "Anmeldung als root",

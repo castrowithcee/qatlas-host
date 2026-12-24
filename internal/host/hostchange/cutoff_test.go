@@ -48,12 +48,12 @@ func stopAt(r *Runner, at int, do func()) (ended bool) {
 	s := &stopper{Executor: exec, at: at}
 	orders := 0
 	r.Exec = s
-	r.OrderRevert = func(ctx context.Context, id string, t time.Time) error {
+	r.OrderRevert = func(ctx context.Context, id string, t time.Time, stands bool) error {
 		if orders++; orders == 1 {
-			return order(ctx, id, t)
+			return order(ctx, id, t, stands)
 		}
 		s.pass()
-		err := order(ctx, id, t)
+		err := order(ctx, id, t, stands)
 		s.pass()
 		return err
 	}
@@ -155,7 +155,7 @@ func portCutHost(t *testing.T, socket, rhel, semanage, before bool) cutHost {
 
 func hardenCutHost(t *testing.T) cutHost {
 	f := newSSHFixture(t, includeLine, true)
-	f.runner.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	f.runner.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	return cutHost{r: f.runner, root: f.root, action: ActionSSHHarden, noDefault: true, state: func(t *testing.T) string { return files(t, f.root) }}
 }
 
@@ -285,7 +285,7 @@ func restoreFirewallContainersCutHost(t *testing.T) cutHost {
 	if err := RegisterFirewallRestoreAction(r.Registry, w.host()); err != nil {
 		t.Fatal(err)
 	}
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	if res, err := r.Apply(t.Context(), ActionFirewallContainers, nil, nil); err != nil || res.Entry.Result != ResultApplied {
 		t.Fatalf("%+v %v", res.Entry, err)
 	}

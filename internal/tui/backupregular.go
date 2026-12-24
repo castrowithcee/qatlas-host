@@ -171,16 +171,16 @@ func (r *regularBackup) placeText() string {
 // backupRegularView draws the state of the regular backup and the list of its snapshots.
 func (m *Model) backupRegularView(width, height int) string {
 	r, t := &m.bk.reg, m.text
-	state, style := t.Lookup(textBkrOff), kittui.StyleText
+	// Until the state is read, the body says why there is none.
+	state := ""
 	switch {
-	case r.err != nil:
-		state, style = t.Lookup(textBkrUnreadState), kittui.StyleWarn
-	case !r.read:
-		state = t.Lookup(textBkrReadingState)
+	case r.err != nil, !r.read:
 	case r.res.Enabled:
 		state = t.Lookup(textBkrOn)
+	default:
+		state = t.Lookup(textBkrOff)
 	}
-	head := m.framed(t.Lookup(textBkrTitle), state, width, 0, func(w int) []string { return m.regularLines(w, style) })
+	head := m.framed(t.Lookup(textBkrTitle), state, width, 0, m.regularLines)
 	l := m.backupSnapshotList()
 	head = append(head, m.regularSnapshotHead(width)...)
 	head = head[:min(len(head), max(height-minListRows, 0))]
@@ -192,7 +192,7 @@ func (m *Model) backupRegularView(width, height int) string {
 }
 
 // regularLines are the lines of the panel: target, time, the last run and what the Overview warns about.
-func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
+func (m *Model) regularLines(width int) []string {
 	r, t := &m.bk.reg, m.text
 	if r.err != nil {
 		return m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrUnread, r.err.Error()), width)
@@ -210,8 +210,8 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	if p := r.placeText(); p != "" {
 		when = p
 	}
-	out := m.wrapped(detailIndent, style, t.Lookup(textBkrTarget, target), width)
-	out = append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrTime, when), width)...)
+	out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrTarget, target), width)
+	out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrTime, when), width)...)
 	out = append(out, m.lastRunLines(width)...)
 	out = append(out, m.checkLines(width)...)
 	out = append(out, m.backupForeignLines(width)...)
@@ -219,7 +219,7 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
 	}
 	// The scope comes last, so a low window cuts it and not the results.
-	return append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrScope, strings.Join(backuprun.DefaultInclude, ", ")), width)...)
+	return append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrScope, strings.Join(backuprun.DefaultInclude, ", ")), width)...)
 }
 
 // lastRunLines tell the last result: when it ended, how long it took, how much it read and added, or what failed.

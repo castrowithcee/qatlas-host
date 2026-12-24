@@ -18,6 +18,6 @@ Korrekturen an Rezepten kommen nur mit einem Release. Gibt es ein neueres stabil
 - {installanyway} führt die Installation so aus, wie sie bestätigt wurde.
 - {no} und {enter} brechen sie ab.
 
-Ohne Netz, bei einem Fehler und mit abgeschalteter Prüfung auf neue Releases (Plattform > Allgemein oder `QHOST_NO_UPDATE_CHECK=1`) wird nicht gefragt.
+Ohne Netz, bei einem Fehler und mit abgeschalteter Prüfung auf neue Releases (Einstellungen > Allgemein oder `QHOST_NO_UPDATE_CHECK=1`) wird nicht gefragt.
 
 Das Update der markierten Stacks liegt auf {stackupdate}.

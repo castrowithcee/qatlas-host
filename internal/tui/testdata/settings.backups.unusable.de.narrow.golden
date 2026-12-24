@@ -1,8 +1,8 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+7 Benachrichtigungen Webhooks(Backups)              
 ────────────────────────────────────────────────────────
-╭─ Backups ────────────────────── Datei nicht nutzbar ─╮
+╭─ Backups ────────────────────────────────────────────╮
 │ Der Backup-Schalter dieses Hosts ist nicht nutzbar:  │
 │ the host backup file cannot be used: /etc/qhost-     │
 │ deploy/backup.json is malformed. Die Datei bleibt,   │

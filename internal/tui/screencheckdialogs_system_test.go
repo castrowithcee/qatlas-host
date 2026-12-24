@@ -97,6 +97,10 @@ func hostSettingDialogCases() []screenCase {
 			toUpdatesPage(t, m, demoUpdates(), nil)
 			send(m, "e")
 		})},
+		{id: "title:title.rebootpackages", window: true, open: systemOpen(func(t *testing.T, m *Model) {
+			toUpdatesPage(t, m, demoRebootMany(), nil)
+			send(m, "p")
+		})},
 		{id: "title:title.displayname", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			m.backend.(*fakeBackend).setDisplayName(DisplayNameInfo{})
 			readSwitch(m, demoFreeProposals(t, false))

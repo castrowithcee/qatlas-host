@@ -104,7 +104,7 @@ scenario_tui_sudo() {
 	docker exec "$host" docker rm -f "$sa_single" >/dev/null 2>&1
 	log "scenario: the interface restarted $sa_single through sudo"
 
-	step 'Platform > Schedule changes the maintenance window after the password is typed in the terminal'
+	step 'Settings > Schedule changes the maintenance window after the password is typed in the terminal'
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
 	tui_area platform/schedule

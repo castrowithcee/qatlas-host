@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the retention of the container metrics in Platform > General.
+// The texts of the retention of the container metrics in Settings > General.
 const (
 	textFieldMetrics      kittui.TextID = "field.metrics"
 	textFieldMetricsOf    kittui.TextID = "field.metrics.of"

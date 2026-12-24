@@ -1,18 +1,10 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  Automatic updates                                                             
-  Set up by Qatlas Host. They install all updates, and the host is not          
-  restarted.                                                                    
-  They start sun at 05:00 (UTC), in the place "Updates of the host" of the      
-  schedule, which comes after the backup and the deployment.                    
-                                                                                
-  The list of packages was refreshed 2 days ago. Updates that came out since are
-  not shown.                                                                    
-  This host needs a restart to use software that is already installed. Until    
-  then the old versions keep running. Qatlas Host restarts it by itself only    
-  when the automatic updates are set up to. Asked for by: linux-image-demo.     
+  Automatic updates on Sunday at 05:00 (UTC).                                   
+  Package list refreshed 2 days ago. Newer updates are not shown.               
+  Restart needed for 1 package.                                                 
                                                                                 
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                     
   ──────────────────────────────────────────────────────────────────            
@@ -20,5 +12,13 @@
   demo-tools   2.0-1      2.1-1      update                                     
   demo-server  3.1-2      3.2-1      held back: rolled out in stages            
                                                                                 
-[ l refresh list ] [ I install all ] [ s install security ] [ B restart host ]  
-[ e automatic updates ] [ / search ] [ esc back ] [ ? help ] [ k actions ]      
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ l refresh list ] [ I install all ] [ s install security ]                     
+[ p restart packages ] [ B restart host ] [ esc back ] [ ? help ] [ k actions ] 

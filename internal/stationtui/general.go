@@ -14,7 +14,7 @@ import (
 // deviceFields are the preferences this interface has. The others of the file belong to the interface of a host and stay.
 var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldNavigation, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldFooter}
 
-// buildGeneral makes the form of Platform > General with the preferences in force.
+// buildGeneral makes the form of Settings > General with the preferences in force.
 func (m *model) buildGeneral() error {
 	schema, err := PrefsSchema()
 	if err != nil {

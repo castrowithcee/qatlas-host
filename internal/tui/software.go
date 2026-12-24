@@ -278,6 +278,11 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 	return nil, handled
 }
 
+// recipeViewShown reports whether the view of a recipe or a collection covers the page.
+func (m *Model) recipeViewShown() bool {
+	return m.area == areaSoftware && m.sw.page != swRoutes && m.sw.open != "" && !m.formShown()
+}
+
 // recipeViewKey is a key of the open view of a recipe or a collection: it scrolls, leads up from the first line, and esc
 // closes it.
 func (m *Model) recipeViewKey(id kittui.ActionID) (handled bool) {
@@ -345,7 +350,7 @@ func (m *Model) softwareView(width, height int) string {
 		return m.scrollText(&p.view, lines, width, height)
 	}
 	if r, ok := m.selectedRecipe(); ok && p.open != "" {
-		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), m.recipeWord(r), width, 0, func(w int) []string {
+		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), "", width, 0, func(w int) []string {
 			return m.recipeLines(r, w)
 		})...)
 		return m.scrollText(&p.view, lines, width, height)

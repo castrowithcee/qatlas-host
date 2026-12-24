@@ -17,7 +17,7 @@ func userCut(action, secret string, set func(t *testing.T, f *userFixture), args
 			set(t, f)
 			f.flush()
 		}
-		f.runner.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+		f.runner.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 		h := cutHost{r: f.runner, root: f.dir, action: action, args: args, noDefault: true, state: f.state}
 		if secret != "" {
 			h.secret = []byte(secret)

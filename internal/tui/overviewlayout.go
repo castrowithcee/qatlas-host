@@ -26,7 +26,7 @@ type ovKind int
 const (
 	ovLines  ovKind = iota // a title and lines, or lines alone
 	ovCards                // cards side by side
-	ovRevert               // the changes that wait for a confirmation, with what happens without it
+	ovRevert               // the changes with a deadline, with what happens to them
 	ovUsage                // the load of the host
 )
 
@@ -101,7 +101,7 @@ func (m *Model) layoutParts(d ovData, width, height, labelW int) []ovPart {
 				p.hi = m.cardsHeight(g.cards, width)
 				p.lo = p.hi
 			case ovRevert:
-				p.hi = 1 + len(m.revertExplain(width))
+				p.hi = 1 + len(m.revertExplain(g.title, width))
 				for _, h := range m.lineHeights(g.lines, width, labelW) {
 					p.hi += h
 				}
@@ -186,7 +186,7 @@ func (m *Model) groupBlock(g ovGroup, p ovPart, width, labelW int, sel string) o
 	case ovCards:
 		return m.cardsBlock(g.cards, width, sel)
 	case ovRevert:
-		return m.revertBlock(g.lines, p.got, width, labelW, sel)
+		return m.revertBlock(g.title, g.lines, p.got, width, labelW, sel)
 	}
 	rows := p.got
 	if g.title != "" {
