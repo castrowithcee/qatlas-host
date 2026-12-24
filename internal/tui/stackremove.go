@@ -137,7 +137,7 @@ func (r stackRemovePlanned) finish(m *Model, _ func(string, ...string)) tea.Cmd 
 	body := func(width int) []string { return m.stackRemoveLines(p, width) }
 	switch {
 	case len(p.Blocked) > 0:
-		m.askSheet(textTitleStackRemove, t.Lookup(textAskStackRemoveBlock, stack), kittui.Escape(strings.Join(p.Blocked, "; ")), body, nil, nil)
+		m.askSheet(textTitleStackRemove, t.Lookup(textAskStackRemoveBlock, stack), kittui.Escape(strings.Join(p.Blocked, ". ")), body, nil, nil)
 	case p.nothing():
 		m.tell(textTitleStackRemove, t.Lookup(textStackRemoveNothing, stack), nil)
 	default:
@@ -350,7 +350,7 @@ func (r stackRemoved) finish(m *Model, done func(string, ...string)) tea.Cmd {
 	}
 	m.afterWrite()
 	flow := &stackRemoveFlow{stack: r.Stack, engine: m.stackEngineOf(r.Stack)}
-	m.ask(textTitleStackRemove, t.Lookup(textAskStackRemoveOpen, kittui.Escape(r.Stack), kittui.Escape(strings.Join(open, "; "))),
+	m.ask(textTitleStackRemove, t.Lookup(textAskStackRemoveOpen, kittui.Escape(r.Stack), kittui.Escape(strings.Join(open, ", "))),
 		t.Lookup(textWhatStackRemoveOpen), nil, false, func() tea.Cmd {
 			m.askStackRemovePlan(flow)
 			return nil

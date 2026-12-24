@@ -528,7 +528,7 @@ scenario_tui_services() {
 	step 'a service of qhost is refused with a note and no question'
 	tui_services_mark qhost.service
 	tui_send S
-	tui_wait 'Qatlas Host manages it itself' 10
+	tui_wait 'which manages it itself' 10
 	if tui_has "Stop qhost.service"; then fail "a service of qhost was offered a stop: $(tui_screen)"; fi
 
 	step 'Host > Changes undoes the last switch: the service does not start at boot any more'
@@ -1353,7 +1353,7 @@ scenario_tui_logs() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area monitoring/logs
-	tui_wait 'sudo qhost logs' 10
+	tui_wait 'reads it with sudo' 10
 	tui_has "$tl_unit" && fail "the page shows the journal before R: $(tui_screen)"
 	tui_send R
 	tui_wait "$tl_unit" 60
@@ -1461,12 +1461,12 @@ scenario_tui_network() {
 	[ "$(docker exec "$host" systemctl is-active tailscaled.service)" = active ] || fail 'tailscaled.service is not active after software install'
 	docker exec "$host" test -e /etc/apt/sources.list.d/qhost-tailscale.sources || fail 'the package source of Tailscale was not written'
 
-	step 'the Network area says that the host is not signed in and names the command that signs it in'
+	step 'the Network area says that the host is not signed in and names where to sign it in'
 	tn_start
 	tui_area network
 	tui_wait 'has not joined a network yet' 15
-	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
-	tui_has '--secrets-stdin' || fail "the page does not name the sign-in command: $(tui_screen)"
+	tui_screen | sed 's/│//g' | tr '\n' ' ' | tr -s ' ' | grep -qF 'Software > Recipes' ||
+		fail "the page does not name where to sign it in: $(tui_screen)"
 
 	step 'with the client signed in the same page shows its name, network and address'
 	docker exec "$host" sh -c "printf 'Running\n' >'$tn_state'" || fail 'cannot set the state of the stand-in client'
@@ -1673,11 +1673,12 @@ scenario_tui_netbird() {
 		docker exec "$host" test ! -e "$nb_module" || fail "the recipe wrote $nb_module on the host $host_os"
 	fi
 
-	step 'the Network area says that the host is not connected and names the command that gives the setup key'
+	step 'the Network area says that the host is not connected and names where to give the setup key'
 	tn_start
 	tui_area network
 	tui_wait 'not connected' 15
-	tui_wait 'sudo qhost software configure netbird --secrets-stdin' 5
+	tui_screen | sed 's/│//g' | tr '\n' ' ' | tr -s ' ' | grep -qF 'Software > Recipes' ||
+		fail "the page does not name where to give the key: $(tui_screen)"
 	tui_has 'https://api.netbird.io' || fail "the page does not name the management server: $(tui_screen)"
 	tn_stop
 

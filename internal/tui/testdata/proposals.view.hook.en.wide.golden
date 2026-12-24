@@ -5,8 +5,8 @@
   ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                                                         
                                                                                                                         
   Yes runs the command shown. It marks the proposal as approved, reads the proposal and what it acts on again, and then 
-  runs the same command as qhost does by hand. Nothing is done if either differs from what you saw. The result is kept  
-  on the proposal.                                                                                                      
+  runs the same command as Qatlas Host does by hand. Nothing is done if either differs from what you saw. The result is 
+  kept on the proposal.                                                                                                 
   why proposed: disk is filling up                                                                                      
                                                                                                                         
   from       ana (1001)                                                                                                 

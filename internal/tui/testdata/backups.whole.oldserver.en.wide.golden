@@ -17,8 +17,8 @@
                             ║ ⚠ Is the old server switched off for good?                   ║                            
                             ║                                                              ║                            
                             ║ Two servers with the same stacks, VPN keys and SSH keys      ║                            
-                            ║ disturb each other. qhost cannot check it and only notes     ║                            
-                            ║ your answer.                                                 ║                            
+                            ║ disturb each other. Qatlas Host cannot check it and only     ║                            
+                            ║ notes your answer.                                           ║                            
                             ║ $ sudo qhost backup restore-host done old-server-off         ║                            
                             ║   --output json                                              ║                            
                             ║                                                              ║                            

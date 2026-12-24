@@ -70,7 +70,7 @@ func TestGoldenOverviewResources(t *testing.T) {
 func TestResourcesPageShowsTheSettingsInWords(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toResources(m, demoResources(t))
-	contains(t, m, "Alerts", "Disk space", "85 %", "95 %", "5m", "Memory with swap", "10m", "CPU load", "1.5x", "15m", "under 7 days", "every 10 seconds")
+	contains(t, m, "Alerts", "Disk space", "85 %", "95 %", "5m", "Memory with swap", "10m", "CPU load", "1.5x", "15m", "under 7 days", "beyond its threshold")
 }
 
 func TestResourcesChangeAsksAndRunsTheSetCommandOverSudo(t *testing.T) {

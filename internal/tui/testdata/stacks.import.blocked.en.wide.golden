@@ -8,7 +8,7 @@
                                                                                                                         
     Stack demo-stack, folder /srv/demo-stack                                                                            
     The folder becomes a local source of its own without a remote.                                                      
-    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by qhost v1.2.3 on amd64.               
+    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas Host v1.2.3 on amd64.         
     The stack stood still while it was exported.                                                                        
     SHA-256 of the file: abababababababababababababababababababababababababababababababab                               
                                                                                                                         

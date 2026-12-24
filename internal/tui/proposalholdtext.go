@@ -30,9 +30,9 @@ func proposalHoldEnglish() map[kittui.TextID]string {
 		textPropHoldPin:     "Stack %s: its image versions are held. The maintenance window and updates do not change them until someone unpins it.",
 		textPropHoldUnpin:   "Stack %s: its image versions may change again, by the maintenance window or an update.",
 		textPropHoldResume: "Stack %s: the pause after a failed rollback and the halt of the automatic repair are cleared. " +
-			"Nothing is started; the failed commit stays marked.",
+			"Nothing is started. The failed commit stays marked.",
 		textPropHoldPaused:  "The pause was set because: %s (run %s)",
-		textPropHoldMoved:   "The stack %s changed since the proposal was submitted. The proposal cannot be approved; reject it.",
+		textPropHoldMoved:   "The stack %s changed since the proposal was submitted. The proposal cannot be approved. Reject it.",
 		textAskProposalHold: "Approve proposal %s and run %s on the stack %s?",
 		textWhatProposalHold: "Yes marks the proposal as approved and then runs the same command as qhost stack does by hand. " +
 			"Right before that the proposal and the stack are read again, and nothing is applied if either differs from what you saw. " +

@@ -3,8 +3,8 @@
 > Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. A first     │
-│ setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                         │
+│ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host check a stack at once. A     │
+│ first setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
           ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮

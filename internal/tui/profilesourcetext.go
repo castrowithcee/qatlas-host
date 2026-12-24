@@ -66,7 +66,7 @@ const (
 func profileSourceEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textSourceHeading:            "Profile source",
-		textSourceNone:               "No profile source is set. A source is one Git repository, on this host or on a Git server, that profiles are taken from. Without one, profiles come only from files you assign by hand.",
+		textSourceNone:               "No profile source is set, so profiles come only from files you assign by hand.",
 		textSourceUnreachable:        "The host service does not answer (%s), so the profile source cannot be shown. The rest of this page works as before.",
 		textSourceFolder:             "Source: %s (a folder on this host)",
 		textSourceServer:             "Source: %s (a Git server, reached over SSH)",
@@ -120,7 +120,7 @@ func profileSourceEnglish() map[kittui.TextID]string {
 func profileSourceGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textSourceHeading:            "Profilquelle",
-		textSourceNone:               "Keine Profilquelle eingerichtet. Eine Quelle ist ein Git-Repository auf diesem Host oder auf einem Git-Server, aus dem Profile übernommen werden. Ohne Quelle kommen Profile nur aus Dateien, die du von Hand zuweist.",
+		textSourceNone:               "Keine Profilquelle eingerichtet, Profile kommen darum nur aus Dateien, die du von Hand zuweist.",
 		textSourceUnreachable:        "Der Host-Dienst antwortet nicht (%s), deshalb lässt sich die Profilquelle nicht anzeigen. Der Rest der Seite funktioniert wie bisher.",
 		textSourceFolder:             "Quelle: %s (ein Ordner auf diesem Host)",
 		textSourceServer:             "Quelle: %s (ein Git-Server, erreicht über SSH)",

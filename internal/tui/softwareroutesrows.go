@@ -147,7 +147,7 @@ func (m *Model) markedRow() (routeRow, bool) {
 	return routeRow{}, false
 }
 
-// routesView draws the list, the card of the marked row, what could not be read and what the page does.
+// routesView draws the list, the card of the marked row, what could not be read and what routes from labels are.
 func (m *Model) routesView(width, height int) string {
 	p, t := &m.sw.rt, m.text
 	if p.read && p.lang != m.lang {
@@ -172,7 +172,7 @@ func (m *Model) routesView(width, height int) string {
 	p.list.SetFocused(m.focus() == kittui.ZoneRows)
 	lines := append([]string{m.listView(p.list, width, listHeight, 0)}, tail...)
 	// The explanation shows only as a whole, so a small screen does not end in the middle of a sentence.
-	if explain := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textRtExplain), width); listHeight+len(tail)+len(explain) <= height {
+	if explain := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textRtExplain), width); len(p.data.labels.Found) > 0 && listHeight+len(tail)+len(explain) <= height {
 		lines = append(lines, explain...)
 	}
 	return strings.Join(lines[:min(len(lines), max(height, 1))], "\n")

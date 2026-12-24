@@ -51,7 +51,7 @@ var patterns = []pattern{
 	p("program-crash", `dumped core|core dumped|segfault at|code=dumped|terminated with signal|trap invalid opcode|general protection fault`,
 		Text{EN: "A program crashed", DE: "Ein Programm ist abgestürzt"},
 		Text{
-			EN: "A program ended because of a serious fault, such as a wrong memory access (SIGSEGV) or an abort (SIGABRT), and the system saved a core dump. The line names the program and the process. A single crash can be a bug; repeated crashes of the same program point to a bug, a broken update or bad hardware. See `coredumpctl list` for the dumps and update the program if a fix exists.",
+			EN: "A program ended because of a serious fault, such as a wrong memory access (SIGSEGV) or an abort (SIGABRT), and the system saved a core dump. The line names the program and the process. A single crash can be a bug, but repeated crashes of the same program point to a bug, a broken update or bad hardware. See `coredumpctl list` for the dumps and update the program if a fix exists.",
 			DE: "Ein Programm wurde wegen eines schweren Fehlers beendet, etwa eines falschen Speicherzugriffs (SIGSEGV) oder eines Abbruchs (SIGABRT), und das System hat einen Coredump gespeichert. Die Zeile nennt Programm und Prozess. Ein einzelner Absturz kann ein Programmfehler sein, wiederholte Abstürze desselben Programms deuten auf einen Fehler, ein defektes Update oder schlechte Hardware. Die Dumps zeigt `coredumpctl list`, aktualisiere das Programm, wenn es eine Korrektur gibt.",
 		}),
 }
