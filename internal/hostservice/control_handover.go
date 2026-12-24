@@ -24,3 +24,12 @@ func (s *server) controlHandover(do func(*station.Station, control.ControlHandov
 		return do(s.station, a, c.atStation)
 	}
 }
+
+// controlMovePreview compares what a move of several stacks takes with what the target has.
+func (s *server) controlMovePreview(c *call) (any, error) {
+	var a control.ControlMovePreviewArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.PreviewMove(a, c.atStation)
+}
