@@ -5,8 +5,10 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
 
 const offeredProfile = "format: 1\nupdates:\n  automatic: true\n"
@@ -121,5 +123,22 @@ func TestAProposedProfileIsCheckedOnSubmission(t *testing.T) {
 	})
 	if codeOfError(err) != control.CodeInvalid {
 		t.Errorf("a user of the host: %v", err)
+	}
+}
+
+func TestTheApprovalOfAProfileNeedsTheCouplingThatProposedIt(t *testing.T) {
+	h := startDevices(t, "", office(t, ""))
+	sent, err := h.profile("office", control.StationProfileArgs{Layer: "role", Profile: offeredProfile})
+	if err != nil {
+		t.Fatal(err)
+	}
+	shown := h.shown(t, sent.ID)
+	// Another station gets the id of the removed one, which ends what the first one proposed.
+	h.write(t, h.proposeFile, stationkeys.Invitation{ID: "office", Expires: time.Now().Add(100 * 365 * 24 * time.Hour), Key: newBlob(t), Role: "propose"}.Line()+"\n")
+	_ = ask(context.Background(), h.endpoint, "office", control.StationPairCommand, control.StationPairArgs{Key: newBlob(t)}, nil)
+	h.write(t, h.proposeFile, office(t, ""))
+	wantCode(t, h.approve(shown), control.CodeInvalid)
+	if got := h.shown(t, sent.ID); got.State != control.ProposalOpen {
+		t.Fatalf("state %s", got.State)
 	}
 }

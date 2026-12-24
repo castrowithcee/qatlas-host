@@ -64,7 +64,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"station for a new one it sends, in its own line and nothing else. Each role has its own account, key file and\n" +
 			"channel: " + control.StationUser + " for the role read, whose stations ask for the status, load, alerts,\n" +
 			"last backup, open updates and stacks of this host, and\n" +
-			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kinds host-change and station-device and, to the\n" +
+			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kinds host-change, station-device and station-profile and, to the\n" +
 			"deploy services, restart, update (within the update rule) or deploy of a stack, list them and withdraw them, each station its own only, or lead the handover of a stack to or from this host; an administrator of this host decides on them as on any other\n" +
 			"('qhost help proposals'). An administrator may allow such a station groups of fixed actions without an approval\n" +
 			"(permission, needs sudo to change). The role comes from the account alone. The host service records every request with the\n" +

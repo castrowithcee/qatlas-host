@@ -29,7 +29,7 @@ var proposalActions = map[string]string{
 // proposalCommands adds the commands of the store through add, each with the class the store gives it. The
 // handlers learn the peer from their context.
 func proposalCommands(add func(name, action string, class control.Class, h control.Handler) error, store *proposals.Store,
-	commandsEnabled func() (bool, error), deviceApproval func(control.ProposalShowResult) error) error {
+	commandsEnabled func() (bool, error), stationApproval func(control.ProposalShowResult) error) error {
 	for name, c := range store.Commands() {
 		action, ok := proposalActions[name]
 		if !ok {
@@ -38,7 +38,7 @@ func proposalCommands(add func(name, action string, class control.Class, h contr
 		handle := c.Handle
 		if name == control.ProposalApproveCommand {
 			show := store.Commands()[control.ProposalShowCommand].Handle
-			handle = gateDeviceApproval(gateCommandApproval(handle, show, commandsEnabled), show, deviceApproval)
+			handle = gateStationApproval(gateCommandApproval(handle, show, commandsEnabled), show, stationApproval)
 		}
 		if err := add(name, action, c.Class, handle); err != nil {
 			return err

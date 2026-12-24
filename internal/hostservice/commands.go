@@ -85,7 +85,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem)), s.securityCommands(add)); err != nil {
 		return nil, nil, err
 	}
-	if err := proposalCommands(add, store, s.commandSwitch.Enabled, s.deviceApproval); err != nil {
+	if err := proposalCommands(add, store, s.commandSwitch.Enabled, s.stationApproval); err != nil {
 		return nil, nil, err
 	}
 	return reg, actions, nil

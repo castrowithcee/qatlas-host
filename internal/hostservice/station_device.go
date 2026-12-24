@@ -130,15 +130,15 @@ func deviceProposal(p control.StationProposal) (control.StationProposal, error) 
 	return p, nil
 }
 
-// gateDeviceApproval lets allowed refuse the approval of an open proposal of ProposalKindStationDevice. Every other
+// gateStationApproval lets allowed refuse the approval of an open proposal of a kind of fromStationOnly. Every other
 // kind, and a proposal that approve refuses in its own words, passes unchanged.
-func gateDeviceApproval(approve, show control.Handler, allowed func(control.ProposalShowResult) error) control.Handler {
+func gateStationApproval(approve, show control.Handler, allowed func(control.ProposalShowResult) error) control.Handler {
 	return func(ctx context.Context, raw json.RawMessage) (any, error) {
 		var a control.ProposalApproveArgs
 		if json.Unmarshal(raw, &a) == nil {
 			showArgs, _ := json.Marshal(control.ProposalIDArgs{ID: a.ID})
 			if res, err := show(ctx, showArgs); err == nil {
-				if shown, ok := res.(control.ProposalShowResult); ok && shown.Kind == control.ProposalKindStationDevice && shown.State == control.ProposalOpen {
+				if shown, ok := res.(control.ProposalShowResult); ok && fromStationOnly(shown.Kind) && shown.State == control.ProposalOpen {
 					if err := allowed(shown); err != nil {
 						return nil, err
 					}
@@ -149,17 +149,26 @@ func gateDeviceApproval(approve, show control.Handler, allowed func(control.Prop
 	}
 }
 
-// deviceApproval refuses the approval of the device p unless the very coupling that proposed it still exists, and takes
-// the proposals of an earlier station of its name away from the new one. A station that is only gone, or has another
-// role now, is refused by root, which reads the key file itself.
-func (s *server) deviceApproval(p control.ProposalShowResult) error {
+// stationApproval refuses the approval of the proposal p of a kind of fromStationOnly unless the very coupling that
+// proposed it still exists. A station that is only gone, or has another role now, is refused by root, which reads the key
+// file itself.
+func (s *server) stationApproval(p control.ProposalShowResult) error {
 	own, err := s.proposals.ListOwn(proposals.Submitter{UID: p.SubmitterUID, Station: p.Station})
 	if err != nil {
 		return err
 	}
 	if !slices.ContainsFunc(own, func(o proposals.Owned) bool { return o.ID == p.ID }) {
-		return proposals.Invalid("the control station that proposed the device was removed since; reject the proposal")
+		return proposals.Invalid("the control station that made the proposal was removed since; reject the proposal")
 	}
+	if p.Kind != control.ProposalKindStationDevice {
+		return nil
+	}
+	return s.deviceApproval(p)
+}
+
+// deviceApproval refuses the device p when its name or key is taken by now, and takes the proposals of an earlier station
+// of its name away from the new one.
+func (s *server) deviceApproval(p control.ProposalShowResult) error {
 	var c control.ProposalHostChange
 	if err := json.Unmarshal(p.Content, &c); err != nil {
 		return fmt.Errorf("read the content of the proposal %s: %w", p.ID, err)

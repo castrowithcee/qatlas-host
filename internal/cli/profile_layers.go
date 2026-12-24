@@ -100,7 +100,8 @@ func newProfileShow(program *cobracli.Program) *cobra.Command {
 		Use:   "show [name] [--language en|de]",
 		Short: "Show the wanted state of the host per building block with its layer, or print a shipped profile as a file",
 		Long: "show merges the assigned profiles and prints, for each building block, the layer it comes from and its wanted value.\n" +
-			"When the profile of a layer was taken from the profile source, it also names the file and the commit.\n" +
+			"When the profile of a layer was taken from the profile source, it also names the file and the commit,\n" +
+			"and when a control station proposed it, the control station (source_station).\n" +
 			"A host without an assigned profile prints nothing. It needs no sudo for an administrator in the group qhost, and it\n" +
 			"changes nothing. With the name of a shipped profile (see 'qhost profile list') it prints that profile as a commented\n" +
 			"file instead, in English or with --language de in German, to save, change and assign.",

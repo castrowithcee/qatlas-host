@@ -136,3 +136,22 @@ func TestTheArgumentsOfAnAdmissionAreCheckedStrictly(t *testing.T) {
 		}
 	}
 }
+
+func TestOnlyACoupledStationOfTheRoleProposeProposes(t *testing.T) {
+	line := askingLine("office", newBlob(t), "")
+	_, _, proposeFile, _ := rolesFixture(t, readLine("reader", newBlob(t)), line)
+	if err := RequireProposingStation("office"); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"reader", "gone", ""} {
+		if err := RequireProposingStation(id); err == nil || !strings.Contains(err.Error(), "not coupled") {
+			t.Errorf("station %q: %v", id, err)
+		}
+	}
+	if err := os.Chmod(proposeFile, 0o666); err != nil {
+		t.Fatal(err)
+	}
+	if err := RequireProposingStation("office"); err == nil || !strings.Contains(err.Error(), "changed by others") {
+		t.Errorf("a key file that others can change: %v", err)
+	}
+}
