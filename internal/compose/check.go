@@ -199,7 +199,11 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 		if err != nil {
 			return err
 		}
-		cs = slices.DeleteFunc(cs, func(c Container) bool { return slices.Contains(off, c.ID) })
+		all := len(cs)
+		if cs = slices.DeleteFunc(cs, func(c Container) bool { return slices.Contains(off, c.ID) }); len(cs) == 0 && all > 0 {
+			log.Printf("containers: all of them are left off")
+			return nil
+		}
 		ready, fatal, summary := judge(cs)
 		log.Printf("containers: %s", summary)
 		if fatal != nil {

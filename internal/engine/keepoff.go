@@ -7,7 +7,7 @@ import (
 )
 
 // ContainerKeeper is implemented by a Deployer that can leave containers of a stack off. With a Deployer without it
-// the rollback of a run that failed at its backup starts the whole stack.
+// every rollback starts the whole stack.
 type ContainerKeeper interface {
 	// StartExcept starts the existing containers of the stack but those with the IDs off; it creates none.
 	StartExcept(ctx context.Context, stack stacks.Stack, off []string, log *Log) error
@@ -15,14 +15,15 @@ type ContainerKeeper interface {
 	CheckExcept(ctx context.Context, stack stacks.Stack, off []string, log *Log) error
 }
 
-// restart starts and checks the stack at the end of a rollback. A run that failed at its backup rolled nothing out,
-// so the containers that were stopped on purpose before it stay off, as after any other backup.
+// restart starts and checks the stack at the end of a rollback. A run that failed at the stop for its backup or at the
+// backup rolled nothing out, so the containers that were stopped on purpose before it stay off, as after any other
+// backup.
 func (r *run) restart(ctx context.Context) (up, check func() error) {
 	d := r.e.cfg.Deployer
 	up = func() error { return d.Up(ctx, r.st, r.log) }
 	check = func() error { return d.Check(ctx, r.st, r.log) }
 	k, ok := d.(ContainerKeeper)
-	if !ok || !r.backupFailed {
+	if !ok || !r.untouched {
 		return up, check
 	}
 	cur, _, err := r.e.Stack(r.rec.Stack)

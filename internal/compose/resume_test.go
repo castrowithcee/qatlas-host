@@ -64,7 +64,8 @@ func (f failingStart) Run(ctx context.Context, c Command) (Result, error) {
 
 func TestStartAndCheckExceptLeaveTheContainersOff(t *testing.T) {
 	const app, side = `{"ID":"c-app","Service":"app","State":"exited"}`, `{"ID":"c-side","Service":"side","State":"exited"}`
-	r := &fakeRunner{ps: []string{app + "\n" + side}, outputs: map[string]string{"config": `{"services":{}}`}}
+	const once = `{"ID":"c-once","Service":"app","State":"exited","Labels":"a=b,com.docker.compose.oneoff=True"}`
+	r := &fakeRunner{ps: []string{app + "\n" + side + "\n" + once}, outputs: map[string]string{"config": `{"services":{}}`}}
 	d := &Deployer{Exec: &Executor{Runner: r}}
 	d.Checker = &Checker{Exec: d.Exec}
 	st := stacks.Stack{Name: "demo", Dir: t.TempDir(), ComposeFiles: []string{"compose.yaml"}}
@@ -77,6 +78,9 @@ func TestStartAndCheckExceptLeaveTheContainersOff(t *testing.T) {
 	r.ps = []string{strings.Replace(app, "exited", "running", 1) + "\n" + side}
 	if err := d.CheckExcept(context.Background(), st, []string{"c-side"}, nil); err != nil {
 		t.Fatal(err)
+	}
+	if err := d.CheckExcept(context.Background(), st, []string{"c-app", "c-side"}, nil); err != nil {
+		t.Fatalf("a stack whose containers are all left off: %v", err)
 	}
 	if err := d.CheckExcept(context.Background(), st, nil, nil); err == nil {
 		t.Fatal("a container that is off and not left out passed the check")
