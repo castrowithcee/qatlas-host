@@ -34,11 +34,15 @@ type runRow struct {
 }
 
 // runRows joins the recorded runs with the active runs of the status, newest first. An active run is not
-// recorded before it ends; one that is both keeps its record's values and counts as active.
-func runRows(s snapshot) []runRow {
+// recorded before it ends; one that is both keeps its record's values and counts as active. own are the runs of a stack
+// that were read on their own; those the snapshot has too count once.
+func runRows(s snapshot, own []control.RunInfo) []runRow {
 	var rows []runRow
 	byID := map[stackRef]int{}
-	for _, r := range s.runs.Runs {
+	for _, r := range slices.Concat(s.runs.Runs, own) {
+		if _, ok := byID[stackRef{r.Engine, r.ID}]; ok {
+			continue
+		}
 		byID[stackRef{r.Engine, r.ID}] = len(rows)
 		rows = append(rows, runRow{id: r.ID, engine: r.Engine, stack: r.Stack, trigger: r.Trigger, result: r.Result, err: r.Error, tag: r.Tag, backup: r.Backup,
 			started: r.Started, duration: time.Duration(r.DurationMS) * time.Millisecond})
@@ -106,8 +110,8 @@ func (m *Model) runResult(r runRow) (string, kittui.TextStyle) {
 	return word, kittui.StyleText
 }
 
-// runCells translates a run into the cells of runColumns.
-func (m *Model) runCells(r runRow) []string {
+// runCells translates a run into the cells of runColumns; multi names the engine beside the ID.
+func (m *Model) runCells(r runRow, multi bool) []string {
 	none := m.text.Lookup(textNoValue)
 	started, trigger, duration := none, none, none
 	if !r.started.IsZero() {
@@ -122,7 +126,7 @@ func (m *Model) runCells(r runRow) []string {
 	result, tone := m.runResult(r)
 	m.runTones[result] = tone
 	id := r.id
-	if m.multiEngine() && r.engine != "" {
+	if multi && r.engine != "" {
 		id += " (" + r.engine + ")"
 	}
 	tag := none
@@ -134,10 +138,16 @@ func (m *Model) runCells(r runRow) []string {
 
 // rebuildRuns fills the runs list from the runs read last, limited to the chosen stack when the limit is on.
 func (m *Model) rebuildRuns() {
-	m.runData = runRows(m.snap)
+	if !m.snap.runs.More {
+		m.ownRuns.runs = nil
+	}
+	m.runData = runRows(m.snap, m.ownRuns.runs)
 	clear(m.runTones)
 	clear(m.runByID)
 	shown := m.runData
+	if !m.runsOnly && len(m.ownRuns.runs) > 0 {
+		shown = runRows(m.snap, nil)
+	}
 	if m.runsOnly {
 		shown = nil
 		for _, r := range m.runData {
@@ -151,9 +161,9 @@ func (m *Model) rebuildRuns() {
 		names[i] = r.id
 	}
 	ids := uniqueIDs(names)
-	items := make([]kittui.ListItem, len(shown))
+	items, multi := make([]kittui.ListItem, len(shown)), m.multiEngine()
 	for i, r := range shown {
-		items[i] = kittui.ListItem{ID: ids[i], Cells: m.runCells(r)}
+		items[i] = kittui.ListItem{ID: ids[i], Cells: m.runCells(r, multi)}
 		m.runByID[ids[i]] = r
 	}
 	if err := m.runsList.SetItems(items); err != nil {
@@ -373,10 +383,11 @@ func (m *Model) runsView(width, height int) string {
 	if m.log.open {
 		return m.logPane(width, height)
 	}
-	if !m.runsOnly {
+	text := m.runsNote()
+	if text == "" {
 		return m.listView(m.runsList, width, height, 0)
 	}
-	note := m.note(m.text.Lookup(textRunsOnly, m.chosenName()), width)
+	note := m.note(text, width)
 	rows := strings.Count(note, "\n") + 1
 	view := m.listView(m.runsList, width, max(height-rows, 1), rows)
 	return note + "\n" + view

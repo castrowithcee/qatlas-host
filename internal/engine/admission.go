@@ -139,7 +139,7 @@ func (a *Admission) others(e *Engine) (known, atOnce int) {
 		if o.cfg.StateDir == e.cfg.StateDir {
 			continue
 		}
-		if s, _, err := o.store.LoadVersioned(); err == nil {
+		if s, err := o.store.load(); err == nil {
 			known, atOnce = known+s.Known(), atOnce+s.Held.atOnce()
 		}
 	}
@@ -324,10 +324,11 @@ func (e *Engine) Confirm(list ...stacks.Stack) error {
 	return err
 }
 
-// LoadStacks reads the working copy in dir; a stack the engine knows is read whatever the bounds of a reading say.
+// LoadStacks reads the working copy in dir; a stack the engine knows is read whatever the bounds of a reading say. The
+// maps and slices of a stack belong to the next reading as well, so nobody changes them, see stacks.Cache.
 func (e *Engine) LoadStacks(dir string) ([]stacks.Stack, error) {
 	folders := sync.OnceValue(e.knownFolders)
-	return stacks.LoadKnown(dir, func(folder string) bool { return folders()[folder] })
+	return e.stacks.LoadKnown(dir, func(folder string) bool { return folders()[folder] })
 }
 
 func (e *Engine) knownFolders() map[string]bool {

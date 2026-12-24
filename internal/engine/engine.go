@@ -233,6 +233,8 @@ type Engine struct {
 	refs  sync.Locker
 	store *stateStore
 	logs  logStore
+	// stacks remembers the stacks of the working copy between the readings.
+	stacks stacks.Cache
 
 	base   context.Context
 	cancel context.CancelFunc
@@ -243,6 +245,7 @@ type Engine struct {
 	looping bool
 
 	stateMu sync.Mutex // one state write of this engine at a time, see update
+	batch   recordBatch
 
 	// afterResult is a test seam called right after a run's result is stored; nil in production.
 	afterResult func(stack string)
@@ -321,16 +324,21 @@ func openState(dir string) (*stateStore, error) {
 	store, err := configfile.NewStore(statePath, configfile.Codec[State]{
 		Validate: validateState, Encode: encodeState,
 		Decode: func(b []byte) (State, error) {
-			if err := formatnum.CheckJSON(statePath, "schema", b, stateSchema, stateOlder...); err != nil {
-				return State{}, err
+			s, err := decodeState(b)
+			if err == nil {
+				return s, formatnum.Check(statePath, "schema", s.Schema, stateSchema, stateOlder...)
 			}
-			return decodeState(b)
+			// A newer state has fields this version does not know: its number says more than they do.
+			if ferr := formatnum.CheckJSON(statePath, "schema", b, stateSchema, stateOlder...); ferr != nil {
+				err = ferr
+			}
+			return State{}, err
 		},
 	})
 	if err != nil {
 		return nil, err
 	}
-	return &stateStore{Store: store}, nil
+	return &stateStore{Store: store, path: statePath}, nil
 }
 
 func randomDelay(max time.Duration) time.Duration {
@@ -449,7 +457,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		return res, err
 	}
 	blocked := b.blockedNames()
-	folders := &diffCache{ctx: ctx, copy: b.Copy, memo: map[[2]string][]string{}}
+	folders := newDiffCache(ctx, b.Copy).ask(snap, list, head, remote)
 
 	type verdict struct {
 		findings []Finding
@@ -739,34 +747,6 @@ func folderOf(list []stacks.Stack, name string) string {
 	return name
 }
 
-// diffCache asks git once per pair of commits.
-type diffCache struct {
-	ctx  context.Context
-	copy WorkingCopy
-	memo map[[2]string][]string
-}
-
-// changed reports whether the stack differs between its deployed commit and to; a stack without a deployed
-// commit always does.
-func (d *diffCache) changed(deployed, to, name string) (bool, error) {
-	if deployed == "" {
-		return true, nil
-	}
-	if deployed == to {
-		return false, nil
-	}
-	key := [2]string{deployed, to}
-	list, ok := d.memo[key]
-	if !ok {
-		var err error
-		if list, err = d.copy.ChangedFolders(d.ctx, deployed, to); err != nil {
-			return false, err
-		}
-		d.memo[key] = list
-	}
-	return slices.Contains(list, name), nil
-}
-
 func (e *Engine) activeCount() int {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -956,7 +936,7 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	if err := validateUpdates(check); err != nil {
 		return err
 	}
-	err := e.update(func(s State) (State, error) {
+	return e.record(func(s State) (State, error) {
 		s = normalize(s)
 		if !s.knows(stack) {
 			return s, nil
@@ -970,7 +950,6 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 		s.Stacks[stack] = cur
 		return s, nil
 	})
-	return err
 }
 
 // RecordMonitor stores what the container monitor knows about a stack: its open failure (nil for none) and the
@@ -987,7 +966,7 @@ func (e *Engine) RecordMonitor(stack string, failure *Failure, services []string
 	if err := validateMonitor(StackState{Failure: f, Services: services}); err != nil {
 		return err
 	}
-	_, err := e.store.Update(func(s State) (State, error) {
+	return e.record(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok {
@@ -997,19 +976,10 @@ func (e *Engine) RecordMonitor(stack string, failure *Failure, services []string
 		s.Stacks[stack] = cur
 		return s, nil
 	})
-	return err
-}
-
-// update changes the state, one write of this engine at a time.
-func (e *Engine) update(change func(State) (State, error)) error {
-	e.stateMu.Lock()
-	defer e.stateMu.Unlock()
-	_, err := e.store.Update(change)
-	return err
 }
 
 func (e *Engine) snapshot() (State, error) {
-	s, _, err := e.store.LoadVersioned()
+	s, err := e.store.load()
 	if err != nil && !errors.Is(err, errNotExist) {
 		return State{}, err
 	}
@@ -1018,12 +988,12 @@ func (e *Engine) snapshot() (State, error) {
 
 // Stack returns the state of one stack.
 func (e *Engine) Stack(name string) (StackState, bool, error) {
-	s, err := e.snapshot()
-	if err != nil {
+	s, err := e.store.load()
+	if err != nil && !errors.Is(err, errNotExist) {
 		return StackState{}, false, err
 	}
 	st, ok := s.Stacks[name]
-	return st, ok, nil
+	return st.clone(), ok, nil
 }
 
 // Runs lists the recorded runs, newest first; an empty stack means all stacks.

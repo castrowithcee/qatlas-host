@@ -46,10 +46,11 @@ func HostEndpoint() localipc.ServiceEndpoint {
 
 // The size and time limits of a connection.
 const (
-	MaxRequestBytes  = 64 << 10
+	// MaxRequestBytes has room for the names of as many stacks as the limits allow, see UpdateRunArgs.
+	MaxRequestBytes  = 256 << 10
 	MaxResponseBytes = 1 << 20
-	// MaxStacksResponseBytes is what a client accepts and the deploy service sends: a status and a stack list with as
-	// many stacks as the limits allow need more than MaxResponseBytes, the budget of every other answer.
+	// MaxStacksResponseBytes is what a client accepts and the deploy service sends: an answer with every stack or
+	// container of as many stacks as the limits allow needs more than MaxResponseBytes, the budget of every other answer.
 	MaxStacksResponseBytes = 4 << 20
 
 	// ReadTimeout bounds how long one request may take from its first byte to its end of line.
@@ -294,12 +295,14 @@ type StackStatus struct {
 	Source string `json:"source"`
 	// Engine is the engine of the deploy service the stack comes from. A deploy service leaves it empty; a
 	// client that merges several deploy services sets it, as EngineSystem or "rootless:<user>".
-	Engine    string        `json:"engine,omitempty"`
-	Deployed  string        `json:"deployed,omitempty"`
-	Pending   string        `json:"pending,omitempty"`
-	ActiveRun string        `json:"active_run,omitempty"`
-	Busy      string        `json:"busy,omitempty"`
-	LastRun   string        `json:"last_run,omitempty"`
+	Engine    string `json:"engine,omitempty"`
+	Deployed  string `json:"deployed,omitempty"`
+	Pending   string `json:"pending,omitempty"`
+	ActiveRun string `json:"active_run,omitempty"`
+	Busy      string `json:"busy,omitempty"`
+	LastRun   string `json:"last_run,omitempty"`
+	// LastRunAt is when the run of LastRun started; zero from a service that does not name it.
+	LastRunAt time.Time     `json:"last_run_at,omitzero"`
 	Findings  []FindingInfo `json:"findings"`
 	Removed   bool          `json:"removed,omitempty"`
 	Paused    *PauseInfo    `json:"paused,omitempty"`
@@ -481,9 +484,11 @@ type DeployResult struct {
 	Notice string `json:"notice,omitempty"`
 }
 
-// RunsArgs are the arguments of RunsCommand; an empty Stack means all stacks.
+// RunsArgs are the arguments of RunsCommand; an empty Stack means all stacks. Before asks for the runs older than the
+// one it names, see RunsResult.More.
 type RunsArgs struct {
-	Stack string `json:"stack,omitempty"`
+	Stack  string `json:"stack,omitempty"`
+	Before string `json:"before,omitempty"`
 }
 
 // RunInfo describes one recorded run. DurationMS is in milliseconds.
@@ -508,9 +513,11 @@ type RunInfo struct {
 	Images []FingerprintInfo `json:"images,omitempty"`
 }
 
-// RunsResult answers RunsCommand, newest run first. NotChecked is set as in StatusResult.
+// RunsResult answers RunsCommand, newest run first. More says that older runs did not fit into the answer: the next
+// part comes with RunsArgs.Before set to the last run of this one. NotChecked is set as in StatusResult.
 type RunsResult struct {
 	Runs       []RunInfo          `json:"runs"`
+	More       bool               `json:"more,omitempty"`
 	NotChecked []EngineNotChecked `json:"engines_not_checked,omitempty"`
 }
 
@@ -1086,8 +1093,9 @@ type SourceDiffResult struct {
 	Truncated bool   `json:"truncated,omitempty"`
 }
 
-// MaxDiscardPaths bounds the files of one SourceDiscardCommand.
-const MaxDiscardPaths = 200
+// MaxDiscardPaths bounds the files of one SourceDiscardCommand or SourceCommitCommand. Moving the routes of as many
+// stacks as the limits allow to another proxy changes two files for each.
+const MaxDiscardPaths = 4000
 
 // SourceDiscardCommand takes local changes back, only for the files named: a modified or deleted versioned file
 // is restored from the head, a new file is removed because its path is named. Every file must be one
@@ -1406,9 +1414,6 @@ const UpdatesRefreshTimeout = 5 * time.Minute
 // the others run; with exactly one the refusal is the error of the call. The answer comes when the last stack
 // is done.
 const UpdateRunCommand = "update.run"
-
-// MaxUpdateStacks bounds the stacks of one UpdateRunCommand.
-const MaxUpdateStacks = 256
 
 // UpdateRunArgs are the arguments of UpdateRunCommand. Without Version each stack moves to what its rules
 // allow; with it, the named Variable (or the stack's only one) moves to Version, also above the ceiling.

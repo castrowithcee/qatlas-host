@@ -124,8 +124,15 @@ func newRunsCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 				return err
 			}
 			var res control.RunsResult
-			if err := credentialCall(c, state, control.RunsCommand, a, &res); err != nil {
-				return err
+			for more := true; more; {
+				var part control.RunsResult
+				if err := credentialCall(c, state, control.RunsCommand, a, &part); err != nil {
+					return err
+				}
+				res.Runs = append(res.Runs, part.Runs...)
+				if more = part.More && len(part.Runs) > 0; more {
+					a.Before = part.Runs[len(part.Runs)-1].ID
+				}
 			}
 			rows := make([]output.Row, 0, len(res.Runs))
 			for _, r := range res.Runs {

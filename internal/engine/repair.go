@@ -40,7 +40,7 @@ func (e *Engine) Repair(ctx context.Context, name string, rec Repair, restart fu
 		return false, err
 	}
 	err = e.WithStack(ctx, name, "repair", func(ctx context.Context, st stacks.Stack, _ string) error {
-		_, err := e.store.Update(func(s State) (State, error) {
+		err := e.update(func(s State) (State, error) {
 			s = normalize(s)
 			cur, ok := s.Stacks[name]
 			if !ok || !repairable(cur) {
@@ -78,7 +78,7 @@ func (e *Engine) RecordRepair(stack string, rec *Repair) (stored bool, err error
 	if err := validateMonitor(StackState{Repair: r}); err != nil {
 		return false, err
 	}
-	_, err = e.store.Update(func(s State) (State, error) {
+	err = e.record(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok || (cur.Repair != nil && cur.Repair.Halted != nil) {

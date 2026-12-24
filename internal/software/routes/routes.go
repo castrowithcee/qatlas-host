@@ -33,7 +33,7 @@ const (
 const FormatVersion = 1
 
 // MaxRoutes bounds the list, so that a file cannot grow without limit.
-const MaxRoutes = 500
+const MaxRoutes = 5000
 
 // Target is where a route leads.
 type Target struct {

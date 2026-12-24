@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"slices"
 	"sync"
 	"time"
 
@@ -110,6 +111,8 @@ func (p *pollService) scheduled(ctx context.Context, now time.Time) (next time.T
 			due = append(due, st)
 		}
 	}
+	// The longest overdue first: when the time does not do for all, the next pass begins with those it did not reach.
+	slices.SortStableFunc(due, func(a, b stacks.Stack) int { return p.lastCheck(a.Name).Compare(p.lastCheck(b.Name)) })
 	p.check(ctx, now, due)
 	for _, st := range list {
 		if trigger, interval := st.UpdateTrigger(); trigger == stacks.TriggerInterval {
@@ -232,6 +235,12 @@ func (p *pollService) dueAt(st stacks.Stack, interval time.Duration) time.Time {
 	return last.Add(max(interval, min(interval<<lvl, maxBackoffWait)))
 }
 
+func (p *pollService) lastCheck(name string) time.Time {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.checked[name]
+}
+
 // check asks the registries for the stacks in one run, stores the results as the window does, and then reports
 // each stack in manual mode and updates each stack in automatic mode, in the order of the list. The caller holds
 // the token of a pass.
@@ -250,28 +259,32 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 	}
 	p.mu.Unlock()
 	cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	fresh, err := p.upd.hintDetector().Check(cctx, list)
+	fresh, _, err := p.upd.hintDetector().CheckHinted(cctx, list)
 	cancel()
+	late := updates.Unchecked(list, fresh, now)
 	p.mu.Lock()
 	for _, st := range list {
-		p.checked[st.Name] = now
+		// The stacks the time did not reach stay due, unless it reached none at all.
+		if _, open := late[st.Name]; !open || len(fresh) == 0 {
+			p.checked[st.Name] = now
+		}
 	}
 	p.mu.Unlock()
-	if err != nil {
-		p.log.Warn(p.label+": the registry check did not finish; nothing is updated", "error", err)
+	if ctx.Err() != nil {
 		return
+	}
+	if err != nil {
+		p.log.Warn(p.label+": the registry check ran out of time", "error", err, "checked", len(fresh), "waiting", len(late))
 	}
 	p.backoff(fresh)
 	p.remember(list)
+	p.upd.storeChecks(fresh, p.log, p.label)
 	var updated []string
 	for _, st := range list {
 		check, ok := fresh[st.Name]
 		if !ok {
-			p.log.Debug(p.label+": stack skipped", "stack", st.Name, "reason", "the stack cannot be read or is deploy-only")
+			p.log.Debug(p.label+": stack skipped", "stack", st.Name, "reason", "the stack cannot be read, is deploy-only or was not reached")
 			continue
-		}
-		if err := p.upd.eng.RecordUpdates(st.Name, check); err != nil {
-			p.log.Warn(p.label+": the registry check cannot be stored", "stack", st.Name, "error", err)
 		}
 		p.reportPatches(st, check)
 		switch st.UpdateMode() {

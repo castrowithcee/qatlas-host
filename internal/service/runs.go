@@ -76,29 +76,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 			}
 			return control.DeployResult{ID: printable(info.ID), Stack: printable(info.Stack), Commit: printable(info.Commit)}, nil
 		})), stackField),
-		control.RunsCommand: inStack(reading(func(_ context.Context, raw json.RawMessage) (any, error) {
-			var a control.RunsArgs
-			if err := decodeArgs(raw, &a); err != nil {
-				return nil, err
-			}
-			runs, err := eng.Runs(a.Stack)
-			if err != nil {
-				return nil, errors.New("the engine state cannot be read")
-			}
-			res := control.RunsResult{Runs: make([]control.RunInfo, 0, len(runs))}
-			for _, rec := range runs {
-				var unreadable string
-				if err := eng.LogFormat(rec.ID); err != nil {
-					unreadable = printable(err.Error())
-				}
-				res.Runs = append(res.Runs, control.RunInfo{
-					ID: printable(rec.ID), Stack: printable(rec.Stack), Commit: printable(rec.Commit),
-					Trigger: printable(rec.Trigger), Started: rec.Started, DurationMS: rec.Duration.Milliseconds(),
-					Result: printable(rec.Result), Error: printable(rec.Error), Tag: printable(rec.Tag), Backup: printable(rec.Backup), LogUnreadable: unreadable, Images: fingerprintInfos(rec.Images),
-				})
-			}
-			return res, nil
-		}), stackField),
+		control.RunsCommand: inStack(reading(runsHandler(eng, runsBudget)), stackField),
 		control.ResumeCommand: inStack(changing(func(_ context.Context, raw json.RawMessage) (any, error) {
 			var a control.ResumeArgs
 			if err := decodeArgs(raw, &a); err != nil {
@@ -246,7 +224,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			ActiveRun: printable(snap.Runs[n]), Busy: busyWord(snap, n), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
 		}
 		if s.LastRun != nil {
-			item.LastRun = printable(s.LastRun.Result)
+			item.LastRun, item.LastRunAt = printable(s.LastRun.Result), s.LastRun.Started
 		}
 		if s.Paused != nil {
 			p := pauseInfo(*s.Paused)

@@ -3,6 +3,7 @@ package cli
 import (
 	"fmt"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -150,7 +151,7 @@ func newSourceDiscardCommand(program *cobracli.Program, state *notRunning) *cobr
 			"always needed). Run it with sudo; --output json gives the discarded files as data.\n\n" + wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) < 2 || len(args) > control.MaxDiscardPaths+1 {
-				return usageFailure("source discard takes the stack folder and between one and 200 files",
+				return usageFailure("source discard takes the stack folder and between one and "+strconv.Itoa(control.MaxDiscardPaths)+" files",
 					"Run 'qhost source discard <id|path> <file>...'.")
 			}
 			return nil
@@ -206,7 +207,7 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 			"or agent covers it. Run it with sudo; --output json gives the commit and the files as data.\n\n" + wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) < 2 || len(args) > control.MaxDiscardPaths+1 {
-				return usageFailure("source commit takes the stack folder and between one and 200 files",
+				return usageFailure("source commit takes the stack folder and between one and "+strconv.Itoa(control.MaxDiscardPaths)+" files",
 					"Run 'qhost source commit <id|path> <file>... --head <commit>'.")
 			}
 			return nil

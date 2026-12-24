@@ -61,40 +61,6 @@ type StepResult struct {
 	Run, Commit, Result, Error string
 }
 
-// CheckUpdate tells whether the stack can be updated now, refusing it as Update would, and returns the stack
-// as the working copy has it. It changes nothing and holds nothing.
-func (e *Engine) CheckUpdate(ctx context.Context, name string) (stacks.Stack, error) {
-	if e.cfg.Deployer == nil {
-		return stacks.Stack{}, ErrNoDeployer
-	}
-	b, err := e.cfg.Source()
-	if err != nil {
-		return stacks.Stack{}, err
-	}
-	if err := e.lockCommand(ctx); err != nil {
-		return stacks.Stack{}, err
-	}
-	defer e.lock.Unlock()
-	st, head, err := e.updatable(ctx, b, name)
-	if err != nil {
-		return stacks.Stack{}, err
-	}
-	e.mu.Lock()
-	_, busy := e.active[name]
-	closed := e.closed
-	e.mu.Unlock()
-	switch {
-	case closed:
-		return stacks.Stack{}, ErrStopped
-	case busy:
-		return stacks.Stack{}, ErrRunActive
-	}
-	if _, err := e.updateBase(ctx, b, name, st.Folder, head, false); err != nil {
-		return stacks.Stack{}, err
-	}
-	return st, nil
-}
-
 // Update runs the steps one after another on the stack, each as a run of its own with trigger update: pull of
 // the new version, stop, backup, a commit that sets the variable (all variables of a group step) in the stack's .env pushed to the branch, the
 // working copy moved to it, up and check. A step that fails is rolled back like any run, and the later steps
@@ -170,68 +136,6 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 		deployed, st = out.at, r.st
 	}
 	return results, nil
-}
-
-// updatable reads the stack from the working copy and refuses it when it or the working copy has local
-// changes. It returns the stack and the working copy's HEAD. The caller holds the working-copy lock.
-func (e *Engine) updatable(ctx context.Context, b Binding, name string) (stacks.Stack, string, error) {
-	list, loadErr := e.LoadStacks(b.Dir) // before the status, as in poll
-	changes, err := b.Copy.Status(ctx)
-	if err != nil {
-		return stacks.Stack{}, "", err
-	}
-	local := classify(changes, list)
-	folder := folderOf(list, name)
-	if len(local[folder]) > 0 {
-		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folder]))
-	}
-	head, err := b.Copy.Head(ctx)
-	if err != nil {
-		return stacks.Stack{}, "", err
-	}
-	if loadErr != nil {
-		return stacks.Stack{}, "", fmt.Errorf("read stacks: %w", loadErr)
-	}
-	i := slices.IndexFunc(list, func(s stacks.Stack) bool { return s.Name == name })
-	switch {
-	case i < 0:
-		return stacks.Stack{}, "", ErrUnknownStack
-	case b.blocked(name) != nil:
-		return stacks.Stack{}, "", ErrNameCollision
-	case list[i].Err != nil:
-		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrUnreadable, e.text(list[i].Err.Error()))
-	case list[i].EnvErr != nil:
-		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrNotUpdatable, e.text(list[i].EnvErr.Error()))
-	}
-	return list[i], head, nil
-}
-
-// updateBase returns the deployed commit of the stack, refusing a paused or pinned stack, one never deployed
-// and one whose folder at head differs from the deployed one. A pinned stack is refused unless pinOK. The caller holds the working-copy lock.
-func (e *Engine) updateBase(ctx context.Context, b Binding, name, folder, head string, pinOK bool) (string, error) {
-	cur, _, err := e.Stack(name)
-	switch {
-	case err != nil:
-		return "", err
-	case cur.Paused != nil:
-		return "", ErrPaused
-	case cur.Down():
-		return "", cur.downError()
-	case cur.Pin != nil && !pinOK:
-		return "", ErrPinned
-	case cur.Deployed == "":
-		return "", ErrNotDeployed
-	case cur.Deployed == head:
-		return cur.Deployed, nil
-	}
-	folders, err := b.Copy.ChangedFolders(ctx, cur.Deployed, head)
-	if err != nil {
-		return "", err
-	}
-	if slices.Contains(folders, folder) {
-		return "", ErrUndeployed
-	}
-	return cur.Deployed, nil
 }
 
 // checkPlan makes sure the steps start at the values the stack has and follow each other.

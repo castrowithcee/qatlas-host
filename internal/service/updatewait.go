@@ -64,6 +64,13 @@ func (w *askWaits) take(key string, wait time.Duration, skip bool) bool {
 	return true
 }
 
+// drop forgets the last query of key, which was never made.
+func (w *askWaits) drop(key string) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	delete(w.last, key)
+}
+
 // skipsWait tells whether the caller of the request may ask without the wait: root, a user whose grant for
 // update.check covers the request, or a control station whose order runs under one. The access check has let the caller in already; any doubt means no.
 func (s *updatesService) skipsWait(ctx context.Context, command string, raw json.RawMessage) bool {

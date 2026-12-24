@@ -178,15 +178,22 @@ func (m *Model) askRollout(groups []changeGroup) {
 	if len(groups) == 1 {
 		question = t.Lookup(textAskRolloutOne, m.groupName(groups[0]))
 	}
+	// The groups are fixed while the question is open, and drawing a thousand of them takes too long for every key.
+	var lines []string
+	drawn := 0
 	body := func(width int) []string {
-		var lines []string
+		if width == drawn {
+			return lines
+		}
+		lines, drawn = nil, width
 		for _, g := range groups {
 			lines = append(lines, "", m.pair(detailMargin, m.groupName(g), g.folder, kittui.StyleHint, width))
 			for _, f := range g.Files {
 				lines = append(lines, m.pair(detailIndent, f.Path, changeKind(t, f.Kind), kittui.StyleHint, width))
 			}
 		}
-		return append(lines, m.commandLines(args, width)...)
+		lines = append(lines, m.commandLines(args, width)...)
+		return lines
 	}
 	m.askSheet(textTitleRollout, question, t.Lookup(textWhatRollout), body,
 		[]kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
