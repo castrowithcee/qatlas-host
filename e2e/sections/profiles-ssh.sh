@@ -3,8 +3,8 @@
 # says that root is needed; with sudo it names both differences with the port it suggests, the same one in every call, and
 # Platform > Profiles shows them after its own comparison with sudo. Without an administrator who has a password and a key
 # there is no step. sudo qhost profile apply shows that port and changes nothing without --confirm; with it, SSH takes keys
-# only and listens on the port next to port 22, and the run says how to confirm. While that waits, no step of the profile
-# runs. Nobody logs in on the port, so the root helper takes it back at the deadline, port 22 is the only one again and the
+# only and listens on the port next to port 22, and the run says how to confirm. While that waits, the comparison
+# plans no step. Nobody logs in on the port, so the root helper takes it back at the deadline, port 22 is the only one again and the
 # hardening stands until its undo. The section puts the password field and the key of the administrator, the files of SSH
 # and the profile folder back. Uses the helpers of the section profiles (pf_*) and of scenario_ssh_port (ssh_*).
 # Sourced by run.sh; defines only functions and constants.
@@ -42,7 +42,7 @@ scenario_profile_ssh() {
 	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin"
 	[ "$(pf_status ssh)" = needs-root ] || fail "ssh is '$(pf_status ssh)' without sudo, want needs-root"
 	out=$(pfs_ssh)
-	printf '%s' "$out" | jq -e '.status == "differs" and .steps == [] and (.message | contains("hardened"))' >/dev/null ||
+	printf '%s' "$out" | jq -e '.status == "differs" and (.steps // []) == [] and (.message | contains("hardened"))' >/dev/null ||
 		fail "the comparison plans SSH without an administrator who can log in: $out"
 
 	step 'with such an administrator the comparison plans the hardening and then a port, the same one in every call'
@@ -84,8 +84,9 @@ scenario_profile_ssh() {
 	docker exec "$host" sshd -T | grep -qx 'passwordauthentication no' || fail 'sshd -T still reports the login with a password'
 	wait_for "SSH to listen on port $pfs_port" 10 ssh_port_listens "$pfs_port"
 	ssh_port_listens 22 || fail 'SSH no longer listens on port 22 during the trial'
-	if out=$(as_admin 'sudo qhost profile apply --confirm 2>&1'); then fail "profile apply ran beside the port that waits: $out"; fi
-	printf '%s' "$out" | grep -q 'waits for its confirmation' || fail "the refusal does not name the change that waits: $out"
+	pfs_ssh | jq -e '.status == "differs" and (.steps // []) == []' >/dev/null || fail "a step is planned beside the port that waits: $(pfs_ssh)"
+	out=$(as_admin 'sudo qhost profile apply --confirm 2>&1') || fail "profile apply beside the port that waits failed: $out"
+	printf '%s' "$out" | grep -q "waiting for a new login that confirms the SSH port: $pfs_port" || fail "profile apply does not name the port that waits: $out"
 	pfs_id=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' |
 		jq -r '[.. | objects | select(.action? == "ssh.port" and .result? == "applied")][0].id')
 
