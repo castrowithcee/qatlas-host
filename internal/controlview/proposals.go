@@ -62,8 +62,8 @@ func (m *View) proposer() Proposer {
 	return p
 }
 
-// canPropose says the pairing gives this station the role that may propose.
-func canPropose(h control.HostEntry) bool { return h.Role == pairtoken.RolePropose }
+// canPropose says the pairing gives this station the role that may propose, and the host let it in already.
+func canPropose(h control.HostEntry) bool { return h.Role == pairtoken.RolePropose && !waiting(h) }
 
 // openHostEntry is the host whose view is open.
 func (m *View) openHostEntry() (control.HostEntry, bool) {
@@ -164,6 +164,7 @@ var ctlReasons = map[string]ctlReason{
 	control.CodeCoupledReadOnly:    {why: textCtlWhyReadOnly, next: textCtlNextRole},
 	control.CodeCoupledUnreachable: {why: textCtlWhyUnreachable, next: textCtlNextCheckHost},
 	control.CodeCoupledRejected:    {why: textCtlWhyRejected, next: textCtlNextCouple},
+	control.CodeCoupledWaiting:     {why: textCtlWhyWaiting, next: textCtlNextWaiting},
 	control.CodeCoupledTimeout:     {why: textCtlWhyTimedOut, next: textCtlNextAgain},
 	control.CodeCoupledInvalid:     {why: textCtlWhyBadAnswer, next: textCtlNextVersion},
 	control.CodeCoupledUnsupported: {why: textCtlWhyUnsupported, next: textCtlNextUpdate},

@@ -6,7 +6,8 @@ import (
 )
 
 // The questions about proposals, for a control station of StationRolePropose only. A station submits, withdraws and
-// lists proposals of ProposalKindHostChange of its own; every other proposal is one that does not exist for it.
+// lists proposals of ProposalKindHostChange and, with StationDeviceCommand, ProposalKindStationDevice of its own; every
+// other proposal is one that does not exist for it.
 const (
 	// StationProposeCommand submits a proposal. Its arguments are StationProposeArgs, its answer a StationProposal.
 	StationProposeCommand = "station.propose"
@@ -17,7 +18,7 @@ const (
 	StationProposalsCommand = "station.proposals"
 )
 
-var stationProposalQuestions = []string{StationProposeCommand, StationWithdrawCommand, StationProposalsCommand}
+var stationProposalQuestions = []string{StationProposeCommand, StationWithdrawCommand, StationProposalsCommand, StationDeviceCommand}
 
 // StationProposalQuestion reports whether command is a question about proposals.
 func StationProposalQuestion(command string) bool {
@@ -59,6 +60,8 @@ type StationProposal struct {
 	Expires   time.Time `json:"expires"`
 	Decided   time.Time `json:"decided,omitzero"`
 	Message   string    `json:"message,omitempty"`
+	// Device is set for a proposal of ProposalKindStationDevice, whose Args are only the name and the role.
+	Device *StationDevice `json:"device,omitempty"`
 }
 
 // StationProposalsResult answers StationProposalsCommand, the newest proposal first. More says that older ones are left
@@ -66,4 +69,7 @@ type StationProposal struct {
 type StationProposalsResult struct {
 	Proposals []StationProposal `json:"proposals"`
 	More      bool              `json:"more,omitempty"`
+	// Devices says that the host takes StationDeviceCommand. A host of an earlier release leaves it out, so a station
+	// knows before it sends one; that host needs a token for another device.
+	Devices bool `json:"devices,omitempty"`
 }

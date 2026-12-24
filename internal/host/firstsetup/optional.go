@@ -86,15 +86,26 @@ func readRecipes(ctx context.Context, env pkgmgr.Env) map[string]recipe.Detectio
 	if err != nil {
 		return nil
 	}
+	out, _ := DetectRecipes(ctx, env, st)
+	return out
+}
+
+// DetectRecipes is what the host has of each recipe of the build, by name. A recipe that cannot be read is missing from
+// the result, and the first such failure is returned with it.
+func DetectRecipes(ctx context.Context, env pkgmgr.Env, st recipe.State) (map[string]recipe.Detection, error) {
+	var failed error
 	out := map[string]recipe.Detection{}
 	reg := recipes.Default().For(pkgmgr.BackendName(env))
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
-		if d, err := recipe.Detect(ctx, packages{env}, rec, st); err == nil {
+		d, err := recipe.Detect(ctx, packages{env}, rec, st)
+		if err == nil {
 			out[name] = d
+		} else if failed == nil {
+			failed = err
 		}
 	}
-	return out
+	return out, failed
 }
 
 // packages reads the installed packages for the detection of the recipes.

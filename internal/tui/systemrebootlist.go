@@ -54,7 +54,7 @@ func (m *Model) openRestartList() tea.Cmd {
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleRebootList, Question: question,
 		Consequence: t.Lookup(textUpdRebootWhy), Details: m.restartLines(names), Notice: true,
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: fsScrollKeys()})
+		Keys: dialogScrollKeys()})
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return nil

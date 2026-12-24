@@ -1,0 +1,50 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Role of the new device                                                                                                
+                                                                                                                        
+Compare the name and the key with what the new device shows itself. Next this control station asks its hosts how the    
+device stands there, for which sudo may want your password. Nothing is proposed before you confirm.                     
+                                                                                                                        
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  New device        │ laptop                                                                                           │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Its key           │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                                               │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Role on the hosts ║ please choose                                                                                  ▾ ║
+                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    Read only looks. Propose also sends proposals, and no more than this control station may.           
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Hosts             │ all hosts                                                                                      ▾ │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Reason (optional) │ empty                                                                                            │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]      tab next field  shift+tab previous field  1/3

@@ -8,6 +8,7 @@ Die Liste hat eine Zeile je Host, mit dem diese Leitstelle gekoppelt ist: seinen
 
 - **erreichbar**: Die letzte Abfrage wurde beantwortet.
 - **noch nicht abgefragt**: Seit dem Entsperren der Leitstelle ist keine Abfrage fertig geworden.
+- **wartet auf Zulassung**: Der Host kam mit der Liste einer anderen Leitstelle und hat diese noch nicht zugelassen, siehe Gerät hinzufügen.
 - **nicht erreichbar**, mit Ursache. Die Ansicht des Hosts nennt den nächsten Schritt.
 
 Solange sie entsperrt ist, fragt die Leitstelle jeden Host alle 5 Minuten per SSH ab und stellt nur feste Lesefragen. Bevor sie sich anmeldet, vergleicht sie den Host-Key mit dem, der beim Koppeln gespeichert wurde. Weicht er ab, wird nichts gesendet.

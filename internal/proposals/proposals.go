@@ -227,17 +227,29 @@ func (s *Store) newRecord(ctx context.Context, by Submitter, a control.ProposalS
 	if err != nil {
 		return record{}, err
 	}
-	fp, err := approval.Fingerprint(fingerprintLabel, struct {
-		Kind    string          `json:"kind"`
-		Content json.RawMessage `json:"content"`
-		Reason  string          `json:"reason,omitempty"`
-		Station string          `json:"station,omitempty"`
-	}{a.Kind, data, reason, by.Station})
+	fp, err := fingerprint(a.Kind, data, reason, by.Station)
 	if err != nil {
 		return record{}, err
 	}
 	return record{Kind: a.Kind, Content: data, Reason: reason, Fingerprint: fp, SubmitterUID: by.UID,
 		SubmitterName: s.userName(by.UID), Station: by.Station, Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}, nil
+}
+
+// fingerprint covers what a person decides about.
+func fingerprint(kind string, content json.RawMessage, reason, station string) (string, error) {
+	return approval.Fingerprint(fingerprintLabel, struct {
+		Kind    string          `json:"kind"`
+		Content json.RawMessage `json:"content"`
+		Reason  string          `json:"reason,omitempty"`
+		Station string          `json:"station,omitempty"`
+	}{kind, content, reason, station})
+}
+
+// Bound reports whether the fingerprint of p is that of the very content, reason and control station p shows. A reader
+// that checks it need not trust the service that a later read of the same fingerprint holds the same change.
+func Bound(p control.ProposalShowResult) bool {
+	fp, err := fingerprint(p.Kind, p.Content, p.Reason, p.Station)
+	return err == nil && fp == p.Fingerprint
 }
 
 // List answers every proposal, the newest first.

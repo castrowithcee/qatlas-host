@@ -316,7 +316,7 @@ func fsAreaLabel(area string) kittui.TextID {
 func (m *Model) fsAskFile(question, consequence string, run fsFileRun, lead []kittui.DialogLine, yes func() tea.Cmd) {
 	spec := kittui.DialogSpec{Title: m.fsTitle(), Question: question, Consequence: consequence, Details: lead,
 		Irreversible: run.irreversible, Answers: []kittui.Answer{{Action: actYes, Label: textAnswerRunChange}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: fsScrollKeys()}
+		Default: actNo, Keys: dialogScrollKeys()}
 	if run.danger {
 		spec.Danger = actYes
 	}
@@ -335,16 +335,12 @@ func (m *Model) fsFileNotice(title string, lines []kittui.DialogLine) {
 		lines = []kittui.DialogLine{{Text: m.text.Lookup(textFsNothing)}}
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: m.fsTitle(), Question: title, Notice: true, Details: lines,
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: fsScrollKeys()})
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(m.fsTitle()), dialog: dialog}
-}
-
-func fsScrollKeys() kittui.DialogKeys {
-	return kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown}
 }
 
 // fsFileTexts are the sentences about the setup file below those of the phase.
