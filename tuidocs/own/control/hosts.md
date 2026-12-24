@@ -10,6 +10,7 @@ The list has one line per host this control station is paired with: its name, it
 
 - **reachable**: the last query got an answer.
 - **not checked yet**: no query has finished since you unlocked the control station.
+- **waiting for admission**: the host came with the list of another control station and has not let this one in yet, see Add a device.
 - **unreachable**, with the cause. The view of the host names the next step.
 
 While it is unlocked, the control station asks each host over SSH every 5 minutes and sends only fixed read questions. Before it logs in, it compares the host key with the one saved when the host was paired. If the key differs, nothing is sent.

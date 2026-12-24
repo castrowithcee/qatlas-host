@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
 warning: 3 open proposals wait for you. Open Overview > Proposals from the menu (m) to review them.                     
-[ enter details ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]            1/5
+[ enter details ] [ / search ] [ space tick ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

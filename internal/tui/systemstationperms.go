@@ -195,7 +195,7 @@ func (m *Model) canWithdraw() bool {
 }
 
 // permissionsFooter is the key line of the view.
-func (m *Model) permissionsFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) permissionsFooter(own, common []kittui.Hint) []kittui.Hint {
 	if m.canAllow() {
 		own = append(own, kittui.Hint{Action: actEnter, Label: textKeyPermOn, Priority: 3})
 	}
@@ -203,7 +203,7 @@ func (m *Model) permissionsFooter(own, common, nav []kittui.Hint) []kittui.Hint 
 		own = append(own, kittui.Hint{Action: actRemove, Label: textKeyPermOff, Priority: 3})
 	}
 	own = append(own, kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1})
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) permissionsButtons() []kittui.Hint {

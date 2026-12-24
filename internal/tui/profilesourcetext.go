@@ -180,7 +180,7 @@ func profileTakeEnglish() map[kittui.TextID]string {
 		textTakeDiff:         "Difference of the layer %s: file %s at commit %s",
 		textTakeSame:         "The profile of the layer %s is this file already. Taking it only records where it came from.",
 		textAskProfileTake:   "Give the layer %s the file %s at commit %s?",
-		textWhatProfileTake:  "The file is copied to the profile folder of qhost and replaces the profile of the layer %s, and its file and commit are recorded next to it. Nothing else on the host changes, and the change can be undone from the journal on Host > Changes.",
+		textWhatProfileTake:  "The file is copied to the profile folder of Qatlas Host and replaces the profile of the layer %s, and its file and commit are recorded next to it. Nothing else on the host changes, and the change can be undone from the journal on Host > Changes.",
 	}
 }
 
@@ -193,6 +193,6 @@ func profileTakeGerman() map[kittui.TextID]string {
 		textTakeDiff:         "Unterschied der Ebene %s: Datei %s im Commit %s",
 		textTakeSame:         "Das Profil der Ebene %s ist schon diese Datei. Beim Übernehmen wird nur vermerkt, woher es kommt.",
 		textAskProfileTake:   "Der Ebene %s die Datei %s im Commit %s geben?",
-		textWhatProfileTake:  "Die Datei wird in den Profilordner von qhost kopiert und ersetzt das Profil der Ebene %s, und ihre Datei und ihr Commit werden daneben vermerkt. Sonst ändert sich nichts am Host, und die Änderung lässt sich im Journal unter Host > Änderungen zurücknehmen.",
+		textWhatProfileTake:  "Die Datei wird in den Profilordner von Qatlas Host kopiert und ersetzt das Profil der Ebene %s, und ihre Datei und ihr Commit werden daneben vermerkt. Sonst ändert sich nichts am Host, und die Änderung lässt sich im Journal unter Host > Änderungen zurücknehmen.",
 	}
 }

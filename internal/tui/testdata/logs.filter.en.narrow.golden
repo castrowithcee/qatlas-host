@@ -1,16 +1,16 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups[Monitoring]Software Network Deployment Platform
-  (Logs)  Alerts                                                                
+   Usage  (Logs)  Alerts                                                        
 ────────────────────────────────────────────────────────────────────────────────
   Filter the system log                                                         
                                                                                 
-The entries are read with sudo qhost logs --full and these values; an empty     
+The entries are read with sudo qhost logs --full and these values. An empty     
 field limits nothing.                                                           
                                                                                 
            ╔═══════════════════════════════════════════════════════════════════╗
 > Service  ║ demo-failing.service_                                             ║
            ╚═══════════════════════════════════════════════════════════════════╝
-           the systemd unit, such as ssh.service or ssh; empty for all services 
+           the systemd unit, such as ssh.service or ssh. Empty for all services 
            ╭───────────────────────────────────────────────────────────────────╮
   Severity │ all                                                             ▾ │
            ╰───────────────────────────────────────────────────────────────────╯

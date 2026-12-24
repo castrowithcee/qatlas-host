@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
   web.example.org                                       
@@ -57,4 +57,4 @@
 │ Typ des Host-Keys                       ssh-ed25519  │
 │ Kennung dieser Leitstelle auf dem Host  office       │
 [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ v Stacks umziehen ] [ ? Hilfe ] [ k Aktionen ]        
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen(Läufe)Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
   info pull example/shop:5.2.0                          
 [ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 1-6 von 6
 [ A Log speichern ] [ / Suchen ] [ L mitlaufen ]        
-[ T Zeitraum ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

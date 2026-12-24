@@ -232,7 +232,7 @@ func (m *View) moveHints() []kittui.Hint {
 }
 
 // moveFooter is the key line of the shown page.
-func (m *View) moveFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *View) moveFooter(common []kittui.Hint) []kittui.Hint {
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	if m.mv.text() {
 		return append(append([]kittui.Hint{back}, common...), tuiparts.ScrollHints()...)
@@ -240,7 +240,7 @@ func (m *View) moveFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if m.mv.list != nil && m.mv.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: tuiparts.TextFilterKeep}, {Action: actBack, Label: tuiparts.TextFilterClear}}
 	}
-	return append(append([]kittui.Hint{{Action: kittui.ActionSearch, Label: kittui.TextKeySearch, Priority: 1}, back}, common...), nav...)
+	return append([]kittui.Hint{{Action: kittui.ActionSearch, Label: kittui.TextKeySearch, Priority: 1}, back}, common...)
 }
 
 // drawMove draws the shown page: a list below its head, or a scrolled text.

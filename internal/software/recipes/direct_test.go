@@ -100,6 +100,8 @@ func TestCheckDirect(t *testing.T) {
 		{[]string{"traefik", "--enable-deploy"}, false, false},
 		{[]string{"traefik"}, true, false},
 		{[]string{"traefik", "acme-email="}, true, true},
+		{[]string{"traefik", "acme-email=", "stack-labels=on"}, true, false},
+		{[]string{"traefik", "stack-labels=off"}, false, true},
 		{[]string{"traefik", "acme-email=", "--replace-changed=0"}, true, false},
 	} {
 		if err := CheckDirect(c.args, c.configure); (err == nil) != c.ok {

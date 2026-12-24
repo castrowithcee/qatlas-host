@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Move stacks of web.example.org                                                                                        
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
 [ space tick ] [ enter choose target ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]          
-[ k actions ]                                                                                            ↑/↓ choose  2/4
+[ k actions ]                                                                                                        2/4

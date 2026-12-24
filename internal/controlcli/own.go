@@ -46,7 +46,8 @@ func (o *own) Open(c *cobra.Command, first bool) error {
 	switch {
 	case state == vault.StateAbsent && !first:
 		return &cli.Failure{Code: output.CodeNotFound, Message: "this computer has no control station of its own yet",
-			NextStep: "Couple it to a host with a token from 'sudo qhost control invite' on that host: 'qhost control redeem' makes the station."}
+			NextStep: "Couple it to a host with a token from 'sudo qhost control invite' on that host: 'qhost control redeem' makes the station. " +
+				"To take over the hosts of another control station, start with 'qhost control device request'."}
 	case state == vault.StateAbsent:
 		err = o.create(c)
 	case state == vault.StateLocked:
@@ -273,6 +274,19 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 		return decoded(raw, func(a control.ControlProposalsArgs) (any, error) { return s.Proposals(a, none) })
 	case control.ControlBackupKeysCommand:
 		return decoded(raw, func(a control.ControlBackupKeysArgs) (any, error) { return s.BackupKeys(a) })
+	}
+	return askDevice(s, command, raw)
+}
+
+// askDevice is ask for the commands about a new device, and hands on the rest.
+func askDevice(s *station.Station, command string, raw json.RawMessage) (any, error) {
+	switch command {
+	case control.ControlDeviceRequestCommand:
+		return decoded(raw, func(a control.DeviceRequestArgs) (any, error) { return s.RequestDevice(a) })
+	case control.ControlDeviceProposeCommand:
+		return decoded(raw, func(a control.DeviceProposeArgs) (any, error) { return s.ProposeDevice(a) })
+	case control.ControlDeviceImportCommand:
+		return decoded(raw, func(a control.DeviceImportArgs) (any, error) { return s.ImportDevice(a) })
 	}
 	return askOrder(s, command, raw)
 }

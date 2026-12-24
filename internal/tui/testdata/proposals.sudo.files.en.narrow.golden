@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+2 Runs Containers(Proposals)| Credentials +4›       
 ────────────────────────────────────────────────────────
@@ -13,10 +13,10 @@
   differs from what you saw. The result is kept on the  
   proposal. Containers of these stacks already run, so  
   deploying would create duplicate containers and take  
-  their ports twice. qhost only warns.                  
+  their ports twice. Qatlas Host only warns.            
                                                         
     folder: /srv/files-example                          
-    case: files (files without a repository; a first    
+    case: files (files without a repository: a first    
     commit takes the listed files)                      
     owner: root, group: root, mode: 0755                
     the service can write it: no                        

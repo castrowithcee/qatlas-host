@@ -141,7 +141,7 @@ func TestControlMoveStartsOnlyAfterTheQuestion(t *testing.T) {
 		t.Fatalf("started %+v", got)
 	}
 	contains(t, m, "Move from web.example.org to spare.example.org", "waits for the approval of the export on web.example.org",
-		"SHA256:DemoDemo", "To do outside of qhost", "shop.example.org")
+		"SHA256:DemoDemo", "To do outside of Qatlas Host", "shop.example.org")
 }
 
 func TestControlMoveShowsWhyATargetCannotTakePart(t *testing.T) {

@@ -1,8 +1,9 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Keine Hosts mit dieser Leitstelle gekoppelt. Zum Koppeln öffne Host > Leitstellen und wähle dort 'mit Host koppeln'.  
-  Den Einladungstext gibt dir der Host, du fügst ihn dort ein.                                                          
+  Den Einladungstext gibt dir der Host, du fügst ihn dort ein. Ist eine andere deiner Leitstellen schon gekoppelt,      
+  bringt A deren Hosts hierher.                                                                                         
                                                                                                                         
   Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
   feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup- 
@@ -10,5 +11,4 @@
   raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ V Umzüge ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                        
+[ A Gerät hinzufügen ] [ V Umzüge ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  

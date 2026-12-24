@@ -7,6 +7,8 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // allIcons are the glyphs of every set; none has none.
@@ -19,7 +21,7 @@ func TestIconSetsPassTheKitChecks(t *testing.T) {
 		if set.logo == "" || len(set.areas) != len(areas()) {
 			t.Fatalf("%s: logo %q and %d area icons, want a logo and %d", name, set.logo, len(set.areas), len(areas()))
 		}
-		spec := kittui.FrameSpec{Product: productName, Icon: set.logo, Areas: areasWith(set)}
+		spec := kittui.FrameSpec{Product: tuiparts.ProductName, Icon: set.logo, Areas: areasWith(set)}
 		if err := kittui.CheckFrame(spec); err != nil {
 			t.Errorf("%s: CheckFrame: %v", name, err)
 		}
@@ -66,7 +68,7 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 		m.prefs.Icons = name
 		screen := m.render()
-		for _, want := range []string{set.logo + " " + productName, set.areas[areaOverview] + " Overview", set.areas[areaHost] + " Host",
+		for _, want := range []string{set.logo + " " + tuiparts.ProductName, set.areas[areaOverview] + " Overview", set.areas[areaHost] + " Host",
 			set.areas[areaDeployment] + " Deployment", set.areas[areaPlatform] + " Platform"} {
 			if !strings.Contains(screen, want) {
 				t.Errorf("%s: the screen lacks %q:\n%s", name, want, screen)

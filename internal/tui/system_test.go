@@ -206,7 +206,7 @@ func TestSystemIsTheLastAreaAndTheOtherKeysStay(t *testing.T) {
 func TestSystemListsTheUsersAndGroupsOfTheHost(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	screen := m.render()
-	for _, want := range []string{"ada", "ben", "cleo", "System accounts", "root", "yes, without qhost", "Login state and SSH keys are shown to root only."} {
+	for _, want := range []string{"ada", "ben", "cleo", "System accounts", "root", "yes, without Qatlas Host", "Login state and SSH keys are shown to root only."} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the users page lacks %q:\n%s", want, screen)
 		}
@@ -535,7 +535,7 @@ func TestAbortedSudoPromptIsAnInterruption(t *testing.T) {
 func TestSecretRunWithoutHeldPasswordIsExplained(t *testing.T) {
 	for _, tt := range []struct{ stderr, want string }{
 		{"sudo: a password is required", "sudo no longer holds your password"},
-		{"error: cannot read " + hiddenA, "qhost answered without a report"},
+		{"error: cannot read " + hiddenA, "Qatlas Host answered without a report"},
 	} {
 		m, f := systemModel(t, i18n.English, wideWidth, 40)
 		f.report, f.runErr, f.stderr = "", exitError(t, 1), tt.stderr

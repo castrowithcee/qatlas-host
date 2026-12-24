@@ -1,18 +1,18 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
-│ Wer sie führt: qhost kann sie führen                                                                                 │
+│ Wer sie führt: Qatlas Host kann sie führen                                                                           │
 │ Regeln: nicht gelesen, sie brauchen root                                                                             │
 │ Docker nutzt: iptables                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Der Deploy-Dienst der Engine rootless:alice konnte nicht gefragt werden (connection refused), darum fehlen die Ports  
   seiner Container.                                                                                                     
   Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                                                 
-  Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke R, qhost zeigt den      
+  Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke R, Qatlas Host zeigt den
   genauen Befehl, sudo qhost host firewall, und führt ihn erst nach deiner Bestätigung aus. Du kannst ihn auch selbst in
   einem anderen Terminal ausführen. Er liest nur, es wird nichts geändert.                                              
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 2 ─╮
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n Port öffnen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                      ↑/↓ Auswählen
+[ n Port öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                    

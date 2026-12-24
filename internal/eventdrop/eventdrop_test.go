@@ -171,6 +171,22 @@ func TestAProposalEventKeepsItsFormsAndAFileOfFormat4IsRead(t *testing.T) {
 	}
 }
 
+func TestAStoppedOutsideEventKeepsItsContainersAndAFileOfFormat5IsRead(t *testing.T) {
+	dir := t.TempDir()
+	in := notifier.Event{Type: notifier.EventStoppedOutside, Stack: "web", Stopped: []string{"web-app-1", "db"}, WholeStack: true}
+	if err := Write(dir, in, nil); err != nil {
+		t.Fatal(err)
+	}
+	name, data := readOnly(t, dir)
+	out, err := Decode(name, data)
+	if err != nil || !out.WholeStack || !reflect.DeepEqual(out.Stopped, in.Stopped) {
+		t.Fatalf("event = %+v, %v", out, err)
+	}
+	if ev, err := Decode("event.json", []byte(`{"schema":5,"type":"failed","stack":"web"}`)); err != nil || ev.Stack != "web" {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
 func TestAResourceLimitNearEventKeepsItsResourceAndLimit(t *testing.T) {
 	dir := t.TempDir()
 	in := notifier.Event{Type: notifier.EventResourceLimitNear, Stack: "web", Container: "web-app-1", Resource: "memory",

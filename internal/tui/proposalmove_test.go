@@ -101,7 +101,7 @@ func TestMoveApproveCancelRunsNothingAndAFailureIsShown(t *testing.T) {
 	f.stderr = "qhost: invalid-request: the folder or the source is not in the state the proposal was submitted with; nothing was applied\n"
 	f.runErr = exitCode(t, "2")
 	send(m, "y", "y")
-	contains(t, m, "qhost reported: the folder or the source is not in the state")
+	contains(t, m, "Qatlas Host reported: the folder or the source is not in the state")
 }
 
 func TestGoldenProposalsViewMove(t *testing.T) {

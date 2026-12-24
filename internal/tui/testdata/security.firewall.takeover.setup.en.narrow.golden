@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
@@ -8,17 +8,17 @@
 │ Who le║   ufw on with the rules shown?                               ║       │
 │ Rules:║                                                              ║       │
 │ Docker║ Runs with sudo, goes into the journal and can be undone.     ║       │
-╰───────║ qhost turns ufw on with the rules of nftables as ufw rules,  ║───────╯
-╭─ Takin║ each for everyone, over IPv4 and IPv6, with the comment      ║ over ─╮
-│ nftabl║ "taken over from ...". nftables stays on, so for now a       ║       │
-│   -> u║ connection must pass both firewalls. Nothing is turned off   ║       │
+╰───────║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║───────╯
+╭─ Takin║ rules, each for everyone, over IPv4 and IPv6, with the       ║ over ─╮
+│ nftabl║ comment "taken over from ...". nftables stays on, so for now ║       │
+│   -> u║ a connection must pass both firewalls. Nothing is turned off ║       │
 │ nftabl║ yet.                                                         ║       │
 │   -> u║ Before the time is up, log in anew from another terminal and ║       │
 │ nftabl║ run sudo qhost host confirm <id> (the Overview lists it), or ║       │
-│   -> n║ qhost takes this step back. The deadline is 10m.             ║       │
+│   -> n║ Qatlas Host takes this step back. The deadline is 10m.       ║       │
 ╰───────║ lines 1-8 of 12                                              ║───────╯
   Press ║                                                              ║. Step 1
   turns ║ [ yes, with sudo ]  [ enter cancel ]                         ║s       
-  nftabl║ y yes, with sudo  n/esc/enter cancel                         ║takes   
-  the st╚══════════════════════════════════════════════════════════════╝        
+  nftabl║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║ Host   
+  takes ╚══════════════════════════════════════════════════════════════╝        
 [ ? help ] [ k actions ]                                                        

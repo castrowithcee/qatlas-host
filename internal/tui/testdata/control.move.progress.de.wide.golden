@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Umzug von web.example.org nach spare.example.org                                                                      
@@ -15,7 +15,7 @@
                                                                                                                         
   blog: wartet, bis er an der Reihe ist                                                                                 
                                                                                                                         
-  Außerhalb von qhost zu tun                                                                                            
+  Außerhalb von Qatlas Host zu tun                                                                                      
     shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host um: shop.example.org                           
     shop: Wer ihn über eine Adresse von web.example.org erreicht, nutzt jetzt spare.example.org. Eine Firewall davor    
     muss diese Ports durchlassen: tcp/443                                                                               

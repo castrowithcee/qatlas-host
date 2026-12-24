@@ -3,6 +3,7 @@ package controlview
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -34,6 +35,7 @@ type View struct {
 	top, total, rows int
 	props            ctlProps
 	grp              ctlGroupWork
+	dev              ctlDevice
 	route            string // the host the open route form is about
 	// keys are those of Build; mv is the page of a move over the view, follows the moves it knows.
 	keys    *kittui.Keymap
@@ -77,8 +79,16 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 	return l, err
 }
 
-// Read reads the hosts off the event loop. A read under way is not started twice; refresh asks the hosts.
+// Read reads the hosts off the event loop. A read under way is not started twice; refresh asks the hosts. An open host that
+// let this station in since the view opened gives its proposals now.
 func (m *View) Read(refresh bool) tea.Cmd {
+	if h, ok := m.openHostEntry(); ok && canPropose(h) && m.props.host == "" {
+		return tea.Batch(m.startProposals(), m.readHosts(refresh))
+	}
+	return m.readHosts(refresh)
+}
+
+func (m *View) readHosts(refresh bool) tea.Cmd {
 	if m.reading {
 		return nil
 	}
@@ -176,11 +186,27 @@ func (m *View) controlWord(h control.HostEntry) string {
 	switch h.State {
 	case control.HostReachable:
 		return t.Lookup(textCtlReachable)
+	case control.HostWaiting:
+		return t.Lookup(textCtlWaiting) + ": " + m.admissionWord(h.Admission)
 	case control.HostUnreachable:
-		short, _, _ := controlReason(h.Reason)
-		return t.Lookup(textCtlUnreachable) + ": " + t.Lookup(short)
+		return m.unreachableWord(h.Reason)
 	}
 	return t.Lookup(textCtlNotChecked)
+}
+
+func (m *View) unreachableWord(reason string) string {
+	short, _, _ := controlReason(reason)
+	return m.Text().Lookup(textCtlUnreachable) + ": " + m.Text().Lookup(short)
+}
+
+// reasonText is the explanation and the next step of a reason of the host service.
+func (m *View) reasonText(reason string) (why, next string) {
+	t := m.Text()
+	_, w, n := controlReason(reason)
+	if w == textCtlWhyOther {
+		return t.Lookup(w, kittui.Escape(reason)), t.Lookup(n)
+	}
+	return t.Lookup(w), t.Lookup(n)
 }
 
 // controlReason is the short cause, the explanation and the next step of a reason of the host service.
@@ -304,11 +330,11 @@ func (m *View) Draw(width, height int) string {
 	case m.refresh:
 		head = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlAsking), width)
 	}
-	for _, h := range m.entries {
-		if h.KeySwapOpen {
-			head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlSwapList), width)...)
-			break
-		}
+	if slices.ContainsFunc(m.entries, func(h control.HostEntry) bool { return h.KeySwapOpen }) {
+		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlSwapList), width)...)
+	}
+	if slices.ContainsFunc(m.entries, waiting) {
+		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlWaitList), width)...)
 	}
 	if m.drives() {
 		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textMoveOnlyWhileOpen), width)...)
@@ -398,9 +424,9 @@ func (m *View) Escape(msg tea.KeyPressMsg) {
 }
 
 // Footer is the key line of the area.
-func (m *View) Footer(common, nav []kittui.Hint) []kittui.Hint {
+func (m *View) Footer(common []kittui.Hint) []kittui.Hint {
 	if m.mv != nil {
-		return m.moveFooter(common, nav)
+		return m.moveFooter(common)
 	}
 	if m.open {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
@@ -410,7 +436,7 @@ func (m *View) Footer(common, nav []kittui.Hint) []kittui.Hint {
 	if m.mover() != nil {
 		hints = append(hints, kittui.Hint{Action: ActCtlMoves, Label: textKeyMoves, Priority: 3})
 	}
-	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(hints, common...), nav)
+	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(hints, common...))
 }
 
 // Scroll moves the open view by a scroll key; it leads to the tab line from the top.

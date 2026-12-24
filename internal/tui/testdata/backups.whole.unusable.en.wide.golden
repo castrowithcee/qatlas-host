@@ -1,10 +1,10 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:00  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   The noted progress of the restore cannot be used.                                                                     
                                                                                                                         
-  qhost reported: the progress of the guided restore cannot be used: it is damaged                                      
+  Qatlas Host reported: the progress of the guided restore cannot be used: it is damaged                                
                                                                                                                         
   Discard it and begin again. What is restored stays, and each step finds out what is left.                             
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ d discard progress ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                            ↑/↓ choose
+[ d discard progress ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                         

@@ -6,6 +6,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // pageButtons are the main actions of the shown screen, the most important first. An area whose screen has actions
@@ -38,7 +40,22 @@ func (m *Model) footerHints() []kittui.Hint {
 	rest := slices.DeleteFunc(slices.Clone(m.footer()), func(h kittui.Hint) bool {
 		return slices.ContainsFunc(buttons, func(b kittui.Hint) bool { return b.Action == h.Action })
 	})
-	return append(buttons, rest...)
+	return m.withBack(append(buttons, rest...))
+}
+
+// withBack keeps the way back in the footer at every width: a hint that already uses its key never gives way, else a
+// button stands before the keys every screen has. Behind a question the key belongs to the question, and the list of
+// the stacks leads nowhere back.
+func (m *Model) withBack(hints []kittui.Hint) []kittui.Hint {
+	covered := m.clogShown() || m.doctorShown() || m.pageFormArea() && m.set.form != nil || m.set.keyOpen || m.stackViewShown()
+	if m.modal != nil || m.area == areaStacks && !covered || tuiparts.KeepBack(hints) {
+		return hints
+	}
+	at := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actMenu || h.Action == actReload })
+	if at < 0 {
+		at = len(hints)
+	}
+	return slices.Insert(hints, at, kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Kind: kittui.HintAlways})
 }
 
 // areaButtons are the actions of the area's own screen, once no page covers it.

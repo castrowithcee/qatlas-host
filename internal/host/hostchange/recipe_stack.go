@@ -97,6 +97,9 @@ var dockerInstalled = func() bool {
 // SetStackService connects the Stack block to the deploy service; the command line does it at start.
 func SetStackService(s StackService) { stackService = s }
 
+// DockerInstalled says the host has a system Docker engine, which the deploy service needs.
+func DockerInstalled() bool { return dockerInstalled() }
+
 // cutEnableDeploy removes OptionEnableDeploy from the arguments and says whether it was there.
 func cutEnableDeploy(args []string) ([]string, bool) {
 	rest := slices.DeleteFunc(slices.Clone(args), func(a string) bool { return a == OptionEnableDeploy })
@@ -258,7 +261,7 @@ func stackConfigureParts(rec recipe.Recipe, st recipe.Stack, values map[string]s
 		return json.Marshal(stackHeadState{Recipe: rec.Name, Files: names})
 	}}
 	parts := append([]recipePart{{partStackHead, head}}, writes...)
-	parts = append(parts, stackCommitPart(rec.Name, names))
+	parts = append(parts, labelsCommitPart(stackCommitPart(rec.Name, names), rec.Name, names, values))
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
 	}

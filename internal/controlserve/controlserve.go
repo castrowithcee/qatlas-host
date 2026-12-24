@@ -193,6 +193,10 @@ func arguments(req Request) (args any, ok bool) {
 		var a control.StationProposeArgs
 		err := control.DecodeStrict(req.Args, &a)
 		return a, err == nil
+	case control.StationDeviceCommand:
+		var a control.StationDeviceArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
 	case control.StationWithdrawCommand:
 		var a control.ProposalIDArgs
 		err := control.DecodeStrict(req.Args, &a)

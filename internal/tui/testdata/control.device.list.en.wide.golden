@@ -1,0 +1,50 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  The list of the hosts for laptop                                                                                      
+                                                                                                                        
+  Copy the text at the end, from qhost- to the point, and choose 'add device' on laptop again to take it. This step can 
+  be done again at any time: it sends nothing twice and makes a list with the states at that time.                      
+                                                                                                                        
+  open: web.example.org, new.example.org                                                                                
+  Next step: An administrator of the host compares the key and applies the proposal there under Overview > Proposals.   
+                                                                                                                        
+  only with a token: db.example.org:2222                                                                                
+  That host gave this station the role read, which cannot propose.                                                      
+  Next step: An administrator of the host makes a token for the device there under Host > Control stations, and you pair
+  the device with it.                                                                                                   
+                                                                                                                        
+  only with a token: old.example.org                                                                                    
+  That host has an earlier release of Qatlas Host, which takes no device from a control station.                        
+  Next step: Update Qatlas Host there and do this step again. An administrator of the host makes a token for the device 
+  there under Host > Control stations, and you pair the device with it.                                                 
+                                                                                                                        
+  rejected: no.example.org                                                                                              
+  Reason of the administrator: not known here                                                                           
+  Next step: An administrator of the host makes a token for the device there under Host > Control stations, and you pair
+  the device with it.                                                                                                   
+                                                                                                                        
+  qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemo                                          
+  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemo                                          
+  DemoDemoDemoDemoDemo.                                                                                                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ c copy ] [ n/esc/enter close ] [ k actions ]                                                                          

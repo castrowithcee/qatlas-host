@@ -273,9 +273,9 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 }
 
 // softwareFooter is the key line of the area.
-func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) softwareFooter(common []kittui.Hint) []kittui.Hint {
 	if m.sw.page == swRoutes {
-		return append(append(m.routeHints(), common...), nav...)
+		return append(m.routeHints(), common...)
 	}
 	own := m.recipeHints()
 	switch {
@@ -284,7 +284,7 @@ func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case len(m.sw.found.rows) > 0:
 		own = append([]kittui.Hint{{Action: actEnter, Label: textKeyDetails}}, own...)
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) softwareButtons() []kittui.Hint {

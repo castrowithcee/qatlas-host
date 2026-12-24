@@ -180,7 +180,7 @@ var fixedMoveTexts = map[kittui.TextID]tuiparts.Pair{
 	textMoveDecide: {"Find out where the stack runs before anything else. Start it on %s only when it does not run on %s.",
 		"Finde zuerst heraus, wo der Stack läuft. Starte ihn auf %s nur, wenn er nicht auf %s läuft."},
 	textMoveHandover: {"Handover %s", "Übergabe %s"},
-	textHeadMoveTodo: {"To do outside of qhost", "Außerhalb von qhost zu tun"},
+	textHeadMoveTodo: {"To do outside of Qatlas Host", "Außerhalb von Qatlas Host zu tun"},
 
 	textMovesTitle:     {"Moves of stacks", "Umzüge von Stacks"},
 	textMoveNone:       {"No stacks were moved yet. Open a host and choose move stacks.", "Noch wurden keine Stacks umgezogen. Öffne einen Host und wähle Stacks umziehen."},

@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 │ on that host and invite it again.                                                                                    │
@@ -41,4 +41,4 @@
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
-[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ v move stacks ] [ ? help ] [ k actions ]      
+[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ ? help ] [ k actions ]           

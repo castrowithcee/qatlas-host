@@ -10,6 +10,7 @@ Die Liste hat eine Zeile je Host: seinen Namen (die Adresse, mit Port, wenn er n
 
 - **erreichbar**: Die letzte Abfrage wurde beantwortet.
 - **noch nicht abgefragt**: Seit dem Start des Host-Dienstes ist keine Abfrage fertig geworden.
+- **wartet auf Zulassung**: Der Host kam mit der Liste einer anderen Leitstelle und hat diese noch nicht zugelassen, siehe Gerät hinzufügen.
 - **nicht erreichbar**, mit Ursache: keine Verbindung, Host-Key geändert, Zugang abgewiesen, ungültige Antwort oder keine Antwort.
 
 Der Host-Dienst fragt jeden Host alle 5 Minuten per SSH ab, mit dem Schlüssel dieses Hosts, und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und, wenn diese Leitstelle sie verwahren darf, die Backup-Schlüssel. Die Antwort zu den Alarmen enthält je Eintrag nur Zeit, Programm und Dienst. Die Antwort zum Backup enthält nur, wann der letzte Lauf endete und wie. Die Antwort zu den Updates enthält nur Zahlen. Die Antwort zu den Stacks enthält je Stack Name, Engine, Zustand, die Version jeder Image-Variablen mit der Version, auf die ein Update innerhalb seiner Update-Regel führt, sowie Ergebnis und Zeit des letzten Laufs, nie einen Pfad, eine Adresse, ein Image, einen Commit, ein Log oder einen Fehlertext. Kein Fehlertext und kein Paketname wird gesendet. Die Namen der Backup-Ziele und ihre nur für diese Leitstelle verschlüsselten Schlüssel gehen nur dann mit, wenn der Host ihr die Verwahrung erlaubt hat. Bevor er sich anmeldet, vergleicht er den Host-Key mit dem, der beim Koppeln gespeichert wurde. Weicht er ab, wird nichts gesendet.
@@ -30,6 +31,8 @@ Das Feld Stacks der Ansicht eines Hosts listet die Stacks, die der Host gemeldet
 Die Ansicht eines Hosts hat auch ein Feld Backup-Schlüssel. Wurde der Host so gekoppelt, dass seine Backup-Schlüssel verwahrt werden, listet das Feld jedes Backup-Ziel des Hosts mit „verwahrt seit“ und der Zeit, oder mit „offen“, solange der Host diesen Schlüssel noch nicht für diese Leitstelle verschlüsselt hat. Bei einem offenen Schlüssel führst du auf jenem Host `sudo qhost backup target keep-keys` aus oder wählst unter Backups, Ziele „Schlüssel verwahren“. „Nicht verwahrt“ heißt, dass die Kopplung ohne diese Wahl entstand, und „ältere Version“, dass der Host dafür zu alt ist. Eine Kopplung von vor dieser Version verwahrt nichts: Entferne sie und lade diese Leitstelle neu ein.
 
 {ctlshowkeys} zeigt die verwahrten Backup-Schlüssel des markierten Hosts im Klartext, auch wenn der Host nicht erreichbar ist. Dafür ist es da, nachdem ein Host verloren ging. sudo fragt nach deinem Passwort, dann bleiben die Schlüssel auf dem Bildschirm, bis du die Meldung schließt. Journal und Aktionsprotokoll halten nur fest, dass sie angezeigt wurden. Die Schlüssel öffnen die Repositorys der Ziele, nicht aber deren Adresse oder Zugang: Sichere diese selbst.
+
+{ctldevice} bringt eine weitere Leitstelle zu diesen Hosts oder die Hosts einer anderen hierher, siehe Gerät hinzufügen.
 
 Eine leere Liste heißt, dass noch kein Host gekoppelt ist. Koppele einen unter Host > Leitstellen mit "mit Host koppeln": Den Einladungstext gibt dir der Host, du fügst ihn dort ein.
 

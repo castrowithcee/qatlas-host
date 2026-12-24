@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 )
 
 // deployUnitLines are the lines the deploy unit of the system engine must have. The service runs as root, which
@@ -64,13 +65,16 @@ func stationLines() []string {
 	return out
 }
 
+// proxyLine is the writable folder of the socket for the proxy; a unit of an earlier release lacks it.
+const proxyLine = "ReadWritePaths=-" + traefikfilter.Dir
+
 // ValidateDeployUnit checks the unit of the deploy service of the system engine: no user, group or additional
 // capability, and every line of the sandbox. A line may only be missing or wrong, never replaced by another that
 // widens the sandbox: a second CapabilityBoundingSet= or ReadWritePaths= is refused, and so is any ExecStartPre=
 // line but the one that prepares the service and any ExecStartPost= line but the step after the start.
 func ValidateDeployUnit(unit []byte) error {
 	want := deployUnitLines()
-	allowed := append(append(slices.Clone(want), startedLine(), earlierLock), stationLines()...)
+	allowed := append(append(slices.Clone(want), startedLine(), earlierLock, proxyLine), stationLines()...)
 	var got []string
 	for _, l := range strings.Split(string(unit), "\n") {
 		got = append(got, strings.TrimSpace(l))

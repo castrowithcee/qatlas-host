@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
@@ -62,6 +64,8 @@ func (m *Model) driftLines(block string, width int) []string {
 	case profile.StatusDiffers:
 		if id, known := driftTexts[d.Message]; known {
 			text = t.Lookup(id)
+		} else if block == "recipes" || block == "areas" {
+			text = m.namedDrift(d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
 		if len(d.Steps) == 0 {
@@ -75,6 +79,24 @@ func (m *Model) driftLines(block string, width int) []string {
 		text, style = t.Lookup(textDriftUnread, text), kittui.StyleWarn
 	}
 	return m.wrapped(detailIndent+2, style, text, width)
+}
+
+// namedDrift translates the differences that end in a name, of recipes and areas; the reason why a recipe has no step
+// is left to the Software page.
+func (m *Model) namedDrift(message string) string {
+	parts := strings.Split(message, "; ")
+	for i, p := range parts {
+		parts[i] = kittui.Escape(p)
+		for prefix, id := range map[string]kittui.TextID{profile.RecipeMissing: textDriftRecipeMissing,
+			profile.RecipeForeign: textDriftRecipeForeign, profile.RecipeByHand: textDriftRecipeByHand,
+			profile.AreaOff: textDriftAreaOff, profile.AreaNeedsDocker: textDriftAreaDocker} {
+			if name, ok := strings.CutPrefix(p, prefix); ok {
+				name, _, _ = strings.Cut(name, " (")
+				parts[i] = m.text.Lookup(id, kittui.Escape(name))
+			}
+		}
+	}
+	return strings.Join(parts, ", ")
 }
 
 // driftStep is the next change that brings the host to its profiles, with its building block.
@@ -95,10 +117,18 @@ func (m *Model) askDrift() {
 		return
 	}
 	t := m.text
+	lead := []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}}
+	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
+	}
 	m.askHost(hostAsk{id: step.Action, args: step.Args,
 		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
-		lead:     []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}},
-		then:     func(bool) tea.Cmd { return m.loadPage(true) }}, nil)
+		lead:     lead,
+		then: func(bool) tea.Cmd {
+			// A step can show or hide an area of the interface.
+			m.readChoice()
+			return m.loadPage(true)
+		}}, nil)
 }
 
 // profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.
@@ -131,6 +161,11 @@ const (
 	textDriftUpdatesOff         kittui.TextID = "drift.updates.off"
 	textDriftUpdatesOn          kittui.TextID = "drift.updates.on"
 	textDriftUpdatesUnsupported kittui.TextID = "drift.updates.unsupported"
+	textDriftRecipeMissing      kittui.TextID = "drift.recipe.missing"
+	textDriftRecipeForeign      kittui.TextID = "drift.recipe.foreign"
+	textDriftRecipeByHand       kittui.TextID = "drift.recipe.byhand"
+	textDriftAreaOff            kittui.TextID = "drift.area.off"
+	textDriftAreaDocker         kittui.TextID = "drift.area.docker"
 	textKeyProfileApply         kittui.TextID = "key.profileapply"
 	textAskDrift                kittui.TextID = "ask.drift"
 	textWhatDrift               kittui.TextID = "what.drift"
@@ -143,14 +178,19 @@ func profileDriftEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDriftFits:               "The host matches.",
 		textDriftDiffers:            "The host differs: %s.",
-		textDriftShownOnly:          "qhost only shows this and has no change for it.",
+		textDriftShownOnly:          "Qatlas Host only shows this and has no change for it.",
 		textDriftNeedsRoot:          "Only root can read this: sudo qhost profile compare compares it.",
-		textDriftUnsupported:        "qhost cannot compare this building block yet.",
+		textDriftUnsupported:        "Qatlas Host cannot compare this building block yet.",
 		textDriftUnread:             "Not compared: %s",
 		textDriftNoAnswer:           "The host service did not compare the profiles with the host: %s",
 		textDriftUpdatesOff:         "automatic updates are off",
 		textDriftUpdatesOn:          "automatic updates are on, the profile wants them off",
-		textDriftUpdatesUnsupported: "this host has no package manager with automatic updates that qhost knows",
+		textDriftUpdatesUnsupported: "this host has no package manager with automatic updates that Qatlas Host knows",
+		textDriftRecipeMissing:      "recipe %s is missing",
+		textDriftRecipeForeign:      "recipe %s is there without Qatlas Host",
+		textDriftRecipeByHand:       "recipe %s is set up under Software > Recipes",
+		textDriftAreaOff:            "purpose area %s is off",
+		textDriftAreaDocker:         "purpose area %s needs Docker first: install the recipe docker under Software > Recipes",
 		textKeyProfileApply:         "match host",
 		textAskDrift:                "Bring %s on this host to the profile of the layer %s?",
 		textWhatDrift:               "This is one change of the host. The page then compares again and offers the next difference.",
@@ -164,14 +204,19 @@ func profileDriftGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDriftFits:               "Der Host stimmt überein.",
 		textDriftDiffers:            "Der Host weicht ab: %s.",
-		textDriftShownOnly:          "qhost zeigt das nur an und hat keine Änderung dafür.",
+		textDriftShownOnly:          "Qatlas Host zeigt das nur an und hat keine Änderung dafür.",
 		textDriftNeedsRoot:          "Das kann nur root lesen: sudo qhost profile compare vergleicht es.",
-		textDriftUnsupported:        "Diesen Baustein kann qhost noch nicht vergleichen.",
+		textDriftUnsupported:        "Diesen Baustein kann Qatlas Host noch nicht vergleichen.",
 		textDriftUnread:             "Nicht verglichen: %s",
 		textDriftNoAnswer:           "Der Host-Dienst hat die Profile nicht mit dem Host verglichen: %s",
 		textDriftUpdatesOff:         "automatische Updates sind aus",
 		textDriftUpdatesOn:          "automatische Updates sind an, das Profil will sie aus",
-		textDriftUpdatesUnsupported: "dieser Host hat keine Paketverwaltung mit automatischen Updates, die qhost kennt",
+		textDriftUpdatesUnsupported: "dieser Host hat keine Paketverwaltung mit automatischen Updates, die Qatlas Host kennt",
+		textDriftRecipeMissing:      "Rezept %s fehlt",
+		textDriftRecipeForeign:      "Rezept %s ist ohne Qatlas Host vorhanden",
+		textDriftRecipeByHand:       "Rezept %s wird unter Software > Rezepte eingerichtet",
+		textDriftAreaOff:            "Zweckbereich %s ist aus",
+		textDriftAreaDocker:         "Zweckbereich %s braucht zuerst Docker: Rezept docker unter Software > Rezepte installieren",
 		textKeyProfileApply:         "Host angleichen",
 		textAskDrift:                "%s auf diesem Host an das Profil der Ebene %s angleichen?",
 		textWhatDrift:               "Das ist eine einzelne Änderung am Host. Danach vergleicht die Seite neu und bietet die nächste Abweichung an.",

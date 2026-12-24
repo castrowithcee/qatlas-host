@@ -59,6 +59,11 @@ func findingsCell(r stackRow, t kittui.Translator, tones map[string]kittui.TextS
 		parts = append(parts, t.Lookup(textFindingsSkipped, r.window.SkippedInRow))
 	}
 	counted := len(parts) > 0
+	// A whole stack says it in the state column; a part is named here.
+	if o := r.outside; o != nil && !o.Whole {
+		parts = append(parts, t.Lookup(textFindingsStoppedOut, len(o.Containers)))
+		counted = true
+	}
 	if r.notUpdated > 0 {
 		parts = append(parts, t.Lookup(textFindingsNotUpdated, r.notUpdated))
 	}

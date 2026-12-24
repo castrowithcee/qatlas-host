@@ -22,7 +22,7 @@ Sind die Schritte oben erledigt, geht die Einrichtung mit weiteren Grundlagen we
 7. **Aus einem Backup wiederherstellen:** nur auf einem Server ohne verbundenes Backup-Ziel angeboten. {enter} führt zu Backups > Host wiederherstellen, das einen alten Server auf diesen zurückholt. Auf einem neuen Server lass es mit {skip} aus.
 8. **Automatische Sicherheitsupdates:** nur Sicherheitsupdates, kein Neustart, zur Zeit des Zeitplans (`updates.auto-setup`). qhost installiert dafür das Systempaket, falls es fehlt. Unter Host > Updates änderst du das später.
 9. **fail2ban:** sperrt Adressen, die immer wieder falsche Anmeldungen versuchen (`recipe.install fail2ban`, Standardwerte des Rezepts). Der Schritt entfällt, wo fail2ban oder CrowdSec schon läuft, und ohne apt. Die Einstellungen stehen unter Software.
-10. **Bereiche von qhost:** Hake die Bereiche an, die dieser Host nutzt, Deployment und Leitstelle. Ausblenden entfernt und stoppt nichts. Deployment auf einem Host ohne Deploy-Dienst einzublenden führt mit dessen Einrichtung weiter. Die Wahl ist die von `qhost area`.
+10. **Bereiche von Qatlas Host:** Hake die Bereiche an, die dieser Host nutzt, Deployment und Leitstelle. Ausblenden entfernt und stoppt nichts. Deployment auf einem Host ohne Deploy-Dienst einzublenden führt mit dessen Einrichtung weiter. Die Wahl ist die von `qhost area`.
 
 Die Einrichtung endet mit der Liste dessen, was noch offen ist und wo du es erledigst, und verweist auf regelmäßige Backups (Backups) und das VPN (Netzwerk > VPN), die nicht Teil davon sind.
 

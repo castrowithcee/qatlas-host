@@ -65,7 +65,7 @@ func useHostRoot(t *testing.T, euid int) (string, *[]string) {
 			}
 			ran = append(ran, name+" "+strings.Join(args, " "))
 			if name == "systemd-tmpfiles" {
-				if strings.HasSuffix(args[1], "qhost-events.conf") {
+				if strings.HasSuffix(args[1], "qhost-events.conf") || strings.HasSuffix(args[1], "qhost-traefik.conf") {
 					return makeRuleFolders(root, args[1])
 				}
 				return os.MkdirAll(filepath.Join(root, "run", "qhost-deploy"), 0o755)

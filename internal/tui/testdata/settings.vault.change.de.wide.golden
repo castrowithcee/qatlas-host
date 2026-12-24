@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
    Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -7,7 +7,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ändern                 ║ streng an: nur ein Mensch öffnet ihn                                                      ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         jede Änderung fragt die Passphrase ab; Passphrase und Wiederherstellungsschlüssel werden nicht 
+                         jede Änderung fragt die Passphrase ab. Passphrase und Wiederherstellungsschlüssel werden nicht 
                          auf dem Server gespeichert                                                                     
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Passphrase             │ leer                                                                                        │

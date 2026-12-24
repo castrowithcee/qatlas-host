@@ -145,7 +145,7 @@ func TestControlOlderHostShowsBackupAndUpdatesNotAvailable(t *testing.T) {
 
 // ctlCodes are every code of the commands about the proposals on a coupled host.
 var ctlCodes = []string{control.CodeControlAreaOff, control.CodeNotCoupled, control.CodeCoupledReadOnly, control.CodeCoupledUnreachable,
-	control.CodeCoupledRejected, control.CodeCoupledTimeout, control.CodeCoupledInvalid, control.CodeCoupledUnsupported,
+	control.CodeCoupledRejected, control.CodeCoupledWaiting, control.CodeCoupledTimeout, control.CodeCoupledInvalid, control.CodeCoupledUnsupported,
 	control.CodeCoupledRefused, control.CodeCoupledUnclear, control.CodeHostKeyMismatch}
 
 func TestControlEveryCodeHasATextAndANextStepInBothLanguages(t *testing.T) {

@@ -15,7 +15,7 @@ func OwnKeys() []kittui.Action {
 	return []kittui.Action{act(ActCtlUpdates, kittui.LevelLetter, textKeyCtlUpdates, "I"), act(ActCtlRecipe, kittui.LevelLetter, textKeyCtlRecipe, "p"),
 		act(ActCtlService, kittui.LevelLetter, textKeyCtlService, "S"), act(ActCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "x"),
 		act(ActCtlRoute, kittui.LevelLetter, textKeyCtlRoute, "o"), act(ActCtlGroup, kittui.LevelLetter, textKeyCtlGroup, "g"),
-		act(ActCtlShowKeys, kittui.LevelLetter, textKeyCtlShowKeys, "s"),
+		act(ActCtlShowKeys, kittui.LevelLetter, textKeyCtlShowKeys, "s"), act(ActCtlDevice, kittui.LevelLetter, TextKeyCtlDevice, "A"),
 		act(ActCtlContainer, kittui.LevelLetter, textKeyCtlContainer, "t"), act(ActCtlCheck, kittui.LevelLetter, textKeyCtlCheck, "G"),
 		act(ActCtlMove, kittui.LevelLetter, textKeyMove, "v"), act(ActCtlMoves, kittui.LevelLetter, textKeyMoves, "V"),
 		act(ActCtlMoveCancel, kittui.LevelLetter, textKeyMoveCancel, "X")}
@@ -42,6 +42,7 @@ var Notes = map[kittui.ActionID]tuiparts.Pair{
 	ActCtlMoves:      {"Shows the moves of stacks this station keeps, running and over.", "Zeigt die Umzüge von Stacks, die diese Leitstelle führt, laufende und beendete."},
 	ActCtlMoveCancel: {"Cancels the shown move after a question that says what happens to each stack.", "Bricht den gezeigten Umzug ab, nach einer Rückfrage, die sagt, was mit jedem Stack geschieht."},
 	ActCtlWithdraw:   {"Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
+	ActCtlDevice:     {"Brings a new device to the hosts of a control station that is coupled already, in three steps on both of them: the text of the new one, the proposals to the hosts, the list of the hosts.", "Bringt ein neues Gerät zu den Hosts einer schon gekoppelten Leitstelle, in drei Schritten auf beiden: der Text des neuen, die Vorschläge an die Hosts, die Liste der Hosts."},
 }
 
 // SharedNote is the explanation of a shared action under the word it has in the view.
@@ -64,6 +65,7 @@ func Texts(lang i18n.Lang) map[kittui.TextID]string {
 	all := tuiparts.Pick(backupKeysTexts, lang)
 	maps.Copy(all, tuiparts.Pick(softwareTexts, lang))
 	maps.Copy(all, tuiparts.Pick(moveTexts(), lang))
+	maps.Copy(all, tuiparts.Pick(deviceTexts, lang))
 	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish, ctlDirectEnglish, ctlStackDirectEnglish}
 	if lang == i18n.German {
 		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman, ctlDirectGerman, ctlStackDirectGerman}

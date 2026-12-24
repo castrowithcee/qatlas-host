@@ -128,7 +128,7 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': before the first command its\n" +
 	"order goes to the root helper as a systemd timer that also fires after a restart, so a change that is cut off,\n" +
 	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n\n" +
-	"With --proposal it applies an open proposal of the host service instead (kind host-change): it reads the\n" +
+	"With --proposal it applies an open proposal of the host service instead (kind host-change or station-device): it reads the\n" +
 	"proposal, checks it again with the rules of proposals, shows the sentence and the commands on standard\n" +
 	"error, reads the proposal once more right before the change and applies nothing if it differs from what\n" +
 	"was shown, then takes the approval at the host service, runs the change the same way and keeps its result\n" +
@@ -164,6 +164,8 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 				return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint> --confirm'.")
 			case proposal == "" && len(args) == 0:
 				return errNoAction
+			case proposal == "" && args[0] == hostchange.ActionControlAdmit:
+				return usageFailure(args[0]+" runs only for a proposal of a control station", "Couple a device by hand with 'sudo qhost control invite'.")
 			}
 			return nil
 		},
@@ -225,6 +227,7 @@ func previewChange(c *cobra.Command, program *cobracli.Program, def hostchange.D
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
 	showChangePlan(c.ErrOrStderr(), plan, def.WantsSecret)
+	showLabelNote(c, args)
 	return unconfirmed
 }
 

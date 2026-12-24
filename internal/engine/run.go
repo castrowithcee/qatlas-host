@@ -123,6 +123,7 @@ func (r *run) perform() outcome {
 		return r.unbegunOutcome()
 	}
 	defer r.e.cfg.Queue.leave()
+	r.e.forgetServices(r.rec.Stack)
 	ctx, cancel := context.WithTimeout(r.stop.ctx, r.timeLimit())
 	defer cancel()
 	if r.undo != nil {
@@ -196,7 +197,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 		}
 		if slices.Contains([]string{ResultSucceeded, ResultRolledBack, ResultNotReady}, rec.Result) {
 			cur.DeployedTag = rec.Tag
-			cur.Images = rec.Images
+			cur.Images, cur.Outside = rec.Images, nil
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingTagRejected })
 			if tagErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,

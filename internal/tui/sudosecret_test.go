@@ -97,7 +97,7 @@ func TestSecretFailureTextHoldsNoValue(t *testing.T) {
 	f.stderr = "qhost: invalid: the value " + hiddenA + " is refused\n"
 	f.runErr = exitCode(t, "1")
 	send(m, seq(secretFormKeys(), keys("f2", "y"))...)
-	contains(t, m, "qhost reported: the value <hidden> is refused")
+	contains(t, m, "Qatlas Host reported: the value <hidden> is refused")
 	noLeak(t, m.render(), hiddenA)
 	if m.set.form == nil || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
@@ -182,7 +182,7 @@ func TestChannelFailureTextHoldsNoPartOfTheSecrets(t *testing.T) {
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenB)...)
 	sendHidden(t, m, hidden, "f2", "y")
-	contains(t, m, "qhost reported: the key <hidden> is refused")
+	contains(t, m, "Qatlas Host reported: the key <hidden> is refused")
 	noLeak(t, m.render(), hiddenA, hiddenB)
 }
 
@@ -293,7 +293,7 @@ func TestKeySetWithoutRootReplacesOnlyAfterTheQuestionAndScrubsMessages(t *testi
 	if len(f.reqs) != 2 || !slices.Contains(f.reqs[1].Args, "--replace") {
 		t.Fatalf("requests %+v", f.reqs)
 	}
-	contains(t, m, "qhost reported: no key like <hidden>")
+	contains(t, m, "Qatlas Host reported: no key like <hidden>")
 	noKeyText(t, m.render(), key)
 }
 

@@ -263,11 +263,11 @@ func (m *Model) stackHistoryFooter(h *stackHistory) []kittui.Hint {
 	case h.diff != nil:
 		return []kittui.Hint{back}
 	case h.files != nil && h.files.Searching():
-		return m.listFooter(h.files, 1, textKeyDiff, nil, nil)
+		return m.listFooter(h.files, 1, textKeyDiff, nil)
 	case h.files != nil:
 		return []kittui.Hint{show, {Action: actSearch, Label: kittui.TextKeySearch, Priority: 1}, back}
 	}
-	return m.listFooter(h.list, len(h.res.Commits), textKeyFiles, []kittui.Hint{show, back}, nil)
+	return m.listFooter(h.list, len(h.res.Commits), textKeyFiles, []kittui.Hint{show, back})
 }
 
 // stackHistoryView draws the view in width by height cells: the diff, or a heading with the cut notes over the list

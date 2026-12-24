@@ -72,7 +72,7 @@ var moveProblemTexts = map[string]tuiparts.Pair{
 // moveIssueWords are the blocks and warnings of a move check, short.
 var moveIssueWords = map[string]tuiparts.Pair{
 	control.StackMoveRootStack:       {"the stack is the whole folder of its source", "der Stack ist der ganze Ordner seiner Quelle"},
-	control.StackMoveRecipe:          {"belongs to a recipe of qhost", "gehört zu einem Rezept von qhost"},
+	control.StackMoveRecipe:          {"belongs to a recipe of Qatlas Host", "gehört zu einem Rezept von Qatlas Host"},
 	control.StackMoveUncommitted:     {"uncommitted changes in the stack folder", "nicht committete Änderungen im Stack-Ordner"},
 	control.StackMoveRunActive:       {"a run is going on", "ein Lauf ist im Gang"},
 	control.StackMoveOutsideBind:     {"data lies outside the stack folder", "Daten liegen außerhalb des Stack-Ordners"},

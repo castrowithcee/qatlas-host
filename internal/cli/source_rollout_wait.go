@@ -203,6 +203,8 @@ func noRun(st *control.StackStatus) (result, reason string) {
 		return rolloutNoRun, "the stack is paused after a failed rollback, so no run was started"
 	case st.Stopped != nil:
 		return rolloutNoRun, "the stack is stopped, so no run was started"
+	case st.StoppedOutside.AsAWhole():
+		return rolloutNoRun, "the stack is stopped outside qhost, so no run was started"
 	}
 	for _, f := range st.Findings {
 		// These two are about the last run and hold no new one back.

@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Move from web.example.org to spare.example.org                                                                        
@@ -15,7 +15,7 @@
                                                                                                                         
   blog: waits for its turn                                                                                              
                                                                                                                         
-  To do outside of qhost                                                                                                
+  To do outside of Qatlas Host                                                                                          
     shop: Point the DNS records that lead to it at the new host: shop.example.org                                       
     shop: Whoever reaches it by an address of web.example.org now uses spare.example.org. A firewall in front of it has 
     to let these ports through: tcp/443                                                                                 

@@ -52,14 +52,36 @@ func (m *model) warn(id kittui.TextID) {
 
 // openDialog opens a dialog under the help page of its title. answer says with done whether it closes.
 func (m *model) openDialog(spec kittui.DialogSpec, answer func(kittui.ActionID) (cmd tea.Cmd, done bool)) {
+	if d := m.newDialog(spec); d != nil {
+		m.windows.Open(d, answer).Screen(tuiparts.TitleScreen(spec.Title))
+	}
+}
+
+// openWholeDialog is openDialog in the whole workspace, so that long lines stay whole and a terminal selects them without a
+// frame.
+func (m *model) openWholeDialog(spec kittui.DialogSpec, answer func(kittui.ActionID) (cmd tea.Cmd, done bool)) {
+	if d := m.newDialog(spec); d != nil {
+		m.windows.Open(wholeDialog{d}, answer).Screen(tuiparts.TitleScreen(spec.Title))
+	}
+}
+
+// wholeDialog never fits over the screen, so the window stack puts it into the workspace.
+type wholeDialog struct{ *kittui.Dialog }
+
+func (wholeDialog) Overlay(kittui.Styles, string, int, int, kittui.Rect) (string, []kittui.Target, bool) {
+	return "", nil, false
+}
+
+// newDialog is a dialog of spec that scrolls, nil where spec makes none.
+func (m *model) newDialog(spec kittui.DialogSpec) *kittui.Dialog {
 	spec.Keys = kittui.DialogKeys{Enter: tuiparts.ActEnter, Up: tuiparts.ActUp, Down: tuiparts.ActDown, PageUp: tuiparts.ActPageUp,
 		PageDown: tuiparts.ActPageDown, First: tuiparts.ActFirst, Last: tuiparts.ActLast}
 	d, err := kittui.NewDialog(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.failed(err)
-		return
+		return nil
 	}
-	m.windows.Open(d, answer).Screen(tuiparts.TitleScreen(spec.Title))
+	return d
 }
 
 // openWindowForm opens a form in a window; save gets it on save and closes it with m.form where the values are taken.
@@ -177,6 +199,7 @@ func (m *model) commands() []kittui.Command {
 	}{
 		{textCmdPair, kittui.ActionNew, controlview.TextKeyPair, open},
 		{textCmdReload, kittui.ActionReload, kittui.TextKeyReload, open},
+		{textCmdDevice, controlview.ActCtlDevice, controlview.TextKeyCtlDevice, open},
 		{textCmdRekey, actRekey, controlview.TextKeyRekey, open},
 		{textCmdPassphrase, actPassphrase, textKeyPassphrase, open},
 		{textCmdLock, kittui.ActionLock, kittui.TextKeyLock, open},
