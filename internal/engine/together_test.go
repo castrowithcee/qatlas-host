@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 func TestRecordsMadeTogetherAreWrittenOnceAndSeenByEachOther(t *testing.T) {
@@ -70,4 +72,37 @@ func TestAChangeDuringRecordsMadeTogetherKeepsThem(t *testing.T) {
 	if st, _, err := r.eng.Stack("web"); err != nil || st.Failure == nil || st.Pin == nil {
 		t.Errorf("failure %+v, pinned %+v, %v", st.Failure, st.Pin, err)
 	}
+}
+
+func TestRecordsOfOthersAreKeptWhenABatchEnds(t *testing.T) {
+	r := newRig(t, "web", "shop")
+	r.deployAll()
+	stop, stopped := make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(stopped)
+		f := Failure{Kind: FailureExited, Container: "web-app-1", Since: time.Date(2026, 5, 4, 3, 2, 1, 0, time.UTC)}
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+			}
+			if err := r.eng.Together(func() { _ = r.eng.RecordMonitor("web", &f, nil) }); err != nil {
+				t.Error(err)
+				return
+			}
+		}
+	}()
+	for i := range 200 {
+		at := time.Date(2026, 5, 4, 3, 2, i, 0, time.UTC)
+		if err := r.eng.RecordUpdates("shop", UpdateCheck{Checked: at}); err != nil {
+			t.Fatal(err)
+		}
+		testwait.Until(t, time.Second, "the record to be stored", func() bool {
+			st, _, err := r.eng.Stack("shop")
+			return err == nil && st.Updates != nil && st.Updates.Checked.Equal(at)
+		})
+	}
+	close(stop)
+	<-stopped
 }

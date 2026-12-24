@@ -21,33 +21,52 @@ func (e *Engine) Together(fn func()) error {
 	b := &e.batch
 	b.one.Lock()
 	defer b.one.Unlock()
-	s, err := e.snapshot()
-	if err != nil {
+	if err := e.openBatch(); err != nil {
 		fn() // each record tells itself that the state cannot be read
 		return nil
 	}
-	b.mu.Lock()
-	b.open, b.state = true, s
-	b.mu.Unlock()
-	defer func() {
-		b.mu.Lock()
-		defer b.mu.Unlock()
-		b.open, b.state, b.waiting = false, State{}, nil
-	}()
+	defer b.end(true)
 	fn()
+	// Others may add a record until the moment the batch ends, so it ends only while none waits.
+	for !b.end(false) {
+		e.mu.Lock()
+		closed := e.closed
+		e.mu.Unlock()
+		if closed {
+			return ErrStopped // the state of a source that was removed meanwhile is gone
+		}
+		if err := e.update(func(s State) (State, error) { return s, nil }); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// openBatch lets the records wait from now on. No write comes between the state they see and that moment.
+func (e *Engine) openBatch() error {
+	e.stateMu.Lock()
+	defer e.stateMu.Unlock()
+	s, err := e.snapshot()
+	if err != nil {
+		return err
+	}
+	b := &e.batch
 	b.mu.Lock()
-	waiting := len(b.waiting)
-	b.mu.Unlock()
-	if waiting == 0 {
-		return nil
+	defer b.mu.Unlock()
+	b.open, b.state = true, s
+	return nil
+}
+
+// end lets the records be written on their own again and reports whether it did: with some waiting, only when forced,
+// which drops them.
+func (b *recordBatch) end(force bool) bool {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if len(b.waiting) > 0 && !force {
+		return false
 	}
-	e.mu.Lock()
-	closed := e.closed
-	e.mu.Unlock()
-	if closed {
-		return ErrStopped // the state of a source that was removed meanwhile is gone
-	}
-	return e.update(func(s State) (State, error) { return s, nil })
+	b.open, b.state, b.waiting = false, State{}, nil
+	return true
 }
 
 // record stores a change like update, or with the others of a Together that goes on. The change may run twice.
