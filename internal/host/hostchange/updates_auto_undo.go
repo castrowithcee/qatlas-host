@@ -1,14 +1,18 @@
 package hostchange
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"golang.org/x/sys/unix"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // prepareUndo refuses, before the first step of an undo, every file and folder the steps would refuse, so that a
@@ -24,13 +28,39 @@ func (h AutoHost) prepareUndo(st *autoState) error {
 			return err
 		}
 		if !f.Existed {
-			gone[f.Path] = true
+			gone[f.Path], gone[unfinishedPath(f.Path)] = true, true
 		}
 	}
 	for _, d := range st.NewDirs {
 		if err := onlyThese(d, gone); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// cutOff completes the state of a setup that did not finish. Its package may not be there yet or not any more; a timer that
+// came with it is then unknown to systemd.
+func (h AutoHost) cutOff(ctx context.Context, st *autoState) error {
+	for i := range st.Files {
+		if err := st.Files[i].settleOnly(nil); err != nil {
+			return err
+		}
+	}
+	be, err := h.backend()
+	if err != nil {
+		return err
+	}
+	now, err := be.AutoUpdates(ctx, h.Env)
+	if err != nil {
+		return err
+	}
+	if st.Installed && !now.Installed {
+		st.Installed = false
+		there := append(now.Timers, now.Variants...)
+		st.Timers = slices.DeleteFunc(st.Timers, func(t pkgmgr.TimerState) bool {
+			return !slices.ContainsFunc(there, func(n pkgmgr.TimerState) bool { return n.Unit == t.Unit && n.Enabled != "" })
+		})
 	}
 	return nil
 }

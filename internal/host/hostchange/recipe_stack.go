@@ -63,6 +63,7 @@ type StackService interface {
 	// JoinProxyNetwork sets the join of a service of the stack to its network with the proxy and returns where the
 	// join is held (the State of control.StackNetworkResult). The join takes effect at the next rollout of the stack.
 	JoinProxyNetwork(ctx context.Context, stack, service string) (string, error)
+	stackUndoService
 }
 
 type noStackService struct{}
@@ -119,21 +120,14 @@ type stackRun struct {
 	existing []string
 }
 
-// stackHeadState is the state of the part that opens the action. Its undo commits the files as they are then.
-type stackHeadState struct {
-	Recipe string   `json:"recipe"`
-	Files  []string `json:"files,omitempty"`
-	// Created says the change made the source folder. Committed says the files of the stack were committed, so
-	// the deploy service knows the stack; both are known only for the parts that set them.
-	Created   bool `json:"created,omitempty"`
-	Committed bool `json:"committed,omitempty"`
-	// Start says the undo also starts the stack after it commits the files; a reverse proxy that was removed must
-	// serve again.
-	Start bool `json:"start,omitempty"`
-}
-
 func stackCommand(step, name string, files []string) Command {
 	return Command{Argv: append([]string{step, name}, files...), Builtin: true}
+}
+
+// validStackArgs says argv is "<step> <recipe> <stack files...>".
+func validStackArgs(argv []string) bool {
+	return len(argv) > 1 && recipe.NamePattern.MatchString(argv[1]) &&
+		!slices.ContainsFunc(argv[2:], func(f string) bool { return !recipe.ValidStackFile(f) })
 }
 
 func runStackStep(c Command) error {
@@ -143,13 +137,11 @@ func runStackStep(c Command) error {
 		return runStackRelease(ctx)
 	}
 	bad := fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
-	if len(c.Argv) < 2 || !recipe.NamePattern.MatchString(c.Argv[1]) {
-		return bad
+	if c.Argv[0] == stepStackHold || c.Argv[0] == stepStackRestore {
+		return runStackUndoStep(c.Argv, bad)
 	}
-	for _, f := range c.Argv[2:] {
-		if !recipe.ValidStackFile(f) {
-			return bad
-		}
+	if !validStackArgs(c.Argv) {
+		return bad
 	}
 	files := stackPaths(c.Argv[1], c.Argv[2:])
 	ctx, cancel := context.WithTimeout(context.Background(), stackStepTimeout)
@@ -250,18 +242,26 @@ func stackHaltPlan(name string, files []string) Plan {
 
 // stackConfigureParts rewrites the files of the stack from the new settings and lets the deploy service commit
 // them; the stack then rolls out again by itself. The first part only holds the undo, which commits the files as
-// the undo puts them back.
+// they were committed before.
 func stackConfigureParts(rec recipe.Recipe, st recipe.Stack, values map[string]string, files *recipeFiles) ([]recipePart, error) {
 	writes, err := files.stepParts(st, values)
 	if err != nil {
 		return nil, err
 	}
 	names := stackNames(st)
-	head := Plan{Capture: func(context.Context) (json.RawMessage, error) {
-		return json.Marshal(stackHeadState{Recipe: rec.Name, Files: names})
+	before := stackHeadState{Recipe: rec.Name, Files: names, RoutesStay: !turnsLabels(rec.Name, values)}
+	head := Plan{Capture: func(ctx context.Context) (json.RawMessage, error) {
+		if err := before.readCommitted(ctx); err != nil {
+			return nil, err
+		}
+		return json.Marshal(before)
 	}}
+	commit := stackCommitPart(rec.Name, names)
+	commit.plan.Capture = func(context.Context) (json.RawMessage, error) {
+		return json.Marshal(stackHeadState{Recipe: rec.Name, Uncommitted: before.Uncommitted})
+	}
 	parts := append([]recipePart{{partStackHead, head}}, writes...)
-	parts = append(parts, labelsCommitPart(stackCommitPart(rec.Name, names), rec.Name, names, values))
+	parts = append(parts, labelsCommitPart(commit, rec.Name, names, values))
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
 	}
@@ -302,7 +302,13 @@ func stackAddPart(name string, files []string, run *stackRun, enable bool) recip
 			if err := run.inspectDir(name); err != nil {
 				return nil, err
 			}
-			return json.Marshal(stackHeadState{Recipe: name, Files: files, Created: run.created})
+			st := stackHeadState{Recipe: name, Files: files, Created: run.created}
+			if !run.needAdd {
+				if err := st.readCommitted(ctx); err != nil {
+					return nil, err
+				}
+			}
+			return json.Marshal(st)
 		},
 		Check: func(ctx context.Context) error {
 			if bound, err := stackService.Bound(ctx, recipe.StackRoot); err != nil || !bound {
@@ -402,54 +408,6 @@ func stackPaths(name string, files []string) []string {
 	return out
 }
 
-// inverseStack is the undo of the parts that only the Stack block has.
-func inverseStack(ps recipePartState) (Plan, error) {
-	switch ps.Kind {
-	case partStackFolder:
-		if string(ps.State) == noFileState {
-			return Plan{}, nil
-		}
-		return inverseCreateFolder(ps.State)
-	case partStackCommit, partStackSecrets:
-		return Plan{}, nil
-	case partStackFiles:
-		return inverseStackFiles(ps.State)
-	}
-	var st stackHeadState
-	if err := decodeState(ps.State, &st); err != nil {
-		return Plan{}, err
-	}
-	if !recipe.NamePattern.MatchString(st.Recipe) {
-		return Plan{}, errors.New("the recorded state of the stack is not usable")
-	}
-	if ps.Kind == partStackHalt {
-		if !st.Committed {
-			return Plan{}, nil
-		}
-		return Plan{Sentence: "Stop the stack " + st.Recipe + " through the deploy service, if it runs.",
-			Commands: []Command{stackCommand(stepStackStop, st.Recipe, nil)}}, nil
-	}
-	plan := Plan{}
-	if len(st.Files) > 0 {
-		plan.Sentence = "Let the deploy service commit the files of the stack " + st.Recipe + " as they are now, so that the " +
-			"repository matches the folder again. A stack that is put back stays stopped until 'qhost stack start'."
-		plan.Commands = []Command{stackCommand(stepStackCommit, st.Recipe, st.Files)}
-		if p, ok := proxyOf(st.Recipe); ok {
-			plan.Sentence += " Where the proxy is back, the files of the routes are written from the list of routes as it is now." + p.differing()
-			plan.Commands = []Command{proxyRoutesCommand(verbProxy, p, st.Files)}
-		}
-	}
-	if st.Start {
-		plan.Sentence += " Start the stack " + st.Recipe + " with a run of the deploy service."
-		plan.Commands = append(plan.Commands, stackCommand(stepStackStart, st.Recipe, nil))
-	}
-	if st.Created {
-		plan.Sentence += " Release the source " + recipe.StackRoot + " and remove its folder if nothing but its .git is in it, because this change made it."
-		plan.Commands = append(plan.Commands, Command{Argv: []string{stepStackRelease}, Builtin: true})
-	}
-	return plan, nil
-}
-
 // runStackRelease unbinds the source and removes its folder, unless something but .git is in it.
 func runStackRelease(ctx context.Context) error {
 	root := recipe.StackRoot
@@ -463,7 +421,12 @@ func runStackRelease(ctx context.Context) error {
 	if len(entries) != 1 || entries[0].Name() != ".git" || !entries[0].IsDir() {
 		return nil
 	}
-	if err := stackService.Release(ctx, root); err != nil {
+	// A source that is not bound yet, or not any more, has nothing to release.
+	bound, err := stackService.Bound(ctx, root)
+	if err == nil && bound {
+		err = stackService.Release(ctx, root)
+	}
+	if err != nil {
 		return err
 	}
 	// The file steps never write in a .git folder, so the folder this change made is taken away here: only .git

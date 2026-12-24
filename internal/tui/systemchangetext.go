@@ -26,6 +26,7 @@ const (
 	textJrnFailed      kittui.TextID = "journal.failed"
 	textJrnRestored    kittui.TextID = "journal.restored"
 	textJrnUndone      kittui.TextID = "journal.undone"
+	textJrnNotRestored kittui.TextID = "journal.notrestored"
 	textUndoPossible   kittui.TextID = "journal.undopossible"
 	textJournalUndo    kittui.TextID = "journal.undo"
 	textNoUndoUndone   kittui.TextID = "journal.noundo.undone"
@@ -36,6 +37,10 @@ const (
 	textAskUndo        kittui.TextID = "ask.undo"
 	textUndoNote       kittui.TextID = "host.undonote"
 	textUndoDone       kittui.TextID = "host.undodone"
+
+	textHostNotRestored  kittui.TextID = "host.notrestored"
+	textNotRestoredAgain kittui.TextID = "host.notrestored.again"
+	textNotRestoredEnded kittui.TextID = "host.notrestored.ended"
 
 	textLogReading      kittui.TextID = "hostlog.reading"
 	textLogEmpty        kittui.TextID = "hostlog.empty"
@@ -80,6 +85,7 @@ func changesEnglish() map[kittui.TextID]string {
 		textJrnFailed:      "failed",
 		textJrnRestored:    "restored",
 		textJrnUndone:      "undone",
+		textJrnNotRestored: "failed, not reverted",
 		textUndoPossible:   "possible",
 		textJournalUndo:    "Undo: %s",
 		textNoUndoUndone:   "This change was undone already.",
@@ -90,6 +96,10 @@ func changesEnglish() map[kittui.TextID]string {
 		textAskUndo:        "Undo the change: %s",
 		textUndoNote:       "Runs with sudo and goes into the journal. The undo itself cannot be undone.",
 		textUndoDone:       "Journal entry %s. An undo is not undone.",
+
+		textHostNotRestored:  "Failed, the change is not reverted: %s",
+		textNotRestoredAgain: "The change is not reverted. It is tried once more at %s. To revert it now, run sudo qhost host undo %s.",
+		textNotRestoredEnded: "The change is not reverted and no further attempt follows. Run sudo qhost host undo %s.",
 
 		textLogReading:   "Reading the action log...",
 		textLogEmpty:     "The action log holds no entry yet.",
@@ -134,6 +144,7 @@ func changesGerman() map[kittui.TextID]string {
 		textJrnFailed:      "fehlgeschlagen",
 		textJrnRestored:    "zurückgesetzt",
 		textJrnUndone:      "rückgängig gemacht",
+		textJrnNotRestored: "fehlgeschlagen, nicht zurückgenommen",
 		textUndoPossible:   "möglich",
 		textJournalUndo:    "Rückgängig: %s",
 		textNoUndoUndone:   "Diese Änderung wurde schon rückgängig gemacht.",
@@ -144,6 +155,10 @@ func changesGerman() map[kittui.TextID]string {
 		textAskUndo:        "Änderung rückgängig machen: %s",
 		textUndoNote:       "Läuft mit sudo und steht im Journal. Das Rückgängigmachen selbst lässt sich nicht rückgängig machen.",
 		textUndoDone:       "Journaleintrag %s. Ein Rückgängigmachen wird nicht rückgängig gemacht.",
+
+		textHostNotRestored:  "Fehlgeschlagen, die Änderung ist nicht zurückgenommen: %s",
+		textNotRestoredAgain: "Die Änderung ist nicht zurückgenommen. Um %s wird es einmal erneut versucht. Sofort zurücknehmen: sudo qhost host undo %s.",
+		textNotRestoredEnded: "Die Änderung ist nicht zurückgenommen, und es folgt kein weiterer Versuch. Führe sudo qhost host undo %s aus.",
 
 		textLogReading:   "Das Aktionsprotokoll wird gelesen...",
 		textLogEmpty:     "Das Aktionsprotokoll enthält noch keinen Eintrag.",

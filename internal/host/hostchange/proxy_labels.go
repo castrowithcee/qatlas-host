@@ -23,16 +23,34 @@ func (p proxy) routeFormat() routes.Format {
 	return p.format
 }
 
+// turnsLabels says that the settings turn the labels of the stacks on or off, for which the files of the routes change.
+func turnsLabels(name string, values map[string]string) bool {
+	p, ok := proxyOf(name)
+	return ok && p.recipe == recipe.TraefikRecipeName && (values[recipe.StackLabels] == "on") != p.readsLabels()
+}
+
 // labelsCommitPart turns the part that commits new settings of the proxy into the one that also writes the files of the
 // routes anew, where the settings turn the labels of the stacks on or off: with labels, a route takes second place for
-// the same domain. Any other setting leaves those files alone.
+// the same domain. Any other setting leaves those files alone. A file of a route with a change that is not committed
+// refuses it, because the undo writes the file from the list of routes as well.
 func labelsCommitPart(commit recipePart, name string, files []string, values map[string]string) recipePart {
-	p, ok := proxyOf(name)
-	if !ok || p.recipe != recipe.TraefikRecipeName || (values[recipe.StackLabels] == "on") == p.readsLabels() {
+	if !turnsLabels(name, values) {
 		return commit
 	}
+	p, _ := proxyOf(name)
+	capture := commit.plan.Capture
 	commit.plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
-		return json.RawMessage("{}"), p.keepDiffering(ctx)
+		if err := p.keepDiffering(ctx); err != nil {
+			return nil, err
+		}
+		open, err := p.uncommittedRoutes(ctx)
+		if err == nil {
+			err = refuseUncommitted(open)
+		}
+		if err != nil {
+			return nil, err
+		}
+		return capture(ctx)
 	}
 	next := "Traefik stops reading the labels of the stacks. Their services are reachable only through the routes of qhost then."
 	if values[recipe.StackLabels] == "on" {

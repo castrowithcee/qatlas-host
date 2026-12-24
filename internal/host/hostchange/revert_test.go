@@ -425,24 +425,34 @@ func TestFailedTakeBackOfAnUnfinishedChangeDoesNotRepeatIt(t *testing.T) {
 
 // A take-back that finds nothing to undo ends the deadline, so that the same change can run again.
 func TestRefusedTakeBackOfAnUnfinishedChangeDoesNotHoldBackTheNext(t *testing.T) {
-	w, r, _ := restoreFirewallFixture(t, fwUFW, fwUFW)
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
-	if _, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"9444", "tcp", "demo admin panel"}, nil); err != nil {
+	f := newFileFixture(t)
+	p := filepath.Join(f.root, "app.conf")
+	now := f.runner.Now
+	e := writeStopped(t, f, p, "planned\n")
+	if err := os.Remove(f.keyPath()); err != nil {
 		t.Fatal(err)
 	}
-	before := files(t, w.root)
-	r.RevertAfter = 10 * time.Minute
-	args := []string{"9444", "tcp"}
-	if !stopAt(r, 0, func() { _, _ = r.Apply(t.Context(), ActionFirewallClose, args, nil) }) {
-		t.Fatal("not stopped")
-	}
-	e, now := newest(t, r), r.Now
-	r.Now = func() time.Time { return e.RevertAt }
-	if _, err := r.RevertDue(t.Context(), e.ID); !isRefused(err, "already open") || files(t, w.root) != before {
+	if _, err := f.runner.RevertDue(t.Context(), e.ID); !isRefused(err, "is missing") || content(t, p) != "planned\n" {
 		t.Fatalf("take-back: %v", err)
 	}
-	r.Now = now
-	if res, err := r.Apply(t.Context(), ActionFirewallClose, args, nil); err != nil || res.Entry.Result != ResultApplied {
-		t.Errorf("the next run: %+v %v", res.Entry, err)
+	f.runner.Now = now
+	if res := f.apply(t, ActionFileWrite, p, "again\n"); res.Entry.Result != ResultApplied {
+		t.Errorf("the next run: %+v", res.Entry)
+	}
+}
+
+// A take-back at the deadline of a change that never began is no failure and says that nothing was to be done.
+func TestTakeBackWithoutWorkIsNoFailure(t *testing.T) {
+	for action, want := range map[string]string{"firewall.close, ufw": "is as it was before", "file.rename": "nothing to take back"} {
+		h := cutHosts()[action](t)
+		before := h.state(t)
+		if !stopAt(h.r, 0, func() { h.apply(t) }) {
+			t.Fatal("not stopped")
+		}
+		e := newest(t, h.r)
+		h.r.Now = func() time.Time { return e.RevertAt.Add(time.Second) }
+		if res := takeBackNow(t, h.r, e.ID); !strings.Contains(res.Entry.Sentence, want) || res.Entry.Error != "" || h.state(t) != before {
+			t.Errorf("%s: %+v", action, res.Entry)
+		}
 	}
 }

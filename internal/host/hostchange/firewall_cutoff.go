@@ -20,6 +20,9 @@ func (c *firewallChange) recordWrites(ctx context.Context) {
 	if c.st.Reasons != nil {
 		c.st.Reasons.writes(ctx, c.wantReasons)
 	}
+	if c.st.Table != nil {
+		c.st.Table.writes(ctx, c.wantTable)
+	}
 }
 
 // settleFiles completes the files of a change that did not finish.
