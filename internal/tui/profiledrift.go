@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -40,11 +41,15 @@ func readDrift(ctx context.Context, src ProfileCompare) (map[string]control.Prof
 	if err != nil {
 		return nil, err.Error()
 	}
-	drift := make(map[string]control.ProfileDrift, len(res.Blocks))
-	for _, d := range res.Blocks {
+	return driftByBlock(res.Blocks), ""
+}
+
+func driftByBlock(blocks []control.ProfileDrift) map[string]control.ProfileDrift {
+	drift := make(map[string]control.ProfileDrift, len(blocks))
+	for _, d := range blocks {
 		drift[d.Block] = d
 	}
-	return drift, ""
+	return drift
 }
 
 // driftTexts are the differences the interface knows in both languages; any other is shown as the host service names it.
@@ -59,15 +64,16 @@ func (m *Model) driftLines(block string, width int) []string {
 		return nil
 	}
 	t := m.text
-	text, style := kittui.Escape(d.Message), kittui.StyleHint
+	text, style, notes := kittui.Escape(d.Message), kittui.StyleHint, ""
+	if block == "firewall" && (d.Status == string(profile.StatusFits) || d.Status == string(profile.StatusDiffers)) {
+		text, notes = m.firewallDrift(d.Message)
+	}
 	switch profile.Status(d.Status) {
 	case profile.StatusFits:
 		text, style = t.Lookup(textDriftFits), kittui.StyleOK
 	case profile.StatusDiffers:
-		if id, known := driftTexts[d.Message]; known {
-			text = t.Lookup(id)
-		} else if block == "recipes" || block == "areas" {
-			text = m.namedDrift(d.Message)
+		if block != "firewall" {
+			text = m.differs(block, d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
 		if len(d.Steps) == 0 {
@@ -75,15 +81,31 @@ func (m *Model) driftLines(block string, width int) []string {
 		}
 	case profile.StatusNeedsRoot:
 		text = t.Lookup(textDriftNeedsRoot)
-	case profile.StatusUnsupported:
-		text = t.Lookup(textDriftUnsupported)
 	case profile.StatusUnread:
 		text, style = t.Lookup(textDriftUnread, text), kittui.StyleWarn
 	}
-	return m.wrapped(detailIndent+2, style, text, width)
+	lines := m.wrapped(detailIndent+2, style, text, width)
+	if notes != "" {
+		lines = append(lines, m.wrapped(detailIndent+2, kittui.StyleHint, notes, width)...)
+	}
+	return lines
 }
 
-// namedDrift translates the differences that end in a name, of recipes and areas; the reason why a recipe has no step
+// differs translates the differences of every building block but the firewall.
+func (m *Model) differs(block, message string) string {
+	if id, known := driftTexts[message]; known {
+		return m.text.Lookup(id)
+	}
+	switch block {
+	case "admin", "recipes", "areas":
+		return m.namedDrift(message)
+	case "ssh":
+		return m.sshDrift(message)
+	}
+	return kittui.Escape(message)
+}
+
+// namedDrift translates the differences that end in a name or key, of admin, recipes and areas; the reason why a recipe has no step
 // is left to the Software page.
 func (m *Model) namedDrift(message string) string {
 	parts := strings.Split(message, "; ")
@@ -91,7 +113,9 @@ func (m *Model) namedDrift(message string) string {
 		parts[i] = kittui.Escape(p)
 		for prefix, id := range map[string]kittui.TextID{profile.RecipeMissing: textDriftRecipeMissing,
 			profile.RecipeForeign: textDriftRecipeForeign, profile.RecipeByHand: textDriftRecipeByHand,
-			profile.AreaOff: textDriftAreaOff, profile.AreaNeedsDocker: textDriftAreaDocker} {
+			profile.AreaOff: textDriftAreaOff, profile.AreaNeedsDocker: textDriftAreaDocker,
+			profile.AdminUserMissing: textDriftAdminMissing, profile.AdminRightMissing: textDriftAdminRight,
+			profile.AdminKeyMissing: textDriftAdminKey, profile.AdminByHand: textDriftAdminByHand} {
 			if name, ok := strings.CutPrefix(p, prefix); ok {
 				name, _, _ = strings.Cut(name, " (")
 				parts[i] = m.text.Lookup(id, kittui.Escape(name))
@@ -118,27 +142,57 @@ func (m *Model) askDrift() tea.Cmd {
 	if !ok {
 		return nil
 	}
+	if len(m.rev.list) > 0 {
+		// A change that runs could hold up the take-back of the one that waits.
+		m.warn(m.text.Lookup(textDriftOrderOpen))
+		return m.readRevert()
+	}
+	if step.Password {
+		m.openDriftPassword(b, step)
+		return nil
+	}
 	var brings []recipe.Recipe
 	if step.Action == hostchange.ActionRecipeInstall && len(step.Args) > 0 {
 		rec, _ := recipes.Default().Get(step.Args[0])
 		brings = append(brings, rec)
 	}
+	return m.withRecipesOver(brings, func(over []kittui.DialogLine) tea.Cmd {
+		m.askDriftStep(b, step, "", nil, over...)
+		return nil
+	})
+}
+
+// askDriftStep asks for one step; password is that of a step that needs one and f the form that took it. more ends what
+// the question says first.
+func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, password string, f *settingsForm, more ...kittui.DialogLine) bool {
 	t := m.text
-	lead := []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}}
+	what := textWhatDrift
+	if m.set.profilePage.byRoot && m.euid() != 0 {
+		what = textWhatDriftRoot
+	}
+	lead := []kittui.DialogLine{{Text: t.Lookup(what), Style: kittui.StyleHint}}
 	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
-	return m.withRecipesOver(brings, func(over []kittui.DialogLine) tea.Cmd {
-		m.askHost(hostAsk{id: step.Action, args: step.Args,
-			question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
-			lead:     append(lead, over...),
-			then: func(bool) tea.Cmd {
-				// A step can show or hide an area of the interface.
-				m.readChoice()
-				return m.loadPage(true)
-			}}, nil)
-		return nil
-	})
+	lead = append(append(lead, m.stepKeyLines(step)...), more...)
+	secret, err := profilehost.Input(profileStep(step), []byte(password))
+	if err != nil {
+		m.failure = t.Lookup(kittui.TextError, err.Error())
+		return false
+	}
+	a := hostAsk{id: step.Action, args: step.Args, secret: secret,
+		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
+		lead:     lead,
+		then:     func(bool) tea.Cmd { return m.matched() }}
+	m.sshStep(step, &a)
+	m.firewallStep(step, &a)
+	if password != "" {
+		a.mask = [][]byte{[]byte(password)}
+	}
+	if b.Block == "admin" {
+		a.note = t.Lookup(textHostPowerNote)
+	}
+	return m.askHost(a, f)
 }
 
 // profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.
@@ -165,7 +219,6 @@ const (
 	textDriftDiffers            kittui.TextID = "drift.differs"
 	textDriftShownOnly          kittui.TextID = "drift.shownonly"
 	textDriftNeedsRoot          kittui.TextID = "drift.needsroot"
-	textDriftUnsupported        kittui.TextID = "drift.unsupported"
 	textDriftUnread             kittui.TextID = "drift.unread"
 	textDriftNoAnswer           kittui.TextID = "drift.noanswer"
 	textDriftUpdatesOff         kittui.TextID = "drift.updates.off"
@@ -189,8 +242,7 @@ func profileDriftEnglish() map[kittui.TextID]string {
 		textDriftFits:               "The host matches.",
 		textDriftDiffers:            "The host differs: %s.",
 		textDriftShownOnly:          "Qatlas Host only shows this and has no change for it.",
-		textDriftNeedsRoot:          "Only root can read this: sudo qhost profile compare compares it.",
-		textDriftUnsupported:        "Qatlas Host cannot compare this building block yet.",
+		textDriftNeedsRoot:          "Only root can read this. Compare with sudo to see it.",
 		textDriftUnread:             "Not compared: %s",
 		textDriftNoAnswer:           "The host service did not compare the profiles with the host: %s",
 		textDriftUpdatesOff:         "automatic updates are off",
@@ -215,8 +267,7 @@ func profileDriftGerman() map[kittui.TextID]string {
 		textDriftFits:               "Der Host stimmt überein.",
 		textDriftDiffers:            "Der Host weicht ab: %s.",
 		textDriftShownOnly:          "Qatlas Host zeigt das nur an und hat keine Änderung dafür.",
-		textDriftNeedsRoot:          "Das kann nur root lesen: sudo qhost profile compare vergleicht es.",
-		textDriftUnsupported:        "Diesen Baustein kann Qatlas Host noch nicht vergleichen.",
+		textDriftNeedsRoot:          "Das kann nur root lesen. Vergleiche mit sudo, um es zu sehen.",
 		textDriftUnread:             "Nicht verglichen: %s",
 		textDriftNoAnswer:           "Der Host-Dienst hat die Profile nicht mit dem Host verglichen: %s",
 		textDriftUpdatesOff:         "automatische Updates sind aus",

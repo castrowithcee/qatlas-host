@@ -16,10 +16,13 @@ install        scenario_host_service
 install        scenario_host_changes
 profiles       scenario_profiles
 profiles       scenario_profile_source
+profiles       scenario_profile_ssh
+profiles       scenario_profile_firewall
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
 firewalld      scenario_firewalld_ssh
+firewalld      scenario_firewalld_profile
 firewalld-containers scenario_firewalld_containers
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes

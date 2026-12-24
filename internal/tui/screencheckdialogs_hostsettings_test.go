@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
@@ -42,6 +43,11 @@ func settingsDialogCases() []screenCase {
 		{id: "title:title.profileremove", window: true, open: profilesOpen(&fakeProfileSource{}, []profile.Layer{profile.LayerRole}, "d")},
 		{id: "title:title.profilesource", window: true, open: profilesOpen(&fakeProfileSource{}, nil, "b")},
 		{id: "title:title.profilesourceremove", window: true, open: profilesOpen(demoSourceState(), nil, "z")},
+		{id: "title:title.driftpassword", window: true, open: func(t *testing.T, m *Model) {
+			profilesOpen(&fakeProfileSource{}, nil)(t, m)
+			m.openDriftPassword(profile.Source{Block: "admin", Layer: profile.LayerBase},
+				control.ProfileStep{Action: hostchange.ActionUserCreate, Args: []string{"demo-user", hostchange.OptionAdmin}, Password: true})
+		}},
 		{id: "title:title.profiletake", window: true, open: profilesOpen(demoSourceState(), nil, "E")},
 	}
 }

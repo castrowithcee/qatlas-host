@@ -11,9 +11,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
-// The reason actions keep why a port is open when the firewall is one that qhost does not lead: such a firewall has no
-// comment per rule, so the reason goes into hostfirewall.ReasonsFile. They write only that file and never touch the
-// firewall. When qhost leads ufw the reason is the comment of the rule, set by firewall.open, and these refuse.
+// The reason actions keep why a port is open when the firewall has no comment per rule, as firewalld or one that qhost
+// does not lead: the reason goes into hostfirewall.ReasonsFile, and the firewall is not touched. When qhost leads ufw the
+// reason is the comment of the rule: firewall.open sets it, firewall.reason-set changes it for a port that is open
+// (firewall_reason_ufw.go), and firewall.reason-remove refuses.
 const (
 	// ActionFirewallReasonSet is "firewall.reason-set <port> <tcp|udp> <reason>", which also changes a reason.
 	ActionFirewallReasonSet = "firewall.reason-set"
@@ -26,7 +27,7 @@ const reasonsDir = "/etc/qhost"
 
 // RegisterFirewallReasonActions adds the reason actions, reading the host through h.
 func RegisterFirewallReasonActions(r *Registry, h FirewallHost) error {
-	if err := r.Register(Definition{ID: ActionFirewallReasonSet, Plan: h.planReason(true), Inverse: h.inverseReason, CutOff: cutOff(cutOffReason)}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallReasonSet, Plan: h.planReason(true), Inverse: h.inverseReason, CutOff: h.cutOffReasonSet}); err != nil {
 		return err
 	}
 	return r.Register(Definition{ID: ActionFirewallReasonRemove, Plan: h.planReason(false), Inverse: h.inverseReason, CutOff: cutOff(cutOffReason)})
@@ -64,6 +65,9 @@ func (h FirewallHost) planReason(set bool) func([]string, []byte) (Plan, error) 
 		if set {
 			if st.Reason, err = checkFirewallReason(args[2]); err != nil {
 				return Plan{}, err
+			}
+			if h.ufwReasons() {
+				return h.planReasonUFW(port, proto, st.Reason), nil
 			}
 			sentence = fmt.Sprintf("Save the reason %q for port %d (%s) in %s, because the firewall of this host has no comment per rule. "+
 				"The firewall itself is not changed. Undo writes the file back as it was.", st.Reason, port, proto, hostfirewall.ReasonsFile)
@@ -103,7 +107,7 @@ func (c *reasonChange) commands(content []byte) []Command {
 func (c *reasonChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if hostfirewall.UFWEnabled(ctx, c.h.Env) && !hostfirewall.PleskLeads(c.h.Env.FS) {
 		return nil, Refusef("qhost leads ufw on this host, and there the reason of a port is the comment of its ufw rule: "+
-			"open the port with %s, which sets it", ActionFirewallOpen)
+			"%s and %s set it, and every open port keeps one", ActionFirewallOpen, ActionFirewallReasonSet)
 	}
 	if _, err := os.Stat(c.h.Root + reasonsDir); err != nil {
 		return nil, Refusef("%s does not exist; qhost does not create it", reasonsDir)
@@ -145,6 +149,9 @@ func cutOffReason(_ context.Context, st *reasonState) error { return st.File.set
 
 // inverseReason writes the recorded file back, or removes it when the change created it, only while it is unchanged since.
 func (h FirewallHost) inverseReason(prev json.RawMessage) (Plan, error) {
+	if plan, ok, err := h.inverseReasonUFW(prev); ok {
+		return plan, err
+	}
 	var st reasonState
 	if err := decodeState(prev, &st); err != nil {
 		return Plan{}, err

@@ -12,7 +12,7 @@ import (
 
 // demoBlock differs from every host; steps are what it plans.
 type demoBlock struct {
-	adminBlock
+	updatesBlock
 	name  string
 	steps []Step
 	fail  error
@@ -57,8 +57,8 @@ func TestASetupSomeoneElseLeadsIsShownAndNotPlanned(t *testing.T) {
 	var reads int
 	known := []Block{demoBlock{name: "foreign", reads: &reads}, demoBlock{name: "own", steps: []Step{{Action: "demo.fix"}}, reads: &reads},
 		demoBlock{name: "broken", fail: errors.New("demo failure"), reads: &reads}}
-	d := compareWanted(context.Background(), demoWanted("foreign", "own", "broken", "later"), Env{}, known)
-	want := []Status{StatusDiffers, StatusDiffers, StatusUnread, StatusUnsupported}
+	d := compareWanted(context.Background(), demoWanted("foreign", "own", "broken"), Env{}, known)
+	want := []Status{StatusDiffers, StatusDiffers, StatusUnread}
 	for i, s := range want {
 		if d[i].Status != s {
 			t.Errorf("%s: %s, want %s", d[i].Block, d[i].Status, s)
