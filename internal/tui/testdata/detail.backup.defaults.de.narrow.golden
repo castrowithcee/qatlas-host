@@ -12,7 +12,7 @@
 > Backups für diesen Stack ║ an                                              ▾ ║
                            ╚═══════════════════════════════════════════════════╝
                            aus stoppt die automatischen Backups dieses Stacks   
-                           vor einem Lauf; die Listen unten bleiben erhalten    
+                           vor einem Lauf. Die Listen unten bleiben erhalten    
                            ╭───────────────────────────────────────────────────╮
   Datenordner              │ keine                                             │
                            ╰───────────────────────────────────────────────────╯

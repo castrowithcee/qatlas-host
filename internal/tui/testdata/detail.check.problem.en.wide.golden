@@ -20,7 +20,7 @@
                               ╔════════════════════════════════════════════════════════════════════════════════════════╗
 > Expected status             ║ 999_                                                                                   ║
                               ╚════════════════════════════════════════════════════════════════════════════════════════╝
-                              The HTTP status the address must answer, 100 to 599; 200 by default.                      
+                              The HTTP status the address must answer, 100 to 599. The default is 200.                  
                               [!] The status is a whole number from 100 to 599. - Correct the field.                    
                               ╭────────────────────────────────────────────────────────────────────────────────────────╮
   Ready within                │ 5m                                                                                     │

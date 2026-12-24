@@ -28,8 +28,8 @@ func CaddyRecipe() recipe.Recipe {
 		Name:  recipe.CaddyRecipeName,
 		Title: recipe.Text{EN: "Caddy", DE: "Caddy"},
 		Summary: recipe.Text{
-			EN: "A reverse proxy as a container (Caddy) that sends each domain to one of your apps over HTTPS, with certificates from Let's Encrypt. qhost writes the routes and has Caddy reload them; the proxy gets no access to Docker. An alternative to Traefik: both serve the same routes.",
-			DE: "Ein Reverse-Proxy als Container (Caddy), der jede Domain per HTTPS zu einer Ihrer Apps leitet, mit Zertifikaten von Let's Encrypt. qhost schreibt die Routen und lässt Caddy sie neu laden, der Proxy bekommt keinen Zugriff auf Docker. Eine Alternative zu Traefik: beide bedienen dieselben Routen.",
+			EN: "A reverse proxy as a container (Caddy) that sends each domain to one of your apps over HTTPS, with certificates from Let's Encrypt. Qatlas Host writes the routes and has Caddy reload them. The proxy gets no access to Docker. An alternative to Traefik: both serve the same routes.",
+			DE: "Ein Reverse-Proxy als Container (Caddy), der jede Domain per HTTPS zu einer Ihrer Apps leitet, mit Zertifikaten von Let's Encrypt. Qatlas Host schreibt die Routen und lässt Caddy sie neu laden, der Proxy bekommt keinen Zugriff auf Docker. Eine Alternative zu Traefik: beide bedienen dieselben Routen.",
 		},
 		Settings: []recipe.Setting{
 			{Key: "acme-email", Kind: tui.FieldText, Valid: checkACMEEmail,

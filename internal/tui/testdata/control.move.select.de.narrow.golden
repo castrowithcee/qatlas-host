@@ -8,7 +8,7 @@
                                                                                 
       STACK  ZUSTAND   ENGINE          VERSION                                  
       ──────────────────────────────────────────────────────────────────────────
-  [x] shop   gestört                   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update a…
+  [x] shop   gestört                   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update a…
 > [x] web    läuft                     1.2.3, Update auf 1.3.0                  
   [ ] blog   pausiert  rootless:alice                                           
   [ ] mail   gesperrt  rootless:alice  4.1                                      

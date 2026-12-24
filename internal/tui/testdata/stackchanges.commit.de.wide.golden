@@ -6,9 +6,10 @@
                             ╔═ Committen ══════════════════════════════════════════════════╗                            
   DATEI                    A║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
   ──────────────────────────║                                                              ║                            
-> demo-stack/.env          g║ qhost prüft, dass jeder Stack der Dateien noch lädt und kein ║                            
-  demo-stack/compose.yaml  g║ Secret mitgeht, committet sie, wie sie jetzt sind, und pusht ║                            
-                            ║ den Commit. Danach rollt der normale Lauf ihre Stacks aus.   ║                            
+> demo-stack/.env          g║ Qatlas Host prüft, dass jeder Stack der Dateien noch lädt    ║                            
+  demo-stack/compose.yaml  g║ und kein Secret mitgeht, committet sie, wie sie jetzt sind,  ║                            
+                            ║ und pusht den Commit. Danach rollt der normale Lauf ihre     ║                            
+                            ║ Stacks aus.                                                  ║                            
                             ║ demo-stack/.env                                              ║                            
                             ║ demo-stack/compose.yaml                                      ║                            
                             ║ $ sudo qhost source commit --head                            ║                            
@@ -17,8 +18,7 @@
                             ║   demo-stack/compose.yaml                                    ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
-  Ein Commit nimmt alle Date╚══════════════════════════════════════════════════════════════╝inem Bind-Mount, der Daten  
-  enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen               
+  Ein Commit nimmt alle Date║ y ja, mit sudo  n/esc/enter abbrechen                        ║inem Bind-Mount, der Daten  
+  enthält, gehören dem Host ╚══════════════════════════════════════════════════════════════╝eingebundenen               
   Konfigurationsordner gehören dazu.                                                                                    
 [ ? Hilfe ] [ k Aktionen ]                                                                                              

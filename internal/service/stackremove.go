@@ -106,7 +106,7 @@ func (s *removeService) handlePlan(ctx context.Context, raw json.RawMessage) (an
 		return nil, s.answer(a.Stack, err)
 	}
 	if snap, err := p.t.src.eng.Snapshot(); err == nil && snap.Active[a.Stack] != "" {
-		p.Blocked = append(p.Blocked, "a run or other work on the stack is under way; remove it when that has ended")
+		p.Blocked = append(p.Blocked, "a run or other work on the stack is under way. Remove it when that has ended")
 	}
 	out := p.StackRemovePlan
 	out.Entries, out.EntriesMore = capList(out.Entries)

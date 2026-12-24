@@ -231,7 +231,7 @@ func TestControlHostViewNamesCauseAndNextStep(t *testing.T) {
 		"host-key":       "Nothing was sent",
 		"rejected":       "removed the access of this control station",
 		"no-connection":  "firewall",
-		"invalid-answer": "another version of qhost",
+		"invalid-answer": "another version of Qatlas Host",
 		"timeout":        "did not answer in time",
 		"strange":        "does not know: strange",
 	}

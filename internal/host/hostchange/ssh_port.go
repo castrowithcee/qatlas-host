@@ -40,12 +40,12 @@ const (
 // What a person must know before changing the port, in both languages.
 var (
 	SSHPortProviderNote = hostservices.Note{
-		EN: "A firewall of your provider, for example in its web panel, is outside this host, and qhost can neither see nor change it: open the new port there too before you log in on it, or the login fails and the change is taken back at its deadline.",
-		DE: "Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und qhost kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird nach ihrer Frist zurückgenommen.",
+		EN: "A firewall of your provider, for example in its web panel, is outside this host, and Qatlas Host can neither see nor change it: open the new port there too before you log in on it, or the login fails and the change is taken back at its deadline.",
+		DE: "Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und Qatlas Host kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird nach ihrer Frist zurückgenommen.",
 	}
 	SSHPortForeignFirewallNote = hostservices.Note{
-		EN: "qhost does not lead the firewall of this host, it leads ufw and firewalld only: open the new port in that firewall yourself before you log in on it, and close the old port there afterwards.",
-		DE: "qhost führt die Firewall dieses Hosts nicht, es führt nur ufw und firewalld: Gib den neuen Port dort selbst frei, bevor du dich darüber anmeldest, und schließe den alten Port danach dort.",
+		EN: "Qatlas Host does not lead the firewall of this host, it leads ufw and firewalld only: open the new port in that firewall yourself before you log in on it, and close the old port there afterwards.",
+		DE: "Qatlas Host führt die Firewall dieses Hosts nicht, es führt nur ufw und firewalld: Gib den neuen Port dort selbst frei, bevor du dich darüber anmeldest, und schließe den alten Port danach dort.",
 	}
 )
 

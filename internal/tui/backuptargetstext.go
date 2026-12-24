@@ -97,7 +97,7 @@ var backupTexts = map[kittui.TextID][2]string{
 	textBkExplain: {
 		"The backups of this host go to these targets, each with restic or borg. Setting up a target creates its repository there " +
 			"and shows its key once: keep the key off this host, or the backups cannot be read once the host is lost. The list holds " +
-			"no secret; the key and the access to each target are encrypted on this host with systemd-creds. The tool of the " +
+			"no secret. The key and the access to each target are encrypted on this host with systemd-creds. The tool of the " +
 			"target must be installed: sudo qhost software install restic --confirm, or borg instead of restic.",
 		"Die Backups dieses Hosts gehen an diese Ziele, je mit restic oder borg. Beim Einrichten eines Ziels entsteht dort sein " +
 			"Repository, und sein Schlüssel erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die Backups " +
@@ -133,9 +133,9 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Werkzeug",
 	},
 	textHintBkTool: {
-		"restic works with every kind. borg works with a folder or an SFTP server; an SFTP server then needs borg " +
+		"restic works with every kind. borg works with a folder or an SFTP server. An SFTP server then needs borg " +
 			"installed (borg serve). left and right change it.",
-		"restic geht mit jeder Art. borg geht mit einem Ordner oder einem SFTP-Server; der SFTP-Server braucht dann " +
+		"restic geht mit jeder Art. borg geht mit einem Ordner oder einem SFTP-Server. Der SFTP-Server braucht dann " +
 			"borg (borg serve). Links und rechts wechseln es.",
 	},
 	textBkToolRestic: {"restic", "restic"},
@@ -237,7 +237,7 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Backup-Ziel %s",
 	},
 	textLeadBkAccess: {
-		"Where the tool keeps the repository and how this host logs in. Secret fields are never shown; they are " +
+		"Where the tool keeps the repository and how this host logs in. Secret fields are never shown. They are " +
 			"encrypted on this host and never written in plain text.",
 		"Wo das Werkzeug das Repository ablegt und wie sich dieser Host anmeldet. Geheime Felder werden nie angezeigt, " +
 			"auf diesem Host verschlüsselt und nie im Klartext gespeichert.",
@@ -279,7 +279,7 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Privater SSH-Schlüssel",
 	},
 	textHintBkPrivateKey: {
-		"Paste the private key without passphrase; its public key must be in the authorized keys on the server.",
+		"Paste the private key without passphrase. Its public key must be in the authorized keys on the server.",
 		"Füge den privaten Schlüssel ohne Passphrase ein. Sein öffentlicher Schlüssel muss auf dem Server hinterlegt sein.",
 	},
 	textHintBkSFTPPassword: {
@@ -339,7 +339,7 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Optionaler Benutzer des REST-Servers.",
 	},
 	textHintBkRESTPassword: {
-		"Password of the user; needed with a user.",
+		"Password of the user. Needed with a user.",
 		"Passwort des Benutzers, nötig mit einem Benutzer.",
 	},
 	textTitleBkKey: {
@@ -348,8 +348,8 @@ var backupTexts = map[kittui.TextID][2]string{
 	},
 	textLeadBkKey: {
 		"Save this key now, away from this host: in a password manager or on paper. Without it nobody can read the " +
-			"backups once the host is lost. It is shown only now; later only with sudo. Type its last group to confirm that you " +
-			"saved it; only then is the target set up.",
+			"backups once the host is lost. It is shown only now, and later only with sudo. Type its last group to confirm that you " +
+			"saved it. Only then is the target set up.",
 		"Sichere diesen Schlüssel jetzt außerhalb dieses Hosts: in einem Passwortmanager oder auf Papier. Ohne ihn " +
 			"kann niemand die Backups lesen, wenn der Host verloren ist. Er erscheint nur jetzt, später nur mit sudo. Tippe seine " +
 			"letzte Gruppe ab, um zu bestätigen, dass du ihn gesichert hast. Erst dann wird das Ziel eingerichtet.",
@@ -397,7 +397,7 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Das Backup-Ziel %s unter %s von diesem Host entfernen.",
 	},
 	textWhatBkRemove: {
-		"Runs with sudo. The encrypted key and access are deleted from this host and cannot be brought back. The repository at the target stays with its backups; from then on only the key you saved opens it.",
+		"Runs with sudo. The encrypted key and access are deleted from this host and cannot be brought back. The repository at the target stays with its backups. From then on only the key you saved opens it.",
 		"Läuft mit sudo. Der verschlüsselte Schlüssel und Zugang werden von diesem Host gelöscht und lassen sich nicht zurückholen. Das Repository am Ziel bleibt mit seinen Backups erhalten, öffnen lässt es sich danach nur mit dem Schlüssel, den du gesichert hast.",
 	},
 	textTitleBkShowKey: {

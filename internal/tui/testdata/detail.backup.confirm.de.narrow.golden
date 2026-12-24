@@ -12,7 +12,7 @@
         ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╗
 > Aufbew║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║       ║
         ║ beim nächsten Update, die Einstellung für eine andere        ║═══════╝
-        ║ Datenbank beim nächsten regelmäßigen Backup.                 ║1; leer 
+        ║ Datenbank beim nächsten regelmäßigen Backup.                 ║1. Leer 
         ║ backup.retention.keep: 3 -> 4                                ║        
         ║                                                              ║───────╮
   Höchst║ [ ja, ausführen ]  [ enter abbrechen ]                       ║       │

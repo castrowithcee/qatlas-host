@@ -9,8 +9,8 @@
                     ╔══════════════════════════════════════════════════════════╗
 > Free proposals    ║ off                                                    ▾ ║
                     ╚══════════════════════════════════════════════════════════╝
-                    agents may propose commands that qhost does not check and   
-                    cannot undo                                                 
+                    agents may propose commands that Qatlas Host does not check 
+                    and cannot undo                                             
                     ╭──────────────────────────────────────────────────────────╮
   Usage history     │ the settings file /var/lib/qhost/usage-history.json of   │
                     │ the usage history cannot be used (invalid). Fix or       │

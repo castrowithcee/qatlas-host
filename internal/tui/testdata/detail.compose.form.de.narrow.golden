@@ -11,7 +11,7 @@
           ╔════════════════════════════════════════════════════════════════════╗
 > Dateien ║ compose.yaml, compose.prod.yaml                                    ║
           ╚════════════════════════════════════════════════════════════════════╝
-          in Merge-Reihenfolge, relativ zum Stack-Ordner; leer nutzt die        
+          in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die        
           Dateien, die Compose selbst findet                                    
                                                                                 
                                                                                 

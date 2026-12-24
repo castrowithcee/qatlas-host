@@ -20,7 +20,7 @@
   photo-album     rollback                                                                                              
   demo-stack      ⚠ warnings                                                                                            
   wiki            ⚠ warnings                                                                                            
-  mail-relay      ⚠ stopped outside qhost since 10-29 16:40                                                             
+  mail-relay      ⚠ stopped outside Qatlas Host since 10-29 16:40                                                       
   Recent runs                                                                                                           
   web-shop        10-30 15:00  running                                                                                  
   demo-stack      10-30 14:02  succeeded                                                                                
