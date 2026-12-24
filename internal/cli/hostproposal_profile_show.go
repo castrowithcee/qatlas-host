@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
 	"github.com/castrowithcee/qatlas-host/internal/host/profileoffer"
@@ -61,7 +62,7 @@ func (a *profileApproval) show(p profileoffer.Preview, states []profileoffer.Sta
 // showWantedProfile prints the profile, the one it replaces and the wanted state of the host with it.
 func showWantedProfile(w io.Writer, p profileoffer.Preview) {
 	_, _ = fmt.Fprintf(w, "\nThe proposed profile for the layer %s, word for word:\n", p.Layer)
-	showLines(w, strings.Split(strings.TrimSuffix(p.Profile, "\n"), "\n"))
+	clitext.QuoteLines(w, strings.Split(strings.TrimSuffix(p.Profile, "\n"), "\n"))
 	switch r := p.Replaces; {
 	case r == nil:
 		_, _ = fmt.Fprintf(w, "\nThe layer %s has no profile yet.\n", p.Layer)
@@ -69,7 +70,7 @@ func showWantedProfile(w io.Writer, p profileoffer.Preview) {
 		_, _ = fmt.Fprintf(w, "\nIt replaces the profile of the layer %s, which has the same text and was %s.\n", p.Layer, replacedOrigin(*r))
 	default:
 		_, _ = fmt.Fprintf(w, "\nIt replaces the profile of the layer %s, which was %s. What changes (- before, + after):\n", p.Layer, replacedOrigin(*r))
-		showLines(w, r.Diff)
+		clitext.QuoteLines(w, r.Diff)
 	}
 	_, _ = fmt.Fprint(w, "\nThe wanted state of this host then, each building block with its layer, compared with the host now:\n")
 	for _, b := range p.Blocks {
@@ -79,13 +80,6 @@ func showWantedProfile(w io.Writer, p profileoffer.Preview) {
 			found = b.Message
 		}
 		_, _ = fmt.Fprintf(w, "  %s, from %s: %s\n    %s\n", plainText(b.Name), b.Layer, plainText(string(value)), plainText(found))
-	}
-}
-
-// showLines prints untrusted lines behind a bar, so that none passes for a line of qhost.
-func showLines(w io.Writer, lines []string) {
-	for _, line := range lines {
-		_, _ = fmt.Fprintln(w, strings.TrimRight("  | "+plainText(strings.ReplaceAll(strings.TrimSuffix(line, "\r"), "\t", "    ")), " "))
 	}
 }
 
@@ -150,7 +144,7 @@ func showProposedProfile(w io.Writer, format output.Format, res control.Proposal
 		return
 	}
 	_, _ = fmt.Fprintln(w, "\nprofile, as text of the submitter:")
-	showLines(w, strings.Split(strings.TrimSuffix(content.Profile, "\n"), "\n"))
+	clitext.QuoteLines(w, strings.Split(strings.TrimSuffix(content.Profile, "\n"), "\n"))
 }
 
 // stationProfileFields say what 'proposal show' cannot work out without root; empty for every other kind.

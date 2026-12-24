@@ -1,10 +1,8 @@
 package cli
 
 import (
-	"errors"
 	"fmt"
 	"io"
-	"os"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -123,22 +121,15 @@ func readProfile(args []string) ([]byte, error) {
 
 // readProfileFile reads a regular file as readProfile does.
 func readProfileFile(path string) ([]byte, error) {
-	f, err := os.Open(path)
-	if err == nil {
-		defer f.Close()
-		var st os.FileInfo
-		if st, err = f.Stat(); err == nil && !st.Mode().IsRegular() {
-			err = errors.New("not a regular file")
-		}
-	}
+	data, err := profile.ReadTextFile(path)
 	if err != nil {
 		return nil, usageFailure("cannot read the profile file: "+err.Error(), "Check the path and run the command again.")
 	}
-	return readProfileFrom(f)
+	return data, nil
 }
 
 func readProfileFrom(in io.Reader) ([]byte, error) {
-	data, err := io.ReadAll(io.LimitReader(in, profile.MaxBytes+1))
+	data, err := profile.ReadText(in)
 	if err != nil {
 		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "cannot read the profile",
 			NextStep: "Run the command again, or give a file."}
