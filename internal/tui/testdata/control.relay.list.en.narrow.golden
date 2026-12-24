@@ -16,5 +16,5 @@
   this station may keep. It changes nothing on the hosts
   by itself: a proposal is sent only when you send one  
   from the view of a host. Press R to ask them now.     
-[ g group ] [ o way ] [ enter details ] [ / search ]    
-[ esc back ] [ q quit ] [ ? help ] [ k actions ]        
+[ g group ] [ o way ] [ A add device ] [ enter details ]
+[ / search ] [ esc back ] [ ? help ] [ k actions ]      

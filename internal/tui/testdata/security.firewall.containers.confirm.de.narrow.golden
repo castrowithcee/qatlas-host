@@ -19,6 +19,6 @@
   ihn öf║ Zeilen 1-3 von 7                                             ║        
 ╭─ Errei║                                                              ║─── 2 ─╮
 │ 22/tcp║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
-│ 8080/t║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
+│ 8080/t║ y ja, mit sudo  n/esc/enter abbrechen  ↑/↓ Scrollen          ║       │
 ╰───────╚══════════════════════════════════════════════════════════════╝───────╯
 [ ? Hilfe ] [ k Aktionen ]                                                      

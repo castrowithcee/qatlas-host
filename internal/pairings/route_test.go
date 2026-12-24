@@ -34,7 +34,7 @@ func TestPairingsOfFormat3StayDirectAndAreWrittenWithAChangeOnly(t *testing.T) {
 	}
 	_, err = s.SetRoute("a", RouteChange{Relay: relayOf("tower")}, wayName)
 	ok(t, err)
-	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 4`) || !strings.Contains(got, `"machine": "tower"`) || !strings.Contains(got, `"group": "Family"`) {
+	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 5`) || !strings.Contains(got, `"machine": "tower"`) || !strings.Contains(got, `"group": "Family"`) {
 		t.Fatalf("file = %s", got)
 	}
 }

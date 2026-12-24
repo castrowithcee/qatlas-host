@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"io"
 	"slices"
 	"strings"
 
@@ -99,11 +100,7 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 			if errors.Is(err, profile.ErrNoBlock) {
 				return usageFailure(err.Error(), "Run 'qhost profile show' for the building blocks of this host.")
 			}
-			for _, d := range drifts {
-				if (d.Status == profile.StatusDiffers || d.Status == profile.StatusUnread) && len(d.Steps) == 0 && (len(args) == 0 || args[0] == d.Block) {
-					_, _ = fmt.Fprintf(c.ErrOrStderr(), "%s stays as it is: %s\n", d.Block, d.Message)
-				}
-			}
+			nameUnplanned(c.ErrOrStderr(), drifts, strings.Join(args, ""))
 			if slices.ContainsFunc(steps, func(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }) {
 				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
@@ -117,6 +114,25 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// nameUnplanned names what stays as it is, of every building block or only of block when it is not empty.
+func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
+	for _, d := range drifts {
+		if block != "" && d.Block != block {
+			continue
+		}
+		if (d.Status == profile.StatusDiffers || d.Status == profile.StatusUnread) && len(d.Steps) == 0 {
+			_, _ = fmt.Fprintf(w, "%s stays as it is: %s\n", d.Block, d.Message)
+			continue
+		}
+		// A block with steps can still hold recipes that have none.
+		for _, part := range strings.Split(d.Message, "; ") {
+			if len(d.Steps) > 0 && strings.HasPrefix(part, profile.RecipeByHand) {
+				_, _ = fmt.Fprintln(w, part)
+			}
+		}
+	}
 }
 
 func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step, unconfirmed error) error {

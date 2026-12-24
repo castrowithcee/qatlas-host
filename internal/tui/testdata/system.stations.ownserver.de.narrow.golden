@@ -19,6 +19,6 @@
   stacks: Alle Stacks der System-Engine neu starten und nach ihrer Regel        
   aktualisieren, auch spätere. Rootless Stacks erlaubt ein Admin mit sudo auf   
   ihrer Instanz.                                                                
-  updates: Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts.     
-  Zeilen 1-7 von 11                                                             
-[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     
+  Zeilen 1-6 von 11                                                             
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ ↑/↓ Scrollen ]                   
+[ pgup/pgdown Seite ] [ k Aktionen ]                                            
