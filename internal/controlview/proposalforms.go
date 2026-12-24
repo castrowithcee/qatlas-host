@@ -26,7 +26,14 @@ const (
 
 // Hints are the keys of the open host view that propose; none for a host that gave this station the role read.
 func (m *View) Hints() []kittui.Hint {
-	return append(append(m.controlProposeHints(), m.controlHostHints()...), m.controlKeysHints()...)
+	if m.mv != nil {
+		return m.moveHints()
+	}
+	hints := append(append(m.controlProposeHints(), m.controlHostHints()...), m.controlKeysHints()...)
+	if h, ok := m.openHostEntry(); ok && m.mover() != nil && h.Stacks.Available && len(h.Stacks.Value.Stacks) > 0 {
+		hints = append(hints, kittui.Hint{Action: ActCtlMove, Label: textKeyMove, Priority: 3})
+	}
+	return hints
 }
 
 // controlProposeHints are the proposing keys of Hints.
@@ -60,6 +67,15 @@ func (m *View) openProposals() []control.CoupledProposal {
 
 // controlAction runs a key of the open host view; handled is false for a key it has no action for.
 func (m *View) Action(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+	// Under a page of a move the keys of the host view do not act.
+	if cmd, handled := m.moveAction(id); handled || m.mv != nil {
+		return cmd, handled
+	}
+	return m.hostAction(id)
+}
+
+// hostAction runs a key of the list of the hosts or of the view of one.
+func (m *View) hostAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if cmd, handled := m.controlKeysAction(id); handled {
 		return cmd, true
 	}

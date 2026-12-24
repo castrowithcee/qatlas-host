@@ -18,6 +18,7 @@ While it is unlocked, the control station asks each host over SSH every 5 minute
 - {enter} opens the view of the marked host with its readings, stacks, alerts, proposals, backup keys and the pairing.
 - {reload} asks the hosts now. The list stays usable meanwhile.
 - {search} filters the list by host and by group, {back} closes the view or clears the filter.
+- {ctlmove} in the view of a host moves stacks of it to another host, {ctlmoves} lists the moves, see Moving stacks.
 - {ctlgroup} puts the host into a group, {rename} renames a group. A group only orders this list, no host learns of it.
 - {ctlroute} sets how the host is reached: directly at its address, over qrelay or both. qrelay connects machines that cannot reach each other, and its client must run on this computer too. A wrong host key ends the connection on either way.
 - {ctlshowkeys} shows the backup keys this control station keeps of the host, in plain text, also when the host cannot be reached. That is what they are for after a host was lost. They open the repositories of the backup targets, not their address or access: save those yourself.

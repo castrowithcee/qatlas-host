@@ -13,7 +13,8 @@ import (
 // ErrUnchanged is returned by the function given to Storage.Change that leaves the document as it is.
 var ErrUnchanged = errors.New("the document stays as it is")
 
-// Storage keeps the four documents of this package under their names: File, KeyFile, EscrowKeyFile and BackupKeysFile.
+// Storage keeps the documents of this package under their names: File, KeyFile, EscrowKeyFile, BackupKeysFile and
+// MovesFile.
 type Storage interface {
 	// Read returns the bytes of the document name as they are now; a missing one is fs.ErrNotExist.
 	Read(name string) ([]byte, error)
@@ -88,7 +89,8 @@ func (f form[T]) codec(path string) configfile.Codec[[]byte] {
 	}
 }
 
-// listFiles are the documents that a Folder keeps earlier versions of. The others hold a key.
+// listFiles are the documents that a Folder keeps earlier versions of. The others hold a key, or change with every step of
+// a move.
 var listFiles = map[string]func(path string) configfile.Codec[[]byte]{
 	File:           pairingsForm.codec,
 	BackupKeysFile: backupKeysForm.codec,

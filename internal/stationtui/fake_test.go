@@ -41,6 +41,8 @@ type fakeStation struct {
 	// permits says the hosts permit the restart of services, updates and every action on the stack shop without an
 	// approval; without it they are of an earlier release, which knows no stack permissions.
 	permits bool
+	// continued counts the steps of the fake move asked for.
+	continued int
 }
 
 func (s *fakeStation) Create(pass string) (string, error) { s.pass = pass; return recoveryKey, nil }
@@ -170,6 +172,8 @@ func testConfig(t testing.TB, env tuitest.Env, dir string, st *fakeStation) conf
 	}
 	c := config{Options: Options{Dir: dir, Version: "v0.0.0", OffersHost: true, Prefs: prefs, SavePrefs: func(uiprefs.Prefs) error { return nil }},
 		ctx: t.Context(), profile: env.ColorProfile(), charset: kittui.CharsetUnicode, loc: time.UTC, now: func() time.Time { return clock }}
+	// The timer of a move would only make a screen wait.
+	c.after = func(time.Duration, func(time.Time) tea.Msg) tea.Cmd { return nil }
 	if st != nil {
 		c.newStation = func(context.Context, string) (keeper, source, error) { return st, st, nil }
 	}
@@ -225,3 +229,35 @@ func paste(p *tuitest.Program, texts ...string) {
 }
 
 var english = tuitest.Env{Language: i18n.English, Width: 160, Height: 50, Environ: []string{"TERM=xterm-256color"}}
+
+// The moves of the fake are one invented move of one stack that waits for an approval.
+func (s *fakeStation) fakeMove() control.ControlMove {
+	return control.ControlMove{ID: "mv-0123456789abcdef", State: control.MoveRunning, Source: "web.example.org", Target: "spare.example.org",
+		Started: clock, Stacks: []control.ControlMoveProgress{{ControlMoveStack: control.ControlMoveStack{Stack: "shop", SourceEngine: "system"},
+			Step: control.MoveStepApproveExport, Fingerprint: "SHA256:demo"}}}
+}
+
+func (s *fakeStation) ControlMovePreview(context.Context, control.ControlMovePreviewArgs) (control.ControlMovePreview, error) {
+	return control.ControlMovePreview{}, nil
+}
+
+func (s *fakeStation) ControlMoveStart(context.Context, control.ControlMovePreviewArgs) (control.ControlMove, error) {
+	return s.fakeMove(), nil
+}
+
+func (s *fakeStation) ControlMoveList(context.Context) (control.ControlMoveList, error) {
+	return control.ControlMoveList{Moves: []control.ControlMove{s.fakeMove()}}, nil
+}
+
+func (s *fakeStation) ControlMoveShow(context.Context, string) (control.ControlMove, error) {
+	return s.fakeMove(), nil
+}
+
+func (s *fakeStation) ControlMoveContinue(context.Context, string) (control.ControlMove, error) {
+	s.continued++
+	return s.fakeMove(), nil
+}
+
+func (s *fakeStation) ControlMoveCancel(context.Context, string) (control.ControlMove, error) {
+	return s.fakeMove(), nil
+}

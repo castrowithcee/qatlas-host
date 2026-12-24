@@ -124,6 +124,8 @@ func newControlServeCommand() *cobra.Command {
 					return controlserve.StackProposals(client.WithStation(ctx, id), command, args, stationStackSources(ownStationAccount()))
 				case control.StationStackOrderQuestion(command):
 					return controlserve.StackOrders(client.WithStation(ctx, id), command, args, stationStackSources(ownStationAccount()))
+				case command == control.StationMovePreviewCommand:
+					return controlserve.MovePreview(client.WithStation(ctx, id), args, stationStackSources(ownStationAccount()))
 				case control.StationHandoverQuestion(command):
 					return controlserve.Handovers(client.WithStation(ctx, id), command, args, stationStackSources(ownStationAccount()))
 				}
