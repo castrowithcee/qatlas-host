@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Move stacks of web.example.org                                                                                        
+                                                                                                                        
+  Tick the stacks that move, then choose the target.                                                                    
+  2 ticked                                                                                                              
+                                                                                                                        
+      STACK  STATE    ENGINE          VERSION                                                                           
+      ──────────────────────────────────────────────────────────────────────────────                                    
+  [x] shop   failing                  APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2                                    
+> [x] web    running                  1.2.3, update to 1.3.0                                                            
+  [ ] blog   paused   rootless:alice                                                                                    
+  [ ] mail   blocked  rootless:alice  4.1                                                                               
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ space tick ] [ enter choose target ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]          
+[ k actions ]                                                                                                        2/4

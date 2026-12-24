@@ -99,6 +99,7 @@ var stores = []store{
 	{"pairings", "pairings/key.go", "control-key.json", "schema", true, number{Const: "keySchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
 	{"pairings", "pairings/escrowkey.go", "control-escrow-key.json", "schema", true, number{Const: "escrowKeySchema", Current: 1}},
 	{"pairings", "pairings/backupkeys.go", "control-backup-keys.json", "schema", true, number{Const: "backupKeysSchema", Current: 1}},
+	{"pairings", "pairings/moves.go", "control-moves.json", "schema", true, number{Const: "movesSchema", Current: 1}},
 	{"ownstation", "ownstation/documents.go", "~/.qatlas/qhost/control/document (encrypted)", "schema", true, number{Const: "documentSchema", Current: 1}},
 	{"backuptarget", "host/backuptarget/keptkeys.go", "/etc/qhost/backup-keys.json", "format", true, number{Const: "KeptKeysFormat", Current: 1}},
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
