@@ -26,8 +26,8 @@ const profileLong = "A profile is a YAML file that says what a host should look 
 	"template prints a commented template to fill in. assign and unassign give a layer (base, role or deviation) its one profile or take it away,\n" +
 	"with sudo, and show merges the layers per building block and names the layer of each. compare shows where the host differs from\n" +
 	"its assigned profiles, and apply brings it there after --confirm, with sudo. source takes profiles from a Git\n" +
-	"repository, with or without a remote, and shows when it has a new state. A plain password is allowed\n" +
-	"only in a one-time setup file (check --setup); it is never stored and never printed. See 'qhost help profiles'."
+	"repository, with or without a remote, and shows when it has a new state. export prints this host as a profile,\n" +
+	"with sudo. A plain password is allowed only in a one-time setup file (check --setup); it is never stored and never printed. See 'qhost help profiles'."
 
 const profileCheckLong = "check reads the file, or standard input when no file or - is given, up to 64 KiB, and prints one line for each entry: fits,\n" +
 	"differs with what this host has differently, needs-root when only root can read it, not-read when the state of the\n" +
@@ -40,7 +40,7 @@ const profileCheckLong = "check reads the file, or standard input when no file o
 	"plain text; the password is checked for its form only, never stored and never printed. See 'qhost help profiles'."
 
 func newProfileCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
-	group := &cobra.Command{Use: "profile", Short: "Check, assign, show, compare and apply host profiles, or print a template to fill in", Long: profileLong}
+	group := &cobra.Command{Use: "profile", Short: "Check, assign, show, compare, apply and export host profiles, or print a template to fill in", Long: profileLong}
 	var setup bool
 	check := &cobra.Command{
 		Use:   "check [file]",

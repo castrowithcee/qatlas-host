@@ -18,6 +18,7 @@ profiles       scenario_profiles
 profiles       scenario_profile_source
 profiles       scenario_profile_ssh
 profiles       scenario_profile_firewall
+profiles       scenario_profile_export
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld

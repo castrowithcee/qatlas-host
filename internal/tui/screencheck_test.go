@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/tuitest"
 
 	"github.com/castrowithcee/qatlas-host/internal/datadir"
+	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
 
 // screenCase opens one screen of the interface on invented data. The screens of tuitest.Check run at the same time
@@ -216,6 +217,8 @@ func screenRunSetup(t *testing.T) {
 	profiles := profilesDir
 	noProfiles := t.TempDir()
 	profilesDir = func() string { return noProfiles }
+	operator := profileOperator
+	profileOperator = func() (userfile.Person, error) { return userfile.Person{Home: "/home/demo"}, nil }
 	newKey := newBackupKey
 	newBackupKey = func() (string, error) { return placeholderBackupKey, nil }
 	screenArchive = testArchive(t, "etc/hosts", "srv/app/a")
@@ -226,6 +229,7 @@ func screenRunSetup(t *testing.T) {
 	newFilePassword = func() (string, error) { return fsFilePassword, nil }
 	t.Cleanup(func() {
 		saveLogFile, profilesDir, newBackupKey, newFilePassword, newStackPassphrase = saveLog, profiles, newKey, password, passphrase
+		profileOperator = operator
 	})
 }
 

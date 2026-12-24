@@ -83,8 +83,8 @@ func (w *fwHost) look(context.Context, hostfirewall.Env) FirewallSeen {
 	return seen
 }
 
-// compare returns the comparison of a profile, given by its entries, with the host; the entry firewall is last.
-func (w *fwHost) compare(t *testing.T, entries string) profile.Drift {
+// setup writes the files of the host and returns how the blocks read its firewall and SSH server.
+func (w *fwHost) setup(t *testing.T) (Firewall, SSH) {
 	t.Helper()
 	w.sshHost.compare(t, "")
 	w.calls = map[string]int{}
@@ -107,10 +107,6 @@ func (w *fwHost) compare(t *testing.T, entries string) profile.Drift {
 	for name, content := range files {
 		w.write(t, name, content)
 	}
-	eff, err := profile.Merge(map[profile.Layer][]byte{profile.LayerBase: []byte("format: 1\n" + entries + "\n")})
-	if err != nil {
-		t.Fatal(err)
-	}
 	fw := Firewall{Look: w.look, Host: func() hostchange.FirewallHost {
 		return hostchange.FirewallHost{Root: w.root, Env: hostfirewall.Env{FS: os.DirFS(w.root), Run: w.run, IsRoot: func() bool { return true }},
 			SSHPorts: func(context.Context) ([]int, error) {
@@ -126,6 +122,17 @@ func (w *fwHost) compare(t *testing.T, entries string) profile.Drift {
 	sshd := SSH{Actor: func() int { return 1000 }, Host: func() hostchange.SSHHost {
 		return hostchange.SSHHost{Root: w.root, Env: pkgmgr.Env{Run: w.run, FS: os.DirFS(w.root)}, Changes: func() ([]hostchange.Entry, error) { return w.sshHost.entries, nil }}
 	}}
+	return fw, sshd
+}
+
+// compare returns the comparison of a profile, given by its entries, with the host; the entry firewall is last.
+func (w *fwHost) compare(t *testing.T, entries string) profile.Drift {
+	t.Helper()
+	fw, sshd := w.setup(t)
+	eff, err := profile.Merge(map[profile.Layer][]byte{profile.LayerBase: []byte("format: 1\n" + entries + "\n")})
+	if err != nil {
+		t.Fatal(err)
+	}
 	drifts := profile.CompareWanted(t.Context(), eff, profile.Env{Root: true, Firewall: func(ctx context.Context, want profile.SSHWant) (profile.FirewallPlanner, error) {
 		return readFirewall(ctx, fw, sshd, want)
 	}})

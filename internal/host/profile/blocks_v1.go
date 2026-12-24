@@ -28,6 +28,9 @@ var (
 
 type adminBlock struct{}
 
+// ValidUserName reports whether name can be the administrator of a profile.
+func ValidUserName(name string) bool { return userName.MatchString(name) }
+
 func (adminBlock) Name() string { return "admin" }
 
 // Validate needs at least one public key: the admin logs in with a key and the password only serves sudo.

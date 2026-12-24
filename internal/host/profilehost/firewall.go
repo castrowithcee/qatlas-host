@@ -60,15 +60,9 @@ type fwReading struct {
 // qhost leads is on, the ports of SSH and of the VPN must be known: without them no comparison is made, so no step could
 // close one of them.
 func readFirewall(ctx context.Context, fw Firewall, sshd SSH, want profile.SSHWant) (profile.FirewallPlanner, error) {
-	if fw.Host == nil || fw.Look == nil || sshd.Host == nil {
-		return nil, errors.New("no access to the firewall")
-	}
-	r := fwReading{h: remembered(fw.Host())}
-	r.seen = fw.Look(ctx, r.h.Env)
-	if r.leads() {
-		if err := r.read(ctx, sshd.Host(), want); err != nil {
-			return nil, err
-		}
+	r, err := newFirewallReading(ctx, fw, sshd, want)
+	if err != nil {
+		return nil, err
 	}
 	// A comparison asks more than once for the same entry.
 	var last []profile.FirewallPort
@@ -80,6 +74,20 @@ func readFirewall(ctx context.Context, fw Firewall, sshd SSH, want profile.SSHWa
 		}
 		return *need
 	}, nil
+}
+
+func newFirewallReading(ctx context.Context, fw Firewall, sshd SSH, want profile.SSHWant) (*fwReading, error) {
+	if fw.Host == nil || fw.Look == nil || sshd.Host == nil {
+		return nil, errors.New("no access to the firewall")
+	}
+	r := &fwReading{h: remembered(fw.Host())}
+	r.seen = fw.Look(ctx, r.h.Env)
+	if r.leads() {
+		if err := r.read(ctx, sshd.Host(), want); err != nil {
+			return nil, err
+		}
+	}
+	return r, nil
 }
 
 // remembered runs each program of the host once: the actions ask the same again for every port.
