@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Open the vault of the old server                                                                                      
                                                                                                                         
-The vault comes back locked with its old passphrase. qhost hands it to the command only and never keeps it.             
+The vault comes back locked with its old passphrase. Qatlas Host hands it to the command only and never keeps it.       
                                                                                                                         
                     ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Open with         ║ passphrase                                                                                     ▾ ║

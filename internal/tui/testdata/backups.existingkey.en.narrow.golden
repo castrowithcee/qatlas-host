@@ -4,9 +4,9 @@
 ────────────────────────────────────────────────────────────────────────────────
   Key of the repository of old                                                  
                                                                                 
-Type the key of the backups you saved when the repository was made. qhost opens 
-the repository with it, keeps it encrypted on this host and never shows it here.
-If it does not fit, nothing is set up.                                          
+Type the key of the backups you saved when the repository was made. Qatlas Host 
+opens the repository with it, keeps it encrypted on this host and never shows it
+here. If it does not fit, nothing is set up.                                    
                                                                                 
       ╔════════════════════════════════════════════════════════════════════════╗
 > Key ║ _                                                                      ║

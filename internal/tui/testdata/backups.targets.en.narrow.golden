@@ -2,17 +2,17 @@
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
   (Targets)  Regular backup   Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
-  The backups of this host go to these targets, each with restic or borg.       
-  Setting up a target creates its repository there and shows its key once: keep 
-  the key off this host, or the backups cannot be read once the host is lost.   
-  The list holds no secret; the key and the access to each target are encrypted 
-  on this host with systemd-creds. The tool of the target must be installed:    
-  sudo qhost software install restic --confirm, or borg instead of restic.      
                                                                                 
   NAME     KIND    TOOL    REPOSITORY                   LOGIN     KEYS KEPT BY  
   ────────────────────────────────────────────────────────────────────────────  
 > disk     folder  restic  /mnt/backup/restic           none      -             
   offsite  SFTP    restic  sftp:u100@192.0.2.10:restic  password  -             
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
                                                                                 
                                                                                 
                                                                                 

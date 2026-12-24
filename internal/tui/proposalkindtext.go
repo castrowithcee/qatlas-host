@@ -60,8 +60,8 @@ func proposalKindEnglish() map[kittui.TextID]string {
 		textPropWindowSame:        "The window equals the own window of this instance in force. Nothing would change.",
 		textPropBefore:            "before: %s",
 		textPropAfter:             "after:  %s",
-		textPropNoStack:           "The stack %s does not exist. The proposal cannot be approved; reject it.",
-		textPropHoldRuns:          "Right now a run of %s is active. Approving waits up to 20 s for the working copy; if it stays busy, the proposal stays open.",
+		textPropNoStack:           "The stack %s does not exist. The proposal cannot be approved. Reject it.",
+		textPropHoldRuns:          "Right now a run of %s is active. Approving waits up to 20 s for the working copy. If it stays busy, the proposal stays open.",
 		textPropHoldLocal:         "The stack has uncommitted changes (%s). Commit them in the working copy of the stacks repository first, or the proposal stays open.",
 		textAskProposalSettings:   "Approve proposal %s and apply these settings to the stack %s?",
 		textAskProposalWindow:     "Approve proposal %s and set this maintenance window?",
@@ -73,8 +73,8 @@ func proposalKindEnglish() map[kittui.TextID]string {
 			"The result is kept on the proposal.",
 		textPropKindChannel:     "notification channel",
 		textPropKindHostChannel: "host notification channel",
-		textPropChannelNew:      "The channel would be added; no channel of this name exists now. The proposal holds no secret parts: you enter them on approving.",
-		textPropChannelTaken:    "A channel named %s exists now. The proposal cannot be approved; reject it, or remove the channel first.",
+		textPropChannelNew:      "The channel would be added. No channel of this name exists now. The proposal holds no secret parts: you enter them on approving.",
+		textPropChannelTaken:    "A channel named %s exists now. The proposal cannot be approved. Reject it, or remove the channel first.",
 		textAskProposalChannel:  "Approve proposal %s and add the channel %s (%s)?",
 		textWhatProposalChannel: "Yes marks the proposal as approved and then adds the channel with the secret parts you entered, the way the channel form and qhost notify add add it. " +
 			"Right before that the proposal and the channels are read again, and nothing is applied if either differs from what you saw. " +

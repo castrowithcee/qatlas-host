@@ -35,6 +35,6 @@
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-Warnung: Der Stack demo-stack hat keine Einstellungen. Er ist schon nur Deploy; es wurde nichts entfernt.               
+Warnung: Der Stack demo-stack hat keine Einstellungen. Er ist schon nur Deploy. Es wurde nichts entfernt.               
 [ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
 [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  

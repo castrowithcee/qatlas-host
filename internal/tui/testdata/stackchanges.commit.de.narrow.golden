@@ -6,10 +6,10 @@
   ╔═ Committen ══════════════════════════════════════╗  
   ║ ⚠ 2 Dateien von /srv/stacks-example committen?   ║  
   ║                                                  ║  
-> ║ qhost prüft, dass jeder Stack der Dateien noch   ║  
-  ║ lädt und kein Secret mitgeht, committet sie, wie ║  
-  ║ sie jetzt sind, und pusht den Commit. Danach     ║  
-  ║ rollt der normale Lauf ihre Stacks aus.          ║  
+> ║ Qatlas Host prüft, dass jeder Stack der Dateien  ║  
+  ║ noch lädt und kein Secret mitgeht, committet     ║  
+  ║ sie, wie sie jetzt sind, und pusht den Commit.   ║  
+  ║ Danach rollt der normale Lauf ihre Stacks aus.   ║  
   ║ demo-stack/.env                                  ║  
   ║ demo-stack/compose.yaml                          ║  
   ║ $ sudo qhost source commit --head                ║  

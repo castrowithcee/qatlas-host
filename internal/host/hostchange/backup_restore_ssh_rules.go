@@ -53,7 +53,7 @@ const (
 	sshKeepsCrypto  = "a client that knows none of these methods could not log in any more"
 	sshKeepsProgram = "it runs a program or lets a client change how programs run"
 	sshKeepsFile    = "it names a file of the old server"
-	sshKeepsUnknown = "qhost does not know whether it is safe here, so set it by hand if you need it"
+	sshKeepsUnknown = "Qatlas Host does not know whether it is safe here, so set it by hand if you need it"
 )
 
 var sshNever = map[string][]string{
@@ -103,9 +103,9 @@ func (r sshRule) judge(value string) (clean, off, problem string) {
 		return value, "", ""
 	}
 	if want := r.want; want != "" {
-		return "", "", "qhost takes over only " + want
+		return "", "", "Qatlas Host takes over only " + want
 	}
-	return "", "", "qhost takes over only the values " + strings.Join(append(slices.Clone(r.take), r.ask...), ", ")
+	return "", "", "Qatlas Host takes over only the values " + strings.Join(append(slices.Clone(r.take), r.ask...), ", ")
 }
 
 var plainNumber = regexp.MustCompile(`^[0-9]{1,6}$`)

@@ -10,7 +10,7 @@
           ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Dateien ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compose.4.yaml, compose.5.yaml, compose.6… ║
           ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-          in Merge-Reihenfolge, relativ zum Stack-Ordner; leer nutzt die Dateien, die Compose selbst findet             
+          in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien, die Compose selbst findet             
           [!] Ein Stack hat höchstens 16 Compose-Dateien. - Korrigiere das Feld.                                        
                                                                                                                         
                                                                                                                         

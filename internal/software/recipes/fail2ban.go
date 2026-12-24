@@ -31,12 +31,12 @@ func Fail2ban() recipe.Recipe {
 		Name:  Fail2banRecipeName,
 		Title: recipe.Text{EN: "fail2ban", DE: "fail2ban"},
 		Summary: recipe.Text{
-			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the rules of ufw or firewalld. Jails and files of an existing fail2ban stay as they are, qhost only adds its own files. On RHEL, Rocky Linux and AlmaLinux it comes from EPEL, which qhost sets up after your confirmation if the host has none.",
-			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den Regeln von ufw oder firewalld. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur eigene Dateien. Auf RHEL, Rocky Linux und AlmaLinux kommt es aus EPEL, das qhost nach Ihrer Bestätigung einrichtet, wenn der Host es nicht hat.",
+			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the rules of ufw or firewalld. Jails and files of an existing fail2ban stay as they are, Qatlas Host only adds its own files. On RHEL, Rocky Linux and AlmaLinux it comes from EPEL, which Qatlas Host sets up after your confirmation if the host has none.",
+			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den Regeln von ufw oder firewalld. Jails und Dateien eines vorhandenen fail2ban bleiben, Qatlas Host ergänzt nur eigene Dateien. Auf RHEL, Rocky Linux und AlmaLinux kommt es aus EPEL, das Qatlas Host nach Ihrer Bestätigung einrichtet, wenn der Host es nicht hat.",
 		},
 		Clashes: []recipe.Clash{{Packages: []string{"crowdsec"}, Notice: recipe.Text{
-			EN: "CrowdSec is installed on this host. fail2ban and CrowdSec both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. qhost changes neither of them because of the other.",
-			DE: "CrowdSec ist auf diesem Host installiert. fail2ban und CrowdSec werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
+			EN: "CrowdSec is installed on this host. fail2ban and CrowdSec both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. Qatlas Host changes neither of them because of the other.",
+			DE: "CrowdSec ist auf diesem Host installiert. fail2ban und CrowdSec werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. Qatlas Host ändert keines der beiden wegen des anderen.",
 		}}},
 		Together: recipe.CheckBanTimes,
 		Settings: append([]recipe.Setting{
@@ -61,8 +61,8 @@ func Fail2ban() recipe.Recipe {
 					EN: "IP addresses or ranges that are never blocked, separated by spaces, for example 192.0.2.10 2001:db8::/32. The own host (127.0.0.1/8 and ::1) is always included.",
 					DE: "IP-Adressen oder Bereiche, die nie gesperrt werden, durch Leerzeichen getrennt, zum Beispiel 192.0.2.10 2001:db8::/32. Der eigene Host (127.0.0.1/8 und ::1) gehört immer dazu."}},
 		}, banSettings("10m", recipe.Text{}, recipe.Text{
-			EN: "fail2ban keeps them in its database in /var/lib/fail2ban. The value (dbpurgeage in /etc/fail2ban/fail2ban.d/qhost.local) counts for all jails of fail2ban. A longer memory needs more disk space: qhost refuses a value that could take more than half of the free space there, at 1000 blocks a day.",
-			DE: "fail2ban hält sie in seiner Datenbank in /var/lib/fail2ban. Der Wert (dbpurgeage in /etc/fail2ban/fail2ban.d/qhost.local) gilt für alle Jails von fail2ban. Ein längeres Gedächtnis braucht mehr Platz: qhost lehnt einen Wert ab, der dort bei 1000 Sperren am Tag mehr als die Hälfte des freien Platzes belegen könnte.",
+			EN: "fail2ban keeps them in its database in /var/lib/fail2ban. The value (dbpurgeage in /etc/fail2ban/fail2ban.d/qhost.local) counts for all jails of fail2ban. A longer memory needs more disk space: Qatlas Host refuses a value that could take more than half of the free space there, at 1000 blocks a day.",
+			DE: "fail2ban hält sie in seiner Datenbank in /var/lib/fail2ban. Der Wert (dbpurgeage in /etc/fail2ban/fail2ban.d/qhost.local) gilt für alle Jails von fail2ban. Ein längeres Gedächtnis braucht mehr Platz: Qatlas Host lehnt einen Wert ab, der dort bei 1000 Sperren am Tag mehr als die Hälfte des freien Platzes belegen könnte.",
 		})...),
 		Steps: []recipe.Step{
 			// About 2 KB for one block in the database of fail2ban, with the log lines it keeps, at 1000 blocks a day.

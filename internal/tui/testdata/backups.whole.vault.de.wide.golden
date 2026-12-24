@@ -4,8 +4,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Vault des alten Servers öffnen                                                                                        
                                                                                                                         
-Der Vault kommt mit seiner alten Passphrase verschlossen zurück. qhost gibt sie nur an den Befehl weiter und behält sie 
-nie.                                                                                                                    
+Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an den Befehl weiter und      
+behält sie nie.                                                                                                         
                                                                                                                         
                             ╔══════════════════════════════════════════════════════════════════════════════════════════╗
 > Öffnen mit                ║ Passphrase                                                                             ▾ ║

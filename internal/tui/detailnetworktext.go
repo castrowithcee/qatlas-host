@@ -19,9 +19,9 @@ func detailNetworkEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDetailNetwork:  "Network",
 		textNetNone:        "No join: no service of this stack shares a network with the reverse proxy.",
-		textNetFile:        "qhost file",
+		textNetFile:        "Qatlas Host file",
 		textNetCompose:     "in the compose file",
-		textNetComposeNote: "The compose files of the stack hold the join themselves, so qhost passes no file.",
+		textNetComposeNote: "The compose files of the stack hold the join themselves, so Qatlas Host passes no file.",
 		textNetServices:    "Services: %s",
 		textNetPath:        "File: %s",
 		textNetProblem:     "Problem: %s. That join does nothing.",
@@ -33,9 +33,9 @@ func detailNetworkGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDetailNetwork:  "Netz",
 		textNetNone:        "Kein Beitritt: Kein Dienst dieses Stacks teilt ein Netz mit dem Reverse-Proxy.",
-		textNetFile:        "Datei von qhost",
+		textNetFile:        "Datei von Qatlas Host",
 		textNetCompose:     "in der Compose-Datei",
-		textNetComposeNote: "Die Compose-Dateien des Stacks halten den Beitritt selbst, daher gibt qhost keine Datei mit.",
+		textNetComposeNote: "Die Compose-Dateien des Stacks halten den Beitritt selbst, daher gibt Qatlas Host keine Datei mit.",
 		textNetServices:    "Dienste: %s",
 		textNetPath:        "Datei: %s",
 		textNetProblem:     "Problem: %s. Dieser Beitritt bewirkt nichts.",

@@ -46,7 +46,7 @@ func TestControlStacksShowTheCountAndTheStacks(t *testing.T) {
 		t.Fatalf("no 'not available' for hosts that give no stacks:\n%s", m.render())
 	}
 	m = proposeModel(t, i18n.English, demoProposeHosts(), wideWidth, 80)
-	contains(t, m, "Stacks", "shop", "failing", "APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2", "web", "1.2.3, update to 1.3.0",
+	contains(t, m, "Stacks", "shop", "failing", "APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2", "web", "1.2.3, update to 1.3.0",
 		"rootless:alice", "blocked", "last run: ok 10-28 03:05")
 }
 

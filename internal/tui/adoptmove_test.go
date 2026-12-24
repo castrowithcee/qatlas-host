@@ -254,7 +254,7 @@ func TestAdoptAsksWhereEvenWithoutATargetAndSaysWhy(t *testing.T) {
 	if form == nil || form.kind != formAdoptTarget || string(form.form.Values()["target"].Choice) != moveOwn {
 		t.Fatalf("form %+v\n%s", form, m.render())
 	}
-	contains(t, m, "no stack folder of this engine can take it", "Stacks > Add a stack folder")
+	contains(t, m, "No stack folder of this engine can take it", "Stacks > Add a stack folder")
 	if b.called("sourceinspect") != 0 {
 		t.Fatalf("inspected before the choice: %d", b.called("sourceinspect"))
 	}

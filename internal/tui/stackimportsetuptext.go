@@ -55,16 +55,16 @@ var importSetupTexts = map[kittui.TextID][2]string{
 	textSetupStateClosed:   {"stays closed", "bleibt geschlossen"},
 	textSetupDNSHere:       {"Its DNS record points to this host.", "Ihr DNS-Eintrag zeigt auf diesen Host."},
 	textSetupDNSElsewhere: {
-		"Its DNS record points to %s, which is no known address of this host. The certificate succeeds only once it points here. qhost sets no DNS records.",
-		"Ihr DNS-Eintrag zeigt auf %s, keine bekannte Adresse dieses Hosts. Das Zertifikat gelingt erst, wenn er hierher zeigt. qhost setzt keine DNS-Einträge.",
+		"Its DNS record points to %s, which is no known address of this host. The certificate succeeds only once it points here. Qatlas Host sets no DNS records.",
+		"Ihr DNS-Eintrag zeigt auf %s, keine bekannte Adresse dieses Hosts. Das Zertifikat gelingt erst, wenn er hierher zeigt. Qatlas Host setzt keine DNS-Einträge.",
 	},
 	textSetupDNSNone: {
-		"The domain has no DNS record. The certificate succeeds only once one points to this host. qhost sets no DNS records.",
-		"Die Domain hat keinen DNS-Eintrag. Das Zertifikat gelingt erst, wenn einer auf diesen Host zeigt. qhost setzt keine DNS-Einträge.",
+		"The domain has no DNS record. The certificate succeeds only once one points to this host. Qatlas Host sets no DNS records.",
+		"Die Domain hat keinen DNS-Eintrag. Das Zertifikat gelingt erst, wenn einer auf diesen Host zeigt. Qatlas Host setzt keine DNS-Einträge.",
 	},
 	textSetupDNSFailed: {
-		"Its DNS record could not be looked up. The certificate succeeds only once it points to this host. qhost sets no DNS records.",
-		"Ihr DNS-Eintrag ließ sich nicht nachschlagen. Das Zertifikat gelingt erst, wenn er auf diesen Host zeigt. qhost setzt keine DNS-Einträge.",
+		"Its DNS record could not be looked up. The certificate succeeds only once it points to this host. Qatlas Host sets no DNS records.",
+		"Ihr DNS-Eintrag ließ sich nicht nachschlagen. Das Zertifikat gelingt erst, wenn er auf diesen Host zeigt. Qatlas Host setzt keine DNS-Einträge.",
 	},
 }
 
@@ -102,9 +102,9 @@ var importOutcomeTexts = map[string][4]string{
 		"Die Compose-Dateien des Stacks haben keinen solchen Dienst.",
 		"Füge mit 'sudo qhost route add' eine Route zu einem Dienst hinzu, den der Stack hat."},
 	stackimport.RouteNoProxy: {
-		"This host has no reverse proxy of qhost.",
+		"This host has no reverse proxy of Qatlas Host.",
 		"Install one with 'sudo qhost software install traefik' or 'sudo qhost software install caddy', before the import or after it, then add the route.",
-		"Dieser Host hat keinen Reverse Proxy von qhost.",
+		"Dieser Host hat keinen Reverse Proxy von Qatlas Host.",
 		"Installiere einen mit 'sudo qhost software install traefik' oder 'sudo qhost software install caddy', vor dem Import oder danach, dann füge die Route hinzu."},
 	stackimport.RouteUnreadable: {
 		"The list of routes of this host cannot be read, so nobody can tell whether the domain is free. The import looks again as root before it adds the route.", "",
@@ -124,9 +124,9 @@ var importOutcomeTexts = map[string][4]string{
 		"Die Compose-Dateien veröffentlichen diesen Port nicht nach außen, und nur Ports des Stacks werden geöffnet.",
 		"Prüfe auf dem alten Host, wofür der Port da ist."},
 	stackimport.PortNoFirewall: {
-		"qhost does not lead the firewall of this host.",
+		"Qatlas Host does not lead the firewall of this host.",
 		"Turn on ufw or firewalld with 'sudo qhost host apply firewall.enable --confirm', or open the port in the firewall you use.",
-		"qhost führt die Firewall dieses Hosts nicht.",
+		"Qatlas Host führt die Firewall dieses Hosts nicht.",
 		"Schalte ufw oder firewalld mit 'sudo qhost host apply firewall.enable --confirm' ein oder öffne den Port in der Firewall, die du nutzt."},
 	stackimport.PortUnreadable: {
 		"The ports the firewall has open cannot be read. The import looks again as root before it opens the port.", "",

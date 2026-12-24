@@ -2,13 +2,13 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
-  Keine Leitstelle eingerichtet. Eine Leitstelle stellt diesem Host über SSH    
-  Fragen, entweder nur lesend oder auch mit Änderungsvorschlägen. Drücke n, um  
-  eine einzuladen: Dieser Host erzeugt ein Token, das die andere Maschine zum   
-  Koppeln einfügt, oder drücke p, um diesen Host mit einem anderen zu koppeln.  
-  Die Zeilen der Leitstellen stehen in /var/lib/qhost-                          
-  control/.ssh/authorized_keys und /var/lib/qhost-control-                      
-  propose/.ssh/authorized_keys, die nur root schreiben kann.                    
+  Keine Leitstelle eingerichtet. n lädt eine ein, und p koppelt diesen Host mit 
+  einem anderen.                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
                                                                                 
                                                                                 
                                                                                 

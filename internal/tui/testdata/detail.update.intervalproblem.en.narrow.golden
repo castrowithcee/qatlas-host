@@ -12,7 +12,7 @@
                          ╔═════════════════════════════════════════════════════╗
 > Interval (seconds)     ║ 29_                                                 ║
                          ╚═════════════════════════════════════════════════════╝
-                         between two polls, 30 to 86400; used with Polling only,
+                         between two polls, 30 to 86400. Used with Polling only,
                          ignored otherwise                                      
                          [!] The interval is a whole number of seconds from 30  
                          to 86400. - Correct the field.                         

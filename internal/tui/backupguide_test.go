@@ -116,7 +116,7 @@ func TestTheGuideLeadsThroughEveryStep(t *testing.T) {
 	send(m, "y")
 	has(t, m, "Step 4 of 18", "disturb each other")
 	send(m, "enter")
-	has(t, m, "Is the old server switched off for good?", "qhost cannot check it")
+	has(t, m, "Is the old server switched off for good?", "Qatlas Host cannot check it")
 	send(m, "y")
 	for _, id := range []guided.ID{guided.StepPackages, guided.StepRecipes, guided.StepAccounts, guided.StepData, guided.StepServices} {
 		if m.bk.guide.open != id {
@@ -329,7 +329,7 @@ func TestTheGuideOutlivesTheRestartOfTheHostService(t *testing.T) {
 		return control.HostBackupResult{Target: "disk"}, nil
 	}
 	send(m, "enter", "down", "down", "down", "space", "enter", "y") // without the vault
-	has(t, m, "Step 10 of 18", "This step is done.", "qhost connects again on its own")
+	has(t, m, "Step 10 of 18", "This step is done.", "Qatlas Host connects again on its own")
 	if m.guideMain().label != "" {
 		t.Error("the page goes on before the host service answers")
 	}
@@ -462,7 +462,7 @@ func TestOnlyACleanRunOfTheDoctorEndsItsStep(t *testing.T) {
 	send(m, "enter")
 	has(t, m, "Step 18 of 18", "log in again and open this page")
 	send(m, "enter")
-	has(t, m, "Afterwards log in again, start qhost and open Backups > Restore a host")
+	has(t, m, "Afterwards log in again, start Qatlas Host and open Backups > Restore a host")
 }
 
 func TestATargetConnectedOnThePageLeadsToItsSnapshots(t *testing.T) {
