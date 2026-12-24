@@ -3,6 +3,7 @@ package routes
 import (
 	"fmt"
 	"path/filepath"
+	"strings"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -38,6 +39,25 @@ func LabelsOn(dir string) (bool, error) {
 		return false, fmt.Errorf("%s holds no readable YAML", path)
 	}
 	return conf.Providers.Docker.Endpoint == LabelsEndpoint, nil
+}
+
+// AwaitsRollout tells whether a container of a stack was started before the proxy read labels: it names no network, and has
+// none but those of its own stack, one of them perhaps for a route of qhost. The proxy would reach it over none or pick
+// the wrong one, and its router would take the domain from a route that works. The next rollout names the network. The
+// stack of the proxy itself shares its network with it.
+func AwaitsRollout(labels map[string]string, networks []string) bool {
+	project := labels["com.docker.compose.project"]
+	if project == "" || project == "traefik" || labels["traefik.docker.network"] != "" || len(networks) == 0 {
+		return false
+	}
+	own := true
+	for _, name := range networks {
+		if name == NetworkName(project) {
+			return true
+		}
+		own = own && strings.HasPrefix(name, project+"_")
+	}
+	return own
 }
 
 // TraefikBesideLabels is Traefik for a proxy that also reads labels: a router of a label with the same rule goes first.

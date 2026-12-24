@@ -1,9 +1,13 @@
 package traefikfilter
 
 import (
+	"maps"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 // The types below are the whole list of fields that leave the filter. A field added to an answer of the engine
@@ -66,23 +70,8 @@ type network struct {
 
 func enabled(labels map[string]string) bool { return labels[enableLabel] == "true" }
 
-// waiting tells whether a container of a stack was started before the proxy read labels: it names no network, and has
-// none but those of its own stack, one of them perhaps for a route of qhost. The proxy would reach it over none or pick
-// the wrong one, and its router would take the domain from a route that works. The next rollout names the network. The
-// stack of the proxy itself shares its network with it.
 func waiting(labels map[string]string, networks map[string]*network) bool {
-	project := labels[projectLabel]
-	if project == "" || project == proxyProject || labels[networkLabel] != "" || len(networks) == 0 {
-		return false
-	}
-	own := true
-	for name := range networks {
-		if name == "qhost-proxy-"+project {
-			return true
-		}
-		own = own && strings.HasPrefix(name, project+"_")
-	}
-	return own
+	return routes.AwaitsRollout(labels, slices.Collect(maps.Keys(networks)))
 }
 
 // proxyLabels keeps the labels Traefik reads: its own and the two it names a service after. Other labels can

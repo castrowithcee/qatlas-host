@@ -255,8 +255,8 @@ func TestContainersFromBeforeTheLabelsWereReadStayHidden(t *testing.T) {
 	}{
 		"own network only":          {map[string]string{projectLabel: "shop"}, []string{"shop_default"}, true},
 		"network of a route":        {map[string]string{projectLabel: "shop"}, []string{"edge", "qhost-proxy-shop"}, true},
-		"rolled out":                {map[string]string{projectLabel: "shop", networkLabel: "qhost-proxy-shop"}, []string{"shop_default", "qhost-proxy-shop"}, false},
-		"network the user names":    {map[string]string{projectLabel: "shop", networkLabel: "edge"}, []string{"shop_default"}, false},
+		"rolled out":                {map[string]string{projectLabel: "shop", "traefik.docker.network": "qhost-proxy-shop"}, []string{"shop_default", "qhost-proxy-shop"}, false},
+		"network the user names":    {map[string]string{projectLabel: "shop", "traefik.docker.network": "edge"}, []string{"shop_default"}, false},
 		"network of the user":       {map[string]string{projectLabel: "shop"}, []string{"traefik_default"}, false},
 		"network of the host":       {map[string]string{projectLabel: "shop"}, []string{"host"}, false},
 		"stack of the proxy itself": {map[string]string{projectLabel: "traefik"}, []string{"traefik_default"}, false},
