@@ -129,9 +129,11 @@ func (m *Model) readSSH() tea.Cmd {
 			Login    int      `json:"login_port"`
 			TrialID  string   `json:"port_trial_id"`
 			Trial    int      `json:"port_trial"`
+			TrialBad bool     `json:"port_trial_unfinished"`
 			External string   `json:"ssh_external"`
 			Network  string   `json:"vpn_network"`
 			CloseID  string   `json:"ssh_close_id"`
+			CloseBad bool     `json:"ssh_close_unfinished"`
 		}
 		if err != nil || json.Unmarshal(bytes.TrimSpace(out), &v) != nil {
 			m.hostFailed(out, err, false)
@@ -139,7 +141,7 @@ func (m *Model) readSSH() tea.Cmd {
 		}
 		s.eff = hostadmin.SSHEffective{PasswordAuthentication: v.Password, KbdInteractiveAuthentication: v.Kbd,
 			PermitRootLogin: v.Root, PubkeyAuthentication: v.Pubkey}
-		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, fwLeads: v.Leads != "", loginPort: v.Login, trialID: v.TrialID, trial: v.Trial,
+		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, fwLeads: v.Leads != "", loginPort: v.Login, trialID: v.TrialID, trial: v.Trial, trialUnfinished: v.TrialBad, closeUnfinished: v.CloseBad,
 			external: v.External, network: v.Network, closeID: v.CloseID}
 		for _, p := range v.Ports {
 			if n, err := strconv.Atoi(p); err == nil {

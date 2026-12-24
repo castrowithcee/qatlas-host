@@ -18,6 +18,8 @@ const (
 	SSHStaysHardened = "SSH is hardened and stays so, although the profile says harden: false"
 	SSHPortDiffers   = "the port of SSH differs: "
 	SSHPortWaits     = "waiting for a new login that confirms the SSH port: "
+	// SSHPortUnfinished is followed by when a move that nobody can confirm is taken back, in RFC 3339.
+	SSHPortUnfinished = "the change of the SSH port did not finish and is taken back at: "
 	// SSHHardenByHand and SSHPortByHand mark a difference without a step now, with the reason.
 	SSHHardenByHand = "SSH cannot be hardened now: "
 	SSHPortByHand   = "the SSH port cannot be changed now: "

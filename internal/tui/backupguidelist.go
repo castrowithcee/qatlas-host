@@ -94,6 +94,8 @@ func (m *Model) guideNote(s guided.StepView) string {
 		return t.Lookup(textGdNoteWaiting, s.RevertAt.In(m.loc).Format("15:04"))
 	case s.Cause == guided.TakenBack:
 		return t.Lookup(textGdNoteBack)
+	case s.Cause == guided.Unfinished:
+		return t.Lookup(textSecUnfinished)
 	case s.Cause == guided.TargetGone:
 		return t.Lookup(textGdNoteTarget)
 	case s.Cause != "":

@@ -33,7 +33,9 @@ type sshPortState struct {
 	loginPort int
 	// trialID and trial are the change of ssh.port that waits for its confirmation and its new port, from the journal.
 	trialID string
-	trial   int
+	// trialUnfinished and closeUnfinished say that the change does not stand, so that it cannot be confirmed.
+	trialUnfinished, closeUnfinished bool
+	trial                            int
 	// external is who can reach SSH from the network (everyone, vpn or empty), network the network of the VPN of this host
 	// (empty without a VPN) and closeID the closing of SSH that waits for its confirmation.
 	external, network, closeID string
@@ -42,16 +44,19 @@ type sshPortState struct {
 type sshPortStep int
 
 const (
-	portIdle      sshPortStep = iota // one port: a change may start
-	portWaiting                      // both ports listen and the change of ssh.port waits for its confirmation
-	portConfirmed                    // both ports listen, confirmed, and this login is on one of them
-	portElsewhere                    // several ports and none of the above
+	portIdle       sshPortStep = iota // one port: a change may start
+	portWaiting                       // both ports listen and the change of ssh.port waits for its confirmation
+	portConfirmed                     // both ports listen, confirmed, and this login is on one of them
+	portElsewhere                     // several ports and none of the above
+	portUnfinished                    // the change of ssh.port does not stand and waits to be taken back
 )
 
 // portStep is the step the move is in.
 func (m *Model) portStep() sshPortStep {
 	p := m.sec.port
 	switch {
+	case p.trialUnfinished && m.portOrder() != nil:
+		return portUnfinished
 	case len(p.ports) < 2:
 		return portIdle
 	case p.trialID != "" && m.portOrder() != nil:
@@ -81,6 +86,8 @@ func (m *Model) sshPortLabel() kittui.TextID {
 	switch m.portStep() {
 	case portWaiting:
 		return textKeySSHConfirm
+	case portUnfinished:
+		return textKeySSHJournal
 	case portConfirmed:
 		return textKeySSHFinish
 	}
@@ -92,6 +99,8 @@ func (m *Model) sshPortAction() tea.Cmd {
 	switch m.portStep() {
 	case portWaiting:
 		return m.revertOpen(m.sec.port.trialID)
+	case portUnfinished:
+		return m.openTab(areaHost, kittui.TabID(pageChanges))
 	case portConfirmed:
 		return m.askSSHFinish()
 	}
@@ -176,7 +185,11 @@ func (m *Model) sshPortLines(width int) []string {
 	t, p := m.text, m.sec.port
 	step := m.portStep()
 	state := ""
-	if step != portIdle {
+	switch step {
+	case portIdle:
+	case portUnfinished:
+		state = t.Lookup(textSecUnfinished)
+	default:
 		state = t.Lookup(textSecPortTrial)
 	}
 	ports := make([]string, len(p.ports))
@@ -202,12 +215,14 @@ func (m *Model) sshPortLines(width int) []string {
 			hint(t.Lookup(textSecPortLeft, left), kittui.StyleWarn)
 		}
 		hint(t.Lookup(textSecPortWaiting, strconv.Itoa(p.trial), p.trialID), kittui.StyleText)
+	case portUnfinished:
+		hint(m.unfinishedText(m.portOrder().At), kittui.StyleWarn)
 	case portConfirmed:
 		hint(t.Lookup(textSecPortConfirmed, strconv.Itoa(p.loginPort)), kittui.StyleText)
 	default:
 		hint(t.Lookup(textSecPortElsewhere), kittui.StyleHint)
 	}
-	if step != portConfirmed {
+	if step != portConfirmed && step != portUnfinished {
 		hint(t.Lookup(textSecPortProvider), kittui.StyleWarn)
 		if !p.fwLeads {
 			hint(t.Lookup(textSecPortForeignFW), kittui.StyleWarn)

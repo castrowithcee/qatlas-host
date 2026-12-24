@@ -191,3 +191,24 @@ func TestFirstSetupKeepsAreasUntouchedWhenNothingChanges(t *testing.T) {
 		t.Fatal("an unchanged choice asked or wrote, or the step stays")
 	}
 }
+
+func TestFirstSetupDoesNotOfferToConfirmAChangeThatDoesNotStand(t *testing.T) {
+	for name, port := range map[string]bool{"port": true, "firewall": false} {
+		h := &fakeSetup{st: securedHost(22, 24680), login: 24680}
+		h.st.Port, h.st.NewPort, h.st.OldPort, h.st.TrialID, h.st.UFW = firstsetup.PortTrial, 24680, 22, "demo-trial", true
+		if port {
+			h.st.PortUnfinished = testNow.Add(4 * time.Minute)
+		} else {
+			h.st = openBasics(securedHost(24680))
+			h.st.UFW, h.st.FirewallTrial, h.st.FirewallUnfinished = true, "demo-fw", testNow.Add(4*time.Minute)
+		}
+		m, f := setupModel(t, i18n.English, wideWidth, 40, 1001, h)
+		s := flat(m.render())
+		lacks(t, name, s, "The host takes it back at", "Host > Changes")
+		fsHasNot(t, name, s, "host confirm", "confirm firewall", "confirm port change", "waits for confirmation")
+		send(m, "enter")
+		if m.modal != nil || len(f.reqs) != 0 {
+			t.Errorf("%s: modal %v, requests %v", name, m.modal, f.reqs)
+		}
+	}
+}

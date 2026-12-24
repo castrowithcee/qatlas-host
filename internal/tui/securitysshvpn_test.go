@@ -78,3 +78,13 @@ func TestSSHVPNIsNotOfferedWithoutAVPNOrWithUnknownState(t *testing.T) {
 		}
 	}
 }
+
+func TestSSHVPNClosingThatDoesNotStandIsNotConfirmed(t *testing.T) {
+	for _, external := range []string{"vpn", "everyone"} {
+		read := strings.TrimSuffix(sshVPNJSON(external, revertID), "}") + `,"ssh_close_unfinished":true}`
+		m, _ := sshPortModel(t, i18n.German, read, stuckOrder())
+		s := flat(m.render())
+		lacks(t, "page", s, "Änderung nicht abgeschlossen", "Der Host nimmt sie um", "Host > Änderungen")
+		fsHasNot(t, "page", s, "host confirm", "wartet auf Bestätigung", "Restzeit")
+	}
+}

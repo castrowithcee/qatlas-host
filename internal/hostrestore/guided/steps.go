@@ -161,6 +161,8 @@ func (s Step) commands(target, snapshot string, v StepView) []string {
 	switch {
 	case snapshot == "":
 		return nil
+	case v.Cause == Unfinished:
+		return []string{"sudo qhost host undo " + v.Entry}
 	case v.State == Waiting:
 		return []string{"sudo qhost host confirm " + v.Entry}
 	case s.ID == StepCompare:

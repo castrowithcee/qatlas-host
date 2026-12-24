@@ -209,6 +209,12 @@ func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error))
 	return e, nil
 }
 
+// Confirmable reports whether a new login can confirm the change: it stands and its deadline is open.
+func (e Entry) Confirmable() bool { return confirmable(e, nil) == nil }
+
+// OpenHalfMade reports an open deadline on a change that does not stand: it can only be taken back.
+func (e Entry) OpenHalfMade() bool { return e.RevertOpen() && !e.Confirmable() }
+
 // confirmable refuses the entry that was read with err when a new login cannot confirm it.
 func confirmable(e Entry, err error) error {
 	switch {

@@ -2,6 +2,7 @@ package tui
 
 import (
 	"strings"
+	"time"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -29,6 +30,12 @@ func (m *Model) sshDrift(message string) string {
 			if value, ok := strings.CutPrefix(p, prefix); ok {
 				parts[i] = m.text.Lookup(id, kittui.Escape(value))
 			}
+		}
+		if value, ok := strings.CutPrefix(p, profile.SSHPortUnfinished); ok {
+			if at, err := time.Parse(time.RFC3339, value); err == nil {
+				value = at.In(m.loc).Format(lastRunLayout)
+			}
+			parts[i] = m.text.Lookup(textDriftSSHUnfinished, kittui.Escape(value))
 		}
 	}
 	return strings.Join(parts, ". ")
@@ -61,6 +68,7 @@ const (
 	textDriftSSHStays      kittui.TextID = "drift.ssh.stays"
 	textDriftSSHPort       kittui.TextID = "drift.ssh.port"
 	textDriftSSHWaits      kittui.TextID = "drift.ssh.waits"
+	textDriftSSHUnfinished kittui.TextID = "drift.ssh.unfinished"
 	textDriftSSHHardenHand kittui.TextID = "drift.ssh.hardenbyhand"
 	textDriftSSHPortHand   kittui.TextID = "drift.ssh.portbyhand"
 	textDriftSSHOldPort    kittui.TextID = "drift.ssh.oldport"
@@ -73,6 +81,7 @@ func profileSSHEnglish() map[kittui.TextID]string {
 		textDriftSSHStays:      "SSH is hardened and stays so, although the profile says harden: false",
 		textDriftSSHPort:       "SSH port %s",
 		textDriftSSHWaits:      "SSH waits for a new login on port %s that confirms it",
+		textDriftSSHUnfinished: "The change of the SSH port did not finish. The host takes it back at %s, Host > Changes lets you do it earlier",
 		textDriftSSHHardenHand: "SSH cannot be hardened now: %s",
 		textDriftSSHPortHand:   "The SSH port cannot be changed now: %s",
 		textDriftSSHOldPort:    "The old port stays open in the firewall. Close it under Security > Firewall and at your provider afterwards.",
@@ -86,6 +95,7 @@ func profileSSHGerman() map[kittui.TextID]string {
 		textDriftSSHStays:      "SSH ist gehärtet und bleibt es, obwohl im Profil harden: false steht",
 		textDriftSSHPort:       "SSH-Port %s",
 		textDriftSSHWaits:      "SSH wartet auf eine neue Anmeldung über Port %s, die ihn bestätigt",
+		textDriftSSHUnfinished: "Die Änderung des SSH-Ports wurde nicht abgeschlossen. Der Host nimmt sie um %s zurück, unter Host > Änderungen geht das früher",
 		textDriftSSHHardenHand: "SSH lässt sich jetzt nicht härten: %s",
 		textDriftSSHPortHand:   "Der SSH-Port lässt sich jetzt nicht ändern: %s",
 		textDriftSSHOldPort:    "Der alte Port bleibt in der Firewall offen. Schließe ihn danach unter Sicherheit > Firewall und beim Anbieter.",

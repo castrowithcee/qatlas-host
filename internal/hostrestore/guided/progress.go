@@ -79,8 +79,9 @@ type record struct {
 	Results []Result `json:"results,omitempty"`
 
 	// entry and revertAt are what the journal says now.
-	entry    string
-	revertAt time.Time
+	entry      string
+	revertAt   time.Time
+	unfinished bool
 }
 
 func (p *progress) validate() error {
