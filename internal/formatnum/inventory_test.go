@@ -95,10 +95,11 @@ var stores = []store{
 	{"usagehistory", "host/usagehistory/settings.go", "usage-history.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
 	{"containermetrics", "containermetrics/settings.go", "container-metrics.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
 	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestFileOfFormat1IsReadKeptAndWrittenAgainForOneService"}}},
-	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap", 2: "TestPairingsOfFormat2AreReadAndTakeAGroupInTheCurrentFormat", 3: "TestPairingsOfFormat3StayDirectAndAreWrittenWithAChangeOnly"}}},
+	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{4: "TestPairingsOfFormat4StandAndAreWrittenWithAChangeOnly", 1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap", 2: "TestPairingsOfFormat2AreReadAndTakeAGroupInTheCurrentFormat", 3: "TestPairingsOfFormat3StayDirectAndAreWrittenWithAChangeOnly"}}},
 	{"pairings", "pairings/key.go", "control-key.json", "schema", true, number{Const: "keySchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
 	{"pairings", "pairings/escrowkey.go", "control-escrow-key.json", "schema", true, number{Const: "escrowKeySchema", Current: 1}},
 	{"pairings", "pairings/backupkeys.go", "control-backup-keys.json", "schema", true, number{Const: "backupKeysSchema", Current: 1}},
+	{"pairings", "pairings/moves.go", "control-moves.json", "schema", true, number{Const: "movesSchema", Current: 1}},
 	{"ownstation", "ownstation/documents.go", "~/.qatlas/qhost/control/document (encrypted)", "schema", true, number{Const: "documentSchema", Current: 1}},
 	{"backuptarget", "host/backuptarget/keptkeys.go", "/etc/qhost/backup-keys.json", "format", true, number{Const: "KeptKeysFormat", Current: 1}},
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
@@ -112,6 +113,7 @@ var stores = []store{
 // exceptions are source files that write below a state folder or to the host but hold no document of this
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
+	{"appnet/labels.go", "the compose file that joins the services with labels to the proxy; every rollout writes it anew and qhost never reads it back"},
 	{"notifier/look.go", "the logo of an email channel, a copy of an image file that is checked again on every read"},
 	{"backup/archive.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
 	{"backup/purge.go", "deletes the backups of a removed stack and writes nothing"},

@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
@@ -19,6 +19,6 @@
     Der ║ Zeilen 1-3 von 8                                             ║gehen.  
     Dies║                                                              ║        
        A║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-       D║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+       D║ y ja, mit sudo  n/esc/enter abbrechen  ↑/↓ Scrollen          ║        
     Dana╚══════════════════════════════════════════════════════════════╝und kein
 [ ? Hilfe ] [ k Aktionen ]                                                 19/22

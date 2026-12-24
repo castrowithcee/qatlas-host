@@ -1,12 +1,14 @@
 package hostservice
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"sync"
 	"sync/atomic"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
@@ -46,7 +48,9 @@ func newProfileWatch(cfg Config, now func() time.Time) *profileWatch {
 		w.env = *cfg.profileEnv
 		return w
 	}
-	w.env = profilehost.Env(pkgmgr.SystemEnv, func() (profilehost.Place, error) { return updatesPlace(cfg.Schedule) })
+	w.env = profilehost.Env(pkgmgr.SystemEnv, func() (profilehost.Place, error) { return updatesPlace(cfg.Schedule) },
+		func() bool { return cfg.DeploySetUp != nil && cfg.DeploySetUp() },
+		profilehost.Areas{File: cmp.Or(cfg.areaFile, areas.FilePath), Present: cfg.DeployPresent})
 	return w
 }
 

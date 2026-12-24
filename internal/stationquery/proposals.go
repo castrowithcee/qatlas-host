@@ -76,10 +76,12 @@ func Proposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (con
 	var got struct {
 		Proposals []json.RawMessage `json:"proposals"`
 		More      bool              `json:"more"`
+		Devices   bool              `json:"devices"`
 	}
 	if json.Unmarshal(raw, &got) != nil {
 		return res, &ProposalError{Reason: ReasonInvalidAnswer}
 	}
+	res.Devices = got.Devices
 	res.More = got.More || len(got.Proposals) > maxProposals
 	for _, r := range got.Proposals[:min(len(got.Proposals), maxProposals)] {
 		one, ok := readProposal(r)
@@ -163,7 +165,7 @@ func readProposal(raw json.RawMessage) (control.StationProposal, bool) {
 	}
 	out := control.StationProposal{ID: in.ID, State: proposalState(in.State), Action: cleanText(in.Action), Args: []string{},
 		Reason: cleanText(in.Reason), Submitted: plausibleTime(in.Submitted), Expires: plausibleTime(in.Expires),
-		Decided: plausibleTime(in.Decided), Message: cleanText(in.Message)}
+		Decided: plausibleTime(in.Decided), Message: cleanText(in.Message), Device: readDevice(in.Device)}
 	for _, a := range in.Args[:min(len(in.Args), maxProposalArgs)] {
 		out.Args = append(out.Args, cleanText(a))
 	}

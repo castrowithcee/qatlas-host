@@ -51,6 +51,7 @@ var systemPages = []systemEntry{
 	{pageUpdates, textPageUpdates},
 	{pageStations, textPageStations},
 	{pageServices, textPageServices},
+	{pageUsage, textPageUsage},
 	{pageLogs, textPageLogs},
 	{pageResources, textPageResources},
 }
@@ -100,7 +101,8 @@ type systemState struct {
 	upd updatesPage
 	// stn is the control stations page.
 	stn stationPage
-	// logs is the page Logs of Monitoring.
+	// use is the page Usage of Monitoring, logs the page Logs.
+	use  usagePage
 	logs logsPage
 	// res is the page Alerts of Monitoring.
 	res resourcePage
@@ -166,6 +168,8 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 // page; nil on the folders page, which has none, and on the pages that read their list before it exists.
 func (s *systemState) activeList() *kittui.List {
 	switch {
+	case s.page == pageUsage:
+		return nil
 	case s.changes != nil:
 		return s.changes
 	case s.page == pageGroups:
@@ -314,6 +318,9 @@ func (m *Model) systemInput() kittui.InputFocus {
 	if l := m.sys.activeList(); l != nil {
 		return l.Input()
 	}
+	if m.sys.page == pageUsage {
+		return kittui.InputNavigation
+	}
 	return m.foldersInput()
 }
 
@@ -321,6 +328,9 @@ func (m *Model) systemInput() kittui.InputFocus {
 func (m *Model) systemView(width, height int) string {
 	s := m.sys
 	m.scrollNote = ""
+	if s.page == pageUsage {
+		return m.usageView(width, height) // it reads no account files
+	}
 	if !s.loaded {
 		var lines []string
 		if s.err != nil {

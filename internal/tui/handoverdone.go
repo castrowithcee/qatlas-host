@@ -77,7 +77,7 @@ func (m *Model) tellStyled(title kittui.TextID, text string, lines []kittui.Dial
 		return
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true, Details: lines,
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: fsScrollKeys()})
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

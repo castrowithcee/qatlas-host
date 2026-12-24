@@ -107,7 +107,7 @@ func TestKindApproveWithoutRootShowsAFailureAndReadsTheProposalAgain(t *testing.
 	f.runErr = exitCode(t, "1")
 	before := b.called("proposal")
 	send(m, "y", "y")
-	contains(t, m, "qhost reported: the proposal is not the one that was shown")
+	contains(t, m, "Qatlas Host reported: the proposal is not the one that was shown")
 	if b.called("proposal") <= before {
 		t.Fatal("the proposal was not read again")
 	}
@@ -150,7 +150,7 @@ func TestChannelApproveWithoutRootFailureHoldsNoSecret(t *testing.T) {
 	hidden := []string{hiddenA, hiddenB}
 	approveChannelSteps(t, m)
 	sendHidden(t, m, hidden, "y")
-	contains(t, m, "qhost reported: the url <hidden> is refused")
+	contains(t, m, "Qatlas Host reported: the url <hidden> is refused")
 	noLeak(t, m.render(), hidden...)
 }
 
@@ -280,7 +280,7 @@ func TestSourceAddApproveWithoutRootShowsOtherFailures(t *testing.T) {
 	f.stderr = "qhost: config-missing: the folder has no deploy key; nothing was applied\n"
 	f.runErr = exitCode(t, "1")
 	send(m, "y")
-	contains(t, m, "qhost reported: the folder has no deploy key")
+	contains(t, m, "Qatlas Host reported: the folder has no deploy key")
 }
 
 func TestProposalKeysWithoutRootGermanText(t *testing.T) {

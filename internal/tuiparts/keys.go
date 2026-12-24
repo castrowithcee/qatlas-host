@@ -2,6 +2,7 @@ package tuiparts
 
 import (
 	"fmt"
+	"slices"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
@@ -93,8 +94,17 @@ func ScrollHints() []kittui.Hint {
 	}
 }
 
+// KeepBack makes the way back stay in a footer that runs short and reports whether hints name it.
+func KeepBack(hints []kittui.Hint) bool {
+	i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == kittui.ActionBack })
+	if i >= 0 && hints[i].Kind == kittui.HintNormal {
+		hints[i].Kind = kittui.HintAlways
+	}
+	return i >= 0
+}
+
 // ListHints is the key line of a screen that is a list of rows rows: enter opens the marked one.
-func ListHints(list *kittui.List, rows int, enter kittui.TextID, common, nav []kittui.Hint) []kittui.Hint {
+func ListHints(list *kittui.List, rows int, enter kittui.TextID, common []kittui.Hint) []kittui.Hint {
 	if rows == 0 {
 		return common
 	}
@@ -111,7 +121,7 @@ func ListHints(list *kittui.List, rows int, enter kittui.TextID, common, nav []k
 	if list.Query() != "" {
 		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: TextFilterClear})
 	}
-	return append(append(hints, common...), nav...)
+	return append(hints, common...)
 }
 
 // ExplainID is the text of the sentence of an action.

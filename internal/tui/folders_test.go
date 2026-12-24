@@ -308,7 +308,7 @@ func TestFolderFetchFetchesTheChosenFolder(t *testing.T) {
 	if !slices.Equal(b.fetchDirs, []string{stackDir}) {
 		t.Fatalf("fetched %v", b.fetchDirs)
 	}
-	contains(t, m, "Fetched "+stackDir+"; the remote has newer commits")
+	contains(t, m, "Fetched "+stackDir+". The remote has newer commits")
 	send(m, "enter")
 	onFolder(t, m, localDir)
 	send(m, "F")

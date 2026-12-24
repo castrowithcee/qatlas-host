@@ -1,8 +1,8 @@
-◆ qhost                                                                                                           v1.2.3
+◆ Qatlas Host                                                                                                     v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  No stack folders yet. n adds one; on the command line: sudo qhost source add <path>                                   
+  No stack folders yet. n adds one. On the command line: sudo qhost source add <path>                                   
                                                                                                                         
                                                                                                                         
                                                                                                                         

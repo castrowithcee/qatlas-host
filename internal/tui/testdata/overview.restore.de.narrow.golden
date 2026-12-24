@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
  [Übersicht]Host Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   (Übersicht)  Vorschläge                                                       
 ────────────────────────────────────────────────────────────────────────────────
@@ -19,6 +19,6 @@
   Deploy-Dienst               erreichbar                                        
   Hinweise                                                                      
   photo-album                 Rollback                                          
-  Letzte Läufe                                                                  
-  web-shop                    10-30 15:00  läuft                                
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             
+  demo-stack                  ⚠ Warnungen                                       
+[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]             
+[ k Aktionen ]                                                                  

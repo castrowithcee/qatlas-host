@@ -7,6 +7,7 @@
 web_stacks=/srv/qhost/stacks
 web_domain=w.routes.test
 web_port=8088
+web_label_domain=lbl.routes.test
 
 # web_image prints the image the source file $1 sets as the variable $2.
 web_image() {
@@ -82,12 +83,39 @@ check_web_host() {
 	log 'installing the recipe traefik in the VM'
 	web_software 'install traefik'
 	web_check_proxy traefik
+	web_check_labels
 	out=$(vm "qhost --output json route remove $web_domain --confirm 2>&1") || fail "route remove failed: $out"
 	web_remove traefik
 	# Docker was taken over, so this ends only the lead of qhost.
 	web_software 'remove docker'
 	vm 'systemctl stop qhost-e2e-web' || fail 'cannot stop the service on the host'
 	log 'the collection Web host, Caddy and Traefik were set up, answered and removed'
+}
+
+# web_label_answers succeeds when Traefik answers the domain of the labels with the page of the stack label.
+web_label_answers() {
+	[ "$(vm "curl -sk --max-time 10 --resolve $web_label_domain:443:127.0.0.1 https://$web_label_domain/")" = label-ok ]
+}
+
+# web_check_labels rolls out a stack of the bound source with Traefik labels and no route, and requires an answer
+# through Traefik: its confined container reads the labels over the socket that the deploy service serves it.
+web_check_labels() {
+	[ "$(label_type /run/qhost-traefik)" = container_file_t ] || fail "/run/qhost-traefik is not container_file_t: $(vm 'ls -Zd /run/qhost-traefik')"
+	vm "mkdir -p $stacks/label && printf '%s\n' 'services:' '  web:' '    image: $stack_image' \
+		'    command: [\"sh\", \"-c\", \"echo label-ok >/tmp/index.html && exec httpd -f -p 8080 -h /tmp\"]' \
+		'    expose: [\"8080\"]' '    labels:' '      - traefik.enable=true' \
+		'      - traefik.http.routers.label.rule=Host(\`$web_label_domain\`)' >$stacks/label/compose.yaml" ||
+		fail 'cannot write the stack label'
+	vault_commit 'Add the stack label'
+	wait_vm 'the first run of label' 240 "qhost stack runs label | grep -q ' succeeded'"
+	i=0
+	until web_label_answers; do
+		i=$((i + 1))
+		[ "$i" -lt 180 ] || fail "Traefik does not answer the labels: $(vm 'ls -lZ /run/qhost-traefik; docker ps -a; docker logs --tail 30 $(docker ps -aq --filter label=com.docker.compose.project=traefik); journalctl --no-pager -n 30 -u qhost-deploy' 2>&1)"
+		sleep 1
+	done
+	out=$(vm 'qhost stack remove label --confirm-stack label 2>&1') || fail "stack remove of label failed: $out"
+	log 'Traefik answers the labels of a stack over the socket of qhost'
 }
 
 # web_module_loaded succeeds when the WireGuard module of the VM is loaded.

@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates Control stations(Services) 
 ────────────────────────────────────────────────────────────────────────────────
@@ -6,7 +6,7 @@
   ──────────────────────────────────────────────────────────────────────────────
   demo-batch.service  failed   when needed  Demo nightly batch job              
   demo-w╔═ Change the host ════════════════════════════════════════════╗        
-  qhost-║ ⚠ Stop ssh.service now?                                      ║ceiver …
+  qhost-║ ⚠ Stop ssh.service now?                                      ║ook rec…
 > ssh.se║                                                              ║        
   demo-i║ Stopping SSH can end your own connection if you are          ║        
         ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        

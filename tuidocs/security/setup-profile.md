@@ -1,10 +1,10 @@
 ---
-title: Setup from a profile of qhost
+title: Setup from a profile of Qatlas Host
 order: 16
 keywords: [shipped profile, base, role, web host, Traefik, Caddy, first setup, secure base]
 screens: ["title:title.fsprofile"]
 ---
-# Setup from a profile of qhost
+# Setup from a profile of Qatlas Host
 
 Once an administrator exists, {fsprofile} on the page First setup offers the profiles that come with qhost, so you need no file of your own. Choose a base, a role or both.
 

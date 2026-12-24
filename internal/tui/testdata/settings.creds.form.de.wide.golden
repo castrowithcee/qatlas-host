@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -16,7 +16,7 @@
                     ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Token             ║ ••••••••••••••••••••••••_                                                                        ║
                     ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
-                    verborgen; das Registry-Token oder das GitHub-Token                                                 
+                    verborgen: das Registry-Token oder das GitHub-Token                                                 
                                                                                                                         
                                                                                                                         
                                                                                                                         

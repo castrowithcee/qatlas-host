@@ -197,7 +197,7 @@ func TestFailedRefreshKeepsTheRows(t *testing.T) {
 	b.statusErr = fmt.Errorf("dial: %w", client.ErrNotRunning)
 	load(t, m)
 	screen := m.render()
-	if !strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "error: the qhost service is not running; start it, then press R") {
+	if !strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "error: the Qatlas Host service is not running: start it, then press R") {
 		t.Fatalf("screen:\n%s", screen)
 	}
 	b.statusErr = nil
@@ -211,7 +211,7 @@ func TestErrorTexts(t *testing.T) {
 	m := newTestModel(t, i18n.German, demoBackend(), wideWidth, goldenRows)
 	for err, want := range map[error]string{
 		client.ErrNoAccess:                         "nicht nutzen",
-		control.ErrNotRoot():                       "braucht root; beende und starte sudo qhost",
+		control.ErrNotRoot():                       "braucht root: beende und starte sudo qhost",
 		control.ErrNoAccess():                      "Administratoren (sudo) vorbehalten",
 		control.NewError(control.CodeBusy, "busy"): "abgelehnt: busy",
 		fmt.Errorf("broken pipe"):                  "keine Verbindung zum Dienst: broken pipe",

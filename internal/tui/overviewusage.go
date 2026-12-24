@@ -10,6 +10,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/tui/hostusage"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -59,7 +60,7 @@ type usageMsg struct {
 // syncUsage opens the stream when the overview or the usage line becomes visible and closes it when neither is.
 func (m *Model) syncUsage() tea.Cmd {
 	u := &m.ov.usage
-	want := m.usageSrc != nil && (m.area == areaOverview || m.usageShown())
+	want := m.usageSrc != nil && (m.area == areaOverview || m.usageShown() || m.usagePageShown())
 	switch {
 	case want && !u.shown:
 		u.shown, u.err, u.reason = true, nil, ""
@@ -182,8 +183,16 @@ const (
 // usageKey begins the key of every card of the load.
 const usageKey = "usage:"
 
+// cardMetric is the value of the page Usage a card of the load stands for: the file systems share one.
+func cardMetric(card string) string {
+	if strings.HasPrefix(card, "fs:") {
+		return hostusage.Disk
+	}
+	return card
+}
+
 // usageCards is a card per value of the load, none before the first measurement; notes say why there are none or
-// why the values may be old. A card of the load opens Monitoring > Alerts.
+// why the values may be old. A card of the load opens Monitoring > Usage.
 func (m *Model) usageCards(width int) (cards []ovCard, notes []string) {
 	u := &m.ov.usage
 	t := m.text

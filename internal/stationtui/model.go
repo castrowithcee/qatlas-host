@@ -43,6 +43,8 @@ type config struct {
 	now     func() time.Time
 	// tick waits for the next refreshMsg; nil sends none.
 	tick func() tea.Cmd
+	// after sends a message once a time has passed; nil takes tea.Tick.
+	after func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
 	// newStation makes the station in a folder and what answers for it once it is open; nil takes the real one.
 	newStation func(ctx context.Context, dir string) (keeper, source, error)
 }
@@ -63,6 +65,7 @@ type source interface {
 	controlview.Reader
 	controlview.Proposer
 	controlview.Permitter
+	controlview.Mover
 	Command(args []string, secret []byte) (out []byte, err error)
 }
 
@@ -113,6 +116,9 @@ type model struct {
 }
 
 func newModel(c config) (*model, error) {
+	if c.after == nil {
+		c.after = tea.Tick
+	}
 	if c.newStation == nil {
 		c.newStation = ownStation
 	}
@@ -414,8 +420,7 @@ func (m *model) runControl(action kittui.ActionID) (cmd tea.Cmd, done bool) {
 	case kittui.ActionReload:
 		return m.ctl.Reload(), true
 	case kittui.ActionBack:
-		if m.ctl.Open() {
-			m.ctl.Close()
+		if m.ctl.StepBack() {
 			return nil, true
 		}
 	}

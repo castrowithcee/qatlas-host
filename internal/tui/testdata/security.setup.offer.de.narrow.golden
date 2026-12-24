@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host[Sicherheit]Backups Überwachung +4›     
   ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
 ────────────────────────────────────────────────────────
@@ -11,22 +11,22 @@
 │ Firewall: offen                                      │
 │ Automatische Sicherheitsupdates: offen               │
 │ Sperre bei Fehlanmeldungen: offen                    │
-│ Bereiche von qhost: offen                            │
+│ Bereiche von Qatlas Host: offen                      │
 ╰──────────────────────────────────────────────────────╯
                                                         
   Nächster Schritt                                      
                                                         
   Schalte die Firewall ufw ein. Sie blockiert jede      
   eingehende Verbindung außer den Ports, die du öffnest.
-  qhost öffnet zuerst SSH auf Port 24680, damit deine   
-  Anmeldung weiter klappt.                              
+  Qatlas Host öffnet zuerst SSH auf Port 24680, damit   
+  deine Anmeldung weiter klappt.                        
                                                         
   Bestätige sie danach aus einer neuen SSH-Anmeldung.   
-  Ohne das schaltet qhost die Firewall nach 10m wieder  
-  aus.                                                  
+  Ohne das schaltet Qatlas Host die Firewall nach 10m   
+  wieder aus.                                           
                                                         
                                                         
                                                         
                                                         
 [ enter Firewall einschalten ] [ s überspringen ]       
-[ p Einrichtungsdatei ] [ ? Hilfe ] [ k Aktionen ]      
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

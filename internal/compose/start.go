@@ -25,10 +25,7 @@ func (d *Deployer) Create(ctx context.Context, st stacks.Stack, log *engine.Log)
 // Create creates the missing containers and networks of the stack and starts all. Existing containers are not
 // recreated, also when their configuration differs, and only an image that is not on the host is pulled.
 func (x *Executor) Create(ctx context.Context, st stacks.Stack, log Logger) error {
-	if err := x.EnsureProxyNetwork(ctx, st, log); err != nil {
-		return err
-	}
-	return x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--no-recreate", "--pull", "missing")
+	return x.upWith(ctx, st, log, "--no-recreate", "--pull", "missing")
 }
 
 // MissingContainers reports whether a service of the stack has fewer containers than its compose files ask for.

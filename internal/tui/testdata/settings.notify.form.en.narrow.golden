@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+6 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
@@ -16,7 +16,7 @@
          ║  [ ] recurring-failure                      ║
          ║  [ ] proposal-submitted                     ║
          ╚═════════════════════════════════════════════╝
-         space ticks; none ticked means all but         
+         space ticks. None ticked means all but         
          proposal-submitted                             
                                                         
 [ F2 save ]  [ esc discard ]                            

@@ -79,9 +79,9 @@ var netShowTexts = map[kittui.TextID][2]string{
 	textNSStOff:        {"not asked", "nicht abgefragt"},
 	textNSStOn:         {"asked", "abgefragt"},
 	textNSPublicOff: {
-		"qhost does not ask for the public address, so nothing leaves this host for it. The DNS check then compares the records with the addresses of the interfaces only, " +
+		"Qatlas Host does not ask for the public address, so nothing leaves this host for it. The DNS check then compares the records with the addresses of the interfaces only, " +
 			"which is not enough behind a router with NAT. The key below turns the lookup on after a question.",
-		"qhost fragt die öffentliche Adresse nicht ab, dafür verlässt also nichts diesen Host. Die DNS-Prüfung vergleicht die Einträge dann nur mit den Adressen der Schnittstellen, " +
+		"Qatlas Host fragt die öffentliche Adresse nicht ab, dafür verlässt also nichts diesen Host. Die DNS-Prüfung vergleicht die Einträge dann nur mit den Adressen der Schnittstellen, " +
 			"was hinter einem Router mit NAT nicht reicht. Die Taste unten schaltet die Abfrage nach einer Rückfrage ein."},
 	textNSPublicOn: {"%s, as %s sees it. Each reading of this page asks that service, which learns the address of this host.",
 		"%s, so wie %s sie sieht. Jedes Lesen dieser Seite fragt diesen Dienst, der damit die Adresse dieses Hosts erfährt."},
@@ -106,25 +106,25 @@ var netShowTexts = map[kittui.TextID][2]string{
 	textNSCertOther:    {"for another name", "für einen anderen Namen"},
 	textNSCertNone:     {"none served", "keines geliefert"},
 	textNSExplain: {
-		"For each domain qhost looks up the A and AAAA records through the DNS of this host and says whether one is an address of this host. It also opens a TLS connection " +
-			"to port 443 of this host, asks for the domain and reads the certificate that is served, without trusting it. qhost changes no network setting and sets no DNS record.",
-		"Für jede Domain fragt qhost die A- und AAAA-Einträge über das DNS dieses Hosts ab und sagt, ob einer davon eine Adresse dieses Hosts ist. Außerdem öffnet es eine TLS-Verbindung " +
-			"zu Port 443 dieses Hosts, fragt nach der Domain und liest das gelieferte Zertifikat, ohne ihm zu vertrauen. qhost ändert keine Netzwerkeinstellung und setzt keinen DNS-Eintrag."},
+		"For each domain Qatlas Host looks up the A and AAAA records through the DNS of this host and says whether one is an address of this host. It also opens a TLS connection " +
+			"to port 443 of this host, asks for the domain and reads the certificate that is served, without trusting it. Qatlas Host changes no network setting and sets no DNS record.",
+		"Für jede Domain fragt Qatlas Host die A- und AAAA-Einträge über das DNS dieses Hosts ab und sagt, ob einer davon eine Adresse dieses Hosts ist. Außerdem öffnet es eine TLS-Verbindung " +
+			"zu Port 443 dieses Hosts, fragt nach der Domain und liest das gelieferte Zertifikat, ohne ihm zu vertrauen. Qatlas Host ändert keine Netzwerkeinstellung und setzt keinen DNS-Eintrag."},
 	textKeyNSAdd:       {"add domain", "Domain eintragen"},
 	textKeyNSRemove:    {"remove domain", "Domain entfernen"},
 	textKeyNSPublicOn:  {"ask public address", "öffentliche Adresse abfragen"},
 	textKeyNSPublicOff: {"stop asking", "Abfrage beenden"},
 	textTitleNSDomain:  {"Add a domain", "Domain eintragen"},
 	textLeadNSDomain: {
-		"qhost will check this domain as it checks the domains of your routes: its DNS record and its certificate. Nothing about the domain is changed.",
-		"qhost prüft diese Domain wie die Domains deiner Routen: ihren DNS-Eintrag und ihr Zertifikat. An der Domain wird nichts geändert."},
+		"Qatlas Host will check this domain as it checks the domains of your routes: its DNS record and its certificate. Nothing about the domain is changed.",
+		"Qatlas Host prüft diese Domain wie die Domains deiner Routen: ihren DNS-Eintrag und ihr Zertifikat. An der Domain wird nichts geändert."},
 	textFieldNSDomain: {"Domain", "Domain"},
 	textHintNSDomain: {"For example blog.example.org. Letters, digits and dashes, no wildcard and no IP address.",
 		"Zum Beispiel blog.example.org. Buchstaben, Ziffern und Bindestriche, kein Platzhalter und keine IP-Adresse."},
-	textAskNSAdd: {"Add %s to the domains that qhost checks by hand. It is written to /etc/qhost/network.json, and only the DNS record and the certificate of the domain are read.",
-		"%s zu den Domains hinzufügen, die qhost von Hand prüft. Es wird in /etc/qhost/network.json geschrieben, und nur der DNS-Eintrag und das Zertifikat der Domain werden gelesen."},
-	textAskNSRemove: {"Remove %s from the domains that qhost checks by hand. A route to it stays checked.",
-		"%s aus den Domains entfernen, die qhost von Hand prüft. Eine Route dorthin bleibt geprüft."},
+	textAskNSAdd: {"Add %s to the domains that Qatlas Host checks by hand. It is written to /etc/qhost/network.json, and only the DNS record and the certificate of the domain are read.",
+		"%s zu den Domains hinzufügen, die Qatlas Host von Hand prüft. Es wird in /etc/qhost/network.json geschrieben, und nur der DNS-Eintrag und das Zertifikat der Domain werden gelesen."},
+	textAskNSRemove: {"Remove %s from the domains that Qatlas Host checks by hand. A route to it stays checked.",
+		"%s aus den Domains entfernen, die Qatlas Host von Hand prüft. Eine Route dorthin bleibt geprüft."},
 	textAskNSPublicOn: {"Ask %s for the public address of this host each time this page is read. That service learns the address of this host and that a program there asked.",
 		"Bei jedem Lesen dieser Seite %s nach der öffentlichen Adresse dieses Hosts fragen. Dieser Dienst erfährt die Adresse dieses Hosts und dass ein Programm dort gefragt hat."},
 	textAskNSPublicOff: {"Stop asking for the public address. Nothing leaves this host for it any more.",

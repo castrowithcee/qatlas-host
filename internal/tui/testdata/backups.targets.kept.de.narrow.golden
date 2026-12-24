@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                          
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort              
                                                                                 
 [ n Ziel hinzufügen ] [ v Schlüssel verwahren ] [ t prüfen ] [ b Stände ]       
-[ s Schlüssel zeigen ] [ d entfernen ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+[ s Schlüssel zeigen ] [ d entfernen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]

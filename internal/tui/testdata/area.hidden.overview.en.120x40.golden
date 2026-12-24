@@ -1,4 +1,4 @@
-◆ qhost                                                                                                       [esc] back
+◆ Qatlas Host                                                                                                           
   [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ⚙ Platform                    
   (Overview)  Proposals                                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                             
+[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                

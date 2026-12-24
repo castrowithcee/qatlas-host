@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
   (General)  Schedule   Host channels   Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
                     ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Usage history     ║ on                                                                                             ▾ ║
                     ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
-                    records the load of the host; off stops recording and existing data ages out                        
+                    records the load of the host. With off, recording stops and existing data ages out                  
                     ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
   Keep raw values   │ 1d                                                                                               │
                     ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯

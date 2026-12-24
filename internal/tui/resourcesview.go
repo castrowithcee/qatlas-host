@@ -51,12 +51,12 @@ func (m *Model) resourcesView(width, height int) string {
 }
 
 // resourcesFooter is the key line of the page.
-func (m *Model) resourcesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) resourcesFooter(own, common []kittui.Hint) []kittui.Hint {
 	p := &m.sys.res
 	if p.list == nil {
 		return append(own, common...)
 	}
-	return m.listFooter(p.list, len(resourceRows), textKeyChange, append(own, common...), nav)
+	return m.listFooter(p.list, len(resourceRows), textKeyChange, append(own, common...))
 }
 
 func (m *Model) resourcesButtons() []kittui.Hint {
