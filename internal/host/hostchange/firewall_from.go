@@ -36,10 +36,10 @@ type fromRule struct {
 
 // RegisterFirewallFromActions adds the from-actions, reading the host through h.
 func RegisterFirewallFromActions(r *Registry, h FirewallHost) error {
-	if err := r.Register(Definition{ID: ActionFirewallOpenFrom, Plan: h.planOpenFrom, Inverse: h.inverseFrom(true)}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallOpenFrom, Plan: h.planOpenFrom, Inverse: h.inverseFrom(true), CutOff: cutOff(h.cutOffFrom(true))}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionFirewallCloseFrom, Plan: h.planCloseFrom, Inverse: h.inverseFrom(false)})
+	return r.Register(Definition{ID: ActionFirewallCloseFrom, Plan: h.planCloseFrom, Inverse: h.inverseFrom(false), CutOff: cutOff(h.cutOffFrom(false))})
 }
 
 // parseFromRule validates the network, the port and the protocol. The network must be written the way Go prints it

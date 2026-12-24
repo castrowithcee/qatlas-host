@@ -59,6 +59,17 @@ type adoptState struct {
 	Files  []string `json:"files,omitempty"`
 	Timer  string   `json:"timer,omitempty"`
 	Cron   string   `json:"cron,omitempty"`
+	// Open is what cutOffAdopt needs where the change did not finish, before Seal knows the rest.
+	Open *adoptOpen `json:"open,omitempty"`
+	Cut  bool       `json:"cut,omitempty"`
+}
+
+// adoptOpen is what starts the old backup, whether that was a timer that is enabled, and the unit files of qhost before.
+type adoptOpen struct {
+	Trigger string          `json:"trigger"`
+	Source  string          `json:"source"`
+	Enabled bool            `json:"enabled,omitempty"`
+	Units   map[string]bool `json:"units,omitempty"`
 }
 
 // BackupAdoptArgs builds the arguments of ActionBackupAdopt: the id, tool, trigger and source of the finding f, the
@@ -156,7 +167,8 @@ func (h BackupHost) planAdopt(args []string, secret []byte) (Plan, error) {
 			}
 			before = h.unitFiles()
 			wasEnabled = a.trigger == backupforeign.TriggerTimer && h.unitEnabled(ctx, a.source)
-			return json.Marshal(adoptState{Target: a.name, ID: a.id})
+			return json.Marshal(adoptState{Target: a.name, ID: a.id,
+				Open: &adoptOpen{Trigger: a.trigger, Source: a.source, Enabled: wasEnabled, Units: before}})
 		},
 		Resolve: func(context.Context) ([]Command, error) { return commands(files), nil },
 		Seal: func(ctx context.Context) (json.RawMessage, error) {
@@ -286,6 +298,26 @@ func (h BackupHost) adoptedState(ctx context.Context, a adoption, before map[str
 	return st
 }
 
+// cutOffAdopt completes the state of a change that did not finish and leaves out what its undo took back already.
+func (h BackupHost) cutOffAdopt(ctx context.Context, st *adoptState) error {
+	if o := st.Open; o != nil {
+		if checkTrigger(o.Trigger, o.Source) != nil {
+			return errors.New("the recorded state of the backup taken over is not usable")
+		}
+		*st = h.adoptedState(ctx, adoption{id: st.ID, name: st.Target, trigger: o.Trigger, source: o.Source}, o.Units, o.Enabled)
+	}
+	now := h.unitFiles()
+	st.Files = slices.DeleteFunc(st.Files, func(f string) bool { return !now[f] })
+	if st.Timer != "" && h.unitEnabled(ctx, st.Timer) {
+		st.Timer = ""
+	}
+	if st.Cron != "" && !h.cronMarked(st.Cron, st.ID) {
+		st.Cron = ""
+	}
+	st.Cut = true
+	return nil
+}
+
 func (h BackupHost) checkAdopt(ctx context.Context, a adoption, files []backupFile) error {
 	if err := checkBackupTarget(a.name, true); err != nil {
 		return err
@@ -337,6 +369,9 @@ func (h BackupHost) inverseAdopt(prev json.RawMessage) (Plan, error) {
 		old = "remove the mark of qhost from the line of the old backup in " + st.Cron + ", so cron starts it again"
 	}
 	cmds = append(cmds, h.removeUnitCommands(st.Files)...)
+	if st.Cut && len(st.Files) == 0 { // systemd may not have learned yet that they are gone
+		cmds = append(cmds, Command{Argv: []string{"systemctl", "daemon-reload"}})
+	}
 	cmds = append(cmds, removeBackupCommands(st.Target)...)
 	return Plan{
 		Sentence: fmt.Sprintf("Give the backup %s back to what started it before: %s, switch off the regular backup of qhost and "+
