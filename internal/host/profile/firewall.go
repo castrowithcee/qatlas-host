@@ -26,6 +26,10 @@ const (
 	FirewallByHand      = "to settle in the firewall by hand: "
 )
 
+// NoReason is the reason of a port for which the host that the profile was exported from records none. A host where such
+// a port is open without a reason fits.
+const NoReason = "no reason recorded"
+
 // The notes of the block firewall. None is a difference and none has a step.
 const (
 	// FirewallKept are open ports that the profile does not name and that qhost never closes: of SSH and of its own VPN.

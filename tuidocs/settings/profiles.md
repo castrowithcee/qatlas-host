@@ -1,8 +1,8 @@
 ---
 title: Profiles
 order: 8
-keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state, compare, difference, apply, sudo, administrator, ssh, firewall, port]
-screens: ["platform/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake", "title:title.driftpassword"]
+keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state, compare, export, difference, apply, sudo, administrator, ssh, firewall, port]
+screens: ["platform/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake", "title:title.driftpassword", "title:title.profileexport", "title:title.profileexportadmin", "title:title.profilesave"]
 ---
 # Profiles
 
@@ -15,6 +15,7 @@ A profile says what a host should look like. It belongs to one of three layers, 
 - {profilesource} sets the profile source or replaces it, see below.
 - {fetch} reads the profile source now instead of at the next hour.
 - {profiletake} shows what a file of the profile source would change in the profile of a layer and, after your confirmation, gives the layer exactly that file.
+- {profileexport} reads this host with `sudo qhost profile export` and shows it as a profile without secrets, with the comments that name what it does not carry. It changes nothing on the host. With several administrators, and none of them the caller, it asks which one the profile names. {yes} saves it to a file you choose, which belongs to you with mode 0600; an existing file is replaced only after a question, and a link never. To keep it, commit the file in a repository of your own and set that as the profile source.
 - {profilesourceremove} ends the profile source after a question with the command.
 - {reload} reads the profiles again and compares them with the host.
 - {yes} confirms a question and {no} cancels. A change needs root, so a further question follows when you are not root.

@@ -58,6 +58,8 @@ type settingsForm struct {
 	removal *stackRemoveFlow
 	// hov is the approval of a handover that a form belongs to.
 	hov *handoverFlow
+	// exported is the profile that the save form of the Profiles page writes.
+	exported string
 	// folder is the folder a form of Host > Folders changes.
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.

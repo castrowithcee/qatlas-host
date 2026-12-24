@@ -20,6 +20,16 @@ func profilesOpen(src *fakeProfileSource, assigned []profile.Layer, keys ...stri
 	}
 }
 
+// profileExportOpen opens the Profiles page where sudo answers an export with answer, and presses keys on it.
+func profileExportOpen(answer string, keys ...string) func(*testing.T, *Model) {
+	return func(t *testing.T, m *Model) {
+		profilesOpen(&fakeProfileSource{}, nil)(t, m)
+		f := &fakeRoot{report: answer}
+		m.root = f.hook()
+		send(m, keys...)
+	}
+}
+
 // settingsDialogCases are the dialogs and forms of the settings of the host: backups, notification channels, the
 // vault, the storage, the window of the deploy services and the profiles.
 func settingsDialogCases() []screenCase {
@@ -48,6 +58,9 @@ func settingsDialogCases() []screenCase {
 			m.openDriftPassword(profile.Source{Block: "admin", Layer: profile.LayerBase},
 				control.ProfileStep{Action: hostchange.ActionUserCreate, Args: []string{"demo-user", hostchange.OptionAdmin}, Password: true})
 		}},
+		{id: "title:title.profileexport", window: true, open: profileExportOpen(answerProfile(exportedProfile), "X")},
+		{id: "title:title.profileexportadmin", window: true, open: profileExportOpen(`{"admins":["demo-one","demo-two"]}`, "X")},
+		{id: "title:title.profilesave", window: true, open: profileExportOpen(answerProfile(exportedProfile), "X", "y")},
 		{id: "title:title.profiletake", window: true, open: profilesOpen(demoSourceState(), nil, "E")},
 	}
 }

@@ -180,6 +180,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"pairings/storage.go", "puts the documents of the package into the files of the host service; store.go, key.go, escrowkey.go and backupkeys.go hold their numbers"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
+	{"userfile/userfile.go", "a file a person saves for themselves, whose content its caller knows, such as the profile of a host"},
 	{"userinstall/update.go", "the program, manpages and documents of a release archive, and the login profile of a person without the PATH line of the installer"},
 	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},
 	{"software/routes/traefik.go", "the route files of Traefik and Caddy in their own formats, and the list of routes in the stacks repository, whose version field Decode in routes.go checks"},

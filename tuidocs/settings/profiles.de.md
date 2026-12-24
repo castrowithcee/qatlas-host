@@ -1,6 +1,6 @@
 ---
 title: Profile
-keywords: [Profile, Profil, Ebene, Grundlage, Rolle, Abweichung, zuweisen, entfernen, Soll, Baustein, Profilquelle, Git, Repository, Deploy-Schlüssel, Hostschlüssel, Fingerabdruck, Commit, neuer Stand, vergleichen, abweichen, angleichen, sudo, Administrator, SSH, Firewall, Port]
+keywords: [Profile, Profil, Ebene, Grundlage, Rolle, Abweichung, zuweisen, entfernen, Soll, Baustein, Profilquelle, Git, Repository, Deploy-Schlüssel, Hostschlüssel, Fingerabdruck, Commit, neuer Stand, vergleichen, ausgeben, abweichen, angleichen, sudo, Administrator, SSH, Firewall, Port]
 ---
 # Profile
 
@@ -13,6 +13,7 @@ Ein Profil sagt, wie ein Host aussehen soll. Es gehört zu einer von drei Ebenen
 - {profilesource} richtet die Profilquelle ein oder ersetzt sie, siehe unten.
 - {fetch} liest die Profilquelle jetzt statt zur nächsten Stunde.
 - {profiletake} zeigt, was eine Datei der Profilquelle im Profil einer Ebene ändern würde, und gibt der Ebene nach deiner Bestätigung genau diese Datei.
+- {profileexport} liest diesen Host mit `sudo qhost profile export` und zeigt ihn als Profil ohne Geheimnisse, mit den Kommentaren, die nennen, was es nicht enthält. Am Host ändert sich nichts. Gibt es mehrere Administratoren und ist keiner der Aufrufer, fragt es, welchen das Profil nennt. {yes} speichert es in eine Datei deiner Wahl, die dir gehört und die Rechte 0600 hat. Eine vorhandene Datei wird nur nach Rückfrage ersetzt, eine Verknüpfung nie. Zum Aufbewahren committest du die Datei in ein eigenes Repository und richtest es als Profilquelle ein.
 - {profilesourceremove} beendet die Profilquelle nach einer Frage mit dem Befehl.
 - {reload} liest die Profile neu und vergleicht sie mit dem Host.
 - {yes} bestätigt eine Frage und {no} bricht ab. Eine Änderung braucht root, deshalb folgt eine weitere Frage, wenn du nicht root bist.
