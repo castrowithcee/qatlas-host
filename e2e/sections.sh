@@ -115,6 +115,7 @@ backups        scenario_backup_adopt
 backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
+backups        scenario_backup_stopped
 backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
 restore-host   scenario_restore_host
