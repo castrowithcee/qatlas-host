@@ -17,6 +17,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 )
 
 // Options is what Run needs to start the interface on a terminal.
@@ -163,7 +164,8 @@ func Run(opts Options) error {
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
 	m.ts.vpn.dnsSrc = checkNameSystem
-	m.ts.nw.src = readNetShowSystem
+	net := netshow.System()
+	m.ts.nw.src, m.ts.nw.check = net.Read, net.Check
 	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem
 	m.offerRestore(opts.RestorePending)

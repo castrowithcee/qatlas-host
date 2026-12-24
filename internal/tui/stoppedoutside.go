@@ -88,11 +88,12 @@ func (m *Model) stoppedOutsideSection(r stackRow, width int) []string {
 // and count in no finding.
 func (m *Model) outsideHints(rows []stackRow) []ovLine {
 	var out []ovLine
+	multi := m.multiEngine()
 	for _, r := range rows {
 		if r.outside == nil {
 			continue
 		}
-		out = append(out, ovLine{key: "outside:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name),
+		out = append(out, ovLine{key: "outside:" + r.engine + "/" + r.name, label: stackLabel(multi, r.engine, r.name),
 			word: m.styles.Glyph(kittui.GlyphWarning) + " " + outsideSince(m.text, r.outside, m.loc),
 			tone: kittui.StyleWarn, stack: stackRef{r.engine, r.name}, area: areaStacks})
 	}

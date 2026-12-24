@@ -82,9 +82,19 @@ type Report struct {
 	Problems   []string
 }
 
-// Collect reads and checks everything. Only the state file is required: a file that cannot be read is the error,
-// because the setting of the lookup decides whether a request leaves the host.
+// Collect reads and checks everything. Each check of a domain has a time limit of its own, so the whole takes as long as
+// the number of domains needs: seconds for a few, minutes for a thousand on a host whose name server is silent.
 func (s Sources) Collect(ctx context.Context) (Report, error) {
+	r, err := s.Read(ctx)
+	if err != nil {
+		return r, err
+	}
+	return s.Check(ctx, r), nil
+}
+
+// Read reads everything and names the domains without checking them. Only the state file is required: a file that cannot
+// be read is the error, because the setting of the lookup decides whether a request leaves the host.
+func (s Sources) Read(ctx context.Context) (Report, error) {
 	st, err := Read(s.StatePath)
 	if err != nil {
 		return Report{}, err
@@ -110,8 +120,16 @@ func (s Sources) Collect(ctx context.Context) (Report, error) {
 		sources = addSource(names, sources, d, SourceManual)
 	}
 	slices.Sort(sources)
-	r.Domains = s.checkAll(ctx, sources, names, r.hereAddrs())
+	for _, name := range sources {
+		r.Domains = append(r.Domains, Domain{Name: name, Sources: names[name]})
+	}
 	return r, nil
+}
+
+// Check is r with its domains checked.
+func (s Sources) Check(ctx context.Context, r Report) Report {
+	r.Domains = s.checkAll(ctx, r.Domains, r.hereAddrs())
+	return r
 }
 
 // public asks for the public address only when the state says the lookup is on.
@@ -158,18 +176,18 @@ func (r Report) hereAddrs() []netip.Addr {
 // maxParallel bounds the checks that run at once.
 const maxParallel = 32
 
-func (s Sources) checkAll(ctx context.Context, order []string, names map[string][]string, here []netip.Addr) []Domain {
+func (s Sources) checkAll(ctx context.Context, named []Domain, here []netip.Addr) []Domain {
 	c := Checker{Resolver: s.Resolver, Probe: s.Probe, Here: here, Now: s.Now}
-	out := make([]Domain, len(order))
+	out := make([]Domain, len(named))
 	var wg sync.WaitGroup
 	slot := make(chan struct{}, maxParallel)
-	for i, name := range order {
+	for i, d := range named {
 		wg.Add(1)
 		slot <- struct{}{}
 		go func() {
 			defer wg.Done()
-			out[i] = c.Check(ctx, name)
-			out[i].Sources = names[name]
+			out[i] = c.Check(ctx, d.Name)
+			out[i].Sources = d.Sources
 			<-slot
 		}()
 	}

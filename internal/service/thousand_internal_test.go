@@ -37,17 +37,26 @@ func (f *fleet) gitCalls(t *testing.T, most int64, fn func()) {
 	}
 }
 
+func checkFleetStatus(t *testing.T, f *fleet) {
+	t.Helper()
+	got := answer[control.StatusResult](t, f, control.StatusCommand, nil)
+	if len(got.Engine.Stacks) != fleetSize {
+		t.Errorf("%d stacks", len(got.Engine.Stacks))
+	}
+	for _, st := range got.Engine.Stacks {
+		if st.LastRun == "" || st.LastRunAt.IsZero() {
+			t.Fatalf("the status of %s does not name its last run with its start", st.Name)
+		}
+	}
+}
+
 func TestAHostWithAThousandStacks(t *testing.T) {
 	f := newFleet(t, 1)
 	eng := f.poll.upd.eng
 	ctx, cancel := context.WithTimeout(context.Background(), testwait.Scale(2*time.Minute))
 	defer cancel()
 
-	t.Run("status", func(t *testing.T) {
-		if got := answer[control.StatusResult](t, f, control.StatusCommand, nil); len(got.Engine.Stacks) != fleetSize {
-			t.Errorf("%d stacks", len(got.Engine.Stacks))
-		}
-	})
+	t.Run("status", func(t *testing.T) { checkFleetStatus(t, f) })
 	t.Run("containers", func(t *testing.T) {
 		if got := answer[control.ContainerListResult](t, f, control.ContainerListCommand, control.ContainerListArgs{}); len(got.Groups) != fleetSize {
 			t.Errorf("%d groups", len(got.Groups))

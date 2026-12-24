@@ -224,7 +224,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			ActiveRun: printable(snap.Runs[n]), Busy: busyWord(snap, n), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
 		}
 		if s.LastRun != nil {
-			item.LastRun = printable(s.LastRun.Result)
+			item.LastRun, item.LastRunAt = printable(s.LastRun.Result), s.LastRun.Started
 		}
 		if s.Paused != nil {
 			p := pauseInfo(*s.Paused)

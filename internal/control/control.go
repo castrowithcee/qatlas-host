@@ -295,12 +295,14 @@ type StackStatus struct {
 	Source string `json:"source"`
 	// Engine is the engine of the deploy service the stack comes from. A deploy service leaves it empty; a
 	// client that merges several deploy services sets it, as EngineSystem or "rootless:<user>".
-	Engine    string        `json:"engine,omitempty"`
-	Deployed  string        `json:"deployed,omitempty"`
-	Pending   string        `json:"pending,omitempty"`
-	ActiveRun string        `json:"active_run,omitempty"`
-	Busy      string        `json:"busy,omitempty"`
-	LastRun   string        `json:"last_run,omitempty"`
+	Engine    string `json:"engine,omitempty"`
+	Deployed  string `json:"deployed,omitempty"`
+	Pending   string `json:"pending,omitempty"`
+	ActiveRun string `json:"active_run,omitempty"`
+	Busy      string `json:"busy,omitempty"`
+	LastRun   string `json:"last_run,omitempty"`
+	// LastRunAt is when the run of LastRun started; zero from a service that does not name it.
+	LastRunAt time.Time     `json:"last_run_at,omitzero"`
 	Findings  []FindingInfo `json:"findings"`
 	Removed   bool          `json:"removed,omitempty"`
 	Paused    *PauseInfo    `json:"paused,omitempty"`

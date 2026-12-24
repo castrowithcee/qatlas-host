@@ -287,9 +287,10 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 			tone: kittui.StyleFail, area: areaStacks})
 	}
 	out = append(out, m.heldHints()...)
+	multi := m.multiEngine()
 	for _, r := range rows {
 		if reason, ok := stackAttention(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.attentionWord(r, reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: stackLabel(multi, r.engine, r.name), word: m.attentionWord(r, reason),
 				tone: kittui.StyleFail, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}
@@ -299,7 +300,7 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 			continue
 		}
 		if reason, ok := stackWarning(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + m.warningWord(r, reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: stackLabel(multi, r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + m.warningWord(r, reason),
 				tone: kittui.StyleWarn, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}
@@ -307,8 +308,8 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 }
 
 // stackLabel is the name of a stack, with its engine where the host has several.
-func (m *Model) stackLabel(engine, name string) string {
-	if m.multiEngine() && engine != "" {
+func stackLabel(multi bool, engine, name string) string {
+	if multi && engine != "" {
 		return kittui.Escape(name) + " (" + kittui.Escape(engine) + ")"
 	}
 	return kittui.Escape(name)
@@ -327,13 +328,14 @@ func (m *Model) overviewRunLines() []ovLine {
 		return 0
 	})
 	var out []ovLine
+	multi := m.multiEngine()
 	for _, r := range runs[:min(len(runs), overviewRuns)] {
 		word, tone := m.runResult(r)
 		started := m.text.Lookup(textNoValue)
 		if !r.started.IsZero() {
 			started = r.started.In(m.loc).Format(lastRunLayout)
 		}
-		out = append(out, ovLine{key: "run:" + r.engine + "/" + r.id, label: m.stackLabel(r.engine, r.stack), mid: started, word: word,
+		out = append(out, ovLine{key: "run:" + r.engine + "/" + r.id, label: stackLabel(multi, r.engine, r.stack), mid: started, word: word,
 			tone: tone, stack: stackRef{r.engine, r.stack}, area: areaRuns})
 	}
 	return out

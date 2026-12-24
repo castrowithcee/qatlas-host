@@ -38,9 +38,6 @@ const formNSDomain formKind = 916
 
 const fieldNSDomain = "domain"
 
-// netShowReadTimeout bounds one read with all its checks, so a resolver that hangs never holds the interface.
-const netShowReadTimeout = 30 * time.Second
-
 func networkTabs() []kittui.Tab {
 	return []kittui.Tab{{ID: kittui.TabID(netVPN), Title: textNetTabVPN}, {ID: kittui.TabID(netAddresses), Title: textNetTabAddresses}}
 }
@@ -48,21 +45,26 @@ func networkTabs() []kittui.Tab {
 // netShowState is what the interface knows of the network display.
 type netShowState struct {
 	page netPage
-	// src reads and checks; nil reads nothing, as in tests.
-	src    func(context.Context) (netshow.Report, error)
-	gen    int
-	loaded bool
-	rep    netshow.Report
+	// src reads, and check, where set, then checks the domains that src only named; a nil src reads nothing, as in tests.
+	src   func(context.Context) (netshow.Report, error)
+	check func(context.Context, netshow.Report) netshow.Report
+	// reading is set while a read or its checks run, again when something changed meanwhile, so that another follows.
+	reading, again bool
+	gen            int
+	loaded         bool
+	rep            netshow.Report
 	// err is the last failed read; the report of the read before stays shown.
 	err  error
 	list *kittui.List
 	lang i18n.Lang
 }
 
+// netShowMsg is what a read found; unchecked says that the checks of the domains follow.
 type netShowMsg struct {
-	gen int
-	rep netshow.Report
-	err error
+	gen       int
+	rep       netshow.Report
+	err       error
+	unchecked bool
 }
 
 func netPageOf(tab kittui.TabID) netPage {
@@ -72,36 +74,44 @@ func netPageOf(tab kittui.TabID) netPage {
 	return netVPN
 }
 
-func readNetShowSystem(ctx context.Context) (netshow.Report, error) {
-	ctx, cancel := context.WithTimeout(ctx, netShowReadTimeout)
-	defer cancel()
-	return netshow.System().Collect(ctx)
-}
-
-// readNetShow reads and checks off the event loop; an older read that arrives late is dropped.
+// readNetShow reads and checks off the event loop, unless a read is under way: with many domains the checks can take
+// minutes, and starting over on every visit would never end them.
 func (m *Model) readNetShow() tea.Cmd {
-	src, ctx := m.ts.nw.src, m.ctx
-	if src == nil {
+	p, ctx := &m.ts.nw, m.ctx
+	if p.src == nil || p.reading {
 		return nil
 	}
-	m.ts.nw.gen++
-	gen := m.ts.nw.gen
+	p.reading = true
+	p.gen++
+	gen, src, unchecked := p.gen, p.src, p.check != nil
 	return func() tea.Msg {
 		rep, err := src(ctx)
-		return netShowMsg{gen, rep, err}
+		return netShowMsg{gen, rep, err, unchecked && err == nil}
 	}
 }
 
-func (msg netShowMsg) applyTo(m *Model) {
-	if msg.gen != m.ts.nw.gen {
-		return
+// step shows what was read. The names alone show only before the first checks ended; after that the last results stay
+// until the new ones are there.
+func (msg netShowMsg) step(m *Model) tea.Cmd {
+	p := &m.ts.nw
+	if msg.gen != p.gen {
+		return nil
 	}
-	m.ts.nw.err = msg.err
-	if msg.err != nil {
-		return
+	p.err = msg.err
+	if msg.err == nil && !(msg.unchecked && p.loaded) {
+		p.rep, p.loaded = msg.rep, true
+		m.fillNetDomains()
 	}
-	m.ts.nw.rep, m.ts.nw.loaded = msg.rep, true
-	m.fillNetDomains()
+	if msg.unchecked {
+		ctx, check := m.ctx, p.check
+		return func() tea.Msg { return netShowMsg{gen: msg.gen, rep: check(ctx, msg.rep)} }
+	}
+	p.reading = false
+	if p.again {
+		p.again = false
+		return m.readNetShow()
+	}
+	return nil
 }
 
 // selectNetTab shows the page of a sub-tab and reads what it shows.
@@ -232,7 +242,7 @@ func (m *Model) fillNetDomains() {
 	}
 }
 
-var netDNSText = map[netshow.DNSState]kittui.TextID{netshow.DNSHere: textNSDNSHere, netshow.DNSElsewhere: textNSDNSElsewhere,
+var netDNSText = map[netshow.DNSState]kittui.TextID{"": textNSChecking, netshow.DNSHere: textNSDNSHere, netshow.DNSElsewhere: textNSDNSElsewhere,
 	netshow.DNSNone: textNSDNSNone, netshow.DNSFailed: textNSDNSFailed}
 
 func (m *Model) netSources(d netshow.Domain) string {
@@ -250,6 +260,8 @@ func (m *Model) netSources(d netshow.Domain) string {
 func (m *Model) netCertText(d netshow.Domain) string {
 	t, day := m.text, d.NotAfter.In(m.loc).Format(time.DateOnly)
 	switch d.Cert {
+	case "":
+		return t.Lookup(textNSChecking)
 	case netshow.CertOK:
 		return t.Lookup(textNSCertOK, day)
 	case netshow.CertExpired:
@@ -334,7 +346,11 @@ func (m *Model) netShowAction(id kittui.ActionID) (tea.Cmd, bool) {
 	return nil, false
 }
 
-func (m *Model) netShowDone(bool) tea.Cmd { return m.readNetShow() }
+// netShowDone reads again after a change; a read that began before it is followed by another.
+func (m *Model) netShowDone(bool) tea.Cmd {
+	m.ts.nw.again = m.ts.nw.reading
+	return m.readNetShow()
+}
 
 func (m *Model) askNetPublic(on bool) {
 	t, a := m.text, hostAsk{id: hostchange.ActionNetworkPublic, args: []string{"off"}, question: m.text.Lookup(textAskNSPublicOff), then: m.netShowDone}

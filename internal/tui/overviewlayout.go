@@ -102,12 +102,12 @@ func (m *Model) layoutParts(d ovData, width, height, labelW int) []ovPart {
 				p.lo = p.hi
 			case ovRevert:
 				p.hi = 1 + len(m.revertExplain(width))
-				for _, h := range m.lineHeights(g.lines, width, labelW) {
+				for _, h := range m.lineHeights(g.lines, len(g.lines), width, labelW) {
 					p.hi += h
 				}
 				p.lo = p.hi
 			default:
-				heights := m.lineHeights(g.lines, width, labelW)
+				heights := m.lineHeights(g.lines, max(height, 1), width, labelW)
 				for _, h := range heights {
 					p.hi += h
 				}
@@ -168,9 +168,11 @@ func allocate(d ovData, parts []ovPart, height int) []bool {
 	return paid
 }
 
-// lineHeights is the number of lines each line of a group takes.
-func (m *Model) lineHeights(lines []ovLine, width, labelW int) []int {
+// lineHeights is the number of lines each of the first most lines of a group takes. More lines than the screen has
+// change nothing in the layout, and a host may have a thousand stacks that need attention.
+func (m *Model) lineHeights(lines []ovLine, most, width, labelW int) []int {
 	midW := midWidth(lines)
+	lines = lines[:min(len(lines), most)]
 	out := make([]int, len(lines))
 	for i, l := range lines {
 		out[i] = len(m.lineRows(l, false, labelW, midW, width))

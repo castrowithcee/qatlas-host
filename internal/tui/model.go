@@ -168,6 +168,7 @@ type Model struct {
 	runTones   map[string]kittui.TextStyle
 	runByID    map[kittui.ItemID]runRow
 	runData    []runRow
+	ownRuns    stackRuns
 	// runsOnly limits the Runs area to the chosen stack.
 	runsOnly bool
 	log      runLog
@@ -516,6 +517,10 @@ func (m *Model) apply(msg refreshMsg) {
 	}
 	m.clearOutage()
 	m.snap, m.loaded, m.failure = msg.snap, true, ""
+	if m.modal != nil {
+		m.modal.blocks = nil
+	}
+	m.ownRuns.read = false
 	if msg.problem != nil {
 		m.failure = m.errorText(msg.problem)
 	}

@@ -73,7 +73,7 @@ func TestAddressesTabNamesTheServiceWhenTheLookupIsOn(t *testing.T) {
 
 func TestAddressesTabKeepsTheLastReportOnAFailedRead(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
-	netShowMsg{gen: m.ts.nw.gen, err: errors.New("boom")}.applyTo(m)
+	netShowMsg{gen: m.ts.nw.gen, err: errors.New("boom")}.step(m)
 	if s := flat(m.render()); !strings.Contains(s, "app.example.org") || !strings.Contains(s, "could not be read just now") {
 		t.Errorf("stale:\n%s", s)
 	}
@@ -151,5 +151,33 @@ func TestOverviewNamesADomainThatIsNotAsItShouldBe(t *testing.T) {
 	}
 	if strings.Contains(s, "app.example.org") {
 		t.Errorf("the overview names a domain that is fine:\n%s", s)
+	}
+}
+
+func TestAddressesTabShowsTheDomainsBeforeTheirChecksEnd(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 45)
+	reads := 0
+	named := demoNetReport()
+	for i := range named.Domains {
+		named.Domains[i].DNS, named.Domains[i].Cert = "", ""
+	}
+	m.ts.nw.src = func(context.Context) (netshow.Report, error) { reads++; return named, nil }
+	m.ts.nw.check = func(context.Context, netshow.Report) netshow.Report { return demoNetReport() }
+	m.ts.nw.page = netAddresses
+	cmd := m.enter(areaNetwork)
+	_, checks := m.Update(cmd())
+	contains(t, m, "eth0 (up)", "app.example.org", "being checked")
+	if len(m.ts.nw.rep.Deviations(netNow)) != 0 {
+		t.Error("a domain counts as deviating before its check")
+	}
+	// Another visit waits for the checks under way, and a change in between is read after them.
+	if m.enter(areaNetwork) != nil {
+		t.Error("a second read began beside the first")
+	}
+	m.netShowDone(true)
+	drain(m, checks)
+	contains(t, m, "app.example.org", "points here")
+	if reads != 2 || m.ts.nw.reading {
+		t.Errorf("%d reads, reading %v", reads, m.ts.nw.reading)
 	}
 }

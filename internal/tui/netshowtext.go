@@ -31,6 +31,7 @@ const (
 	textNSColCert       kittui.TextID = "netshow.col.cert"
 	textNSSrcRoute      kittui.TextID = "netshow.src.route"
 	textNSSrcManual     kittui.TextID = "netshow.src.manual"
+	textNSChecking      kittui.TextID = "netshow.checking"
 	textNSDNSHere       kittui.TextID = "netshow.dns.here"
 	textNSDNSElsewhere  kittui.TextID = "netshow.dns.elsewhere"
 	textNSDNSNone       kittui.TextID = "netshow.dns.none"
@@ -97,6 +98,7 @@ var netShowTexts = map[kittui.TextID][2]string{
 	textNSColCert:      {"CERTIFICATE", "ZERTIFIKAT"},
 	textNSSrcRoute:     {"route", "Route"},
 	textNSSrcManual:    {"by hand", "von Hand"},
+	textNSChecking:     {"being checked…", "wird geprüft…"},
 	textNSDNSHere:      {"points here", "zeigt hierher"},
 	textNSDNSElsewhere: {"points elsewhere", "zeigt woandershin"},
 	textNSDNSNone:      {"no record", "kein Eintrag"},
