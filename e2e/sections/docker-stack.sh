@@ -2,9 +2,11 @@
 # Section docker-stack: a container recipe is a stack of the deployment. On the host, where the deploy service runs,
 # the test recipe test-stack shows its plan without a change, then software install writes its files to
 # /srv/qhost/stacks, which qhost creates as a local source, the deploy service commits them and the stack runs with its
-# setting and its secret (the secret is in secrets.env, not in Git). Removing stops the stack, removes the files with a
-# commit and keeps secrets.env. A start brings the stack back with its data after its containers were removed, and
-# refuses once the source changed it, until a deploy rolls it out. Installed again with the same settings the stack runs
+# setting and its secret (the secret is in secrets.env, not in Git). A change by hand that was not committed is replaced
+# by a new setting, and the undo leaves it uncommitted beside the state committed before, without a run. Removing stops
+# the stack, removes the files with a commit and keeps secrets.env. A start brings the stack back with its data after its
+# containers were removed, and refuses once the source changed it, until a deploy rolls it out. Installed again with the
+# same settings the stack runs
 # again; the source is released afterwards, so later sections see the host as before.
 # Needs install: the host service and the release with the recipe; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
@@ -57,6 +59,16 @@ recipe_stack_running() {
 
 recipe_stack_stopped() {
 	[ -z "$(recipe_stack_containers)" ] && stack_free test-stack
+}
+
+# recipe_stack_held succeeds when the deploy service holds the test stack back for a change that is not committed.
+recipe_stack_held() {
+	stack_field test-stack findings | grep -q local-changes && stack_free test-stack
+}
+
+# recipe_stack_runs counts the runs of the test stack.
+recipe_stack_runs() {
+	qd stack runs test-stack | grep -o '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-z]*' | sort -u | wc -l
 }
 
 # recipe_stack_marker prints the file the test keeps in the volume of the test stack.
@@ -147,15 +159,28 @@ scenario_software_stack() {
 	if out=$(as_admin 'sudo qhost software remove test-stack --confirm 2>&1'); then fail "remove took a change by hand away: $out"; fi
 	printf '%s' "$out" | grep -qF 'source discard' || fail "the refused removal does not name the way out: $out"
 	recipe_stack_running || fail 'the refused removal stopped the stack'
-	option=$(software_replace_option "$(software_refused configure test-stack greeting=hi)")
+	option=$(software_replace_option "$(software_refused configure test-stack greeting=ho)")
 	docker exec "$host" grep -qx '# changed by hand' "$compose" || fail 'the refused configure changed the compose file'
-	flat=$(software_apply configure test-stack greeting=hi "$option")
+	tree_before=$(recipe_stack_git rev-parse HEAD:test-stack)
+	flat=$(software_apply configure test-stack greeting=ho "$option")
 	replace_id=$(json_value "$flat" journal_id)
 	docker exec "$host" grep -qx '# changed by hand' "$compose" && fail 'configure with the choice kept the change by hand'
 	recipe_stack_wait 'the stack to run after the replacement' 180 recipe_stack_running
+	[ "$(recipe_stack_git rev-parse HEAD:test-stack)" != "$tree_before" ] || fail 'configure committed no new setting'
+
+	step 'the undo leaves the change by hand uncommitted beside the state committed before, and no run takes it'
+	if out=$(as_admin "sudo qhost host undo $replace_id 2>&1"); then fail "undo without --confirm succeeded: $out"; fi
+	printf '%s' "$out" | grep -qF "uncommitted: $compose" || fail "the plan of the undo does not name the file that stays uncommitted: $out"
+	runs_before=$(recipe_stack_runs)
 	out=$(as_admin "sudo qhost --output json host undo $replace_id --confirm 2>&1") || fail "undo of the replacement failed: $out"
+	printf '%s' "$out" | grep -qF "uncommitted: $compose" || fail "the result of the undo does not name the file that stays uncommitted: $out"
 	docker exec "$host" grep -qx '# changed by hand' "$compose" || fail 'the undo did not bring the change by hand back'
-	recipe_stack_wait 'the stack to run after the undo' 180 recipe_stack_running
+	docker exec "$host" grep -qx 'GREETING=hi' "$stack_dir/.env" || fail 'the undo did not bring the setting back'
+	[ "$(recipe_stack_git rev-parse HEAD:test-stack)" = "$tree_before" ] || fail "the repository is not as before the change: $(recipe_stack_git diff --stat "$tree_before" HEAD:test-stack)"
+	changes=$(recipe_stack_git status --porcelain --untracked-files=all | grep -v secrets.env)
+	[ "$changes" = ' M test-stack/compose.yaml' ] || fail "the undo leaves other changes than the one by hand: $changes"
+	recipe_stack_wait 'the deploy service to hold the stack back' 60 recipe_stack_held
+	[ "$(recipe_stack_runs)" = "$runs_before" ] || fail 'a run started with the change by hand'
 	# replaced again, so the stack goes on with the file of the recipe
 	option=$(software_replace_option "$(software_refused configure test-stack greeting=hi)")
 	software_apply configure test-stack greeting=hi "$option" >/dev/null

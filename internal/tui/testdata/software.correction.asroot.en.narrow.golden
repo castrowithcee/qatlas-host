@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  Overview Host Security Backups Monitoring[Software]Network Deployment Platform
+  (Recipes)  Routes                                                             
+────────────────────────────────────────────────────────────────────────────────
+╭─ Test tool ────────────────────────────────────────────────── check as root ─╮
+│ Installs one test package. Only for tests.                                   │
+│                                                                              │
+│ Installed and led by Qatlas Host. Removing it removes only the packages      │
+│ Qatlas Host installed.                                                       │
+│                                                                              │
+│ Correction of this release                                                   │
+│ Only root can tell whether this release corrects something here, because     │
+│ only root may read /etc/demo/demo.repo. If there is nothing to correct,      │
+│ nothing changes.                                                             │
+│ Restarts: demo-tool.service                                                  │
+│                                                                              │
+│ Packages: demo-tool                                                          │
+│ Installed: demo-tool 1.0-1                                                   │
+│ Services: demo-tool.service                                                  │
+│                                                                              │
+│ Settings                                                                     │
+│ Greeting (greeting): hi                                                      │
+[ F correct ] [ e settings ] [ d remove ] [ esc back ] [ m menu ] [ R reload ]  
+[ q quit ] [ ? help ] [ k actions ]                                             
