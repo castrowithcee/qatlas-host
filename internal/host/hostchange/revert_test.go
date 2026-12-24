@@ -460,3 +460,18 @@ func TestTakeBackWithoutWorkIsNoFailure(t *testing.T) {
 		}
 	}
 }
+
+func TestOnlyAChangeThatStandsIsConfirmable(t *testing.T) {
+	stands := Entry{Result: ResultApplied, RevertAt: time.Now()}
+	cut, notRestored := stands, stands
+	cut.Result = ResultPending
+	notRestored.Result, notRestored.NotRestored = ResultFailed, true
+	for name, c := range map[string]struct {
+		e                  Entry
+		confirmable, stuck bool
+	}{"stands": {stands, true, false}, "cut off": {cut, false, true}, "not restored": {notRestored, false, true}, "none": {Entry{}, false, false}} {
+		if c.e.Confirmable() != c.confirmable || c.e.OpenHalfMade() != c.stuck {
+			t.Errorf("%s: %v %v", name, c.e.Confirmable(), c.e.OpenHalfMade())
+		}
+	}
+}

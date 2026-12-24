@@ -76,7 +76,10 @@ func (m *Model) sshVPNLines(width int) []string {
 		return nil
 	}
 	state, body, style, args := textSecVPNStUnknown, textSecVPNUnknown, kittui.StyleHint, []any(nil)
+	unfinished := p.closeUnfinished && m.closeOrder() != nil
 	switch {
+	case unfinished:
+		state, body, style, args = textSecUnfinished, textUnfinishedNotice, kittui.StyleWarn, []any{m.closeOrder().At.In(m.loc).Format(lastRunLayout)}
 	case m.sshVPNClosed() && m.closeOrder() != nil:
 		state, body, style, args = textSecVPNStWaiting, textSecVPNWaiting, kittui.StyleWarn, []any{p.closeID}
 	case m.sshVPNClosed():
@@ -90,7 +93,7 @@ func (m *Model) sshVPNLines(width int) []string {
 	hint := func(text string, style kittui.TextStyle) {
 		lines = append(append(lines, ""), m.wrapped(detailMargin, style, text, width)...)
 	}
-	if o := m.closeOrder(); o != nil && m.sshVPNClosed() {
+	if o := m.closeOrder(); o != nil && m.sshVPNClosed() && !unfinished {
 		if left := m.revertLeft(*o); left == "" {
 			hint(t.Lookup(textSecPortLate), kittui.StyleWarn)
 		} else {

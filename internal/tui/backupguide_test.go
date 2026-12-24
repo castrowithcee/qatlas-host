@@ -554,3 +554,17 @@ func TestTheGuideNamesRulesOfTheComparison(t *testing.T) {
 		}
 	}
 }
+
+func TestTheGuideDoesNotOfferToConfirmAChangeThatDoesNotStand(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
+	s := guided.StepView{ID: guided.StepFirewall, State: guided.Open, Cause: guided.Unfinished, Entry: "demo", RevertAt: testNow.Add(4 * time.Minute)}
+	got := m.guideStatus(s)
+	if len(got) == 0 || !strings.Contains(got[0].text, "The host takes it back at") || !strings.Contains(got[0].text, "Host > Changes") {
+		t.Errorf("status %+v", got)
+	}
+	m.bk.guide.open = s.ID
+	m.bk.guide.view.Steps = []guided.StepView{s}
+	if note := m.guideNote(s); note != "change did not finish" || m.guideMain().label == textKeyGdConfirm {
+		t.Errorf("note %q, key %q", note, m.guideMain().label)
+	}
+}

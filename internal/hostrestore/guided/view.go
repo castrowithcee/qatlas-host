@@ -39,6 +39,9 @@ const (
 	Unknown Cause = "unknown"
 	// TargetGone is the target of this restore that is no longer connected.
 	TargetGone Cause = "target-gone"
+	// Unfinished is a step whose change does not stand: it still runs, was cut off or is not taken back. It cannot be
+	// confirmed and is taken back at RevertAt. The journal decides it at each reading, so it is never stored.
+	Unfinished Cause = "unfinished"
 )
 
 var causes = []Cause{Interrupted, Overdue, TakenBack, Unknown, TargetGone}
@@ -121,6 +124,11 @@ func (p *progress) settle(j Journal, running bool, now time.Time) error {
 		if err := r.follow(j, now); err != nil {
 			return err
 		}
+		if step.Deadline && r.revertAt.IsZero() {
+			if err := r.findHalfMade(j, step.Action); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
 }
@@ -146,8 +154,9 @@ func (p *progress) cutOff(r *record, s Step, j Journal) error {
 	return nil
 }
 
-// seen is what the journal says about the changes of a step: one still waits, one was taken back, one is not there.
-type seen struct{ open, back, gone bool }
+// seen is what the journal says about the changes of a step: one still waits, one was taken back, one is not there, one
+// does not stand and is still to be taken back.
+type seen struct{ open, back, gone, half bool }
 
 // follow takes over what the journal says about the changes of a step.
 func (r *record) follow(j Journal, now time.Time) error {
@@ -163,7 +172,7 @@ func (r *record) follow(j Journal, now time.Time) error {
 		}
 	case was.back && (r.State == Waiting || r.State == Done):
 		r.State, r.Cause = Failed, TakenBack
-	case r.State != Waiting:
+	case r.State != Waiting, was.half: // the record goes on waiting for the change to be taken back
 	case r.Again:
 		r.State, r.Cause = Open, Interrupted
 	case was.gone:
@@ -189,11 +198,26 @@ func (r *record) look(j Journal) (seen, error) {
 			return was, fmt.Errorf("read the journal: %w", err)
 		case e.UndoneBy != "":
 			was.back = true
-		case e.RevertOpen() && (!was.open || e.RevertAt.Before(r.revertAt)):
+		case e.Confirmable() && (!was.open || e.RevertAt.Before(r.revertAt)):
 			was.open, r.entry, r.revertAt = true, id, e.RevertAt
+		case e.OpenHalfMade():
+			was.half = true
 		}
 	}
 	return was, nil
+}
+
+// findHalfMade keeps the change of the step that does not stand and still waits for its deadline, also one that the
+// record does not name because its run failed or ended without a word.
+func (r *record) findHalfMade(j Journal, action string) error {
+	list, err := j.List()
+	if err != nil {
+		return fmt.Errorf("read the journal: %w", err)
+	}
+	if i := slices.IndexFunc(list, func(e hostchange.Entry) bool { return e.Action == action && e.OpenHalfMade() }); i >= 0 {
+		r.unfinished, r.entry, r.revertAt = true, list[i].ID, list[i].RevertAt
+	}
+	return nil
 }
 
 // facts are what the host itself tells about steps without an action of the restore.
@@ -216,6 +240,12 @@ func view(p *progress, f facts) View {
 			r := p.Steps[s.ID]
 			sv.State, sv.Cause, sv.Error, sv.Choice, sv.Counts, sv.Results = r.State, r.Cause, r.Error, r.Choice, r.Counts, r.Results
 			sv.Entry, sv.RevertAt, sv.Ended = r.entry, r.revertAt, r.Ended
+			if r.unfinished {
+				sv.Cause = Unfinished
+				if sv.State == Waiting || sv.State == Done {
+					sv.State = Open
+				}
+			}
 		}
 		sv.fromHost(p, f, v.Steps[:i])
 		state[s.ID] = sv.State

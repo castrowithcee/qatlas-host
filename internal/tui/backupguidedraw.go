@@ -115,6 +115,8 @@ func (m *Model) guideOutcome(s guided.StepView) []guideText {
 		return one(kittui.StyleWarn, textGdCutOff)
 	case guided.Unknown:
 		return one(kittui.StyleWarn, textGdUnknown)
+	case guided.Unfinished:
+		return []guideText{{kittui.StyleWarn, m.unfinishedText(s.RevertAt), false}}
 	case guided.TargetGone:
 		return one(kittui.StyleWarn, textGdTargetGone, kittui.Escape(m.bk.guide.view.Target))
 	}
