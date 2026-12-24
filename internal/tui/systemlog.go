@@ -288,7 +288,7 @@ func (m *Model) hostLogView(width, height int) string {
 }
 
 // hostLogFooter are the own keys of the log page.
-func (m *Model) hostLogFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) hostLogFooter(own, common []kittui.Hint) []kittui.Hint {
 	l := m.sys.hlog.shownList()
 	if l.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
@@ -302,7 +302,7 @@ func (m *Model) hostLogFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 			own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 		}
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // readList is the list of the log page once it was read without failure; nil before.

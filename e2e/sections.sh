@@ -35,6 +35,7 @@ host-tui       scenario_free_command_proposal
 host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_logs
+host-tui       scenario_tui_usage
 host-tui       scenario_tui_network
 host-tui       scenario_tui_addresses
 host-tui       scenario_tui_software
@@ -48,6 +49,7 @@ host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
 control-software scenario_control_software
+control-device scenario_control_device
 epel           scenario_epel
 tailscale      scenario_tailscale
 docker         scenario_docker
@@ -55,6 +57,8 @@ docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
 traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
+traefik-labels scenario_label_routes
+traefik-labels scenario_label_state
 fail2ban       scenario_fail2ban
 web-host       scenario_web_host
 crowdsec       scenario_crowdsec
@@ -81,6 +85,7 @@ proxy-network  scenario_proxy_leave
 stack-remove   scenario_stack_remove
 stack-move     scenario_stack_move
 stack-handover scenario_stack_handover
+stack-moves    scenario_stack_moves
 rootless-move  scenario_rootless_move
 rootless-handover scenario_rootless_handover
 heal           scenario_repair_start
@@ -186,11 +191,13 @@ host-setup     install
 host-resources install
 software       install
 control-software install
+control-device install
 epel           install
 tailscale      install
 docker         install
 docker-stack   install
 traefik-routes install
+traefik-labels install
 fail2ban       install
 web-host       install
 crowdsec       install
@@ -201,6 +208,7 @@ proxy-network  deploy
 stack-remove   deploy
 stack-move     install
 stack-handover install
+stack-moves    install
 rootless-move  install
 rootless-handover install
 access         deploy
@@ -239,6 +247,7 @@ firewalld-containers
 host-setup
 software
 control-software
+control-device
 epel
 tailscale
 docker

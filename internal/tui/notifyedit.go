@@ -27,9 +27,9 @@ const (
 func notifyEditEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldImmediate:    "Immediate events",
-		textHintImmediateAdd:  "events sent at once, besides rollback-failed and recovery-failed which always are. space ticks",
-		textHintImmediateEdit: "events sent at once, besides rollback-failed and recovery-failed which always are. space ticks; none ticked leaves the stored list as it is",
-		textHintEventsEdit:    "space ticks; none ticked leaves the stored list as it is",
+		textHintImmediateAdd:  "events sent at once, besides rollback-failed and recovery-failed which always are. Space ticks",
+		textHintImmediateEdit: "events sent at once, besides rollback-failed and recovery-failed which always are. Space ticks. None ticked leaves the stored list as it is",
+		textHintEventsEdit:    "space ticks. None ticked leaves the stored list as it is",
 		textTitleNotifyEdit:   "Change the notification channel %s",
 		textAskNotifyEdit:     "Change the settings of the channel %s?",
 		textWhatNotifyEdit:    "The service checks the channel again and keeps its secret parts as they are.",
@@ -41,8 +41,8 @@ func notifyEditGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldImmediate:    "Sofortige Ereignisse",
 		textHintImmediateAdd:  "Ereignisse, die sofort gehen, außer rollback-failed und recovery-failed, die es immer tun. Leertaste hakt an",
-		textHintImmediateEdit: "Ereignisse, die sofort gehen, außer rollback-failed und recovery-failed, die es immer tun. Leertaste hakt an; nichts angehakt lässt die gespeicherte Liste, wie sie ist",
-		textHintEventsEdit:    "Leertaste hakt an; nichts angehakt lässt die gespeicherte Liste, wie sie ist",
+		textHintImmediateEdit: "Ereignisse, die sofort gehen, außer rollback-failed und recovery-failed, die es immer tun. Leertaste hakt an. Nichts angehakt lässt die gespeicherte Liste, wie sie ist",
+		textHintEventsEdit:    "Leertaste hakt an. Nichts angehakt lässt die gespeicherte Liste, wie sie ist",
 		textTitleNotifyEdit:   "Benachrichtigungskanal %s ändern",
 		textAskNotifyEdit:     "Die Einstellungen des Kanals %s ändern?",
 		textWhatNotifyEdit:    "Der Dienst prüft den Kanal erneut und lässt seine geheimen Teile, wie sie sind.",

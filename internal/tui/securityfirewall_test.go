@@ -57,7 +57,7 @@ func TestFirewallPageShowsWhatIsSeenWithoutRootAndSaysSo(t *testing.T) {
 		t.Fatalf("reads %d, requests %v, modal %v: the page must read on its own without sudo", *reads, f.reqs, m.modal)
 	}
 	screen := flat(m.render())
-	for _, w := range []string{"ufw", "qhost can lead it", "not read, they need root", "22/tcp", "container web (docker)", "unknown",
+	for _, w := range []string{"ufw", "Qatlas Host can lead it", "not read, they need root", "22/tcp", "container web (docker)", "unknown",
 		"its rules can be read as root only", "sudo qhost host firewall",
 		"The deploy service of the rootless:alice engine could not be asked (connection refused)", "Containers of Docker engines without a deploy service are not read."} {
 		if !strings.Contains(screen, w) {
@@ -95,7 +95,7 @@ func TestFirewallPageReadsAgainInProcessAsRootAndAnswersGerman(t *testing.T) {
 		t.Fatalf("reads %d, requests %v: root reads in the process, without sudo", *reads, f.reqs)
 	}
 	screen := flat(m.render())
-	for _, w := range []string{"Wer sie führt: qhost kann sie führen", "Container web (docker)", "Erreichbare Ports", "durchgelassen"} {
+	for _, w := range []string{"Wer sie führt: Qatlas Host kann sie führen", "Container web (docker)", "Erreichbare Ports", "durchgelassen"} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
 		}

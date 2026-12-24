@@ -1,6 +1,6 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
-  (Logs)  Alerts                                                                                                        
+   Usage  (Logs)  Alerts                                                                                                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h, until: now, text: -.          
   Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 --output json               

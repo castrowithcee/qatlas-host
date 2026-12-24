@@ -211,7 +211,7 @@ func (f *recipeFiles) stored(st recipe.State) map[string][]byte {
 	if !ok {
 		return nil
 	}
-	values, err := f.rec.Check(e.Settings)
+	values, err := f.rec.Check(f.rec.Stored(e.Settings))
 	if err != nil {
 		return nil
 	}

@@ -20,7 +20,7 @@ const (
 func displayNameEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldDisplayName:  "Display name",
-		textHintDisplayName:   "a short name for people, such as Shop production, shown next to the host name in messages; changing it needs sudo",
+		textHintDisplayName:   "a short name for people, such as Shop production, shown next to the host name in messages. Changing it needs sudo",
 		textHintDisplayBroken: "the file cannot be used, so there is no name and no change here",
 		textDisplayBad:        "The display name is at most %d characters of text without control characters.",
 		textOvDisplayName:     "Display name",
@@ -36,7 +36,7 @@ func displayNameEnglish() map[kittui.TextID]string {
 func displayNameGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldDisplayName:  "Anzeigename",
-		textHintDisplayName:   "ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten neben dem Hostnamen steht; Ändern braucht sudo",
+		textHintDisplayName:   "ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten neben dem Hostnamen steht. Ändern braucht sudo",
 		textHintDisplayBroken: "die Datei ist nicht nutzbar, daher gibt es keinen Namen und hier keine Änderung",
 		textDisplayBad:        "Der Anzeigename hat höchstens %d Zeichen Text ohne Steuerzeichen.",
 		textOvDisplayName:     "Anzeigename",

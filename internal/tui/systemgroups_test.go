@@ -98,7 +98,7 @@ func TestSudoMembersFollowTheAdminRules(t *testing.T) {
 	// Add offers cleo, daemon, nobody and root; Remove offers ada and ben.
 	send(m, "down", "right", "space", "f2")
 	screen := flat(m.render())
-	if !strings.Contains(screen, "Administrators gain or lose access to qhost") || !strings.Contains(screen, "gpasswd -d ben sudo") ||
+	if !strings.Contains(screen, "Administrators gain or lose access to Qatlas Host") || !strings.Contains(screen, "gpasswd -d ben sudo") ||
 		strings.Contains(screen, "gpasswd -d ben qhost") {
 		t.Fatalf("the question:\n%s", screen)
 	}
@@ -135,7 +135,7 @@ func TestGroupRenameAsksInRedAndNamesTheConsequence(t *testing.T) {
 	}
 	send(m, seq(typed("studio"), keys("f2"))...)
 	screen := flat(m.render())
-	for _, want := range []string{"Rename the group media to studio.", "groupmod -n studio media", "they stop working until they are"} {
+	for _, want := range []string{"Rename the group media to studio.", "groupmod -n studio media", "They stop working until they are"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the question lacks %q:\n%s", want, screen)
 		}

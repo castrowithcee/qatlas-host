@@ -50,8 +50,8 @@ func (r Relay) Check() error {
 	return nil
 }
 
-// checkRoute checks the ways of p: a direct one, one over qrelay or both.
-func (p Pairing) checkRoute() error {
+// CheckRoute checks the ways of p: a direct one, one over qrelay or both.
+func (p Pairing) CheckRoute() error {
 	switch {
 	case p.Address == "" && p.Port == 0 && p.Relay == nil:
 		return ErrLastRoute
@@ -117,7 +117,7 @@ func (s *Store) changeRoute(host string, name func(Pairing) string, edit func(*P
 		if err := edit(&p); err != nil {
 			return d, err
 		}
-		if err := p.checkRoute(); err != nil {
+		if err := p.CheckRoute(); err != nil {
 			return d, err
 		}
 		// A host is named after its way, so two hosts with one name could not be told apart.

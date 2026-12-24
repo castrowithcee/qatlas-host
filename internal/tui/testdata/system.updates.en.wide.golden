@@ -1,17 +1,17 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                                                                     
-  Already running here without qhost, through the system's service unattended-upgrades. Taking them over keeps that     
-  service and adds qhost's own settings on top. Files of the system are not changed.                                    
-  Set before qhost: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                          
+  Already running here without Qatlas Host, through the system's service unattended-upgrades. Taking them over keeps    
+  that service and adds Qatlas Host's own settings on top. Files of the system are not changed.                         
+  Set before Qatlas Host: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                    
   Once set up, they start sun at 05:00 (UTC), in the place "Updates of the host" of the schedule, which comes after the 
   backup and the deployment.                                                                                            
                                                                                                                         
   The list of packages was refreshed 2 days ago. Updates that came out since are not shown.                             
-  This host needs a restart to use software that is already installed. Until then the old versions keep running. qhost  
-  restarts it by itself only when the automatic updates are set up to. Asked for by: linux-image-demo.                  
+  This host needs a restart to use software that is already installed. Until then the old versions keep running. Qatlas 
+  Host restarts it by itself only when the automatic updates are set up to. Asked for by: linux-image-demo.             
                                                                                                                         
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
   ──────────────────────────────────────────────────────────────────                                                    
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
 [ l refresh list ] [ I install all ] [ s install security ] [ B restart host ] [ e automatic updates ] [ / search ]     
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/3
+[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                             1/3

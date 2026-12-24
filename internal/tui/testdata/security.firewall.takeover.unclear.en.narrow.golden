@@ -1,18 +1,18 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
-│ Who leads it: another tool leads it, qhost only assesses it                  │
+│ Who leads it: another tool leads it, Qatlas Host only assesses it            │
 │ Rules: read                                                                  │
 │ Docker uses: Docker is not installed                                         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Taking the firewall over into ufw ─────────────────── cannot be taken over ─╮
 │ nftables inet filter input (both): jump demo-chain                           │
-│   -> cannot be taken over: qhost cannot read this rule to the end, such as a │
-│   jump to another chain or a match it does not know                          │
+│   -> cannot be taken over: Qatlas Host cannot read this rule to the end,     │
+│   such as a jump to another chain or a match it does not know                │
 │ nftables inet filter input (both): tcp dport 22 accept                       │
 │   -> ufw allow 22/tcp                                                        │
 │ nftables inet filter input (both): tcp dport 443 accept                      │
@@ -20,5 +20,5 @@
 │ nftables inet filter input (both): ct state established accept               │
 │   -> not needed: ufw blocks incoming connections by default too              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-  qhost does not take this firewall over, because it would have to guess what   
-[ e port reason ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   
+[ e port reason ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
+[ k actions ]                                                                   

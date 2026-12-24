@@ -1,11 +1,11 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                                                                   │
-│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur                                                │
+│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur                                          │
 │ Regeln: gelesen                                                                                                      │
 │ Docker nutzt: Docker ist nicht installiert                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -19,10 +19,10 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Drücke N, um nftables in zwei Schritten zu übernehmen, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit den    
   Regeln oben ein, während nftables an bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und         
-  bestätigst innerhalb von 10m, nimmt qhost den Schritt zurück. Jeden Schritt kannst du auch unter Host > Änderungen    
-  rückgängig machen.                                                                                                    
-  qhost führt diese Firewall nicht und öffnet oder schließt darum keine Ports. Du kannst aber festhalten, warum ein Port
-  offen ist: qhost bewahrt die Notiz in einer eigenen Datei auf.                                                        
+  bestätigst innerhalb von 10m, nimmt Qatlas Host den Schritt zurück. Jeden Schritt kannst du auch unter Host >         
+  Änderungen rückgängig machen.                                                                                         
+  Qatlas Host führt diese Firewall nicht und öffnet oder schließt darum keine Ports. Du kannst aber festhalten, warum   
+  ein Port offen ist: Qatlas Host bewahrt die Notiz in einer eigenen Datei auf.                                         
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 1 ─╮
 │ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ n Firewall übernehmen ] [ e Port-Grund ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          
+[ n Firewall übernehmen ] [ e Port-Grund ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]          
+[ k Aktionen ]                                                                                                          

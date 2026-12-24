@@ -15,6 +15,7 @@ const (
 	actDeploy       = tuiparts.ActDeploy
 	actStackRestart = tuiparts.ActStackRestart
 
+	actEnter      = tuiparts.ActEnter
 	detailMargin  = tuiparts.Margin
 	detailIndent  = tuiparts.Indent
 	minListRows   = tuiparts.MinListRows

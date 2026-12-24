@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks Changes(Runs)Containers Proposals +5›          
 ────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
   info all services healthy                             
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 4-9 of 9
 [ A save log ] [ / search ] [ L follow ] [ T period ]   
-[ w wrap lines ] [ q quit ] [ ? help ] [ k actions ]    
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

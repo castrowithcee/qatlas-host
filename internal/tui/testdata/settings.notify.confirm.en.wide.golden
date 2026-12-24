@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@
               ╔═════════════╔═ Add a notification channel ═════════════════════════════════╗═══════════════════════════╗
 > Signing key ║ ••••••••••••║ ⚠ Add the channel deploy-hook (webhook)?                     ║                           ║
               ╚═════════════║                                                              ║═══════════════════════════╝
-              hidden; signs ║ The service stores the secret parts and never shows them     ║                            
+              hidden, signs ║ The service stores the secret parts and never shows them     ║                            
               ╭─────────────║ again.                                                       ║───────────────────────────╮
   Send logs   │ off         ║                                                              ║                         ▾ │
               ╰─────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯

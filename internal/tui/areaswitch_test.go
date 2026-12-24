@@ -89,7 +89,7 @@ func TestHidingAsRootAsksNamesTheRunningServiceAndWritesOnlyTheChoice(t *testing
 	m, b := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, true)
 	toAreasPage(t, m)
 	send(m, "e")
-	contains(t, m, "Hide Deployment?", "keeps running and keeps deploying on its schedule", "nothing is stopped or removed")
+	contains(t, m, "Hide Deployment?", "keeps running and keeps deploying on its schedule", "Nothing is stopped or removed")
 	if len(d.areaWrites) != 0 {
 		t.Fatal("written before the answer")
 	}

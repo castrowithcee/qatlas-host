@@ -20,9 +20,12 @@ type Place struct {
 }
 
 // Env returns the access of the building blocks to the host that pkg reads. place returns the place of the updates; nil
-// is for a caller that compares only and plans nothing.
-func Env(pkg func() pkgmgr.Env, place func() (Place, error)) profile.Env {
+// is for a caller that compares only and plans nothing. deploy says the deploy service of the system engine is set up,
+// which the plan of a container recipe depends on; area is how the purpose areas are read.
+func Env(pkg func() pkgmgr.Env, place func() (Place, error), deploy func() bool, area Areas) profile.Env {
 	return profile.Env{
+		Areas:   func(context.Context) (profile.AreaPlanner, error) { return readAreas(area) },
+		Recipes: func(ctx context.Context) (profile.RecipePlanner, error) { return readRecipes(ctx, pkg(), deploy()) },
 		Updates: func(ctx context.Context) (pkgmgr.AutoUpdates, error) { return pkgmgr.ReadAuto(ctx, pkg()) },
 		SetUpUpdates: func(_ context.Context, have pkgmgr.AutoUpdates) (profile.Step, error) {
 			if place == nil {

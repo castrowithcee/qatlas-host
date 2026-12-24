@@ -4,6 +4,9 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/helppages"
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -29,29 +32,35 @@ func existingDir(t *testing.T) string {
 	return dir
 }
 
+// at opens dir, unlocks the station in it and presses keys; "paste:" fills a field. window is the title the screen then shows.
+func at(window, dir string, unlock bool, keys ...string) func(testing.TB, tuitest.Env) *tuitest.Program {
+	return func(t testing.TB, env tuitest.Env) *tuitest.Program {
+		p := start(t, env, testConfig(t, env, dir, demoStation()))
+		if unlock {
+			paste(p, passphrase)
+			p.Press("enter")
+		}
+		for _, k := range keys {
+			if text, is := strings.CutPrefix(k, "paste:"); is {
+				paste(p, text)
+				continue
+			}
+			if k == "new" {
+				paste(p, passphrase, passphrase)
+				k = "enter"
+			}
+			p.Press(k)
+		}
+		if m := p.Model().(*model); window != "" && (!m.windows.Active() || env.Width >= 200 && env.Height >= 60 && !strings.Contains(m.screen, m.text.Lookup(kittui.TextID(window)))) {
+			t.Fatalf("%s: the window is not open:\n%s", env, m.screen)
+		}
+		return p
+	}
+}
+
 // screens are every page of the interface and every window that opens over them, by the screen ID of its help page.
 func screens(t *testing.T) []tuitest.Screen {
 	existing := existingDir(t)
-	at := func(window, dir string, unlock bool, keys ...string) func(testing.TB, tuitest.Env) *tuitest.Program {
-		return func(t testing.TB, env tuitest.Env) *tuitest.Program {
-			p := start(t, env, testConfig(t, env, dir, demoStation()))
-			if unlock {
-				paste(p, passphrase)
-				p.Press("enter")
-			}
-			for _, k := range keys {
-				if k == "new" {
-					paste(p, passphrase, passphrase)
-					k = "enter"
-				}
-				p.Press(k)
-			}
-			if m := p.Model().(*model); window != "" && (!m.windows.Active() || env.Width >= 200 && env.Height >= 60 && !strings.Contains(m.screen, m.text.Lookup(kittui.TextID(window)))) {
-				t.Fatalf("%s: the window is not open:\n%s", env, m.screen)
-			}
-			return p
-		}
-	}
 	// permitted is the form key opens for a host that permits what fakeStation.permits says.
 	permitted := func(id, key string) tuitest.Screen {
 		return tuitest.Screen{ID: "title:title." + id, Window: true, Open: func(t testing.TB, env tuitest.Env) *tuitest.Program {
@@ -65,12 +74,17 @@ func screens(t *testing.T) []tuitest.Screen {
 			return p
 		}}
 	}
+	request, list := deviceTexts(t)
 	absent := t.TempDir()
 	page := func(id, dir string, unlock bool, keys ...string) tuitest.Screen {
 		return tuitest.Screen{ID: id, Open: at("", dir, unlock, keys...)}
 	}
 	window := func(id, dir string, unlock bool, keys ...string) tuitest.Screen {
 		return tuitest.Screen{ID: "title:title." + id, Open: at("title."+id, dir, unlock, keys...), Window: true}
+	}
+	// whole is a message in the whole workspace, which shows its heading in place of its title.
+	whole := func(id string, unlock bool, keys ...string) tuitest.Screen {
+		return tuitest.Screen{ID: "title:title." + id, Open: at("", existing, unlock, keys...), Window: true}
 	}
 	return append([]tuitest.Screen{
 		page("start", absent, false), page("start/locked", existing, false, "esc"),
@@ -82,13 +96,31 @@ func screens(t *testing.T) []tuitest.Screen {
 		window("stationpassphrase", existing, true, "P"), window("stationpair", existing, true, "n"),
 		window("hostchange", existing, true, "K"), window("hostresult", existing, true, "K", "y"),
 		window("ctlgroup", existing, true, "g"), window("ctlgrouprename", existing, true, "r"), window("ctlroute", existing, true, "o"),
+		window("ctldevice", existing, true, "A"), window("ctldevicename", existing, true, "A", "left", "f2"),
+		whole("ctldeviceshown", true, "A", "left", "f2", "paste:laptop", "f2", "y"),
+		window("ctldevicetext", existing, true, "A", "f2"), window("ctldevicerole", existing, true, "A", "f2", "paste:"+request, "f2"),
+		window("ctldeviceask", existing, true, "A", "f2", "paste:"+request, "f2", "right", "f2"),
+		whole("ctldevicelist", true, "A", "f2", "paste:"+request, "f2", "right", "f2", "y"),
+		window("ctldeviceimport", existing, true, "A", "right", "f2"), window("ctldevicetake", existing, true, "A", "right", "f2", "paste:"+list, "f2"),
 		window("ctlshowkeys", existing, true, "enter", "s"), window("ctlkeysshown", existing, true, "enter", "s", "y"),
 		window("ctlupdates", existing, true, "enter", "I"), window("ctlrecipe", existing, true, "enter", "p"),
 		window("ctlservice", existing, true, "enter", "S"), permitted("ctldirectservice", "S"), permitted("ctldirectupdates", "I"),
 		window("ctlrecipeset", existing, true, "enter", "p", "right", "down", "right", "f2"), window("ctlwithdraw", existing, true, "enter", "x"),
 		window("ctlstrestart", existing, true, "enter", "ctrl+r"), window("ctlstupdate", existing, true, "enter", "u"),
 		window("ctlstdeploy", existing, true, "enter", "a"),
-	}, permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))
+	}, append(moveScreens(page, window, existing), permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))...)
+}
+
+// moveScreens are the pages and questions of a move of stacks.
+func moveScreens(page, window func(id, dir string, unlock bool, keys ...string) tuitest.Screen, dir string) []tuitest.Screen {
+	return []tuitest.Screen{
+		page("control/moves", dir, true, "V"), page("control/moveselect", dir, true, "enter", "v"),
+		page("control/movetarget", dir, true, "enter", "v", "space", "enter"),
+		page("control/movepreview", dir, true, "enter", "v", "space", "enter", "enter"),
+		page("control/moveprogress", dir, true, "V", "enter"),
+		window("ctlmovestart", dir, true, "enter", "v", "space", "enter", "enter", "enter"),
+		window("ctlmovecancel", dir, true, "V", "enter", "X"),
+	}
 }
 
 func TestScreens(t *testing.T) {
@@ -101,7 +133,8 @@ func TestHelpCoverage(t *testing.T) {
 	for _, a := range keyTable(false) {
 		known[string(a.ID)] = true
 	}
-	ids := []string{"start", string(areaControl), string(areaPlatform)}
+	ids := []string{"start", string(areaControl), string(areaPlatform), "control/moveselect", "control/movetarget", "control/movepreview",
+		"control/moveprogress", "control/moves"}
 	checked := screens(t)
 	for id := range catalog()[i18n.English] {
 		if name, is := strings.CutPrefix(string(id), "title."); is {
@@ -114,5 +147,23 @@ func TestHelpCoverage(t *testing.T) {
 	if err := helppages.CheckCoverage(helppages.Coverage{Pages: own.FS, Screens: ids, Languages: []i18n.Lang{i18n.English, i18n.German},
 		Placeholder: func(name string) bool { return known[name] }}); err != nil {
 		t.Fatalf("the help pages do not cover the screens:\n%v", err)
+	}
+}
+
+// TestAnOpenedStationGoesOnWithItsOpenMoves asks for the next step of a move left open without any key of the person.
+func TestAnOpenedStationGoesOnWithItsOpenMoves(t *testing.T) {
+	st := demoStation()
+	c := testConfig(t, english, existingDir(t), st)
+	var due []func(time.Time) tea.Msg
+	c.after = func(_ time.Duration, fn func(time.Time) tea.Msg) tea.Cmd { due = append(due, fn); return nil }
+	p := start(t, english, c)
+	paste(p, passphrase)
+	p.Press("enter")
+	if len(due) != 1 {
+		t.Fatalf("%d steps timed after the unlock, want one", len(due))
+	}
+	p.Send(due[0](clock))
+	if st.continued != 1 || len(due) != 2 {
+		t.Fatalf("%d steps asked, %d timed", st.continued, len(due))
 	}
 }

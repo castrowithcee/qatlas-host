@@ -301,7 +301,7 @@ func (m *Model) stackChangesFooter(c *stackChanges) []kittui.Hint {
 	if c.diff != nil {
 		return c.hints()
 	}
-	return m.listFooter(c.list, len(c.res.Changes), textKeyDiff, []kittui.Hint{back}, nil)
+	return m.listFooter(c.list, len(c.res.Changes), textKeyDiff, []kittui.Hint{back})
 }
 
 // changesButtons are the actions of the list that work now, the most important first.

@@ -1,4 +1,4 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
@@ -6,7 +6,7 @@
                                                         
   Jeder Stack wird gesichert, per Commit geändert und   
   Schritt für Schritt ausgerollt, ein Stack nach dem    
-  anderen; ein fehlgeschlagener Schritt wird            
+  anderen. Ein fehlgeschlagener Schritt wird            
   zurückgerollt. Die gezeigten Versionen stammen aus der
   letzten Prüfung, der Dienst fragt die Registries      
   erneut ab.                                            

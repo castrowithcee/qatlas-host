@@ -17,8 +17,9 @@ const (
 	// File holds, in the state folder of the host service, the hosts this instance is coupled to.
 	File = "control-pairings.json"
 	// fileSchema is the format number of control-pairings.json. Format 1 names no key: every pairing holds the one
-	// key of format 1 of the key file. Formats 1 and 2 hold no group, and before format 4 every pairing is direct.
-	fileSchema = 4
+	// key of format 1 of the key file. Formats 1 and 2 hold no group, before format 4 every pairing is direct, and before
+	// format 5 none waits for its admission.
+	fileSchema = 5
 )
 
 // Pairing is one host this instance is coupled to. It names the host and the key it presented, and holds no
@@ -26,7 +27,8 @@ const (
 // fingerprint of the key of this instance the host holds; TryingKeyFingerprint, when set, is a key sent in a swap
 // whose outcome is not known, so the host holds one of the two. Group is a name for sorting the hosts and carries
 // no right; it never leaves this instance. Relay, when set, is a way over qrelay; only then Address and Port may be
-// missing.
+// missing. Admission, when set, says that the host has not accepted a login of this instance yet: the pairing came from
+// another control station, and Admission is the state of control.ValidDeviceState that station last read from the host.
 type Pairing struct {
 	Address              string    `json:"address,omitempty"`
 	Port                 int       `json:"port,omitempty"`
@@ -39,6 +41,7 @@ type Pairing struct {
 	KeyFingerprint       string    `json:"key_fingerprint,omitempty"`
 	TryingKeyFingerprint string    `json:"trying_key_fingerprint,omitempty"`
 	Group                string    `json:"group,omitempty"`
+	Admission            string    `json:"admission,omitempty"`
 }
 
 // samePairing reports whether a and b are the same pairing, so a host paired again in between is not touched.
@@ -62,7 +65,7 @@ var pairingsForm = form[doc]{
 	name: File,
 	decode: func(where string, b []byte) (doc, error) {
 		var d doc
-		if err := formatnum.CheckJSON(where, "schema", b, fileSchema, 1, 2, 3); err != nil {
+		if err := formatnum.CheckJSON(where, "schema", b, fileSchema, 1, 2, 3, 4); err != nil {
 			return d, err
 		}
 		return d, strictDecode(b, &d)
@@ -72,7 +75,7 @@ var pairingsForm = form[doc]{
 
 // validate checks the number and that a pairing names its key, its group and its ways only as its format allows.
 func validate(path string, d doc) error {
-	if err := formatnum.Check(path, "schema", d.Schema, fileSchema, 1, 2, 3); err != nil {
+	if err := formatnum.Check(path, "schema", d.Schema, fileSchema, 1, 2, 3, 4); err != nil {
 		return err
 	}
 	for _, p := range d.Pairings {
@@ -85,7 +88,10 @@ func validate(path string, d doc) error {
 		if p.Relay != nil && d.Schema < 4 {
 			return fmt.Errorf("%s is damaged: a pairing holds a way over qrelay, which format %d does not", path, d.Schema)
 		}
-		if err := p.checkRoute(); err != nil && d.Schema >= 4 {
+		if p.Admission != "" && d.Schema < 5 {
+			return fmt.Errorf("%s is damaged: a pairing waits for its admission, which format %d does not know", path, d.Schema)
+		}
+		if err := p.CheckRoute(); err != nil && d.Schema >= 4 {
 			return fmt.Errorf("%s is damaged: %w", path, err)
 		}
 	}
@@ -103,7 +109,7 @@ func (s *Store) currentKey() (string, error) {
 	return Fingerprint(keys.Current), nil
 }
 
-// upgrade returns d in the current format. Formats 2 and 3 only get the number. Every pairing of format 1 holds the
+// upgrade returns d in the current format. Formats 2 to 4 only get the number. Every pairing of format 1 holds the
 // current key: the pairings are written in the current format before the key document ever holds a second key.
 func upgrade(d doc, current currentKey) (doc, error) {
 	if d.Schema == fileSchema {
@@ -211,7 +217,7 @@ func CheckFormat(stateDir string) []error {
 		name   string
 		schema int
 		older  []int
-	}{{File, fileSchema, []int{1, 2, 3}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}} {
+	}{{File, fileSchema, []int{1, 2, 3, 4}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}, {MovesFile, movesSchema, nil}} {
 		if err := formatnum.CheckFile(filepath.Join(stateDir, f.name), "schema", f.schema, f.older...); err != nil {
 			errs = append(errs, err)
 		}

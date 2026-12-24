@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
@@ -40,5 +40,5 @@
 │ proposals from a control station.                    │
 │ Next step: Update qhost on that host, then press R.  │
 ╰──────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ]                      
-[ S restart a service ] [ ? help ] [ k actions ]        
+[ I install updates ] [ p recipe ] [ esc back ]         
+[ ? help ] [ k actions ]                                

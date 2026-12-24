@@ -35,7 +35,7 @@ func TestNetbirdPanelSaysEachStateInBothLanguages(t *testing.T) {
 		{"connected", recipe.NetbirdStatus{State: recipe.NetbirdConnected, Led: true, Addresses: addr},
 			"connected to its NetBird network", "mit seinem NetBird-Netz verbunden"},
 		{"there before", recipe.NetbirdStatus{State: recipe.NetbirdConnected, Addresses: addr},
-			"qhost did not set it up", "qhost hat es nicht eingerichtet"},
+			"Qatlas Host did not set it up", "Qatlas Host hat es nicht eingerichtet"},
 	}
 	for _, c := range cases {
 		for lang, want := range map[i18n.Lang]string{i18n.English: c.en, i18n.German: c.de} {

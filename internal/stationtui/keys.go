@@ -45,7 +45,7 @@ func keyTable(host bool) []kittui.Action {
 		add(nil, tuiparts.Act(actHost, kittui.LevelLetter, textKeyHost, "H"))
 	}
 	add([]string{onControl}, slices.Concat(controlview.OwnKeys(), controlview.SharedKeys(), []kittui.Action{
-		tuiparts.Std(kittui.ActionNew, controlview.TextKeyPair),
+		tuiparts.Std(kittui.ActionNew, controlview.TextKeyPair), tuiparts.Std(kittui.ActionCopy, kittui.TextKeyCopy),
 		tuiparts.Act(actRekey, kittui.LevelLetter, controlview.TextKeyRekey, "K"),
 		tuiparts.Act(actPassphrase, kittui.LevelLetter, textKeyPassphrase, "P")})...)
 	for i, a := range table {

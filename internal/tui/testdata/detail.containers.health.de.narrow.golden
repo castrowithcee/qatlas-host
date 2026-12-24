@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
@@ -21,4 +21,4 @@
 │ demo-stack-db-1  ungesund                                                    │
 │   example.invalid/db:16  1m                                                  │
 [ l Log ] [ u update ] [ B zurück auf Stand davor ]                             
-[ s Einstellungen entfernen ] [ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]
+[ s Einstellungen entfernen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]         

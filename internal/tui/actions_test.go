@@ -602,14 +602,14 @@ func TestRestartOfAStoppedStackIsRefusedBeforeAsking(t *testing.T) {
 	b := stoppedBackend()
 	m := newActionModel(t, b)
 	send(m, "space", "down", "space", "ctrl+r")
-	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(m.render(), "mail-relay is stopped; restart does not apply") {
+	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(m.render(), "mail-relay is stopped, so restart does not apply") {
 		t.Fatalf("restart was not refused:\n%s", m.render())
 	}
 }
 
 func TestStackActionErrorsAreTranslated(t *testing.T) {
 	for _, tt := range []struct{ code, want string }{
-		{control.CodeStackStopped, "the stack is stopped; start it instead of restarting it"},
+		{control.CodeStackStopped, "the stack is stopped: start it instead of restarting it"},
 		{control.CodeRunActive, "a run of the stack is active"},
 		{control.CodeStackAction, "the stack action failed: boom"},
 	} {

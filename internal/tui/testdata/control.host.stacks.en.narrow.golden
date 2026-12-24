@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
   web.example.org                                       
@@ -56,5 +56,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backup keys ────────────────────────────────────────╮
 │ This host is of an older version and does not offer  │
-[ g group ] [ o way ] [ s show keys ] [ esc back ]      
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+[ g group ] [ o way ] [ s show keys ] [ v move stacks ] 
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

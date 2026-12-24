@@ -50,9 +50,10 @@ func Run(args []string, stdout, stderr io.Writer, version string, open func(in, 
 		Short: "Couple hosts to your own control station, ask them and propose changes",
 		Long: "The control station of your own keeps its keys, the hosts it is coupled to and the backup keys it keeps in a vault in\n" +
 			"your home folder, which a passphrase opens, and needs no root. redeem couples a host with a token from 'qhost control\n" +
-			"invite' on that host. hosts asks the coupled hosts, group orders them, route\n" +
+			"invite' on that host, device takes over the hosts of another control station. hosts asks the coupled hosts, group orders them, route\n" +
 			"sets how a host is reached, directly or over qrelay, propose, proposals and withdraw send and\n" +
-			"follow a proposal, allowed and order show what a host permits without an approval and how such an order stands, rekey swaps the key of the station on every host, backup-keys shows the kept backup keys and\n" +
+			"follow a proposal, allowed and order show what a host permits without an approval and how such an order stands, handover and move lead stacks from one host\n" +
+			"to another, rekey swaps the key of the station on every host, backup-keys shows the kept backup keys and\n" +
 			"passphrase changes the passphrase of the vault.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
