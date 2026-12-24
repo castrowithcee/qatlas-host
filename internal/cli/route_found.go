@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -33,6 +34,11 @@ func (s serviceFoundSource) Stacks(context.Context) ([]control.StacksResult, err
 	out := make([]control.StacksResult, len(replies))
 	for i, r := range replies {
 		out[i] = r.value
+		for j := range out[i].Stacks {
+			if s := &out[i].Stacks[j]; s.Engine == "" {
+				s.Engine = r.target.id()
+			}
+		}
 	}
 	return out, nil
 }
@@ -46,27 +52,66 @@ func (s serviceFoundSource) Container(_ context.Context, name string) (control.C
 	return locateContainer(s.c, s.state, "", name, false)
 }
 
-// printFoundRoutes prints the labels found next to the routes of a table. Notes go to standard error and a search
-// that finds nothing prints nothing, so a host without a service still lists its routes.
-func printFoundRoutes(c *cobra.Command, state *notRunning, format output.Format) error {
-	if format != output.FormatTable {
-		return nil
-	}
+// kindLabel is the kind of a row of 'route list' that stands for a rule in labels.
+const kindLabel = "label"
+
+// foundRoutes reads the labels of the host. Its notes go to standard error, so a host without a service still lists its
+// routes.
+func foundRoutes(c *cobra.Command, state *notRunning) routefound.Result {
 	res := routefound.Collect(c.Context(), routeFoundSource(c, state))
 	for _, n := range res.Notes {
 		_, _ = fmt.Fprintln(c.ErrOrStderr(), "note: "+n)
 	}
-	if len(res.Found) == 0 {
-		return nil
-	}
-	return writeFound(c.OutOrStdout(), res.Found)
+	return res
 }
 
+// labelRows has one row for each domain of the rules in labels, and one for a rule that names none.
+func labelRows(found []routefound.Found) []output.Row {
+	var out []output.Row
+	for _, f := range found {
+		if f.Unnamed() {
+			continue
+		}
+		row := func(domain any, state routefound.State, reasons []routefound.Reason) {
+			r := output.Row{"domain": domain, "kind": kindLabel, "stack": f.Stack, "service": f.Service, "router": f.Router,
+				"rule": f.Rule, "container": f.Container, "proxy": f.Status.Proxy, "note": statusNote(f.Status, reasons)}
+			if state != "" {
+				r["state"] = string(state)
+			}
+			if len(reasons) > 0 {
+				r["reason"] = string(reasons[0].Code)
+			}
+			out = append(out, r)
+		}
+		switch {
+		case f.Status.State == "":
+			for _, d := range f.Domains() {
+				row(d, "", nil)
+			}
+		case len(f.Status.Domains) > 0:
+			for _, d := range f.Status.Domains {
+				row(d.Domain, d.State, d.Reasons)
+			}
+		default:
+			row(nil, f.Status.State, f.Status.Reasons)
+		}
+	}
+	return out
+}
+
+func statusNote(s routefound.Status, reasons []routefound.Reason) string {
+	return routefound.ReasonText(slices.Concat(reasons, s.Hints)...)
+}
+
+// writeFound prints the labels found below the routes of a table; a search that finds nothing prints nothing.
 func writeFound(w io.Writer, found []routefound.Found) error {
+	if len(found) == 0 {
+		return nil
+	}
 	if _, err := fmt.Fprintln(w, "\n"+foundHeading); err != nil {
 		return err
 	}
-	out := output.Collection{Columns: []string{"stack", "service", "router", "rule", "enable", "found in"}}
+	out := output.Collection{Columns: []string{"stack", "service", "router", "rule", "enable", "found in", "state", "note"}}
 	for _, f := range found {
 		var in []string
 		if f.InCompose {
@@ -76,7 +121,7 @@ func writeFound(w io.Writer, found []routefound.Found) error {
 			in = append(in, "running container "+f.Container)
 		}
 		out.Rows = append(out.Rows, output.Row{"stack": f.Stack, "service": f.Service, "router": f.Router, "rule": f.Rule,
-			"enable": f.Enable, "found in": strings.Join(in, ", ")})
+			"enable": f.Enable, "found in": strings.Join(in, ", "), "state": string(f.Status.State), "note": statusNote(f.Status, f.Status.Reasons)})
 	}
 	return output.Encode(w, output.FormatTable, out)
 }

@@ -227,6 +227,7 @@ func previewChange(c *cobra.Command, program *cobracli.Program, def hostchange.D
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
 	showChangePlan(c.ErrOrStderr(), plan, def.WantsSecret)
+	showLabelNote(c, args)
 	return unconfirmed
 }
 

@@ -89,7 +89,10 @@ release_test_recipe() {
 	grep -q "^var testPackage = \"$test_recipe_package\"\$" "$2/recipes.go" || fail "cannot add the test recipe to the build of $1"
 	grep -q "^var testImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot add the container test recipe to the build of $1"
 	grep -q "^var netbirdImage = \"$test_netbird_image\"\$" "$2/recipes.go" || fail "cannot set the image of the NetBird recipe in the build of $1"
-	sed "s|^var traefikImage = .*\$|var traefikImage = \"$test_traefik_image\"|" "$1/internal/software/recipes/traefik.go" >"$2/traefik.go"
+	# The ACME server of the test build is a closed port, so that no certificate is asked of a real one.
+	sed -e "s|^var traefikImage = .*\$|var traefikImage = \"$test_traefik_image\"|" \
+		-e 's|^var traefikACMEServer = .*$|var traefikACMEServer = "https://127.0.0.1:1/directory"|' \
+		"$1/internal/software/recipes/traefik.go" >"$2/traefik.go"
 	grep -q "^var traefikImage = \"$test_traefik_image\"\$" "$2/traefik.go" || fail "cannot set the image of the Traefik recipe in the build of $1"
 	sed "s|^var caddyImage = .*\$|var caddyImage = \"$test_caddy_image\"|" "$1/internal/software/recipes/caddy.go" >"$2/caddy.go"
 	grep -q "^var caddyImage = \"$test_caddy_image\"\$" "$2/caddy.go" || fail "cannot set the image of the Caddy recipe in the build of $1"
