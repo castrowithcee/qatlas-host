@@ -1,5 +1,7 @@
 package controlcli
 
+import "github.com/castrowithcee/qatlas-host/internal/control"
+
 // ShortHelp is the short form of the commands of a control station, keyed by their path in 'qhost'.
 var ShortHelp = map[string]string{
 	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both and stacks show not available for a host that does not answer. Backup keys shows how many keys of its backup targets are kept here and which are open, or off. Stacks shows how many exist and fail.
@@ -310,7 +312,7 @@ Example:
 
 	"control handover": `handover leads the move of a stack from one coupled host (source) to another (target). The target makes a key for this one move, the source encrypts the stack for it, and this host passes the archive on through its memory without being able to read it. An administrator approves three steps: the export on the source, the import on the target and the removal from the source.
 
-- start begins, continue does the next step, show tells how it stands, cancel ends it.
+- preview compares several stacks with the target, start begins, continue does the next step, show tells how it stands, cancel ends it.
 - After a failure, a rejection or an expiry the source starts the stack again, never while it may run on the target.
 - Both hosts need the role propose for this host. It keeps nothing itself: id, hosts and engines are enough to go on.
 - Compare the fingerprint of the key and the checksum of the archive on both hosts before you approve: qhost stack handover list. More: qhost help stack-move.
@@ -318,6 +320,13 @@ Example:
 Examples:
   qhost control handover start shop --from 198.51.100.7 --to 203.0.113.7
   qhost control handover continue --id <id> --from 198.51.100.7 --to 203.0.113.7 --wait 2h`,
+
+	"control handover preview": `preview changes nothing. It names what the move check of --from blocks for each stack and compares the whole selection with the free space, memory, cores, published ports, engines and stack names of --to. possible-conflict is a hint and stops nothing; what is not known is named as unknown.
+- Both hosts need the role propose and qhost ` + control.StationMovePreviewSince + ` or newer; a host that cannot take part is named with the reason.
+- More: qhost help stack-move.
+
+Example:
+  qhost control handover preview shop blog --from 198.51.100.7 --to 203.0.113.7`,
 
 	"control handover start": `start has the host --to make a key for the move and proposes the export of the stack to the host --from. Nothing changes until an administrator there approves; then the stack stops and stays stopped until the handover ends. The output names the id, standard error the command that goes on.
 
@@ -345,6 +354,45 @@ Example:
 
 Example:
   qhost control handover cancel --id <id> --from 198.51.100.7 --to 203.0.113.7`,
+
+	"control move": `move leads several stacks from one coupled host (source) to another (target), each with a handover of its own, strictly one after the other. An administrator approves the export, the import and the removal of each stack on the host concerned, and the move goes on by itself.
+
+- When a stack fails or a proposal is rejected, the source starts it again and the next one begins. A host that does not answer is no failure: the move waits.
+- The host service goes on in the background, also after a restart. Your own control station has no service: there the move goes on only while start or continue runs.
+- start begins, list and show tell how it stands, continue goes on, cancel ends it. qhost control handover preview compares the stacks with the target first.
+
+Examples:
+  qhost control move start shop blog wiki --from 198.51.100.7 --to 203.0.113.7
+  qhost control move show <id>`,
+
+	"control move start": `start keeps the move of up to 30 stacks, in the order given, and begins with the first. Nothing changes on a host until an administrator there approves. The output names the id.
+
+- Both hosts need the role propose and qhost ` + control.StationMovePreviewSince + ` or newer, and must answer now. A finding of the preview does not stop it; a stack that the move check of the source blocks stays there.
+- --engine is the engine on the source (system or rootless:<user>), --to-engine the one on the target, by default the same.
+- --wait 2h follows the move. Your own control station follows it to the end without it.
+
+Example:
+  qhost control move start shop blog wiki --from 198.51.100.7 --to 203.0.113.7`,
+
+	"control move list": `list shows the last 20 moves, the newest first, with their state (running, cancelling or done) and how many stacks moved, stay on the source, need the decision of an administrator or are open. It asks no host.
+
+Example:
+  qhost control move list --output json`,
+
+	"control move show": `show tells how a move stands and asks no host. step says what each stack waits for and on which host: an approval with approve-export, approve-import or approve-removal. result is moved, stays, decide (an administrator has to look where the stack runs) or not-begun, with the reason. todo names what is left to do outside of qhost, such as DNS records.
+
+Example:
+  qhost control move show <id> --output json`,
+
+	"control move continue": `continue goes on with a move until it is over or --wait is up. That is how a move of your own control station, which has no service, goes on; it can be stopped and repeated at any time, and no stack gets a second handover. The host service goes on by itself: there the command makes it look at once, and only --wait follows it. When the move is over and a stack did not move, the command fails.
+
+Example:
+  qhost control move continue <id> --wait 2h`,
+
+	"control move cancel": `cancel begins no other stack and takes the current one back: the source starts it again when it ran before. A stack that the target imports already is led to its end instead. Stacks that moved stay on the target.
+
+Example:
+  qhost control move cancel <id>`,
 
 	"control passphrase": `passphrase changes the passphrase of your own control station, the vault in ~/.qatlas/qhost/control. It asks at the terminal, without echo, for the current passphrase, or with --recovery-key for the recovery key, then twice for the new passphrase. The recovery key stays valid. Neither is an argument, an environment variable or standard input. It never touches the control station of a host service, and an agent cannot run it.
 
