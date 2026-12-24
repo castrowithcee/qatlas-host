@@ -109,6 +109,10 @@ type State struct {
 	// GitUnsafe is the finding git-unsafe: why git is not run in the folder. The next poll that can run git clears it.
 	GitUnsafe string                `json:"git_unsafe,omitempty"`
 	Stacks    map[string]StackState `json:"stacks,omitempty"`
+	// Held are the new stacks held back by a limit; nil while none is. They are not in Stacks.
+	Held *Held `json:"held,omitempty"`
+	// Confirmed are the new stacks a person let in, name to folder, until the next poll takes them into Stacks.
+	Confirmed map[string]string `json:"confirmed,omitempty"`
 	// Runs is the history, oldest first.
 	Runs []RunRecord `json:"runs,omitempty"`
 }
@@ -379,7 +383,7 @@ func validateState(s State) error {
 			return err
 		}
 	}
-	return validateHistory(s)
+	return errors.Join(validateHistory(s), validateHeld(s.Held), validateConfirmed(s.Confirmed))
 }
 
 func validateMonitor(st StackState) error {
@@ -428,6 +432,7 @@ func encodeState(s State) ([]byte, error) { return json.MarshalIndent(s, "", "  
 // clone copies the maps and slices, so a returned snapshot never shares memory with engine state.
 func (s State) clone() State {
 	out := s
+	out.Held, out.Confirmed = s.Held.clone(), maps.Clone(s.Confirmed)
 	out.Stacks = make(map[string]StackState, len(s.Stacks))
 	for k, v := range s.Stacks {
 		v.Findings = append([]Finding(nil), v.Findings...)

@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -84,7 +85,9 @@ func (m *Model) showComparison(cmp control.SourceCompareResult) {
 	dir, url, title := flow.res.Path, flow.url, flow.title()
 	body := func(width int) []string { return m.comparisonLines(flow, width) }
 	// A question that applies the comparison shows the command that yes runs without root.
-	final := func(width int) []string { return append(m.comparisonLines(flow, width), m.sudoLines(flow, width)...) }
+	final := func(width int) []string {
+		return slices.Concat(m.comparisonLines(flow, width), m.overLines(flow.over, width), m.sudoLines(flow, width))
+	}
 	yes := []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
 	if cmp.Secrets != nil && cmp.Secrets.Total > 0 {
 		m.set.add = nil

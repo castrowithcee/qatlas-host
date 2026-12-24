@@ -7,7 +7,6 @@ import (
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // mergePlan is followPlan for a merge: the same preview, but a branch that holds the remote already has nothing
@@ -23,7 +22,7 @@ func (e *Engine) mergePlan(ctx context.Context, b Binding) (FollowPlan, error) {
 	} else if ok {
 		return plan, gitrepo.ErrNothingToMerge
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return plan, fmt.Errorf("read stacks: %w", err)
 	}

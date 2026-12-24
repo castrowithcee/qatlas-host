@@ -24,6 +24,8 @@ type settingChange struct {
 	details []string
 	// lines, where set, are the detail lines instead of details, as when some are marked.
 	lines []kittui.DialogLine
+	// body, where set, gives lines to read for a width; the question is then a sheet that fills the workspace.
+	body func(width int) []string
 	// danger marks a change that cannot be undone.
 	danger bool
 	op     settingOp
@@ -44,6 +46,11 @@ func (m *Model) askSetting(c settingChange) {
 	lines := c.lines
 	if lines == nil {
 		lines = dialogLines(c.details)
+	}
+	if m.euid() == 0 && c.body != nil {
+		m.askSheet(c.title, c.question, c.consequence, c.body, []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
+			func() tea.Cmd { return m.writeCall(c.op, c.name, c.direct) })
+		return
 	}
 	if m.euid() == 0 {
 		m.askLines(c.title, c.question, c.consequence, lines, c.danger, func() tea.Cmd {
@@ -66,7 +73,7 @@ func (m *Model) askSettingSudo(c settingChange) {
 		return
 	}
 	var gen int
-	m.askSudo(sudoAsk{title: c.title, question: c.question, consequence: c.consequence, remote: c.remote, lead: lines,
+	m.askSudo(sudoAsk{title: c.title, question: c.question, consequence: c.consequence, remote: c.remote, lead: lines, body: c.body,
 		danger: c.danger, args: c.args, input: c.input,
 		begin: func() { gen = m.beginSetting(); m.workBegin(c.op, c.name) },
 		done: func(r sudoRun) tea.Cmd {

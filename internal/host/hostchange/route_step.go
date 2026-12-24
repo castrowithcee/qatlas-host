@@ -245,5 +245,5 @@ func applyRoutes(ctx context.Context, change func(routes.List) (routes.List, boo
 	if err != nil {
 		return err
 	}
-	return stackService.Commit(ctx, recipe.StackRoot, files)
+	return stackService.Commit(ctx, recipe.StackRoot, files, false)
 }

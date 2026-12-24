@@ -178,8 +178,7 @@ func (m *Model) collectionInstall(c recipe.Collection) tea.Cmd {
 		}
 	}
 	if len(fields) == 0 {
-		m.askCollection(c, nil, nil, nil)
-		return nil
+		return m.askCollectionOver(c, nil, nil, nil, nil)
 	}
 	form := m.newSettingsForm(formRecipe, textTitleCollect, fields)
 	if form == nil {
@@ -223,23 +222,37 @@ func (m *Model) submitCollection(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		f.problem(err.Error(), t.Lookup(textFormFix))
 		return nil
 	}
-	if m.askCollection(c, choice, plain, members) {
-		m.dropForm()
-	}
-	return nil
+	return m.askCollectionOver(c, choice, plain, members, f)
 }
 
-// askCollection shows the sentence and the exact commands of every step; y hands the terminal to sudo, which runs
-// them in order. It reports whether the confirmation is open.
-func (m *Model) askCollection(c recipe.Collection, choice, plain map[string]string, members []recipe.Member) bool {
-	t, lang := m.text, string(m.lang)
+// askCollectionOver asks for the collection once it is known which limits its new stacks go over; the form f, if any,
+// closes once the confirmation is open.
+func (m *Model) askCollectionOver(c recipe.Collection, choice, plain map[string]string, members []recipe.Member, f *settingsForm) tea.Cmd {
 	if members == nil {
 		var err error
 		if members, err = c.PlanWith(m.sw.found.reg, m.find, choice, plain); err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
-			return false
+			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			return nil
 		}
 	}
+	var brings []recipe.Recipe
+	for _, mb := range members {
+		if rec, _ := m.sw.found.reg.Get(mb.Recipe); mb.Do == recipe.DoInstall {
+			brings = append(brings, rec)
+		}
+	}
+	return m.withRecipesOver(brings, func(over []kittui.DialogLine) tea.Cmd {
+		if m.askCollection(c, choice, plain, members, over) && f != nil {
+			m.dropForm()
+		}
+		return nil
+	})
+}
+
+// askCollection shows the sentence and the exact commands of every step; y hands the terminal to sudo, which runs
+// them in order. over are lines for the end of the lead. It reports whether the confirmation is open.
+func (m *Model) askCollection(c recipe.Collection, choice, plain map[string]string, members []recipe.Member, over []kittui.DialogLine) bool {
+	t, lang := m.text, string(m.lang)
 	args := []string{c.Name}
 	for _, s := range c.Slots {
 		if s.Choice() && choice[s.Key] != "" {
@@ -277,6 +290,7 @@ func (m *Model) askCollection(c recipe.Collection, choice, plain map[string]stri
 		args = append(args, hostchange.OptionEnableDeploy)
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
+	lead = append(lead, over...)
 	question := t.Lookup(textAskCollect, c.Title.In(lang))
 	ask := hostAsk{id: "software.install", args: args, question: question,
 		apply: append(append([]string{"software", "install"}, args...), "--confirm", "--output", "json"),

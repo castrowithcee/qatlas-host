@@ -163,6 +163,7 @@ source-git     scenario_source_merge
 source-git     scenario_tui_move
 source-git     scenario_tui_remote
 source-git     scenario_source_resolve
+source-git     scenario_source_limits
 tui-proposals  scenario_adopt
 tui-proposals  scenario_tui_proposals
 tui-proposals  scenario_tui_proposal_kinds

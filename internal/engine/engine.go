@@ -22,6 +22,7 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -213,6 +214,10 @@ type Config struct {
 	Interval time.Duration
 	// RunTimeout bounds the run of a stack without settings and every rollback, DefaultRunTimeout when zero.
 	RunTimeout time.Duration
+	// Admission holds new stacks back that would go over the limits of the service; nil limits nothing.
+	Admission *Admission
+	// Held, when set, is told once when a poll begins to hold new stacks back, after that is stored. It must return quickly.
+	Held func(Held)
 	// Queue lets the runs of the engines that share it run one after another; nil lets them run side by side.
 	Queue *Queue
 	// Clock and Jitter are replaced by tests. Jitter returns a delay in [0, max).
@@ -430,7 +435,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 
 	// The status is read after the list: a stack whose files are just being written, not committed yet, must show
 	// its local changes, or it would start from a folder no commit holds.
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return res, fmt.Errorf("read stacks: %w", err)
 	}
@@ -469,12 +474,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		}
 	}
 	// gone maps a folder to the deployed stacks no longer listed, whose Compose projects are still there.
-	gone := map[string][]string{}
-	for name, s := range snap.Stacks {
-		if !present[name] && s.Deployed != "" {
-			gone[s.folder(name)] = append(gone[s.folder(name)], name)
-		}
-	}
+	gone := goneStacks(snap, present, wasDeployed)
 	for _, st := range list {
 		old := snap.Stacks[st.Name]
 		v := verdict{folder: folderField(st)}
@@ -536,6 +536,8 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 
 	// The state is written before runs start, so a run that ends at once never races a stale write.
 	now := e.cfg.Clock.Now().UTC()
+	in, stored := e.takeIn(snap, list, now)
+	maps.DeleteFunc(verdicts, func(name string, _ verdict) bool { return in.names[name] })
 	err = e.update(func(s State) (State, error) {
 		s = normalize(s)
 		for name, v := range verdicts {
@@ -561,14 +563,17 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 			s.Stacks[name] = cur
 		}
 		s.LastPoll, s.Head, s.RemoteHead, s.Note, s.PollError, s.GitUnsafe = now, head, remote, note, "", ""
+		s.settle(in)
 		if ffErr != nil {
 			s.PollError = e.text(ffErr.Error())
 		}
 		return s, nil
 	})
+	stored()
 	if err != nil {
 		return res, fmt.Errorf("write state: %w", err)
 	}
+	e.tell(in)
 
 	if e.cfg.Deployer != nil {
 		names := make([]string, 0, len(verdicts))
@@ -790,6 +795,9 @@ func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 	}
 	defer e.lock.Unlock()
 	st, head, err := e.runnable(ctx, b, name)
+	if err == nil {
+		err = e.Confirm(st)
+	}
 	if err != nil {
 		return RunInfo{}, err
 	}
@@ -799,7 +807,7 @@ func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 // runnable reads the stack from the working copy and refuses it as Trigger does. It returns the stack and the
 // working copy's HEAD. The caller holds the working-copy lock.
 func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.Stack, string, error) {
-	list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
+	list, loadErr := e.LoadStacks(b.Dir) // before the status, as in poll
 	changes, err := b.Copy.Status(ctx)
 	if err != nil {
 		return stacks.Stack{}, "", err
@@ -893,13 +901,16 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 	return RunInfo{ID: id, Stack: st.Name, Commit: commit}, nil
 }
 
+// newID returns an id that begins with the time and that runIDRe matches.
+func newID(now time.Time) string {
+	var r [4]byte
+	_, _ = rand.Read(r[:]) // never fails
+	return now.UTC().Format("20060102T150405Z") + "-" + hex.EncodeToString(r[:])
+}
+
 func (e *Engine) newLog(now time.Time) (string, io.WriteCloser, error) {
 	for range 8 {
-		var r [4]byte
-		if _, err := rand.Read(r[:]); err != nil {
-			return "", nil, err
-		}
-		id := now.Format("20060102T150405Z") + "-" + hex.EncodeToString(r[:])
+		id := newID(now)
 		w, err := e.logs.create(id)
 		if err == nil {
 			return id, w, nil
@@ -928,7 +939,8 @@ func (e *Engine) recordDropped(name, trigger string) {
 
 // RecordUpdates stores the result of an update detection for a stack, replacing the earlier one. It touches
 // nothing else of the stack's state, so it never overwrites a run's result and a run never drops it. The
-// result is clipped to the stored limits.
+// result is clipped to the stored limits. A stack the engine does not know is ignored, so a check of the
+// registries never makes a new stack a known one.
 func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	check.Checked = check.Checked.UTC()
 	if len(check.Items) > MaxUpdateItems {
@@ -946,6 +958,9 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	}
 	err := e.update(func(s State) (State, error) {
 		s = normalize(s)
+		if !s.knows(stack) {
+			return s, nil
+		}
 		cur := s.Stacks[stack]
 		c := check
 		if c.Patches == nil && cur.Updates != nil {
@@ -1074,7 +1089,7 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 			return err
 		}
 		defer e.lock.Unlock()
-		list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
+		list, loadErr := e.LoadStacks(b.Dir) // before the status, as in poll
 		changes, err := b.Copy.Status(ctx)
 		if err != nil {
 			return err

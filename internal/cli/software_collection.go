@@ -56,6 +56,11 @@ func installCollection(c *cobra.Command, program *cobracli.Program, col recipe.C
 			steps[i].args = append(steps[i].args, flags.replace...)
 		}
 	}
+	changes := make([][]string, len(steps))
+	for i, s := range steps {
+		changes[i] = append([]string{s.action}, s.args...)
+	}
+	noteRecipesOver(c, changes...)
 	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	if unconfirmed != nil {
 		return previewCollection(c, program, col, steps, unconfirmed)

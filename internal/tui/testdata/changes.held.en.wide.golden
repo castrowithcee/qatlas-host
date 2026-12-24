@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                             ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   The changes of /srv/local-example could not be read: cannot open the repository                                       
       STACK                FOLDER               FILES  STATE                                                            

@@ -15,6 +15,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
 	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
 	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventStoppedOutside, textEventStoppedOutside},
+	{control.NotifyEventStacksHeld, textEventStacksHeld},
 	{control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
 	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},

@@ -81,7 +81,7 @@ func (e *Engine) ReadPromoteSource(ctx context.Context, name string) (PromoteSou
 		return PromoteSource{}, err
 	}
 	defer e.lock.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return PromoteSource{}, fmt.Errorf("read stacks: %w", err)
 	}

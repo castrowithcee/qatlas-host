@@ -77,6 +77,10 @@ type settingsState struct {
 	profiles    part
 	profilePage profilePage
 
+	// limits is the read of the Limits page, limitList what the services answered.
+	limits    part
+	limitList limitsList
+
 	// vault is the read of the vault of the host service for the Host channels page, vaultInfo what it answered.
 	vault     part
 	vaultInfo control.VaultStatusResult
@@ -257,33 +261,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
 		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
-	case pageStorage:
-		return read(&s.storage, m.storageReader())
-	case pageProfiles:
-		return read(&s.profiles, m.profileReader())
-	}
-	return nil
-}
-
-// pagePart is the read state of a page, nil for a page that reads nothing of its own.
-func (s *settingsState) pagePart(p settingsPage) *part {
-	switch p {
-	case pageCreds:
-		return &s.creds
-	case pageSchedule:
-		return &s.schedPart
-	case pageWindow:
-		return &s.window
-	case pageNotify, pageHostNotify:
-		return &s.notify
-	case pageHooks:
-		return &s.hooks
-	case pageBackups:
-		return &s.backups
-	case pageStorage:
-		return &s.storage
-	case pageProfiles:
-		return &s.profiles
+	case pageStorage, pageProfiles, pageLimits:
+		return read(s.pagePart(page), m.pageReader(page))
 	}
 	return nil
 }
@@ -295,13 +274,13 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		// The answer of an instance the page no longer shows; the read of the one shown is its own.
 		return
 	}
-	if p == nil || msg.page != s.page {
-		if p != nil {
-			p.loading = false
-		}
+	if p == nil {
 		return
 	}
 	p.loading = false
+	if msg.page != s.page {
+		return
+	}
 	p.err = msg.err
 	p.loaded = msg.err == nil
 	if msg.err != nil {
@@ -327,6 +306,8 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		m.setStores(res)
 	case profilePage:
 		s.profilePage = res
+	case limitsList:
+		s.limitList = res
 	}
 }
 
@@ -414,7 +395,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	case moveResult:
 		more, stop := res.applyMove(m, done)
 		if stop {
-			return nil
+			return tea.Batch(more...)
 		}
 		cmds = append(cmds, more...)
 	case inspected:
@@ -732,6 +713,8 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 		own = append(own, m.hostBackupHints()...)
 	case pageStorage:
 		own = append(own, m.storageFooter()...)
+	case pageLimits:
+		own = append(own, m.limitsFooter()...)
 	case pageAreas:
 		own = append(own, m.areaHints()...)
 	case pageProfiles:

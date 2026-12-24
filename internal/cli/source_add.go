@@ -245,7 +245,7 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err != nil {
 		return nil, err
 	}
-	question := previewSourceAdd(notice, addQuiet(c, program), targetOf(c.Context()), res, repoURL, perms, remote, unchecked)
+	question := questionWithOver(c, previewSourceAdd(notice, addQuiet(c, program), targetOf(c.Context()), res, repoURL, perms, remote, unchecked), len(res.Stacks))
 	return &sourceAdd{res: res, inspected: inspected, repoURL: repoURL, perms: perms, remote: remote, question: question, include: include}, nil
 }
 
