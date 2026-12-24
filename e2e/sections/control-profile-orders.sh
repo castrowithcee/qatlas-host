@@ -12,6 +12,13 @@ po_send() {
 	out=$(printf '%s' "$out" | jq -c '.hosts[0]')
 }
 
+# po_rest_kept succeeds when the order $po_number names the proposal of the changes that wait, and sets $cp_fid to it.
+po_rest_kept() {
+	out=$(order_station "order $po_number") || return 1
+	cp_fid=$(printf '%s' "$out" | jq -r '.proposal // empty')
+	[ -n "$cp_fid" ]
+}
+
 scenario_control_profile_orders() {
 	po_user=e2e-profile-admin cp_seen=/tmp/e2e-profile-orders-preview
 	case $host_os in
@@ -43,13 +50,15 @@ scenario_control_profile_orders() {
 	po_send
 	printf '%s' "$out" | jq -e '.way == "direct" and .state == "done" and .aligned == 2 and .waiting >= 2' >/dev/null ||
 		fail "the profile did not run directly: $out $(cat "$work/order.err")"
-	cp_fid=$(printf '%s' "$out" | jq -r .id)
+	po_number=$(printf '%s' "$out" | jq -r .number)
 	docker exec "$host" test -f "$po_conf" || fail 'the automatic updates were not set up'
 	[ -n "$(package_version "$sw_tool")" ] || fail "$sw_tool is not installed"
 	if docker exec "$host" id "$po_user" >/dev/null 2>&1; then fail 'the administrator was created without an approval'; fi
 	[ "$(sw_firewall)" = "$sw_firewall_before" ] || fail "the firewall changed: $(sw_firewall)"
 
 	step 'the rest is a proposal that holds only what waits'
+	# The host service stores the rest at its next look at the order, up to 30 s after the station sees the end.
+	wait_for 'the proposal of the changes that wait' 45 po_rest_kept
 	[ "$(station_listed "$cp_fid" rest)" = true ] || fail "the proposal $cp_fid is not marked as a rest"
 	profile_preview
 	printf '%s' "$out" | jq -e '[.changes[].action] | contains(["user.create"]) and any(.[]; startswith("firewall.")) and
