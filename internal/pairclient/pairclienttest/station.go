@@ -50,19 +50,22 @@ func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key str
 	return s
 }
 
-// run starts the host for the role and collects what it reads.
+// run starts the host for the role. It keeps each line before the answer goes out, so that Read holds it as soon as
+// the caller has the answer.
 func (s *Station) run(t testing.TB, role string, answer func(line string) []byte) {
 	t.Helper()
-	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, Role: role, MaxLines: 7, Answer: answer})
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, Role: role, MaxLines: 7, Answer: func(line string) []byte {
+		s.mu.Lock()
+		s.lines = append(s.lines, line)
+		s.mu.Unlock()
+		return answer(line)
+	}})
 	done := make(chan struct{})
 	t.Cleanup(func() { close(done) })
 	go func() {
 		for {
 			select {
-			case l := <-s.Lines:
-				s.mu.Lock()
-				s.lines = append(s.lines, l)
-				s.mu.Unlock()
+			case <-s.Lines:
 			case <-done:
 				return
 			}
