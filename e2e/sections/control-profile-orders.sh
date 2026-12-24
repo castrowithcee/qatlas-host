@@ -21,7 +21,9 @@ scenario_control_profile_orders() {
 	docker exec "$host" test ! -e "$po_conf" || fail "$po_conf exists before this part"
 	pf_prepare
 	pf_keep_state
-	po_text=$(printf 'format: 1\nupdates:\n  automatic: true\nrecipes:\n  - %s\nadmin:\n  user: %s\nfirewall:\n  ports:\n    - port: 8088\n      proto: tcp\n      reason: e2e\n' "$sw_tool" "$po_user")
+	po_key=$(docker exec "$cp_station" sh -ec "rm -f /tmp/e2e-profile-key*; ssh-keygen -q -t ed25519 -N '' -C e2e-profile-orders -f /tmp/e2e-profile-key; cat /tmp/e2e-profile-key.pub; rm -f /tmp/e2e-profile-key*") ||
+		fail 'cannot make the invented key'
+	po_text=$(printf 'format: 1\nupdates:\n  automatic: true\nrecipes:\n  - %s\nadmin:\n  user: %s\n  keys:\n    - %s\nfirewall:\n  ports:\n    - port: 8088\n      proto: tcp\n      reason: e2e\n' "$sw_tool" "$po_user" "$po_key")
 	printf '%s\n' "$po_text" | docker exec -i -u "$admin" "$cp_station" sh -c 'cat >/tmp/e2e-profile-orders.yaml' || fail 'cannot write the invented profile'
 
 	step 'without the group profiles the whole profile becomes a proposal and nothing changes'
