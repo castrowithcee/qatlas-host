@@ -79,9 +79,10 @@ func (e Env) moduleFinding(h selinux.Host, mode selinux.Mode) (*kit.Finding, err
 	}
 	plan := h.ModulePlan(m)
 	return &kit.Finding{ID: "selinux.module", Severity: severity, Subject: subject,
-		Cause: "the module is missing or differs from the one of this release; the deploy services run with NoNewPrivileges, " +
-			"and without the module SELinux denies them the move of the docker client into container_runtime_t, which the audit log shows",
-		NextStep: "Run 'sudo qhost doctor --fix', which installs the module with semodule. It changes no rule of SELinux beyond that move and leaves SELinux enforcing.",
+		Cause: "the module is missing or differs from the one of this release; without it SELinux denies the deploy services, " +
+			"which run with NoNewPrivileges, the move of the docker client into container_runtime_t, and the reverse proxy the " +
+			"connection to the socket through which it reads the labels of the stacks; the audit log shows both",
+		NextStep: "Run 'sudo qhost doctor --fix', which installs the module with semodule. It grants these two things alone and leaves SELinux enforcing.",
 		Repair: &kit.Repair{Summary: "Install the SELinux policy module " + m.Name + " of this release", Display: plan.Commands(),
 			NeedsRoot: true, Run: plan.Apply}}, nil
 }

@@ -56,7 +56,8 @@ func newRouteListCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"changes nothing. In the table it also lists the Traefik labels (traefik.enable and the rule of each router) and Caddy site\n" +
 			"labels that compose files of stacks and running containers already carry, and running Caddy containers that qhost did not\n" +
 			"set up (with the Caddyfile they read, as far as the container shows it), as found labels: qhost only shows them and never\n" +
-			"replaces or changes them. It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
+			"replaces or changes them. The Traefik of the recipe reads Traefik labels where its setting stack-labels is on, and a rule in\n" +
+			"them goes before a route for the same domain (qhost help software-recipes). It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			r, err := routeList()
