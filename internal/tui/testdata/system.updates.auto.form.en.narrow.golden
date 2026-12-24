@@ -4,8 +4,11 @@
 ────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                             
                                                                                 
-The host installs updates by itself at the time of the schedule. Qatlas Host    
-sets this up, or takes over what is already there.                              
+Already running here without Qatlas Host, through unattended-upgrades. Taking   
+them over keeps it and adds Qatlas Host's settings. Once set up, they start on  
+Sunday at 05:00 (UTC), in the schedule place "Updates of the host". Set before  
+Qatlas Host: the daily run is switched on, the timer apt-daily-upgrade.timer is 
+active.                                                                         
                                                                                 
                              ╔═════════════════════════════════════════════════╗
 > Install                    ║ security updates only                         ▾ ║
@@ -16,9 +19,6 @@ sets this up, or takes over what is already there.
                              ╭─────────────────────────────────────────────────╮
   Restart the host by itself │ no                                            ▾ │
                              ╰─────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 [ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           

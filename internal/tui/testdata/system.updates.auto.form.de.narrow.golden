@@ -4,8 +4,11 @@
 ────────────────────────────────────────────────────────────────────────────────
   Automatische Updates                                                          
                                                                                 
-Der Host installiert Updates von selbst zur Zeit des Zeitplans. Qatlas Host     
-richtet das ein oder übernimmt, was schon da ist.                               
+Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim Übernehmen   
+bleibt der Dienst, und Qatlas Host ergänzt seine Einstellungen. Nach dem        
+Einrichten starten sie jeden Sonntag um 05:00 (UTC), im Platz „Updates des      
+Hosts“ des Zeitplans. Vor Qatlas Host eingestellt: Der tägliche Lauf ist        
+eingeschaltet, der Timer apt-daily-upgrade.timer ist active.                    
                                                                                 
                              ╔═════════════════════════════════════════════════╗
 > Installieren               ║ nur Sicherheitsupdates                        ▾ ║
@@ -13,10 +16,7 @@ richtet das ein oder übernimmt, was schon da ist.
                              Sicherheitsupdates schließen bekannte Lücken und   
                              ändern selten, wie sich Software verhält. Alle     
                              Updates bringen auch neue Versionen.               
-                             ╭─────────────────────────────────────────────────╮
-  Host von selbst neu        │ nein                                          ▾ │
-  starten                    │                                                 │
-                             ╰─────────────────────────────────────────────────╯
+  …                                                                             
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

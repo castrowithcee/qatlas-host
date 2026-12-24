@@ -2,22 +2,22 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Automatische Updates      ╔═ Host ändern ════════════════════════════════════════════════╗                            
-  Nicht eingerichtet. Der Di║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║rt. Das Einrichten          
-  installiert ihn nach deine║   mit Neustart, wenn ein Update ihn braucht?                 ║                            
-  Nach dem Einrichten starte║                                                              ║ans, der nach dem Backup und
-  dem Deployment kommt.     ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                            
-                            ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║                            
-  Die Paketliste wurde vor 2║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║n hier.                     
-  Dieser Host braucht einen ║ steht im Journal und lässt sich rückgängig machen.           ║laufen noch die alten       
-  Versionen. Qatlas Host sta║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║ so eingerichtet sind.      
-  Verlangt von: linux-image-║ des Zeitplans.                                               ║                            
+  Automatische Updates sind ╔═ Host ändern ════════════════════════════════════════════════╗                            
+  Paketliste vor 2 Tagen auf║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║                            
+  Neustart nötig für 1 Paket║   mit Neustart, wenn ein Update ihn braucht?                 ║                            
+                            ║                                                              ║                            
+  PAKET        INSTALLIERT  ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                            
+  ──────────────────────────║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║                            
+> libdemo1     1.2.3-1      ║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║                            
+  demo-tools   2.0-1        ║ steht im Journal und lässt sich rückgängig machen.           ║                            
+  demo-server  3.1-2        ║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates  ║                            
+                            ║ des Hosts“ des Zeitplans.                                    ║                            
                             ║ Qatlas Host schreibt drei eigene Dateien. Dateien des        ║                            
-  PAKET        INSTALLIERT  ║ Systems, etwa die Einstellungen des Pakets, bleiben          ║                            
-  ──────────────────────────║ unverändert:                                                 ║                            
-> libdemo1     1.2.3-1      ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
-  demo-tools   2.0-1        ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
-  demo-server  3.1-2        ║   f                                                          ║                            
+                            ║ Systems, etwa die Einstellungen des Pakets, bleiben          ║                            
+                            ║ unverändert:                                                 ║                            
+                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
+                            ║   f                                                          ║                            
                             ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
                             ║   onf                                                        ║                            
                             ║ Das Paket unattended-upgrades ist nicht installiert. Es wird ║                            

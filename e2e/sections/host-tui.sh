@@ -721,7 +721,7 @@ scenario_tui_auto_updates() {
 		printf '%s' "$au_cal" | grep -qF "OnCalendar=$au_day" || fail "the timer does not run on $au_day: $au_cal"
 	fi
 	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
-	tui_wait 'Set up by Qatlas Host' 30
+	tui_wait 'set up by Qatlas Host' 30
 
 	step 'Host > Changes undoes the setup: the files are gone and the timers are as before'
 	tui_page Changes
@@ -1209,14 +1209,14 @@ scenario_tui_reboot_needed() {
 	: >"$tui_log"
 	case $host_os in
 	rocky*)
-		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='needs a restart'
+		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='Restart needed'
 		[ -z "$(package_version "$rn_pkg")" ] || fail "the simulated host has $rn_pkg already"
 		docker exec "$host" sh -ec 'd=$(mktemp -d); printf "Name: linux-firmware\nVersion: 1.0\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n" >"$d/p.spec"
 			rpmbuild -bb --quiet --define "_topdir $d" "$d/p.spec" >/dev/null 2>&1; rpm -i "$d"/RPMS/noarch/*.rpm; rm -rf "$d"' ||
 			fail 'cannot install the package that needs a restart'
 		;;
 	*)
-		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates="Asked for by: $rn_pkg"
+		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates='Restart needed for 1 package'
 		docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
 			fail 'cannot make the restart marker'
 		;;
@@ -1232,6 +1232,15 @@ scenario_tui_reboot_needed() {
 	tui_area host/updates
 	tui_wait "$rn_updates" 15
 	tui_wait_action 'B restart host' 10
+	case $host_os in
+	rocky*) ;;
+	*)
+		tui_send p
+		tui_wait "- $rn_pkg" 10
+		tui_send Enter
+		tui_wait_action 'B restart host' 10
+		;;
+	esac
 
 	step 'B asks with the command and n ends it without a restart'
 	tui_send B
