@@ -3,10 +3,10 @@
   ‹+6 Maintenance window Notifications Webhooks(Backups)
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────────────╮
-│ Backups on this host are on. Before a run that       │
-│ changes a stack, its data is saved. A stack can      │
-│ switch its own backups off in its Backup form.       │
-╰─╔═ Backups on this host ═══════════════════════════╗─╯
+│ Backups on this host are on, and a stack's data is   │
+│ saved before a run changes it.                       │
+╰──────────────────────────────────────────────────────╯
+  ╔═ Backups on this host ═══════════════════════════╗  
   ║ ⚠ Switch the backups of all stacks on this host  ║  
   ║   off?                                           ║  
   ║                                                  ║  

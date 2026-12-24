@@ -372,7 +372,7 @@ func (m *Model) routesView(width, height int) string {
 	return strings.Join(lines[:min(len(lines), max(height, 1))], "\n")
 }
 
-// routeTail are the lines under the list: a blank line, the labels found, the notes and the explanation.
+// routeTail are the lines under the list: a blank line, the labels found, the notes and what the labels mean.
 func (m *Model) routeTail(width int) []string {
 	p, t := &m.sw.rt, m.text
 	out := []string{""}
@@ -388,7 +388,10 @@ func (m *Model) routeTail(width int) []string {
 	for _, n := range p.data.notes {
 		out = append(out, m.wrapped(detailMargin, kittui.StyleWarn, n, width)...)
 	}
-	return append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textRtExplain), width)...)
+	if len(p.data.found) > 0 {
+		out = append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textRtExplain), width)...)
+	}
+	return out
 }
 
 func (m *Model) foundText(f routefound.Found) string {

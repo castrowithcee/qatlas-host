@@ -32,14 +32,8 @@ func tailscaleEnglish() map[kittui.TextID]string {
 		textNetVersion:     "Version",
 		textNetReadFailed:  "The state could not be read just now. The values above are from the last time it worked.",
 		textNetStConnected: "connected",
-		textNetNotRunning: "Tailscale is installed, but its background service (tailscaled) is not running, so this host is not connected. " +
-			"An admin can start it with this command:\n" +
-			"sudo systemctl start tailscaled",
-		textNetNeedsLogin: "Tailscale is installed, but this host has not joined a network yet. To sign it in, an admin runs this command:\n" +
-			"sudo qhost software configure tailscale --secrets-stdin\n" +
-			"and passes the auth key as {\"auth-key\":\"...\"} on standard input. " +
-			"The key comes from the admin of the network: Tailscale, or your own control server such as Headscale. For your own server, " +
-			"also set the setting login-server. The key is never shown or logged.",
+		textNetNotRunning:  "Tailscale's background service (tailscaled) is not running, so this host is not connected. Start it under Host > Services.",
+		textNetNeedsLogin:  "Tailscale is installed, but this host has not joined a network yet. Set it up under Software > Recipes with an auth key from the admin of the network.",
 		textNetNeedsApproval: "This host has signed in, but the admin of the network has to approve it before it is connected. " +
 			"Ask them to approve this host in their admin console. This page updates by itself.",
 		textNetStopped: "Tailscale is signed in but switched off ('tailscale down'), so this host is not connected. " +
@@ -61,14 +55,8 @@ func tailscaleGerman() map[kittui.TextID]string {
 		textNetVersion:     "Version",
 		textNetReadFailed:  "Der Zustand ließ sich gerade nicht lesen. Die Werte oben stammen vom letzten erfolgreichen Lesen.",
 		textNetStConnected: "verbunden",
-		textNetNotRunning: "Tailscale ist installiert, aber sein Hintergrunddienst (tailscaled) läuft nicht, dieser Host ist also nicht verbunden. " +
-			"Ein Admin kann ihn mit diesem Befehl starten:\n" +
-			"sudo systemctl start tailscaled",
-		textNetNeedsLogin: "Tailscale ist installiert, aber dieser Host ist noch keinem Netz beigetreten. Zum Anmelden führt ein Admin diesen Befehl aus:\n" +
-			"sudo qhost software configure tailscale --secrets-stdin\n" +
-			"und übergibt den Auth-Key als {\"auth-key\":\"...\"} über die Standardeingabe. " +
-			"Den Schlüssel stellt der Admin des Netzes aus: Tailscale oder dein eigener Verwaltungsserver, etwa Headscale. Für einen eigenen Server " +
-			"wird zusätzlich die Einstellung login-server gesetzt. Der Schlüssel wird nie angezeigt oder protokolliert.",
+		textNetNotRunning:  "Der Hintergrunddienst von Tailscale (tailscaled) läuft nicht, dieser Host ist also nicht verbunden. Starte ihn unter Host > Dienste.",
+		textNetNeedsLogin:  "Tailscale ist installiert, aber dieser Host ist noch keinem Netz beigetreten. Richte es unter Software > Rezepte mit einem Auth-Key vom Admin des Netzes ein.",
 		textNetNeedsApproval: "Dieser Host hat sich angemeldet, aber der Admin des Netzes muss ihn freigeben, bevor er verbunden ist. " +
 			"Bitte ihn, diesen Host in seiner Verwaltung freizugeben. Diese Seite aktualisiert sich von selbst.",
 		textNetStopped: "Tailscale ist angemeldet, aber ausgeschaltet ('tailscale down'), dieser Host ist also nicht verbunden. " +

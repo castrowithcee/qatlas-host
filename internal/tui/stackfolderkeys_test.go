@@ -136,7 +136,7 @@ func emptyHost() *fakeBackend {
 
 func TestWithoutFolderStacksLeadsToAdding(t *testing.T) {
 	m := folderModel(t, emptyHost())
-	contains(t, m, "No stack folders yet.", "n adds one", "sudo qhost source add <path>")
+	contains(t, m, "No stack folders yet.", "n adds one")
 	x, y := cellOf(t, m, "No stack folders yet.")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formFolder {

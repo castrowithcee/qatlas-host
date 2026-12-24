@@ -1,6 +1,7 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  gestört                                        │
 │   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
 │   letzter Lauf: failed 10-28 03:05                   │
@@ -32,8 +33,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
-│ vom Host.                                            │
+│ einen Vorschlag übernimmt.                           │
 │                                                      │
 │ Die Version von Qatlas Host auf dem Host kennt keine │
 │ Vorschläge einer Leitstelle.                         │

@@ -3,12 +3,12 @@
 ────────────────────────────────────────────────────────
   No host is coupled to this control station. To couple 
   one, open Host > Control stations and choose 'pair    
-  with a host' there. The host gives you an invitation  
-  to paste there.                                       
+  with a host'.                                         
                                                         
-  This host logs in to each host in the list over SSH   
-  every 5 minutes with its own key and asks only fixed  
-  read questions: version, load, alerts, last backup,   
-  open updates, stacks and the encrypted backup keys    
+  This host asks every host in the list over SSH every 5
+  minutes only fixed read questions and changes nothing 
+  on its own.                                           
+                                                        
+                                                        
 [ esc back ] [ m menu ] [ R reload ] [ q quit ]         
 [ ? help ] [ k actions ]                                

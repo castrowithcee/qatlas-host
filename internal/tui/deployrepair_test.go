@@ -31,12 +31,12 @@ func downModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows in
 func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 	want := map[string]map[i18n.Lang][]string{
 		"notrunning": {
-			i18n.English: {"is set up, but it is not running", "O opens the findings", "journalctl -u qhost-deploy"},
-			i18n.German:  {"ist eingerichtet, läuft aber nicht", "O öffnet die Befunde", "journalctl -u qhost-deploy"},
+			i18n.English: {"is set up, but it is not running", "O opens the findings"},
+			i18n.German:  {"ist eingerichtet, läuft aber nicht", "O öffnet die Befunde"},
 		},
 		"refused": {
-			i18n.English: {"refused this connection", "O opens the findings", "Host > Log"},
-			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde", "Host > Protokoll"},
+			i18n.English: {"refused this connection", "O opens the findings"},
+			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde"},
 		},
 	}
 	for name, cause := range downCauses {

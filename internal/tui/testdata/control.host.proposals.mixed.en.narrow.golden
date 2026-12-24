@@ -57,8 +57,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator   │
-│ there applies a proposal. The state comes from the   │
-│ host each time.                                      │
+│ there applies a proposal.                            │
 │                                                      │
 │ 10-28 10:00  open: Update the stack web              │
 │ 10-28 09:00  open: Restart the service demo-app.ser… │
@@ -73,6 +72,7 @@
 │ deploy service of the host did not answer.           │
 │ Why a change failed is shown on that host only.      │
 ╰──────────────────────────────────────────────────────╯
+                                                        
                                                         
                                                         
                                                         

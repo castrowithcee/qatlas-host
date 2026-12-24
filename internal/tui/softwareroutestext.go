@@ -59,7 +59,7 @@ func routesEnglish() map[kittui.TextID]string {
 		textColRtDomain:    "Domain",
 		textColRtTarget:    "Goes to",
 		textColRtCert:      "Certificate",
-		textRtEmpty:        "No routes yet. A route sends the requests for a domain to one app.",
+		textRtEmpty:        "No routes yet. {new} adds one.",
 		textRtReading:      "Reading the routes and looking for Traefik labels…",
 		textRtFailed:       "The routes could not be read: %s",
 		textRtCertACME:     "Let's Encrypt",
@@ -73,12 +73,10 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtInCompose:    "compose file",
 		textRtInContainer:  "running container %s",
 		textRtInBoth:       "compose file and running container %s",
-		textRtExplain: "Qatlas Host writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks repository. " +
-			"Your compose files are never changed. The labels above belong to stacks and containers that already tell Traefik what to do themselves: " +
-			"Qatlas Host shows them and leaves them alone.",
-		textKeyRtAdd:    "add route",
-		textKeyRtRemove: "remove route",
-		textTitleRoute:  "Add a route",
+		textRtExplain:      "The labels above belong to stacks and containers that configure Traefik themselves, and Qatlas Host leaves them alone.",
+		textKeyRtAdd:       "add route",
+		textKeyRtRemove:    "remove route",
+		textTitleRoute:     "Add a route",
 		textLeadRoute: "This sends the requests for the domain over HTTPS to one service of one stack, or to a port on this host. A stack service gets a network of its own with the proxy, " +
 			"so no other app can reach it through the proxy. The domain must point at this host.",
 		textFieldRtDomain: "Domain",
@@ -118,7 +116,7 @@ func routesGerman() map[kittui.TextID]string {
 		textColRtDomain:    "Domain",
 		textColRtTarget:    "Ziel",
 		textColRtCert:      "Zertifikat",
-		textRtEmpty:        "Noch keine Routen. Eine Route schickt die Anfragen für eine Domain an genau eine App.",
+		textRtEmpty:        "Noch keine Routen. {new} fügt eine hinzu.",
 		textRtReading:      "Die Routen werden gelesen, und es wird nach Traefik-Labels gesucht…",
 		textRtFailed:       "Die Routen konnten nicht gelesen werden: %s",
 		textRtCertACME:     "Let's Encrypt",
@@ -132,12 +130,10 @@ func routesGerman() map[kittui.TextID]string {
 		textRtInCompose:    "Compose-Datei",
 		textRtInContainer:  "laufender Container %s",
 		textRtInBoth:       "Compose-Datei und laufender Container %s",
-		textRtExplain: "Qatlas Host schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository der Stacks. " +
-			"Deine Compose-Dateien ändert es nie. Die Labels oben gehören zu Stacks und Containern, die Traefik schon selbst sagen, was zu tun ist: " +
-			"Qatlas Host zeigt sie an und lässt sie in Ruhe.",
-		textKeyRtAdd:    "Route anlegen",
-		textKeyRtRemove: "Route entfernen",
-		textTitleRoute:  "Route anlegen",
+		textRtExplain:      "Die Labels oben gehören zu Stacks und Containern, die Traefik selbst konfigurieren, und Qatlas Host lässt sie in Ruhe.",
+		textKeyRtAdd:       "Route anlegen",
+		textKeyRtRemove:    "Route entfernen",
+		textTitleRoute:     "Route anlegen",
 		textLeadRoute: "Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks oder an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein eigenes Netz mit dem Proxy, " +
 			"damit keine andere App ihn über den Proxy erreicht. Die Domain muss auf diesen Host zeigen.",
 		textFieldRtDomain: "Domain",

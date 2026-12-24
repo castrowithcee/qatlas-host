@@ -142,7 +142,7 @@ func ctlViewEnglish() map[kittui.TextID]string {
 		textCtlPanelProposals: "Proposals",
 		textCtlPropRead: "This station has the role read on the host, so it can only look. To propose changes, an administrator of that host removes this station " +
 			"under Host > Control stations and invites it again with the role propose. Then pair again under Host > Control stations.",
-		textCtlPropNote:       "Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each time.",
+		textCtlPropNote:       "Nothing changes on the host until an administrator there applies a proposal.",
 		textCtlPropReading:    "Reading the proposals from the host ...",
 		textCtlPropNone:       "This station has no proposals on the host.",
 		textCtlPropMore:       "Older proposals are left out.",
@@ -228,7 +228,7 @@ func ctlViewGerman() map[kittui.TextID]string {
 		textCtlPanelProposals: "Vorschläge",
 		textCtlPropRead: "Diese Leitstelle hat auf dem Host die Rolle lesen und kann nur zusehen. Für Vorschläge entfernt ein Admin des Hosts diese Leitstelle " +
 			"unter Host > Leitstellen und lädt sie mit der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.",
-		textCtlPropNote:       "Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt. Der Stand kommt jedes Mal vom Host.",
+		textCtlPropNote:       "Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.",
 		textCtlPropReading:    "Die Vorschläge werden vom Host gelesen ...",
 		textCtlPropNone:       "Diese Leitstelle hat auf dem Host keine Vorschläge.",
 		textCtlPropMore:       "Ältere Vorschläge sind weggelassen.",

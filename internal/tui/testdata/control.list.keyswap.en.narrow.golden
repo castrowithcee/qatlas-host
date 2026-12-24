@@ -13,8 +13,8 @@
   db.example.org:2222  unreachable: host key …  -       
   new.example.org      not checked yet          -       
                                                         
-                                                        
-                                                        
-                                                        
+  This host asks every host in the list over SSH every 5
+  minutes only fixed read questions and changes nothing 
+  on its own.                                           
 [ g group ] [ o way ] [ enter details ] [ / search ]    
 [ esc back ] [ q quit ] [ ? help ] [ k actions ]        

@@ -1,6 +1,7 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  failing                                        │
@@ -32,8 +33,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator   │
-│ there applies a proposal. The state comes from the   │
-│ host each time.                                      │
+│ there applies a proposal.                            │
 │                                                      │
 │ The version of Qatlas Host on that host does not     │
 │ know proposals from a control station.               │

@@ -101,15 +101,13 @@ func controlEnglish() map[kittui.TextID]string {
 		textCtlNextInvalid: "Check the version of Qatlas Host on the host, then press {reload}.",
 		textCtlNextTimeout: "Check that the host is up, then press {reload}.",
 
-		textCtlReading: "Reading the hosts from the host service ...",
-		textCtlAsking:  "Asking the hosts now. This can take a while, and the list stays usable.",
-		textCtlEmpty: "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host' there. " +
-			"The host gives you an invitation to paste there.",
-		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may keep. " +
-			"It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press {reload} to ask them now.",
-		textCtlNoChannel: "The hosts cannot be read here: the interface does not reach the host service.",
-		textCtlFailed:    "The hosts cannot be read: %s",
-		textCtlStale:     "The last read failed. The list shows what was read before.",
+		textCtlReading:    "Reading the hosts from the host service ...",
+		textCtlAsking:     "Asking the hosts now. This can take a while, and the list stays usable.",
+		textCtlEmpty:      "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host'.",
+		textCtlBackground: "This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its own.",
+		textCtlNoChannel:  "The hosts cannot be read here: the interface does not reach the host service.",
+		textCtlFailed:     "The hosts cannot be read: %s",
+		textCtlStale:      "The last read failed. The list shows what was read before.",
 
 		textCtlPanelState: "State", textCtlPanelReading: "Readings", textCtlPanelPairing: "Pairing", textCtlPanelDisks: "File systems",
 		textCtlPanelAlerts: "Alerts: out of memory, last 24 h",
@@ -152,15 +150,13 @@ func controlGerman() map[kittui.TextID]string {
 		textCtlNextInvalid: "Prüfe die Version von Qatlas Host auf dem Host und drücke dann {reload}.",
 		textCtlNextTimeout: "Prüfe, ob der Host läuft, und drücke dann {reload}.",
 
-		textCtlReading: "Die Hosts werden vom Host-Dienst gelesen ...",
-		textCtlAsking:  "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
-		textCtlEmpty: "Keine Hosts mit dieser Leitstelle gekoppelt. Zum Koppeln öffne Host > Leitstellen und wähle dort 'mit Host koppeln'. " +
-			"Den Einladungstext gibt dir der Host, du fügst ihn dort ein.",
-		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup-Schlüssel, die diese Leitstelle verwahren darf. " +
-			"Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit {reload} fragst du sie sofort ab.",
-		textCtlNoChannel: "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
-		textCtlFailed:    "Die Hosts lassen sich nicht lesen: %s",
-		textCtlStale:     "Das letzte Lesen ist fehlgeschlagen. Die Liste zeigt, was vorher gelesen wurde.",
+		textCtlReading:    "Die Hosts werden vom Host-Dienst gelesen ...",
+		textCtlAsking:     "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
+		textCtlEmpty:      "Mit dieser Leitstelle ist kein Host gekoppelt. Öffne zum Koppeln Host > Leitstellen und wähle 'mit Host koppeln'.",
+		textCtlBackground: "Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.",
+		textCtlNoChannel:  "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
+		textCtlFailed:     "Die Hosts lassen sich nicht lesen: %s",
+		textCtlStale:      "Das letzte Lesen ist fehlgeschlagen. Die Liste zeigt, was vorher gelesen wurde.",
 
 		textCtlPanelState: "Zustand", textCtlPanelReading: "Messwerte", textCtlPanelPairing: "Kopplung", textCtlPanelDisks: "Dateisysteme",
 		textCtlPanelAlerts: "Alarme: Speicher voll, letzte 24 h",
