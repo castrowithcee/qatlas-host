@@ -24,6 +24,8 @@ Sind die Schritte oben erledigt, geht die Einrichtung mit weiteren Grundlagen we
 9. **fail2ban:** sperrt Adressen, die immer wieder falsche Anmeldungen versuchen (`recipe.install fail2ban`, Standardwerte des Rezepts). Der Schritt entfällt, wo fail2ban oder CrowdSec schon läuft, und ohne apt. Die Einstellungen stehen unter Software.
 10. **Bereiche von Qatlas Host:** Hake die Bereiche an, die dieser Host nutzt, Deployment und Leitstelle. Ausblenden entfernt und stoppt nichts. Deployment auf einem Host ohne Deploy-Dienst einzublenden führt mit dessen Einrichtung weiter. Die Wahl ist die von `qhost area`.
 
+Eine nicht abgeschlossene Änderung am Port oder an der Firewall lässt sich nicht bestätigen. Die Seite zeigt dann, wann der Host sie zurücknimmt, und dass es unter Host > Änderungen früher geht.
+
 Die Einrichtung endet mit der Liste dessen, was noch offen ist und wo du es erledigst, und verweist auf regelmäßige Backups (Backups) und das VPN (Netzwerk > VPN), die nicht Teil davon sind.
 
 Details: `qhost help host-admin`, `qhost setup --help`.
