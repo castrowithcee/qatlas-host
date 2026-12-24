@@ -8,7 +8,7 @@ screens: [monitoring/logs]
 
 The system log (the journal) holds the messages of the host and its services. Only root may read all of it, so the page reads nothing on its own: {reload} runs `sudo qhost logs`, and sudo asks for your password on the terminal. qhost reads the journal with `journalctl`, at most the newest 5000 entries, and never through its host service. Started as root, the interface reads at once.
 
-The interface makes sudo forget the password after the idle time set in Platform > General. The page then drops what it read and shows nothing of the journal until {reload} reads again.
+The interface makes sudo forget the password after the idle time set in Settings > General. The page then drops what it read and shows nothing of the journal until {reload} reads again.
 
 The summary shows the errors and warnings of the last 24 hours, one row per service: how many, when last, and what it means. Below the list the marked service shows its first and last time, an example message and the explanation of each known pattern, such as memory that ran out, a full disk, a disk with errors, a service that failed or a program that crashed.
 

@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the Areas page of the Platform area.
+// The texts of the Areas page of the Settings area.
 const (
 	textPageAreas            kittui.TextID = "page.areas"
 	textKeyAreaOff           kittui.TextID = "key.areaoff"
