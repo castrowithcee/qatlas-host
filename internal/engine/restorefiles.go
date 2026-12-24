@@ -33,7 +33,7 @@ func (e *Engine) RestoreFiles(ctx context.Context, from string, rels []string, w
 	defer e.lock.Unlock()
 	e.refs.Lock()
 	defer e.refs.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return "", fmt.Errorf("read stacks: %w", err)
 	}

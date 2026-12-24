@@ -73,7 +73,7 @@ func (e *Engine) RecordReadiness(stack, run string, rd *Readiness) (stored bool,
 	if _, busy := e.active[stack]; busy {
 		return false, nil
 	}
-	err = e.update(func(s State) (State, error) {
+	err = e.record(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok || (cur.LastRun == nil && run != "") || (cur.LastRun != nil && cur.LastRun.ID != run) {

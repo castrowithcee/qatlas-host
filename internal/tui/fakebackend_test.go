@@ -95,6 +95,7 @@ type fakeBackend struct {
 	removes         []string
 	fakeChanges
 	fakeHistory
+	fakeRuns
 	// host is the host side the model gets; nil gives it none.
 	host *fakeFolders
 	// sent are the arguments of the credential and channel writes in order, kept to check what reached the
@@ -200,11 +201,6 @@ func (f *fakeBackend) Updates(ctx context.Context, args control.UpdatesArgs) (co
 		}
 	}
 	return f.updates, nil
-}
-
-func (f *fakeBackend) Runs(context.Context, string) (control.RunsResult, error) {
-	f.count("runs")
-	return f.runs, nil
 }
 
 // fail returns the error set for a call and key, "log:<run>", "changelog:<stack>" or "backups:<stack>".

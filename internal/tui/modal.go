@@ -53,6 +53,9 @@ type modal struct {
 	// input is what the answer enter of a dialog with an input does with the text typed.
 	input      func(typed string) tea.Cmd
 	changelogs map[string]*changelogEntry
+	// blocks are the drawn lines of a preview by the index of the stack in the plan, for the width blocksWidth.
+	blocks      map[int][]string
+	blocksWidth int
 	// summary
 	title    string
 	outcomes []outcome

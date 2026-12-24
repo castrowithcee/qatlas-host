@@ -17,7 +17,7 @@ import (
 )
 
 // maxContainers bounds how many running containers one search reads, one call each.
-const maxContainers = 200
+const maxContainers = 10000
 
 // Found is one router that labels describe. Router and Rule are empty for a service that only sets traefik.enable.
 type Found struct {

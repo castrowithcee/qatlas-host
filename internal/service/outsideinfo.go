@@ -19,9 +19,10 @@ func outsideInfo(o *engine.OutsideStop) *control.OutsideStopInfo {
 	return out
 }
 
-// stopMarks returns the marks of a stack stopped through qhost and of one with containers stopped outside it, nil for none.
-func (s *sourceSet) stopMarks(name string) (*control.HoldInfo, *control.OutsideStopInfo) {
-	st, ok, err := s.Stack(name)
+// stopMarks returns the marks of a stack of the source stopped through qhost and of one with containers stopped outside
+// it, nil for none.
+func (s *source) stopMarks(name string) (*control.HoldInfo, *control.OutsideStopInfo) {
+	st, ok, err := s.eng.Stack(name)
 	switch {
 	case err != nil || !ok:
 		return nil, nil

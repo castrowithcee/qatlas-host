@@ -161,7 +161,7 @@ func (x *Executor) step(ctx context.Context, st stacks.Stack, log Logger, timeou
 }
 
 // pulling is step for a call that may pull images: a refusal by the registry gets a cause that names the
-// login to store.
+// login to store, and so does a host whose networks used up the addresses of Docker.
 func (x *Executor) pulling(ctx context.Context, st stacks.Stack, log Logger, timeout time.Duration, label string, words ...string) error {
 	c, err := x.command(st, st.Name, 0, words...)
 	if err != nil {
@@ -174,7 +174,7 @@ func (x *Executor) pulling(ctx context.Context, st stacks.Stack, log Logger, tim
 func (x *Executor) pullingCommand(ctx context.Context, st stacks.Stack, log Logger, c Command, timeout time.Duration, label string) error {
 	res, err := x.runLive(ctx, log, c, timeout, label)
 	if err != nil {
-		err = explainDenied(st, string(res.Output), err)
+		err = explainAddressPools(string(res.Output), explainDenied(st, string(res.Output), err))
 	}
 	return err
 }

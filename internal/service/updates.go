@@ -225,31 +225,6 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 	return res, nil
 }
 
-// refresh asks the registries for the stacks that may be asked now and records the answers. A caller without
-// root is held back per stack for registryWait since the last query; held names those stacks.
-func (s *updatesService) refresh(ctx context.Context, list []stacks.Stack, skip bool) (fresh map[string]engine.UpdateCheck, held map[string]bool, err error) {
-	held = map[string]bool{}
-	ask := make([]stacks.Stack, 0, len(list))
-	for _, st := range list {
-		if s.changelog.waits.take(waitKey("registry", st.Name), registryWait, skip) {
-			ask = append(ask, st)
-		} else {
-			held[st.Name] = true
-		}
-	}
-	rctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	if fresh, err = s.detector.Check(rctx, ask); err != nil {
-		return nil, nil, control.NewError(control.CodeBusy, "the update check did not finish in time")
-	}
-	for name, check := range fresh {
-		if err := s.eng.RecordUpdates(name, check); err != nil {
-			return nil, nil, errors.New("the engine state cannot be written")
-		}
-	}
-	return fresh, held, nil
-}
-
 // updateInfos is the stored items as the channel shows them.
 func updateInfos(items []engine.UpdateItem, rules *stacks.Rules) []control.UpdateInfo {
 	var out []control.UpdateInfo
@@ -267,37 +242,12 @@ func updateInfos(items []engine.UpdateItem, rules *stacks.Rules) []control.Updat
 	return out
 }
 
-// planUpdates checks and plans every stack before the first one changes. A stack that is refused gets its
-// reason in refused; with exactly one stack the refusal is the error of the call instead.
-func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArgs) (plans [][]engine.VersionStep, refused []string, err error) {
-	plans = make([][]engine.VersionStep, len(a.Stacks))
-	refused = make([]string, len(a.Stacks))
-	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	for i, name := range a.Stacks {
-		st, err := s.eng.CheckUpdate(pctx, name)
-		if err == nil {
-			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
-		}
-		if err == nil {
-			continue
-		}
-		answer := updateAnswer(pctx, err)
-		var ce *control.Error
-		if len(a.Stacks) == 1 || !errors.As(answer, &ce) {
-			return nil, nil, forStack(name, answer)
-		}
-		plans[i], refused[i] = nil, printable(ce.Message)
-	}
-	return plans, refused, nil
-}
-
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.UpdateRunArgs
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	if len(a.Stacks) == 0 || len(a.Stacks) > control.MaxUpdateStacks {
+	if len(a.Stacks) == 0 {
 		return nil, control.NewError(control.CodeInvalid, "name at least one stack")
 	}
 	if a.Variable != "" && a.Version == "" {
@@ -306,10 +256,8 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 	if a.Version != "" && len(a.Stacks) != 1 {
 		return nil, control.NewError(control.CodeInvalid, "a version can only be given for exactly one stack")
 	}
-	for i, name := range a.Stacks {
-		if slices.Contains(a.Stacks[:i], name) {
-			return nil, control.NewError(control.CodeInvalid, "a stack is named more than once")
-		}
+	if names := slices.Sorted(slices.Values(a.Stacks)); len(slices.Compact(names)) != len(a.Stacks) {
+		return nil, control.NewError(control.CodeInvalid, "a stack is named more than once")
 	}
 
 	plans, refused, err := s.planUpdates(ctx, a)
@@ -406,28 +354,6 @@ func returnAnswer(err error) error {
 		return control.NewError(control.CodeInvalid, "the data choice must be restore or keep")
 	}
 	return updateAnswer(context.Background(), err)
-}
-
-// recheck replaces the stored detection of the updated stacks, so it shows their new versions. A failure
-// leaves the old detection; the next check replaces it.
-func (s *updatesService) recheck(ctx context.Context, names []string) {
-	if len(names) == 0 {
-		return
-	}
-	list, err := s.loadStacks("")
-	if err != nil {
-		return
-	}
-	list = slices.DeleteFunc(list, func(st stacks.Stack) bool { return !slices.Contains(names, st.Name) })
-	ctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	fresh, err := s.detector.Check(ctx, list)
-	if err != nil {
-		return
-	}
-	for name, check := range fresh {
-		_ = s.eng.RecordUpdates(name, check)
-	}
 }
 
 // updateAnswer maps the refusals of an update to fixed answers; the texts of the engine's and the planner's

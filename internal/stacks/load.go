@@ -33,10 +33,15 @@ func Load(dir string) ([]Stack, error) { return LoadKnown(dir, nil) }
 // LoadKnown is Load for a working copy whose known folders are read whatever the bounds say. known is asked only
 // about folders beyond them; nil knows none.
 func LoadKnown(dir string, known func(folder string) bool) ([]Stack, error) {
-	return loadWithin(dir, known, MaxReadStacks, MaxReadBytes)
+	return loadWithin(dir, known, MaxReadStacks, MaxReadBytes, readFolder)
 }
 
-func loadWithin(dir string, known func(folder string) bool, maxStacks int, maxBytes int64) ([]Stack, error) {
+// folderReader returns the stack of a folder and how much of the working copy it takes to read it; load reads it.
+type folderReader func(folder string, load func() (Stack, int64, bool)) (st Stack, size int64, ok bool)
+
+func readFolder(_ string, load func() (Stack, int64, bool)) (Stack, int64, bool) { return load() }
+
+func loadWithin(dir string, known func(folder string) bool, maxStacks int, maxBytes int64, read folderReader) ([]Stack, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, fmt.Errorf("read stacks directory: %w", err)
@@ -59,9 +64,16 @@ func loadWithin(dir string, known func(folder string) bool, maxStacks int, maxBy
 			}
 			continue
 		}
-		if s, ok := loadStack(dir, name, settings); ok {
+		s, n, ok := read(name, func() (Stack, int64, bool) {
+			s, ok := loadStack(dir, name, settings)
+			if !ok {
+				return s, 0, false
+			}
+			return s, readSize(dir, s), true
+		})
+		if ok {
 			stacks = append(stacks, s)
-			size += readSize(dir, s)
+			size += n
 		}
 	}
 	// The stacks that were not read come last, so that none of them takes a name from one that was.

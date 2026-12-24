@@ -264,6 +264,10 @@ type sourceSet struct {
 	// onHeld is told of the new stacks a source holds back; set before the first poll.
 	onHeld func(dir string, h engine.Held, limits engine.Limits)
 
+	// owners are the sources by stack name while a Together goes on, see route; togetherMu keeps two of them apart.
+	togetherMu sync.Mutex
+	owners     atomic.Pointer[map[string]*source]
+
 	mu     sync.Mutex // guards list, ctx, closed and wg.Add
 	list   []*source
 	ctx    context.Context
@@ -527,24 +531,6 @@ func (s *sourceSet) ownedStacks() ([]stackRef, resolution, error) {
 	return r.owned, r, nil
 }
 
-// route returns the engine responsible for a stack: that of the source owning its name, else the first that
-// remembers it, else the first source, which refuses it as unknown.
-func (s *sourceSet) route(name string) (*engine.Engine, error) {
-	srcs := s.sources()
-	if len(srcs) == 0 {
-		return nil, engine.ErrNoRepo
-	}
-	if src := s.resolve().owner[name]; src != nil {
-		return src.eng, nil
-	}
-	for _, src := range srcs {
-		if _, ok, err := src.eng.Stack(name); err == nil && ok {
-			return src.eng, nil
-		}
-	}
-	return srcs[0].eng, nil
-}
-
 func routed[T any](s *sourceSet, name string, fn func(e *engine.Engine) (T, error)) (T, error) {
 	e, err := s.route(name)
 	if err != nil {
@@ -700,10 +686,6 @@ func (s *sourceSet) RollbackUpdate(ctx context.Context, name, commit string, f e
 
 func (s *sourceSet) WindowEligibility(name string) (engine.WindowVerdict, error) {
 	return routed(s, name, func(e *engine.Engine) (engine.WindowVerdict, error) { return e.WindowEligibility(name) })
-}
-
-func (s *sourceSet) CheckUpdate(ctx context.Context, name string) (stacks.Stack, error) {
-	return routed(s, name, func(e *engine.Engine) (stacks.Stack, error) { return e.CheckUpdate(ctx, name) })
 }
 
 func (s *sourceSet) CheckReturn(ctx context.Context, name, runID string, data engine.ReturnData) (engine.ReturnPlan, error) {
