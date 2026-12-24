@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  ‹+2 Security Backups Monitoring Software Network Deployment[Control]Platform  
+────────────────────────────────────────────────────────────────────────────────
+  Compare 2 stacks: web.example.org to spare.example.org                        
+                                                                                
+  Stacks                                                                        
+    shop: blocked                                                               
+      Block: uncommitted changes in the stack folder                            
+      Warnings: a webhook calls it                                              
+    web: unknown, the source did not answer                                     
+                                                                                
+  Possible conflicts                                                            
+    The selection peaked at 6.0 GiB of memory, the target has 8.0 GiB with 3.0  
+    GiB in use now: it may not be enough.                                       
+      Based on the peaks of the stacks over up to 7 days added up, so the sum is
+      high                                                                      
+                                                                                
+  Notes                                                                         
+    The need for memory and CPU is unknown for web.                             
+      Based on no load history of these stacks on the source                    
+    A rule of a later release.                                                  
+      Based on something new                                                    
+[ enter start move ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] 
+[ k actions ]                                                  ↑/↓ scroll  19/24
