@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
@@ -13,8 +13,8 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ceiling                ║ major                                                                                     ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         the largest version step taken by itself; major always follows the newest version, also across 
-                         maj╔═ Update rules of a stack ════════════════════════════════════╗                            
+                         the largest version step taken by itself. The value major always follows the newest version,   
+                         als╔═ Update rules of a stack ════════════════════════════════════╗ew)                         
                          ╭──║ ⚠ Save the update rules of the stack demo-stack?             ║───────────────────────────╮
   Major jump             │ d║                                                              ║                         ▾ │
                          ╰──║ A commit with the new rules is created in the stack          ║───────────────────────────╯

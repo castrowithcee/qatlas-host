@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
   Choose unclear files                                  
                                                         
@@ -8,7 +8,7 @@
 > Files to take ║ >[x] demo/acme.json (writable-file)  ║
                 ║  [ ] demo/secrets/db.txt (secrets-fi ║
                 ╚══════════════════════════════════════╝
-                space ticks a file; ticked files go into
+                space ticks a file. Ticked files go into
                 the first commit, the others stay out   
                                                         
                                                         

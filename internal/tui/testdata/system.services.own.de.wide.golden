@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                                                     
@@ -35,6 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  qhost-hook.service ist ein Dienst von Qatlas Host. Qatlas Host verwaltet ihn selbst (siehe qhost doctor und qhost     
-  update), deshalb bietet diese Seite dafür keine Aktion.                                                               
+  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst verwaltet, deshalb bietet diese Seite dafür keine    
+  Aktion.                                                                                                               
 [ enter öffnen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     3/5

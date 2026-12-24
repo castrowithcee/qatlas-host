@@ -1,11 +1,11 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Import a stack                                                                                                        
                                                                                                                         
-A stack is set up here from the archive that 'export' wrote on another host. qhost reads the whole archive first and    
-shows you what the import would do. Nothing is changed before you confirm.                                              
+A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host reads the whole archive first  
+and shows you what the import would do. Nothing is changed before you confirm.                                          
                                                                                                                         
              ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > File       ║ _                                                                                                       ║

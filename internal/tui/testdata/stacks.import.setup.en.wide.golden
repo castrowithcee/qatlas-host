@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                     v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Does the stack demo-stack go on, into the folder /srv/demo-stack, once you have read what it may do on this host?   
                                                                                                                         
@@ -9,7 +9,7 @@
                                                                                                                         
     Stack demo-stack, folder /srv/demo-stack                                                                            
     The folder becomes a local source of its own without a remote.                                                      
-    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by qhost v1.2.3 on amd64.               
+    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas Host v1.2.3 on amd64.         
     The stack stood still while it was exported.                                                                        
     SHA-256 of the file: abababababababababababababababababababababababababababababababab                               
                                                                                                                         
@@ -24,7 +24,7 @@
   Routes and ports of the old host (7)                                                                                  
     They are set up once the stack runs. If one fails, the import stands, and the result names it with the command.     
     Route a.example.org to the service web: is set up                                                                   
-      The domain has no DNS record. The certificate succeeds only once one points to this host. qhost sets no DNS       
+      The domain has no DNS record. The certificate succeeds only once one points to this host. Qatlas Host sets no DNS 
       records.                                                                                                          
     Route b.example.org to the service web: CONFLICT, is not set up                                                     
       The domain has another route on this host.                                                                        
@@ -32,7 +32,7 @@
       To do: Remove that route or give it another domain, then add this one.                                            
       By hand: sudo qhost route add b.example.org ...                                                                   
     Route c.example.org to the service web: cannot be set up                                                            
-      This host has no reverse proxy of qhost.                                                                          
+      This host has no reverse proxy of Qatlas Host.                                                                    
       To do: Install one with 'sudo qhost software install traefik' or 'sudo qhost software install caddy', before the  
       import or after it, then add the route.                                                                           
       By hand: sudo qhost route add c.example.org ...                                                                   

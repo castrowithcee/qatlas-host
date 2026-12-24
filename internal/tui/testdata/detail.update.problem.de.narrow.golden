@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
@@ -13,9 +13,9 @@
 > Beobachtung (Minuten)   ║ 9999_                                              ║
                           ╚════════════════════════════════════════════════════╝
                           ein Ausfall in dieser Zeit nach einem Update setzt es 
-                          zurück; decke Migrationen nach Major-Updates ab, denn 
+                          zurück. Decke Migrationen nach Major-Updates ab, denn 
                           ein Healthcheck, der während der Migration schon grün 
-                          ist, erkennt deren Fehler nicht (siehe check.http); 0 
+                          ist, erkennt deren Fehler nicht (siehe check.http). 0 
                           ist aus, höchstens 1440                               
                           [!] Die Beobachtungszeit ist eine ganze Zahl von      
                           Minuten von 0 bis 1440. - Korrigiere das Feld.        

@@ -3,7 +3,7 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗ables ─╮
+╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗───────╮
 │ Firewa║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║       │
 │ Wer si║   nftables abschalten?                                       ║e nur  │
 │ Regeln║                                                              ║       │

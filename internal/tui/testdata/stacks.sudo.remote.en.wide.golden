@@ -1,11 +1,11 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Put the state of the host in /srv/local-example as one commit on branch main of ssh://git.example.test/ops/local-   
     example.git and push it?                                                                                            
                                                                                                                         
-  The files differ. Yes adds one commit with the files of the host on top of the remote history and pushes it; the      
+  The files differ. Yes adds one commit with the files of the host on top of the remote history and pushes it. The      
   remote history is kept and never overwritten.                                                                         
                                                                                                                         
     folder: /srv/local-example                                                                                          

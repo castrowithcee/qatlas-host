@@ -47,7 +47,7 @@ func TestUpdatesShowSecurityFirstHeldWithReasonAndTheAgeOfTheList(t *testing.T) 
 	toUpdatesPage(t, m, demoUpdates(), nil)
 	screen := m.render()
 	for _, want := range []string{"libdemo1", "1.2.3-1", "1.2.4-1", "security", "held back: rolled out in stages",
-		"refreshed 2 days ago", "needs a restart", "Asked for by: linux-"} {
+		"refreshed 2 days ago", "Restart needed for 1 package."} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the updates page lacks %q:\n%s", want, screen)
 		}

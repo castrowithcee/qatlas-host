@@ -1,16 +1,16 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   legacy-blog-db-1                                                                                                      
                                                                                                                         
-  Gruppe                          fremdes Projekt legacy-blog                                                           
-  Zustand                         gestoppt (exited)                                                                     
-  Image                           example.invalid/db:15                                                                 
-  Laufzeit                        -                                                                                     
-  Neustarts                       0                                                                                     
-  Neustarts durch qhost (7 Tage)  -                                                                                     
-  Ordner                          /srv/demo-foreign                                                                     
+  Gruppe                                fremdes Projekt legacy-blog                                                     
+  Zustand                               gestoppt (exited)                                                               
+  Image                                 example.invalid/db:15                                                           
+  Laufzeit                              -                                                                               
+  Neustarts                             0                                                                               
+  Neustarts durch Qatlas Host (7 Tage)  -                                                                               
+  Ordner                                /srv/demo-foreign                                                               
                                                                                                                         
 ╭─ Compose-Dateien ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /srv/demo-foreign/compose.yaml                                                                                       │

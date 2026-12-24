@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                     v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du gelesen hast, was er auf diesem 
     Host darf?                                                                                                          
@@ -10,7 +10,7 @@
                                                                                                                         
     Stack demo-stack, Ordner /srv/demo-stack                                                                            
     Der Ordner wird eine lokale Quelle für sich ohne Remote.                                                            
-    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3 auf amd64.       
+    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von Qatlas Host v1.2.3 auf amd64. 
     Der Stack stand beim Export still.                                                                                  
     SHA-256 der Datei: abababababababababababababababababababababababababababababababab                                 
                                                                                                                         
@@ -26,15 +26,15 @@
     Sie werden eingerichtet, sobald der Stack läuft. Scheitert etwas davon, bleibt der Import bestehen, und das Ergebnis
     nennt es mit dem Befehl.                                                                                            
     Route a.example.org zum Dienst web: wird eingerichtet                                                               
-      Die Domain hat keinen DNS-Eintrag. Das Zertifikat gelingt erst, wenn einer auf diesen Host zeigt. qhost setzt     
-      keine DNS-Einträge.                                                                                               
+      Die Domain hat keinen DNS-Eintrag. Das Zertifikat gelingt erst, wenn einer auf diesen Host zeigt. Qatlas Host     
+      setzt keine DNS-Einträge.                                                                                         
     Route b.example.org zum Dienst web: KONFLIKT, wird nicht eingerichtet                                               
       Die Domain hat auf diesem Host schon eine andere Route.                                                           
       Einzelheit: it leads to port 9000 of the host                                                                     
       Zu tun: Entferne diese Route oder gib ihr eine andere Domain, dann füge die neue hinzu.                           
       Von Hand: sudo qhost route add b.example.org ...                                                                  
     Route c.example.org zum Dienst web: nicht einrichtbar                                                               
-      Dieser Host hat keinen Reverse Proxy von qhost.                                                                   
+      Dieser Host hat keinen Reverse Proxy von Qatlas Host.                                                             
       Zu tun: Installiere einen mit 'sudo qhost software install traefik' oder 'sudo qhost software install caddy', vor 
       dem Import oder danach, dann füge die Route hinzu.                                                                
       Von Hand: sudo qhost route add c.example.org ...                                                                  

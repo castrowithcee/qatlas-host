@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 │ Typ des Host-Keys                       ssh-ed25519                                                                  │
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
@@ -22,7 +22,7 @@
 │ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt. Der Stand kommt jedes Mal vom Host.   │
+│ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.                                       │
 │                                                                                                                      │
 │ Direkte Aktionen:                                                                                                    │
 │ 10-28 09:04  läuft: Den Dienst demo-app.service neu starten                                                          │

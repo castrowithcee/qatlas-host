@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   mail-relay                                            
@@ -9,8 +9,8 @@
   state     stopped outside 10-29 16:40                 
   findings  none                                        
                                                         
-╭─ Stopped outside qhost ──────────────────────────────╮
-│ stopped outside qhost since 10-29 16:40              │
+╭─ Stopped outside Qatlas Host ────────────────────────╮
+│ stopped outside Qatlas Host since 10-29 16:40        │
 │ mail-relay-relay-1                                   │
 │ spool (removed)                                      │
 │ The stack stays off: commits, the maintenance window │

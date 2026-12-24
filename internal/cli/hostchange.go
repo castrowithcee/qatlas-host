@@ -127,7 +127,9 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"With --revert-after, for example 10m, a change that can be undone exactly is taken back after that time\n" +
 	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': before the first command its\n" +
 	"order goes to the root helper as a systemd timer that also fires after a restart, so a change that is cut off,\n" +
-	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n\n" +
+	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n" +
+	"If such a change fails and restoring the previous state fails too, the change is not taken back: the root helper\n" +
+	"tries it once more after the same time, and 'sudo qhost host undo <journal-id>' takes it back at any time.\n\n" +
 	"With --proposal it applies an open proposal of the host service instead (kind host-change or station-device): it reads the\n" +
 	"proposal, checks it again with the rules of proposals, shows the sentence and the commands on standard\n" +
 	"error, reads the proposal once more right before the change and applies nothing if it differs from what\n" +
@@ -257,6 +259,7 @@ func applyChangeTo(c *cobra.Command, program *cobracli.Program, secrets *redact.
 	if !ok {
 		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
 	}
+	noteRecipesOver(c, args)
 	if unconfirmed != nil {
 		return previewChange(c, program, def, args, revertAfter, unconfirmed)
 	}
@@ -299,7 +302,8 @@ func newHostUndoCommand(program *cobracli.Program) *cobra.Command {
 		Long: "Runs the inverse of a reversible change as root, with the same protection rules, check and restore\n" +
 			"as 'host apply', records the undo as a new journal entry and reports it to the action log. It first\n" +
 			"shows the sentence and the commands of the undo on standard error; without --confirm it stops there\n" +
-			"with exit code 2 and changes nothing. With --confirm there is no question.",
+			"with exit code 2 and changes nothing. With --confirm there is no question.\n" +
+			"It also takes back what stands of a change with a deadline that did not finish or could not be restored.",
 		Args: exactlyOne("journal id"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("host undo"); err != nil {
@@ -345,63 +349,6 @@ func previewUndo(c *cobra.Command, program *cobracli.Program, id string, unconfi
 	}
 	showChangePlan(c.ErrOrStderr(), plan, false)
 	return unconfirmed
-}
-
-func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
-	return &cobra.Command{
-		Use:   "journal",
-		Short: "List the latest changes of the host (needs root)",
-		Long: fmt.Sprintf("Lists the latest %d changes, and beside them as many that control stations made without an approval,\n"+
-			"newest first, with what an undo of each would do. revert_at is the deadline\n"+
-			"after which the root helper takes a change back, confirmed_at when a new login confirmed it; both are empty\n"+
-			"when they do not apply. The journal is readable by root only.", hostchange.KeepEntries),
-		Args: cobra.NoArgs,
-		RunE: func(c *cobra.Command, _ []string) error {
-			if err := requireRoot("host journal"); err != nil {
-				return err
-			}
-			journal, err := changeEnv.openJournal()
-			if err != nil {
-				return hostError("host journal", err)
-			}
-			entries, err := journal.List()
-			if err != nil {
-				return hostError("host journal", err)
-			}
-			registry := changeEnv.registry()
-			result := output.Collection{Columns: []string{"id", "time", "action", "sentence", "result", "reversible",
-				"sudo_uid", "station", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
-			for _, e := range entries {
-				reversible := e.Reversible && e.Result == hostchange.ResultApplied && e.UndoneBy == ""
-				undoSentence, undoCommands := undoPlan(registry, e, reversible)
-				result.Rows = append(result.Rows, output.Row{
-					"id": e.ID, "time": e.Time.UTC().Format(time.RFC3339), "action": e.Action, "sentence": e.Sentence,
-					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID), "station": e.Station,
-					"undo_sentence": undoSentence, "undo_commands": listValueSep(program.Format(), undoCommands, "; "),
-					"revert_at": timeField(e.RevertAt), "confirmed_at": timeField(e.ConfirmedAt),
-				})
-			}
-			return output.Encode(c.OutOrStdout(), program.Format(), result)
-		},
-	}
-}
-
-// undoPlan is the text of the undo of a reversible entry: the sentence and the displayed commands of its
-// inverse, secrets as placeholders. An inverse that cannot be built leaves both empty, so no undo is offered.
-func undoPlan(registry *hostchange.Registry, e hostchange.Entry, reversible bool) (string, []string) {
-	def, ok := registry.Lookup(e.Action)
-	if !reversible || !ok || def.Inverse == nil {
-		return "", []string{}
-	}
-	plan, err := def.Inverse(e.Previous)
-	if err != nil {
-		return "", []string{}
-	}
-	commands := make([]string, len(plan.Commands))
-	for i, c := range plan.Commands {
-		commands[i] = c.Display()
-	}
-	return plan.Sentence, commands
 }
 
 // refusedChange reports a change that a rule refused before anything ran: the report object with the result
@@ -474,13 +421,20 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		{Name: "error", Value: e.Error},
 		{Name: "warning", Value: res.Warning},
 		{Name: "revert_at", Value: timeField(e.RevertAt)},
+		{Name: "not_restored", Value: res.NotRestored.ID},
+		{Name: "second_attempt_at", Value: timeField(res.NotRestored.SecondAttemptAt())},
 	}, extra...)}); err != nil {
 		return err
 	}
 	if res.Warning != "" {
 		fmt.Fprintf(c.ErrOrStderr(), "warning: %s\n", res.Warning)
 	}
-	showRevertAt(c, e)
+	if !e.NotRestored {
+		showRevertAt(c, e)
+	}
+	if res.NotRestored.ID != "" {
+		return notRestoredFailure(res.NotRestored, e.Error)
+	}
 	switch e.Result {
 	case hostchange.ResultApplied:
 		return nil
@@ -488,6 +442,14 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		return changeFailed(fmt.Errorf("the change did not succeed and the previous state is back: %s", e.Error))
 	}
 	return changeFailed(fmt.Errorf("the change did not succeed: %s", e.Error))
+}
+
+// notRestoredFailure is a change that did not succeed and was not taken back: it says so and what comes next.
+func notRestoredFailure(e hostchange.Entry, problem string) error {
+	return &cli.Failure{Code: output.CodeRuntime, Message: e.NotRestoredNote() + ": " + problem,
+		NextStep: "Fix the cause, then take the change back with 'sudo qhost host undo " + e.ID + "'. Check that you can still log in " +
+			"before you end your session.",
+		AgentNextStep: "The change is not taken back. Do not repeat it; tell the user what failed and that the host is partly changed."}
 }
 
 // timeField is a time of the journal as a field of a report: RFC 3339 in UTC, empty for none.

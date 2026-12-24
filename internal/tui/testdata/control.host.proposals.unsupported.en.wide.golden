@@ -1,6 +1,7 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ File systems ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────────────────────────────────╮
@@ -9,9 +10,9 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  failing                                                                                                        │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2; last run: failed 10-28 03:05                                       │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05                                       │
 │ web  running                                                                                                         │
-│   1.2.3, update to 1.3.0; last run: ok 10-28 03:05                                                                   │
+│   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                                                   │
 │ blog  rootless:alice  paused                                                                                         │
 │ mail  rootless:alice  blocked                                                                                        │
 │   4.1                                                                                                                │
@@ -34,11 +35,10 @@
 │ on that host and invite it again.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
-│ time.                                                                                                                │
+│ Nothing changes on the host until an administrator there applies a proposal.                                         │
 │                                                                                                                      │
-│ The version of qhost on that host does not know proposals from a control station.                                    │
-│ Next step: Update qhost on that host, then press R.                                                                  │
+│ The version of Qatlas Host on that host does not know proposals from a control station.                              │
+│ Next step: Update Qatlas Host on that host, then press R.                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
 [ a deploy stack ] [ g group ] [ o way ] [ s show keys ] [ v move stacks ] [ esc back ] [ ? help ] [ k actions ]        

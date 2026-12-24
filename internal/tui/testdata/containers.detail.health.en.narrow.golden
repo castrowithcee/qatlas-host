@@ -1,15 +1,15 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack-app-1                                                              
                                                                                 
-  group                       own stack demo-stack                              
-  state                       ok (running)                                      
-  image                       example.invalid/app:1.4.2                         
-  uptime                      3h2m                                              
-  restarts                    0                                                 
-  restarts by qhost (7 days)  0                                                 
+  group                             own stack demo-stack                        
+  state                             ok (running)                                
+  image                             example.invalid/app:1.4.2                   
+  uptime                            3h2m                                        
+  restarts                          0                                           
+  restarts by Qatlas Host (7 days)  0                                           
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ shell command: curl --fail --silent --show-error http://localhost:8080/ready │

@@ -104,7 +104,7 @@ scenario_tui_sudo() {
 	docker exec "$host" docker rm -f "$sa_single" >/dev/null 2>&1
 	log "scenario: the interface restarted $sa_single through sudo"
 
-	step 'Platform > Schedule changes the maintenance window after the password is typed in the terminal'
+	step 'Settings > Schedule changes the maintenance window after the password is typed in the terminal'
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
 	tui_area platform/schedule
@@ -1143,7 +1143,7 @@ scenario_tui_stack_network() {
 	tui_send y
 	tui_wait 'deploy now' 60
 	tui_send n
-	tui_wait 'qhost file' 15
+	tui_wait 'Qatlas Host file' 15
 	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
 	printf '%s' "$out" | jq -e '.state == "file" and .services == ["app"]' >/dev/null || fail "show does not say file for app: $out"
 	sn_file=$(printf '%s' "$out" | jq -r '.file // empty')

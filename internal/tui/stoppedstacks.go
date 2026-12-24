@@ -49,7 +49,7 @@ func folderStartEnglish() map[kittui.TextID]string {
 		textHintFolderStart:  "stopped: none starts before its data is restored from a backup",
 		textStartRun:         "start",
 		textStartStopped:     "stay stopped",
-		textFolderStopped:    "Its stacks stay stopped. Restoring the data of one from a backup starts it; rolling one out starts it without that data.",
+		textFolderStopped:    "Its stacks stay stopped. Restoring the data of one from a backup starts it. Rolling one out starts it without that data.",
 	}
 }
 
@@ -59,7 +59,7 @@ func folderStartGerman() map[kittui.TextID]string {
 		textHintFolderStart:  "gestoppt: keiner startet, bevor seine Daten aus einem Backup zurück sind",
 		textStartRun:         "starten",
 		textStartStopped:     "bleiben gestoppt",
-		textFolderStopped:    "Seine Stacks bleiben gestoppt. Stellst du die Daten eines Stacks aus einem Backup wieder her, startet er; rollst du ihn aus, startet er ohne diese Daten.",
+		textFolderStopped:    "Seine Stacks bleiben gestoppt. Stellst du die Daten eines Stacks aus einem Backup wieder her, startet er. Rollst du ihn aus, startet er ohne diese Daten.",
 	}
 }
 

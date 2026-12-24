@@ -131,6 +131,7 @@ const (
 	textEventRecovered         kittui.TextID = "event.recovered"
 	textEventRecoveryFailed    kittui.TextID = "event.recoveryfailed"
 	textEventStoppedOutside    kittui.TextID = "event.stoppedoutside"
+	textEventStacksHeld        kittui.TextID = "event.stacksheld"
 	textEventUpdateAvailable   kittui.TextID = "event.updateavailable"
 	textEventCheckFailed       kittui.TextID = "event.checkfailed"
 	textEventLimitNear         kittui.TextID = "event.limitnear"
@@ -349,7 +350,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textGeneralSavedStart:  "The settings are saved. The start view applies from the next start.",
 		textGeneralCannotSave:  "The settings cannot be saved here: this device has no place for them.",
 		textGeneralSaveFailed:  "The settings could not be saved: %s",
-		textCredsEmpty:         "No credentials stored. Registries and GitHub are queried without login. {new} adds one.",
+		textCredsEmpty:         "No credentials stored, so registries and GitHub are queried without login. {new} adds one.",
 		textNotifyEmpty:        "No notification channels. {new} adds one.",
 		textEventsAll:          "all",
 		textSettingDoneTitle:   "Done",
@@ -429,6 +430,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventRecovered:         "recovered",
 		textEventRecoveryFailed:    "recovery-failed",
 		textEventStoppedOutside:    "stopped-outside",
+		textEventStacksHeld:        "stacks-held",
 		textEventUpdateAvailable:   "update-available",
 		textEventCheckFailed:       "check-failed",
 		textEventLimitNear:         "resource-limit-near",
@@ -650,7 +652,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textGeneralSavedStart:  "Die Einstellungen sind gespeichert. Die Startansicht gilt ab dem nächsten Start.",
 		textGeneralCannotSave:  "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür.",
 		textGeneralSaveFailed:  "Die Einstellungen konnten nicht gespeichert werden: %s",
-		textCredsEmpty:         "Keine Zugangsdaten gespeichert. Registries und GitHub werden ohne Anmeldung abgefragt. {new} legt eine an.",
+		textCredsEmpty:         "Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung abgefragt. {new} legt eine an.",
 		textNotifyEmpty:        "Keine Benachrichtigungskanäle. {new} legt einen an.",
 		textEventsAll:          "alle",
 		textSettingDoneTitle:   "Erledigt",
@@ -730,6 +732,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventRecovered:         "recovered",
 		textEventRecoveryFailed:    "recovery-failed",
 		textEventStoppedOutside:    "stopped-outside (außerhalb von Qatlas Host gestoppt)",
+		textEventStacksHeld:        "stacks-held (neue Stacks angehalten)",
 		textEventUpdateAvailable:   "update-available",
 		textEventCheckFailed:       "check-failed",
 		textEventLimitNear:         "resource-limit-near (Container nahe an einem Limit)",

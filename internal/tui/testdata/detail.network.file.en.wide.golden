@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -17,7 +17,7 @@
 │ No containers of this stack. Deploying it creates them.                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Network ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ qhost-proxy-demo-stack  qhost file                                                                                   │
+│ qhost-proxy-demo-stack  Qatlas Host file                                                                             │
 │ Services: app                                                                                                        │
 │ File: /var/lib/qhost/join/demo-stack.yaml                                                                            │
 │ To keep the join in the compose file instead, merge these lines into it:                                             │

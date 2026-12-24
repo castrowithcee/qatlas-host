@@ -55,7 +55,7 @@ tui_menu_open() {
 # tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, overview/proposals, security,
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
 # groups, folders, proposals, changes, log, updates, stations or services; monitoring/ usage, logs or resources; deployment/
-# stacks, changes, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
+# stacks, changes, runs, containers, proposals, creds, window, notify, hooks, backups or limits; platform/ general, schedule,
 # hostnotify, storage, areas or profiles. The titles are those of the language on the screen: the main point line shows
 # Übersicht in German.
 tui_place() {
@@ -73,7 +73,7 @@ tui_place() {
 	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
 	monitoring/*) tp_icon=$tui_icon_monitoring tp_title='Monitoring|Überwachung' ;;
 	deployment/*) tp_icon=$tui_icon_deployment tp_title=Deployment ;;
-	platform/*) tp_icon=$tui_icon_platform tp_title='Platform|Plattform' ;;
+	platform/*) tp_icon=$tui_icon_platform tp_title='Settings|Einstellungen' ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	case $1 in
@@ -97,6 +97,7 @@ tui_place() {
 	deployment/notify) tp_sub='Notifications|Benachrichtigungen' ;;
 	deployment/hooks) tp_sub=Webhooks ;;
 	deployment/backups) tp_sub=Backups ;;
+	deployment/limits) tp_sub=Limits ;;
 	backups/targets) tp_sub='Targets|Ziele' ;;
 	backups/regular) tp_sub='Regular backup|Regelmäßiges Backup' ;;
 	network/addresses) tp_sub='Addresses|Adressen' ;;

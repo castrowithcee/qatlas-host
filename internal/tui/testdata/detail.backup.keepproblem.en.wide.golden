@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   ▸Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                                                                     
@@ -25,7 +25,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Keep (number)          ║ 0_                                                                                          ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         the newest backups kept, at least 1; empty keeps 7 unless an age is set                        
+                         the newest backups kept, at least 1. Empty keeps 7 unless an age is set                        
                          [!] Keep is a whole number of at least 1, or empty. - Correct the field.                       
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Maximum age (days)     │ 30                                                                                          │

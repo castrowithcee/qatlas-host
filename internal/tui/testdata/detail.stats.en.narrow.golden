@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
 │ working under the account of the user.               │
@@ -45,6 +45,6 @@
 │   100%, 80% used                                     │
 │   Processes  peak 12, usually at most 10, no limit   │
 │   A limit was reached: memory limit 3 times (2       │
-│   processes ended); 5 new processes refused; CPU     │
+│   processes ended), 5 new processes refused, CPU     │
 [ l log ] [ u update ] [ B back to before update ]      
 [ esc back ] [ ? help ] [ k actions ]                   

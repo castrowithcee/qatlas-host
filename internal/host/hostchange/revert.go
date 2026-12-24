@@ -23,6 +23,7 @@ var (
 	ErrRevertNotDue = errors.New("the deadline of the change has not passed yet")
 	ErrNoNewLogin   = errors.New("only a login that began after the change can confirm it")
 	ErrUnfinished   = errors.New("the change did not finish, so it cannot be confirmed; it is taken back at its deadline")
+	ErrNotRestored  = errors.New("the change did not succeed, so it cannot be confirmed")
 )
 
 const orderProblem = "set up taking the change back after its deadline: "
@@ -56,7 +57,7 @@ func revertTime(now time.Time, after time.Duration) time.Time {
 func (r *Runner) secure(ctx context.Context, plan Plan, e *Entry, scrub func(string) string) error {
 	if plan.RevertAfter > 0 {
 		at := revertTime(r.Now(), plan.RevertAfter)
-		if err := r.OrderRevert(ctx, e.ID, at); err != nil {
+		if err := r.OrderRevert(ctx, e.ID, at, false); err != nil {
 			return errors.New(orderProblem + scrub(err.Error()) + "; nothing was changed")
 		}
 		e.RevertAt = at
@@ -67,22 +68,22 @@ func (r *Runner) secure(ctx context.Context, plan Plan, e *Entry, scrub func(str
 	return nil
 }
 
-// cancelRevert removes the order of a change with a deadline that does not stand.
+// cancelRevert removes the order of a change with a deadline of which nothing stands.
 func (r *Runner) cancelRevert(ctx context.Context, plan Plan, e Entry) error {
-	if plan.RevertAfter == 0 || e.Result == ResultApplied || r.CancelRevert == nil {
+	if plan.RevertAfter == 0 || e.Result == ResultApplied || e.NotRestored || r.CancelRevert == nil {
 		return nil
 	}
 	return r.CancelRevert(ctx, e.ID)
 }
 
-// refuseBesideUnfinished keeps a change with a deadline from running again while an earlier run of it did not finish: the
-// take-back of that one would also undo this one.
+// refuseBesideUnfinished keeps a change with a deadline from running again while an earlier run of it did not finish or
+// is not restored and still waits: the take-back of that one would also undo this one.
 func (r *Runner) refuseBesideUnfinished(j job) error {
 	if j.plan.RevertAfter == 0 {
 		return nil
 	}
 	entries, _ := r.Journal.List()
-	i := slices.IndexFunc(entries, func(e Entry) bool { return e.Action == j.action && e.unfinished() && e.RevertOpen() })
+	i := slices.IndexFunc(entries, func(e Entry) bool { return e.Action == j.action && e.halfMade() && e.RevertOpen() })
 	if i < 0 {
 		return nil
 	}
@@ -90,8 +91,12 @@ func (r *Runner) refuseBesideUnfinished(j job) error {
 }
 
 func refuseUnfinished(e Entry) error {
-	return Refusef("the change %s did not finish and is taken back at %s. Wait for that, or take it back now with 'sudo qhost host undo %s'",
-		e.ID, e.RevertAt.Format(time.RFC3339), e.ID)
+	state := "did not finish and is taken back"
+	if e.NotRestored {
+		state = "did not succeed and is not taken back yet; it is tried once more"
+	}
+	return Refusef("the change %s %s at %s. Wait for that, or take it back now with 'sudo qhost host undo %s'",
+		e.ID, state, e.RevertAt.Format(time.RFC3339), e.ID)
 }
 
 // undoStopped reports whether an undo of the entry began and did not finish.
@@ -102,7 +107,8 @@ func (r *Runner) undoStopped(id string) bool {
 
 // RevertDue takes back the change of a journal entry whose deadline has passed and that was neither confirmed nor
 // undone, the same way as Undo, also one whose process ended before the change did. It refuses an entry without an open
-// deadline and one whose deadline lies ahead, and with ErrBusy while another change runs.
+// deadline and one whose deadline lies ahead, and with ErrBusy while another change runs. A change that is not restored
+// gets this one attempt only, also when the process ends during it.
 func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error) {
 	wait := r.LockWait
 	if wait == 0 {
@@ -121,6 +127,13 @@ func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error
 		return Result{}, err
 	case r.Now().Before(e.RevertAt):
 		return Result{}, ErrRevertNotDue
+	}
+	if e.NotRestored {
+		// Noted before the attempt, so that a process that ends during it does not lead to a third one.
+		e.RevertEndedAt = r.Now().UTC()
+		if err := r.Journal.Write(e); err != nil {
+			return Result{}, fmt.Errorf("note the second attempt: %w", err)
+		}
 	}
 	res, err := r.undoLocked(ctx, journalID, true)
 	if err != nil {
@@ -161,14 +174,10 @@ func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error))
 	}
 	defer unlock()
 	e, err := r.Journal.Get(journalID)
-	switch {
-	case errors.Is(err, ErrNoEntry) || err == nil && !e.RevertOpen():
-		return Entry{}, ErrNoOpenRevert
-	case err != nil:
+	if err := confirmable(e, err); err != nil {
 		return Entry{}, err
-	case e.unfinished():
-		return Entry{}, ErrUnfinished
-	case loginStart == nil:
+	}
+	if loginStart == nil {
 		return Entry{}, fmt.Errorf("%w: there is no way to find the login", ErrNoNewLogin)
 	}
 	began, err := loginStart()
@@ -198,6 +207,21 @@ func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error))
 		return Entry{}, fmt.Errorf("the change is confirmed and stays, but its private folder does not go: %w", err)
 	}
 	return e, nil
+}
+
+// confirmable refuses the entry that was read with err when a new login cannot confirm it.
+func confirmable(e Entry, err error) error {
+	switch {
+	case err == nil && e.NotRestored && e.UndoneBy == "":
+		return ErrNotRestored
+	case errors.Is(err, ErrNoEntry) || err == nil && !e.RevertOpen():
+		return ErrNoOpenRevert
+	case err != nil:
+		return err
+	case e.unfinished():
+		return ErrUnfinished
+	}
+	return nil
 }
 
 // confirmPort refuses to confirm a change of the SSH port from a login that did not come in on the new port, because

@@ -1,16 +1,16 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Compose-Dateien                                                                                                       
-  Compose führt die Dateien in dieser Reihenfolge zusammen; eine spätere überschreibt eine frühere. K und J verschieben 
-  den Eintrag.                                                                                                          
+  Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.                                     
                                                                                                                         
   DATEI                                                                                                                 
   ─────────────────                                                                                                     
 > compose.yaml                                                                                                          
   compose.prod.yaml                                                                                                     
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

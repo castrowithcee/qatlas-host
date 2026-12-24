@@ -252,8 +252,8 @@ func TestVPNMoveKeysFollowTheRoleOfTheHost(t *testing.T) {
 
 func TestVPNMoveDNSCheckOnTheHubAnswersInBothLanguages(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{
-		i18n.English: {"points here", "vpn.example.org points to this host", "remove the old hub now"},
-		i18n.German:  {"zeigt hierher", "vpn.example.org zeigt auf diesen Host", "entferne also jetzt die alte Zentrale"},
+		i18n.English: {"vpn.example.org points to this host", "remove the old hub now"},
+		i18n.German:  {"vpn.example.org zeigt auf diesen Host", "entferne also jetzt die alte Zentrale"},
 	} {
 		m, _ := vpnModel(t, lang, hubRead(time.Now().Add(time.Hour)))
 		if s := flat(m.render()); !strings.Contains(s, "nicht geprüft") && lang == i18n.German || !strings.Contains(s, "not checked") && lang == i18n.English {

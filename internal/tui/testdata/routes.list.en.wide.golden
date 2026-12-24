@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
 >  Recipes  (Routes)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   DOMAIN              GOES TO                               CERTIFICATE        STATE                                    
@@ -13,9 +13,9 @@
                                                                                                                         
                                                                                                                         
   the stacks could not be read: no answer                                                                               
-  Qatlas Host writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks  
-  repository. Your compose files are never changed. Routes from labels come from stacks and containers themselves:      
-  Qatlas Host shows them and leaves them alone.                                                                         
+  Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves them alone.                 
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

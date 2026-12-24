@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Schritt 13 von 18: Offene Ports der Firewall                                                                          
@@ -8,8 +8,8 @@
                                                                                                                         
   Die Änderung gilt, wird aber um 2026-03-04 12:08 zurückgenommen, wenn keine neue Anmeldung sie bestätigt (noch 8      
   Min.).                                                                                                                
-  Lass diese Sitzung offen. Melde dich in einem zweiten Terminal neu über SSH an, starte dort qhost, öffne Backups >    
-  Host wiederherstellen und bestätige diesen Schritt.                                                                   
+  Lass diese Sitzung offen. Melde dich in einem zweiten Terminal neu über SSH an, starte dort Qatlas Host, öffne Backups
+  > Host wiederherstellen und bestätige diesen Schritt.                                                                 
                                                                                                                         
   EINTRAG  ERGEBNIS             GUT ZU WISSEN                                                                           
   ───────────────────────────────────────────                                                                           

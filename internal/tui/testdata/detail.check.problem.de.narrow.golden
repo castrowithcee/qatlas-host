@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   Update-Regeln   Backup   Compose   ▸Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                          
@@ -13,7 +13,7 @@
 > Erwarteter Status          ║ 999_                                            ║
                              ╚═════════════════════════════════════════════════╝
                              Der HTTP-Status, mit dem die Adresse antworten     
-                             muss, 100 bis 599; Standard 200.                   
+                             muss, 100 bis 599. Standard ist 200.               
                              [!] Der Status ist eine ganze Zahl von 100 bis 599.
                              Korrigiere das Feld.                               
   …                                                                             

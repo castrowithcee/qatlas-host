@@ -1,15 +1,15 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   legacy-blog-db-1                                                                                                      
                                                                                                                         
-  group                       foreign project legacy-blog                                                               
-  state                       stopped (exited)                                                                          
-  image                       example.invalid/db:15                                                                     
-  uptime                      -                                                                                         
-  restarts                    0                                                                                         
-  restarts by qhost (7 days)  -                                                                                         
+  group                             foreign project legacy-blog                                                         
+  state                             stopped (exited)                                                                    
+  image                             example.invalid/db:15                                                               
+  uptime                            -                                                                                   
+  restarts                          0                                                                                   
+  restarts by Qatlas Host (7 days)  -                                                                                   
                                                                                                                         
 ╭─ Health check ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ no health check                                                                                                      │

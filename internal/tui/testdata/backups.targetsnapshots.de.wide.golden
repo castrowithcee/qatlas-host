@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele  (Regelmäßiges Backup)  Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Regelmäßiges Backup ──────────────────────────────────────────────────────────────────────────────── eingeschaltet ─╮
@@ -11,8 +11,8 @@
 │ Jedes Backup sichert: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-       │
 │ deploy*, /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,      │
 │ /var/lib/qhost-control-propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts (host.json: System,     │
-│ Hardware, Software, Konten, Netz und Einrichtung von qhost, nie ein Geheimnis) und die Liste der installierten       │
-│ Pakete. Von /usr/local fehlen die Dateien von qhost.                                                                 │
+│ Hardware, Software, Konten, Netz und Einrichtung von Qatlas Host, nie ein Geheimnis) und die Liste der installierten │
+│ Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Stände im Repository des Ziels disk, gelesen um 2026-03-04 12:00. Neu laden zeigt wieder die des regelmäßigen Backups.

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Grant an action                                                               
@@ -8,7 +8,7 @@
            ╔═══════════════════════════════════════════════════════════════════╗
 > Who   ╔═ Grant an action ════════════════════════════════════════════╗     ▾ ║
         ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║═══════╝
-        ║                                                              ║le      
+        ║                                                              ║the role
         ║ The stack has neither a backup nor a check set up.           ║        
         ║ The grant does not expire.                                   ║───────╮
   Action║ $ sudo qhost grant add --confirm --output json -- ada        ║     ▾ │

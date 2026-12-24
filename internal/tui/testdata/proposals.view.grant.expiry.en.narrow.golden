@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
   standing grant                                                          p-0020
                                                                                 
@@ -18,7 +18,7 @@
                                                                                 
   Effect if applied now                                                         
     expiry of the grant: after the end of 2030-01-15 (UTC)                      
-    You set this expiry; it is not the one asked for.                           
+    You set this expiry. It is not the one asked for.                           
     backup of the stack: set up                                                 
 [ y approve ] [ x reject ] [ e expiry ] [ esc back ] [ m menu ] [ R reload ]    
 [ q quit ] [ ? help ] [ k actions ]                            ↑/↓ scroll  18/21

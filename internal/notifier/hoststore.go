@@ -135,18 +135,18 @@ func upgradeHostDocFrom10(d settingsDoc, had []string) settingsDoc {
 	}
 	if d.Schema == 14 {
 		// Not only for a channel with every event: until now a stop outside qhost came as a container failure.
-		d = addEventsFor(d, EventContainerFailed, EventStoppedOutside)
+		d = addEventsFor(d, EventContainerFailed, EventStoppedOutside, EventStacksHeld)
 		d.Schema = 15
 	}
 	return d
 }
 
 // eventsBeforeFormat10 are the events of the instances before format 10, the ones a channel with every event selected;
-// formats 10 and 11 added one each, format 11 recurring-failure, and format 15 added stopped-outside. An opt-in event
+// formats 10 and 11 added one each, format 11 recurring-failure, and format 15 added stopped-outside and stacks-held. An opt-in event
 // is never one of them.
 func eventsBeforeFormat10() []string {
 	return slices.DeleteFunc(defaultEvents(AllEvents), func(e string) bool {
-		return slices.Contains(format10Events, e) || e == EventRecurringFailure || e == EventStoppedOutside
+		return slices.Contains(format10Events, e) || e == EventRecurringFailure || e == EventStoppedOutside || e == EventStacksHeld
 	})
 }
 

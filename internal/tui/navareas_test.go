@@ -22,8 +22,8 @@ func tabLine(t *testing.T, m *Model) string {
 
 func TestTheTabLineShowsTheAreasInTheirOrder(t *testing.T) {
 	for name, want := range map[string][]string{
-		"with deployment":    {"Overview", "Host", "Deployment", "Platform"},
-		"without deployment": {"Overview", "Host", "Platform"},
+		"with deployment":    {"Overview", "Host", "Deployment", "Settings"},
+		"without deployment": {"Overview", "Host", "Settings"},
 	} {
 		m := areaNavModels(t)[name]
 		line, at := tabLine(t, m), -1
@@ -45,7 +45,7 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaHost:       {"users", "groups", "folders", "proposals", "changes", "log", "updates", "stations", "services"},
 	areaMonitoring: {"usage", "logs", "resources"},
 	areaDeployment: {"stacks", "changes", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
-		"backups"},
+		"backups", "limits"},
 	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas", "profiles"},
 	areaOverview: {"overview", "proposals"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},

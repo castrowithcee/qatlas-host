@@ -65,6 +65,9 @@ type run struct {
 	trackedOK bool
 	// findings is what the diagnosis of the rollback found out, for the event.
 	findings Findings
+	// untouched says the run failed before it changed a container, keptOff that its rollback left containers off; see
+	// restart.
+	untouched, keptOff bool
 }
 
 // outcome is what a run ended with. cause is why the run failed, rollbackErr why its rollback failed and
@@ -197,7 +200,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 		}
 		if slices.Contains([]string{ResultSucceeded, ResultRolledBack, ResultNotReady}, rec.Result) {
 			cur.DeployedTag = rec.Tag
-			cur.Images, cur.Outside = rec.Images, nil
+			cur.Images, cur.Outside = rec.Images, r.outsideAfter(cur.Outside)
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingTagRejected })
 			if tagErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,
@@ -399,7 +402,7 @@ func (r *run) versioned(ctx context.Context, rel string) (bool, error) {
 // stackList reads the stacks of the working copy for classify; a list that cannot be read is empty, which
 // leaves every change counting.
 func (r *run) stackList() []stacks.Stack {
-	list, _ := stacks.Load(r.b.Dir)
+	list, _ := r.e.LoadStacks(r.b.Dir)
 	return list
 }
 

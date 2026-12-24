@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Plattform]    
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
                          ╔═════════════════════════════════════════════════════╗
 > Freie Vorschläge       ║ aus                                               ▾ ║
                          ╚═════════════════════════════════════════════════════╝
-                         Agenten dürfen Befehle vorschlagen, die qhost nicht    
-                         prüft und nicht rückgängig machen kann                 
+                         Agenten dürfen Befehle vorschlagen, die Qatlas Host    
+                         nicht prüft und nicht rückgängig machen kann           
                          ╭─────────────────────────────────────────────────────╮
   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-history.json │
                          │ of the usage history cannot be used (invalid). Fix  │

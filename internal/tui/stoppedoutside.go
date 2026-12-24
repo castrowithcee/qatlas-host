@@ -23,10 +23,10 @@ const (
 func stoppedOutsideEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textStateStoppedOutside:   "stopped outside %s",
-		textFindingsStoppedOut:    "%d stopped outside qhost",
-		textDetailStoppedOutside:  "Stopped outside qhost",
-		textStoppedOutsideSince:   "stopped outside qhost since %s",
-		textStoppedOutsidePartly:  "partly stopped outside qhost since %s",
+		textFindingsStoppedOut:    "%d stopped outside Qatlas Host",
+		textDetailStoppedOutside:  "Stopped outside Qatlas Host",
+		textStoppedOutsideSince:   "stopped outside Qatlas Host since %s",
+		textStoppedOutsidePartly:  "partly stopped outside Qatlas Host since %s",
 		textStoppedOutsideRemoved: "%s (removed)",
 		textStoppedOutsideHint:    "The stack stays off: commits, the maintenance window and updates leave it out. {stackstart} in Deployment > Stacks starts it and lifts the mark.",
 		textStoppedOutsideRest:    "The rest of the stack is monitored as before. {stackstart} in Deployment > Stacks starts what was stopped and lifts the mark.",
@@ -36,10 +36,10 @@ func stoppedOutsideEnglish() map[kittui.TextID]string {
 func stoppedOutsideGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textStateStoppedOutside:   "extern gestoppt %s",
-		textFindingsStoppedOut:    "%d außerhalb von qhost gestoppt",
-		textDetailStoppedOutside:  "Außerhalb von qhost gestoppt",
-		textStoppedOutsideSince:   "außerhalb von qhost gestoppt seit %s",
-		textStoppedOutsidePartly:  "teilweise außerhalb von qhost gestoppt seit %s",
+		textFindingsStoppedOut:    "%d außerhalb von Qatlas Host gestoppt",
+		textDetailStoppedOutside:  "Außerhalb von Qatlas Host gestoppt",
+		textStoppedOutsideSince:   "außerhalb von Qatlas Host gestoppt seit %s",
+		textStoppedOutsidePartly:  "teilweise außerhalb von Qatlas Host gestoppt seit %s",
 		textStoppedOutsideRemoved: "%s (gelöscht)",
 		textStoppedOutsideHint:    "Der Stack bleibt aus: Commits, das Wartungsfenster und Updates lassen ihn aus. {stackstart} in Deployment > Stacks startet ihn und hebt die Markierung auf.",
 		textStoppedOutsideRest:    "Der Rest des Stacks wird weiter überwacht. {stackstart} in Deployment > Stacks startet das Gestoppte und hebt die Markierung auf.",

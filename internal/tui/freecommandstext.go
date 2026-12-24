@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of proposals of free commands: the switch in Platform > General, the marks in the list, the view, the
+// The texts of proposals of free commands: the switch in Settings > General, the marks in the list, the view, the
 // question and the result of running one. What a submitter wrote comes in as an argument and is never a text of
 // this catalog.
 const (
@@ -50,14 +50,14 @@ const (
 func freeEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldFreeCmds: "Free proposals",
-		textHintFreeCmds:  "agents may propose commands that qhost does not check and cannot undo",
+		textHintFreeCmds:  "agents may propose commands that Qatlas Host does not check and cannot undo",
 		textFreeOn:        "on",
 		textFreeOff:       "off",
 
 		textTitleFreeSwitch: "Free proposals",
 		textAskFreeOn:       "Allow agents to propose free commands?",
 		textAskFreeOff:      "Stop accepting proposals of free commands?",
-		textWhatFreeOn: "Agents may then propose commands that qhost does not check and cannot undo. Nothing runs before an administrator " +
+		textWhatFreeOn: "Agents may then propose commands that Qatlas Host does not check and cannot undo. Nothing runs before an administrator " +
 			"runs a proposal. Runs with sudo.",
 		textWhatFreeOff:     "New proposals of free commands are refused and open ones can no longer be run. Runs with sudo.",
 		textFreeSwitchedOn:  "Proposals of free commands are on.",
@@ -70,7 +70,7 @@ func freeEnglish() map[kittui.TextID]string {
 		textFreeNotice:       "unchecked, no computed effect, no undo",
 		textFreeHeadReason:   "Reason of the submitter, as written",
 		textFreeHeadCommands: "Commands of the submitter, as written",
-		textFreeSwitchOff:    "Running is off: turn on Free proposals under Platform > General.",
+		textFreeSwitchOff:    "Running is off: turn on Free proposals under Settings > General.",
 		textFreeWhat:         "Yes goes on to the question that names the number of commands. Nothing runs before you answer that one.",
 		textFreeAnswerRun:    "run",
 		textFreeKeyRun:       "run",
@@ -96,14 +96,14 @@ func freeEnglish() map[kittui.TextID]string {
 func freeGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldFreeCmds: "Freie Vorschläge",
-		textHintFreeCmds:  "Agenten dürfen Befehle vorschlagen, die qhost nicht prüft und nicht rückgängig machen kann",
+		textHintFreeCmds:  "Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht rückgängig machen kann",
 		textFreeOn:        "an",
 		textFreeOff:       "aus",
 
 		textTitleFreeSwitch: "Freie Vorschläge",
 		textAskFreeOn:       "Agenten erlauben, freie Befehle vorzuschlagen?",
 		textAskFreeOff:      "Vorschläge freier Befehle nicht mehr annehmen?",
-		textWhatFreeOn: "Agenten dürfen dann Befehle vorschlagen, die qhost nicht prüft und nicht rückgängig machen kann. Nichts läuft, " +
+		textWhatFreeOn: "Agenten dürfen dann Befehle vorschlagen, die Qatlas Host nicht prüft und nicht rückgängig machen kann. Nichts läuft, " +
 			"bevor ein Administrator einen Vorschlag ausführt. Das läuft mit sudo.",
 		textWhatFreeOff:     "Neue Vorschläge freier Befehle werden abgelehnt und offene lassen sich nicht mehr ausführen. Das läuft mit sudo.",
 		textFreeSwitchedOn:  "Vorschläge freier Befehle sind an.",
@@ -116,7 +116,7 @@ func freeGerman() map[kittui.TextID]string {
 		textFreeNotice:       "ungeprüft, keine berechnete Wirkung, kein Rückgängig",
 		textFreeHeadReason:   "Begründung des Einreichers, wie geschrieben",
 		textFreeHeadCommands: "Befehle des Einreichers, wie geschrieben",
-		textFreeSwitchOff:    "Das Ausführen ist aus: Schalte Freie Vorschläge unter Plattform > Allgemein ein.",
+		textFreeSwitchOff:    "Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen > Allgemein ein.",
 		textFreeWhat:         "Ja führt zur Rückfrage mit der Zahl der Befehle. Vorher läuft nichts.",
 		textFreeAnswerRun:    "ausführen",
 		textFreeKeyRun:       "ausführen",

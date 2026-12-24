@@ -49,6 +49,7 @@ var keyNotes = []keyNote{
 	{actOpenPort, "Opens a port of the stack that the firewall blocks.", "Gibt einen Port des Stacks frei, den die Firewall sperrt."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
+	{actRebootList, "Lists the packages that ask for the restart of the host, one per line.", "Listet die Pakete, die den Neustart des Hosts verlangen, je eines pro Zeile."},
 	{actHostReboot, "Restarts the whole host after you confirm. Every service and stack stops while it restarts.", "Startet den ganzen Host nach Ihrer Bestätigung neu. Alle Dienste und Stacks stoppen, während er neu startet."},
 	{actServiceStart, "Starts the marked service now.", "Startet den markierten Dienst jetzt."},
 	{actServiceStop, "Stops the marked service now.", "Stoppt den markierten Dienst jetzt."},
@@ -67,6 +68,7 @@ var keyNotes = []keyNote{
 	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},
 	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},
 	{actRecipeTakeOver, "Hands the marked tool, which is here without Qatlas Host, to Qatlas Host without changing a package.", "Übergibt das markierte Werkzeug, das ohne Qatlas Host da ist, an Qatlas Host, ohne ein Paket zu ändern."},
+	{actRecipeCorrect, "Brings the marked tool to what this release of Qatlas Host sets up, with its stored settings, after your confirmation.", "Bringt das markierte Werkzeug mit seinen gespeicherten Einstellungen auf den Stand dieses Release von Qatlas Host, nachdem du bestätigt hast."},
 	{actUpdatesSecurity, "Installs only the security updates, after you confirm.", "Spielt nur die Sicherheitsupdates ein, nachdem du bestätigt hast."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
@@ -101,6 +103,9 @@ var keyNotes = []keyNote{
 	{actTakeMine, "Settles the marked conflict file of an open merge with the checked-out branch, after asking.", "Löst die markierte Konfliktdatei eines offenen Merge mit dem ausgecheckten Zweig, nach Rückfrage."},
 	{actTakeTheirs, "Settles the marked conflict file of an open merge with the merged branch, after asking.", "Löst die markierte Konfliktdatei eines offenen Merge mit dem gemergten Zweig, nach Rückfrage."},
 	{actCommitMerge, "Commits the open merge once every file is settled and pushes it, after asking.", "Committet den offenen Merge, sobald jede Datei gelöst ist, und pusht ihn, nach Rückfrage."},
+	{actHeld, "Lists the new stacks that a limit holds back, where you decide whether they start.", "Listet die neuen Stacks, die eine Grenze anhält. Dort entscheidest du, ob sie starten."},
+	{actAdmit, "Lets the ticked stacks start once past the limit, after asking.", "Lässt die markierten Stacks nach einer Rückfrage einmalig trotz der Grenze starten."},
+	{actAdmitAll, "Lets every held back stack of the source start once past the limit, after asking.", "Lässt alle angehaltenen Stacks der Quelle nach einer Rückfrage einmalig trotz der Grenze starten."},
 	{actHistory, "Lists the earlier commits of the folder.", "Listet die früheren Commits des Ordners."},
 	{actShowCommit, "Shows what the chosen commit changed.", "Zeigt, was der gewählte Commit geändert hat."},
 	{kittui.ActionTextNumbers, "Shows or hides the line numbers.", "Zeigt oder verbirgt die Zeilennummern."},
@@ -225,6 +230,8 @@ var labelNotes = []labelNote{
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
 	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
+	{actEdit, textKeyRaise, "Opens the limits, where a higher one lets the held back stacks start after asking.", "Öffnet die Grenzen. Eine höhere lässt die angehaltenen Stacks nach einer Rückfrage starten."},
+	{actEdit, textKeyLimits, "Changes the limits of the deploy service for new stacks, after asking.", "Ändert die Grenzen des Deploy-Dienstes für neue Stacks, nach einer Rückfrage."},
 	{actEdit, textKeyEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 }
 

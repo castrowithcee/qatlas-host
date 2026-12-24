@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
-  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
   Step 6 of 18: Software recipes and Docker                                     
-  Sets up Docker and the tools that qhost had installed, with their old         
+  Sets up Docker and the tools that Qatlas Host had installed, with their old   
   settings.                                                                     
                                                                                 
   The step failed: the package lists did not load                               

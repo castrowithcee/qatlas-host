@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
@@ -20,7 +20,7 @@
 > Observation (minutes)  ║ 3║ Update rules of the stack demo-stack saved.                  ║                           ║
                          ╚══║                                                              ║═══════════════════════════╝
                          aft║ commit: 222222222222                                         ║rations after major updates,
-                         as ║                                                              ║rors (see check.http); 0 is 
+                         as ║                                                              ║rors (see check.http). 0 is 
                          off║ [ enter close ]                                              ║                            
                          ╭──║ n/esc/enter close                                            ║───────────────────────────╮
   Run time limit         │ 3╚══════════════════════════════════════════════════════════════╝                           │

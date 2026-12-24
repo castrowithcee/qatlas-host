@@ -17,7 +17,6 @@ const (
 	textFwNoDocker        kittui.TextID = "fw.nodocker"
 	textFwPorts           kittui.TextID = "fw.ports"
 	textFwNoPorts         kittui.TextID = "fw.noports"
-	textFwMore            kittui.TextID = "fw.more"
 	textFwOriginHost      kittui.TextID = "fw.originhost"
 	textFwOriginHostUser  kittui.TextID = "fw.originhostuser"
 	textFwOriginContainer kittui.TextID = "fw.origincontainer"
@@ -31,12 +30,11 @@ const (
 
 func firewallEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textPageFirewall: "Firewall",
-		textAskFirewall:  "Read the firewall and the ports that can be reached? The rules of the firewall are readable for root only.",
-		textWhatFirewall: "sudo asks for your password. Nothing is changed.",
-		textFwNotRead:    "Not read yet.",
-		textFwNeedRoot: "Whether the firewall lets a port through is unknown: its rules can be read as root only. Press R, Qatlas Host shows the exact command, " +
-			"sudo qhost host firewall, and runs it only after you confirm. You can run it yourself in another terminal as well. It only reads, nothing is changed.",
+		textPageFirewall:      "Firewall",
+		textAskFirewall:       "Read the firewall and the ports that can be reached? The rules of the firewall are readable for root only.",
+		textWhatFirewall:      "sudo asks for your password. Nothing is changed.",
+		textFwNotRead:         "Not read yet.",
+		textFwNeedRoot:        "Whether the firewall lets a port through is unknown, because only root reads its rules. Press R to read them with sudo, which changes nothing.",
 		textFwFirewall:        "Firewall",
 		textFwControl:         "Who leads it",
 		textFwRules:           "Rules",
@@ -44,7 +42,6 @@ func firewallEnglish() map[kittui.TextID]string {
 		textFwNoDocker:        "Docker is not installed",
 		textFwPorts:           "Ports that can be reached",
 		textFwNoPorts:         "No port listens or is published.",
-		textFwMore:            "and %d more, qhost host firewall lists all of them",
 		textFwOriginHost:      "host: %s",
 		textFwOriginHostUser:  "host: %s",
 		textFwOriginContainer: "container %s (%s)",
@@ -81,12 +78,11 @@ func firewallEnglish() map[kittui.TextID]string {
 
 func firewallGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textPageFirewall: "Firewall",
-		textAskFirewall:  "Die Firewall und die erreichbaren Ports lesen? Die Regeln der Firewall darf nur root lesen.",
-		textWhatFirewall: "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
-		textFwNotRead:    "Noch nicht gelesen.",
-		textFwNeedRoot: "Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke R, Qatlas Host zeigt den genauen Befehl, " +
-			"sudo qhost host firewall, und führt ihn erst nach deiner Bestätigung aus. Du kannst ihn auch selbst in einem anderen Terminal ausführen. Er liest nur, es wird nichts geändert.",
+		textPageFirewall:      "Firewall",
+		textAskFirewall:       "Die Firewall und die erreichbaren Ports lesen? Die Regeln der Firewall darf nur root lesen.",
+		textWhatFirewall:      "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
+		textFwNotRead:         "Noch nicht gelesen.",
+		textFwNeedRoot:        "Ob die Firewall einen Port durchlässt, ist unbekannt, denn ihre Regeln liest nur root. R liest sie mit sudo und ändert nichts.",
 		textFwFirewall:        "Firewall",
 		textFwControl:         "Wer sie führt",
 		textFwRules:           "Regeln",
@@ -94,7 +90,6 @@ func firewallGerman() map[kittui.TextID]string {
 		textFwNoDocker:        "Docker ist nicht installiert",
 		textFwPorts:           "Erreichbare Ports",
 		textFwNoPorts:         "Kein Port lauscht oder ist veröffentlicht.",
-		textFwMore:            "und %d weitere, qhost host firewall listet alle auf",
 		textFwOriginHost:      "Host: %s",
 		textFwOriginHostUser:  "Host: %s",
 		textFwOriginContainer: "Container %s (%s)",

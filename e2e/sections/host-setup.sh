@@ -446,7 +446,7 @@ scenario_host_setup() {
 	tui_has 'VPN' || fail "the closing list does not point to the VPN: $(tui_screen)"
 	# the install section sets up the deploy service, so the purpose areas count as chosen and are not offered
 	tui_has 'Parts of Qatlas Host: chosen' || fail "the page does not show the purpose areas as chosen: $(tui_screen)"
-	if tui_has 'Parts of Qatlas Host: Platform'; then fail "the closing list names the purpose areas as open: $(tui_screen)"; fi
+	if tui_has 'Parts of Qatlas Host: Settings'; then fail "the closing list names the purpose areas as open: $(tui_screen)"; fi
 	hs_quit
 
 	step 'the key logs the administrator in, while root and the password do not'

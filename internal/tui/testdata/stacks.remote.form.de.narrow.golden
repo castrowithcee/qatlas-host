@@ -1,6 +1,6 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
   Remote hinzufügen                                     
                                                         
@@ -8,7 +8,7 @@
 > SSH-URL ║ _                                          ║
           ╚════════════════════════════════════════════╝
           Adresse des Repositorys für den markierten    
-          Stack-Ordner; sie wird verglichen, bevor sich 
+          Stack-Ordner. Sie wird verglichen, bevor sich 
           etwas ändert                                  
                                                         
                                                         

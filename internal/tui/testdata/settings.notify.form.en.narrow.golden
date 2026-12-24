@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  ‹+6 Maintenance window(Notifications)Webhooks Backups 
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  ‹+6 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
   Add a notification channel                            
                                                         
@@ -9,9 +9,9 @@
 > Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back ║
          ║  [ ] rollback-failed  [ ] container-failed  ║
          ║  [ ] recovered  [ ] recovery-failed         ║
-         ║  [ ] stopped-outside  [ ] update-available  ║
-         ║  [ ] patch-available  [ ] not-ready         ║
-         ║  [ ] ready  [ ] check-failed                ║
+         ║  [ ] stopped-outside  [ ] stacks-held       ║
+         ║  [ ] update-available  [ ] patch-available  ║
+         ║  [ ] not-ready  [ ] ready  [ ] check-failed ║
          ║  [ ] resource-limit-near                    ║
          ║  [ ] recurring-failure                      ║
          ║  [ ] proposal-submitted                     ║

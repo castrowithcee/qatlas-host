@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                             v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
   stack hold                                                              p-0021
                                                                                 
@@ -16,7 +16,7 @@
                                                                                 
   Effect if applied now                                                         
     Stack demo: the pause after a failed rollback and the halt of the automatic 
-    repair are cleared. Nothing is started; the failed commit stays marked.     
+    repair are cleared. Nothing is started. The failed commit stays marked.     
     The pause was set because: rollback of demo failed (run 20261029T031000Z-   
     0000000a)                                                                   
                                                                                 

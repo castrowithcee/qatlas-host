@@ -92,25 +92,23 @@ func controlEnglish() map[kittui.TextID]string {
 		textCtlWhyHostKey: "The host key the host showed is not the one saved when it was paired. Nothing was sent: the connection ended before this host logged in. " +
 			"The host may have been reinstalled, or someone sits in between.",
 		textCtlWhyReject:  "The host did not accept the key of this host. It has removed the access of this control station, or the pairing is gone on its side.",
-		textCtlWhyInvalid: "The host answered, but not with a valid answer to the question. It may run another version of qhost.",
+		textCtlWhyInvalid: "The host answered, but not with a valid answer to the question. It may run another version of Qatlas Host.",
 		textCtlWhyTimeout: "The host did not answer in time. It may be off, overloaded or behind a connection that drops packets.",
-		textCtlWhyOther:   "The host service named a cause this version of qhost does not know: %s.",
+		textCtlWhyOther:   "The host service named a cause this version of Qatlas Host does not know: %s.",
 
 		textCtlNextNoConn:  "Check that the host runs and that its SSH port is open to this host, then press {reload}.",
 		textCtlNextHostKey: "Find out why the key changed. If you trust the change, pair the host again under Host > Control stations. If not, do not use the host until you know.",
 		textCtlNextReject:  "Ask the admin of the host to invite this control station again, then pair again under Host > Control stations.",
-		textCtlNextInvalid: "Check the version of qhost on the host, then press {reload}.",
+		textCtlNextInvalid: "Check the version of Qatlas Host on the host, then press {reload}.",
 		textCtlNextTimeout: "Check that the host is up, then press {reload}.",
 
-		textCtlReading: "Reading the hosts from the host service ...",
-		textCtlAsking:  "Asking the hosts now. This can take a while; the list stays usable.",
-		textCtlEmpty: "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host' there. " +
-			"The host gives you an invitation to paste there. If another control station of yours is coupled already, {ctldevice} brings its hosts here.",
-		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may keep. " +
-			"It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press {reload} to ask them now.",
-		textCtlNoChannel: "The hosts cannot be read here: the interface does not reach the host service.",
-		textCtlFailed:    "The hosts cannot be read: %s",
-		textCtlStale:     "The last read failed. The list shows what was read before.",
+		textCtlReading:    "Reading the hosts from the host service ...",
+		textCtlAsking:     "Asking the hosts now. This can take a while, and the list stays usable.",
+		textCtlEmpty:      "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host'. If another control station of yours is coupled already, {ctldevice} brings its hosts here.",
+		textCtlBackground: "This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its own.",
+		textCtlNoChannel:  "The hosts cannot be read here: the interface does not reach the host service.",
+		textCtlFailed:     "The hosts cannot be read: %s",
+		textCtlStale:      "The last read failed. The list shows what was read before.",
 
 		textCtlPanelState: "State", textCtlPanelReading: "Readings", textCtlPanelPairing: "Pairing", textCtlPanelDisks: "File systems",
 		textCtlPanelAlerts: "Alerts: out of memory, last 24 h",
@@ -143,25 +141,23 @@ func controlGerman() map[kittui.TextID]string {
 		textCtlWhyHostKey: "Der Host-Key, den der Host gezeigt hat, ist nicht der, der beim Koppeln gespeichert wurde. Es wurde nichts gesendet: Die Verbindung endete, bevor sich dieser Host angemeldet hat. " +
 			"Der Host kann neu installiert worden sein, oder jemand sitzt dazwischen.",
 		textCtlWhyReject:  "Der Host hat den Schlüssel dieses Hosts nicht angenommen. Er hat den Zugang dieser Leitstelle entfernt, oder die Kopplung ist auf seiner Seite weg.",
-		textCtlWhyInvalid: "Der Host hat geantwortet, aber nicht mit einer gültigen Antwort auf die Frage. Er kann eine andere qhost-Version laufen lassen.",
+		textCtlWhyInvalid: "Der Host hat geantwortet, aber nicht mit einer gültigen Antwort auf die Frage. Er kann eine andere Version von Qatlas Host laufen lassen.",
 		textCtlWhyTimeout: "Der Host hat nicht rechtzeitig geantwortet. Er kann aus oder überlastet sein, oder die Verbindung verliert Pakete.",
-		textCtlWhyOther:   "Der Host-Dienst nannte eine Ursache, die diese qhost-Version nicht kennt: %s.",
+		textCtlWhyOther:   "Der Host-Dienst nannte eine Ursache, die diese Version von Qatlas Host nicht kennt: %s.",
 
 		textCtlNextNoConn:  "Prüfe, ob der Host läuft und sein SSH-Port für diesen Host offen ist, und drücke dann {reload}.",
 		textCtlNextHostKey: "Finde heraus, warum sich der Schlüssel geändert hat. Traust du der Änderung, koppele den Host unter Host > Leitstellen neu. Wenn nicht, nutze den Host nicht, bis du es weißt.",
 		textCtlNextReject:  "Bitte den Admin des Hosts, diese Leitstelle neu einzuladen, und koppele dann unter Host > Leitstellen neu.",
-		textCtlNextInvalid: "Prüfe die qhost-Version auf dem Host und drücke dann {reload}.",
+		textCtlNextInvalid: "Prüfe die Version von Qatlas Host auf dem Host und drücke dann {reload}.",
 		textCtlNextTimeout: "Prüfe, ob der Host läuft, und drücke dann {reload}.",
 
-		textCtlReading: "Die Hosts werden vom Host-Dienst gelesen ...",
-		textCtlAsking:  "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
-		textCtlEmpty: "Keine Hosts mit dieser Leitstelle gekoppelt. Zum Koppeln öffne Host > Leitstellen und wähle dort 'mit Host koppeln'. " +
-			"Den Einladungstext gibt dir der Host, du fügst ihn dort ein. Ist eine andere deiner Leitstellen schon gekoppelt, bringt {ctldevice} deren Hosts hierher.",
-		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup-Schlüssel, die diese Leitstelle verwahren darf. " +
-			"Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit {reload} fragst du sie sofort ab.",
-		textCtlNoChannel: "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
-		textCtlFailed:    "Die Hosts lassen sich nicht lesen: %s",
-		textCtlStale:     "Das letzte Lesen ist fehlgeschlagen. Die Liste zeigt, was vorher gelesen wurde.",
+		textCtlReading:    "Die Hosts werden vom Host-Dienst gelesen ...",
+		textCtlAsking:     "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
+		textCtlEmpty:      "Mit dieser Leitstelle ist kein Host gekoppelt. Öffne zum Koppeln Host > Leitstellen und wähle 'mit Host koppeln'. Ist eine andere deiner Leitstellen schon gekoppelt, bringt {ctldevice} deren Hosts hierher.",
+		textCtlBackground: "Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.",
+		textCtlNoChannel:  "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
+		textCtlFailed:     "Die Hosts lassen sich nicht lesen: %s",
+		textCtlStale:      "Das letzte Lesen ist fehlgeschlagen. Die Liste zeigt, was vorher gelesen wurde.",
 
 		textCtlPanelState: "Zustand", textCtlPanelReading: "Messwerte", textCtlPanelPairing: "Kopplung", textCtlPanelDisks: "Dateisysteme",
 		textCtlPanelAlerts: "Alarme: Speicher voll, letzte 24 h",

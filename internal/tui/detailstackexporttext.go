@@ -37,9 +37,9 @@ var stackExportTexts = map[kittui.TextID][2]string{
 	textTitleStackExportKey: {"Passphrase of the archive of %s", "Passphrase des Archivs von %s"},
 	textLeadStackExport: {
 		"The stack is written into one new file, to move it to another host. The file holds the stack folder with its secrets, its data, its volumes and a fresh dump of its databases, " +
-			"and is encrypted with a passphrase that qhost shows you next. A stack of a rootless engine goes only into a rootless engine of the other host. Bring the file to the other host yourself, for example with scp.",
+			"and is encrypted with a passphrase that Qatlas Host shows you next. A stack of a rootless engine goes only into a rootless engine of the other host. Bring the file to the other host yourself, for example with scp.",
 		"Der Stack wird in eine neue Datei geschrieben, um ihn auf einen anderen Host zu ziehen. Die Datei enthält den Stack-Ordner mit seinen Geheimnissen, seine Daten, seine Volumes " +
-			"und einen frischen Dump seiner Datenbanken und wird mit einer Passphrase verschlüsselt, die qhost dir als Nächstes zeigt. Ein Stack einer rootless Engine geht nur in eine rootless Engine des anderen Hosts. Bring die Datei selbst auf den anderen Host, zum Beispiel mit scp.",
+			"und einen frischen Dump seiner Datenbanken und wird mit einer Passphrase verschlüsselt, die Qatlas Host dir als Nächstes zeigt. Ein Stack einer rootless Engine geht nur in eine rootless Engine des anderen Hosts. Bring die Datei selbst auf den anderen Host, zum Beispiel mit scp.",
 	},
 	textFieldExportFile: {"File", "Datei"},
 	textHintExportFile: {
@@ -48,7 +48,7 @@ var stackExportTexts = map[kittui.TextID][2]string{
 	},
 	textFieldExportHow: {"While exporting", "Während des Exports"},
 	textHintExportHow: {
-		"Stopping keeps files and databases consistent; keeping it running does not.",
+		"Stopping keeps files and databases consistent. Keeping it running does not.",
 		"Anhalten hält Dateien und Datenbanken zusammenpassend, Weiterlaufen nicht.",
 	},
 	textExportChoiceStop:      {"Stop the stack (recommended)", "Stack anhalten (empfohlen)"},
@@ -56,9 +56,9 @@ var stackExportTexts = map[kittui.TextID][2]string{
 	textFieldExportPassphrase: {"Passphrase", "Passphrase"},
 	textLeadStackExportKey: {
 		"Save this passphrase now, away from the file: in a password manager or on paper. Without it nobody can open the archive, " +
-			"and qhost keeps it nowhere and cannot show it again. Type its last group to confirm that you saved it; only then is the stack exported.",
+			"and Qatlas Host keeps it nowhere and cannot show it again. Type its last group to confirm that you saved it. Only then is the stack exported.",
 		"Sichere diese Passphrase jetzt getrennt von der Datei: in einem Passwortmanager oder auf Papier. Ohne sie kann niemand das Archiv öffnen, " +
-			"und qhost behält sie nirgends und kann sie nicht erneut zeigen. Tippe ihre letzte Gruppe ab, um zu bestätigen, dass du sie gesichert hast. Erst dann wird der Stack exportiert.",
+			"und Qatlas Host behält sie nirgends und kann sie nicht erneut zeigen. Tippe ihre letzte Gruppe ab, um zu bestätigen, dass du sie gesichert hast. Erst dann wird der Stack exportiert.",
 	},
 	textProblemExportConfirm: {
 		"This is not the last group of the passphrase. Check what you saved.",
@@ -97,7 +97,7 @@ var stackExportTexts = map[kittui.TextID][2]string{
 		"Der Stack wird dafür angehalten, seine Datenbanken werden als Dump gesichert, und er bleibt danach gestoppt.",
 	},
 	textAskStackExportKeep: {
-		"The stack keeps running, so the files in the archive need not fit together; its databases are dumped.",
+		"The stack keeps running, so the files in the archive need not fit together. Its databases are dumped.",
 		"Der Stack läuft weiter, darum passen die Dateien im Archiv nicht unbedingt zusammen. Seine Datenbanken werden als Dump gesichert.",
 	},
 	textWhatStackExport: {

@@ -16,12 +16,25 @@ const revertID = "20261030T145000.000000Z-abcdef"
 // revertModel is the overview of a host with one change that waits for a confirmation until deadline.
 func revertModel(t *testing.T, lang i18n.Lang, width int, deadline time.Time) (*Model, *fakeRoot) {
 	t.Helper()
+	return ordersModel(t, lang, width, roothelper.OpenOrder{ID: revertID, Made: time.Date(2026, 10, 30, 14, 50, 0, 0, time.UTC), At: deadline})
+}
+
+const unfinishedID = "20261030T144000.000000Z-123456"
+
+// unfinishedOrder is the order of a change that was cut off.
+func unfinishedOrder() roothelper.OpenOrder {
+	return roothelper.OpenOrder{ID: unfinishedID, Made: time.Date(2026, 10, 30, 14, 40, 0, 0, time.UTC), At: testNow.Add(4 * time.Minute), Unfinished: true}
+}
+
+// ordersModel is the overview of a host with these open orders.
+func ordersModel(t *testing.T, lang i18n.Lang, width int, orders ...roothelper.OpenOrder) (*Model, *fakeRoot) {
+	t.Helper()
 	m := newTestModel(t, lang, demoBackend(), width, goldenRows)
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{report: "{}"}
 	m.root = f.hook()
 	m.orders = func() ([]roothelper.OpenOrder, error) {
-		return []roothelper.OpenOrder{{ID: revertID, Made: time.Date(2026, 10, 30, 14, 50, 0, 0, time.UTC), At: deadline}}, nil
+		return orders, nil
 	}
 	send(m, "go:overview")
 	drain(m, m.readRevert())
@@ -92,4 +105,48 @@ func goldenRevert(t *testing.T, name string, left time.Duration) {
 func TestGoldenOverviewRevert(t *testing.T) { goldenRevert(t, "overview.revert", 8*time.Minute) }
 func TestGoldenOverviewRevertOverdue(t *testing.T) {
 	goldenRevert(t, "overview.revert.overdue", -time.Minute)
+}
+
+func TestUnfinishedChangeLeadsToTheJournalAndIsNotConfirmed(t *testing.T) {
+	m, f := ordersModel(t, i18n.English, wideWidth, unfinishedOrder())
+	if !strings.Contains(m.notice, "did not finish") || strings.Contains(m.notice, "confirm") {
+		t.Errorf("notice %q", m.notice)
+	}
+	screen := flat(m.render())
+	if strings.Contains(screen, "Waiting for your confirmation") || strings.Contains(screen, "enter: confirm") ||
+		!strings.Contains(screen, "Changes that did not finish") || !strings.Contains(screen, "taken back 10-30 15:0") {
+		t.Errorf("overview:\n%s", m.render())
+	}
+	m.ov.key = unfinishedKey + unfinishedID
+	send(m, "enter")
+	if m.modal != nil || len(f.reqs) != 0 || m.area != areaSystem || m.sys.page != pageChanges {
+		t.Errorf("modal %v, requests %v, page %s/%s", m.modal, f.reqs, m.area, m.sys.page)
+	}
+}
+
+func TestOnlyTheChangeThatStandsIsOfferedForConfirmation(t *testing.T) {
+	stands := roothelper.OpenOrder{ID: revertID, Made: testNow, At: testNow.Add(8 * time.Minute)}
+	m, _ := ordersModel(t, i18n.English, wideWidth, unfinishedOrder(), stands)
+	if a, b := m.revertLines(), m.unfinishedLines(); len(a) != 1 || a[0].key != "revert:"+revertID || len(b) != 1 || b[0].key != unfinishedKey+unfinishedID {
+		t.Fatalf("lines %+v, %+v", a, b)
+	}
+	// The pages of the SSH server open an order by its id.
+	drain(m, m.revertOpen(unfinishedID))
+	if m.modal != nil || m.area != areaSystem || m.sys.page != pageChanges {
+		t.Errorf("modal %v, page %s/%s", m.modal, m.area, m.sys.page)
+	}
+}
+
+func TestGoldenOverviewUnfinishedChange(t *testing.T) {
+	for lname, lang := range goldenLangs {
+		for size, width := range goldenSizes {
+			t.Run(lname+"."+size, func(t *testing.T) {
+				m, _ := ordersModel(t, lang, width, unfinishedOrder())
+				m.notice = ""
+				screen := m.render()
+				checkScreen(t, screen, width, goldenRows)
+				checkGolden(t, "overview.unfinished."+lname+"."+size+".golden", screen+"\n")
+			})
+		}
+	}
 }

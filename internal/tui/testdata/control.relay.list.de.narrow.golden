@@ -1,20 +1,20 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
   HOST                 ZUSTAND           SCHLÜSSELTAUSCH
   ──────────────────────────────────────────────────────
 > web.example.org      erreichbar        -              
   db.example.org:2222  nicht erreichba…  -              
   new.example.org      noch nicht abge…  -              
+  laptop (alice)       erreichbar        -              
                                                         
-  Dieser Host meldet sich bei jedem Host der Liste alle 
-  5 Minuten per SSH mit seinem eigenen Schlüssel an und 
-  stellt nur feste Lesefragen: Version, Auslastung,     
-  Alarme, letztes Backup, offene Updates, Stacks und die
-  verschlüsselten Backup-Schlüssel, die diese Leitstelle
-  verwahren darf. Er ändert von sich aus nichts auf den 
-  Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der
-  Ansicht eines Hosts sendest. Mit R fragst du sie      
-  sofort ab.                                            
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+  Dieser Host stellt jedem Host der Liste alle 5 Minuten
+  per SSH nur feste Lesefragen und ändert von sich aus  
+  nichts.                                               
 [ g Gruppe ] [ o Weg ] [ enter Details ] [ esc Zurück ] 
 [ ? Hilfe ] [ k Aktionen ]                              

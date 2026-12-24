@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   …                                                                                                                     
@@ -27,7 +27,7 @@
                       ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Freie Vorschläge    ║ aus                                                                                          ▾ ║
                       ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
-                      Agenten dürfen Befehle vorschlagen, die qhost nicht prüft und nicht rückgängig machen kann        
+                      Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht rückgängig machen kann  
                       ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
   Anzeigename         │ leer                                                                                           │
                       ╰────────────────────────────────────────────────────────────────────────────────────────────────╯

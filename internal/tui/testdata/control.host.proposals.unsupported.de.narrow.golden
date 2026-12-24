@@ -1,11 +1,12 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  gestört                                        │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
 │   letzter Lauf: failed 10-28 03:05                   │
 │ web  läuft                                           │
-│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28    │
 │   03:05                                              │
 │ blog  rootless:alice  pausiert                       │
 │ mail  rootless:alice  gesperrt                       │
@@ -32,13 +33,12 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
-│ vom Host.                                            │
+│ einen Vorschlag übernimmt.                           │
 │                                                      │
-│ Die qhost-Version auf dem Host kennt keine           │
+│ Die Version von Qatlas Host auf dem Host kennt keine │
 │ Vorschläge einer Leitstelle.                         │
-│ Nächster Schritt: Aktualisiere qhost auf dem Host    │
-│ und drücke dann R.                                   │
+│ Nächster Schritt: Aktualisiere Qatlas Host auf dem   │
+│ Host und drücke dann R.                              │
 ╰──────────────────────────────────────────────────────╯
 [ I Updates einspielen ] [ p Rezept ] [ esc Zurück ]    
 [ ? Hilfe ] [ k Aktionen ]                              

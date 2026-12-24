@@ -1,7 +1,7 @@
 ---
 title: Recipes
 order: 13
-keywords: [software, recipe, install, take over, settings, remove, package, vault, secret]
+keywords: [software, recipe, install, take over, correction, settings, remove, package, vault, secret]
 screens: ["software/software", "title:title.recipe", "title:title.collection"]
 ---
 # Recipes
@@ -14,10 +14,12 @@ The list shows every recipe of this version with its state on this host, read wi
 - present: it is installed, but not by qhost. qhost leaves it alone until you take it over.
 - partly present: some of its packages are there, for example a library other tools share.
 - installed: qhost installed it and leads it. taken over: it was there before and qhost leads it now.
+- correction ready: qhost leads it, and this version of qhost corrects something in what an older one set up. check as root: only root can tell, because only root may read a file that shows it.
 
-{enter} opens the view of a recipe: its packages, the installed versions, the files and services it touches and its settings. A secret setting is never shown.
+{enter} opens the view of a recipe: its packages, the installed versions, the files and services it touches and its settings. A secret setting is never shown. A view longer than the screen scrolls with {up}, {down}, {pageup}, {pagedown}, {first} and {last} and with the mouse wheel, and the footer shows the position.
 
 - {recipeinstall} installs the tool, {recipetakeover} hands a tool that is present to qhost, {edit} changes its settings and {delete} removes it. Install, take over and settings open the form of the settings first.
+- {recipecorrect} applies a correction. The view of the recipe names what it changes and which services or stack restart, and the question names it again. The stored settings stay, so none is asked for. An update of qhost never applies a correction by itself, and if Host > Changes undoes it, it is offered again.
 - Every action asks with the exact commands. {yes} hands the terminal to `sudo qhost host apply`, so the change is a journal entry that Host > Changes can undo. With a secret setting it runs `sudo qhost software <verb> --secrets-stdin` instead: the secret goes on standard input to the vault of the host service, never into a command.
 - A file of a recipe changed by hand is never overwritten or removed silently: the change shows the difference and asks whether to replace it.
 - Removing removes only the packages qhost installed. Configuration files stay, and a taken-over tool keeps everything.

@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 │ Leitstelle nach dem Update auf jenem Host und lade sie dort neu ein.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -17,7 +17,7 @@
 │ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt. Der Stand kommt jedes Mal vom Host.   │
+│ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.                                       │
 │                                                                                                                      │
 │ Direkte Aktionen:                                                                                                    │
 │ 10-28 09:04  erledigt: Alle verfügbaren Updates einspielen                                                           │

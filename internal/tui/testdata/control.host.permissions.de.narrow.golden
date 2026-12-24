@@ -1,6 +1,7 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+╰──────────────────────────────────────────────────────╯
 ╭─ Backup-Schlüssel ───────────────────────────────────╮
 │ Dieser Host hat eine ältere Version und bietet nicht │
 │ an, seine Backup-Schlüssel zu verwahren. Entferne    │
@@ -19,8 +20,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
-│ vom Host.                                            │
+│ einen Vorschlag übernimmt.                           │
 │                                                      │
 │ Direkte Aktionen:                                    │
 │ 10-28 09:04  läuft: Den Dienst demo-app.service neu… │

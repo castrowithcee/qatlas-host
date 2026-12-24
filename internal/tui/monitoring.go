@@ -14,7 +14,7 @@ import (
 
 // areaMonitoring watches the host. Its first page is Usage, the load of the host, its second Logs, the system log of the
 // host (the journal), its third Alerts, the settings of the watch for scarce resources. Its pages are
-// pages of the System screen, as the Settings pages stand under Deployment or Platform: they read, act and draw as
+// pages of the System screen, as the Settings pages stand under Deployment or Settings: they read, act and draw as
 // the pages of Host do.
 const areaMonitoring kittui.AreaID = "monitoring"
 

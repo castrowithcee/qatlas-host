@@ -1,6 +1,7 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+│           einige Rezepte einstellen                  │
 │                                                      │
 │ Schlüssel dieser Leitstelle, den der Admin des Hosts │
 │ zum Einschalten einer Gruppe unter Host >            │
@@ -9,8 +10,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
-│ vom Host.                                            │
+│ einen Vorschlag übernimmt.                           │
 │                                                      │
 │ Direkte Aktionen:                                    │
 │ 10-28 09:04  erledigt: Alle verfügbaren Updates ein… │

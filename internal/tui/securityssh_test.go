@@ -60,7 +60,7 @@ func lacks(t *testing.T, what, screen string, words ...string) {
 func TestSSHPortWithUFWOpensTheFirewallThenMovesSSH(t *testing.T) {
 	m, f := sshPortModel(t, i18n.English, sshPortJSON(`"22"`, true, 0), nil)
 	s := flat(m.render())
-	lacks(t, "page", s, "standard port 22", "Suggested new port: 24680", "firewall of your provider", "change port")
+	lacks(t, "page", s, "SSH listens on port: 22", "Suggested new port: 24680", "firewall of your provider", "change port")
 	if strings.Contains(s, "does not lead the firewall") || strings.Contains(s, "finish port change") {
 		t.Errorf("page shows the wrong note or step:\n%s", s)
 	}
@@ -93,7 +93,7 @@ func TestSSHPortWithUFWOpensTheFirewallThenMovesSSH(t *testing.T) {
 
 func TestSSHPortWithoutUFWWarnsAndOnlyMovesSSH(t *testing.T) {
 	m, f := sshPortModel(t, i18n.German, sshPortJSON(`"22"`, false, 0), nil)
-	if s := flat(m.render()); !strings.Contains(s, "qhost führt die Firewall dieses Hosts nicht") || !strings.Contains(s, "Firewall deines Anbieters") || !strings.Contains(s, "Port ändern") {
+	if s := flat(m.render()); !strings.Contains(s, "Qatlas Host führt die Firewall dieses Hosts nicht") || !strings.Contains(s, "Firewall deines Anbieters") || !strings.Contains(s, "Port ändern") {
 		t.Fatalf("notes missing:\n%s", s)
 	}
 	send(m, "n", "f2", "y")

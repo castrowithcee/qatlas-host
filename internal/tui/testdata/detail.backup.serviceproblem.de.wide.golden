@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                                                                   
@@ -16,7 +16,7 @@
                            ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
 > Volumes                  ║ >[x] app-data  [x] old-volume (!)  [ ] db-data                                            ║
                            ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-                           (!) ist gespeichert, steht aber nicht in den Compose-Dateien; Leertaste hakt ab              
+                           (!) ist gespeichert, steht aber nicht in den Compose-Dateien. Leertaste hakt ab              
                            [!] der Dienst hat die Anfrage abgelehnt: stack settings: backup.volumes[1]: "old volume" is 
                            not a volume name - Korrigiere das Feld.                                                     
                            ╭───────────────────────────────────────────────────────────────────────────────────────────╮

@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner hinzufügen                                                       
                                                                                 
          ╔═════════════════════════════════════════════════════════════════════╗
 > Engine ║ rootless:alice (hier laufen 2 Container des Ordners)              ▾ ║
          ╚═════════════════════════════════════════════════════════════════════╝
-         vorgewählt ist die Engine, in der Container des Ordners laufen; für    
+         vorgewählt ist die Engine, in der Container des Ordners laufen. Für    
          eine andere wird der Ordner neu geprüft                                
                                                                                 
                                                                                 

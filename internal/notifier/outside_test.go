@@ -35,7 +35,7 @@ func checkStoppedOutsideUpgrade(t *testing.T, schema int, file string, open func
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "fail"); !slices.Equal(got, []string{EventContainerFailed, EventStoppedOutside}) {
+	if got := eventsOf(t, s, "fail"); !slices.Equal(got, []string{EventContainerFailed, EventStoppedOutside, EventStacksHeld}) {
 		t.Errorf("fail = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{EventFailed}) {

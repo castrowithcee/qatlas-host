@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update auf eine Version                                                                                         p-0030
                                                                                                                         
@@ -18,7 +18,7 @@
                                                                                                                         
   Wirkung bei Anwendung jetzt                                                                                           
     !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von allein nicht nehmen.        
-    !! qhost erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue Einstellungen,      
+    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue Einstellungen,
     umbenannte Volumes oder eine geänderte Datenbank. Lies die Release Notes, bevor du freigibst.                       
     Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er Backup-Regeln hat, die       
     Änderung der .env-Datei wird committet und gepusht, dann wird der Stack gestartet und geprüft. Ein Schritt, der     

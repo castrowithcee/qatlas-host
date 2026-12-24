@@ -165,7 +165,7 @@ func TestProposalApproveRefusesAChangedProposalOrEffect(t *testing.T) {
 			if m.modal != nil {
 				t.Fatalf("a question is still open:\n%s", m.render())
 			}
-			contains(t, m, "changed since it was shown; nothing was applied")
+			contains(t, m, "changed since it was shown, so nothing was applied")
 			if c.show != "" {
 				contains(t, m, c.show)
 			}

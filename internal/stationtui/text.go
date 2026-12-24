@@ -95,8 +95,8 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	"start.setup":   {"Set up a control station for this user", "Leitstelle für diesen Nutzer anlegen"},
 	"start.unlock":  {"Unlock the control station", "Leitstelle entsperren"},
 	"start.reset":   {"Reset a forgotten passphrase", "Vergessene Passphrase zurücksetzen"},
-	"start.host":    {"Manage this host with qhost", "Diesen Host mit qhost verwalten"},
-	textStartAbsent: {"qhost does not manage this computer. A control station of your own shows and reaches your hosts from here.", "qhost verwaltet diesen Rechner nicht. Eine eigene Leitstelle zeigt und erreicht deine Hosts von hier aus."},
+	"start.host":    {"Manage this host with Qatlas Host", "Diesen Host mit Qatlas Host verwalten"},
+	textStartAbsent: {"Qatlas Host does not manage this computer. A control station of your own shows and reaches your hosts from here.", "Qatlas Host verwaltet diesen Rechner nicht. Eine eigene Leitstelle zeigt und erreicht deine Hosts von hier aus."},
 	textStartLocked: {"The control station is locked.", "Die Leitstelle ist gesperrt."},
 	textStartAdvice: {
 		"For several devices, one central control station on a server is the better choice. You open it from every device over SSH.",

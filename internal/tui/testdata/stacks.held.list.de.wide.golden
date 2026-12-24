@@ -1,0 +1,26 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ 300 neue Stacks in /srv/stacks-example sind angehalten und warten auf deine Entscheidung. Über der Grenze: 10 neue  
+  Stacks auf einmal.                                                                                                    
+          STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
+          ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ▾ [ ] ■ /srv/local-example (0)   lokal                                               Abruf fehlgeschlagen: the workin…
+  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                                abgerufen 2026-10-30 14:30       
+>     [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployt   1 Warnung                        
+      [ ] mail-relay               3.1          aktuell        man · major   offen     keine                            
+      [ ] old-tool                 -            ungeprüft      -             entfernt  keine                            
+      [ ] photo-album              2.0.1        Fehler         auto · major  Rollback  1 Fehler                         
+      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                            
+      [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ W angehaltene Stacks ] [ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ]                
+[ enter Details ] [ / Suchen ] [ space markieren ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             

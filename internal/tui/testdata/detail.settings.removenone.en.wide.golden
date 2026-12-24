@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -35,6 +35,6 @@
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No webhook receiver is set up. Set it up under Deployment > Webhooks.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-warning: The stack demo-stack has no settings. It is already deploy only; nothing was removed.                          
+warning: The stack demo-stack has no settings. It is already deploy only. Nothing was removed.                          
 [ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
 [ b backup ] [ p compose ] [ n set secret ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               

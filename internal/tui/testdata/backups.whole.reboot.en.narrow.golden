@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
-  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
   Step 18 of 18: Restart the server as a test                                   
@@ -11,14 +11,14 @@
         ║                                                              ║        
         ║ Runs with sudo. The host restarts one minute after you       ║        
         ║ confirm. As root, 'shutdown -c' cancels it before. This      ║        
-        ║ cannot be undone. Afterwards log in again, start qhost and   ║        
-        ║ open Backups > Restore a host. The restore goes on there.    ║        
+        ║ cannot be undone. Afterwards log in again, start Qatlas Host ║        
+        ║ and open Backups > Restore a host. The restore goes on       ║        
+        ║ there.                                                       ║        
         ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║        
         ║   updates'                                                   ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
 [ ? help ] [ k actions ]                                                        

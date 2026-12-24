@@ -33,6 +33,8 @@ type memberChange struct {
 	UID   int    `json:"uid"`
 	Add   bool   `json:"add"`
 	Qhost bool   `json:"qhost"`
+	// QhostOnly says that the membership in the group itself is right already, after a change that did not finish.
+	QhostOnly bool `json:"qhost_only,omitempty"`
 }
 
 // membersState is the journal state: the group the change is bound to and what happened to each user.
@@ -100,28 +102,12 @@ func (u userActions) planGroupSetMembers(args []string, _ []byte) (Plan, error) 
 // the undo finds the group it changed; a pinned UID does the same for each user. An empty sentence is built
 // from the changes.
 func (u userActions) membersPlan(group string, gid int, changes []memberChange, sentence string) Plan {
-	var cmds []Command
-	for _, c := range changes {
-		switch {
-		case c.Add:
-			cmds = append(cmds, Command{Argv: []string{"gpasswd", "-a", c.Name, group}})
-			if c.Qhost {
-				// usermod -aG leaves a user who is in qhost already as is, where gpasswd -a is not safe to repeat.
-				cmds = append(cmds, Command{Argv: []string{"usermod", "-aG", hostadmin.GroupQhost, c.Name}})
-			}
-		default:
-			cmds = append(cmds, Command{Argv: []string{"gpasswd", "-d", c.Name, group}})
-			if c.Qhost {
-				cmds = append(cmds, Command{Argv: []string{"gpasswd", "-d", c.Name, hostadmin.GroupQhost}})
-			}
-		}
-	}
 	if sentence == "" {
 		sentence = membersSentence(group, changes)
 	}
 	return Plan{
 		Sentence: sentence,
-		Commands: cmds,
+		Commands: memberCommands(group, changes),
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			groups, err := u.groupRows()
 			if err != nil {
@@ -144,6 +130,7 @@ func (u userActions) membersPlan(group string, gid int, changes []memberChange, 
 				}
 				listed := slices.Contains(g.members, c.Name)
 				switch {
+				case c.QhostOnly:
 				case c.Add && (listed || usr.PrimaryGroup == group):
 					return nil, Refusef("%s is in the group %s already", c.Name, group)
 				case !c.Add && usr.PrimaryGroup == group:
@@ -186,7 +173,7 @@ func (u userActions) membersPlan(group string, gid int, changes []memberChange, 
 			}
 			qhost, _ := findGroup(groups, hostadmin.GroupQhost)
 			for _, c := range changes {
-				if slices.Contains(g.members, c.Name) != c.Add {
+				if !c.QhostOnly && slices.Contains(g.members, c.Name) != c.Add {
 					return fmt.Errorf("the membership of %s in %s did not change", c.Name, group)
 				}
 				if c.Qhost && slices.Contains(qhost.members, c.Name) != c.Add {
@@ -196,6 +183,30 @@ func (u userActions) membersPlan(group string, gid int, changes []memberChange, 
 			return nil
 		},
 	}
+}
+
+func memberCommands(group string, changes []memberChange) []Command {
+	var cmds []Command
+	run := func(argv ...string) { cmds = append(cmds, Command{Argv: argv}) }
+	for _, c := range changes {
+		if c.Add {
+			if !c.QhostOnly {
+				run("gpasswd", "-a", c.Name, group)
+			}
+			if c.Qhost {
+				// usermod -aG leaves a user who is in qhost already as is, where gpasswd -a is not safe to repeat.
+				run("usermod", "-aG", hostadmin.GroupQhost, c.Name)
+			}
+			continue
+		}
+		if !c.QhostOnly {
+			run("gpasswd", "-d", c.Name, group)
+		}
+		if c.Qhost {
+			run("gpasswd", "-d", c.Name, hostadmin.GroupQhost)
+		}
+	}
+	return cmds
 }
 
 func membersSentence(group string, changes []memberChange) string {

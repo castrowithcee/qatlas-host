@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
-  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets  (Regular backup)  Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
@@ -12,10 +12,10 @@
 │ Every ║ waits for its turn among the heavy tasks of the host, so it  ║lumes, │
 │ /var/l║ may begin later. It adds a snapshot and removes the          ║       │
 │ /usr/l║ snapshots beyond the retention. Its result shows on this     ║ys,    │
-│ /var/l║ page once it has ended; reload the page to read it again.    ║       │
+│ /var/l║ page once it has ended. Reload the page to read it again.    ║       │
 │ descri║ $ systemctl start --no-block -- qhost-backup.service         ║ts,    │
-│ networ║                                                              ║led    │
-│ packag║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
+│ networ║                                                              ║       │
+│ instal║ [ yes, with sudo ]  [ enter cancel ]                         ║st.    │
   SNAPSH║ y yes, with sudo  n/esc/enter cancel                         ║        
   ──────╚══════════════════════════════════════════════════════════════╝        
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                               

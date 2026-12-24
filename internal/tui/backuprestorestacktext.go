@@ -34,9 +34,9 @@ var backupRestoreStackTexts = map[kittui.TextID][2]string{
 	textKeyBkRestoreStack:   {"restore stack", "Stack zurückholen"},
 	textTitleBkRestoreStack: {"Restore a stack from the snapshot %s", "Einen Stack aus dem Stand %s wiederherstellen"},
 	textLeadBkRestoreStack: {
-		"Name a stack of the system engine or of a rootless engine; where several engines have the name, choose the engine. qhost asks its deploy service for its data folders, its volumes and its databases and shows them before anything happens. " +
+		"Name a stack of the system engine or of a rootless engine. Where several engines have the name, choose the engine. Qatlas Host asks its deploy service for its data folders, its volumes and its databases and shows them before anything happens. " +
 			"The stack is stopped while its data comes back and started and checked afterwards.",
-		"Nenne einen Stack der System-Engine oder einer rootless Engine. Haben mehrere Engines den Namen, wähle die Engine. qhost fragt seinen Deploy-Dienst nach seinen Datenordnern, Volumes und Datenbanken und zeigt sie, bevor etwas geschieht. " +
+		"Nenne einen Stack der System-Engine oder einer rootless Engine. Haben mehrere Engines den Namen, wähle die Engine. Qatlas Host fragt seinen Deploy-Dienst nach seinen Datenordnern, Volumes und Datenbanken und zeigt sie, bevor etwas geschieht. " +
 			"Der Stack wird gestoppt, während seine Daten zurückkommen, und danach gestartet und geprüft.",
 	},
 	textFieldBkrStack: {"Stack", "Stack"},
@@ -46,7 +46,7 @@ var backupRestoreStackTexts = map[kittui.TextID][2]string{
 		"Den Stack %s aus dem Stand %s des Ziels %s wiederherstellen? Der Stack wird gestoppt, und diese Ordner und Volumes werden geleert und aus dem Stand gefüllt: %s.",
 	},
 	textWhatBkRestoreStack: {
-		"Everything is first restored into a private folder and checked; only then does the stack stop. Its data now is not kept: this cannot be undone. " +
+		"Everything is first restored into a private folder and checked. Only then does the stack stop. Its data now is not kept: this cannot be undone. " +
 			"If a step after the stop fails, the stack stays stopped.",
 		"Alles wird zuerst in einen privaten Ordner zurückgeholt und geprüft, erst dann stoppt der Stack. Seine jetzigen Daten werden nicht aufbewahrt: Das lässt sich nicht rückgängig machen. " +
 			"Schlägt ein Schritt nach dem Stopp fehl, bleibt der Stack gestoppt.",
@@ -66,11 +66,11 @@ var backupRestoreStackTexts = map[kittui.TextID][2]string{
 		"Der Stack wird für sein Backup gestoppt, darum gibt es keinen Dump: Die Ordner und Volumes bringen seine Daten zurück.",
 	},
 	textBkrStackNoDumpFiles: {
-		"qhost knows no database of the stack, so there is no dump: the folders and volumes bring its data back.",
-		"qhost kennt keine Datenbank des Stacks, darum gibt es keinen Dump: Die Ordner und Volumes bringen seine Daten zurück.",
+		"Qatlas Host knows no database of the stack, so there is no dump: the folders and volumes bring its data back.",
+		"Qatlas Host kennt keine Datenbank des Stacks, darum gibt es keinen Dump: Die Ordner und Volumes bringen seine Daten zurück.",
 	},
 	textAskBkRestoreStackDumps: {
-		"Restore the stack %s from the snapshot %s of the target %s? The stack is stopped; it has no data folder and no volume of its own.",
+		"Restore the stack %s from the snapshot %s of the target %s? The stack is stopped. It has no data folder and no volume of its own.",
 		"Den Stack %s aus dem Stand %s des Ziels %s wiederherstellen? Der Stack wird gestoppt. Er hat keinen Datenordner und kein eigenes Volume.",
 	},
 	textBkrStackAnonymous: {

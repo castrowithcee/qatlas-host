@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   ▸Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                                                                     
@@ -10,7 +10,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Backups for this stack ║ on                                                                                        ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         off stops the automatic backups of this stack before a run; the lists below stay as they are   
+                         off stops the automatic backups of this stack before a run. The lists below stay as they are   
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Data directories       │ none                                                                                        │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯

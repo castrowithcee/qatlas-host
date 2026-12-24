@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
@@ -12,7 +12,7 @@
                           ╔════════════════════════════════════════════════════╗
 > Auslöser                ║ Wartungsfenster                                  ▾ ║
                           ╚════════════════════════════════════════════════════╝
-                          was qhost nach Updates suchen lässt: das              
+                          was Qatlas Host nach Updates suchen lässt: das        
                           Wartungsfenster, eine regelmäßige Abfrage oder nur ein
                           Webhook                                               
   …                                                                             

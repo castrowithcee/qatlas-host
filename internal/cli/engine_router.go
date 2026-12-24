@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 	"sync"
 
@@ -199,7 +200,10 @@ func stackItem(name string) engineItem {
 					return true
 				}
 			}
-			return false
+			// A stack held back is in no list of stacks; the status names the first of them per source.
+			return slices.ContainsFunc(st.Engine.Sources, func(src control.SourceStatus) bool {
+				return src.Held != nil && slices.Contains(src.Held.Names, name)
+			})
 		}}
 }
 

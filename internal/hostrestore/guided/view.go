@@ -137,7 +137,7 @@ func (p *progress) cutOff(r *record, s Step, j Journal) error {
 		return fmt.Errorf("read the journal: %w", err)
 	}
 	for _, e := range list {
-		if e.Action == s.Action && !e.Time.Before(r.Started) && !e.RevertAt.IsZero() && e.UndoOf == "" && e.Result != hostchange.ResultPending &&
+		if e.Action == s.Action && !e.Time.Before(r.Started) && !e.RevertAt.IsZero() && e.UndoOf == "" && e.Result != hostchange.ResultPending && !e.NotRestored &&
 			len(e.Args) > 2 && e.Args[0] == p.Target && sameSnapshot(e.Args[1], p.Snapshot) {
 			r.State, r.Cause, r.Again = Waiting, "", false
 			r.Entries = append(r.Entries, e.ID)

@@ -17,6 +17,7 @@ const (
 	pageStorage    settingsPage = "storage"
 	pageAreas      settingsPage = "areas"
 	pageProfiles   settingsPage = "profiles"
+	pageLimits     settingsPage = "limits"
 )
 
 type settingsEntry struct {
@@ -24,7 +25,7 @@ type settingsEntry struct {
 	title kittui.TextID
 }
 
-// settingsPages are the pages in the order of their sub-tabs under Deployment and Platform, with the text of their
+// settingsPages are the pages in the order of their sub-tabs under Deployment and Settings, with the text of their
 // title.
 var settingsPages = []settingsEntry{
 	{pageGeneral, textPageGeneral},
@@ -34,6 +35,7 @@ var settingsPages = []settingsEntry{
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
+	{pageLimits, textPageLimits},
 	{pageHostNotify, textPageHostNotify},
 	{pageStorage, textPageStorage},
 	{pageAreas, textPageAreas},

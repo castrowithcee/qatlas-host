@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
@@ -12,7 +12,7 @@
                          ╔═════════════════════════════════════════════════════╗
 > Interval (seconds)     ║ 29_                                                 ║
                          ╚═════════════════════════════════════════════════════╝
-                         between two polls, 30 to 86400; used with Polling only,
+                         between two polls, 30 to 86400. Used with Polling only,
                          ignored otherwise                                      
                          [!] The interval is a whole number of seconds from 30  
                          to 86400. - Correct the field.                         

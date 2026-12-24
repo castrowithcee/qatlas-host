@@ -299,8 +299,8 @@ func (m *containerMonitor) endAttempts(name string, r *engine.Repair) {
 	}
 }
 
-// planBeside is planRepair for a stack that may be stopped in part outside qhost. Every attempt then restarts only the
-// containers that failed, so none starts what was stopped, and no update is rolled back: the stop may be the cause.
+// planBeside is planRepair for a stack that may be stopped in part. Every attempt then restarts only the containers
+// that failed, so none starts what was stopped. A stop outside qhost also rolls back no update: it may be the cause.
 func (m *containerMonitor) planBeside(now time.Time, name string, st engine.StackState, out outsideView, f engine.Failure,
 	kind, container string, failed []string) (repairAttempt, bool) {
 	obs := observing(st, f)
@@ -308,7 +308,7 @@ func (m *containerMonitor) planBeside(now time.Time, name string, st engine.Stac
 		obs = nil
 	}
 	a, ok := m.planRepair(now, name, st.Repair, obs, f, kind, container, failed)
-	if out.any() {
+	if out.any() || len(st.StoppedContainers) > 0 {
 		a.containers = failed
 	}
 	return a, ok

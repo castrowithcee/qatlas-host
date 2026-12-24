@@ -131,7 +131,7 @@ func commitProxyRoutes(ctx context.Context, name string, stackFiles []string, le
 	if err != nil {
 		return err
 	}
-	return stackService.Commit(ctx, recipe.StackRoot, files)
+	return stackService.Commit(ctx, recipe.StackRoot, files, true)
 }
 
 // clearProxyRoutes removes the files qhost wrote for the routes of the proxy, and their folder when it is empty then.
@@ -158,6 +158,9 @@ func clearProxyRoutes(p proxy, files *[]string) error {
 // inverseProxyRoutes removes what the part wrote: the files of the routes and the file that joins the proxy to the
 // networks, which qhost marked as its own, and commits that.
 func inverseProxyRoutes(ps recipePartState) (Plan, error) {
+	if string(ps.State) == noFileState {
+		return Plan{}, nil
+	}
 	var st stackHeadState
 	if err := decodeState(ps.State, &st); err != nil {
 		return Plan{}, err

@@ -1,6 +1,7 @@
 package hostchange
 
 import (
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -85,5 +86,31 @@ func TestARestoredRecipeKeepsLabelsOffWhereTheOldHostHadNone(t *testing.T) {
 		if reason != "" || !slices.Contains(got, want) {
 			t.Errorf("%q: %v %s", stored, got, reason)
 		}
+	}
+}
+
+func TestUndoOfTheLabelsKeepsAChangeByHandUncommittedAndWritesTheRoutesBack(t *testing.T) {
+	w, f := newOlderProxyWorld(t)
+	w.mustApply(ActionRouteSync)
+	was := maps.Clone(f.committed)
+	w.write(traefikDir+"compose.yaml", w.file(traefikDir+"compose.yaml")+"# by hand\n")
+	before := w.traefikFiles()
+	on := recipe.StackLabels + "=on"
+	shown := w.refused(ActionRecipeConfigure, recipe.TraefikRecipeName, on)
+	res := w.mustApply(ActionRecipeConfigure, recipe.TraefikRecipeName, on, shown[0].Option())
+	w.undo(res.Entry.ID)
+	if back := w.traefikFiles(); back != before || !maps.Equal(f.committed, was) {
+		t.Errorf("files:\n%s\ncommitted %v, want %v", back, f.committed, was)
+	}
+}
+
+func TestLabelsAreNotTurnedOnOverAnUncommittedRoute(t *testing.T) {
+	w, _ := newOlderProxyWorld(t)
+	w.mustApply(ActionRouteSync)
+	w.write(traefikRoute, w.file(traefikRoute)+"# by hand\n")
+	before := w.traefikFiles()
+	got := w.refused(ActionRecipeConfigure, recipe.TraefikRecipeName, recipe.StackLabels+"=on")
+	if len(got) != 1 || !got[0].Uncommitted || w.traefikFiles() != before {
+		t.Errorf("%+v", got)
 	}
 }

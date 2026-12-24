@@ -43,6 +43,9 @@ type Result struct {
 	// Warning is set when the change stands but the journal or the audit log could not be completed, or its plan has a
 	// Notice.
 	Warning string
+	// NotRestored is the change that still stands in part after this run, the one of the run itself or the one an undo
+	// tried to take back; its ID is empty for none. See Entry.NotRestored.
+	NotRestored Entry
 }
 
 // Runner applies actions and undoes journaled changes.
@@ -59,8 +62,9 @@ type Runner struct {
 	// RevertAfter is the deadline the admin chose for this change; zero keeps the one of the plan.
 	RevertAfter time.Duration
 	// OrderRevert sets up the order that takes back the change of a journal id at the given time, or moves the one that is
-	// there; a change with a deadline is refused without it.
-	OrderRevert func(ctx context.Context, journalID string, at time.Time) error
+	// there; a change with a deadline is refused without it. stands says whether the change stands, so that a new login can
+	// confirm it; every user can read that from the order.
+	OrderRevert func(ctx context.Context, journalID string, at time.Time, stands bool) error
 	// CancelRevert removes the order of a change that does not stand; with nil it stays and removes itself at its deadline.
 	CancelRevert func(ctx context.Context, journalID string) error
 	// LockWait is how long RevertDue waits for a change that runs, which may be the one to take back; zero is revertLockWait.
@@ -124,11 +128,12 @@ func (r *Runner) jobOf(id string, args []string, secret []byte) (job, error) {
 	}
 	return job{
 		action: id, args: args, plan: plan, secret: secret, reversible: reversible,
-		restore: func(prev json.RawMessage) (Plan, error) {
+		restore: func(ctx context.Context, prev json.RawMessage) (Plan, error) {
 			if !reversible {
 				return Plan{}, fmt.Errorf("not reversible: %s", plan.NotReversible)
 			}
-			return def.Inverse(prev)
+			// Only a change with a deadline records all that CutOff needs.
+			return inverseOf(ctx, def, prev, plan.RevertAfter > 0)
 		},
 	}, nil
 }
@@ -174,7 +179,7 @@ func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definit
 	switch {
 	case orig.Action == ActionProposalRun:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
-	case orig.Result != ResultApplied && !orig.unfinished():
+	case orig.Result != ResultApplied && !orig.halfMade():
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s has the result %q and cannot be undone", orig.ID, orig.Result)
 	case !orig.Reversible:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
@@ -185,14 +190,29 @@ func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definit
 	if !ok || def.Inverse == nil {
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("action %q is not known to this build", orig.Action)
 	}
-	prev := orig.Previous
-	if def.CutOff != nil && (orig.unfinished() || r.undoStopped(orig.ID)) {
-		if prev, err = def.CutOff(ctx, prev); err != nil {
-			return Entry{}, Definition{}, Plan{}, fmt.Errorf("read what stands of the change: %w", err)
-		}
-	}
-	plan, err := def.Inverse(prev)
+	ctx = context.WithValue(withEntryID(ctx, orig.ID), runnerKey{}, r)
+	plan, err := inverseOf(ctx, def, orig.Previous, orig.halfMade() || r.undoStopped(orig.ID))
 	return orig, def, plan, err
+}
+
+// inverseOf builds the plan that takes a change back. half says that only a part of it may stand, so the recorded state is
+// first completed from the host; see Definition.CutOff and Reveal.
+func inverseOf(ctx context.Context, def Definition, prev json.RawMessage, half bool) (Plan, error) {
+	read := def.Reveal
+	if half && def.CutOff != nil {
+		read = def.CutOff
+	}
+	if read != nil {
+		stands, err := read(ctx, prev)
+		if err != nil {
+			return Plan{}, fmt.Errorf("read what stands of the change: %w", err)
+		}
+		if stands == nil && prev != nil {
+			return Plan{Sentence: "Nothing of the change stands, so there is nothing to take back."}, nil
+		}
+		prev = stands
+	}
+	return def.Inverse(prev)
 }
 
 // Undo runs the inverse of a reversible, applied entry.
@@ -214,9 +234,9 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 	plan.NotReversible, plan.RevertAfter = "an undo is not undone", 0
 	res, err := r.runLocked(ctx, job{
 		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence,
-		restore: func(json.RawMessage) (Plan, error) {
-			if orig.unfinished() {
-				return Plan{}, errors.New("the change did not finish, so it is not made again")
+		restore: func(context.Context, json.RawMessage) (Plan, error) {
+			if orig.halfMade() {
+				return Plan{}, errors.New("the change did not finish or did not succeed, so it is not made again")
 			}
 			// The forward plan again; a secret input is not kept, so such a change cannot be redone here.
 			if def.WantsSecret {
@@ -232,9 +252,12 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 		},
 	})
 	if err != nil || res.Entry.Result != ResultApplied {
+		if orig.NotRestored {
+			res.NotRestored = orig
+		}
 		return res, err
 	}
-	orig.Result, orig.UndoneBy = ResultUndone, res.Entry.ID
+	orig.Result, orig.UndoneBy, orig.NotRestored = ResultUndone, res.Entry.ID, false
 	if err := r.Journal.Write(orig); err != nil {
 		res.Warning = joinWarning(res.Warning, "the original journal entry could not be marked undone: "+err.Error())
 	}
@@ -277,7 +300,7 @@ type job struct {
 	byDeadline bool
 	takenBack  string
 	// restore builds the plan that takes the change back, from the captured previous state.
-	restore func(previous json.RawMessage) (Plan, error)
+	restore func(ctx context.Context, previous json.RawMessage) (Plan, error)
 }
 
 func (r *Runner) run(ctx context.Context, j job) (Result, error) {
@@ -323,7 +346,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	}
 
 	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub, j.plan.Live)
-	if j.plan.Seal != nil && (problem == "" || failed > 0) {
+	if j.plan.Seal != nil && (problem == "" || failed > 0 || j.plan.PartialSteps) {
 		if sealed, serr := j.plan.Seal(ctx); serr != nil {
 			if problem == "" {
 				problem, failed = "record the resulting state: "+scrub(serr.Error()), len(j.plan.Commands)
@@ -335,32 +358,38 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	if problem == "" {
 		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
-	r.settle(ctx, j, &e, problem, failed, scrub)
-	return r.finish(ctx, j, e, scrub), nil
+	notice := r.settle(ctx, j, &e, problem, failed, scrub)
+	res := r.finish(ctx, j, e, scrub)
+	res.Warning = joinWarning(notice, res.Warning)
+	return res, nil
 }
 
-// restore returns an empty string when the previous state is back, otherwise the reason it is not.
-func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub func(string) string) string {
-	plan, err := j.restore(prev)
+// restore returns an empty problem when the previous state is back, with the notice of the plan that brought it back,
+// otherwise the reason it is not.
+func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub func(string) string) (notice, problem string) {
+	plan, err := j.restore(ctx, prev)
 	if err != nil {
-		return scrub(err.Error())
+		return "", scrub(err.Error())
 	}
 	outer, inner := scrub, scrubber(plan.Commands, plan.Redact, nil)
 	scrub = func(s string) string { return inner(outer(s)) }
 	for _, c := range plan.Commands {
 		if err := validateCommand(c); err != nil {
-			return err.Error()
+			return "", err.Error()
 		}
 	}
 	if problem, _ := r.runCommands(ctx, plan.Commands, scrub, false); problem != "" {
-		return problem
+		return "", problem
 	}
 	if plan.Check != nil {
 		if err := plan.Check(ctx); err != nil {
-			return "the check after the restore failed: " + scrub(err.Error())
+			return "", "the check after the restore failed: " + scrub(err.Error())
 		}
 	}
-	return ""
+	if plan.Notice != nil {
+		notice = scrub(plan.Notice())
+	}
+	return notice, ""
 }
 
 // runCommands runs the commands in order and stops at the first failure; it returns the problem and the index
@@ -429,8 +458,8 @@ func scrubber(cmds []Command, redact [][]byte, extra []byte) func(string) string
 }
 
 func joinWarning(a, b string) string {
-	if a == "" {
-		return b
+	if a == "" || b == "" {
+		return a + b
 	}
 	return a + "; " + b
 }

@@ -17,6 +17,8 @@ type LocalChanges interface {
 	ResolveConflict(ctx context.Context, head, mergeHead, path string, take gitrepo.Take) error
 	CommitMerge(ctx context.Context, expectHead, expectMergeHead, message string) (string, error)
 	CommitPaths(ctx context.Context, expectHead string, paths []string, list []stacks.Stack, message string) (string, error)
+	// RestorePaths commits files as an earlier commit has them; see gitrepo.Repo.RestorePaths.
+	RestorePaths(ctx context.Context, from string, paths []string, list []stacks.Stack, message string) (string, error)
 	UnfitPaths(paths []string) (map[string]gitrepo.Unfit, error)
 	Log(ctx context.Context, limit int) (commits []gitrepo.Commit, truncated bool, err error)
 	Show(ctx context.Context, commit string) (text string, truncated bool, err error)

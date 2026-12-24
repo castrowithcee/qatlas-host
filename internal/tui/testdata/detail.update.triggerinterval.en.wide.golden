@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
@@ -20,7 +20,8 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Trigger                ║ Polling                                                                                   ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         what makes qhost look for updates: the maintenance window, a regular poll or only a webhook    
+                         what makes Qatlas Host look for updates: the maintenance window, a regular poll or only a      
+                         webhook                                                                                        
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Interval (seconds)     │ 45                                                                                          │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -34,7 +35,6 @@
   Release lines          │ APP_VERSION → minor                                                                         │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 [ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field

@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    Rules and ports   ▸Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -35,6 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  Every row is an address that fail2ban or CrowdSec blocks on this host right now. Lifting a ban lets the address try   
-  again at once, and a later failed login can block it again.                                                           
+                                                                                                                        
+  These addresses are blocked by fail2ban or CrowdSec right now.                                                        
 [ u lift ban ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                 1/4

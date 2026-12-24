@@ -1,6 +1,6 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
 ╰──────────────────────────────────────────────────────╯
@@ -45,6 +45,6 @@
 │   Prozesse  Spitze 12, meist höchstens 10, kein      │
 │   Limit                                              │
 │   Ein Limit wurde erreicht: Speicherlimit 3-mal (2   │
-│   Prozesse beendet); 5 neue Prozesse abgelehnt; CPU  │
+│   Prozesse beendet), 5 neue Prozesse abgelehnt, CPU  │
 [ l Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

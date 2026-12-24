@@ -15,7 +15,7 @@
 │ contro║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║       │
 │ propos║ lesen.                                                       ║       │
 │ (host.║ $ systemctl start --no-block -- qhost-backup.service         ║on     │
-│ qhost,║                                                              ║       │
+│ Qatlas║                                                              ║. Von  │
   STAND ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
   ──────║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
 > a1b2c3╚══════════════════════════════════════════════════════════════╝        

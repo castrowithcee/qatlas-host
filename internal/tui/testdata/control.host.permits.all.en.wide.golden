@@ -1,6 +1,7 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
 │ on that host and invite it again.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Permissions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -17,8 +18,7 @@
 │ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
-│ time.                                                                                                                │
+│ Nothing changes on the host until an administrator there applies a proposal.                                         │
 │                                                                                                                      │
 │ Direct actions:                                                                                                      │
 │ 10-28 09:04  done: Install all available updates                                                                     │

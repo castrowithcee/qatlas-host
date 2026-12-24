@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
   The project legacy-blog cannot be taken over.                                 
                                                                                 
@@ -13,7 +13,7 @@
     compose files (labels): /srv/demo-foreign/compose.yaml                      
     env files (labels): /srv/elsewhere/blog.env                                 
     reason: /srv/elsewhere/blog.env lies outside the working directory          
-    /srv/demo-foreign; a stack folder holds all files of its stack              
+    /srv/demo-foreign. A stack folder holds all files of its stack              
                                                                                 
                                                                                 
                                                                                 
