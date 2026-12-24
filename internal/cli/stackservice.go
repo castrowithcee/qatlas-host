@@ -36,7 +36,7 @@ func stackCall(ctx context.Context, limit time.Duration, command string, args, r
 		return fmt.Errorf("the deploy service for the rootless engine of %s is not running; start it with 'sudo systemctl start %s'", t.inst.User(), t.inst.Unit())
 	}
 	if errors.Is(err, client.ErrNotRunning) {
-		return errors.New("the deploy service is not running; set it up with 'sudo qhost deploy-service setup' and turn the area on with 'sudo qhost area enable deploy'")
+		return notRunningError("the deploy service is not running; set it up with 'sudo qhost deploy-service setup' and turn the area on with 'sudo qhost area enable deploy'")
 	}
 	return err
 }
@@ -127,7 +127,11 @@ var (
 
 // whenReady repeats call while the service says the stack is unknown, busy or running.
 func whenReady(ctx context.Context, call func() error) error {
-	deadline := time.Now().Add(stackRetryFor)
+	return whenReadyWithin(ctx, stackRetryFor, call)
+}
+
+func whenReadyWithin(ctx context.Context, limit time.Duration, call func() error) error {
+	deadline := time.Now().Add(limit)
 	for {
 		err := call()
 		var remote *control.Error

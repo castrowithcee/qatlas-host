@@ -335,32 +335,38 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	if problem == "" {
 		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
-	r.settle(ctx, j, &e, problem, failed, scrub)
-	return r.finish(ctx, j, e, scrub), nil
+	notice := r.settle(ctx, j, &e, problem, failed, scrub)
+	res := r.finish(ctx, j, e, scrub)
+	res.Warning = joinWarning(notice, res.Warning)
+	return res, nil
 }
 
-// restore returns an empty string when the previous state is back, otherwise the reason it is not.
-func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub func(string) string) string {
+// restore returns an empty problem when the previous state is back, with the notice of the plan that brought it back,
+// otherwise the reason it is not.
+func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub func(string) string) (notice, problem string) {
 	plan, err := j.restore(prev)
 	if err != nil {
-		return scrub(err.Error())
+		return "", scrub(err.Error())
 	}
 	outer, inner := scrub, scrubber(plan.Commands, plan.Redact, nil)
 	scrub = func(s string) string { return inner(outer(s)) }
 	for _, c := range plan.Commands {
 		if err := validateCommand(c); err != nil {
-			return err.Error()
+			return "", err.Error()
 		}
 	}
 	if problem, _ := r.runCommands(ctx, plan.Commands, scrub, false); problem != "" {
-		return problem
+		return "", problem
 	}
 	if plan.Check != nil {
 		if err := plan.Check(ctx); err != nil {
-			return "the check after the restore failed: " + scrub(err.Error())
+			return "", "the check after the restore failed: " + scrub(err.Error())
 		}
 	}
-	return ""
+	if plan.Notice != nil {
+		notice = scrub(plan.Notice())
+	}
+	return notice, ""
 }
 
 // runCommands runs the commands in order and stops at the first failure; it returns the problem and the index
@@ -429,8 +435,8 @@ func scrubber(cmds []Command, redact [][]byte, extra []byte) func(string) string
 }
 
 func joinWarning(a, b string) string {
-	if a == "" {
-		return b
+	if a == "" || b == "" {
+		return a + b
 	}
 	return a + "; " + b
 }

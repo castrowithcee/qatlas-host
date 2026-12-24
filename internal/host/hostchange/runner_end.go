@@ -30,8 +30,9 @@ func (r *Runner) finish(ctx context.Context, j job, e Entry, scrub func(string) 
 }
 
 // settle sets the result of a run: without a problem the change stands, else it is taken back from the previous state of
-// the entry. failed is the index of the command that failed.
-func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) {
+// the entry. failed is the index of the command that failed. It returns what the person has to know about a change that
+// was taken back.
+func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) (notice string) {
 	e.Result = ResultApplied
 	if problem != "" {
 		e.RevertAt = time.Time{}
@@ -48,12 +49,14 @@ func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, fa
 		e.Result = ResultFailed
 	default:
 		e.Error, e.Result = problem, ResultFailed
-		if rerr := r.restore(ctx, j, e.Previous, scrub); rerr != "" {
+		rerr := ""
+		if notice, rerr = r.restore(ctx, j, e.Previous, scrub); rerr != "" {
 			e.Error += "; restore failed: " + rerr
 		} else {
 			e.Restored, e.Result = true, ResultRestored
 		}
 	}
+	return notice
 }
 
 // notice is the Notice of the plan for the entry e of a change that stands.
