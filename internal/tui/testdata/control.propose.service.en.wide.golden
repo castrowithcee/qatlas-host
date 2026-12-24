@@ -27,4 +27,4 @@ Proposes to restart one service: it stops and starts again when an administrator
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]                            tab next field  shift+tab previous field
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field

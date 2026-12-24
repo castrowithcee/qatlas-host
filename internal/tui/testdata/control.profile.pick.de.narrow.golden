@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
+────────────────────────────────────────────────────────────────────────────────
+  Profil wählen. Angehakte Hosts: 1                                             
+                                                                                
+  Du siehst seinen Inhalt, bevor etwas gesendet wird.                           
+                                                                                
+  PROFIL            QUELLE          EBENE      BESCHREIBUNG                     
+  ──────────────────────────────────────────────────────────────────────────────
+> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes S…
+  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik:…
+  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: P…
+  roles/web.yaml    Git-Repository  -                                           
+  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: it hold…
+  Andere Datei      Datei           -          Eine Datei, deren Pfad du angibst
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ enter wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]         
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                     1/6

@@ -27,4 +27,4 @@ The new name counts for every host of the group. Only the list of this control s
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]                       tab next field  shift+tab previous field  1/3
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                     tab next field  shift+tab previous field  1/3

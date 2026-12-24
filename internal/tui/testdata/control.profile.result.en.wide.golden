@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Result for web-host-traefik                                                                                           
+                                                                                                                        
+  Hosts that have the proposal: 1 of 3.                                                                                 
+                                                                                                                        
+    web.example.org: has the proposal hp-7                                                                              
+    spare.example.org: unclear                                                                                          
+      No valid answer came back. The request may have arrived.                                                          
+      Next step: Look in the list whether the proposal is there before you send it again. It is never sent again by     
+      itself.                                                                                                           
+    far.example.org: refused                                                                                            
+      The host refused: an unknown recipe                                                                               
+      Next step: Correct what the message names, or ask an administrator of that host.                                  
+                                                                                                                        
+  Nothing changes on a host until an administrator there applies it. The view of each host shows how its proposal       
+  stands.                                                                                                               
+  Nothing is sent again by itself. When you try again, tick only the hosts that are missing, because each ticked host   
+  gets a new proposal.                                                                                                  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                      ↑/↓ scroll

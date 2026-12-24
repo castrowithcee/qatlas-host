@@ -41,4 +41,4 @@ because the host permits it.
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]    
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]  

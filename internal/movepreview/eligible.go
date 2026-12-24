@@ -16,7 +16,7 @@ func Eligible(role, version string) (reason, needs string) {
 	switch {
 	case role != control.StationRolePropose:
 		return control.MoveHostReadOnly, ""
-	case older(version, control.StationMovePreviewSince):
+	case Older(version, control.StationMovePreviewSince):
 		return control.MoveHostTooOld, control.StationMovePreviewSince
 	}
 	return "", ""
@@ -42,8 +42,8 @@ func parts(v string) (out [4]int, ok bool) {
 	return out, true
 }
 
-// older reports whether a is an earlier release than b; false when either is none.
-func older(a, b string) bool {
+// Older reports whether a is an earlier release than b; false when either is none.
+func Older(a, b string) bool {
 	x, okA := parts(a)
 	y, okB := parts(b)
 	for i := range x {

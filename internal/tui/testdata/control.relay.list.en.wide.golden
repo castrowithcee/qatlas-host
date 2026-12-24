@@ -16,5 +16,5 @@
                                                                                                                         
   This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
   own.                                                                                                                  
-[ g group ] [ o way ] [ A add device ] [ enter details ] [ / search ] [ V moves ] [ esc back ] [ m menu ] [ R reload ]  
-[ q quit ] [ ? help ] [ k actions ]                                                                                  1/4
+[ g group ] [ o way ] [ F send a profile ] [ A add device ] [ enter details ] [ / search ] [ V moves ] [ esc back ]     
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                          1/4

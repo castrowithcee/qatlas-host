@@ -131,6 +131,13 @@ func (m *View) moveReload() tea.Cmd {
 		return m.followNow(m.mv.id)
 	case movePageMoves:
 		return m.readMoves()
+	case pageProfilePick:
+		return m.readProfileRepo()
+	case pageProfilePreview:
+		if m.mv.prof.text == "" {
+			return m.readProfile()
+		}
+		return m.askProfileHosts()
 	}
 	return nil
 }

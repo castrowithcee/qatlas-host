@@ -66,6 +66,7 @@ type source interface {
 	controlview.Proposer
 	controlview.Permitter
 	controlview.Mover
+	controlview.ProfileProposer
 	Command(args []string, secret []byte) (out []byte, err error)
 }
 
