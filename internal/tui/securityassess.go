@@ -273,7 +273,7 @@ func (m *Model) findingWhy(f assess.Finding) string {
 	return f.Why
 }
 
-// listKey is a key of the list of Software, of the Changes or of the Assessment page.
+// listKey is a key of the content of Software, of the Changes, or of the Firewall or Assessment page.
 func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	if cmd, handled := m.changesPageKey(id, msg); handled {
 		return cmd, true
@@ -283,6 +283,9 @@ func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool)
 	}
 	if cmd, handled := m.netShowKey(id, msg); handled {
 		return cmd, true
+	}
+	if m.firewallKey(id) {
+		return nil, true
 	}
 	return m.assessKey(id, msg)
 }
@@ -316,7 +319,7 @@ func (m *Model) assessView(width, height int) string {
 		m.fillAssess()
 	}
 	if !s.read {
-		state := t.Lookup(textSecNotRead)
+		state := ""
 		if s.reading {
 			state = t.Lookup(textSecReading)
 		}
@@ -387,8 +390,8 @@ func (m *Model) assessDetail(width int) []string {
 		return nil
 	}
 	t := m.text
-	note := t.Lookup(textAsAccepted)
-	if f.Urgency != "" {
+	note := ""
+	if f.Urgency != "" && f.Accepted == nil {
 		note = t.Lookup(textAsUrgency + kittui.TextID(f.Urgency))
 	}
 	return m.framed(m.findingSubject(f), note, width, 0, func(w int) []string {

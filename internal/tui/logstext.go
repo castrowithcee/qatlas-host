@@ -74,7 +74,7 @@ func logsEnglish() map[kittui.TextID]string {
 		textLogsLvlDebug:   "debug",
 		textLogsHint: "The system log (the journal) holds the messages of this host and its services. Only root may read all of it, " +
 			"so this page reads nothing on its own: {reload} reads it with sudo qhost logs, and sudo asks for your password. " +
-			"sudo forgets the password after %d min without input (Platform > General). Then this page empties itself, and {reload} reads again.",
+			"sudo forgets the password after %d min without input (Settings > General). Then this page empties itself, and {reload} reads again.",
 		textLogsHintRoot:     "The system log (the journal) holds the messages of this host and its services. The interface runs as root and reads it with qhost logs. {reload} reads it again.",
 		textLogsReading:      "Reading the system log...",
 		textLogsSumHead:      "Errors: %d, warnings: %d, from %s to %s, grouped by service. {enter} shows all entries of the marked service.",
@@ -130,7 +130,7 @@ func logsGerman() map[kittui.TextID]string {
 		textLogsLvlDebug:   "Debug",
 		textLogsHint: "Das Systemprotokoll (das Journal) hält die Meldungen dieses Hosts und seiner Dienste. Alles darin darf nur root lesen, " +
 			"darum liest diese Seite nichts von selbst: {reload} liest es mit sudo qhost logs, und sudo fragt nach deinem Passwort. " +
-			"sudo vergisst das Passwort nach %d min ohne Eingabe (Plattform > Allgemein), dann leert sich diese Seite, und {reload} liest neu.",
+			"sudo vergisst das Passwort nach %d min ohne Eingabe (Einstellungen > Allgemein), dann leert sich diese Seite, und {reload} liest neu.",
 		textLogsHintRoot:     "Das Systemprotokoll (das Journal) hält die Meldungen dieses Hosts und seiner Dienste. Die Oberfläche läuft als root und liest es mit qhost logs, {reload} liest es neu.",
 		textLogsReading:      "Das Systemprotokoll wird gelesen...",
 		textLogsSumHead:      "Fehler: %d, Warnungen: %d, von %s bis %s, nach Dienst gruppiert. {enter} zeigt alle Einträge des markierten Dienstes.",

@@ -1,21 +1,21 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  Automatic updates: running without Qatlas Host. Time of their place: sun at   
-  05:00 (UTC).                                                                  
-                                                                                
-  The li╔═ Change the host ════════════════════════════════════════════╗ince are
-  not sh║ ⚠ Refresh the list of available packages?                    ║        
-  This h║                                                              ║ntil    
-  then t║ The package manager asks the package sources, over the       ║only    
-  when t║ network, which updates exist. Nothing is installed. Its      ║mo.     
-        ║ output shows here while it runs. If another update is        ║        
-  PACKAG║ running, it waits up to 10 minutes for it to finish.         ║        
-  ──────║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-> libdem║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
-  demo-t║                                                              ║        
-  demo-s║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+  Automatic updates run without Qatlas Host, through unattended-upgrades.       
+  Package list refreshed 2 days ago. Newer updates are not shown.               
+  Restart needed for 1 package.                                                 
+        ╔═ Change the host ════════════════════════════════════════════╗        
+  PACKAG║ ⚠ Refresh the list of available packages?                    ║        
+  ──────║                                                              ║        
+> libdem║ The package manager asks the package sources, over the       ║        
+  demo-t║ network, which updates exist. Nothing is installed. Its      ║        
+  demo-s║ output shows here while it runs. If another update is        ║        
+        ║ running, it waits up to 10 minutes for it to finish.         ║        
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+        ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+        ║                                                              ║        
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 

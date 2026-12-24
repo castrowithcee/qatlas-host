@@ -124,7 +124,7 @@ func TestSetupFileEachPasteNeedsItsOwnConfirmationAndListsWhatStaysOpen(t *testi
 		t.Fatalf("ran %q", got)
 	}
 	send(m, "esc")
-	lacks(t, "page", flat(m.render()), "Not done by the setup file", "Entry updates2 (unknown entry", "Parts of Qatlas Host: Platform > Areas")
+	lacks(t, "page", flat(m.render()), "Not done by the setup file", "Entry updates2 (unknown entry", "Parts of Qatlas Host: Settings > Areas")
 	pasteFile(t, m, data)
 	if m.modal == nil || len(applyActions(f)) != 2 {
 		t.Fatalf("a third file ran without a question: %q", applyActions(f))

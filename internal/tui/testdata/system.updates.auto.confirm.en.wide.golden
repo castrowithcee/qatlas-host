@@ -1,22 +1,22 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Automatic updates         ╔═ Change the host ════════════════════════════════════════════╗                            
-  Not set up. The system's s║ ⚠ Set up automatic updates: security updates only, with a    ║them up installs it, after  
-  you confirm.              ║   restart when an update needs one?                          ║                            
-  Once set up, they start su║                                                              ║dule, which comes after the 
-  backup and the deployment.║ The restart stops all services and all stacks of this host.  ║                            
-                            ║ A late update run can hit the window of the deployment while ║                            
-  The list of packages was r║ it is still running. Runs with sudo, goes into the journal   ║                            
-  This host needs a restart ║ and can be undone.                                           ║rsions keep running. Qatlas 
-  Host restarts it by itself║ They start sun at 05:00 (UTC), in the place "Updates of the  ║nux-image-demo.             
-                            ║ host" of the schedule.                                       ║                            
-  PACKAGE      INSTALLED  AV║ Qatlas Host writes three files of its own. Files of the      ║                            
-  ──────────────────────────║ system, such as the settings of the package, stay as they    ║                            
-> libdemo1     1.2.3-1    1.║ are:                                                         ║                            
-  demo-tools   2.0-1      2.║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
-  demo-server  3.1-2      3.║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
+  Automatic updates are not ╔═ Change the host ════════════════════════════════════════════╗                            
+  Package list refreshed 2 d║ ⚠ Set up automatic updates: security updates only, with a    ║                            
+  Restart needed for 1 packa║   restart when an update needs one?                          ║                            
+                            ║                                                              ║                            
+  PACKAGE      INSTALLED  AV║ The restart stops all services and all stacks of this host.  ║                            
+  ──────────────────────────║ A late update run can hit the window of the deployment while ║                            
+> libdemo1     1.2.3-1    1.║ it is still running. Runs with sudo, goes into the journal   ║                            
+  demo-tools   2.0-1      2.║ and can be undone.                                           ║                            
+  demo-server  3.1-2      3.║ They start on Sunday at 05:00 (UTC), in the place "Updates   ║                            
+                            ║ of the host" of the schedule.                                ║                            
+                            ║ Qatlas Host writes three files of its own. Files of the      ║                            
+                            ║ system, such as the settings of the package, stay as they    ║                            
+                            ║ are:                                                         ║                            
+                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
                             ║   f                                                          ║                            
                             ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
                             ║   onf                                                        ║                            

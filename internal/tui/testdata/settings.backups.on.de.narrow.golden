@@ -1,8 +1,8 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+7 Benachrichtigungen Webhooks(Backups)              
 ────────────────────────────────────────────────────────
-╭─ Backups ─────────────────────────────────────── an ─╮
+╭─ Backups ────────────────────────────────────────────╮
 │ Backups auf diesem Host sind an. Vor einem Lauf, der │
 │ einen Stack ändert, werden seine Daten gesichert.    │
 │ Ein Stack kann seine Backups im Formular Backup      │
