@@ -42,7 +42,7 @@ scenario_profile_ssh() {
 	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin"
 	[ "$(pf_status ssh)" = needs-root ] || fail "ssh is '$(pf_status ssh)' without sudo, want needs-root"
 	out=$(pfs_ssh)
-	printf '%s' "$out" | jq -e '.status == "differs" and .steps == [] and (.message | contains("hardened"))' >/dev/null ||
+	printf '%s' "$out" | jq -e '.status == "differs" and (.steps // []) == [] and (.message | contains("hardened"))' >/dev/null ||
 		fail "the comparison plans SSH without an administrator who can log in: $out"
 
 	step 'with such an administrator the comparison plans the hardening and then a port, the same one in every call'
