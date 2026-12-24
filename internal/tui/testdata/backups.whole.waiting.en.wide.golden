@@ -6,8 +6,8 @@
   Opens the ports that everyone could reach on the old server. No port is closed, and your SSH access stays.            
                                                                                                                         
   The change stands, but it is taken back at 2026-03-04 12:08 unless a new login confirms it (8 min left).              
-  Keep this session open. Log in again over SSH from a second terminal, start qhost there, open Backups > Restore a host
-  and confirm this step.                                                                                                
+  Keep this session open. Log in again over SSH from a second terminal, start Qatlas Host there, open Backups > Restore 
+  a host and confirm this step.                                                                                         
                                                                                                                         
   ENTRY    RESULT      WHAT TO KNOW                                                                                     
   ─────────────────────────────────                                                                                     

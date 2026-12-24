@@ -65,11 +65,11 @@ func TestStationsListIdRoleFingerprintAndLastAccess(t *testing.T) {
 	}
 }
 
-func TestStationsEmptyNamesTheKeyFile(t *testing.T) {
+func TestStationsEmptyNamesTheNextStep(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toStationsPage(t, m, &fakeStations{})
-	if screen := flat(m.render()); !strings.Contains(screen, control.StationKeysFile) {
-		t.Fatalf("the empty page does not name the key file:\n%s", screen)
+	if screen := flat(m.render()); !strings.Contains(screen, "invites one") {
+		t.Fatalf("the empty page does not say how to invite:\n%s", screen)
 	}
 }
 

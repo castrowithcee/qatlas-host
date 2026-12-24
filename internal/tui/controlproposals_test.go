@@ -206,7 +206,7 @@ func TestControlProposalListShowsWhyItCannotBeRead(t *testing.T) {
 	h := demoProposeHosts()
 	h.listErr = &control.Error{Code: control.CodeCoupledUnsupported, Message: "unsupported"}
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	contains(t, m, "does not know proposals", "Update qhost on that host")
+	contains(t, m, "does not know proposals", "Update Qatlas Host on that host")
 	h.listErr = errors.New("boom")
 	send(m, "R")
 	contains(t, m, "boom")

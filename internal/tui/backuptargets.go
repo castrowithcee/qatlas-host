@@ -163,10 +163,10 @@ func (m *Model) selectedBackupTarget() (string, backuptarget.Target, bool) {
 	return string(id), t, ok && found
 }
 
-// backupTargetsView draws the area: what the targets are, the state of the read and the list.
+// backupTargetsView draws the area: the state of the read and the list.
 func (m *Model) backupTargetsView(width, height int) string {
 	b, t := &m.bk, m.text
-	head := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBkExplain), width)
+	var head []string
 	switch {
 	case b.err != nil:
 		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textBkUnread, kittui.Escape(b.err.Error())), width)...)

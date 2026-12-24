@@ -5,8 +5,8 @@
   Schlüssel des Repositorys von old                                             
                                                                                 
 Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert  
-hast. qhost öffnet das Repository damit, legt ihn verschlüsselt auf diesem Host 
-ab und zeigt ihn hier nie an. Passt er nicht, wird nichts eingerichtet.         
+hast. Qatlas Host öffnet das Repository damit, legt ihn verschlüsselt auf diesem
+Host ab und zeigt ihn hier nie an. Passt er nicht, wird nichts eingerichtet.    
                                                                                 
             ╔══════════════════════════════════════════════════════════════════╗
 > Schlüssel ║ _                                                                ║

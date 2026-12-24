@@ -38,13 +38,13 @@
   ║                                                  ║  
   ║ abgelehnt: no.example.org                        ║  
   ║ Grund des Admins: not known here                 ║  
-  ║ Nächster Schritt: Ein Admin des Hosts erzeugt    ║e 
-  ║ dort unter Host > Leitstellen ein Token für das  ║d 
+  ║ Nächster Schritt: Ein Admin des Hosts erzeugt    ║  
+  ║ dort unter Host > Leitstellen ein Token für das  ║  
   ║ Gerät, und du koppelst das Gerät damit.          ║  
-  ║ $ sudo qhost control device propose --stdin      ║ie
-  ║   --output json --role=read --confirm            ║le
-  ║                                                  ║n 
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║er
+  ║ $ sudo qhost control device propose --stdin      ║  
+  ║   --output json --role=read --confirm            ║  
+  ║                                                  ║  
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║en
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
   ╚══════════════════════════════════════════════════╝  
 [ ? Hilfe ] [ k Aktionen ]                           1/3

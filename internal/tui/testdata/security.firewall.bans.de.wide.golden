@@ -35,6 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  Jede Zeile ist eine Adresse, die fail2ban oder CrowdSec auf diesem Host gerade sperrt. Wer eine Sperre aufhebt, lässt 
-  die Adresse sofort wieder zu. Eine spätere fehlgeschlagene Anmeldung kann sie erneut sperren.                         
+                                                                                                                        
+  Diese Adressen sperren fail2ban oder CrowdSec gerade.                                                                 
 [ u Sperre aufheben ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   

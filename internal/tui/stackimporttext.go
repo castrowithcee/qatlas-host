@@ -85,8 +85,8 @@ var stackImportTexts = map[kittui.TextID][2]string{
 	textTitleStackImport: {"Import a stack", "Einen Stack importieren"},
 	textTitleImportPlan:  {"Preview of the import", "Vorschau des Imports"},
 	textLeadStackImport: {
-		"A stack is set up here from the archive that 'export' wrote on another host. qhost reads the whole archive first and shows you what the import would do. Nothing is changed before you confirm.",
-		"Hier wird ein Stack aus dem Archiv eingerichtet, das 'Export' auf einem anderen Host geschrieben hat. qhost liest zuerst das ganze Archiv und zeigt dir, was der Import tun würde. Vor deiner Bestätigung ändert sich nichts.",
+		"A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host reads the whole archive first and shows you what the import would do. Nothing is changed before you confirm.",
+		"Hier wird ein Stack aus dem Archiv eingerichtet, das 'Export' auf einem anderen Host geschrieben hat. Qatlas Host liest zuerst das ganze Archiv und zeigt dir, was der Import tun würde. Vor deiner Bestätigung ändert sich nichts.",
 	},
 	textLeadImportLoading: {
 		"Reading and checking the archive. This can take a while for a large archive ...",
@@ -144,13 +144,13 @@ var stackImportTexts = map[kittui.TextID][2]string{
 		"Der Deploy-Dienst ist noch nicht eingerichtet: Er wird zuerst eingerichtet, und der Bereich Deployment wird eingeschaltet. Beides bleibt, wenn der Import zurückgenommen wird.",
 	},
 	textWhatImport: {
-		"The import makes the folder, copies the files, secrets, data and volumes of the stack, loads its dumps, pulls its images and starts it. If a step fails, it takes back everything it made. Once the stack runs, it sets up the routes and ports as the preview lists them; one that fails does not take the import back. The archive and the old host never change.",
+		"The import makes the folder, copies the files, secrets, data and volumes of the stack, loads its dumps, pulls its images and starts it. If a step fails, it takes back everything it made. Once the stack runs, it sets up the routes and ports as the preview lists them. One that fails does not take the import back. The archive and the old host never change.",
 		"Der Import legt den Ordner an, kopiert Dateien, Geheimnisse, Daten und Volumes des Stacks, lädt seine Dumps, holt seine Images und startet ihn. Scheitert ein Schritt, nimmt er alles zurück, was er angelegt hat. Läuft der Stack, richtet er die Routen und Ports so ein, wie die Vorschau sie aufführt. Scheitert davon etwas, bleibt der Import bestehen. Das Archiv und der alte Host bleiben unverändert.",
 	},
 	textImportInto: {"Stack %s, folder %s", "Stack %s, Ordner %s"},
 	textImportArchive: {
-		"Archive %s, %s, written %s by qhost %s on %s.",
-		"Archiv %s, %s, geschrieben am %s von qhost %s auf %s.",
+		"Archive %s, %s, written %s by Qatlas Host %s on %s.",
+		"Archiv %s, %s, geschrieben am %s von Qatlas Host %s auf %s.",
 	},
 	textImportStill: {
 		"The stack stood still while it was exported.",

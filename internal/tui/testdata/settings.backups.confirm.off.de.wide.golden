@@ -3,9 +3,9 @@
   Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks(Backups)      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Backups auf diesem Host sind an. Vor einem Lauf, der einen Stack ändert, werden seine Daten gesichert. Ein Stack     │
-│ kann seine Backups im Formular Backup selbst ausschalten.                                                            │
+│ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein Lauf ihn ändert.             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
                             ╔═ Backups auf diesem Host ════════════════════════════════════╗                            
                             ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
                             ║                                                              ║                            

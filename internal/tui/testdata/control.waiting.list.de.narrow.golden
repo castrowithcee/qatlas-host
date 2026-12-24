@@ -15,8 +15,8 @@
                                                         
                                                         
                                                         
-                                                        
-                                                        
-                                                        
+  Dieser Host stellt jedem Host der Liste alle 5 Minuten
+  per SSH nur feste Lesefragen und ändert von sich aus  
+  nichts.                                               
 [ g Gruppe ] [ o Weg ] [ enter Details ] [ esc Zurück ] 
 [ ? Hilfe ] [ k Aktionen ]                              

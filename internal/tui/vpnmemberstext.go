@@ -62,10 +62,8 @@ var vpnMemberTexts = map[kittui.TextID][2]string{
 	textVPNMembers:         {"Members", "Teilnehmer"},
 	textVPNMembersCount:    {"%d members, %d open invitations", "%d Teilnehmer, %d offene Einladungen"},
 	textVPNMembersNone: {
-		"No host has joined yet. To bring a host in: invite it here, copy the invitation to the new host and join the hub there, then paste its answer here. " +
-			"The hosts that joined reach each other through this host.",
-		"Noch ist kein Host beigetreten. So holst du einen Host dazu: hier einladen, die Einladung auf den neuen Host kopieren und dort der Zentrale beitreten, " +
-			"dann seine Antwort hier einfügen. Die beigetretenen Hosts erreichen einander über diesen Host.",
+		"No host has joined yet. {new} invites one.",
+		"Noch ist kein Host beigetreten. {new} lädt einen ein.",
 	},
 	textVPNMemberRow:     {"%s  %s  joined %s, last contact: %s", "%s  %s  beigetreten %s, letzter Kontakt: %s"},
 	textVPNInviteRow:     {"%s  %s  invitation open until %s, copy it to the new host:", "%s  %s  Einladung offen bis %s, kopiere sie auf den neuen Host:"},
@@ -128,10 +126,8 @@ var vpnMemberTexts = map[kittui.TextID][2]string{
 		"Dieser Host ist der unten genannten Zentrale beigetreten und erreicht die anderen Teilnehmer über sie.",
 	},
 	textVPNMemberDown: {
-		"This host joined the hub below, but its interface is not up, so it does not reach the network. If the hub has not taken the answer yet, this is why: send it the answer below. An admin can look at the service with:\n" +
-			"sudo systemctl status wg-quick@qhost0",
-		"Dieser Host ist der unten genannten Zentrale beigetreten, aber seine Schnittstelle ist nicht oben, er erreicht das Netz also nicht. Hat die Zentrale die Antwort noch nicht übernommen, liegt es daran: schicke ihr die Antwort unten. Ein Admin sieht den Dienst so an:\n" +
-			"sudo systemctl status wg-quick@qhost0",
+		"This host joined the hub below, but its interface is not up, so it does not reach the network. If the hub has not taken the answer yet, send it the answer below, else see the log of the service wg-quick@qhost0 under Host > Services.",
+		"Dieser Host ist der unten genannten Zentrale beigetreten, aber seine Schnittstelle ist nicht oben, er erreicht das Netz also nicht. Hat die Zentrale die Antwort noch nicht übernommen, schicke ihr die Antwort unten, sonst sieh das Protokoll des Dienstes wg-quick@qhost0 unter Host > Dienste an.",
 	},
 	textVPNHubName:    {"Hub", "Zentrale"},
 	textVPNOwnAddress: {"Address of this host", "Adresse dieses Hosts"},
@@ -140,8 +136,8 @@ var vpnMemberTexts = map[kittui.TextID][2]string{
 		"Antwort für die Zentrale, kopiere sie und füge sie dort ein (sie enthält nur den öffentlichen Schlüssel dieses Hosts):",
 	},
 	textVPNLeave: {
-		"To leave the network, take the join back in the list of changes (Host, Changes, undo) or with sudo qhost host undo. Remove the host on the hub as well.",
-		"Um das Netz zu verlassen, nimm den Beitritt in der Liste der Änderungen zurück (Host, Änderungen, Rückgängig) oder mit sudo qhost host undo. Entferne den Host auch auf der Zentrale.",
+		"To leave the network, take the join back under Host > Changes and remove the host on the hub as well.",
+		"Um das Netz zu verlassen, nimm den Beitritt unter Host > Änderungen zurück und entferne den Host auch auf der Zentrale.",
 	},
 	textTitleVPNJoin: {"Join a hub", "Einer Zentrale beitreten"},
 	textLeadVPNJoin: {

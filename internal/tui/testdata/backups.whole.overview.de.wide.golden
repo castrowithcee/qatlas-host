@@ -15,7 +15,7 @@
    7  Konten und Gruppen                        ausgelassen                                                             
    8  Dateien der Konten und Dienste            offen                                                                   
    9  Aufträge, eigene Units und Systemwerte    offen                                                                   
-  10  qhost mit seinem Vault                    offen                                                                   
+  10  Qatlas Host mit seinem Vault              offen                                                                   
   11  Deploy-Dienste und Quellen                offen                                                                   
   12  Stacks mit ihren Daten                    offen                                                                   
 > 13  Offene Ports der Firewall               ⚠ wartet       bis 12:08 bestätigen                                       

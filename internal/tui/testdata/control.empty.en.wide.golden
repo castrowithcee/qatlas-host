@@ -1,14 +1,14 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host' 
-  there. The host gives you an invitation to paste there. If another control station of yours is coupled already, A     
-  brings its hosts here.                                                                                                
+  No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host'.
+  If another control station of yours is coupled already, A brings its hosts here.                                      
                                                                                                                         
-  This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
-  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
-  Press R to ask them now.                                                                                              
+  This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
+  own.                                                                                                                  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
 [ A add device ] [ V moves ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                   

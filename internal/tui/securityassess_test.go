@@ -67,7 +67,7 @@ func TestAssessPageShowsScoreAndListTogetherAndSaysWhatNeedsRoot(t *testing.T) {
 	}
 	screen := flat(m.render())
 	for _, w := range []string{"score 84 of 100", "Open: 0 critical, 2 important, 1 notes", "without root", "SSH (needs root)", "Important", "restart needed",
-		"nothing bans attackers", "Notes", "port tcp/8080", "sudo qhost security assess", "fix it", "accept"} {
+		"nothing bans attackers", "Notes", "port tcp/8080", "run them with sudo", "fix it", "accept"} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
 		}

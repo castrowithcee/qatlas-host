@@ -16,9 +16,9 @@
 ╭─ Engine rootless:carol, read-only ───────────────────────────────────────────╮
 │ This engine has no deploy service: its containers are only shown, and no key │
 │ acts on them.                                                                │
-│       NAME            STATE    IMAGE         UPTIME  RESTARTS  BY QHOST, 7 D │
-│       ────────────────────────────────────────────────────────────────────── │
-│       old-shop-web-1  stopped  example.inv…  -       0         -             │
+│       NAME            STATE    IMAGE                    UPTIME  RESTARTS     │
+│       ──────────────────────────────────────────────────────────────────     │
+│       old-shop-web-1  stopped  example.invalid/shop:1   -       0            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [ l log ] [ s start ] [ n adopt ] [ enter details ] [ / search ] [ S stop ]     
 [ ctrl+r restart ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]

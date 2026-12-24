@@ -8,7 +8,7 @@
                                                                                                                         
       STACK  STATE    ENGINE          VERSION                                                                           
       ──────────────────────────────────────────────────────────────────────────────                                    
-  [x] shop   failing                  APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2                                    
+  [x] shop   failing                  APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2                                    
 > [x] web    running                  1.2.3, update to 1.3.0                                                            
   [ ] blog   paused   rootless:alice                                                                                    
   [ ] mail   blocked  rootless:alice  4.1                                                                               

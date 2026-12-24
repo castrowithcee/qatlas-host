@@ -20,8 +20,8 @@
                                                                                                                         
   Optional: move SSH from port 22 to another port, which keeps away bots that try port 22 only.                         
                                                                                                                         
-  A firewall of your provider, for example in its web panel, is outside this host, and qhost can neither see nor change 
-  it: open the new port there too before you log in on it, or the login fails and the change is taken back at its       
+  A firewall of your provider, for example in its web panel, is outside this host, and Qatlas Host can neither see nor  
+  change it: open the new port there too before you log in on it, or the login fails and the change is taken back at its
   deadline.                                                                                                             
                                                                                                                         
                                                                                                                         

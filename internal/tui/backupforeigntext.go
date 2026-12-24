@@ -23,8 +23,8 @@ func init() {
 
 var backupForeignTexts = map[kittui.TextID][2]string{
 	textBkfHead: {
-		"Backups with restic or borg that exist but qhost does not run: %d",
-		"Backups mit restic oder borg, die es gibt und die qhost nicht führt: %d",
+		"Backups with restic or borg that exist but Qatlas Host does not run: %d",
+		"Backups mit restic oder borg, die es gibt und die Qatlas Host nicht führt: %d",
 	},
 	textBkfItem: {
 		"%s, started by %s %s, repository %s, schedule %s, last run %s",

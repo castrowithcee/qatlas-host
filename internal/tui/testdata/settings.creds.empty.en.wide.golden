@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  No credentials stored. Registries and GitHub are queried without login. n adds one.                                   
+  No credentials stored, so registries and GitHub are queried without login. n adds one.                                
                                                                                                                         
                                                                                                                         
                                                                                                                         

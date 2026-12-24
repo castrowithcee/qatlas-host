@@ -69,7 +69,7 @@ var Steps = []Step{
 	change(StepAccounts, "Accounts and groups", "restore-accounts", hostchange.ActionBackupRestoreAccounts, StepPackages),
 	change(StepData, "Files of the accounts and services", "restore-data", hostchange.ActionBackupRestoreData, StepAccounts),
 	change(StepServices, "Jobs, own units and system settings", "restore-services", hostchange.ActionBackupRestoreServices, StepPackages, StepAccounts, StepData),
-	change(StepQhost, "qhost with its vault", "restore-qhost", hostchange.ActionBackupRestoreQhost),
+	change(StepQhost, "Qatlas Host with its vault", "restore-qhost", hostchange.ActionBackupRestoreQhost),
 	change(StepDeploy, "Deploy services and sources", "restore-deploy", hostchange.ActionBackupRestoreDeploy, StepRecipes, StepAccounts, StepData),
 	change(StepStacks, "Stacks with their data", "restore-stacks", hostchange.ActionBackupRestoreStacks, StepOldOff, StepDeploy),
 	timed(change(StepFirewall, "Open ports of the firewall", "restore-firewall", hostchange.ActionBackupRestoreFirewall, StepServices, StepStacks)),

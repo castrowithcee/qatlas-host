@@ -238,7 +238,7 @@ func (m *Model) serviceProblem(err error, failed kittui.TextID) string {
 	var remote *control.Error
 	switch {
 	case errors.Is(err, client.ErrNotRunning):
-		return t.Lookup(textAnoNotRunning)
+		return t.Lookup(textLogNotRunning)
 	case errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
 		return t.Lookup(textAnoNotAdmin)
 	case errors.As(err, &remote):

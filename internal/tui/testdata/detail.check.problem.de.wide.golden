@@ -20,7 +20,7 @@
                                    ╔═══════════════════════════════════════════════════════════════════════════════════╗
 > Erwarteter Status                ║ 999_                                                                              ║
                                    ╚═══════════════════════════════════════════════════════════════════════════════════╝
-                                   Der HTTP-Status, mit dem die Adresse antworten muss, 100 bis 599; Standard 200.      
+                                   Der HTTP-Status, mit dem die Adresse antworten muss, 100 bis 599. Standard ist 200.  
                                    [!] Der Status ist eine ganze Zahl von 100 bis 599. - Korrigiere das Feld.           
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
   Bereit innerhalb                 │ 5m                                                                                │

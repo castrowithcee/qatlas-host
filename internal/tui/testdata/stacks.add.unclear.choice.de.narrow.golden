@@ -8,8 +8,8 @@
 > Dateien übernehmen ║ >[x] demo/acme.json (writable-f ║
                      ║  [ ] demo/secrets/db.txt (secre ║
                      ╚═════════════════════════════════╝
-                     Leertaste wählt eine Datei;        
-                     gewählte Dateien kommen in den     
+                     Leertaste wählt eine Datei.        
+                     Gewählte Dateien kommen in den     
                      ersten Commit, die anderen bleiben 
                      draußen                            
                                                         
