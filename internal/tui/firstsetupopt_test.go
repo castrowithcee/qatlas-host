@@ -41,7 +41,7 @@ func TestFirstSetupOffersTheOptionalStepsInOrderAndLetsEachBeSkipped(t *testing.
 	}
 	screen := flat(m.render())
 	lacks(t, "list", screen, "The first setup is done", "Still open:", "SSH port: Security > SSH", "Firewall: Security > Firewall",
-		"Automatic security updates: Host > Updates", "recipe fail2ban", "Platform > Areas", "regular backups", "Network > VPN",
+		"Automatic security updates: Host > Updates", "recipe fail2ban", "Settings > Areas", "regular backups", "Network > VPN",
 		"Firewall: skipped", "Parts of Qatlas Host: skipped")
 	if m.fsKey() != "" || m.fsSkippable() || len(f.reqs) != 0 {
 		t.Fatalf("the list offers a step or skipping changed the host: %q", applyActions(f))

@@ -173,10 +173,11 @@ func (m *Model) securityView(width, height int) string {
 	switch {
 	case s.reading:
 		state = t.Lookup(textSecReading)
-	case s.read && s.eff.Hardened():
-		state, style = t.Lookup(textSecHardened), kittui.StyleText
 	case s.read:
-		state = t.Lookup(textSecOpen)
+		state = ""
+	}
+	if s.read && s.eff.Hardened() {
+		style = kittui.StyleText
 	}
 	rows := []struct {
 		label kittui.TextID
@@ -236,6 +237,9 @@ func (m *Model) securityFooter(common []kittui.Hint) []kittui.Hint {
 	}
 	if m.bansShown() {
 		return m.bansFooter(common)
+	}
+	if m.firewallShown() {
+		return append(append(m.firewallHints(), common...), scrollHints()...)
 	}
 	return append(m.securityHints(), common...)
 }

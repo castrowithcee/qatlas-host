@@ -13,7 +13,7 @@ Until a deploy service is set up, the pages that need it show this note instead 
 - {no} cancels. {enter} takes the marked answer.
 
 Without root the setup asks for the sudo password before it runs.
-If a set up service does not answer, the page shows the cause instead, and Host and Platform stay usable. {setupdeploy} then opens the findings of the doctor, filtered to the deploy service, with the cause and next step of each. A repair runs only after your Yes to its plan, and the view then shows the new state.
+If a set up service does not answer, the page shows the cause instead, and Host and Settings stay usable. {setupdeploy} then opens the findings of the doctor, filtered to the deploy service, with the cause and next step of each. A repair runs only after your Yes to its plan, and the view then shows the new state.
 The command `:go doctor` opens the same findings on every page, unfiltered, a rootless instance that does not answer included. The service log names the reason too: Host > Log shows it, and the command line shows it with journalctl -u qhost-deploy.
 
 Details: `qhost help deploy-setup`, `man qhost-deploy-service-setup`.

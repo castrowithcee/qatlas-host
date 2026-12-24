@@ -20,6 +20,6 @@ Fixes to recipes come with a release only. When a newer stable release is out, i
 - {installanyway} goes on with the installation as it was confirmed.
 - {no} and {enter} cancel it.
 
-Without network, on an error and with the check for new releases switched off (Platform > General or `QHOST_NO_UPDATE_CHECK=1`), nothing is asked.
+Without network, on an error and with the check for new releases switched off (Settings > General or `QHOST_NO_UPDATE_CHECK=1`), nothing is asked.
 
 The update of the marked stacks is on {stackupdate}.

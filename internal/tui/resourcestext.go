@@ -89,7 +89,7 @@ func resourcesEnglish() map[kittui.TextID]string {
 		textResAboutLoad: "The load of the last minute divided by the number of CPU cores. 1x means every core is busy, 1.5x means work waits for a core. " +
 			"A peak of a few minutes is normal, so the default holds for 15 minutes.",
 		textResAboutForecast: "Every hour the host service estimates from the hourly history of each file system, by its trend of the last two weeks, in how many days it is full. " +
-			"Short peaks do not move it. It warns below the number of days set here, needs two days of history and rests while the usage history is off (Platform > General).",
+			"Short peaks do not move it. It warns below the number of days set here, needs two days of history and rests while the usage history is off (Settings > General).",
 		textTitleResources:   "Alert: %s",
 		textTitleResAsk:      "Alerts",
 		textLeadResRule:      "Saved with sudo qhost host resource-alert-settings set. The host service follows at once. The warning must stay below the critical value.",
@@ -144,7 +144,7 @@ func resourcesGerman() map[kittui.TextID]string {
 		textResAboutLoad: "Die Last der letzten Minute geteilt durch die Zahl der CPU-Kerne. 1x heißt, jeder Kern ist ausgelastet, 1,5x heißt, Arbeit wartet auf einen Kern. " +
 			"Eine Spitze von wenigen Minuten ist normal, darum gilt der Standard erst nach 15 Minuten.",
 		textResAboutForecast: "Jede Stunde schätzt der Host-Dienst aus dem Stundenverlauf jedes Dateisystems nach dem Trend der letzten zwei Wochen, in wie vielen Tagen es voll ist. " +
-			"Kurze Spitzen verschieben ihn nicht. Er warnt unter der hier eingestellten Zahl Tage, braucht zwei Tage Verlauf und ruht, solange der Verlauf der Auslastung aus ist (Plattform > Allgemein).",
+			"Kurze Spitzen verschieben ihn nicht. Er warnt unter der hier eingestellten Zahl Tage, braucht zwei Tage Verlauf und ruht, solange der Verlauf der Auslastung aus ist (Einstellungen > Allgemein).",
 		textTitleResources:   "Alarm: %s",
 		textTitleResAsk:      "Alarme",
 		textLeadResRule:      "Gespeichert mit sudo qhost host resource-alert-settings set. Der Host-Dienst folgt sofort. Die Warnung muss unter dem kritischen Wert liegen.",

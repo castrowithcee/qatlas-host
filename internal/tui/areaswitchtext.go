@@ -2,15 +2,12 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the Areas page of the Platform area.
+// The texts of the Areas page of the Settings area.
 const (
 	textPageAreas            kittui.TextID = "page.areas"
 	textKeyAreaOff           kittui.TextID = "key.areaoff"
 	textKeyAreaOn            kittui.TextID = "key.areaon"
 	textAreaDeployment       kittui.TextID = "area.deployment"
-	textAreaOn               kittui.TextID = "area.on"
-	textAreaOff              kittui.TextID = "area.off"
-	textAreaUnusable         kittui.TextID = "area.unusable"
 	textAreaOnBody           kittui.TextID = "area.onbody"
 	textAreaOnNoService      kittui.TextID = "area.onnoservice"
 	textAreaOffBody          kittui.TextID = "area.offbody"
@@ -32,9 +29,6 @@ func areasEnglish() map[kittui.TextID]string {
 		textKeyAreaOff:      "hide",
 		textKeyAreaOn:       "show",
 		textAreaDeployment:  "Deployment",
-		textAreaOn:          "shown",
-		textAreaOff:         "hidden",
-		textAreaUnusable:    "file not usable",
 		textAreaOnBody:      "Deployment is shown: the stacks, changes, runs, containers and proposals and the settings of the deploy service instances.",
 		textAreaOnNoService: "No deploy service is set up yet. Deployment > Stacks offers the setup.",
 		textAreaOffBody: "Deployment is hidden: no stacks, changes, runs, containers, proposals or settings of the deploy service instances. A deploy service that " +
@@ -60,9 +54,6 @@ func areasGerman() map[kittui.TextID]string {
 		textKeyAreaOff:      "ausblenden",
 		textKeyAreaOn:       "einblenden",
 		textAreaDeployment:  "Deployment",
-		textAreaOn:          "eingeblendet",
-		textAreaOff:         "ausgeblendet",
-		textAreaUnusable:    "Datei nicht nutzbar",
 		textAreaOnBody:      "Deployment ist eingeblendet: Stacks, Änderungen, Läufe, Container, Vorschläge und die Einstellungen der Instanzen des Deploy-Dienstes.",
 		textAreaOnNoService: "Es ist noch kein Deploy-Dienst eingerichtet. Deployment > Stacks bietet die Einrichtung an.",
 		textAreaOffBody: "Deployment ist ausgeblendet: keine Stacks, Änderungen, Läufe, Container, Vorschläge und keine Einstellungen der Instanzen des Deploy-Dienstes. Ein " +

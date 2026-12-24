@@ -14,7 +14,7 @@ import (
 )
 
 // areaControl lists the hosts this host is coupled to as a control station, see internal/controlview. It appears only
-// while the purpose area control is on, between Deployment and Platform. The host service asks the hosts.
+// while the purpose area control is on, between Deployment and Settings. The host service asks the hosts.
 const areaControl kittui.AreaID = "control"
 
 // HostsReader reads the coupled hosts from the host service. Where it also is a controlview.Proposer, the view of a host

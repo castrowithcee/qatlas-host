@@ -64,7 +64,7 @@ func fileEnglish() map[kittui.TextID]string {
 		textEditAsRoot: "The editor never runs as root, and Qatlas Host runs as root without sudo here. Start it with sudo from " +
 			"your own account to edit files.",
 		textEditNoUser:   "The account with UID %d is not on this host, so the editor has no user to run as.",
-		textEditNoEditor: "No editor found: %s. Choose one under Platform > General.",
+		textEditNoEditor: "No editor found: %s. Choose one under Settings > General.",
 		textEditNoDir:    "There is no private folder for the copy: %s",
 		textEditNoRAM: "Only root may read %s, and no private folder lies in memory (tmpfs): its copy would reach the " +
 			"disk, so it is not edited.",
@@ -107,7 +107,7 @@ func fileGerman() map[kittui.TextID]string {
 		textEditAsRoot: "Der Editor läuft nie als root, und Qatlas Host läuft hier als root ohne sudo. Starte es mit sudo aus " +
 			"deinem eigenen Konto, um Dateien zu bearbeiten.",
 		textEditNoUser:   "Das Konto mit der UID %d gibt es auf diesem Host nicht. Der Editor hat keinen Benutzer, als der er läuft.",
-		textEditNoEditor: "Kein Editor gefunden: %s. Wähle einen unter Plattform > Allgemein.",
+		textEditNoEditor: "Kein Editor gefunden: %s. Wähle einen unter Einstellungen > Allgemein.",
 		textEditNoDir:    "Es gibt keinen privaten Ordner für die Kopie: %s",
 		textEditNoRAM: "Nur root darf %s lesen, und kein privater Ordner liegt im Arbeitsspeicher (tmpfs). Die Kopie " +
 			"käme auf die Platte, deshalb wird die Datei nicht bearbeitet.",

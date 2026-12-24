@@ -101,7 +101,7 @@ func TestSoftwareShowsACorrectionOnlyWhereThereIsOne(t *testing.T) {
 				t.Fatalf("%d recipes with %q, want 2:\n%s", got, want.list, m.render())
 			}
 			m.sw.open = recipes.TestRecipeName
-			contains(t, m, want.list, want.head, want.change, want.tool)
+			contains(t, m, want.head, want.change, want.tool)
 			m.sw.open = recipes.TestStackRecipeName
 			contains(t, m, want.stack)
 			m.sw.open = "demo-viewer"
@@ -172,7 +172,7 @@ func TestSoftwareSaysWhereOnlyRootCanTellOfACorrection(t *testing.T) {
 			m, _, _ := correctionModel(t, lang, wideWidth, 40, true)
 			contains(t, m, want[0])
 			m.sw.open = recipes.TestRecipeName
-			contains(t, m, want[0], want[1], unreadFile)
+			contains(t, m, want[1], unreadFile)
 			send(m, "F")
 			if m.modal == nil {
 				t.Fatalf("no question: %s", m.failure)
