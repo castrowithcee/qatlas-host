@@ -27,7 +27,7 @@ const reasonsDir = "/etc/qhost"
 
 // RegisterFirewallReasonActions adds the reason actions, reading the host through h.
 func RegisterFirewallReasonActions(r *Registry, h FirewallHost) error {
-	if err := r.Register(Definition{ID: ActionFirewallReasonSet, Plan: h.planReason(true), Inverse: h.inverseReason, CutOff: cutOff(cutOffReason)}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallReasonSet, Plan: h.planReason(true), Inverse: h.inverseReason, CutOff: h.cutOffReasonSet}); err != nil {
 		return err
 	}
 	return r.Register(Definition{ID: ActionFirewallReasonRemove, Plan: h.planReason(false), Inverse: h.inverseReason, CutOff: cutOff(cutOffReason)})

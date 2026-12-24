@@ -26,12 +26,26 @@ func (h FirewallHost) planReasonUFW(port int, proto, reason string) Plan {
 		port, proto, reason, hostfirewall.PortsFile))
 }
 
-// inverseReasonUFW is the undo of planReasonUFW; ok is false for a state of the file of reasons.
-func (h FirewallHost) inverseReasonUFW(prev json.RawMessage) (plan Plan, ok bool, err error) {
+// ufwReasonState tells the state of planReasonUFW from that of the file of reasons.
+func ufwReasonState(prev json.RawMessage) bool {
 	var kind struct {
 		ReasonOnly bool `json:"reason_only"`
 	}
-	if err := json.Unmarshal(prev, &kind); err != nil || !kind.ReasonOnly {
+	return json.Unmarshal(prev, &kind) == nil && kind.ReasonOnly
+}
+
+// cutOffReasonSet completes the state of a firewall.reason-set that did not finish. Under ufw the comment is to the undo
+// what the rule is to that of an opening.
+func (h FirewallHost) cutOffReasonSet(ctx context.Context, prev json.RawMessage) (json.RawMessage, error) {
+	if ufwReasonState(prev) {
+		return cutOff(h.cutOffPort(true))(ctx, prev)
+	}
+	return cutOff(cutOffReason)(ctx, prev)
+}
+
+// inverseReasonUFW is the undo of planReasonUFW; ok is false for a state of the file of reasons.
+func (h FirewallHost) inverseReasonUFW(prev json.RawMessage) (plan Plan, ok bool, err error) {
+	if !ufwReasonState(prev) {
 		return Plan{}, false, nil
 	}
 	var st firewallState
@@ -42,6 +56,10 @@ func (h FirewallHost) inverseReasonUFW(prev json.RawMessage) (plan Plan, ok bool
 	st.Kept = ""
 	if err := h.checkRecorded(st); err != nil {
 		return Plan{}, true, err
+	}
+	if st.PortBack {
+		plan, err := h.portBack(st)
+		return plan, true, err
 	}
 	if before != "" {
 		if _, err := checkFirewallReason(before); err != nil {
