@@ -71,6 +71,8 @@ type SSHKey struct {
 	Type        string `json:"type"`
 	Comment     string `json:"comment"`
 	Fingerprint string `json:"fingerprint"`
+	// Line is the key as an authorized_keys line, empty for a key with options. It never appears in a report.
+	Line string `json:"-"`
 }
 
 // User is one local account. Locked, Expired and SSHKeys come from files only root can read; a nil value

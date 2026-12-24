@@ -14,6 +14,7 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 - qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
 - qhost profile compare shows where the host differs from it, with the change that fixes each difference. sudo qhost profile apply runs those changes after --confirm.
 - qhost profile source takes profiles from a Git repository, with a remote over SSH or as a folder on this host. A new state shows up as a deviation and is taken only by a person.
+- sudo qhost profile export writes this host as a profile without secrets (--out <file>). Commit it in a repository of your own and set that as the source.
 - qhost control propose profile <layer> sends a profile from a control station to coupled hosts as a proposal, one for each host.
 - A plain password is allowed only in a one-time setup file (check --setup). It is never stored and never printed.
 - sudo qhost setup --file <file> applies a setup file in the first setup after one confirmation and lists what stays open.
@@ -24,9 +25,8 @@ Examples:
 - qhost profile show secure-base > base.yaml
 - qhost profile check host.yaml
 - sudo qhost profile assign role host.yaml
-- qhost profile show
+- sudo qhost profile export --out host.yaml
 - qhost profile compare
-- qhost profile source status
 - sudo qhost setup --file setup.yaml
 
 The complete text is in the manual: man qhost.`
@@ -71,6 +71,13 @@ Comparing and applying:
 - sudo qhost profile apply [block] runs the steps, all or those of one building block. It shows every sentence and command first and changes nothing without --confirm (exit code 2). Each step is its own change with journal and undo (qhost help host-admin); the first that does not stand ends the run. On the Profiles page, e asks for the next difference and runs it the same way, and v compares with sudo where a building block needs root to be read.
 - Applying a profile removes no administrator, key, recipe or purpose area. It closes ports, each in a step of its own. Nothing is closed without a confirmation, also not after an update of qhost. Hardening SSH switches the login with a password and the login as root off.
 - An agent may compare and propose a step, except taking over a tool, which only a person confirms: the steps in the JSON output name the action and its arguments, the public keys it takes (keys), whether a person enters a password (password) and what is known of a port that is closed (port) (qhost help proposals). A person decides about it like about every proposal.
+
+Exporting a host:
+- sudo qhost profile export prints this host as a profile of format 1; --out <file> saves it for the person behind sudo, with mode 0600 and never through a link. An existing file is replaced only after a question, without a terminal only with --overwrite. The host is not changed, and an agent has no way to run it.
+- admin is one administrator with its public SSH keys: the person who runs sudo, else the only administrator. With several of them and a caller who is none, the command lists them and --admin <user> chooses. Keys with options, such as a forced command, are left out. ssh is whether SSH is hardened and its port. firewall lists the ports open for everyone with their reasons; a port without one gets the text "no reason recorded", which fits a port that has none. updates, recipes and areas are what is on; only recipes that qhost leads are named.
+- What the profile does not carry is named in comments at its top: the other administrators as a number, settings and secrets of recipes, tools that qhost does not lead, the port of the VPN, rules for some senders, and other zones of firewalld. A part that cannot be read or described for sure is left out as a whole and named there: a firewall that is off or led by something else, rules that open more than one port, ports open in only a part of the firewall, and Docker publishing past it. Data, passwords, tokens and private keys are a matter of the backup.
+- The same host gives the same file, so Git shows real changes only. The profile passes qhost profile check.
+- Keeping it in a repository of your own: save the file in a folder that is a Git repository (git init), commit it yourself (git add host.yaml && git commit -m "host profile"), and, if you want it for other hosts, push it where they reach it. On a host, sudo qhost profile source set <ssh-url or folder> makes that repository the profile source; qhost only reads it and never commits or pushes.
 
 Profile source:
 - One Git repository per host can be the source of profiles, for an admin with many hosts. sudo qhost profile source set <ssh-url or folder> sets it, sudo qhost profile source remove ends it. A host without one is not affected in any way.

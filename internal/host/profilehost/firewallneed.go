@@ -62,7 +62,7 @@ func (n *fwNeed) wanted() {
 		layers, reason := n.r.open(p.Port, p.Proto)
 		args := []string{strconv.Itoa(p.Port), p.Proto, p.Reason}
 		switch {
-		case layers == len(n.r.layers) && reason != "":
+		case layers == len(n.r.layers) && (reason != "" || p.Reason == profile.NoReason):
 		case layers == len(n.r.layers):
 			n.differ(profile.FirewallNoReason + text)
 			reasons = append(reasons, profile.Step{Action: hostchange.ActionFirewallReasonSet, Args: args})

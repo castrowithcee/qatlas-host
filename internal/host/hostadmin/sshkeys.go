@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/sys/unix"
@@ -56,11 +57,16 @@ func readAuthorizedKeys(home string) []SSHKey {
 	sc := bufio.NewScanner(io.LimitReader(f, maxAuthorizedKeysBytes))
 	sc.Buffer(make([]byte, 0, 64<<10), maxAuthorizedKeysBytes)
 	for sc.Scan() {
-		key, comment, _, _, err := ssh.ParseAuthorizedKey(sc.Bytes())
+		key, comment, options, _, err := ssh.ParseAuthorizedKey(sc.Bytes())
 		if err != nil {
 			continue
 		}
-		keys = append(keys, SSHKey{Type: key.Type(), Comment: comment, Fingerprint: ssh.FingerprintSHA256(key)})
+		k := SSHKey{Type: key.Type(), Comment: comment, Fingerprint: ssh.FingerprintSHA256(key)}
+		if len(options) == 0 {
+			k.Line = strings.TrimSpace(string(ssh.MarshalAuthorizedKey(key))) + " " + comment
+			k.Line = strings.TrimSpace(k.Line)
+		}
+		keys = append(keys, k)
 	}
 	if sc.Err() != nil {
 		return nil

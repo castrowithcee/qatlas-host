@@ -9,7 +9,7 @@ var profileShortHelp = map[string]string{
 - check and template use no network and no sudo, and nothing changes on the host.
 - assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
 - compare shows where the host differs from its assigned profiles, and apply brings it there after --confirm, with sudo.
-- source takes profiles from a Git repository, with or without a remote.
+- source takes profiles from a Git repository, with or without a remote, and export prints this host as a profile, with sudo.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
 
 Example:
@@ -81,6 +81,17 @@ Example:
 Examples:
   qhost profile compare --output json
   sudo qhost profile compare`,
+
+	"profile export": `export prints this host as a profile without secrets, or saves it with --out <file>.
+
+- Comments at its top name what the profile does not carry or qhost could not read. Data and secrets are a matter of the backup.
+- The administrator is you, else the only one; with several, --admin chooses.
+- It needs sudo and changes nothing on the host. An existing file is replaced only after a question, without a terminal only with --overwrite.
+- Keep the file in a Git repository of your own, commit it yourself and set that as the profile source.
+
+Examples:
+  sudo qhost profile export
+  sudo qhost profile export --out host.yaml`,
 
 	"profile apply": `apply brings this host to its assigned profiles.
 
