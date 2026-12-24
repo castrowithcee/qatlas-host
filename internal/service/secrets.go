@@ -188,6 +188,26 @@ func (d redactingDeployer) Create(ctx context.Context, st stacks.Stack, log *eng
 	return c.Create(ctx, st, log)
 }
 
+// StartExcept implements engine.ContainerKeeper; a deployer without it starts the whole stack.
+func (d redactingDeployer) StartExcept(ctx context.Context, st stacks.Stack, off []string, log *engine.Log) error {
+	k, ok := d.next.(engine.ContainerKeeper)
+	if !ok {
+		return d.Up(ctx, st, log)
+	}
+	d.r.register(st)
+	return k.StartExcept(ctx, st, off, log)
+}
+
+// CheckExcept implements engine.ContainerKeeper.
+func (d redactingDeployer) CheckExcept(ctx context.Context, st stacks.Stack, off []string, log *engine.Log) error {
+	k, ok := d.next.(engine.ContainerKeeper)
+	if !ok {
+		return d.Check(ctx, st, log)
+	}
+	d.r.register(st)
+	return k.CheckExcept(ctx, st, off, log)
+}
+
 func (d redactingDeployer) Restart(ctx context.Context, st stacks.Stack, log *engine.Log) error {
 	d.r.register(st)
 	return d.next.Restart(ctx, st, log)

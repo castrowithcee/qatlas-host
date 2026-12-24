@@ -115,8 +115,8 @@ type Result struct {
 }
 
 // Create backs up the stack: stop it if it runs, archive each data directory and volume, run the backup
-// command, write the metadata, prune old backups and start the stack again if it was running. commit is the
-// commit last deployed. On any failure the stack is started again, if it was running, and the partial backup
+// command, write the metadata, prune old backups and start again the containers that ran. commit is the
+// commit last deployed. On any failure those are started again, too, and the partial backup
 // is removed. When only the start after a successful backup fails, the backup stays and is returned with the
 // error.
 func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, log Logger) (res Result, err error) {
@@ -139,7 +139,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		return Result{}, fmt.Errorf("the user namespace of the engine cannot be read: %w", err)
 	}
 
-	running, err := m.Exec.Running(ctx, st, log)
+	running, err := m.Exec.RunningContainers(ctx, st, log)
 	if err != nil {
 		return Result{}, err
 	}
@@ -156,8 +156,8 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 			}
 			res = Result{}
 		}
-		if running {
-			if uerr := m.start(ctx, st, log); uerr != nil {
+		if len(running) > 0 {
+			if uerr := m.resume(ctx, st, running, log); uerr != nil {
 				if err == nil {
 					err = fmt.Errorf("backup %s is complete but the stack could not be started: %w", id, uerr)
 					res = Result{Meta: meta, Removed: res.Removed}
@@ -168,7 +168,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		}
 	}()
 
-	if running {
+	if len(running) > 0 {
 		log.Step("stop")
 		if err = m.Exec.Stop(ctx, st, log); err != nil {
 			return Result{}, err

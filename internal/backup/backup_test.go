@@ -30,6 +30,8 @@ func (l *fakeLog) Printf(format string, args ...any) {
 type fakeDocker struct {
 	calls   []compose.Command
 	running bool
+	// ps, when set, is the answer of `compose ps`; services then is that of `compose config`.
+	ps, services string
 	// volumes is the answer of `compose config`: volume key to Docker name.
 	volumes map[string]string
 	// missing lists Docker volumes `docker volume inspect` does not know.
@@ -67,13 +69,17 @@ func (f *fakeDocker) Run(_ context.Context, c compose.Command) (compose.Result, 
 		if f.running {
 			state = "running"
 		}
-		_, _ = fmt.Fprintf(c.Stdout, `{"Name":"demo-app-1","Service":"app","State":%q}`, state)
+		if f.ps != "" {
+			_, _ = io.WriteString(c.Stdout, f.ps)
+			break
+		}
+		_, _ = fmt.Fprintf(c.Stdout, `{"ID":"c-app","Name":"demo-app-1","Service":"app","State":%q}`, state)
 	case strings.HasPrefix(sum, "compose config"):
 		var parts []string
 		for k, v := range f.volumes {
 			parts = append(parts, fmt.Sprintf("%q:{\"name\":%q}", k, v))
 		}
-		_, _ = fmt.Fprintf(c.Stdout, `{"name":"demo","volumes":{%s}}`, strings.Join(parts, ","))
+		_, _ = fmt.Fprintf(c.Stdout, `{"name":"demo","volumes":{%s},"services":{%s}}`, strings.Join(parts, ","), f.services)
 	case strings.HasPrefix(sum, "docker volume inspect"):
 		if f.missing[c.Args[2]] {
 			return compose.Result{Output: []byte("Error response from daemon: get " + c.Args[2] + ": no such volume")}, &compose.ExitError{Code: 1}
@@ -280,7 +286,7 @@ func TestCreateRunsTheExactSequence(t *testing.T) {
 		helperLine([]string{data("data/files")}, "tar --numeric-owner -C /data -cf - ."),
 		helperLine([]string{"type=volume,source=demo_pgdata,target=/data,readonly"}, "tar --numeric-owner -C /data -cf - ."),
 		"pg-dump-fake --all",
-		"compose up -d --remove-orphans",
+		"docker start c-app",
 	})
 	for _, c := range e.docker.calls {
 		if c.Dir != e.dir || len(c.Env) != 1 || c.Env[0] != "PATH=/bin" {
@@ -328,7 +334,7 @@ func TestCreateOfAStoppedStackNeitherStopsNorStarts(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, s := range e.docker.summaries() {
-		if s == "compose stop" || strings.HasPrefix(s, "compose up") {
+		if s == "compose stop" || strings.HasPrefix(s, "docker start") {
 			t.Fatalf("unexpected call %q", s)
 		}
 	}
@@ -348,7 +354,7 @@ func TestCreateFailuresStartTheStackAgainAndRemoveThePartialBackup(t *testing.T)
 				t.Fatal("create succeeded")
 			}
 			calls := e.docker.summaries()
-			if last := calls[len(calls)-1]; last != "compose up -d --remove-orphans" {
+			if last := calls[len(calls)-1]; last != "docker start c-app" {
 				t.Fatalf("last call = %q", last)
 			}
 			if dirs := e.backupDirs(); len(dirs) != 0 {
@@ -360,7 +366,7 @@ func TestCreateFailuresStartTheStackAgainAndRemoveThePartialBackup(t *testing.T)
 
 func TestCreateReportsAFailedStartButKeepsTheBackup(t *testing.T) {
 	e := newEnv(t, rulesYAML)
-	e.docker.fail = failOn("compose up")
+	e.docker.fail = failOn("docker start")
 	res, err := e.create()
 	if err == nil || !strings.Contains(err.Error(), "complete but the stack could not be started") || res.Meta.ID == "" {
 		t.Fatalf("res %+v, err %v", res, err)
@@ -384,7 +390,7 @@ func TestCreateStillStartsAfterACanceledContext(t *testing.T) {
 		t.Fatal("create succeeded")
 	}
 	calls := e.docker.summaries()
-	if calls[len(calls)-1] != "compose up -d --remove-orphans" {
+	if calls[len(calls)-1] != "docker start c-app" {
 		t.Fatalf("calls = %v", calls)
 	}
 }
