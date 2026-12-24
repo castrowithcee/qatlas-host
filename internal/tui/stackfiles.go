@@ -32,6 +32,8 @@ type stackFiles struct {
 	changes stackChanges
 	// history is the view of the history of a stack folder, which covers the list or the browser as well.
 	history stackHistory
+	// held is the view of the new stacks a limit holds back, which covers the list.
+	held heldView
 	// progress is the view of the update started last, which covers everything else of the area while it is open.
 	progress updateProgress
 }
@@ -41,7 +43,7 @@ type dataMount struct{ path, container string }
 
 // shownStackFiles is the browser over a stack folder while the Stacks area shows it, nil otherwise.
 func (m *Model) shownStackFiles() *fileView {
-	if m.area != areaStacks || !m.sf.open || m.set.keyOpen || m.sf.changes.open || m.sf.history.open {
+	if m.area != areaStacks || !m.sf.open || m.set.keyOpen || m.sf.held.open || m.sf.changes.open || m.sf.history.open {
 		return nil
 	}
 	return &m.sf.view
@@ -50,7 +52,7 @@ func (m *Model) shownStackFiles() *fileView {
 // stackRowsShown reports whether the Stacks area shows its list, where the keys of the stacks act.
 func (m *Model) stackRowsShown() bool {
 	return m.area == areaStacks && m.shownStackFiles() == nil && m.shownChanges() == nil && m.shownHistory() == nil &&
-		m.shownProgress() == nil
+		m.shownProgress() == nil && m.shownHeld() == nil
 }
 
 // openFolderFiles opens the browser over the stack folder of the marked row.
@@ -152,6 +154,9 @@ func (m *Model) stacksInput() kittui.InputFocus {
 	if h := m.shownHistory(); h != nil {
 		return m.historyInput(h)
 	}
+	if v := m.shownHeld(); v != nil {
+		return v.list.Input()
+	}
 	if c := m.shownChanges(); c != nil {
 		return m.changesInput(c)
 	}
@@ -168,6 +173,9 @@ func (m *Model) stacksTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	}
 	if h := m.shownHistory(); h != nil {
 		return m.historyTyped(h, msg)
+	}
+	if v := m.shownHeld(); v != nil {
+		return m.heldTyped(v, msg)
 	}
 	if c := m.shownChanges(); c != nil {
 		return m.changesTyped(c, msg)
@@ -187,6 +195,9 @@ func (m *Model) stacksAction(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	if h := m.shownHistory(); h != nil {
 		return m.historyAction(h, id)
+	}
+	if m.shownHeld() != nil {
+		return m.heldAction(id)
 	}
 	if c := m.shownChanges(); c != nil {
 		return m.changesAction(c, id)
@@ -229,6 +240,10 @@ func (m *Model) stacksBack(msg tea.KeyPressMsg) tea.Cmd {
 		m.historyBack(h, msg)
 		return nil
 	}
+	if v := m.shownHeld(); v != nil {
+		m.heldBack(v, msg)
+		return nil
+	}
 	if c := m.shownChanges(); c != nil {
 		return m.changesBack(c, msg)
 	}
@@ -246,11 +261,14 @@ func (m *Model) stacksBack(msg tea.KeyPressMsg) tea.Cmd {
 
 // stackViewShown tells whether a view of a stack or folder covers the list of the Stacks area.
 func (m *Model) stackViewShown() bool {
-	return m.shownStackFiles() != nil || m.shownChanges() != nil || m.shownHistory() != nil || m.shownProgress() != nil
+	return m.shownStackFiles() != nil || m.shownChanges() != nil || m.shownHistory() != nil || m.shownProgress() != nil || m.shownHeld() != nil
 }
 
 // stacksPosition is the position of the list in the Stacks area.
 func (m *Model) stacksPosition() string {
+	if v := m.shownHeld(); v != nil && m.shownProgress() == nil {
+		return v.list.Position()
+	}
 	if m.stackViewShown() {
 		return ""
 	}
@@ -266,6 +284,9 @@ func (m *Model) reloadStackFiles() tea.Cmd {
 	}
 	if m.shownHistory() != nil {
 		return m.readHistory()
+	}
+	if m.shownHeld() != nil {
+		return m.readHeld()
 	}
 	if m.shownChanges() != nil {
 		return m.readChanges()

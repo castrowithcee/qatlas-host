@@ -17,10 +17,12 @@ import (
 // fakeStacks stands in for the deploy service: a repository of the files below the stack root, whose committed
 // content is what the commits recorded.
 type fakeStacks struct {
-	root       string
-	bound      bool
-	committed  map[string]string // path below root to content; a path that is not there is not committed
-	commits    [][]string
+	root      string
+	bound     bool
+	committed map[string]string // path below root to content; a path that is not there is not committed
+	commits   [][]string
+	// confirmed are the stacks whose commit said that a person confirmed them.
+	confirmed  []string
 	stopped    []string
 	failCommit bool
 	boundErr   error
@@ -86,7 +88,7 @@ func (f *fakeStacks) Changed(_ context.Context, _ string, files []string) ([]str
 	return out, nil
 }
 
-func (f *fakeStacks) Commit(ctx context.Context, root string, files []string) error {
+func (f *fakeStacks) Commit(ctx context.Context, root string, files []string, confirmed bool) error {
 	changed, _ := f.Changed(ctx, root, files)
 	if len(changed) == 0 {
 		return nil
@@ -102,6 +104,9 @@ func (f *fakeStacks) Commit(ctx context.Context, root string, files []string) er
 		}
 	}
 	f.commits = append(f.commits, changed)
+	if stack, _, _ := strings.Cut(changed[0], "/"); confirmed {
+		f.confirmed = append(f.confirmed, stack)
+	}
 	return nil
 }
 
@@ -206,8 +211,8 @@ func TestStackInstallCreatesTheSourceWritesTheFilesAndCommits(t *testing.T) {
 	if !res.Entry.Reversible || len(w.aptCalls()) != 0 {
 		t.Fatalf("entry %+v apt %v", res.Entry, w.aptCalls())
 	}
-	if len(f.stopped) != 0 {
-		t.Fatalf("an install stopped %v", f.stopped)
+	if len(f.stopped) != 0 || strings.Join(f.confirmed, " ") != demoStack {
+		t.Fatalf("an install stopped %v and confirmed %v", f.stopped, f.confirmed)
 	}
 }
 
@@ -402,12 +407,13 @@ func TestStackUndoOfRemoveRestoresAndCommitsTheFiles(t *testing.T) {
 	w, f := newStackWorld(t)
 	w.mustApply(ActionRecipeInstall, demoStack)
 	res := w.mustApply(ActionRecipeRemove, demoStack)
+	f.confirmed = nil
 	undo, err := w.runner.Undo(context.Background(), res.Entry.ID)
 	if err != nil || undo.Entry.Result != ResultApplied {
 		t.Fatalf("undo: %v %+v", err, undo.Entry)
 	}
-	if w.stackFile("compose.yaml") != "name: demo-box\n" || len(f.committed) != 2 {
-		t.Fatalf("after undo: %q committed %v", w.stackFile("compose.yaml"), f.committed)
+	if w.stackFile("compose.yaml") != "name: demo-box\n" || len(f.committed) != 2 || strings.Join(f.confirmed, " ") != demoStack {
+		t.Fatalf("after undo: %q committed %v confirmed %v", w.stackFile("compose.yaml"), f.committed, f.confirmed)
 	}
 }
 

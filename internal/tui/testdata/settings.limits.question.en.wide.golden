@@ -1,0 +1,24 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups(Limits)      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Limits for new stacks                                                                                                 
+                                                                                                                        
+300 new stacks are held back. Before anything changes you see how many of them start.                                   
+                                                                                                                        
+                     ╭──────╔═ Change limits ══════════════════════════════════════════════╗───────────────────────────╮
+  Stacks in total    │ 400  ║ ⚠ Change the limits for new stacks?                          ║                           │
+                     ╰──────║                                                              ║───────────────────────────╯
+                     ╔══════║ After this 300 stacks start.                                 ║═══════════════════════════╗
+> New stacks at once ║ 300_ ║ Stacks in total: 256 -> 400                                  ║                           ║
+                     ╚══════║ New stacks at once: 10 -> 300                                ║═══════════════════════════╝
+                     new sta║                                                              ║ult 10                      
+                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
+                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+[ ? help ] [ k actions ]                                                                                                

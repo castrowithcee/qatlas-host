@@ -7,7 +7,6 @@ import (
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // followHint tells how to leave a working copy whose branch has commits the remote lacks.
@@ -71,7 +70,7 @@ func (e *Engine) followPlan(ctx context.Context, b Binding) (FollowPlan, error) 
 // followStacks returns the stacks the poll deploys again once the branch is at plan.Remote, sorted, and refuses
 // with ErrLocalChanges when one of them, or any stack whose files the move changes, has local changes.
 func (e *Engine) followStacks(ctx context.Context, b Binding, plan FollowPlan) ([]string, error) {
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return nil, fmt.Errorf("read stacks: %w", err)
 	}
@@ -179,7 +178,7 @@ func (e *Engine) UndoFollow(ctx context.Context, ref, head string) error {
 	if i < 0 {
 		return gitrepo.ErrNoSuchKept
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return fmt.Errorf("read stacks: %w", err)
 	}

@@ -17,6 +17,7 @@ const (
 	pageStorage    settingsPage = "storage"
 	pageAreas      settingsPage = "areas"
 	pageProfiles   settingsPage = "profiles"
+	pageLimits     settingsPage = "limits"
 )
 
 type settingsEntry struct {
@@ -34,6 +35,7 @@ var settingsPages = []settingsEntry{
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
+	{pageLimits, textPageLimits},
 	{pageHostNotify, textPageHostNotify},
 	{pageStorage, textPageStorage},
 	{pageAreas, textPageAreas},

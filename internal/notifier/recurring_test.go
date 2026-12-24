@@ -19,7 +19,7 @@ func TestSettingsInFormat6GiveContainerFailedChannelsRecurringFailure(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "alerts"); !slices.Equal(got, []string{"container-failed", "stopped-outside", "recurring-failure"}) {
+	if got := eventsOf(t, s, "alerts"); !slices.Equal(got, []string{"container-failed", "stopped-outside", "stacks-held", "recurring-failure"}) {
 		t.Fatalf("alerts = %v", got)
 	}
 	if got := eventsOf(t, s, "quiet"); !slices.Equal(got, []string{"failed"}) {
@@ -54,7 +54,7 @@ func TestHostChannelOfFormat10GetsRecurringFailureOnUpdate(t *testing.T) {
 	if s, err = OpenHostSettings(dir); err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, []string{"container-failed", "stopped-outside", "recurring-failure", "reboot-required"}) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, []string{"container-failed", "stopped-outside", "stacks-held", "recurring-failure", "reboot-required"}) {
 		t.Fatalf("chosen = %v", got)
 	}
 }

@@ -338,5 +338,5 @@ func (m *Model) finalConsequence(flow *addFlow, folder kittui.TextID) string {
 	if hasConflicts(flow.res) {
 		what += " " + m.text.Lookup(textConflictConsequence)
 	}
-	return what
+	return strings.TrimSpace(what + " " + flow.over)
 }

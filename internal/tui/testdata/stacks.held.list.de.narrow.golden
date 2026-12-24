@@ -1,0 +1,26 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+────────────────────────────────────────────────────────
+  ⚠ 300 neue Stacks in /srv/stacks-example sind         
+  angehalten und warten auf deine Entscheidung. Über der
+  Grenze: 10 neue Stacks auf einmal.                    
+          STACK                    VERSION  VERFÜGBAR  Z
+          ──────────────────────────────────────────────
+  ▾ [ ] ■ /srv/local-example (0)   lokal               …
+  ▾ [ ] ■ /srv/stacks-example (6)  Klon                …
+>     [ ] demo-stack               1.4.2    1.5.0      …
+      [ ] mail-relay               3.1      aktuell    …
+      [ ] old-tool                 -        ungeprüft  …
+      [ ] photo-album              2.0.1    Fehler     …
+      [ ] web-shop                 5.2.0,…  6.0.0 (n…  …
+      [ ] wiki                     1.41.0   ungeprüft  …
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ W angehaltene Stacks ] [ a deploy ] [ u update ]      
+[ p pause ] [ enter Details ] [ ? Hilfe ] [ k Aktionen ]

@@ -28,7 +28,7 @@ func engineFields(engine string, e control.EngineStatus) []output.Field {
 // empty for the deploy service of the system engine and instance.<user>. for an instance, so that one name
 // never stands for two engines.
 func entryFields(prefix, engine string, e control.EngineStatus) []output.Field {
-	out := sourceFields(prefix, engine, e.Sources)
+	out := append(sourceFields(prefix, engine, e.Sources), heldFields(prefix, e)...)
 	for i, s := range e.Stacks {
 		// The entry that stands for a name keeps the short key; another source's entry of it carries its source.
 		p := prefix + "stack." + s.Name + "."
@@ -97,6 +97,17 @@ func sourceFields(prefix, engine string, sources []control.SourceStatus) []outpu
 		}
 		if src.Unreadable != "" {
 			out = append(out, output.Field{Name: p + "state", Value: "unreadable: " + src.Unreadable})
+		}
+	}
+	return out
+}
+
+// heldFields names, per source, the new stacks a limit holds back.
+func heldFields(prefix string, e control.EngineStatus) []output.Field {
+	var out []output.Field
+	for _, src := range e.Sources {
+		if src.Held != nil {
+			out = append(out, output.Field{Name: prefix + "source." + src.ID + ".held", Value: heldText(*src.Held, e.Limits) + "; " + decideHint})
 		}
 	}
 	return out

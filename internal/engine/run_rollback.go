@@ -76,7 +76,7 @@ func (r *run) follow(ctx context.Context, at, what string) error {
 	if head != at {
 		return fmt.Errorf("the working copy is at %s after the fast-forward, not at %s", e.text(head), at)
 	}
-	list, err := stacks.Load(r.b.Dir)
+	list, err := r.e.LoadStacks(r.b.Dir)
 	if err != nil {
 		return fmt.Errorf("read stacks: %w", err)
 	}

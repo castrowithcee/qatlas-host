@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+6 Maintenance window(Notifications)Webhooks Backups 
+  ‹+6 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
   This instance sends through its own channels below,   
   not through those of the host.                        

@@ -647,7 +647,7 @@ or_state_format() {
 
 # or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready,
 # and that the one that chose update-available has check-failed and patch-available while the first has neither. The one that has
-# every event also has resource-limit-near, recurring-failure and stopped-outside, and the two that chose neither of them nor container-failed have not.
+# every event also has resource-limit-near, recurring-failure, stopped-outside and stacks-held, and the two that chose neither of them nor container-failed have not.
 or_notify_extended() {
 	step 'the channel added by the old release for failed has not-ready and ready after the update'
 	line=$(qd_stdout notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd_stdout notify list --engine system)"
@@ -663,14 +663,14 @@ or_notify_extended() {
 	printf '%s' "$line" | grep -q 'patch-available' || fail "the channel oldupdates has no patch-available after the update: $line"
 	line=$(qd_stdout notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd_stdout notify list --engine system)"
 	if printf '%s' "$line" | grep -q 'patch-available'; then fail "the channel oldhook, which has no update-available, got patch-available: $line"; fi
-	step 'the channel added by the old release for every event has resource-limit-near, recurring-failure and stopped-outside after the update, the ones that chose neither container-failed nor every event have not'
+	step 'the channel added by the old release for every event has resource-limit-near, recurring-failure, stopped-outside and stacks-held after the update, the ones that chose neither container-failed nor every event have not'
 	line=$(qd_stdout notify list --engine system | grep '^oldall ') || fail "the channel oldall is gone after the update: $(qd_stdout notify list --engine system)"
-	for ev in resource-limit-near recurring-failure stopped-outside; do
+	for ev in resource-limit-near recurring-failure stopped-outside stacks-held; do
 		printf '%s' "$line" | grep -q "$ev" || fail "the channel oldall has no $ev after the update: $line"
 	done
 	for name in oldhook oldupdates; do
 		line=$(qd_stdout notify list --engine system | grep "^$name ") || fail "the channel $name is gone after the update: $(qd_stdout notify list --engine system)"
-		if printf '%s' "$line" | grep -qE 'resource-limit-near|recurring-failure|stopped-outside'; then fail "the channel $name, which has no container-failed, got its added events: $line"; fi
+		if printf '%s' "$line" | grep -qE 'resource-limit-near|recurring-failure|stopped-outside|stacks-held'; then fail "the channel $name, which has no container-failed, got its added events: $line"; fi
 	done
 }
 
@@ -704,7 +704,7 @@ or_notify_host() {
 		printf '%s\n' "$out" | grep -q "^$name " || fail "the host has no channel $name after the update: $out"
 	done
 	printf '%s\n' "$out" | grep '^oldhook ' | grep -q 'failed' || fail "the channel oldhook of the host lost failed: $out"
-	for ev in backup-failed backup-done backup-check-failed resource-limit-near recurring-failure stopped-outside security-alert security-finding; do
+	for ev in backup-failed backup-done backup-check-failed resource-limit-near recurring-failure stopped-outside stacks-held security-alert security-finding; do
 		printf '%s\n' "$out" | grep '^oldall ' | grep -q -- "$ev" || fail "the channel oldall of the host, which had every event, has no $ev after the update: $out"
 		if printf '%s\n' "$out" | grep '^oldhook ' | grep -q -- "$ev"; then fail "the channel oldhook of the host, which chose failed, got $ev: $out"; fi
 	done

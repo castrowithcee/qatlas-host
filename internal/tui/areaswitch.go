@@ -16,7 +16,7 @@ import (
 // deployAreas are Deployment and its screens, the stack detail among them; deployPages are its Settings pages.
 var (
 	deployAreas = []kittui.AreaID{areaDeployment, areaStacks, areaChanges, areaRuns, areaContainers, areaProposals, areaDetail}
-	deployPages = []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups}
+	deployPages = []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups, pageLimits}
 )
 
 // deployShown reports whether Deployment is shown.

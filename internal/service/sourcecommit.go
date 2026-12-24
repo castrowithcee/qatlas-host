@@ -5,12 +5,14 @@ import (
 	"encoding/json"
 	"errors"
 	"os/user"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // committer names the person behind the sudo call for the commit message.
@@ -69,6 +71,18 @@ func refusedText(e *gitrepo.RemoteRejectedError) string {
 	return text
 }
 
+// confirmStacks makes the stacks of the source at dir known that the files lie in, because a person confirmed them, so
+// that no limit holds them back.
+func confirmStacks(eng *engine.Engine, dir string, files []string) error {
+	list, err := eng.LoadStacks(dir)
+	if err != nil {
+		return err
+	}
+	return eng.Confirm(slices.DeleteFunc(list, func(st stacks.Stack) bool {
+		return !slices.ContainsFunc(files, func(f string) bool { return strings.HasPrefix(f, st.Folder+"/") })
+	})...)
+}
+
 // commitHandler commits the confirmed paths of a bound stack folder. Only root reaches it, so a.SudoUID is as
 // trustworthy as the caller.
 func commitHandler(eng *sourceSet) control.Command {
@@ -83,8 +97,8 @@ func commitHandler(eng *sourceSet) control.Command {
 		if !commitIDRe.MatchString(a.Head) {
 			return nil, control.NewError(control.CodeInvalid, "the head must be a full commit id")
 		}
-		if _, granted := grantOf(ctx); granted && a.Force {
-			return nil, control.NewError(control.CodeNotRoot, "only root can override a lock")
+		if _, granted := grantOf(ctx); granted && (a.Force || a.ConfirmStacks) {
+			return nil, control.NewError(control.CodeNotRoot, "only root can override a lock or a limit")
 		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {
@@ -92,6 +106,11 @@ func commitHandler(eng *sourceSet) control.Command {
 		}
 		if err := checkBinding(ctx, e, a.Binding, a.Files, true); err != nil {
 			return nil, err
+		}
+		if a.ConfirmStacks {
+			if err := confirmStacks(e, a.Path, a.Files); err != nil {
+				return nil, commitAnswer(err)
+			}
 		}
 		commit, err := e.CommitChanges(ctx, a.Head, a.Files, committer(a.SudoUID), a.Force)
 		if err != nil {

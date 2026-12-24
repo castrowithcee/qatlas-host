@@ -60,6 +60,7 @@ var stores = []store{
 	{"notifier", "notifier/store.go", "notify-updates.json", "schema", false, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestSeenInFormat1IsReadAndKeptUntilTheNextMark"}}},
 	{"service", "service/sources.go", "sources.json", "version", false, number{Const: "sourcesVersion", Current: 2, Older: []int{1}, Via: "migrateLegacy", Tests: map[int]string{1: "TestEarlierBindingStillBecomesTheFirstSource"}}},
 	{"service", "service/sources.go", "stacks-repo.json (earlier format, read for the transition)", "version", false, number{Const: "legacyVersion", Current: 1}},
+	{"service", "service/stacklimits.go", "stack-limits.json", "version", true, number{Const: "stackLimitsVersion", Current: 1}},
 	{"backup", "backup/store.go", "<stack>/<id>/meta.json", "schema", false, number{Const: "metaSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestReadMetaReadsSchema1WithoutIdentityAndSchema2"}}},
 	{"window", "window/scheduler.go", "window.json", "schema", false, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestWindowFileInFormat1IsReadAndKept"}}},
 	{"window", "window/hostfile.go", "/etc/qhost-deploy/window.json", "schema", true, number{Const: "hostSchema", Current: 1}},

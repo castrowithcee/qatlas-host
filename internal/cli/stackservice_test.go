@@ -37,18 +37,40 @@ func stackHandlers(changes []control.SourceChange, committed *control.SourceComm
 func TestStackServiceCommitsOnlyTheListedChangesOfItsFilesAtTheHead(t *testing.T) {
 	var got control.SourceCommitArgs
 	startFakeService(t, stackHandlers([]control.SourceChange{{Path: "box/compose.yaml"}, {Path: "other/compose.yaml"}}, &got))
-	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml", "box/box.env"}); err != nil {
+	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml", "box/box.env"}, false); err != nil {
 		t.Fatal(err)
 	}
-	if got.Head != fullHead || got.Path != stackRootForTest || !slices.Equal(got.Files, []string{"box/compose.yaml"}) {
+	if got.Head != fullHead || got.Path != stackRootForTest || !slices.Equal(got.Files, []string{"box/compose.yaml"}) || got.ConfirmStacks {
 		t.Fatalf("commit args %+v", got)
+	}
+}
+
+// An older service refuses the confirmation as an argument it does not know; the commit goes on without it.
+func TestStackServiceConfirmsTheStacksOfItsFilesWhereTheServiceKnowsThat(t *testing.T) {
+	for _, older := range []bool{false, true} {
+		var seen []bool
+		h := stackHandlers([]control.SourceChange{{Path: "box/compose.yaml"}}, nil)
+		h[control.SourceCommitCommand] = func(raw json.RawMessage) any {
+			var a control.SourceCommitArgs
+			_ = json.Unmarshal(raw, &a)
+			seen = append(seen, a.ConfirmStacks)
+			if older && a.ConfirmStacks {
+				return control.NewError(control.CodeBadRequest, "the arguments are not valid")
+			}
+			return control.SourceCommitResult{Path: stackRootForTest, Commit: "def"}
+		}
+		startFakeService(t, h)
+		err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}, true)
+		if want := []bool{true, false}[:len(seen)]; err != nil || (len(seen) == 2) != older || !slices.Equal(seen, want) {
+			t.Fatalf("older service %v: %v, confirmed %v", older, err, seen)
+		}
 	}
 }
 
 func TestStackServiceCommitsNothingWhenNoFileChanged(t *testing.T) {
 	var got control.SourceCommitArgs
 	f := startFakeService(t, stackHandlers(nil, &got))
-	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}); err != nil || f.count(control.SourceCommitCommand) != 0 {
+	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}, true); err != nil || f.count(control.SourceCommitCommand) != 0 {
 		t.Fatalf("err %v, commit calls %d", err, f.count(control.SourceCommitCommand))
 	}
 }
@@ -160,7 +182,7 @@ func TestStackServiceCommitsAtTheHeadOfTheWorkingCopyAndReadsItAgainWhenItMoved(
 		return control.SourceCommitResult{Path: stackRootForTest, Commit: "def"}
 	}
 	startFakeService(t, h)
-	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}); err != nil || got.Head != moved || commits != 2 {
+	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}, false); err != nil || got.Head != moved || commits != 2 {
 		t.Fatalf("err %v, commit args %+v after %d commits and %d fetches", err, got, commits, fetches)
 	}
 }
