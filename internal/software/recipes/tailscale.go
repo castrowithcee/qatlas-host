@@ -54,6 +54,12 @@ func tailscaleRecipe() recipe.Recipe {
 			recipe.TailscaleUp{KeySetting: "auth-key", ServerSetting: "login-server"},
 			recipe.Verify{Units: []string{"tailscaled.service"}},
 		},
+		Revision: 1,
+		Corrections: []recipe.Correction{{Revision: 1, Backend: "dnf", Setup: true,
+			Sign: &recipe.Sign{Path: recipe.RepoPath("tailscale"), Text: "/stable/centos/"}, What: recipe.Text{
+				EN: "Tailscale comes from its package source for RHEL instead of the one for CentOS Stream.",
+				DE: "Tailscale kommt aus seiner Paketquelle für RHEL statt aus der für CentOS Stream.",
+			}}},
 	}
 }
 

@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
@@ -50,6 +51,20 @@ func recipeCutHosts() map[string]func(t *testing.T) cutHost {
 			w := newRecipeWorld(t)
 			w.mustApply(ActionRecipeInstall, "demo-tool", "mode=quiet")
 			return recipeCut(w, nil, ActionRecipeConfigure, "demo-tool", "mode=loud")
+		},
+		"recipe.correct": func(t *testing.T) cutHost {
+			w := newRecipeWorld(t)
+			w.mustApply(ActionRecipeInstall, "demo-tool", "mode=loud")
+			w.newRelease(recipe.Correction{}, nil)
+			w.template("# better\nmode = {{.mode}}\n")
+			return recipeCut(w, nil, ActionRecipeCorrect, "demo-tool")
+		},
+		"recipe.correct, a package missing": func(t *testing.T) cutHost {
+			w := newRecipeWorld(t)
+			w.mustApply(ActionRecipeInstall, "demo-tool", "mode=loud")
+			delete(w.installed, "demo-lib")
+			w.newRelease(recipe.Correction{Setup: true}, nil)
+			return recipeCut(w, nil, ActionRecipeCorrect, "demo-tool")
 		},
 		"recipe.remove": func(t *testing.T) cutHost {
 			w := newRecipeWorld(t)
@@ -94,6 +109,12 @@ func stackCutHosts() map[string]func(t *testing.T) cutHost {
 			w.write(demoEnv, handEnv)
 			shown := w.refused(ActionRecipeConfigure, demoStack, "greet=2")
 			return recipeCut(w, f, ActionRecipeConfigure, demoStack, "greet=2", shown[0].Option())
+		},
+		"recipe.correct, stack": func(t *testing.T) cutHost {
+			w := newImageWorld(t)
+			w.recipe.Templates.(fstest.MapFS)["c"].Data = []byte("services:\n  app:\n    image: acme/app:1.5.0\n    command: {{.mode}}\n  job:\n    image: ${JOB}\n")
+			w.newRelease(recipe.Correction{}, nil)
+			return recipeCut(w, currentFake, ActionRecipeCorrect, imageStack)
 		},
 		"recipe.remove, stack": func(t *testing.T) cutHost {
 			w, f := newStackWorld(t)

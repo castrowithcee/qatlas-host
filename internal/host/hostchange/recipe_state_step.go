@@ -40,6 +40,8 @@ type recipeStateInput struct {
 	Packages []string          `json:"packages,omitempty"`
 	Journal  string            `json:"journal"`
 	Settings map[string]string `json:"settings,omitempty"`
+	// Revision is the revision of the recipe that the host has after this change.
+	Revision int `json:"revision,omitempty"`
 	// Files is what this change wrote.
 	Files map[string]recipe.Written `json:"files,omitempty"`
 }
@@ -114,13 +116,14 @@ func applyRecipeState(st recipe.State, c Command) (recipe.State, error) {
 			version = recipeInstalledVersion(c.Argv[3])
 		}
 		return st.With(name, &recipe.Entry{Origin: in.Origin, Version: version,
-			Packages: in.Packages, Settings: in.Settings, Journal: []string{in.Journal}}), nil
+			Packages: in.Packages, Settings: in.Settings, Revision: in.Revision, Journal: []string{in.Journal}}), nil
 	case c.Argv[1] == stateConfigure && len(c.Argv) == 3:
 		e, ok := st.Recipes[name]
 		if !ok {
 			return st, fmt.Errorf("the recipe %s is not in the state file", name)
 		}
-		e.Settings = in.Settings
+		e.Settings, e.Revision = in.Settings, in.Revision
+		e.Packages = append(e.Packages, in.Packages...)
 		e.Journal = append(e.Journal, in.Journal)
 		if n := len(e.Journal) - recipe.MaxJournalIDs; n > 0 {
 			e.Journal = e.Journal[n:]
@@ -234,6 +237,8 @@ func checkRecipeState(verb, name string, in *recipeStateInput) error {
 		return fmt.Errorf("%s lists the recipe %s with the wrong origin", recipeStatePath, name)
 	case verb == stateConfigure && !maps.Equal(got.Settings, in.Settings):
 		return fmt.Errorf("%s holds other settings for %s than the ones set", recipeStatePath, name)
+	case verb != stateDelete && got.Revision != in.Revision:
+		return fmt.Errorf("%s holds another revision of %s than the one set", recipeStatePath, name)
 	}
 	return nil
 }

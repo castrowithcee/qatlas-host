@@ -161,7 +161,7 @@ func switchStatePart(old, target proxy, values map[string]string, files *recipeF
 		return recipePart{}, err
 	}
 	set, err := statePlan(stateSet, target.recipe, "", func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Files: files.marks()}
+		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Revision: files.rec.Revision, Files: files.marks()}
 	}, del)
 	return recipePart{partState, set}, err
 }
