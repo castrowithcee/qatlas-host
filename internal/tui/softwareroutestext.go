@@ -85,8 +85,8 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtCertInternal: "made by the proxy",
 		textRtTargetStack:  "service %s of stack %s, port %d",
 		textRtTargetHost:   "port %d on this host",
-		textRtExplain: "qhost writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks repository. " +
-			"Your compose files are never changed. Routes from labels come from stacks and containers themselves: qhost shows them and leaves them alone.",
+		textRtExplain: "Qatlas Host writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks repository. " +
+			"Your compose files are never changed. Routes from labels come from stacks and containers themselves: Qatlas Host shows them and leaves them alone.",
 		textKeyRtAdd:     "add route",
 		textKeyRtRemove:  "remove route",
 		textKeyRtInstead: "route instead",
@@ -100,10 +100,10 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtChoiceStack: "a service of a stack",
 		textRtChoiceHost:  "a port on this host",
 		textAskRtAddHost:  "Send the requests for %s to port %s on this host?",
-		textRtAddHostNote: "qhost adds the route to its list, writes the file for Traefik and lets the deploy service commit both. The proxy reaches the host on %[1]s, " +
-			"the address of the host in the network %[2]s of the proxy stack. For that qhost opens port %[3]s (tcp) in the firewall (ufw or firewalld) for the network %[2]s only, " +
+		textRtAddHostNote: "Qatlas Host adds the route to its list, writes the file for Traefik and lets the deploy service commit both. The proxy reaches the host on %[1]s, " +
+			"the address of the host in the network %[2]s of the proxy stack. For that Qatlas Host opens port %[3]s (tcp) in the firewall (ufw or firewalld) for the network %[2]s only, " +
 			"with the reason \"reverse proxy route to <domain>\", so the port stays closed to everyone else. It needs ufw or firewalld to be turned on, and the program must listen on that address or on all addresses.",
-		textRtRemoveHostNote: "qhost removes the route from its list and the file it wrote for Traefik. When no other route uses port %[2]d on the host, " +
+		textRtRemoveHostNote: "Qatlas Host removes the route from its list and the file it wrote for Traefik. When no other route uses port %[2]d on the host, " +
 			"it also deletes the firewall rule that let the network %[1]s in on that port.",
 		textFieldRtStack:   "Stack",
 		textHintRtStack:    "The name of the stack, as in the list of stacks.",
@@ -116,9 +116,9 @@ func routesEnglish() map[kittui.TextID]string {
 		textProblemRtPort:  "Enter a port number from 1 to 65535.",
 		textAskRtAdd:       "Send the requests for %s to service %s of stack %s, port %s?",
 		textAskRtRemove:    "Remove the route for %s?",
-		textRtAddNote: "qhost adds the route to its list, writes the file for Traefik and lets the deploy service commit both. Traefik reads the file by itself. " +
+		textRtAddNote: "Qatlas Host adds the route to its list, writes the file for Traefik and lets the deploy service commit both. Traefik reads the file by itself. " +
 			"The stack %[1]s joins the network %[2]s with the proxy, which takes effect only at the next rollout of the stack and of the proxy. Nothing in your compose files or the firewall changes.",
-		textRtRemoveNote: "qhost removes the route from its list and the file it wrote for Traefik. When it was the last route to the stack %[1]s, " +
+		textRtRemoveNote: "Qatlas Host removes the route from its list and the file it wrote for Traefik. When it was the last route to the stack %[1]s, " +
 			"the proxy leaves the network %[2]s at its next rollout. The app and its network stay.",
 	})
 }
@@ -137,8 +137,8 @@ func routesGerman() map[kittui.TextID]string {
 		textRtCertInternal: "vom Proxy erzeugt",
 		textRtTargetStack:  "Dienst %s von Stack %s, Port %d",
 		textRtTargetHost:   "Port %d auf diesem Host",
-		textRtExplain: "qhost schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository der Stacks. " +
-			"Deine Compose-Dateien ändert es nie. Routen aus Labels stammen von den Stacks und Containern selbst: qhost zeigt sie an und lässt sie in Ruhe.",
+		textRtExplain: "Qatlas Host schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository der Stacks. " +
+			"Deine Compose-Dateien ändert es nie. Routen aus Labels stammen von den Stacks und Containern selbst: Qatlas Host zeigt sie an und lässt sie in Ruhe.",
 		textKeyRtAdd:     "Route anlegen",
 		textKeyRtRemove:  "Route entfernen",
 		textKeyRtInstead: "Route stattdessen",
@@ -152,10 +152,10 @@ func routesGerman() map[kittui.TextID]string {
 		textRtChoiceStack: "ein Dienst eines Stacks",
 		textRtChoiceHost:  "ein Port auf diesem Host",
 		textAskRtAddHost:  "Die Anfragen für %s an Port %s auf diesem Host schicken?",
-		textRtAddHostNote: "qhost nimmt die Route in seine Liste auf, schreibt die Datei für Traefik und lässt den Deploy-Dienst beides committen. Der Proxy erreicht den Host unter %[1]s, " +
-			"der Adresse des Hosts im Netz %[2]s des Proxy-Stacks. Dafür öffnet qhost Port %[3]s (tcp) in der Firewall (ufw oder firewalld) nur für das Netz %[2]s, " +
+		textRtAddHostNote: "Qatlas Host nimmt die Route in seine Liste auf, schreibt die Datei für Traefik und lässt den Deploy-Dienst beides committen. Der Proxy erreicht den Host unter %[1]s, " +
+			"der Adresse des Hosts im Netz %[2]s des Proxy-Stacks. Dafür öffnet Qatlas Host Port %[3]s (tcp) in der Firewall (ufw oder firewalld) nur für das Netz %[2]s, " +
 			"mit der Begründung „reverse proxy route to <Domain>“, der Port bleibt für alle anderen zu. ufw oder firewalld muss eingeschaltet sein, und das Programm muss auf dieser Adresse oder auf allen Adressen lauschen.",
-		textRtRemoveHostNote: "qhost entfernt die Route aus seiner Liste und die Datei, die es für Traefik geschrieben hat. Nutzt keine andere Route Port %[2]d auf dem Host, " +
+		textRtRemoveHostNote: "Qatlas Host entfernt die Route aus seiner Liste und die Datei, die es für Traefik geschrieben hat. Nutzt keine andere Route Port %[2]d auf dem Host, " +
 			"löscht es auch die Regel der Firewall, die das Netz %[1]s auf diesem Port eingelassen hat.",
 		textFieldRtStack:   "Stack",
 		textHintRtStack:    "Der Name des Stacks, wie in der Liste der Stacks.",
@@ -168,9 +168,9 @@ func routesGerman() map[kittui.TextID]string {
 		textProblemRtPort:  "Gib eine Portnummer von 1 bis 65535 ein.",
 		textAskRtAdd:       "Die Anfragen für %s an Dienst %s von Stack %s, Port %s schicken?",
 		textAskRtRemove:    "Die Route für %s entfernen?",
-		textRtAddNote: "qhost nimmt die Route in seine Liste auf, schreibt die Datei für Traefik und lässt den Deploy-Dienst beides committen. Traefik liest die Datei selbst. " +
+		textRtAddNote: "Qatlas Host nimmt die Route in seine Liste auf, schreibt die Datei für Traefik und lässt den Deploy-Dienst beides committen. Traefik liest die Datei selbst. " +
 			"Der Stack %[1]s tritt dem Netz %[2]s mit dem Proxy bei, das wirkt erst beim nächsten Rollout des Stacks und des Proxys. An deinen Compose-Dateien und der Firewall ändert sich nichts.",
-		textRtRemoveNote: "qhost entfernt die Route aus seiner Liste und die Datei, die es für Traefik geschrieben hat. War es die letzte Route zum Stack %[1]s, " +
+		textRtRemoveNote: "Qatlas Host entfernt die Route aus seiner Liste und die Datei, die es für Traefik geschrieben hat. War es die letzte Route zum Stack %[1]s, " +
 			"verlässt der Proxy das Netz %[2]s bei seinem nächsten Rollout. Die App und ihr Netz bleiben.",
 	})
 }

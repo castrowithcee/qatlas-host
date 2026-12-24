@@ -1,18 +1,17 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
-      ─────────────────────────────────────────────────────────────                                                     
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
+      ───────────────────────────────────────────────────────────────────                                               
   ▾ ■ Users (3)                                                                                                         
->     ada        1000   yes                 yes     unknown                                                             
-      ben        1001   yes, without qhost  no      unknown                                                             
-      cleo       1002   no                  no      unknown  media                                                      
+>     ada        1000   yes                       yes     unknown                                                       
+      ben        1001   yes, without Qatlas Host  no      unknown                                                       
+      cleo       1002   no                        no      unknown  media                                                
   ▾ ■ System accounts (3)                                                                                               
-      root       0      no                  no      unknown                                                             
-      daemon     1      no                  no      unknown                                                             
-      nobody     65534  no                  no      unknown                                                             
-                                                                                                                        
+      root       0      no                        no      unknown                                                       
+      daemon     1      no                        no      unknown                                                       
+      nobody     65534  no                        no      unknown                                                       
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -33,8 +32,9 @@
 │ Home: /home/ada                                                                                                      │
 │ Primary group: ada                                                                                                   │
 │ Further groups: -                                                                                                    │
-│ Access: administrator with access to qhost                                                                           │
+│ Access: administrator with access to Qatlas Host                                                                     │
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ] 
+[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]  
+[ k actions ]                                                                                                        1/6

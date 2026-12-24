@@ -57,7 +57,7 @@ func stdinIsTerminal() bool {
 	return ok && isTerminal(f)
 }
 
-// loadHostProposal reads an open proposal of the kind host-change from the host service and decodes its content
+// loadHostProposal reads an open proposal of a kind of hostChangeKind from the host service and decodes its content
 // strictly.
 func loadHostProposal(c *cobra.Command, state *notRunning, id string) (control.ProposalShowResult, control.ProposalHostChange, error) {
 	var res control.ProposalShowResult
@@ -72,7 +72,7 @@ func loadHostProposal(c *cobra.Command, state *notRunning, id string) (control.P
 		return res, content, runInstead(id)
 	}
 	reject := "Reject it with 'sudo qhost proposal reject " + plainText(id) + "'."
-	if res.Kind != control.ProposalKindHostChange {
+	if !hostChangeKind(res.Kind) {
 		return res, content, usageFailure("the proposal is of the kind "+shortText(res.Kind)+", not "+control.ProposalKindHostChange, reject)
 	}
 	dec := json.NewDecoder(bytes.NewReader(res.Content))
@@ -113,7 +113,7 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 		return changed()
 	}
 	check := hostproposal.New(changeEnv.registry())
-	keys, err := check.Check(content.Action, content.Args, content.Keys)
+	keys, err := checkHostProposal(check, first, content)
 	if err == nil && !slices.Equal(keys, content.Keys) {
 		err = errors.New("its SSH keys are not in canonical form")
 	}
@@ -316,9 +316,8 @@ func hostChangeFields(program *cobracli.Program, res control.ProposalShowResult)
 	for i := range details {
 		details[i] = text(format, details[i])
 	}
-	return []output.Field{
-		{Name: "sentence", Value: text(format, plan.Sentence)},
-		{Name: "commands", Value: listValueSep(program.Format(), commands, "; ")},
-		{Name: "ssh_keys", Value: listValueSep(program.Format(), details, "; ")},
-	}
+	return append(deviceProposalFields(format, res.Kind, content.Args),
+		output.Field{Name: "sentence", Value: text(format, plan.Sentence)},
+		output.Field{Name: "commands", Value: listValueSep(program.Format(), commands, "; ")},
+		output.Field{Name: "ssh_keys", Value: listValueSep(program.Format(), details, "; ")})
 }

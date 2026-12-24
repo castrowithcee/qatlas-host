@@ -1,4 +1,4 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -6,10 +6,10 @@
                                                                                                                         
   Yes looks at the folder once more and makes the changes listed below only if its list is unchanged. The folder belongs
   to the engine rootless:alice. Containers of these stacks already run, so deploying would create duplicate containers  
-  and take their ports twice. qhost only warns.                                                                         
+  and take their ports twice. Qatlas Host only warns.                                                                   
                                                                                                                         
     folder: /srv/files-example                                                                                          
-    case: files (files without a repository; a first commit takes the listed files)                                     
+    case: files (files without a repository: a first commit takes the listed files)                                     
     engine: rootless:alice                                                                                              
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
@@ -34,7 +34,7 @@
   Changes after yes                                                                                                     
     A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a 
     local stack folder.                                                                                                 
-    A .gitignore is created with the 2 paths left out in a block marked by qhost, and the first commit holds it. No     
-    other file in the folder is written.                                                                                
+    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and the first commit holds it.  
+    No other file in the folder is written.                                                                             
     3 paths get the group of the service account with group write; the owner stays                                      
 [ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                   ↑/↓ scroll  35/36

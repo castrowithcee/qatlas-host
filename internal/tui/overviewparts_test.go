@@ -97,12 +97,14 @@ func selectKey(t *testing.T, m *Model, key string) {
 	m.ov.pick(i)
 }
 
-func TestEnterOnACardOfTheLoadOpensMonitoring(t *testing.T) {
-	m := loadModel(t, wideWidth)
-	selectKey(t, m, "card:usage:memory")
-	send(m, "enter")
-	if m.tabArea() != areaMonitoring || m.sys.page != pageResources {
-		t.Fatalf("area %s, page %s", m.tabArea(), m.sys.page)
+func TestEnterOnACardOfTheLoadOpensItsChart(t *testing.T) {
+	for card, metric := range map[string]string{"memory": "memory", "load": metricLoad, "fs:/srv/example": "disk"} {
+		m := loadModel(t, wideWidth)
+		selectKey(t, m, "card:usage:"+card)
+		send(m, "enter")
+		if m.tabArea() != areaMonitoring || m.sys.page != pageUsage || m.sys.use.shownMetric() != metric {
+			t.Errorf("%s: area %s, page %s, value %s", card, m.tabArea(), m.sys.page, m.sys.use.shownMetric())
+		}
 	}
 }
 

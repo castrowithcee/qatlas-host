@@ -1,0 +1,40 @@
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+ [Overview]Host Security Backups Monitoring Software +3›
+  (Overview)  Proposals                                 
+────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────
+> Host service    reachable                             
+  Proposals       -                                     
+  Monitoring ───────────────────────────────────────────
+╭─ CPU ──────────╮ ╭─ Load ─────────╮ ╭─ Memory ───────╮
+│      42 %      │ │      1.00      │ │      25 %      │
+│                │ │    4 cores     │ │  2.0/8.0 GiB   │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Swap ───────────────────╮ ╭─ /srv/example ──────────╮
+│            -             │ │          95 %           │
+│                          │ │     95.0/100.0 GiB      │
+╰──────────────────────────╯ ╰─────────────────────────╯
+  Deployment ───────────────────────────────────────────
+╭─ Running ──────╮ ╭─ Stopped ──────╮ ╭─ Paused ───────╮
+│       3        │ │       1        │ │       1        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Findings ─────╮ ╭─ Updates ──────╮ ╭─ Unhealthy ────╮
+│       3        │ │       2        │ │       0        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Proposals ──────────────────────────────────────────╮
+│                          0                           │
+╰──────────────────────────────────────────────────────╯
+  Services                                              
+  Deploy service  reachable                             
+  Attention                                             
+  photo-album     rollback                              
+  demo-stack      ⚠ warnings                            
+  wiki            ⚠ warnings                            
+  mail-relay      ⚠ stopped outside qhost since 10-29   
+                  16:40                                 
+  Recent runs                                           
+  web-shop        10-30 15:00  running                  
+  demo-stack      10-30 14:02  succeeded                
+  web-shop        10-30 12:00  rolled back              
+[ enter open ] [ esc back ] [ m menu ] [ R reload ]     
+[ q quit ] [ ? help ] [ k actions ]                     

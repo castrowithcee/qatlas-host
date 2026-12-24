@@ -1,8 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  No credentials stored; qhost works anonymously. n adds one.                                                           
+  No credentials stored. Registries and GitHub are queried without login. n adds one.                                   
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add ] [ d remove ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ choose
+[ n add ] [ d remove ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                         

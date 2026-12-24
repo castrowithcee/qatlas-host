@@ -178,10 +178,10 @@ func TestProposalKindMappingCoversEveryKind(t *testing.T) {
 	}
 	for _, k := range proposalKinds(t) {
 		// The kind command has no changing command line: it only ever runs through proposal run. The kinds of a handover
-		// come from control stations alone, so no command line may send an agent to them.
-		handover := slices.Contains(control.HandoverProposalKinds(), k)
-		if k != control.ProposalKindCommand && slices.Contains(mapped, k) == handover {
-			t.Errorf("kind %s: a kind of a handover %v, with a command line in proposalKindOf %v", k, handover, !handover)
+		// and that of a device come from control stations alone, so no command line may send an agent to them.
+		station := k == control.ProposalKindStationDevice || slices.Contains(control.HandoverProposalKinds(), k)
+		if k != control.ProposalKindCommand && slices.Contains(mapped, k) == station {
+			t.Errorf("kind %s: only from a control station %v, with a command line in proposalKindOf %v", k, station, !station)
 		}
 	}
 }

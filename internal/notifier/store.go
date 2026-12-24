@@ -22,7 +22,7 @@ const (
 	// (PatchKey) next to the variables; number 1 is still read, its keys are all variables.
 	fileSchema = 2
 	// settingsSchema is the format number of notify.json.
-	settingsSchema = 9
+	settingsSchema = 10
 	maxSeen        = 4096
 )
 
@@ -33,9 +33,9 @@ var (
 )
 
 // fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
-// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available, format 5 no resource-limit-near, format 6 no recurring-failure, format 7 no own look of an email, format 8 no proposal-submitted; see upgradeDoc. Only the
+// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available, format 5 no resource-limit-near, format 6 no recurring-failure, format 7 no own look of an email, format 8 no proposal-submitted, format 9 no stopped-outside; see upgradeDoc. Only the
 // newest format is written.
-var fileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8}
+var fileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9}
 
 // seenOlder are the older numbers of notify-updates.json that are still read.
 var seenOlder = []int{1}
@@ -266,7 +266,7 @@ func CheckFormat(stateDir string) error {
 // that selected failed also selects not-ready and ready; from format 2 a channel that selected update-available
 // also selects check-failed; from format 3 every channel has send_logs off; from format 4 every channel that
 // selected update-available also selects patch-available; from format 5 every channel that selected container-failed
-// also selects resource-limit-near, and from format 6 also recurring-failure. A channel that selected something else, or nothing,
+// also selects resource-limit-near, from format 6 also recurring-failure and from format 9 also stopped-outside. A channel that selected something else, or nothing,
 // is left as it is. The quiet time of format 4 and 5 is dropped when a channel is read, see Channel.UnmarshalJSON. A later format adds its step as one more call below.
 func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 1 {
@@ -302,6 +302,11 @@ func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 8 {
 		// Only proposal-submitted is new, and no channel gets it without selecting it.
 		d.Schema = 9
+	}
+	if d.Schema == 9 {
+		// Until this format a stop outside qhost was sent as a container failure.
+		d = addEventsFor(d, EventContainerFailed, EventStoppedOutside)
+		d.Schema = 10
 	}
 	return d
 }

@@ -143,7 +143,7 @@ func TestSSHPortFinishIsOfferedOnlyAfterTheConfirmationFromTheNewPort(t *testing
 
 func TestSSHPortFinishIsNotOfferedFromAnotherLoginOrWhileWaiting(t *testing.T) {
 	m, _ := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 0), nil)
-	if s := flat(m.render()); strings.Contains(s, "finish port change") || !strings.Contains(s, "open qhost in an SSH login that came in on the new port") {
+	if s := flat(m.render()); strings.Contains(s, "finish port change") || !strings.Contains(s, "open Qatlas Host in an SSH login that came in on the new port") {
 		t.Fatalf("finish offered from a login on no listed port:\n%s", s)
 	}
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}

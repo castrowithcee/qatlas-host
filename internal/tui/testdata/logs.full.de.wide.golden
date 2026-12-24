@@ -1,6 +1,6 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups  [Überwachung]  Software   Netzwerk   Deployment   Plattform                 
-  (Logs)  Alarme                                                                                                        
+   Auslastung  (Logs)  Alarme                                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle, seit: 24h, bis: jetzt, Text: -.        
   Gelesen mit: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 --output json             
@@ -37,4 +37,4 @@
 │ im Log des Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ f Filter ] [ N nächste Seite ] [ esc Zusammenfassung ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ]          
-[ ? Hilfe ] [ k Aktionen ]                                                                            ↑/↓ Auswählen  1/2
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/2

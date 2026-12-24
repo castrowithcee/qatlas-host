@@ -10,7 +10,7 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 
 - qhost profile template prints a commented template to fill in, in English or German (--language de).
 - qhost profile list names the profiles that come with qhost: the base secure-base and the roles web-host-traefik and web-host-caddy. qhost profile show <name> prints one as a file to change. The first setup offers them too, once an administrator exists.
-- qhost profile check <file> says per entry whether it fits, differs from this host, does not fit the format or is valid but not supported yet. Only updates is compared with the host today. No network, no sudo, nothing changes.
+- qhost profile check <file> says per entry whether it fits, differs from this host, does not fit the format or is valid but not supported yet. Updates, recipes and purpose areas are compared with the host. No network, no sudo, nothing changes.
 - qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
 - qhost profile compare shows where the host differs from it, with the change that fixes each difference. sudo qhost profile apply runs those changes after --confirm.
 - qhost profile source takes profiles from a Git repository, with a remote over SSH or as a folder on this host. A new state shows up as a deviation and is taken only by a person.
@@ -39,12 +39,15 @@ Building blocks of format 1 (each is an entry of the file):
 - updates: automatic, whether security updates are installed automatically.
 - recipes: a list of recipe names, as qhost software list shows them. check and the first setup refuse a name this version of qhost does not know and name it.
 - areas: a list of purpose areas to show; deploy is the only one today.
-qhost checks the format of all of them. A block is supported once qhost can read the actual state of the host and plan the change; today that is updates, whose change is updates.auto-setup: security updates only, no restart, at the place Updates of the host of the schedule. qhost has no action that turns automatic updates off, so automatic: false on a host that has them on is only shown. check shows every other valid entry as not-supported-yet.
+qhost checks the format of all of them. A block is supported once qhost can read the actual state of the host and plan the change; today these are updates, recipes and areas. check shows every other valid entry as not-supported-yet.
+- updates changes with updates.auto-setup: security updates only, no restart, at the place Updates of the host of the schedule. qhost has no action that turns automatic updates off, so automatic: false on a host that has them on is only shown.
+- recipes means at least these: a missing recipe is installed (recipe.install) and a tool that is there without qhost is taken over (recipe.take-over). Other recipes on the host are left alone and are no difference. A recipe that needs a setting or a secret has no step; set it up under Software > Recipes. A container recipe also sets the deploy service up where it is missing, which the confirmation names. Taking over a tool is always confirmed by a person and is never a proposal of an agent.
+- areas means at least these: a named purpose area that is off is switched on (area.on), and no area is ever switched off. On a host without a deploy service the step sets it up first, which needs Docker; without Docker the difference has no step, and the recipe docker comes first. Undo puts the choice back and keeps the deploy service and all data.
 A one-time setup file is applied by the first setup: sudo qhost setup --file <file>, or p on its page with the text pasted, checks the file against the host, shows per entry what fits and every change with its commands, runs what fits after one confirmation (recipes are installed, taken over where the tool is there already, or kept where qhost leads them) and lists the rest with where to do it in qhost (see qhost setup --help).
 
 Checking:
 - qhost profile check [file] reads the file or standard input (up to 64 KiB) and prints entry, status and message. The status is fits, differs (valid, but the host is not as the entry wants, with what differs), not-read (the state of the host could not be read), does-not-fit or not-supported-yet. An unknown entry or field, a field given twice, anchors, and several YAML documents do not fit. Exit code 1 if an entry does not fit, 0 when the host only differs.
-- The check reads the text and, for updates, the state of the host from the package manager and systemd. It uses no network, needs no sudo and changes nothing. A message names the field, never a value from the file.
+- The check reads the text and, for updates, recipes and areas, the state of the host. It uses no network, needs no sudo and changes nothing. A message names the field, never a value from the file.
 - --setup reads the file as a one-time setup file, the only kind that may hold the password of the admin in plain text. The password is checked for its form only, never stored and never printed. Without --setup a password does not fit. Do not keep or share a file with a password.
 
 Layers:
@@ -52,7 +55,7 @@ Layers:
 - sudo qhost profile assign <layer> [file] checks the file (or standard input) as a stored profile, so a password does not fit, and writes it as the profile of the layer in /etc/qhost/profile, replacing the one the layer has. A file that does not fit is refused and nothing is written. sudo qhost profile unassign <layer> removes it. Both show the sentence and the commands first and change nothing without --confirm (exit code 2), run as the host change profile.assign and profile.unassign (qhost help host-admin) with journal and undo, and the Profiles page of Platform in the interface does the same. An agent may propose unassign but never assign.
 - The files are base.yaml, role.yaml and deviation.yaml in /etc/qhost/profile, owned like the other configuration of the host service and readable by the administrators in the group qhost. A host without an assigned profile has no wanted state, and nothing changes for it.
 - Merging works per building block: a higher layer (deviation above role above base) that holds a block replaces it as a whole, nothing of the lower block stays, not even a list entry. So every block comes from exactly one layer. qhost profile show and the Profiles page list each block with its layer and wanted value; --output json gives value as the structure itself.
-- How a list reads, for the comparison with the host: the ports of the firewall mean exactly these ports, everything else is closed. A list of recipes means at least these recipes, and qhost never removes a recipe because a profile does not name it.
+- How a list reads, for the comparison with the host: the ports of the firewall mean exactly these ports, everything else is closed. A list of recipes or of purpose areas means at least these, and qhost never removes a recipe or switches an area off because a profile does not name it.
 - An assigned profile changes nothing on the host by itself. qhost compares it with the host and changes something only after a confirmation.
 
 Comparing and applying:
@@ -60,7 +63,8 @@ Comparing and applying:
 - The host service makes the same comparison without root every 15 minutes and after each change of the host. While something differs, the Overview names it, and the Profiles page of Platform compares anew when it opens. Without an assigned profile the host is not read and nothing is shown.
 - A difference without a step is only shown: qhost has no action for it, or someone else leads that setup, such as the firewall of a control panel. qhost then leaves it alone.
 - sudo qhost profile apply [block] runs the steps, all or those of one building block. It shows every sentence and command first and changes nothing without --confirm (exit code 2). Each step is its own change with journal and undo (qhost help host-admin); the first that does not stand ends the run. On the Profiles page, e asks for the next difference and runs it the same way.
-- An agent may compare and propose a step: the steps in the JSON output name the action and its arguments (qhost help proposals). A person decides about it like about every proposal.
+- Applying a profile removes nothing and switches nothing off.
+- An agent may compare and propose a step, except taking over a tool, which only a person confirms: the steps in the JSON output name the action and its arguments (qhost help proposals). A person decides about it like about every proposal.
 
 Profile source:
 - One Git repository per host can be the source of profiles, for an admin with many hosts. sudo qhost profile source set <ssh-url or folder> sets it, sudo qhost profile source remove ends it. A host without one is not affected in any way.

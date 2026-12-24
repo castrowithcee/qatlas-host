@@ -16,11 +16,11 @@ const (
 	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event,
 	// number 2 no change-taken-back, number 3 no oom-killed, service-failed and service-recovered, number 4 none of
 	// the security events, number 5 no backup events, number 6 no resource events and number 7 no security-alert,
-	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted and number 13 no station-action; all are still read, see upgradeHostDoc, and only the newest is written.
-	hostSettingsSchema = 14
+	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted and number 13 no station-action and number 14 no stopped-outside; all are still read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 15
 )
 
-var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}
+var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}
 
 // The events each format added to the channels of the host.
 var (
@@ -133,13 +133,21 @@ func upgradeHostDocFrom10(d settingsDoc, had []string) settingsDoc {
 	if d.Schema == 13 {
 		d.Channels, d.Schema = withHostEvents(d.Channels, append(had, EventRecurringFailure), format14Events...), 14
 	}
+	if d.Schema == 14 {
+		// Not only for a channel with every event: until now a stop outside qhost came as a container failure.
+		d = addEventsFor(d, EventContainerFailed, EventStoppedOutside)
+		d.Schema = 15
+	}
 	return d
 }
 
 // eventsBeforeFormat10 are the events of the instances before format 10, the ones a channel with every event selected;
-// formats 10 and 11 added one each, format 11 recurring-failure. An opt-in event is never one of them.
+// formats 10 and 11 added one each, format 11 recurring-failure, and format 15 added stopped-outside. An opt-in event
+// is never one of them.
 func eventsBeforeFormat10() []string {
-	return slices.DeleteFunc(defaultEvents(AllEvents), func(e string) bool { return slices.Contains(format10Events, e) || e == EventRecurringFailure })
+	return slices.DeleteFunc(defaultEvents(AllEvents), func(e string) bool {
+		return slices.Contains(format10Events, e) || e == EventRecurringFailure || e == EventStoppedOutside
+	})
 }
 
 // withHostEvents gives the events in add to every channel that selected every event of had, which is what a channel

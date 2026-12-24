@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
 >  Rezepte  (Routen)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -13,9 +13,9 @@
                                                                                                                         
                                                                                                                         
   the stacks could not be read: no answer                                                                               
-  qhost schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository der  
-  Stacks. Deine Compose-Dateien ändert es nie. Routen aus Labels stammen von den Stacks und Containern selbst: qhost    
-  zeigt sie an und lässt sie in Ruhe.                                                                                   
+  Qatlas Host schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository
+  der Stacks. Deine Compose-Dateien ändert es nie. Routen aus Labels stammen von den Stacks und Containern selbst:      
+  Qatlas Host zeigt sie an und lässt sie in Ruhe.                                                                       
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ n Route anlegen ] [ d Route entfernen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]           
+[ n Route anlegen ] [ d Route entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]           
+[ k Aktionen ]                                                                                                          

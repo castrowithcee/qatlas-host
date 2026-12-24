@@ -1,12 +1,12 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   SERVICE             STATE    AT BOOT      DESCRIPTION                                                                 
-  ─────────────────────────────────────────────────────────────────────────────────────                                 
+  ───────────────────────────────────────────────────────────────────────────────────────────                           
 > demo-batch.service  failed   when needed  Demo nightly batch job                                                      
   demo-web.service    running  yes          Demo web server                                                             
-  qhost-hook.service  running  yes          managed by qhost, Webhook receiver of qhost                                 
+  qhost-hook.service  running  yes          managed by Qatlas Host, Webhook receiver of qhost                           
   ssh.service         running  yes          OpenBSD Secure Shell server                                                 
   demo-idle.service   stopped  no           Demo idle service                                                           
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ s start ] [ ctrl+r restart ] [ enter open ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  
+[ s start ] [ ctrl+r restart ] [ enter open ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]   
+[ k actions ]                                                                                                        1/5

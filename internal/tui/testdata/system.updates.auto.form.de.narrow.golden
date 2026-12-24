@@ -1,11 +1,11 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
   Automatische Updates                                                          
                                                                                 
-Der Host installiert Updates von selbst zur Zeit des Zeitplans. qhost richtet   
-das ein oder übernimmt, was schon da ist.                                       
+Der Host installiert Updates von selbst zur Zeit des Zeitplans. Qatlas Host     
+richtet das ein oder übernimmt, was schon da ist.                               
                                                                                 
                              ╔═════════════════════════════════════════════════╗
 > Installieren               ║ nur Sicherheitsupdates                        ▾ ║

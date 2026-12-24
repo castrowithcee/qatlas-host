@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
   Overview Host Security[Backups]Monitoring Software Network Deployment Platform
    Targets  (Regular backup)  Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   01234567  web   2026-03-02 01:00  -        -                                  
                                                                                 
 [ E switch on ] [ b browse ] [ F restore files ] [ s restore stack ]            
-[ P compare ] [ B run now ] [ D switch off ] [ q quit ] [ ? help ] [ k actions ]
+[ P compare ] [ B run now ] [ esc back ] [ ? help ] [ k actions ]               

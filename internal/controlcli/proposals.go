@@ -198,7 +198,9 @@ var coupledRefusals = map[string]refusal{
 	control.CodeCoupledTimeout:     {code: output.CodeUnreachable, next: "Nothing was proposed or withdrawn. Run the command again in a moment."},
 	control.CodeHostKeyMismatch: {code: output.CodeAuth, next: "Check that host before you trust it; something else may answer there. " +
 		"If its key changed on purpose, couple again. " + coupleAgain},
-	control.CodeCoupledRejected:    {code: output.CodeAuth, next: "The access of this host was removed there. " + coupleAgain},
+	control.CodeCoupledRejected: {code: output.CodeAuth, next: "The access of this host was removed there. " + coupleAgain},
+	control.CodeCoupledWaiting: {code: output.CodePermission, next: "An administrator of that host has to apply the proposal for this control station first. " +
+		"'qhost control hosts' shows how it stood."},
 	control.CodeCoupledInvalid:     {code: output.CodeRuntime, next: "Check the version and the state of qhost on that host with 'qhost doctor' there, then run the command again."},
 	control.CodeCoupledUnsupported: {code: output.CodeRuntime, next: "Update qhost on that host, then run the command again."},
 	control.CodeOrderInvalid:       {code: output.CodeRuntime, next: "Nothing ran. Check both versions of qhost and the key of this station ('qhost control rekey')."},

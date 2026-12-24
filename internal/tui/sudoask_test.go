@@ -104,16 +104,16 @@ func TestContainerActionWithoutRootFailuresAreUnderstandable(t *testing.T) {
 		name, report, stderr, want string
 		exit                       string
 	}{
-		{name: "prompt cancelled", exit: "130", want: "The run was interrupted before qhost answered. If the password prompt was cancelled, nothing was changed."},
+		{name: "prompt cancelled", exit: "130", want: "The run was interrupted before Qatlas Host answered. If the password prompt was cancelled, nothing was changed."},
 		{name: "wrong password", exit: "1", stderr: "Sorry, try again.\nsudo: 3 incorrect password attempts",
 			want: "sudo did not run it: the password was wrong or this account may not use sudo. Nothing was changed."},
-		{name: "prompt interrupted", exit: "1", stderr: "sudo: a password is required", want: "The run was interrupted before qhost answered."},
+		{name: "prompt interrupted", exit: "1", stderr: "sudo: a password is required", want: "The run was interrupted before Qatlas Host answered."},
 		{name: "command failed", exit: "1", stderr: "qhost: not-found: no such container\nList the containers with 'qhost container list'.",
-			want: "qhost reported: no such container"},
+			want: "Qatlas Host reported: no such container"},
 		{name: "run active", exit: "1", stderr: "qhost: conflict: a run of stack demo-stack is active",
-			want: "qhost reported: a run of stack demo-stack is active"},
+			want: "Qatlas Host reported: a run of stack demo-stack is active"},
 		{name: "no answer", exit: "3", want: "The command ended with exit code 3 and no answer."},
-		{name: "unreadable answer", report: "not json", want: "The answer of qhost could not be read."},
+		{name: "unreadable answer", report: "not json", want: "The answer of Qatlas Host could not be read."},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := containersBackend()
@@ -304,7 +304,7 @@ func TestSudoWithInputTellsHeldPasswordFromInterruptedPrompt(t *testing.T) {
 			return func() tea.Msg { return fn(abort) }
 		}
 		send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
-		contains(t, m, "The run was interrupted before qhost answered.")
+		contains(t, m, "The run was interrupted before Qatlas Host answered.")
 		if len(f.bgs) != 0 {
 			t.Fatalf("the command ran after the password check failed: %v", f.bgs)
 		}

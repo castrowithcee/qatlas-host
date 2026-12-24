@@ -1,11 +1,11 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
-│ Wer sie führt: qhost kann sie führen                                                                                 │
+│ Wer sie führt: Qatlas Host kann sie führen                                                                           │
 │ Regeln: gelesen                                                                                                      │
 │ Docker nutzt: Docker ist nicht installiert                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

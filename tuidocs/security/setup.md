@@ -24,7 +24,7 @@ Once the steps above are done, the setup goes on with further basics, one step p
 7. **Restore from a backup:** offered only on a server without a connected backup target. {enter} leads to Backups > Restore a host, which brings an old server back onto this one. Leave it out with {skip} on a new server.
 8. **Automatic security updates:** security updates only, no restart, at the time of the schedule (`updates.auto-setup`). qhost installs the system package for it if it is missing. Host > Updates changes this later.
 9. **fail2ban:** blocks addresses that fail to log in again and again (`recipe.install fail2ban`, defaults of the recipe). It does not apply where fail2ban or CrowdSec runs already, and not without apt. The settings are under Software.
-10. **Parts of qhost:** tick the parts this host uses, Deployment and Control. Hiding removes and stops nothing. Showing Deployment on a host without the deploy service goes on with its setup. The choice is the one of `qhost area`.
+10. **Parts of Qatlas Host:** tick the parts this host uses, Deployment and Control. Hiding removes and stops nothing. Showing Deployment on a host without the deploy service goes on with its setup. The choice is the one of `qhost area`.
 
 The setup ends with the list of what is still open and where to do it, and points to regular backups (Backups) and the VPN (Network > VPN), which are not part of it.
 

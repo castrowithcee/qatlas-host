@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@ This user has running processes. Locking keeps them running until they end.
 > Running sessions ║ keep them open                                          ▾ ║
                    ╚═══════════════════════════════════════════════════════════╝
                    keep them open, or end all processes of the user after the   
-                   lock; ending cannot be undone                                
+                   lock: ending cannot be undone                                
                                                                                 
                                                                                 
                                                                                 

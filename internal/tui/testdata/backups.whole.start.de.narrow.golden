@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ enter Stand lesen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
-[ k Aktionen ]                                                     ↑/↓ Auswählen
+[ enter Stand lesen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]   
+[ ? Hilfe ] [ k Aktionen ]                                                      

@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring[Software]Network Deployment Platform
    Recipes  (Routes)                                                            
 ────────────────────────────────────────────────────────────────────────────────
@@ -16,9 +16,9 @@
 │ Labels of legacy/web. Found in: running container legacy-web-1               │
 │ Rule: Host(`legacy.example.org`)                                             │
 │ · the label traefik.enable=true is missing                                   │
-│ You can add a route in qhost instead.                                        │
+│ You can add a route in Qatlas Host instead.                                  │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   the stacks could not be read: no answer                                       
                                                                                 
-[ n add route ] [ enter route instead ] [ m menu ] [ R reload ] [ q quit ]      
-[ ? help ] [ k actions ]                                              ↑/↓ choose
+[ n add route ] [ enter route instead ] [ esc back ] [ m menu ] [ R reload ]    
+[ q quit ] [ ? help ] [ k actions ]                                             

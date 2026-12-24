@@ -67,6 +67,10 @@ type Event struct {
 	// found.
 	Kind, Container string
 	Since, Time     time.Time
+	// Stopped are the containers of EventStoppedOutside, or the services of unknown ones; WholeStack says nothing of the
+	// stack is left running.
+	Stopped    []string
+	WholeStack bool
 	// Restarted is set on a recovery that followed a restart by the repair.
 	Restarted bool
 	// Attempts is how many restarts did not help, for EventRecoveryFailed.
@@ -167,6 +171,9 @@ type body struct {
 	// Issue is set on security-alert and security-finding, Report on security-report.
 	Issue  *SecurityFinding `json:"issue,omitempty"`
 	Report *SecurityReport  `json:"report,omitempty"`
+	// Stopped and WholeStack are set on stopped-outside.
+	Stopped    []string `json:"stopped,omitempty"`
+	WholeStack bool     `json:"whole_stack,omitempty"`
 	// The containers that were not ready before a rollback, and how many more were left out.
 	Findings     []Finding `json:"findings,omitempty"`
 	FindingsMore int       `json:"findings_more,omitempty"`
@@ -396,6 +403,8 @@ func webhookBody(ev Event) body {
 		case EventRecoveryFailed:
 			b.At, b.Attempts = utc(ev.Time), ev.Attempts
 		}
+	default:
+		stoppedOutsideBody(&b, ev)
 	}
 	return b
 }

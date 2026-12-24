@@ -1,10 +1,10 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der notierte Fortschritt der Wiederherstellung ist unbrauchbar.                                                       
                                                                                                                         
-  qhost meldet: the progress of the guided restore cannot be used: it is damaged                                        
+  Qatlas Host meldet: the progress of the guided restore cannot be used: it is damaged                                  
                                                                                                                         
   Verwirf ihn und beginne neu. Was wiederhergestellt ist, bleibt, und jeder Schritt findet heraus, was noch fehlt.      
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ d Fortschritt verwerfen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]            ↑/↓ Auswählen
+[ d Fortschritt verwerfen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          

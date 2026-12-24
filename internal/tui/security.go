@@ -230,14 +230,14 @@ func (m *Model) securityHints() []kittui.Hint {
 	return hints
 }
 
-func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) securityFooter(common []kittui.Hint) []kittui.Hint {
 	if m.sec.page == secAnomalies {
-		return m.anomaliesFooter(common, nav)
+		return m.anomaliesFooter(common)
 	}
 	if m.bansShown() {
-		return m.bansFooter(common, nav)
+		return m.bansFooter(common)
 	}
-	return append(append(m.securityHints(), common...), nav...)
+	return append(m.securityHints(), common...)
 }
 
 func (m *Model) securityButtons() []kittui.Hint {

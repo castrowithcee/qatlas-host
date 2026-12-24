@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung[Software]Netzwerk Deployment Plattform
    Rezepte  (Routen)                                                            
 ────────────────────────────────────────────────────────────────────────────────
@@ -16,9 +16,9 @@
 │ Labels von legacy/web. Gefunden in: laufender Container legacy-web-1         │
 │ Regel: Host(`legacy.example.org`)                                            │
 │ · das Label traefik.enable=true fehlt                                        │
-│ Du kannst stattdessen eine Route in qhost anlegen.                           │
+│ Du kannst stattdessen eine Route in Qatlas Host anlegen.                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   the stacks could not be read: no answer                                       
                                                                                 
-[ n Route anlegen ] [ enter Route stattdessen ] [ m Menü ] [ R Neu laden ]      
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen
+[ n Route anlegen ] [ enter Route stattdessen ] [ esc Zurück ] [ m Menü ]       
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        

@@ -165,7 +165,7 @@ func TestRoutesSaysWhyAndWhatTheMarkedRowOffers(t *testing.T) {
 		offer bool
 	}{
 		"wiki.example.org":   {[]string{"Labels of wiki/web. Found in: running container wiki-web-1", "Traefik sends the requests"}, false},
-		"legacy.example.org": {[]string{"the label traefik.enable=true is missing", "add a route in qhost instead", "route instead"}, true},
+		"legacy.example.org": {[]string{"the label traefik.enable=true is missing", "add a route in Qatlas Host instead", "route instead"}, true},
 		"files.example.org":  {[]string{"Traefik takes the lowest, 80"}, true},
 		"blog.example.org":   {[]string{"Labels of blog/web"}, false},
 	} {
@@ -241,7 +241,7 @@ func TestEveryReasonOfLabelsHasATextInBothLanguages(t *testing.T) {
 		en, de := english[reasonID(c)], german[reasonID(c)]
 		places := strings.Count(routefound.Template(c), "%s")
 		for _, s := range []string{en, de} {
-			if s == "" || strings.Count(s, "%s") != places || strings.Contains(s, ";") || strings.Contains(s, "qhost ") && strings.Contains(s, "'") {
+			if s == "" || strings.Count(s, "%s") != places || strings.Contains(s, ";") || strings.Contains(s, "qhost") {
 				t.Errorf("%s: %q", c, s)
 			}
 		}
@@ -304,7 +304,7 @@ func TestRoutesRemovesTheMarkedRouteAfterAsking(t *testing.T) {
 		t.Fatal("route not in the list")
 	}
 	send(m, "d")
-	contains(t, m, "Die Route für blog.example.org entfernen?", "verlässt der Proxy das Netz qhost-proxy-blog")
+	contains(t, m, "Die Route für blog.example.org entfernen?", "verlässt der Proxy das Netz", "qhost-proxy-blog")
 	send(m, "y")
 	requestWith(t, f, "host", "apply", "--confirm", "--output", "json", "--", hostchange.ActionRouteRemove, "blog.example.org")
 }
