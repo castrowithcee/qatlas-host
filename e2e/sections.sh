@@ -58,6 +58,8 @@ docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
 traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
+traefik-labels scenario_label_routes
+traefik-labels scenario_label_state
 fail2ban       scenario_fail2ban
 web-host       scenario_web_host
 crowdsec       scenario_crowdsec
@@ -195,6 +197,7 @@ tailscale      install
 docker         install
 docker-stack   install
 traefik-routes install
+traefik-labels install
 fail2ban       install
 web-host       install
 crowdsec       install

@@ -98,7 +98,7 @@ func (m *View) submitCtlRecipe(f *Form, a control.ControlProposeArgs, name strin
 	case !configure && !canInstall:
 		problems = append(problems, m.bad("what", textProblemCtlSecret, name))
 	}
-	settings := recipes.ElsewhereFields(name)
+	settings := recipes.ElsewhereFields(name, configure)
 	if len(problems) > 0 || len(settings) == 0 || !validCtlReason(a.Reason) {
 		return m.askChange(f, m.recipeChange(a, problems...))
 	}
@@ -127,7 +127,7 @@ func (m *View) submitCtlRecipe(f *Form, a control.ControlProposeArgs, name strin
 func (m *View) submitRecipeSettings(f *Form, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	a := f.args
 	a.Settings = nil
-	for _, s := range recipes.ElsewhereFields(a.Recipe) {
+	for _, s := range recipes.ElsewhereFields(a.Recipe, a.Configure) {
 		if value := cmp.Or(tuiparts.SettingValue(s.Kind, v[kittui.FieldID(s.Key)]), s.Default); a.Configure || value != s.Default {
 			a.Settings = append(a.Settings, s.Key+"="+value)
 		}
@@ -154,9 +154,12 @@ func (m *View) recipeChange(a control.ControlProposeArgs, problems ...kittui.For
 		}
 		c.lead = append(c.lead, key+": "+kittui.Escape(value))
 	}
-	switch all := len(recipes.ElsewhereFields(a.Recipe)); {
+	switch all := len(recipes.ElsewhereFields(a.Recipe, false)); {
 	case a.Configure:
 		c.lead = append(c.lead, t.Lookup(textCtlSetReplaces))
+		if kept := recipes.KeptElsewhere(a.Recipe); len(kept) > 0 {
+			c.lead = append(c.lead, t.Lookup(textCtlSetKept, strings.Join(kept, ", ")))
+		}
 	case len(a.Settings) < all:
 		c.lead = append(c.lead, t.Lookup(textCtlSetDefaults))
 	}
