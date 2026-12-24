@@ -1,0 +1,22 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
+────────────────────────────────────────────────────────
+  Wartet auf Zulassung: Ein Host hat diese Leitstelle   
+  noch nicht zugelassen. Seine Ansicht zeigt den        
+  nächsten Schritt.                                     
+                                                        
+  HOST                 ZUSTAND           SCHLÜSSELTAUSCH
+  ──────────────────────────────────────────────────────
+> web.example.org      erreichbar        -              
+  db.example.org:2222  wartet auf Zula…  -              
+  new.example.org      nicht erreichba…  -              
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ g Gruppe ] [ o Weg ] [ enter Details ] [ esc Zurück ] 
+[ ? Hilfe ] [ k Aktionen ]                              

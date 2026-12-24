@@ -755,7 +755,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, actBackupKeepKeys,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, controlview.ActCtlDevice, actBackupKeepKeys,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actGuideNext, actGuideAgain, actRights:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
@@ -1202,11 +1202,11 @@ func (m *Model) render() string {
 		if ok {
 			view, targets = over, ot
 		} else {
+			m.modal.dialog.View(m.styles, room.Width, room.Height) // for the scroll keys, which the footer names only once it was drawn
 			spec.Footer, spec.Input, spec.Position = m.modal.dialog.Hints(), kittui.InputNavigation, ""
 			room = m.frame().Workspace(spec)
-			var wt []kittui.Target
+			var wt, ft []kittui.Target
 			spec.Workspace, wt = m.modal.dialog.View(m.styles, room.Width, room.Height)
-			var ft []kittui.Target
 			view, ft = m.frame().Render(m.styles, spec)
 			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog.Hints(), ft)...)
 		}

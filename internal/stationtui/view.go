@@ -146,7 +146,7 @@ func (m *model) everywhere() []kittui.Hint {
 // stationHints are what can be done with the open station itself.
 func stationHints() []kittui.Hint {
 	return []kittui.Hint{{Action: kittui.ActionNew, Label: controlview.TextKeyPair, Priority: 1, Button: kittui.ButtonPrimary},
-		{Action: kittui.ActionReload, Label: kittui.TextKeyReload},
+		{Action: kittui.ActionReload, Label: kittui.TextKeyReload}, controlview.DeviceHint(),
 		{Action: actRekey, Label: controlview.TextKeyRekey}, {Action: actPassphrase, Label: textKeyPassphrase}}
 }
 
@@ -238,7 +238,10 @@ func (m *model) refresh() {
 	room = frame.Workspace(spec)
 	spec.Workspace = m.workspace(room)
 	view, targets := m.windows.Draw(m.styles, frame, spec)
-	if !m.windows.Active() {
+	if m.windows.Active() {
+		// A dialog in the workspace names its scroll keys in the footer only once it was drawn.
+		view, targets = m.windows.Draw(m.styles, frame, spec)
+	} else {
 		targets = append(targets, kittui.OffsetTargets(m.body, room.X, room.Y)...)
 	}
 	m.screen = m.styles.Paint(view, m.width, m.height)
