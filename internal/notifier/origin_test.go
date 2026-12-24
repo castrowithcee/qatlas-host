@@ -12,6 +12,10 @@ import (
 func TestEveryMessageOfAnEventFromARootlessEngineNamesTheEngine(t *testing.T) {
 	const label = "web (rootless engine of example-alice)"
 	for _, typ := range notifier.AllEvents {
+		// Stacks held back belong to a source, not to a stack; see held_test.go.
+		if typ == notifier.EventStacksHeld {
+			continue
+		}
 		ev := duringEvent(typ, "web")
 		ev.Instance = "example-alice"
 		m := notifier.Message(ev)

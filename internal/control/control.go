@@ -48,6 +48,9 @@ func HostEndpoint() localipc.ServiceEndpoint {
 const (
 	MaxRequestBytes  = 64 << 10
 	MaxResponseBytes = 1 << 20
+	// MaxStacksResponseBytes is what a client accepts and the deploy service sends: a status and a stack list with as
+	// many stacks as the limits allow need more than MaxResponseBytes, the budget of every other answer.
+	MaxStacksResponseBytes = 4 << 20
 
 	// ReadTimeout bounds how long one request may take from its first byte to its end of line.
 	ReadTimeout = 10 * time.Second
@@ -276,6 +279,8 @@ type EngineStatus struct {
 	RemoteHead string         `json:"remote_head,omitempty"`
 	Sources    []SourceStatus `json:"sources"`
 	Stacks     []StackStatus  `json:"stacks"`
+	// Limits are the limits for the stacks Git brings in; nil from a service that has none.
+	Limits *StackLimits `json:"limits,omitempty"`
 }
 
 // StackStatus is the engine's view of one stack. Source is the id of the stack folder it comes from.
@@ -1126,6 +1131,10 @@ type SourceCommitArgs struct {
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 	Force   bool     `json:"force,omitempty"`
+	// ConfirmStacks says a person confirmed the stacks the files lie in, as with the install of a container recipe: no
+	// limit on new stacks holds them back. It is for root alone and never through a grant; without it a new stack
+	// counts as one that Git brings.
+	ConfirmStacks bool `json:"confirm_stacks,omitempty"`
 	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
 	Binding *SourceBinding `json:"binding,omitempty"`
 }
@@ -1516,7 +1525,9 @@ const (
 	NotifyEventRecovered       = "recovered"
 	NotifyEventRecoveryFailed  = "recovery-failed"
 	// NotifyEventStoppedOutside is a notice that containers were stopped or removed outside qhost, no failure.
-	NotifyEventStoppedOutside  = "stopped-outside"
+	NotifyEventStoppedOutside = "stopped-outside"
+	// NotifyEventStacksHeld is new stacks that a limit holds back.
+	NotifyEventStacksHeld      = "stacks-held"
 	NotifyEventUpdateAvailable = "update-available"
 )
 

@@ -46,7 +46,7 @@ func (e *Engine) countedAll(ctx context.Context, b Binding) ([]counted, []stacks
 	if err != nil {
 		return nil, nil, err
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return nil, nil, fmt.Errorf("read stacks: %w", err)
 	}

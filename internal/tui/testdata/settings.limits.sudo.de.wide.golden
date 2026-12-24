@@ -1,0 +1,24 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Grenzen für neue Stacks                                                                                               
+                                                                                                                        
+300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon starten.                           
+                            ╔═ Grenzen ändern ═════════════════════════════════════════════╗                            
+                         ╭──║ ⚠ Die Grenzen für neue Stacks ändern?                        ║───────────────────────────╮
+  Stacks insgesamt       │ 4║                                                              ║                           │
+                         ╰──║ Danach starten 300 Stacks.                                   ║───────────────────────────╯
+                         ╔══║ Stacks insgesamt: 256 -> 400                                 ║═══════════════════════════╗
+> Neue Stacks auf einmal ║ 3║ Neue Stacks auf einmal: 10 -> 300                            ║                           ║
+                         ╚══║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║═══════════════════════════╝
+                         neu║   --yes --output json                                        ║reinstellung 10             
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

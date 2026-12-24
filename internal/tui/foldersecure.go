@@ -43,6 +43,9 @@ func (m *Model) stackFolderAction(id kittui.ActionID) (tea.Cmd, bool) {
 	if id == actCancelRun {
 		return m.cancelRunKey()
 	}
+	if id == actHeld {
+		return m.openNextHeld()
+	}
 	if id == actStackRemove {
 		return m.removeStackKey()
 	}

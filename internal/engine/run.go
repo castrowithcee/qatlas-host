@@ -402,7 +402,7 @@ func (r *run) versioned(ctx context.Context, rel string) (bool, error) {
 // stackList reads the stacks of the working copy for classify; a list that cannot be read is empty, which
 // leaves every change counting.
 func (r *run) stackList() []stacks.Stack {
-	list, _ := stacks.Load(r.b.Dir)
+	list, _ := r.e.LoadStacks(r.b.Dir)
 	return list
 }
 

@@ -104,6 +104,11 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 			if slices.ContainsFunc(steps, func(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }) {
 				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
+			changes := make([][]string, len(steps))
+			for i, s := range steps {
+				changes[i] = append([]string{s.Action}, s.Args...)
+			}
+			noteRecipesOver(c, changes...)
 			if len(steps) > 0 {
 				if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
 					return previewProfileSteps(c, program, steps, unconfirmed)

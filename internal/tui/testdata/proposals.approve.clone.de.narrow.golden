@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy    
     them.“ Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example  

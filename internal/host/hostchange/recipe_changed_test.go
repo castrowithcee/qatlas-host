@@ -75,7 +75,7 @@ func (w *recipeWorld) commit(files ...string) {
 	for i, f := range files {
 		files[i] = strings.TrimPrefix(f, "srv/stacks/")
 	}
-	if err := stackService.Commit(context.Background(), recipe.StackRoot, files); err != nil {
+	if err := stackService.Commit(context.Background(), recipe.StackRoot, files, false); err != nil {
 		w.t.Fatal(err)
 	}
 }

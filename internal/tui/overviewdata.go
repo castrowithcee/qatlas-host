@@ -276,7 +276,8 @@ func (m *Model) hostHints() []ovLine {
 	return append(append(out, m.alertHints()...), m.profileHint()...)
 }
 
-// deployHints lists what needs attention in Deployment: a missing or silent deploy service and the stacks that need it.
+// deployHints lists what needs attention in Deployment: a missing or silent deploy service, the new stacks that wait for
+// a decision and the stacks that need it.
 func (m *Model) deployHints(rows []stackRow) []ovLine {
 	t := m.text
 	var out []ovLine
@@ -288,6 +289,7 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 		out = append(out, ovLine{key: "hint:deploy", label: t.Lookup(textOvServiceDeploy), word: t.Lookup(word),
 			tone: kittui.StyleFail, area: areaStacks})
 	}
+	out = append(out, m.heldHints()...)
 	for _, r := range rows {
 		if reason, ok := stackAttention(r); ok {
 			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.attentionWord(r, reason),

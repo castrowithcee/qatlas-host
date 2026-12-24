@@ -84,6 +84,12 @@ func (e *Engine) setHold(ctx context.Context, name string, on bool, field func(*
 			return s, nil
 		}
 		slot := field(&cur)
+		if s.HoldsBack(name) {
+			if slot != &cur.Stopped {
+				return s, ErrHeld
+			}
+			s.release(name)
+		}
 		if slot == &cur.Stopped && cur.Outside != nil {
 			// A stop or start through qhost takes the place of a stop outside it.
 			cur.Outside, changed = nil, true
@@ -121,7 +127,7 @@ func (e *Engine) holdable(ctx context.Context, name string, on bool) error {
 		return err
 	}
 	defer e.lock.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return err
 	}

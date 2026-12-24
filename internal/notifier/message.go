@@ -67,6 +67,8 @@ type Event struct {
 	// found.
 	Kind, Container string
 	Since, Time     time.Time
+	// Held describes the stacks of EventStacksHeld; it has no stack of its own.
+	Held *HeldNotice
 	// Stopped are the containers of EventStoppedOutside, or the services of unknown ones; WholeStack says nothing of the
 	// stack is left running.
 	Stopped    []string
@@ -174,6 +176,8 @@ type body struct {
 	// Stopped and WholeStack are set on stopped-outside.
 	Stopped    []string `json:"stopped,omitempty"`
 	WholeStack bool     `json:"whole_stack,omitempty"`
+	// Held is set on stacks-held.
+	Held *HeldNotice `json:"held,omitempty"`
 	// The containers that were not ready before a rollback, and how many more were left out.
 	Findings     []Finding `json:"findings,omitempty"`
 	FindingsMore int       `json:"findings_more,omitempty"`
@@ -369,7 +373,7 @@ func TestMessage() kitnotify.Message {
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
-		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, Proposal: ev.Proposal, DisplayName: ev.DisplayName}
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, Proposal: ev.Proposal, Held: ev.Held, DisplayName: ev.DisplayName}
 	switch ev.Type {
 	case EventChangeTakenBack, EventStationAction:
 		b.Station, b.Action, b.Unit, b.Sentence, b.JournalID, b.At = ev.Station, ev.Action, ev.Unit, ev.Sentence, ev.JournalID, utc(ev.Time)
