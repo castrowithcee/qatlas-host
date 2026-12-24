@@ -72,7 +72,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
-	for _, c := range slices.Concat(s.commandSpecs(storage{s: s, props: store}), s.profileSourceSpecs(), s.stackOrderSpecs(), s.deviceSpecs()) {
+	for _, c := range slices.Concat(s.commandSpecs(storage{s: s, props: store}), s.profileSourceSpecs(), s.stackOrderSpecs(), s.moveSpecs(), s.deviceSpecs()) {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err
 		}
@@ -139,7 +139,7 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.ControlStationKeyCommand, auditlog.OperationControlPermissions, control.ClassRead, s.controlStationKey},
 		{control.ControlOrderCommand, auditlog.OperationControlOrder, control.ClassChange, s.controlOrder},
 		{control.ControlOrderStatusCommand, auditlog.OperationControlOrderStatus, control.ClassRead, s.controlOrderStatus}, {control.ControlOrdersCommand, auditlog.OperationControlOrderStatus, control.ClassRead, s.controlOrders},
-		{control.ControlHandoverStartCommand, auditlog.OperationControlHandoverStart, control.ClassPropose, s.controlHandoverStart},
+		{control.ControlMovePreviewCommand, auditlog.OperationControlHandoverPreview, control.ClassRead, s.controlMovePreview}, {control.ControlHandoverStartCommand, auditlog.OperationControlHandoverStart, control.ClassPropose, s.controlHandoverStart},
 		{control.ControlHandoverContinueCommand, auditlog.OperationControlHandoverContinue, control.ClassPropose, s.controlHandover((*station.Station).ContinueHandover)},
 		{control.ControlHandoverShowCommand, auditlog.OperationControlHandoverShow, control.ClassRead, s.controlHandover((*station.Station).ShowHandover)},
 		{control.ControlHandoverCancelCommand, auditlog.OperationControlHandoverCancel, control.ClassPropose, s.controlHandover((*station.Station).CancelHandover)},
