@@ -22,6 +22,7 @@ Example:
 - A change that would lose a change made by hand to a file of a recipe refuses and shows the difference; --replace-changed=<version>:<path> gives up exactly that content.
 - A secret input (a password, an SSH key) is read from standard input only, never from an argument; file.write takes its content, up to 1 MiB, the same way.
 - With --proposal it applies an open host-change proposal: it checks it again, applies nothing if it differs from what was shown, and keeps the result on the proposal. --fingerprint binds the run to the proposal as you reviewed it.
+- A proposal of the kind station-profile assigns a profile and runs the changes that follow. --without <number> leaves a change out; without a terminal to ask at, --expect-effect repeats the effect fingerprint of the preview.
 - Only a person at a terminal may apply a proposal; --agent and a process without a terminal are refused.
 
 Example:

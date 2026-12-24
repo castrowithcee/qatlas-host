@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Send a profile                                                                                                        
+                                                                                                                        
+  Tick the hosts that get the profile. Each one gets a proposal of its own.                                             
+  1 ticked                                                                                                              
+                                                                                                                        
+      HOST                 PROFILE             GROUP   STATE                          VERSION                           
+      ────────────────────────────────────────────────────────────────────────────────────────────                      
+  [-] All that take a profile (4)                                                                                       
+  [ ] Group Family (2)                                                                                                  
+> [x] web.example.org      possible            -       reachable                      v0.12.0-rc.5                      
+  [ ] db.example.org:2222  role read only      -       unreachable: host key changed  -                                 
+  [ ] new.example.org      role read only      -       not checked yet                -                                 
+  [ ] spare.example.org    possible            Family  reachable                      v0.12.0-rc.5                      
+  [ ] far.example.org      possible            Family  reachable                      v0.12.0-rc.5                      
+  [ ] slow.example.org     possible            -       reachable                      v0.12.0-rc.5                      
+  [ ] old.example.org      needs v0.12.0-rc.5  -       reachable                      v0.11.0                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ space tick ] [ enter choose profile ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]         
+[ k actions ]                                                                                                        1/7

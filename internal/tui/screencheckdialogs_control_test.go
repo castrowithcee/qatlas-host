@@ -37,7 +37,7 @@ func stackOpen(keys ...string) func(*testing.T, *Model) {
 
 // controlDialogCases are the forms and questions of the Control area, over invented hosts that nothing is sent to.
 func controlDialogCases() []screenCase {
-	return append(deviceDialogCases(), []screenCase{
+	return append(append(deviceDialogCases(), profileSendCases()...), []screenCase{
 		{id: "control/control/moveselect", open: controlOpen(demoMoveHosts, "enter", "v")},
 		{id: "control/control/movetarget", open: controlOpen(demoMoveHosts, moveToPreview[:6]...)},
 		{id: "control/control/movepreview", open: controlOpen(demoMoveHosts, moveToPreview...)},

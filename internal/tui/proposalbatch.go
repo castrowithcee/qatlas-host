@@ -204,8 +204,8 @@ func (m *Model) batchApproval(it *batchItem, res control.ProposalShowResult) []s
 	switch {
 	case res.Kind == control.ProposalKindCommand:
 		it.why = t.Lookup(textBatchFree)
-	case res.Kind == control.ProposalKindStationDevice:
-		it.why = t.Lookup(textBatchDevice)
+	case aloneKinds[res.Kind].batch != "":
+		it.why = t.Lookup(aloneKinds[res.Kind].batch)
 	case res.Kind == control.ProposalKindHostChange:
 		d := m.hostProposalDetail(res)
 		switch {

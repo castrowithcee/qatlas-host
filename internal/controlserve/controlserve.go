@@ -16,6 +16,7 @@ import (
 	"io"
 	"regexp"
 	"time"
+	"unicode/utf8"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -197,6 +198,11 @@ func arguments(req Request) (args any, ok bool) {
 		var a control.StationDeviceArgs
 		err := control.DecodeStrict(req.Args, &a)
 		return a, err == nil
+	case control.StationProfileCommand:
+		var a control.StationProfileArgs
+		err := control.DecodeStrict(req.Args, &a)
+		// Invalid UTF-8 is refused before it is replaced on the way to the host service.
+		return a, err == nil && utf8.Valid(req.Args)
 	case control.StationWithdrawCommand:
 		var a control.ProposalIDArgs
 		err := control.DecodeStrict(req.Args, &a)

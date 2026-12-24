@@ -14,6 +14,12 @@ import (
 // A control station proposes another device of its own. Approving gives that device access to the host, so the proposal
 // names the device and its key in red, takes no tick and is applied like a change of the host, one at a time.
 
+// aloneKinds are the kinds that are only decided one at a time: what a tick and what a batch answers for them.
+var aloneKinds = map[string]struct{ tick, batch kittui.TextID }{
+	control.ProposalKindStationDevice:  {textDeviceAlone, textBatchDevice},
+	control.ProposalKindStationProfile: {textOfferAlone, textBatchOffer},
+}
+
 // isHostChangeKind says the proposal holds one action of the host administration, which `host apply --proposal` applies.
 func isHostChangeKind(kind string) bool {
 	return kind == control.ProposalKindHostChange || kind == control.ProposalKindStationDevice

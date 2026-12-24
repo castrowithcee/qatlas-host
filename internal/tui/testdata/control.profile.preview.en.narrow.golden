@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  ‹+2 Security Backups Monitoring Software Network Deployment[Control]Settings  
+────────────────────────────────────────────────────────────────────────────────
+  Send web-host-traefik                                                         
+                                                                                
+    Layer  Role                                                                 
+                                                                                
+  Hosts                                                                         
+    web.example.org: takes the profile                                          
+    spare.example.org: takes the profile                                        
+    far.example.org: takes the profile                                          
+                                                                                
+  Text of the profile                                                           
+    format: 1                                                                   
+                                                                                
+    recipes:                                                                    
+      - docker                                                                  
+      - traefik                                                                 
+      - fail2ban                                                                
+                                                                                
+    firewall:                                                                   
+      ports:                                                                    
+[ enter send a profile ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]        
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  19/29

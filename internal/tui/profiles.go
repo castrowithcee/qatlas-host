@@ -37,6 +37,8 @@ var profilesDir = func() string { return profile.Dir }
 // profiles could not be merged, empty when they could.
 type profilePage struct {
 	assigned []profile.Layer
+	// stations are the control stations that proposed the profile of a layer.
+	stations map[profile.Layer]string
 	eff      profile.Effective
 	problem  string
 	// host reads the profile source, nil where the interface cannot reach the host service; src is what it answered
@@ -64,7 +66,13 @@ func (m *Model) profileReader() func() (any, error) {
 	}
 	return func() (any, error) {
 		dir := profilesDir()
-		p := profilePage{assigned: profile.Assigned(dir), host: host}
+		p := profilePage{assigned: profile.Assigned(dir), stations: map[profile.Layer]string{}, host: host}
+		for _, l := range p.assigned {
+			// The profile source says on its own that a record cannot be read.
+			if from, _, err := profile.ReadOrigin(dir, l); err == nil {
+				p.stations[l] = from.Station
+			}
+		}
 		var err error
 		if p.eff, err = profile.Load(dir); err != nil {
 			p.problem = err.Error()

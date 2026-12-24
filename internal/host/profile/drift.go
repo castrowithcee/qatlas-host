@@ -3,6 +3,8 @@ package profile
 import (
 	"context"
 	"errors"
+	"slices"
+	"strings"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -106,4 +108,24 @@ func PlannedSteps(drifts []Drift, block string) ([]Step, error) {
 		return nil, ErrNoBlock
 	}
 	return steps, nil
+}
+
+// byHand are the differences without a step that a block with steps can still hold.
+var byHand = []string{RecipeByHand, SSHStaysHardened, SSHPortByHand, FirewallByHand, FirewallExtraByHand, FirewallSSHShut}
+
+// Unplanned returns the differences that no step fixes and the notes of the block.
+func (d Drift) Unplanned() (open, notes []string) {
+	if len(d.Steps) == 0 && (d.Status == StatusDiffers || d.Status == StatusUnread) {
+		return []string{d.Message}, nil
+	}
+	begins := func(part string) func(string) bool { return func(p string) bool { return strings.HasPrefix(part, p) } }
+	for _, part := range strings.Split(d.Message, "; ") {
+		switch {
+		case slices.ContainsFunc(byHand, begins(part)):
+			open = append(open, part)
+		case slices.ContainsFunc(FirewallNotes, begins(part)):
+			notes = append(notes, part)
+		}
+	}
+	return open, notes
 }

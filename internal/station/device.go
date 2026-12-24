@@ -7,7 +7,6 @@ import (
 	"io/fs"
 	"slices"
 	"strings"
-	"sync"
 	"unicode/utf8"
 
 	"golang.org/x/crypto/ssh"
@@ -17,9 +16,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 	"github.com/castrowithcee/qatlas-host/internal/stationquery"
 )
-
-// deviceParallel bounds the hosts asked at once about a new device.
-const deviceParallel = 8
 
 // RequestDevice makes the text with which another control station proposes this one to its hosts. It makes the keys of the
 // instance on first use and contacts no host.
@@ -93,16 +89,7 @@ func (s *Station) ProposeDevice(a control.DeviceProposeArgs) (control.DeviceProp
 	if _, err := deviceList(d.fingerprint, list, res.Hosts); err != nil {
 		return none, control.NewError(control.CodeTooLarge, "the list for the device cannot be made: "+err.Error())
 	}
-	var wg sync.WaitGroup
-	slots := make(chan struct{}, deviceParallel)
-	for i, p := range list {
-		slots <- struct{}{}
-		wg.Go(func() {
-			defer func() { <-slots }()
-			res.Hosts[i] = s.deviceAt(p, d)
-		})
-	}
-	wg.Wait()
+	atOnce(list, func(i int, p pairings.Pairing) { res.Hosts[i] = s.deviceAt(p, d) })
 	if a.Confirm {
 		if res.Text, err = deviceList(d.fingerprint, list, res.Hosts); err != nil {
 			return none, s.Internal("the list for the device cannot be made, but the proposals were sent; run the command again", err)
@@ -125,9 +112,8 @@ func (s *Station) deviceHosts(req devicetext.Request, group *string) ([]pairings
 		return nil, control.NewError(control.CodeDeviceOwn, "this is the text of this control station itself; it belongs on the control station that is coupled to the hosts already")
 	}
 	if group != nil {
-		list = slices.DeleteFunc(list, func(p pairings.Pairing) bool { return p.Group != *group })
-		if len(list) == 0 {
-			return nil, control.NewError(control.CodeNoSuchGroup, pairings.ErrNoGroup.Error())
+		if list, err = inGroup(list, *group); err != nil {
+			return nil, err
 		}
 	}
 	if len(list) == 0 {

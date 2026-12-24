@@ -19,6 +19,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
+	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
 // controllingTerminal reports whether the process has a terminal of its own. Approving a proposal of the host
@@ -57,55 +58,93 @@ func stdinIsTerminal() bool {
 	return ok && isTerminal(f)
 }
 
-// loadHostProposal reads an open proposal of a kind of hostChangeKind from the host service and decodes its content
-// strictly.
-func loadHostProposal(c *cobra.Command, state *notRunning, id string) (control.ProposalShowResult, control.ProposalHostChange, error) {
-	var res control.ProposalShowResult
-	var content control.ProposalHostChange
+// openHostProposal reads a proposal from the host service and refuses one that is not open.
+func openHostProposal(c *cobra.Command, state *notRunning, id string) (res control.ProposalShowResult, err error) {
 	if err := proposalCallTo(c, state, true, control.ProposalShowCommand, control.ProposalIDArgs{ID: id}, &res); err != nil {
-		return res, content, err
+		return res, err
 	}
+	res.ID = id
 	if res.State != control.ProposalOpen {
-		return res, content, usageFailure("the proposal is "+plainText(res.State)+", not open", "List the proposals with 'qhost proposal list'.")
+		return res, usageFailure("the proposal is "+plainText(res.State)+", not open", "List the proposals with 'qhost proposal list'.")
 	}
-	if res.Kind == control.ProposalKindCommand {
-		return res, content, runInstead(id)
-	}
-	reject := "Reject it with 'sudo qhost proposal reject " + plainText(id) + "'."
-	if !hostChangeKind(res.Kind) {
-		return res, content, usageFailure("the proposal is of the kind "+shortText(res.Kind)+", not "+control.ProposalKindHostChange, reject)
-	}
-	dec := json.NewDecoder(bytes.NewReader(res.Content))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&content); err != nil {
-		return res, content, usageFailure("the content of the proposal cannot be read", reject)
-	}
-	return res, content, nil
+	return res, nil
 }
 
-// applyProposal applies an open proposal of the host: the same check as when it was submitted, the sentence and
-// the commands shown, the approval bound to the fingerprint that was shown, and the change made by the runner of
-// 'host apply' with its journal, protection rules and report. The result is kept on the proposal.
+// hostChangeOf decodes the content of a proposal of a kind of hostChangeKind strictly.
+func hostChangeOf(res control.ProposalShowResult, id string) (content control.ProposalHostChange, err error) {
+	if res.Kind == control.ProposalKindCommand {
+		return content, runInstead(id)
+	}
+	if !hostChangeKind(res.Kind) {
+		return content, usageFailure("the proposal is of the kind "+shortText(res.Kind)+", not "+control.ProposalKindHostChange, rejectProposal(id))
+	}
+	if proposals.DecodeStrict(res.Content, &content) != nil {
+		return content, unreadableHostProposal(id)
+	}
+	return content, nil
+}
+
+func rejectProposal(id string) string {
+	return "Reject it with 'sudo qhost proposal reject " + plainText(id) + "'."
+}
+
+func unreadableHostProposal(id string) error {
+	return usageFailure("the content of the proposal cannot be read", rejectProposal(id))
+}
+
+// hostProposalApproval are the flags of 'host apply' that belong to --proposal.
+type hostProposalApproval struct {
+	id string
+	// reviewed is the fingerprint of the proposal as the person reviewed it.
+	reviewed string
+	// replace are the arguments that give up changes made by hand to files of a recipe.
+	replace []string
+	// effect and without belong to a profile: the effect that the preview showed and the changes to leave out.
+	effect  string
+	without []int
+	// unconfirmed is the error of the missing --confirm; nil when it was given.
+	unconfirmed error
+}
+
+// applyHostProposal applies an open proposal of the host by the rules of its kind.
+func applyHostProposal(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, o hostProposalApproval) error {
+	if err := requireHostPerson(program); err != nil {
+		return err
+	}
+	if !hostProposalID(o.id) {
+		return usageFailure("host apply --proposal takes a proposal of the host, whose id starts with "+control.HostProposalIDPrefix,
+			"Approve any other proposal with 'sudo qhost proposal approve <id>'.")
+	}
+	first, err := openHostProposal(c, state, o.id)
+	if err != nil {
+		return err
+	}
+	if first.Kind == control.ProposalKindStationProfile {
+		return approveStationProfile(c, program, state, secrets, first, o)
+	}
+	if o.effect != "" || len(o.without) > 0 {
+		return usageFailure("--expect-effect and --without belong to a proposal of the kind "+control.ProposalKindStationProfile, "Run the command without them.")
+	}
+	return applyProposal(c, program, state, secrets, first, o.reviewed, o.replace, o.unconfirmed)
+}
+
+// applyProposal applies the open proposal first, which holds one action of the host: the same check as when it was
+// submitted, the sentence and the commands shown, the approval bound to the fingerprint that was shown, and the change
+// made by the runner of 'host apply' with its journal, protection rules and report. The result is kept on the proposal.
 //
 // replace are the arguments that give up changes made by hand to files of a recipe; only a person gives them, never
 // the proposal. A refusal for such a change is found before the approval, so the proposal stays open.
 //
 // A non-nil unconfirmed (no --confirm) makes it a preview: the proposal is checked and shown, then that error ends
 // the command before any question, the password on standard input, the journal or the approval.
-func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, id, reviewed string, replace []string, unconfirmed error) error {
-	if err := requireHostPerson(program); err != nil {
-		return err
-	}
-	if !hostProposalID(id) {
-		return usageFailure("host apply --proposal takes a proposal of the host, whose id starts with "+control.HostProposalIDPrefix,
-			"Approve any other proposal with 'sudo qhost proposal approve <id>'.")
-	}
+func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, first control.ProposalShowResult, reviewed string, replace []string, unconfirmed error) error {
+	id := first.ID
 	again := "Review it with 'qhost proposal show " + plainText(id) + "' and run the command again."
 	changed := func() error {
 		return &cli.Failure{Code: output.CodeInvalidRequest, Usage: true, NextStep: again,
 			Message: "the proposal is not the one that was shown; nothing was applied"}
 	}
-	first, content, err := loadHostProposal(c, state, id)
+	content, err := hostChangeOf(first, id)
 	if err != nil {
 		return err
 	}
@@ -154,7 +193,7 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 	}
 
 	// Last look before anything changes: the proposal must be the one that was shown.
-	now, _, err := loadHostProposal(c, state, id)
+	now, err := openHostProposal(c, state, id)
 	if err != nil {
 		return err
 	}

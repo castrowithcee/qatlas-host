@@ -72,7 +72,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
-	for _, c := range slices.Concat(s.commandSpecs(storage{s: s, props: store}), s.profileSourceSpecs(), s.stackOrderSpecs(), s.moveSpecs(), s.deviceSpecs()) {
+	for _, c := range slices.Concat(s.commandSpecs(storage{s: s, props: store}), s.profileSourceSpecs(), s.stackOrderSpecs(), s.moveSpecs(), s.deviceSpecs(), s.profileProposeSpecs()) {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err
 		}
@@ -85,7 +85,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem)), s.securityCommands(add)); err != nil {
 		return nil, nil, err
 	}
-	if err := proposalCommands(add, store, s.commandSwitch.Enabled, s.deviceApproval); err != nil {
+	if err := proposalCommands(add, store, s.commandSwitch.Enabled, s.stationApproval); err != nil {
 		return nil, nil, err
 	}
 	return reg, actions, nil

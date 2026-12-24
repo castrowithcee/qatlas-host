@@ -35,14 +35,14 @@ type noter interface {
 
 // Step is one change of a plan: the ID of an action of the hostchange register and its arguments.
 type Step struct {
-	Action string
-	Args   []string
+	Action string   `json:"action"`
+	Args   []string `json:"args"`
 	// Keys are the public keys the action takes as its input. Password says a person enters a password when the step
 	// runs; it is never part of a step, a difference or anything stored.
-	Keys     []string
-	Password bool
+	Keys     []string `json:"keys,omitempty"`
+	Password bool     `json:"password,omitempty"`
 	// Port is what a person must know before a port is closed; nil for every other step.
-	Port *PortUse
+	Port *PortUse `json:"port,omitempty"`
 }
 
 // ByPerson says the step takes an input that only a person gives.

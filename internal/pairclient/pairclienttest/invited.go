@@ -24,8 +24,10 @@ type Invited struct {
 	Token string
 	// OnPair, when set, runs after the host registered a key and before it answers.
 	OnPair func()
-	// Earlier makes it a host of an earlier release, which takes no device.
+	// Earlier makes it a host of an earlier release, which takes no device and no profile.
 	Earlier atomic.Bool
+	// OnProfile, when set, answers a profile instead of the host, which then keeps none.
+	OnProfile func() []byte
 
 	mu        sync.Mutex
 	keys      map[string]ssh.PublicKey
@@ -93,6 +95,8 @@ func (h *Invited) answer(line string) []byte {
 		return h.sealed()
 	case req.Question == control.StationProposeCommand, req.Question == control.StationDeviceCommand, req.Question == control.StationWithdrawCommand, req.Question == control.StationProposalsCommand:
 		return h.propose(req.Question, req.Args)
+	case req.Question == control.StationProfileCommand:
+		return h.profile(req.Args)
 	}
 	return h.Station.answer(line)
 }
@@ -122,6 +126,36 @@ func (h *Invited) sealed() []byte {
 		return refuse("internal")
 	}
 	return result(control.StationBackupKeysResult{Kept: true, Targets: []control.StationBackupKey{{Target: "disk", Sealed: text}}})
+}
+
+// profile keeps a profile a control station proposes.
+func (h *Invited) profile(args json.RawMessage) []byte {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.Earlier.Load() {
+		return refuse(control.CodeNotAllowed)
+	}
+	if h.OnProfile != nil {
+		return h.OnProfile()
+	}
+	var a control.StationProfileArgs
+	_ = json.Unmarshal(args, &a)
+	p := control.StationProposal{ID: fmt.Sprintf("%s%016d", control.HostProposalIDPrefix, len(h.proposals)), State: control.ProposalOpen,
+		Action: "profile.receive", Args: []string{a.Layer}, Reason: a.Reason, Submitted: time.Now().UTC(), Expires: time.Now().Add(time.Hour).UTC(),
+		Profile: &control.StationProfile{Layer: a.Layer}}
+	h.proposals = append(h.proposals, p)
+	return result(p)
+}
+
+// DecideProfiles gives every open proposal of a profile state and the numbers of its run, nil for none.
+func (h *Invited) DecideProfiles(state string, numbers *control.ProposalProfileOutcome) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	for i := range h.proposals {
+		if p := &h.proposals[i]; p.Profile != nil && p.State == control.ProposalOpen {
+			p.State, p.Profile = state, &control.StationProfile{Layer: p.Profile.Layer, Result: numbers}
+		}
+	}
 }
 
 func (h *Invited) propose(question string, args json.RawMessage) []byte {
@@ -169,7 +203,11 @@ func (h *Invited) propose(question string, args json.RawMessage) []byte {
 		}
 		return refuse("no-such-proposal")
 	}
-	return result(control.StationProposalsResult{Proposals: h.proposals, Devices: !h.Earlier.Load()})
+	list := control.StationProposalsResult{Proposals: h.proposals}
+	if !h.Earlier.Load() {
+		list.Devices, list.ProfileFormat = true, 1
+	}
+	return result(list)
 }
 
 func result(v any) []byte {

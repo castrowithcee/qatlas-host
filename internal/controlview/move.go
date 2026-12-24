@@ -32,9 +32,13 @@ const (
 	movePagePreview
 	movePageProgress
 	movePageMoves
+	pageProfileHosts
+	pageProfilePick
+	pageProfilePreview
+	pageProfileResult
 )
 
-// moveUI is the shown page of a move. gen changes with every page, so an answer that comes late is dropped.
+// moveUI is the shown page of a move, or of the profile prof. gen changes with every page, so an answer that comes late is dropped.
 type moveUI struct {
 	page   movePage
 	gen    int
@@ -53,11 +57,14 @@ type moveUI struct {
 	loading  bool
 	// starting is set from the answer yes until the station answered.
 	starting         bool
+	prof             *profileSend
 	top, total, rows int
 }
 
 // text reports whether the page is a text that scrolls, not a list.
-func (u *moveUI) text() bool { return u.page == movePagePreview || u.page == movePageProgress }
+func (u *moveUI) text() bool {
+	return u.page == movePagePreview || u.page == movePageProgress || u.page == pageProfilePreview || u.page == pageProfileResult
+}
 
 func (m *View) mover() Mover {
 	p, _ := m.Source().(Mover)
@@ -80,7 +87,8 @@ func (m *View) HelpState() string {
 		return ""
 	}
 	return map[movePage]string{movePageSelect: "moveselect", movePageTarget: "movetarget", movePagePreview: "movepreview",
-		movePageProgress: "moveprogress", movePageMoves: "moves"}[m.mv.page]
+		movePageProgress: "moveprogress", movePageMoves: "moves", pageProfileHosts: "profilehosts", pageProfilePick: "profilepick",
+		pageProfilePreview: "profilepreview", pageProfileResult: "profileresult"}[m.mv.page]
 }
 
 // StepBack leaves the page on top: a page of a move for the one before it, else the view of a host. It reports
@@ -99,6 +107,10 @@ func (m *View) StepBack() bool {
 		m.showSelect(u)
 	case movePagePreview:
 		m.showTarget(u)
+	case pageProfilePick:
+		m.showProfileHosts(u)
+	case pageProfilePreview:
+		m.showProfilePick(u)
 	case movePageProgress:
 		if u.fromList {
 			m.showMove(u, movePageMoves)
@@ -115,6 +127,8 @@ func (m *View) StepBack() bool {
 // moveAction runs a key of the moves; handled is false for one that is for the list of a page or not about moves.
 func (m *View) moveAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch {
+	case m.mv.profilePages():
+		return m.profileAction(id)
 	case m.mv == nil && id == ActCtlMove && m.open:
 		return m.openMoveSelect(), true
 	case (m.mv == nil || m.mv.page != movePageMoves) && id == ActCtlMoves && m.mover() != nil:
@@ -138,6 +152,10 @@ func (m *View) openListed(id kittui.ItemID) tea.Cmd {
 		return m.chooseTarget()
 	case m.mv.page == movePageTarget:
 		return m.openPreview(id)
+	case m.mv.page == pageProfileHosts:
+		return m.chooseProfile()
+	case m.mv.page == pageProfilePick:
+		return m.openPicked(id)
 	}
 	return m.openProgressOf(id)
 }
@@ -147,7 +165,14 @@ func (m *View) moveUpdate(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	if m.mv.list == nil {
 		return nil, false
 	}
+	// On a row that ticks several hosts the list itself does nothing on enter.
+	if m.keys.Is(msg, actEnter, m.Input()) {
+		if cmd, handled := m.profileAction(actEnter); handled {
+			return cmd, true
+		}
+	}
 	open, handled := m.mv.list.Update(msg)
+	m.keepProfileTicks()
 	return m.openListed(open), handled
 }
 
@@ -156,6 +181,7 @@ func (m *View) moveClick(res kittui.MouseResult) tea.Cmd {
 		return nil
 	}
 	open, _ := m.mv.list.Click(res)
+	m.keepProfileTicks()
 	return m.openListed(open)
 }
 
@@ -176,6 +202,10 @@ func (m *View) buildMoveList() {
 		err = m.fillSelect(u)
 	case movePageTarget:
 		err = m.fillTargets(u)
+	case pageProfileHosts:
+		err = m.fillProfileHosts(u)
+	case pageProfilePick:
+		err = m.fillProfiles(u)
 	default:
 		err = m.fillMoves(u)
 	}
@@ -185,12 +215,15 @@ func (m *View) buildMoveList() {
 	}
 	if was != nil {
 		tuiparts.Remember(was).Restore(u.list)
-		// A stack that is gone takes no tick.
+		// A stack or a host that is gone takes no tick.
 		for _, id := range ticked {
-			if _, ok := u.stacks[id]; ok && u.page == movePageSelect {
+			_, stack := u.stacks[id]
+			_, host := u.hosts[id]
+			if stack && u.page == movePageSelect || host && u.page == pageProfileHosts {
 				_ = u.list.SetTicked(append(u.list.Ticked(), id))
 			}
 		}
+		m.keepProfileTicks()
 	}
 }
 
@@ -223,6 +256,8 @@ func (m *View) moveHints() []kittui.Hint {
 		if f := m.follows[u.id]; f != nil && f.move.State == control.MoveRunning {
 			return []kittui.Hint{{Action: ActCtlMoveCancel, Label: textKeyMoveCancel, Priority: 2}}
 		}
+	case pageProfileHosts, pageProfilePick, pageProfilePreview, pageProfileResult:
+		return m.profilePageHints()
 	default:
 		if len(u.moves) > 0 {
 			return []kittui.Hint{{Action: actEnter, Label: textKeyMoveDetails, Priority: 1}}
@@ -251,6 +286,10 @@ func (m *View) drawMove(width, height int) string {
 		return m.drawText(m.previewLines(width), width, height)
 	case movePageProgress:
 		return m.drawText(m.progressLines(width), width, height)
+	case pageProfilePreview:
+		return m.drawText(m.profilePreviewLines(width), width, height)
+	case pageProfileResult:
+		return m.drawText(m.profileResultLines(width), width, height)
 	}
 	head := m.moveHead(width)
 	if u.list == nil {

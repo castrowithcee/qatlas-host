@@ -23,7 +23,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitFileForm(f, v)
 	case formAutoUpdates:
 		return m.submitAutoUpdates(f, v)
-	case formProposalPassword:
+	case formProposalPassword, formOfferPassword:
 		return m.submitProposalPassword(f, v)
 	case formStationInvite, formControl, formStationAccess, formStationPerm:
 		return m.submitStationForm(f, v)

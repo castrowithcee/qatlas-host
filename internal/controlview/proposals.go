@@ -201,6 +201,8 @@ func (m *View) ctlKind(p control.CoupledProposal) string {
 		return t.Lookup(id, stackLabel(p.Stack, p.Engine))
 	}
 	switch {
+	case p.Profile != nil:
+		return t.Lookup(textCtlKindProfile, m.layerWord(p.Profile.Layer))
 	case p.Action == actionUpgrade:
 		return t.Lookup(textCtlKindUpdates)
 	case p.Action == actionSecurity && arg == "":
@@ -282,7 +284,7 @@ func (m *View) ctlProposalRows(w int) []string {
 	var out []string
 	failed := false
 	for _, p := range pr.list {
-		state, tone := m.ctlState(p.State)
+		state, tone := m.profileState(p)
 		if len(out) == 0 {
 			out = append(out, "")
 		}

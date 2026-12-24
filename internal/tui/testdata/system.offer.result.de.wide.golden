@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
+   Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Das Profil ist der Ebene Rolle zugewiesen. Angeglichen: 3, gescheitert: 0, offen: 3.                                  
+                                                                                                                        
+  Was gescheitert oder offen ist, bleibt eine Abweichung. Einstellungen > Profile vergleicht den Host neu und bietet sie
+  an.                                                                                                                   
+                                                                                                                        
+  Änderung 1 von 5: updates, updates.auto-setup  angeglichen                                                            
+    Set up automatic updates.                                                                                           
+    Diese Änderung lässt sich nicht rückgängig machen.                                                                  
+                                                                                                                        
+  Änderung 2 von 5: admin, user.create  offen, abgewählt                                                                
+    Create the user demo-user.                                                                                          
+                                                                                                                        
+  Änderung 3 von 5: firewall, firewall.close  angeglichen                                                               
+    Close port 8080/tcp.                                                                                                
+    Journaleintrag 20261102T090003-0002. Host > Änderungen nimmt ihn zurück.                                            
+                                                                                                                        
+  Änderung 4 von 5: ssh, ssh.port  angeglichen, aus einer neuen Anmeldung bestätigen                                    
+    Move SSH to port 40222.                                                                                             
+    Öffne jetzt eine neue SSH-Verbindung über Port 40222 und führe dort sudo qhost host confirm 20261102T090004-0002    
+    aus, innerhalb von 10m, sonst wird die Änderung zurückgenommen. Schließe diese Sitzung nicht vorher.                
+                                                                                                                        
+  Änderung 5 von 5: firewall, firewall.enable  offen, wartet auf die Bestätigung                                        
+    Turn the firewall on.                                                                                               
+                                                                                                                        
+  Diese Abweichungen bleiben, Qatlas Host hat keine Änderung dafür                                                      
+    firewall: Offen, aber nicht im Profil, von Hand zu schließen: 3000:3010/tcp                                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ c Profile öffnen ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen

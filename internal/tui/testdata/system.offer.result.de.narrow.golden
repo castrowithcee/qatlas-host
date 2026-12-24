@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
+  Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
+────────────────────────────────────────────────────────────────────────────────
+  Das Profil ist der Ebene Rolle zugewiesen. Angeglichen: 3, gescheitert: 0,    
+  offen: 3.                                                                     
+                                                                                
+  Was gescheitert oder offen ist, bleibt eine Abweichung. Einstellungen >       
+  Profile vergleicht den Host neu und bietet sie an.                            
+                                                                                
+  Änderung 1 von 5: updates, updates.auto-setup  angeglichen                    
+    Set up automatic updates.                                                   
+    Diese Änderung lässt sich nicht rückgängig machen.                          
+                                                                                
+  Änderung 2 von 5: admin, user.create  offen, abgewählt                        
+    Create the user demo-user.                                                  
+                                                                                
+  Änderung 3 von 5: firewall, firewall.close  angeglichen                       
+    Close port 8080/tcp.                                                        
+    Journaleintrag 20261102T090003-0002. Host > Änderungen nimmt ihn zurück.    
+                                                                                
+  Änderung 4 von 5: ssh, ssh.port  angeglichen, aus einer neuen Anmeldung bestä…
+    Move SSH to port 40222.                                                     
+[ c Profile öffnen ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]  19/28

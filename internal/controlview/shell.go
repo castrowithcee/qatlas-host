@@ -121,6 +121,7 @@ const (
 	formCtlDeviceText
 	formCtlDeviceRole
 	formCtlDeviceImport
+	formCtlProfile
 	formPair
 )
 
@@ -149,6 +150,8 @@ func (m *View) Submit(f *Form, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 		return m.submitRouteForm(v)
 	case formCtlDevice, formCtlDeviceName, formCtlDeviceText, formCtlDeviceRole, formCtlDeviceImport:
 		return m.submitDevice(f.kind, v)
+	case formCtlProfile:
+		return m.submitProfile(v)
 	case formPair:
 		return m.submitPair(v)
 	}

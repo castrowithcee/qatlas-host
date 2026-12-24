@@ -149,16 +149,10 @@ func planStationAdmit(args []string, _ []byte) (Plan, error) {
 // check refuses the admission unless the station that asks for it is coupled with the role propose now and neither the id
 // nor the key belongs to a station or an invitation of any role.
 func (a Admission) check() error {
-	var asking []string
 	for _, role := range stationRoles {
-		path := stationKeysFiles[role]
-		st, err := captureFileOrMissingFolder(path)
+		st, err := readStationKeys(role)
 		if err != nil {
 			return err
-		}
-		if st.Existed && (st.Meta.UID != stationKeysOwner || st.Meta.Mode&0o022 != 0) {
-			return Refusef("the key file %s of the control stations can be changed by others than root, so no station is added because "+
-				"of a station in it; give it to root and take the write permission from everybody else", path)
 		}
 		switch {
 		case hasStationID(st.Content, a.ID):
@@ -166,27 +160,55 @@ func (a Admission) check() error {
 		case holdsKey(st.Content, a.Key):
 			return Refusef("a key file of the control stations holds the key %s already", a.Fingerprint())
 		}
-		if role != StationRolePropose {
-			continue
-		}
-		for _, line := range strings.Split(string(st.Content), "\n") {
-			if strings.HasPrefix(line, StationLinePrefix(a.By)) {
-				asking = append(asking, line)
-			}
-		}
 	}
-	if len(asking) != 1 {
-		return Refusef("the control station %s that asks for the new device is not coupled with the role %s any more; nothing is changed",
-			a.By, StationRolePropose)
+	recipient, err := proposingStation(a.By)
+	if err != nil {
+		return err
 	}
-	_, _, recipient, problem := parseStationLine(asking[0], StationRolePropose)
-	switch {
-	case problem != "":
-		return Refusef("the line of the control station %s in the key file is not usable: %s", a.By, problem)
-	case a.Recipient != "" && recipient == "":
+	if a.Recipient != "" && recipient == "" {
 		return Refusef("the control station %s keeps no backup keys of this host, so it cannot ask for a device that does", a.By)
 	}
 	return nil
+}
+
+// readStationKeys reads the key file of the role and refuses one that others than root can change.
+func readStationKeys(role string) (fileState, error) {
+	path := stationKeysFiles[role]
+	st, err := captureFileOrMissingFolder(path)
+	if err == nil && st.Existed && (st.Meta.UID != stationKeysOwner || st.Meta.Mode&0o022 != 0) {
+		err = Refusef("the key file %s of the control stations can be changed by others than root, so nothing is done because "+
+			"of a station in it; give it to root and take the write permission from everybody else", path)
+	}
+	return st, err
+}
+
+// proposingStation refuses unless the control station id is coupled with the role propose now, and returns the recipient
+// of the backup keys it keeps, empty when it keeps none.
+func proposingStation(id string) (recipient string, err error) {
+	st, err := readStationKeys(StationRolePropose)
+	if err != nil {
+		return "", err
+	}
+	var asking []string
+	for _, line := range strings.Split(string(st.Content), "\n") {
+		if strings.HasPrefix(line, StationLinePrefix(id)) {
+			asking = append(asking, line)
+		}
+	}
+	if len(asking) != 1 {
+		return "", Refusef("the control station %s that proposes this is not coupled with the role %s any more; nothing is changed", id, StationRolePropose)
+	}
+	_, _, recipient, problem := parseStationLine(asking[0], StationRolePropose)
+	if problem != "" {
+		return "", Refusef("the line of the control station %s in the key file is not usable: %s", id, problem)
+	}
+	return recipient, nil
+}
+
+// RequireProposingStation refuses unless the control station id is coupled with the role propose now. It needs root.
+func RequireProposingStation(id string) error {
+	_, err := proposingStation(id)
+	return err
 }
 
 func runStationAdmit(args []string, ops fileOps) error {

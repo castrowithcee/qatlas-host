@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
+────────────────────────────────────────────────────────────────────────────────
+  Ergebnis für web-host-traefik                                                 
+                                                                                
+  Hosts mit dem Vorschlag: 1 von 3.                                             
+                                                                                
+    web.example.org: hat den Vorschlag hp-7                                     
+    spare.example.org: unklar                                                   
+      Es kam keine gültige Antwort zurück. Die Anfrage kann angekommen sein.    
+      Nächster Schritt: Sieh in der Liste nach, ob der Vorschlag dort steht,    
+      bevor du ihn noch einmal sendest. Er wird nie von selbst wiederholt.      
+    far.example.org: abgewiesen                                                 
+      Der Host hat abgelehnt: an unknown recipe                                 
+      Nächster Schritt: Korrigiere, was die Meldung nennt, oder frage einen     
+      Admin des Hosts.                                                          
+                                                                                
+  Auf einem Host ändert sich nichts, bis dort ein Admin ihn übernimmt. Die      
+  Ansicht jedes Hosts zeigt den Stand seines Vorschlags.                        
+  Nichts wird von selbst wiederholt. Hake beim nächsten Versuch nur die         
+  fehlenden Hosts an, denn jeder angehakte Host bekommt einen neuen Vorschlag.  
+                                                                                
+[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]             
+[ k Aktionen ]                                                      ↑/↓ Scrollen

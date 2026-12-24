@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -27,7 +29,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Short: "Submit, list, show, withdraw, approve and reject proposals of changes to the setup and the host",
 		Long: "A proposal asks for a change of the setup, for example a stack folder, or of the host, for example a user.\n" +
 			"The service that owns its kind checks and stores it and changes nothing: the host service keeps the kinds\n" +
-			"host-change, station-device, command and host-notify-channel, a deploy service every other kind. A host has one deploy service for the system engine and\n" +
+			"host-change, station-device, station-profile, command and host-notify-channel, a deploy service every other kind. A host has one deploy service for the system engine and\n" +
 			"one for each rootless engine, and a proposal belongs to the one it was submitted to; list shows the\n" +
 			"proposals of all services with their engine. Every command runs\n" +
 			"without sudo for an administrator in the group qhost; a proposal can be withdrawn by its submitter or by\n" +
@@ -322,7 +324,7 @@ func hostProposalID(id string) bool { return strings.HasPrefix(id, control.HostP
 
 // hostKind reports whether the host service keeps proposals of kind.
 func hostKind(kind string) bool {
-	return hostChangeKind(kind) || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel ||
+	return hostChangeKind(kind) || kind == control.ProposalKindStationProfile || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel ||
 		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindHostNotifyRemove || hostServiceCmdKind(kind)
 }
 
@@ -343,7 +345,8 @@ func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Comman
 			"characters replaced, and the notice: unchecked, no computed effect, no undo. For a proposal of the kind grant it\n" +
 			"prints the user, action, stack and expiry, whether the stack has a backup and a check set up, and the reason in\n" +
 			"quotes as text of the submitter, with control characters replaced. For a handover of a stack it prints the fingerprint\n" +
-			"of the key to compare with the other host; 'sudo qhost proposal approve' shows the whole effect before it asks.",
+			"of the key to compare with the other host; 'sudo qhost proposal approve' shows the whole effect before it asks. A proposal of the kind\n" +
+			"station-profile prints the profile line by line; 'sudo qhost host apply --proposal' shows what it changes.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeProposal(c, state, engine, args[0]); err != nil {
@@ -364,32 +367,45 @@ func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Comman
 			if res.Kind == control.ProposalKindGrant {
 				fields = append(fields, grantProposalFields(c, state, format, res)...)
 			}
-			var content map[string]any
-			if err := json.Unmarshal(res.Content, &content); err != nil {
-				content = map[string]any{}
+			fields = append(append(fields, stationProfileFields(res)...), contentFields(format, res)...)
+			if err := output.Encode(c.OutOrStdout(), format, output.Object{Fields: fields}); err != nil {
+				return err
 			}
-			if structuredFormat(format) {
-				fields = append(fields, output.Field{Name: "content", Value: content})
-			} else if res.Kind != control.ProposalKindCommand && res.Kind != control.ProposalKindGrant {
-				keys := make([]string, 0, len(content))
-				for k := range content {
-					keys = append(keys, k)
-				}
-				sort.Strings(keys)
-				for _, k := range keys {
-					v, ok := content[k].(string)
-					if !ok {
-						raw, _ := json.Marshal(content[k])
-						v = string(raw)
-					}
-					fields = append(fields, output.Field{Name: "content." + plainText(k), Value: plainText(v)})
-				}
-			}
-			return output.Encode(c.OutOrStdout(), format, output.Object{Fields: fields})
+			showProposedProfile(c.OutOrStdout(), format, res)
+			return nil
 		},
 	}
 	addEngineFlag(c, &engine, proposalEngineUsage, proposalEngineNote)
 	return c
+}
+
+// contentFields are the content of the proposal as it was submitted: as a structure, else a field for each member. A kind
+// that shows its content in fields of its own has none.
+func contentFields(format output.Format, res control.ProposalShowResult) []output.Field {
+	var content map[string]any
+	if err := json.Unmarshal(res.Content, &content); err != nil {
+		content = map[string]any{}
+	}
+	if structuredFormat(format) {
+		return []output.Field{{Name: "content", Value: content}}
+	}
+	if res.Kind == control.ProposalKindCommand || res.Kind == control.ProposalKindGrant {
+		return nil
+	}
+	if res.Kind == control.ProposalKindStationProfile {
+		// showProposedProfile prints it line by line.
+		delete(content, "profile")
+	}
+	var fields []output.Field
+	for _, k := range slices.Sorted(maps.Keys(content)) {
+		v, ok := content[k].(string)
+		if !ok {
+			raw, _ := json.Marshal(content[k])
+			v = string(raw)
+		}
+		fields = append(fields, output.Field{Name: "content." + plainText(k), Value: plainText(v)})
+	}
+	return fields
 }
 
 // The usage of --engine of the commands that name a proposal, and the note in their help.

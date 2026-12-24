@@ -162,7 +162,7 @@ Examples:
 Example:
   sudo qhost control rekey --confirm`,
 
-	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. restart-container and check-stack only run directly. Restarting the host itself cannot be proposed.
+	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. profile proposes a profile to one or more hosts. restart-container and check-stack only run directly. Restarting the host itself cannot be proposed.
 
 - Nothing changes on that host until an administrator there applies the proposal; restart-service, updates, recipe, restart-stack and update-stack run directly where that host permits it.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
@@ -171,6 +171,19 @@ Example:
 
 Example:
   qhost control propose updates --host 198.51.100.7`,
+
+	"control propose profile": `profile proposes a profile for a layer (base, role or deviation) to coupled hosts, named with --host (repeatable) or --group. It comes from one place: --shipped <name> brings one of qhost, --source-file <path> a file of the profile source of this host, --file <path> a file, or standard input with -. Your own control station has no profile source.
+
+- The profile is checked first. One that does not fit, or holds a password or a control character, is sent nowhere. Whether a host has a recipe it names is decided there.
+- Without --confirm it shows the profile, asks each host whether it takes one and stops (exit code 2). With --confirm each host that does gets one proposal.
+- state is submitted (with the id), refused, read-only, too-old, format-too-new, not-reached or unclear, and next_step says what to do. No host holds up another, and the exit code is 1 when one did not get it.
+- Nothing is sent again by itself. Running it again sends a new proposal to every host named, so name only the missing ones. After unclear look with qhost control proposals first.
+- A host learns the layer, the text and the reason, not where the profile is from or who else gets it.
+- It needs the purpose area control and pairings with the role propose, and no sudo for administrators. An agent cannot run it.
+
+Examples:
+  qhost control propose profile role --shipped web-host-caddy --host 198.51.100.7
+  qhost control propose profile base --file base.yaml --group Family --reason "new baseline" --confirm`,
 
 	"control propose updates": `updates installs all updates that are available on a coupled host when the change runs; --security installs the security updates only and --refresh only loads the package list. It never restarts the host; the output says when a restart is needed. It first says what that host permits this station and whether the updates run directly or become a proposal.
 
@@ -274,6 +287,7 @@ Example:
 
 	"control proposals": `proposals lists the proposals this host sent to a coupled host, for the host and for its stacks together, the newest first, with their state: open, approving, applied, failed, rejected with the reason in message, withdrawn, expired, or unknown for a state this version does not know. Why a change failed is shown on that host only.
 
+- For a profile, args is the layer, and once approved outcome is aligned, partly-aligned with the number of open_differences, or no-result while that host told no numbers.
 - For a proposal for a stack, action is stack.restart, stack.update or stack.deploy and engine and stack name the stack.
 - A host of an earlier release has no proposals for stacks: the list says they are not available and stays complete for the host.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.

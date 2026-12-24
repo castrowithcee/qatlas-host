@@ -43,9 +43,9 @@ var FirewallNotes = []string{FirewallKept, FirewallSSHOpens, FirewallScoped, Fir
 // PortUse is what is known of an open port: the reason in the firewall, the programs that listen on it, and whether
 // Docker publishes it for a container. The reason and the names are text of others.
 type PortUse struct {
-	Reason    string
-	Listening []string
-	Docker    bool
+	Reason    string   `json:"reason,omitempty"`
+	Listening []string `json:"listening,omitempty"`
+	Docker    bool     `json:"docker,omitempty"`
 }
 
 // FirewallNeed is where the firewall differs from the wanted ports, what else a person should know, and the steps that

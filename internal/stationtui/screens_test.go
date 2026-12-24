@@ -111,7 +111,7 @@ func screens(t *testing.T) []tuitest.Screen {
 	}, append(moveScreens(page, window, existing), permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))...)
 }
 
-// moveScreens are the pages and questions of a move of stacks.
+// moveScreens are the pages and questions of a move of stacks and of a profile to send.
 func moveScreens(page, window func(id, dir string, unlock bool, keys ...string) tuitest.Screen, dir string) []tuitest.Screen {
 	return []tuitest.Screen{
 		page("control/moves", dir, true, "V"), page("control/moveselect", dir, true, "enter", "v"),
@@ -120,6 +120,10 @@ func moveScreens(page, window func(id, dir string, unlock bool, keys ...string) 
 		page("control/moveprogress", dir, true, "V", "enter"),
 		window("ctlmovestart", dir, true, "enter", "v", "space", "enter", "enter", "enter"),
 		window("ctlmovecancel", dir, true, "V", "enter", "X"),
+		page("control/profilehosts", dir, true, "F"), page("control/profilepick", dir, true, "F", "enter"),
+		window("ctlprofile", dir, true, "F", "enter", "enter"), page("control/profilepreview", dir, true, "F", "enter", "enter", "f2"),
+		window("ctlprofilesend", dir, true, "F", "enter", "enter", "f2", "enter"),
+		page("control/profileresult", dir, true, "F", "enter", "enter", "f2", "enter", "y"),
 	}
 }
 
@@ -134,7 +138,7 @@ func TestHelpCoverage(t *testing.T) {
 		known[string(a.ID)] = true
 	}
 	ids := []string{"start", string(areaControl), string(areaPlatform), "control/moveselect", "control/movetarget", "control/movepreview",
-		"control/moveprogress", "control/moves"}
+		"control/moveprogress", "control/moves", "control/profilehosts", "control/profilepick", "control/profilepreview", "control/profileresult"}
 	checked := screens(t)
 	for id := range catalog()[i18n.English] {
 		if name, is := strings.CutPrefix(string(id), "title."); is {

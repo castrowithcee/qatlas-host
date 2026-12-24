@@ -163,7 +163,7 @@ func (m *model) footerHints() []kittui.Hint {
 	case m.onNav():
 		return slices.Concat(stationHints(), m.navHints(), m.everywhere())
 	case m.ctl.Open():
-		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}), m.navHints()[:1], m.everywhere())
+		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}), m.ctl.Hints(), m.navHints()[:1], m.everywhere())
 	case m.ctl.Input() == kittui.InputText:
 		return m.ctl.Footer(nil)
 	}

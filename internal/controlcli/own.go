@@ -17,6 +17,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/ownstation"
 	"github.com/castrowithcee/qatlas-host/internal/station"
 )
@@ -278,7 +279,7 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 	return askDevice(s, command, raw)
 }
 
-// askDevice is ask for the commands about a new device, and hands on the rest.
+// askDevice is ask for the commands that reach many hosts, with a new device or a profile, and hands on the rest.
 func askDevice(s *station.Station, command string, raw json.RawMessage) (any, error) {
 	switch command {
 	case control.ControlDeviceRequestCommand:
@@ -287,6 +288,14 @@ func askDevice(s *station.Station, command string, raw json.RawMessage) (any, er
 		return decoded(raw, func(a control.DeviceProposeArgs) (any, error) { return s.ProposeDevice(a) })
 	case control.ControlDeviceImportCommand:
 		return decoded(raw, func(a control.DeviceImportArgs) (any, error) { return s.ImportDevice(a) })
+	case control.ControlProfileProposeCommand:
+		return decoded(raw, func(a control.ProfileProposeArgs) (any, error) {
+			format, err := profile.CheckOutgoing(a.Layer, a.Profile)
+			if err != nil {
+				return nil, control.NewError(control.CodeInvalid, err.Error())
+			}
+			return s.ProposeProfile(a, format)
+		})
 	}
 	return askOrder(s, command, raw)
 }

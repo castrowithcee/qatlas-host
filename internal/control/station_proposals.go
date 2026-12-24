@@ -6,8 +6,8 @@ import (
 )
 
 // The questions about proposals, for a control station of StationRolePropose only. A station submits, withdraws and
-// lists proposals of ProposalKindHostChange and, with StationDeviceCommand, ProposalKindStationDevice of its own; every
-// other proposal is one that does not exist for it.
+// lists proposals of ProposalKindHostChange, with StationDeviceCommand those of ProposalKindStationDevice and with
+// StationProfileCommand those of ProposalKindStationProfile, its own only; every other proposal is one that does not exist for it.
 const (
 	// StationProposeCommand submits a proposal. Its arguments are StationProposeArgs, its answer a StationProposal.
 	StationProposeCommand = "station.propose"
@@ -18,7 +18,8 @@ const (
 	StationProposalsCommand = "station.proposals"
 )
 
-var stationProposalQuestions = []string{StationProposeCommand, StationWithdrawCommand, StationProposalsCommand, StationDeviceCommand}
+var stationProposalQuestions = []string{StationProposeCommand, StationWithdrawCommand, StationProposalsCommand, StationDeviceCommand,
+	StationProfileCommand}
 
 // StationProposalQuestion reports whether command is a question about proposals.
 func StationProposalQuestion(command string) bool {
@@ -62,6 +63,8 @@ type StationProposal struct {
 	Message   string    `json:"message,omitempty"`
 	// Device is set for a proposal of ProposalKindStationDevice, whose Args are only the name and the role.
 	Device *StationDevice `json:"device,omitempty"`
+	// Profile is set for a proposal of ProposalKindStationProfile, whose Args are only the layer.
+	Profile *StationProfile `json:"profile,omitempty"`
 }
 
 // StationProposalsResult answers StationProposalsCommand, the newest proposal first. More says that older ones are left
@@ -72,4 +75,7 @@ type StationProposalsResult struct {
 	// Devices says that the host takes StationDeviceCommand. A host of an earlier release leaves it out, so a station
 	// knows before it sends one; that host needs a token for another device.
 	Devices bool `json:"devices,omitempty"`
+	// ProfileFormat is the newest profile format version the host reads. It says that the host takes
+	// StationProfileCommand; a host of an earlier release leaves it out.
+	ProfileFormat int `json:"profile_format,omitempty"`
 }

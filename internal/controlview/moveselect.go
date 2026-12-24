@@ -200,6 +200,8 @@ func (m *View) moveHead(width int) []string {
 	case movePageTarget:
 		out := m.moveTitle(t.Lookup(textMoveTargetTitle, len(u.ticked), kittui.Escape(u.source)), width)
 		return append(m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textMoveTargetNote), width), "")
+	case pageProfileHosts, pageProfilePick:
+		return m.profileHead(width)
 	}
 	return m.movesHead(width)
 }

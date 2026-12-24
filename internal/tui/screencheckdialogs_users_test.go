@@ -98,3 +98,20 @@ func groupDialogCases() []screenCase {
 		{id: "title:title.hostproposal", window: true, open: proposal(propDocker, "enter")},
 	}
 }
+
+// offerDialogCases are the view of a profile that a control station proposes, its approval and its result.
+func offerDialogCases() []screenCase {
+	offer := func(run string, keys ...string) func(*testing.T, *Model) {
+		return systemOpen(func(t *testing.T, m *Model) {
+			f, h := &fakeRoot{root: true}, offerProposals(t, offerText)
+			m.root = f.hook()
+			useOffer(t, m, f, h, demoOffer(t, h), run)
+			send(m, keys...)
+		})
+	}
+	return []screenCase{
+		{id: "title:title.profileoffer", window: true, open: offer("", "enter")},
+		{id: "title:title.profileofferapprove", window: true, open: offer("", "y")},
+		{id: "title:title.profileofferdone", window: true, open: offer(offerRows("applied", "left-out", "applied", "applied", "waits"), "y", "tab", "tab", "space", "y")},
+	}
+}

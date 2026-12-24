@@ -261,3 +261,15 @@ func (s *fakeStation) ControlMoveContinue(context.Context, string) (control.Cont
 func (s *fakeStation) ControlMoveCancel(context.Context, string) (control.ControlMove, error) {
 	return s.fakeMove(), nil
 }
+
+// ControlProposeProfile answers for every host as one that takes the profile.
+func (s *fakeStation) ControlProposeProfile(_ context.Context, a control.ProfileProposeArgs) (res control.ProfileProposeResult, err error) {
+	for _, name := range a.Hosts {
+		h := control.ProfileHost{Name: name, State: control.ProfileHostReady}
+		if a.Confirm {
+			h.State, h.ID = control.ProfileHostSubmitted, "hp-2"
+		}
+		res.Hosts = append(res.Hosts, h)
+	}
+	return res, nil
+}
