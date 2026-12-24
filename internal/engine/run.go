@@ -65,8 +65,9 @@ type run struct {
 	trackedOK bool
 	// findings is what the diagnosis of the rollback found out, for the event.
 	findings Findings
-	// backupFailed says the run failed at its backup, keptOff that its rollback left containers off; see restart.
-	backupFailed, keptOff bool
+	// untouched says the run failed before it changed a container, keptOff that its rollback left containers off; see
+	// restart.
+	untouched, keptOff bool
 }
 
 // outcome is what a run ended with. cause is why the run failed, rollbackErr why its rollback failed and
