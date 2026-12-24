@@ -37,6 +37,11 @@ type View struct {
 	grp              ctlGroupWork
 	dev              ctlDevice
 	route            string // the host the open route form is about
+	// keys are those of Build; mv is the page of a move over the view, follows the moves it knows.
+	keys    *kittui.Keymap
+	mv      *moveUI
+	moveGen int
+	follows map[string]*moveFollow
 }
 
 // New is the view in sh. Build comes before it is drawn.
@@ -100,7 +105,12 @@ func (m *View) readHosts(refresh bool) tea.Cmd {
 }
 
 // Reload asks the hosts now and reads the proposals of the open one.
-func (m *View) Reload() tea.Cmd { return tea.Batch(m.Read(true), m.readProposals(), m.readDirect()) }
+func (m *View) Reload() tea.Cmd {
+	if m.mv != nil {
+		return tea.Batch(m.Read(true), m.moveReload())
+	}
+	return tea.Batch(m.Read(true), m.readProposals(), m.readDirect())
+}
 
 // take takes a read; a failed read keeps the hosts read before. A control station that was switched off leaves the screen.
 func (m *View) take(res control.HostsResult, err error) {
@@ -109,6 +119,7 @@ func (m *View) take(res control.HostsResult, err error) {
 		return
 	}
 	m.fillHosts(res.Hosts)
+	m.buildMoveList()
 }
 
 // Build makes the list with the keys and the text in force, after a change of language too, and sets the rows again
@@ -119,12 +130,13 @@ func (m *View) Build(keys *kittui.Keymap, text kittui.Translator) error {
 		return err
 	}
 	was := m.list
-	m.list = l
+	m.list, m.keys = l, keys
 	if m.entries != nil {
 		mem := tuiparts.Remember(was)
 		m.fillHosts(m.entries)
 		mem.Restore(l)
 	}
+	m.buildMoveList()
 	return nil
 }
 
@@ -133,14 +145,25 @@ func (m *View) SetFocused(on bool) {
 	if m.list != nil {
 		m.list.SetFocused(on)
 	}
+	if m.mv != nil && m.mv.list != nil {
+		m.mv.list.SetFocused(on)
+	}
 }
 
-// Open reports whether the view of a host covers the list.
-func (m *View) Open() bool { return m.open }
+// Open reports whether a text covers the list: the view of a host or a page of a move that is one.
+func (m *View) Open() bool {
+	if m.mv != nil {
+		return m.mv.text()
+	}
+	return m.open
+}
 
 // Position is the counter of the list, empty while the view of a host covers it.
 func (m *View) Position() string {
-	if m.open {
+	switch {
+	case m.mv != nil && m.mv.list != nil:
+		return m.mv.list.Position()
+	case m.mv != nil || m.open:
 		return ""
 	}
 	return m.list.Position()
@@ -148,7 +171,10 @@ func (m *View) Position() string {
 
 // Input is the input focus of the view: a list takes text while it searches.
 func (m *View) Input() kittui.InputFocus {
-	if m.open {
+	if m.mv != nil && m.mv.list != nil {
+		return m.mv.list.Input()
+	}
+	if m.mv != nil || m.open {
 		return kittui.InputNavigation
 	}
 	return m.list.Input()
@@ -286,6 +312,9 @@ func (m *View) controlError(err error) string {
 func (m *View) Draw(width, height int) string {
 	m.ScrollNote("")
 	t := m.Text()
+	if m.mv != nil {
+		return m.drawMove(width, height)
+	}
 	if m.open {
 		return m.controlHostView(width, height)
 	}
@@ -307,6 +336,9 @@ func (m *View) Draw(width, height int) string {
 	if slices.ContainsFunc(m.entries, waiting) {
 		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlWaitList), width)...)
 	}
+	if m.drives() {
+		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textMoveOnlyWhileOpen), width)...)
+	}
 	if len(head) > 0 {
 		head = append(head, "")
 	}
@@ -324,18 +356,34 @@ func (m *View) Draw(width, height int) string {
 
 // Update gives a key to the list, which opens its host on enter; handled is false where the list takes none.
 func (m *View) Update(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
+	if m.mv != nil {
+		return m.moveUpdate(msg)
+	}
 	open, handled := m.list.Update(msg)
 	return m.openHost(open), handled
 }
 
 // Act runs an action the list has a key for, as Update does.
 func (m *View) Act(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+	if cmd, handled := m.moveAction(id); handled {
+		return cmd, true
+	}
+	if m.mv != nil {
+		if m.mv.list == nil {
+			return nil, false
+		}
+		open, handled := m.mv.list.Act(id)
+		return m.openListed(open), handled
+	}
 	open, handled := m.list.Act(id)
 	return m.openHost(open), handled
 }
 
 // Click takes a click on the list.
 func (m *View) Click(res kittui.MouseResult) tea.Cmd {
+	if m.mv != nil {
+		return m.moveClick(res)
+	}
 	open, _ := m.list.Click(res)
 	return m.openHost(open)
 }
@@ -358,14 +406,18 @@ func (m *View) openHost(id kittui.ItemID) tea.Cmd {
 
 // Close leaves the view; the proposals read for it are dropped, and so is any answer still on its way.
 func (m *View) Close() {
-	m.open, m.openID, m.top = false, "", 0
+	m.open, m.openID, m.top, m.mv = false, "", 0, nil
 	m.props = ctlProps{gen: m.props.gen + 1}
 }
 
 // Escape is Esc: it closes the view of a host, else it leaves the list as in every list.
 func (m *View) Escape(msg tea.KeyPressMsg) {
-	if m.open {
-		m.Close()
+	if m.mv != nil && m.mv.list != nil {
+		if _, handled := m.mv.list.Update(msg); handled {
+			return
+		}
+	}
+	if m.StepBack() {
 		return
 	}
 	m.Back(m.list, msg)
@@ -373,15 +425,30 @@ func (m *View) Escape(msg tea.KeyPressMsg) {
 
 // Footer is the key line of the area.
 func (m *View) Footer(common []kittui.Hint) []kittui.Hint {
+	if m.mv != nil {
+		return m.moveFooter(common)
+	}
 	if m.open {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 		return append(append(append([]kittui.Hint{back}, m.Hints()...), common...), tuiparts.ScrollHints()...)
 	}
-	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(m.controlHostHints(), common...))
+	hints := m.controlHostHints()
+	if m.mover() != nil {
+		hints = append(hints, kittui.Hint{Action: ActCtlMoves, Label: textKeyMoves, Priority: 3})
+	}
+	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(hints, common...))
 }
 
 // Scroll moves the open view by a scroll key; it leads to the tab line from the top.
 func (m *View) Scroll(id kittui.ActionID) {
+	if u := m.mv; u != nil {
+		if id == actUp && u.top <= 0 {
+			m.Leave()
+			return
+		}
+		u.top = tuiparts.Scrolled(u.top, u.total, u.rows, id)
+		return
+	}
 	if id == actUp && m.top <= 0 {
 		m.Leave()
 		return

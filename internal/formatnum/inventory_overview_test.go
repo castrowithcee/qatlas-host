@@ -79,6 +79,7 @@ var overview = map[string]struct {
 	"engines.json of the last backup and of the running one":                            {Reason: "a record of a few lines for the restore on another host, which the regular backup keeps for root only and no service can read"},
 	"<file>.tar.age (manifest.json, its first entry)":                                   {Reason: "a file the admin names and carries to another host, not in a state folder"},
 	"control-key.json":                                                                  {Reason: "the permanent SSH key of this instance as a control station; it is never listed or measured"},
+	"control-moves.json":                                                                {Reason: "the last moves of stacks between coupled hosts, at most 20; no storage view shows them"},
 	"control-backup-keys.json":                                                          {Reason: "the backup keys of the coupled hosts, encrypted; nothing trims them, because a key is needed just when its host is lost"},
 	"~/.qatlas/qhost/control/document (encrypted)":                                      {Reason: "the own control station of a person, in the home folder, which no service reads"},
 	"/etc/qhost/backup-keys.json":                                                       {Reason: "a file below /etc, which no service keeps data in"},

@@ -23,8 +23,17 @@ func (s *server) newStation(cfg Config, log *slog.Logger) *station.Station {
 		on, _, err := areas.Enabled(areaFile, areas.Control, func() bool { return false })
 		return err == nil && on
 	}
-	return &station.Station{Now: s.now, Internal: s.stationInternal, Hosts: &hostwatch.Watch{Files: pairings.Folder(cfg.StateDir), AreaOn: areaOn,
+	return &station.Station{Now: s.now, Internal: s.stationInternal, Background: true, MoveTimer: cfg.moveTimer, Hosts: &hostwatch.Watch{Files: pairings.Folder(cfg.StateDir), AreaOn: areaOn,
 		Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap, NewTick: cmpTicker(cfg.hostsTicker)}}
+}
+
+// startStation runs the rounds over the coupled hosts and the moves of stacks until ctx ends; the returned function waits
+// for both.
+func (s *server) startStation(ctx context.Context) (wait func()) {
+	hosts := s.station.Hosts.Start(ctx)
+	moves := make(chan struct{})
+	go func() { defer close(moves); s.station.RunMoves(ctx) }()
+	return func() { <-moves; hosts() }
 }
 
 // stationInternal logs the cause and returns the fixed answer of an internal error.
