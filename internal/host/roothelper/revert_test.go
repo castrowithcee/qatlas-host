@@ -228,7 +228,7 @@ func TestOrderIsMovedAndStaysWhenMovingFails(t *testing.T) {
 	const id = "20300102T030405.000000Z-abcdef"
 	for _, failCtl := range []string{"", "", "restart"} {
 		f.host.failCtl = failCtl
-		if err := f.orders().Add(context.Background(), id, testNow.Add(time.Hour)); (err != nil) != (failCtl != "") {
+		if err := f.orders().Add(context.Background(), id, testNow.Add(time.Hour), true); (err != nil) != (failCtl != "") {
 			t.Fatalf("%q: %v", failCtl, err)
 		}
 		if got := f.orderFiles(id); len(got) != 3 {
@@ -356,7 +356,7 @@ func TestRefreshServicesRenewsOnlyStaleServicesOfOpenOrders(t *testing.T) {
 	f := newRevertFixture(t)
 	o := f.orders()
 	const id, gone = "20300102T030405.000000Z-abcdef", "20300102T030406.000000Z-123456"
-	if err := o.Add(context.Background(), id, testNow.Add(time.Hour)); err != nil {
+	if err := o.Add(context.Background(), id, testNow.Add(time.Hour), true); err != nil {
 		t.Fatal(err)
 	}
 	service, timer, _ := o.paths(id)
@@ -434,7 +434,7 @@ func TestReadOrdersListsTheTimersByDeadline(t *testing.T) {
 	o := Orders{Dir: dir, Exec: &revertHost{values: map[string]string{}}}
 	at := time.Date(2030, 1, 2, 3, 20, 0, 0, time.UTC)
 	for id, when := range map[string]time.Time{late: at.Add(time.Hour), early: at} {
-		if err := o.Add(context.Background(), id, when); err != nil {
+		if err := o.Add(context.Background(), id, when, true); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -453,4 +453,74 @@ func TestReadOrdersListsTheTimersByDeadline(t *testing.T) {
 	if none, err := ReadOrders(filepath.Join(dir, "missing")); err != nil || len(none) != 0 {
 		t.Errorf("missing dir: %v, %v", none, err)
 	}
+}
+
+// unfinished is what the one open order says of its change.
+func (f *revertFixture) unfinished(t *testing.T) bool {
+	t.Helper()
+	got, err := ReadOrders(f.units)
+	if err != nil || len(got) != 1 {
+		t.Fatalf("orders %+v, %v", got, err)
+	}
+	return got[0].Unfinished
+}
+
+// The interface tells from the order alone whether a change can be confirmed.
+func TestReadOrdersTellsWhetherTheChangeStands(t *testing.T) {
+	t.Run("stands", func(t *testing.T) {
+		f := newRevertFixture(t)
+		f.apply(t)
+		if f.unfinished(t) {
+			t.Error("a change that stands reads as unfinished")
+		}
+	})
+	t.Run("process ended", func(t *testing.T) {
+		f := newRevertFixture(t)
+		f.killed(t)
+		if !f.unfinished(t) {
+			t.Error("a change that was cut off reads as one that stands")
+		}
+	})
+	t.Run("not restored", func(t *testing.T) {
+		f := newRevertFixture(t)
+		const id = "20300102T030405.000000Z-abcdef"
+		for _, stands := range []bool{true, false} {
+			if err := f.orders().Add(context.Background(), id, testNow, stands); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if !f.unfinished(t) {
+			t.Error("the moved order still says that the change stands")
+		}
+	})
+	t.Run("deadline that cannot move", func(t *testing.T) {
+		f := newRevertFixture(t)
+		const id = "20300102T030405.000000Z-abcdef"
+		if err := f.orders().Add(context.Background(), id, testNow, false); err != nil {
+			t.Fatal(err)
+		}
+		f.host.failCtl = "restart"
+		if err := f.orders().Add(context.Background(), id, testNow.Add(time.Hour), true); err == nil {
+			t.Fatal("the order moved")
+		}
+		if !f.unfinished(t) {
+			t.Error("a change that is taken back reads as one that stands")
+		}
+	})
+	t.Run("order of an earlier release", func(t *testing.T) {
+		f := newRevertFixture(t)
+		e := f.killed(t)
+		_, timer, _ := f.orders().paths(e.ID)
+		text, err := os.ReadFile(timer)
+		if err != nil {
+			t.Fatal(err)
+		}
+		old := strings.Replace(string(text), stateUnfinished+"\n", "", 1)
+		if err := os.WriteFile(timer, []byte(old), 0o644); err != nil || old == string(text) {
+			t.Fatalf("%v, timer %s", err, text)
+		}
+		if f.unfinished(t) {
+			t.Error("an order without a state does not read as before")
+		}
+	})
 }

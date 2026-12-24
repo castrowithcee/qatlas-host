@@ -57,7 +57,7 @@ func revertTime(now time.Time, after time.Duration) time.Time {
 func (r *Runner) secure(ctx context.Context, plan Plan, e *Entry, scrub func(string) string) error {
 	if plan.RevertAfter > 0 {
 		at := revertTime(r.Now(), plan.RevertAfter)
-		if err := r.OrderRevert(ctx, e.ID, at); err != nil {
+		if err := r.OrderRevert(ctx, e.ID, at, false); err != nil {
 			return errors.New(orderProblem + scrub(err.Error()) + "; nothing was changed")
 		}
 		e.RevertAt = at
