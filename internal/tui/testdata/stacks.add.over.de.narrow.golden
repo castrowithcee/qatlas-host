@@ -1,0 +1,30 @@
+◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+────────────────────────────────────────────────────────
+  ⚠ Den Klon /srv/clone-example mit der Adresse         
+    ssh://git.example.test/ops/stacks.git übernehmen?   
+                                                        
+  Erst jetzt wird der Hostschlüssel gespeichert, und die
+  unten aufgeführten Änderungen werden vorgenommen. Das 
+  überschreitet die Grenze für Stacks insgesamt (21,    
+  höchstens 20). Du kannst es trotzdem bestätigen.      
+    Host: example.test                                  
+    Schlüsseltyp: ssh-ed25519                           
+    Fingerabdruck:                                      
+    SHA256:ExampleFingerprintForTestsOnly0000000000     
+    Ordner: /srv/clone-example                          
+                                                        
+  Änderungen nach Ja                                    
+    Der Hostschlüssel wird gespeichert und der Klon mit 
+    seiner Adresse übernommen.                          
+    9 paths get the group of the service account with   
+    group write; the owner stays                        
+    Der Ordner wird in das systemd-Drop-in des Dienstes 
+    eingetragen, der einmal neu startet.                
+                                                        
+                                                        
+                                                        
+                                                        
+[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
+[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen

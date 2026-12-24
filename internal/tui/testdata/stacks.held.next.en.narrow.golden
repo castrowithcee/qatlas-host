@@ -1,0 +1,26 @@
+◆ qhost                               v1.2.3  [esc] back
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+ (Stacks)Changes Runs Containers Proposals +6›          
+────────────────────────────────────────────────────────
+  New stacks held back in /home/alice/stacks-example (r…
+  12 new stacks wait for your decision, none of them    
+  runs. Held back since Fri 2026-10-30 14:00. Over the  
+  limit: 256 stacks in total, 10 new stacks at once.    
+  Let them start once, raise the limit or leave them as 
+  they are. The other stacks run as before.             
+                                                        
+      STACK    FOLDER        WHEN LET IN                
+      ──────────────────────────────────────────────────
+  [ ] all (12)                                          
+> [ ] new-001  apps/new-001  cannot start: not readable 
+  [ ] new-002  apps/new-002  cannot start: uncommitted …
+  [ ] new-003  apps/new-003  cannot start: name already…
+  [ ] new-004  apps/new-004  starts                     
+  [ ] new-005  apps/new-005  starts                     
+  [ ] new-006  apps/new-006  starts                     
+  [ ] new-007  apps/new-007  starts                     
+  [ ] new-008  apps/new-008  starts                     
+  [ ] new-009  apps/new-009  starts                     
+  [ ] new-010  apps/new-010  starts                     
+[ z let all start ] [ e raise limit ] [ W next source ] 
+[ enter/space tick ] [ ? help ] [ k actions ]           

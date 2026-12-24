@@ -101,6 +101,9 @@ var keyNotes = []keyNote{
 	{actTakeMine, "Settles the marked conflict file of an open merge with the checked-out branch, after asking.", "Löst die markierte Konfliktdatei eines offenen Merge mit dem ausgecheckten Zweig, nach Rückfrage."},
 	{actTakeTheirs, "Settles the marked conflict file of an open merge with the merged branch, after asking.", "Löst die markierte Konfliktdatei eines offenen Merge mit dem gemergten Zweig, nach Rückfrage."},
 	{actCommitMerge, "Commits the open merge once every file is settled and pushes it, after asking.", "Committet den offenen Merge, sobald jede Datei gelöst ist, und pusht ihn, nach Rückfrage."},
+	{actHeld, "Lists the new stacks that a limit holds back, where you decide whether they start.", "Listet die neuen Stacks, die eine Grenze anhält. Dort entscheidest du, ob sie starten."},
+	{actAdmit, "Lets the ticked stacks start once past the limit, after asking.", "Lässt die markierten Stacks nach einer Rückfrage einmalig trotz der Grenze starten."},
+	{actAdmitAll, "Lets every held back stack of the source start once past the limit, after asking.", "Lässt alle angehaltenen Stacks der Quelle nach einer Rückfrage einmalig trotz der Grenze starten."},
 	{actHistory, "Lists the earlier commits of the folder.", "Listet die früheren Commits des Ordners."},
 	{actShowCommit, "Shows what the chosen commit changed.", "Zeigt, was der gewählte Commit geändert hat."},
 	{kittui.ActionTextNumbers, "Shows or hides the line numbers.", "Zeigt oder verbirgt die Zeilennummern."},
@@ -224,6 +227,8 @@ var labelNotes = []labelNote{
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
 	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
+	{actEdit, textKeyRaise, "Opens the limits, where a higher one lets the held back stacks start after asking.", "Öffnet die Grenzen. Eine höhere lässt die angehaltenen Stacks nach einer Rückfrage starten."},
+	{actEdit, textKeyLimits, "Changes the limits of the deploy service for new stacks, after asking.", "Ändert die Grenzen des Deploy-Dienstes für neue Stacks, nach einer Rückfrage."},
 	{actEdit, textKeyEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 }
 

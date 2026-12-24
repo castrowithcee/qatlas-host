@@ -1,6 +1,6 @@
 ◆ qhost                                                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-0030 freigeben und die lokalen Änderungen  
     dieser Dateien LÖSCHEN?                                                                                             

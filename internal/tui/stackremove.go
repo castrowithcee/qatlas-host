@@ -290,6 +290,9 @@ func (m *Model) submitStackForm(f *settingsForm, v map[kittui.FieldID]kittui.For
 	if f.kind == formRekey {
 		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
 	}
+	if f.kind == formStackLimits {
+		return m.submitLimits(f, v)
+	}
 	if f.hov != nil {
 		return m.submitHandoverForm(f, v)
 	}

@@ -1,0 +1,26 @@
+◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ 300 new stacks in /srv/stacks-example are held back and wait for your decision. Over the limit: 10 new stacks at    
+  once.                                                                                                                 
+          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
+          ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy ha…
+  ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
+>     [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
+      [ ] mail-relay               3.1          up to date     man · major   pending   none                             
+      [ ] old-tool                 -            unchecked      -             removed   none                             
+      [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
+      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
+      [ ] wiki                     1.41.0       unchecked      none          pinned    2 warnings                       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ W held back stacks ] [ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ]   
+[ / search ] [ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]       1/6

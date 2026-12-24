@@ -24,6 +24,8 @@ func (m *Model) settingsButtons() []kittui.Hint {
 		out = m.storageHints()
 	case pageProfiles:
 		out = m.profileHints()
+	case pageLimits:
+		out = m.limitsButtons()
 	}
 	if chooses(m.set.page) && m.instances() != nil {
 		out = append(out, pageButton(actInstance, textKeyInstance))

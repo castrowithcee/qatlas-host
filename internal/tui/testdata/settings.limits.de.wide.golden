@@ -1,0 +1,24 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+> ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Stacks insgesamt: höchstens 256 (Voreinstellung 256, höchster Wert 2000)                                             │
+│ Neue Stacks auf einmal: höchstens 10 (Voreinstellung 10, höchster Wert 2000)                                         │
+│ bekannte Stacks: 20                                                                                                  │
+│ ⚠ 300 neue Stacks sind angehalten. Entscheide darüber in Deployment > Stacks.                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Überschreiten neue Stacks aus Git eine Grenze, startet keiner davon, bis du entscheidest. Bekannte Stacks laufen    
+    weiter.                                                                                                             
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ e Grenzen ändern ] [ ← vorherige Seite ] [ → nächste Seite ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]  
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

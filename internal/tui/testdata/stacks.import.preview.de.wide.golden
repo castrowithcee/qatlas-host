@@ -1,6 +1,6 @@
 ◆ qhost                                                                                                           v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du gelesen hast, was er auf diesem 
     Host darf?                                                                                                          

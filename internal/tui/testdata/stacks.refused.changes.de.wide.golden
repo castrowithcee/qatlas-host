@@ -1,6 +1,6 @@
 ◆ qhost                                ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: gescheitert  v1.2.3  ● nicht committet
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   deploy beendet: 0 ok, 1 fehlgeschlagen                                                                                
                                                                                                                         

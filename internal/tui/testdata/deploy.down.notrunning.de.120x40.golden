@@ -1,6 +1,6 @@
 ◆ qhost                                                                                             ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                                                                 
   O öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; :doctor

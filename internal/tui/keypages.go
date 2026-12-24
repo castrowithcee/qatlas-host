@@ -21,6 +21,7 @@ const (
 	onCreds         = onDeploy + string(pageCreds)
 	onWindow        = onDeploy + string(pageWindow)
 	onNotify        = onDeploy + string(pageNotify)
+	onLimits        = onDeploy + string(pageLimits)
 	onHostNotify    = onPlatform + string(pageHostNotify)
 	onStorage       = onPlatform + string(pageStorage)
 	onProfiles      = onPlatform + string(pageProfiles)
@@ -77,6 +78,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actCommit:       {onStacks, onChanges},
 	actTickReady:    {onChanges},
 	actHistory:      {onStacks},
+	actHeld:         {onStacks},
+	actAdmit:        {onStacks},
+	actAdmitAll:     {onStacks},
 	actShowCommit:   {onStacks},
 	actAbort:        {onStacks},
 	actTakeMine:     {onStacks},
@@ -124,7 +128,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations}, actStationAccess: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
-	actInstance: {onCreds, onWindow, onNotify, onHostLog},
+	actInstance: {onCreds, onWindow, onNotify, onLimits, onHostLog},
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},

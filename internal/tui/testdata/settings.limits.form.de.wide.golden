@@ -1,0 +1,24 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Grenzen für neue Stacks                                                                                               
+                                                                                                                        
+300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon starten.                           
+                                                                                                                        
+                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
+> Stacks insgesamt       ║ 256_                                                                                        ║
+                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+                         alle Stacks des Dienstes über alle seine Quellen, 1 bis 2000, Voreinstellung 256               
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Neue Stacks auf einmal │ 10                                                                                          │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                tab Nächstes Feld  shift+tab Voriges Feld

@@ -118,8 +118,7 @@ func (m *Model) adoptMultiAction(id kittui.ActionID) (cmd tea.Cmd, ok bool) {
 		m.tickMovable()
 		return nil, true
 	case id == actAdoptRun && m.adm.open:
-		m.askMultiMove()
-		return nil, true
+		return m.askMultiMove(), true
 	}
 	return nil, false
 }

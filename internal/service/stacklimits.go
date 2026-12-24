@@ -195,7 +195,8 @@ func (s *sourceSet) handleLimitsSet(ctx context.Context, raw json.RawMessage) (a
 
 // limitsResult tells what the limits l lead to.
 func (s *sourceSet) limitsResult(ctx context.Context, l engine.Limits) (control.StackLimitsResult, error) {
-	res := control.StackLimitsResult{StackLimits: control.StackLimits{MaxStacks: l.Stacks, MaxNew: l.New}, Highest: engine.HighestLimit}
+	res := control.StackLimitsResult{StackLimits: control.StackLimits{MaxStacks: l.Stacks, MaxNew: l.New},
+		Defaults: control.StackLimits{MaxStacks: engine.DefaultMaxStacks, MaxNew: engine.DefaultMaxNew}, Highest: engine.HighestLimit}
 	var lists []engine.HeldList
 	for _, src := range s.sources() {
 		snap, err := src.eng.Snapshot()

@@ -1,0 +1,30 @@
+◆ qhost                                                                                               v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+> Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups(Limits)      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Instance: system                                                                                                      
+╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This version of the deploy service has no limits to set.                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ rootless:alice ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Stacks in total: at most 256 (default 256, highest 2000)                                                             │
+│ New stacks at once: at most 10 (default 10, highest 2000)                                                            │
+│ known stacks: 20                                                                                                     │
+│ ⚠ 12 new stacks are held back. Decide about them in Deployment > Stacks.                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    When new stacks from Git go over a limit, none of them starts until you decide. Known stacks keep running.          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ I instance ] [ ← previous page ] [ → next page ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]           
+[ k actions ]                                                                                                           

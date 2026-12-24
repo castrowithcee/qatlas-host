@@ -1,0 +1,24 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+  ‹+7 Notifications Webhooks Backups(Limits)            
+────────────────────────────────────────────────────────
+  Limits for new stacks                                 
+                                                        
+300 new stacks are held back. Before anything changes   
+you see how many of them start.                         
+  ╔═ Change limits ══════════════════════════════════╗  
+  ║ ⚠ Change the limits for new stacks?              ║─╮
+  ║                                                  ║ │
+  ║ After this 300 stacks start.                     ║─╯
+  ║ Stacks in total: 256 -> 400                      ║═╗
+> ║ New stacks at once: 10 -> 300                    ║ ║
+  ║                                                  ║═╝
+  ║ [ yes, do it ]  [ enter cancel ]                 ║  
+  ║ y yes, do it  n/esc/enter cancel                 ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 save ]  [ esc discard ]                            
+[ ? help ] [ k actions ]                                

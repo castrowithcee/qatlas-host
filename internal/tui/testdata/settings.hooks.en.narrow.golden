@@ -1,6 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+4 Monitoring Software Network[Deployment]Platform   
-> ‹+6 Maintenance window Notifications(Webhooks)Backups 
+> ‹+7 Notifications(Webhooks)Backups Limits             
 ────────────────────────────────────────────────────────
 ╭─ Webhooks ───────────────────────────────── running ─╮
 │ Hooks: 2                                             │

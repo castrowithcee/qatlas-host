@@ -64,6 +64,8 @@ type settingsForm struct {
 	hprop *hostProposalDetail
 	// engine is the deploy service a window form sets the own window of; empty for the host window.
 	engine string
+	// limits are the limits a form of the page Limits changes.
+	limits control.StackLimitsResult
 	// station is what a form of Host > Control stations is about: the group to turn on, or the role the invitation
 	// showed last.
 	station string

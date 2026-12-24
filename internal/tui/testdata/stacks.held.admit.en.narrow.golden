@@ -1,0 +1,26 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+ (Stacks)Changes Runs Containers Proposals +6›          
+────────────────────────────────────────────────────────
+  New stacks held back in /srv/stacks-example           
+  300 new stacks wait for your decision, none of them   
+  runs. Held back since Fri 2026-10-30 14:00. Over the  
+  limit: 10 new stacks at once.                         
+  ╔═ Let new stacks start ═══════════════════════════╗s 
+  ║ ⚠ Let 2 new stacks in past the limit?            ║  
+  ║                                                  ║  
+  ║ After this 1 stack starts. 1 of them cannot      ║  
+  ║ start yet, the list of stacks then says why. 298 ║──
+  ║ stacks stay held back. The limits stay as they   ║  
+  ║ are.                                             ║e 
+  ║ new-003                                          ║ …
+  ║ new-004                                          ║y…
+> ║                                                  ║  
+  ║ [ yes, do it ]  [ enter cancel ]                 ║  
+  ║ y yes, do it  n/esc/enter cancel                 ║  
+  ╚══════════════════════════════════════════════════╝  
+  [ ] new-008  apps/new-008  starts                     
+  [ ] new-009  apps/new-009  starts                     
+  [ ] new-010  apps/new-010  starts                     
+  [ ] new-011  apps/new-011  starts                     
+[ ? help ] [ k actions ]                           4/300

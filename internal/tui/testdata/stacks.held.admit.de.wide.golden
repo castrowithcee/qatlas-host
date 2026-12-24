@@ -1,0 +1,26 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Angehaltene neue Stacks in /srv/stacks-example                                                                        
+  300 neue Stacks warten auf deine Entscheidung, keiner davon läuft. Angehalten seit Fr 2026-10-30 14:00. Über der      
+  Grenze: 10 neue Stacks auf einmal.                                                                                    
+  Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen Stacks laufen weiter wie       
+  bisher.                   ╔═ Neue Stacks starten lassen ═════════════════════════════════╗                            
+                            ║ ⚠ 2 neue Stacks trotz der Grenze zulassen?                   ║                            
+      STACK    ORDNER       ║                                                              ║                            
+      ──────────────────────║ Danach startet 1 Stack. 1 davon kann noch nicht starten, die ║                            
+  [-] alle (300)            ║ Liste der Stacks nennt dann den Grund. 298 Stacks bleiben    ║                            
+  [ ] new-001  apps/new-001 ║ angehalten. Die Grenzen bleiben, wie sie sind.               ║                            
+  [ ] new-002  apps/new-002 ║ new-003                                                      ║                            
+  [x] new-003  apps/new-003 ║ new-004                                                      ║                            
+> [x] new-004  apps/new-004 ║                                                              ║                            
+  [ ] new-005  apps/new-005 ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
+  [ ] new-006  apps/new-006 ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
+  [ ] new-007  apps/new-007 ╚══════════════════════════════════════════════════════════════╝                            
+  [ ] new-008  apps/new-008  startet                                                                                    
+  [ ] new-009  apps/new-009  startet                                                                                    
+  [ ] new-010  apps/new-010  startet                                                                                    
+  [ ] new-011  apps/new-011  startet                                                                                    
+  [ ] new-012  apps/new-012  startet                                                                                    
+[ ? Hilfe ] [ k Aktionen ]                                                                                         4/300

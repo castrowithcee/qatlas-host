@@ -1,0 +1,26 @@
+◆ qhost                                           v1.2.3
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+ (Stacks)Changes Runs Containers Proposals +6›          
+────────────────────────────────────────────────────────
+  ⚠ 1 new stack in /srv/stacks-example (system) is held 
+  back and waits for your decision. Over the limit: 256 
+  stacks in total.                                      
+╔═ Engine system ══════════════════════════════════════╗
+║           STACK                    CURRENT  AVAILABL ║
+║           ────────────────────────────────────────── ║
+║   ▾ [ ] ■ /srv/stacks-example (2)  clone           … ║
+║ >     [ ] mail-relay               -        -      … ║
+║       [ ] wiki                     -        -      … ║
+╚══════════════════════════════════════════════════════╝
+╭─ Engine rootless:alice ──────────────────────────────╮
+│           STACK                           CURRENT  A │
+│           ────────────────────────────────────────── │
+│   ▾ [ ] ■ /home/alice/stacks-example (2)  local    … │
+│       [ ] photo-album                     -        … │
+│       [ ] wiki                            -        … │
+╰──────────────────────────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+[ W held back stacks ] [ a deploy ] [ u update ]        
+[ p pause ] [ enter details ] [ ? help ] [ k actions ]  

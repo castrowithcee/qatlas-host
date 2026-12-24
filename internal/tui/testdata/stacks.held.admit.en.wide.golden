@@ -1,0 +1,26 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  New stacks held back in /srv/stacks-example                                                                           
+  300 new stacks wait for your decision, none of them runs. Held back since Fri 2026-10-30 14:00. Over the limit: 10 new
+  stacks at once.                                                                                                       
+  Let them start once, raise the limit or leave them as they are. The other stacks run as before.                       
+                            ╔═ Let new stacks start ═══════════════════════════════════════╗                            
+      STACK    FOLDER       ║ ⚠ Let 2 new stacks in past the limit?                        ║                            
+      ──────────────────────║                                                              ║                            
+  [-] all (300)             ║ After this 1 stack starts. 1 of them cannot start yet, the   ║                            
+  [ ] new-001  apps/new-001 ║ list of stacks then says why. 298 stacks stay held back. The ║                            
+  [ ] new-002  apps/new-002 ║ limits stay as they are.                                     ║                            
+  [x] new-003  apps/new-003 ║ new-003                                                      ║                            
+> [x] new-004  apps/new-004 ║ new-004                                                      ║                            
+  [ ] new-005  apps/new-005 ║                                                              ║                            
+  [ ] new-006  apps/new-006 ║ [ yes, do it ]  [ enter cancel ]                             ║                            
+  [ ] new-007  apps/new-007 ║ y yes, do it  n/esc/enter cancel                             ║                            
+  [ ] new-008  apps/new-008 ╚══════════════════════════════════════════════════════════════╝                            
+  [ ] new-009  apps/new-009  starts                                                                                     
+  [ ] new-010  apps/new-010  starts                                                                                     
+  [ ] new-011  apps/new-011  starts                                                                                     
+  [ ] new-012  apps/new-012  starts                                                                                     
+  [ ] new-013  apps/new-013  starts                                                                                     
+[ ? help ] [ k actions ]                                                                                           4/300

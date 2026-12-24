@@ -31,7 +31,11 @@ func heldHandlers() fakeHandlers {
 		control.HeldStacksCommand: func(json.RawMessage) any {
 			return control.HeldStacksResult{Sources: []control.HeldSource{src}}
 		},
-		control.AdmitStacksCommand: func(json.RawMessage) any {
+		control.AdmitStacksCommand: func(raw json.RawMessage) any {
+			var a control.AdmitStacksArgs
+			if _ = json.Unmarshal(raw, &a); a.Digest == "older" {
+				return control.NewError(control.CodeHeldChanged, "changed")
+			}
 			return control.AdmitStacksResult{Source: "stacks", Admitted: 2, Starts: 2}
 		},
 		control.StackLimitsShowCommand: func(raw json.RawMessage) any {
@@ -102,6 +106,14 @@ func TestChangesAboutHeldStacksNeedAnAnswer(t *testing.T) {
 	}
 	if code, out, stderr := run(t, "stack", "admit", "--all", "--yes", "--output", "json"); code != 0 || !strings.Contains(out, `"admitted"`) {
 		t.Fatalf("admit: %d %s %s", code, out, stderr)
+	}
+	for _, args := range []string{"stack admit x --yes --expect-digest other", "stack admit --all --yes --source nope --expect-digest other"} {
+		if code, _, stderr := run(t, strings.Fields(args)...); code == 0 {
+			t.Errorf("%s was taken: %s", args, stderr)
+		}
+	}
+	if code, _, stderr := run(t, strings.Fields("stack admit --all --source stacks --yes --expect-digest older")...); code == 0 || !strings.Contains(stderr, "held-changed: ") {
+		t.Errorf("another list was let in: %d %s", code, stderr)
 	}
 	const over = "This goes over the limit of new stacks at once (1, at most 1)"
 	if code, _, stderr := run(t, "stack", "deploy", "x", "--yes"); code != 0 || !strings.Contains(stderr, over) {

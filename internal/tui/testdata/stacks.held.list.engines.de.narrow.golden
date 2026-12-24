@@ -1,0 +1,26 @@
+◆ qhost                                           v1.2.3
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+────────────────────────────────────────────────────────
+  ⚠ 1 neuer Stack in /srv/stacks-example (system) ist   
+  angehalten und wartet auf deine Entscheidung. Über der
+  Grenze: 256 Stacks insgesamt.                         
+╔═ Engine system ══════════════════════════════════════╗
+║           STACK                    VERSION  VERFÜGBA ║
+║           ────────────────────────────────────────── ║
+║   ▾ [ ] ■ /srv/stacks-example (2)  Klon            … ║
+║ >     [ ] mail-relay               -        -      … ║
+║       [ ] wiki                     -        -      … ║
+╚══════════════════════════════════════════════════════╝
+╭─ Engine rootless:alice ──────────────────────────────╮
+│           STACK                           VERSION  V │
+│           ────────────────────────────────────────── │
+│   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal    … │
+│       [ ] photo-album                     -        … │
+│       [ ] wiki                            -        … │
+╰──────────────────────────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+[ W angehaltene Stacks ] [ a deploy ] [ u update ]      
+[ p pause ] [ enter Details ] [ ? Hilfe ] [ k Aktionen ]

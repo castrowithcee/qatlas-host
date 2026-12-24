@@ -52,15 +52,17 @@ type StackLimitsSetArgs struct {
 // StackLimitsResult answers StackLimitsShowCommand and StackLimitsSetCommand with the limits asked about or set.
 // Highest is the most either can be set to, Known how many stacks the service knows and Held how many it holds back.
 // Starts is how many of those a run starts for at the next poll with these limits, and Left how many stay held back.
-// Over names the limits that Adding goes over; the person who confirms them may do so.
+// Over names the limits that Adding goes over; the person who confirms them may do so. Defaults are the limits of a
+// service that nobody set.
 type StackLimitsResult struct {
 	StackLimits
-	Highest int              `json:"highest"`
-	Known   int              `json:"known"`
-	Held    int              `json:"held"`
-	Starts  int              `json:"starts"`
-	Left    int              `json:"left"`
-	Over    []StackLimitOver `json:"over,omitempty"`
+	Defaults StackLimits      `json:"defaults"`
+	Highest  int              `json:"highest"`
+	Known    int              `json:"known"`
+	Held     int              `json:"held"`
+	Starts   int              `json:"starts"`
+	Left     int              `json:"left"`
+	Over     []StackLimitOver `json:"over,omitempty"`
 }
 
 // StackLimitOver is a limit that would be passed: Count stacks where Max are allowed.

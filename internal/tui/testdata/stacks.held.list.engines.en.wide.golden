@@ -1,0 +1,26 @@
+◆ qhost                                                                                                           v1.2.3
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision. Over the limit: 256 stacks in 
+  total.                                                                                                                
+  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for your decision. Over the     
+  limit: 256 stacks in total, 10 new stacks at once.                                                                    
+╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║           STACK                    CURRENT  AVAILABLE  MODE    STATE     LAST RUN               FINDINGS             ║
+║           ────────────────────────────────────────────────────────────────────────────────────────────────────────── ║
+║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                                        polled 2026-10-30 1… ║
+║ >     [ ] mail-relay               -        -          manual  deployed  succeeded              none                 ║
+║       [ ] wiki                     -        -          none    deployed  succeeded 10-30 14:02  none                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│           STACK                           CURRENT  AVAILABLE  MODE       STATE     FINDINGS                          │
+│           ────────────────────────────────────────────────────────────────────────────────────────────────           │
+│   ▾ [ ] ■ /home/alice/stacks-example (2)  local                                    polled 2026-10-30 14:25           │
+│       [ ] photo-album                     -        -          automatic  pending   none                              │
+│       [ ] wiki                            -        -          none       deployed  none                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+[ W held back stacks ] [ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ]   
+[ / search ] [ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]       1/2

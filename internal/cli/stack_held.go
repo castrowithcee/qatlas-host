@@ -86,7 +86,7 @@ type admission struct {
 }
 
 func newStackAdmitCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
-	var source, engine string
+	var source, engine, digest string
 	var all bool
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
@@ -96,7 +96,8 @@ func newStackAdmitCommand(program *cobracli.Program, state *notRunning) *cobra.C
 			"a run starts for them at the next poll. The limits stay as they are. --source narrows it to one source, which\n" +
 			"is needed when several hold a stack of that name. It asks first (default no) and says how many stacks start;\n" +
 			"without a terminal it refuses unless --yes is given. With --all nothing is let in when the list changed\n" +
-			"meanwhile.",
+			"meanwhile. --expect-digest is how the terminal interface binds --all to the list it showed: when the stacks\n" +
+			"held back are other ones by then, the command stops with the code held-changed.",
 		Args: cobra.ArbitraryArgs,
 		RunE: func(c *cobra.Command, args []string) error {
 			if all == (len(args) > 0) {
@@ -110,11 +111,18 @@ func newStackAdmitCommand(program *cobracli.Program, state *notRunning) *cobra.C
 			if err != nil {
 				return err
 			}
+			if digest != "" {
+				if !all || len(list) != 1 {
+					return usageFailure("--expect-digest belongs to --all with the stacks of one source", "Name the source with --source.")
+				}
+				list[0].args.Digest = digest
+			}
 			return gate.Run(cobracli.Request{Question: admitQuestion(list)}, func() error { return admit(c, program, state, list) })
 		},
 	}
 	cmd.Flags().BoolVar(&all, "all", false, "let in every stack held back")
 	cmd.Flags().StringVar(&source, "source", "", "id or path of the source whose stacks are meant")
+	cmd.Flags().StringVar(&digest, "expect-digest", "", "with --all and --source: let the stacks in only while they are the ones of this digest")
 	addEngineFlag(cmd, &engine, heldEngineUsage, heldEngineNote)
 	gate = program.AddGate(cmd, cobracli.Gates{Question: true})
 	return cmd

@@ -1,0 +1,24 @@
+◆ qhost                             v1.2.3  [esc] Zurück
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+────────────────────────────────────────────────────────
+  ⚠ 12 neue Stacks trotz der Grenze zulassen?           
+                                                        
+  Danach starten 9 Stacks. 3 davon können noch nicht    
+  starten, die Liste der Stacks nennt dann den Grund.   
+  Die Grenzen bleiben, wie sie sind.                    
+                                                        
+    new-001                                             
+    new-002                                             
+    new-003                                             
+    new-004                                             
+    new-005                                             
+    new-006                                             
+    new-007                                             
+    new-008                                             
+    new-009                                             
+    new-010                                             
+    ... und 2 weitere                                   
+                                                        
+[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
+[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  18/21

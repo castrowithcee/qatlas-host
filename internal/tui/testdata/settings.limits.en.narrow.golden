@@ -1,0 +1,24 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+> ‹+7 Notifications Webhooks Backups(Limits)            
+────────────────────────────────────────────────────────
+╭─ system ─────────────────────────────────────────────╮
+│ Stacks in total: at most 256 (default 256, highest   │
+│ 2000)                                                │
+│ New stacks at once: at most 10 (default 10, highest  │
+│ 2000)                                                │
+│ known stacks: 20                                     │
+│ ⚠ 300 new stacks are held back. Decide about them in │
+│ Deployment > Stacks.                                 │
+╰──────────────────────────────────────────────────────╯
+    When new stacks from Git go over a limit, none of   
+    them starts until you decide. Known stacks keep     
+    running.                                            
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ e change limits ] [ ← previous page ] [ esc back ]    
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
