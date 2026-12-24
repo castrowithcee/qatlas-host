@@ -212,12 +212,14 @@ func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
 }
 
 // modalMouse is the mouse while a question or sheet is open: only the answers of its dialog take clicks, and
-// the wheel scrolls a sheet, never the screen behind. An answer takes the way of its key.
+// the wheel scrolls a sheet or the details of the dialog, never the screen behind. An answer takes the way of its key.
 func (m *Model) modalMouse(res kittui.MouseResult) tea.Cmd {
 	md := m.modal
 	if res.WheelSteps != 0 {
 		if md.sheet() {
 			md.wheel(res.WheelSteps)
+		} else {
+			md.dialog.Wheel(res.WheelSteps)
 		}
 		return nil
 	}

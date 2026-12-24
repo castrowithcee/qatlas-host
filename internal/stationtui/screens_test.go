@@ -29,29 +29,35 @@ func existingDir(t *testing.T) string {
 	return dir
 }
 
+// at opens dir, unlocks the station in it and presses keys; "paste:" fills a field. window is the title the screen then shows.
+func at(window, dir string, unlock bool, keys ...string) func(testing.TB, tuitest.Env) *tuitest.Program {
+	return func(t testing.TB, env tuitest.Env) *tuitest.Program {
+		p := start(t, env, testConfig(t, env, dir, demoStation()))
+		if unlock {
+			paste(p, passphrase)
+			p.Press("enter")
+		}
+		for _, k := range keys {
+			if text, is := strings.CutPrefix(k, "paste:"); is {
+				paste(p, text)
+				continue
+			}
+			if k == "new" {
+				paste(p, passphrase, passphrase)
+				k = "enter"
+			}
+			p.Press(k)
+		}
+		if m := p.Model().(*model); window != "" && (!m.windows.Active() || env.Width >= 200 && env.Height >= 60 && !strings.Contains(m.screen, m.text.Lookup(kittui.TextID(window)))) {
+			t.Fatalf("%s: the window is not open:\n%s", env, m.screen)
+		}
+		return p
+	}
+}
+
 // screens are every page of the interface and every window that opens over them, by the screen ID of its help page.
 func screens(t *testing.T) []tuitest.Screen {
 	existing := existingDir(t)
-	at := func(window, dir string, unlock bool, keys ...string) func(testing.TB, tuitest.Env) *tuitest.Program {
-		return func(t testing.TB, env tuitest.Env) *tuitest.Program {
-			p := start(t, env, testConfig(t, env, dir, demoStation()))
-			if unlock {
-				paste(p, passphrase)
-				p.Press("enter")
-			}
-			for _, k := range keys {
-				if k == "new" {
-					paste(p, passphrase, passphrase)
-					k = "enter"
-				}
-				p.Press(k)
-			}
-			if m := p.Model().(*model); window != "" && (!m.windows.Active() || env.Width >= 200 && env.Height >= 60 && !strings.Contains(m.screen, m.text.Lookup(kittui.TextID(window)))) {
-				t.Fatalf("%s: the window is not open:\n%s", env, m.screen)
-			}
-			return p
-		}
-	}
 	// permitted is the form key opens for a host that permits what fakeStation.permits says.
 	permitted := func(id, key string) tuitest.Screen {
 		return tuitest.Screen{ID: "title:title." + id, Window: true, Open: func(t testing.TB, env tuitest.Env) *tuitest.Program {
@@ -65,12 +71,17 @@ func screens(t *testing.T) []tuitest.Screen {
 			return p
 		}}
 	}
+	request, list := deviceTexts(t)
 	absent := t.TempDir()
 	page := func(id, dir string, unlock bool, keys ...string) tuitest.Screen {
 		return tuitest.Screen{ID: id, Open: at("", dir, unlock, keys...)}
 	}
 	window := func(id, dir string, unlock bool, keys ...string) tuitest.Screen {
 		return tuitest.Screen{ID: "title:title." + id, Open: at("title."+id, dir, unlock, keys...), Window: true}
+	}
+	// whole is a message in the whole workspace, which shows its heading in place of its title.
+	whole := func(id string, unlock bool, keys ...string) tuitest.Screen {
+		return tuitest.Screen{ID: "title:title." + id, Open: at("", existing, unlock, keys...), Window: true}
 	}
 	return append([]tuitest.Screen{
 		page("start", absent, false), page("start/locked", existing, false, "esc"),
@@ -82,6 +93,12 @@ func screens(t *testing.T) []tuitest.Screen {
 		window("stationpassphrase", existing, true, "P"), window("stationpair", existing, true, "n"),
 		window("hostchange", existing, true, "K"), window("hostresult", existing, true, "K", "y"),
 		window("ctlgroup", existing, true, "g"), window("ctlgrouprename", existing, true, "r"), window("ctlroute", existing, true, "o"),
+		window("ctldevice", existing, true, "A"), window("ctldevicename", existing, true, "A", "left", "f2"),
+		whole("ctldeviceshown", true, "A", "left", "f2", "paste:laptop", "f2", "y"),
+		window("ctldevicetext", existing, true, "A", "f2"), window("ctldevicerole", existing, true, "A", "f2", "paste:"+request, "f2"),
+		window("ctldeviceask", existing, true, "A", "f2", "paste:"+request, "f2", "right", "f2"),
+		whole("ctldevicelist", true, "A", "f2", "paste:"+request, "f2", "right", "f2", "y"),
+		window("ctldeviceimport", existing, true, "A", "right", "f2"), window("ctldevicetake", existing, true, "A", "right", "f2", "paste:"+list, "f2"),
 		window("ctlshowkeys", existing, true, "enter", "s"), window("ctlkeysshown", existing, true, "enter", "s", "y"),
 		window("ctlupdates", existing, true, "enter", "I"), window("ctlrecipe", existing, true, "enter", "p"),
 		window("ctlservice", existing, true, "enter", "S"), permitted("ctldirectservice", "S"), permitted("ctldirectupdates", "I"),

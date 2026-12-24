@@ -1,0 +1,34 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  db.example.org:2222                                                                                                   
+                                                                                                                        
+╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ State         waiting for admission: open                                                                            │
+│ Last checked  2026-10-28 09:30:00                                                                                    │
+│                                                                                                                      │
+│ This host came with the list of another control station and has not let this one in yet. The state above is the last │
+│ one that list named. Only the host decides.                                                                          │
+│                                                                                                                      │
+│ Next step: An administrator of the host compares the key of this control station and applies the proposal there      │
+│ under Overview > Proposals. The next query then gets in, R asks now.                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Address                         db.example.org                                                                       │
+│ Port                            2222                                                                                 │
+│ Over qrelay                     -                                                                                    │
+│ Way used last                   -                                                                                    │
+│ Host key type                   ssh-ed25519                                                                          │
+│ ID of this station on the host  office                                                                               │
+│ Role                            propose                                                                              │
+│ Paired since                    -                                                                                    │
+│ Group                           -                                                                                    │
+│ Host key fingerprint                                                                                                 │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ g group ] [ o way ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                ↑/↓ scroll

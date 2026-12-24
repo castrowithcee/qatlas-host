@@ -2,6 +2,7 @@ package pairclienttest
 
 import (
 	"encoding/json"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -30,10 +31,12 @@ type Station struct {
 	// Down makes the host close each connection before the handshake.
 	Down atomic.Bool
 
-	id    string
-	mu    sync.Mutex
-	key   ssh.PublicKey
-	lines []string
+	id  string
+	mu  sync.Mutex
+	key ssh.PublicKey
+	// devices are the keys of further control stations the host admitted.
+	devices []ssh.PublicKey
+	lines   []string
 	// rekey, when set, answers a swap to key instead; with swap the host takes key anyway.
 	rekey func(key string) (answer string, swap bool)
 }
@@ -80,7 +83,9 @@ func (s *Station) Read() []string {
 func (s *Station) accepts(k ssh.PublicKey) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return string(k.Marshal()) == string(s.key.Marshal())
+	return slices.ContainsFunc(append([]ssh.PublicKey{s.key}, s.devices...), func(own ssh.PublicKey) bool {
+		return string(k.Marshal()) == string(own.Marshal())
+	})
 }
 
 func (s *Station) answer(line string) []byte {

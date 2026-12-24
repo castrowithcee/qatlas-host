@@ -1,0 +1,50 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
+────────────────────────────────────────────────────────
+  Rolle des neuen Geräts                                
+                                                        
+Vergleiche Namen und Schlüssel mit dem, was das neue    
+Gerät selbst zeigt. Als Nächstes fragt diese Leitstelle 
+ihre Hosts, wie das Gerät dort steht, dafür kann sudo   
+dein Passwort verlangen. Vorgeschlagen wird erst, wenn  
+du bestätigst.                                          
+                                                        
+                     ╭─────────────────────────────────╮
+  Neues Gerät        │ laptop                          │
+                     ╰─────────────────────────────────╯
+                     ╭─────────────────────────────────╮
+  Sein Schlüssel     │ SHA256:doxiASlJnKSD9j+JpVoWpfEF │
+                     │ HjUrsF9ZYr+cir4FYjo             │
+                     ╰─────────────────────────────────╯
+                     ╔═════════════════════════════════╗
+> Rolle auf den      ║ bitte wählen                  ▾ ║
+  Hosts              ║                                 ║
+                     ╚═════════════════════════════════╝
+                     Lesen sieht nur an. Anfragen sendet
+                     auch Vorschläge, und nie mehr, als 
+                     diese Leitstelle darf.             
+                     ╭─────────────────────────────────╮
+  Hosts              │ alle Hosts                    ▾ │
+                     ╰─────────────────────────────────╯
+                     ╭─────────────────────────────────╮
+  Grund (optional)   │ leer                            │
+                     ╰─────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
+[ ? Hilfe ] [ k Aktionen ]        tab Nächstes Feld  1/3

@@ -1,0 +1,22 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Waiting for admission: a host has not let this control station in yet. Its view shows the next step.                  
+                                                                                                                        
+  HOST                 STATE                        KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /              
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────              
+> web.example.org      reachable                    -                     1  v1.4.0   12 %    25 %    40 %              
+  db.example.org:2222  waiting for admission: open  -         not available  -           -       -       -              
+  new.example.org      unreachable: no connection   -         not available  -           -       -       -              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
+  own.                                                                                                                  
+[ g group ] [ o way ] [ A add device ] [ enter details ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]   
+[ ? help ] [ k actions ]                                                                                             1/3

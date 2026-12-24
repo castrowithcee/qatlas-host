@@ -14,8 +14,8 @@ func OwnTexts(lang i18n.Lang) map[kittui.TextID]string { return tuiparts.Pick(ow
 var ownTexts = map[kittui.TextID]tuiparts.Pair{
 	textCtlReading: {"Reading the hosts ...", "Die Hosts werden gelesen ..."},
 	textCtlEmpty: {
-		"No host is coupled to this control station yet. Make an invitation on a host under Host > Control stations and paste it here with {new}.",
-		"Noch kein Host ist mit dieser Leitstelle gekoppelt. Erzeuge auf einem Host unter Host > Leitstellen eine Einladung und füge sie hier mit {new} ein.",
+		"No host is coupled to this control station yet. Make an invitation on a host under Host > Control stations and paste it here with {new}. If another control station of yours is coupled already, {ctldevice} brings its hosts here.",
+		"Noch kein Host ist mit dieser Leitstelle gekoppelt. Erzeuge auf einem Host unter Host > Leitstellen eine Einladung und füge sie hier mit {new} ein. Ist eine andere deiner Leitstellen schon gekoppelt, bringt {ctldevice} deren Hosts hierher.",
 	},
 	textCtlBackground: {
 		"While it is unlocked, this station asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its own.",
@@ -85,6 +85,14 @@ var ownTexts = map[kittui.TextID]tuiparts.Pair{
 	},
 	textStationPairedKeep:   {"This station keeps the backup keys of the host.", "Diese Leitstelle verwahrt die Backup-Schlüssel des Hosts."},
 	textStationPairedNoKeep: {"This station keeps no backup keys of the host.", "Diese Leitstelle verwahrt keine Backup-Schlüssel des Hosts."},
+	textLeadCtlDevRole: {
+		"Compare the name and the key with what the new device shows itself. Next this control station asks its hosts how the device stands there. Nothing is proposed before you confirm.",
+		"Vergleiche Namen und Schlüssel mit dem, was das neue Gerät selbst zeigt. Als Nächstes fragt diese Leitstelle ihre Hosts, wie das Gerät dort steht. Vorgeschlagen wird erst, wenn du bestätigst.",
+	},
+	textCtlDevNextTokenHere: {
+		"To couple it anyway, an administrator of the host makes a token there under Host > Control stations, and you pair here with it with {new}.",
+		"Um ihn trotzdem zu koppeln, erzeugt ein Admin des Hosts dort unter Host > Leitstellen ein Token, und du koppelst hier mit {new} damit.",
+	},
 	textStationPairedAs: {
 		"The host knows this computer as the control station %s, role %s.",
 		"Der Host kennt diesen Rechner als Leitstelle %s mit der Rolle %s.",

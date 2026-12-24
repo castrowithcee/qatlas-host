@@ -126,6 +126,8 @@ func (s *fakeStation) Command(args []string, _ []byte) ([]byte, error) {
 	switch args[1] {
 	case "rekey":
 		return json.Marshal(control.RekeyResult{Hosts: []control.RekeyHost{{Name: "web.example.org", Swapped: true}}})
+	case "device":
+		return deviceAnswer(args)
 	case "backup-keys":
 		return json.Marshal(control.ControlBackupKeysResult{})
 	}

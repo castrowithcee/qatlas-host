@@ -3,8 +3,8 @@
 # Ein Profil beschreibt, wie ein Host aussehen soll. Ausfüllen, dann prüfen:
 #   qhost profile check <datei>
 # Das Prüfen ändert nichts am Host und braucht kein root.
-# Lösche die Einträge, die du nicht willst. Heute vergleicht qhost nur "updates" mit dem
-# Host, jeden anderen gültigen Eintrag meldet check als "not-supported-yet".
+# Lösche die Einträge, die du nicht willst. qhost vergleicht "updates", "recipes" und
+# "areas" mit dem Host, jeden anderen gültigen Eintrag meldet check als "not-supported-yet".
 
 # Die Version dieses Dateiformats. Als erste Zeile stehen lassen.
 format: 1
@@ -39,10 +39,10 @@ firewall:
 updates:
   automatic: true
 
-# Rezepte zum Installieren, mit Namen.
+# Rezepte, die der Host braucht, mit Namen: mindestens diese, weitere bleiben.
 # recipes:
 #   - docker
 
-# Zweckbereiche, die angezeigt werden: heute gibt es nur "deploy".
+# Zweckbereiche, die an sein müssen, mindestens diese: heute gibt es nur "deploy".
 # areas:
 #   - deploy

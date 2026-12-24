@@ -30,6 +30,8 @@ const (
 	textRkWhyNotSaved  kittui.TextID = "rekey.why.notsaved"
 	textRkWhyRefused   kittui.TextID = "rekey.why.refused"
 	textRkWhyOther     kittui.TextID = "rekey.why.other"
+	textRkWhyWaiting   kittui.TextID = "rekey.why.waiting"
+	textRkNextWaiting  kittui.TextID = "rekey.next.waiting"
 	textRkNextAgain    kittui.TextID = "rekey.next.again"
 	textRkNextHostKey  kittui.TextID = "rekey.next.hostkey"
 	textRkNextCouple   kittui.TextID = "rekey.next.couple"
@@ -73,6 +75,8 @@ func rekeyEnglish() map[kittui.TextID]string {
 		textRkWhyNotSaved:  "This host could not keep its state, so nothing was sent.",
 		textRkWhyRefused:   "The host refused the swap.",
 		textRkWhyOther:     "Unknown cause: %s.",
+		textRkWhyWaiting:   "The host has not admitted this control station yet, so it was not asked. The proposal there names the older key, which this host keeps.",
+		textRkNextWaiting:  "It is moved to the new key after an administrator of the host admitted this control station.",
 		textRkNextAgain:    "It is moved at its next contact while the purpose area control is on, or by the next replacement of the key.",
 		textRkNextHostKey:  "Check that host before you trust it. If its key changed on purpose, pair again with a new token from it.",
 		textRkNextCouple:   "Pair again with a new token from that host.",
@@ -119,6 +123,8 @@ func rekeyGerman() map[kittui.TextID]string {
 		textRkWhyNotSaved:  "Dieser Host konnte seinen Zustand nicht speichern, darum wurde nichts gesendet.",
 		textRkWhyRefused:   "Der Host hat den Tausch abgelehnt.",
 		textRkWhyOther:     "Unbekannte Ursache: %s.",
+		textRkWhyWaiting:   "Der Host hat diese Leitstelle noch nicht zugelassen und wurde nicht gefragt. Der Vorschlag dort nennt den älteren Schlüssel, den dieser Host behält.",
+		textRkNextWaiting:  "Er bekommt den neuen Schlüssel, nachdem ein Admin des Hosts diese Leitstelle zugelassen hat.",
 		textRkNextAgain:    "Er wird beim nächsten Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels.",
 		textRkNextHostKey:  "Prüfe diesen Host, bevor du ihm traust. Hat sich sein Schlüssel mit Absicht geändert, koppele mit einem neuen Token von ihm neu.",
 		textRkNextCouple:   "Koppele mit einem neuen Token von diesem Host neu.",

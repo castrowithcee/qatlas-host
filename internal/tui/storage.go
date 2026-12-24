@@ -188,7 +188,7 @@ func (m *Model) showStore(service string, st control.StorageInfo) {
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleStorageEntry, Question: m.text.Lookup(textStorageEntry), Notice: true,
 		Details: lines, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actStorageClean, Label: textKeyStorageClean}},
-		Default: actNo, Keys: fsScrollKeys()})
+		Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

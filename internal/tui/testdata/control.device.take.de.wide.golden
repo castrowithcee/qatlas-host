@@ -1,0 +1,50 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU         
+      ─────────────────────────────────────────────────────────────────────────────────────────────────────────         
+  ▾ ■ Customers (1)                                                                                                     
+>     web.example.org      erreichbar                           -                nicht verfügbar  v1.4.0   12 %         
+  ▾ ■ Family (1)                                                                                                        
+      db.example.org:2222  nicht erreichbar: Host-Key geändert  -                nicht verfügbar  -           -         
+  ▾ ■ Ohne Gruppe (1)                                                                                                   
+      new.example.org      noch nicht abgefragt                 -                nicht verfügbar  -           -         
+                            ╔═ Hosts übernehmen ═══════════════════════════════════════════╗                            
+                            ║ ⚠ Die Hosts dieser Liste übernehmen? Neue: 2.                ║                            
+                            ║                                                              ║                            
+                            ║ Neue Hosts kommen mit ihrer Gruppe und warten hier, bis sie  ║                            
+                            ║ diese Leitstelle zulassen. Ein schon gekoppelter Host wird   ║                            
+                            ║ nie geändert. Jeder Host wird jetzt gefragt und muss den     ║                            
+                            ║ Host-Schlüssel der Liste zeigen, sonst wird nichts gesendet. ║                            
+                            ║ Die Liste ist für den Schlüssel dieser Leitstelle:           ║                            
+                            ║ SHA256:demoDemoDemo                                          ║                            
+                            ║                                                              ║                            
+                            ║ neu: web.example.org, bad.example.org                        ║                            
+                            ║                                                              ║                            
+                            ║ bleibt weg, anderer Host-Schlüssel an dieser Adresse:        ║                            
+                            ║ other.example.org                                            ║                            
+                            ║ Diese Leitstelle ist unter dieser Adresse mit einem Host     ║                            
+                            ║ gekoppelt, der einen anderen Host-Schlüssel hat. Der bleibt. ║                            
+                            ║ Nächster Schritt: Finde heraus, welcher der beiden           ║                            
+                            ║ Host-Schlüssel stimmt, bevor du einen der Hosts nutzt.       ║                            
+                            ║                                                              ║                            
+                            ║ bleibt weg, abgelehnt: no.example.org                        ║                            
+                            ║ Nächster Schritt: Um ihn trotzdem zu koppeln, erzeugt ein    ║                            
+                            ║ Admin des Hosts dort unter Host > Leitstellen ein Token, und ║                            
+                            ║ du koppelst hier unter Host > Leitstellen damit.             ║                            
+                            ║ $ sudo qhost control device import --stdin --output json     ║                            
+                            ║   --confirm                                                  ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.   
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/3
