@@ -3,10 +3,10 @@
 >  Allgemein   Zeitplan   Host-Kanäle   Speicher  (Bereiche)  Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Deployment ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Deployment ist ausgeblendet: keine Stacks, Änderungen, Läufe, Container, Vorschläge und keine Einstellungen der      │
-│ Instanzen des Deploy-Dienstes. Ein eingerichteter Deploy-Dienst läuft weiter und deployt im Zeitplan, und nichts     │
-│ wird entfernt.                                                                                                       │
+│ Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst deployt weiter im Zeitplan, und nichts wird       │
+│ entfernt.                                                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

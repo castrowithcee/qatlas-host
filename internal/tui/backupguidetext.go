@@ -180,8 +180,8 @@ var guideTexts = map[kittui.TextID][2]string{
 	textGdCommandSays: {"%s", "Meldung des Befehls: %s"},
 	textGdReading:     {"Reading the state of the restore...", "Der Stand der Wiederherstellung wird gelesen..."},
 	textGdIntro: {
-		"Bring everything that fits from an old server back onto this one, step by step from its backup. You can stop at any time and go on later. Reading the state needs your sudo password.",
-		"Hole Schritt für Schritt alles, was passt, aus dem Backup eines alten Servers auf diesen zurück. Du kannst jederzeit aufhören und später weitermachen. Zum Lesen des Stands braucht es dein sudo-Passwort.",
+		"Restore an old server onto this one, step by step from its backup. Reading its state needs your sudo password.",
+		"Stelle einen alten Server Schritt für Schritt aus seinem Backup auf diesem wieder her. Zum Lesen des Stands braucht es dein sudo-Passwort.",
 	},
 	textGdBegin: {
 		"Each step can be left out and done later. None of them locks another.",

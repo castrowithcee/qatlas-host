@@ -144,7 +144,7 @@ func (m *Model) logsView(width, height int) string {
 	p, t := &m.sys.logs, m.text
 	l := p.shown()
 	if l == nil {
-		text := t.Lookup(textLogsHint, int(m.sudoLimit().Minutes()))
+		text := t.Lookup(textLogsHint)
 		switch {
 		case p.reading:
 			text = t.Lookup(textLogsReading)

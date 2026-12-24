@@ -37,8 +37,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
-  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
-  Press R to ask them now.                                                                                              
+                                                                                                                        
+                                                                                                                        
+  This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
+  own.                                                                                                                  
 [ ? help ] [ k actions ]                                                                                             1/4

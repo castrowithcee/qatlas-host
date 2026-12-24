@@ -60,7 +60,7 @@ func TestFirewallPageShowsWhatIsSeenWithoutRootAndSaysSo(t *testing.T) {
 	}
 	screen := flat(m.render())
 	for _, w := range []string{"ufw", "Qatlas Host can lead it", "not read, they need root", "22/tcp", "container web (docker)", "unknown",
-		"its rules can be read as root only", "sudo qhost host firewall",
+		"only root reads its rules", "read them with sudo",
 		"The deploy service of the rootless:alice engine could not be asked (connection refused)", "Containers of Docker engines without a deploy service are not read."} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)

@@ -35,7 +35,7 @@
 │ Leitstelle nach dem Update auf jenem Host und lade sie dort neu ein.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt. Der Stand kommt jedes Mal vom Host.   │
+│ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.                                       │
 │                                                                                                                      │
 │ Die Version von Qatlas Host auf dem Host kennt keine Vorschläge einer Leitstelle.                                    │
 │ Nächster Schritt: Aktualisiere Qatlas Host auf dem Host und drücke dann R.                                           │

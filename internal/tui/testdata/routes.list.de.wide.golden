@@ -13,9 +13,9 @@
                                                                                                                         
                                                                                                                         
   the stacks could not be read: no answer                                                                               
-  Qatlas Host schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository
-  der Stacks. Deine Compose-Dateien ändert es nie. Routen aus Labels stammen von den Stacks und Containern selbst:      
-  Qatlas Host zeigt sie an und lässt sie in Ruhe.                                                                       
+  Routen aus Labels stammen von den Stacks und Containern selbst, und Qatlas Host lässt sie in Ruhe.                    
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

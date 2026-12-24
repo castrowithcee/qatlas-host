@@ -85,8 +85,8 @@ var netShowTexts = map[kittui.TextID][2]string{
 		"Der Dienst %s hat keine Adresse genannt: %s. Die Abfrage ist an, jedes Lesen fragt ihn also erneut."},
 	textNSDomains:     {"Domains", "Domains"},
 	textNSDomainsNote: {"routes and by hand", "Routen und von Hand"},
-	textNSEmpty: {"No domains yet. Routes of the reverse proxy appear here by themselves, and the key below adds a domain by hand.",
-		"Noch keine Domains. Routen des Reverse Proxys erscheinen hier von selbst, und die Taste unten trägt eine Domain von Hand ein."},
+	textNSEmpty: {"No domains yet. {new} adds one by hand, and the domains of your routes appear by themselves.",
+		"Noch keine Domains. {new} trägt eine von Hand ein, und die Domains deiner Routen erscheinen von selbst."},
 	textNSColDomain:    {"DOMAIN", "DOMAIN"},
 	textNSColSource:    {"FROM", "AUS"},
 	textNSColDNS:       {"DNS RECORD", "DNS-EINTRAG"},
@@ -102,10 +102,8 @@ var netShowTexts = map[kittui.TextID][2]string{
 	textNSCertOther:    {"for another name", "für einen anderen Namen"},
 	textNSCertNone:     {"none served", "keines geliefert"},
 	textNSExplain: {
-		"For each domain Qatlas Host looks up the A and AAAA records through the DNS of this host and says whether one is an address of this host. It also opens a TLS connection " +
-			"to port 443 of this host, asks for the domain and reads the certificate that is served, without trusting it. Qatlas Host changes no network setting and sets no DNS record.",
-		"Für jede Domain fragt Qatlas Host die A- und AAAA-Einträge über das DNS dieses Hosts ab und sagt, ob einer davon eine Adresse dieses Hosts ist. Außerdem öffnet es eine TLS-Verbindung " +
-			"zu Port 443 dieses Hosts, fragt nach der Domain und liest das gelieferte Zertifikat, ohne ihm zu vertrauen. Qatlas Host ändert keine Netzwerkeinstellung und setzt keinen DNS-Eintrag."},
+		"Qatlas Host checks the DNS records and the certificate of each domain and changes nothing.",
+		"Qatlas Host prüft die DNS-Einträge und das Zertifikat jeder Domain und ändert nichts."},
 	textKeyNSAdd:       {"add domain", "Domain eintragen"},
 	textKeyNSRemove:    {"remove domain", "Domain entfernen"},
 	textKeyNSPublicOn:  {"ask public address", "öffentliche Adresse abfragen"},

@@ -349,7 +349,7 @@ scenario_tui() {
 	# Backups, Monitoring, Software and Network stand between Security and Deployment; every host shows Network with
 	# the hub of the own VPN.
 	tui_send Right
-	tui_wait 'The backups of this host go to these targets' 10
+	tui_wait 'add target' 10
 	tui_send Right
 	# Monitoring opens on Usage, which draws the load in charts.
 	tui_wait '7 days' 30

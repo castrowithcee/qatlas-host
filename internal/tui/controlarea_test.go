@@ -177,7 +177,7 @@ func TestControlEmptyListSaysHowToPair(t *testing.T) {
 	m := controlModel(t, i18n.English, h, wideWidth, 20)
 	contains(t, m, "No host is coupled", "Host > Control stations")
 	m = controlModel(t, i18n.German, h, wideWidth, 20)
-	contains(t, m, "Keine Hosts", "Host > Leitstellen")
+	contains(t, m, "kein Host gekoppelt", "Host > Leitstellen")
 }
 
 func TestControlHostServiceNotReachable(t *testing.T) {

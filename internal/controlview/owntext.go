@@ -18,10 +18,8 @@ var ownTexts = map[kittui.TextID]tuiparts.Pair{
 		"Noch kein Host ist mit dieser Leitstelle gekoppelt. Erzeuge auf einem Host unter Host > Leitstellen eine Einladung und füge sie hier mit {new} ein. Ist eine andere deiner Leitstellen schon gekoppelt, bringt {ctldevice} deren Hosts hierher.",
 	},
 	textCtlBackground: {
-		"While it is unlocked, this station logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys it may keep. " +
-			"It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press {reload} to ask them now.",
-		"Solange sie entsperrt ist, meldet sich diese Leitstelle bei jedem Host der Liste alle 5 Minuten per SSH mit ihrem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup-Schlüssel, die sie verwahren darf. " +
-			"Sie ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit {reload} fragst du sie sofort ab.",
+		"While it is unlocked, this station asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its own.",
+		"Solange sie entsperrt ist, stellt diese Leitstelle jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.",
 	},
 	textCtlNoChannel: {"The hosts cannot be read while the control station is locked.", "Die Hosts lassen sich nicht lesen, solange die Leitstelle gesperrt ist."},
 	textCtlWhyNoConn: {

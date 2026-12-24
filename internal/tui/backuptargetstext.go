@@ -5,7 +5,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // The texts of the Backups area and its forms.
 const (
 	textAreaBackups          kittui.TextID = "area.backups"
-	textBkExplain            kittui.TextID = "bk.explain"
 	textBkReading            kittui.TextID = "bk.reading"
 	textBkUnread             kittui.TextID = "bk.unread"
 	textBkEmpty              kittui.TextID = "bk.empty"
@@ -94,16 +93,6 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Backups",
 		"Backups",
 	},
-	textBkExplain: {
-		"The backups of this host go to these targets, each with restic or borg. Setting up a target creates its repository there " +
-			"and shows its key once: keep the key off this host, or the backups cannot be read once the host is lost. The list holds " +
-			"no secret. The key and the access to each target are encrypted on this host with systemd-creds. The tool of the " +
-			"target must be installed: sudo qhost software install restic --confirm, or borg instead of restic.",
-		"Die Backups dieses Hosts gehen an diese Ziele, je mit restic oder borg. Beim Einrichten eines Ziels entsteht dort sein " +
-			"Repository, und sein Schlüssel erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die Backups " +
-			"nach dem Verlust des Hosts nicht mehr lesen. Die Liste enthält kein Geheimnis. Schlüssel und Zugang jedes Ziels " +
-			"liegen auf diesem Host mit systemd-creds verschlüsselt. Das Werkzeug des Ziels muss installiert sein: sudo qhost software install restic --confirm, oder borg statt restic.",
-	},
 	textBkReading: {
 		"Reading the targets…",
 		"Die Ziele werden gelesen…",
@@ -113,8 +102,8 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Die Ziele lassen sich nicht lesen: %s. Nur root und die Administratoren der Gruppe qhost lesen sie.",
 	},
 	textBkEmpty: {
-		"No target yet. Add one to start.",
-		"Noch kein Ziel. Füge eines hinzu.",
+		"No target yet. {new} adds one.",
+		"Noch kein Ziel. {new} legt eines an.",
 	},
 	textColBkKind: {
 		"Kind",
@@ -133,10 +122,8 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Werkzeug",
 	},
 	textHintBkTool: {
-		"restic works with every kind. borg works with a folder or an SFTP server. An SFTP server then needs borg " +
-			"installed (borg serve). left and right change it.",
-		"restic geht mit jeder Art. borg geht mit einem Ordner oder einem SFTP-Server. Der SFTP-Server braucht dann " +
-			"borg (borg serve). Links und rechts wechseln es.",
+		"restic works with every kind. borg works with a folder or an SFTP server, which then needs borg installed too (borg serve). The tool must be installed under Software > Recipes. left and right change it.",
+		"restic geht mit jeder Art. borg geht mit einem Ordner oder einem SFTP-Server, der dann auch borg braucht (borg serve). Das Werkzeug muss unter Software > Rezepte installiert sein. Links und rechts wechseln es.",
 	},
 	textBkToolRestic: {"restic", "restic"},
 	textBkToolBorg:   {"borg", "borg"},

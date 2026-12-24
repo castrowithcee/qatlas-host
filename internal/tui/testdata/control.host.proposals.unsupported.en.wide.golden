@@ -1,6 +1,7 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ File systems ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────────────────────────────────╮
@@ -34,8 +35,7 @@
 │ on that host and invite it again.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
-│ time.                                                                                                                │
+│ Nothing changes on the host until an administrator there applies a proposal.                                         │
 │                                                                                                                      │
 │ The version of Qatlas Host on that host does not know proposals from a control station.                              │
 │ Next step: Update Qatlas Host on that host, then press R.                                                            │

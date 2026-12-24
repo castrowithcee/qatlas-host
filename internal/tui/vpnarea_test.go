@@ -29,7 +29,7 @@ func vpnModel(t *testing.T, lang i18n.Lang, r vpnRead) (*Model, *fakeRoot) {
 func TestVPNTabOffersTheSetupAndSaysWhatHappens(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{})
 	s := flat(m.render())
-	for _, w := range []string{"not set up", "set up hub", "/etc/wireguard/qhost0.conf", "opens the UDP port in the firewall", "Nothing has changed on this host yet"} {
+	for _, w := range []string{"not set up", "set up hub", "n makes this host the hub"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
@@ -122,7 +122,7 @@ func TestVPNTabShowsTheHubWithItsStateAndOffersRemoval(t *testing.T) {
 
 func TestVPNTabSaysWhenTheInterfaceIsDown(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{hub: &demoHub, wireGuardOn: true})
-	if s := flat(m.render()); !strings.Contains(s, "its interface is not up") || !strings.Contains(s, "systemctl status wg-quick@qhost0") || !strings.Contains(s, "qhost0 (missing)") {
+	if s := flat(m.render()); !strings.Contains(s, "its interface is not up") || !strings.Contains(s, "service wg-quick@qhost0") || !strings.Contains(s, "qhost0 (missing)") {
 		t.Fatalf("down state:\n%s", s)
 	}
 }
