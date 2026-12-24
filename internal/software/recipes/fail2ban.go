@@ -11,6 +11,11 @@ import (
 // Fail2banRecipeName is the name of the fail2ban recipe.
 const Fail2banRecipeName = "fail2ban"
 
+var fail2banCorrections = []recipe.Correction{{Revision: 1, Backend: "dnf", What: recipe.Text{
+	EN: "The SSH protection bans with an action of its own that works without grep -P, because SELinux denies fail2ban what that needs.",
+	DE: "Der SSH-Schutz sperrt mit einer eigenen Aktion, die ohne grep -P auskommt, weil SELinux fail2ban verweigert, was grep -P braucht.",
+}}}
+
 // Fail2ban installs fail2ban and writes two files of its own, jail.d/qhost.local and fail2ban.d/qhost.local, so that the files and jails
 // that are there stay as they are; even the ban action is set for the jail sshd only. nftables is installed
 // itself, since apt may be set to skip the recommendations of fail2ban. The RHEL family gets fail2ban-server of EPEL: the
@@ -71,6 +76,6 @@ func Fail2ban() recipe.Recipe {
 			recipe.Service{Unit: "fail2ban.service"},
 			recipe.Verify{Units: []string{"fail2ban.service"}, Files: []string{"/etc/fail2ban/jail.d/qhost.local"}},
 		},
-		Templates: sub,
+		Templates: sub, Revision: 1, Corrections: fail2banCorrections,
 	}
 }

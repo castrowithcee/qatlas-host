@@ -38,13 +38,18 @@ const (
 // the command surface holds them together).
 const machineKey = "/var/lib/qhost-host/vault/machine-key"
 
+// contentKey matches the key of the content marks of the journal and the file it is made in (hostchange, a test there
+// holds them together).
+const contentKey = "/var/lib/qhost-host/*content-key*"
+
 // FixedExclude is left out of every regular backup, whatever a person adds: the machine key of the vault, which
-// must not leave the host next to the vault it opens, the backups of the stacks before an update, which stay local,
+// must not leave the host next to the vault it opens, the key of the content marks, which must not lie beside the journal,
+// the backups of the stacks before an update, which stay local,
 // the live history database and the live runtime databases, of which a consistent copy is saved, the files of qhost
 // in /usr/local, which its installation brings back, and the caches of the users. Folders marked with a CACHEDIR.TAG
 // are left out as well (--exclude-caches).
 var FixedExclude = []string{
-	machineKey,
+	machineKey, contentKey,
 	"/var/lib/qhost-deploy*/backups",
 	metricsDB, metricsDB + "-wal", metricsDB + "-shm",
 	deployState + "/" + runtimeFile, deployState + "/" + runtimeFile + "-wal", deployState + "/" + runtimeFile + "-shm",

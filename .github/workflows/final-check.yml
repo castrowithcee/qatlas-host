@@ -46,7 +46,7 @@ jobs:
         # tui-proposals, proxy-network and stack-remove, whose units run while heal waits; update, window and
         # first-setup; source-git with the sources before it; access, tui-sudo and the small sections; selfupdate,
         # control and uninstall, which bring backups and rootless with them; control-software and control-device, which start
-        # further hosts.
+        # further hosts; recipe-corrections, which needs a host without qhost.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -171,6 +171,12 @@ jobs:
           - part: e2e-rocky10-control-software
             host: rocky10
             sections: control-software control-device
+          - part: e2e-rocky9-recipe-corrections
+            host: rocky9
+            sections: recipe-corrections
+          - part: e2e-rocky10-recipe-corrections
+            host: rocky10
+            sections: recipe-corrections
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

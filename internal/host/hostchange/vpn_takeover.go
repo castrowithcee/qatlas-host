@@ -65,7 +65,7 @@ func (h VPNHost) planTakeOver(args []string, _ []byte) (Plan, error) {
 		return Plan{}, err
 	}
 	parts := []recipePart{{vpnPartOldService, h.oldUnitDownPart(old)}, {vpnPartMove, movePart(w.iface, vpnhub.Interface)}}
-	state := h.stateStepPart(stepVPNTakeOver, func(st vpnhub.State) bool { return st.Membership != nil }, "member-state")
+	state := h.stateStepPart(stepVPNTakeOver, "", func(st vpnhub.State) bool { return st.Membership != nil }, "member-state")
 	if w.hub != nil {
 		var hubParts []recipePart
 		if hubParts, state, err = h.takeOverHubParts(*w.hub); err != nil {
@@ -94,7 +94,7 @@ func (h VPNHost) takeOverHubParts(s vpnhub.Settings) ([]recipePart, Plan, error)
 	}
 	port, kept := h.portOrSkip(true, s.Port)
 	argv := append(append([]string{"hub-state"}, VPNHubSetupArgs(s)...), hubOpensPort)
-	state := h.stateStepPart(stepVPNTakeOver, func(st vpnhub.State) bool {
+	state := h.stateStepPart(stepVPNTakeOver, s.DNSName, func(st vpnhub.State) bool {
 		return st.Hub != nil && st.Hub.DNSName == s.DNSName && st.Hub.PortKept == kept()
 	}, argv...)
 	state.Resolve = func(context.Context) ([]Command, error) {

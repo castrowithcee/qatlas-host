@@ -22,7 +22,7 @@ import (
 const demoUnit = "demo-tool.service"
 
 // stackStepNames are the built-in steps of the Stack block, which the fake host runs as qhost does.
-var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackStart, stepStackSecrets, stepStackRelease}
+var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackStart, stepStackSecrets, stepStackRelease, stepStackHold, stepStackRestore}
 
 // recipeWorld is an invented host for the recipe actions: a dpkg database, a systemd and a file tree below a
 // temporary folder, which the executor changes as the commands say. The state file lives in the same tree.
@@ -98,7 +98,9 @@ func (w *recipeWorld) apt(argv []string) error {
 			}
 		case slicesContains(argv, "remove"):
 			delete(w.installed, p)
-			delete(w.sd.units, demoUnit)
+			if p == "demo-tool" { // the service goes with its own package only
+				delete(w.sd.units, demoUnit)
+			}
 		}
 	}
 	return nil

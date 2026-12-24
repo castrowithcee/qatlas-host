@@ -68,7 +68,9 @@ func (f *routeFirewalld) change(c Command) error {
 		return fmt.Errorf("unexpected change %v", c.Argv)
 	}
 	if r, ok := strings.CutPrefix(args[1], "--add-rich-rule="); ok {
-		f.rich[layer] = append(f.rich[layer], r)
+		if !slices.Contains(f.rich[layer], r) {
+			f.rich[layer] = append(f.rich[layer], r)
+		}
 		return nil
 	}
 	r, ok := strings.CutPrefix(args[1], "--remove-rich-rule=")

@@ -60,6 +60,8 @@ type VPNHost struct {
 	Forwarding func() (string, error)
 	// LivePeers returns the public keys of the peers of a running interface, as root.
 	LivePeers func(ctx context.Context, iface string) ([]string, error)
+	// HasNAT says whether the running interface has the NAT rule of the network, as root.
+	HasNAT func(ctx context.Context, n netip.Prefix) (bool, error)
 }
 
 // DefaultVPNHost is the real host.
@@ -81,6 +83,7 @@ func DefaultVPNHost() VPNHost {
 			defer clear(out) // the first line holds the private key
 			return vpnhub.LivePeerKeys(out), err
 		},
+		HasNAT: hasNAT,
 	}
 }
 
@@ -91,14 +94,15 @@ func VPNHubSetupArgs(s vpnhub.Settings) []string {
 
 // RegisterVPNActions adds the VPN actions, reading the host through h.
 func RegisterVPNActions(r *Registry, h VPNHost) error {
+	cut := cutOff(h.cutOffVPN)
 	for _, d := range []Definition{
-		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverseGuarded}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
-		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
-		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverseGuarded},
-		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse},
-		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverseGuarded},
+		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverseGuarded, CutOff: cut}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
+		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse, CutOff: cut}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse, CutOff: cut},
+		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse, CutOff: cut}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverseGuarded, CutOff: cut},
+		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse, CutOff: cut},
+		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverseGuarded, CutOff: cut},
 		{ID: ActionVPNHubExport, WantsSecret: true, Plan: h.planExport},
-		{ID: ActionVPNHubImport, WantsSecret: true, PreviewSecret: previewMoveInput, Plan: h.planImport, Inverse: h.inverseGuarded},
+		{ID: ActionVPNHubImport, WantsSecret: true, PreviewSecret: previewMoveInput, Plan: h.planImport, Inverse: h.inverseGuarded, CutOff: cut},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
