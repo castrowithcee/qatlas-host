@@ -61,14 +61,14 @@ func (w *portWorld) write(t *testing.T, p, content string) {
 func (w *portWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	if !c.Builtin {
 		w.calls = append(w.calls, strings.Join(c.Argv, " "))
+		if w.failCall != "" && strings.HasPrefix(w.calls[len(w.calls)-1], w.failCall) {
+			return nil, errors.New("exit status 1")
+		}
 		if c.Argv[0] == "semanage" {
 			port := c.Argv[len(c.Argv)-1]
 			if w.labels = slices.DeleteFunc(w.labels, func(l string) bool { return l == port }); c.Argv[2] == "--add" {
 				w.labels = append(w.labels, port)
 			}
-		}
-		if w.failCall != "" && strings.HasPrefix(w.calls[len(w.calls)-1], w.failCall) {
-			return nil, errors.New("exit status 1")
 		}
 		return nil, nil
 	}

@@ -36,7 +36,7 @@ func RegisterNetworkActions(r *Registry) error {
 	} {
 		if err := r.Register(Definition{ID: d.id,
 			Plan:    func(args []string, _ []byte) (Plan, error) { return d.plan(args) },
-			Inverse: inverseFileWrite}); err != nil {
+			Inverse: inverseFileWrite, CutOff: cutOff(cutOffFile)}); err != nil {
 			return err
 		}
 	}

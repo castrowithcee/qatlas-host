@@ -88,7 +88,7 @@ func RegisterUserActions(r *Registry, h UserHost) error {
 		{ID: ActionGroupRename, Plan: u.planGroupRename, Inverse: u.inverseGroupRename},
 		{ID: ActionGroupSetMembers, Plan: u.planGroupSetMembers, Inverse: u.inverseGroupSetMembers},
 	} {
-		if err := r.Register(d); err != nil {
+		if err := r.Register(u.withCutOff(d)); err != nil {
 			return err
 		}
 	}
@@ -298,8 +298,9 @@ func parseCreateInput(secret []byte) (string, []newKey, error) {
 }
 
 type createState struct {
-	Name string `json:"name"`
-	Home string `json:"home"`
+	Name       string `json:"name"`
+	Home       string `json:"home"`
+	Unfinished bool   `json:"unfinished,omitempty"` // see cutOffCreate
 }
 
 func (u userActions) home(name string) string { return filepath.Join(u.h.HomeBase, name) }
@@ -448,22 +449,8 @@ func (u userActions) inverseCreate(prev json.RawMessage) (Plan, error) {
 			if err := u.guardRevoke(ctx, usr); err != nil {
 				return nil, err
 			}
-			// A first login forces the change of the initial password before any session starts, both through
-			// PAM and in sshd; a password that is no longer marked for a change means the account was used or
-			// changed since, and it is kept.
-			sh, err := u.shadow(st.Name)
-			if err != nil {
+			if err := u.unusedAccount(st, usr); err != nil {
 				return nil, err
-			}
-			if sh.Lastchg != "0" {
-				return nil, Refusef("the initial password of %s is no longer pending a change; the account is kept", st.Name)
-			}
-			logged, err := u.loginRecorded(usr.UID)
-			if err != nil {
-				return nil, Refusef("whether %s has logged in cannot be determined (%v); the account is kept", st.Name, err)
-			}
-			if logged {
-				return nil, Refusef("%s has logged in; the account is kept", st.Name)
 			}
 			return json.Marshal(map[string]any{"name": st.Name, "uid": usr.UID})
 		},
