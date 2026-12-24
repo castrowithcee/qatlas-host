@@ -21,6 +21,7 @@ var overview = map[string]struct {
 	"notify-updates.json": {Service: "deploy", Key: "notify-updates.json", Dirs: []string{"service"}},
 	"sources.json":        {Service: "deploy", Key: "sources.json", Dirs: []string{"service"}},
 	"window.json":         {Service: "deploy", Key: "window.json", Dirs: []string{"service"}},
+	"stack-limits.json":   {Service: "deploy", Key: "stack-limits.json", Dirs: []string{"service"}},
 	"sizes.json":          {Service: "deploy", Key: "sizes.json", Dirs: []string{"service"}},
 	"grants.json":         {Service: "deploy", Key: "grants.json", Dirs: []string{"service"}},
 	"deploy/state.json":   {Service: "deploy", Key: "deploy/state.json", Dirs: []string{"service"}},
