@@ -43,6 +43,9 @@ type Result struct {
 	// Warning is set when the change stands but the journal or the audit log could not be completed, or its plan has a
 	// Notice.
 	Warning string
+	// NotRestored is the change that still stands in part after this run, the one of the run itself or the one an undo
+	// tried to take back; its ID is empty for none. See Entry.NotRestored.
+	NotRestored Entry
 }
 
 // Runner applies actions and undoes journaled changes.
@@ -174,7 +177,7 @@ func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definit
 	switch {
 	case orig.Action == ActionProposalRun:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
-	case orig.Result != ResultApplied && !orig.unfinished():
+	case orig.Result != ResultApplied && !orig.halfMade():
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s has the result %q and cannot be undone", orig.ID, orig.Result)
 	case !orig.Reversible:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
@@ -186,7 +189,7 @@ func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definit
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("action %q is not known to this build", orig.Action)
 	}
 	prev := orig.Previous
-	if def.CutOff != nil && (orig.unfinished() || r.undoStopped(orig.ID)) {
+	if def.CutOff != nil && (orig.halfMade() || r.undoStopped(orig.ID)) {
 		if prev, err = def.CutOff(ctx, prev); err != nil {
 			return Entry{}, Definition{}, Plan{}, fmt.Errorf("read what stands of the change: %w", err)
 		}
@@ -215,8 +218,8 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 	res, err := r.runLocked(ctx, job{
 		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence,
 		restore: func(json.RawMessage) (Plan, error) {
-			if orig.unfinished() {
-				return Plan{}, errors.New("the change did not finish, so it is not made again")
+			if orig.halfMade() {
+				return Plan{}, errors.New("the change did not finish or did not succeed, so it is not made again")
 			}
 			// The forward plan again; a secret input is not kept, so such a change cannot be redone here.
 			if def.WantsSecret {
@@ -232,9 +235,12 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 		},
 	})
 	if err != nil || res.Entry.Result != ResultApplied {
+		if orig.NotRestored {
+			res.NotRestored = orig
+		}
 		return res, err
 	}
-	orig.Result, orig.UndoneBy = ResultUndone, res.Entry.ID
+	orig.Result, orig.UndoneBy, orig.NotRestored = ResultUndone, res.Entry.ID, false
 	if err := r.Journal.Write(orig); err != nil {
 		res.Warning = joinWarning(res.Warning, "the original journal entry could not be marked undone: "+err.Error())
 	}
