@@ -246,6 +246,11 @@ scenario_tui_setup() {
 	tui_send Enter
 	hook_seen /tui-hook-e2e-path test || fail 'the webhook receiver did not record the test message of the interface'
 
+	step 'Deployment > Limits: the limits for new stacks of the fresh service are the defaults'
+	tui_area deployment/limits
+	tui_wait 'Stacks in total: at most 256' 10
+	tui_wait 'New stacks at once: at most 10' 10
+
 	step 'Stacks: a stack folder is not added while its question is not answered with yes'
 	local_dir=/srv/qd-tui-local
 	prepare_tui_local
