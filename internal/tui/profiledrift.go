@@ -64,7 +64,12 @@ func (m *Model) driftLines(block string, width int) []string {
 	if !ok {
 		return nil
 	}
-	t := m.text
+	return m.comparedLines(d, width)
+}
+
+// comparedLines say how one building block compares with the host.
+func (m *Model) comparedLines(d control.ProfileDrift, width int) []string {
+	t, block := m.text, d.Block
 	text, style, notes := kittui.Escape(d.Message), kittui.StyleHint, ""
 	if block == "firewall" && (d.Status == string(profile.StatusFits) || d.Status == string(profile.StatusDiffers)) {
 		text, notes = m.firewallDrift(d.Message)
@@ -175,11 +180,11 @@ func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, passwor
 	if m.set.profilePage.byRoot && m.euid() != 0 {
 		what = textWhatDriftRoot
 	}
-	lead := []kittui.DialogLine{{Text: t.Lookup(what), Style: kittui.StyleHint}}
-	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
-		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
+	lead := append([]kittui.DialogLine{{Text: t.Lookup(what), Style: kittui.StyleHint}}, m.stepLead(step)...)
+	lead = append(lead, more...)
+	if step.Action == hostchange.ActionSSHPort {
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskSSHPort, step.Args[0])})
 	}
-	lead = append(append(lead, m.stepKeyLines(step)...), more...)
 	secret, err := profilehost.Input(profileStep(step), []byte(password))
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
@@ -198,6 +203,15 @@ func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, passwor
 		a.note = t.Lookup(textHostPowerNote)
 	}
 	return m.askHost(a, f)
+}
+
+// stepLead is what a person must know of a step beside its commands.
+func (m *Model) stepLead(step control.ProfileStep) []kittui.DialogLine {
+	var lead []kittui.DialogLine
+	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
+		lead = append(lead, kittui.DialogLine{Text: m.text.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
+	}
+	return append(lead, m.stepKeyLines(step)...)
 }
 
 // profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.

@@ -126,7 +126,7 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 				return usageFailure(err.Error(), "Run 'qhost profile show' for the building blocks of this host.")
 			}
 			nameUnplanned(c.ErrOrStderr(), drifts, strings.Join(args, ""))
-			if slices.ContainsFunc(steps, func(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }) {
+			if slices.ContainsFunc(steps, installsARecipe) {
 				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
 			changes := make([][]string, len(steps))
@@ -135,7 +135,7 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 			}
 			noteRecipesOver(c, changes...)
 			if len(steps) > 0 {
-				if err := refuseBesideDeadline(); err != nil {
+				if err := refuseBesideDeadline("sudo qhost profile apply"); err != nil {
 					return err
 				}
 				if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
@@ -150,9 +150,7 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 	return cmd
 }
 
-// shownOnly are the differences without a step and the notes that a block with steps can still hold.
-var shownOnly = append([]string{profile.RecipeByHand, profile.SSHStaysHardened, profile.SSHPortByHand, profile.FirewallByHand,
-	profile.FirewallExtraByHand, profile.FirewallSSHShut}, profile.FirewallNotes...)
+func installsARecipe(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }
 
 // nameUnplanned names what stays as it is, of every building block or only of block when it is not empty.
 func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
@@ -160,23 +158,24 @@ func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
 		if block != "" && d.Block != block {
 			continue
 		}
-		if (d.Status == profile.StatusDiffers || d.Status == profile.StatusUnread) && len(d.Steps) == 0 {
-			_, _ = fmt.Fprintf(w, "%s stays as it is: %s\n", d.Block, d.Message)
+		open, notes := d.Unplanned()
+		if len(d.Steps) == 0 {
+			for _, message := range open {
+				_, _ = fmt.Fprintf(w, "%s stays as it is: %s\n", d.Block, message)
+			}
 			continue
 		}
-		for _, part := range strings.Split(d.Message, "; ") {
-			if len(d.Steps) > 0 && slices.ContainsFunc(shownOnly, func(p string) bool { return strings.HasPrefix(part, p) }) {
-				_, _ = fmt.Fprintln(w, part)
-			}
+		for _, part := range append(open, notes...) {
+			_, _ = fmt.Fprintln(w, part)
 		}
 	}
 }
 
 func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step, revertAfter time.Duration, unconfirmed error) error {
 	for i, s := range steps {
-		plan, err := previewStep(s)
+		plan, err := profilehost.Describe(changeEnv.registry(), s)
 		if err == nil {
-			plan.RevertAfter = cmp.Or(stepDeadline(plan, revertAfter), plan.RevertAfter)
+			plan.RevertAfter = cmp.Or(profilehost.StepDeadline(plan, revertAfter), plan.RevertAfter)
 		}
 		if err != nil {
 			if refused, ok := refusedChange(c, program, s.Action, err); ok {
@@ -210,28 +209,16 @@ func runProfileSteps(c *cobra.Command, program *cobracli.Program, secrets *redac
 		if err != nil {
 			return changeFailed(fmt.Errorf("profile apply: %w", err))
 		}
-		runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
-		for i, s := range steps {
-			result, id, problem := hostchange.ResultFailed, "", ""
-			plan, _ := previewStep(s) // Apply reports why a step cannot be planned
-			showStepPort(c.ErrOrStderr(), s)
-			runner.RevertAfter = stepDeadline(plan, revertAfter)
-			var entry hostchange.Entry
-			if res, err := runner.Apply(c.Context(), s.Action, s.Args, inputs[i]); err != nil {
-				problem = err.Error()
-			} else {
-				entry = res.Entry
-				result, id, problem = entry.Result, entry.ID, entry.Error
-			}
-			rows = append(rows, output.Row{"action": s.Action, "result": result, "journal_id": id, "error": problem, "revert_at": timeField(entry.RevertAt)})
-			if result != hostchange.ResultApplied {
-				stop = fmt.Errorf("profile apply stopped at step %d of %d, %s: %s", i+1, len(steps), s.Action, problem)
-				break
-			}
-			if !entry.RevertAt.IsZero() {
-				showRevertAt(c, entry)
-				showStepsWait(c.ErrOrStderr(), len(steps)-i-1)
-				break
+		w := c.ErrOrStderr()
+		results := profilehost.RunSteps(c.Context(), changeEnv.liveRunner(journal, w), steps, inputs, revertAfter, func(s profile.Step) { showStepPort(w, s) })
+		for i, r := range results {
+			rows = append(rows, output.Row{"action": r.Step.Action, "result": r.Result, "journal_id": r.Entry.ID, "error": r.Problem, "revert_at": timeField(r.Entry.RevertAt)})
+			switch {
+			case r.Result != hostchange.ResultApplied:
+				stop = fmt.Errorf("profile apply stopped at step %d of %d, %s: %s", i+1, len(steps), r.Step.Action, r.Problem)
+			case !r.Entry.RevertAt.IsZero():
+				showRevertAt(c, r.Entry)
+				showStepsWait(w, len(steps)-i-1)
 			}
 		}
 	}

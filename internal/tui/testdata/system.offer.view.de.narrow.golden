@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
+  Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Begründung: „The new web hosts.“ Vorschlag h-0010 von Leitstelle office     
+                                                                                
+  Ja vergleicht den Host mit sudo mit dem Profil und zeigt jede Änderung mit    
+  ihren Befehlen. Vor deiner Antwort auf jenes Blatt ändert sich nichts.        
+  Begründung: The new web hosts.                                                
+                                                                                
+  von          Leitstelle office                                                
+  eingereicht  10-30 09:00                                                      
+  läuft ab     11-13 09:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                       
+    > format: 1                                                                 
+    > # web hosts                                                               
+    > ssh:                                                                      
+    >   harden: true                                                            
+    >   port: 40222                                                             
+    > firewall:                                                                 
+    >   ports: []                                                               
+[ y freigeben ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]       19/21

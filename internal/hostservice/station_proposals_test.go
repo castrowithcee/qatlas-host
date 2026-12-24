@@ -76,6 +76,7 @@ func TestAStationOfTheRoleReadHasNoQuestionAboutProposalsOrOrders(t *testing.T) 
 		command string
 		args    any
 	}{{control.StationProposeCommand, lock}, {control.StationWithdrawCommand, control.ProposalIDArgs{ID: "h-0123456789abcdef"}}, {control.StationProposalsCommand, nil}, {control.StationDeviceCommand, control.StationDeviceArgs{Name: "laptop", Role: "read"}},
+		{control.StationProfileCommand, control.StationProfileArgs{Layer: "role"}},
 		{control.StationOrderCommand, control.StationOrderArgs{Order: []byte("{}")}}, {control.StationOrderStatusCommand, control.StationOrderStatusArgs{Number: "0"}}, {control.StationPermissionsCommand, nil},
 		{control.StationOrdersCommand, nil}}
 	if len(questions) != len(control.StationProposalQuestions())+len(control.StationOrderQuestions()) {

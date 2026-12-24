@@ -31,6 +31,9 @@ const (
 	// OperationControlDevice is a step that brings a new device to the hosts of a control station: its text made, the device
 	// proposed or only looked up, the list of hosts taken or only shown. The entry names no device, no host and no key.
 	OperationControlDevice = "control.device"
+	// OperationControlProfile is a profile a control station proposed to coupled hosts, or only looked up which of them take
+	// one. The entry names no host and nothing of the profile.
+	OperationControlProfile = "control.profile"
 	// OperationControlBackupKeys is the display of the backup keys a control station keeps of its hosts. The entry
 	// names no host, no target and no key.
 	OperationControlBackupKeys = "control.backup-keys"
@@ -148,7 +151,7 @@ var knownOperations = map[string]bool{
 	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationBackupKeysRead: true, OperationProfileRead: true,
 	OperationStationOrder: true, OperationStationOrderStatus: true, OperationStationPermissions: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
-	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlDevice: true, OperationControlBackupKeys: true,
+	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlDevice: true, OperationControlProfile: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,

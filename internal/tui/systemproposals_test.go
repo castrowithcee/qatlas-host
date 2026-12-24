@@ -28,6 +28,8 @@ type fakeHostProposals struct {
 	// free is what the proposals of free commands hold; freeOn is the switch.
 	free   map[string]control.ProposalCommand
 	freeOn bool
+	// raw is the content of a proposal of any other kind.
+	raw map[string]json.RawMessage
 	// err fails both calls; lists and shows count them.
 	err          error
 	lists, shows int
@@ -52,6 +54,9 @@ func (f *fakeHostProposals) ProposalShow(_ context.Context, id string) (control.
 			raw, _ := json.Marshal(f.content[id])
 			if p.Kind == control.ProposalKindCommand {
 				raw, _ = json.Marshal(f.free[id])
+			}
+			if other, ok := f.raw[id]; ok {
+				raw = other
 			}
 			return control.ProposalShowResult{ProposalInfo: p, Content: raw}, nil
 		}

@@ -15,19 +15,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
 )
 
-// previewStep plans a step for the confirmation. One with keys is planned with them, so that the sentence names their
-// fingerprints; the password is a placeholder.
-func previewStep(s profile.Step) (hostchange.Plan, error) {
-	if !s.ByPerson() {
-		return changeEnv.registry().Preview(s.Action, s.Args)
-	}
-	input, err := profilehost.Input(s, []byte(hostchange.DefaultPreviewSecret))
-	if err != nil {
-		return hostchange.Plan{}, err
-	}
-	return changeEnv.registry().Describe(s.Action, s.Args, input)
-}
-
 // showStepInput names every key of the step and whether a password is asked. The comment of a key is quoted, since it
 // comes from the profile.
 func showStepInput(w io.Writer, s profile.Step) {

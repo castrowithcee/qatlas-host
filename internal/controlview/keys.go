@@ -18,7 +18,7 @@ func OwnKeys() []kittui.Action {
 		act(ActCtlShowKeys, kittui.LevelLetter, textKeyCtlShowKeys, "s"), act(ActCtlDevice, kittui.LevelLetter, TextKeyCtlDevice, "A"),
 		act(ActCtlContainer, kittui.LevelLetter, textKeyCtlContainer, "t"), act(ActCtlCheck, kittui.LevelLetter, textKeyCtlCheck, "G"),
 		act(ActCtlMove, kittui.LevelLetter, textKeyMove, "v"), act(ActCtlMoves, kittui.LevelLetter, textKeyMoves, "V"),
-		act(ActCtlMoveCancel, kittui.LevelLetter, textKeyMoveCancel, "X")}
+		act(ActCtlMoveCancel, kittui.LevelLetter, textKeyMoveCancel, "X"), act(ActCtlProfile, kittui.LevelLetter, textKeyProfile, "F")}
 }
 
 // SharedKeys are those shared actions with their usual keys and the words of the view, for a program without other
@@ -41,6 +41,7 @@ var Notes = map[kittui.ActionID]tuiparts.Pair{
 	ActCtlMove:       {"Moves stacks of this host to another coupled host, one after the other. You tick them, choose the target and see the comparison before anything is started.", "Zieht Stacks dieses Hosts auf einen anderen gekoppelten Host um, einen nach dem anderen. Du hakst sie an, wählst das Ziel und siehst den Vergleich, bevor etwas beginnt."},
 	ActCtlMoves:      {"Shows the moves of stacks this station keeps, running and over.", "Zeigt die Umzüge von Stacks, die diese Leitstelle führt, laufende und beendete."},
 	ActCtlMoveCancel: {"Cancels the shown move after a question that says what happens to each stack.", "Bricht den gezeigten Umzug ab, nach einer Rückfrage, die sagt, was mit jedem Stack geschieht."},
+	ActCtlProfile:    {"Sends a profile to one or more coupled hosts as a proposal. You tick the hosts, choose the profile and see its text before anything is sent. An administrator decides on each host.", "Schickt ein Profil als Vorschlag an einen oder mehrere gekoppelte Hosts. Du hakst die Hosts an, wählst das Profil und siehst seinen Inhalt, bevor etwas gesendet wird. Auf jedem Host entscheidet ein Admin."},
 	ActCtlWithdraw:   {"Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
 	ActCtlDevice:     {"Brings a new device to the hosts of a control station that is coupled already, in three steps on both of them: the text of the new one, the proposals to the hosts, the list of the hosts.", "Bringt ein neues Gerät zu den Hosts einer schon gekoppelten Leitstelle, in drei Schritten auf beiden: der Text des neuen, die Vorschläge an die Hosts, die Liste der Hosts."},
 }
@@ -66,6 +67,7 @@ func Texts(lang i18n.Lang) map[kittui.TextID]string {
 	maps.Copy(all, tuiparts.Pick(softwareTexts, lang))
 	maps.Copy(all, tuiparts.Pick(moveTexts(), lang))
 	maps.Copy(all, tuiparts.Pick(deviceTexts, lang))
+	maps.Copy(all, tuiparts.Pick(profileTexts, lang))
 	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish, ctlDirectEnglish, ctlStackDirectEnglish}
 	if lang == i18n.German {
 		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman, ctlDirectGerman, ctlStackDirectGerman}

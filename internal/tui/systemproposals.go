@@ -152,7 +152,7 @@ func (m *Model) fillHostProposals() {
 		word, tone := m.proposalStateWord(it.State)
 		p.tones[word] = tone
 		kind := m.text.Lookup(textPropKindHostChange)
-		if isHostChannelKind(it.Kind) || it.Kind == control.ProposalKindStationDevice {
+		if isHostChannelKind(it.Kind) || it.Kind == control.ProposalKindStationDevice || it.Kind == control.ProposalKindStationProfile {
 			kind = m.proposalKindWord(it.Kind)
 		}
 		if it.Kind == control.ProposalKindCommand {
@@ -298,6 +298,9 @@ func (m *Model) applyHostProposal(msg hostProposalMsg) tea.Cmd {
 	}
 	if isHostChannelKind(msg.res.Kind) {
 		return m.readHostChannel(msg.id, msg.gen, msg.approve)
+	}
+	if msg.res.Kind == control.ProposalKindStationProfile {
+		return m.applyProfileOffer(msg.res, msg.approve)
 	}
 	d := m.hostProposalDetail(msg.res)
 	if msg.approve {
@@ -467,6 +470,9 @@ func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
 
 // submitProposalPassword checks the two entries of the initial password and asks to apply the proposal.
 func (m *Model) submitProposalPassword(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formOfferPassword {
+		return m.submitOfferPassword(f, v)
+	}
 	if ps := m.secretProblems(v[fieldUserFirst].Text, v[fieldUserRepeat].Text); len(ps) > 0 {
 		f.problems(ps...)
 		return nil

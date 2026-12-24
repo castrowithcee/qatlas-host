@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -113,17 +112,7 @@ func (m *Model) takeBody(res control.ProfileSourceFileResult, label string, diff
 	if len(diff) == 0 {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textTakeSame, label), width)...)
 	}
-	for _, l := range diff {
-		style := kittui.StyleHint
-		switch {
-		case strings.HasPrefix(l, "+"):
-			style = kittui.StyleOK
-		case strings.HasPrefix(l, "-"):
-			style = kittui.StyleFail
-		}
-		out = append(out, m.wrapped(detailIndent, style, l, width)...)
-	}
-	out = append(out, "")
+	out = append(append(out, m.diffLines(diff, width)...), "")
 	for _, c := range commands {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, "$ "+c, width)...)
 	}

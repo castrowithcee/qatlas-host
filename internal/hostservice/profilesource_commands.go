@@ -171,7 +171,7 @@ func (p *profileSource) result(rec profileSourceRecord, set bool) control.Profil
 		switch {
 		case err != nil:
 			res.Layers = append(res.Layers, control.ProfileSourceLayer{Layer: string(l), State: control.ProfileLayerUnknown, Problem: maskText(err.Error())})
-		case ok:
+		case ok && o.Station == "":
 			row := control.ProfileSourceLayer{Layer: string(l), Path: o.Path, Commit: o.Commit}
 			row.State, row.Problem = p.compare(rec, l, o)
 			res.Layers = append(res.Layers, row)

@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
+  Users Groups Folders(Proposals)Changes Log Updates Control stations Services  
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control station     
+    office                                                                      
+                                                                                
+  Yes compares the host with the profile through sudo and shows every change    
+  with its commands. Nothing is changed before you answer that sheet.           
+  why proposed: The new web hosts.                                              
+                                                                                
+  from       control station office                                             
+  submitted  10-30 09:00                                                        
+  expires    11-13 09:00                                                        
+  state      open                                                               
+                                                                                
+  Proposed profile for the layer Role, word for word                            
+    > format: 1                                                                 
+    > # web hosts                                                               
+    > ssh:                                                                      
+    >   harden: true                                                            
+    >   port: 40222                                                             
+    > firewall:                                                                 
+[ y approve ] [ n/esc/enter close ] [ ? help ] [ k actions ]   ↑/↓ scroll  19/22

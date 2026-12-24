@@ -35,19 +35,22 @@ func (m *View) controlHostHints() []kittui.Hint {
 	if _, ok := m.groupSubject(); ok {
 		hints = append(hints, kittui.Hint{Action: ActCtlRoute, Label: textKeyCtlRoute, Priority: 3})
 	}
+	hints = append(hints, m.profileHints()...)
 	if !m.open {
 		hints = append(hints, DeviceHint())
 	}
 	return hints
 }
 
-// controlOrderAction runs a key that orders or routes the host in focus or adds a device; handled is false for another key.
+// controlOrderAction runs a key that orders or routes the host in focus, sends a profile or adds a device; handled is false for another key.
 func (m *View) controlOrderAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch id {
 	case ActCtlGroup, actRename:
 		return m.controlGroupAction(id), true
 	case ActCtlRoute:
 		return m.openRouteForm(), true
+	case ActCtlProfile:
+		return m.openProfile(), true
 	case ActCtlDevice:
 		if m.open {
 			return nil, true

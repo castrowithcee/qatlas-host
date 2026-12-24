@@ -47,10 +47,11 @@ func (by Submitter) owns(r record) bool {
 type Owned struct {
 	control.ProposalShowResult
 	Decided time.Time
+	Outcome *control.ProposalProfileOutcome
 }
 
 func (s *Store) owned(r record) Owned {
-	return Owned{control.ProposalShowResult{ProposalInfo: s.info(r), Content: r.Content}, r.Decided}
+	return Owned{control.ProposalShowResult{ProposalInfo: s.info(r), Content: r.Content}, r.Decided, r.Outcome}
 }
 
 // room refuses another proposal of by when all holds as many of by as one submitter may have.

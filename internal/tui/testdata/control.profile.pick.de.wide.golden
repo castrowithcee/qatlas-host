@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Profil wählen. Angehakte Hosts: 1                                                                                     
+                                                                                                                        
+  Du siehst seinen Inhalt, bevor etwas gesendet wird.                                                                   
+                                                                                                                        
+  PROFIL            QUELLE          EBENE      BESCHREIBUNG                                                             
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes SSH, Firewall ohne weitere offene Ports, …
+  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik: Ports 22, 80 und 443                    
+  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: Ports 22, 80 und 443                      
+  roles/web.yaml    Git-Repository  -                                                                                   
+  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: it holds a password                             
+  Andere Datei      Datei           -          Eine Datei, deren Pfad du angibst                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ enter wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     1/6

@@ -62,6 +62,8 @@ type settingsForm struct {
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.
 	hprop *hostProposalDetail
+	// offer is the approval of a proposed profile whose new administrator the password form is about.
+	offer *profileOffer
 	// engine is the deploy service a window form sets the own window of; empty for the host window.
 	engine string
 	// limits are the limits a form of the page Limits changes.

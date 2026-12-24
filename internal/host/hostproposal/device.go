@@ -12,6 +12,9 @@ type Device = hostchange.Admission
 // DeviceAction is the action that gives a Device access; its arguments are Device.Args.
 const DeviceAction = hostchange.ActionControlAdmit
 
+// ProfileAction is the action that assigns the profile a control station proposed.
+const ProfileAction = hostchange.ActionProfileReceive
+
 // ParseDevice reads the arguments of DeviceAction.
 func ParseDevice(args []string) (Device, error) { return hostchange.ParseAdmission(args) }
 

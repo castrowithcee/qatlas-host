@@ -4,7 +4,7 @@ package cli
 var proposalShortHelp = map[string]string{
 	"proposal": `A proposal asks for a change of the setup, for example a stack folder, or of the host, for example a user. The service that owns its kind checks and stores it and changes nothing.
 
-- The host service keeps the kinds host-change, station-device (from control stations only), command, host-notify-channel, host-notify-test, host-notify-remove, host-storage-clean, hook-service-refresh and hook-remove, a deploy service every other kind; list shows the proposals of all services with their engine.
+- The host service keeps the kinds host-change, station-device and station-profile (from control stations only), command, host-notify-channel, host-notify-test, host-notify-remove, host-storage-clean, hook-service-refresh and hook-remove, a deploy service every other kind; list shows the proposals of all services with their engine.
 - Every command runs without sudo for an administrator in the group qhost. The submitter or root may withdraw a proposal.
 - approve and reject are for root at a terminal; a proposal of the host is approved with 'sudo qhost host apply --proposal <id>'.
 - See 'qhost help proposals'.
@@ -34,6 +34,7 @@ Example:
 	"proposal show": `show prints a proposal with its fingerprint, the submitter, the reason as text of the submitter and the content as it was submitted.
 
 - For a proposal of the host it also prints the sentence and the commands of the change, and the type, fingerprint and comment of each proposed SSH key.
+- For the kind station-profile it prints the profile line by line; 'sudo qhost host apply --proposal <id>' shows what it changes.
 - For the kind command it prints commands and reason word for word, control characters replaced, with the notice: unchecked, no computed effect, no undo.
 - For the kind grant it prints user, action, stack, expiry, whether the stack has a backup and a check, and the reason in quotes.
 

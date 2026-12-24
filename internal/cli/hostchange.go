@@ -130,7 +130,7 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n" +
 	"If such a change fails and restoring the previous state fails too, the change is not taken back: the root helper\n" +
 	"tries it once more after the same time, and 'sudo qhost host undo <journal-id>' takes it back at any time.\n\n" +
-	"With --proposal it applies an open proposal of the host service instead (kind host-change or station-device): it reads the\n" +
+	"With --proposal it applies an open proposal of the host service instead (kind host-change, station-device or station-profile): it reads the\n" +
 	"proposal, checks it again with the rules of proposals, shows the sentence and the commands on standard\n" +
 	"error, reads the proposal once more right before the change and applies nothing if it differs from what\n" +
 	"was shown, then takes the approval at the host service, runs the change the same way and keeps its result\n" +
@@ -139,37 +139,24 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"with 'qhost proposal show'; without it you are asked at the terminal, which a user.create proposal does\n" +
 	"not allow because standard input holds the password. Without --confirm the command shows the proposal\n" +
 	"and stops with exit code 2, without a question and without taking the approval. Only a person at a\n" +
-	"terminal may apply a proposal: --agent and a process without a terminal are refused."
+	"terminal may apply a proposal: --agent and a process without a terminal are refused.\n\n" +
+	stationProfileApplyHelp
 
 func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
-	var proposal, fingerprint string
+	var proposal hostProposalApproval
 	var revertAfter time.Duration
 	var replace []string
 	cmd := &cobra.Command{
 		Use: "apply <action-id> [args...] [--revert-after <duration>] | apply --proposal <id> [--fingerprint <fingerprint>]" +
-			" [--replace-changed=<version>:<path>]",
+			" [--expect-effect <fingerprint>] [--without <number>...] [--replace-changed=<version>:<path>]",
 		Short: "Change the host with a registered action or an approved proposal (needs root)",
 		Long:  hostApplyLong,
 		Args: func(c *cobra.Command, args []string) error {
-			switch {
-			case proposal != "" && c.Flags().Changed("yes"):
-				return usageFailure("--proposal takes no --yes",
-					"Pass --fingerprint, or answer the question at the terminal: 'sudo qhost host apply --proposal <id> --confirm'.")
-			case proposal != "" && len(args) > 0:
-				return usageFailure("--proposal takes no action and no arguments; they come from the proposal",
-					"Run 'sudo qhost host apply --proposal <id> --confirm'.")
-			case proposal != "" && revertAfter != 0:
-				return usageFailure("--revert-after belongs to an action, not to --proposal",
-					"Run 'sudo qhost host apply --proposal <id> --confirm' without it.")
-			case proposal == "" && fingerprint != "":
-				return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint> --confirm'.")
-			case proposal == "" && len(args) == 0:
-				return errNoAction
-			case proposal == "" && args[0] == hostchange.ActionControlAdmit:
-				return usageFailure(args[0]+" runs only for a proposal of a control station", "Couple a device by hand with 'sudo qhost control invite'.")
+			if proposal.id == "" {
+				return checkApplyAction(args, proposal)
 			}
-			return nil
+			return checkApplyProposal(c, args, revertAfter)
 		},
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("host apply"); err != nil {
@@ -177,18 +164,53 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 			}
 			// Without --confirm the plan is shown and this error then ends the command; with it the change runs.
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if proposal != "" {
-				return applyProposal(c, program, state, secrets, proposal, fingerprint, replaceArgs(replace), unconfirmed)
+			if proposal.id != "" {
+				proposal.replace, proposal.unconfirmed = replaceArgs(replace), unconfirmed
+				return applyHostProposal(c, program, state, secrets, proposal)
 			}
 			return applyChange(c, program, secrets, append(args, replaceArgs(replace)...), revertAfter, unconfirmed)
 		},
 	}
-	cmd.Flags().StringVar(&proposal, "proposal", "", "id of an open proposal of the host to apply")
-	cmd.Flags().StringVar(&fingerprint, "fingerprint", "", "fingerprint of the proposal as you reviewed it")
+	cmd.Flags().StringVar(&proposal.id, "proposal", "", "id of an open proposal of the host to apply")
+	cmd.Flags().StringVar(&proposal.reviewed, "fingerprint", "", "fingerprint of the proposal as you reviewed it")
+	cmd.Flags().StringVar(&proposal.effect, "expect-effect", "",
+		"proposal of a profile: effect fingerprint from the run without --confirm; refuses with state-changed when it differs now")
+	cmd.Flags().IntSliceVar(&proposal.without, "without", nil, "proposal of a profile: number of a change to leave out, as the run without --confirm shows it (repeatable)")
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it")
 	addReplaceChangedFlag(cmd, &replace)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// checkApplyProposal refuses what does not go with --proposal.
+func checkApplyProposal(c *cobra.Command, args []string, revertAfter time.Duration) error {
+	switch {
+	case c.Flags().Changed("yes"):
+		return usageFailure("--proposal takes no --yes",
+			"Pass --fingerprint, or answer the question at the terminal: 'sudo qhost host apply --proposal <id> --confirm'.")
+	case len(args) > 0:
+		return usageFailure("--proposal takes no action and no arguments; they come from the proposal",
+			"Run 'sudo qhost host apply --proposal <id> --confirm'.")
+	case revertAfter != 0:
+		return usageFailure("--revert-after belongs to an action, not to --proposal",
+			"Run 'sudo qhost host apply --proposal <id> --confirm' without it.")
+	}
+	return nil
+}
+
+// checkApplyAction refuses a command line without --proposal that names no action, one of a proposal or a flag of it.
+func checkApplyAction(args []string, o hostProposalApproval) error {
+	switch {
+	case o.reviewed != "":
+		return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint> --confirm'.")
+	case o.effect != "" || len(o.without) > 0:
+		return usageFailure("--expect-effect and --without belong to --proposal", "Run 'sudo qhost host apply --proposal <id>' first.")
+	case len(args) == 0:
+		return errNoAction
+	case args[0] == hostchange.ActionControlAdmit:
+		return usageFailure(args[0]+" runs only for a proposal of a control station", "Couple a device by hand with 'sudo qhost control invite'.")
+	}
+	return nil
 }
 
 // showChangePlan prints what a change does: the sentence and the exact commands, on standard error. Where the

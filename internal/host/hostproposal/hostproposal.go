@@ -29,6 +29,7 @@ var notProposable = map[string]string{
 	hostchange.ActionFileWrite:             "file contents are never part of a proposal; agents get no access to files",
 	hostchange.ActionProfileAssign:         "a profile is free text that a person provides; agents get no access to files",
 	hostchange.ActionProfileTake:           "which state of the profile source becomes the wanted state of the host is decided by a person",
+	hostchange.ActionProfileReceive:        "a control station proposes a profile with a question of its own, which names the station itself",
 	hostchange.ActionFileCreateFolder:      "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRename:            "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileCopy:              "files and folders are changed by a person; agents get no access to files",

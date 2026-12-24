@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Profil senden                                                                                                         
+                                                                                                                        
+  Hake die Hosts an, die das Profil bekommen. Jeder bekommt einen eigenen Vorschlag.                                    
+  1 angehakt                                                                                                            
+                                                                                                                        
+      HOST                 PROFIL                GRUPPE  ZUSTAND                              VERSION                   
+      ────────────────────────────────────────────────────────────────────────────────────────────────────              
+  [-] Alle, die ein Profil annehmen (4)                                                                                 
+  [ ] Gruppe Family (2)                                                                                                 
+> [x] web.example.org      möglich               -       erreichbar                           v0.12.0-rc.5              
+  [ ] db.example.org:2222  nur Rolle lesen       -       nicht erreichbar: Host-Key geändert  -                         
+  [ ] new.example.org      nur Rolle lesen       -       noch nicht abgefragt                 -                         
+  [ ] spare.example.org    möglich               Family  erreichbar                           v0.12.0-rc.5              
+  [ ] far.example.org      möglich               Family  erreichbar                           v0.12.0-rc.5              
+  [ ] slow.example.org     möglich               -       erreichbar                           v0.12.0-rc.5              
+  [ ] old.example.org      braucht v0.12.0-rc.5  -       erreichbar                           v0.11.0                   
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ space anhaken ] [ enter Profil wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]          
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/7

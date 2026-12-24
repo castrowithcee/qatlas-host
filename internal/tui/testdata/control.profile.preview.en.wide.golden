@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Send web-host-traefik                                                                                                 
+                                                                                                                        
+    Layer  Role                                                                                                         
+                                                                                                                        
+  Hosts                                                                                                                 
+    web.example.org: takes the profile                                                                                  
+    spare.example.org: takes the profile                                                                                
+    far.example.org: takes the profile                                                                                  
+                                                                                                                        
+  Text of the profile                                                                                                   
+    format: 1                                                                                                           
+                                                                                                                        
+    recipes:                                                                                                            
+      - docker                                                                                                          
+      - traefik                                                                                                         
+      - fail2ban                                                                                                        
+                                                                                                                        
+    firewall:                                                                                                           
+      ports:                                                                                                            
+        - port: 22                                                                                                      
+          proto: tcp                                                                                                    
+          reason: "SSH"                                                                                                 
+        - port: 80                                                                                                      
+          proto: tcp                                                                                                    
+          reason: "web traffic, plain"                                                                                  
+        - port: 443                                                                                                     
+          proto: tcp                                                                                                    
+          reason: "web traffic, encrypted"                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ enter send a profile ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]             ↑/↓ scroll

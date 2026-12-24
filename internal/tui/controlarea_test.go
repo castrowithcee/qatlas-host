@@ -31,6 +31,7 @@ type fakeHosts struct {
 	proposed   []control.ControlProposeArgs
 	withdrawn  []control.ControlWithdrawArgs
 	moves      fakeMoves
+	profiles   fakeProfiles
 }
 
 func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.HostsResult, error) {

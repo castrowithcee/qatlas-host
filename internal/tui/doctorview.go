@@ -69,19 +69,19 @@ func (m *Model) doctorShown() bool { return m.dv.open && m.area == m.dv.area }
 func (m *Model) doctorConfirming() bool { return m.doctorShown() && m.dv.view.Confirming() }
 
 // coverInput is the input focus of a view that covers the area: a container log, the findings or a form of the
-// Backups or the Security area, and of the pages with an input of their own.
+// Backups, the Security or the Control area, and of the pages with an input of their own.
 func (m *Model) coverInput() (kittui.InputFocus, bool) {
 	switch {
 	case m.doctorShown():
 		return m.dv.view.Input(), true
 	case m.clogShown():
 		return m.clog.view.Input(), true
+	case (m.area == areaBackups || m.area == areaSecurity || m.area == areaControl) && m.set.form != nil:
+		return m.formInput(), true
 	case m.area == areaControl:
 		return m.ctl.Input(), true
 	case m.area == areaChanges:
 		return m.changesPageInput(), true
-	case (m.area == areaBackups || m.area == areaSecurity) && m.set.form != nil:
-		return m.formInput(), true
 	}
 	return kittui.InputNavigation, false
 }

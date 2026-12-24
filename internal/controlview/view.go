@@ -373,6 +373,7 @@ func (m *View) Act(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 			return nil, false
 		}
 		open, handled := m.mv.list.Act(id)
+		m.keepProfileTicks()
 		return m.openListed(open), handled
 	}
 	open, handled := m.list.Act(id)

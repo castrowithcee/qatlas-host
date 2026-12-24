@@ -169,10 +169,13 @@ func (m *Model) sourceTime(at *time.Time) string {
 	return at.In(m.loc).Format(modifiedLayout)
 }
 
-// layerOriginLines say, under a layer, which file of the source its profile came from, at which commit, and how that
-// compares with the last state. A new state is the one that stands out.
+// layerOriginLines say, under a layer, which control station proposed its profile, or which file of the source it came
+// from, at which commit, and how that compares with the last state. A new state is the one that stands out.
 func (m *Model) layerOriginLines(l profile.Layer, width int) []string {
 	t := m.text
+	if station := m.set.profilePage.stations[l]; station != "" {
+		return m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textOriginStation, station), width)
+	}
 	for _, o := range m.set.profilePage.src.Layers {
 		if o.Layer != string(l) {
 			continue

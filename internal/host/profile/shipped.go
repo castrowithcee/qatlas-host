@@ -1,6 +1,7 @@
 package profile
 
 import (
+	"bytes"
 	"embed"
 	"fmt"
 
@@ -51,6 +52,20 @@ func ShippedText(name, lang string) ([]byte, error) {
 		return nil, fmt.Errorf("unknown language %q: use en or de", lang)
 	}
 	return shippedFiles.ReadFile("shipped/" + name + "_" + lang + ".yaml")
+}
+
+// ShippedOffer is ShippedText for another host: without the comment at its top, which names the profile and where it is
+// from.
+func ShippedOffer(name, lang string) ([]byte, error) {
+	data, err := ShippedText(name, lang)
+	if err != nil {
+		return nil, err
+	}
+	i := bytes.Index(data, []byte("\n"+FormatField+":"))
+	if i < 0 {
+		return nil, fmt.Errorf("the shipped profile %q has no format version after its comment", name)
+	}
+	return data[i+1:], nil
 }
 
 // ShippedSetup merges the shipped base with an optional shipped role, as Merge does (the role replaces a block as a

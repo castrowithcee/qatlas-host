@@ -38,6 +38,11 @@
 # it as rejected with that reason. A proposal for the updates is withdrawn with qhost control withdraw, the first host
 # shows it as withdrawn and nothing applied it. The area control of the second host goes back to what it was.
 # It restarts a service there, as a proposal or at once where permitted; see control-orders.sh.
+# It sends a profile for a layer with qhost control propose profile, which without --confirm sends nothing; a station of
+# the role read may not. The administrator sees every change without an effect and approves with one change left out: the
+# profile is assigned with the station as its origin, the other change stands on the host, the left out one stays a
+# difference of qhost profile compare and the station reads the state and both numbers. A shipped profile is approved with
+# every change left out, and qhost control proposals counts them all as open. A third one is rejected and changes nothing.
 # The station also sees the stacks of the first host and proposes changes to them; see control-stacks.sh. Where the
 # first host grants it, it acts on them at once; see control-stack-orders.sh.
 # Then a user of the second host without root couples an own control station; see control-own.sh.
@@ -73,6 +78,12 @@ station_invite() {
 # station_propose_line prints the request of a proposal of the action $1 with the argument $2.
 station_propose_line() {
 	printf '{"v":1,"question":"station.propose","args":{"action":"%s","args":["%s"],"reason":"e2e: harmless change"}}\n' "$1" "$2"
+}
+
+# station_profile_line prints the request of a proposal of the profile $2 for the layer $1.
+station_profile_line() {
+	jq -cn --arg layer "$1" --arg profile "$2" \
+		'{v: 1, question: "station.propose-profile", args: {layer: $layer, profile: $profile, reason: "e2e: harmless profile"}}'
 }
 
 # station_answer prints the answer of the first host to the request line $1 of the second host, compact.
@@ -357,6 +368,8 @@ scenario_control_propose() {
 	printf '%s' "$out" | jq -e '.ok == false and .error.code == "not-allowed"' >/dev/null || fail "the station of the role read was not refused: $out"
 	as_admin 'qhost --output json audit --action control.refuse --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
 		fail 'the action log does not name the station that was refused'
+	out=$(station_answer "$(station_profile_line role 'format: 1')")
+	printf '%s' "$out" | jq -e '.ok == false and .error.code == "not-allowed"' >/dev/null || fail "the station of the role read proposed a profile: $out"
 
 	scenario_control_stacks_read
 
@@ -448,6 +461,7 @@ scenario_control_propose() {
 		fail "the second host could not withdraw $cp_wid: $(cat "$work/invite.err")"
 	[ "$(station_listed "$cp_wid" state)" = withdrawn ] || fail "the list of the second host does not show $cp_wid as withdrawn"
 	[ "$(prop_state "$cp_wid")" = withdrawn ] || fail "the proposal $cp_wid is $(prop_state "$cp_wid") on the first host, want withdrawn"
+	scenario_control_profile
 	scenario_control_own_server
 	scenario_control_orders
 	scenario_control_stacks
@@ -469,6 +483,118 @@ scenario_control_propose() {
 		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key of the station that proposes"; fi
 	done
 	log "scenario: the station $cp_prop of the role propose proposed $cp_group as $cp_pid, the interface applied it, host.reboot and the role read were refused"
+}
+
+# profile_journal prints the number of changes in the journal of the first host.
+profile_journal() {
+	as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq '[.. | objects | select(has("action"))] | length'
+}
+
+# profile_propose runs qhost control propose profile on the second host for the layer $1 with the options $2; $3 is its
+# standard input.
+profile_propose() {
+	printf '%s' "${3:-}" | docker exec -i -u "$admin" "$cp_station" sh -c \
+		"qhost control propose profile $1 --host '$cp_name' --reason 'e2e: harmless profile' --output json $2" 2>"$work/invite.err"
+}
+
+# profile_submit sends a profile for the layer $1 from the place $2, an option of that command, with the standard input $3,
+# and sets $cp_fid to the id of the open proposal.
+profile_submit() {
+	out=$(profile_propose "$1" "$2 --confirm" "${3:-}") || fail "the station could not propose a profile: $out $(cat "$work/invite.err")"
+	cp_fid=$(printf '%s' "$out" | jq -r '.hosts[] | select(.state == "submitted") | .id // empty')
+	[ -n "$cp_fid" ] || fail "no host has the proposal of the profile: $out"
+	[ "$(station_listed "$cp_fid" state)" = open ] || fail "the list of the second host does not show the profile $cp_fid as open"
+}
+
+# profile_preview reads what the approval of $cp_fid would do and sets $out to it.
+profile_preview() {
+	# The command asks for a terminal of its own, and the preview is the only JSON on its standard output.
+	rc=0
+	timeout 120 docker exec -t -u "$admin" "$host" sh -c \
+		"sudo qhost host apply --proposal $cp_fid --output json >$cp_seen.json 2>$cp_seen.err" || rc=$?
+	out=$(docker exec "$host" cat "$cp_seen.json")
+	[ "$rc" -eq 2 ] || fail "the preview ended with the code $rc, want 2: $out $(docker exec "$host" cat "$cp_seen.err")"
+	out=$(printf '%s' "$out" | jq -c 'select(.effect? != null)')
+}
+
+# profile_seen succeeds when the station reads the proposal $1 as the jq filter $2 says.
+profile_seen() {
+	out=$(station_answer '{"v":1,"question":"station.proposals"}')
+	printf '%s' "$out" | jq -e --arg id "$1" ".ok and .result.profile_format >= 1 and (.result.proposals[] | select(.id == \$id) | $2)" >/dev/null
+}
+
+# scenario_control_profile is the part of scenario_control_propose about a proposed profile; see the head of the file.
+# Both building blocks of the profile are cheap on every host: the area deploy, switched off for this part, and the
+# recipe tmux, which the image has without qhost. It puts the profile folder, the areas and the recipes back.
+scenario_control_profile() {
+	cp_text=$(printf 'format: 1\nareas:\n  - deploy\nrecipes:\n  - tmux')
+	cp_seen=/tmp/e2e-profile-preview
+	pf_prepare
+	pf_keep_state
+	as_admin 'sudo qhost area off deploy' >/dev/null || fail 'cannot turn the area deploy off'
+	cp_before=$(profile_journal)
+
+	step 'without --confirm the second host shows that the first takes the profile and sends nothing'
+	cp_count=$(as_admin 'qhost --output json proposal list' | jq length)
+	rc=0
+	out=$(profile_propose role '--file -' "$cp_text") || rc=$?
+	[ "$rc" -eq 2 ] || fail "the look at the profile ended with the code $rc, want 2: $out $(cat "$work/invite.err")"
+	printf '%s' "$out" | jq -e --arg text "$cp_text" 'select(.hosts?) | .profile == $text and [.hosts[].state] == ["ready"]' >/dev/null ||
+		fail "the second host does not show the profile and the state of the first: $out"
+	[ "$(as_admin 'qhost --output json proposal list' | jq length)" = "$cp_count" ] || fail 'the look at the profile stored a proposal'
+
+	step 'the station proposes a profile for the role, and the administrator sees every change, which changes nothing'
+	profile_submit role '--file -' "$cp_text"
+	profile_preview
+	printf '%s' "$out" | jq -e --arg id "$cp_prop" --arg text "$cp_text" '.station == $id and .layer == "role" and .profile == $text and
+		([.changes[] | .action] | sort == ["area.on", "recipe.take-over"]) and all(.changes[]; .sentence != "" and has("commands"))' >/dev/null ||
+		fail "the preview does not show the profile and its two changes: $out"
+	cp_effect=$(printf '%s' "$out" | jq -r .effect)
+	cp_left=$(printf '%s' "$out" | jq -r '.changes[] | select(.action == "recipe.take-over") | .number')
+	docker exec "$host" test ! -e "$pf_dir" || fail 'the preview assigned the profile'
+	docker exec "$host" grep -q '"deploy": *false' /etc/qhost/areas.json || fail 'the preview switched the area deploy on'
+	[ "$(profile_journal)" = "$cp_before" ] || fail 'the preview wrote into the journal'
+
+	step 'the approval without the take-over assigns the profile with its origin and switches the area on'
+	out=$(timeout 180 docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cp_fid" --expect-effect "$cp_effect" \
+		--without "$cp_left" --confirm 2>&1) || fail "the approval failed: $out"
+	[ "$(docker exec "$host" cat "$pf_dir/role.yaml")" = "$cp_text" ] || fail 'the role does not hold the proposed profile'
+	docker exec "$host" cat "$pf_dir/role.origin.json" | jq -e --arg id "$cp_prop" '.station == $id' >/dev/null ||
+		fail 'the origin of the profile does not name the station'
+	docker exec "$host" grep -q '"deploy": *true' /etc/qhost/areas.json || fail 'the approval did not switch the area deploy on'
+	[ "$(pf_status areas)" = fits ] || fail "areas are '$(pf_status areas)' after the approval, want fits"
+	[ "$(pf_status recipes)" = differs ] || fail "recipes are '$(pf_status recipes)' after the approval without the take-over, want differs"
+	profile_seen "$cp_fid" '.state == "applied" and .profile == {"layer": "role", "result": {"aligned": 1, "open": 1}}' ||
+		fail "the station does not read the state and the numbers: $out"
+
+	step 'a shipped profile is approved with every change left out, and the second host counts them all as open'
+	profile_submit base '--shipped secure-base'
+	profile_preview
+	printf '%s' "$out" | jq -e '.layer == "base" and (.profile | startswith("format: 1")) and (.changes | length) > 0' >/dev/null ||
+		fail "the preview does not show the shipped profile and its changes: $out"
+	cp_effect=$(printf '%s' "$out" | jq -r .effect)
+	cp_left=$(printf '%s' "$out" | jq -r '[.changes[].number] | join(",")')
+	cp_open=$(printf '%s' "$out" | jq '(.changes | length) + (.open | length)')
+	out=$(timeout 180 docker exec -t -u "$admin" "$host" sudo qhost host apply --proposal "$cp_fid" --expect-effect "$cp_effect" \
+		--without "$cp_left" --confirm 2>&1) || fail "the approval of the shipped profile failed: $out"
+	docker exec "$host" test -e "$pf_dir/base.yaml" || fail 'the approval did not assign the shipped profile'
+	[ "$(station_listed "$cp_fid" outcome) $(station_listed "$cp_fid" open_differences)" = "partly-aligned $cp_open" ] ||
+		fail "the list of the second host does not show $cp_open open differences: $(station_listed "$cp_fid" outcome) $(station_listed "$cp_fid" open_differences)"
+
+	step 'another profile is rejected and changes nothing'
+	cp_before=$(profile_journal)
+	cp_files="find $pf_dir $pf_files -type f -exec sha256sum {} + 2>/dev/null | sort"
+	cp_sums=$(docker exec "$host" sh -c "$cp_files")
+	profile_submit base '--file -' "$(printf 'format: 1\nupdates:\n  automatic: true')"
+	out=$(timeout 60 docker exec -t -u "$admin" "$host" sudo qhost proposal reject "$cp_fid" --reason 'e2e: not this profile' 2>&1) ||
+		fail "the first host could not reject $cp_fid: $out"
+	[ "$(docker exec "$host" sh -c "$cp_files")" = "$cp_sums" ] || fail 'the rejected profile changed a file'
+	[ "$(profile_journal)" = "$cp_before" ] || fail 'the rejected profile wrote into the journal'
+	profile_seen "$cp_fid" '.state == "rejected" and .profile == {"layer": "base"}' || fail "the station does not read the rejection: $out"
+
+	docker exec "$host" rm -f "$cp_seen.json" "$cp_seen.err"
+	pf_restore
+	log "scenario: the station $cp_prop sent three profiles, the administrator applied one of two changes, a shipped one without a change and rejected the third"
 }
 
 # keys_cell prints what the second host keeps of the backup keys of the first, which it asks now.

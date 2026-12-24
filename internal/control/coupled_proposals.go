@@ -79,7 +79,7 @@ type ControlProposalsResult struct {
 }
 
 // CoupledProposal is a proposal of either kind in one shape. Engine and Stack are set for a proposal for a stack, whose
-// Action is "stack." and the action; Args is empty then.
+// Action is "stack." and the action; Args is empty then. Profile is set for a proposal of a profile, see ProfileOutcome.
 type CoupledProposal struct {
 	ID        string
 	State     string
@@ -92,6 +92,7 @@ type CoupledProposal struct {
 	Expires   time.Time
 	Decided   time.Time
 	Message   string
+	Profile   *StationProfile
 }
 
 // Merged lists the proposals of both kinds, the newest first.
@@ -99,7 +100,7 @@ func (r ControlProposalsResult) Merged() []CoupledProposal {
 	out := make([]CoupledProposal, 0, len(r.Proposals)+len(r.StackProposals))
 	for _, p := range r.Proposals {
 		out = append(out, CoupledProposal{ID: p.ID, State: p.State, Action: p.Action, Args: p.Args, Reason: p.Reason, Submitted: p.Submitted,
-			Expires: p.Expires, Decided: p.Decided, Message: p.Message})
+			Expires: p.Expires, Decided: p.Decided, Message: p.Message, Profile: p.Profile})
 	}
 	for _, p := range r.StackProposals {
 		out = append(out, CoupledProposal{ID: p.ID, State: p.State, Action: "stack." + p.Action, Engine: p.Engine, Stack: p.Stack, Reason: p.Reason,

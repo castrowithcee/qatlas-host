@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
+────────────────────────────────────────────────────────────────────────────────
+  web-host-traefik senden                                                       
+                                                                                
+    Ebene  Rolle                                                                
+                                                                                
+  Hosts                                                                         
+    web.example.org: nimmt das Profil an                                        
+    spare.example.org: nimmt das Profil an                                      
+    far.example.org: nimmt das Profil an                                        
+                                                                                
+  Inhalt des Profils                                                            
+    format: 1                                                                   
+                                                                                
+    recipes:                                                                    
+      - docker                                                                  
+      - traefik                                                                 
+      - fail2ban                                                                
+                                                                                
+    firewall:                                                                   
+      ports:                                                                    
+[ enter Profil senden ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] 
+[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  19/29

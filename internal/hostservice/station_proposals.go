@@ -7,6 +7,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
@@ -30,6 +31,7 @@ func (s *server) stationCommand(role, name string) (control.Command, bool) {
 		control.StationWithdrawCommand:  s.stationWithdraw,
 		control.StationProposalsCommand: s.stationProposals,
 		control.StationDeviceCommand:    s.stationProposeDevice,
+		control.StationProfileCommand:   s.stationProposeProfile,
 
 		control.StationOrderCommand:       s.orders.run,
 		control.StationOrderStatusCommand: s.orders.status,
@@ -51,7 +53,7 @@ func (s *server) notifySubmission(p proposals.Submission) {
 func stationArgs(command string) bool {
 	switch command {
 	case control.StationPairCommand, control.StationRekeyCommand, control.StationProposeCommand, control.StationWithdrawCommand,
-		control.StationDeviceCommand, control.StationOrderCommand, control.StationOrderStatusCommand:
+		control.StationDeviceCommand, control.StationProfileCommand, control.StationOrderCommand, control.StationOrderStatusCommand:
 		return true
 	}
 	return false
@@ -69,7 +71,7 @@ func (s *server) stationAction(command string) string {
 		return auditlog.OperationStationOrderStatus
 	case control.StationPermissionsCommand:
 		return auditlog.OperationStationPermissions
-	case control.StationProposeCommand, control.StationDeviceCommand:
+	case control.StationProposeCommand, control.StationDeviceCommand, control.StationProfileCommand:
 		command = control.ProposalSubmitCommand
 	case control.StationWithdrawCommand:
 		command = control.ProposalWithdrawCommand
@@ -128,7 +130,7 @@ func (s *server) stationProposals(c *call) (any, error) {
 
 // reduceProposals is the answer to a list of own, the newest of them that fit into stationListBytes.
 func reduceProposals(own []proposals.Owned) (control.StationProposalsResult, error) {
-	res := control.StationProposalsResult{Proposals: []control.StationProposal{}, Devices: true}
+	res := control.StationProposalsResult{Proposals: []control.StationProposal{}, Devices: true, ProfileFormat: profile.FormatVersion}
 	size := 0
 	for _, o := range own {
 		p, err := stationProposal(o)
@@ -155,15 +157,18 @@ func (c *call) submitter() proposals.Submitter {
 
 // stationProposal reduces o to what the control station that submitted it may see.
 func stationProposal(o proposals.Owned) (control.StationProposal, error) {
+	p := control.StationProposal{ID: o.ID, State: o.State, Reason: o.Reason, Submitted: o.Submitted, Expires: o.Expires, Decided: o.Decided}
+	if o.State == control.ProposalRejected {
+		p.Message = o.Message
+	}
+	if o.Kind == control.ProposalKindStationProfile {
+		return profileProposal(p, o)
+	}
 	var change control.ProposalHostChange
 	if err := json.Unmarshal(o.Content, &change); err != nil {
 		return control.StationProposal{}, fmt.Errorf("read the content of the proposal %s: %w", o.ID, err)
 	}
-	p := control.StationProposal{ID: o.ID, State: o.State, Action: change.Action, Args: change.Args, Reason: o.Reason,
-		Submitted: o.Submitted, Expires: o.Expires, Decided: o.Decided}
-	if o.State == control.ProposalRejected {
-		p.Message = o.Message
-	}
+	p.Action, p.Args = change.Action, change.Args
 	if o.Kind == control.ProposalKindStationDevice {
 		return deviceProposal(p)
 	}
