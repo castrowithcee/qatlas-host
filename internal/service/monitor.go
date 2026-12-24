@@ -61,6 +61,8 @@ type monitorEngine interface {
 	RecordRepair(stack string, rec *engine.Repair) (bool, error)
 	RollbackUpdate(ctx context.Context, stack, commit string, f engine.Failure) (engine.RunInfo, error)
 	RecordReadiness(stack, run string, r *engine.Readiness) (bool, error)
+	// Together stores the records fn makes with one write, see engine.Engine.Together.
+	Together(fn func()) error
 }
 
 type monitorConfig struct {
@@ -124,6 +126,8 @@ type containerMonitor struct {
 	// held are the events of the evaluation in progress, see release.
 	holding bool
 	held    []heldEvent
+	// forget are the stops the evaluation in progress stored, see outside.
+	forget []string
 	// failedIn are the containers recorded for the failure of a stack, see noteFailed.
 	failedIn map[string]failedContainers
 }
@@ -200,7 +204,17 @@ func (m *containerMonitor) step(ctx context.Context) {
 	m.noteContainers(all)
 	busy := busyStacks(before, after)
 	m.holding = true
-	due := m.evaluate(m.Clock.Now(), dirs, after.State.Stacks, busy, all)
+	var due []repairAttempt
+	if err := m.Engine.Together(func() { due = m.evaluate(m.Clock.Now(), dirs, after.State.Stacks, busy, all) }); err != nil {
+		// Nothing was stored, so nothing is told or done: the next reading finds the same again.
+		m.streak(err, "or store the engine state")
+		m.holding, m.held, m.forget = false, nil, nil
+		return
+	}
+	for _, id := range m.forget {
+		m.events.forgetStop(id)
+	}
+	m.forget = nil
 	m.release(ctx)
 	// The attempts run after the evaluation, so a slow restart does not age the reading of the other stacks.
 	for _, a := range due {

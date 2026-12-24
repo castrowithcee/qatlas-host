@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"unicode"
 
@@ -149,7 +150,7 @@ func discardHandler(eng *sourceSet) control.Command {
 			return nil, err
 		}
 		if len(a.Files) == 0 || len(a.Files) > control.MaxDiscardPaths {
-			return nil, control.NewError(control.CodeInvalid, "name between one and 200 files to discard")
+			return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("name between one and %d files to discard", control.MaxDiscardPaths))
 		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {

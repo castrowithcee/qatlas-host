@@ -315,7 +315,6 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeRuntime()
 	repo.limits = metrics.limits
-	repo.stopped = eng.stopMarks
 	if err := registerSecretCommands(registry, eng, secrets, book, log); err != nil {
 		return err
 	}

@@ -4,9 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"maps"
 	"regexp"
-	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -428,54 +426,6 @@ func decodeState(b []byte) (State, error) {
 }
 
 func encodeState(s State) ([]byte, error) { return json.MarshalIndent(s, "", "  ") }
-
-// clone copies the maps and slices, so a returned snapshot never shares memory with engine state.
-func (s State) clone() State {
-	out := s
-	out.Held, out.Confirmed = s.Held.clone(), maps.Clone(s.Confirmed)
-	out.Stacks = make(map[string]StackState, len(s.Stacks))
-	for k, v := range s.Stacks {
-		v.Findings = append([]Finding(nil), v.Findings...)
-		if v.LastRun != nil {
-			r := *v.LastRun
-			v.LastRun = &r
-		}
-		v.Dropped = clonePtr(v.Dropped)
-		v.Paused = clonePtr(v.Paused)
-		if v.DataDirs != nil {
-			w := *v.DataDirs
-			w.Dirs = append([]MissingDir(nil), w.Dirs...)
-			v.DataDirs = &w
-		}
-		v.OperatorPause = clonePtr(v.OperatorPause)
-		v.Pin = clonePtr(v.Pin)
-		v.Stopped, v.Outside = clonePtr(v.Stopped), v.Outside.clone()
-		if v.Updates != nil {
-			u := *v.Updates
-			u.Items = append([]UpdateItem(nil), u.Items...)
-			u.Patches = slices.Clone(u.Patches)
-			v.Updates = &u
-		}
-		if v.Failure = clonePtr(v.Failure); v.Failure != nil {
-			v.Failure.Finding = v.Failure.Finding.clone()
-		}
-		v.Services, v.Images = append([]string(nil), v.Services...), slices.Clone(v.Images)
-		v.StoppedContainers = append([]string(nil), v.StoppedContainers...)
-		if v.Repair != nil {
-			r := *v.Repair
-			if r.Halted != nil {
-				h := *r.Halted
-				r.Halted = &h
-			}
-			v.Repair = &r
-		}
-		v.Observe, v.Readiness, v.Window = clonePtr(v.Observe), clonePtr(v.Readiness), clonePtr(v.Window)
-		v.FailedVersions = maps.Clone(v.FailedVersions)
-		out.Stacks[k] = v
-	}
-	out.Runs = append([]RunRecord(nil), s.Runs...)
-	return out
-}
 
 // addRun appends the record and trims the history of its stack; the records dropped are returned.
 func (s *State) addRun(r RunRecord) (dropped []RunRecord) {

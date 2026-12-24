@@ -78,7 +78,7 @@ func (m *containerMonitor) outside(name string, st engine.StackState, cs []docke
 	}
 	if len(added) > 0 {
 		for _, c := range added {
-			m.events.forgetStop(c.ID)
+			m.forget = append(m.forget, c.ID)
 		}
 		m.emit(m.cur, MonitorEvent{Stack: name, Kind: engine.StoppedOutside, Container: onlyName(added), Outside: v.mark,
 			Stopped: added, Since: added[0].Since, Time: m.Clock.Now().UTC()})

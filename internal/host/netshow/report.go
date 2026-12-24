@@ -156,7 +156,7 @@ func (r Report) hereAddrs() []netip.Addr {
 }
 
 // maxParallel bounds the checks that run at once.
-const maxParallel = 8
+const maxParallel = 32
 
 func (s Sources) checkAll(ctx context.Context, order []string, names map[string][]string, here []netip.Addr) []Domain {
 	c := Checker{Resolver: s.Resolver, Probe: s.Probe, Here: here, Now: s.Now}

@@ -162,28 +162,8 @@ func (r *Repo) buildPathsCommit(ctx context.Context, head string, paths []string
 	if _, err := git("read-tree", head); err != nil {
 		return "", err
 	}
-	for _, p := range paths {
-		info, err := os.Lstat(filepath.Join(r.dir, filepath.FromSlash(p)))
-		switch {
-		case errors.Is(err, os.ErrNotExist):
-			_, err = git("update-index", "--force-remove", "--", p)
-		case err != nil:
-		case !info.Mode().IsRegular():
-			return "", fmt.Errorf("%w: %s", ErrNotRegular, p)
-		default:
-			mode := "100644"
-			if info.Mode()&0o111 != 0 {
-				mode = "100755"
-			}
-			// --no-filters: the bytes are stored as the file has them, whatever the attributes say.
-			var id string
-			if id, err = git("hash-object", "-w", "--no-filters", "--", p); err == nil {
-				_, err = git("update-index", "--add", "--cacheinfo", mode+","+id+","+p)
-			}
-		}
-		if err != nil {
-			return "", err
-		}
+	if err := r.stagePaths(ctx, git, []string{"GIT_INDEX_FILE=" + filepath.Join(dir, "index")}, head, paths); err != nil {
+		return "", err
 	}
 	tree, err := git("write-tree")
 	if err != nil {

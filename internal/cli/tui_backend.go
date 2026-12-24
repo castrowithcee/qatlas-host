@@ -274,7 +274,7 @@ func (b *engineBackend) Runs(ctx context.Context, stack string) (control.RunsRes
 	}
 	res := control.RunsResult{NotChecked: g.notChecked}
 	for _, r := range g.ok {
-		res.Runs = append(res.Runs, tagRuns(r.value, r.target.id()).Runs...)
+		res.Runs, res.More = append(res.Runs, tagRuns(r.value, r.target.id()).Runs...), res.More || r.value.More
 	}
 	sort.SliceStable(res.Runs, func(i, j int) bool { return res.Runs[i].Started.After(res.Runs[j].Started) })
 	return res, nil

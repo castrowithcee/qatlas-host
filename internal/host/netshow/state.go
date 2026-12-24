@@ -28,8 +28,8 @@ const (
 	// DefaultPublicURL is the service the public address is asked from when the lookup is on and no other is chosen.
 	// It answers the address the request came from as plain text and keeps no account.
 	DefaultPublicURL = "https://api.ipify.org"
-	// MaxDomains bounds the list of domains entered by hand.
-	MaxDomains = 200
+	// MaxDomains bounds the list of domains entered by hand, so that the state file stays below the size root writes.
+	MaxDomains = 4000
 )
 
 // State is the content of the state file. The lookup of the public address is off until an admin turns it on, because

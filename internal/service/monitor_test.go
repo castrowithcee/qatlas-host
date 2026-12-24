@@ -80,6 +80,11 @@ func (e *monEngine) Repair(ctx context.Context, stack string, rec engine.Repair,
 	return true, restart(ctx)
 }
 
+func (e *monEngine) Together(fn func()) error {
+	fn()
+	return nil
+}
+
 func (e *monEngine) RecordRepair(stack string, rec *engine.Repair) (bool, error) {
 	if e.err != nil {
 		return false, e.err

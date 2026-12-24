@@ -29,7 +29,7 @@ const (
 	metricsWorkers = 8
 	// metricsBudget bounds the whole reading phase of one list.
 	metricsBudget = time.Minute
-	// envelopeReserve is left of MaxResponseBytes for the frame around the result.
+	// envelopeReserve is left of control.MaxStacksResponseBytes for the frame around the result.
 	envelopeReserve = 4 << 10
 )
 
@@ -55,7 +55,8 @@ type containerService struct {
 	// engine is the id of the container engine this service serves.
 	engine string
 	// wait bounds how long a start or restart waits for the container to be ready.
-	wait time.Duration
+	wait       time.Duration
+	recentDirs dirsMemo
 	// secrets redacts stack secret values that Compose interpolated into container text.
 	secrets *secretBook
 	// dumps makes the dumps of the databases in the containers.
@@ -378,7 +379,7 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 		return nil, s.dockerAnswer(err)
 	}
 	project, dir := d.Labels["com.docker.compose.project"], d.Labels["com.docker.compose.project.working_dir"]
-	kind, conflict := classify(project, dir, s.stackDirs())
+	kind, conflict := classify(project, dir, s.recentDirs.get(s.stackDirs))
 	res := control.ContainerDetail{
 		ContainerSummary: s.summary(d.Container), ID: s.ident(d.ID), Engine: s.engine, Kind: kind, Project: s.ident(project), Conflict: conflict,
 		Ports: []control.ContainerPort{}, Mounts: []control.ContainerMount{}, Networks: []control.ContainerNetwork{},
@@ -437,7 +438,7 @@ func fitAnswer(v any, message string) error {
 	if err != nil {
 		return err
 	}
-	if len(b) > control.MaxResponseBytes-envelopeReserve {
+	if len(b) > control.MaxStacksResponseBytes-envelopeReserve {
 		return control.NewError(control.CodeTooLarge, message)
 	}
 	return nil

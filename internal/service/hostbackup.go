@@ -14,6 +14,9 @@ type hostFacts struct {
 	rootless bool
 	// docker reads the running containers; nil means none are read.
 	docker Docker
+	// probeDelays remembers when the first healthcheck probe of a container is due, by container ID: it never changes
+	// for a container, and reading it takes one request each.
+	probeDelays delayMemo
 	// snapshot reads the engine state; nil means no window result is read.
 	snapshot func() (engine.Snapshot, error)
 }

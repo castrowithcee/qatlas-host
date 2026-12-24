@@ -149,6 +149,10 @@ func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool, opts 
 }
 
 func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o options) (Report, error) {
+	s, tracked, err := withTracked(ctx, s, git)
+	if err != nil {
+		return Report{}, err
+	}
 	var out []Finding
 	add := func(rule, severity, cause, fix string) {
 		out = append(out, Finding{Stack: s.Name, Rule: rule, Severity: severity, Cause: cause, Fix: fix})
@@ -182,10 +186,6 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 		}
 	}
 
-	tracked, err := git.TrackedFiles(ctx, s.Folder)
-	if err != nil {
-		return Report{}, err
-	}
 	secretsPath, dataPrefix := s.RepoPath(stacks.SecretsFile), s.RepoPath("data")+"/"
 	var data []string
 	for _, p := range tracked {

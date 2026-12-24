@@ -111,8 +111,6 @@ type repoService struct {
 	stateDir string
 	keys     *credentials.Store
 	set      *sourceSet
-	// stopped tells whether the engine holds the stopped mark of a stack.
-	stopped func(name string) (*control.HoldInfo, *control.OutsideStopInfo)
 	// joins reads the join of a stack to its proxy network; netProbe asks the engine for that network. Nil: none.
 	joins    *appnet.Store
 	netProbe networkProber
