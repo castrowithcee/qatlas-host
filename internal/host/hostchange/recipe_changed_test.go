@@ -12,7 +12,6 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/tui"
 
-	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -273,15 +272,7 @@ func newImageWorld(t *testing.T) *recipeWorld {
 		"c": {Data: []byte("services:\n  app:\n    image: acme/app:1.2.0\n    command: {{.mode}}\n  job:\n    image: ${JOB}\n")},
 		"e": {Data: []byte("JOB={{.job}}\n")},
 	}
-	reg, err := recipe.NewRegistry(w.recipe, box)
-	if err != nil {
-		t.Fatal(err)
-	}
-	r := NewRegistry()
-	if err := RegisterRecipeActions(r, RecipeHost{Env: w.env, Services: hostservices.Reader{Exec: w.sd.show}, Recipes: reg}); err != nil {
-		t.Fatal(err)
-	}
-	w.runner.Registry = r
+	w.use(box)
 	w.mustApply(ActionRecipeInstall, imageStack)
 	return w
 }

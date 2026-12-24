@@ -94,21 +94,50 @@ type Entry struct {
 	RevertOrderedAt time.Time `json:"revert_ordered_at,omitzero"`
 	// ConfirmedAt is when a new login confirmed the change, so that it is not taken back; zero means not confirmed.
 	ConfirmedAt time.Time `json:"confirmed_at,omitzero"`
-	// RevertEndedAt is when the deadline ended without a take-back, because the order was removed with the program or
-	// the take-back of a change that did not finish failed; zero means it was not. The change stays as it is.
+	// RevertEndedAt is when the deadline ended: the order was removed with the program, the take-back of a change that
+	// did not finish failed, or the second attempt of a NotRestored change began. Zero means it has not.
 	RevertEndedAt time.Time `json:"revert_ended_at,omitzero"`
+	// NotRestored says that a change with a deadline did not succeed and its immediate take-back failed, so that what
+	// stands of it is still there. RevertAt is then the time of the one second attempt. Earlier entries have no such
+	// field and stay as they are.
+	NotRestored bool `json:"not_restored,omitempty"`
 }
 
-// RevertOpen reports whether the change still waits for its deadline: it stands or has not finished, has one and is
-// neither confirmed, undone nor ended.
+// RevertOpen reports whether the change still waits for its deadline: it stands, has not finished or is not restored,
+// has one and is neither confirmed, undone nor ended.
 func (e Entry) RevertOpen() bool {
-	return !e.RevertAt.IsZero() && (e.Result == ResultApplied || e.Result == ResultPending) && e.UndoneBy == "" &&
+	return !e.RevertAt.IsZero() && (e.Result == ResultApplied || e.Result == ResultPending || e.NotRestored) && e.UndoneBy == "" &&
 		e.ConfirmedAt.IsZero() && e.RevertEndedAt.IsZero()
 }
 
 // unfinished reports whether the change has a deadline and did not finish. For the holder of the lock of the journal, which
 // every change holds until it ends, this means that its process is gone.
 func (e Entry) unfinished() bool { return e.Result == ResultPending && !e.RevertAt.IsZero() }
+
+// halfMade reports whether the change has a deadline and stands only in part: it did not finish, or it did not succeed
+// and was not taken back. Such a change cannot be confirmed, only taken back.
+func (e Entry) halfMade() bool { return e.unfinished() || e.NotRestored }
+
+// SecondAttemptAt is when a change that is not restored is tried once more; zero once that attempt began or ended.
+func (e Entry) SecondAttemptAt() time.Time {
+	if !e.NotRestored || !e.RevertOpen() {
+		return time.Time{}
+	}
+	return e.RevertAt
+}
+
+// NotRestoredNote says for a change that is not restored that it still stands and what comes next; "" for every other.
+func (e Entry) NotRestoredNote() string {
+	if !e.NotRestored || e.UndoneBy != "" {
+		return ""
+	}
+	next := "no further attempt follows; take it back with 'sudo qhost host undo " + e.ID + "'"
+	if at := e.SecondAttemptAt(); !at.IsZero() {
+		next = "it is tried once more at " + at.UTC().Format(time.RFC3339) +
+			"; to take it back now, run 'sudo qhost host undo " + e.ID + "'"
+	}
+	return "the change is not taken back: " + next
+}
 
 var entryID = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)
 

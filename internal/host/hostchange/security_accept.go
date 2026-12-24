@@ -33,10 +33,10 @@ func DefaultSecurityHost() SecurityHost { return SecurityHost{Now: time.Now} }
 
 // RegisterSecurityActions adds the accept actions, reading the host through h.
 func RegisterSecurityActions(r *Registry, h SecurityHost) error {
-	if err := r.Register(Definition{ID: ActionSecurityAccept, Plan: h.plan(true), Inverse: h.inverse}); err != nil {
+	if err := r.Register(Definition{ID: ActionSecurityAccept, Plan: h.plan(true), Inverse: h.inverse, CutOff: cutOff(cutOffSecurity)}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionSecurityUnaccept, Plan: h.plan(false), Inverse: h.inverse})
+	return r.Register(Definition{ID: ActionSecurityUnaccept, Plan: h.plan(false), Inverse: h.inverse, CutOff: cutOff(cutOffSecurity)})
 }
 
 // securityState is the journaled state: the finding and the file before the change.
@@ -114,7 +114,7 @@ func (c *securityChange) commands(content []byte) []Command {
 	return []Command{{Argv: []string{stepFileWrite, c.h.path()}, Builtin: true, Secret: in, SecretLabel: contentLabel}}
 }
 
-func (c *securityChange) capture(context.Context) (json.RawMessage, error) {
+func (c *securityChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if _, err := os.Stat(c.h.Root + reasonsDir); err != nil {
 		return nil, Refusef("%s does not exist; qhost does not create it", reasonsDir)
 	}
@@ -141,6 +141,7 @@ func (c *securityChange) capture(context.Context) (json.RawMessage, error) {
 	if c.st.File, err = captureFile(c.h.path()); err != nil {
 		return nil, err
 	}
+	c.st.File.writes(ctx, c.want)
 	return json.Marshal(c.st)
 }
 
@@ -153,6 +154,8 @@ func (c *securityChange) check(context.Context) error {
 	}
 	return nil
 }
+
+func cutOffSecurity(_ context.Context, st *securityState) error { return st.File.settleOnly(nil) }
 
 // inverse writes the recorded file back, or removes it when the change created it, only while it is unchanged since.
 func (h SecurityHost) inverse(prev json.RawMessage) (Plan, error) {

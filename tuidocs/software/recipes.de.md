@@ -1,6 +1,6 @@
 ---
 title: Rezepte
-keywords: [Software, Rezept, installieren, übernehmen, Einstellungen, entfernen, Paket, Tresor, Geheimnis]
+keywords: [Software, Rezept, installieren, übernehmen, Korrektur, Einstellungen, entfernen, Paket, Tresor, Geheimnis]
 ---
 # Rezepte
 
@@ -12,10 +12,12 @@ Die Liste zeigt jedes Rezept dieser Version mit seinem Stand auf diesem Host, oh
 - vorhanden: Es ist installiert, aber nicht von qhost. qhost lässt es in Ruhe, bis du es übernimmst.
 - teilweise vorhanden: Einige seiner Pakete sind da, etwa eine Bibliothek, die andere Werkzeuge teilen.
 - installiert: qhost hat es installiert und führt es. übernommen: Es war vorher da, und qhost führt es jetzt.
+- Korrektur bereit: qhost führt es, und diese qhost-Version korrigiert etwas an dem, was eine ältere eingerichtet hat. als root prüfen: Das kann erst root feststellen, weil nur root eine Datei lesen darf, die es zeigt.
 
 {enter} öffnet die Ansicht eines Rezepts: seine Pakete, die installierten Versionen, die Dateien und Dienste, die es berührt, und seine Einstellungen. Eine geheime Einstellung wird nie angezeigt.
 
 - {recipeinstall} installiert das Werkzeug, {recipetakeover} übergibt ein vorhandenes Werkzeug an qhost, {edit} ändert seine Einstellungen und {delete} entfernt es. Installieren, Übernehmen und Einstellungen öffnen zuerst das Formular der Einstellungen.
+- {recipecorrect} wendet eine Korrektur an. Die Ansicht des Rezepts nennt, was sie ändert und welche Dienste oder welcher Stack neu starten, und die Rückfrage nennt es noch einmal. Die gespeicherten Einstellungen bleiben, nach keiner wird gefragt. Ein Update von qhost wendet eine Korrektur nie von selbst an, und macht Host > Änderungen sie rückgängig, wird sie wieder angeboten.
 - Jede Aktion fragt mit den genauen Befehlen. {yes} übergibt das Terminal an `sudo qhost host apply`, die Änderung ist also ein Journaleintrag, den Host > Änderungen rückgängig machen kann. Mit einer geheimen Einstellung läuft stattdessen `sudo qhost software <verb> --secrets-stdin`: Das Geheimnis geht über die Standardeingabe in den Tresor des Host-Dienstes, nie in einen Befehl.
 - Eine von Hand geänderte Datei eines Rezepts wird nie still überschrieben oder entfernt: Die Änderung zeigt den Unterschied und fragt, ob sie ersetzt werden soll.
 - Entfernen entfernt nur die Pakete, die Qatlas Host installiert hat. Konfigurationsdateien bleiben, und ein übernommenes Werkzeug behält alles.

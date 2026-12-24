@@ -41,8 +41,8 @@ func DefaultProfileHost() ProfileHost { return ProfileHost{} }
 // RegisterProfileActions adds the profile actions, reading the host through h.
 func RegisterProfileActions(r *Registry, h ProfileHost) error {
 	for _, d := range []Definition{
-		{ID: ActionProfileAssign, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planAssign, Inverse: h.inverseAssign},
-		{ID: ActionProfileTake, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planTake, Inverse: h.inverseAssign},
+		{ID: ActionProfileAssign, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planAssign, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
+		{ID: ActionProfileTake, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planTake, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
 		{ID: ActionProfileUnassign, Plan: h.planUnassign, Inverse: h.inverseUnassign},
 	} {
 		if err := r.Register(d); err != nil {
@@ -157,7 +157,7 @@ func (w profileWrite) plan(sentence string) Plan {
 		Sentence:     sentence,
 		Commands:     append([]Command{mkdir}, cmds...),
 		PartialSteps: true,
-		Capture:      func(context.Context) (json.RawMessage, error) { return w.capture() },
+		Capture:      w.capture,
 		Resolve: func(context.Context) ([]Command, error) {
 			run := cmds
 			if w.origin == nil && w.st.OriginRemoved == nil {
@@ -173,7 +173,7 @@ func (w profileWrite) plan(sentence string) Plan {
 	}
 }
 
-func (w profileWrite) capture() (json.RawMessage, error) {
+func (w profileWrite) capture(ctx context.Context) (json.RawMessage, error) {
 	if _, err := os.Stat(w.h.Root + reasonsDir); err != nil {
 		return nil, Refusef("%s does not exist; qhost does not create it", reasonsDir)
 	}
@@ -188,6 +188,7 @@ func (w profileWrite) capture() (json.RawMessage, error) {
 	if w.st.File, err = captureFileOrMissingFolder(w.path); err != nil {
 		return nil, err
 	}
+	w.st.File.writes(ctx, w.content)
 	l := profile.Layer(w.st.Layer)
 	if w.origin == nil {
 		if w.st.OriginRemoved, err = w.h.captureOriginRemoval(l); err != nil {
@@ -202,6 +203,7 @@ func (w profileWrite) capture() (json.RawMessage, error) {
 	if err != nil {
 		return nil, err
 	}
+	origin.writes(ctx, w.origin)
 	w.st.Origin = &origin
 	return json.Marshal(w.st)
 }
@@ -234,6 +236,15 @@ func (w profileWrite) check() error {
 		return fmt.Errorf("%s does not hold the file and the commit after the change", w.originPath)
 	}
 	return nil
+}
+
+// cutOffProfile completes the files of an assignment that did not finish. A removed record of origin and the folder need
+// nothing: putting the one back and removing the other pass over what is done already.
+func cutOffProfile(_ context.Context, st *profileState) error {
+	if err := st.File.settleOnly(nil); err != nil || st.Origin == nil {
+		return err
+	}
+	return st.Origin.settleOnly(nil)
 }
 
 // inverseAssign writes the recorded files back, or removes them and the folder the change made, only while they are
