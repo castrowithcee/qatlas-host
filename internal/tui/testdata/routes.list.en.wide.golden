@@ -2,18 +2,18 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
 >  Recipes  (Routes)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  DOMAIN            GOES TO                               CERTIFICATE                                                   
-  ─────────────────────────────────────────────────────────────────────────                                             
-  app.example.org   service web of stack shop, port 8080  made by the proxy                                             
-  blog.example.org  service web of stack blog, port 80    Let's Encrypt                                                 
+  DOMAIN              GOES TO                               CERTIFICATE        STATE                                    
+  ─────────────────────────────────────────────────────────────────────────────────────────                             
+  app.example.org     service web of stack shop, port 8080  made by the proxy                                           
+  blog.example.org    service web of stack blog, port 80    Let's Encrypt      replaced                                 
+  blog.example.org    labels of blog/web                                       active                                   
+  files.example.org   labels of files/web                                      cannot check                             
+  legacy.example.org  labels of legacy/web                                     not active                               
+  wiki.example.org    labels of wiki/web                                       active                                   
                                                                                                                         
                                                                                                                         
-╭─ Found labels ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ wiki/web: Host(`wiki.example.org`) (compose file and running container wiki-web-1)                                   │
-│ legacy/app: traefik.enable=true, no rule (running container legacy-app-1)                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  the labels of container odd-1 could not be read: no such container                                                    
-  The labels above belong to stacks and containers that configure Traefik themselves, and Qatlas Host leaves them alone.
+  the stacks could not be read: no answer                                                                               
+  Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves them alone.                 
                                                                                                                         
                                                                                                                         
                                                                                                                         

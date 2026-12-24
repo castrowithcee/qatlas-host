@@ -21,8 +21,8 @@ import (
 )
 
 // The Routes page of the Software area lists the routes from a domain to an app that qhost leads for the reverse proxy,
-// and shows the Traefik labels that stacks and containers carry already, which qhost never changes. n adds a route to a
-// service of a stack and d removes the marked one, both through the question of a root action as every change does.
+// and in the same list the routes from Traefik labels that stacks and containers carry already, each with its state.
+// qhost never changes labels. n adds a route to a service of a stack and d removes the marked one, both through the question of a root action as every change does.
 
 // softwarePage is a sub-tab of the area: its tab ID. The recipes keep the ID the area has always had.
 type softwarePage string
@@ -94,11 +94,10 @@ const (
 	fieldRtPort    = "port"
 )
 
-// routeRead is what one read of the page finds: the routes, the labels found and what could not be read.
+// routeRead is what one read of the page finds: the routes of qhost and the routes from labels.
 type routeRead struct {
 	routes []routes.Route
-	found  []routefound.Found
-	notes  []string
+	labels routefound.Result
 }
 
 type routeState struct {
@@ -111,6 +110,9 @@ type routeState struct {
 	data    routeRead
 	list    *kittui.List
 	lang    i18n.Lang
+	rows    []routeRow
+	// tones are the colours of the words of the state column.
+	tones map[string]kittui.TextStyle
 }
 
 type routeMsg struct {
@@ -165,8 +167,7 @@ func readRoutesSystem(b Backend) func(context.Context) (routeRead, error) {
 		if err != nil {
 			return routeRead{}, err
 		}
-		res := routefound.Collect(ctx, backendFound{b})
-		return routeRead{routes: l.Routes, found: res.Found, notes: res.Notes}, nil
+		return routeRead{routes: l.Routes, labels: routefound.Collect(ctx, backendFound{b})}, nil
 	}
 }
 
@@ -199,34 +200,6 @@ func softwarePageOf(tab kittui.TabID) softwarePage {
 	return swRecipes
 }
 
-func (m *Model) fillRoutes() {
-	p, t := &m.sw.rt, m.text
-	marked := kittui.ItemID("")
-	if p.list != nil {
-		marked, _ = p.list.Selected()
-	}
-	if p.list == nil || p.lang != m.lang {
-		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColRtDomain}, {Title: textColRtTarget, Flex: true},
-			{Title: textColRtCert}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textRtEmpty}, m.keys.Page(onRoutes), t)
-		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
-			return
-		}
-		p.list, p.lang = l, m.lang
-	}
-	items := make([]kittui.ListItem, 0, len(p.data.routes))
-	for _, r := range p.data.routes {
-		items = append(items, kittui.ListItem{ID: kittui.ItemID(r.Domain), Cells: []string{r.Domain, m.routeTarget(r), t.Lookup(certText[r.Cert])}})
-	}
-	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
-		return
-	}
-	if marked != "" {
-		p.list.Select(marked)
-	}
-}
-
 var certText = map[string]kittui.TextID{routes.CertACME: textRtCertACME, routes.CertInternal: textRtCertInternal}
 
 func (m *Model) routeTarget(r routes.Route) string {
@@ -246,7 +219,10 @@ func (m *Model) routesKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, boo
 		}
 		return nil, false
 	}
-	_, handled := p.list.Update(msg)
+	open, handled := p.list.Update(msg)
+	if open != "" {
+		return m.addRouteInstead(), true
+	}
 	if !handled && (id == actUp || id == actBack) {
 		m.setZone(m.above())
 		return nil, true
@@ -261,6 +237,9 @@ func (m *Model) routeHints() []kittui.Hint {
 	hints := []kittui.Hint{{Action: actAdd, Label: textKeyRtAdd, Priority: 3}}
 	if _, ok := m.markedRoute(); ok {
 		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyRtRemove, Priority: 3})
+	}
+	if _, ok := m.routeInstead(); ok {
+		hints = append(hints, kittui.Hint{Action: actEnter, Label: textKeyRtInstead, Priority: 3})
 	}
 	return hints
 }
@@ -286,7 +265,7 @@ func (m *Model) markedRoute() (routes.Route, bool) {
 func (m *Model) routeAction(id kittui.ActionID) (tea.Cmd, bool) {
 	switch id {
 	case actAdd:
-		return m.openForm(m.routeForm()), true
+		return m.openForm(m.routeForm(routePrefill{})), true
 	case actRemove:
 		if r, ok := m.markedRoute(); ok {
 			m.askRouteRemove(r)
@@ -296,14 +275,17 @@ func (m *Model) routeAction(id kittui.ActionID) (tea.Cmd, bool) {
 	return nil, false
 }
 
-func (m *Model) routeForm() *settingsForm {
+// routePrefill is what the form of a route starts with.
+type routePrefill struct{ domain, stack, service, port string }
+
+func (m *Model) routeForm(with routePrefill) *settingsForm {
 	f := m.newSettingsForm(formRoute, textTitleRoute, []kittui.FormField{
-		textField(fieldRtDomain, textFieldRtDomain, textHintRtDomain, ""),
+		textField(fieldRtDomain, textFieldRtDomain, textHintRtDomain, with.domain),
 		{ID: fieldRtTarget, Kind: kittui.FieldChoice, Label: textFieldRtTarget, Hint: textHintRtTarget,
 			Choices: []kittui.Choice{choice(routes.KindStack, textRtChoiceStack), choice(routes.KindHost, textRtChoiceHost)}},
-		textField(fieldRtStack, textFieldRtStack, textHintRtStack, ""),
-		textField(fieldRtService, textFieldRtService, textHintRtService, ""),
-		textField(fieldRtPort, textFieldRtPort, textHintRtPort, ""),
+		textField(fieldRtStack, textFieldRtStack, textHintRtStack, with.stack),
+		textField(fieldRtService, textFieldRtService, textHintRtService, with.service),
+		textField(fieldRtPort, textFieldRtPort, textHintRtPort, with.port),
 		{ID: fieldRtCert, Kind: kittui.FieldChoice, Label: textFieldRtCert, Hint: textHintRtCert,
 			Choices: []kittui.Choice{choice(routes.CertACME, textRtCertACME), choice(routes.CertInternal, textRtCertInternal)}},
 	})
@@ -329,6 +311,7 @@ func (m *Model) submitRoute(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 		a.question = t.Lookup(textAskRtAddHost, domain, port)
 		a.lead = []kittui.DialogLine{{Text: t.Lookup(textRtAddHostNote, gw, routes.ProxySubnet, port)}}
 	}
+	a.lead = append(m.newRouteWarning(m.sw.rt.data.labels, strings.ToLower(domain)), a.lead...)
 	if m.askHost(a, f) {
 		m.dropForm()
 	}
@@ -350,67 +333,3 @@ func (m *Model) routeLead(stack string, note kittui.TextID) []kittui.DialogLine 
 }
 
 func (m *Model) routesDone(bool) tea.Cmd { return m.readRoutes() }
-
-// routesView draws the routes, the labels found and what the page does.
-func (m *Model) routesView(width, height int) string {
-	p, t := &m.sw.rt, m.text
-	if p.read && p.lang != m.lang {
-		m.fillRoutes()
-	}
-	if !p.read {
-		line := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textRtReading), width)
-		if p.err != nil {
-			line = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, t.Lookup(textRtFailed, p.err.Error())), width)
-		}
-		return strings.Join(line[:min(len(line), height)], "\n")
-	}
-	tail := m.routeTail(width)
-	// The list takes its rows and the two lines of its head, no more, so the labels found stand right below it.
-	listHeight := min(max(height-len(tail), min(4, height)), max(len(p.data.routes)+3, 4))
-	p.list.SetFocused(m.focus() == kittui.ZoneRows)
-	lines := append([]string{m.listView(p.list, width, listHeight, 0)}, tail...)
-	return strings.Join(lines[:min(len(lines), max(height, 1))], "\n")
-}
-
-// routeTail are the lines under the list: a blank line, the labels found, the notes and what the labels mean.
-func (m *Model) routeTail(width int) []string {
-	p, t := &m.sw.rt, m.text
-	out := []string{""}
-	if len(p.data.found) > 0 {
-		out = append(out, m.framed(t.Lookup(textRtFoundTitle), "", width, 0, func(w int) []string {
-			var lines []string
-			for _, f := range p.data.found {
-				lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, m.foundText(f), w)...)
-			}
-			return lines
-		})...)
-	}
-	for _, n := range p.data.notes {
-		out = append(out, m.wrapped(detailMargin, kittui.StyleWarn, n, width)...)
-	}
-	if len(p.data.found) > 0 {
-		out = append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textRtExplain), width)...)
-	}
-	return out
-}
-
-func (m *Model) foundText(f routefound.Found) string {
-	t := m.text
-	where := t.Lookup(textRtInCompose)
-	if f.Running && !f.InCompose {
-		where = t.Lookup(textRtInContainer, f.Container)
-	} else if f.Running {
-		where = t.Lookup(textRtInBoth, f.Container)
-	}
-	name := f.Stack
-	if f.Service != "" {
-		name += "/" + f.Service
-	}
-	if f.Proxy == routefound.ProxyCaddy {
-		return t.Lookup(textRtFoundCaddy, name, f.Rule, where)
-	}
-	if f.Rule == "" {
-		return t.Lookup(textRtFoundEnable, name, f.Enable, where)
-	}
-	return t.Lookup(textRtFoundRule, name, f.Rule, where)
-}

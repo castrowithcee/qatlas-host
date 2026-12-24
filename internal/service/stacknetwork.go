@@ -190,6 +190,10 @@ func (s *networkService) leave(ctx context.Context, st stacks.Stack, a control.S
 	res.Notice = "The join ends now for the running containers: qhost disconnects the containers of this stack from the network and removes it. " +
 		"At the next rollout ('qhost stack deploy " + printable(st.Name) + "' starts one) docker compose no longer gets the file. " +
 		"The service keeps its other networks. To keep the join, put the lines into the compose file of the stack."
+	if s.store.HasLabels(st) {
+		res.Notice = "The join of the routes ends at the next rollout of the stack ('qhost stack deploy " + printable(st.Name) + "' starts one). " +
+			"Services with active Traefik labels stay in the network."
+	}
 	_, res.Note = s.removeNetwork(ctx, st)
 	return res, nil
 }

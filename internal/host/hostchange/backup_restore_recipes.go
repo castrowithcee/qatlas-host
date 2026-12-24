@@ -171,7 +171,7 @@ func oldSettings(rec recipe.Recipe, entry recipe.Entry) (settings []string, reas
 			plain[k] = v
 		}
 	}
-	values, err := rec.Check(plain)
+	values, err := rec.Check(rec.Stored(plain))
 	if err == nil {
 		err = rec.RequireSecrets(nil)
 	}

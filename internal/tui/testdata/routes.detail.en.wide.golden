@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
+   Recipes  (Routes)                                                                                                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  DOMAIN              GOES TO                               CERTIFICATE        STATE                                    
+  ─────────────────────────────────────────────────────────────────────────────────────────                             
+  app.example.org     service web of stack shop, port 8080  made by the proxy                                           
+  blog.example.org    service web of stack blog, port 80    Let's Encrypt      replaced                                 
+  blog.example.org    labels of blog/web                                       active                                   
+  files.example.org   labels of files/web                                      cannot check                             
+> legacy.example.org  labels of legacy/web                                     not active                               
+  wiki.example.org    labels of wiki/web                                       active                                   
+                                                                                                                        
+                                                                                                                        
+╭─ legacy.example.org ─────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Labels of legacy/web. Found in: running container legacy-web-1                                                       │
+│ Rule: Host(`legacy.example.org`)                                                                                     │
+│ · the label traefik.enable=true is missing                                                                           │
+│ You can add a route in Qatlas Host instead.                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  the stacks could not be read: no answer                                                                               
+  Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves them alone.                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ n add route ] [ enter route instead ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
