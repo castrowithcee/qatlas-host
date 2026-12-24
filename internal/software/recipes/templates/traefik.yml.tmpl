@@ -1,5 +1,10 @@
-# Written by qhost. The routes are the files in dynamic/, which qhost writes; there is no Docker provider and no
+# Written by qhost. The routes are the files in dynamic/, which qhost writes
+{{- $labels := eq (index . "stack-labels") "on"}}
+{{- if $labels}}, and the labels of the stacks. Those come
+# over a socket of qhost that answers with the containers of traefik.enable=true and no secrets, never the Docker socket.
+{{- else}}; there is no Docker provider and no
 # Docker socket here.
+{{- end}}
 # If you change this file by hand, qhost shows the difference and asks before it replaces or removes it.
 entryPoints:
   web:
@@ -11,10 +16,22 @@ entryPoints:
           scheme: https
   websecure:
     address: ":443"
+{{- if $labels}}
+    # A router of a label that names neither takes this entry point and a certificate of Let's Encrypt.
+    asDefault: true
+    http:
+      tls:
+        certResolver: letsencrypt
+{{- end}}
 providers:
   file:
     directory: /etc/traefik/dynamic
     watch: true
+{{- if $labels}}
+  docker:
+    endpoint: "PROXY_SOCKET_ENDPOINT"
+    exposedByDefault: false
+{{- end}}
 certificatesResolvers:
   letsencrypt:
     acme:

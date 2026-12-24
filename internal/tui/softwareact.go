@@ -150,8 +150,8 @@ func (m *Model) openRecipeForm(r recipeRow, a recipeAct) tea.Cmd {
 }
 
 func (m *Model) storedOrDefault(r recipeRow, s recipe.Setting) string {
-	if r.det.Entry != nil && r.det.Entry.Settings[s.Key] != "" {
-		return r.det.Entry.Settings[s.Key]
+	if r.det.Entry != nil {
+		return cmp.Or(r.rec.Stored(r.det.Entry.Settings)[s.Key], s.Default)
 	}
 	return s.Default
 }

@@ -50,21 +50,23 @@ func (x *Executor) EnsureProxyNetwork(ctx context.Context, st stacks.Stack, log 
 		return err
 	}
 	for _, owner := range owners {
-		name := appnet.NetworkName(owner)
-		ok, err := x.networkExists(ctx, st, log, name)
-		if err != nil || ok {
-			if err != nil {
-				return err
-			}
-			continue
-		}
-		log.Printf("creating the network %s that joins the proxy and stack %s", name, owner)
-		c := x.networkCall(st, "create", "--label", proxyNetworkLabel+"="+owner, name)
-		if _, err = x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "docker network create"); err != nil {
+		if err := x.ensureNetworkOf(ctx, st, log, owner); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// ensureNetworkOf makes the proxy network of the stack owner when the engine lacks it.
+func (x *Executor) ensureNetworkOf(ctx context.Context, st stacks.Stack, log Logger, owner string) error {
+	name := appnet.NetworkName(owner)
+	if ok, err := x.networkExists(ctx, st, log, name); err != nil || ok {
+		return err
+	}
+	log.Printf("creating the network %s that joins the proxy and stack %s", name, owner)
+	c := x.networkCall(st, "create", "--label", proxyNetworkLabel+"="+owner, name)
+	_, err := x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "docker network create")
+	return err
 }
 
 // proxyNetworkOwners names the stacks whose proxy network st needs: its own when a service of it has a join that works, and
@@ -115,9 +117,12 @@ func firstLine(out []byte) string {
 // project label) from its proxy network, then removes the network. It acts only on a network that qhost made
 // for the stack (label). A foreign container, usually the proxy, is never disconnected; it keeps the network.
 // That and a failed disconnect are no errors: the note says what is left and what to do. found tells
-// whether the network was there.
+// whether the network was there. A network that the labels of the stack need stays as it is.
 func (x *Executor) RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) (found bool, note string, err error) {
 	name := appnet.NetworkName(st.Name)
+	if x.Joins.HasLabels(st) {
+		return false, "The network " + name + " stays, because services of the stack reach the proxy over it for their Traefik labels.", nil
+	}
 	ok, err := x.networkExists(ctx, st, log, name, "label="+proxyNetworkLabel+"="+st.Name)
 	if err != nil || !ok {
 		return false, "", err

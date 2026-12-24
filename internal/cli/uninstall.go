@@ -61,6 +61,7 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"deletes the program, both units, the drop-in of the deploy unit, the drop-in of the machine key of the vault, /etc/tmpfiles.d/qhost-deploy.conf with its\n" +
 			"channel directory, the manpages and, on the RHEL family, the link /usr/bin/qhost if it leads to the program. The state of both services, the configuration of the deploy services, the\n" +
 			"journal of the host changes and the machine key of the vault, the system user qhost and the group qhost stay.\n" +
+			"Where SELinux is active, the policy module qhost and the rule of /run/qhost-traefik are removed too.\n" +
 			"With --purge it also deletes /var/lib/qhost, /var/lib/qhost-deploy (credentials and backups included),\n" +
 			"/etc/qhost-deploy (the host window), /etc/qhost/areas.json (the purpose areas), /var/lib/qhost-host (the journal and the machine key of the vault) and the users and groups; that cannot\n" +
 			"be undone.\n" +
