@@ -101,6 +101,8 @@ func fileCutHosts() map[string]func(t *testing.T) cutHost {
 		"profile.assign, over a taken":    profileCut(true, ActionProfileAssign, demoProfile2, "role"),
 		"profile.take":                    profileCut(false, ActionProfileTake, demoProfile2, "role", "hosts/web.yaml", demoCommit2),
 		"profile.take, over a taken":      profileCut(true, ActionProfileTake, demoProfile2, "role", "hosts/web.yaml", demoCommit2),
+		"profile.receive":                 profileCut(false, ActionProfileReceive, demoProfile2, "role", "laptop"),
+		"profile.receive, over a taken":   profileCut(true, ActionProfileReceive, demoProfile2, "role", "laptop"),
 		"profile.unassign":                profileCut(true, ActionProfileUnassign, "", "role"),
 		"control.remove":                  stationRemoveCutHost,
 		"control.invite":                  stationInviteCutHost,

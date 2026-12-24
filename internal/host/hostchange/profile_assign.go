@@ -12,7 +12,7 @@ import (
 )
 
 // The profile actions keep which profile is assigned to a layer, as one file per layer in profile.Dir, and next to it,
-// for a profile taken from the profile source, the record of where it came from (profile.Origin). They write only that
+// for a profile taken from the profile source or received from a control station, the record of where it came from (profile.Origin). They write only that
 // folder and change nothing else on the host: an assigned profile has no effect until something compares it with the
 // host. The profile text comes in like the content of file.write, on standard input.
 const (
@@ -22,6 +22,9 @@ const (
 	// ActionProfileTake is "profile.take <layer> <file> <commit>" with the content of that file of the profile source
 	// at that commit on standard input. It is profile.assign with the record of where the profile came from.
 	ActionProfileTake = "profile.take"
+	// ActionProfileReceive is "profile.receive <layer> <station>" with the profile a control station proposed on
+	// standard input. It is profile.assign with the record of which station it came from.
+	ActionProfileReceive = "profile.receive"
 	// ActionProfileUnassign is "profile.unassign <layer>".
 	ActionProfileUnassign = "profile.unassign"
 )
@@ -43,6 +46,7 @@ func RegisterProfileActions(r *Registry, h ProfileHost) error {
 	for _, d := range []Definition{
 		{ID: ActionProfileAssign, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planAssign, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
 		{ID: ActionProfileTake, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planTake, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
+		{ID: ActionProfileReceive, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planReceive, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
 		{ID: ActionProfileUnassign, Plan: h.planUnassign, Inverse: h.inverseUnassign},
 	} {
 		if err := r.Register(d); err != nil {
@@ -110,6 +114,30 @@ func (h ProfileHost) planTake(args []string, content []byte) (Plan, error) {
 		"with the host. Undo writes both files back as they were.", o.Path, o.Commit, l, path, w.originPath)), nil
 }
 
+func (h ProfileHost) planReceive(args []string, content []byte) (Plan, error) {
+	if len(args) != 2 {
+		return Plan{}, Argf("%s needs a layer and a control station", ActionProfileReceive)
+	}
+	l, path, err := h.layer(args[:1], ActionProfileReceive)
+	if err != nil {
+		return Plan{}, err
+	}
+	o := profile.Origin{Station: args[1]}
+	if o.Station == "" {
+		return Plan{}, Argf("%s needs a control station", ActionProfileReceive)
+	}
+	if err := o.Validate(); err != nil {
+		return Plan{}, Argf("%v", err)
+	}
+	if err := profile.Validate(l, content); err != nil {
+		return Plan{}, Argf("%v", err)
+	}
+	w := profileWrite{h: h, path: path, originPath: h.originPath(l), content: content, origin: o.Encode(), st: &profileState{Layer: string(l)}}
+	return w.plan(fmt.Sprintf("Assign the profile that the control station %s proposed to the layer %s: write it to %s, which replaces the profile "+
+		"the layer has, and record the station in %s. Nothing else on the host changes; the profile has no effect until it is compared "+
+		"with the host. Undo writes both files back as they were.", o.Station, l, path, w.originPath)), nil
+}
+
 func (h ProfileHost) originPath(l profile.Layer) string {
 	return filepath.Join(h.dir(), l.OriginFile())
 }
@@ -151,7 +179,7 @@ func (w profileWrite) plan(sentence string) Plan {
 	}
 	cmds := []Command{{Argv: []string{stepFileRemove, w.originPath}, Builtin: true}, write(w.path, w.content, contentLabel)}
 	if w.origin != nil {
-		cmds = []Command{write(w.path, w.content, contentLabel), write(w.originPath, w.origin, "<file and commit>")}
+		cmds = []Command{write(w.path, w.content, contentLabel), write(w.originPath, w.origin, "<record of origin>")}
 	}
 	return Plan{
 		Sentence:     sentence,
@@ -233,7 +261,7 @@ func (w profileWrite) check() error {
 		return fmt.Errorf("%s still exists after the change", w.originPath)
 	}
 	if string(got) != string(w.origin) {
-		return fmt.Errorf("%s does not hold the file and the commit after the change", w.originPath)
+		return fmt.Errorf("%s does not hold the record of origin after the change", w.originPath)
 	}
 	return nil
 }

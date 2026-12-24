@@ -1954,6 +1954,9 @@ type ProposalResultArgs struct {
 	Applied     bool   `json:"applied"`
 	Retry       bool   `json:"retry,omitempty"`
 	Message     string `json:"message,omitempty"`
+	// Profile is the outcome of the run of a ProposalKindStationProfile, only with Applied. It may also follow a report
+	// of Applied alone, once.
+	Profile *ProposalProfileOutcome `json:"profile,omitempty"`
 }
 
 // TurnedAwayForNow says err is the refusal of a change that may pass later: the working copy is busy, a run is

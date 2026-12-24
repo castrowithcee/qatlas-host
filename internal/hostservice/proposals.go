@@ -54,8 +54,8 @@ func proposalCommands(add func(name, action string, class control.Class, h contr
 func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool, error), channelKnown func(string) (bool, error),
 	hookSetUp func() bool, hooks func() ([]control.ProposalHookRemove, error)) proposals.Normalizer {
 	return func(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
-		if kind == control.ProposalKindStationDevice {
-			return normalizeDeviceProposal(check, proposals.SubmitterOf(ctx).Station, content)
+		if fromStationOnly(kind) {
+			return normalizeStationProposal(check, kind, proposals.SubmitterOf(ctx).Station, content)
 		}
 		if kind == control.ProposalKindCommand {
 			return normalizeCommandProposal(content, commandsEnabled)

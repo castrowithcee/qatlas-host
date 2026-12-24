@@ -152,7 +152,7 @@ func (m *Model) fillHostProposals() {
 		word, tone := m.proposalStateWord(it.State)
 		p.tones[word] = tone
 		kind := m.text.Lookup(textPropKindHostChange)
-		if isHostChannelKind(it.Kind) || it.Kind == control.ProposalKindStationDevice {
+		if isHostChannelKind(it.Kind) || it.Kind == control.ProposalKindStationDevice || it.Kind == control.ProposalKindStationProfile {
 			kind = m.proposalKindWord(it.Kind)
 		}
 		if it.Kind == control.ProposalKindCommand {

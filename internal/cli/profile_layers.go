@@ -145,8 +145,15 @@ func profileShow(format output.Format) (output.Result, error) {
 			origins[l] = o
 		}
 	}
-	if len(origins) > 0 {
+	var source, station bool
+	for _, o := range origins {
+		source, station = source || o.Station == "", station || o.Station != ""
+	}
+	if source {
 		columns = append(columns, "source_file", "source_commit")
+	}
+	if station {
+		columns = append(columns, "source_station")
 	}
 	for _, b := range eff.Blocks {
 		var value any = b.Value
@@ -155,7 +162,9 @@ func profileShow(format output.Format) (output.Result, error) {
 			value = string(text)
 		}
 		row := output.Row{"block": b.Block, "layer": string(b.Layer), "value": value}
-		if o, ok := origins[b.Layer]; ok {
+		if o, ok := origins[b.Layer]; ok && o.Station != "" {
+			row["source_station"] = o.Station
+		} else if ok {
 			row["source_file"], row["source_commit"] = o.Path, o.Commit
 		}
 		rows = append(rows, row)

@@ -165,11 +165,25 @@ func readProposal(raw json.RawMessage) (control.StationProposal, bool) {
 	}
 	out := control.StationProposal{ID: in.ID, State: proposalState(in.State), Action: cleanText(in.Action), Args: []string{},
 		Reason: cleanText(in.Reason), Submitted: plausibleTime(in.Submitted), Expires: plausibleTime(in.Expires),
-		Decided: plausibleTime(in.Decided), Message: cleanText(in.Message), Device: readDevice(in.Device)}
+		Decided: plausibleTime(in.Decided), Message: cleanText(in.Message), Device: readDevice(in.Device), Profile: readStationProfile(in.Profile)}
 	for _, a := range in.Args[:min(len(in.Args), maxProposalArgs)] {
 		out.Args = append(out.Args, cleanText(a))
 	}
 	return out, true
+}
+
+// readStationProfile returns the profile a host claims, nil for one without a known layer; numbers that cannot be
+// those of a run are dropped.
+func readStationProfile(p *control.StationProfile) *control.StationProfile {
+	// The layers are named here, since a station builds without the profile format.
+	if p == nil || !slices.Contains([]string{"base", "role", "deviation"}, p.Layer) {
+		return nil
+	}
+	out := &control.StationProfile{Layer: p.Layer}
+	if p.Result != nil && p.Result.Plausible() {
+		out.Result = p.Result
+	}
+	return out
 }
 
 // cleanText is pairclient.Clean for a text that is as long as the reason of a proposal at most.
