@@ -213,7 +213,6 @@ cx internal/service/read_access_test.go:TestReadAnswersHoldNoSecretValue 20
 cx internal/service/repo.go:repoService.handleSet 20
 cx internal/service/repo_test.go:TestCheckReportsFindingsPerStack 35
 cx internal/service/repo_test.go:TestStacksListsValidInvalidAndPlainStacks 16
-cx internal/service/runs.go:registerRunCommands 17
 cx internal/service/runs.go:stackStatuses 17
 cx internal/service/runs_test.go:TestDeployRunsListsAndLogs 20
 cx internal/service/runs_test.go:TestFailedRollbackPausesUntilResumed 19

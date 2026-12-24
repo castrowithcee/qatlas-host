@@ -6,7 +6,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"sort"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -54,17 +53,19 @@ type refCollector struct {
 	secrets                map[string]bool
 	unresolved             map[string]bool
 	seen                   map[string]bool
+	mounts                 map[string]bool // paths of bind mounts whose kind was looked up
 	docs                   int
 }
 
 // readRefs collects the references of the stack in folder below root from its compose files, given relative to
 // the stack folder, and from the documents they include or extend. A file that cannot be read or parsed adds
-// nothing, which leaves its references to the stricter treatment; the stack reports such a file elsewhere.
-func readRefs(root, folder string, files []string, env map[string]string) Refs {
+// nothing, which leaves its references to the stricter treatment; the stack reports such a file elsewhere. mounts are
+// the paths of the bind mounts whose kind the references rest on.
+func readRefs(root, folder string, files []string, env map[string]string) (r Refs, mounts []string) {
 	c := &refCollector{
 		root: root, folder: folder, env: env,
 		files: map[string]bool{}, dirs: map[string]bool{}, writable: map[string]bool{}, writableDirs: map[string]bool{}, envFiles: map[string]bool{},
-		secrets: map[string]bool{}, unresolved: map[string]bool{}, seen: map[string]bool{},
+		secrets: map[string]bool{}, unresolved: map[string]bool{}, seen: map[string]bool{}, mounts: map[string]bool{},
 	}
 	c.addFile(folder, envFile)
 	for _, f := range files {
@@ -72,23 +73,14 @@ func readRefs(root, folder string, files []string, env map[string]string) Refs {
 		c.files[repoFile] = true
 		c.walk(repoFile, folder, 0)
 	}
-	r := Refs{
+	r = Refs{
 		Files: sortedKeys(c.files), EnvFiles: sortedKeys(c.envFiles), Dirs: sortedKeys(c.dirs), Writable: sortedKeys(c.writable),
 		WritableDirs: sortedKeys(c.writableDirs), Secrets: sortedKeys(c.secrets), Unresolved: sortedKeys(c.unresolved),
 	}
 	if len(r.Unresolved) > maxUnresolved {
 		r.Unresolved = r.Unresolved[:maxUnresolved]
 	}
-	return r
-}
-
-func sortedKeys(m map[string]bool) []string {
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	sort.Strings(out)
-	return out
+	return r, sortedKeys(c.mounts)
 }
 
 // walk reads one compose document. base is the folder its relative paths belong to.
@@ -236,6 +228,7 @@ func (c *refCollector) volume(v any, base string) {
 	if !ok {
 		return
 	}
+	c.mounts[p] = true
 	switch kindOf(c.root, p) {
 	case kindFile:
 		if bind.readOnly {

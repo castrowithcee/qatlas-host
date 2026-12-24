@@ -112,7 +112,7 @@ func (e *Engine) RecordOutside(stack string, seen time.Time, o *OutsideStop) (st
 	if workedAt(e.work[stack], seen, 0) || startedSince(e.work[stack], seen) {
 		return false, nil
 	}
-	err = e.update(func(s State) (State, error) {
+	err = e.record(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok || (o != nil && cur.Stopped != nil) {
@@ -135,7 +135,7 @@ func (e *Engine) RecordOutside(stack string, seen time.Time, o *OutsideStop) (st
 // through qhost and the monitor's cleanup never overwrite each other. What qhost stopped or started itself is no
 // longer stopped outside it. A stack the engine has no state for is ignored.
 func (e *Engine) UpdateStoppedContainers(stack string, add, remove []string) error {
-	_, err := e.store.Update(func(s State) (State, error) {
+	err := e.update(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok {

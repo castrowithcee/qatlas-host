@@ -1,6 +1,7 @@
 package hostchange
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -105,4 +106,34 @@ func TestNetworkPlanRefusesAFileThatChangedSinceThePlan(t *testing.T) {
 		t.Error("a file that changed since the plan was overwritten")
 	}
 	_ = os.Remove(filepath.Join(f.root, netshow.StatePath))
+}
+
+func TestTheLongestNamesOfAllDomainsFitTheFileRootWrites(t *testing.T) {
+	domain := strings.Repeat(strings.Repeat("d", 49)+".", 5) + "aaa"
+	st := netshow.State{PublicURL: "https://" + strings.Repeat("u", 180) + ".example"}
+	for range netshow.MaxDomains {
+		st.Domains = append(st.Domains, domain)
+	}
+	if b, err := st.Marshal(); err != nil || len(domain) != 253 || len(b) > MaxFileContent {
+		t.Errorf("%d bytes, %v", len(b), err)
+	}
+}
+
+func TestAThousandDomainsAreKept(t *testing.T) {
+	f := newNetworkFixture(t)
+	var st netshow.State
+	for i := range 999 {
+		st.Domains = append(st.Domains, fmt.Sprintf("shop-%04d.example.org", i))
+	}
+	b, err := st.Marshal()
+	if err != nil {
+		t.Fatal(err)
+	}
+	mkfile(t, filepath.Join(f.root, netshow.StatePath), string(b), 0o640)
+	if _, err := f.runner.Apply(t.Context(), ActionNetworkDomainAdd, []string{"last.example.org"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if got := f.network(t); len(got.Domains) != 1000 {
+		t.Errorf("%d domains", len(got.Domains))
+	}
 }

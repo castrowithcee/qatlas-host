@@ -40,17 +40,18 @@ func (m *Model) openStack(id kittui.ItemID) tea.Cmd {
 // progressView draws the view: the title, the stack the update works on with its runs and their steps, the other
 // stacks with their state, and the log of the latest run below.
 func (m *Model) progressView(p *updateProgress, width, height int) string {
-	lines := m.progressLines(p, width)
-	if top := max(height-minProgressLog, 1); len(lines) > top {
-		lines = lines[:top]
-	}
+	top := max(height-minProgressLog, 1)
+	lines := m.progressLines(p, width, top)
+	lines = lines[:min(len(lines), top)]
 	room := max(height-len(lines), 1)
 	view, targets := p.view.View(m.styles, width, room)
 	m.logPart(p.view, targets, width, room, len(lines))
 	return strings.Join(lines, "\n") + "\n" + view
 }
 
-func (m *Model) progressLines(p *updateProgress, width int) []string {
+// progressLines are the title, the stack in front and the others. Where they need more than most lines, the stacks that
+// did not succeed come first, since they need a person, and the last line counts those left out.
+func (m *Model) progressLines(p *updateProgress, width, most int) []string {
 	t := m.text
 	outcomes := m.progressOutcomes()
 	state := t.Lookup(textProgressRunning, len(outcomes)+1, len(p.plan.stacks))
@@ -63,19 +64,53 @@ func (m *Model) progressLines(p *updateProgress, width int) []string {
 	if focus >= 0 {
 		lines = append(lines, m.progressStackLines(p, focus, outcomes, width)...)
 	}
-	for i := range p.plan.stacks {
-		if i != focus {
-			lines = append(lines, m.progressStackLines(p, i, outcomes, width)...)
-		}
-	}
+	var tail []string
 	if p.err != nil {
-		lines = append(lines, m.wrapped(detailMargin, kittui.StyleFail, m.errorText(p.err), width)...)
+		tail = append(tail, m.wrapped(detailMargin, kittui.StyleFail, m.errorText(p.err), width)...)
 	}
-	lines = append(lines, "")
+	tail = append(tail, "")
 	if p.shown.id != "" {
-		lines = append(lines, m.line(detailMargin, kittui.StyleActive, t.Lookup(textProgressLog, p.shown.id), width))
+		tail = append(tail, m.line(detailMargin, kittui.StyleActive, t.Lookup(textProgressLog, p.shown.id), width))
 	}
-	return lines
+	rest := otherThan(len(p.plan.stacks), focus)
+	room := most - len(lines) - len(tail)
+	shown, all := m.progressRest(p, rest, outcomes, width, room)
+	if !all && room > 1 {
+		slices.SortStableFunc(rest, func(a, b int) int { return cmp.Compare(progressRank(outcomes, a), progressRank(outcomes, b)) })
+		shown, _ = m.progressRest(p, rest, outcomes, width, room-1)
+	}
+	left := len(rest)
+	for _, s := range shown {
+		lines = append(lines, s...)
+		left--
+	}
+	if left > 0 {
+		lines = append(lines, m.line(detailMargin, kittui.StyleHint, t.Lookup(textTargetsMore, left), width))
+	}
+	return append(lines, tail...)
+}
+
+// progressRest are the lines of each of the stacks rest as far as they fit whole into room; all is false when some do not.
+func (m *Model) progressRest(p *updateProgress, rest []int, outcomes []outcome, width, room int) (shown [][]string, all bool) {
+	for _, i := range rest {
+		lines := m.progressStackLines(p, i, outcomes, width)
+		if room -= len(lines); room < 0 {
+			return shown, false
+		}
+		shown = append(shown, lines)
+	}
+	return shown, true
+}
+
+// progressRank puts a stack that failed before one that did not run or did not become ready, and that before the others.
+func progressRank(outcomes []outcome, i int) int {
+	switch {
+	case i < len(outcomes) && outcomes[i].failed:
+		return 0
+	case i < len(outcomes) && (outcomes[i].notRun || outcomes[i].notReady):
+		return 1
+	}
+	return 2
 }
 
 // progressStackLines are the state of one stack, its runs with their steps while it runs or once it ran, and what

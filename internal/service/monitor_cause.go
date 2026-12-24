@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // maxFindingName bounds the names of a finding in characters, below the limit in bytes of the engine state.
@@ -39,26 +40,50 @@ func (m *containerMonitor) opened(now time.Time, name string, f engine.Failure, 
 	}
 }
 
-// release diagnoses the failures the evaluation found, all at once, and then sends its events in their order.
+// diagnoseShare is how long the diagnoses use the stacks one of them read.
+const diagnoseShare = 2 * time.Second
+
+// diagnoseWorkers bounds the diagnoses at a time: an outage of the engine fails every stack at once.
+const diagnoseWorkers = 32
+
+// release diagnoses the failures the evaluation found side by side and then sends its events in their order.
 // It runs before the repair attempts, because a restart takes the state and the healthcheck results away.
 func (m *containerMonitor) release(ctx context.Context) {
 	held := m.held
 	m.holding, m.held = false, nil
 	var wg sync.WaitGroup
+	free := make(chan struct{}, diagnoseWorkers)
 	for i := range held {
 		if held[i].container != nil {
-			wg.Go(func() { m.explain(ctx, &held[i]) })
+			free <- struct{}{}
+			wg.Go(func() {
+				defer func() { <-free }()
+				m.explain(ctx, &held[i])
+			})
 		}
 	}
 	wg.Wait()
+	if len(held) == 0 {
+		return
+	}
+	if err := m.Engine.Together(func() { m.recordCauses(held) }); err != nil {
+		m.Log.Warn("container monitor cannot store its record", "error", err)
+	}
 	for _, h := range held {
-		if ev := h.ev; h.container != nil && (ev.Cause != "" || ev.Finding != nil) {
-			if _, err := m.Engine.RecordFailureCause(ev.Stack, engine.Failure{Kind: ev.Kind, Container: ev.Container,
-				Since: ev.Since, Cause: ev.Cause, Finding: ev.Finding}); err != nil {
-				m.Log.Warn("container monitor cannot store its record", "stack", ev.Stack, "error", err)
-			}
-		}
 		m.Hook(h.ev)
+	}
+}
+
+func (m *containerMonitor) recordCauses(held []heldEvent) {
+	for _, h := range held {
+		ev := h.ev
+		if h.container == nil || (ev.Cause == "" && ev.Finding == nil) {
+			continue
+		}
+		if _, err := m.Engine.RecordFailureCause(ev.Stack, engine.Failure{Kind: ev.Kind, Container: ev.Container,
+			Since: ev.Since, Cause: ev.Cause, Finding: ev.Finding}); err != nil {
+			m.Log.Warn("container monitor cannot store its record", "stack", ev.Stack, "error", err)
+		}
 	}
 }
 
@@ -123,14 +148,28 @@ func failureDiagnosis(d engine.Deployer, set *sourceSet, book *secretBook) func(
 	if !ok {
 		return nil
 	}
+	// The failures of one reading ask within a moment, so they share one look at the stacks.
+	var mu sync.Mutex
+	var owned map[string]stacks.Stack
+	var read time.Time
+	find := func(stack string) (stacks.Stack, bool) {
+		mu.Lock()
+		defer mu.Unlock()
+		if owned == nil || time.Since(read) > diagnoseShare {
+			owned, read = map[string]stacks.Stack{}, time.Now()
+			for _, ref := range set.resolve().owned {
+				owned[ref.st.Name] = ref.st
+			}
+		}
+		st, ok := owned[stack]
+		return st, ok
+	}
 	return func(ctx context.Context, stack string, c docker.Container) (engine.ContainerFinding, error) {
 		dir := ""
-		for _, ref := range set.resolve().owned {
-			if ref.st.Name == stack {
-				book.register(ref.st)
-				if abs, err := filepath.Abs(ref.st.Dir); err == nil {
-					dir = abs
-				}
+		if st, ok := find(stack); ok {
+			book.register(st)
+			if abs, err := filepath.Abs(st.Dir); err == nil {
+				dir = abs
 			}
 		}
 		f, err := g.DiagnoseContainer(ctx, c.ID, dir)

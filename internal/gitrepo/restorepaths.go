@@ -41,7 +41,7 @@ func (r *Repo) RestorePaths(ctx context.Context, from string, paths []string, li
 		return "", ErrNoCommit
 	}
 	var changed []string
-	commit, err := r.buildCommit(ctx, head, message, func(git gitFunc) error {
+	commit, err := r.buildCommit(ctx, head, message, func(git gitFunc, _ []string) error {
 		for _, p := range slices.Compact(slices.Sorted(slices.Values(paths))) {
 			moved, err := r.stageFrom(ctx, git, from, head, p)
 			if err != nil {

@@ -13,8 +13,8 @@ import (
 // as a stack.
 const ListRel = ".qhost/routes.json"
 
-// maxFileBytes bounds the list file that is read.
-const maxFileBytes = 1 << 20
+// maxFileBytes bounds the list file that is read; MaxRoutes of the longest names fit into it.
+const maxFileBytes = 4 << 20
 
 // ReadFile returns the content of the list file, nil when it is not there. A link or a file that is not plain
 // is refused, so that root never reads where somebody else pointed.

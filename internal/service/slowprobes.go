@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"sync"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/stackcheck"
@@ -25,22 +27,50 @@ func (r *repoService) slowProbes(ctx context.Context) map[string][]stackcheck.Sl
 		return nil
 	}
 	out := map[string][]stackcheck.SlowProbe{}
+	known := r.probeDelays.load()
+	next := make(map[string]time.Duration, len(list))
 	for _, c := range list {
 		project := c.Labels[projectLabel]
 		if c.State != "running" || project == "" {
 			continue
 		}
-		d, err := r.docker.Inspect(ctx, c.ID)
-		if err != nil || d.HealthCheck == nil {
-			continue
+		delay, ok := known[c.ID]
+		if !ok {
+			d, err := r.docker.Inspect(ctx, c.ID)
+			if err != nil {
+				continue
+			}
+			if d.HealthCheck != nil {
+				delay = compose.FirstProbeDelay(d.HealthCheck)
+			}
 		}
-		if delay := compose.FirstProbeDelay(d.HealthCheck); delay > compose.DefaultContainerDeadline {
-			name := d.Labels[serviceLabel]
+		next[c.ID] = delay
+		if delay > compose.DefaultContainerDeadline {
+			name := c.Labels[serviceLabel]
 			if name == "" {
-				name = d.Name
+				name = c.Name
 			}
 			out[project] = append(out[project], stackcheck.SlowProbe{Container: printable(name), Delay: delay})
 		}
 	}
+	r.probeDelays.store(next)
 	return out
+}
+
+// delayMemo is a map that is replaced as a whole.
+type delayMemo struct {
+	mu sync.Mutex
+	m  map[string]time.Duration
+}
+
+func (d *delayMemo) load() map[string]time.Duration {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	return d.m
+}
+
+func (d *delayMemo) store(m map[string]time.Duration) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.m = m
 }

@@ -100,6 +100,10 @@ type Stack struct {
 	// Err is set when the stack cannot be read; the other fields are then incomplete. One broken stack does not
 	// hide the others.
 	Err error
+
+	basis basis
+	// tracked are the files git tracks below the folder, relative to it; nil means that git has to be asked. See WithTracked.
+	tracked *[]string
 }
 
 // RulesError is the Err of a stack whose settings cannot be used.
@@ -247,7 +251,7 @@ func loadStack(root, folder string, settingsOf func(name string) (*Rules, error)
 	if len(files) == 0 {
 		return s, false
 	}
-	s.ComposeFiles = files
+	s.ComposeFiles, s.basis.own = files, own
 	s.readComposeFacts(root, folder, files, env)
 
 	if s.EnvErr == nil {

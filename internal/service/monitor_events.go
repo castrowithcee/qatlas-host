@@ -20,8 +20,9 @@ const (
 	eventRetryMin = 5 * time.Second
 	eventRetryMax = time.Minute
 	// oomWindow is how long an oom event counts as the cause of a failure of its container.
-	oomWindow     = restartWindow
-	maxOOMRecords = 1024
+	oomWindow = restartWindow
+	// maxOOMRecords bounds each kind of record kept by container, well above the containers of a host.
+	maxOOMRecords = 8192
 	maxEventID    = 128
 	projectLabel  = "com.docker.compose.project"
 )

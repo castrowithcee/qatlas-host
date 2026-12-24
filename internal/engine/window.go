@@ -55,7 +55,7 @@ func (e *Engine) RecordWindow(stack string, r WindowResult) error {
 	if err := validateWindow(&r); err != nil {
 		return err
 	}
-	return e.update(func(s State) (State, error) {
+	return e.record(func(s State) (State, error) {
 		s = normalize(s)
 		if !s.knows(stack) {
 			return s, nil
