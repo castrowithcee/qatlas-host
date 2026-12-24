@@ -11,7 +11,7 @@ const ProposalKindStationProfile = "station-profile"
 const StationProfileCommand = "station.propose-profile"
 
 // StationProfileSince is the first release of a host that takes StationProfileCommand.
-const StationProfileSince = "v0.12.0-rc.5"
+const StationProfileSince = "v0.13.0-rc.1"
 
 // StationProfileArgs is the profile a control station proposes for a layer.
 type StationProfileArgs struct {
