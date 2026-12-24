@@ -86,7 +86,7 @@ func TestLogsStandUnderMonitoringAndReadNothingUnasked(t *testing.T) {
 		t.Fatalf("the page stands under %s as %s", m.tabArea(), m.page())
 	}
 	screen := flat(m.render())
-	if len(f.reqs) != 0 || !strings.Contains(screen, "sudo qhost logs") || !strings.Contains(screen, "after 5 min") {
+	if len(f.reqs) != 0 || !strings.Contains(screen, "reads it with sudo") {
 		t.Fatalf("the page read %v or does not show the way to read it:\n%s", f.reqs, screen)
 	}
 	if strings.Contains(screen, "demo-failing") {
@@ -187,7 +187,7 @@ func TestLogsDropWhatWasReadWhenSudoForgets(t *testing.T) {
 	m.now = func() time.Time { return now }
 	drain(m, sudoIdleMsg{}.step(m))
 	screen := flat(m.render())
-	if forgot != 1 || strings.Contains(screen, "demo-failing.service") || !strings.Contains(screen, "sudo qhost logs") {
+	if forgot != 1 || strings.Contains(screen, "demo-failing.service") || !strings.Contains(screen, "reads it with sudo") {
 		t.Fatalf("the page still shows the journal after sudo forgot (%d):\n%s", forgot, screen)
 	}
 }

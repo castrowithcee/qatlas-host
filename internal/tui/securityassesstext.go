@@ -65,8 +65,7 @@ func assessEnglish() map[kittui.TextID]string {
 		textColAsNote:     "Fix or reason",
 		textAsEmpty:       "Nothing found.",
 		textAsNotRead:     "Not checked yet. Press r to check the host.",
-		textAsNeedRoot: "Some checks can only be made as root. Press r: Qatlas Host shows the exact command, sudo qhost security assess, and runs it only after you confirm. " +
-			"It only reads, nothing is changed.",
+		textAsNeedRoot:    "Some checks can only be made as root. Press r to run them with sudo after you confirm, and they change nothing.",
 		textAskAssess:     "Check the host with root? Some checks read what only root can read.",
 		textWhatAssess:    "sudo asks for your password. Nothing is changed.",
 		textAsScore:       "score %d of 100",
@@ -166,8 +165,7 @@ func assessGerman() map[kittui.TextID]string {
 		textColAsNote:     "Behebung oder Grund",
 		textAsEmpty:       "Nichts gefunden.",
 		textAsNotRead:     "Noch nicht geprüft. Drücke r, um den Host zu prüfen.",
-		textAsNeedRoot: "Manche Prüfungen gehen nur mit root. Drücke r: Qatlas Host zeigt den genauen Befehl, sudo qhost security assess, und führt ihn erst nach deiner Bestätigung aus. " +
-			"Er liest nur, nichts wird geändert.",
+		textAsNeedRoot:    "Manche Prüfungen gehen nur als root. r führt sie nach deiner Bestätigung mit sudo aus, und sie ändern nichts.",
 		textAskAssess:     "Den Host mit root prüfen? Manche Prüfungen lesen, was nur root lesen darf.",
 		textWhatAssess:    "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
 		textAsScore:       "Punktzahl %d von 100",

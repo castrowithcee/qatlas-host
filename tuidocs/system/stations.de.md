@@ -13,6 +13,6 @@ Eine Leitstelle ist ein anderer Rechner, der diesem Host über SSH Fragen stellt
 - {stationaccess} erscheint nur, wenn dieser Host eine rootless Instanz eines Benutzers ohne Admin-Recht hat. Eine solche Instanz antwortet Leitstellen über ihre Stacks erst, nachdem du sie einschaltest, weil sie nicht den Admins des Hosts gehört. Die Seite listet dann jede solche Instanz, mit ja, wenn sie antwortet. {stationaccess} fragt, ob ein Schalter umgelegt werden soll, nach dem genauen Befehl `sudo qhost control stacks-access` mit `--engine rootless:<Benutzer>`. Solange er aus ist, erfährt keine Leitstelle, dass die Instanz existiert. Der Deploy-Dienst der System-Engine und die Instanzen von Admins antworten immer.
 - {reload} liest die Liste neu.
 
-Das Entfernen löscht die Zeile der Leitstelle aus der Schlüsseldatei ihres Kontos, qhost-control für die Rolle lesen oder qhost-control-propose für die Rolle anfragen. Ihr Schlüssel wird nicht mehr angenommen und eine offene Sitzung endet. Der Reiter Änderungen listet die Änderung und nimmt sie zurück.
+Das Entfernen löscht die Zeile der Leitstelle aus der Schlüsseldatei ihres Kontos, qhost-control für die Rolle lesen oder qhost-control-propose für die Rolle anfragen. Diese Dateien sind die `authorized_keys` unter `/var/lib/qhost-control/.ssh/` und `/var/lib/qhost-control-propose/.ssh/`, die nur root schreiben kann. Ihr Schlüssel wird nicht mehr angenommen und eine offene Sitzung endet. Der Reiter Änderungen listet die Änderung und nimmt sie zurück.
 
 Details: `qhost help host-tui`, `qhost control --help`.

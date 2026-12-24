@@ -17,7 +17,7 @@
 │ Keine Container dieses Sta║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
 ╰───────────────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╯
 ╭─ Netz ────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
-│ qhost-proxy-demo-stack  Datei von qhost                                                                              │
+│ qhost-proxy-demo-stack  Datei von Qatlas Host                                                                        │
 │ Dienste: app                                                                                                         │
 │ Datei: /var/lib/qhost/join/demo-stack.yaml                                                                           │
 │ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:                              │

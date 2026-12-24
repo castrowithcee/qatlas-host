@@ -151,7 +151,7 @@ func TestNetworkJoinAsksThenOffersTheRollout(t *testing.T) {
 	if got := b.actions(); !slices.Equal(got, []string{"netjoin:demo-stack/app"}) {
 		t.Fatalf("a rollout started without the answer: %v", got)
 	}
-	contains(t, m, "qhost file", "Services: app")
+	contains(t, m, "Qatlas Host file", "Services: app")
 	send(m, "+", "enter", "y", "y")
 	if got := b.actions(); !slices.Contains(got, "deploy:demo-stack") {
 		t.Fatalf("the rollout was not started: %v", got)
@@ -221,7 +221,7 @@ func TestNetworkLeaveWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 func TestNetworkAdoptTakesOverTheJoinOfTheComposeFile(t *testing.T) {
 	m, b := netModel(t, "compose")
 	send(m, "a")
-	containsDialog(t, m, "Keep the join of the service app of the stack demo-stack as the file of qhost too?", "Remove its lines yourself")
+	containsDialog(t, m, "Keep the join of the service app of the stack demo-stack as the file of Qatlas Host too?", "Remove its lines yourself")
 	send(m, "y")
 	if got := b.actions(); !slices.Equal(got, []string{"netadopt:demo-stack/app"}) {
 		t.Fatalf("calls %v", got)

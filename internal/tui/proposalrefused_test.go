@@ -10,7 +10,7 @@ import (
 // The message that an approval applied nothing outlives a refresh of the data; after the next key the
 // following refresh takes it away.
 func TestProposalRefusedMessageOutlivesARefreshUntilTheNextKey(t *testing.T) {
-	const refused = "changed since it was shown; nothing was applied"
+	const refused = "changed since it was shown, so nothing was applied"
 	for name, c := range map[string]struct {
 		backend func() *fakeBackend
 		row     int

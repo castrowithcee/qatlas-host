@@ -188,7 +188,7 @@ scenario_tui_proposals() {
 	docker exec "$host" sh -ec "mkdir -p '$pb' && chmod 0755 '$pb' && printf 'late\\n' >'$pb/late.txt' && chmod 0644 '$pb/late.txt'" ||
 		fail "cannot change the folder $pb"
 	tui_send y
-	tui_wait 'changed since it was shown; nothing was applied' 30
+	tui_wait 'changed since it was shown, so nothing was applied' 30
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	[ "$(prop_state "$id2")" = open ] || fail "the refused proposal is not open: $(prop_state "$id2")"
 	if list_has_path "$pb"; then fail 'the refused approval bound the folder'; fi

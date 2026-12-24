@@ -48,7 +48,7 @@ var backupRestoreTexts = map[kittui.TextID][2]string{
 		"Die Dateien des Stands %s des Ziels %s auflisten?",
 	},
 	textWhatBkBrowse: {
-		"The tool of the target opens the repository with its key as root and prints the files; they show in the terminal while it runs. Nothing is changed.",
+		"The tool of the target opens the repository with its key as root and prints the files. They show in the terminal while it runs. Nothing is changed.",
 		"Das Werkzeug des Ziels öffnet das Repository als root mit seinem Schlüssel und gibt die Dateien aus. Sie erscheinen im Terminal, während es läuft. Nichts wird verändert.",
 	},
 	textAskBkRestore: {
@@ -56,7 +56,7 @@ var backupRestoreTexts = map[kittui.TextID][2]string{
 		"%s aus dem Stand %s des Ziels %s %s wiederherstellen? Was dort liegt, wird überschrieben.",
 	},
 	textWhatBkRestore: {
-		"The path is first restored into a private folder and read again against the repository; only when it is all there and intact is it copied over what exists, with owner and mode of the snapshot. " +
+		"The path is first restored into a private folder and read again against the repository. Only when it is all there and intact is it copied over what exists, with owner and mode of the snapshot. " +
 			"Files that are not in the snapshot stay. The overwritten files are not kept: this cannot be undone.",
 		"Der Pfad wird zuerst in einen privaten Ordner zurückgeholt und gegen das Repository erneut gelesen. Nur wenn alles da und unversehrt ist, wird er über das Vorhandene kopiert, mit Besitzer und Rechten des Stands. " +
 			"Dateien, die nicht im Stand sind, bleiben. Die überschriebenen Dateien werden nicht aufbewahrt: Das lässt sich nicht rückgängig machen.",

@@ -219,7 +219,7 @@ func (h SSHHost) restoreView(ctx context.Context, name string, t backuptarget.Ta
 	}
 	for i, p := range old.settings.outside {
 		v.checks = append(v.checks, RestoreCheck{ID: fmt.Sprintf("old-include-%d", i+1), Kind: ServiceGroupInfo, Name: "Include " + p,
-			Problem: "qhost reads only sshd_config and the files in sshd_config.d"})
+			Problem: "Qatlas Host reads only sshd_config and the files in sshd_config.d"})
 	}
 	return v, nil
 }

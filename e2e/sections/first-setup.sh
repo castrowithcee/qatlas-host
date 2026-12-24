@@ -678,7 +678,7 @@ EOF2
 	tui_wait 'Backup of a stack' 10
 	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
 	# of the compose file, and saving stores that default as the stack's own setting.
-	tui_wait 'Default backup: data directories: none; volumes: state' 5
+	tui_wait 'Default backup: data directories: none, volumes: state' 5
 	tui_wait '[x] state' 5
 	tui_send Down
 	sleep 0.3

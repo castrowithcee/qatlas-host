@@ -97,7 +97,7 @@ func TestServicesOfQhostOfferNoAction(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toServicesPage(t, m, &fakeServices{})
 	selectService(t, m, "qhost-hook.service")
-	if screen := flat(m.render()); !strings.Contains(screen, "Qatlas Host manages it itself") || strings.Contains(screen, "boot off") {
+	if screen := flat(m.render()); !strings.Contains(screen, "which manages it itself") || strings.Contains(screen, "boot off") {
 		t.Fatalf("no note, or an action is offered:\n%s", screen)
 	}
 	send(m, "S", "ctrl+r")

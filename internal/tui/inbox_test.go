@@ -135,7 +135,7 @@ func TestInboxRefusesAProposalThatChangedAfterTheJump(t *testing.T) {
 	}
 	b.changed = true
 	send(m, "y", "y")
-	contains(t, m, "changed since it was shown; nothing was applied")
+	contains(t, m, "changed since it was shown, so nothing was applied")
 	if len(b.proposalApproves) != 0 || len(b.hostWindows)+len(b.windows) != 0 {
 		t.Fatalf("approved %v although it changed", b.proposalApproves)
 	}
