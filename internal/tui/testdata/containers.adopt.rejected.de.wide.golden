@@ -12,7 +12,7 @@
     Projekt: legacy-blog                                                                                                
     Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                                            
     Env-Dateien (Labels): /srv/elsewhere/blog.env                                                                       
-    Grund: /srv/elsewhere/blog.env liegt außerhalb des Arbeitsverzeichnisses /srv/demo-foreign; ein Stack-Ordner enthält
+    Grund: /srv/elsewhere/blog.env liegt außerhalb des Arbeitsverzeichnisses /srv/demo-foreign. Ein Stack-Ordner enthält
     alle Dateien seines Stacks                                                                                          
                                                                                                                         
                                                                                                                         

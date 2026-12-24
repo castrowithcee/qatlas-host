@@ -2,7 +2,7 @@
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-  und pusht ihn; die Historie des Remotes bleibt        
+  und pusht ihn. Die Historie des Remotes bleibt        
   erhalten und wird nie überschrieben.                  
                                                         
     Ordner: /srv/local-example                          

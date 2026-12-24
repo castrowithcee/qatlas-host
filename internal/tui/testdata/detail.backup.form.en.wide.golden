@@ -10,7 +10,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Backups for this stack ║ on                                                                                        ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         off stops the automatic backups of this stack before a run; the lists below stay as they are   
+                         off stops the automatic backups of this stack before a run. The lists below stay as they are   
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Data directories       │ data/db                                                                                     │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯

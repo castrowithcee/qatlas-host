@@ -6,7 +6,7 @@ screens: [deployment/stacks/setup, detail/setup, deployment/changes/setup, deplo
 ---
 # Set up the deploy service
 
-Until a deploy service is set up, the pages that need it show this note instead of their content. {setupdeploy} opens the setup dialog. In Deployment > Stacks it is also offered on a host that has a service already, to add the one of a rootless engine.
+Until a deploy service is set up, the pages that need it show this note instead of their content. The deploy service rolls out and updates your stacks. It runs as its own system user, apart from the host service, with access to Docker. {setupdeploy} opens the setup dialog. In Deployment > Stacks it is also offered on a host that has a service already, to add the one of a rootless engine.
 
 - {yes} sets up the system engine, or confirms the last question. The last question lists the steps that run as root, and nothing runs before you answer.
 - {rootless} chooses the rootless engine. {up} and {down} then pick a suggested user, and {next} completes it.

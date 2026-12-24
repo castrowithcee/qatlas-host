@@ -1143,7 +1143,7 @@ scenario_tui_stack_network() {
 	tui_send y
 	tui_wait 'deploy now' 60
 	tui_send n
-	tui_wait 'qhost file' 15
+	tui_wait 'Qatlas Host file' 15
 	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
 	printf '%s' "$out" | jq -e '.state == "file" and .services == ["app"]' >/dev/null || fail "show does not say file for app: $out"
 	sn_file=$(printf '%s' "$out" | jq -r '.file // empty')

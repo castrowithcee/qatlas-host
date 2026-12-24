@@ -160,7 +160,7 @@ scenario_backup_target_tui() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area backups/targets
-	tui_wait 'No target yet. Add one to start.' 15
+	tui_wait 'No target yet.' 15
 	tui_send n
 	tui_wait 'New backup target' 10
 	tui_type e2e-local
@@ -237,7 +237,7 @@ scenario_backup_target_tui() {
 	tui_send y
 	bt_tui_wait 'Done: Remove the backup target e2e-local' 60
 	tui_send Enter
-	tui_wait 'No target yet. Add one to start.' 15
+	tui_wait 'No target yet.' 15
 	bt_nothing_set_up e2e-local
 	docker exec "$host" test -f "$bt_local/config" || fail "removing the target deleted the repository in $bt_local"
 
@@ -247,7 +247,7 @@ scenario_backup_target_tui() {
 	bt_attach_form "${bt_key%????}0000"
 	bt_tui_wait 'Failed, previous state restored' 120
 	tui_send Enter
-	tui_wait 'No target yet. Add one to start.' 15
+	tui_wait 'No target yet.' 15
 	bt_nothing_set_up e2e-local
 
 	step 'with its key the interface sets the target up again without restic init and lists the snapshot of the other host'

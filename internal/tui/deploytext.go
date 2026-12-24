@@ -36,9 +36,8 @@ func deployEnglish() map[kittui.TextID]string {
 		textKeySetupDeploy: "set up deploy service",
 		textErrNotSetUp:    "the deploy service is not set up",
 		textSetupTitle:     "Deploy service",
-		textSetupBody: "The deploy service is not set up yet. It rolls out and updates your stacks and runs as its own system user, " +
-			"apart from the host service, with access to Docker. {setupdeploy} sets it up; on the command line: sudo qhost deploy-service setup",
-		textAskSetup: "Set up the deploy service now?",
+		textSetupBody:      "The deploy service is not set up yet. {setupdeploy} sets it up.",
+		textAskSetup:       "Set up the deploy service now?",
 		textWhatSetup: "It creates its channel and its unit and starts the service as root, locked down by systemd to the stack folders and its own state. " +
 			"The host service gets no access to Docker. These steps run as root:",
 		textDoneSetup: "the deploy service is set up and started",
@@ -62,9 +61,7 @@ func deployEnglish() map[kittui.TextID]string {
 		textDownNotRunning:    "The deploy service is set up, but it is not running.",
 		textDownRefused: "The deploy service refused this connection: the owner or mode of its channel folder, or the user the service runs as, " +
 			"is not what the host expects.",
-		textDownDoctor: "{setupdeploy} opens the findings of the doctor, with the cause and a repair that runs only after you confirm; " +
-			":doctor opens them in every area. The service log names the reason too: Host > Log shows it ({instance} chooses the service).\n" +
-			"On the command line: qhost doctor, journalctl -u qhost-deploy",
+		textDownDoctor: "{setupdeploy} opens the findings of the doctor with the cause and a repair.",
 	}
 }
 
@@ -73,9 +70,8 @@ func deployGerman() map[kittui.TextID]string {
 		textKeySetupDeploy: "Deploy-Dienst einrichten",
 		textErrNotSetUp:    "der Deploy-Dienst ist nicht eingerichtet",
 		textSetupTitle:     "Deploy-Dienst",
-		textSetupBody: "Der Deploy-Dienst ist noch nicht eingerichtet. Er rollt deine Stacks aus und hält sie aktuell, läuft als eigener " +
-			"Systembenutzer getrennt vom Host-Dienst und hat Zugriff auf Docker. {setupdeploy} richtet ihn ein; auf der Kommandozeile: sudo qhost deploy-service setup",
-		textAskSetup: "Den Deploy-Dienst jetzt einrichten?",
+		textSetupBody:      "Der Deploy-Dienst ist noch nicht eingerichtet. {setupdeploy} richtet ihn ein.",
+		textAskSetup:       "Den Deploy-Dienst jetzt einrichten?",
 		textWhatSetup: "Das legt seinen Kanal und seine Unit an und startet den Dienst als root, von systemd auf die Stack-Ordner und den eigenen Zustand begrenzt. " +
 			"Der Host-Dienst bekommt keinen Zugriff auf Docker. Diese Schritte laufen als root:",
 		textDoneSetup: "der Deploy-Dienst ist eingerichtet und gestartet",
@@ -99,8 +95,6 @@ func deployGerman() map[kittui.TextID]string {
 		textDownNotRunning:    "Der Deploy-Dienst ist eingerichtet, läuft aber nicht.",
 		textDownRefused: "Der Deploy-Dienst hat diese Verbindung abgelehnt: Besitzer oder Modus seines Kanalordners oder der Benutzer, " +
 			"als der der Dienst läuft, entspricht nicht dem, was der Host erwartet.",
-		textDownDoctor: "{setupdeploy} öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; " +
-			":doctor öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: Host > Protokoll zeigt es ({instance} wählt den Dienst).\n" +
-			"Auf der Kommandozeile: qhost doctor, journalctl -u qhost-deploy",
+		textDownDoctor: "{setupdeploy} öffnet die Befunde des Doctors mit Ursache und Reparatur.",
 	}
 }

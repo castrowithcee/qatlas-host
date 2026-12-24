@@ -178,9 +178,9 @@ func goldenRegular(t *testing.T, prefix string, res control.HostBackupResult, ke
 
 func TestRegularBackupPageShowsForeignBackupsAndWhatNeedsSudo(t *testing.T) {
 	for lang, wants := range map[i18n.Lang][]string{
-		i18n.English: {"exist but qhost does not run: 2", "restic, started by cron /etc/cron.d/backup, repository /srv/repo, schedule @daily, last run -",
+		i18n.English: {"exist but Qatlas Host does not run: 2", "restic, started by cron /etc/cron.d/backup, repository /srv/repo, schedule @daily, last run -",
 			"borg, started by timer borg.timer", "Not readable without sudo: /var/spool/cron/crontabs", "until you take one over"},
-		i18n.German: {"die es gibt und die qhost nicht führt: 2", "gestartet über cron /etc/cron.d/backup", "Ohne sudo nicht lesbar: /var/spool/cron/crontabs"},
+		i18n.German: {"die es gibt und die Qatlas Host nicht führt: 2", "gestartet über cron /etc/cron.d/backup", "Ohne sudo nicht lesbar: /var/spool/cron/crontabs"},
 	} {
 		m, _ := regularModel(t, lang, wideWidth, 40, regularOn())
 		m.bk.reg.foreignSrc = func() backupforeign.Result {
@@ -203,7 +203,7 @@ func TestRegularBackupPageSaysNothingWhenNothingIsFound(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	m.bk.reg.foreignSrc = func() backupforeign.Result { return backupforeign.Result{Findings: []backupforeign.Finding{}} }
 	send(m, "R")
-	if screen := flat(m.render()); strings.Contains(screen, "qhost does not run") {
+	if screen := flat(m.render()); strings.Contains(screen, "Qatlas Host does not run") {
 		t.Errorf("a line about nothing:\n%s", screen)
 	}
 }
@@ -289,7 +289,7 @@ func TestRegularBackupBrowseAsksToListTheSnapshot(t *testing.T) {
 func TestRegularBackupPageListsTheScopeAndTheDescriptionOfTheHost(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	screen := flat(m.render())
-	for _, want := range []string{"Every backup saves:", "/usr/local", "/var/spool/cron", "authorized_keys", "host.json", "leaves out the files of qhost"} {
+	for _, want := range []string{"Every backup saves:", "/usr/local", "/var/spool/cron", "authorized_keys", "host.json", "leaves out the files of Qatlas Host"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}

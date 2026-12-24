@@ -2,9 +2,9 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-  The de╔═ Deploy service ═════════════════════════════════════════════╗acks and
-  runs a║ ⚠ Set up the deploy service now?                             ║to      
-  Docker║                                                              ║etup    
+  The de╔═ Deploy service ═════════════════════════════════════════════╗        
+        ║ ⚠ Set up the deploy service now?                             ║        
+        ║                                                              ║        
         ║ It creates its channel and its unit and starts the service   ║        
         ║ as root, locked down by systemd to the stack folders and its ║        
         ║ own state. The host service gets no access to Docker. These  ║        

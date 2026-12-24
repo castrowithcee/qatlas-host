@@ -38,7 +38,7 @@ func systemRule(c *collector, old, here hostdescription.Description) {
 		c.conflict("distribution", "system", "Restore data, stacks and your own files, and set up packages and /etc by hand.",
 			"The old server ran %s, this one runs %s: package names, package sources and the files of /etc differ.", o.ID, h.ID)
 	case major(o.Version) != major(h.Version):
-		c.conflict("distribution-version", "system", "Restore the data and your own files; choose packages and /etc parts one by one.",
+		c.conflict("distribution-version", "system", "Restore the data and your own files. Choose packages and /etc parts one by one.",
 			"The old server ran %s %s, this one runs %s: packages and the files of /etc may not fit.", o.ID, o.Version, h.Version)
 	default:
 		c.fit("distribution: %s %s on both", h.ID, h.Version)
@@ -72,7 +72,7 @@ func cpuFeatureRule(c *collector, old, here hostdescription.Description) {
 
 func gpuRule(c *collector, old, here hostdescription.Description) {
 	if len(old.Hardware.GPUs) > len(here.Hardware.GPUs) {
-		c.conflict("gpu", "gpu", "Stacks that use a GPU need one here; leave them out of the restore or change their setup.",
+		c.conflict("gpu", "gpu", "Stacks that use a GPU need one here. Leave them out of the restore or change their setup.",
 			"The old server had %d GPU and this one has %d: stacks that use one may not start.", len(old.Hardware.GPUs), len(here.Hardware.GPUs))
 	}
 }
@@ -90,7 +90,7 @@ func dockerRule(c *collector, old, here hostdescription.Description) {
 		h, ok := engineIn(here.Software.Engines, o.ID)
 		switch {
 		case !ok && o.ID == "system":
-			c.conflict("docker-missing", "docker", "Install Docker with the recipe of qhost first, then restore the stacks.",
+			c.conflict("docker-missing", "docker", "Install Docker with the Qatlas Host recipe first, then restore the stacks.",
 				"The old server had the system Docker engine and this one has none: its stacks cannot start before it is set up.")
 		case !ok:
 			c.info("docker-rootless", "docker", "Create the account and set up its engine before you restore its stacks.",
@@ -106,8 +106,8 @@ func dockerRule(c *collector, old, here hostdescription.Description) {
 
 func qhostRule(c *collector, old, here hostdescription.Description) {
 	if old.Qhost.Version != "" && old.Qhost.Version != here.Qhost.Version {
-		c.info("qhost-version", "qhost", "Update qhost on this server to the newer version before you restore its state.",
-			"The old server ran qhost %s, this one runs %s: state files may differ in format.", old.Qhost.Version, here.Qhost.Version)
+		c.info("qhost-version", "qhost", "Update Qatlas Host on this server to the newer version before you restore its state.",
+			"The old server ran Qatlas Host %s, this one runs %s: state files may differ in format.", old.Qhost.Version, here.Qhost.Version)
 	}
 	var missing []string
 	for _, r := range old.Software.Recipes {

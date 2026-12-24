@@ -59,7 +59,7 @@ func TestChannelViewShowsEveryFieldInFullAndNoSecret(t *testing.T) {
 	}
 	for _, want := range []string{"notification channel", "name: \"alerts\"", "type: \"smtp\"", "host: \"mail." + strings.Repeat("long-label.", 12) + "example.test\"",
 		"port: 2525", "security: \"tls\"", "user: \"qd\"", "from: \"qhost@example.test\"", "to[0]: \"ops@example.test\"", "to[1]: \"dev@example.test\"",
-		"no channel of this name exists now"} {
+		"No channel of this name exists now"} {
 		if !strings.Contains(all.String(), strings.ReplaceAll(want, " ", "")) && !strings.Contains(all.String(), want) {
 			t.Fatalf("the view lacks %q:\n%s", want, all.String())
 		}
@@ -73,7 +73,7 @@ func TestChannelViewShowsEveryFieldInFullAndNoSecret(t *testing.T) {
 func TestChannelViewWithoutRootReadsAndOffersTheKeys(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, false, channelHookRow)
-	contains(t, m, "notification channel", "deploy-hook", "no channel of this name exists now", "approve", "reject")
+	contains(t, m, "notification channel", "deploy-hook", "No channel of this name exists now", "approve", "reject")
 }
 
 func TestChannelApproveAsksForTheSecretsThenAddsAndKeepsTheResult(t *testing.T) {
@@ -124,7 +124,7 @@ func TestChannelApproveRefusesAChangedProposalOrAChannelOfTheName(t *testing.T) 
 			if len(b.proposalApproves) != 0 || len(b.adds) != 0 || len(b.proposalResults) != 0 {
 				t.Fatalf("something was applied: %v %v", b.proposalActs, b.adds)
 			}
-			if !strings.Contains(m.failure, "changed since it was shown; nothing was applied") {
+			if !strings.Contains(m.failure, "changed since it was shown, so nothing was applied") {
 				t.Fatalf("failure = %q", m.failure)
 			}
 			if !m.pv.open || m.set.form != nil {

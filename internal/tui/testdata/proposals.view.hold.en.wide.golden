@@ -15,8 +15,8 @@
     reason: freeze before the release                                                                                   
                                                                                                                         
   Effect if applied now                                                                                                 
-    Stack demo: the pause after a failed rollback and the halt of the automatic repair are cleared. Nothing is started; 
-    the failed commit stays marked.                                                                                     
+    Stack demo: the pause after a failed rollback and the halt of the automatic repair are cleared. Nothing is started. 
+    The failed commit stays marked.                                                                                     
     The pause was set because: rollback of demo failed (run 20261029T031000Z-0000000a)                                  
                                                                                                                         
                                                                                                                         

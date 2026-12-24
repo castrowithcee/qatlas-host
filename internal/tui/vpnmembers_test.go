@@ -144,7 +144,7 @@ func memberRead() vpnRead {
 func TestVPNMemberShowsTheMembershipAndTheAnswerAgain(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, memberRead())
 	s := flat(m.render())
-	for _, w := range []string{"Member of a WireGuard network", "reaches the other members", "vpn.example.org:51820", "10.99.0.3/24", "qhost-vpn-answer-v1:0123456789abcdef", "host undo", "copy answer"} {
+	for _, w := range []string{"Member of a WireGuard network", "reaches the other members", "vpn.example.org:51820", "10.99.0.3/24", "qhost-vpn-answer-v1:0123456789abcdef", "Host > Changes", "copy answer"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}

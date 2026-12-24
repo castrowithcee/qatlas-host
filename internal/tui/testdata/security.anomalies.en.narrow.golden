@@ -15,10 +15,10 @@
                                                                                 
                                                                                 
                                                                                 
-  Every minute Qatlas Host looks for unusual activity on this host: a login from
-  a place it has not seen before, many failed logins, a login as root, a new    
-  administrator, a new SSH key or a newly opened port. Each finding is listed   
-  here and sent to your notification channels. The first look only learns what  
-  is normal and reports nothing.                                                
+                                                                                
+                                                                                
+  Every minute Qatlas Host looks for unusual logins, new administrators, new SSH
+  keys and newly opened ports, and sends each finding to your notification      
+  channels.                                                                     
 [ M mark known ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]   
 [ ? help ] [ k actions ]                                                     1/4

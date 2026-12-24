@@ -3,7 +3,7 @@
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Step 6 of 18: Software recipes and Docker                                                                             
-  Sets up Docker and the tools that qhost had installed, with their old settings.                                       
+  Sets up Docker and the tools that Qatlas Host had installed, with their old settings.                                 
                                                                                                                         
   The step failed: the package lists did not load                                                                       
   Compare again (step 3) to see possible conflicts here.                                                                

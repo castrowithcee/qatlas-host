@@ -39,8 +39,8 @@ func TestNetworkAreaSaysEachStateInBothLanguages(t *testing.T) {
 		st     recipe.TailscaleState
 		en, de string
 	}{
-		{recipe.TailscaleNotRunning, "systemctl start tailscaled", "systemctl start tailscaled"},
-		{recipe.TailscaleNeedsLogin, "sudo qhost software configure tailscale --secrets-stdin", "sudo qhost software configure tailscale --secrets-stdin"},
+		{recipe.TailscaleNotRunning, "under Host > Services", "unter Host > Dienste"},
+		{recipe.TailscaleNeedsLogin, "under Software > Recipes", "unter Software > Rezepte"},
 		{recipe.TailscaleNeedsApproval, "admin of the network has to approve", "Admin des Netzes muss ihn freigeben"},
 		{recipe.TailscaleStopped, "tailscale up", "tailscale up"},
 		{recipe.TailscaleStarting, "is starting", "startet"},
@@ -52,7 +52,7 @@ func TestNetworkAreaSaysEachStateInBothLanguages(t *testing.T) {
 			m := newTestModel(t, lang, demoBackend(), 140, 40)
 			tailscaleMsg{st: recipe.TailscaleStatus{State: c.st}}.applyTo(m)
 			m.enter(areaNetwork)
-			if !strings.Contains(m.render(), want) {
+			if !strings.Contains(flat(m.render()), want) {
 				t.Errorf("%s %s: the screen lacks %q:\n%s", c.st, lang, want, m.render())
 			}
 		}

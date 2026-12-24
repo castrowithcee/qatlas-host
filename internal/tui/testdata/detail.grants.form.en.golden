@@ -8,7 +8,7 @@
            ╔═══════════════════════════════════════════════════════════════════╗
 > Who      ║ ada                                                             ▾ ║
            ╚═══════════════════════════════════════════════════════════════════╝
-           A user with access to qhost, or a control station with the role      
+           A user with access to Qatlas Host, or a control station with the role
            propose.                                                             
            ╭───────────────────────────────────────────────────────────────────╮
   Action   │ restart the stack                                               ▾ │

@@ -7,7 +7,7 @@
          ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > reason ║ not this host_                                                                                              ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-         optional, at most 300 characters; the submitter reads it with qhost proposal show                              
+         optional, at most 300 characters. The submitter reads it with qhost proposal show                              
                                                                                                                         
                                                                                                                         
                                                                                                                         

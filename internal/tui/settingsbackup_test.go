@@ -35,7 +35,7 @@ func TestBackupsPageShowsTheSwitchOfTheHost(t *testing.T) {
 		want []string
 		not  []string
 	}{
-		{"on", hostBackupsOnInfo, []string{"Backups", "Before a run that changes a stack", "switch off"}, []string{"switch on", "not usable"}},
+		{"on", hostBackupsOnInfo, []string{"Backups", "before a run changes it", "switch off"}, []string{"switch on", "not usable"}},
 		{"off", hostBackupsOffInfo, []string{"off for all stacks", "only the commit", "switch on"}, []string{"switch off"}},
 		{"unusable", hostBackupsBadInfo, []string{"cannot be used", "is malformed", "left as it is"}, []string{"switch off", "switch on"}},
 	} {
@@ -65,7 +65,7 @@ func TestBackupsSwitchAsRootCallsTheServiceAfterY(t *testing.T) {
 		state string
 	}{
 		{"off", hostBackupsOnInfo, "Switch the backups of all stacks on this host off?", "hostbackupset:off", "Backups on this host are switched off.", "off for all stacks"},
-		{"on", hostBackupsOffInfo, "Switch the backups of all stacks on this host on again?", "hostbackupset:on", "Backups on this host are switched on.", "Before a run"},
+		{"on", hostBackupsOffInfo, "Switch the backups of all stacks on this host on again?", "hostbackupset:on", "Backups on this host are switched on.", "before a run"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := hostBackupBackend(tt.info)()

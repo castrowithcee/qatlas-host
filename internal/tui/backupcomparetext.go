@@ -58,8 +58,8 @@ var backupCompareTexts = map[kittui.TextID][2]string{
 		"Den Stand %s des Ziels %s mit diesem Server vergleichen?",
 	},
 	textWhatBkCompare: {
-		"As root, qhost opens the repository with the key of the target and reads the description of the old server in the snapshot. It shows what fits, where problems are possible and what a restore does with each part. Nothing is changed and nothing is restored.",
-		"Als root öffnet qhost das Repository mit dem Schlüssel des Ziels und liest die Beschreibung des alten Servers im Stand. Es zeigt, was passt, wo Probleme möglich sind und was eine Wiederherstellung mit jedem Teil tut. Nichts wird verändert und nichts wiederhergestellt.",
+		"As root, Qatlas Host opens the repository with the key of the target and reads the description of the old server in the snapshot. It shows what fits, where problems are possible and what a restore does with each part. Nothing is changed and nothing is restored.",
+		"Als root öffnet Qatlas Host das Repository mit dem Schlüssel des Ziels und liest die Beschreibung des alten Servers im Stand. Es zeigt, was passt, wo Probleme möglich sind und was eine Wiederherstellung mit jedem Teil tut. Nichts wird verändert und nichts wiederhergestellt.",
 	},
 	textBkCompareFailed: {"The snapshot %s could not be compared.", "Der Stand %s ließ sich nicht vergleichen."},
 	textBkCompareHead: {
@@ -81,7 +81,7 @@ var backupCompareTexts = map[kittui.TextID][2]string{
 	textBkCompareFixed:        {"(fixed)", "(fest)"},
 	textAnswerBkCompareChoose: {"choose parts", "Teile wählen"},
 	textBkCompareMissing: {
-		"This snapshot has no description of its server, so the needs, hardware, versions, accounts and ports cannot be compared; only what the snapshot itself shows is.",
+		"This snapshot has no description of its server, so the needs, hardware, versions, accounts and ports cannot be compared. Only what the snapshot itself shows is.",
 		"Dieser Stand hat keine Beschreibung seines Servers, daher lassen sich Bedarf, Hardware, Versionen, Konten und Ports nicht vergleichen, nur was der Stand selbst zeigt.",
 	},
 	textBkCompareMissingLarge: {
@@ -89,8 +89,8 @@ var backupCompareTexts = map[kittui.TextID][2]string{
 		"Die Beschreibung in diesem Stand ist größer als die Grenze und wird nicht genutzt. Verglichen wird nur, was der Stand selbst zeigt.",
 	},
 	textBkCompareMissingNewer: {
-		"The description in this snapshot comes from a newer release of qhost than this one and is not used. Only what the snapshot itself shows is compared.",
-		"Die Beschreibung in diesem Stand stammt von einem neueren Release von qhost als diesem und wird nicht genutzt. Verglichen wird nur, was der Stand selbst zeigt.",
+		"The description in this snapshot comes from a newer release of Qatlas Host than this one and is not used. Only what the snapshot itself shows is compared.",
+		"Die Beschreibung in diesem Stand stammt von einem neueren Release von Qatlas Host als diesem und wird nicht genutzt. Verglichen wird nur, was der Stand selbst zeigt.",
 	},
 	textBkCompareMissingDamaged: {
 		"The description in this snapshot is damaged and is not used. Only what the snapshot itself shows is compared.",
