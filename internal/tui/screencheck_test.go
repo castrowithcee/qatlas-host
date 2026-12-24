@@ -64,7 +64,7 @@ func screenCases() []screenCase {
 	cases = append(cases, handoverDialogCases()...)
 	cases = append(cases, vpnDialogCases()...)
 	cases = append(cases, rolloutDialogCases()...)
-	return withRestoreOffer(cases)
+	return withRoutePage(withRestoreOffer(cases))
 }
 
 // openPlace leads the model to the area or the sub-tab the screen ID of a page names.

@@ -23,6 +23,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 )
 
 // The units, users and groups of the two services.
@@ -110,6 +111,8 @@ type Plan struct {
 	Orders []string
 	// ContainerFirewall reports that the files of ufw hold the block of the firewall for containers, which goes.
 	ContainerFirewall bool
+	// SELinux reports that the policy module of qhost or the rule of the socket for the proxy is there, which go.
+	SELinux bool
 	// ContainerTable reports that the table of the firewall for containers under firewalld is set up, which goes.
 	ContainerTable bool
 	// afterReload are steps that need the units read again first; they follow the daemon-reload.
@@ -170,7 +173,7 @@ func (p Plan) Sentence() string {
 	if len(p.Orders) > 0 {
 		s += " The timers that would take back the changes " + strings.Join(p.Orders, ", ") + " of the journal after their deadline are stopped and deleted. These changes stay as they are and are not taken back any more; their journal entries note that the deadline ended."
 	}
-	return s + p.firewallSentence() + keep + " The backup targets, the settings of the regular backup and the snapshots at the targets stay. " +
+	return s + p.seLinuxSentence() + p.firewallSentence() + keep + " The backup targets, the settings of the regular backup and the snapshots at the targets stay. " +
 		"The stack folders, their data and the containers, and the users, their homes and rootless engines are not touched."
 }
 
@@ -194,7 +197,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir)
 	out = append(append(out, stationRunnerUnits()...), stationPermissions, deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
-		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir,
+		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir, deploysetup.ProxySocketTmpfilesConf, traefikfilter.Dir,
 		control.StationShell)
 	for _, a := range control.StationAccounts() {
 		out = append(append(out, a.TmpfilesConf()), stationDirs(a)...)

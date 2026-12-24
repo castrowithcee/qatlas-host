@@ -33,6 +33,7 @@ const (
 	textCtlByProposal        kittui.TextID = "ctls.by.proposal"
 	textCtlSetEmpty          kittui.TextID = "ctls.set.empty"
 	textCtlSetReplaces       kittui.TextID = "ctls.set.replaces"
+	textCtlSetKept           kittui.TextID = "ctls.set.kept"
 	textCtlSetDefaults       kittui.TextID = "ctls.set.defaults"
 	textCtlNeedsPorts        kittui.TextID = "ctls.needsports"
 
@@ -87,6 +88,7 @@ var softwareTexts = map[kittui.TextID]tuiparts.Pair{
 	textCtlByProposal:        {"It becomes a proposal.", "Es wird ein Vorschlag."},
 	textCtlSetEmpty:          {"empty", "leer"},
 	textCtlSetReplaces:       {"These values replace every setting on the host, whatever is set there now. Secrets stay as they are.", "Diese Werte ersetzen jede Einstellung auf dem Host, was auch immer dort gerade gilt. Geheimnisse bleiben, wie sie sind."},
+	textCtlSetKept:           {"This setting stays as it is there and is changed on the host itself: %s.", "Diese Einstellung bleibt dort, wie sie ist, und wird auf dem Host selbst geändert: %s."},
 	textCtlSetDefaults:       {"Every setting not named here takes its default.", "Jede hier nicht genannte Einstellung nimmt ihre Voreinstellung."},
 	textCtlNeedsPorts:        {"It needs %s open on the host. No port is opened.", "Es braucht %s offen auf dem Host. Kein Port wird geöffnet."},
 

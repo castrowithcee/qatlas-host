@@ -85,6 +85,7 @@ func (h Host) planFolders(ctx context.Context, plan *Plan, instance string) erro
 	if err := h.planHookInstances(ctx, plan, instance); err != nil {
 		return err
 	}
+	h.planProxySocket(ctx, plan, instance)
 	if err := h.planEvents(ctx, plan, instance); err != nil {
 		return err
 	}

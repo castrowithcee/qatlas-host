@@ -137,6 +137,13 @@ func (e *simEngine) RemoveNetworks(_ context.Context, names []string, _ compose.
 	return nil
 }
 
+func (e *simEngine) ForgetLabels(_ context.Context, st stacks.Stack, _ compose.Logger) error {
+	if st.Dir != "/" {
+		return errors.New("the call starts in a folder that may be gone")
+	}
+	return nil
+}
+
 func (e *simEngine) RemoveProxyNetwork(_ context.Context, st stacks.Stack, _ compose.Logger) (bool, string, error) {
 	if st.Dir != "/" {
 		return false, "", errors.New("the call starts in a folder that may be gone")
