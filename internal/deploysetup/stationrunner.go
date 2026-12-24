@@ -15,7 +15,7 @@ type StationRunner struct {
 	SocketUnit, TemplateUnit         []byte
 }
 
-// StationRunners are the runner without network and the one with it, for updates and recipes. Every host has both.
+// StationRunners are the runner without network and the one with it, for updates, recipes and profiles. Every host has both.
 func StationRunners() []StationRunner {
 	return []StationRunner{
 		stationRunner(ownunits.StationRunner, packaging.StationRunnerSocketUnit, packaging.StationRunnerServiceUnit),
@@ -34,7 +34,7 @@ func stationRunner(name string, socket, template []byte) StationRunner {
 func (h Host) PlanStationRunner(ctx context.Context) (Plan, error) {
 	plan := Plan{sentence: "Set up the station runner: two sockets that only root and the user qhost may connect to, which start " +
 		"one process as root for each order of a control station, locked down as far as its actions allow. The second has the " +
-		"network and runs only updates and recipes. They run only what a control station signed and 'qhost control permission' " +
+		"network and runs only updates, recipes and profiles. They run only what a control station signed and 'qhost control permission' " +
 		"allows it; nothing is allowed by this step."}
 	for _, r := range StationRunners() {
 		plan.Steps = append(plan.Steps, h.planSocket(ctx, "", unitFile{r.TemplatePath, r.TemplateUnit}, unitFile{r.SocketPath, r.SocketUnit}).Steps...)

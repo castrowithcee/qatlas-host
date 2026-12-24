@@ -17,7 +17,7 @@ func TestARunForAStationHoldsTheLockOfItsCallerAndNamesTheStation(t *testing.T) 
 	if _, err := f.runner.Journal.LockWithin(time.Millisecond); !errors.Is(err, ErrBusy) {
 		t.Fatalf("a second lock: %v", err)
 	}
-	res, err := f.runner.ApplyHeld(context.Background(), ActionServiceRestart, []string{"demo-web.service"})
+	res, err := f.runner.ApplyHeld(context.Background(), ActionServiceRestart, []string{"demo-web.service"}, nil)
 	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Station != "desk" || res.Entry.SudoUID != 0 {
 		t.Fatalf("%+v, %v", res.Entry, err)
 	}

@@ -1,6 +1,8 @@
 package control
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"regexp"
 	"slices"
 	"time"
@@ -38,6 +40,16 @@ func StationOrderQuestions() []string { return slices.Clone(stationOrderQuestion
 // StationOrderArgs carries the signed order as internal/stationorder makes it.
 type StationOrderArgs struct {
 	Order []byte `json:"order"`
+	// Profile is the text of the profile an order for one is about, which is too large for the order itself. The order
+	// names it by StationProfileOrderArgs. Every other order comes without it.
+	Profile string `json:"profile,omitempty"`
+}
+
+// StationProfileOrderArgs are the arguments of an order that gives layer the profile text: the layer and the SHA-256 of
+// the text, so that the signature of the order covers it.
+func StationProfileOrderArgs(layer, text string) []string {
+	sum := sha256.Sum256([]byte(text))
+	return []string{layer, hex.EncodeToString(sum[:])}
 }
 
 // StationOrderStatusArgs names the order by its number.
@@ -56,6 +68,21 @@ type StationOrderResult struct {
 	Ports []string `json:"ports,omitempty"`
 	// RestartNeeded: the host needs a restart to use the updates. An order never restarts it.
 	RestartNeeded bool `json:"restart_needed,omitempty"`
+	// Profile is what the order for a profile did, nil for every other order and while the profile is not assigned.
+	Profile *StationProfileRun `json:"profile,omitempty"`
+}
+
+// StationProfileRun counts what became of the differences between the host and an assigned profile.
+type StationProfileRun struct {
+	// Aligned changes were made, Waiting ones need an approval on the host, and Open differences stay: their change
+	// failed, was not reached, or qhost has none.
+	Aligned int `json:"aligned"`
+	Waiting int `json:"waiting"`
+	Open    int `json:"open"`
+}
+
+func (p StationProfileRun) plausible() bool {
+	return min(p.Aligned, p.Waiting, p.Open) >= 0 && max(p.Aligned, p.Waiting, p.Open) <= ProfileOutcomeMax
 }
 
 // The reasons of StationOrderResult.
@@ -76,8 +103,8 @@ var (
 // maxOrderPorts bounds the ports of one answer.
 const maxOrderPorts = 16
 
-// Bounded returns r without a reason this version does not know and without anything that is no port, for the control
-// station, which trusts no text of a host.
+// Bounded returns r without a reason this version does not know and without anything that is no port or
+// no number of a run, for the control station, which trusts no text of a host.
 func (r StationOrderResult) Bounded() StationOrderResult {
 	if !slices.Contains(orderReasons, r.Reason) {
 		r.Reason = ""
@@ -89,6 +116,9 @@ func (r StationOrderResult) Bounded() StationOrderResult {
 		}
 	}
 	r.Ports = ports
+	if r.Profile != nil && !r.Profile.plausible() {
+		r.Profile = nil
+	}
 	return r
 }
 
@@ -105,10 +135,11 @@ type StationOrder struct {
 	Args    []string  `json:"args"`
 	State   string    `json:"state"`
 	Started time.Time `json:"started"`
-	// Reason, Ports and RestartNeeded are those of StationOrderResult.
-	Reason        string   `json:"reason,omitempty"`
-	Ports         []string `json:"ports,omitempty"`
-	RestartNeeded bool     `json:"restart_needed,omitempty"`
+	// Reason, Ports, RestartNeeded and Profile are those of StationOrderResult.
+	Reason        string             `json:"reason,omitempty"`
+	Ports         []string           `json:"ports,omitempty"`
+	RestartNeeded bool               `json:"restart_needed,omitempty"`
+	Profile       *StationProfileRun `json:"profile,omitempty"`
 }
 
 // StationMaxOrders bounds the orders of one list.
@@ -166,6 +197,7 @@ const (
 	StationGroupServices = "services"
 	StationGroupUpdates  = "updates"
 	StationGroupRecipes  = "recipes"
+	StationGroupProfiles = "profiles"
 	StationGroupStacks   = "stacks"
 )
 

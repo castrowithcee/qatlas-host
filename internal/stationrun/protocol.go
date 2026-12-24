@@ -10,7 +10,9 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 )
 
 // DefaultDir holds the records of the orders. It lies beside the journal of the host changes, out of reach of every
@@ -50,6 +52,8 @@ const (
 const (
 	// maxRequest bounds a request: a signed order in base64 or the numbers of maxOpen outcomes, with the frame around it.
 	maxRequest = 2 * stationorder.MaxSize
+	// maxProfileRequest bounds the one request with a profile in base64 beside its order.
+	maxProfileRequest = maxRequest + (profile.MaxBytes+2)/3*4
 	// maxResponse bounds an answer.
 	maxResponse = 1 << 20
 	// maxOpen bounds the outcomes of one answer; the oldest go first, so the rest follows once they are told.
@@ -67,11 +71,21 @@ const (
 )
 
 type request struct {
-	Task    string   `json:"task"`
-	Order   []byte   `json:"order,omitempty"`
+	Task  string `json:"task"`
+	Order []byte `json:"order,omitempty"`
+	// Profile is the text an order for a profile names by its checksum. No other order and no other task has one.
+	Profile []byte   `json:"profile,omitempty"`
 	Station string   `json:"station,omitempty"`
 	Number  string   `json:"number,omitempty"`
 	Numbers []string `json:"numbers,omitempty"`
+}
+
+// limit bounds the encoded request.
+func (r request) limit() int {
+	if len(r.Profile) > 0 {
+		return maxProfileRequest
+	}
+	return maxRequest
 }
 
 type response struct {
@@ -81,6 +95,12 @@ type response struct {
 
 // State is how an order stands, in the fixed words of a control station.
 type State = control.StationOrderResult
+
+// ProfileRun and ProfileStep are what an order for a profile did, for the host service.
+type (
+	ProfileRun  = stationrecords.ProfileRun
+	ProfileStep = stationrecords.ProfileStep
+)
 
 // Outcome is an order the host service has not told yet. Its texts come from the order, which an allowed station signed.
 type Outcome struct {
@@ -96,7 +116,9 @@ type Outcome struct {
 	Result    string `json:"result,omitempty"`
 	// Reason is one of the control.OrderReason words, empty where there is none.
 	Reason string `json:"reason,omitempty"`
-	Logged bool   `json:"logged,omitempty"`
+	// Profile is the run of an order for a profile, nil while the profile is not assigned.
+	Profile *ProfileRun `json:"profile,omitempty"`
+	Logged  bool        `json:"logged,omitempty"`
 }
 
 type outcomes struct {

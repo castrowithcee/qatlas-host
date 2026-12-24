@@ -6,6 +6,7 @@
                                                                                                                         
   BERECHTIGUNG                        ZUSTAND              BIS                                                          
   ──────────────────────────────────────────────────────────────────                                                    
+  profiles                            aus                  -                                                            
   recipes                             aus                  -                                                            
   services                            aus                  -                                                            
   stacks                              aus                  -                                                            
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             9/9
+[ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]           10/10

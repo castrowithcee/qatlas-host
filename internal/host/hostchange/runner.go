@@ -95,8 +95,8 @@ func (r *Runner) Apply(ctx context.Context, id string, args []string, secret []b
 
 // ApplyHeld is Apply for a caller that holds the lock of the journal, so that what it checked under the lock still
 // holds.
-func (r *Runner) ApplyHeld(ctx context.Context, id string, args []string) (Result, error) {
-	j, err := r.jobOf(id, args, nil)
+func (r *Runner) ApplyHeld(ctx context.Context, id string, args []string, secret []byte) (Result, error) {
+	j, err := r.jobOf(id, args, secret)
 	if err != nil {
 		return Result{}, err
 	}

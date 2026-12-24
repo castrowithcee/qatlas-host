@@ -78,9 +78,9 @@ func Orders(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (contro
 		if !orderNumber.MatchString(o.Number) || !slices.Contains(orderStates, o.State) {
 			return control.StationOrdersResult{}, &ProposalError{Reason: ReasonInvalidAnswer}
 		}
-		end := control.StationOrderResult{Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded}.Bounded()
+		end := control.StationOrderResult{Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded, Profile: o.Profile}.Bounded()
 		out := control.StationOrder{Number: o.Number, State: o.State, Action: cleanText(o.Action), Args: []string{}, Started: plausibleTime(o.Started),
-			Reason: end.Reason, Ports: end.Ports, RestartNeeded: end.RestartNeeded}
+			Reason: end.Reason, Ports: end.Ports, RestartNeeded: end.RestartNeeded, Profile: end.Profile}
 		for _, a := range o.Args[:min(len(o.Args), maxActions)] {
 			out.Args = append(out.Args, cleanText(a))
 		}

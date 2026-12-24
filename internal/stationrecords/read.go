@@ -63,7 +63,7 @@ func readOnce(dir *nofollow.Dir, number string) (rec Record, free bool, err erro
 		return Record{}, false, err
 	}
 	defer func() { _ = f.Close() }()
-	if err = decodeFile(f, recordSchema, &rec); err != nil {
+	if err = decodeFile(f, checkRecord, &rec); err != nil {
 		return Record{}, false, err
 	}
 	if rec.Number != number || !slices.Contains(states, rec.State) {
@@ -82,7 +82,7 @@ func readMark(dir *nofollow.Dir) (int64, error) {
 	}
 	defer func() { _ = f.Close() }()
 	var m mark
-	err = decodeFile(f, markSchema, &m)
+	err = decodeFile(f, checkMark, &m)
 	return m.Until, err
 }
 
@@ -98,12 +98,13 @@ func openPlain(dir *nofollow.Dir, name string) (*os.File, error) {
 	return f, nil
 }
 
-func decodeFile(f *os.File, schema int, v any) error {
+// decodeFile reads f into v once check takes its format number.
+func decodeFile(f *os.File, check func(file string, data []byte) error, v any) error {
 	data, err := io.ReadAll(io.LimitReader(f, maxFile+1))
 	if err != nil {
 		return err
 	}
-	if err := formatnum.CheckJSON(f.Name(), "schema", data, schema); err != nil {
+	if err := check(f.Name(), data); err != nil {
 		return err
 	}
 	dec := json.NewDecoder(bytes.NewReader(data))

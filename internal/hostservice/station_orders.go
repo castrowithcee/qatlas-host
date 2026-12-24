@@ -45,7 +45,7 @@ func (o *stationOrders) run(c *call) (any, error) {
 	if control.DecodeStrict(c.args, &a) != nil {
 		return nil, badRequest()
 	}
-	state, err := o.runner.Run(context.Background(), c.station, a.Order)
+	state, err := o.runner.Run(context.Background(), c.station, a.Order, []byte(a.Profile))
 	var refused *stationrun.Error
 	switch {
 	case errors.As(err, &refused):

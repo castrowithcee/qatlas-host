@@ -24,6 +24,7 @@ var direct = map[string]check{
 	hostchange.ActionPackagesUpgradeSecurity: directPackages,
 	hostchange.ActionRecipeInstall:           directRecipe(false),
 	hostchange.ActionRecipeConfigure:         directRecipe(true),
+	hostchange.ActionProfileReceive:          directProfile,
 }
 
 // needsApproval is the refusal of an order that may be fine but was not shown to be, with the reason for the log.

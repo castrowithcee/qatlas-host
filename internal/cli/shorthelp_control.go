@@ -59,6 +59,10 @@ Example:
 	"control permission": `A permission lets one control station of the role propose run a group of fixed actions on this host without an approval. A host allows nothing until an administrator adds a permission. The groups:
 
 - services: service.restart
+- updates: packages.refresh, packages.upgrade, packages.upgrade-security
+- recipes: recipe.install, recipe.configure, for recipes without a secret that change neither the firewall, a VPN nor bans
+- profiles: profile.receive, which assigns a profile and matches updates, recipes and areas to it, also without the group recipes, and never admin, ssh or firewall
+- stacks: stack.restart, container.restart, update.check, update.run, on the stacks of the system engine
 
 Administrators, users, SSH keys and settings, the firewall, the VPN, secrets, control stations, free commands and the restart of the host are in no group and always need an approval.
 

@@ -1,7 +1,7 @@
 ---
 title: Permissions
 order: 14
-keywords: [permissions, permission, control station, own server, allow, approval, groups, access, fingerprint, direct runs, grant, stacks, rootless]
+keywords: [permissions, permission, profiles, profile, control station, own server, allow, approval, groups, access, fingerprint, direct runs, grant, stacks, rootless]
 screens: [host/stations/permissions, "title:title.stationperm", "title:title.stationall"]
 ---
 # Permissions
@@ -10,8 +10,9 @@ Permissions shows what one control station may run on this host without an appro
 
 - The list shows every group with its state and its last day. The sentence below says what the marked group allows.
 - services restarts services, except those the access to this host or its protection depends on, such as SSH, a VPN or the firewall.
-- updates installs updates and refreshes the package list. It never restarts the host, and turning automatic updates on or off stays a proposal.
+- updates installs updates and refreshes the package list. It never restarts the host, and turning automatic updates on or off stays a proposal, unless a profile sets them up.
 - recipes installs and sets up software from a fixed list of qhost, such as tmux, restic or the reverse proxies Traefik and Caddy. It never takes a secret, never opens a port and never overwrites a file that was changed by hand. Updates and recipes install software that runs with root rights.
+- profiles lets the station assign a profile to a layer and match the host to it without an approval: automatic updates, the recipes of the fixed list, also when recipes is off, and the area deploy where its service is set up. Admins, SSH, the firewall and every other recipe always wait for an approval here.
 - stacks restarts the stacks of the system engine, restarts their containers, checks and updates them within their update rule, also later ones. Stacks of rootless instances are not part of it: an admin with sudo allows them on that instance.
 - Below the groups stand the single grants of the station on stacks, of every deploy service that answers, and {delete} withdraws them. Each rootless instance has a row "all stacks of rootless:<user>": {enter} allows every action on every stack of that instance, also later ones, after the fingerprint and an optional last day. A service that does not answer is named, and its grants and runs are not shown. A single action on one stack is granted on the stack detail.
 - {enter} turns a group on. It asks for the fingerprint of the station key and, if you like, a last day. {delete} turns a group off. Both ask before sudo runs the exact command.

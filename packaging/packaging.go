@@ -55,7 +55,7 @@ var StationRunnerSocketUnit []byte
 var StationRunnerServiceUnit []byte
 
 // StationRunnerNetSocketUnit and StationRunnerNetServiceUnit are those of the runner for the orders that need the
-// network, updates and recipes. The first runner stays without one.
+// network, for updates, recipes and profiles. The first runner stays without one.
 //
 //go:embed qhost-station-runner-net.socket
 var StationRunnerNetSocketUnit []byte
