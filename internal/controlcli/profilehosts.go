@@ -22,7 +22,8 @@ const directMeans = "Directly means: the host assigns the profile and matches up
 
 // announceProfile says for each host that takes the profile which way it goes and returns the names of those that assign
 // it directly.
-func announceProfile(w io.Writer, hosts []control.ProfileHost, asProposal bool) (direct []string) {
+// shown, where not nil, are the only hosts that may run it directly.
+func announceProfile(w io.Writer, hosts []control.ProfileHost, asProposal bool, shown []string) (direct []string) {
 	for _, h := range hosts {
 		if h.State != control.ProfileHostReady {
 			continue
@@ -34,6 +35,8 @@ func announceProfile(w io.Writer, hosts []control.ProfileHost, asProposal bool) 
 			writeKeyHint(w, h.Name, control.StationGroupProfiles, h.KeyFingerprint)
 		case asProposal:
 			_, _ = fmt.Fprintf(w, "%s: the profile is sent as a proposal: --as-proposal asks for one.\n", name)
+		case shown != nil && !slices.Contains(shown, h.Name):
+			_, _ = fmt.Fprintf(w, "%s: the profile is sent as a proposal, as it was shown.\n", name)
 		default:
 			_, _ = fmt.Fprintf(w, "%s: the profile is assigned directly, without an approval there.\n", name)
 			direct = append(direct, h.Name)

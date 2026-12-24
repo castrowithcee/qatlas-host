@@ -166,6 +166,9 @@ func (s controlShell) AskCommand(q controlview.Question, c controlview.Command) 
 }
 
 func (s controlShell) RunCommand(c controlview.Command) tea.Cmd {
+	if c.Start != nil {
+		c.Start()
+	}
 	return s.m.runHost(HostRequest{Args: c.Args, Secret: c.Secret, Live: c.Live}, c.Done)
 }
 

@@ -37,6 +37,9 @@ func (m *View) orderNotes(r control.StationOrderResult) []string {
 	if id, ok := orderReasons[r.Reason]; ok {
 		out = append(out, t.Lookup(id))
 	}
+	if r.Profile != nil {
+		out = append(out, m.profileRunLines(*r.Profile)...)
+	}
 	if r.State != control.StationOrderDone {
 		return out
 	}
@@ -70,7 +73,8 @@ func (m *View) ctlOrderRows(w int) []string {
 	}
 	for _, o := range rows {
 		state := orderWords[o.State]
-		kind, notes := m.orderKind(o), m.orderNotes(control.StationOrderResult{State: o.State, Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded})
+		kind, notes := m.orderKind(o), m.orderNotes(control.StationOrderResult{State: o.State, Reason: o.Reason, Ports: o.Ports,
+			RestartNeeded: o.RestartNeeded, Profile: o.Profile}.Bounded())
 		out = append(out, m.panelFields([]field{{m.proposalTime(o.Started), t.Lookup(state.word) + ": " + kind, state.tone}}, w)...)
 		if _, stack := control.StackOrderOf(o.Action, o.Args); stack && o.State == control.StationOrderFailed && o.Reason == control.OrderReasonRefused {
 			notes = []string{t.Lookup(textCtlStRefused)}
@@ -94,6 +98,10 @@ func (m *View) ctlOrderRows(w int) []string {
 func (m *View) orderKind(o control.StationOrder) string {
 	t := m.Text()
 	s, ok := control.StackOrderOf(o.Action, o.Args)
+	// The second argument of an order for a profile is the checksum of its text.
+	if o.Action == control.ActionStationProfile && len(o.Args) > 0 {
+		return t.Lookup(textCtlKindProfile, m.layerWord(o.Args[0]))
+	}
 	if !ok {
 		return m.ctlKind(control.CoupledProposal{Action: o.Action, Args: o.Args})
 	}

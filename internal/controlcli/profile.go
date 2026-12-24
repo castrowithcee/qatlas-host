@@ -52,6 +52,7 @@ func proposeProfileCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var from profileFrom
 	var group string
 	var asProposal bool
+	var onlyDirect []string
 	var a control.ProfileProposeArgs
 	c := &cobra.Command{
 		Use:   "profile <base|role|deviation> (--shipped <name> | --source-file <path> | --file <path or ->) (--host <name>... | --group <name>)",
@@ -63,7 +64,11 @@ func proposeProfileCommand(program *cobracli.Program, env Env) *cobra.Command {
 			if c.Flags().Changed("group") {
 				a.Group = &group
 			}
-			return proposeProfile(c, program, env, gate, from, a, asProposal)
+			var shown []string
+			if c.Flags().Changed("direct") {
+				shown = append([]string{}, onlyDirect...)
+			}
+			return proposeProfile(c, program, env, gate, from, a, asProposal, shown)
 		},
 	}
 	f := c.Flags()
@@ -74,6 +79,9 @@ func proposeProfileCommand(program *cobracli.Program, env Env) *cobra.Command {
 	f.StringVar(&group, "group", "", "the hosts of this group, or with an empty name those without a group")
 	f.StringVar(&a.Reason, "reason", "", "why, in at most 500 characters, for the administrator of the host")
 	f.BoolVar(&asProposal, "as-proposal", false, "send a proposal even to a host that would assign the profile directly")
+	// The interface names the hosts it showed as direct, so that one that permits more by now gets the proposal.
+	f.StringArrayVar(&onlyDirect, "direct", nil, "assign directly on these of the named hosts only")
+	_ = f.MarkHidden("direct")
 	c.MarkFlagsMutuallyExclusive("shipped", "source-file", "file")
 	c.MarkFlagsOneRequired("shipped", "source-file", "file")
 	c.MarkFlagsMutuallyExclusive("host", "group")
@@ -90,7 +98,7 @@ func shippedNames() []string {
 	return names
 }
 
-func proposeProfile(c *cobra.Command, program *cobracli.Program, env Env, gate *cobracli.Gate, from profileFrom, a control.ProfileProposeArgs, asProposal bool) error {
+func proposeProfile(c *cobra.Command, program *cobracli.Program, env Env, gate *cobracli.Gate, from profileFrom, a control.ProfileProposeArgs, asProposal bool, shown []string) error {
 	b, err := env.open(c, "propose", "control propose profile", false)
 	if err != nil {
 		return err
@@ -118,7 +126,7 @@ func proposeProfile(c *cobra.Command, program *cobracli.Program, env Env, gate *
 	if err := b.Run(c.Context(), control.ControlProfileTimeout, control.ControlProfileProposeCommand, a, &res); err != nil {
 		return profileFailure(b, err, false)
 	}
-	direct := announceProfile(w, res.Hosts, asProposal)
+	direct := announceProfile(w, res.Hosts, asProposal, shown)
 	if unconfirmed == nil {
 		if res, err = sendProfile(c, b, a, direct); err != nil {
 			return err

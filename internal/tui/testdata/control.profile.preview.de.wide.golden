@@ -6,9 +6,9 @@
     Ebene  Rolle                                                                                                        
                                                                                                                         
   Hosts                                                                                                                 
-    web.example.org: nimmt das Profil an                                                                                
-    spare.example.org: nimmt das Profil an                                                                              
-    far.example.org: nimmt das Profil an                                                                                
+    web.example.org: nimmt das Profil als Vorschlag an                                                                  
+    spare.example.org: nimmt das Profil als Vorschlag an                                                                
+    far.example.org: nimmt das Profil als Vorschlag an                                                                  
                                                                                                                         
   Inhalt des Profils                                                                                                    
     format: 1                                                                                                           

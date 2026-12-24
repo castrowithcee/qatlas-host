@@ -3,7 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────
   Send a profile                                                                
                                                                                 
-  Tick the hosts that get the profile. Each one gets a proposal of its own.     
+  Tick the hosts that get the profile. A host assigns it directly where it      
+  permits that, else it gets a proposal.                                        
   1 ticked                                                                      
                                                                                 
       HOST                 PROFILE         GROUP   STATE                        
@@ -17,7 +18,6 @@
   [ ] far.example.org      possible        Family  reachable                    
   [ ] slow.example.org     possible        -       reachable                    
   [ ] old.example.org      needs v0.12.0…  -       reachable                    
-                                                                                
                                                                                 
                                                                                 
 [ space tick ] [ enter choose profile ] [ / search ] [ esc back ] [ m menu ]    

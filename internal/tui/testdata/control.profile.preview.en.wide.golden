@@ -6,9 +6,9 @@
     Layer  Role                                                                                                         
                                                                                                                         
   Hosts                                                                                                                 
-    web.example.org: takes the profile                                                                                  
-    spare.example.org: takes the profile                                                                                
-    far.example.org: takes the profile                                                                                  
+    web.example.org: takes the profile as a proposal                                                                    
+    spare.example.org: takes the profile as a proposal                                                                  
+    far.example.org: takes the profile as a proposal                                                                    
                                                                                                                         
   Text of the profile                                                                                                   
     format: 1                                                                                                           
