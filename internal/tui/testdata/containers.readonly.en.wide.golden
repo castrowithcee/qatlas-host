@@ -3,8 +3,8 @@
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                      ║
-║       ─────────────────────────────────────────────────────────────────────────────────────────                      ║
+║       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                ║
+║       ───────────────────────────────────────────────────────────────────────────────────────────────                ║
 ║   ▾ ■ foreign project legacy-blog (2)                                                                                ║
 ║ >     legacy-blog-db-1   stopped     example.invalid/db:15      -       0         -                                  ║
 ║       legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0         -                                  ║
@@ -17,8 +17,8 @@
 ║       example-cache      ok          example.invalid/cache:7    45s     0         -                                  ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│       NAME               STATE  IMAGE                          UPTIME  RESTARTS  BY QHOST, 7 D                       │
-│       ────────────────────────────────────────────────────────────────────────────────────────                       │
+│       NAME               STATE  IMAGE                          UPTIME  RESTARTS  BY QATLAS HOST, 7 D                 │
+│       ──────────────────────────────────────────────────────────────────────────────────────────────                 │
 │   ▾ ■ own stack photo-album (1)                                                                                      │
 │       photo-album-web-1  ok     example.invalid/photo:3        10m     0         -                                   │
 │   ▾ ■ single containers (1)                                                                                          │
@@ -26,8 +26,8 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Engine rootless:carol, read-only ───────────────────────────────────────────────────────────────────────────────────╮
 │ This engine has no deploy service: its containers are only shown, and no key acts on them.                           │
-│       NAME            STATE    IMAGE                    UPTIME  RESTARTS  BY QHOST, 7 D                              │
-│       ─────────────────────────────────────────────────────────────────────────────────                              │
+│       NAME            STATE    IMAGE                    UPTIME  RESTARTS  BY QATLAS HOST, 7 D                        │
+│       ───────────────────────────────────────────────────────────────────────────────────────                        │
 │   ▾ ■ foreign project old-shop (1)                                                                                   │
 │       old-shop-web-1  stopped  example.invalid/shop:1   -       0         -                                          │
 │   ▾ ■ single containers (1)                                                                                          │

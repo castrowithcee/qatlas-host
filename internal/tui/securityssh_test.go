@@ -93,7 +93,7 @@ func TestSSHPortWithUFWOpensTheFirewallThenMovesSSH(t *testing.T) {
 
 func TestSSHPortWithoutUFWWarnsAndOnlyMovesSSH(t *testing.T) {
 	m, f := sshPortModel(t, i18n.German, sshPortJSON(`"22"`, false, 0), nil)
-	if s := flat(m.render()); !strings.Contains(s, "qhost führt die Firewall dieses Hosts nicht") || !strings.Contains(s, "Firewall deines Anbieters") || !strings.Contains(s, "Port ändern") {
+	if s := flat(m.render()); !strings.Contains(s, "Qatlas Host führt die Firewall dieses Hosts nicht") || !strings.Contains(s, "Firewall deines Anbieters") || !strings.Contains(s, "Port ändern") {
 		t.Fatalf("notes missing:\n%s", s)
 	}
 	send(m, "n", "f2", "y")

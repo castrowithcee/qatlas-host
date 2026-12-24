@@ -35,6 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  qhost-hook.service ist ein Dienst von Qatlas Host. Qatlas Host verwaltet ihn selbst (siehe qhost doctor und qhost     
-  update), deshalb bietet diese Seite dafür keine Aktion.                                                               
+  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst verwaltet, deshalb bietet diese Seite dafür keine    
+  Aktion.                                                                                                               
 [ enter öffnen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     3/5

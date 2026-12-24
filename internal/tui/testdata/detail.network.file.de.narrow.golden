@@ -18,7 +18,7 @@
 │ an.                                                  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Netz ───────────────────────────────────────────────╮
-│ qhost-proxy-demo-stack  Datei von qhost              │
+│ qhost-proxy-demo-stack  Datei von Qatlas Host        │
 │ Dienste: app                                         │
 │ Datei: /var/lib/qhost/join/demo-stack.yaml           │
 │ Um den Beitritt stattdessen in der Compose-Datei zu  │

@@ -4,12 +4,12 @@
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack-app-1                                                              
                                                                                 
-  group                       own stack demo-stack                              
-  state                       ok (running)                                      
-  image                       example.invalid/app:1.4.2                         
-  uptime                      3h2m                                              
-  restarts                    0                                                 
-  restarts by qhost (7 days)  0                                                 
+  group                             own stack demo-stack                        
+  state                             ok (running)                                
+  image                             example.invalid/app:1.4.2                   
+  uptime                            3h2m                                        
+  restarts                          0                                           
+  restarts by Qatlas Host (7 days)  0                                           
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │

@@ -17,12 +17,12 @@ const (
 func folderEngineEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldEngine:     "Engine",
-		textHintEngine:      "the Docker engine whose deploy service runs the stacks of the folder; another engine than system inspects the folder again",
-		textHintEngineFound: "preselected is the engine where containers of the folder run; the folder is inspected again for another one",
+		textHintEngine:      "the Docker engine whose deploy service runs the stacks of the folder. Another engine than system inspects the folder again",
+		textHintEngineFound: "preselected is the engine where containers of the folder run. The folder is inspected again for another one",
 		textEngineRuns:      "%s (%d containers of the folder run here)",
 		textDetailEngine:    "engine: %s",
 		textEngineDiffers: "Containers of the folder run in the engine %s, not in %s. Deploying would start a second set in %s and leave " +
-			"the others running; nothing moves them.",
+			"the others running. Nothing moves them.",
 		textWhatEngine:      "The folder belongs to the engine %s.",
 		textPropFieldEngine: "Engine",
 	}
@@ -31,12 +31,12 @@ func folderEngineEnglish() map[kittui.TextID]string {
 func folderEngineGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldEngine:     "Engine",
-		textHintEngine:      "die Docker-Engine, deren Deploy-Dienst die Stacks des Ordners betreibt; eine andere als system prüft den Ordner neu",
-		textHintEngineFound: "vorgewählt ist die Engine, in der Container des Ordners laufen; für eine andere wird der Ordner neu geprüft",
+		textHintEngine:      "die Docker-Engine, deren Deploy-Dienst die Stacks des Ordners betreibt. Eine andere als system prüft den Ordner neu",
+		textHintEngineFound: "vorgewählt ist die Engine, in der Container des Ordners laufen. Für eine andere wird der Ordner neu geprüft",
 		textEngineRuns:      "%s (hier laufen %d Container des Ordners)",
 		textDetailEngine:    "Engine: %s",
 		textEngineDiffers: "Container des Ordners laufen in der Engine %s, nicht in %s. Ein Deploy würde in %s eine zweite Gruppe starten " +
-			"und die anderen weiterlaufen lassen; nichts verschiebt sie.",
+			"und die anderen weiterlaufen lassen. Nichts verschiebt sie.",
 		textWhatEngine:      "Der Ordner gehört zur Engine %s.",
 		textPropFieldEngine: "Engine",
 	}

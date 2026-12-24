@@ -4,12 +4,12 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack-app-1                                                                                                      
                                                                                                                         
-  Gruppe                          eigener Stack demo-stack                                                              
-  Zustand                         ok (running)                                                                          
-  Image                           example.invalid/app:1.4.2                                                             
-  Laufzeit                        3h2m                                                                                  
-  Neustarts                       0                                                                                     
-  Neustarts durch qhost (7 Tage)  0                                                                                     
+  Gruppe                                eigener Stack demo-stack                                                        
+  Zustand                               ok (running)                                                                    
+  Image                                 example.invalid/app:1.4.2                                                       
+  Laufzeit                              3h2m                                                                            
+  Neustarts                             0                                                                               
+  Neustarts durch Qatlas Host (7 Tage)  0                                                                               
                                                                                                                         
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                                                                     │

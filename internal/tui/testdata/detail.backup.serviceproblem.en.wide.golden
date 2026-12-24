@@ -16,7 +16,7 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Volumes                ║ >[x] app-data  [x] old-volume (!)  [ ] db-data                                              ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         (!) is saved but not in the compose files; space ticks                                         
+                         (!) is saved but not in the compose files. Space ticks                                         
                          [!] the service refused the request: stack settings: backup.volumes[1]: "old volume" is not a  
                          volume name - Correct the field.                                                               
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮

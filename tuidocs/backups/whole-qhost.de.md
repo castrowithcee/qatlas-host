@@ -1,8 +1,8 @@
 ---
-title: "10. qhost mit seinem Vault"
+title: "10. Qatlas Host mit seinem Vault"
 keywords: [qhost, Vault, Passphrase, Wiederherstellungsschlüssel, Host-Dienst]
 ---
-# 10. qhost mit seinem Vault
+# 10. Qatlas Host mit seinem Vault
 
 Holt Kanäle, Zugangsdaten, Zeitplan und Einstellungen von qhost zurück. Ist der Vault angehakt, fragt ein Formular nach seiner alten Passphrase oder seinem Wiederherstellungsschlüssel. Eine falsche Eingabe ändert nichts: Versuche es erneut.
 

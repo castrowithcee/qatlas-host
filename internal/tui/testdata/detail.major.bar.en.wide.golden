@@ -27,7 +27,7 @@
 │   source example/app                                                                                                 │
 │   2.0.0  Big release                                                                                                 │
 │     more at https://example.invalid/app/releases/2.0.0                                                               │
-│     From the release notes, written by the project and not checked by qhost:                                         │
+│     From the release notes, written by the project and not checked by Qatlas Host:                                   │
 │       excerpt only, read the full notes                                                                              │
 │       Breaking: the old API is gone.                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

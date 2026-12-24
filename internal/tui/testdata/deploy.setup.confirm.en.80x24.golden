@@ -2,9 +2,9 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
-  The deploy service is not set up yet. It rolls out and updates your stacks and
-  runs a╔═ Deploy service ═════════════════════════════════════════════╗to      
-  Docker║ ⚠ Set up the deploy service now?                             ║etup    
+  The deploy service is not set up yet. O sets it up.                           
+        ╔═ Deploy service ═════════════════════════════════════════════╗        
+        ║ ⚠ Set up the deploy service now?                             ║        
         ║                                                              ║        
         ║ It creates its channel and its unit and starts the service   ║        
         ║ as root, locked down by systemd to the stack folders and its ║        

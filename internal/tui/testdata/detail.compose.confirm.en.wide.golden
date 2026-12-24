@@ -10,7 +10,7 @@
         ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Files ║ compose.prod.yaml, compose.yaml                                                                              ║
         ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder; empty uses the files Compose finds itself                         
+        in merge order, relative to the stack folder. Empty uses the files Compose finds itself                         
                                                                                                                         
                                                                                                                         
                                                                                                                         

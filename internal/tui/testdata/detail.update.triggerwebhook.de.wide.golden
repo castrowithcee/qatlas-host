@@ -20,8 +20,8 @@
                           ╔════════════════════════════════════════════════════════════════════════════════════════════╗
 > Auslöser                ║ Nur Webhook                                                                              ▾ ║
                           ╚════════════════════════════════════════════════════════════════════════════════════════════╝
-                          was qhost nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder nur   
-                          ein Webhook                                                                                   
+                          was Qatlas Host nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder 
+                          nur ein Webhook                                                                               
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Abstand (Sekunden)      │ 60                                                                                         │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯

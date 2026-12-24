@@ -7,7 +7,7 @@
         ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Grund ║ not this host_                                                                                               ║
         ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-        optional, höchstens 300 Zeichen; der Einreicher liest ihn mit qhost proposal show                               
+        optional, höchstens 300 Zeichen. Der Einreicher liest ihn mit qhost proposal show                               
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -51,8 +51,8 @@ func proposalRemoveEnglish() map[kittui.TextID]string {
 		textPropActRmHookRef:      "webhook %s: stack %s, instance %s",
 		textPropActRmHook: "The webhook %s of the stack %s is removed from the webhook receiver. Its secret address then gets 404 within ten seconds and cannot be brought back. " +
 			"A person can add a new webhook.",
-		textPropActNoHook:     "The webhook does not exist any more. The proposal cannot be approved; reject it.",
-		textPropWarnHookLast:  "WARNING: The stack %s has no other webhook. Afterwards a call can no longer make qhost check it at once or update it in automatic mode.",
+		textPropActNoHook:     "The webhook does not exist any more. The proposal cannot be approved. Reject it.",
+		textPropWarnHookLast:  "WARNING: The stack %s has no other webhook. Afterwards a call can no longer make Qatlas Host check it at once or update it in automatic mode.",
 		textPropWarnHook:      "WARNING: The secret address of this webhook stops working for the stack %s. Other webhooks of the stack that stay: %d.",
 		textAskPropRmHook:     "Approve proposal %s and remove the webhook %s? Its secret address stops working and cannot be brought back.",
 		textDonePropRmHook:    "The webhook %s is removed.",
@@ -63,8 +63,8 @@ func proposalRemoveEnglish() map[kittui.TextID]string {
 		textPropActRmGrant: "The grant %s is removed. User %s can no longer take the action %s for the stack %s without sudo. " +
 			"A person can grant it again.",
 		textPropActRmCredential: "The credential %s is deleted and cannot be brought back. Its value is not shown here. A person who knows the value can store it again.",
-		textPropActNoGrant:      "The grant does not exist any more or is another grant than the one proposed. The proposal cannot be approved; reject it.",
-		textPropActNoCredential: "The credential does not exist any more. The proposal cannot be approved; reject it.",
+		textPropActNoGrant:      "The grant does not exist any more or is another grant than the one proposed. The proposal cannot be approved. Reject it.",
+		textPropActNoCredential: "The credential does not exist any more. The proposal cannot be approved. Reject it.",
 		textPropWarnNoChannel:   "WARNING: This is the last channel. Afterwards no notification of any event is sent at all.",
 		textPropWarnLostEvents:  "WARNING: Afterwards these events reach no channel: %s.",
 		textPropWarnFollowers:   "WARNING: Deploy services that follow the channels of the host send nothing through it any more.",
@@ -95,7 +95,7 @@ func proposalRemoveGerman() map[kittui.TextID]string {
 		textPropActRmHook: "Der Webhook %s des Stacks %s wird aus dem Webhook-Empfänger entfernt. Seine geheime Adresse liefert danach binnen zehn Sekunden 404 und lässt sich nicht zurückholen. " +
 			"Ein Mensch kann einen neuen Webhook anlegen.",
 		textPropActNoHook:     "Den Webhook gibt es nicht mehr. Der Vorschlag kann nicht freigegeben werden, lehne ihn ab.",
-		textPropWarnHookLast:  "WARNUNG: Der Stack %s hat keinen weiteren Webhook. Danach kann ein Aufruf qhost nicht mehr dazu bringen, ihn sofort zu prüfen oder im automatischen Modus zu aktualisieren.",
+		textPropWarnHookLast:  "WARNUNG: Der Stack %s hat keinen weiteren Webhook. Danach kann ein Aufruf Qatlas Host nicht mehr dazu bringen, ihn sofort zu prüfen oder im automatischen Modus zu aktualisieren.",
 		textPropWarnHook:      "WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den Stack %s danach nicht mehr. Weitere Webhooks des Stacks, die bleiben: %d.",
 		textAskPropRmHook:     "Vorschlag %s freigeben und den Webhook %s entfernen? Seine geheime Adresse funktioniert danach nicht mehr und lässt sich nicht zurückholen.",
 		textDonePropRmHook:    "Der Webhook %s ist entfernt.",

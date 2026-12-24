@@ -11,8 +11,8 @@
   Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 M…
   Update       APP_VERSION von 1.0.0 auf 2.0.0          
     Ein Ausfall bis zum Ende bekommt einen Neustart.    
-    Hält er an, rollt qhost das Update mit dem Backup   
-    zurück, und Daten seit dem Update gehen dabei       
+    Hält er an, rollt Qatlas Host das Update mit dem    
+    Backup zurück, und Daten seit dem Update gehen dabei
     verloren. Nach dem Ende gilt die normale Reparatur, 
     nur mit Neustarts.                                  
                                                         

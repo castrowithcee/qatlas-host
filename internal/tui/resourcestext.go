@@ -71,15 +71,13 @@ func resourcesEnglish() map[kittui.TextID]string {
 		textResEmpty:       "No settings to show.",
 		textResReading:     "Reading the settings from the host service...",
 		textResFailed:      "The settings could not be read from the host service: %s",
-		textResIntro: "The host service measures every 10 seconds. A level applies only after a value stayed beyond its threshold for the time in Held for, " +
-			"and ends after it stayed below as long, so a short peak does not alarm. Critical goes to the channels of the host at once, a warning " +
-			"through their collection (it may wait a few minutes), and a message tells when a situation ends. {enter} changes the marked row with sudo.",
-		textResDays:     "under %d days",
-		textResDisk:     "Disk space",
-		textResInodes:   "Inodes",
-		textResMemory:   "Memory with swap",
-		textResLoad:     "CPU load",
-		textResForecast: "Disk forecast",
+		textResIntro:       "A level applies only after a value stayed beyond its threshold for the time in Held for.",
+		textResDays:        "under %d days",
+		textResDisk:        "Disk space",
+		textResInodes:      "Inodes",
+		textResMemory:      "Memory with swap",
+		textResLoad:        "CPU load",
+		textResForecast:    "Disk forecast",
 		textResAboutDisk: "The used share of every file system, each on its own, such as /srv. A full disk stops databases and containers from writing. " +
 			"Warning and critical each apply once the share stayed at or above the threshold for the time held.",
 		textResAboutInodes: "Every file and folder uses one inode, and a file system holds a fixed number of them. It can be full of many small files while " +
@@ -126,15 +124,13 @@ func resourcesGerman() map[kittui.TextID]string {
 		textResEmpty:       "Keine Einstellungen zu zeigen.",
 		textResReading:     "Die Einstellungen werden vom Host-Dienst gelesen...",
 		textResFailed:      "Die Einstellungen konnten nicht vom Host-Dienst gelesen werden: %s",
-		textResIntro: "Der Host-Dienst misst alle 10 Sekunden. Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie unter Dauer steht, " +
-			"und endet, wenn er ebenso lange darunter blieb, so löst eine kurze Spitze keinen Alarm aus. Kritisch geht sofort an die Kanäle des Hosts, " +
-			"eine Warnung über deren Sammelstelle (sie kann einige Minuten warten), und eine Nachricht sagt, wenn eine Lage endet. {enter} ändert die markierte Zeile mit sudo.",
-		textResDays:     "unter %d Tagen",
-		textResDisk:     "Plattenplatz",
-		textResInodes:   "Inodes",
-		textResMemory:   "Speicher mit Swap",
-		textResLoad:     "CPU-Last",
-		textResForecast: "Plattenvorhersage",
+		textResIntro:       "Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie unter Dauer steht.",
+		textResDays:        "unter %d Tagen",
+		textResDisk:        "Plattenplatz",
+		textResInodes:      "Inodes",
+		textResMemory:      "Speicher mit Swap",
+		textResLoad:        "CPU-Last",
+		textResForecast:    "Plattenvorhersage",
 		textResAboutDisk: "Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle Platte hindert Datenbanken und Container am Schreiben. " +
 			"Warnung und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an der Schwelle oder darüber blieb.",
 		textResAboutInodes: "Jede Datei und jeder Ordner belegt einen Inode, und ein Dateisystem hat nur eine feste Zahl davon. Es kann voll von vielen kleinen " +

@@ -6,15 +6,15 @@
   ▾ ■ Customers (1)                                     
 >     web.example.org      erreichbar    -              
   ▾ ■ Family (1)                                        
+      db.example.org:2222  nicht errei…  -              
+  ▾ ■ Ohne Gruppe (1)                                   
+      new.example.org      noch nicht …  -              
                                                         
-  Dieser Host meldet sich bei jedem Host der Liste alle 
-  5 Minuten per SSH mit seinem eigenen Schlüssel an und 
-  stellt nur feste Lesefragen: Version, Auslastung,     
-  Alarme, letztes Backup, offene Updates, Stacks und die
-  verschlüsselten Backup-Schlüssel, die diese Leitstelle
-  verwahren darf. Er ändert von sich aus nichts auf den 
-  Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der
-  Ansicht eines Hosts sendest. Mit R fragst du sie      
-  sofort ab.                                            
+                                                        
+                                                        
+                                                        
+  Dieser Host stellt jedem Host der Liste alle 5 Minuten
+  per SSH nur feste Lesefragen und ändert von sich aus  
+  nichts.                                               
 [ g Gruppe ] [ r Gruppe umbenennen ] [ enter Details ]  
 [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

@@ -61,8 +61,8 @@ func TraefikRecipe() recipe.Recipe {
 		Name:  recipe.TraefikRecipeName,
 		Title: recipe.Text{EN: "Traefik", DE: "Traefik"},
 		Summary: recipe.Text{
-			EN: "A reverse proxy as a container (Traefik) that sends each domain to one of your apps over HTTPS, with certificates from Let's Encrypt. qhost writes the routes, and the Traefik labels in your compose files work too. The proxy never gets the Docker socket: qhost shows it only the containers with traefik.enable=true, without passwords.",
-			DE: "Ein Reverse-Proxy als Container (Traefik), der jede Domain per HTTPS zu einer Ihrer Apps leitet, mit Zertifikaten von Let's Encrypt. qhost schreibt die Routen, und die Traefik-Labels in Ihren Compose-Dateien wirken ebenso. Der Proxy bekommt nie den Socket von Docker: qhost zeigt ihm nur die Container mit traefik.enable=true, ohne Passwörter.",
+			EN: "A reverse proxy as a container (Traefik) that sends each domain to one of your apps over HTTPS, with certificates from Let's Encrypt. Qatlas Host writes the routes, and the Traefik labels in your compose files work too. The proxy never gets the Docker socket: Qatlas Host shows it only the containers with traefik.enable=true, without passwords.",
+			DE: "Ein Reverse-Proxy als Container (Traefik), der jede Domain per HTTPS zu einer Ihrer Apps leitet, mit Zertifikaten von Let's Encrypt. Qatlas Host schreibt die Routen, und die Traefik-Labels in Ihren Compose-Dateien wirken ebenso. Der Proxy bekommt nie den Socket von Docker: Qatlas Host zeigt ihm nur die Container mit traefik.enable=true, ohne Passwörter.",
 		},
 		Settings: []recipe.Setting{
 			{Key: "acme-email", Kind: tui.FieldText, Valid: checkACMEEmail,
@@ -74,8 +74,8 @@ func TraefikRecipe() recipe.Recipe {
 			{Key: recipe.StackLabels, Kind: tui.FieldChoice, Choices: []string{"on", "off"}, Default: "on", Older: "off",
 				Label: recipe.Text{EN: "Read stack labels", DE: "Stack-Labels lesen"},
 				Help: recipe.Text{
-					EN: "With on, a service with the labels traefik.enable=true and a rule such as Host(`app.example.org`) is reachable over HTTPS as soon as its stack is rolled out, and its rule goes before a route of qhost for the same domain. Each stack gets a network of its own with the proxy. A stack that runs already takes part, or no longer does, from its next rollout on.",
-					DE: "Mit on ist ein Dienst mit den Labels traefik.enable=true und einer Regel wie Host(`app.example.org`) per HTTPS erreichbar, sobald sein Stack ausgerollt ist, und seine Regel geht einer Route von qhost für dieselbe Domain vor. Jeder Stack bekommt ein eigenes Netz mit dem Proxy. Ein Stack, der schon läuft, macht ab seinem nächsten Ausrollen mit oder nicht mehr mit.",
+					EN: "With on, a service with the labels traefik.enable=true and a rule such as Host(`app.example.org`) is reachable over HTTPS as soon as its stack is rolled out, and its rule goes before a route of Qatlas Host for the same domain. Each stack gets a network of its own with the proxy. A stack that runs already takes part, or no longer does, from its next rollout on.",
+					DE: "Mit on ist ein Dienst mit den Labels traefik.enable=true und einer Regel wie Host(`app.example.org`) per HTTPS erreichbar, sobald sein Stack ausgerollt ist, und seine Regel geht einer Route von Qatlas Host für dieselbe Domain vor. Jeder Stack bekommt ein eigenes Netz mit dem Proxy. Ein Stack, der schon läuft, macht ab seinem nächsten Ausrollen mit oder nicht mehr mit.",
 				}},
 		},
 		// data holds the certificates, dynamic/ the files of the routes and the override file the networks of the

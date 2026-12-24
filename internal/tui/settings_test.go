@@ -119,8 +119,8 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		{"right", pageStorage, "No store could be read"}, {"right", pageAreas, "Deployment"}, {"right", pageProfiles, "Layers"}, {"right", pageGeneral, "theme"},
 		{"left", pageProfiles, "Layers"}, {"left", pageAreas, "Deployment"}, {"left", pageStorage, "No store could be read"}, {"left", pageHostNotify, "ops-hook"},
 		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Maintenance window"},
-		{"right", pageNotify, "ops-hook"}, {"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"},
-		{"right", pageLimits, "Stacks in total"}, {"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"}, {"left", pageNotify, "ops-mail"}} {
+		{"right", pageNotify, "ops-hook"}, {"right", pageHooks, "not set up"}, {"right", pageBackups, "before a run"},
+		{"right", pageLimits, "Stacks in total"}, {"left", pageBackups, "before a run"}, {"left", pageHooks, "not set up"}, {"left", pageNotify, "ops-mail"}} {
 		send(m, c.step)
 		if m.set.page != c.page || m.focus() != kittui.ZoneSubtabs {
 			t.Fatalf("page %q, zone %s", m.set.page, m.focus())

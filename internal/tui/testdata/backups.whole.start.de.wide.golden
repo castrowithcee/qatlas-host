@@ -2,8 +2,8 @@
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Hole Schritt für Schritt alles, was passt, aus dem Backup eines alten Servers auf diesen zurück. Du kannst jederzeit  
-  aufhören und später weitermachen. Zum Lesen des Stands braucht es dein sudo-Passwort.                                 
+  Stelle einen alten Server Schritt für Schritt aus seinem Backup auf diesem wieder her. Zum Lesen des Stands braucht es
+  dein sudo-Passwort.                                                                                                   
                                                                                                                         
                                                                                                                         
                                                                                                                         

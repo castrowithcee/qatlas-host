@@ -8,16 +8,16 @@
   Rules of the stack demo-stack. Backup, check and compose files stay as they   
   are.  ╔═ Update rules of a stack ════════════════════════════════════╗        
         ║ ⚠ Save the update rules of the stack demo-stack?             ║        
-  …     ║                                                              ║        
-        ║ A commit with the new rules is created in the stack          ║═══════╗
-> Ceilin║ repository and pushed to its remote. The rules act on the    ║     ▾ ║
-        ║ next update.                                                 ║═══════╝
-        ║ ! update.ceiling: "patch" -> "major"                         ║ always 
-        ║                                                              ║(a      
-        ║ [ yes, do it ]  [ enter cancel ]                             ║)       
-        ║ y yes, do it  n/esc/enter cancel                             ║───────╮
-  Major ╚══════════════════════════════════════════════════════════════╝     ▾ │
-                         ╰─────────────────────────────────────────────────────╯
+        ║                                                              ║───────╮
+  Mode  ║ A commit with the new rules is created in the stack          ║     ▾ │
+        ║ repository and pushed to its remote. The rules act on the    ║───────╯
+        ║ next update.                                                 ║═══════╗
+> Ceilin║ ! update.ceiling: "patch" -> "major"                         ║     ▾ ║
+        ║                                                              ║═══════╝
+        ║ [ yes, do it ]  [ enter cancel ]                             ║alue    
+        ║ y yes, do it  n/esc/enter cancel                             ║cross   
+        ╚══════════════════════════════════════════════════════════════╝stack   
+                         view)                                                  
   …                                                                             
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

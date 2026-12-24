@@ -8,7 +8,7 @@
            ╔═══════════════════════════════════════════════════════════════════╗
 > Who   ╔═ Grant an action ════════════════════════════════════════════╗     ▾ ║
         ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║═══════╝
-        ║                                                              ║le      
+        ║                                                              ║the role
         ║ The stack has neither a backup nor a check set up.           ║        
         ║ The grant does not expire.                                   ║───────╮
   Action║ $ sudo qhost grant add --confirm --output json -- ada        ║     ▾ │

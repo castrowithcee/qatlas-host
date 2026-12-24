@@ -3,11 +3,11 @@
   ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────────────╮
-│ Backups auf diesem Host sind an. Vor einem Lauf, der │
-│ einen Stack ändert, werden seine Daten gesichert.    │
-│ Ein Stack kann seine Backups im Formular Backup      │
-│ ╔═ Backups auf diesem Host ════════════════════════╗ │
-╰─║ ⚠ Die Backups aller Stacks auf diesem Host       ║─╯
+│ Backups auf diesem Host sind an, und die Daten eines │
+│ Stacks werden gesichert, bevor ein Lauf ihn ändert.  │
+╰──────────────────────────────────────────────────────╯
+  ╔═ Backups auf diesem Host ════════════════════════╗  
+  ║ ⚠ Die Backups aller Stacks auf diesem Host       ║  
   ║   ausschalten?                                   ║  
   ║                                                  ║  
   ║ Dann wird vor keinem Lauf eines Stacks auf       ║  

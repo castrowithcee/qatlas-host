@@ -7,7 +7,7 @@
          ╔═════════════════════════════════════════════════════════════════════╗
 > Engine ║ rootless:alice (2 containers of the folder run here)              ▾ ║
          ╚═════════════════════════════════════════════════════════════════════╝
-         preselected is the engine where containers of the folder run; the      
+         preselected is the engine where containers of the folder run. The      
          folder is inspected again for another one                              
                                                                                 
                                                                                 

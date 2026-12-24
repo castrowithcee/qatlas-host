@@ -148,7 +148,7 @@ func TestRoutesListsOwnRoutesAndThoseFromLabelsWithTheirState(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{
 		i18n.English: {"Recipes", "Routes", "STATE", "app.example.org", "service web of stack shop, port 8080", "made by the proxy", "Let's Encrypt",
 			"wiki.example.org", "labels of wiki/web", "active", "not active", "cannot check", "replaced", "could not be read", "add route", "remove route",
-			"Your compose files are never changed"},
+			"Qatlas Host leaves them alone"},
 		i18n.German: {"Rezepte", "Routen", "STAND", "Dienst web von Stack shop, Port 8080", "vom Proxy erzeugt", "Labels von legacy/web", "nicht aktiv",
 			"nicht prüfbar", "ersetzt", "Route anlegen"},
 	} {

@@ -12,8 +12,8 @@
 │ control/.ssh/authorized_keys, /var/lib/qhost-control-                        │
 │ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts        │
 │ (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von     │
-│ qhost, nie ein Geheimnis) und die Liste der installierten Pakete. Von        │
-│ /usr/local fehlen die Dateien von qhost.                                     │
+│ Qatlas Host, nie ein Geheimnis) und die Liste der installierten Pakete. Von  │
+│ /usr/local fehlen die Dateien von Qatlas Host.                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   Noch kein Stand gelistet. Die Liste füllt sich nach einem Lauf.               
                                                                                 

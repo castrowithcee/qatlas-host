@@ -11,7 +11,7 @@
         ╔══════════════════════════════════════════════════════════════════════╗
 > Files ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, com… ║
         ╚══════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder; empty uses the files      
+        in merge order, relative to the stack folder. Empty uses the files      
         Compose finds itself                                                    
         [!] A stack has at most 16 compose files. - Correct the field.          
                                                                                 
