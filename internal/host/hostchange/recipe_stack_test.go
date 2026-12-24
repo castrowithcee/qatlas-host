@@ -32,6 +32,11 @@ type fakeStacks struct {
 	joins     []string
 	joinState string
 	joinErr   error
+	// history holds what was committed at each commit that Committed named.
+	history []map[string]string
+	// noCommitted, noRestore and noIdle are the errors of Committed, Restore and Idle; idle counts the calls of Idle.
+	noCommitted, noRestore, noIdle error
+	idle                           int
 }
 
 var currentFake *fakeStacks
@@ -105,8 +110,8 @@ func (f *fakeStacks) Commit(ctx context.Context, root string, files []string, co
 	return nil
 }
 
-// Stop refuses a stack with uncommitted changes, as the deploy service does: it skips such a stack.
-func (f *fakeStacks) Stop(ctx context.Context, name string) error {
+// dirty lists the changes of the stack that are not committed, which keep it out of every run.
+func (f *fakeStacks) dirty(name string) []string {
 	var files []string
 	entries, _ := os.ReadDir(filepath.Join(f.root, name))
 	for _, e := range entries {
@@ -115,9 +120,17 @@ func (f *fakeStacks) Stop(ctx context.Context, name string) error {
 		}
 	}
 	for p := range f.committed {
-		files = append(files, p)
+		if strings.HasPrefix(p, name+"/") {
+			files = append(files, p)
+		}
 	}
-	if changed, _ := f.Changed(ctx, f.root, files); len(changed) > 0 {
+	changed, _ := f.Changed(context.Background(), f.root, files)
+	return changed
+}
+
+// Stop refuses a stack with uncommitted changes, as the deploy service does: it skips such a stack.
+func (f *fakeStacks) Stop(_ context.Context, name string) error {
+	if len(f.dirty(name)) > 0 {
 		return errors.New("the stack has local changes in the working copy and is skipped")
 	}
 	f.stopped = append(f.stopped, name)
@@ -429,7 +442,8 @@ func TestEveryStackCommandBelongsToABlock(t *testing.T) {
 func TestStackStepsRefuseWrongArguments(t *testing.T) {
 	for _, argv := range [][]string{
 		{stepStackCommit}, {stepStackCommit, "demo-box"}, {stepStackCommit, "demo-box", "../x"}, {stepStackCommit, "Bad Name", "a"},
-		{stepStackStop, "demo-box", "a"}, {stepStackStop}, {stepStackStart, "demo-box", "a"}, {stepStackStart},
+		{stepStackHold}, {stepStackHold, "demo-box", "a"}, {stepStackHold, "../x"}, {stepStackRestore, "demo-box", strings.Repeat("a", 40)},
+		{stepStackRestore, "demo-box", "main", "a"}, {stepStackRestore, "demo-box", strings.Repeat("a", 40), "../x"}, {stepStackStop, "demo-box", "a"}, {stepStackStop}, {stepStackStart, "demo-box", "a"}, {stepStackStart},
 	} {
 		if err := runStackStep(Command{Argv: argv, Builtin: true}); err == nil || errors.Is(err, errNoStackService) {
 			t.Errorf("%v: %v", argv, err)

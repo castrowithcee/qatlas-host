@@ -39,7 +39,7 @@ func commandStates() []commandState {
 	for area, backend := range map[string]func() *fakeBackend{"settings": settingsBackend, "system": demoBackend} {
 		for _, page := range []int{1, 2} {
 			keys := append([]string{"go:" + area, "up"}, slices.Repeat([]string{"right"}, page)...)
-			// The schedule page of Platform is a form: down gives it the text focus.
+			// The schedule page of Settings is a form: down gives it the text focus.
 			text := area == "settings" && page == 1
 			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "down"), text})
 		}
@@ -350,7 +350,7 @@ func TestShowBansOnlyOpens(t *testing.T) {
 
 // No command opens a main point of the tab line that no longer exists: a page is named after its area.
 func TestNoCommandNamesAFormerMainPoint(t *testing.T) {
-	former := []string{"stacks", "runs", "läufe", "containers", "container", "proposals", "vorschläge", "settings", "einstellungen", "system"}
+	former := []string{"stacks", "runs", "läufe", "containers", "container", "proposals", "vorschläge", "system"}
 	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
 		m := newTestModel(t, lang, demoBackend(), wideWidth, 30)
 		for _, c := range m.commands() {

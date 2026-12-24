@@ -200,7 +200,7 @@ acc_first_setup() {
 	tui_wait 'No stack folders yet' 10
 	acc 'deploy key generated through the interface and registered on the git server'
 
-	step 'Platform > Schedule: the maintenance window is moved away from now through the schedule'
+	step 'Settings > Schedule: the maintenance window is moved away from now through the schedule'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
 	tui_area platform/schedule
 	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus

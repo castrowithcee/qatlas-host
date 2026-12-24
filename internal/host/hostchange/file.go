@@ -41,7 +41,7 @@ const (
 func RegisterFileActions(r *Registry) error {
 	// The content comes in like a secret: only on standard input, never as an argument or in the journal. That
 	// also keeps the runner from repeating the write without its content when an undo has to be taken back.
-	if err := r.Register(Definition{ID: ActionFileWrite, WantsSecret: true, Plan: planFileWrite, Inverse: inverseFileWrite}); err != nil {
+	if err := r.Register(markedFile(Definition{ID: ActionFileWrite, WantsSecret: true, Plan: planFileWrite})); err != nil {
 		return err
 	}
 	if err := r.Register(Definition{ID: ActionFileCreateFolder, Plan: planCreateFolder, Inverse: inverseCreateFolder}); err != nil {
@@ -199,47 +199,75 @@ type fileState struct {
 	// somebody else wrote the file since, so that a restore leaves it.
 	Writes []byte `json:"writes,omitempty"`
 	Left   bool   `json:"left,omitempty"`
+	// Entry names what the change adds or drops in a state file of the VPN (vpnStateMade).
+	Entry string `json:"entry,omitempty"`
+	// Mark tells the content the change writes where that can be a secret. After then has no checksum in the journal.
+	Mark *contentMark `json:"mark,omitempty"`
 }
 
+// planFileWrite plans a write of a content that can be a secret; its action is a markedFile.
 func planFileWrite(args []string, content []byte) (Plan, error) {
-	return planFileWriteWith(args, content, captureFile)
-}
-
-// planFileWriteWith plans a write whose before-state comes from capture.
-func planFileWriteWith(args []string, content []byte, capture func(string) (fileState, error)) (Plan, error) {
-	path, system, err := fileTarget(ActionFileWrite, args, "a wrong file there can stop services or keep the host from starting")
+	plan, state, err := planWrite(args, content, captureFile)
 	if err != nil {
 		return Plan{}, err
 	}
+	capture := plan.Capture
+	plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
+		if _, err := capture(ctx); err != nil {
+			return nil, err
+		}
+		state.Writes = nil
+		if err := state.setMark(ctx, bytes.NewReader(content), int64(len(content))); err != nil {
+			return nil, err
+		}
+		return state.journaled()
+	}
+	plan.Seal = func(ctx context.Context) (json.RawMessage, error) { return state.sealMarked(ctx) }
+	return plan, nil
+}
+
+// planFileWriteWith plans a write of a content without a secret, whose before-state comes from capture; its action is a
+// plainFile.
+func planFileWriteWith(args []string, content []byte, capture func(string) (fileState, error)) (Plan, error) {
+	plan, _, err := planWrite(args, content, capture)
+	return plan, err
+}
+
+func planWrite(args []string, content []byte, capture func(string) (fileState, error)) (Plan, *fileState, error) {
+	path, system, err := fileTarget(ActionFileWrite, args, "a wrong file there can stop services or keep the host from starting")
+	if err != nil {
+		return Plan{}, nil, err
+	}
 	if len(content) > MaxFileContent {
-		return Plan{}, Argf("the content is larger than %d bytes", MaxFileContent)
+		return Plan{}, nil, Argf("the content is larger than %d bytes", MaxFileContent)
 	}
 	if !isText(content) {
-		return Plan{}, Argf("the content is binary (a NUL byte or no valid UTF-8); only text files are written")
+		return Plan{}, nil, Argf("the content is binary (a NUL byte or no valid UTF-8); only text files are written")
 	}
 	input, err := json.Marshal(writeInput{Content: content})
 	if err != nil {
-		return Plan{}, err
+		return Plan{}, nil, err
 	}
 	sentence := fmt.Sprintf("Write the given content to %s in place: an existing file keeps its inode, owner, group and "+
 		"permissions, a new file gets the owner and group of its folder.", path)
 	if system {
 		sentence += systemSentence
 	}
-	var state fileState
+	state := &fileState{}
 	return Plan{
 		Sentence: sentence,
 		Commands: []Command{{Argv: []string{stepFileWrite, path}, Builtin: true, Secret: input, SecretLabel: contentLabel}},
 		// A write in place can stop halfway; the inverse writes the previous content over any such state.
 		PartialSteps: true,
 		Redact:       [][]byte{content},
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			st, err := capture(path)
 			if err != nil {
 				return nil, err
 			}
-			state = st
-			return json.Marshal(st)
+			*state = st
+			state.writes(ctx, content)
+			return json.Marshal(state)
 		},
 		Seal: func(context.Context) (json.RawMessage, error) {
 			after, err := resultOf(path)
@@ -249,8 +277,8 @@ func planFileWriteWith(args []string, content []byte, capture func(string) (file
 			state.After = &after
 			return json.Marshal(state)
 		},
-		Check: func(context.Context) error { return checkWritten(state, content) },
-	}, nil
+		Check: func(context.Context) error { return checkWritten(*state, content) },
+	}, state, nil
 }
 
 // captureFile reads the file before the change. A file that is not text up to MaxFileContent is refused,
@@ -353,6 +381,7 @@ func inverseFileWrite(prev json.RawMessage) (Plan, error) {
 	if err := checkFileState(st); err != nil {
 		return Plan{}, err
 	}
+	st.Mark = nil // only Reveal and CutOff need it
 	input, err := json.Marshal(st)
 	if err != nil {
 		return Plan{}, err
@@ -378,15 +407,15 @@ func checkFileState(st fileState) error {
 	if m := st.Meta; m != nil && (m.UID < 0 || m.GID < 0 || m.Mode > 0o7777) {
 		return bad
 	}
-	if !st.After.usable() || (st.Wrote != "" && len(st.Wrote) != sha256.Size*2) {
+	if !st.Mark.usable() || !st.After.usable(st.Mark != nil) || (st.Wrote != "" && len(st.Wrote) != sha256.Size*2) {
 		return bad
 	}
 	return nil
 }
 
-// usable says that a recorded result, if there is one, tells which file it is.
-func (r *fileResult) usable() bool {
-	return r == nil || !r.Exists || (r.Meta != nil && len(r.SHA256) == sha256.Size*2)
+// usable says that a recorded result, if there is one, tells which file it is; marked allows it without a checksum.
+func (r *fileResult) usable(marked bool) bool {
+	return r == nil || !r.Exists || (r.Meta != nil && (len(r.SHA256) == sha256.Size*2 || marked && r.SHA256 == ""))
 }
 
 // folderCreateState is the journaled state of file.create-folder: the folder did not exist.

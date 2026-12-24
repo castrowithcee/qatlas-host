@@ -61,7 +61,7 @@ func TestNetworkAreaShowsTailscaleAndNetbirdSideBySide(t *testing.T) {
 	tailscaleMsg{st: recipe.TailscaleStatus{State: recipe.TailscaleNeedsLogin}}.applyTo(m)
 	netbirdMsg{st: recipe.NetbirdStatus{State: recipe.NetbirdWaiting, Led: true}}.applyTo(m)
 	m.enter(areaNetwork)
-	contains(t, m, "Tailscale", "not signed in", "NetBird", "not connected")
+	contains(t, m, "Tailscale", "has not joined a network yet", "NetBird", "not connected")
 	// NetBird going away leaves Tailscale's panel and the area
 	netbirdMsg{st: recipe.NetbirdStatus{State: recipe.NetbirdAbsent}}.applyTo(m)
 	if !hasArea(m) || strings.Contains(m.render(), "not connected") {

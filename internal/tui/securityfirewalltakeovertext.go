@@ -6,7 +6,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textFwTakeover         kittui.TextID = "fw.takeover"
 	textFwTakeReady        kittui.TextID = "fw.take.ready"
-	textFwTakeBlocked      kittui.TextID = "fw.take.blocked"
 	textFwTakeUnclear      kittui.TextID = "fw.take.unclear"
 	textFwTakeAbort        kittui.TextID = "fw.take.abort"
 	textFwTakeHow          kittui.TextID = "fw.take.how"
@@ -64,7 +63,6 @@ func firewallTakeoverEnglish() map[kittui.TextID]string {
 	return withTakeCodes(takeCodeEnglish, map[kittui.TextID]string{
 		textFwTakeover:    "Taking the firewall over into ufw",
 		textFwTakeReady:   "every rule can be taken over",
-		textFwTakeBlocked: "cannot be taken over",
 		textFwTakeUnclear: "cannot be taken over: %s",
 		textFwTakeAbort: "Qatlas Host does not take this firewall over, because it would have to guess what the rules above mean. Nothing was changed. " +
 			"Change those rules yourself, or keep the firewall as it is: Qatlas Host then only assesses it.",
@@ -89,7 +87,6 @@ func firewallTakeoverGerman() map[kittui.TextID]string {
 	return withTakeCodes(takeCodeGerman, map[kittui.TextID]string{
 		textFwTakeover:    "Firewall nach ufw übernehmen",
 		textFwTakeReady:   "jede Regel lässt sich übernehmen",
-		textFwTakeBlocked: "nicht übernehmbar",
 		textFwTakeUnclear: "nicht übernehmbar: %s",
 		textFwTakeAbort: "Qatlas Host übernimmt diese Firewall nicht, weil es raten müsste, was die Regeln oben bedeuten. Es wurde nichts geändert. " +
 			"Ändere diese Regeln selbst oder lass die Firewall, wie sie ist: Qatlas Host bewertet sie dann nur.",

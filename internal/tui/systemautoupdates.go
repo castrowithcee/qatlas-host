@@ -4,8 +4,10 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -96,78 +98,81 @@ func (m *Model) rebootWord(on bool) string {
 	return m.text.Lookup(textAutoRebootOff)
 }
 
-// autoLines describes what was found: who runs the automatic updates, with what was set before where qhost did not
-// set it, and the time of their place.
+// autoLines is what was found in one sentence, and a second one while the schedule cannot be read.
 func (m *Model) autoLines(width int) []string {
 	t, p := m.text, m.sys.upd.auto
-	a := p.auto
-	var out []string
-	add := func(style kittui.TextStyle, id kittui.TextID, args ...any) {
-		out = append(out, m.wrapped(detailMargin, style, t.Lookup(id, args...), width)...)
+	line := func(style kittui.TextStyle, text string) string { return m.line(detailMargin, style, text, width) }
+	switch {
+	case p.err != nil:
+		return m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textAutoFailed, p.err.Error()), width)
+	case !p.auto.Supported:
+		return []string{line(kittui.StyleText, t.Lookup(textAutoNone))}
 	}
-	out = append(out, m.line(detailMargin, kittui.StyleActive, t.Lookup(textAutoHead), width))
-	if p.err != nil {
-		add(kittui.StyleFail, textAutoFailed, p.err.Error())
-		return append(out, "")
-	}
-	if !a.Supported {
-		add(kittui.StyleText, textAutoNone)
-		return append(out, "")
-	}
-	own := a.Own != nil
 	found := m.autoFound()
-	add(found.style, found.full, found.args...)
-	if !own && a.Installed {
-		add(kittui.StyleHint, textAutoBefore, m.periodicWord(a), m.runTimer(a).Unit, m.timerWord(m.runTimer(a)))
-	}
-	if place, ok := p.autoPlace(); ok {
-		id := textAutoTimeWill
-		if own {
-			id = textAutoTime
+	place, placed := p.autoPlace()
+	text := t.Lookup(found.short, found.shortArgs...)
+	if a := p.auto; a.Own != nil && a.Active && placed {
+		days := m.dayPhrase(place.Days)
+		text = t.Lookup(textAutoLineOwn, m.selectWord(a.Own.Select), days, place.Start, p.sched.Zone, m.restartWord(a.Own.Reboot))
+		if detailMargin+lipgloss.Width(text) > width {
+			text = t.Lookup(textAutoLineOwnShort, days, place.Start, p.sched.Zone)
 		}
-		add(kittui.StyleText, id, m.dayList(place.Days), place.Start, p.sched.Zone)
-	} else {
-		add(kittui.StyleWarn, textAutoNoPlace, p.sched.Problem)
 	}
-	return append(out, "")
+	out := []string{line(found.style, text)}
+	if !placed {
+		out = append(out, line(kittui.StyleWarn, t.Lookup(textAutoNoPlace, p.sched.Problem)))
+	}
+	return out
 }
 
-// autoState is what was found, as the sentence of the full block and the short words of the compact one.
+// autoLead is everything found, for the form of the automatic updates: the state, the time of their place and what
+// was set before where qhost did not set it.
+func (m *Model) autoLead() kittui.TextID {
+	t, p := m.text, m.sys.upd.auto
+	a, found := p.auto, m.autoFound()
+	parts := []string{t.Lookup(found.full, found.args...)}
+	if place, ok := p.autoPlace(); ok {
+		id := textAutoTimeWill
+		if a.Own != nil {
+			id = textAutoTime
+		}
+		parts = append(parts, t.Lookup(id, m.dayPhrase(place.Days), place.Start, p.sched.Zone))
+	}
+	if a.Own == nil && a.Installed {
+		parts = append(parts, t.Lookup(textAutoBefore, m.periodicWord(a), m.runTimer(a).Unit, m.timerWord(m.runTimer(a))))
+	}
+	return dataLabel(kittui.Escape(strings.Join(parts, " ")))
+}
+
+// autoState is what was found, as the line of the page and the sentences of the form.
 type autoState struct {
-	full, short kittui.TextID
-	style       kittui.TextStyle
-	args        []any
+	short, full     kittui.TextID
+	style           kittui.TextStyle
+	shortArgs, args []any
 }
 
 // autoFound tells who runs the automatic updates of a host that supports them.
 func (m *Model) autoFound() autoState {
 	a := m.sys.upd.auto.auto
+	pkg := []any{a.Package}
 	switch {
 	case a.Own != nil && a.Active:
-		return autoState{textAutoOwn, textAutoStOwn, kittui.StyleText, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
+		return autoState{textAutoStOwn, textAutoOwn, kittui.StyleText, nil, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
 	case a.Own != nil:
-		return autoState{textAutoOwnOff, textAutoStOwnOff, kittui.StyleWarn, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
+		return autoState{textAutoStOwnOff, textAutoOwnOff, kittui.StyleWarn, nil, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
 	case !a.Installed:
-		return autoState{textAutoMissing, textAutoStMissing, kittui.StyleText, []any{a.Package}}
+		return autoState{textAutoStMissing, textAutoMissing, kittui.StyleText, nil, pkg}
 	case a.Active:
-		return autoState{textAutoForeign, textAutoStForeign, kittui.StyleText, []any{a.Package}}
+		return autoState{textAutoStForeign, textAutoForeign, kittui.StyleText, pkg, pkg}
 	}
-	return autoState{textAutoIdle, textAutoStIdle, kittui.StyleText, []any{a.Package}}
+	return autoState{textAutoStIdle, textAutoIdle, kittui.StyleText, nil, pkg}
 }
 
-// autoShort is the automatic updates in one sentence, for a page too low for the full block, so that the hint
-// about a needed restart above the list stays whole.
-func (m *Model) autoShort(width int) []string {
-	t, p := m.text, m.sys.upd.auto
-	if p.err != nil || !p.auto.Supported {
-		return m.autoLines(width)
+func (m *Model) restartWord(on bool) string {
+	if on {
+		return m.text.Lookup(textAutoRestartOn)
 	}
-	found := m.autoFound()
-	line := t.Lookup(textAutoShortNoPlace, t.Lookup(found.short))
-	if place, ok := p.autoPlace(); ok {
-		line = t.Lookup(textAutoShort, t.Lookup(found.short), m.dayList(place.Days), place.Start, p.sched.Zone)
-	}
-	return append(m.wrapped(detailMargin, found.style, line, width), "")
+	return m.text.Lookup(textAutoRestartOff)
 }
 
 // runTimer is the timer that starts the run, the last of the timers the backend lists. Where that one does not
@@ -240,7 +245,7 @@ func (m *Model) openAutoForm() tea.Cmd {
 	if form == nil {
 		return nil
 	}
-	form.form.SetLead(textLeadAuto)
+	form.form.SetLead(m.autoLead())
 	return m.openForm(form)
 }
 
@@ -248,7 +253,7 @@ func (m *Model) openAutoForm() tea.Cmd {
 // or keeps.
 func (m *Model) autoAskLead(auto pkgmgr.AutoUpdates, place SchedulePlace, req hostchange.AutoSetupRequest) []kittui.DialogLine {
 	t := m.text
-	lead := []kittui.DialogLine{{Text: t.Lookup(textAskAutoWhen, m.dayList(place.Days), place.Start, req.Zone)},
+	lead := []kittui.DialogLine{{Text: t.Lookup(textAskAutoWhen, m.dayPhrase(place.Days), place.Start, req.Zone)},
 		{Text: t.Lookup(textAskAutoFiles)}}
 	for _, path := range pkgmgr.AutoPathsOf(auto.Backend) {
 		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: path, Style: kittui.StyleHint})

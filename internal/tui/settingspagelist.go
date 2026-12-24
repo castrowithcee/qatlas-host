@@ -25,7 +25,7 @@ type settingsEntry struct {
 	title kittui.TextID
 }
 
-// settingsPages are the pages in the order of their sub-tabs under Deployment and Platform, with the text of their
+// settingsPages are the pages in the order of their sub-tabs under Deployment and Settings, with the text of their
 // title.
 var settingsPages = []settingsEntry{
 	{pageGeneral, textPageGeneral},

@@ -64,7 +64,7 @@ func TestTheWholeWay(t *testing.T) {
 	backup := "an invented backup key"
 	host := pairclienttest.StartInvited(t, "office", backup)
 	u := person{t, start(t, english, testConfig(t, english, dir, nil))}
-	u.sees("Set up a control station for this user", "one central control station on a server", "Platform")
+	u.sees("Set up a control station for this user", "one central control station on a server", "Settings")
 	u.misses("Overview", "Backups", "Deployment")
 
 	u.p.Press("enter")
@@ -299,7 +299,7 @@ func TestSettingsOfTheDevice(t *testing.T) {
 	if len(saved) != 1 || saved[0].Language != uiprefs.LanguageGerman || saved[0].Start != "deployment" || saved[0].UsageLine {
 		t.Fatalf("saved %+v", saved)
 	}
-	u.sees("Die Einstellungen sind gespeichert", "Plattform")
+	u.sees("Die Einstellungen sind gespeichert", "Einstellungen")
 }
 
 func TestTheWayToTheHostIsOfferedOnlyWhereItLeadsSomewhere(t *testing.T) {
@@ -318,7 +318,7 @@ func TestTheWayToTheHostIsOfferedOnlyWhereItLeadsSomewhere(t *testing.T) {
 	}
 }
 
-func TestEveryFormOfTheNavigationLeadsToThePlatform(t *testing.T) {
+func TestEveryFormOfTheNavigationLeadsToTheSettings(t *testing.T) {
 	schema, err := PrefsSchema()
 	if err != nil {
 		t.Fatal(err)
@@ -326,7 +326,7 @@ func TestEveryFormOfTheNavigationLeadsToThePlatform(t *testing.T) {
 	for _, form := range schema.Navigations {
 		c := testConfig(t, english, t.TempDir(), demoStation())
 		c.Prefs.Navigation = form
-		for name, keys := range map[string][]string{"menu": {"m", "down", "down", "enter"}, "command": {":", "p", "l", "a", "t", "enter"}} {
+		for name, keys := range map[string][]string{"menu": {"m", "down", "down", "enter"}, "command": {":", "s", "e", "t", "t", "enter"}} {
 			u := person{t, start(t, english, c)}
 			u.p.Press(keys...)
 			if u.model().area != areaPlatform || u.model().windows.Active() {

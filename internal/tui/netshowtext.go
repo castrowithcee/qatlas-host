@@ -20,8 +20,6 @@ const (
 	textNSPublicOff     kittui.TextID = "netshow.public.off"
 	textNSPublicOn      kittui.TextID = "netshow.public.on"
 	textNSPublicFailed  kittui.TextID = "netshow.public.failed"
-	textNSStOff         kittui.TextID = "netshow.public.stoff"
-	textNSStOn          kittui.TextID = "netshow.public.ston"
 	textNSDomains       kittui.TextID = "netshow.domains"
 	textNSDomainsNote   kittui.TextID = "netshow.domains.note"
 	textNSEmpty         kittui.TextID = "netshow.domains.empty"
@@ -77,8 +75,6 @@ var netShowTexts = map[kittui.TextID][2]string{
 	textNSRouteDefault: {"everything else goes via %s on %s", "alles andere geht über %s auf %s"},
 	textNSRoute:        {"%s on %s", "%s auf %s"},
 	textNSPublic:       {"Public address", "Öffentliche Adresse"},
-	textNSStOff:        {"not asked", "nicht abgefragt"},
-	textNSStOn:         {"asked", "abgefragt"},
 	textNSPublicOff: {
 		"Qatlas Host does not ask for the public address, so nothing leaves this host for it. The DNS check then compares the records with the addresses of the interfaces only, " +
 			"which is not enough behind a router with NAT. The key below turns the lookup on after a question.",

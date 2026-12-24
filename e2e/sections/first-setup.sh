@@ -191,7 +191,7 @@ scenario_tui_setup() {
 	tui_wait "registry.$tui_registry_host" 10
 	qd credential list | grep -q "registry.$tui_registry_host" || fail "the credential is not stored: $(qd credential list)"
 
-	step 'Platform > Schedule: the maintenance window is moved away from now through the schedule'
+	step 'Settings > Schedule: the maintenance window is moved away from now through the schedule'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
 	tui_area platform/schedule
 	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
@@ -827,7 +827,7 @@ scenario_tui_check() {
 	tui_send Enter
 	tui_send Escape
 
-	step 'Platform > Areas: hides Deployment and shows it again, and hiding stops and removes nothing'
+	step 'Settings > Areas: hides Deployment and shows it again, and hiding stops and removes nothing'
 	# The host has a deploy service and no file, so Deployment is shown by default; only root writes the file.
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "default"' >/dev/null ||
 		fail "area show does not say on by default: $(qd area show)"

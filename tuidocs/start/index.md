@@ -5,7 +5,7 @@ keywords: [areas, help, search]
 ---
 # Welcome
 
-The interface has a main point for each job on the host. Deployment and Control appear only while their area is switched on: Deployment under Platform > Areas, Control with `sudo qhost area on control`. All others are always there.
+The interface has a main point for each job on the host. Deployment and Control appear only while their area is switched on: Deployment under Settings > Areas, Control with `sudo qhost area on control`. All others are always there.
 
 - Overview shows how the host is doing.
 - Host manages the machine: users, groups, folders, services, updates, its journal of changes and the control stations that may reach it.
@@ -16,14 +16,14 @@ The interface has a main point for each job on the host. Deployment and Control 
 - Network shows your own VPN, the VPN clients and the addresses of the host.
 - Deployment rolls out the stacks: stacks, changes to commit, runs, containers and proposals, then the settings of the deploy service.
 - Control shows the hosts this host is coupled to, when it is a control station.
-- Platform holds what applies to the whole host and this device, such as language, schedule, storage and areas.
+- Settings holds what applies to the whole host and this device, such as language, schedule, storage and areas.
 
-- {left} and {right} on the tab line switch between the main points. {command} and the name of a main point opens it. Every command is either `go`, which only opens something such as a main point, a sub-tab or a view, or `do`, which triggers or switches something. The prefix is optional when you type: `go ` or `do ` before the text limits the list to that kind, and the bare name finds as before. `go` also opens every sub-tab from any screen, such as `go deployment credentials`, `go host users` or `go platform general`.
+- {left} and {right} on the tab line switch between the main points. {command} and the name of a main point opens it. Every command is either `go`, which only opens something such as a main point, a sub-tab or a view, or `do`, which triggers or switches something. The prefix is optional when you type: `go ` or `do ` before the text limits the list to that kind, and the bare name finds as before. `go` also opens every sub-tab from any screen, such as `go deployment credentials`, `go host users` or `go settings general`.
 - The detail of a stack stands under Deployment > Stacks, with its pages as sections: {enter} opens it in Stacks, {stackdetail} in Containers and Runs.
 - {help} or {help.f9} opens the help of the screen. Back closes it and returns to the screen you left.
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all main points and their pages in every navigation form.
 
-The header shows the running version of qhost at the top right. A state beside it asks for a reaction, and a click on it opens the page where you deal with it. When a newer stable release exists, "<version> available" stands beside it, and a click on it starts the self-update like {update}. The interface looks for it at start and then at most once a day, in the background and without a message when it fails, has no network or is a development build. Turn the check off in Platform > General or with the environment variable `QHOST_NO_UPDATE_CHECK=1`, which wins.
+The header shows the running version of qhost at the top right. A state beside it asks for a reaction, and a click on it opens the page where you deal with it. When a newer stable release exists, "<version> available" stands beside it, and a click on it starts the self-update like {update}. The interface looks for it at start and then at most once a day, in the background and without a message when it fails, has no network or is a development build. Turn the check off in Settings > General or with the environment variable `QHOST_NO_UPDATE_CHECK=1`, which wins.
 
 {keys} or {keys.f4} opens the action overview. Under This screen it explains the keys of the screen in a sentence each, under Everywhere the keys that act on every screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.

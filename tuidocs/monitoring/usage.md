@@ -14,7 +14,7 @@ The load of the host in large charts, one value at a time: CPU, load, memory, sw
 
 Live values come with the tick of the usage line. The page keeps the last 20 minutes of them while the interface runs.
 
-The host service stores CPU, load, memory, swap and file systems, set under Platform > General. GPU and network show only live. Without that history the page shows the live values and {enter} leads to the setting.
+The host service stores CPU, load, memory, swap and file systems, set under Settings > General. GPU and network show only live. Without that history the page shows the live values and {enter} leads to the setting.
 
 The load is only measured by the host service. Without it the page shows no live load.
 

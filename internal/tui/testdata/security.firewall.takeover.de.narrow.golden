@@ -3,7 +3,7 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                           │
 │ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur  │
 │ Regeln: gelesen                                                              │
@@ -21,4 +21,4 @@
   Rückfrage. Schritt 1 schaltet ufw mit den Regeln oben ein, während nftables an
   bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und      
 [ n Firewall übernehmen ] [ e Port-Grund ] [ esc Zurück ] [ m Menü ]            
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  17/25

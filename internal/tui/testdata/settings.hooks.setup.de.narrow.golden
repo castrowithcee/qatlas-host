@@ -1,8 +1,8 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
 > ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
 ────────────────────────────────────────────────────────
-╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
+╭─ Webhooks ───────────────────────────────────────────╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ lässt den Aufruf einer geheimen Adresse qhost sofort │
 │ ╔═ Webhook-Empfänger ══════════════════════════════╗ │

@@ -101,6 +101,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 		control.SourceResolveCommand:     resolveHandler(eng),
 		control.SourceCommitMergeCommand: commitMergeHandler(eng),
 
+		control.SourceRestoreFilesCommand: restoreFilesHandler(eng),
 		control.SourceFollowRemoteCommand: followHandler(eng),
 		control.SourceFollowUndoCommand:   followUndoHandler(eng),
 		control.SourceMergeRemoteCommand:  mergeHandler(eng),

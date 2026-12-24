@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Umzug von web.example.org nach spare.example.org                                                                      
+                                                                                                                        
+  läuft, begonnen 10-28 09:00, umgezogen 1 von 3, offen 2                                                               
+                                                                                                                        
+  shop: umgezogen, läuft auf spare.example.org                                                                          
+                                                                                                                        
+  web: wartet auf die Freigabe des Exports auf web.example.org                                                          
+    Ein Admin von web.example.org gibt das dort unter Deployment, Vorschläge frei.                                      
+    Vergleiche vor der Freigabe mit dem Schlüssel-Fingerabdruck, den spare.example.org zu dieser Übergabe zeigt:        
+      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                                                                
+    Ab der Freigabe steht der Stack, bis sein Umzug vorbei ist.                                                         
+                                                                                                                        
+  blog: wartet, bis er an der Reihe ist                                                                                 
+                                                                                                                        
+  Außerhalb von Qatlas Host zu tun                                                                                      
+    shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host um: shop.example.org                           
+    shop: Wer ihn über eine Adresse von web.example.org erreicht, nutzt jetzt spare.example.org. Eine Firewall davor    
+    muss diese Ports durchlassen: tcp/443                                                                               
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ X Umzug abbrechen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    ↑/↓ Scrollen

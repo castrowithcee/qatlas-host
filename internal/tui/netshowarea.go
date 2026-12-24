@@ -197,9 +197,8 @@ func (m *Model) netShowPanels(width int) []string {
 
 func (m *Model) netPublicPanel(width int) []string {
 	t, p := m.text, m.ts.nw.rep.Public
-	state, body, style := textNSStOff, t.Lookup(textNSPublicOff), kittui.StyleText
+	body, style := t.Lookup(textNSPublicOff), kittui.StyleText
 	if p.Enabled {
-		state = textNSStOn
 		switch {
 		case p.Err != "":
 			body, style = t.Lookup(textNSPublicFailed, p.URL, p.Err), kittui.StyleWarn
@@ -207,7 +206,7 @@ func (m *Model) netPublicPanel(width int) []string {
 			body = t.Lookup(textNSPublicOn, p.Addr.String(), p.URL)
 		}
 	}
-	return m.framed(t.Lookup(textNSPublic), t.Lookup(state), width, 0, func(w int) []string {
+	return m.framed(t.Lookup(textNSPublic), "", width, 0, func(w int) []string {
 		return m.wrapped(detailIndent, style, body, w)
 	})
 }
