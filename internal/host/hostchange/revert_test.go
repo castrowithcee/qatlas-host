@@ -14,16 +14,17 @@ import (
 )
 
 type order struct {
-	id string
-	at time.Time
+	id     string
+	at     time.Time
+	stands bool
 }
 
 // withOrders lets the runner of the fixture order a revert and records each order; fail makes ordering fail.
 func withOrders(f *fixture, after time.Duration, fail error) *[]order {
 	var orders []order
 	f.runner.RevertAfter = after
-	f.runner.OrderRevert = func(_ context.Context, id string, at time.Time) error {
-		orders = append(orders, order{id, at})
+	f.runner.OrderRevert = func(_ context.Context, id string, at time.Time, stands bool) error {
+		orders = append(orders, order{id, at, stands})
 		return fail
 	}
 	return &orders
@@ -34,11 +35,11 @@ func TestRevertIsOrderedBeforeTheFirstCommandAndCountsFromTheEnd(t *testing.T) {
 	orders := withOrders(f, 10*time.Minute, nil)
 	order := f.runner.OrderRevert
 	var calls []int
-	f.runner.OrderRevert = func(ctx context.Context, id string, at time.Time) error {
+	f.runner.OrderRevert = func(ctx context.Context, id string, at time.Time, stands bool) error {
 		if calls = append(calls, len(f.w.calls)); len(calls) == 1 {
 			f.clock = f.clock.Add(time.Hour) // the change takes long
 		}
-		return order(ctx, id, at)
+		return order(ctx, id, at, stands)
 	}
 	res, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
 	if err != nil || res.Entry.Result != ResultApplied {
@@ -46,6 +47,9 @@ func TestRevertIsOrderedBeforeTheFirstCommandAndCountsFromTheEnd(t *testing.T) {
 	}
 	if !slices.Equal(calls, []int{0, 2}) || (*orders)[0].id != res.Entry.ID || (*orders)[1].id != res.Entry.ID {
 		t.Fatalf("orders %+v after %v commands for entry %s", *orders, calls, res.Entry.ID)
+	}
+	if (*orders)[0].stands || !(*orders)[1].stands {
+		t.Errorf("the order says that the change stands before it does, or not after it: %+v", *orders)
 	}
 	at := (*orders)[1].at
 	if at.Before(res.Entry.Time.Add(time.Hour+10*time.Minute)) || at.Nanosecond() != 0 || at.Location() != time.UTC {
@@ -93,8 +97,8 @@ func TestDeadlineThatCannotMoveTakesTheChangeBack(t *testing.T) {
 	f := newFixture(t, false)
 	orders := withOrders(f, 10*time.Minute, nil)
 	order := f.runner.OrderRevert
-	f.runner.OrderRevert = func(ctx context.Context, id string, at time.Time) error {
-		_ = order(ctx, id, at)
+	f.runner.OrderRevert = func(ctx context.Context, id string, at time.Time, stands bool) error {
+		_ = order(ctx, id, at, stands)
 		if len(*orders) > 1 {
 			return errors.New("systemctl failed")
 		}
@@ -306,7 +310,7 @@ func slowChange(t *testing.T, f *fixture) (goOn chan<- bool, done <-chan Result)
 	r := *f.runner
 	r.Exec, r.RevertAfter, r.Record = exec, 10*time.Minute, nil
 	r.Now = func() time.Time { clock = clock.Add(time.Second); return clock }
-	r.OrderRevert = func(context.Context, string, time.Time) error { clock = clock.Add(time.Hour); return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { clock = clock.Add(time.Hour); return nil }
 	results := make(chan Result, 1)
 	go func() {
 		defer close(results)

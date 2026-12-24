@@ -118,6 +118,8 @@ func (m *Model) overviewOpen() tea.Cmd {
 		}
 	}
 	switch {
+	case strings.HasPrefix(it.key, unfinishedKey):
+		m.sys.page = pageChanges
 	case it.key == rebootKey:
 		m.sys.page = pageUpdates
 	case strings.HasPrefix(it.key, resourcesKey):

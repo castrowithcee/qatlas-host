@@ -110,7 +110,7 @@ func newEnableFixture(t *testing.T, installed bool) (*enableWorld, *Runner) {
 		t.Fatal(err)
 	}
 	r.Registry, r.Exec = reg, w
-	r.OrderRevert = func(_ context.Context, _ string, at time.Time) error {
+	r.OrderRevert = func(_ context.Context, _ string, at time.Time, _ bool) error {
 		w.orders = append(w.orders, time.Until(at))
 		return nil
 	}
