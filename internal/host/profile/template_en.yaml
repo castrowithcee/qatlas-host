@@ -4,8 +4,7 @@
 #   qhost profile check <file>
 # Checking changes nothing on the host and needs no root.
 # Delete the entries you do not want. qhost compares "updates", "recipes" and "areas"
-# with the host, with sudo also "admin" and "ssh"; check reports every other valid entry
-# as "not-supported-yet".
+# with the host, with sudo also "admin", "ssh" and "firewall".
 
 # The version of this file format. Keep it as the first line.
 format: 1
@@ -29,7 +28,8 @@ ssh:
   # instead of the well-known 22.
   port: random
 
-# Which ports stay open. Everything else is closed.
+# Which ports stay open. Everything else is closed, except the ports of SSH and of the VPN
+# of qhost. Closing a port is always confirmed first.
 firewall:
   ports:
     - port: 443

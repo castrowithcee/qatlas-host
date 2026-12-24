@@ -11,7 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
-// The host service compares without root, so the administrator and SSH stay unread on the Profiles page. This action runs
+// The host service compares without root, so the administrator, SSH and the firewall stay unread on the Profiles page. This action runs
 // `sudo qhost profile compare`, which only reads, and shows its answer for every building block with the steps to match
 // the host. A change drops that answer: the page then shows what the host service reads until the action runs again.
 // Started as root, the page compares directly, see alertState.compareRoot.

@@ -12,7 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// A step such as ssh.port is taken back at its deadline unless a new login confirms it. The take-back needs the lock that
+// A step such as ssh.port or firewall.enable is taken back at its deadline unless a new login confirms it. The take-back needs the lock that
 // every change holds while it runs, so no step of a profile runs before such a change is confirmed or gone.
 
 // refuseBesideDeadline refuses the steps of a profile while a change of the host waits for its confirmation.

@@ -52,7 +52,7 @@ func newProfileWatch(cfg Config, now func() time.Time) *profileWatch {
 	w.env = profilehost.Env(pkgmgr.SystemEnv, func() (profilehost.Place, error) { return updatesPlace(cfg.Schedule) },
 		func() bool { return cfg.DeploySetUp != nil && cfg.DeploySetUp() },
 		profilehost.Areas{File: cmp.Or(cfg.areaFile, areas.FilePath), Present: cfg.DeployPresent},
-		func() *hostadmin.Host { return hostadmin.NewHost(false) }, profilehost.SSH{})
+		func() *hostadmin.Host { return hostadmin.NewHost(false) }, profilehost.SSH{}, profilehost.Firewall{})
 	return w
 }
 
@@ -124,7 +124,7 @@ func WireDrifts(drifts []profile.Drift) []control.ProfileDrift {
 	for i, d := range drifts {
 		steps := make([]control.ProfileStep, len(d.Steps))
 		for n, st := range d.Steps {
-			steps[n] = control.ProfileStep{Action: st.Action, Args: st.Args, Keys: st.Keys, Password: st.Password}
+			steps[n] = control.ProfileStep{Action: st.Action, Args: st.Args, Keys: st.Keys, Password: st.Password, Port: (*control.ProfilePort)(st.Port)}
 		}
 		out[i] = control.ProfileDrift{Block: d.Block, Layer: string(d.Layer), Status: string(d.Status), Message: d.Message, Steps: steps}
 	}

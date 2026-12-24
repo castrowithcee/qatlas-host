@@ -4,8 +4,7 @@
 #   qhost profile check <datei>
 # Das Prüfen ändert nichts am Host und braucht kein root.
 # Lösche die Einträge, die du nicht willst. qhost vergleicht "updates", "recipes" und
-# "areas" mit dem Host, mit sudo auch "admin" und "ssh". Jeden anderen gültigen Eintrag meldet
-# check als "not-supported-yet".
+# "areas" mit dem Host, mit sudo auch "admin", "ssh" und "firewall".
 
 # Die Version dieses Dateiformats. Als erste Zeile stehen lassen.
 format: 1
@@ -29,7 +28,8 @@ ssh:
   # sinnvollen Bereich statt des bekannten 22.
   port: random
 
-# Welche Ports offen bleiben. Alles andere ist geschlossen.
+# Welche Ports offen bleiben. Alles andere ist geschlossen, außer den Ports von SSH und des
+# VPN von qhost. Das Schließen eines Ports wird immer erst bestätigt.
 firewall:
   ports:
     - port: 443

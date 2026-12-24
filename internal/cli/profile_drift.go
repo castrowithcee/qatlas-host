@@ -38,10 +38,10 @@ func newProfileCompare(program *cobracli.Program) *cobra.Command {
 		Use:   "compare",
 		Short: "Show where this host differs from its assigned profiles",
 		Long: "compare reads the host and prints, for each building block of the wanted state, its layer and status: fits; differs, with\n" +
-			"what differs and the steps that would fix it; needs-root, when only root can read it; not-read, when reading failed; or\n" +
-			"not-supported-yet. A step is an action of the host with its arguments, as 'sudo qhost host apply' takes it and as a\n" +
-			"proposal can name it. A block that differs without a step is only shown: qhost has no action for it, or someone else\n" +
-			"leads that setup. The command changes nothing. Run it with sudo to compare the blocks that need root too. The host\n" +
+			"what differs and the steps that would fix it; needs-root, when only root can read it; or not-read, when reading failed. A\n" +
+			"step is an action of the host with its arguments, as 'sudo qhost host apply' takes it and as a proposal can name it. A\n" +
+			"block that differs without a step is only shown: qhost has no action for it, or someone else leads that setup. A block\n" +
+			"that fits can name what else is worth knowing, such as an open port that qhost never closes. The command changes nothing. Run it with sudo to compare the blocks that need root too. The host\n" +
 			"service makes the same comparison without root every 15 minutes for the Overview. A host without an assigned profile\n" +
 			"prints nothing.",
 		Args: cobra.NoArgs,
@@ -86,6 +86,9 @@ func stepValue(f output.Format, steps []profile.Step) any {
 		if s.Password {
 			step["password"] = true
 		}
+		if s.Port != nil {
+			step["port"] = portValue(*s.Port)
+		}
 		out[i] = step
 	}
 	return out
@@ -102,9 +105,10 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 			"rules, journal entry and undo as with 'qhost host apply'. The command shows every sentence and the exact commands first;\n" +
 			"without --confirm it stops there and changes nothing (exit code 2). A new administrator gets the initial password you\n" +
 			"enter before the first step runs, hidden at a terminal and twice, else one line of standard input each. The first step that does not stand ends the run, and\n" +
-			"the ones before it stay. A difference without a step is named and left as it is. A new port of SSH is taken back after\n" +
-			"10 minutes (--revert-after sets another time from 1m to 24h) unless a new login on it confirms it. The run ends at that\n" +
-			"step, and no other one runs while a change waits for its confirmation.",
+			"the ones before it stay. A difference without a step is named and left as it is. Every port that is closed is a step of its\n" +
+			"own, shown with its reason and what listens on it. A new port of SSH and a firewall that is turned on are taken back after\n" +
+			"10 minutes (--revert-after sets another time from 1m to 24h) unless a new login confirms them, for the port on that port.\n" +
+			"The run ends at that step, and no other one runs while a change waits for its confirmation.",
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile apply"); err != nil {
@@ -141,13 +145,14 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 			return runProfileSteps(c, program, secrets, steps, revertAfter)
 		},
 	}
-	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change of the SSH port back after this time unless a new login on the port confirms it (default 10m)")
+	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take a new SSH port or a firewall that is turned on back after this time unless a new login confirms it (default 10m)")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
 
-// shownOnly are the differences without a step that a block with steps can still hold.
-var shownOnly = []string{profile.RecipeByHand, profile.SSHStaysHardened, profile.SSHPortByHand}
+// shownOnly are the differences without a step and the notes that a block with steps can still hold.
+var shownOnly = append([]string{profile.RecipeByHand, profile.SSHStaysHardened, profile.SSHPortByHand, profile.FirewallByHand,
+	profile.FirewallExtraByHand, profile.FirewallSSHShut}, profile.FirewallNotes...)
 
 // nameUnplanned names what stays as it is, of every building block or only of block when it is not empty.
 func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
@@ -209,6 +214,7 @@ func runProfileSteps(c *cobra.Command, program *cobracli.Program, secrets *redac
 		for i, s := range steps {
 			result, id, problem := hostchange.ResultFailed, "", ""
 			plan, _ := previewStep(s) // Apply reports why a step cannot be planned
+			showStepPort(c.ErrOrStderr(), s)
 			runner.RevertAfter = stepDeadline(plan, revertAfter)
 			var entry hostchange.Entry
 			if res, err := runner.Apply(c.Context(), s.Action, s.Args, inputs[i]); err != nil {

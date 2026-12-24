@@ -10,8 +10,7 @@ import (
 	"strings"
 )
 
-// ListMeaning is how a list in the wanted state is read when it is compared with the host. A block with a list
-// follows it once it implements Planner.
+// ListMeaning is how a list in the wanted state is read when it is compared with the host.
 type ListMeaning string
 
 const (

@@ -147,6 +147,10 @@ func reasonCutHosts() map[string]func(t *testing.T) cutHost {
 			w, r := newReasonFixture(t, "plesk")
 			return voluntary(r, w.root, ActionFirewallReasonSet, "", "8443", "tcp", "panel of the demo host")
 		},
+		"firewall.reason-set, ufw": func(t *testing.T) cutHost {
+			w, r := newUFWReasonFixture(t)
+			return firewallCut(t, w, r, ActionFirewallReasonSet, "8443", "tcp", "panel of the demo host")
+		},
 		"firewall.reason-remove": func(t *testing.T) cutHost {
 			w, r := newReasonFixture(t, "plesk")
 			mkfile(t, w.path(hostfirewall.ReasonsFile), string(hostfirewall.ReasonsFileContent([]hostfirewall.PortReason{

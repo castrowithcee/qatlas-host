@@ -18,7 +18,7 @@ func noPackages() pkgmgr.Env {
 
 func TestTheUpdatesAreSetUpAtTheirPlaceOfTheSchedule(t *testing.T) {
 	place := Place{Days: []string{"tue", "wed"}, Start: 5*60 + 30, Zone: "UTC"}
-	e := Env(noPackages, func() (Place, error) { return place, nil }, nil, Areas{}, nil, SSH{})
+	e := Env(noPackages, func() (Place, error) { return place, nil }, nil, Areas{}, nil, SSH{}, Firewall{})
 	a, err := e.Updates(context.Background())
 	if err != nil || a.Supported {
 		t.Fatalf("%+v, %v", a, err)
@@ -40,7 +40,7 @@ func TestAnUnreadableSchedulePlansNothing(t *testing.T) {
 	for name, place := range map[string]func() (Place, error){
 		"none": nil, "unreadable": func() (Place, error) { return Place{}, errors.New("demo failure") },
 	} {
-		if step, err := Env(noPackages, place, nil, Areas{}, nil, SSH{}).SetUpUpdates(context.Background(), pkgmgr.AutoUpdates{Supported: true}); err == nil {
+		if step, err := Env(noPackages, place, nil, Areas{}, nil, SSH{}, Firewall{}).SetUpUpdates(context.Background(), pkgmgr.AutoUpdates{Supported: true}); err == nil {
 			t.Errorf("%s: planned %+v", name, step)
 		}
 	}

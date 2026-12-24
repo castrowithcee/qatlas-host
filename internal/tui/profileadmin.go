@@ -16,7 +16,7 @@ import (
 const formProfilePassword formKind = 997
 
 func profileStep(s control.ProfileStep) profile.Step {
-	return profile.Step{Action: s.Action, Args: s.Args, Keys: s.Keys, Password: s.Password}
+	return profile.Step{Action: s.Action, Args: s.Args, Keys: s.Keys, Password: s.Password, Port: (*profile.PortUse)(s.Port)}
 }
 
 // stepKeyLines names the user and each key of the step by comment and fingerprint.

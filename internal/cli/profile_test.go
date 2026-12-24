@@ -19,7 +19,7 @@ func TestProfileCheckComparesTheUpdatesWithTheHost(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, errOut := run(t, "profile", "check", file, "--output", "json")
-	if code != 0 || !strings.Contains(out, "differs") || !strings.Contains(out, "no package manager with automatic updates") || !strings.Contains(out, "not-supported-yet") {
+	if code != 0 || !strings.Contains(out, "differs") || !strings.Contains(out, "no package manager with automatic updates") || !strings.Contains(out, "needs-root") {
 		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
 	}
 }

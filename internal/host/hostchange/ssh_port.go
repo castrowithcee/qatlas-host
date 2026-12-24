@@ -330,7 +330,7 @@ func (c *sshPortChange) check(ctx context.Context) error {
 	if err := checkWritten(*c.st.Unit, c.unit); err != nil {
 		return err
 	}
-	listens, err := c.h.socketListens(ctx)
+	listens, err := c.h.socketListens(ctx, sshSocket)
 	if err != nil {
 		return err
 	}

@@ -4,7 +4,7 @@ package cli
 var profileShortHelp = map[string]string{
 	"profile": `A profile is a YAML file that says what a host should look like. Every file starts with the version of its format.
 
-- check reads a file or pasted text and says per entry whether it fits, differs from this host, does not fit the format, or is valid but not supported yet. Updates, recipes and purpose areas are compared with the host.
+- check reads a file or pasted text and says per entry whether it fits, differs from this host or does not fit the format. Updates, recipes and purpose areas are compared with the host, with sudo also the administrator, SSH and the firewall.
 - template prints a commented template to fill in, in English or German.
 - check and template use no network and no sudo, and nothing changes on the host.
 - assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
@@ -17,7 +17,7 @@ Example:
 
 	"profile check": `check reads a file, or standard input, and prints one line per entry.
 
-- fits: the entry is valid and, for updates, recipes and areas, with sudo also admin and ssh, this host is as it wants. differs: valid, but this host is not as it wants; the message says what differs. not-read: the state of the host could not be read. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but qhost cannot compare or apply it yet.
+- fits: the entry is valid and, for updates, recipes and areas, with sudo also admin, ssh and firewall, this host is as it wants. differs: valid, but this host is not as it wants; the message says what differs. not-read: the state of the host could not be read. needs-root: run the check with sudo. does-not-fit: the reason follows, without any value from the file.
 - A missing, unknown or newer format version refuses the whole file. Exit code 1 if an entry does not fit, 0 when the host only differs.
 - --setup reads the file as a one-time setup file that may hold the admin password in plain text. It is checked for its form only and never stored or printed.
 
@@ -74,7 +74,7 @@ Example:
 
 	"profile compare": `compare shows where this host differs from its assigned profiles.
 
-- One row per building block: the layer, the status, what differs and the change that fixes it. Statuses: fits, differs, needs-root, not-read, not-supported-yet.
+- One row per building block: the layer, the status, what differs and the change that fixes it. Statuses: fits, differs, needs-root, not-read. A row that fits can name what else is worth knowing.
 - A row that differs without a change is only shown: qhost has no action for it, or someone else leads that setup.
 - It changes nothing. Without sudo it leaves out what only root can read (needs-root). A host without an assigned profile prints nothing.
 
@@ -87,7 +87,8 @@ Examples:
 - It runs the changes that compare shows, all or only those of one building block, each with its own journal entry and undo.
 - It needs sudo and shows every sentence and command first; without --confirm it changes nothing (exit code 2).
 - The first change that does not stand ends the run; the ones before it stay.
-- A new SSH port is taken back after 10 minutes (--revert-after sets another time) unless you confirm it from a new login on that port. The run ends there, and no other change of the profile runs until then.
+- Every port that the profile does not name is closed in a step of its own, shown with its reason and what listens on it. The ports of SSH and of the VPN of qhost are never closed.
+- A new SSH port and a firewall that is turned on are taken back after 10 minutes (--revert-after sets another time) unless you confirm them from a new login, for the port on that port. The run ends there, and no other change of the profile runs until then.
 
 Examples:
   sudo qhost profile apply
