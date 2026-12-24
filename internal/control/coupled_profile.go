@@ -14,9 +14,9 @@ const ControlProfileProposeCommand = "control.profile.propose"
 // ControlProfileTimeout is how long a client should wait for the command above, as RekeyTimeout.
 const ControlProfileTimeout = RekeyTimeout
 
-// ProfileProposeMaxBytes bounds the JSON of ProfileProposeArgs, which has to fit into one request with its frame. The
-// proposal to a host is smaller, so it stays below ProposalMaxBytes.
-const ProfileProposeMaxBytes = MaxRequestBytes - 1<<10
+// ProfileProposeMaxBytes bounds the JSON of ProfileProposeArgs. The proposal to a host is smaller, so it stays below
+// ProposalMaxBytes, the most a host takes.
+const ProfileProposeMaxBytes = ProposalMaxBytes - 1<<10
 
 // ProfileProposeArgs is the profile and the hosts it goes to: either Hosts, as HostEntry.Name, or Group, the empty name
 // for those without one. Without Confirm no host gets the profile, each is only asked whether it takes one. It has no
