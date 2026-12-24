@@ -9,8 +9,8 @@
         ║ ⚠ Ist der alte Server endgültig ausgeschaltet?               ║        
         ║                                                              ║        
         ║ Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-    ║        
-        ║ Schlüsseln stören einander. qhost kann es nicht prüfen und   ║        
-        ║ merkt sich nur deine Antwort.                                ║        
+        ║ Schlüsseln stören einander. Qatlas Host kann es nicht prüfen ║        
+        ║ und merkt sich nur deine Antwort.                            ║        
         ║ $ sudo qhost backup restore-host done old-server-off         ║        
         ║   --output json                                              ║        
         ║                                                              ║        

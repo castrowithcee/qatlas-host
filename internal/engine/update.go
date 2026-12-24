@@ -175,7 +175,7 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 // updatable reads the stack from the working copy and refuses it when it or the working copy has local
 // changes. It returns the stack and the working copy's HEAD. The caller holds the working-copy lock.
 func (e *Engine) updatable(ctx context.Context, b Binding, name string) (stacks.Stack, string, error) {
-	list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
+	list, loadErr := e.LoadStacks(b.Dir) // before the status, as in poll
 	changes, err := b.Copy.Status(ctx)
 	if err != nil {
 		return stacks.Stack{}, "", err

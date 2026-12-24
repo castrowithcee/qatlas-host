@@ -1,0 +1,30 @@
+◆ Qatlas Host                                                                                                     v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+> ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Instanz: system                                                                                                       
+╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Diese Version des Deploy-Dienstes hat keine Grenzen zum Einstellen.                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ rootless:alice ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Stacks insgesamt: höchstens 256 (Voreinstellung 256, höchster Wert 2000)                                             │
+│ Neue Stacks auf einmal: höchstens 10 (Voreinstellung 10, höchster Wert 2000)                                         │
+│ bekannte Stacks: 20                                                                                                  │
+│ ⚠ 12 neue Stacks sind angehalten. Entscheide darüber in Deployment > Stacks.                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Überschreiten neue Stacks aus Git eine Grenze, startet keiner davon, bis du entscheidest. Bekannte Stacks laufen    
+    weiter.                                                                                                             
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ I Instanz ] [ ← vorherige Seite ] [ → nächste Seite ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]         
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

@@ -1,5 +1,5 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
   web.example.org                                       
                                                         
@@ -31,14 +31,14 @@
 │ shop  gestört                                        │
 │   direkt: neu starten, Container neu starten, auf    │
 │   Updates prüfen, aktualisieren                      │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
 │   letzter Lauf: failed 10-28 03:05                   │
 │ web  läuft                                           │
-│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28    │
 │   03:05                                              │
 │ blog  rootless:alice  pausiert                       │
 │ mail  rootless:alice  gesperrt                       │
 │   4.1                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
-[ ? Hilfe ] [ k Aktionen ]                         40/96
+[ ? Hilfe ] [ k Aktionen ]                         40/95

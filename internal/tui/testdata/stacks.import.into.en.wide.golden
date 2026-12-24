@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Does the stack demo-stack go on, into the folder /srv/stacks-example/demo-stack, once you have read what it may do  
     on this host?                                                                                                       
@@ -11,7 +11,7 @@
     Stack demo-stack, folder /srv/stacks-example/demo-stack                                                             
     The folder joins the source /srv/stacks-example in one commit, which is pushed to                                   
     ssh://git.example.test/ops/stacks.git.                                                                              
-    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by qhost v1.2.3 on amd64.               
+    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas Host v1.2.3 on amd64.         
     The stack stood still while it was exported.                                                                        
     SHA-256 of the file: abababababababababababababababababababababababababababababababab                               
                                                                                                                         

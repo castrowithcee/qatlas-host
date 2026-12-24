@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -185,7 +186,8 @@ func (k *Checker) Check(ctx context.Context, st stacks.Stack, log Logger) error 
 	return nil
 }
 
-func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logger) error {
+// checkContainers waits until the containers of the stack but those with the IDs off are up.
+func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logger, off ...string) error {
 	deadline := k.now().Add(orDefault(k.Deadline, DefaultContainerDeadline))
 	var ready time.Duration
 	if st.Rules != nil && st.Rules.Check.HTTP != nil {
@@ -196,6 +198,11 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 		cs, err := k.Exec.Ps(ctx, st, log)
 		if err != nil {
 			return err
+		}
+		all := len(cs)
+		if cs = slices.DeleteFunc(cs, func(c Container) bool { return slices.Contains(off, c.ID) }); len(cs) == 0 && all > 0 {
+			log.Printf("containers: all of them are left off")
+			return nil
 		}
 		ready, fatal, summary := judge(cs)
 		log.Printf("containers: %s", summary)

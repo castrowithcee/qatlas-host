@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   web.example.org                                                                                                       
                                                                                                                         
@@ -28,7 +28,7 @@
 │ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Dieser Host meldet seine Stacks nicht. Aktualisiere qhost dort, um sie zu sehen.                                     │
+│ Dieser Host meldet seine Stacks nicht. Aktualisiere Qatlas Host dort, um sie zu sehen.                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │

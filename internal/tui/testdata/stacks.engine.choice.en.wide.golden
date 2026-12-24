@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Add a stack folder                                                                                                    
                                                                                                                         
          ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Engine ║ rootless:alice (2 containers of the folder run here)                                                      ▾ ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-         preselected is the engine where containers of the folder run; the folder is inspected again for another one    
+         preselected is the engine where containers of the folder run. The folder is inspected again for another one    
                                                                                                                         
                                                                                                                         
                                                                                                                         

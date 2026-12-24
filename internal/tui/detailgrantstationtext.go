@@ -35,7 +35,7 @@ func stationGrantEnglish() map[kittui.TextID]string {
 		textGrantsStationsUnread:     "The control stations cannot be read, so only users are offered: %s",
 		textHintGrantKey:             "Only for a control station: read it on the station itself (station_key of 'qhost control allowed'), not from this host.",
 		textGrantsNoteStation:        "A grant of a control station applies to the station with its key.",
-		textProblemGrantKeyUser:      "A fingerprint belongs to a control station only; leave it empty for a user.",
+		textProblemGrantKeyUser:      "A fingerprint belongs to a control station only. Leave it empty for a user.",
 		textGrantLeadKey:             "For the key %s only.",
 		textAskGrantAddStation:       "Allow the control station %s to %s (%s) without an approval?",
 		textAskGrantRemoveStation:    "Withdraw the grant of the control station %s to %s (%s)?",

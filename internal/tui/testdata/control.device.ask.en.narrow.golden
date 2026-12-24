@@ -1,5 +1,5 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+5 Software Network Deployment[Control]Platform      
+  ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
       HOST                 STATE                KEY SWAP
   ╔═ Propose the device to the hosts ════════════════╗──
@@ -44,7 +44,7 @@
   ║                                                  ║  
   ║ [ yes, with sudo ]  [ enter cancel ]             ║  
   ║ y yes, with sudo  n/esc/enter cancel             ║  
-  ╚══════════════════════════════════════════════════╝ts
-  by itself: a proposal is sent only when you send one  
-  from the view of a host. Press R to ask them now.     
+  ╚══════════════════════════════════════════════════╝ 5
+  minutes only fixed read questions and changes nothing 
+  on its own.                                           
 [ ? help ] [ k actions ]                             1/3

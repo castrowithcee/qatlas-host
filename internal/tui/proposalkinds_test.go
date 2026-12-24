@@ -154,7 +154,7 @@ func TestKindSettingsApproveRefusesAChangedProposalOrChangedSettings(t *testing.
 			if len(b.proposalApproves) != 0 || len(b.settingsSets) != 0 || len(b.proposalResults) != 0 {
 				t.Fatalf("something was applied: %v %v", b.proposalActs, b.settingsSets)
 			}
-			if !strings.Contains(m.failure, "changed since it was shown; nothing was applied") {
+			if !strings.Contains(m.failure, "changed since it was shown, so nothing was applied") {
 				t.Fatalf("failure = %q", m.failure)
 			}
 			if !m.pv.open {

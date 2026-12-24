@@ -1,5 +1,5 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
   Wartet auf Zulassung: Ein Host hat diese Leitstelle   
   noch nicht zugelassen. Seine Ansicht zeigt den        
@@ -15,8 +15,8 @@
                                                         
                                                         
                                                         
-                                                        
-                                                        
-                                                        
+  Dieser Host stellt jedem Host der Liste alle 5 Minuten
+  per SSH nur feste Lesefragen und ändert von sich aus  
+  nichts.                                               
 [ g Gruppe ] [ o Weg ] [ enter Details ] [ esc Zurück ] 
 [ ? Hilfe ] [ k Aktionen ]                              

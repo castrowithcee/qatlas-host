@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   web.example.org                                                                                                       
                                                                                                                         
@@ -28,7 +28,7 @@
 │ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ This host does not report its stacks. Update qhost there to see them.                                                │
+│ This host does not report its stacks. Update Qatlas Host there to see them.                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Address                         web.example.org                                                                      │
@@ -49,7 +49,7 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ This station has the role read on the host, so it can only look. To propose changes, an administrator of that host   │
-│ removes this station under Host > Control stations and invites it again with the role propose; then pair again under │
+│ removes this station under Host > Control stations and invites it again with the role propose. Then pair again under │
 │ Host > Control stations.                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         

@@ -50,12 +50,17 @@ func multiMoveArgs(into string, dirs []string) []string {
 
 // askMultiMove asks once for every ticked project: where it goes, whether it is down meanwhile and what stays out
 // of the commit. Nothing changes before the answer.
-func (m *Model) askMultiMove() {
+func (m *Model) askMultiMove() tea.Cmd {
 	rows := m.tickedRows()
 	if len(rows) == 0 {
 		m.warn(m.text.Lookup(textMultiNoneTicked))
-		return
+		return nil
 	}
+	return m.withOver(m.adm.engine, len(rows), func(note string) tea.Cmd { m.askMultiRows(rows, note); return nil })
+}
+
+// askMultiRows asks to move the projects of rows; note names the limits they go over.
+func (m *Model) askMultiRows(rows []multiRow, note string) {
 	var dirs []string
 	for _, r := range rows {
 		dirs = append(dirs, r.src.dir)
@@ -78,6 +83,7 @@ func (m *Model) askMultiMove() {
 				lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textMultiLeftOut, strings.Join(left, ", ")), width)...)
 			}
 		}
+		lines = append(lines, m.overLines(note, width)...)
 		if m.euid() != 0 {
 			lines = append(lines, m.commandLines(multiMoveArgs(into, dirs), width)...)
 		}

@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -23,7 +23,7 @@
   photo-album    Rollback                                                                                               
   demo-stack     ⚠ Warnungen                                                                                            
   wiki           ⚠ Warnungen                                                                                            
-  mail-relay     ⚠ außerhalb von qhost gestoppt seit 10-29 16:40                                                        
+  mail-relay     ⚠ außerhalb von Qatlas Host gestoppt seit 10-29 16:40                                                  
   Letzte Läufe                                                                                                          
   web-shop       10-30 15:00  läuft                                                                                     
   demo-stack     10-30 14:02  erfolgreich                                                                               

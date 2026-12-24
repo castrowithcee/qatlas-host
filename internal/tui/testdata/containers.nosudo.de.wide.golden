@@ -1,10 +1,10 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.                 ║
-║       ──────────────────────────────────────────────────────────────────────────────────────────────                 ║
+║       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.           ║
+║       ────────────────────────────────────────────────────────────────────────────────────────────────────           ║
 ║   ▾ ■ eigener Stack demo-stack (2)                                                                                   ║
 ║ >     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0          0                                 ║
 ║       demo-stack-db-1    ungesund  example.invalid/db:16      1m        2          2                                 ║
@@ -17,8 +17,8 @@
 ║       wiki-app-1         Neustart  example.invalid/wiki:1     -         14         -                                 ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│       NAME               ZUSTAND  IMAGE                          LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.              │
-│       ─────────────────────────────────────────────────────────────────────────────────────────────────              │
+│       NAME               ZUSTAND  IMAGE                          LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.        │
+│       ───────────────────────────────────────────────────────────────────────────────────────────────────────        │
 │   ▾ ■ eigener Stack photo-album (1)                                                                                  │
 │       photo-album-web-1  ok       example.invalid/photo:3        10m       0          -                              │
 │   ▾ ■ einzelne Container (1)                                                                                         │

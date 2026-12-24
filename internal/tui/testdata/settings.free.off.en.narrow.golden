@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  ‹+1 Host Security Backups Monitoring Software Network Deployment[Platform]    
+  ‹+1 Host Security Backups Monitoring Software Network Deployment[Settings]    
   (General)  Schedule   Host channels   Storage   Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
@@ -9,8 +9,8 @@
                     ╔══════════════════════════════════════════════════════════╗
 > Free proposals    ║ off                                                    ▾ ║
                     ╚══════════════════════════════════════════════════════════╝
-                    agents may propose commands that qhost does not check and   
-                    cannot undo                                                 
+                    agents may propose commands that Qatlas Host does not check 
+                    and cannot undo                                             
                     ╭──────────────────────────────────────────────────────────╮
   Display name      │ empty                                                    │
                     ╰──────────────────────────────────────────────────────────╯

@@ -43,7 +43,7 @@ const (
 
 // deployStateNames are the parts of the state of a deploy service that come back, besides its keys. The history of the
 // runs, the dumps and the backups stay out, as do the grants to agents and control stations, which a person gives anew.
-var deployStateNames = []string{"notify.json", "notify-follow.json", "notify-updates.json", "notify-logos", "credentials", "known_hosts", "window.json",
+var deployStateNames = []string{"notify.json", "notify-follow.json", "notify-updates.json", "notify-logos", "credentials", "known_hosts", "window.json", "stack-limits.json",
 	"container-metrics.json", "networks"}
 
 // deployRightNames are the files that give rights over a deploy service.

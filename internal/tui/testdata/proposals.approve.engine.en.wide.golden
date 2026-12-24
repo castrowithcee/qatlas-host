@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and     
     apply these changes to /srv/files-example?                                                                          
@@ -14,7 +14,7 @@
     case: files (files without a repository: a first commit takes the listed files)                                     
     engine: rootless:alice                                                                                              
     Containers of the folder run in the engine system, not in rootless:alice. Deploying would start a second set in     
-    rootless:alice and leave the others running; nothing moves them.                                                    
+    rootless:alice and leave the others running. Nothing moves them.                                                    
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
     permissions are set: yes                                                                                            

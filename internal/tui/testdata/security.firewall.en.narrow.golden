@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                │
 │ Who leads it: Qatlas Host can lead it                                        │
 │ Rules: not read, they need root                                              │
@@ -12,13 +12,13 @@
   The deploy service of the rootless:alice engine could not be asked (connection
   refused), so its container ports are not shown.                               
   Containers of Docker engines without a deploy service are not read.           
-  Whether the firewall lets a port through is unknown: its rules can be read as 
-  root only. Press R, Qatlas Host shows the exact command, sudo qhost host      
-  firewall, and runs it only after you confirm. You can run it yourself in      
-  another terminal as well. It only reads, nothing is changed.                  
+  Whether the firewall lets a port through is unknown, because only root reads  
+  its rules. Press R to read them with sudo, which changes nothing.             
 ╭─ Ports that can be reached ────────────────────────────────────────────── 2 ─╮
-│ and 2 more, qhost host firewall lists all of them                            │
+│ 22/tcp    0.0.0.0         host: sshd (root)  unknown                         │
+│ 8080/tcp  0.0.0.0         container web (docker)  unknown                    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
+                                                                                
 [ n open port ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]      
-[ k actions ]                                                                   
+[ k actions ]                                                         ↑/↓ scroll

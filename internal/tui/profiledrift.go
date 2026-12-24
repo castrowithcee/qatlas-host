@@ -14,6 +14,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // The comparison of the assigned profiles with the host, as the host service makes it without root: a line of the
@@ -149,12 +151,20 @@ func (m *Model) askDrift() tea.Cmd {
 		m.openDriftPassword(b, step)
 		return nil
 	}
-	m.askDriftStep(b, step, "", nil)
-	return nil
+	var brings []recipe.Recipe
+	if step.Action == hostchange.ActionRecipeInstall && len(step.Args) > 0 {
+		rec, _ := recipes.Default().Get(step.Args[0])
+		brings = append(brings, rec)
+	}
+	return m.withRecipesOver(brings, func(over []kittui.DialogLine) tea.Cmd {
+		m.askDriftStep(b, step, "", nil, over...)
+		return nil
+	})
 }
 
-// askDriftStep asks for one step; password is that of a step that needs one and f the form that took it.
-func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, password string, f *settingsForm) bool {
+// askDriftStep asks for one step; password is that of a step that needs one and f the form that took it. more ends what
+// the question says first.
+func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, password string, f *settingsForm, more ...kittui.DialogLine) bool {
 	t := m.text
 	what := textWhatDrift
 	if m.set.profilePage.byRoot && m.euid() != 0 {
@@ -164,7 +174,7 @@ func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, passwor
 	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
-	lead = append(lead, m.stepKeyLines(step)...)
+	lead = append(append(lead, m.stepKeyLines(step)...), more...)
 	secret, err := profilehost.Input(profileStep(step), []byte(password))
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())

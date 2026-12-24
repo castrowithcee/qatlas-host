@@ -1,18 +1,18 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
   ⚠ /srv/empty-example als leeren Stack-Ordner anlegen  
     oder ein Repository hineinklonen?                   
                                                         
   Ja nimmt die unten aufgeführten Änderungen vor und    
-  setzt kein Remote; füge eines später auf seiner Zeile 
+  setzt kein Remote. Füge eines später auf seiner Zeile 
   hinzu. Die andere Antwort fragt zuerst nach der SSH-  
   Adresse und zeigt den Hostschlüssel. Vor der letzten  
   Frage ändert sich nichts.                             
                                                         
     Ordner: /srv/empty-example                          
-    Fall: leer (der Ordner fehlt oder ist leer; er wird 
+    Fall: leer (der Ordner fehlt oder ist leer. Er wird 
     ein leerer Stack-Ordner ohne Remote oder bekommt    
     einen Klon)                                         
     der Ordner fehlt. Der nächste vorhandene Ordner ist 

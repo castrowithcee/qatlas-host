@@ -25,9 +25,16 @@ const (
 	textUpdAgeHours    kittui.TextID = "updates.age.hours"
 	textUpdAgeDays     kittui.TextID = "updates.age.days"
 	textUpdReboot      kittui.TextID = "updates.reboot"
-	textUpdRebootBy    kittui.TextID = "updates.rebootby"
+	textUpdRebootOne   kittui.TextID = "updates.reboot.one"
 
 	textUpdRebootKernel kittui.TextID = "updates.rebootkernel"
+	textUpdRebootPlain  kittui.TextID = "updates.rebootplain"
+	textKeyRebootList   kittui.TextID = "key.rebootlist"
+	textTitleRebootList kittui.TextID = "title.rebootpackages"
+	textUpdRebootAsk    kittui.TextID = "updates.reboot.ask"
+	textUpdRebootAskOne kittui.TextID = "updates.reboot.ask.one"
+	textUpdRebootWhy    kittui.TextID = "updates.reboot.why"
+	textUpdRebootGroup  kittui.TextID = "updates.reboot.group"
 	textKeyHostReboot   kittui.TextID = "key.hostreboot"
 	textAskHostReboot   kittui.TextID = "ask.hostreboot"
 	textHostRebootFinal kittui.TextID = "host.rebootfinal"
@@ -47,21 +54,28 @@ func updatesEnglish() map[kittui.TextID]string {
 		textUpdFailed:      "The updates cannot be read: %s",
 		textUpdUnsupported: "Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian, or dnf, such as Rocky Linux and AlmaLinux, are shown so far.",
 		textUpdEmpty:       "No updates are available. The software of this host is up to date, as far as its package list knows.",
-		textUpdNoList:      "The package list of the source %s is not loaded yet, so it is unknown which updates are available. This is normal on a new server. Press l to refresh the list.",
+		textUpdNoList:      "The package list of the source %s is not loaded yet. Press l to refresh it.",
 		textUpdSecurity:    "security",
 		textUpdNormal:      "update",
 		textUpdHeld:        "held back: %s",
 		textUpdKeptBack:    "needs other changes first",
 		textUpdPhased:      "rolled out in stages",
-		textUpdAge:         "The list of packages was refreshed %s. Updates that came out since are not shown.",
-		textUpdAgeUnknown:  "It is not known when the list of packages was refreshed. Updates that came out since are not shown.",
+		textUpdAge:         "Package list refreshed %s. Newer updates are not shown.",
+		textUpdAgeUnknown:  "Age of the package list unknown. Newer updates are not shown.",
 		textUpdAgeMinutes:  "%d minutes ago",
 		textUpdAgeHours:    "%d hours ago",
 		textUpdAgeDays:     "%d days ago",
-		textUpdReboot:      "This host needs a restart to use software that is already installed. Until then the old versions keep running. Qatlas Host restarts it by itself only when the automatic updates are set up to.",
-		textUpdRebootBy:    "Asked for by: %s.",
+		textUpdReboot:      "Restart needed for %d packages.",
+		textUpdRebootOne:   "Restart needed for 1 package.",
+		textUpdRebootPlain: "Restart needed to use software that is already installed.",
 
-		textUpdRebootKernel: "A newer system kernel is installed than the one that runs.",
+		textUpdRebootKernel: "Restart needed: a newer system kernel is installed than the one that runs.",
+		textKeyRebootList:   "restart packages",
+		textTitleRebootList: "Restart needed",
+		textUpdRebootAsk:    "%d packages need a restart of the host.",
+		textUpdRebootAskOne: "1 package needs a restart of the host.",
+		textUpdRebootWhy:    "Until then the old versions keep running. Qatlas Host restarts the host by itself only when the automatic updates are set up to.",
+		textUpdRebootGroup:  "%s (%d)",
 		textKeyHostReboot:   "restart host",
 		textAskHostReboot:   "Restart the host? Every service and every stack stops for a short time while it restarts, and everyone who is logged in is disconnected. They start again by themselves when the host is up.",
 		textHostRebootFinal: "Runs with sudo. The host restarts one minute after you confirm. As root, 'shutdown -c' cancels it before. This cannot be undone.",
@@ -82,21 +96,28 @@ func updatesGerman() map[kittui.TextID]string {
 		textUpdFailed:      "Die Updates lassen sich nicht lesen: %s",
 		textUpdUnsupported: "Updates werden auf diesem System noch nicht unterstützt. Bisher werden nur Systeme mit der Paketverwaltung apt gezeigt, etwa Ubuntu und Debian, oder dnf, etwa Rocky Linux und AlmaLinux.",
 		textUpdEmpty:       "Es sind keine Updates verfügbar. Die Software dieses Hosts ist auf dem Stand, den seine Paketliste kennt.",
-		textUpdNoList:      "Die Paketliste der Quelle %s ist noch nicht geladen, daher ist nicht bekannt, welche Updates verfügbar sind. Auf einem neuen Server ist das normal. Drücken Sie l, um die Liste aufzufrischen.",
+		textUpdNoList:      "Die Paketliste der Quelle %s ist noch nicht geladen. Mit l auffrischen.",
 		textUpdSecurity:    "Sicherheit",
 		textUpdNormal:      "Update",
 		textUpdHeld:        "zurückgehalten: %s",
 		textUpdKeptBack:    "braucht erst andere Änderungen",
 		textUpdPhased:      "schrittweise verteilt",
-		textUpdAge:         "Die Paketliste wurde %s aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.",
-		textUpdAgeUnknown:  "Es ist nicht bekannt, wann die Paketliste aufgefrischt wurde. Updates, die seitdem erschienen sind, fehlen hier.",
+		textUpdAge:         "Paketliste %s aufgefrischt. Neuere Updates fehlen hier.",
+		textUpdAgeUnknown:  "Alter der Paketliste unbekannt. Neuere Updates fehlen hier.",
 		textUpdAgeMinutes:  "vor %d Minuten",
 		textUpdAgeHours:    "vor %d Stunden",
 		textUpdAgeDays:     "vor %d Tagen",
-		textUpdReboot:      "Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten Versionen. Qatlas Host startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind.",
-		textUpdRebootBy:    "Verlangt von: %s.",
+		textUpdReboot:      "Neustart nötig für %d Pakete.",
+		textUpdRebootOne:   "Neustart nötig für 1 Paket.",
+		textUpdRebootPlain: "Neustart nötig, um bereits installierte Software zu nutzen.",
 
-		textUpdRebootKernel: "Es ist ein neuerer System-Kernel installiert, als gerade läuft.",
+		textUpdRebootKernel: "Neustart nötig: Ein neuerer System-Kernel ist installiert, als gerade läuft.",
+		textKeyRebootList:   "Neustart-Pakete",
+		textTitleRebootList: "Neustart nötig",
+		textUpdRebootAsk:    "%d Pakete brauchen einen Neustart des Hosts.",
+		textUpdRebootAskOne: "1 Paket braucht einen Neustart des Hosts.",
+		textUpdRebootWhy:    "Bis dahin laufen die alten Versionen weiter. Qatlas Host startet den Host nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind.",
+		textUpdRebootGroup:  "%s (%d)",
 		textKeyHostReboot:   "Host neu starten",
 		textAskHostReboot:   "Den Host neu starten? Alle Dienste und alle Stacks stoppen kurz, solange er neu startet, und alle angemeldeten Personen werden getrennt. Sie starten von allein wieder, sobald der Host oben ist.",
 		textHostRebootFinal: "Läuft mit sudo. Der Host startet eine Minute nach Ihrer Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher ab. Das lässt sich nicht rückgängig machen.",

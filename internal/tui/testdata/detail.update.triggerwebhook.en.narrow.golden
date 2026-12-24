@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
@@ -12,8 +12,8 @@
                          ╔═════════════════════════════════════════════════════╗
 > Trigger                ║ Webhook only                                      ▾ ║
                          ╚═════════════════════════════════════════════════════╝
-                         what makes qhost look for updates: the maintenance     
-                         window, a regular poll or only a webhook               
+                         what makes Qatlas Host look for updates: the           
+                         maintenance window, a regular poll or only a webhook   
                          ╭─────────────────────────────────────────────────────╮
   Interval (seconds)     │ 60                                                  │
                          ╰─────────────────────────────────────────────────────╯

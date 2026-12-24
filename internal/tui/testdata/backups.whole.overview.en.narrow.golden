@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
-  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
   From the snapshot 89abcdef of the target disk.                                
@@ -15,7 +15,7 @@
    7  Accounts and groups                       left out                        
    8  Files of the accounts and services        open                            
    9  Jobs, own units and system settings       open                            
-  10  qhost with its vault                      open                            
+  10  Qatlas Host with its vault                open                            
   11  Deploy services and sources               open                            
   12  Stacks with their data                    open                            
 > 13  Open ports of the firewall              ⚠ waits     confirm it until 12:08

@@ -118,6 +118,7 @@ backups        scenario_backup_adopt
 backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
+backups        scenario_backup_stopped
 backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
 restore-host   scenario_restore_host
@@ -166,6 +167,7 @@ source-git     scenario_source_merge
 source-git     scenario_tui_move
 source-git     scenario_tui_remote
 source-git     scenario_source_resolve
+source-git     scenario_source_limits
 tui-proposals  scenario_adopt
 tui-proposals  scenario_tui_proposals
 tui-proposals  scenario_tui_proposal_kinds
@@ -179,6 +181,7 @@ uninstall      scenario_uninstall
 old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
+recipe-corrections scenario_recipe_corrections
 '
 
 # Each section, followed by the sections it needs, in the order of their first unit.
@@ -236,6 +239,7 @@ selfupdate     deploy
 control        selfupdate
 uninstall      selfupdate rootless backups
 old-release
+recipe-corrections
 '
 
 # The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). The final check
@@ -287,6 +291,7 @@ selfupdate
 control
 access
 uninstall
+recipe-corrections
 '
 
 # scenario_sections prints the names of all sections.

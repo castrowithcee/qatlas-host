@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   notification channel                                                                                            p-0014
                                                                                                                         
@@ -22,7 +22,7 @@
     user: "qd"                                                                                                          
                                                                                                                         
   Effect if applied now                                                                                                 
-    The channel would be added; no channel of this name exists now. The proposal holds no secret parts: you enter them  
+    The channel would be added. No channel of this name exists now. The proposal holds no secret parts: you enter them  
     on approving.                                                                                                       
                                                                                                                         
                                                                                                                         

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                 ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  v1.2.3  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Commit and roll out                                                                       finished: 1 succeeded, 2 not
                                                                                                                         

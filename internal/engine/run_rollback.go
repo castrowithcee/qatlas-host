@@ -52,10 +52,11 @@ func (r *run) rollback(ctx context.Context, reason, backup, skip string) (string
 		log.Step("revert")
 		log.Printf("not needed: nothing was pushed and the working copy stayed at %s", at)
 	}
-	if err := r.step("up", func() error { return d.Up(ctx, r.st, log) }); err != nil {
+	up, check := r.restart(ctx)
+	if err := r.step("up", up); err != nil {
 		return "", fmt.Errorf("up of the previous state: %w", err)
 	}
-	if err := r.step("check", func() error { return d.Check(ctx, r.st, log) }); err != nil {
+	if err := r.step("check", check); err != nil {
 		return "", fmt.Errorf("check of the previous state: %w", err)
 	}
 	return at, nil
@@ -75,7 +76,7 @@ func (r *run) follow(ctx context.Context, at, what string) error {
 	if head != at {
 		return fmt.Errorf("the working copy is at %s after the fast-forward, not at %s", e.text(head), at)
 	}
-	list, err := stacks.Load(r.b.Dir)
+	list, err := r.e.LoadStacks(r.b.Dir)
 	if err != nil {
 		return fmt.Errorf("read stacks: %w", err)
 	}

@@ -71,15 +71,13 @@ func resourcesEnglish() map[kittui.TextID]string {
 		textResEmpty:       "No settings to show.",
 		textResReading:     "Reading the settings from the host service...",
 		textResFailed:      "The settings could not be read from the host service: %s",
-		textResIntro: "The host service measures every 10 seconds. A level applies only after a value stayed beyond its threshold for the time in Held for, " +
-			"and ends after it stayed below as long, so a short peak does not alarm. Critical goes to the channels of the host at once, a warning " +
-			"through their collection (it may wait a few minutes), and a message tells when a situation ends. {enter} changes the marked row with sudo.",
-		textResDays:     "under %d days",
-		textResDisk:     "Disk space",
-		textResInodes:   "Inodes",
-		textResMemory:   "Memory with swap",
-		textResLoad:     "CPU load",
-		textResForecast: "Disk forecast",
+		textResIntro:       "A level applies only after a value stayed beyond its threshold for the time in Held for.",
+		textResDays:        "under %d days",
+		textResDisk:        "Disk space",
+		textResInodes:      "Inodes",
+		textResMemory:      "Memory with swap",
+		textResLoad:        "CPU load",
+		textResForecast:    "Disk forecast",
 		textResAboutDisk: "The used share of every file system, each on its own, such as /srv. A full disk stops databases and containers from writing. " +
 			"Warning and critical each apply once the share stayed at or above the threshold for the time held.",
 		textResAboutInodes: "Every file and folder uses one inode, and a file system holds a fixed number of them. It can be full of many small files while " +
@@ -89,7 +87,7 @@ func resourcesEnglish() map[kittui.TextID]string {
 		textResAboutLoad: "The load of the last minute divided by the number of CPU cores. 1x means every core is busy, 1.5x means work waits for a core. " +
 			"A peak of a few minutes is normal, so the default holds for 15 minutes.",
 		textResAboutForecast: "Every hour the host service estimates from the hourly history of each file system, by its trend of the last two weeks, in how many days it is full. " +
-			"Short peaks do not move it. It warns below the number of days set here, needs two days of history and rests while the usage history is off (Platform > General).",
+			"Short peaks do not move it. It warns below the number of days set here, needs two days of history and rests while the usage history is off (Settings > General).",
 		textTitleResources:   "Alert: %s",
 		textTitleResAsk:      "Alerts",
 		textLeadResRule:      "Saved with sudo qhost host resource-alert-settings set. The host service follows at once. The warning must stay below the critical value.",
@@ -126,15 +124,13 @@ func resourcesGerman() map[kittui.TextID]string {
 		textResEmpty:       "Keine Einstellungen zu zeigen.",
 		textResReading:     "Die Einstellungen werden vom Host-Dienst gelesen...",
 		textResFailed:      "Die Einstellungen konnten nicht vom Host-Dienst gelesen werden: %s",
-		textResIntro: "Der Host-Dienst misst alle 10 Sekunden. Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie unter Dauer steht, " +
-			"und endet, wenn er ebenso lange darunter blieb, so löst eine kurze Spitze keinen Alarm aus. Kritisch geht sofort an die Kanäle des Hosts, " +
-			"eine Warnung über deren Sammelstelle (sie kann einige Minuten warten), und eine Nachricht sagt, wenn eine Lage endet. {enter} ändert die markierte Zeile mit sudo.",
-		textResDays:     "unter %d Tagen",
-		textResDisk:     "Plattenplatz",
-		textResInodes:   "Inodes",
-		textResMemory:   "Speicher mit Swap",
-		textResLoad:     "CPU-Last",
-		textResForecast: "Plattenvorhersage",
+		textResIntro:       "Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie unter Dauer steht.",
+		textResDays:        "unter %d Tagen",
+		textResDisk:        "Plattenplatz",
+		textResInodes:      "Inodes",
+		textResMemory:      "Speicher mit Swap",
+		textResLoad:        "CPU-Last",
+		textResForecast:    "Plattenvorhersage",
 		textResAboutDisk: "Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle Platte hindert Datenbanken und Container am Schreiben. " +
 			"Warnung und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an der Schwelle oder darüber blieb.",
 		textResAboutInodes: "Jede Datei und jeder Ordner belegt einen Inode, und ein Dateisystem hat nur eine feste Zahl davon. Es kann voll von vielen kleinen " +
@@ -144,7 +140,7 @@ func resourcesGerman() map[kittui.TextID]string {
 		textResAboutLoad: "Die Last der letzten Minute geteilt durch die Zahl der CPU-Kerne. 1x heißt, jeder Kern ist ausgelastet, 1,5x heißt, Arbeit wartet auf einen Kern. " +
 			"Eine Spitze von wenigen Minuten ist normal, darum gilt der Standard erst nach 15 Minuten.",
 		textResAboutForecast: "Jede Stunde schätzt der Host-Dienst aus dem Stundenverlauf jedes Dateisystems nach dem Trend der letzten zwei Wochen, in wie vielen Tagen es voll ist. " +
-			"Kurze Spitzen verschieben ihn nicht. Er warnt unter der hier eingestellten Zahl Tage, braucht zwei Tage Verlauf und ruht, solange der Verlauf der Auslastung aus ist (Plattform > Allgemein).",
+			"Kurze Spitzen verschieben ihn nicht. Er warnt unter der hier eingestellten Zahl Tage, braucht zwei Tage Verlauf und ruht, solange der Verlauf der Auslastung aus ist (Einstellungen > Allgemein).",
 		textTitleResources:   "Alarm: %s",
 		textTitleResAsk:      "Alarme",
 		textLeadResRule:      "Gespeichert mit sudo qhost host resource-alert-settings set. Der Host-Dienst folgt sofort. Die Warnung muss unter dem kritischen Wert liegen.",

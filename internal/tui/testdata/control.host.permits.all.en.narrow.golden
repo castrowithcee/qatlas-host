@@ -1,6 +1,7 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+5 Software Network Deployment[Control]Platform      
+  ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+│           install all updates                        │
 │           install security updates                   │
 │ recipes   install some recipes                       │
 │           set up some recipes                        │
@@ -12,8 +13,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator   │
-│ there applies a proposal. The state comes from the   │
-│ host each time.                                      │
+│ there applies a proposal.                            │
 │                                                      │
 │ Direct actions:                                      │
 │ 10-28 09:04  done: Install all available updates     │

@@ -1,10 +1,10 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-> ‹+6 Maintenance window Notifications(Webhooks)Backups 
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+> ‹+7 Notifications(Webhooks)Backups Limits             
 ────────────────────────────────────────────────────────
-╭─ Webhooks ────────────────────────────── not set up ─╮
+╭─ Webhooks ───────────────────────────────────────────╮
 │ The webhook receiver is not set up. It lets a call   │
-│ of a secret address make qhost check a stack at      │
+│ of a secret address make Qatlas Host check a stack   │
 │ ╔═ Webhook receiver ═══════════════════════════════╗ │
 │ ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
 │ ║                                                  ║ │

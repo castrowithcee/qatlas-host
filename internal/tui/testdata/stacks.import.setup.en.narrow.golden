@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                     v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
     The stack stood still while it was exported.        
     SHA-256 of the file:                                
@@ -22,8 +22,8 @@
     command.                                            
     Route a.example.org to the service web: is set up   
       The domain has no DNS record. The certificate     
-      succeeds only once one points to this host. qhost 
-      sets no DNS records.                              
+      succeeds only once one points to this host. Qatlas
+      Host sets no DNS records.                         
     Route b.example.org to the service web: CONFLICT, is
     not set up                                          
       The domain has another route on this host.        
@@ -33,7 +33,7 @@
       By hand: sudo qhost route add b.example.org ...   
     Route c.example.org to the service web: cannot be   
     set up                                              
-      This host has no reverse proxy of qhost.          
+      This host has no reverse proxy of Qatlas Host.    
       To do: Install one with 'sudo qhost software      
       install traefik' or 'sudo qhost software install  
       caddy', before the import or after it, then add   

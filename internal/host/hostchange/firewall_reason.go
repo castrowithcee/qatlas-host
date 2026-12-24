@@ -27,10 +27,10 @@ const reasonsDir = "/etc/qhost"
 
 // RegisterFirewallReasonActions adds the reason actions, reading the host through h.
 func RegisterFirewallReasonActions(r *Registry, h FirewallHost) error {
-	if err := r.Register(Definition{ID: ActionFirewallReasonSet, Plan: h.planReason(true), Inverse: h.inverseReason}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallReasonSet, Plan: h.planReason(true), Inverse: h.inverseReason, CutOff: cutOff(cutOffReason)}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionFirewallReasonRemove, Plan: h.planReason(false), Inverse: h.inverseReason})
+	return r.Register(Definition{ID: ActionFirewallReasonRemove, Plan: h.planReason(false), Inverse: h.inverseReason, CutOff: cutOff(cutOffReason)})
 }
 
 // reasonState is the journaled state: the port and the file before the change.
@@ -131,6 +131,7 @@ func (c *reasonChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if c.st.File, err = captureFile(c.h.reasonsPath()); err != nil {
 		return nil, err
 	}
+	c.st.File.writes(ctx, c.want)
 	return json.Marshal(c.st)
 }
 
@@ -143,6 +144,8 @@ func (c *reasonChange) check(context.Context) error {
 	}
 	return nil
 }
+
+func cutOffReason(_ context.Context, st *reasonState) error { return st.File.settleOnly(nil) }
 
 // inverseReason writes the recorded file back, or removes it when the change created it, only while it is unchanged since.
 func (h FirewallHost) inverseReason(prev json.RawMessage) (Plan, error) {

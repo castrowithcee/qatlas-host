@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Grant an action                                                               
@@ -8,7 +8,7 @@
            ╔═══════════════════════════════════════════════════════════════════╗
 > Who      ║ ada                                                             ▾ ║
            ╚═══════════════════════════════════════════════════════════════════╝
-           A user with access to qhost, or a control station with the role      
+           A user with access to Qatlas Host, or a control station with the role
            propose.                                                             
            ╭───────────────────────────────────────────────────────────────────╮
   Action   │ restart the stack                                               ▾ │

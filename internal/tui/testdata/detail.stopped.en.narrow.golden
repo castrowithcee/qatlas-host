@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   mail-relay                                            
@@ -12,8 +12,8 @@
 ╭─ Stopped ────────────────────────────────────────────╮
 │ Stopped since 10-29 16:40                            │
 │ The stack stays stopped: commits, the maintenance    │
-│ window and updates leave it out. s starts it and     │
-│ lifts the mark.                                      │
+│ window and updates leave it out. s in Deployment >   │
+│ Stacks starts it and lifts the mark.                 │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Image versions ─────────────────────────────────────╮
 │ RELAY_VERSION  example/relay                         │

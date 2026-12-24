@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER   
   ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
@@ -37,8 +37,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
-  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup- 
-  Schlüssel, die diese Leitstelle verwahren darf. Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur   
-  raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.   
 [ ? Hilfe ] [ k Aktionen ]                                                                                           1/4

@@ -1,6 +1,7 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+│ blog  rootless:alice  pausiert                       │
 │ mail  rootless:alice  gesperrt                       │
 │   4.1                                                │
 ╰──────────────────────────────────────────────────────╯
@@ -25,8 +26,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
-│ vom Host.                                            │
+│ einen Vorschlag übernimmt.                           │
 │                                                      │
 │ 10-28 10:00  offen: Den Stack web aktualisieren      │
 │ 10-28 09:00  offen: Den Dienst demo-app.service neu… │

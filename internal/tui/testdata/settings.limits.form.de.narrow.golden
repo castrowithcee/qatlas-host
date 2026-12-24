@@ -1,0 +1,24 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+7 Benachrichtigungen Webhooks Backups(Limits)       
+────────────────────────────────────────────────────────
+  Grenzen für neue Stacks                               
+                                                        
+300 neue Stacks sind angehalten. Bevor sich etwas       
+ändert, siehst du, wie viele davon starten.             
+                                                        
+                     ╔═════════════════════════════════╗
+> Stacks insgesamt   ║ 256_                            ║
+                     ╚═════════════════════════════════╝
+                     alle Stacks des Dienstes über alle 
+                     seine Quellen, 1 bis 2000,         
+                     Voreinstellung 256                 
+                     ╭─────────────────────────────────╮
+  Neue Stacks auf    │ 10                              │
+  einmal             │                                 │
+                     ╰─────────────────────────────────╯
+                                                        
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
+[ F4 Aktionen ]                        tab Nächstes Feld

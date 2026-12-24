@@ -178,7 +178,7 @@ func noTerminalFailure(err error) error {
 	if errors.Is(err, vault.ErrNoTerminal) {
 		return &cli.Failure{Code: output.CodeUsage, Usage: true, Cause: err,
 			Message:  "the vault asks a person at a terminal, and none is attached",
-			NextStep: "Run the command at a terminal, for example over SSH, or use 'qhost tui' (Platform > Host channels)."}
+			NextStep: "Run the command at a terminal, for example over SSH, or use 'qhost tui' (Settings > Host channels)."}
 	}
 	return &cli.Failure{Code: output.CodeRuntime, Message: "cannot read the value from the terminal", NextStep: "Run the command again.", Cause: err}
 }

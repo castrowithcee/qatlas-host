@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                                                            
@@ -20,8 +20,8 @@
                           ╔════════════════════════════════════════════════════════════════════════════════════════════╗
 > Auslöser                ║ Nur Webhook                                                                              ▾ ║
                           ╚════════════════════════════════════════════════════════════════════════════════════════════╝
-                          was qhost nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder nur   
-                          ein Webhook                                                                                   
+                          was Qatlas Host nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder 
+                          nur ein Webhook                                                                               
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Abstand (Sekunden)      │ 60                                                                                         │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯

@@ -290,8 +290,8 @@ func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.German], joinTexts(fileGerman(), fileChangeGerman(), fileReplaceGerman()))
 	maps.Copy(c[i18n.English], joinTexts(changesEnglish(), proposalSourceChangesEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(changesGerman(), proposalSourceChangesGerman()))
-	maps.Copy(c[i18n.English], joinTexts(proposalHostEnglish(), updatesEnglish(), autoUpdatesEnglish(), stationEnglish(), stationPairEnglish(), stationAccessEnglish(), stationPermsEnglish(), servicesEnglish(), updatesActionEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(proposalHostGerman(), updatesGerman(), autoUpdatesGerman(), stationGerman(), stationPairGerman(), stationAccessGerman(), stationPermsGerman(), servicesGerman(), updatesActionGerman()))
+	maps.Copy(c[i18n.English], joinTexts(proposalHostEnglish(), updatesEnglish(), autoUpdatesEnglish(), autoDaysEnglish(), stationEnglish(), stationPairEnglish(), stationAccessEnglish(), stationPermsEnglish(), servicesEnglish(), updatesActionEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(proposalHostGerman(), updatesGerman(), autoUpdatesGerman(), autoDaysGerman(), stationGerman(), stationPairGerman(), stationAccessGerman(), stationPermsGerman(), servicesGerman(), updatesActionGerman()))
 	maps.Copy(c[i18n.English], joinTexts(moveEnglish(), multiEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(moveGerman(), multiGerman()))
 	maps.Copy(c[i18n.English], folderEngineEnglish())
@@ -344,10 +344,10 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], stackChangesForceGerman())
 	maps.Copy(c[i18n.English], stackChangesConflictEnglish())
 	maps.Copy(c[i18n.German], stackChangesConflictGerman())
-	maps.Copy(c[i18n.English], joinTexts(uncommittedEnglish(), changesPageEnglish(), changedEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(uncommittedGerman(), changesPageGerman(), changedGerman()))
-	maps.Copy(c[i18n.English], stackHistoryEnglish())
-	maps.Copy(c[i18n.German], stackHistoryGerman())
+	maps.Copy(c[i18n.English], joinTexts(uncommittedEnglish(), changesPageEnglish(), changedEnglish(), correctEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(uncommittedGerman(), changesPageGerman(), changedGerman(), correctGerman()))
+	maps.Copy(c[i18n.English], joinTexts(stackHistoryEnglish(), heldEnglish(), stackLimitsEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(stackHistoryGerman(), heldGerman(), stackLimitsGerman()))
 	maps.Copy(c[i18n.English], notReadyEnglish())
 	maps.Copy(c[i18n.German], notReadyGerman())
 	maps.Copy(c[i18n.English], progressEnglish())
@@ -436,7 +436,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textHeaderPollFailed:   "repository poll failed",
 			textHeaderPollFailedS:  "poll failed",
 			textStacksLoading:      "Loading the stacks…",
-			textStacksEmpty:        "No stack folders yet. {new} adds one. On the command line: sudo qhost source add <path>",
+			textStacksEmpty:        "No stack folders yet. {new} adds one.",
 			textDetailNone:         "No stack chosen. Choose one in Stacks and press {enter}.",
 			textErrNotRunning:      "the Qatlas Host service is not running: start it, then press {reload}",
 			textErrNoAccess:        "this user may not use the Qatlas Host service: join the group qhost or run Qatlas Host with sudo",
@@ -622,7 +622,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textHeaderPollFailed:   "Abruf des Repositorys fehlgeschlagen",
 			textHeaderPollFailedS:  "Abruf fehlgeschlagen",
 			textStacksLoading:      "Stacks werden geladen…",
-			textStacksEmpty:        "Noch keine Stack-Ordner. {new} fügt einen hinzu. Auf der Kommandozeile: sudo qhost source add <path>",
+			textStacksEmpty:        "Noch keine Stack-Ordner. {new} fügt einen hinzu.",
 			textDetailNone:         "Kein Stack gewählt. Wähle einen unter Stacks und drücke {enter}.",
 			textErrNotRunning:      "der Qatlas-Host-Dienst läuft nicht: starte ihn und drücke dann {reload}",
 			textErrNoAccess:        "dieser Benutzer darf den Qatlas-Host-Dienst nicht nutzen: tritt der Gruppe qhost bei oder starte Qatlas Host mit sudo",

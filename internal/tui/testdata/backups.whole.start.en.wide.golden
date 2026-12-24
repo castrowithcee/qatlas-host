@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Bring everything that fits from an old server back onto this one, step by step from its backup. You can stop at any   
-  time and go on later. Reading the state needs your sudo password.                                                     
+  Restore an old server onto this one, step by step from its backup. Reading its state needs your sudo password.        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

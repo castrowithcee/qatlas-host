@@ -52,6 +52,8 @@ type groupState struct {
 	Name    string   `json:"name"`
 	GID     int      `json:"gid"`
 	Members []string `json:"members"`
+	// Created says that an undo of the delete made the group already, so that only its members are missing.
+	Created bool `json:"created,omitempty"`
 }
 
 // check validates a state strictly, because it is the only input of the inverse. The error names the field,
@@ -291,6 +293,17 @@ func (u userActions) checkGroupSecrets(name string) error {
 	return nil
 }
 
+// refuseBack refuses to create the group again where its name or its GID is taken now.
+func (st groupState) refuseBack(groups []groupRow) error {
+	if _, ok := findGroup(groups, st.Name); ok && !st.Created {
+		return Refusef("a group %s exists again; it is not created a second time", st.Name)
+	}
+	if i := slices.IndexFunc(groups, func(g groupRow) bool { return g.gid == st.GID && g.name != st.Name }); i >= 0 {
+		return Refusef("GID %d belongs to the group %s now; %s is not created again", st.GID, groups[i].name, st.Name)
+	}
+	return nil
+}
+
 // inverseGroupDelete creates the group again with the same GID and puts the same members back. It refuses
 // rather than restore part of it.
 func (u userActions) inverseGroupDelete(prev json.RawMessage) (Plan, error) {
@@ -301,7 +314,10 @@ func (u userActions) inverseGroupDelete(prev json.RawMessage) (Plan, error) {
 	if err := st.check(); err != nil {
 		return Plan{}, errors.New("the recorded group cannot be restored")
 	}
-	cmds := []Command{{Argv: []string{"groupadd", "-g", strconv.Itoa(st.GID), st.Name}}}
+	var cmds []Command
+	if !st.Created {
+		cmds = append(cmds, Command{Argv: []string{"groupadd", "-g", strconv.Itoa(st.GID), st.Name}})
+	}
 	sentence := fmt.Sprintf("Create the group %s again with GID %d", st.Name, st.GID)
 	if len(st.Members) > 0 {
 		cmds = append(cmds, Command{Argv: []string{"gpasswd", "-M", strings.Join(st.Members, ","), st.Name}})
@@ -315,11 +331,8 @@ func (u userActions) inverseGroupDelete(prev json.RawMessage) (Plan, error) {
 			if err != nil {
 				return nil, err
 			}
-			if _, ok := findGroup(groups, st.Name); ok {
-				return nil, Refusef("a group %s exists again; it is not created a second time", st.Name)
-			}
-			if i := slices.IndexFunc(groups, func(g groupRow) bool { return g.gid == st.GID }); i >= 0 {
-				return nil, Refusef("GID %d belongs to the group %s now; %s is not created again", st.GID, groups[i].name, st.Name)
+			if err := st.refuseBack(groups); err != nil {
+				return nil, err
 			}
 			users, err := accountRows(u.h.Accounts.PasswdPath)
 			if err != nil {

@@ -25,6 +25,7 @@ func recordWindow(t *testing.T, r *rig, result, reason string) WindowResult {
 
 func TestRecordWindowStoresEachResultAndCountsSkippedInARow(t *testing.T) {
 	r := newRig(t, "web")
+	r.deployAll()
 	steps := []struct {
 		result string
 		want   int
@@ -52,6 +53,7 @@ func TestRecordWindowStoresEachResultAndCountsSkippedInARow(t *testing.T) {
 
 func TestRecordWindowRedactsTheReasonAndRejectsInvalid(t *testing.T) {
 	r := newRig(t, "web")
+	r.deployAll()
 	for _, bad := range []WindowResult{
 		{At: time.Now(), Result: "other"},
 		{Result: WindowUpdated},
@@ -72,6 +74,7 @@ func TestRecordWindowRedactsTheReasonAndRejectsInvalid(t *testing.T) {
 
 func TestRecordWindowTouchesNothingElseAndSurvivesARecordedCheck(t *testing.T) {
 	r := newRig(t, "web")
+	r.deployAll()
 	if err := r.eng.RecordUpdates("web", sampleCheck); err != nil {
 		t.Fatal(err)
 	}
@@ -87,6 +90,7 @@ func TestRecordWindowTouchesNothingElseAndSurvivesARecordedCheck(t *testing.T) {
 
 func TestStateWithAWindowResultRoundTripsAndItsCloneIsIndependent(t *testing.T) {
 	r := newRig(t, "web")
+	r.deployAll()
 	recordWindow(t, r, WindowSkipped, "x")
 	st, _, _ := r.eng.Stack("web")
 	snap, err := r.eng.Snapshot()

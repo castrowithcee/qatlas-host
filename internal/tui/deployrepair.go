@@ -59,7 +59,7 @@ func (m *Model) refreshed(msg refreshMsg) tea.Cmd {
 	before := m.hostItems()
 	m.apply(msg)
 	m.noteHostEnds(before)
-	after := tea.Batch(m.armWindowEdge(), m.changesRefreshed())
+	after := tea.Batch(m.armWindowEdge(), m.changesRefreshed(), m.heldRefreshed())
 	if m.stale {
 		m.stale = false
 		return tea.Batch(after, m.reload())

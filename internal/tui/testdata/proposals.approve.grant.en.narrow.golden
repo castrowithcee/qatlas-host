@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Approve proposal p-0020 and add this grant?                                 
                                                                                 
@@ -14,7 +14,7 @@
     Reason of the submitter, as written                                         
     > Our deploy bot restarts the demo app after each release.                  
     expiry of the grant: after the end of 2030-01-15 (UTC)                      
-    You set this expiry; it is not the one asked for.                           
+    You set this expiry. It is not the one asked for.                           
     backup of the stack: set up                                                 
     health check of the stack: not set up                                       
     !! An update started with this grant commits and pushes to the source of the

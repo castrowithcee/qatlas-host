@@ -3,11 +3,13 @@ package tui
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
@@ -58,7 +60,7 @@ func TestFirewallPageShowsWhatIsSeenWithoutRootAndSaysSo(t *testing.T) {
 	}
 	screen := flat(m.render())
 	for _, w := range []string{"ufw", "Qatlas Host can lead it", "not read, they need root", "22/tcp", "container web (docker)", "unknown",
-		"its rules can be read as root only", "sudo qhost host firewall",
+		"only root reads its rules", "read them with sudo",
 		"The deploy service of the rootless:alice engine could not be asked (connection refused)", "Containers of Docker engines without a deploy service are not read."} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
@@ -126,6 +128,56 @@ func TestFirewallPageSaysWhenNoneIsFoundAndOffersNoHardening(t *testing.T) {
 	}
 	if strings.Contains(screen, "harden SSH") {
 		t.Errorf("the firewall page offers the SSH hardening:\n%s", screen)
+	}
+}
+
+// firewallPorts is a report of n ports that containers publish, from 8001 on.
+func firewallPorts(n int) string {
+	ports := make([]string, n)
+	for i := range ports {
+		ports[i] = fmt.Sprintf(`{"protocol":"tcp","address":"0.0.0.0","port":%d,"origin":"container","engine":"docker","container":"web-%d","reach":"open"}`, 8001+i, i+1)
+	}
+	return `{"kind":"ufw","control":"can-lead","active":true,"rules":"read","docker_backend":"iptables","notes":[],"ports":[` + strings.Join(ports, ",") + `]}`
+}
+
+func TestFirewallPageNamesItsKindOnceAndScrollsThroughEveryPort(t *testing.T) {
+	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
+		m, _, _ := firewallModel(t, lang, 0, firewallPorts(60), "")
+		if s := flat(m.render()); strings.Count(s, "ufw") != 1 || !strings.Contains(s, "8001/tcp") || strings.Contains(s, "8060/tcp") {
+			t.Fatalf("%s: the first screen:\n%s", lang, s)
+		}
+		send(m, "down", "down")
+		seen := map[string]bool{}
+		for range 60 {
+			s := m.render()
+			for i := range 60 {
+				if p := fmt.Sprintf("%d/tcp", 8001+i); strings.Contains(s, p) {
+					seen[p] = true
+				}
+			}
+			send(m, "pgdown")
+		}
+		if len(seen) != 60 || !strings.HasPrefix(m.scrollNote, strings.Split(m.scrollNote, "/")[1]+"/") {
+			t.Fatalf("%s: %d of 60 ports seen, note %q", lang, len(seen), m.scrollNote)
+		}
+		// Up at the first line leads out of the content.
+		send(m, "home", "up")
+		if m.sec.fw.top != 0 || m.focus() == kittui.ZoneRows {
+			t.Fatalf("%s: top %d, focus %v", lang, m.sec.fw.top, m.focus())
+		}
+	}
+}
+
+func TestFirewallPageTakesTheWheel(t *testing.T) {
+	m, _, _ := firewallModel(t, i18n.English, 0, firewallPorts(60), "")
+	m.render()
+	for _, p := range m.parts {
+		if p.scroll != nil {
+			p.scroll(1)
+		}
+	}
+	if m.render(); m.sec.fw.top == 0 {
+		t.Fatal("the wheel does not move the page")
 	}
 }
 

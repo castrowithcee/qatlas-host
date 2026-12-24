@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
-      ─────────────────────────────────────────────────────────────────────────────────────────                         
+      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                   
+      ───────────────────────────────────────────────────────────────────────────────────────────────                   
   ▾ ■ foreign project legacy-blog (2)                                                                                   
 >     legacy-blog-db-1   stopped     example.invalid/db:15      -       0         -                                     
       legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0         -                                     

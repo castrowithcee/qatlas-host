@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                                                     
@@ -20,7 +20,7 @@
       Quelle example/app                                                                                                
       2.0.0  Big release                                                                                                
         mehr unter https://example.invalid/app/releases/2.0.0                                                           
-        Aus den Release-Notes, vom Projekt verfasst und von qhost nicht geprüft:                                        
+        Aus den Release-Notes, vom Projekt verfasst und von Qatlas Host nicht geprüft:                                  
           excerpt only, read the full notes                                                                             
           Breaking: the old API is gone.                                                                                
                                                                                                                         

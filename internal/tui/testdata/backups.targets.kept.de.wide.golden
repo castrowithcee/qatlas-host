@@ -1,21 +1,21 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Die Backups dieses Hosts gehen an diese Ziele, je mit restic oder borg. Beim Einrichten eines Ziels entsteht dort sein
-  Repository, und sein Schlüssel erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die Backups   
-  nach dem Verlust des Hosts nicht mehr lesen. Die Liste enthält kein Geheimnis. Schlüssel und Zugang jedes Ziels liegen
-  auf diesem Host mit systemd-creds verschlüsselt. Das Werkzeug des Ziels muss installiert sein: sudo qhost software    
-  install restic --confirm, oder borg statt restic.                                                                     
                                                                                                                         
-  Eine Leitstelle, die die Backup-Schlüssel dieses Hosts verwahrt, hat von manchen Schlüsseln noch keine Kopie. Verwahre
-  sie jetzt, um die Kopien anzulegen: Jeder Schlüssel wird auf diesem Host so verschlüsselt, dass nur diese Leitstelle  
-  ihn lesen kann.                                                                                                       
+  Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.                                                    
                                                                                                                         
   NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON                                       
   ─────────────────────────────────────────────────────────────────────────────────────────────────────                 
 > disk     Ordner  restic    /mnt/backup/restic           keine      verwahrt von office, offen für lab                 
   offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   verwahrt von office, lab                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Move 2 projects into the source /srv/stacks-example, one after the other?   
                                                                                 
@@ -8,7 +8,7 @@
   system, committed (and pushed when the source has a remote) and deployed      
   there. The preview is taken again before each project, and a project that is  
   blocked by then is skipped. A project that fails is taken back, and the next  
-  one follows; a way back that does not finish stops the rest. Data is never    
+  one follows. A way back that does not finish stops the rest. Data is never    
   copied or deleted.                                                            
                                                                                 
   /srv/demo-foreign -> /srv/stacks-example/demo-foreign (no container is        

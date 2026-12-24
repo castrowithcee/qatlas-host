@@ -47,7 +47,7 @@ func (t workTickMsg) step(m *Model) tea.Cmd {
 // readOps are the operations that only read; they block the form for a moment and show no work.
 var readOps = map[settingOp]bool{opProbe: true, opInspect: true, opKeyCheck: true, opCompare: true, opStackSettings: true,
 	opStackSettingsBackup: true, opStackSettingsCompose: true, opStackSettingsCheck: true, opStackSettingsGrant: true,
-	opMovePreview: true, opMultiPreview: true}
+	opMovePreview: true, opMultiPreview: true, opLimitsRead: true}
 
 // workBegin marks a write as under way and records what it does.
 func (m *Model) workBegin(op settingOp, name string) {

@@ -8,6 +8,8 @@ screens: [deployment/stacks]
 
 Every stack folder is a row with its kind (clone or local) and its last poll, and the stacks of the folder stand below it. The detail of the marked folder shows its address and last poll. Without a folder the page points to adding one.
 
+New stacks that a limit holds back stand above the list, one entry per source with their number and the limit. A click on the entry or {held} opens the decision about them.
+
 On a folder row:
 
 - {new} adds a stack folder, {stackimport} sets up a stack from an archive. {enter}, {left} and {right} fold and unfold the folder.

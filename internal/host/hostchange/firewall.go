@@ -53,16 +53,16 @@ func DefaultFirewallHost() FirewallHost {
 
 // RegisterFirewallActions adds the firewall actions, reading the host through h.
 func RegisterFirewallActions(r *Registry, h FirewallHost) error {
-	if err := r.Register(Definition{ID: ActionFirewallOpen, Plan: h.planOpen, Inverse: h.inverse(true)}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallOpen, Plan: h.planOpen, Inverse: h.inverse(true), CutOff: cutOff(h.cutOffPort(true))}); err != nil {
 		return err
 	}
-	if err := r.Register(Definition{ID: ActionFirewallClose, Plan: h.planClose, Inverse: h.inverse(false)}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallClose, Plan: h.planClose, Inverse: h.inverse(false), CutOff: cutOff(h.cutOffPort(false))}); err != nil {
 		return err
 	}
 	if err := r.Register(Definition{ID: ActionFirewallEnable, Plan: h.planEnable, Inverse: h.inverseEnable, CutOff: cutOff(h.cutOffEnable)}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionFirewallContainers, Plan: h.planContainers, Inverse: h.inverseContainers})
+	return r.Register(Definition{ID: ActionFirewallContainers, Plan: h.planContainers, Inverse: h.inverseContainers, CutOff: cutOff(h.cutOffContainers)})
 }
 
 // firewallState is the journaled state: the port, the reason it carries and the list file before the change, and the
@@ -80,6 +80,8 @@ type firewallState struct {
 	SSH bool `json:"ssh,omitempty"`
 	// ReasonOnly gives the open port another reason and opens nothing (firewall_reason_ufw.go).
 	ReasonOnly bool `json:"reason_only,omitempty"`
+	// PortBack says of a change that did not finish that the port itself is as before (firewall_cutoff_ports.go).
+	PortBack bool `json:"port_back,omitempty"`
 	firewalldState
 }
 
@@ -183,6 +185,9 @@ func (h FirewallHost) inverse(wasOpen bool) func(json.RawMessage) (Plan, error) 
 		}
 		if err := h.checkRecorded(st); err != nil {
 			return Plan{}, err
+		}
+		if st.PortBack {
+			return h.portBack(st)
 		}
 		sentence := fmt.Sprintf("Take the change back: close port %d (%s) again and write the list of open ports.", st.Port, st.Protocol)
 		if !wasOpen {

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
   Add a remote                                          
                                                         
@@ -8,7 +8,7 @@
 > SSH URL ║ _                                          ║
           ╚════════════════════════════════════════════╝
           address of the repository for the marked stack
-          folder; it is compared before anything changes
+          folder. It is compared before anything changes
                                                         
                                                         
                                                         

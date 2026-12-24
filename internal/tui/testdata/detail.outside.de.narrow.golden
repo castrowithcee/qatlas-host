@@ -1,6 +1,6 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
   mail-relay                                            
@@ -9,8 +9,8 @@
   Zustand  extern gestoppt 10-29 16:40                  
   Befunde  keine                                        
                                                         
-╭─ Außerhalb von qhost gestoppt ───────────────────────╮
-│ außerhalb von qhost gestoppt seit 10-29 16:40        │
+╭─ Außerhalb von Qatlas Host gestoppt ─────────────────╮
+│ außerhalb von Qatlas Host gestoppt seit 10-29 16:40  │
 │ mail-relay-relay-1                                   │
 │ spool (gelöscht)                                     │
 │ Der Stack bleibt aus: Commits, das Wartungsfenster   │

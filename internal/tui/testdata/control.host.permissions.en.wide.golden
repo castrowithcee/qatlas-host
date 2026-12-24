@@ -1,6 +1,7 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ Host key type                   ssh-ed25519                                                                          │
 │ ID of this station on the host  office                                                                               │
 │ Role                            propose                                                                              │
 │ Paired since                    2026-10-20 08:00:00                                                                  │
@@ -21,8 +22,7 @@
 │ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
-│ time.                                                                                                                │
+│ Nothing changes on the host until an administrator there applies a proposal.                                         │
 │                                                                                                                      │
 │ Direct actions:                                                                                                      │
 │ 10-28 09:04  running: Restart the service demo-app.service                                                           │

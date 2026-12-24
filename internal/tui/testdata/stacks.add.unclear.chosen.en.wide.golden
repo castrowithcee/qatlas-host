@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Start a git repository in /srv/files-example and take it over?                                                      
                                                                                                                         
@@ -20,5 +20,5 @@
     demo/compose.yaml                                                                                                   
                                                                                                                         
   Unclear files (2), data or a secret may be in them                                                                    
-    They stay out unless you choose them; choosing replans the folder. A chosen file with secret content is still       
+    They stay out unless you choose them. Choosing replans the folder. A chosen file with secret content is still       
 [ y yes, do it ] [ w with a remote ] [ c choose files ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]            19/42

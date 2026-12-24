@@ -45,7 +45,7 @@ func addrModel(t *testing.T, lang i18n.Lang, r netshow.Report) (*Model, *fakeRoo
 func TestAddressesTabShowsInterfacesDomainsAndTheirChecks(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
 	s := flat(m.render())
-	for _, w := range []string{"eth0 (up): 192.0.2.10/24, 2001:db8::10/64", "everything else goes via 192.0.2.1 on eth0", "not asked",
+	for _, w := range []string{"eth0 (up): 192.0.2.10/24, 2001:db8::10/64", "everything else goes via 192.0.2.1 on eth0", "does not ask for the public address",
 		"app.example.org", "points here", "valid until 2030-03-02", "blog.example.org", "by hand", "points elsewhere", "none served", "add domain", "ask public address"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)

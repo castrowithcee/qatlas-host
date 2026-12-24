@@ -191,7 +191,7 @@ scenario_tui_setup() {
 	tui_wait "registry.$tui_registry_host" 10
 	qd credential list | grep -q "registry.$tui_registry_host" || fail "the credential is not stored: $(qd credential list)"
 
-	step 'Platform > Schedule: the maintenance window is moved away from now through the schedule'
+	step 'Settings > Schedule: the maintenance window is moved away from now through the schedule'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
 	tui_area platform/schedule
 	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
@@ -245,6 +245,11 @@ scenario_tui_setup() {
 	tui_wait 'was delivered' 60
 	tui_send Enter
 	hook_seen /tui-hook-e2e-path test || fail 'the webhook receiver did not record the test message of the interface'
+
+	step 'Deployment > Limits: the limits for new stacks of the fresh service are the defaults'
+	tui_area deployment/limits
+	tui_wait 'Stacks in total: at most 256' 10
+	tui_wait 'New stacks at once: at most 10' 10
 
 	step 'Stacks: a stack folder is not added while its question is not answered with yes'
 	local_dir=/srv/qd-tui-local
@@ -678,7 +683,7 @@ EOF2
 	tui_wait 'Backup of a stack' 10
 	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
 	# of the compose file, and saving stores that default as the stack's own setting.
-	tui_wait 'Default backup: data directories: none; volumes: state' 5
+	tui_wait 'Default backup: data directories: none, volumes: state' 5
 	tui_wait '[x] state' 5
 	tui_send Down
 	sleep 0.3
@@ -822,7 +827,7 @@ scenario_tui_check() {
 	tui_send Enter
 	tui_send Escape
 
-	step 'Platform > Areas: hides Deployment and shows it again, and hiding stops and removes nothing'
+	step 'Settings > Areas: hides Deployment and shows it again, and hiding stops and removes nothing'
 	# The host has a deploy service and no file, so Deployment is shown by default; only root writes the file.
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "default"' >/dev/null ||
 		fail "area show does not say on by default: $(qd area show)"

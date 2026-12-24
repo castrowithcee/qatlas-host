@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
@@ -12,7 +12,7 @@
                            ╔═══════════════════════════════════════════════════╗
 > Aufbewahren (Anzahl)     ║ 0_                                                ║
                            ╚═══════════════════════════════════════════════════╝
-                           so viele neueste Backups bleiben, mindestens 1; leer 
+                           so viele neueste Backups bleiben, mindestens 1. Leer 
                            behält 7, wenn kein Alter gesetzt ist                
                            [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. - 
                            Korrigiere das Feld.                                 

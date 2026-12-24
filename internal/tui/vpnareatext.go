@@ -45,36 +45,16 @@ var vpnTexts = map[kittui.TextID][2]string{
 	textVPNStRunning: {"running", "läuft"},
 	textVPNStDown:    {"not running", "läuft nicht"},
 	textVPNOff: {
-		"A VPN connects your own hosts and devices through a private network that only you run, with no third party. One host is the hub: " +
-			"all others connect to it and reach each other through it. Devices find the hub by a DNS name, so a move of the hub to another " +
-			"host does not touch them. Nothing has changed on this host yet.\n" +
-			"Setting it up makes this host the hub. Behind the confirmation, Qatlas Host installs WireGuard (wireguard-tools) if it is missing, " +
-			"makes the private key of the hub on this host and keeps it only in /etc/wireguard/qhost0.conf (readable by root only, never shown), " +
-			"turns on forwarding of IPv4, adds a firewall rule that forwards traffic only inside the VPN network, opens the UDP port in the firewall, and " +
-			"starts the interface qhost0 now and at every boot. It needs ufw or firewalld as the firewall, and the DNS name must already point to this host: " +
-			"Qatlas Host sets no DNS record. The confirmation shows every command, and the setup can be undone.\n" +
-			"If another host is the hub already and is moving here, import its moving package instead: the key and the members come with it, so no host and no device changes.",
-		"Ein VPN verbindet deine eigenen Hosts und Geräte über ein privates Netz, das nur du betreibst, ohne Dritte. Ein Host ist die Zentrale: " +
-			"alle anderen verbinden sich mit ihr und erreichen einander über sie. Geräte finden die Zentrale über einen DNS-Namen, ein Umzug " +
-			"der Zentrale auf einen anderen Host berührt sie also nicht. Auf diesem Host hat sich noch nichts geändert.\n" +
-			"Das Einrichten macht diesen Host zur Zentrale. Hinter der Bestätigung installiert Qatlas Host WireGuard (wireguard-tools), falls es fehlt, " +
-			"erzeugt den privaten Schlüssel der Zentrale auf diesem Host und legt ihn nur in /etc/wireguard/qhost0.conf ab (nur für root lesbar, " +
-			"nie angezeigt), schaltet die Weiterleitung von IPv4 ein, fügt eine Firewall-Regel hinzu, die Verkehr nur innerhalb des VPN-Netzes weiterleitet, " +
-			"öffnet den UDP-Port in der Firewall und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Es braucht ufw oder firewalld als Firewall, und der DNS-Name " +
-			"muss schon auf diesen Host zeigen: Qatlas Host setzt keinen DNS-Eintrag. Die Bestätigung zeigt jeden Befehl, und das Einrichten lässt sich zurücknehmen.\n" +
-			"Zieht eine andere Zentrale hierher um, spiele stattdessen ihr Umzugspaket ein: Schlüssel und Teilnehmer kommen mit, es ändert sich also kein Host und kein Gerät.",
+		"{new} makes this host the hub of your own private network.",
+		"{new} macht diesen Host zur Zentrale deines eigenen privaten Netzes.",
 	},
 	textVPNRunning: {
 		"This host is the hub of your own WireGuard network. Other hosts and devices connect to the DNS name below and reach each other through this host.",
 		"Dieser Host ist die Zentrale deines eigenen WireGuard-Netzes. Andere Hosts und Geräte verbinden sich mit dem DNS-Namen unten und erreichen einander über diesen Host.",
 	},
 	textVPNDown: {
-		"This host is set up as the hub, but its interface is not up, so nobody can connect. An admin can look at the service with:\n" +
-			"sudo systemctl status wg-quick@qhost0\n" +
-			"and read its log with: sudo journalctl -u wg-quick@qhost0",
-		"Dieser Host ist als Zentrale eingerichtet, aber seine Schnittstelle ist nicht oben, es kann sich also niemand verbinden. Ein Admin sieht den Dienst so an:\n" +
-			"sudo systemctl status wg-quick@qhost0\n" +
-			"und liest sein Protokoll mit: sudo journalctl -u wg-quick@qhost0",
+		"This host is set up as the hub, but its interface is not up, so nobody can connect. Host > Services shows the log of the service wg-quick@qhost0 and restarts it.",
+		"Dieser Host ist als Zentrale eingerichtet, aber seine Schnittstelle ist nicht oben, es kann sich also niemand verbinden. Host > Dienste zeigt das Protokoll des Dienstes wg-quick@qhost0 und startet ihn neu.",
 	},
 	textVPNDNSName:      {"DNS name", "DNS-Name"},
 	textVPNHubAddress:   {"Address of the hub", "Adresse der Zentrale"},

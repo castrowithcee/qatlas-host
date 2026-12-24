@@ -49,9 +49,9 @@ type addFlow struct {
 	plan PermPlan
 	// effect is the fingerprint of what adding changes, as the inspection through sudo showed it; the last command
 	// takes it along so that it changes nothing when the folder differs by then.
-	effect string
-	url    string
-	probe  control.RepoProbeResult
+	effect    string
+	url, over string // over is the sentence of withOver
+	probe     control.RepoProbeResult
 	// foreign is set when the folder is that of a foreign Compose project the person chose in the Containers
 	// area; the flow is the same, with the labels shown and compared.
 	foreign *foreignSource

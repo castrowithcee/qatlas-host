@@ -6,6 +6,8 @@ keywords: [Liste, Ordner, Stack, Hinzufügen, Deploy-Schlüssel, Remote]
 
 Jeder Stack-Ordner ist eine Zeile mit seiner Art (Klon oder lokal) und seinem letzten Abruf, die Stacks des Ordners stehen darunter. Die Details des markierten Ordners zeigen seine Adresse und seinen letzten Abruf. Ohne Ordner weist die Seite aufs Hinzufügen hin.
 
+Neue Stacks, die eine Grenze anhält, stehen über der Liste, mit einem Eintrag je Quelle, der Zahl und der Grenze. Ein Klick auf den Eintrag oder {held} öffnet die Entscheidung darüber.
+
 Auf einer Ordnerzeile:
 
 - {new} fügt einen Stack-Ordner hinzu, {stackimport} richtet einen Stack aus einem Archiv ein. {enter}, {left} und {right} klappen den Ordner zu und auf.

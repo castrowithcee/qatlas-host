@@ -349,7 +349,7 @@ scenario_tui() {
 	# Backups, Monitoring, Software and Network stand between Security and Deployment; every host shows Network with
 	# the hub of the own VPN.
 	tui_send Right
-	tui_wait 'The backups of this host go to these targets' 10
+	tui_wait 'add target' 10
 	tui_send Right
 	# Monitoring opens on Usage, which draws the load in charts.
 	tui_wait '7 days' 30
@@ -764,7 +764,7 @@ scenario_tui() {
 	tui_wait stacks 10 tui_page_shown
 	# The tab line has the focus while the footer offers "previous area"; Right and Left switch the main point
 	# and open it on the page it showed last. The content shows the page: the Stacks list has the CURRENT
-	# column, Runs the STARTED column, and Platform opens on General.
+	# column, Runs the STARTED column, and Settings opens on General.
 	tui_send Tab
 	tui_wait 'previous area' 10
 	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
@@ -820,7 +820,7 @@ scenario_tui() {
 	tui_has 'STARTED' || fail "the second Escape in Runs left the page: $(tui_screen)"
 	log 'scenario: the arrows and Escape led between the lines and the content'
 
-	step 'Platform > General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
+	step 'Settings > General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
 	tui_area platform/general
 	tui_wait 'start view' 10
 	# The language names stand only in the language field, so they are matched without its frame.
@@ -863,8 +863,8 @@ scenario_tui() {
 	tui_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_screen)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
-	step 'the navigation form chosen on Platform > General applies at once, stays after a restart and tabs come back'
-	# Opening Platform > General from the menu puts the focus on the first field of the page.
+	step 'the navigation form chosen on Settings > General applies at once, stays after a restart and tabs come back'
+	# Opening Settings > General from the menu puts the focus on the first field of the page.
 	tui_area_menu platform/general
 	tui_wait '> theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
@@ -872,7 +872,7 @@ scenario_tui() {
 	tui_wait '│ path line' 10
 	tui_send F2
 	tui_wait 'The settings are saved.' 10
-	tui_wait 'Platform ▾ ›' 10
+	tui_wait 'Settings ▾ ›' 10
 	tui_has "$tui_icon_deployment Deployment" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
 	tui_wait_action 'm menu' 10
@@ -883,7 +883,7 @@ scenario_tui() {
 		fail 'cannot start tmux for the interface'
 	tui_wait 'Monitoring' 30
 	tui_area_menu platform/general
-	tui_wait 'Platform ▾ ›' 10
+	tui_wait 'Settings ▾ ›' 10
 	tui_wait '> theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
 	tui_wait '│ path line' 10

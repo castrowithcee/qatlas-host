@@ -1,24 +1,24 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
 ────────────────────────────────────────────────────────
   Benachrichtigungskanal anlegen                        
                                                         
-  …                                                     
-             ╔═════════════════════════════════════════╗
-> Ereignisse ║ >[x] succeeded  [ ] failed              ║
-             ║  [ ] rolled-back  [ ] rollback-failed   ║
-             ║  [ ] container-failed  [ ] recovered    ║
-             ║  [ ] recovery-failed                    ║
-             ║  [ ] stopped-outside (außerhalb von Qat ║
-             ║  [ ] update-available                   ║
-             ║  [ ] patch-available  [ ] not-ready     ║
-             ║  [ ] ready  [ ] check-failed            ║
-             ║  [ ] resource-limit-near (Container nah ║
-             ║  [ ] recurring-failure (wiederkehrend)  ║
-             ║  [ ] proposal-submitted (Vorschlag)     ║
-             ╚═════════════════════════════════════════╝
-             Leertaste hakt an. Nichts angehakt heißt   
-             alle außer proposal-submitted              
+Terminal vergrößern                                     
+Benötigt: 19x17                                         
+Aktuell: 56x16                                          
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
 [ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] 
 [ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld

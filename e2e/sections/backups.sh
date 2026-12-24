@@ -15,7 +15,8 @@
 # The section also proves borg as the tool of an SFTP target: the git platform runs borg serve (scenario_backup_borg).
 # The section also proves the dumps of the databases: a PostgreSQL stack in a local source runs through a regular
 # backup, whose snapshot holds its dump with a known row, while the container is neither stopped nor recreated. It
-# puts the host back as it found it. On the Rocky Linux hosts restic and borg come from the copy of EPEL (section epel).
+# puts the host back as it found it. A backup of a stack leaves a container off that was stopped before it
+# (scenario_backup_stopped). On the Rocky Linux hosts restic and borg come from the copy of EPEL (section epel).
 # The regular backup with restic and with borg saves what the scope adds to /etc: the description of the host
 # (host.json in the saved data), a crontab, a file of /usr/local and the key files of the control stations, and not
 # the files of qhost in /usr/local. With restic host.json is JSON of format 1 with the system, CPU, system engine,
@@ -160,7 +161,7 @@ scenario_backup_target_tui() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area backups/targets
-	tui_wait 'No target yet. Add one to start.' 15
+	tui_wait 'No target yet.' 15
 	tui_send n
 	tui_wait 'New backup target' 10
 	tui_type e2e-local
@@ -237,7 +238,7 @@ scenario_backup_target_tui() {
 	tui_send y
 	bt_tui_wait 'Done: Remove the backup target e2e-local' 60
 	tui_send Enter
-	tui_wait 'No target yet. Add one to start.' 15
+	tui_wait 'No target yet.' 15
 	bt_nothing_set_up e2e-local
 	docker exec "$host" test -f "$bt_local/config" || fail "removing the target deleted the repository in $bt_local"
 
@@ -247,7 +248,7 @@ scenario_backup_target_tui() {
 	bt_attach_form "${bt_key%????}0000"
 	bt_tui_wait 'Failed, previous state restored' 120
 	tui_send Enter
-	tui_wait 'No target yet. Add one to start.' 15
+	tui_wait 'No target yet.' 15
 	bt_nothing_set_up e2e-local
 
 	step 'with its key the interface sets the target up again without restic init and lists the snapshot of the other host'
@@ -1100,4 +1101,71 @@ EOF
 	fi
 	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 	log 'scenario: a PostgreSQL stack was dumped by the regular backup without a stop, and its dump with the known row is in the snapshot'
+}
+
+# bs_state prints whether the container of the service $1 of the stack e2e-stopped runs, its id and its start time.
+bs_state() {
+	docker exec "$host" sh -c "docker ps -aq --filter label=com.docker.compose.project=e2e-stopped --filter label=com.docker.compose.service=$1 |
+		xargs -r docker inspect -f '{{.State.Running}} {{.Id}} {{.State.StartedAt}}'"
+}
+
+# scenario_backup_stopped proves that the backup of a stack starts only what ran: one of two containers, on which the
+# other depends, is stopped outside qhost and stays off, while the other is stopped for the backup and started again.
+# The stack, its backup, the source and the drop-in of the source are taken away afterwards.
+scenario_backup_stopped() {
+	step 'a stack with a backup volume and two services is committed in a local repository and runs'
+	docker exec "$host" sh -ec 'mkdir -p /srv/qd-backup-stopped/e2e-stopped /srv/qd-backup-stopped/.qatlas/qhost &&
+		chmod 0755 /srv/qd-backup-stopped' || fail 'cannot create the local folder'
+	cat <<EOF | docker exec -i "$host" sh -ec 'cat >/srv/qd-backup-stopped/e2e-stopped/compose.yaml'
+name: e2e-stopped
+
+services:
+  side:
+    image: $test_stack_image
+  web:
+    image: $test_stack_image
+    depends_on: [side]
+    volumes: [keep:/keep]
+
+volumes:
+  keep:
+EOF
+	printf 'version: 2\nbackup:\n  volumes: [keep]\n' |
+		docker exec -i "$host" sh -ec 'cat >/srv/qd-backup-stopped/.qatlas/qhost/e2e-stopped.yaml' || fail 'cannot write the settings'
+	docker exec "$host" sh -ec "umask 022 && cd /srv/qd-backup-stopped && git init -q -b main && git add -A &&
+		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the e2e-stopped stack'" || fail 'cannot create the local repository'
+	bs_dropin_saved=$work/backup-stopped-stack-folders.conf
+	bs_had_dropin=
+	if docker exec "$host" test -e "$bd_dropin"; then
+		docker exec "$host" cat "$bd_dropin" >"$bs_dropin_saved" || fail 'cannot keep the stack folders drop-in'
+		bs_had_dropin=1
+	fi
+	out=$(qd --output json source add /srv/qd-backup-stopped --yes) || fail "source add of the local folder failed: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	wait_for 'the first run of e2e-stopped' 300 stack_settled e2e-stopped succeeded
+
+	step 'one container is stopped and stays off through the backup, the other runs again'
+	docker exec "$host" sh -c 'docker stop $(docker ps -q --filter label=com.docker.compose.project=e2e-stopped --filter label=com.docker.compose.service=side)' >/dev/null ||
+		fail 'cannot stop the container of side'
+	bs_side=$(bs_state side)
+	bs_web=$(bs_state web)
+	out=$(qd --output json stack backup create e2e-stopped) || fail "backup create of e2e-stopped failed: $out"
+	[ "$(bs_state side)" = "$bs_side" ] || fail "the stopped container was started by the backup: before $bs_side, now $(bs_state side)"
+	bs_now=$(bs_state web)
+	case $bs_now in
+	"true "*) [ "$bs_now" != "$bs_web" ] || fail 'web was not stopped for the backup' ;;
+	*) fail "web does not run after the backup: $bs_now" ;;
+	esac
+
+	step 'the stack, its backup, the source and the drop-in are taken away'
+	docker exec "$host" docker compose -p e2e-stopped down --remove-orphans -v >/dev/null 2>&1 || true
+	out=$(qd --output json source remove /srv/qd-backup-stopped --yes) || fail "source remove of the local folder failed: $out"
+	docker exec "$host" rm -rf /srv/qd-backup-stopped /var/lib/qhost-deploy/backups/e2e-stopped
+	if [ -n "$bs_had_dropin" ]; then
+		docker exec -i "$host" sh -c "cat >'$bd_dropin'" <"$bs_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
+	log 'scenario: a backup of a stack left a stopped container off and started the other one again'
 }

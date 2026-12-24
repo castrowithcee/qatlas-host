@@ -1,11 +1,11 @@
 ◆ Qatlas Host                                                                   
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-  Der De╔═ Deploy-Dienst ══════════════════════════════════════════════╗us und  
-  hält s║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║ienst   
-  und ha║                                                              ║sudo    
-  qhost ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
+  Der De╔═ Deploy-Dienst ══════════════════════════════════════════════╗        
+        ║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║        
+        ║                                                              ║        
+        ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
         ║ Dienst als root, von systemd auf die Stack-Ordner und den    ║        
         ║ eigenen Zustand begrenzt. Der Host-Dienst bekommt keinen     ║        
         ║ Zugriff auf Docker. Diese Schritte laufen als root:          ║        

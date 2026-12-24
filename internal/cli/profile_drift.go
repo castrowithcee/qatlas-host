@@ -129,6 +129,11 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 			if slices.ContainsFunc(steps, func(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }) {
 				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
+			changes := make([][]string, len(steps))
+			for i, s := range steps {
+				changes[i] = append([]string{s.Action}, s.Args...)
+			}
+			noteRecipesOver(c, changes...)
 			if len(steps) > 0 {
 				if err := refuseBesideDeadline(); err != nil {
 					return err

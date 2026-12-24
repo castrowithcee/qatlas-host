@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   Backup   ▸Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Compose files of a stack                                                                                              
@@ -10,7 +10,7 @@
         ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Files ║ compose.prod.yaml, compose.yaml                                                                              ║
         ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder; empty uses the files Compose finds itself                         
+        in merge order, relative to the stack folder. Empty uses the files Compose finds itself                         
                                                                                                                         
                                                                                                                         
                                                                                                                         

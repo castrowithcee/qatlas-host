@@ -1,6 +1,6 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:00  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
   mail-relay                                            
@@ -11,8 +11,8 @@
   Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 M…
   Update       APP_VERSION von 1.0.0 auf 2.0.0          
     Ein Ausfall bis zum Ende bekommt einen Neustart.    
-    Hält er an, rollt qhost das Update mit dem Backup   
-    zurück, und Daten seit dem Update gehen dabei       
+    Hält er an, rollt Qatlas Host das Update mit dem    
+    Backup zurück, und Daten seit dem Update gehen dabei
     verloren. Nach dem Ende gilt die normale Reparatur, 
     nur mit Neustarts.                                  
                                                         

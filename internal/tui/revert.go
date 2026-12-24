@@ -59,7 +59,9 @@ func (m *Model) noteRevert(read bool) {
 	}
 	o, now := m.rev.list[0], m.now()
 	text := m.text.Lookup(textRevertNoticeNow)
-	if o.At.After(now) {
+	if o.Unfinished {
+		text = m.text.Lookup(textUnfinishedNotice, o.At.In(m.loc).Format(lastRunLayout))
+	} else if o.At.After(now) {
 		text = m.text.Lookup(textRevertNotice, o.At.In(m.loc).Format(lastRunLayout))
 	}
 	text = m.text.Lookup(kittui.TextWarning, text)
@@ -86,6 +88,9 @@ func (m *Model) revertLeft(o roothelper.OpenOrder) string {
 func (m *Model) revertLines() []ovLine {
 	var out []ovLine
 	for _, o := range m.rev.list {
+		if o.Unfinished {
+			continue
+		}
 		l := ovLine{key: "revert:" + o.ID, label: m.text.Lookup(textRevertLine, o.Made.In(m.loc).Format(lastRunLayout)),
 			mid: m.revertLeft(o), word: m.text.Lookup(textRevertConfirm), tone: kittui.StyleWarn, area: areaOverview}
 		if l.mid == "" {
@@ -96,19 +101,45 @@ func (m *Model) revertLines() []ovLine {
 	return out
 }
 
-// revertExplain is what happens without a confirmation, wrapped to the width.
-func (m *Model) revertExplain(width int) []string {
-	return m.wrapped(2, kittui.StyleHint, m.text.Lookup(textRevertExplain), width)
+// unfinishedKey starts the key of an order whose change does not stand.
+const unfinishedKey = "unfinished:"
+
+// unfinishedLines are the open orders of changes that do not stand. They cannot be confirmed, so a line leads to the
+// journal, where the change can be taken back.
+func (m *Model) unfinishedLines() []ovLine {
+	var out []ovLine
+	for _, o := range m.rev.list {
+		if !o.Unfinished {
+			continue
+		}
+		l := ovLine{key: unfinishedKey + o.ID, label: m.text.Lookup(textRevertLine, o.Made.In(m.loc).Format(lastRunLayout)),
+			mid:  m.text.Lookup(textUnfinishedAt, o.At.In(m.loc).Format(lastRunLayout)),
+			word: m.text.Lookup(textUnfinishedOpen), tone: kittui.StyleFail, area: areaSystem}
+		if m.revertLeft(o) == "" {
+			l.mid = m.text.Lookup(textRevertNow)
+		}
+		out = append(out, l)
+	}
+	return out
 }
 
-// revertBlock is the section of the overview: its title, what happens without a confirmation and a line per order,
+// revertExplain is what happens to the changes of the group with the title, wrapped to the width.
+func (m *Model) revertExplain(title kittui.TextID, width int) []string {
+	text := textRevertExplain
+	if title == textUnfinishedTitle {
+		text = textUnfinishedExplain
+	}
+	return m.wrapped(2, kittui.StyleHint, m.text.Lookup(text), width)
+}
+
+// revertBlock is a group of open orders: its title, what happens to the changes and a line per order,
 // as many of them as rows allow. The explanation drops out first.
-func (m *Model) revertBlock(lines []ovLine, rows, width, labelW int, sel string) ovBlock {
-	explain := m.revertExplain(width)
+func (m *Model) revertBlock(title kittui.TextID, lines []ovLine, rows, width, labelW int, sel string) ovBlock {
+	explain := m.revertExplain(title, width)
 	if rows < 1+len(explain)+1 {
 		explain = nil
 	}
-	b := m.lineSection(textRevertTitle, "", lines, rows-1-len(explain), width, labelW, sel)
+	b := m.lineSection(title, "", lines, rows-1-len(explain), width, labelW, sel)
 	// The explanation sits between the title and the lines.
 	for i := range b.items {
 		b.items[i].rect.Y += len(explain)
@@ -118,11 +149,14 @@ func (m *Model) revertBlock(lines []ovLine, rows, width, labelW int, sel string)
 }
 
 // revertOpen asks for the confirmation of the selected order. An order past its deadline is being taken back already,
-// so there is nothing left to confirm.
+// so there is nothing left to confirm. One whose change does not stand leads to the journal instead.
 func (m *Model) revertOpen(id string) tea.Cmd {
 	for _, o := range m.rev.list {
 		if o.ID != id {
 			continue
+		}
+		if o.Unfinished {
+			return m.openTab(areaHost, kittui.TabID(pageChanges))
 		}
 		if m.revertLeft(o) == "" {
 			m.warn(m.text.Lookup(textRevertTooLate))

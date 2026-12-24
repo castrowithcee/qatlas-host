@@ -19,8 +19,8 @@ func guideWhy(id guided.ID) kittui.TextID   { return kittui.TextID("gd.why." + s
 var guideStepTexts = map[kittui.TextID][2]string{
 	"gd.title.target": {"Connect the backup target with its key", "Backup-Ziel mit Schlüssel anbinden"},
 	"gd.why.target": {
-		"qhost opens the backups of the old server with the key you saved. Nothing in them changes.",
-		"qhost öffnet die Backups des alten Servers mit dem Schlüssel, den du gesichert hast. Darin ändert sich nichts.",
+		"Qatlas Host opens the backups of the old server with the key you saved. Nothing in them changes.",
+		"Qatlas Host öffnet die Backups des alten Servers mit dem Schlüssel, den du gesichert hast. Darin ändert sich nichts.",
 	},
 	"gd.title.snapshot": {"Choose the snapshot", "Stand wählen"},
 	"gd.why.snapshot": {
@@ -44,8 +44,8 @@ var guideStepTexts = map[kittui.TextID][2]string{
 	},
 	"gd.title.recipes": {"Software recipes and Docker", "Software-Rezepte und Docker"},
 	"gd.why.recipes": {
-		"Sets up Docker and the tools that qhost had installed, with their old settings.",
-		"Richtet Docker und die Werkzeuge ein, die qhost installiert hatte, mit ihren alten Einstellungen.",
+		"Sets up Docker and the tools that Qatlas Host had installed, with their old settings.",
+		"Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten Einstellungen.",
 	},
 	"gd.title.accounts": {"Accounts and groups", "Konten und Gruppen"},
 	"gd.why.accounts": {
@@ -62,10 +62,10 @@ var guideStepTexts = map[kittui.TextID][2]string{
 		"Brings scheduled jobs, your own services and settings of the system back.",
 		"Holt geplante Aufträge, eigene Dienste und Einstellungen des Systems zurück.",
 	},
-	"gd.title.qhost": {"qhost with its vault", "qhost mit seinem Vault"},
+	"gd.title.qhost": {"Qatlas Host with its vault", "Qatlas Host mit seinem Vault"},
 	"gd.why.qhost": {
-		"Brings the state of qhost back: channels, credentials and settings. The host service restarts.",
-		"Holt den Zustand von qhost zurück: Kanäle, Zugangsdaten und Einstellungen. Der Host-Dienst startet dabei neu.",
+		"Brings the state of Qatlas Host back: channels, credentials and settings. The host service restarts.",
+		"Holt den Zustand von Qatlas Host zurück: Kanäle, Zugangsdaten und Einstellungen. Der Host-Dienst startet dabei neu.",
 	},
 	"gd.title.deploy": {"Deploy services and sources", "Deploy-Dienste und Quellen"},
 	"gd.why.deploy": {
@@ -138,11 +138,11 @@ var guideKindTexts = map[kittui.TextID][2]string{
 	"gd.kind.crontab":                {"Crontabs", "Crontabs"},
 	"gd.kind.certificate authority":  {"Certificate authorities", "Zertifizierungsstellen"},
 	"gd.kind.not taken over":         {"Not taken over", "Nicht übernommen"},
-	"gd.kind.state":                  {"State of qhost", "Zustand von qhost"},
+	"gd.kind.state":                  {"State of Qatlas Host", "Zustand von Qatlas Host"},
 	"gd.kind.vault":                  {"Vault", "Vault"},
 	"gd.kind.history":                {"Load history", "Lastverlauf"},
 	"gd.kind.journal":                {"Journal of the old server", "Journal des alten Servers"},
-	"gd.kind.configuration":          {"Configuration of qhost", "Konfiguration von qhost"},
+	"gd.kind.configuration":          {"Configuration of Qatlas Host", "Konfiguration von Qatlas Host"},
 	"gd.kind.deploy service":         {"Deploy services", "Deploy-Dienste"},
 	"gd.kind.open port":              {"Ports", "Ports"},
 	"gd.kind.SSH keys of the server": {"SSH keys of the server", "SSH-Schlüssel des Servers"},

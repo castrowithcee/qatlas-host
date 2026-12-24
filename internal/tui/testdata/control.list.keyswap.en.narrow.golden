@@ -1,5 +1,5 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+5 Software Network Deployment[Control]Platform      
+  ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
   Key swap open: a host still accepts only an older key 
   of this control station. It is moved at its next      
@@ -13,8 +13,8 @@
   db.example.org:2222  unreachable: host key …  -       
   new.example.org      not checked yet          -       
                                                         
-                                                        
-                                                        
-                                                        
+  This host asks every host in the list over SSH every 5
+  minutes only fixed read questions and changes nothing 
+  on its own.                                           
 [ g group ] [ o way ] [ A add device ] [ enter details ]
 [ / search ] [ esc back ] [ ? help ] [ k actions ]      

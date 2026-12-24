@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Unklare Dateien wählen                                                                                                
                                                                                                                         
                      ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Dateien übernehmen ║ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                     ║
                      ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝
-                     Leertaste wählt eine Datei; gewählte Dateien kommen in den ersten Commit, die anderen bleiben      
+                     Leertaste wählt eine Datei. Gewählte Dateien kommen in den ersten Commit, die anderen bleiben      
                      draußen                                                                                            
                                                                                                                         
                                                                                                                         

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“ Vorschlag p-0005 freigeben und    
     diese Änderungen an /srv/files-example anwenden?                                                                    
@@ -15,7 +15,7 @@
     Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
     Engine: rootless:alice                                                                                              
     Container des Ordners laufen in der Engine system, nicht in rootless:alice. Ein Deploy würde in rootless:alice eine 
-    zweite Gruppe starten und die anderen weiterlaufen lassen; nichts verschiebt sie.                                   
+    zweite Gruppe starten und die anderen weiterlaufen lassen. Nichts verschiebt sie.                                   
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
     Rechte werden gesetzt: ja                                                                                           

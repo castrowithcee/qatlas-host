@@ -11,7 +11,7 @@ const areasShort = `A purpose area is a part of qhost that only some hosts need.
 - sudo qhost area off deploy only hides the area. No service is stopped and nothing is removed: a deploy service that stays set up keeps deploying on its schedule.
 - sudo qhost area on deploy shows it again. On a host without a deploy service it names the setup, sudo qhost deploy-service setup.
 - Without a choice deploy is on when a deploy service or an instance for a rootless engine is set up, else off. Control is never detected: it is on only after sudo qhost area on control. Switching it on only shows the area.
-- The terminal interface switches it in Platform > Areas; hidden, the main point Deployment is gone, with its stacks, runs, containers, proposals and settings of the instances.
+- The terminal interface switches it in Settings > Areas; hidden, the main point Deployment is gone, with its stacks, runs, containers, proposals and settings of the instances.
 - qhost area show needs no sudo for an administrator in the group qhost.
 
 Examples:
@@ -28,7 +28,7 @@ Where it is kept:
 - Instances for rootless engines do not read /etc/qhost and need no choice.
 - A host that was set up before the file existed has none, which is the normal state: deploy is on where a deploy service or an instance for a rootless engine is set up, off otherwise. Control is off without a choice, on every host, so no existing host changes.
 
-In the terminal interface Platform > Areas shows the choice and switches it with e, after a question that says a deploy service keeps running; as root it writes the file itself, else it runs sudo qhost area on|off deploy. Hidden, the main point Deployment, with its Stacks, Changes, Runs, Containers and Proposals and the pages of the instances (Credentials, Maintenance window, Notifications, Webhooks, Backups), is out of the interface, and the overview shows only a line that leads to Platform > Areas. Switching on without a deploy service leads into its setup.
+In the terminal interface Settings > Areas shows the choice and switches it with e, after a question that says a deploy service keeps running; as root it writes the file itself, else it runs sudo qhost area on|off deploy. Hidden, the main point Deployment, with its Stacks, Changes, Runs, Containers and Proposals and the pages of the instances (Credentials, Maintenance window, Notifications, Webhooks, Backups, Limits), is out of the interface, and the overview shows only a line that leads to Settings > Areas. Switching on without a deploy service leads into its setup.
 
 Commands:
 - qhost area show: per area on or off and whether the file or the default decides (<area>_source is file or default), the file, and a warning for a file that cannot be used. With deploy on and no deploy service set up it adds deploy_service and next_step, which names sudo qhost deploy-service setup.

@@ -67,6 +67,11 @@ type Recipe struct {
 	MinVersions map[string]string
 	// Templates holds the files the File steps name, as text/template files.
 	Templates fs.FS
+	// Revision counts the changes of Steps and Templates since the state file records it. It is 0 at first and goes up by
+	// one with every change, which a test of the recipes holds; the version of an image is no such change.
+	Revision int
+	// Corrections are those of the changes that a host needs too where the tool is installed already.
+	Corrections []Correction
 }
 
 // InstallableOn says whether the recipe can install its packages with the package manager backend.
@@ -139,7 +144,7 @@ func (r Recipe) Validate() error {
 			paths[f] = true
 		}
 	}
-	return r.checkTemplates()
+	return errors.Join(r.checkCorrections(), r.checkTemplates())
 }
 
 // checkDetectable refuses a recipe that installs no package and is no container recipe: nothing would show that

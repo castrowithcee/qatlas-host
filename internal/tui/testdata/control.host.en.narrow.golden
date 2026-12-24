@@ -1,5 +1,5 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+5 Software Network Deployment[Control]Platform      
+  ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
   web.example.org                                       
                                                         
@@ -28,8 +28,8 @@
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
-│ This host does not report its stacks. Update qhost   │
-│ there to see them.                                   │
+│ This host does not report its stacks. Update Qatlas  │
+│ Host there to see them.                              │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │

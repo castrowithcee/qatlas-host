@@ -16,7 +16,7 @@ import (
 // deployAreas are Deployment and its screens, the stack detail among them; deployPages are its Settings pages.
 var (
 	deployAreas = []kittui.AreaID{areaDeployment, areaStacks, areaChanges, areaRuns, areaContainers, areaProposals, areaDetail}
-	deployPages = []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups}
+	deployPages = []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups, pageLimits}
 )
 
 // deployShown reports whether Deployment is shown.
@@ -93,16 +93,16 @@ func (d areaDone) finish(m *Model, done func(string, ...string)) tea.Cmd {
 
 func (m *Model) areaLines(width int) []string {
 	t := m.text
-	state, body, style := t.Lookup(textAreaOn), t.Lookup(textAreaOnBody), kittui.StyleText
+	body, style := t.Lookup(textAreaOnBody), kittui.StyleText
 	switch {
 	case m.choice.Problem != "":
-		state, body, style = t.Lookup(textAreaUnusable), t.Lookup(textAreaProblem, kittui.Escape(m.choice.Problem)), kittui.StyleFail
+		body, style = t.Lookup(textAreaProblem, kittui.Escape(m.choice.Problem)), kittui.StyleFail
 	case !m.deployShown():
-		state, body, style = t.Lookup(textAreaOff), t.Lookup(textAreaOffBody), kittui.StyleWarn
+		body, style = t.Lookup(textAreaOffBody), kittui.StyleWarn
 	case m.deploy != nil && !m.deploy.Installed():
 		body += " " + t.Lookup(textAreaOnNoService)
 	}
-	return m.framed(t.Lookup(textAreaDeployment), state, width, 0, func(width int) []string { return m.wrapped(detailIndent, style, body, width) })
+	return m.framed(t.Lookup(textAreaDeployment), "", width, 0, func(width int) []string { return m.wrapped(detailIndent, style, body, width) })
 }
 
 // areaHints are the keys of the page: the switch, once the choice can be written.

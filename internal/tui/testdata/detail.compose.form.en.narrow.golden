@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   Backup   ▸Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Compose files of a stack                                                      
@@ -11,7 +11,7 @@
         ╔══════════════════════════════════════════════════════════════════════╗
 > Files ║ compose.yaml, compose.prod.yaml                                      ║
         ╚══════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder; empty uses the files      
+        in merge order, relative to the stack folder. Empty uses the files      
         Compose finds itself                                                    
                                                                                 
                                                                                 

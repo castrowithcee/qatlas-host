@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                     v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
   Der Stack demo-stack lässt sich noch nicht            
   importieren.                                          
@@ -12,8 +12,8 @@
     Der Ordner wird eine lokale Quelle für sich ohne    
     Remote.                                             
     Archiv /home/ada/demo-stack.tar.age, 5.0 MiB,       
-    geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3
-    auf amd64.                                          
+    geschrieben am 2026-11-02T09:00:00Z von Qatlas Host 
+    v1.2.3 auf amd64.                                   
     Der Stack stand beim Export still.                  
     SHA-256 der Datei:                                  
     abababababababababababababababababababababababababab

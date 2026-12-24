@@ -1,0 +1,14 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
+  (Overview)  Proposals                                                                                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Changes that did not finish                                                                                           
+  Such a change was cut off, could not be taken back or still runs, so only a part of it may be in place. It cannot be  
+  confirmed. The host takes it back by itself at the time shown. The journal under Host > Changes lets you take it back 
+  earlier.                                                                                                              
+> Change 10-30 14:40  taken back 10-30 15:04  enter: journal                                                            
+  Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  The load of the host cannot be read.                                                                                  
+                                                                                                                        
+[ enter open ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                 

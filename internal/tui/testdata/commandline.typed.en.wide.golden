@@ -1,6 +1,6 @@
 ◆ Qatlas Host               ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ S║ : res_                                                       ║Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Contai║                                                              ║bhooks Backups              
+   ◉ Overview   ◎ Host   ▣ S║ : res_                                                       ║Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Contai║                                                              ║bhooks Backups Limits       
 ────────────────────────────║ > do resume                  Resume the marked or ti…      g ║────────────────────────────
       STACK        CURRENT  ║   do restart stack           Restart the containers … ctrl+r ║        FINDINGS            
       ──────────────────────║   do restore backup          Choose a backup of the …      o ║──────────────────          

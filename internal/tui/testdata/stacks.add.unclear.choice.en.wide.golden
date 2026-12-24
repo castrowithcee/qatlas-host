@@ -1,13 +1,13 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Choose unclear files                                                                                                  
                                                                                                                         
                 ╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Files to take ║ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                          ║
                 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════╝
-                space ticks a file; ticked files go into the first commit, the others stay out                          
+                space ticks a file. Ticked files go into the first commit, the others stay out                          
                                                                                                                         
                                                                                                                         
                                                                                                                         
