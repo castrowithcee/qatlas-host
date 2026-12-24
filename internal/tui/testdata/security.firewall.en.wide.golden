@@ -3,7 +3,7 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                                                        │
 │ Who leads it: Qatlas Host can lead it                                                                                │
 │ Rules: not read, they need root                                                                                      │
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n open port ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                
+[ n open port ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                      ↑/↓ scroll

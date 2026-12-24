@@ -6,7 +6,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textKeyVPNTakeOver       kittui.TextID = "key.vpntakeover"
 	textVPNFound             kittui.TextID = "vpn.found"
-	textVPNFoundNote         kittui.TextID = "vpn.found.note"
 	textVPNFoundLead         kittui.TextID = "vpn.found.lead"
 	textVPNFoundDown         kittui.TextID = "vpn.found.down"
 	textVPNFoundFits         kittui.TextID = "vpn.found.fits"
@@ -33,7 +32,6 @@ const (
 var vpnTakeOverTexts = map[kittui.TextID][2]string{
 	textKeyVPNTakeOver: {"take over WireGuard", "WireGuard übernehmen"},
 	textVPNFound:       {"Found on this host", "Auf diesem Host gefunden"},
-	textVPNFoundNote:   {"not led by Qatlas Host", "nicht von Qatlas Host geführt"},
 	textVPNFoundLead: {
 		"Qatlas Host found VPNs that it does not lead. Looking changes nothing, and a private key is never read or shown. NetBird and Tailscale have their own panels.",
 		"Qatlas Host hat VPNs gefunden, die es nicht führt. Das Ansehen ändert nichts, und ein privater Schlüssel wird nie gelesen oder angezeigt. NetBird und Tailscale haben eigene Felder.",

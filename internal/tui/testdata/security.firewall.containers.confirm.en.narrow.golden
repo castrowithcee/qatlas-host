@@ -3,7 +3,7 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firew╔═ Change the host ════════════════════════════════════════════╗─ ufw ─╮
+╭─ Firew╔═ Change the host ════════════════════════════════════════════╗───────╮
 │ Firewa║ ⚠ Let ufw decide for the ports of containers too? Every port ║       │
 │ Who le║   that Docker publishes now is opened in ufw with the reason ║       │
 │ Rules:║   "published by Docker", and Qatlas Host writes rules for    ║       │

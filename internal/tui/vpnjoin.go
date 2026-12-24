@@ -19,11 +19,11 @@ import (
 func (m *Model) vpnMemberPanel(width int) []string {
 	t, s := m.text, m.ts.vpn.st
 	mb := s.membership
-	state, body := textVPNStDown, textVPNMemberDown
+	body := textVPNMemberDown
 	if s.unitActive && s.ifaceUp {
-		state, body = textVPNStRunning, textVPNMemberRunning
+		body = textVPNMemberRunning
 	}
-	return m.framed(t.Lookup(textVPNMember), t.Lookup(state), width, 0, func(w int) []string {
+	return m.framed(t.Lookup(textVPNMember), "", width, 0, func(w int) []string {
 		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(body), w)
 		iface := t.Lookup(textVPNIfaceMissing)
 		if s.ifaceUp {

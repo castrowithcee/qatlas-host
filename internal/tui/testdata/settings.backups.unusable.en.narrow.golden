@@ -2,7 +2,7 @@
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+6 Maintenance window Notifications Webhooks(Backups)
 ────────────────────────────────────────────────────────
-╭─ Backups ────────────────────────── file not usable ─╮
+╭─ Backups ────────────────────────────────────────────╮
 │ The backup switch of this host cannot be used: the   │
 │ host backup file cannot be used: /etc/qhost-         │
 │ deploy/backup.json is malformed. The file is left as │

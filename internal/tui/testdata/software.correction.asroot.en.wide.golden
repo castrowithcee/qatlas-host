@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Test tool ────────────────────────────────────────────────────────────────────────────────────────── check as root ─╮
+╭─ Test tool ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Installs one test package. Only for tests.                                                                           │
 │                                                                                                                      │
 │ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host installed.                       │
