@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
@@ -19,6 +20,8 @@ type stationOrders struct {
 	s      *server
 	runner stationrun.Client
 	gate   stationgate.Gate
+	// profileDir is the folder of the assigned profiles.
+	profileDir string
 	// wake starts a look at the open outcomes; poll is the first wait while one still runs.
 	wake chan struct{}
 	poll time.Duration
@@ -35,7 +38,7 @@ func newStationOrders(cfg Config, s *server) *stationOrders {
 	gate.Home = cmp.Or(cfg.stationHomes[control.StationRolePropose], gate.Home)
 	gate.Owner, gate.Permissions = cfg.stationOwner, cmp.Or(cfg.stationPermissions, gate.Permissions)
 	gate.Now = func() time.Time { return s.now() }
-	return &stationOrders{s: s, runner: stationrun.Client{Socket: cfg.stationRunnerSocket, NetSocket: cfg.stationRunnerNetSocket}, gate: gate, wake: make(chan struct{}, 1),
+	return &stationOrders{s: s, profileDir: cmp.Or(cfg.profileDir, profile.Dir), runner: stationrun.Client{Socket: cfg.stationRunnerSocket, NetSocket: cfg.stationRunnerNetSocket}, gate: gate, wake: make(chan struct{}, 1),
 		poll: cmp.Or(cfg.orderPoll, time.Second), told: map[string]bool{}, logged: map[string]bool{}}
 }
 
@@ -85,6 +88,7 @@ func (o *stationOrders) status(c *call) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	o.addProposals(c, map[string]*control.StationProfileRun{state.Number: state.Profile})
 	return state, nil
 }
 
@@ -95,6 +99,11 @@ func (o *stationOrders) list(c *call) (any, error) {
 		o.s.log.Warn("the station runner did not list orders", "error", err.Error())
 		return nil, orderError(control.CodeOrderUnavailable)
 	}
+	runs := map[string]*control.StationProfileRun{}
+	for _, order := range res.Orders {
+		runs[order.Number] = order.Profile
+	}
+	o.addProposals(c, runs)
 	return res, nil
 }
 

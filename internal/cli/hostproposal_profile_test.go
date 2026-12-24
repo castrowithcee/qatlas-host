@@ -49,10 +49,15 @@ func (f *offerFixture) Run(ctx context.Context, c hostchange.Command) ([]byte, e
 
 func profileProposal(t *testing.T, layer, text string) control.ProposalShowResult {
 	t.Helper()
+	return profileProposalOf(t, control.ProposalStationProfile{Layer: layer, Profile: text})
+}
+
+func profileProposalOf(t *testing.T, of control.ProposalStationProfile) control.ProposalShowResult {
+	t.Helper()
 	store := proposals.New(t.TempDir(), "", nil, slog.New(slog.DiscardHandler), func(_ context.Context, _ string, content json.RawMessage) (any, *control.Error) {
 		return content, nil
 	}, proposals.IDPrefix(control.HostProposalIDPrefix))
-	content, err := json.Marshal(control.ProposalStationProfile{Layer: layer, Profile: text})
+	content, err := json.Marshal(of)
 	if err != nil {
 		t.Fatal(err)
 	}

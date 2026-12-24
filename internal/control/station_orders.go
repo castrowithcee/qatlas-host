@@ -79,6 +79,8 @@ type StationProfileRun struct {
 	Aligned int `json:"aligned"`
 	Waiting int `json:"waiting"`
 	Open    int `json:"open"`
+	// Proposal is the id of the proposal that holds the waiting changes, empty while there is none.
+	Proposal string `json:"proposal,omitempty"`
 }
 
 func (p StationProfileRun) plausible() bool {
@@ -98,6 +100,8 @@ const (
 var (
 	orderReasons = []string{OrderReasonChanged, OrderReasonRefused, OrderReasonNothing}
 	orderPort    = regexp.MustCompile(`^[1-9][0-9]{0,4}/(tcp|udp)$`)
+	// hostProposalID is the form of the id of a proposal of the host.
+	hostProposalID = regexp.MustCompile(`^` + HostProposalIDPrefix + `[0-9a-f]{16}$`)
 )
 
 // maxOrderPorts bounds the ports of one answer.
@@ -116,8 +120,15 @@ func (r StationOrderResult) Bounded() StationOrderResult {
 		}
 	}
 	r.Ports = ports
-	if r.Profile != nil && !r.Profile.plausible() {
-		r.Profile = nil
+	if r.Profile != nil {
+		p := *r.Profile
+		if !hostProposalID.MatchString(p.Proposal) {
+			p.Proposal = ""
+		}
+		r.Profile = &p
+		if !p.plausible() {
+			r.Profile = nil
+		}
 	}
 	return r
 }

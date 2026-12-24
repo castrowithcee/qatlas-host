@@ -110,6 +110,11 @@ func (o *stationOrders) settle(ctx context.Context, out stationrun.Outcome) bool
 		o.mu.Unlock()
 		o.s.drift.changed()
 	}
+	// Before the runner is told anything, so that a service that stops in between leaves the rest on its next start.
+	if err := o.leaveRest(out); err != nil {
+		o.s.log.Warn("cannot store the waiting changes of a profile as a proposal", "error", err.Error())
+		return false
+	}
 	ok := true
 	if !out.Logged {
 		ok = o.runner.Logged(ctx, out.Number) == nil

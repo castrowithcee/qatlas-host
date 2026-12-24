@@ -215,6 +215,23 @@ func (s *Store) ListOwn(by Submitter) ([]Owned, error) {
 	return out, nil
 }
 
+// OfKind returns every proposal of kind, whoever submitted it, the ones of an ended coupling included.
+func (s *Store) OfKind(kind string) ([]Owned, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	all, _, err := s.load()
+	if err != nil {
+		return nil, s.internal("read the proposals", err)
+	}
+	var out []Owned
+	for _, r := range all {
+		if r.Kind == kind {
+			out = append(out, s.owned(r))
+		}
+	}
+	return out, nil
+}
+
 // EndStation takes the proposals of the control station id away from it, so a station that gets the same id later
 // neither sees nor withdraws them. They stay as they are for the administrators of the host.
 func (s *Store) EndStation(id string) error {

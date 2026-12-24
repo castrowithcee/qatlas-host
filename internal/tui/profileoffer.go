@@ -59,7 +59,11 @@ func (m *Model) applyProfileOffer(res control.ProposalShowResult, approve bool) 
 	question := m.askedWithReason(res.Reason, t.Lookup(textHostPropQuestion, proposalShort(res.ID), m.proposalSubmitter(res.ProposalInfo, false)))
 	consequence, yes := t.Lookup(textHostPropNotApprovable), (func() tea.Cmd)(nil)
 	if open && err == nil {
-		consequence, yes = t.Lookup(textOfferWhat), func() tea.Cmd { return m.approveProfileOffer(res.ProposalInfo) }
+		what := textOfferWhat
+		if content.Order != "" {
+			what = textOfferRestView
+		}
+		consequence, yes = t.Lookup(what), func() tea.Cmd { return m.approveProfileOffer(res.ProposalInfo) }
 	}
 	body := func(width int) []string { return m.offerViewLines(res.ProposalInfo, content, err, width) }
 	answers := []kittui.Answer{{Action: actYes, Label: textKeyApprove}, {Action: actNo, Label: textAnswerClose}}
@@ -141,7 +145,11 @@ func (m *Model) openProfileOffer(o *profileOffer) {
 		m.warn(t.Lookup(textActionBusy))
 		return
 	}
-	md := &modal{question: t.Lookup(textAskOffer, o.shown.Station, m.layerLabel(o.shown.Layer)), consequence: t.Lookup(textWhatOffer),
+	ask, what := textAskOffer, textWhatOffer
+	if o.shown.Rest() {
+		ask, what = textAskOfferRest, textWhatOfferRest
+	}
+	md := &modal{question: t.Lookup(ask, o.shown.Station, m.layerLabel(o.shown.Layer)), consequence: t.Lookup(what),
 		yes: func() tea.Cmd { return m.confirmProfileOffer(o) }}
 	if len(o.shown.Changes) > 0 {
 		md.picks = &sheetPicks{at: -1, toggle: o.toggle, next: textKeyOfferNext}

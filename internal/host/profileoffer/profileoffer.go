@@ -5,6 +5,7 @@ package profileoffer
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -27,7 +28,15 @@ type Offer struct {
 	Station     string        `json:"station"`
 	Layer       profile.Layer `json:"layer"`
 	Profile     string        `json:"profile"`
+	// Order is set for the rest of a profile that an order assigned, see control.ProposalStationProfile.
+	Order string `json:"order,omitempty"`
 }
+
+// Rest reports whether the layer has the profile already, so that only the changes that need an approval are left.
+func (o Offer) Rest() bool { return o.Order != "" }
+
+// ErrLayerChanged refuses the rest of a profile whose layer has another profile or another origin by now.
+var ErrLayerChanged = errors.New("the layer no longer has the profile the control station assigned")
 
 // Host is what a Preview is worked out from: the folder of the assigned profiles, the access of the building blocks to
 // the host, as root, and the actions.
@@ -44,7 +53,7 @@ type Preview struct {
 	Replaces *Replaced `json:"replaces,omitempty"`
 	// Blocks are the wanted state of the host once the layer has the profile, compared with the host as it is.
 	Blocks []Block `json:"blocks"`
-	// Assign gives the layer the profile. It always runs, before every change.
+	// Assign gives the layer the profile. It always runs, before every change. A rest has none, its Assign is empty.
 	Assign Change `json:"assign"`
 	// Changes match the host, in the order they run.
 	Changes []Change `json:"changes"`
@@ -109,7 +118,15 @@ func Look(ctx context.Context, h Host, o Offer) (Preview, error) {
 	if err != nil {
 		return p, err
 	}
-	if old, ok := layers[o.Layer]; ok {
+	if o.Rest() {
+		from, _, err := profile.ReadOrigin(h.Dir, o.Layer)
+		if err != nil {
+			return p, err
+		}
+		if from.Station != o.Station || string(layers[o.Layer]) != o.Profile {
+			return p, ErrLayerChanged
+		}
+	} else if old, ok := layers[o.Layer]; ok {
 		from, _, err := profile.ReadOrigin(h.Dir, o.Layer)
 		if err != nil {
 			return p, err
@@ -122,12 +139,14 @@ func Look(ctx context.Context, h Host, o Offer) (Preview, error) {
 	if err != nil {
 		return p, err
 	}
-	assign := profile.Step{Action: hostchange.ActionProfileReceive, Args: []string{string(o.Layer), o.Station}}
-	plan, err := h.Registry.Describe(assign.Action, assign.Args, []byte(o.Profile))
-	if err != nil {
-		return p, err
+	if !o.Rest() {
+		assign := profile.Step{Action: hostchange.ActionProfileReceive, Args: []string{string(o.Layer), o.Station}}
+		plan, err := h.Registry.Describe(assign.Action, assign.Args, []byte(o.Profile))
+		if err != nil {
+			return p, err
+		}
+		p.Assign = changeOf(assign, plan)
 	}
-	p.Assign = changeOf(assign, plan)
 	p.compare(ctx, h, wanted)
 	p.Effect, err = approval.Fingerprint(effectLabel, struct {
 		Proposal string
@@ -153,6 +172,10 @@ func (p *Preview) compare(ctx context.Context, h Host, wanted profile.Effective)
 			}
 			c := changeOf(s, plan)
 			c.Block, c.Layer, c.Access = d.Block, d.Layer, d.Block == "admin" || lateBlock(d.Block)
+			// What needs no approval is not part of a rest: the order made it, or it did not stand.
+			if p.Rest() && c.CheckDirect() == nil {
+				continue
+			}
 			p.Changes = append(p.Changes, c)
 		}
 		for _, text := range open {

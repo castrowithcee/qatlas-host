@@ -78,7 +78,7 @@ var stores = []store{
 	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 3, Older: []int{2}, Tests: map[int]string{2: "TestVersion2CacheCountsAsEmptyAndIsReplaced"}}},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false, number{Const: "settingsVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestFormat1TimeoutBecomesReadyWithin"}}},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false, number{Const: "settingsVersionV1", Current: 1}},
-	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestProposalsOfFormats1And2AreStillRead", 2: "TestProposalsOfFormats1And2AreStillRead", 3: "TestOnlyARecordWithAnOutcomeIsFormat4"}}},
+	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestProposalsOfFormats1And2AreStillRead", 2: "TestProposalsOfFormats1And2AreStillRead", 3: "TestOnlyARecordWithAnOutcomeIsFormat4", 4: "TestOnlyTheRestOfAProfileIsFormat5"}}},
 	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true, number{Const: "commandSwitchSchema", Current: 1}},
 	{"service", "service/stationaccess.go", "station-access.json", "schema", true, number{Const: "stationAccessSchema", Current: 1}},
 	{"handover", "handover/store.go", "handover/<id>/record.json", "format", true, number{Const: "recordFormat", Current: 1}},

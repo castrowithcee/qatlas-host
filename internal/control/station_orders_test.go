@@ -20,3 +20,12 @@ func TestAnOrderForAProfileNamesTheChecksumOfItsText(t *testing.T) {
 		t.Errorf("%q", got)
 	}
 }
+
+func TestTheProposalOfARunIsBounded(t *testing.T) {
+	for id, want := range map[string]string{"h-0123456789abcdef": "h-0123456789abcdef", "h-01\x1b[2J": "", "p-0123456789abcdef": ""} {
+		got := StationOrderResult{Profile: &StationProfileRun{Waiting: 1, Proposal: id}}.Bounded()
+		if got.Profile == nil || got.Profile.Proposal != want || got.Profile.Waiting != 1 {
+			t.Errorf("%q: %+v", id, got.Profile)
+		}
+	}
+}

@@ -25,6 +25,10 @@ type StationProfileArgs struct {
 type ProposalStationProfile struct {
 	Layer   string `json:"layer"`
 	Profile string `json:"profile"`
+	// Order is the number of the order that assigned the profile and left changes waiting for an approval. With it, the
+	// proposal is the rest of that profile: its approval runs those changes and assigns nothing. Only the host service
+	// sets it; StationProfileCommand has no field for it.
+	Order string `json:"order,omitempty"`
 }
 
 // ProfileOutcomeMax bounds the numbers of a ProposalProfileOutcome.
@@ -45,6 +49,8 @@ func (o ProposalProfileOutcome) Plausible() bool {
 // StationProfile is the profile of a proposal as the station that proposed it sees it. Result is nil while no run
 // reported one, also when an approved run never did.
 type StationProfile struct {
-	Layer  string                  `json:"layer"`
+	Layer string `json:"layer"`
+	// Rest marks the changes an order for this profile left waiting for an approval.
+	Rest   bool                    `json:"rest,omitempty"`
 	Result *ProposalProfileOutcome `json:"result,omitempty"`
 }
