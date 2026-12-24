@@ -24,7 +24,13 @@ type Station struct {
 	// Internal returns the answer for an error of the station itself, where what says what failed.
 	Internal func(what string, err error) error
 
+	// Background says that RunMoves runs, so the moves of stacks go on without a caller.
+	Background bool
+	// MoveTimer makes the waits of RunMoves; nil is time.After.
+	MoveTimer func(time.Duration) <-chan time.Time
+
 	transfers transfers
+	moves     moveLoop
 }
 
 // ReadToken decodes the token of an invitation and checks its form.

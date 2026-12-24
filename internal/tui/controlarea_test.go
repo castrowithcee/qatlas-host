@@ -30,6 +30,7 @@ type fakeHosts struct {
 	lists      int
 	proposed   []control.ControlProposeArgs
 	withdrawn  []control.ControlWithdrawArgs
+	moves      fakeMoves
 }
 
 func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.HostsResult, error) {

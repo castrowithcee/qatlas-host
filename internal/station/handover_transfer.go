@@ -23,6 +23,8 @@ type running struct {
 	mu  sync.Mutex
 	now control.ControlHandover
 	err error
+	// refused is the code with which the host refusedBy ended the transfer, empty for every other end.
+	refused, refusedBy string
 }
 
 func (t *transfers) get(key string) *running {
@@ -87,7 +89,9 @@ func (h *handover) transfer(v view) control.ControlHandover {
 // transferred ends r with err.
 func (h *handover) transferred(r *running, err error) {
 	var e *stationquery.TransferError
+	refused, by := "", ""
 	if errors.As(err, &e) {
+		refused, by = refusedWith(e.Err), e.Side
 		err = h.wording(e.Side, e.Err, "a piece of the archive")
 	}
 	h.log("transfer ended", err)
@@ -99,9 +103,10 @@ func (h *handover) transferred(r *running, err error) {
 		t.mu.Unlock()
 	}
 	r.mu.Lock()
-	r.err = err
+	r.err, r.refused, r.refusedBy = err, refused, by
 	r.mu.Unlock()
 	close(r.done)
+	h.s.wakeMoves()
 }
 
 // broughtBack adds to v why the last transfer failed, as long as the archive is still to be transferred.

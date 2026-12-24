@@ -62,8 +62,8 @@ func (m *Model) helpState() string {
 		return "clog"
 	}
 	switch {
-	case m.area == areaStacks, m.area == areaChanges:
-		return m.stacksState()
+	case m.area == areaStacks, m.area == areaChanges, m.area == areaControl:
+		return m.listState()
 	case m.area == areaSystem:
 		return m.systemState()
 	case m.area == areaDetail && m.pick != nil:
@@ -95,6 +95,14 @@ func (m *Model) stacksState() string {
 		return filesState(m.shownStackFiles())
 	}
 	return ""
+}
+
+// listState is the state of the areas whose list other pages cover.
+func (m *Model) listState() string {
+	if m.area == areaControl {
+		return m.ctl.HelpState()
+	}
+	return m.stacksState()
 }
 
 // filesState is "preview" while a file is open and empty while the browser lists a folder.
