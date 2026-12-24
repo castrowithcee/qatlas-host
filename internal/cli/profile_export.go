@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
-	"math/rand/v2"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -16,6 +15,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/castrowithcee/qatlas-kit/cli"
+	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -40,7 +40,7 @@ func exportProfile(ctx context.Context, admin string) (profilehost.Exported, err
 	return profilehost.Export(ctx, profileExportOf(), profilehost.ExportOptions{Admin: admin, Actor: changeEnv.sudoUID()})
 }
 
-func newProfileExport() *cobra.Command {
+func newProfileExport(program *cobracli.Program) *cobra.Command {
 	var admin, out string
 	var overwrite bool
 	cmd := &cobra.Command{
@@ -63,14 +63,14 @@ func newProfileExport() *cobra.Command {
 				return err
 			}
 			exported, err := exportProfile(c.Context(), admin)
-			var choose profilehost.ChooseAdminError
-			switch {
-			case errors.As(err, &choose):
-				return usageFailure(err.Error(), "Run the command again with --admin <user>.")
-			case errors.Is(err, profilehost.ErrNotAdmin):
-				return usageFailure(err.Error(), "Run 'qhost host users' to see the administrators.")
-			case err != nil:
-				return &cli.Failure{Code: output.CodeRuntime, Message: err.Error(), NextStep: "Report this as a bug of Qatlas Host.", Cause: err}
+			// The interface reads the structured answer; without --output the profile is printed as it is.
+			structured := path == "" && program.OutputExplicit() && structuredFormat(program.Format())
+			if err != nil {
+				return exportRefused(c.OutOrStdout(), program.Format(), structured, err)
+			}
+			if structured {
+				return output.Encode(c.OutOrStdout(), program.Format(),
+					output.Object{Fields: []output.Field{{Name: "profile", Value: string(exported.Text)}}})
 			}
 			if path == "" {
 				_, err = c.OutOrStdout().Write(exported.Text)
@@ -88,6 +88,27 @@ func newProfileExport() *cobra.Command {
 	cmd.Flags().StringVar(&out, "out", "", "save the profile in this file instead of printing it")
 	cmd.Flags().BoolVar(&overwrite, "overwrite", false, "with --out: replace an existing file without asking")
 	return cmd
+}
+
+// exportRefused is why there is no profile. A structured run prints the administrators to choose from first.
+func exportRefused(out io.Writer, format output.Format, structured bool, err error) error {
+	var choose profilehost.ChooseAdminError
+	switch {
+	case errors.As(err, &choose):
+		if structured {
+			admins := make([]any, len(choose.Admins))
+			for i, a := range choose.Admins {
+				admins[i] = a
+			}
+			if err := output.Encode(out, format, output.Object{Fields: []output.Field{{Name: "admins", Value: admins}}}); err != nil {
+				return err
+			}
+		}
+		return usageFailure(err.Error(), "Run the command again with --admin <user>.")
+	case errors.Is(err, profilehost.ErrNotAdmin):
+		return usageFailure(err.Error(), "Run 'qhost host users' to see the administrators.")
+	}
+	return &cli.Failure{Code: output.CodeRuntime, Message: err.Error(), NextStep: "Report this as a bug of Qatlas Host.", Cause: err}
 }
 
 // exportTarget is the file of --out, "" for none, and whether an existing one may be replaced, which it asks for.
@@ -120,28 +141,11 @@ func exportTarget(c *cobra.Command, out string, overwrite bool) (path string, re
 	return "", false, usageFailure(strconv.Quote(path)+" exists and is not replaced", "Choose another file, or add --overwrite.")
 }
 
-// saveProfile writes the file for the person behind sudo. A replaced file is written beside it first and moved over, so
-// that nothing is ever written through a link.
+// saveProfile writes the file for the person behind sudo, see userfile.Person.WritePath.
 func saveProfile(path string, data []byte, replace bool) error {
 	person, err := userfile.Operator(profileUserEnv())
 	if err != nil {
 		return err
 	}
-	write := func(w io.Writer) error {
-		_, err := w.Write(data)
-		return err
-	}
-	if !replace {
-		_, err = person.SavePathWith(path, write)
-		return err
-	}
-	tmp, err := person.SavePathWith(path+".new-"+strconv.FormatUint(rand.Uint64(), 36), write)
-	if err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, path); err != nil {
-		_ = os.Remove(tmp)
-		return err
-	}
-	return nil
+	return person.WritePath(path, data, replace)
 }

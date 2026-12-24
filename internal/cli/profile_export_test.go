@@ -63,6 +63,10 @@ func TestProfileExportNeedsRootAndPrintsOrSavesTheProfile(t *testing.T) {
 	if code != 0 || !strings.Contains(out, "format: 1") || !strings.HasPrefix(out, "# ") {
 		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
 	}
+	// The interface reads the structured answer.
+	if code, out, errOut := run(t, "profile", "export", "--output", "json"); code != 0 || !strings.Contains(out, `"profile":`) {
+		t.Fatalf("as JSON: code %d, out %q, err %q", code, out, errOut)
+	}
 	path := filepath.Join(dir, "host.yaml")
 	if code, _, errOut := run(t, "profile", "export", "--out", path); code != 0 {
 		t.Fatalf("code %d, err %q", code, errOut)

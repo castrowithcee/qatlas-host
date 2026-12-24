@@ -153,6 +153,7 @@ func (m *Model) profileHints() []kittui.Hint {
 	if m.rootCompareOffered() {
 		hints = append(hints, kittui.Hint{Action: actProfileCompare, Label: textKeyProfileCompare, Priority: 3})
 	}
+	hints = append(hints, kittui.Hint{Action: actProfileExport, Label: textKeyProfileExport, Priority: 3})
 	return append(hints, m.sourceHints()...)
 }
 
@@ -168,6 +169,8 @@ func (m *Model) profileAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.sourceAction(id), true
 	case actProfileCompare:
 		return m.compareAsRoot(), true
+	case actProfileExport:
+		return m.exportAsRoot(""), true
 	case actEdit:
 		return m.askDrift(), true
 	case actRemove:
@@ -214,6 +217,12 @@ func readProfileFile(path string) ([]byte, kittui.TextID) {
 func (m *Model) submitProfileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	if f.kind == formProfilePassword {
 		return m.submitDriftPassword(f, v)
+	}
+	switch f.kind {
+	case formProfileExportAdmin:
+		return m.submitExportAdmin(v)
+	case formProfileExportSave:
+		return m.submitExportSave(f, v)
 	}
 	if f.kind >= formProfileSource {
 		return m.submitSourceForm(f, v)
