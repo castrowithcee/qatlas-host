@@ -29,6 +29,7 @@ type projectRemover interface {
 	networkRemover
 	ProjectParts(ctx context.Context, project, dir string, log compose.Logger) (compose.ProjectParts, error)
 	ExternalNames(ctx context.Context, st stacks.Stack, log compose.Logger) (volumes, networks []string, err error)
+	ForgetLabels(ctx context.Context, st stacks.Stack, log compose.Logger) error
 	HasProxyNetwork(ctx context.Context, stack string, log compose.Logger) (bool, error)
 	RemoveContainers(ctx context.Context, ids []string, log compose.Logger) error
 	RemoveVolumes(ctx context.Context, names []string, log compose.Logger) error

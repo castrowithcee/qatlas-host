@@ -16,16 +16,35 @@ const (
 	textRtCertInternal   kittui.TextID = "routes.cert.internal"
 	textRtTargetStack    kittui.TextID = "routes.target.stack"
 	textRtTargetHost     kittui.TextID = "routes.target.host"
-	textRtFoundTitle     kittui.TextID = "routes.found.title"
-	textRtFoundRule      kittui.TextID = "routes.found.rule"
-	textRtFoundEnable    kittui.TextID = "routes.found.enable"
-	textRtFoundCaddy     kittui.TextID = "routes.found.caddy"
+	textColRtState       kittui.TextID = "routes.col.state"
+	textRtTargetLabels   kittui.TextID = "routes.target.labels"
+	textRtTargetCaddy    kittui.TextID = "routes.target.caddy"
+	textRtNoDomain       kittui.TextID = "routes.nodomain"
+	textRtActive         kittui.TextID = "routes.state.active"
+	textRtInactive       kittui.TextID = "routes.state.inactive"
+	textRtUnknown        kittui.TextID = "routes.state.unknown"
+	textRtReplaced       kittui.TextID = "routes.state.replaced"
+	textRtBlocked        kittui.TextID = "routes.state.blocked"
+	textRtDetailSource   kittui.TextID = "routes.detail.source"
+	textRtDetailRule     kittui.TextID = "routes.detail.rule"
+	textRtDetailActive   kittui.TextID = "routes.detail.active"
+	textRtDetailCaddy    kittui.TextID = "routes.detail.caddy"
+	textRtDetailInstead  kittui.TextID = "routes.detail.instead"
+	textRtDetailReplaced kittui.TextID = "routes.detail.replaced"
+	textRtDetailBlocked  kittui.TextID = "routes.detail.blocked"
+	textRtWarnReplaced   kittui.TextID = "routes.warn.replaced"
+	textRtWarnBlocked    kittui.TextID = "routes.warn.blocked"
+	textRtWarnServing    kittui.TextID = "routes.warn.serving"
+	textRtWarnCaddy      kittui.TextID = "routes.warn.caddy"
+	textRtWarnCaddyOpen  kittui.TextID = "routes.warn.caddyopen"
+	textRtWarnUnread     kittui.TextID = "routes.warn.unread"
 	textRtInCompose      kittui.TextID = "routes.in.compose"
 	textRtInContainer    kittui.TextID = "routes.in.container"
 	textRtInBoth         kittui.TextID = "routes.in.both"
 	textRtExplain        kittui.TextID = "routes.explain"
 	textKeyRtAdd         kittui.TextID = "key.rtadd"
 	textKeyRtRemove      kittui.TextID = "key.rtremove"
+	textKeyRtInstead     kittui.TextID = "key.rtinstead"
 	textTitleRoute       kittui.TextID = "title.route"
 	textLeadRoute        kittui.TextID = "lead.route"
 	textFieldRtDomain    kittui.TextID = "field.rtdomain"
@@ -53,7 +72,7 @@ const (
 )
 
 func routesEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return withTexts(routesLabelsEnglish(), reasonEnglish(), map[kittui.TextID]string{
 		textPageRecipes:    "Recipes",
 		textPageRoutes:     "Routes",
 		textColRtDomain:    "Domain",
@@ -66,19 +85,12 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtCertInternal: "made by the proxy",
 		textRtTargetStack:  "service %s of stack %s, port %d",
 		textRtTargetHost:   "port %d on this host",
-		textRtFoundTitle:   "Found labels",
-		textRtFoundRule:    "%s: %s (%s)",
-		textRtFoundEnable:  "%s: traefik.enable=%s, no rule (%s)",
-		textRtFoundCaddy:   "%s: Caddy, %s (%s)",
-		textRtInCompose:    "compose file",
-		textRtInContainer:  "running container %s",
-		textRtInBoth:       "compose file and running container %s",
 		textRtExplain: "Qatlas Host writes one file per route for Traefik, the proxy of the Traefik recipe, and keeps the list in the stacks repository. " +
-			"Your compose files are never changed. The labels above belong to stacks and containers that already tell Traefik what to do themselves: " +
-			"Qatlas Host shows them and leaves them alone.",
-		textKeyRtAdd:    "add route",
-		textKeyRtRemove: "remove route",
-		textTitleRoute:  "Add a route",
+			"Your compose files are never changed. Routes from labels come from stacks and containers themselves: Qatlas Host shows them and leaves them alone.",
+		textKeyRtAdd:     "add route",
+		textKeyRtRemove:  "remove route",
+		textKeyRtInstead: "route instead",
+		textTitleRoute:   "Add a route",
 		textLeadRoute: "This sends the requests for the domain over HTTPS to one service of one stack, or to a port on this host. A stack service gets a network of its own with the proxy, " +
 			"so no other app can reach it through the proxy. The domain must point at this host.",
 		textFieldRtDomain: "Domain",
@@ -108,11 +120,11 @@ func routesEnglish() map[kittui.TextID]string {
 			"The stack %[1]s joins the network %[2]s with the proxy, which takes effect only at the next rollout of the stack and of the proxy. Nothing in your compose files or the firewall changes.",
 		textRtRemoveNote: "Qatlas Host removes the route from its list and the file it wrote for Traefik. When it was the last route to the stack %[1]s, " +
 			"the proxy leaves the network %[2]s at its next rollout. The app and its network stay.",
-	}
+	})
 }
 
 func routesGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return withTexts(routesLabelsGerman(), reasonGerman, map[kittui.TextID]string{
 		textPageRecipes:    "Rezepte",
 		textPageRoutes:     "Routen",
 		textColRtDomain:    "Domain",
@@ -125,19 +137,12 @@ func routesGerman() map[kittui.TextID]string {
 		textRtCertInternal: "vom Proxy erzeugt",
 		textRtTargetStack:  "Dienst %s von Stack %s, Port %d",
 		textRtTargetHost:   "Port %d auf diesem Host",
-		textRtFoundTitle:   "Gefundene Labels",
-		textRtFoundRule:    "%s: %s (%s)",
-		textRtFoundEnable:  "%s: traefik.enable=%s, keine Regel (%s)",
-		textRtFoundCaddy:   "%s: Caddy, %s (%s)",
-		textRtInCompose:    "Compose-Datei",
-		textRtInContainer:  "laufender Container %s",
-		textRtInBoth:       "Compose-Datei und laufender Container %s",
 		textRtExplain: "Qatlas Host schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik, und führt die Liste im Repository der Stacks. " +
-			"Deine Compose-Dateien ändert es nie. Die Labels oben gehören zu Stacks und Containern, die Traefik schon selbst sagen, was zu tun ist: " +
-			"Qatlas Host zeigt sie an und lässt sie in Ruhe.",
-		textKeyRtAdd:    "Route anlegen",
-		textKeyRtRemove: "Route entfernen",
-		textTitleRoute:  "Route anlegen",
+			"Deine Compose-Dateien ändert es nie. Routen aus Labels stammen von den Stacks und Containern selbst: Qatlas Host zeigt sie an und lässt sie in Ruhe.",
+		textKeyRtAdd:     "Route anlegen",
+		textKeyRtRemove:  "Route entfernen",
+		textKeyRtInstead: "Route stattdessen",
+		textTitleRoute:   "Route anlegen",
 		textLeadRoute: "Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks oder an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein eigenes Netz mit dem Proxy, " +
 			"damit keine andere App ihn über den Proxy erreicht. Die Domain muss auf diesen Host zeigen.",
 		textFieldRtDomain: "Domain",
@@ -167,5 +172,5 @@ func routesGerman() map[kittui.TextID]string {
 			"Der Stack %[1]s tritt dem Netz %[2]s mit dem Proxy bei, das wirkt erst beim nächsten Rollout des Stacks und des Proxys. An deinen Compose-Dateien und der Firewall ändert sich nichts.",
 		textRtRemoveNote: "Qatlas Host entfernt die Route aus seiner Liste und die Datei, die es für Traefik geschrieben hat. War es die letzte Route zum Stack %[1]s, " +
 			"verlässt der Proxy das Netz %[2]s bei seinem nächsten Rollout. Die App und ihr Netz bleiben.",
-	}
+	})
 }

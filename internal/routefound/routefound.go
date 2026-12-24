@@ -6,14 +6,14 @@ package routefound
 import (
 	"cmp"
 	"context"
-	"fmt"
+	"maps"
 	"regexp"
 	"slices"
 	"sort"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 // maxContainers bounds how many running containers one search reads, one call each.
@@ -22,15 +22,17 @@ const maxContainers = 200
 // Found is one router that labels describe. Router and Rule are empty for a service that only sets traefik.enable.
 type Found struct {
 	// Stack is the stack (Compose project) the labels belong to; Service is its service. Container is the name of the
-	// running container, empty when only a compose file has them.
-	Stack, Service, Container string
-	Router, Rule              string
+	// running container, empty when only a compose file has them. Engine is the container engine.
+	Stack, Service, Container, Engine string
+	Router, Rule                      string
 	// Proxy names the proxy the labels or the container belong to: ProxyCaddy, or empty for Traefik.
 	Proxy string
 	// Enable is the value of traefik.enable as written, empty when the labels do not set it.
 	Enable string
 	// InCompose and Running say where the labels were read: in a compose file of a stack, in a running container.
 	InCompose, Running bool
+	// Status says what the Traefik of this host makes of the labels.
+	Status Status
 }
 
 var ruleLabel = regexp.MustCompile(`^traefik\.http\.routers\.([^.]+)\.rule$`)
@@ -63,118 +65,85 @@ type Source interface {
 type Result struct {
 	Found []Found
 	Notes []string
+	// proxies hold what the routes of qhost are up against.
+	proxies []judged
 }
 
-// Collect reads the compose files of the stacks and the labels of the running containers. A part that cannot be read
-// is a note; the others are still shown.
+type judged struct {
+	*proxy
+	labels, files []*candidate
+}
+
+// Route says what the labels do to the route of qhost for the domain.
+func (r Result) Route(domain string) RouteStatus {
+	for _, j := range r.proxies {
+		i := slices.IndexFunc(j.files, func(c *candidate) bool { return c.name == "qhost-"+domain && c.loaded == yes })
+		if j.own && i >= 0 {
+			return routeStatus(j.files[i], domain, j.proxy, j.labels)
+		}
+	}
+	return RouteStatus{}
+}
+
+// NewRoute says what the labels would do to a route of qhost for the domain that is not there yet.
+func (r Result) NewRoute(domain string) RouteStatus {
+	for _, j := range r.proxies {
+		if j.own {
+			return routeStatus(j.newRoute(domain), domain, j.proxy, j.labels)
+		}
+	}
+	return RouteStatus{}
+}
+
+// Serving are the labels of an active router at the Traefik of qhost for exactly the domain.
+func (r Result) Serving(domain string) (Found, bool) {
+	for _, f := range r.Found {
+		if f.Status.Own && slices.ContainsFunc(f.Status.Domains, func(d DomainStatus) bool { return d.Domain == domain && d.State == StateActive }) {
+			return f, true
+		}
+	}
+	return Found{}, false
+}
+
+// passing are the reasons that go away without a change of the labels.
+var passing = []Code{NotRunning, NotRolledOut, Unhealthy, ProxyDown, ProxyOutdated}
+
+// OnlyInLabels are the domains without a route in the list that labels at the Traefik of qhost lead to. active work now,
+// open may work now or do so once their stack or the proxy runs again. With Caddy none of them works.
+func (r Result) OnlyInLabels(list []routes.Route) (active, open []string) {
+	for _, f := range r.Found {
+		for _, d := range f.Status.Domains {
+			if !f.Status.Own || slices.ContainsFunc(list, func(o routes.Route) bool { return o.Domain == d.Domain }) {
+				continue
+			}
+			switch {
+			case d.State == StateActive:
+				active = append(active, d.Domain)
+			case d.State == StateUnknown, len(d.Reasons) > 0 && slices.Contains(passing, d.Reasons[0].Code):
+				open = append(open, d.Domain)
+			}
+		}
+	}
+	slices.Sort(active)
+	slices.Sort(open)
+	active = slices.Compact(active)
+	return active, slices.DeleteFunc(slices.Compact(open), func(d string) bool { return slices.Contains(active, d) })
+}
+
+// Collect reads the labels of the running containers and the compose files of the stacks, and judges those for Traefik.
+// A part that cannot be read is a note; the others are still shown.
 func Collect(ctx context.Context, src Source) Result {
-	var res Result
-	all := map[string]*Found{}
-	add := func(f Found) {
-		key := strings.Join([]string{f.Stack, f.Service, f.Router, f.Rule}, "\x00")
-		if old, ok := all[key]; ok {
-			old.InCompose, old.Running = old.InCompose || f.InCompose, old.Running || f.Running
-			if f.Container != "" {
-				old.Container = f.Container
-			}
-			return
-		}
-		all[key] = &f
-	}
-	res.composeFound(ctx, src, add)
-	res.containerFound(ctx, src, add)
-	for _, f := range all {
-		res.Found = append(res.Found, *f)
-	}
-	slices.SortFunc(res.Found, func(a, b Found) int {
-		return strings.Compare(strings.Join([]string{a.Stack, a.Service, a.Router}, "\x00"), strings.Join([]string{b.Stack, b.Service, b.Router}, "\x00"))
+	c := collector{unread: map[string]bool{}}
+	c.containers(ctx, src)
+	c.stacks(ctx, src)
+	c.judge()
+	slices.SortStableFunc(c.found, func(a, b *Found) int {
+		return cmp.Or(strings.Compare(a.Stack, b.Stack), strings.Compare(a.Service, b.Service), strings.Compare(a.Router, b.Router), strings.Compare(a.Rule, b.Rule))
 	})
-	return res
+	for _, f := range c.found {
+		c.res.Found = append(c.res.Found, *f)
+	}
+	return c.res
 }
 
-func (r *Result) composeFound(ctx context.Context, src Source, add func(Found)) {
-	lists, err := src.Stacks(ctx)
-	if err != nil {
-		r.Notes = append(r.Notes, fmt.Sprintf("the stacks could not be read: %v", err))
-		return
-	}
-	loaded := map[string][]stacks.Stack{}
-	for _, l := range lists {
-		for _, info := range l.Stacks {
-			if info.Error != "" {
-				continue
-			}
-			if _, ok := l.StackDir(info.Name); !ok {
-				continue
-			}
-			root := cmp.Or(info.SourceDir, l.Dir)
-			list, ok := loaded[root]
-			if !ok {
-				list, err = stacks.Load(root)
-				if err != nil {
-					r.Notes = append(r.Notes, fmt.Sprintf("the stack folder %s could not be read: %v", root, err))
-				}
-				loaded[root] = list
-			}
-			for _, st := range list {
-				if st.Name != info.Name || st.Err != nil {
-					continue
-				}
-				labels, err := stacks.ReadLabels(st.Dir, st.ComposeFiles)
-				if err != nil {
-					r.Notes = append(r.Notes, fmt.Sprintf("the compose files of %s could not be read: %v", info.Name, err))
-					continue
-				}
-				for _, svc := range sortedKeys(labels) {
-					for _, f := range append(Parse(labels[svc]), ParseCaddy(labels[svc])...) {
-						f.Stack, f.Service, f.InCompose = info.Name, svc, true
-						add(f)
-					}
-				}
-			}
-		}
-	}
-}
-
-func (r *Result) containerFound(ctx context.Context, src Source, add func(Found)) {
-	groups, err := src.Containers(ctx)
-	if err != nil {
-		r.Notes = append(r.Notes, fmt.Sprintf("the containers could not be read: %v", err))
-		return
-	}
-	read := 0
-	for _, g := range groups {
-		for _, c := range g.Containers {
-			if c.EngineState != "running" {
-				continue
-			}
-			if read == maxContainers {
-				r.Notes = append(r.Notes, fmt.Sprintf("only the first %d running containers were read", maxContainers))
-				return
-			}
-			read++
-			d, err := src.Container(ctx, c.Name)
-			if err != nil {
-				r.Notes = append(r.Notes, fmt.Sprintf("the labels of container %s could not be read: %v", c.Name, err))
-				continue
-			}
-			found := append(Parse(d.Labels), ParseCaddy(d.Labels)...)
-			if cf := CaddyContainer(d); cf != nil {
-				found = append(found, *cf)
-			}
-			for _, f := range found {
-				f.Stack, f.Service, f.Container, f.Running = d.Project, d.Labels["com.docker.compose.service"], d.Name, true
-				add(f)
-			}
-		}
-	}
-}
-
-func sortedKeys[V any](m map[string]V) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
-	return keys
-}
+func sortedKeys[K cmp.Ordered, V any](m map[K]V) []K { return slices.Sorted(maps.Keys(m)) }

@@ -10,17 +10,29 @@ import (
 )
 
 // ElsewhereFields are the settings of the recipe name that may be given for another host: all that are no secret.
-// It is empty for a recipe this program does not know.
-func ElsewhereFields(name string) []recipe.Setting {
+// With configure those an installation keeps when they are not named are left out: this host does not know their value
+// there, and its own default would change them. It is empty for a recipe this program does not know.
+func ElsewhereFields(name string, configure bool) []recipe.Setting {
 	rec, _ := Default().Get(name)
-	return slices.DeleteFunc(slices.Clone(rec.Settings), recipe.Setting.Secret)
+	return slices.DeleteFunc(slices.Clone(rec.Settings), func(s recipe.Setting) bool { return s.Secret() || configure && s.Older != "" })
+}
+
+// KeptElsewhere are the keys of the settings that ElsewhereFields leaves out with configure although they are no secret.
+func KeptElsewhere(name string) (keys []string) {
+	rec, _ := Default().Get(name)
+	for _, s := range rec.Settings {
+		if s.Older != "" {
+			keys = append(keys, s.Key)
+		}
+	}
+	return keys
 }
 
 // Elsewhere reports whether the recipe name can be installed on another host and whether one that is installed there can
 // be set up, with values CheckElsewhereSettings accepts. Both are false for a recipe this program does not know.
 func Elsewhere(name string) (install, configure bool) {
 	rec, ok := Default().Get(name)
-	return ok && len(rec.MadeSecrets()) == 0 && rec.RequireSecrets(nil) == nil, len(ElsewhereFields(name)) > 0
+	return ok && len(rec.MadeSecrets()) == 0 && rec.RequireSecrets(nil) == nil, len(ElsewhereFields(name, true)) > 0
 }
 
 // CheckElsewhereSettings refuses to send the install of the recipe name, or with configure its settings, to another host

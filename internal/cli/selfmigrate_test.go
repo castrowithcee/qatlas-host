@@ -229,6 +229,7 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	// The first reload is that of the unit of the heavy turn, which the transitions install.
 	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-stations.conf", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-traefik.conf",
 		"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
 	// The setup of the root helper follows the transitions.
 	if len(*commands) < len(want) || !slices.Equal((*commands)[:len(want)], want) {

@@ -199,12 +199,16 @@ func joinsOf(path string, data []byte, format int) ([]string, error) {
 // write replaces the file of st atomically, below folders made with rights for the owner only and without
 // following a link.
 func (s *Store) write(st stacks.Stack, data []byte) error {
+	return s.writeFile([]string{dirName, sourceName(st)}, fileName(st), data)
+}
+
+func (s *Store) writeFile(folders []string, file string, data []byte) error {
 	d, err := nofollow.Open(s.stateDir, "")
 	if err != nil {
 		return err
 	}
 	defer d.Close()
-	for _, name := range []string{dirName, sourceName(st)} {
+	for _, name := range folders {
 		sub, err := d.MkdirSub(name, 0o700)
 		if err != nil {
 			return err
@@ -212,7 +216,7 @@ func (s *Store) write(st stacks.Stack, data []byte) error {
 		defer sub.Close()
 		d = sub
 	}
-	f, err := d.CreateTemp("."+st.Name+".*.tmp", 0o600)
+	f, err := d.CreateTemp("."+file+".*.tmp", 0o600)
 	if err != nil {
 		return err
 	}
@@ -228,7 +232,7 @@ func (s *Store) write(st stacks.Stack, data []byte) error {
 		err = cerr
 	}
 	if err == nil {
-		err = d.Rename(tmp, fileName(st))
+		err = d.Rename(tmp, file)
 	}
 	if err != nil {
 		_ = d.Remove(tmp)
