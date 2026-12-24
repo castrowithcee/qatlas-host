@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
+   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Assign the profile of the control station office to the layer Role and run the ticked changes?                      
+                                                                                                                        
+  The profile is assigned first, then the changes run one after the other, each with its own entry under Host > Changes.
+  The first that fails ends the run, and what ran before it stays. What does not run stays a difference under Settings >
+  Profiles.                                                                                                             
+                                                                                                                        
+  why proposed: The new web hosts.                                                                                      
+                                                                                                                        
+  Proposed profile for the layer Role, word for word                                                                    
+    > format: 1                                                                                                         
+    > # web hosts                                                                                                       
+    > ssh:                                                                                                              
+    >   harden: true                                                                                                    
+    >   port: 40222                                                                                                     
+    > firewall:                                                                                                         
+    >   ports: []                                                                                                       
+    > updates:                                                                                                          
+    >   automatic: true                                                                                                 
+                                                                                                                        
+  What it replaces                                                                                                      
+    The profile of the layer Role now (- goes, + comes). From control station camp.                                     
+    - ssh: {harden: false}                                                                                              
+    + ssh:                                                                                                              
+                                                                                                                        
+  Wanted state of this host with it, compared with the host now                                                         
+    admin, from the layer Base: {"user":"demo-user"}                                                                    
+      The host differs: administrator demo-user is missing.                                                             
+    ssh, from the layer Role: {"harden":true,"port":40222}                                                              
+      The host differs: SSH port 22 -> 40222.                                                                           
+    firewall, from the layer Role: {"ports":[]}                                                                         
+      The host differs: Open, but not in the profile, to close by hand: 3000:3010/tcp.                                  
+    updates, from the layer Base: {"automatic":true}                                                                    
+      The host differs: automatic updates are off.                                                                      
+                                                                                                                        
+  Assigning, always first                                                                                               
+[ y yes, with sudo ] [ n/esc/enter cancel ] [ space tick ] [ tab next change ] [ ? help ] [ k actions ]            35/90

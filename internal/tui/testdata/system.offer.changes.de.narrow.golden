@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
+  Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
+────────────────────────────────────────────────────────────────────────────────
+    [x] Änderung 1 von 5: updates, updates.auto-setup                           
+      Set up automatic updates.                                                 
+      Diese Änderung lässt sich nicht rückgängig machen.                        
+      $ apt-get install unattended-upgrades                                     
+                                                                                
+  ▸ [ ] Änderung 2 von 5: admin, user.create                                    
+      Abgewählt: Diese Änderung läuft nicht und bleibt eine Abweichung.         
+      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.          
+      Create the user demo-user.                                                
+      SSH-Schlüssel von demo-user: ssh-ed25519 demo@example.test                
+      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                        
+      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.   
+      $ useradd demo-user                                                       
+                                                                                
+    [x] Änderung 3 von 5: firewall, firewall.close                              
+      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.          
+      Close port 8080/tcp.                                                      
+      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.               
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ space markieren ]                
+[ tab nächste Änderung ] [ ? Hilfe ] [ k Aktionen ]         ↑/↓ Scrollen  65/106

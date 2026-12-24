@@ -229,6 +229,8 @@ var labelNotes = []labelNote{
 	{actEnter, textKeyEdit, "Moves the focus into the form to edit it.", "Setzt den Fokus ins Formular, um es zu ändern."},
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
+	{actNext, textKeyOfferNext, "Marks the next change of the profile and shows it.", "Markiert die nächste Änderung des Profils und zeigt sie."},
+	{actChoose, textAnswerOfferProfiles, "Opens Settings > Profiles, where the rest of the differences stands.", "Öffnet Einstellungen > Profile, wo die übrigen Abweichungen stehen."},
 	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
 	{actEdit, textKeyRaise, "Opens the limits, where a higher one lets the held back stacks start after asking.", "Öffnet die Grenzen. Eine höhere lässt die angehaltenen Stacks nach einer Rückfrage starten."},
 	{actEdit, textKeyLimits, "Changes the limits of the deploy service for new stacks, after asking.", "Ändert die Grenzen des Deploy-Dienstes für neue Stacks, nach einer Rückfrage."},

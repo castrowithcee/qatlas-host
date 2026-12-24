@@ -46,7 +46,6 @@ func (m *Model) sshStep(step control.ProfileStep, a *hostAsk) {
 	case hostchange.ActionSSHPort:
 		port := step.Args[0]
 		a.revertAfter = sshRevertAfter
-		a.lead = append(a.lead, kittui.DialogLine{Text: t.Lookup(textAskSSHPort, port)})
 		warn(t.Lookup(textAskSSHPortBack, port, sshRevertAfter))
 		warn(t.Lookup(textSecPortProvider))
 		a.doneBack = func(id string) string { return t.Lookup(textHostDoneBackPort, id, sshRevertAfter, port) }

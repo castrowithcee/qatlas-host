@@ -35,7 +35,8 @@ var stackKindWords = map[string]kittui.TextID{
 	control.ProposalKindStackHandoverImport: textPropKindHandoverImport,
 	control.ProposalKindStackHandoverRemove: textPropKindHandoverRemove,
 
-	control.ProposalKindStationDevice: textPropKindDevice,
+	control.ProposalKindStationDevice:  textPropKindDevice,
+	control.ProposalKindStationProfile: textPropKindOffer,
 }
 
 // loadPromote reads the content of a stack-promote proposal into eff and returns it as JSON for the list of values;

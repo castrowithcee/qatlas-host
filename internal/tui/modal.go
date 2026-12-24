@@ -59,6 +59,9 @@ type modal struct {
 	// sheet: the question, what follows from it and the lines to read below.
 	question, consequence string
 	body                  func(width int) []string
+	// picks, where set, are the entries of the body that a person switches; bodyAt is the line where the body starts.
+	picks  *sheetPicks
+	bodyAt int
 	// top is the first shown line of a modal that fills the workspace; total and rows are what the last
 	// drawing found.
 	top, total, rows int

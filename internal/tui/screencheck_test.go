@@ -59,6 +59,7 @@ func screenCases() []screenCase {
 	cases = append(cases, settingsDialogCases()...)
 	cases = append(cases, userDialogCases()...)
 	cases = append(cases, groupDialogCases()...)
+	cases = append(cases, offerDialogCases()...)
 	cases = append(cases, hostDialogCases()...)
 	cases = append(cases, watchDialogCases()...)
 	cases = append(cases, proposalDialogCases()...)

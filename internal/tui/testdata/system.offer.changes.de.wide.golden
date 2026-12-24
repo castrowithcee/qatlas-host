@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
+   Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    [x] Änderung 1 von 5: updates, updates.auto-setup                                                                   
+      Set up automatic updates.                                                                                         
+      Diese Änderung lässt sich nicht rückgängig machen.                                                                
+      $ apt-get install unattended-upgrades                                                                             
+                                                                                                                        
+  ▸ [ ] Änderung 2 von 5: admin, user.create                                                                            
+      Abgewählt: Diese Änderung läuft nicht und bleibt eine Abweichung.                                                 
+      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                                                  
+      Create the user demo-user.                                                                                        
+      SSH-Schlüssel von demo-user: ssh-ed25519 demo@example.test SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE     
+      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.                                           
+      $ useradd demo-user                                                                                               
+                                                                                                                        
+    [x] Änderung 3 von 5: firewall, firewall.close                                                                      
+      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                                                  
+      Close port 8080/tcp.                                                                                              
+      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.                                                       
+      Begründung in der Firewall: old app                                                                               
+      Darauf lauscht: demo-web                                                                                          
+      $ ufw delete allow 8080/tcp                                                                                       
+                                                                                                                        
+    [x] Änderung 4 von 5: ssh, ssh.port                                                                                 
+      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                                                  
+      Move SSH to port 40222.                                                                                           
+      SSH lauscht danach auf beiden Ports. Bestätigst du aus einer neuen Anmeldung über Port 40222 nicht innerhalb von  
+      10m, nimmt der Host die Änderung von selbst zurück. Eine Regel, die in der Firewall angelegt wurde, bleibt. Die   
+      Seite Firewall schließt sie.                                                                                      
+      Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und Qatlas Host kann sie   
+      weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die  
+      Anmeldung, und die Änderung wird nach ihrer Frist zurückgenommen.                                                 
+      $ systemctl restart ssh                                                                                           
+                                                                                                                        
+    [-] Änderung 5 von 5: firewall, firewall.enable                                                                     
+      Nicht in dieser Freigabe: Eine Änderung davor wird zurückgenommen, wenn keine neue Anmeldung sie bestätigt, und   
+      davon läuft nur eine auf einmal. Diese bleibt eine Abweichung unter Einstellungen > Profile oder läuft jetzt, wenn
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ space markieren ] [ tab nächste Änderung ] [ ? Hilfe ] [ k Aktionen ]    

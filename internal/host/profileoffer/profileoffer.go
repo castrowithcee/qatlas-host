@@ -87,6 +87,8 @@ type Change struct {
 	Commands []string `json:"commands"`
 	// RevertAfter is the time after which the change is taken back unless a new login confirms it, empty for none.
 	RevertAfter string `json:"revert_after,omitempty"`
+	// NotReversible says why the change cannot be undone, empty when it can.
+	NotReversible string `json:"not_reversible,omitempty"`
 	// Plan is the plan itself, for the program that works the Preview out.
 	Plan hostchange.Plan `json:"-"`
 }
@@ -164,7 +166,7 @@ func (p *Preview) compare(ctx context.Context, h Host, wanted profile.Effective)
 }
 
 func changeOf(s profile.Step, plan hostchange.Plan) Change {
-	c := Change{Step: s, Sentence: plan.Sentence, Commands: make([]string, len(plan.Commands)), Plan: plan}
+	c := Change{Step: s, Sentence: plan.Sentence, Commands: make([]string, len(plan.Commands)), NotReversible: plan.NotReversible, Plan: plan}
 	for i, cmd := range plan.Commands {
 		c.Commands[i] = cmd.Display()
 	}

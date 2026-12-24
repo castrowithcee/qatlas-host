@@ -377,7 +377,7 @@ func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 		if id == actForceQuit {
 			return m.quit()
 		}
-		if md.sheet() {
+		if md.sheet() && !md.pick(id) {
 			md.scroll(id)
 		}
 	}
@@ -729,7 +729,7 @@ func (m *Model) moreActionHints() []kittui.Hint {
 
 // modalFooter is the key line of a result or a question that fills the workspace.
 func (m *Model) modalFooter() []kittui.Hint {
-	return append(m.modal.dialog.Hints(),
+	return append(m.modal.hints(),
 		kittui.Hint{Action: actUp, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation},
 		kittui.Hint{Action: actDown, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation})
 }
@@ -742,7 +742,7 @@ func (m *Model) modalView(width, height int) string {
 	case modalPreview:
 		lines = m.previewLines(width)
 	case modalSheet:
-		lines = append(m.questionLines(md.question, md.consequence, width, md.yes != nil), md.body(width)...)
+		lines = m.sheetLines(width)
 	default:
 		lines = m.summaryLinesOf(width)
 	}

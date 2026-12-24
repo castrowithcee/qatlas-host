@@ -1191,7 +1191,7 @@ func (m *Model) render() string {
 		// answers and the help key of its footer.
 		targets = nil
 		if m.modal.sheet() {
-			targets = answerTargets(append(m.modal.dialog.Hints(), m.helpHint()), frameTargets)
+			targets = m.sheetTargets(frameTargets, room)
 		}
 	}
 	if m.modal != nil && !m.modal.sheet() {
