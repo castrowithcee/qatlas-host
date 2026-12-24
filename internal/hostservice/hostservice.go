@@ -114,7 +114,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
 	s.station = s.newStation(cfg, log)
-	hostsDone := s.station.Hosts.Start(ctx)
+	hostsDone := s.startStation(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoints)
 	s.serve(ctx, l, "")
 	stationsDone()

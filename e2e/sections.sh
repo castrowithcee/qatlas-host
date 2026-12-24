@@ -85,6 +85,7 @@ proxy-network  scenario_proxy_leave
 stack-remove   scenario_stack_remove
 stack-move     scenario_stack_move
 stack-handover scenario_stack_handover
+stack-moves    scenario_stack_moves
 rootless-move  scenario_rootless_move
 rootless-handover scenario_rootless_handover
 heal           scenario_repair_start
@@ -208,6 +209,7 @@ proxy-network  deploy
 stack-remove   deploy
 stack-move     install
 stack-handover install
+stack-moves    install
 rootless-move  install
 rootless-handover install
 access         deploy
