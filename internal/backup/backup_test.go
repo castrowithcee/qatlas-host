@@ -76,7 +76,7 @@ func (f *fakeDocker) Run(_ context.Context, c compose.Command) (compose.Result, 
 		_, _ = fmt.Fprintf(c.Stdout, `{"name":"demo","volumes":{%s}}`, strings.Join(parts, ","))
 	case strings.HasPrefix(sum, "docker volume inspect"):
 		if f.missing[c.Args[2]] {
-			return compose.Result{}, &compose.ExitError{Code: 1}
+			return compose.Result{Output: []byte("Error response from daemon: get " + c.Args[2] + ": no such volume")}, &compose.ExitError{Code: 1}
 		}
 	case c.Name == "docker" && c.Args[0] == "run":
 		return compose.Result{}, f.helper(c)
