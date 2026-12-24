@@ -86,6 +86,7 @@ const (
 	setupFirewallConfirm                   // ufw is on and waits for its confirmation from a new login
 	setupOffer                             // an optional step is offered
 	setupDone                              // every step is done or skipped
+	setupUnfinished                        // a change of the port or the firewall does not stand and waits to be taken back
 )
 
 // startFirstSetup opens the page as the start of the interface.
@@ -138,6 +139,9 @@ func (m *Model) fsRequiredPhase(acts []firstsetup.Action) (setupPhase, []firstse
 // step offered, or the end.
 func (m *Model) fsLaterPhase() (setupPhase, []firstsetup.Action) {
 	s := &m.sec.setup
+	if !m.fsTakenBackAt().IsZero() {
+		return setupUnfinished, nil
+	}
 	if s.st.Port == firstsetup.PortTrial {
 		if s.login == s.st.NewPort {
 			return setupPortConfirm, nil
@@ -151,6 +155,14 @@ func (m *Model) fsLaterPhase() (setupPhase, []firstsetup.Action) {
 		return setupOffer, m.fsOffer(step)
 	}
 	return setupDone, nil
+}
+
+// fsTakenBackAt is when the host takes back the change of the setup that does not stand; zero when there is none.
+func (m *Model) fsTakenBackAt() time.Time {
+	if at := m.sec.setup.st.PortUnfinished; !at.IsZero() {
+		return at
+	}
+	return m.sec.setup.st.FirewallUnfinished
 }
 
 // stepActions are the leading actions of one step.

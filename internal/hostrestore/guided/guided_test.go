@@ -311,7 +311,7 @@ func TestAChangeThatDidNotFinishIsInterrupted(t *testing.T) {
 	e.Result = hostchange.ResultPending
 	w.must(w.journal.Write(e))
 	run.die()
-	w.want(StepFirewall, Open, Interrupted)
+	w.want(StepFirewall, Open, Unfinished)
 	e.Result, e.UndoneBy = hostchange.ResultUndone, "20300102T030405.000000Z-ffffff"
 	w.must(w.journal.Write(e))
 	w.want(StepFirewall, Failed, TakenBack)
@@ -542,4 +542,53 @@ func TestTheMarkerStaysUntilNothingIsLeft(t *testing.T) {
 			t.Errorf("a restore writes the marker with %s", p)
 		}
 	}
+}
+
+// A change that does not stand is not waiting for a confirmation: the step says when it is taken back, also when its
+// run failed or ended without a word, and however long the record lasts.
+func TestAChangeThatDoesNotStandIsNotConfirmed(t *testing.T) {
+	for name, c := range map[string]struct {
+		change func(e *hostchange.Entry)
+		end    func(r *Run)
+		state  State
+	}{
+		"cut off": {func(e *hostchange.Entry) { e.Result = hostchange.ResultPending }, func(r *Run) { r.die() }, Open},
+		"not restored": {func(e *hostchange.Entry) { e.Result, e.NotRestored = hostchange.ResultFailed, true },
+			func(r *Run) { _ = r.Fail("no") }, Failed},
+	} {
+		w := started(t)
+		run := w.begin(StepFirewall, hostrestore.Selection{})
+		e := w.stands(StepFirewall, 10*time.Minute)
+		c.change(&e)
+		w.must(w.journal.Write(e))
+		c.end(run)
+		s := w.want(StepFirewall, c.state, Unfinished)
+		if s.Entry != e.ID || !s.RevertAt.Equal(e.RevertAt) || s.Commands[0] != "sudo qhost host undo "+e.ID {
+			t.Errorf("%s: %+v", name, s)
+		}
+		e.Result, e.NotRestored, e.UndoneBy = hostchange.ResultUndone, false, "20300102T030405.000000Z-ffffff"
+		w.must(w.journal.Write(e))
+		if s, _ := w.view().Step(StepFirewall); s.Cause == Unfinished {
+			t.Errorf("%s: still unfinished once taken back: %+v", name, s)
+		}
+	}
+}
+
+// The host tried to take back a change that nobody confirmed and failed: the step is neither done nor waiting.
+func TestAChangeWhoseTakingBackFailedIsNotDone(t *testing.T) {
+	w := started(t)
+	e := w.stands(StepFirewall, 10*time.Minute)
+	w.finish(w.begin(StepFirewall, hostrestore.Selection{}), e)
+	w.want(StepFirewall, Waiting, "")
+	e.NotRestored = true
+	w.must(w.journal.Write(e))
+	w.want(StepFirewall, Open, Unfinished)
+	w.must(w.g.Skip(StepPackages))
+	w.want(StepFirewall, Open, Unfinished)
+	if err := w.g.Skip(StepFirewall); err == nil || strings.Contains(err.Error(), "confirmation") {
+		t.Errorf("skip: %v", err)
+	}
+	e.Result, e.NotRestored, e.UndoneBy = hostchange.ResultUndone, false, "20300102T030405.000000Z-ffffff"
+	w.must(w.journal.Write(e))
+	w.want(StepFirewall, Failed, TakenBack)
 }

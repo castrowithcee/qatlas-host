@@ -38,6 +38,24 @@ func sshPortModel(t *testing.T, lang i18n.Lang, read string, orders []roothelper
 	return m, f
 }
 
+// stuckOrder is the order of the invented change that does not stand, with the id revertID.
+func stuckOrder() []roothelper.OpenOrder {
+	return []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(4 * time.Minute)}}
+}
+
+func TestSSHPortChangeThatDoesNotStandLeadsToTheJournal(t *testing.T) {
+	// An order of an earlier release does not say that its change does not stand: the journal decides.
+	read := strings.TrimSuffix(sshTrialJSON(`"22","40222"`, true, 40222, revertID), "}") + `,"port_trial_unfinished":true}`
+	m, f := sshPortModel(t, i18n.English, read, stuckOrder())
+	s := flat(m.render())
+	lacks(t, "page", s, "change did not finish", "The host takes it back at", "Host > Changes", "open journal")
+	fsHasNot(t, "page", s, "host confirm", "confirm port change", "waits for confirmation")
+	send(m, "n")
+	if m.modal != nil || len(applyActions(f)) != 0 || m.area != areaSystem || m.sys.page != pageChanges {
+		t.Errorf("modal %v, page %s/%s", m.modal, m.area, m.sys.page)
+	}
+}
+
 func applyActions(f *fakeRoot) []string {
 	var out []string
 	for _, r := range f.reqs {

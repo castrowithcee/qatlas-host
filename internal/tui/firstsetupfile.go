@@ -77,7 +77,7 @@ func (m *Model) fsTakeFile() tea.Cmd {
 		data := s.file
 		s.file, s.profile = nil, false
 		return m.fsPlanFile(data)
-	case setupPortConfirm, setupFirewallConfirm:
+	case setupPortConfirm, setupFirewallConfirm, setupUnfinished:
 		return nil
 	}
 	s.dropFile()

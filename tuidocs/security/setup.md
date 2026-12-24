@@ -26,6 +26,8 @@ Once the steps above are done, the setup goes on with further basics, one step p
 9. **fail2ban:** blocks addresses that fail to log in again and again (`recipe.install fail2ban`, defaults of the recipe). It does not apply where fail2ban or CrowdSec runs already, and not without apt. The settings are under Software.
 10. **Parts of Qatlas Host:** tick the parts this host uses, Deployment and Control. Hiding removes and stops nothing. Showing Deployment on a host without the deploy service goes on with its setup. The choice is the one of `qhost area`.
 
+A change of the port or of the firewall that did not finish cannot be confirmed. The page then shows when the host takes it back and that Host > Changes lets you do it earlier.
+
 The setup ends with the list of what is still open and where to do it, and points to regular backups (Backups) and the VPN (Network > VPN), which are not part of it.
 
 Details: `qhost help host-admin`, `qhost setup --help`.

@@ -13,6 +13,8 @@ const (
 	textKeySSHFinish      kittui.TextID = "key.sshportfinish"
 	textSecPortTitle      kittui.TextID = "sec.port.title"
 	textSecPortTrial      kittui.TextID = "sec.port.trial"
+	textSecUnfinished     kittui.TextID = "sec.unfinished"
+	textKeySSHJournal     kittui.TextID = "key.sshjournal"
 	textSecPortListens    kittui.TextID = "sec.port.listens"
 	textSecPortSuggest    kittui.TextID = "sec.port.suggest"
 	textSecPortIdle       kittui.TextID = "sec.port.idle"
@@ -48,6 +50,8 @@ func securitySSHPortEnglish() map[kittui.TextID]string {
 		textKeySSHFinish:   "finish port change",
 		textSecPortTitle:   "Port",
 		textSecPortTrial:   "change waits for confirmation",
+		textSecUnfinished:  "change did not finish",
+		textKeySSHJournal:  "open journal",
 		textSecPortListens: "SSH listens on port",
 		textSecPortSuggest: "Suggested new port: %d (random, free, no well-known port)",
 		textSecPortIdle: "Moving SSH to another port keeps bots that try port 22 away. Steps: 1. Qatlas Host opens the new port in the firewall where it leads ufw or firewalld. " +
@@ -92,6 +96,8 @@ func securitySSHPortGerman() map[kittui.TextID]string {
 		textKeySSHFinish:   "Portwechsel abschließen",
 		textSecPortTitle:   "Port",
 		textSecPortTrial:   "Änderung wartet auf Bestätigung",
+		textSecUnfinished:  "Änderung nicht abgeschlossen",
+		textKeySSHJournal:  "Journal öffnen",
 		textSecPortListens: "SSH lauscht auf Port",
 		textSecPortSuggest: "Vorgeschlagener neuer Port: %d (zufällig, frei, kein bekannter Port)",
 		textSecPortIdle: "Ein anderer Port für SSH hält Bots fern, die Port 22 probieren. Schritte: 1. Qatlas Host gibt den neuen Port in der Firewall frei, wo es ufw oder firewalld führt. " +
