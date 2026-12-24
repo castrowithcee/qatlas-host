@@ -37,6 +37,11 @@ func (m *View) controlHostLines(width int) []string {
 		lines = append(lines, m.framed(t.Lookup(title), width, build)...)
 	}
 	panel(textCtlPanelState, func(w int) []string { return m.controlStateLines(h, w) })
+	if waiting(h) {
+		// The host answers nothing yet.
+		panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
+		return lines
+	}
 	panel(textCtlPanelReading, func(w int) []string { return m.controlReadingLines(h, w) })
 	if h.Usage.Available && len(h.Usage.Value.Filesystems) > 0 {
 		panel(textCtlPanelDisks, func(w int) []string { return m.controlDiskLines(h.Usage.Value.Filesystems, w) })
@@ -67,15 +72,17 @@ func (m *View) controlStateLines(h control.HostEntry, w int) []string {
 	if h.State == control.HostUnreachable {
 		word = t.Lookup(textCtlUnreachable)
 	}
-	out := m.panelFields([]field{{t.Lookup(textCtlFState), word, tone}, {t.Lookup(textCtlFChecked), m.controlChecked(h), kittui.StyleText}}, w)
-	if h.State != control.HostUnreachable {
-		return out
+	fields := []field{{t.Lookup(textCtlFState), word, tone}, {t.Lookup(textCtlFChecked), m.controlChecked(h), kittui.StyleText}}
+	switch {
+	case h.State != control.HostUnreachable && waiting(h):
+		return append(m.panelFields(fields, w), m.controlWaitingLines(h, w)...)
+	case h.State != control.HostUnreachable:
+		return m.panelFields(fields, w)
+	case waiting(h):
+		fields = append(fields, field{t.Lookup(textCtlFAdmission), m.admissionWord(h.Admission), kittui.StyleWarn})
 	}
-	_, why, next := controlReason(h.Reason)
-	reason := t.Lookup(why)
-	if why == textCtlWhyOther {
-		reason = t.Lookup(why, kittui.Escape(h.Reason))
-	}
+	out := m.panelFields(fields, w)
+	reason, next := m.reasonText(h.Reason)
 	if slices.Contains(relayReasons, h.Reason) {
 		// With an address both ways failed. What qrelay said is text of another program, shown as text only.
 		if h.Address != "" {
@@ -87,7 +94,7 @@ func (m *View) controlStateLines(h control.HostEntry, w int) []string {
 	}
 	out = append(out, "")
 	out = append(out, m.wrapped(detailIndent, kittui.StyleText, reason, w)...)
-	return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textCtlNextStep, t.Lookup(next)), w)...)
+	return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textCtlNextStep, next), w)...)
 }
 
 func (m *View) controlReadingLines(h control.HostEntry, w int) []string {
@@ -167,7 +174,7 @@ func (m *View) controlAlertLines(alerts []control.StationAlert, w int) []string 
 func (m *View) controlPairingLines(h control.HostEntry, w int) []string {
 	t := m.Text()
 	paired := t.Lookup(textNoValue)
-	if !h.PairedAt.IsZero() {
+	if !h.PairedAt.IsZero() && !waiting(h) {
 		paired = h.PairedAt.In(m.Loc()).Format("2006-01-02 15:04:05")
 	}
 	group := t.Lookup(textNoValue)

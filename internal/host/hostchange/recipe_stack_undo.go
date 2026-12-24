@@ -106,19 +106,26 @@ func committedBeforeRemoval(ctx context.Context, name string, names, existing []
 		}
 	}
 	if p, ok := proxyOf(name); ok {
-		changed, err := stackService.Changed(ctx, recipe.StackRoot, stackPaths(name, p.differingFiles()))
+		changed, err := p.uncommittedRoutes(ctx)
 		if err != nil {
 			return st, err
 		}
-		for _, f := range changed {
-			open = append(open, FileChange{Path: recipe.StackRoot + "/" + f, Remove: true, Uncommitted: true})
-		}
+		open = append(open, changed...)
 	}
 	// A file that was deleted by hand comes back only in the repository.
 	st.Files = slices.DeleteFunc(slices.Clone(names), func(f string) bool {
 		return !slices.Contains(existing, f) && !slices.Contains(st.Uncommitted, f)
 	})
 	return st, refuseUncommitted(open)
+}
+
+// uncommittedRoutes are the files of the routes that differ from the list and whose change is not committed.
+func (p proxy) uncommittedRoutes(ctx context.Context) (open []FileChange, err error) {
+	changed, err := stackService.Changed(ctx, recipe.StackRoot, stackPaths(p.recipe, p.differingFiles()))
+	for _, f := range changed {
+		open = append(open, FileChange{Path: recipe.StackRoot + "/" + f, Remove: true, Uncommitted: true})
+	}
+	return open, err
 }
 
 // inverseStack is the undo of the parts that only the Stack block has.
@@ -191,7 +198,7 @@ func (st stackHeadState) commitBack() (sentence string, cmds []Command) {
 	}
 	p, isProxy := proxyOf(st.Recipe)
 	switch {
-	case isProxy && !st.RoutesStay && len(files) > 0:
+	case isProxy && !st.RoutesStay && (len(files) > 0 || p.installed()):
 		sentence += " Where the proxy is back, the files of the routes are written from the list of routes as it is now." + p.differing()
 		cmds = append(cmds, proxyRoutesCommand(verbProxy, p, files))
 	case len(st.Uncommitted) == 0:

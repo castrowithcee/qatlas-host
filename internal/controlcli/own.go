@@ -46,7 +46,8 @@ func (o *own) Open(c *cobra.Command, first bool) error {
 	switch {
 	case state == vault.StateAbsent && !first:
 		return &cli.Failure{Code: output.CodeNotFound, Message: "this computer has no control station of its own yet",
-			NextStep: "Couple it to a host with a token from 'sudo qhost control invite' on that host: 'qhost control redeem' makes the station."}
+			NextStep: "Couple it to a host with a token from 'sudo qhost control invite' on that host: 'qhost control redeem' makes the station. " +
+				"To take over the hosts of another control station, start with 'qhost control device request'."}
 	case state == vault.StateAbsent:
 		err = o.create(c)
 	case state == vault.StateLocked:
@@ -274,6 +275,19 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 	case control.ControlBackupKeysCommand:
 		return decoded(raw, func(a control.ControlBackupKeysArgs) (any, error) { return s.BackupKeys(a) })
 	}
+	return askDevice(s, command, raw)
+}
+
+// askDevice is ask for the commands about a new device, and hands on the rest.
+func askDevice(s *station.Station, command string, raw json.RawMessage) (any, error) {
+	switch command {
+	case control.ControlDeviceRequestCommand:
+		return decoded(raw, func(a control.DeviceRequestArgs) (any, error) { return s.RequestDevice(a) })
+	case control.ControlDeviceProposeCommand:
+		return decoded(raw, func(a control.DeviceProposeArgs) (any, error) { return s.ProposeDevice(a) })
+	case control.ControlDeviceImportCommand:
+		return decoded(raw, func(a control.DeviceImportArgs) (any, error) { return s.ImportDevice(a) })
+	}
 	return askOrder(s, command, raw)
 }
 
@@ -315,6 +329,8 @@ func askStackOrder(s *station.Station, command string, raw json.RawMessage) (any
 func askHandover(s *station.Station, command string, raw json.RawMessage) (any, error) {
 	none := func(string) {}
 	switch command {
+	case control.ControlMovePreviewCommand:
+		return decoded(raw, func(a control.ControlMovePreviewArgs) (any, error) { return s.PreviewMove(a, none) })
 	case control.ControlHandoverStartCommand:
 		return decoded(raw, func(a control.ControlHandoverStartArgs) (any, error) { return s.StartHandover(a, none) })
 	case control.ControlHandoverContinueCommand:
@@ -323,6 +339,25 @@ func askHandover(s *station.Station, command string, raw json.RawMessage) (any, 
 		return decoded(raw, func(a control.ControlHandoverArgs) (any, error) { return s.ShowHandover(a, none) })
 	case control.ControlHandoverCancelCommand:
 		return decoded(raw, func(a control.ControlHandoverArgs) (any, error) { return s.CancelHandover(a, none) })
+	}
+	return askMove(s, command, raw)
+}
+
+// askMove is ask for the commands about moves of several stacks. Without a service a move goes on with each question to
+// continue it only.
+func askMove(s *station.Station, command string, raw json.RawMessage) (any, error) {
+	none := func(string) {}
+	switch command {
+	case control.ControlMoveStartCommand:
+		return decoded(raw, func(a control.ControlMovePreviewArgs) (any, error) { return s.StartMove(a, none) })
+	case control.ControlMoveListCommand:
+		return s.Moves()
+	case control.ControlMoveShowCommand:
+		return decoded(raw, func(a control.ControlMoveArgs) (any, error) { return s.ShowMove(a) })
+	case control.ControlMoveContinueCommand:
+		return decoded(raw, func(a control.ControlMoveArgs) (any, error) { return s.ContinueMove(a, none) })
+	case control.ControlMoveCancelCommand:
+		return decoded(raw, func(a control.ControlMoveArgs) (any, error) { return s.CancelMove(a, none) })
 	}
 	return nil, control.NewError(control.CodeUnknownCommand, "the control station does not know the command "+command)
 }

@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -7,7 +7,7 @@
                         ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
 > Change                ║ strict on: only a person opens it                                                          ▾ ║
                         ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
-                        every change asks for the passphrase; the passphrase and recovery key are not stored on the     
+                        every change asks for the passphrase. The passphrase and recovery key are not stored on the     
                         server                                                                                          
                         ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
   Passphrase            │ empty                                                                                        │

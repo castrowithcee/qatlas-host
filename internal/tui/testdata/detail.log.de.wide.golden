@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-5 von 5
-[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ A Log speichern ] [ m Menü ]     
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen
+[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ A Log speichern ] [ esc Zurück ] 
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                         ↑/↓ Scrollen

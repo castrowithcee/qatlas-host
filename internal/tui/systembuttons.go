@@ -6,6 +6,9 @@ import (
 
 // systemButtons are the actions of the System area that go for the marked row, the most important first.
 func (m *Model) systemButtons() []kittui.Hint {
+	if m.sys.page == pageUsage {
+		return m.usageButtons()
+	}
 	if !m.systemButtonsOpen() {
 		return nil
 	}

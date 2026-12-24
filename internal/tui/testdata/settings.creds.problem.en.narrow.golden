@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+4 Proposals |(Credentials)Maintenance window +3›    
 ────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@
                 ╔══════════════════════════════════════╗
 > Registry host ║ _                                    ║
                 ╚══════════════════════════════════════╝
-                registry login only; with port as       
+                registry login only. With port as       
                 host:port, Docker Hub as docker.io      
                 [!] This is no registry host. - Correct 
                 the field.                              

@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  ‹+2 Security Backups Monitoring Software Network Deployment[Control]Platform  
+────────────────────────────────────────────────────────────────────────────────
+  Move from web.example.org to spare.example.org                                
+                                                                                
+  running, started 10-28 09:00, moved 1 of 3, open 2                            
+                                                                                
+  shop: moved, runs on spare.example.org                                        
+                                                                                
+  web: waits for the approval of the export on web.example.org                  
+    An administrator of web.example.org approves this in Deployment, Proposals  
+    there.                                                                      
+    Compare with the key fingerprint spare.example.org shows for this handover  
+    before approving:                                                           
+      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                        
+    From the approval on the stack stands still until its move is over.         
+                                                                                
+  blog: waits for its turn                                                      
+                                                                                
+  To do outside of Qatlas Host                                                  
+    shop: Point the DNS records that lead to it at the new host:                
+    shop.example.org                                                            
+[ X cancel move ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
+[ k actions ]                                                  ↑/↓ scroll  19/22

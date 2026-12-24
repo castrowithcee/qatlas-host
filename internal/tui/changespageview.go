@@ -163,11 +163,11 @@ func (m *Model) changesPageHints() []kittui.Hint {
 }
 
 // changesPageFooter is the key line of the page.
-func (m *Model) changesPageFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) changesPageFooter(common []kittui.Hint) []kittui.Hint {
 	c := &m.chg
 	switch {
 	case m.shownRollout() != nil:
-		return append(append(m.rolloutHints(), common...), nav...)
+		return append(m.rolloutHints(), common...)
 	case c.diff != nil:
 		return append(c.hints(), common...)
 	case c.list == nil || len(c.groups) == 0:
@@ -177,7 +177,7 @@ func (m *Model) changesPageFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if _, row, ok := m.selectedChangeRow(); ok && row.file != "" {
 		enter = textKeyDiff
 	}
-	return m.listFooter(c.list, len(c.groups), enter, append([]kittui.Hint{{Action: actToggle, Label: textKeyTick, Priority: 1}}, common...), nav)
+	return m.listFooter(c.list, len(c.groups), enter, append([]kittui.Hint{{Action: actToggle, Label: textKeyTick, Priority: 1}}, common...))
 }
 
 // changesPagePosition is the position of the marked row, where the list shows.

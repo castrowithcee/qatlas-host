@@ -47,7 +47,7 @@ func TestANewerReleaseShowsAvailableAndAClickStartsTheSelfUpdate(t *testing.T) {
 	m.mouseOn = true
 	m.render()
 	clickOn(t, m, "v1.3.0 available")
-	if !strings.Contains(flat(m.render()), "Update qhost from v1.2.3 to v1.3.0?") {
+	if !strings.Contains(flat(m.render()), "Update Qatlas Host from v1.2.3 to v1.3.0?") {
 		t.Fatalf("the click did not ask to update qhost:\n%s", m.render())
 	}
 }

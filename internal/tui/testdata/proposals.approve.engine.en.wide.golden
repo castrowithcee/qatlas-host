@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -8,10 +8,10 @@
   Yes marks the proposal as approved and then makes the changes shown, the way adding the folder by hand makes them.    
   Right before that the proposal and its effect are read again, and nothing is applied if either differs from what you  
   saw. The result is kept on the proposal. The folder belongs to the engine rootless:alice. Containers of these stacks  
-  already run, so deploying would create duplicate containers and take their ports twice. qhost only warns.             
+  already run, so deploying would create duplicate containers and take their ports twice. Qatlas Host only warns.       
                                                                                                                         
     folder: /srv/files-example                                                                                          
-    case: files (files without a repository; a first commit takes the listed files)                                     
+    case: files (files without a repository: a first commit takes the listed files)                                     
     engine: rootless:alice                                                                                              
     Containers of the folder run in the engine system, not in rootless:alice. Deploying would start a second set in     
     rootless:alice and leave the others running; nothing moves them.                                                    

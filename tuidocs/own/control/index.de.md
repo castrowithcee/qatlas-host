@@ -10,7 +10,7 @@ Eine Leitstelle zeigt deine Hosts in einer Liste und sendet ihnen Vorschläge. E
 
 **Eine eigene Leitstelle auf diesem Rechner** passt, wenn du keinen solchen Server hast oder nur diesen einen Rechner nutzt. Das folgt daraus:
 
-- Sie ist von jeder anderen Leitstelle getrennt. Ein zweites Gerät braucht eine eigene, und jeder Host wird mit jeder von ihnen gekoppelt.
+- Sie ist von jeder anderen Leitstelle getrennt. Ein zweites Gerät braucht eine eigene, und jeder Host lässt jede von ihnen einzeln zu. {ctldevice} bringt die Hosts dorthin.
 - Sie fragt deine Hosts nur ab, solange qhost offen und entsperrt ist. Im Hintergrund läuft nichts, es achtet also niemand auf die Hosts, solange sie geschlossen ist.
 - Sie läuft als dein Benutzer, ohne root. Sie ändert diesen Rechner nie.
 - Ihre Schlüssel, ihre Hosts und die verwahrten Backup-Schlüssel liegen in einem Tresor in deinem Home-Ordner. Ohne die Passphrase und ohne den Wiederherstellungsschlüssel öffnet ihn niemand, auch du nicht.

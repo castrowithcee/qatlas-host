@@ -306,7 +306,7 @@ func (m *Model) journalDetailLines(e journalEntry, width int) []string {
 }
 
 // changesFooter are the own keys of the changes page.
-func (m *Model) changesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) changesFooter(own, common []kittui.Hint) []kittui.Hint {
 	j := &m.sys.jrnl
 	if !j.read {
 		return append(own, common...)
@@ -314,9 +314,9 @@ func (m *Model) changesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if e, ok := m.selectedJournal(); ok && !e.undoable() {
 		// enter explains why there is no undo; the key line offers none.
 		if j.list.Searching() {
-			return m.listFooter(j.list, len(j.entries), textKeyUndo, append(own, common...), nav)
+			return m.listFooter(j.list, len(j.entries), textKeyUndo, append(own, common...))
 		}
-		return append(append(append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1}), common...), nav...)
+		return append(append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1}), common...)
 	}
-	return m.listFooter(j.list, len(j.entries), textKeyUndo, append(own, common...), nav)
+	return m.listFooter(j.list, len(j.entries), textKeyUndo, append(own, common...))
 }

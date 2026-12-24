@@ -1,5 +1,5 @@
-// Package controlcli holds the commands of 'qhost control' that a control station runs: redeem, hosts, group, route,
-// rekey, stacks, propose, proposals, withdraw, allowed, order, handover and backup-keys. They ask a Backend, the host service of this host or the own control
+// Package controlcli holds the commands of 'qhost control' that a control station runs: redeem, hosts, device, group, route,
+// rekey, stacks, propose, proposals, withdraw, allowed, order, handover, move and backup-keys. They ask a Backend, the host service of this host or the own control
 // station of the person, and show the same output either way. It builds for every system.
 package controlcli
 
@@ -76,7 +76,7 @@ func Commands(program *cobracli.Program, env Env) []*cobra.Command {
 	env.agent = program.Agent
 	return []*cobra.Command{newRedeemCommand(program, env), newHostsCommand(program, env), newRekeyCommand(program, env),
 		newBackupKeysCommand(program, env), newStacksCommand(program, env), newGroupCommand(program, env), newRouteCommand(program, env), newProposeCommand(program, env), newProposalsCommand(program, env),
-		newWithdrawCommand(program, env), newAllowedCommand(program, env), newOrderCommand(program, env), newHandoverCommand(program, env), newPassphraseCommand(program, env)}
+		newDeviceCommand(program, env), newWithdrawCommand(program, env), newAllowedCommand(program, env), newOrderCommand(program, env), newHandoverCommand(program, env), newMoveCommand(program, env), newPassphraseCommand(program, env)}
 }
 
 // open chooses the backend of the command called name and checks who may run it. The caller closes it.
@@ -121,6 +121,9 @@ var ownText = strings.NewReplacer(
 	"Read the cause with 'journalctl -u qhost', then run 'sudo qhost control rekey' again.", "Run 'qhost control rekey' again.",
 	"'sudo qhost control redeem'", "'qhost control redeem'",
 	"'sudo qhost control rekey'", "'qhost control rekey'",
+	"'sudo qhost control device request'", "'qhost control device request'",
+	"'sudo qhost control device propose'", "'qhost control device propose'",
+	"'sudo qhost control device import'", "'qhost control device import'",
 	"'sudo qhost control group set'", "'qhost control group set'",
 	"'sudo qhost control route set'", "'qhost control route set'",
 	serviceRight, ownRight,

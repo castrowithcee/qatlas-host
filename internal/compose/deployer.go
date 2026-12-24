@@ -71,7 +71,9 @@ func (d *Deployer) ProjectDown(ctx context.Context, st stacks.Stack, log Logger)
 }
 
 func (d *Deployer) ProjectUp(ctx context.Context, st stacks.Stack, log Logger) error {
-	return d.Exec.Up(ctx, st, log)
+	x := *d.Exec
+	x.ProxyDir = "" // it comes back as it was, so its labels join it to nothing
+	return x.Up(ctx, st, log)
 }
 
 // Backup implements engine.Deployer; a stack without effective backup rules is engine.ErrNoBackup.

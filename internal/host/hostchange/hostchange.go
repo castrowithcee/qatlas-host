@@ -5,7 +5,7 @@
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
 // action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
-// backup target actions of backup_targets.go, the profile actions of profile_assign.go and the actions of the WireGuard hub,
+// backup target actions of backup_targets.go, the profile actions of profile_assign.go, the area action of area.go and the actions of the WireGuard hub,
 // its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
 // export and the import of a stack in stack_export.go and stack_import.go.
 package hostchange
@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -304,6 +305,7 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		},
 		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		func(r *Registry) error { return RegisterProfileActions(r, DefaultProfileHost()) },
+		func(r *Registry) error { return RegisterAreaActions(r, AreaHost{File: areas.FilePath}) },
 		registerBackupActions,
 		registerStackExportAction,
 		registerStackImportAction,

@@ -11,8 +11,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
-const productName = "qhost"
-
 const (
 	textPageGeneral kittui.TextID = "page.general"
 
@@ -75,6 +73,7 @@ const (
 	textCmdPair       kittui.TextID = "cmd.pair"
 	textCmdReload     kittui.TextID = "cmd.reload"
 	textCmdRekey      kittui.TextID = "cmd.rekey"
+	textCmdDevice     kittui.TextID = "cmd.device"
 	textCmdPassphrase kittui.TextID = "cmd.passphrase"
 	textCmdLock       kittui.TextID = "cmd.lock"
 	textCmdHelp       kittui.TextID = "cmd.help"
@@ -162,6 +161,7 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textCmdLocked:     {"The control station is locked.", "Die Leitstelle ist gesperrt."},
 	textCmdPair:       {"pair", "koppeln"},
 	textCmdReload:     {"reload", "neu-laden"},
+	textCmdDevice:     {"add-device", "gerät-hinzufügen"},
 	textCmdRekey:      {"replace-key", "schlüssel-ersetzen"},
 	textCmdPassphrase: {"passphrase", "passphrase"},
 	textCmdLock:       {"lock", "sperren"},

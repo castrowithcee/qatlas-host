@@ -145,7 +145,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
 	send(m, "right")
-	x, y := cellOf(t, m, "Host")
+	x, y := cellOf(t, m, "◎ Host")
 	clickAt(m, x, y)
 	if m.modal == nil || m.area != areaSettings {
 		t.Fatalf("a click left the area without a question: area %s", m.area)
@@ -168,7 +168,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 func TestAnUnchangedGeneralFormIsLeftWithoutAQuestion(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
-	x, y := cellOf(t, m, "Host")
+	x, y := cellOf(t, m, "◎ Host")
 	clickAt(m, x, y)
 	if m.modal != nil || m.area != areaSystem || m.set.form != nil {
 		t.Fatalf("area %s, modal %v", m.area, m.modal)

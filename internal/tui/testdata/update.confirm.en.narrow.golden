@@ -1,11 +1,11 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
   ⚠ Update demo-stack?                                  
                                                         
   Each stack is backed up, committed and deployed step  
-  by step, one stack after another; a failed step is    
+  by step, one stack after another. A failed step is    
   rolled back. The versions shown are from the last     
   check, the service asks the registries again.         
                                                         

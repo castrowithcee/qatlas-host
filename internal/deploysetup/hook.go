@@ -427,7 +427,9 @@ func (h Host) addFolderRule(ctx context.Context, plan *Plan, conf string, rule [
 			do: func(ctx context.Context) error { return h.run(ctx, "systemd-tmpfiles", args...) }})
 	}
 	for _, unit := range restart {
-		plan.Steps = append(plan.Steps, h.tryRestart(unit))
+		step := h.tryRestart(unit)
+		// One restart, after the last folder, serves every folder of a plan.
+		plan.Steps = append(slices.DeleteFunc(plan.Steps, func(s Step) bool { return s.Command == step.Command }), step)
 	}
 }
 

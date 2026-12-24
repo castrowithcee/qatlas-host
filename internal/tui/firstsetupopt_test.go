@@ -34,7 +34,7 @@ func TestFirstSetupOffersTheOptionalStepsInOrderAndLetsEachBeSkipped(t *testing.
 	for _, step := range []struct{ shown, key string }{
 		{"Optional: move SSH from port 22", "change port"}, {"Turn on the firewall ufw.", "turn on firewall"},
 		{"Install security updates automatically", "set up updates"}, {"Install fail2ban.", "install fail2ban"},
-		{"Choose the parts of qhost", "choose parts"},
+		{"Choose the parts of Qatlas Host", "choose parts"},
 	} {
 		lacks(t, "step", flat(m.render()), step.shown, step.key, "skip")
 		send(m, "s")
@@ -42,7 +42,7 @@ func TestFirstSetupOffersTheOptionalStepsInOrderAndLetsEachBeSkipped(t *testing.
 	screen := flat(m.render())
 	lacks(t, "list", screen, "The first setup is done", "Still open:", "SSH port: Security > SSH", "Firewall: Security > Firewall",
 		"Automatic security updates: Host > Updates", "recipe fail2ban", "Platform > Areas", "regular backups", "Network > VPN",
-		"Firewall: skipped", "Parts of qhost: skipped")
+		"Firewall: skipped", "Parts of Qatlas Host: skipped")
 	if m.fsKey() != "" || m.fsSkippable() || len(f.reqs) != 0 {
 		t.Fatalf("the list offers a step or skipping changed the host: %q", applyActions(f))
 	}
@@ -53,7 +53,7 @@ func TestFirstSetupShowsWhatIsDoneAndOffersNothingOnASetUpHost(t *testing.T) {
 	st.UFW, st.BanTool, st.AreasOpen, st.Auto.Active = true, "fail2ban", false, true
 	m, f := setupModel(t, i18n.English, wideWidth, 40, 1001, &fakeSetup{st: st})
 	lacks(t, "page", flat(m.render()), "Firewall: on (ufw)", "Automatic security updates: switched on", "Blocking of failed logins: fail2ban",
-		"Parts of qhost: chosen", "Nothing is left to change", "regular backups")
+		"Parts of Qatlas Host: chosen", "Nothing is left to change", "regular backups")
 	if m.fsKey() != "" || m.fsSkippable() || len(f.reqs) != 0 {
 		t.Fatal("a set up host offers a step")
 	}
@@ -168,7 +168,7 @@ func TestFirstSetupSwitchesThePurposeAreasChosen(t *testing.T) {
 		t.Fatalf("no form:\n%s", m.render())
 	}
 	m.submitFsAreas(m.set.form, map[kittui.FieldID]kittui.FormValue{fieldFsAreas: {Selected: []kittui.ChoiceID{hostareas.Control}}})
-	lacks(t, "question", flat(m.render()), "Change the parts of qhost?", "Show Control", "No service is stopped")
+	lacks(t, "question", flat(m.render()), "Change the parts of Qatlas Host?", "Show Control", "No service is stopped")
 	h.st.AreasOpen = false
 	send(m, "y")
 	if want := []fsAreaChange{{hostareas.Control, true}}; !slices.Equal(h.areaSet, want) {
@@ -177,7 +177,7 @@ func TestFirstSetupSwitchesThePurposeAreasChosen(t *testing.T) {
 	if len(f.reqs) != 0 {
 		t.Error("the areas ran as a root action")
 	}
-	lacks(t, "page", flat(m.render()), "Parts of qhost: chosen")
+	lacks(t, "page", flat(m.render()), "Parts of Qatlas Host: chosen")
 }
 
 func TestFirstSetupKeepsAreasUntouchedWhenNothingChanges(t *testing.T) {

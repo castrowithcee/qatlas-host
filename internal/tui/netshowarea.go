@@ -370,8 +370,8 @@ func (m *Model) submitNetDomain(f *settingsForm, v map[kittui.FieldID]kittui.For
 }
 
 // netShowFooter is the key line of the tab.
-func (m *Model) netShowFooter(common, nav []kittui.Hint) []kittui.Hint {
-	return append(append(m.netShowHints(), common...), nav...)
+func (m *Model) netShowFooter(common []kittui.Hint) []kittui.Hint {
+	return append(m.netShowHints(), common...)
 }
 
 // netShowSection is what the Overview says of the domains: one line for each deviation of the last read. It is left
@@ -404,11 +404,11 @@ func (m *Model) networkButtons() []kittui.Hint {
 	return m.vpnHints()
 }
 
-func (m *Model) networkFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) networkFooter(common []kittui.Hint) []kittui.Hint {
 	if m.ts.nw.page == netAddresses {
-		return m.netShowFooter(common, nav)
+		return m.netShowFooter(common)
 	}
-	return m.vpnFooter(common, nav)
+	return m.vpnFooter(common)
 }
 
 func (m *Model) networkPageAction(id kittui.ActionID) (tea.Cmd, bool) {

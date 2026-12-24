@@ -162,7 +162,7 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 	}
 	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: details,
 		Irreversible: irreversible, Answers: []kittui.Answer{{Action: actYes, Label: textAnswerRunChange}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
+		Default: actNo, Keys: dialogScrollKeys()}
 	if danger {
 		spec.Danger = actYes
 	}
@@ -331,8 +331,7 @@ func outputLines(out string) []kittui.DialogLine {
 // hostNotice shows a calm message about a run through sudo.
 func (m *Model) hostNotice(title string, details []kittui.DialogLine) {
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleHostResult, Question: title, Notice: true, Details: details,
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}})
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

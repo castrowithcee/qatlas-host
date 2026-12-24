@@ -54,7 +54,7 @@ tui_menu_open() {
 
 # tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, overview/proposals, security,
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
-# groups, folders, proposals, changes, log, updates, stations or services; monitoring/ logs or resources; deployment/
+# groups, folders, proposals, changes, log, updates, stations or services; monitoring/ usage, logs or resources; deployment/
 # stacks, changes, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
 # hostnotify, storage, areas or profiles. The titles are those of the language on the screen: the main point line shows
 # Übersicht in German.
@@ -86,6 +86,7 @@ tui_place() {
 	host/updates) tp_sub=Updates ;;
 	host/stations) tp_sub='Control stations|Leitstellen' ;;
 	host/services) tp_sub='Services|Dienste' ;;
+	monitoring/usage) tp_sub='Usage|Auslastung' ;;
 	monitoring/logs) tp_sub=Logs ;;
 	monitoring/resources) tp_sub='Alerts|Alarme' ;;
 	deployment/stacks) tp_sub=Stacks ;;

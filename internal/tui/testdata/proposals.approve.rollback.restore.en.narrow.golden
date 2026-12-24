@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
@@ -19,6 +19,6 @@
     The ║ lines 1-4 of 7                                               ║01.     
     Thes║                                                              ║        
        A║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-       D║ y yes, with sudo  n/esc/enter cancel                         ║        
+       D║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║        
     Afte╚══════════════════════════════════════════════════════════════╝        
 [ ? help ] [ k actions ]                                                   19/22

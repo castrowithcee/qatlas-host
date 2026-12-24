@@ -135,3 +135,54 @@ func TestEveryMainActionIsInTheFooterOrTheActionOverview(t *testing.T) {
 		}
 	}
 }
+
+// The header names the product without a key, the way back is a button of the footer that a click and esc both take.
+func TestBackIsAButtonOfTheFooterOnly(t *testing.T) {
+	for _, back := range []func(*testing.T, *Model){
+		func(t *testing.T, m *Model) { clickOn(t, m, "[ esc back ]") },
+		func(_ *testing.T, m *Model) { send(m, "esc") },
+	} {
+		m := newTestModel(t, i18n.English, containersBackend(), wideWidth, 40)
+		m.mouseOn = true
+		send(m, "go:runs")
+		if h := headerLine(m); !strings.Contains(h, "Qatlas Host") || strings.Contains(h, "esc") {
+			t.Fatalf("header %q, want the product without a key", h)
+		}
+		before := m.focus()
+		back(t, m)
+		if m.focus() == before {
+			t.Fatalf("back did not leave the content\n%s", m.render())
+		}
+	}
+}
+
+func TestNoFooterNamesTheArrowsToChoose(t *testing.T) {
+	for _, st := range commandStates() {
+		m := commandModel(t, i18n.English, st)
+		for _, h := range m.frameSpec().Footer {
+			if (h.Action == actUp || h.Action == actDown) && h.Label == kittui.TextKeyChoose {
+				t.Errorf("%s: the footer names %s to choose", st.name, h.Action)
+			}
+		}
+	}
+}
+
+// The way back stays in the footer where the room runs short, and a question shows only its own answers.
+func TestBackStaysInANarrowFooter(t *testing.T) {
+	for _, st := range commandStates() {
+		m := commandModel(t, i18n.English, st)
+		m.width, m.height = narrowWidth, 30
+		var keys []string
+		for _, h := range m.footerHints() {
+			if h.Action == actBack {
+				keys = append(keys, m.text.Lookup(h.Label))
+			}
+		}
+		if len(keys) > 1 || len(keys) == 1 && !strings.Contains(footerText(m), "esc "+keys[0]) {
+			t.Errorf("%s: the footer lacks the way back %v\n%s", st.name, keys, footerText(m))
+		}
+	}
+	m := newTestModel(t, i18n.English, containersBackend(), narrowWidth, 30)
+	send(m, "go:runs")
+	contains(t, m, "[ esc back ]")
+}

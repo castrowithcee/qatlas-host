@@ -83,6 +83,8 @@ func (m *Model) showSystemPage() tea.Cmd {
 		return m.showLogs()
 	case pageResources:
 		return m.showResources()
+	case pageUsage:
+		return m.readUsageHistory()
 	}
 	return nil
 }
@@ -143,6 +145,8 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 		return m.readLogs()
 	case pageResources:
 		return m.readResources()
+	case pageUsage:
+		return m.readUsageHistory()
 	}
 	return nil
 }

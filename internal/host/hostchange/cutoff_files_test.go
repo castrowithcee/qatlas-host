@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
@@ -103,6 +104,9 @@ func fileCutHosts() map[string]func(t *testing.T) cutHost {
 		"profile.unassign":                profileCut(true, ActionProfileUnassign, "", "role"),
 		"control.remove":                  stationRemoveCutHost,
 		"control.invite":                  stationInviteCutHost,
+		"control.admit":                   stationAdmitCutHost,
+		"area.on":                         areaCut(`{"schema":1,"areas":{"control":true,"deploy":false}}` + "\n"),
+		"area.on, no choice yet":          areaCut(""),
 		"control.permission-add":          permissionCut(ActionPermissionAdd),
 		"control.permission-remove":       permissionCut(ActionPermissionRemove),
 		"backup.restore-stations":         restoreStationsCutHost,
@@ -220,6 +224,42 @@ func stationInviteCutHost(t *testing.T) cutHost {
 func stationProposeCutHost(t *testing.T) cutHost {
 	f, _, _, args := rolesFixture(t, stationLine("alpha", demoKeyA), "")
 	return stationCut(t, f, ActionControlInvite, args...)
+}
+
+func stationAdmitCutHost(t *testing.T) cutHost {
+	f, _, _, _ := rolesFixture(t, "", askingLine("office", newBlob(t), ""))
+	a := Admission{ID: "laptop", Role: StationRoleRead, Key: newBlob(t), By: "office"}
+	return stationCut(t, f, ActionControlAdmit, a.Args()...)
+}
+
+// areaExec does what 'qhost area on deploy' does.
+type areaExec struct {
+	Executor
+	file string
+}
+
+func (e areaExec) Run(ctx context.Context, c Command) ([]byte, error) {
+	if c.Argv[0] == qhostProgram {
+		return nil, areas.Write(e.file, areas.Deploy, true)
+	}
+	return e.Executor.Run(ctx, c)
+}
+
+func areaCut(before string) func(t *testing.T) cutHost {
+	return func(t *testing.T) cutHost {
+		f := newFileFixture(t)
+		dir := filepath.Join(f.root, "areas")
+		mkdir(t, dir, 0o750) // areas.Write refuses a folder that others can write
+		h := AreaHost{File: filepath.Join(dir, "areas.json")}
+		if err := RegisterAreaActions(f.runner.Registry, h); err != nil {
+			t.Fatal(err)
+		}
+		if before != "" {
+			mkfile(t, h.File, before, 0o644)
+		}
+		f.runner.Exec = areaExec{f.runner.Exec, h.File}
+		return voluntary(f.runner, f.root, ActionAreaOn, "", areas.Deploy)
+	}
 }
 
 func permissionCut(action string) func(t *testing.T) cutHost {

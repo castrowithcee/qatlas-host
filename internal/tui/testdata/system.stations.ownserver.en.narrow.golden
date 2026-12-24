@@ -1,4 +1,4 @@
-◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -19,6 +19,6 @@
   stacks: Restart all stacks of the system engine and update them within their  
   rule, also later ones. Rootless stacks: an admin with sudo allows them on     
   their instance.                                                               
-  updates: Install updates as root. Never a restart of the host. Automatic      
-  lines 1-8 of 12                                                               
-[ y yes, with sudo ] [ n/esc/enter cancel ] [ k actions ]                       
+  lines 1-7 of 12                                                               
+[ y yes, with sudo ] [ n/esc/enter cancel ] [ ↑/↓ scroll ] [ pgup/pgdown page ] 
+[ k actions ]                                                                   

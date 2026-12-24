@@ -77,7 +77,7 @@ func TestControlRecipeOutsideTheListStaysAProposal(t *testing.T) {
 		t.Fatalf("ran %v, proposed %v", f.execs, h.proposed)
 	}
 	got := h.proposed[0]
-	if !got.Configure || len(got.Settings) != len(recipes.ElsewhereFields("fail2ban")) || recipes.CheckElsewhereSettings("fail2ban", got.Settings, true) != nil {
+	if !got.Configure || len(got.Settings) != len(recipes.ElsewhereFields("fail2ban", true)) || recipes.CheckElsewhereSettings("fail2ban", got.Settings, true) != nil {
 		t.Errorf("proposed %+v", got)
 	}
 }

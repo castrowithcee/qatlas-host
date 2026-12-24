@@ -73,8 +73,8 @@ var vpnMemberTexts = map[kittui.TextID][2]string{
 	textVPNContactNA:     {"not available", "nicht verfügbar"},
 	textVPNContactNever:  {"never", "noch nie"},
 	textVPNNeedsRoot: {
-		"The last contact is only visible to root. Start qhost with sudo to see it.",
-		"Den letzten Kontakt sieht nur root. Starte qhost mit sudo, dann wird er angezeigt.",
+		"The last contact is only visible to root. Start Qatlas Host with sudo to see it.",
+		"Den letzten Kontakt sieht nur root. Starte Qatlas Host mit sudo, dann wird er angezeigt.",
 	},
 	textVPNPickMember:  {"%s (member, %s)", "%s (Teilnehmer, %s)"},
 	textVPNPickInvite:  {"%s (invitation, %s)", "%s (Einladung, %s)"},

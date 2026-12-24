@@ -28,6 +28,9 @@ const (
 	OperationControlGroup = "control.group"
 	// OperationControlRoute is a change of the ways a control station takes to a host. The entry names no host and no way.
 	OperationControlRoute = "control.route"
+	// OperationControlDevice is a step that brings a new device to the hosts of a control station: its text made, the device
+	// proposed or only looked up, the list of hosts taken or only shown. The entry names no device, no host and no key.
+	OperationControlDevice = "control.device"
 	// OperationControlBackupKeys is the display of the backup keys a control station keeps of its hosts. The entry
 	// names no host, no target and no key.
 	OperationControlBackupKeys = "control.backup-keys"
@@ -48,7 +51,13 @@ const (
 	OperationControlHandoverStart    = "control.handover.start"
 	OperationControlHandoverContinue = "control.handover.continue"
 	OperationControlHandoverShow     = "control.handover.show"
+	OperationControlHandoverPreview  = "control.handover.preview"
 	OperationControlHandoverCancel   = "control.handover.cancel"
+	// The moves of several stacks between two coupled hosts, which the host service leads as handovers.
+	OperationControlMoveStart    = "control.move.start"
+	OperationControlMoveShow     = "control.move.show"
+	OperationControlMoveContinue = "control.move.continue"
+	OperationControlMoveCancel   = "control.move.cancel"
 
 	// OperationHostChange is a change of the host that root made with a registered action. Its entry names
 	// the human behind sudo as the client and the action in Host, never an argument.
@@ -139,11 +148,12 @@ var knownOperations = map[string]bool{
 	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationBackupKeysRead: true, OperationProfileRead: true,
 	OperationStationOrder: true, OperationStationOrderStatus: true, OperationStationPermissions: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
-	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlBackupKeys: true,
+	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlDevice: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,
-	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
+	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true, OperationControlHandoverPreview: true,
+	OperationControlMoveStart: true, OperationControlMoveShow: true, OperationControlMoveContinue: true, OperationControlMoveCancel: true,
 }
 
 // stationSide are the actions this host takes as a control station: their entries name its id on another host, so
@@ -151,7 +161,8 @@ var knownOperations = map[string]bool{
 var stationSide = map[string]bool{
 	OperationControlRedeem: true, OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,
-	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
+	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true, OperationControlHandoverPreview: true,
+	OperationControlMoveStart: true, OperationControlMoveShow: true, OperationControlMoveContinue: true, OperationControlMoveCancel: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

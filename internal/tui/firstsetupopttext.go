@@ -77,7 +77,7 @@ func firstSetupOptEnglish() map[kittui.TextID]string {
 		textKeyFsRestore:    "restore from a backup",
 		textFsRowUpdates:    "Automatic security updates",
 		textFsRowBans:       "Blocking of failed logins",
-		textFsRowAreas:      "Parts of qhost",
+		textFsRowAreas:      "Parts of Qatlas Host",
 		textFsSkipped:       "skipped",
 		textFsNotHere:       "not offered on this system",
 		textFsFwOn:          "on (ufw)",
@@ -85,8 +85,8 @@ func firstSetupOptEnglish() map[kittui.TextID]string {
 		textFsFwOther:       "%s leads, see Security > Firewall",
 		textFsAreasChosen:   "chosen",
 		textFsFirewall: "Turn on the firewall %[1]s. It blocks every incoming connection except the ports you open. " +
-			"qhost opens SSH on port %[2]s first, so your login keeps working.",
-		textFsFirewallThen: "Then confirm it from a new SSH login: without that, qhost turns the firewall off again after %s.",
+			"Qatlas Host opens SSH on port %[2]s first, so your login keeps working.",
+		textFsFirewallThen: "Then confirm it from a new SSH login: without that, Qatlas Host turns the firewall off again after %s.",
 		textFsFwConfirm: "The firewall is on and SSH stays open on port %s. Confirm it from a new SSH login: open a new connection, " +
 			"run sudo qhost setup there and confirm.",
 		textFsFwConfirmThen: "Without the confirmation the firewall is turned off again at its deadline.",
@@ -100,14 +100,14 @@ func firstSetupOptEnglish() map[kittui.TextID]string {
 func firstSetupMoreEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFsUpdates: "Install security updates automatically, without restarting the host.",
-		textFsUpdatesThen: "qhost sets a timer at the time of the schedule and installs the system package for it if it is missing. " +
+		textFsUpdatesThen: "Qatlas Host sets a timer at the time of the schedule and installs the system package for it if it is missing. " +
 			"Host > Updates changes this later.",
 		textFsUpdatesNoPlace: "The schedule cannot be read (%s), so the automatic updates cannot be set up here.",
 		textFsUpdatesLater:   "Set them up later under Host > Updates.",
 		textFsBans:           "Install fail2ban. It blocks addresses that fail to log in again and again.",
-		textFsBansThen: "An address is blocked after %s failed SSH logins within %s, for %s. qhost installs the packages and writes one " +
+		textFsBansThen: "An address is blocked after %s failed SSH logins within %s, for %s. Qatlas Host installs the packages and writes one " +
 			"file of its own. The settings are under Software.",
-		textFsAreas:     "Choose the parts of qhost this host uses: Deployment for stacks, Control for other hosts you manage from here.",
+		textFsAreas:     "Choose the parts of Qatlas Host this host uses: Deployment for stacks, Control for other hosts you manage from here.",
 		textFsAreasThen: "Hiding a part removes and stops nothing. Showing Deployment on a host without the deploy service goes on with its setup.",
 		textFsStillOpen: "Still open:",
 		textFsMore: "Not part of this setup: regular backups (Backups, or qhost backup target add and qhost backup enable) " +
@@ -117,7 +117,7 @@ func firstSetupMoreEnglish() map[kittui.TextID]string {
 		textFsWayContainers: "Firewall for containers: Security > Firewall",
 		textFsWayUpdates:    "Automatic security updates: Host > Updates",
 		textFsWayBans:       "Blocking of failed logins: Software, recipe fail2ban",
-		textFsWayAreas:      "Parts of qhost: Platform > Areas, or sudo qhost area on|off <area>",
+		textFsWayAreas:      "Parts of Qatlas Host: Platform > Areas, or sudo qhost area on|off <area>",
 		textKeySkip:         "skip",
 		textKeyFsFirewall:   "turn on firewall",
 		textKeyFsFwConfirm:  "confirm firewall",
@@ -128,19 +128,19 @@ func firstSetupMoreEnglish() map[kittui.TextID]string {
 		textAskFsFirewall:   "Turn on the firewall %s?",
 		textAskFsFwWhat: "%[1]s is installed if it is missing, SSH on port %[2]s is opened first, all other incoming connections are blocked " +
 			"and %[1]s starts at boot. Ports of your services stay closed until you open them under Security > Firewall.",
-		textFwCanEnable:    "No firewall leads this host. Press n to turn %s on; SSH stays open, and without a confirmation from a new login it is turned off again.",
+		textFwCanEnable:    "No firewall leads this host. Press n to turn %s on. SSH stays open, and without a confirmation from a new login it is turned off again.",
 		textAskFsFwDocker:  "If Docker runs, it is restarted so that it joins firewalld: its containers stop for a moment, and one without a restart policy stays stopped.",
 		textAskFsFwBack:    "Unless a new login confirms the change within %s, it is taken back, so a mistake cannot lock you out.",
 		textAskFsFwConfirm: "Confirm the firewall?",
 		textAskFsBans:      "fail2ban blocks an address for %[1]s after %[2]s failed SSH logins within %[3]s.",
-		textAskFsAreas:     "Change the parts of qhost?",
+		textAskFsAreas:     "Change the parts of Qatlas Host?",
 		textWhatFsAreas:    "Only what is shown changes. No service is stopped and nothing is removed.",
 		textFsAreaShow:     "Show %s",
 		textFsAreaHide:     "Hide %s",
-		textTitleFsAreas:   "Parts of qhost",
+		textTitleFsAreas:   "Parts of Qatlas Host",
 		textLeadFsAreas:    "Tick what this host uses. Hiding a part removes and stops nothing.",
 		textFieldFsAreas:   "Parts",
-		textHintFsAreas:    "Space ticks a part. Deployment is for stacks that qhost rolls out, Control for other hosts you manage from here.",
+		textHintFsAreas:    "Space ticks a part. Deployment is for stacks that Qatlas Host rolls out, Control for other hosts you manage from here.",
 	}
 }
 
@@ -154,7 +154,7 @@ func firstSetupOptGerman() map[kittui.TextID]string {
 		textKeyFsRestore:    "aus Backup wiederherstellen",
 		textFsRowUpdates:    "Automatische Sicherheitsupdates",
 		textFsRowBans:       "Sperre bei Fehlanmeldungen",
-		textFsRowAreas:      "Bereiche von qhost",
+		textFsRowAreas:      "Bereiche von Qatlas Host",
 		textFsSkipped:       "übersprungen",
 		textFsNotHere:       "auf diesem System nicht angeboten",
 		textFsFwOn:          "an (ufw)",
@@ -162,8 +162,8 @@ func firstSetupOptGerman() map[kittui.TextID]string {
 		textFsFwOther:       "%s führt, siehe Sicherheit > Firewall",
 		textFsAreasChosen:   "gewählt",
 		textFsFirewall: "Schalte die Firewall %[1]s ein. Sie blockiert jede eingehende Verbindung außer den Ports, die du öffnest. " +
-			"qhost öffnet zuerst SSH auf Port %[2]s, damit deine Anmeldung weiter klappt.",
-		textFsFirewallThen: "Bestätige sie danach aus einer neuen SSH-Anmeldung. Ohne das schaltet qhost die Firewall nach %s wieder aus.",
+			"Qatlas Host öffnet zuerst SSH auf Port %[2]s, damit deine Anmeldung weiter klappt.",
+		textFsFirewallThen: "Bestätige sie danach aus einer neuen SSH-Anmeldung. Ohne das schaltet Qatlas Host die Firewall nach %s wieder aus.",
 		textFsFwConfirm: "Die Firewall ist an, SSH bleibt auf Port %s offen. Bestätige sie aus einer neuen SSH-Anmeldung: Öffne eine neue " +
 			"Verbindung, führe dort sudo qhost setup aus und bestätige.",
 		textFsFwConfirmThen: "Ohne die Bestätigung wird die Firewall zu ihrer Frist wieder ausgeschaltet.",
@@ -177,14 +177,14 @@ func firstSetupOptGerman() map[kittui.TextID]string {
 func firstSetupMoreGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFsUpdates: "Sicherheitsupdates automatisch einspielen, ohne den Host neu zu starten.",
-		textFsUpdatesThen: "qhost setzt einen Timer zur Zeit des Zeitplans und installiert dafür das Systempaket, falls es fehlt. " +
+		textFsUpdatesThen: "Qatlas Host setzt einen Timer zur Zeit des Zeitplans und installiert dafür das Systempaket, falls es fehlt. " +
 			"Unter Host > Updates änderst du das später.",
 		textFsUpdatesNoPlace: "Der Zeitplan lässt sich nicht lesen (%s), deshalb lassen sich die automatischen Updates hier nicht einrichten.",
 		textFsUpdatesLater:   "Richte sie später unter Host > Updates ein.",
 		textFsBans:           "fail2ban installieren. Es sperrt Adressen, die immer wieder falsche Anmeldungen versuchen.",
-		textFsBansThen: "Eine Adresse wird nach %s fehlgeschlagenen SSH-Anmeldungen innerhalb von %s gesperrt, für %s. qhost installiert die Pakete " +
+		textFsBansThen: "Eine Adresse wird nach %s fehlgeschlagenen SSH-Anmeldungen innerhalb von %s gesperrt, für %s. Qatlas Host installiert die Pakete " +
 			"und schreibt eine eigene Datei. Die Einstellungen stehen unter Software.",
-		textFsAreas:     "Wähle die Teile von qhost, die dieser Host nutzt: Deployment für Stacks, Leitstelle für andere Hosts, die du von hier verwaltest.",
+		textFsAreas:     "Wähle die Teile von Qatlas Host, die dieser Host nutzt: Deployment für Stacks, Leitstelle für andere Hosts, die du von hier verwaltest.",
 		textFsAreasThen: "Ausblenden entfernt und stoppt nichts. Deployment auf einem Host ohne Deploy-Dienst einzublenden führt mit dessen Einrichtung weiter.",
 		textFsStillOpen: "Noch offen:",
 		textFsMore: "Nicht Teil dieser Einrichtung sind regelmäßige Backups (Backups, oder qhost backup target add und qhost backup enable) " +
@@ -194,7 +194,7 @@ func firstSetupMoreGerman() map[kittui.TextID]string {
 		textFsWayContainers: "Firewall für Container: Sicherheit > Firewall",
 		textFsWayUpdates:    "Automatische Sicherheitsupdates: Host > Updates",
 		textFsWayBans:       "Sperre bei Fehlanmeldungen: Software, Rezept fail2ban",
-		textFsWayAreas:      "Bereiche von qhost: Plattform > Bereiche, oder sudo qhost area on|off <Bereich>",
+		textFsWayAreas:      "Bereiche von Qatlas Host: Plattform > Bereiche, oder sudo qhost area on|off <Bereich>",
 		textKeySkip:         "überspringen",
 		textKeyFsFirewall:   "Firewall einschalten",
 		textKeyFsFwConfirm:  "Firewall bestätigen",
@@ -210,13 +210,13 @@ func firstSetupMoreGerman() map[kittui.TextID]string {
 		textAskFsFwBack:    "Bestätigt keine neue Anmeldung die Änderung innerhalb von %s, wird sie zurückgenommen, damit ein Fehler dich nicht aussperrt.",
 		textAskFsFwConfirm: "Die Firewall bestätigen?",
 		textAskFsBans:      "fail2ban sperrt eine Adresse für %[1]s nach %[2]s fehlgeschlagenen SSH-Anmeldungen innerhalb von %[3]s.",
-		textAskFsAreas:     "Die Bereiche von qhost ändern?",
+		textAskFsAreas:     "Die Bereiche von Qatlas Host ändern?",
 		textWhatFsAreas:    "Es ändert sich nur, was angezeigt wird. Kein Dienst wird gestoppt und nichts entfernt.",
 		textFsAreaShow:     "%s einblenden",
 		textFsAreaHide:     "%s ausblenden",
-		textTitleFsAreas:   "Bereiche von qhost",
+		textTitleFsAreas:   "Bereiche von Qatlas Host",
 		textLeadFsAreas:    "Hake an, was dieser Host nutzt. Ausblenden entfernt und stoppt nichts.",
 		textFieldFsAreas:   "Bereiche",
-		textHintFsAreas:    "Leertaste hakt einen Bereich an. Deployment ist für Stacks, die qhost ausrollt, Leitstelle für andere Hosts, die du von hier verwaltest.",
+		textHintFsAreas:    "Leertaste hakt einen Bereich an. Deployment ist für Stacks, die Qatlas Host ausrollt, Leitstelle für andere Hosts, die du von hier verwaltest.",
 	}
 }

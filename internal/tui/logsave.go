@@ -95,7 +95,7 @@ func (m *Model) saveText(name, text string) {
 func (m *Model) saveOpenLog() (ok bool) {
 	switch {
 	case m.clogShown() && m.clog.service:
-		m.saveLog(m.clog.view, "service", productName)
+		m.saveLog(m.clog.view, "service", "qhost")
 	case m.clogShown() && m.clog.stack != "":
 		m.saveLog(m.clog.view, "container", m.clog.stack)
 	case m.clogShown():

@@ -1,11 +1,11 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
-│ Who leads it: qhost can lead it                                                                                      │
+│ Who leads it: Qatlas Host can lead it                                                                                │
 │ Rules: read                                                                                                          │
 │ Docker uses: iptables                                                                                                │
 │ Firewall for containers: off: Docker lets container ports through past ufw                                           │
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n open port ] [ e firewall for containers ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     ↑/↓ choose
+[ n open port ] [ e firewall for containers ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

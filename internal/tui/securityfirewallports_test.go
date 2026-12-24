@@ -111,7 +111,7 @@ func TestFirewallPageOffersNoButtonsWhenQhostDoesNotLeadAndSaysWhy(t *testing.T)
 func TestFirewallPageOffersTheReasonFormWhereQhostDoesNotLead(t *testing.T) {
 	m, f := fwOpenForm(t, i18n.English, fwForeignJSON)
 	s := flat(m.render())
-	if !strings.Contains(s, "port reason") || !strings.Contains(s, "qhost does not lead this firewall") || strings.Contains(s, "open port") {
+	if !strings.Contains(s, "port reason") || !strings.Contains(s, "Qatlas Host does not lead this firewall") || strings.Contains(s, "open port") {
 		t.Fatalf("wrong buttons or text:\n%s", s)
 	}
 	send(m, "n", "d")
