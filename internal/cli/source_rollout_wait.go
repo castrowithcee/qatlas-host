@@ -119,12 +119,13 @@ func (w *runWaiter) check(s *waiting, status control.StatusResult, statusErr err
 		w.running(s, st, elapsed)
 		return
 	}
-	w.idle(s, st, src != nil && (src.Head == w.commit || src.LastPoll.After(w.committed)), elapsed)
+	w.idle(s, st, src, elapsed)
 }
 
 // idle judges a stack without an active run and without a result: whether the poll after the commit started
 // none for it, or the time for one to show is over.
-func (w *runWaiter) idle(s *waiting, st *control.StackStatus, polled bool, elapsed time.Duration) {
+func (w *runWaiter) idle(s *waiting, st *control.StackStatus, src *control.SourceStatus, elapsed time.Duration) {
+	polled := src != nil && (src.Head == w.commit || src.LastPoll.After(w.committed))
 	switch {
 	case polled && s.seen != "":
 		if s.quiet++; s.quiet >= 2 {
@@ -133,6 +134,9 @@ func (w *runWaiter) idle(s *waiting, st *control.StackStatus, polled bool, elaps
 	case polled:
 		if s.quiet++; s.quiet >= 2 {
 			result, reason := noRun(st)
+			if st == nil && src != nil && src.Held != nil {
+				reason = "the stack is new and held back by a limit, so no run was started; " + decideHint
+			}
 			w.settle(s, result, reason, "")
 		}
 	case elapsed > rolloutStartLimit:

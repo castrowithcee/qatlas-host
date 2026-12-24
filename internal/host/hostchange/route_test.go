@@ -129,6 +129,9 @@ func TestRouteAddWritesListAndProxyFileAndCommitsBoth(t *testing.T) {
 	if len(w.f.commits) != 1 || strings.Join(w.f.commits[0], " ") != routeListRel+" "+appFile+" "+overrideFile {
 		t.Errorf("commits %v", w.f.commits)
 	}
+	if len(w.f.confirmed) != 0 {
+		t.Errorf("a route confirmed stacks: %v", w.f.confirmed)
+	}
 	if _, committed := w.f.committed[appFile]; !committed {
 		t.Error("the proxy file is not committed")
 	}

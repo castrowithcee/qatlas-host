@@ -109,6 +109,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	if id, ok := strings.CutPrefix(it.key, "revert:"); ok {
 		return m.revertOpen(id)
 	}
+	if strings.HasPrefix(it.key, heldPrefix) {
+		return m.openHeldKey(it.key)
+	}
 	if it.key == restoreKey {
 		return m.resumeRestore()
 	}

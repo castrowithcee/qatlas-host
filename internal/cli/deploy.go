@@ -18,6 +18,7 @@ var runIDShape = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$`)
 
 func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
+	var gate *cobracli.Gate
 	cmd := &cobra.Command{
 		Use:   "deploy <stack>",
 		Short: "Start a manual run of a stack",
@@ -29,6 +30,8 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"stopped, through qhost or as a whole outside it, is refused, except one that was never deployed, such as after\n" +
 			"'qhost source add --stopped' (its first run starts it, without the data of a backup), and one whose start asks\n" +
 			"for a deploy because containers are missing. Only a person can do that, not an agent.\n\n" +
+			"A new stack that a limit holds back (see 'qhost stack held') is let in by this run; the command asks first and\n" +
+			"names the limit, and without a terminal it needs --yes.\n" +
 			"A run first pulls the images while the stack keeps running; a failed pull fails it before anything stops.\n" +
 			"Then a deployed stack with backup rules is stopped and its data backed up; any other run leaves it running.\n" +
 			"It starts and checks the new version, and starting recreates only the containers whose configuration or\n" +
@@ -44,18 +47,28 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
 				return err
 			}
-			res, err := deployByPerson(c, state, args[0])
-			if err != nil {
-				return err
+			deploy := func() error { return runDeploy(c, program, state, args[0]) }
+			if !isHeld(c.Context(), args[0]) {
+				return deploy()
 			}
-			writeNotice(c, res.Notice)
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-				{Name: "run", Value: res.ID}, {Name: "stack", Value: res.Stack}, {Name: "commit", Value: res.Commit},
-			}})
+			question := questionWithOver(c, "Stack "+args[0]+" is new and held back by a limit. Let it in and deploy it?", 1)
+			return gate.Run(cobracli.Request{Question: question}, deploy)
 		},
 	}
 	addEngineFlag(cmd, &engine, stackEngineUsage, stackEngineNote)
+	gate = program.AddGate(cmd, cobracli.Gates{Question: true})
 	return cmd
+}
+
+func runDeploy(c *cobra.Command, program *cobracli.Program, state *notRunning, stack string) error {
+	res, err := deployByPerson(c, state, stack)
+	if err != nil {
+		return err
+	}
+	writeNotice(c, res.Notice)
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+		{Name: "run", Value: res.ID}, {Name: "stack", Value: res.Stack}, {Name: "commit", Value: res.Commit},
+	}})
 }
 
 func newResumeCommand(program *cobracli.Program, state *notRunning) *cobra.Command {

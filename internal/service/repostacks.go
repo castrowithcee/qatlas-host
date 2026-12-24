@@ -94,7 +94,12 @@ func (s *repoService) checkReports(ctx context.Context, name string) ([]sourcedR
 	}
 	bySource := map[*source][]stacks.Stack{}
 	var order []*source
-	for _, ref := range r.all {
+	refs := r.all
+	if name != "" {
+		// A stack held back can be checked before it is let in.
+		refs = slices.Concat(r.all, r.held)
+	}
+	for _, ref := range refs {
 		if name != "" && ref.st.Name != name {
 			continue
 		}

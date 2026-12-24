@@ -8,7 +8,6 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // RevertFolder takes back commit, the commit that added the stack folder folder, once the folder was moved out of
@@ -48,7 +47,7 @@ func (e *Engine) RevertFolder(ctx context.Context, folder, commit, reason string
 	rest := slices.DeleteFunc(changes, func(c gitrepo.Change) bool {
 		return c.Code == " D" && strings.HasPrefix(c.Path, folder+"/")
 	})
-	list, _ := stacks.Load(b.Dir)
+	list, _ := e.LoadStacks(b.Dir)
 	if blocksFolder(folder, rest, list) {
 		return "", fmt.Errorf("%w: the working copy cannot follow a revert; nothing was pushed", ErrLocalChanges)
 	}

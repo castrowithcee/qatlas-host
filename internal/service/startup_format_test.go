@@ -40,6 +40,8 @@ func TestCheckStateNamesTheUnreadableCoreFile(t *testing.T) {
 		"legacy":        {legacyFile, `{"url":"` + exampleURL + `","dir":"/srv/stacks"}`},
 		"notifications": {"notify.json", `{"schema":11}`},
 		"window":        {"window.json", `{"days":["mon"]}`},
+		"limits":        {stackLimitsFile, `{"version":2,"max_stacks":5,"max_new":5}`},
+		"limits, bare":  {stackLimitsFile, `{"max_stacks":5,"max_new":5}`},
 		"engine state":  {filepath.Join(sourcesDir, id, "deploy", "state.json"), `{"schema":9}`},
 	} {
 		t.Run(name, func(t *testing.T) {
