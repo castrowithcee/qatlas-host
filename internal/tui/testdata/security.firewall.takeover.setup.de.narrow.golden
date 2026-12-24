@@ -19,6 +19,6 @@
 ╰───────║ Zeilen 1-7 von 13                                            ║───────╯
   Drücke║                                                              ║er      
   Rückfr║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║ables an
-  bleibt║ y ja, mit sudo  n/esc/enter abbrechen                        ║nd      
+  bleibt║ y ja, mit sudo  n/esc/enter abbrechen  ↑/↓ Scrollen          ║nd      
   bestät╚══════════════════════════════════════════════════════════════╝den     
 [ ? Hilfe ] [ k Aktionen ]                                                      

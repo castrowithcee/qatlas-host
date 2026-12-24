@@ -19,6 +19,6 @@
 ╭─ Ports║ lines 1-4 of 7                                               ║─── 2 ─╮
 │ 22/tcp║                                                              ║       │
 │ 8080/t║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
-╰───────║ y yes, with sudo  n/esc/enter cancel                         ║───────╯
+╰───────║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║───────╯
         ╚══════════════════════════════════════════════════════════════╝        
 [ ? help ] [ k actions ]                                                        
