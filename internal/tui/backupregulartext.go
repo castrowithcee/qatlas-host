@@ -9,8 +9,6 @@ const (
 	textBkrTitle         kittui.TextID = "bkr.title"
 	textBkrOn            kittui.TextID = "bkr.on"
 	textBkrOff           kittui.TextID = "bkr.off"
-	textBkrUnreadState   kittui.TextID = "bkr.unreadstate"
-	textBkrReadingState  kittui.TextID = "bkr.readingstate"
 	textBkrReading       kittui.TextID = "bkr.reading"
 	textBkrUnread        kittui.TextID = "bkr.unread"
 	textBkrTarget        kittui.TextID = "bkr.target"
@@ -77,12 +75,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 	textBkrTitle:      {"Regular backup", "Regelmäßiges Backup"},
 	textBkrOn:         {"switched on", "eingeschaltet"},
 	textBkrOff:        {"switched off", "ausgeschaltet"},
-	textBkrUnreadState: {
-		"not read",
-		"nicht gelesen",
-	},
-	textBkrReadingState: {"reading…", "wird gelesen…"},
-	textBkrReading:      {"Reading the regular backup…", "Das regelmäßige Backup wird gelesen…"},
+	textBkrReading:    {"Reading the regular backup…", "Das regelmäßige Backup wird gelesen…"},
 	textBkrUnread: {
 		"The regular backup cannot be read from the host service: %s. Only root and the administrators in the group qhost may read it.",
 		"Das regelmäßige Backup lässt sich nicht vom Host-Dienst lesen: %s. Nur root und die Administratoren der Gruppe qhost dürfen es lesen.",

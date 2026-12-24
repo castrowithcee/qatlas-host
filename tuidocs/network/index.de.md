@@ -14,7 +14,7 @@ Ohne Zentrale steht im Feld **nicht eingerichtet** und was das Einrichten tut. {
 
 Hinter der Frage erzeugt qhost den privaten Schlüssel der Zentrale auf diesem Host und legt ihn nur in `/etc/wireguard/qhost0.conf` ab, nur für root lesbar. Er wird nie angezeigt oder protokolliert und ist nicht Teil eines Vorschlags. qhost schaltet die Weiterleitung von IPv4 ein, fügt eine ufw-Regel oder die firewalld-Policy `qhost-vpn` hinzu, die Verkehr nur innerhalb des VPN-Netzes weiterleitet, öffnet den Port mit dem Grund WireGuard, startet die Schnittstelle `qhost0` jetzt und bei jedem Start und schreibt `/etc/qhost/vpn.json` ohne Schlüssel. Die Firewall ändert es nur, wo ufw oder firewalld sie führt, sonst lehnt es ab. Für die Policy lädt firewalld neu: Offene Verbindungen bleiben, und Docker schreibt seine Regeln neu. Das Journal kann das Einrichten zurücknehmen.
 
-Mit Zentrale zeigt das Feld **läuft** oder **läuft nicht**, den DNS-Namen, das Netz, die Adresse der Zentrale, den Port und ob die Schnittstelle `qhost0` existiert. **läuft nicht** heißt, die Schnittstelle ist nicht oben: sieh dir `sudo systemctl status wg-quick@qhost0` an. {delete} entfernt die Zentrale nach einer Frage: Es stoppt die Schnittstelle, löscht die Firewall-Regel, schließt den Port und löscht die Konfiguration mit dem privaten Schlüssel. Das lässt sich nicht zurücknehmen, und eine neue Zentrale erzeugt einen neuen Schlüssel, den jeder Teilnehmer neu lernen muss. Die Weiterleitung bleibt an und WireGuard bleibt installiert.
+Mit Zentrale zeigt das Feld den DNS-Namen, das Netz, die Adresse der Zentrale, den Port und ob die Schnittstelle `qhost0` existiert. Ist die Schnittstelle nicht oben, sagt das Feld es: sieh dir `sudo systemctl status wg-quick@qhost0` an. {delete} entfernt die Zentrale nach einer Frage: Es stoppt die Schnittstelle, löscht die Firewall-Regel, schließt den Port und löscht die Konfiguration mit dem privaten Schlüssel. Das lässt sich nicht zurücknehmen, und eine neue Zentrale erzeugt einen neuen Schlüssel, den jeder Teilnehmer neu lernen muss. Die Weiterleitung bleibt an und WireGuard bleibt installiert.
 
 Um die Zentrale auf einen anderen Host umzuziehen, ohne einen Teilnehmer oder ein Gerät anzufassen, siehe die Hilfeseite Zentrale auf einen anderen Host umziehen: {vpnmove} (Zentrale umziehen) erzeugt ein Paket, das ein Passwort öffnet, und {vpnimport} (Umzugspaket einspielen) richtet daraus die neue Zentrale ein. Dasselbe auf der Kommandozeile: `qhost vpn hub setup|show|remove|export|import|dns`; siehe `qhost help vpn-hub`.
 
@@ -36,7 +36,7 @@ Dasselbe auf der Kommandozeile: `qhost vpn members invite|accept|list|remove`, `
 
 ## Tailscale
 
-Das Feld nennt den Zustand und sagt in einem Satz, was er bedeutet und was zu tun ist:
+Das Feld sagt in einem Satz, was der Zustand bedeutet und was zu tun ist:
 
 - **verbunden**: Der Host gehört zu seinem Netz. Name, Netz und Adressen werden gezeigt.
 - **nicht angemeldet**: Der Client läuft, aber der Host ist keinem Netz beigetreten. Melde ihn mit `sudo qhost software configure tailscale --secrets-stdin` und einem Auth-Key vom Admin des Netzes an. Für einen eigenen Verwaltungsserver, etwa Headscale, setze zuerst dessen Adresse als Einstellung `login-server`.

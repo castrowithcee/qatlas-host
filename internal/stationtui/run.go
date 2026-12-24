@@ -1,5 +1,5 @@
 // Package stationtui is the terminal interface of the own control station of a person, for a computer that qhost does
-// not administer: the main points Control and Platform > General, without root and without a service. The keys and the
+// not administer: the main points Control and Settings > General, without root and without a service. The keys and the
 // data of the station lie in a vault that a passphrase opens, see internal/ownstation. It builds for every system.
 package stationtui
 

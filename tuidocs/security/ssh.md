@@ -19,7 +19,7 @@ A wrong setup could lock everyone out, so the change is taken back after 10 minu
 
 ## Change the port
 
-A port other than 22 keeps the bots away that try only the standard port. {new} opens the form with a random free port between 10000 and 32767 that is no well-known port. The page shows where SSH listens now and says "not the standard port 22" once SSH was moved. The page leads through the steps, each one asked first with its exact commands:
+A port other than 22 keeps the bots away that try only the standard port. {new} opens the form with a random free port between 10000 and 32767 that is no well-known port. The page shows where SSH listens now. The page leads through the steps, each one asked first with its exact commands:
 
 1. {yes} in the form lets qhost open the new port in the firewall (`firewall.open`, only where ufw leads the firewall), then let SSH listen on the old and the new port (`ssh.port`). It writes `/etc/ssh/sshd_config.d/00-qhost-port.conf`, and on a host where `ssh.socket` starts SSH also `/etc/systemd/system/ssh.socket.d/qhost-port.conf`, checks the configuration with `sshd -t` and reloads SSH. Open sessions stay open. The change is taken back after 10 minutes unless you confirm it.
 2. The page then shows the time left and the exact command. Open a new SSH connection through the new port, for example `ssh -p <port> <user>@<host>`, and confirm there with `sudo qhost host confirm <journal-id>`, or open qhost in that connection and press {new} ("confirm port change"). Only a login through the new port confirms, and only then is it certain that the port can be reached.

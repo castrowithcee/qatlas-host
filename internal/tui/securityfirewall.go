@@ -32,6 +32,8 @@ type firewallState struct {
 	take    *hostfirewall.Takeover
 	read    bool
 	reading bool
+	// top is the first shown line of the page, total and rows are its lines and the height they were drawn in.
+	top, total, rows int
 }
 
 type firewallMsg struct {
@@ -147,19 +149,16 @@ func (m *Model) firewallView(width, height int) string {
 		return m.bansView(width, height)
 	}
 	t, s := m.text, m.sec.fw
-	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
-	switch {
-	case s.reading:
+	state := ""
+	if s.reading {
 		state = t.Lookup(textSecReading)
-	case s.read:
-		state, style = t.Lookup(textFwKind+kittui.TextID(s.rep.Kind)), kittui.StyleText
 	}
 	var lines []string
 	if !s.read {
 		lines = m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
 			return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textFwNotRead), width)
 		})
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+		return m.firewallScrolled(lines, width, height)
 	}
 	r := s.rep
 	rows := [][2]string{
@@ -172,7 +171,7 @@ func (m *Model) firewallView(width, height int) string {
 	lines = m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
 		var out []string
 		for _, row := range rows {
-			out = append(out, strings.Repeat(" ", detailIndent)+kittui.Escape(row[0])+": "+m.styles.Render(style, kittui.Escape(row[1])))
+			out = append(out, strings.Repeat(" ", detailIndent)+kittui.Escape(row[0])+": "+m.styles.Render(kittui.StyleText, kittui.Escape(row[1])))
 		}
 		return out
 	})
@@ -194,11 +193,48 @@ func (m *Model) firewallView(width, height int) string {
 	if r.Rules == firewall.RulesNeedRoot {
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textFwNeedRoot), width)...)
 	}
-	room := max(height-len(lines)-3, 1)
 	lines = append(lines, m.framed(t.Lookup(textFwPorts), fmt.Sprint(len(r.Ports)), width, 0, func(w int) []string {
-		return m.portLines(r.Ports, w, room)
+		return m.portLines(r.Ports, w)
 	})...)
-	return strings.Join(lines[:min(len(lines), height)], "\n")
+	return m.firewallScrolled(lines, width, height)
+}
+
+// firewallScrolled shows the lines from the first shown one on and takes the wheel.
+func (m *Model) firewallScrolled(lines []string, width, height int) string {
+	s := &m.sec.fw
+	s.total, s.rows = len(lines), height
+	s.top = max(min(s.top, s.total-s.rows), 0)
+	m.scrollNote = ""
+	if s.total > s.rows {
+		m.scrollNote = fmt.Sprintf("%d/%d", s.top+s.rows, s.total)
+	}
+	m.textPart(func(steps int) { s.top = wheeled(s.top, s.total, s.rows, steps) }, width, height, 0)
+	return strings.Join(lines[s.top:min(s.top+height, len(lines))], "\n")
+}
+
+// firewallShown says the page with the rules and ports is on the screen, a text that scrolls.
+func (m *Model) firewallShown() bool {
+	return m.area == areaSecurity && m.sec.page == secFirewall && !m.bansShown() && !m.formShown()
+}
+
+// firewallKey scrolls the page from its content; up at its first line leads to the line above.
+func (m *Model) firewallKey(id kittui.ActionID) bool {
+	if !m.firewallShown() || m.focus() != kittui.ZoneRows {
+		return false
+	}
+	s := &m.sec.fw
+	switch id {
+	case actUp:
+		if s.top <= 0 {
+			m.setZone(m.above())
+			return true
+		}
+	case actDown, actPageUp, actPageDown, actFirst, actLast:
+	default:
+		return false
+	}
+	s.top = scrolled(s.top, s.total, s.rows, id)
+	return true
 }
 
 // noteText is a note in the language of the interface; a code this version does not know shows its English text.
@@ -221,19 +257,14 @@ func dockerBackend(t kittui.Translator, backend string) string {
 	return backend
 }
 
-// portLines are the ports as columns: port and protocol, address, origin and what the firewall does with it. More
-// ports than room end in a line that says how many are left; the command lists all of them.
-func (m *Model) portLines(ports []firewall.Port, width, room int) []string {
+// portLines are the ports as columns: port and protocol, address, origin and what the firewall does with it.
+func (m *Model) portLines(ports []firewall.Port, width int) []string {
 	t := m.text
 	if len(ports) == 0 {
 		return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textFwNoPorts), width)
 	}
-	shown := ports
-	if len(ports) > room {
-		shown = ports[:max(room-1, 0)]
-	}
-	out := make([]string, 0, len(shown)+1)
-	for _, p := range shown {
+	out := make([]string, 0, len(ports))
+	for _, p := range ports {
 		origin := t.Lookup(textFwOriginHost, kittui.Escape(p.Service+" ("+p.User+")"))
 		if p.Service == "" {
 			origin = t.Lookup(textFwOriginHostUser, kittui.Escape(p.User))
@@ -254,9 +285,6 @@ func (m *Model) portLines(ports []firewall.Port, width, room int) []string {
 			row += "  " + m.styles.Render(kittui.StyleHint, t.Lookup(textFwWhy, kittui.Escape(p.Reason)))
 		}
 		out = append(out, strings.Repeat(" ", detailIndent)+row)
-	}
-	if len(shown) < len(ports) {
-		out = append(out, strings.Repeat(" ", detailIndent)+m.styles.Render(kittui.StyleHint, t.Lookup(textFwMore, len(ports)-len(shown))))
 	}
 	return out
 }

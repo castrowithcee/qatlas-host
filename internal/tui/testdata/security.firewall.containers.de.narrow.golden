@@ -3,7 +3,7 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                │
 │ Wer sie führt: Qatlas Host kann sie führen                                   │
 │ Regeln: gelesen                                                              │
@@ -18,7 +18,7 @@
   erlaubt. Ein Port, den ein Container später veröffentlicht, bleibt zu, bis du 
   ihn öffnest. Mit Rückgängig machst du das wieder rückgängig.                  
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────── 2 ─╮
-│ und 2 weitere, qhost host firewall listet alle auf                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
+│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                   │
+│ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen              │
 [ n Port öffnen ] [ e Firewall für Container ] [ esc Zurück ] [ m Menü ]        
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  17/18

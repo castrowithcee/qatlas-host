@@ -12,8 +12,6 @@ const (
 	textKeySSHConfirm     kittui.TextID = "key.sshportconfirm"
 	textKeySSHFinish      kittui.TextID = "key.sshportfinish"
 	textSecPortTitle      kittui.TextID = "sec.port.title"
-	textSecPortStd        kittui.TextID = "sec.port.std"
-	textSecPortMoved      kittui.TextID = "sec.port.moved"
 	textSecPortTrial      kittui.TextID = "sec.port.trial"
 	textSecPortListens    kittui.TextID = "sec.port.listens"
 	textSecPortSuggest    kittui.TextID = "sec.port.suggest"
@@ -49,8 +47,6 @@ func securitySSHPortEnglish() map[kittui.TextID]string {
 		textKeySSHConfirm:  "confirm port change",
 		textKeySSHFinish:   "finish port change",
 		textSecPortTitle:   "Port",
-		textSecPortStd:     "standard port 22",
-		textSecPortMoved:   "not the standard port 22",
 		textSecPortTrial:   "change waits for confirmation",
 		textSecPortListens: "SSH listens on port",
 		textSecPortSuggest: "Suggested new port: %d (random, free, no well-known port)",
@@ -95,8 +91,6 @@ func securitySSHPortGerman() map[kittui.TextID]string {
 		textKeySSHConfirm:  "Portwechsel bestätigen",
 		textKeySSHFinish:   "Portwechsel abschließen",
 		textSecPortTitle:   "Port",
-		textSecPortStd:     "Standardport 22",
-		textSecPortMoved:   "nicht der Standardport 22",
 		textSecPortTrial:   "Änderung wartet auf Bestätigung",
 		textSecPortListens: "SSH lauscht auf Port",
 		textSecPortSuggest: "Vorgeschlagener neuer Port: %d (zufällig, frei, kein bekannter Port)",

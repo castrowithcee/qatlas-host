@@ -721,7 +721,7 @@ scenario_tui_auto_updates() {
 		printf '%s' "$au_cal" | grep -qF "OnCalendar=$au_day" || fail "the timer does not run on $au_day: $au_cal"
 	fi
 	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
-	tui_wait 'Set up by Qatlas Host' 30
+	tui_wait 'set up by Qatlas Host' 30
 
 	step 'Host > Changes undoes the setup: the files are gone and the timers are as before'
 	tui_page Changes
@@ -1209,14 +1209,14 @@ scenario_tui_reboot_needed() {
 	: >"$tui_log"
 	case $host_os in
 	rocky*)
-		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='needs a restart'
+		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='Restart needed'
 		[ -z "$(package_version "$rn_pkg")" ] || fail "the simulated host has $rn_pkg already"
 		docker exec "$host" sh -ec 'd=$(mktemp -d); printf "Name: linux-firmware\nVersion: 1.0\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n" >"$d/p.spec"
 			rpmbuild -bb --quiet --define "_topdir $d" "$d/p.spec" >/dev/null 2>&1; rpm -i "$d"/RPMS/noarch/*.rpm; rm -rf "$d"' ||
 			fail 'cannot install the package that needs a restart'
 		;;
 	*)
-		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates="Asked for by: $rn_pkg"
+		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates='Restart needed for 1 package'
 		docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
 			fail 'cannot make the restart marker'
 		;;
@@ -1232,6 +1232,15 @@ scenario_tui_reboot_needed() {
 	tui_area host/updates
 	tui_wait "$rn_updates" 15
 	tui_wait_action 'B restart host' 10
+	case $host_os in
+	rocky*) ;;
+	*)
+		tui_send p
+		tui_wait "- $rn_pkg" 10
+		tui_send Enter
+		tui_wait_action 'B restart host' 10
+		;;
+	esac
 
 	step 'B asks with the command and n ends it without a restart'
 	tui_send B
@@ -1455,7 +1464,7 @@ scenario_tui_network() {
 	step 'the Network area says that the host is not signed in and names the command that signs it in'
 	tn_start
 	tui_area network
-	tui_wait 'not signed in' 15
+	tui_wait 'has not joined a network yet' 15
 	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
 	tui_has '--secrets-stdin' || fail "the page does not name the sign-in command: $(tui_screen)"
 
@@ -1530,7 +1539,7 @@ scenario_tui_addresses() {
 	tui_wait "the row of $ta_self with '$ta_want_text'" 20 ta_ready
 	ta_want_domain=$ta_other ta_want_text='points elsewhere'
 	tui_wait "the row of $ta_other with '$ta_want_text'" 20 ta_ready
-	tui_has 'not asked' || fail "the page does not say that the public address is not asked: $(tui_screen)"
+	tui_has 'does not ask for the public address' || fail "the page does not say that the public address is not asked: $(tui_screen)"
 	tui_area overview
 	ta_want_domain=$ta_other ta_want_text='DNS elsewhere'
 	tui_wait "the line of $ta_other with '$ta_want_text' on the Overview" 10 ta_ready

@@ -48,8 +48,8 @@ func correctGerman() map[kittui.TextID]string  { return pickTexts(correctTexts, 
 
 func (m *Model) canCorrect(r recipeRow) bool { return r.pending.State() != "" }
 
-// recipeWord is the state of a recipe in the list and on the frame of its view: that there is a correction, which only a
-// tool that qhost leads can have, else what the host has of it.
+// recipeWord is the state of a recipe in the list: that there is a correction, which only a tool that qhost leads can
+// have, else what the host has of it.
 func (m *Model) recipeWord(r recipeRow) string {
 	switch r.pending.State() {
 	case recipe.CorrectionAvailable:

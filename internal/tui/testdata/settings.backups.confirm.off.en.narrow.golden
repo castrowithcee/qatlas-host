@@ -1,8 +1,8 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
+  ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+6 Maintenance window Notifications Webhooks(Backups)
 ────────────────────────────────────────────────────────
-╭─ Backups ─────────────────────────────────────── on ─╮
+╭─ Backups ────────────────────────────────────────────╮
 │ Backups on this host are on. Before a run that       │
 │ changes a stack, its data is saved. A stack can      │
 │ switch its own backups off in its Backup form.       │

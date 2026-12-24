@@ -84,14 +84,14 @@ func (m *Model) tailscaleShown() bool {
 	return m.ts.loaded && m.ts.st.State != recipe.TailscaleNotInstalled
 }
 
-var tailscaleStateTexts = map[recipe.TailscaleState][2]kittui.TextID{
-	recipe.TailscaleNotRunning:    {textNetStNotRunning, textNetNotRunning},
-	recipe.TailscaleNeedsLogin:    {textNetStNeedsLogin, textNetNeedsLogin},
-	recipe.TailscaleNeedsApproval: {textNetStNeedsApproval, textNetNeedsApproval},
-	recipe.TailscaleStopped:       {textNetStStopped, textNetStopped},
-	recipe.TailscaleStarting:      {textNetStStarting, textNetStarting},
-	recipe.TailscaleConnected:     {textNetStConnected, textNetConnected},
-	recipe.TailscaleUnknown:       {textNetStUnknown, textNetUnknown},
+var tailscaleStateTexts = map[recipe.TailscaleState]kittui.TextID{
+	recipe.TailscaleNotRunning:    textNetNotRunning,
+	recipe.TailscaleNeedsLogin:    textNetNeedsLogin,
+	recipe.TailscaleNeedsApproval: textNetNeedsApproval,
+	recipe.TailscaleStopped:       textNetStopped,
+	recipe.TailscaleStarting:      textNetStarting,
+	recipe.TailscaleConnected:     textNetConnected,
+	recipe.TailscaleUnknown:       textNetUnknown,
 }
 
 // tailscaleView draws the tab VPN of the Network page: the panel of the own hub, then a panel for each client the host
@@ -119,9 +119,8 @@ func (m *Model) tailscaleView(width, height int) string {
 // tailscalePanel is the panel with the state of Tailscale, what it means and what the client reports.
 func (m *Model) tailscalePanel(width int) []string {
 	t, s := m.text, m.ts.st
-	ids := tailscaleStateTexts[s.State]
-	lines := m.framed(t.Lookup(textNetTailscale), t.Lookup(ids[0]), width, 0, func(w int) []string {
-		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(ids[1]), w)
+	lines := m.framed(t.Lookup(textNetTailscale), "", width, 0, func(w int) []string {
+		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(tailscaleStateTexts[s.State]), w)
 		var rows []string
 		add := func(label kittui.TextID, value string) {
 			if value != "" {

@@ -37,7 +37,7 @@ func TestBackupsPageShowsTheSwitchOfTheHost(t *testing.T) {
 	}{
 		{"on", hostBackupsOnInfo, []string{"Backups", "Before a run that changes a stack", "switch off"}, []string{"switch on", "not usable"}},
 		{"off", hostBackupsOffInfo, []string{"off for all stacks", "only the commit", "switch on"}, []string{"switch off"}},
-		{"unusable", hostBackupsBadInfo, []string{"file not usable", "is malformed", "left as it is"}, []string{"switch off", "switch on"}},
+		{"unusable", hostBackupsBadInfo, []string{"cannot be used", "is malformed", "left as it is"}, []string{"switch off", "switch on"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, hostBackupBackend(tt.info)(), 160, 24)
