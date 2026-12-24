@@ -40,9 +40,9 @@ func (m *Manager) RunCommand(ctx context.Context, st stacks.Stack, log Logger, w
 }
 
 // CopyStopped stops the stack if it runs, hands the tar of each data directory and volume of its backup rules to
-// save and starts the stack again, also when a step or the context failed. It answers how long the stack stood
-// still, which is zero for a stack that did not run. As Create, it expects the caller to hold the run slot of the
-// stack.
+// save and starts again the containers that ran, also when a step or the context failed. It answers how long the
+// stack stood still, which is zero for a stack that did not run. As Create, it expects the caller to hold the run
+// slot of the stack.
 func (m *Manager) CopyStopped(ctx context.Context, st stacks.Stack, log Logger, save Saver) (down time.Duration, err error) {
 	b, stackAbs, err := m.prepare(st, false)
 	if err != nil {
@@ -55,14 +55,14 @@ func (m *Manager) CopyStopped(ctx context.Context, st stacks.Stack, log Logger, 
 	if len(targets) == 0 {
 		return 0, errors.New("the stack has no data directory or volume to copy")
 	}
-	running, err := m.Exec.Running(ctx, st, log)
+	running, err := m.Exec.RunningContainers(ctx, st, log)
 	if err != nil {
 		return 0, err
 	}
-	if running {
+	if len(running) > 0 {
 		began := m.now()
 		defer func() {
-			if uerr := m.start(ctx, st, log); uerr != nil {
+			if uerr := m.resume(ctx, st, running, log); uerr != nil {
 				err = errors.Join(err, fmt.Errorf("the stack could not be started again: %w", uerr))
 			}
 			down = m.now().Sub(began)

@@ -47,7 +47,7 @@ func secondAttempt(t *testing.T, stillFails bool) (*fixture, string, Entry) {
 	t.Helper()
 	f, orders, res := notRestored(t)
 	id := res.Entry.ID
-	if res.Entry.Result != ResultFailed || !res.Entry.NotRestored || res.NotRestored.ID != id || len(*orders) != 2 ||
+	if res.Entry.Result != ResultFailed || !res.Entry.NotRestored || res.NotRestored.ID != id || len(*orders) != 2 || (*orders)[1].stands ||
 		!res.Entry.RevertOpen() || !strings.Contains(res.Entry.NotRestoredNote(), "not taken back: it is tried once more at ") {
 		t.Fatalf("%+v orders %+v", res.Entry, *orders)
 	}

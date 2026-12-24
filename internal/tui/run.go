@@ -65,6 +65,8 @@ type Options struct {
 	HostProfiles HostProfileSource
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
+	// ProfileRoot compares the profiles with the host as root for the Profiles page; nil where the interface has no root.
+	ProfileRoot ProfileCompare
 	// HostsReader reads the coupled hosts for the Control area; nil shows that they cannot be read.
 	HostsReader HostsReader
 	// ControlArea reads whether the purpose area control is on; nil keeps the area hidden.
@@ -150,6 +152,7 @@ func Run(opts Options) error {
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.alerts.compare, _ = opts.HostAlerts.(ProfileCompare)
+	m.alerts.compareRoot = opts.ProfileRoot
 	m.set.profilePage.host = opts.HostProfiles
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.bk.reg.foreignSrc = readForeignBackupsSystem
@@ -164,8 +167,7 @@ func Run(opts Options) error {
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
 	m.ts.vpn.dnsSrc = checkNameSystem
-	net := netshow.System()
-	m.ts.nw.src, m.ts.nw.check = net.Read, net.Check
+	m.ts.nw.src, m.ts.nw.check = netshow.System().Read, netshow.System().Check
 	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem
 	m.offerRestore(opts.RestorePending)

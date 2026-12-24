@@ -47,6 +47,11 @@ type profilePage struct {
 	// drift is the comparison of each building block with the host by its name; driftErr says why there is none.
 	drift    map[string]control.ProfileDrift
 	driftErr string
+	// byRoot says that the comparison was read through sudo.
+	byRoot bool
+	// pending is the step whose password the open form asks for, of the building block from.
+	pending control.ProfileStep
+	from    profile.Source
 }
 
 // profileReader reads the assigned profiles, where one is assigned their comparison with the host, and the profile
@@ -54,6 +59,9 @@ type profilePage struct {
 // a host service that does not answer leaves the rest of the page as it is.
 func (m *Model) profileReader() func() (any, error) {
 	ctx, host, compare := m.ctx, m.set.profilePage.host, m.alerts.compare
+	if m.alerts.compareRoot != nil {
+		compare = m.alerts.compareRoot
+	}
 	return func() (any, error) {
 		dir := profilesDir()
 		p := profilePage{assigned: profile.Assigned(dir), host: host}
@@ -134,6 +142,9 @@ func (m *Model) profileHints() []kittui.Hint {
 	if _, _, ok := m.driftStep(); ok {
 		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyProfileApply, Priority: 3})
 	}
+	if m.rootCompareOffered() {
+		hints = append(hints, kittui.Hint{Action: actProfileCompare, Label: textKeyProfileCompare, Priority: 3})
+	}
 	return append(hints, m.sourceHints()...)
 }
 
@@ -147,6 +158,8 @@ func (m *Model) profileAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch id {
 	case actProfileSource, actProfileSourceRemove, actFetch, actProfileTake:
 		return m.sourceAction(id), true
+	case actProfileCompare:
+		return m.compareAsRoot(), true
 	case actEdit:
 		return m.askDrift(), true
 	case actRemove:
@@ -191,6 +204,9 @@ func readProfileFile(path string) ([]byte, kittui.TextID) {
 
 // submitProfileForm asks for the assignment or the removal chosen in the form.
 func (m *Model) submitProfileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formProfilePassword {
+		return m.submitDriftPassword(f, v)
+	}
 	if f.kind >= formProfileSource {
 		return m.submitSourceForm(f, v)
 	}

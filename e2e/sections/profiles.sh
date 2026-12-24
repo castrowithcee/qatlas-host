@@ -17,6 +17,7 @@
 # the file, changes no layer before a confirmation with the commit that was shown, and the change can be undone.
 # Settings > Profiles shows the source and the new state. It leaves the state folder of the host service, the profile
 # folder and the keys of the git server as it found them.
+# scenario_profile_ssh is in profiles-ssh.sh, scenario_profile_firewall in profiles-firewall.sh.
 # Needs install: the host service, the group qhost and the folder /etc/qhost of the installation. The git server is
 # started by run.sh up with the environment and the admin reaches it from the first step, so the section needs no
 # other one. No other section needs this one.

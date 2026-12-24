@@ -22,7 +22,7 @@ import (
 
 // voluntary is the invented host of an action without a deadline of its own; its state is everything below root.
 func voluntary(r *Runner, root, action, secret string, args ...string) cutHost {
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	h := cutHost{r: r, root: root, action: action, args: args, noDefault: true}
 	if secret != "" {
 		h.secret = []byte(secret)

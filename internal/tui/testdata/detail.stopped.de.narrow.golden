@@ -12,8 +12,9 @@
 ╭─ Gestoppt ───────────────────────────────────────────╮
 │ Gestoppt seit 10-29 16:40                            │
 │ Der Stack bleibt gestoppt: Commits, das              │
-│ Wartungsfenster und Updates lassen ihn aus. s        │
-│ startet ihn und hebt die Markierung auf.             │
+│ Wartungsfenster und Updates lassen ihn aus. s in     │
+│ Deployment > Stacks startet ihn und hebt die         │
+│ Markierung auf.                                      │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Image-Versionen ────────────────────────────────────╮
 │ RELAY_VERSION  example/relay                         │
@@ -42,6 +43,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ Keine Backups.                                       │
-╰──────────────────────────────────────────────────────╯
 [ l Log ] [ s Einstellungen entfernen ] [ esc Zurück ]  
 [ ? Hilfe ] [ k Aktionen ]                              

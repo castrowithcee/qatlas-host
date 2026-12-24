@@ -62,8 +62,9 @@ type Runner struct {
 	// RevertAfter is the deadline the admin chose for this change; zero keeps the one of the plan.
 	RevertAfter time.Duration
 	// OrderRevert sets up the order that takes back the change of a journal id at the given time, or moves the one that is
-	// there; a change with a deadline is refused without it.
-	OrderRevert func(ctx context.Context, journalID string, at time.Time) error
+	// there; a change with a deadline is refused without it. stands says whether the change stands, so that a new login can
+	// confirm it; every user can read that from the order.
+	OrderRevert func(ctx context.Context, journalID string, at time.Time, stands bool) error
 	// CancelRevert removes the order of a change that does not stand; with nil it stays and removes itself at its deadline.
 	CancelRevert func(ctx context.Context, journalID string) error
 	// LockWait is how long RevertDue waits for a change that runs, which may be the one to take back; zero is revertLockWait.

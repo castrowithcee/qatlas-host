@@ -174,7 +174,7 @@ func newPortFixture(t *testing.T, socket bool) *portFixture {
 	f := &portFixture{portWorld: w, clock: &clock}
 	f.runner = &Runner{Registry: reg, Journal: j, Exec: w, SudoUID: 1000,
 		Now:         func() time.Time { clock = clock.Add(time.Second); return clock },
-		OrderRevert: func(context.Context, string, time.Time) error { return nil },
+		OrderRevert: func(context.Context, string, time.Time, bool) error { return nil },
 		LoginPort:   func() (int, error) { return w.loginPort, nil }}
 	return f
 }

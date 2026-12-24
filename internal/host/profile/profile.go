@@ -27,7 +27,7 @@ const FormatField = "format"
 type Status string
 
 const (
-	// StatusFits means the entry is valid and this host supports its building block. From CheckHost it also means that
+	// StatusFits means the entry is valid. From CheckHost it also means that
 	// the host is as the entry wants it.
 	StatusFits Status = "fits"
 	// StatusDiffers means the entry is valid, but the host is not as it wants.
@@ -36,8 +36,6 @@ const (
 	StatusUnread Status = "not-read"
 	// StatusInvalid means the entry does not fit the format.
 	StatusInvalid Status = "does-not-fit"
-	// StatusUnsupported means the entry is valid but this host cannot apply its building block yet.
-	StatusUnsupported Status = "not-supported-yet"
 )
 
 // Entry is the result for one top-level entry of the profile.

@@ -93,6 +93,8 @@ type Executor struct {
 	// SysRoot is the root of the file system below which proc and sys are read, "/" when empty.
 	SysRoot string
 	statfs  func(path string) (fsUse, error)
+	// healthPoll is the pause between two looks at the health of a started container; zero means DefaultPollInterval.
+	healthPoll time.Duration
 }
 
 func orDefault(d, def time.Duration) time.Duration {

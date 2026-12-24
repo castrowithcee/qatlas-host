@@ -70,7 +70,7 @@ func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, fa
 // that of a change that stands; where the order cannot move, the one ordered before the first command stays.
 func (r *Runner) keepOrder(ctx context.Context, after time.Duration, e *Entry, ordered time.Time) {
 	e.NotRestored, e.RevertAt = true, ordered
-	if at := revertTime(r.Now(), after); r.OrderRevert(ctx, e.ID, at) == nil {
+	if at := revertTime(r.Now(), after); r.OrderRevert(ctx, e.ID, at, false) == nil {
 		e.RevertAt = at
 	}
 }
@@ -96,7 +96,7 @@ func (r *Runner) verify(ctx context.Context, plan Plan, e *Entry, scrub func(str
 	if plan.RevertAfter > 0 {
 		now := r.Now().UTC()
 		at := revertTime(now, plan.RevertAfter)
-		if err := r.OrderRevert(ctx, e.ID, at); err != nil {
+		if err := r.OrderRevert(ctx, e.ID, at, true); err != nil {
 			return orderProblem + scrub(err.Error())
 		}
 		e.RevertAt, e.RevertOrderedAt = at, now
