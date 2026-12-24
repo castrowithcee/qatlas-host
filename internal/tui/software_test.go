@@ -4,10 +4,13 @@ import (
 	"context"
 	"crypto/rand"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -268,5 +271,76 @@ func TestGoldenSoftware(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+// The view of a recipe or a collection that is longer than the terminal is reachable to its last line.
+func TestALongSoftwareViewScrollsToItsEnd(t *testing.T) {
+	open := func(t *testing.T, height int) *Model {
+		m, _ := softwareModel(t, i18n.English, 80, height)
+		row := slices.IndexFunc(m.sw.found.rows, func(r recipeRow) bool { return r.rec.Name == recipes.TestStackRecipeName })
+		rec := &m.sw.found.rows[row].rec
+		for i := range 12 {
+			rec.Settings = append(rec.Settings, recipe.Setting{Key: fmt.Sprintf("extra-%d", i),
+				Label: recipe.Text{EN: fmt.Sprintf("Extra setting %d", i), DE: "Weitere Einstellung"}})
+		}
+		markRecipe(t, m, recipes.TestStackRecipeName)
+		send(m, "enter")
+		return m
+	}
+	const last = "Extra setting 11"
+	top := func(m *Model) string { return strings.Split(m.softwareView(80, 10), "\n")[0] }
+
+	m := open(t, 24)
+	screen := m.render()
+	if strings.Contains(screen, last) || m.scrollNote == "" || !strings.Contains(screen, m.scrollNote) {
+		t.Fatalf("the screen does not say that more follows (note %q):\n%s", m.scrollNote, screen)
+	}
+	start := top(m)
+	send(m, "end")
+	contains(t, m, last)
+	send(m, "home")
+	for range m.sw.view.total {
+		send(m, "down")
+	}
+	contains(t, m, last)
+	if m.focus() != kittui.ZoneRows {
+		t.Fatalf("scrolling moved the focus to %v", m.focus())
+	}
+	send(m, "home", "up")
+	if m.focus() == kittui.ZoneRows || top(m) != start {
+		t.Errorf("up on the first line does not lead out of the view: focus %v", m.focus())
+	}
+
+	m = open(t, 24)
+	m.mouseOn = true
+	m.render()
+	for range m.sw.view.total {
+		wheelAt(m, 10, 10, tea.MouseWheelDown)
+	}
+	contains(t, m, last)
+	wheelAt(m, 10, 10, tea.MouseWheelUp)
+	if m.sw.view.top == m.sw.view.total-m.sw.view.rows {
+		t.Error("the wheel does not scroll up")
+	}
+
+	m = open(t, 60)
+	contains(t, m, last)
+	if m.scrollNote != "" {
+		t.Errorf("a view that fits shows the position %q", m.scrollNote)
+	}
+}
+
+func TestALongCollectionViewScrollsToItsEnd(t *testing.T) {
+	m, _ := collectionModel(t, i18n.German, 60, 14, fakePackages{}, recipe.NewState())
+	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
+	send(m, "enter")
+	before := m.render()
+	if m.scrollNote == "" {
+		t.Fatalf("the screen does not say that more follows:\n%s", before)
+	}
+	send(m, "end")
+	if after := m.render(); after == before || m.sw.view.top != m.sw.view.total-m.sw.view.rows {
+		t.Fatalf("the collection does not scroll: %+v\n%s", m.sw.view, after)
 	}
 }

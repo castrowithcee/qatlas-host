@@ -14,7 +14,7 @@ Die Liste zeigt jedes Rezept dieser Version mit seinem Stand auf diesem Host, oh
 - installiert: qhost hat es installiert und führt es. übernommen: Es war vorher da, und qhost führt es jetzt.
 - Korrektur bereit: qhost führt es, und diese qhost-Version korrigiert etwas an dem, was eine ältere eingerichtet hat. als root prüfen: Das kann erst root feststellen, weil nur root eine Datei lesen darf, die es zeigt.
 
-{enter} öffnet die Ansicht eines Rezepts: seine Pakete, die installierten Versionen, die Dateien und Dienste, die es berührt, und seine Einstellungen. Eine geheime Einstellung wird nie angezeigt.
+{enter} öffnet die Ansicht eines Rezepts: seine Pakete, die installierten Versionen, die Dateien und Dienste, die es berührt, und seine Einstellungen. Eine geheime Einstellung wird nie angezeigt. Eine Ansicht, die nicht auf den Bildschirm passt, scrollt mit {up}, {down}, {pageup}, {pagedown}, {first} und {last} und mit dem Mausrad, und die Fußzeile zeigt die Position.
 
 - {recipeinstall} installiert das Werkzeug, {recipetakeover} übergibt ein vorhandenes Werkzeug an qhost, {edit} ändert seine Einstellungen und {delete} entfernt es. Installieren, Übernehmen und Einstellungen öffnen zuerst das Formular der Einstellungen.
 - {recipecorrect} wendet eine Korrektur an. Die Ansicht des Rezepts nennt, was sie ändert und welche Dienste oder welcher Stack neu starten, und die Rückfrage nennt es noch einmal. Die gespeicherten Einstellungen bleiben, nach keiner wird gefragt. Ein Update von qhost wendet eine Korrektur nie von selbst an, und macht Host > Änderungen sie rückgängig, wird sie wieder angeboten.
