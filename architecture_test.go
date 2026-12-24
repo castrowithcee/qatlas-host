@@ -209,7 +209,8 @@ func TestArchitecture(t *testing.T) {
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
 		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/stationorder", "./internal/ownstation", "./internal/devicetext"}
-	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
+	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person, and
+	// the format of a profile, to refuse one with a password before it leaves the computer.
 	commands := []string{"./internal/controlcli", "./internal/clitext", "./internal/tuiparts", "./internal/controlview", "./internal/stationtui", "./tuidocs/own"}
 	run := func(args ...string) string {
 		cmd := exec.Command("go", args...)
@@ -224,7 +225,7 @@ func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	const module = "github.com/castrowithcee/qatlas-host/"
 	// What is left of internal/host is data and measures the protocol carries.
 	allowed := map[string]bool{"internal/host/auditlog": true, "internal/host/resourcealert": true, "internal/host/rootresult": true, "internal/host/usage": true}
-	recipeParts := map[string]bool{"internal/host/pkgmgr": true, "internal/software/recipe": true, "internal/software/recipes": true, "internal/software/routes": true}
+	recipeParts := map[string]bool{"internal/host/pkgmgr": true, "internal/software/recipe": true, "internal/software/recipes": true, "internal/software/routes": true, "internal/host/profile": true}
 	for group, list := range [][]string{pkgs, commands} {
 		for _, dep := range strings.Fields(run(append([]string{"list", "-deps"}, list...)...)) {
 			p, ok := strings.CutPrefix(dep, module)
@@ -241,7 +242,7 @@ func commandRules() []archtest.Rule {
 		{
 			Name:  "control-commands-build-for-every-system",
 			Files: archtest.Files{Under: []string{"internal/controlcli", "internal/clitext"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/devicetext", "internal/ownstation", "internal/pairclient/pairclienttest",
+			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/devicetext", "internal/host/profile", "internal/ownstation", "internal/pairclient/pairclienttest",
 				"internal/pairtoken", "internal/software/recipes", "internal/station"),
 			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
 		},

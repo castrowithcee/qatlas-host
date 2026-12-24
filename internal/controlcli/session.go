@@ -52,6 +52,11 @@ func (s *Session) ControlPropose(ctx context.Context, a control.ControlProposeAr
 	return res, err
 }
 
+func (s *Session) ControlProposeProfile(ctx context.Context, a control.ProfileProposeArgs) (res control.ProfileProposeResult, err error) {
+	err = s.Run(ctx, control.ControlProfileTimeout, control.ControlProfileProposeCommand, a, &res)
+	return res, err
+}
+
 func (s *Session) ControlWithdraw(ctx context.Context, a control.ControlWithdrawArgs) (res control.StationProposal, err error) {
 	err = s.Run(ctx, control.CoupledTimeout, control.ControlWithdrawCommand, a, &res)
 	return res, err

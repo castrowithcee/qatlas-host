@@ -10,6 +10,9 @@ const ProposalKindStationProfile = "station-profile"
 // keeps nothing; StationProposalsResult.ProfileFormat tells before.
 const StationProfileCommand = "station.propose-profile"
 
+// StationProfileSince is the first release of a host that takes StationProfileCommand.
+const StationProfileSince = "v0.12.0-rc.5"
+
 // StationProfileArgs is the profile a control station proposes for a layer.
 type StationProfileArgs struct {
 	Layer   string `json:"layer"`

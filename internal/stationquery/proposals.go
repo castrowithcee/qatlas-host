@@ -74,14 +74,18 @@ func Proposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (con
 		return res, err
 	}
 	var got struct {
-		Proposals []json.RawMessage `json:"proposals"`
-		More      bool              `json:"more"`
-		Devices   bool              `json:"devices"`
+		Proposals     []json.RawMessage `json:"proposals"`
+		More          bool              `json:"more"`
+		Devices       bool              `json:"devices"`
+		ProfileFormat int               `json:"profile_format"`
 	}
 	if json.Unmarshal(raw, &got) != nil {
 		return res, &ProposalError{Reason: ReasonInvalidAnswer}
 	}
 	res.Devices = got.Devices
+	if got.ProfileFormat > 0 && got.ProfileFormat <= maxProfileFormat {
+		res.ProfileFormat = got.ProfileFormat
+	}
 	res.More = got.More || len(got.Proposals) > maxProposals
 	for _, r := range got.Proposals[:min(len(got.Proposals), maxProposals)] {
 		one, ok := readProposal(r)
