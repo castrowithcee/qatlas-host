@@ -131,6 +131,9 @@ func (w *vpnWorld) host() VPNHost {
 		Routes:             func() ([]netip.Prefix, error) { return w.routes, nil },
 		WireGuardInstalled: func() bool { return w.wgThere },
 		Forwarding:         func() (string, error) { return w.forward, nil },
+		HasNAT: func(_ context.Context, n netip.Prefix) (bool, error) {
+			return slices.Contains(w.nat, strings.Join(vpnhub.NATArgv(n, "-C")[5:], " ")), nil
+		},
 	}
 }
 

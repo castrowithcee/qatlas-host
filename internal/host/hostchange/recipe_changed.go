@@ -93,7 +93,7 @@ func (r *Runner) ChangedByHand(ctx context.Context, id string, args []string, se
 
 // ChangesRecipeFiles says the action writes or removes files of a recipe, so it can refuse a change made by hand.
 func ChangesRecipeFiles(id string) bool {
-	return slices.Contains([]string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeRemove, ActionProxySwitch}, id)
+	return slices.Contains([]string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeCorrect, ActionRecipeRemove, ActionProxySwitch}, id)
 }
 
 // refuseUncommitted refuses a removal before it runs that the deploy service would stop at, because taking it back would
@@ -264,7 +264,7 @@ func writtenByJournal(ctx context.Context) map[string]string {
 		return nil
 	}
 	out := map[string]string{}
-	actions := []string{ActionRecipeInstall, ActionRecipeConfigure, ActionProxySwitch}
+	actions := []string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeCorrect, ActionProxySwitch}
 	for _, e := range entries { // newest first
 		var js recipeJournalState
 		if e.Result != ResultApplied || e.UndoneBy != "" || !slices.Contains(actions, e.Action) || json.Unmarshal(e.Previous, &js) != nil {

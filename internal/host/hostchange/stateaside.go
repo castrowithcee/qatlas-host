@@ -29,7 +29,7 @@ var stateAsideRoot = ""
 func AsideName(path, stamp string) string { return path + ".aside-" + stamp }
 
 func registerStateAsideAction(r *Registry) error {
-	return r.Register(Definition{ID: ActionStateAside, Plan: planStateAside, Inverse: inverseStateAside})
+	return r.Register(Definition{ID: ActionStateAside, Plan: planStateAside, Inverse: inverseStateAside, CutOff: cutOff(cutOffRename)})
 }
 
 // isStateFile reports whether path is a file below one of the state directories of the deploy service

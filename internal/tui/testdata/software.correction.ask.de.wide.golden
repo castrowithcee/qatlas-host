@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
+  (Rezepte)  Routen                                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  REZEPT           STAND             VERSION  BESCHREIBUNG                                                              
+  ──────────────────────────────────────────────────────────────────────────────────────────────────                    
+  Demo-Betrachter  installiert       2.0-1    Ein erfundenes Werkzeug für die Tests.                                    
+  Teststack        Korrektur bereit           Betreibt einen Testcontainer als Stack. Nur für Tests.                    
+> Testwerkzeug     Korrektur bereit  1.0-1    Installiert ein Testpaket. Nur für Tests.                                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Host ändern ════════════════════════════════════════════════╗                            
+                            ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║                            
+                            ║                                                              ║                            
+                            ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+                            ║ machen.                                                      ║                            
+                            ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║                            
+                            ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║                            
+                            ║ sind.                                                        ║                            
+                            ║   Das Werkzeug behält sein Log eine Woche.                   ║                            
+                            ║   Startet neu: demo-tool.service                             ║                            
+                            ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║                            
+                            ║   <content>                                                  ║                            
+                            ║ $ systemctl try-restart -- demo-tool.service                 ║                            
+                            ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
+                            ║   state>                                                     ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

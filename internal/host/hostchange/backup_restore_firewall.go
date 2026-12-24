@@ -208,7 +208,7 @@ func (h FirewallHost) planRestore(args []string, _ []byte) (Plan, error) {
 			switch e, waits, err := waitingChange(ctx, ActionFirewallEnable); {
 			case err != nil:
 				return nil, err
-			case waits && e.unfinished():
+			case waits && e.halfMade():
 				return nil, refuseUnfinished(e)
 			case waits:
 				return nil, Refusef("the change %s that turned the firewall on still waits for its confirmation. Confirm it first with "+

@@ -233,7 +233,7 @@ func (c *sshPortChange) finishTarget(ctx context.Context) error {
 		return err
 	}
 	switch e, ok := PortTrial(entries); {
-	case ok && e.unfinished():
+	case ok && e.halfMade():
 		return refuseUnfinished(e)
 	case ok:
 		return Refusef("the change %s of the SSH port still waits for its confirmation; confirm it first with "+
