@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                           │
 │ Who leads it: another tool leads it, Qatlas Host only assesses it            │
 │ Rules: read                                                                  │
@@ -21,4 +21,4 @@
   turns ufw on with the rules above while nftables stays on. Step 2 turns       
   nftables off. If you do not log in anew and confirm within 10m, Qatlas Host   
 [ n take over firewall ] [ e port reason ] [ esc back ] [ m menu ] [ R reload ] 
-[ q quit ] [ ? help ] [ k actions ]                                             
+[ q quit ] [ ? help ] [ k actions ]                            ↑/↓ scroll  17/24

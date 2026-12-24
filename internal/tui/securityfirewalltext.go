@@ -17,7 +17,6 @@ const (
 	textFwNoDocker        kittui.TextID = "fw.nodocker"
 	textFwPorts           kittui.TextID = "fw.ports"
 	textFwNoPorts         kittui.TextID = "fw.noports"
-	textFwMore            kittui.TextID = "fw.more"
 	textFwOriginHost      kittui.TextID = "fw.originhost"
 	textFwOriginHostUser  kittui.TextID = "fw.originhostuser"
 	textFwOriginContainer kittui.TextID = "fw.origincontainer"
@@ -44,7 +43,6 @@ func firewallEnglish() map[kittui.TextID]string {
 		textFwNoDocker:        "Docker is not installed",
 		textFwPorts:           "Ports that can be reached",
 		textFwNoPorts:         "No port listens or is published.",
-		textFwMore:            "and %d more, qhost host firewall lists all of them",
 		textFwOriginHost:      "host: %s",
 		textFwOriginHostUser:  "host: %s",
 		textFwOriginContainer: "container %s (%s)",
@@ -94,7 +92,6 @@ func firewallGerman() map[kittui.TextID]string {
 		textFwNoDocker:        "Docker ist nicht installiert",
 		textFwPorts:           "Erreichbare Ports",
 		textFwNoPorts:         "Kein Port lauscht oder ist veröffentlicht.",
-		textFwMore:            "und %d weitere, qhost host firewall listet alle auf",
 		textFwOriginHost:      "Host: %s",
 		textFwOriginHostUser:  "Host: %s",
 		textFwOriginContainer: "Container %s (%s)",

@@ -122,7 +122,7 @@ func TestVPNTabShowsTheHubWithItsStateAndOffersRemoval(t *testing.T) {
 
 func TestVPNTabSaysWhenTheInterfaceIsDown(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{hub: &demoHub, wireGuardOn: true})
-	if s := flat(m.render()); !strings.Contains(s, "not running") || !strings.Contains(s, "systemctl status wg-quick@qhost0") || !strings.Contains(s, "qhost0 (missing)") {
+	if s := flat(m.render()); !strings.Contains(s, "its interface is not up") || !strings.Contains(s, "systemctl status wg-quick@qhost0") || !strings.Contains(s, "qhost0 (missing)") {
 		t.Fatalf("down state:\n%s", s)
 	}
 }

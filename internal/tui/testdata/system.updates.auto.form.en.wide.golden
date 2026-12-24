@@ -1,11 +1,12 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                                                                     
                                                                                                                         
-The host installs updates by itself at the time of the schedule. Qatlas Host sets this up, or takes over what is already
-there.                                                                                                                  
+Already running here without Qatlas Host, through unattended-upgrades. Taking them over keeps it and adds Qatlas Host's 
+settings. Once set up, they start on Sunday at 05:00 (UTC), in the schedule place "Updates of the host". Set before     
+Qatlas Host: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                                 
                                                                                                                         
                              ╔═════════════════════════════════════════════════════════════════════════════════════════╗
 > Install                    ║ security updates only                                                                 ▾ ║
@@ -15,7 +16,6 @@ there.
                              ╭─────────────────────────────────────────────────────────────────────────────────────────╮
   Restart the host by itself │ no                                                                                    ▾ │
                              ╰─────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

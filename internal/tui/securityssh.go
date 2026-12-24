@@ -175,10 +175,7 @@ func (m *Model) askSSHFinish() tea.Cmd {
 func (m *Model) sshPortLines(width int) []string {
 	t, p := m.text, m.sec.port
 	step := m.portStep()
-	state := t.Lookup(textSecPortStd)
-	if p.changed {
-		state = t.Lookup(textSecPortMoved)
-	}
+	state := ""
 	if step != portIdle {
 		state = t.Lookup(textSecPortTrial)
 	}

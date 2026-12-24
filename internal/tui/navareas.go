@@ -10,10 +10,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
 )
 
-// The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens of
+// The tab line shows the Overview, one area for each part of qhost that has a page, and the Settings. The screens of
 // the interface (Model.area) stand under them as sub-tabs: Stacks, Changes, Runs, Containers, Proposals and the
 // Settings pages of the deploy service instances under Deployment, the System pages under Host, but those of
-// monitorPages under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs
+// monitorPages under Monitoring, and the other Settings pages under Settings. The Security screen has the sub-tabs
 // SSH and Firewall and the Backups screen the sub-tabs Targets and Regular backup, which are their pages, not screens
 // of their own. The Overview, Software, Network and Control are a screen and an area alike; the stack detail stands
 // under Deployment > Stacks with its pages as sections, whichever screen it was opened from.
@@ -67,7 +67,7 @@ func deploymentTabs() []kittui.Tab {
 	return tabs
 }
 
-// platformTabs are the sub-tabs of Platform: the Settings pages that do not belong to Deployment.
+// platformTabs are the sub-tabs of Settings: the Settings pages that do not belong to Deployment.
 func platformTabs() []kittui.Tab {
 	var tabs []kittui.Tab
 	for _, p := range settingsPages {
@@ -195,7 +195,7 @@ func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd 
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 	switch screen := screenOf(area, tab); {
 	case area != m.tabArea():
-		// Host and Monitoring share a screen, as Deployment and Platform do: another area changes the page below.
+		// Host and Monitoring share a screen, as Deployment and Settings do: another area changes the page below.
 	case m.area == areaSettings && screen == areaSettings:
 		return m.selectTab(tab)
 	case m.area == areaSystem && screen == areaSystem:

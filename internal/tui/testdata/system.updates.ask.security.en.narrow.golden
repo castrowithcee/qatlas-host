@@ -1,21 +1,21 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  Automa╔═ Change the host ════════════════════════════════════════════╗un at   
-  05:00 ║ ⚠ Install the security updates listed below?                 ║        
-        ║                                                              ║        
-  The li║ Only these packages are updated, nothing else. This can take ║ince are
-  not sh║ several minutes, and the previous versions are not kept, so  ║        
-  This h║ it cannot be undone. Programs that are updated may restart.  ║ntil    
-  then t║ Some updates only take effect after the host restarts, and   ║only    
-  when t║ this page says so afterwards. The output of the package      ║mo.     
-        ║ manager shows here while it runs. If another update is       ║        
-  PACKAG║ running, it waits up to 10 minutes for it to finish.         ║        
-  ──────║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
-> libdem║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-  demo-t║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
-  demo-s║   Dpkg::Options::=--force-confdef -o                         ║        
+  Automa╔═ Change the host ════════════════════════════════════════════╗.       
+  Packag║ ⚠ Install the security updates listed below?                 ║        
+  Restar║                                                              ║        
+        ║ Only these packages are updated, nothing else. This can take ║        
+  PACKAG║ several minutes, and the previous versions are not kept, so  ║        
+  ──────║ it cannot be undone. Programs that are updated may restart.  ║        
+> libdem║ Some updates only take effect after the host restarts, and   ║        
+  demo-t║ this page says so afterwards. The output of the package      ║        
+  demo-s║ manager shows here while it runs. If another update is       ║        
+        ║ running, it waits up to 10 minutes for it to finish.         ║        
+        ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+        ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
+        ║   Dpkg::Options::=--force-confdef -o                         ║        
         ║ lines 1-4 of 6                                               ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        

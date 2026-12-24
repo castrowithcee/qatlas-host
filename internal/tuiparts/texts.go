@@ -82,7 +82,7 @@ var texts = map[kittui.TextID]Pair{
 	TextServiceDown:     {"The host service is not running. Start it with sudo systemctl start qhost.", "Der Host-Dienst läuft nicht. Starte ihn mit sudo systemctl start qhost."},
 	TextServiceNoAccess: {"qhost is reserved for administrators (sudo).", "qhost ist Administratoren vorbehalten (sudo)."},
 
-	TextAreaPlatform: {"Platform", "Plattform"},
+	TextAreaPlatform: {"Settings", "Einstellungen"},
 }
 
 // Texts are the shared texts in lang.
