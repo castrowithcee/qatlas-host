@@ -110,11 +110,7 @@ func Write(path, area string, on bool) error {
 	if err != nil {
 		return err
 	}
-	if choices == nil {
-		choices = map[string]bool{}
-	}
-	choices[area] = on
-	data, err := json.MarshalIndent(doc{Schema: fileSchema, Areas: choices}, "", "  ")
+	data, err := Content(choices, area, on)
 	if err != nil {
 		return err
 	}
@@ -123,7 +119,7 @@ func Write(path, area string, on bool) error {
 		return err
 	}
 	defer dir.Remove(filepath.Base(tmp.Name()))
-	_, err = tmp.Write(append(data, '\n'))
+	_, err = tmp.Write(data)
 	if err == nil {
 		err = tmp.Chmod(fileMode)
 	}
@@ -137,6 +133,18 @@ func Write(path, area string, on bool) error {
 		return err
 	}
 	return dir.Rename(filepath.Base(tmp.Name()), name)
+}
+
+// Content is what Write makes of the file with these choices when it stores the one for area.
+func Content(choices map[string]bool, area string, on bool) ([]byte, error) {
+	next := map[string]bool{area: on}
+	for name, was := range choices {
+		if name != area {
+			next[name] = was
+		}
+	}
+	data, err := json.MarshalIndent(doc{Schema: fileSchema, Areas: next}, "", "  ")
+	return append(data, '\n'), err
 }
 
 // readIn reads the file name in dir without following a link; a link in its place is an error.

@@ -103,23 +103,12 @@ func writeNewVPNConfig(content []byte) error {
 		return err
 	}
 	defer unix.Close(dir)
-	fd, err := unix.Openat(dir, name, unix.O_WRONLY|unix.O_CREAT|unix.O_EXCL|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0o600)
-	if err != nil {
-		return fmt.Errorf("create %s (an existing file is never overwritten): %w", path, err)
-	}
-	f := os.NewFile(uintptr(fd), path)
-	defer f.Close()
-	if err = f.Chmod(0o600); err == nil {
-		_, err = f.Write(content)
-	}
-	if err == nil {
-		err = f.Sync()
-	}
-	if err != nil {
-		_ = unlinkSame(dir, name, fd, 0)
-		return fmt.Errorf("write %s: %w", path, err)
-	}
-	return nil
+	return createWhole(dir, name, path, func(fd int) error {
+		if err := unix.Fchmod(fd, 0o600); err != nil {
+			return err
+		}
+		return writeInPlace(fd, content)
+	})
 }
 
 func removeVPNFile(path string) error {
@@ -132,6 +121,9 @@ func removeVPNFile(path string) error {
 		return err
 	}
 	defer unix.Close(dir)
+	if err := removeUnfinished(dir, path); err != nil {
+		return err
+	}
 	var st unix.Stat_t
 	if err := unix.Fstatat(dir, name, &st, unix.AT_SYMLINK_NOFOLLOW); err != nil {
 		if errors.Is(err, unix.ENOENT) {

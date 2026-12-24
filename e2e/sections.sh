@@ -177,6 +177,7 @@ uninstall      scenario_uninstall
 old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
+recipe-corrections scenario_recipe_corrections
 '
 
 # Each section, followed by the sections it needs, in the order of their first unit.
@@ -234,6 +235,7 @@ selfupdate     deploy
 control        selfupdate
 uninstall      selfupdate rootless backups
 old-release
+recipe-corrections
 '
 
 # The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). The final check
@@ -285,6 +287,7 @@ selfupdate
 control
 access
 uninstall
+recipe-corrections
 '
 
 # scenario_sections prints the names of all sections.

@@ -140,9 +140,13 @@ type Definition struct {
 	// Inverse builds the plan that returns to the captured state; nil means the action is never reversible.
 	Inverse func(previous json.RawMessage) (Plan, error)
 	// CutOff completes the captured state of a change whose process ended before Seal, so that Inverse takes back what
-	// stands of it: it reads the host and changes nothing. It must also hold after a take-back that stopped halfway. nil
-	// hands Inverse the state as it is.
+	// stands of it: it reads the host and changes nothing. It must also hold after a take-back that stopped halfway. A nil
+	// state says that nothing of the change stands, so that there is nothing to take back. Without CutOff Inverse gets the
+	// state as it is.
 	CutOff func(ctx context.Context, previous json.RawMessage) (json.RawMessage, error)
+	// Reveal completes the state of a change that did end, before Inverse, with what the journal must not hold, such as the
+	// checksum of a content that can be a secret. It reads the host and changes nothing.
+	Reveal func(ctx context.Context, previous json.RawMessage) (json.RawMessage, error)
 }
 
 // ArgumentError marks arguments an action refuses.
