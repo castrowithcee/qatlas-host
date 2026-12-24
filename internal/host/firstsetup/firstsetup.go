@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -112,6 +113,9 @@ type State struct {
 	UFW     bool
 	// FirewallTrial is the journal ID of a firewall.enable that waits for its confirmation.
 	FirewallTrial string
+	// PortUnfinished and FirewallUnfinished are when the host takes back such a change that does not stand, so that it
+	// cannot be confirmed; zero for every other.
+	PortUnfinished, FirewallUnfinished time.Time
 	Facts
 }
 
@@ -182,6 +186,8 @@ func (h Host) Detect(ctx context.Context) (State, error) {
 		s.Facts = h.Facts(ctx)
 	}
 	s.FirewallTrial = firewallTrial(entries)
+	s.PortUnfinished = takenBackAt(entries, hostchange.ActionSSHPort)
+	s.FirewallUnfinished = takenBackAt(entries, hostchange.ActionFirewallEnable)
 	return s, nil
 }
 

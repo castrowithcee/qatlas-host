@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/firstsetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
@@ -31,6 +32,8 @@ type sshReading struct {
 	ports    []int
 	// trial is the port that waits for its confirmation, 0 when none does.
 	trial int
+	// takenBackAt is when the move is taken back that does not stand, so that no login can confirm it; zero for any other.
+	takenBackAt time.Time
 }
 
 // readSSH reads the SSH server, which needs root.
@@ -56,6 +59,9 @@ func readSSH(ctx context.Context, s SSH) (profile.SSHPlanner, error) {
 		}
 		if e, ok := hostchange.PortTrial(entries); ok && len(e.Args) == 1 {
 			r.trial, _ = strconv.Atoi(e.Args[0])
+			if e.OpenHalfMade() {
+				r.takenBackAt = e.RevertAt
+			}
 		}
 	}
 	// A comparison asks more than once for the same entry, and each answer runs programs of the host.
@@ -78,6 +84,8 @@ func (r sshReading) need(ctx context.Context, want profile.SSHWant) profile.SSHN
 		n.Differences = append(n.Differences, r.portDiffers(target))
 	}
 	switch {
+	case !r.takenBackAt.IsZero() && len(n.Differences) > 0:
+		n.Differences = append(n.Differences, profile.SSHPortUnfinished+r.takenBackAt.UTC().Format(time.RFC3339))
 	case r.trial != 0 && len(n.Differences) > 0:
 		n.Differences = append(n.Differences, profile.SSHPortWaits+strconv.Itoa(r.trial))
 	case reason != "":

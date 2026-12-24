@@ -124,6 +124,11 @@ func stepTexts(steps []profile.Step) []string {
 
 func TestSSHIsHardenedAndMovedButNeverLoosened(t *testing.T) {
 	waits := []hostchange.Entry{{ID: "demo", Action: hostchange.ActionSSHPort, Args: []string{"40222"}, Result: hostchange.ResultApplied, RevertAt: time.Now().Add(time.Hour)}}
+	cut := slices.Clone(waits)
+	cut[0].Result = hostchange.ResultPending
+	notRestored := slices.Clone(waits)
+	notRestored[0].Result, notRestored[0].NotRestored = hostchange.ResultFailed, true
+	unfinished := profile.SSHPortUnfinished + waits[0].RevertAt.UTC().Format(time.RFC3339)
 	for name, tt := range map[string]struct {
 		host    sshHost
 		entry   string
@@ -150,6 +155,8 @@ func TestSSHIsHardenedAndMovedButNeverLoosened(t *testing.T) {
 		"random moved":     {sshHost{ports: []string{"40222"}}, "port: random", profile.StatusFits, nil, "fits"},
 		"random unknown":   {sshHost{unknownHost: true}, "port: random", profile.StatusDiffers, nil, "machine ID"},
 		"waits":            {sshHost{ports: []string{"22", "40222"}, entries: waits}, "port: random, harden: true", profile.StatusDiffers, nil, profile.SSHPortWaits + "40222"},
+		"cut off":          {sshHost{ports: []string{"22", "40222"}, entries: cut}, "port: random", profile.StatusDiffers, nil, unfinished},
+		"not restored":     {sshHost{ports: []string{"22", "40222"}, entries: notRestored}, "port: random", profile.StatusDiffers, nil, unfinished},
 		"confirmed":        {sshHost{ports: []string{"22", "40222"}, loginPort: 40222}, "port: random", profile.StatusDiffers, []string{"ssh.port-finish 40222"}, "22, 40222 -> 40222"},
 		"confirmed, older": {sshHost{ports: []string{"22", "40222"}, loginPort: 22}, "port: 40222", profile.StatusDiffers, nil, "run this from a login on port 40222"},
 		"nothing asked":    {sshHost{ports: []string{"22", "40222"}, entries: waits}, "", profile.StatusFits, nil, "fits"},

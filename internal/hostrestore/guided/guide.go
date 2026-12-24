@@ -151,6 +151,8 @@ func (g Guide) set(state State, ids []ID, check func(Step) error) error {
 			switch {
 			case r == nil:
 				r = &record{}
+			case r.State == Waiting && r.unfinished:
+				return nil, hostchange.Argf("the change of the step %s did not finish and is still to be taken back", id)
 			case r.State == Running || r.State == Waiting:
 				return nil, hostchange.Argf("the step %s %s", id, map[State]string{Running: "runs right now", Waiting: "waits for its confirmation"}[r.State])
 			case r.State == Done:

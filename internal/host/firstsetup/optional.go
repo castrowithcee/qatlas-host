@@ -3,6 +3,7 @@ package firstsetup
 import (
 	"context"
 	"slices"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
@@ -176,4 +177,13 @@ func firewallTrial(entries []hostchange.Entry) string {
 		return ""
 	}
 	return entries[i].ID
+}
+
+// takenBackAt is when the host takes back the change of the action that does not stand; zero when there is none.
+func takenBackAt(entries []hostchange.Entry, action string) time.Time {
+	i := slices.IndexFunc(entries, func(e hostchange.Entry) bool { return e.Action == action && e.OpenHalfMade() })
+	if i < 0 {
+		return time.Time{}
+	}
+	return entries[i].RevertAt
 }

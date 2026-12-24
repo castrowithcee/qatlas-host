@@ -10,6 +10,7 @@ Die dritte Seite von Backups holt in 18 Schritten alles, was passt, aus dem Back
 - **Bevor ein Schritt läuft**, listet seine Seite jeden Eintrag mit dem, was du wissen musst. {toggle} hakt einen an. Was schon hier ist und was nie übernommen wird, steht darunter, der Grund des markierten Eintrags am Ende der Seite. {enter} fragt mit dem genauen Befehl, dann führt sudo ihn aus.
 - **Danach** zeigt die Seite, was aus jedem Eintrag wurde. Angehakte Einträge, die nicht zurückkamen, stehen oben. {guideagain} liest die Einträge neu und macht den Schritt noch einmal. Nichts geschieht doppelt.
 - **Du kannst jederzeit aufhören**, auch indem du das Terminal schließt. Der Fortschritt liegt auf dem Server, nur für root lesbar, ohne Schlüssel und ohne Passphrase. Nach einem Abbruch, einem Neustart oder einer neuen Anmeldung steht die Seite am selben Schritt. Ein unterbrochener Schritt ist wieder offen und zeigt, was noch fehlt.
+- Eine nicht abgeschlossene Änderung eines Schritts lässt sich nicht bestätigen. Die Seite zeigt, wann der Host sie zurücknimmt, und dass es unter Host > Änderungen früher geht.
 - Solange ein Schritt offen ist, bietet die Übersicht an, weiterzumachen: Die Oberfläche startet dort mit markierter Zeile, und {enter} führt zum Schritt.
 - {delete} verwirft den Fortschritt, etwa um aus einem anderen Stand wiederherzustellen. Was wiederhergestellt ist, bleibt.
 

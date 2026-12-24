@@ -60,7 +60,7 @@ func (m *Model) noteRevert(read bool) {
 	o, now := m.rev.list[0], m.now()
 	text := m.text.Lookup(textRevertNoticeNow)
 	if o.Unfinished {
-		text = m.text.Lookup(textUnfinishedNotice, o.At.In(m.loc).Format(lastRunLayout))
+		text = m.unfinishedText(o.At)
 	} else if o.At.After(now) {
 		text = m.text.Lookup(textRevertNotice, o.At.In(m.loc).Format(lastRunLayout))
 	}
@@ -81,6 +81,11 @@ func (m *Model) revertLeft(o roothelper.OpenOrder) string {
 		return m.text.Lookup(textRevertLeftSec, int(d.Seconds())+1)
 	}
 	return m.text.Lookup(textRevertLeftMin, int((d+time.Minute-1)/time.Minute))
+}
+
+// unfinishedText says that a change does not stand, when the host takes it back and where to do that earlier.
+func (m *Model) unfinishedText(at time.Time) string {
+	return m.text.Lookup(textUnfinishedNotice, at.In(m.loc).Format(lastRunLayout))
 }
 
 // revertLines are the open orders as selectable lines of the overview. One that passed its deadline is being taken
