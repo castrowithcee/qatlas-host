@@ -12,7 +12,7 @@ import (
 
 // demoBlock differs from every host; steps are what it plans.
 type demoBlock struct {
-	adminBlock
+	updatesBlock
 	name  string
 	steps []Step
 	fail  error

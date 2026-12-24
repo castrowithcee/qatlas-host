@@ -17,7 +17,7 @@ Example:
 
 	"profile check": `check reads a file, or standard input, and prints one line per entry.
 
-- fits: the entry is valid and, for updates, recipes and areas, this host is as it wants. differs: valid, but this host is not as it wants; the message says what differs. not-read: the state of the host could not be read. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but qhost cannot compare or apply it yet.
+- fits: the entry is valid and, for updates, recipes and areas, with sudo also admin and ssh, this host is as it wants. differs: valid, but this host is not as it wants; the message says what differs. not-read: the state of the host could not be read. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but qhost cannot compare or apply it yet.
 - A missing, unknown or newer format version refuses the whole file. Exit code 1 if an entry does not fit, 0 when the host only differs.
 - --setup reads the file as a one-time setup file that may hold the admin password in plain text. It is checked for its form only and never stored or printed.
 
@@ -87,6 +87,7 @@ Examples:
 - It runs the changes that compare shows, all or only those of one building block, each with its own journal entry and undo.
 - It needs sudo and shows every sentence and command first; without --confirm it changes nothing (exit code 2).
 - The first change that does not stand ends the run; the ones before it stay.
+- A new SSH port is taken back after 10 minutes (--revert-after sets another time) unless you confirm it from a new login on that port. The run ends there, and no other change of the profile runs until then.
 
 Examples:
   sudo qhost profile apply

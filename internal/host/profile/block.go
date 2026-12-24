@@ -22,7 +22,14 @@ type Block interface {
 type Step struct {
 	Action string
 	Args   []string
+	// Keys are the public keys the action takes as its input. Password says a person enters a password when the step
+	// runs; it is never part of a step, a difference or anything stored.
+	Keys     []string
+	Password bool
 }
+
+// ByPerson says the step takes an input that only a person gives.
+func (s Step) ByPerson() bool { return s.Password || len(s.Keys) > 0 }
 
 // Planner is the part of the contract that reads the host and plans: Read returns the actual state of what the
 // block governs, Compare names where it differs from the wanted entry, and Plan turns the difference into steps of
@@ -35,11 +42,20 @@ type Planner interface {
 	Plan(ctx context.Context, e Env, want *yaml.Node, have any) ([]Step, error)
 }
 
+// verifier is a Planner that can tell, after Read, that the wanted entry cannot be compared with the host.
+type verifier interface {
+	readable(want *yaml.Node, have any) error
+}
+
 // Env is the access of the blocks to the host. The package profilehost builds the one of the real host; tests pass
 // an invented one.
 type Env struct {
 	// Root says the process runs as root, so blocks that need it can be read.
 	Root bool
+	// Admin reads the accounts, as root, and returns what plans a wanted administrator against them.
+	Admin func(ctx context.Context) (AdminPlanner, error)
+	// SSH reads the settings of the SSH server, as root, and returns what plans a wanted entry against them.
+	SSH func(ctx context.Context) (SSHPlanner, error)
 	// Updates reads the automatic updates, without root.
 	Updates func(ctx context.Context) (pkgmgr.AutoUpdates, error)
 	// SetUpUpdates returns the step that sets the automatic updates up on a host in the given state, at the place of
@@ -52,8 +68,8 @@ type Env struct {
 	Areas func(ctx context.Context) (AreaPlanner, error)
 }
 
-// blocks lists the building blocks, in the order of the template. Only updates, recipes and areas
-// implement Planner; for the others reading the host and the actions that apply them are still missing.
+// blocks lists the building blocks, in the order of the template, in which their steps run too: the administrator comes
+// before SSH. The firewall does not implement Planner yet.
 var blocks = []Block{adminBlock{}, sshBlock{}, firewallBlock{}, updatesBlock{}, recipesBlock{}, areasBlock{}}
 
 // BlockNames returns the names of the building blocks of the current format.

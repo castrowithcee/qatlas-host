@@ -7,7 +7,7 @@ import (
 )
 
 // CheckHost is Check followed by a comparison: each valid entry whose building block can read the host gets the status
-// that the comparison with the host gives. It reads the host without root and changes nothing.
+// that the comparison with the host gives. It reads the host and changes nothing.
 func CheckHost(ctx context.Context, data []byte, o Options, e Env) (Report, error) {
 	report, err := Check(data, o)
 	if err != nil {
@@ -31,7 +31,13 @@ func compareEntry(ctx context.Context, e Env, entry Entry, want *yaml.Node) Entr
 	if !ok || want == nil {
 		return entry
 	}
+	if _, ok := p.(RootReader); ok && !e.Root {
+		return Entry{entry.Name, StatusNeedsRoot, "valid, but only root can read this; run 'sudo qhost profile check'"}
+	}
 	have, err := p.Read(ctx, e)
+	if v, ok := p.(verifier); ok && err == nil {
+		err = v.readable(want, have)
+	}
 	if err != nil {
 		return Entry{entry.Name, StatusUnread, "valid, but the state of the host could not be read: " + err.Error()}
 	}

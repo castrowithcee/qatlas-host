@@ -1,8 +1,8 @@
 ---
 title: Profiles
 order: 8
-keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state, compare, difference, apply]
-screens: ["platform/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake"]
+keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state, compare, difference, apply, sudo, administrator, ssh]
+screens: ["platform/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake", "title:title.driftpassword"]
 ---
 # Profiles
 
@@ -10,7 +10,8 @@ A profile says what a host should look like. It belongs to one of three layers, 
 
 - {new} asks for a layer and the path of a profile file, checks the file, then asks with the exact command before it assigns the profile. A layer has one profile, so assigning replaces the one it has.
 - {delete} asks for a layer that has a profile and, after the question with the command, removes it. The journal on Host > Changes can undo it.
-- {edit} brings the host to its profiles where it differs: it asks with the exact command for the next change that fixes a difference, runs it and compares again.
+- {edit} brings the host to its profiles where it differs: it asks with the exact command for the next change that fixes a difference, runs it and compares again. A new administrator first needs an initial password: enter it twice. It serves sudo and must be changed at the first login.
+- {profilecompare} compares as root with `sudo qhost profile compare`, so that the administrator and SSH are read too. It changes nothing. It shows only while a building block needs root to be read.
 - {profilesource} sets the profile source or replaces it, see below.
 - {fetch} reads the profile source now instead of at the next hour.
 - {profiletake} shows what a file of the profile source would change in the profile of a layer and, after your confirmation, gives the layer exactly that file.
@@ -20,7 +21,8 @@ A profile says what a host should look like. It belongs to one of three layers, 
 
 A higher layer that holds a building block replaces it as a whole: nothing of the lower layer's block stays, not even a list entry. So each block comes from exactly one layer. The ports of the firewall mean exactly these ports, everything else is closed. A list of recipes means at least these recipes: Qatlas Host never removes a recipe because a profile does not name it.
 A file with a password, or one that does not fit the format, is refused and nothing is written. A profile on the host that cannot be read is shown as a problem; replace or remove it.
-An assigned profile changes nothing on the host by itself. Below each building block the page says whether the host matches, where it differs, or why it was not compared. A difference without a change is only shown: qhost has no action for it, or someone else leads that setup. The host service compares every 15 minutes without root, and the Overview names a difference. What only root can read is compared by `sudo qhost profile compare`.
+An assigned profile changes nothing on the host by itself. Below each building block the page says whether the host matches, where it differs, or why it was not compared. A difference without a change is only shown: qhost has no action for it, or someone else leads that setup. The host service compares every 15 minutes without root, and the Overview names a difference. What only root can read is compared with {profilecompare}. After each change that comparison is dropped, so compare again for the next difference.
+Matching never makes SSH less secure and removes no administrator or key. It hardens SSH only when there is an administrator with a password and an SSH key. Hardened SSH and a new SSH port are taken back after 10 minutes unless you confirm them from a new login, for the port through that port. Until then the page asks for no other change.
 
 ## Profile source
 

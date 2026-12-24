@@ -214,12 +214,13 @@ func (c *sshPortChange) startTarget(ctx context.Context) error {
 	case tcpListening(c.h.Env.FS)[p]:
 		return Refusef("another program listens on port %d; choose another port", p)
 	}
-	if err := c.h.refuseClosedInFirewall(ctx, p); err != nil {
-		return err
-	}
 	c.want = []int{ports[0], p}
 	slices.Sort(c.want)
-	return c.captureLabel(ctx)
+	if err := c.captureLabel(ctx); err != nil {
+		return err
+	}
+	// Last, so that a refusal that opening the port lifts means that nothing else stands in the way.
+	return c.h.refuseClosedInFirewall(ctx, p)
 }
 
 func (c *sshPortChange) finishTarget(ctx context.Context) error {

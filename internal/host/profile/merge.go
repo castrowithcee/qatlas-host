@@ -24,7 +24,7 @@ const (
 )
 
 // ListMeanings names, per building block, how its list is read. A block that is not listed has no list.
-var ListMeanings = map[string]ListMeaning{"firewall": ListExact, "recipes": ListAtLeast}
+var ListMeanings = map[string]ListMeaning{"admin": ListAtLeast, "firewall": ListExact, "recipes": ListAtLeast}
 
 // Source is the wanted state of one building block with the one layer it comes from.
 type Source struct {

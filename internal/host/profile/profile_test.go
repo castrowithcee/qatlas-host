@@ -46,7 +46,7 @@ func TestValidEntriesOfBlocksWithoutPlannerAreNotSupportedYet(t *testing.T) {
 	}
 	for _, e := range r.Entries {
 		want := StatusUnsupported
-		if e.Name == "updates" || e.Name == "recipes" || e.Name == "areas" {
+		if e.Name != "firewall" {
 			want = StatusFits
 		}
 		if e.Status != want {
@@ -89,7 +89,7 @@ func TestPasswordOnlyInASetupFileAndNeverEchoed(t *testing.T) {
 		t.Fatalf("plain: %+v", plain.Entries[0])
 	}
 	setup, err := Check([]byte(doc), Options{Setup: true})
-	if err != nil || setup.Entries[0].Status != StatusUnsupported {
+	if err != nil || setup.Entries[0].Status != StatusFits {
 		t.Fatalf("setup: %+v %v", setup, err)
 	}
 	for _, r := range []Report{plain, setup} {
@@ -193,7 +193,7 @@ func TestTemplatesNameEveryBlock(t *testing.T) {
 	}
 }
 
-type fakeBlock struct{ adminBlock }
+type fakeBlock struct{ updatesBlock }
 
 func (fakeBlock) Name() string                           { return "fake" }
 func (fakeBlock) Read(context.Context, Env) (any, error) { return nil, nil }
@@ -203,7 +203,7 @@ func (fakeBlock) Plan(context.Context, Env, *yaml.Node, any) ([]Step, error) {
 }
 
 func TestBlockWithPlannerFits(t *testing.T) {
-	root, err := parseRoot([]byte("fake: {user: alice, keys: [" + testKey(t) + "]}\n"))
+	root, err := parseRoot([]byte("fake: {automatic: true}\n"))
 	if err != nil {
 		t.Fatal(err)
 	}

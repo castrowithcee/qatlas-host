@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
@@ -23,7 +24,7 @@ const profileLong = "A profile is a YAML file that says what a host should look 
 	"secured, the firewall ports with the reason for each, automatic updates, recipes and purpose areas. Every file\n" +
 	"starts with the version of its format, and older versions stay readable. check reads a file or pasted text and\n" +
 	"says for each entry whether it fits, differs from this host, does not fit the format, or is valid but cannot be\n" +
-	"compared yet. It compares updates, recipes and areas with the host. It uses no network, needs no sudo and changes nothing.\n" +
+	"compared yet. It compares updates, recipes and areas with the host, with sudo also admin and ssh. It uses no network and changes nothing.\n" +
 	"template prints a commented template to fill in. assign and unassign give a layer (base, role or deviation) its one profile or take it away,\n" +
 	"with sudo, and show merges the layers per building block and names the layer of each. compare shows where the host differs from\n" +
 	"its assigned profiles, and apply brings it there after --confirm, with sudo. source takes profiles from a Git\n" +
@@ -33,7 +34,7 @@ const profileLong = "A profile is a YAML file that says what a host should look 
 const profileCheckLong = "check reads the file, or standard input when no file or - is given, up to 64 KiB, and prints one line for each entry: fits,\n" +
 	"differs with what this host has differently, not-read when the state of the host could not be read, does-not-fit\n" +
 	"with what is wrong in the file, or not-supported-yet for a valid entry that qhost cannot compare or apply yet.\n" +
-	"Updates, recipes and areas are compared with the host. The reasons\n" +
+	"Updates, recipes and areas are compared with the host, with sudo also admin and ssh. The reasons\n" +
 	"never quote a value from the file. A file whose format version is missing, unknown or newer than this\n" +
 	"program reads is refused as a whole. The exit code is 1 if an entry does not fit or the file cannot be read,\n" +
 	"and 0 when the host only differs.\n" +
@@ -105,7 +106,8 @@ func profileHost() profile.Env {
 		}
 		p := s.HostUpdates()
 		return profilehost.Place{Days: p.Days.Names(), Start: p.Start, Zone: s.Zone}, nil
-	}, deployInstalled, profilehost.Areas{File: areaFile(), Present: deployPresent})
+	}, deployInstalled, profilehost.Areas{File: areaFile(), Present: deployPresent}, hostEnv.reader,
+		profilehost.SSH{Host: hostchange.DefaultSSHHost, Actor: changeEnv.sudoUID})
 	e.Root = hostEnv.euid() == 0
 	return e
 }
