@@ -14,7 +14,7 @@ import (
 const StationMovePreviewCommand = "station.move.preview"
 
 // StationMovePreviewSince is the first release of a host that answers StationMovePreviewCommand.
-const StationMovePreviewSince = "v0.12.0-rc.5"
+const StationMovePreviewSince = "v0.13.0-rc.1"
 
 // StationMovePreviewArgs name the engine whose deploy service answers, and the stack that would move away. Without a
 // stack the answer tells what the host can take.

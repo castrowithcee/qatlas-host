@@ -17,7 +17,7 @@
   [ ] spare.example.org    possible        Family  reachable                    
   [ ] far.example.org      possible        Family  reachable                    
   [ ] slow.example.org     possible        -       reachable                    
-  [ ] old.example.org      needs v0.12.0…  -       reachable                    
+  [ ] old.example.org      needs v0.13.0…  -       reachable                    
                                                                                 
                                                                                 
 [ space tick ] [ enter choose profile ] [ / search ] [ esc back ] [ m menu ]    

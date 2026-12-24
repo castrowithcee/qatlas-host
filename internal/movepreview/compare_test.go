@@ -93,9 +93,9 @@ func TestOnlyAHostOfTheRoleProposeAndARecentReleaseIsEligible(t *testing.T) {
 	for _, tc := range []struct{ role, version, reason string }{
 		{"read", "v1.0.0", control.MoveHostReadOnly},
 		{"propose", "v0.11.0", control.MoveHostTooOld},
-		{"propose", "v0.12.0-rc.4", control.MoveHostTooOld},
+		{"propose", "v0.12.0", control.MoveHostTooOld},
 		{"propose", control.StationMovePreviewSince, ""},
-		{"propose", "v0.12.0", ""},
+		{"propose", "v0.13.0", ""},
 		{"propose", "", ""},
 		{"propose", "dev", ""},
 	} {

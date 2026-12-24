@@ -10,13 +10,13 @@
       ────────────────────────────────────────────────────────────────────────────────────────────                      
   [-] All that take a profile (4)                                                                                       
   [ ] Group Family (2)                                                                                                  
-> [x] web.example.org      possible            -       reachable                      v0.12.0-rc.5                      
+> [x] web.example.org      possible            -       reachable                      v0.13.0-rc.1                      
   [ ] db.example.org:2222  role read only      -       unreachable: host key changed  -                                 
   [ ] new.example.org      role read only      -       not checked yet                -                                 
-  [ ] spare.example.org    possible            Family  reachable                      v0.12.0-rc.5                      
-  [ ] far.example.org      possible            Family  reachable                      v0.12.0-rc.5                      
-  [ ] slow.example.org     possible            -       reachable                      v0.12.0-rc.5                      
-  [ ] old.example.org      needs v0.12.0-rc.5  -       reachable                      v0.11.0                           
+  [ ] spare.example.org    possible            Family  reachable                      v0.13.0-rc.1                      
+  [ ] far.example.org      possible            Family  reachable                      v0.13.0-rc.1                      
+  [ ] slow.example.org     possible            -       reachable                      v0.13.0-rc.1                      
+  [ ] old.example.org      needs v0.13.0-rc.1  -       reachable                      v0.11.0                           
                                                                                                                         
                                                                                                                         
                                                                                                                         
