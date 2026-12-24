@@ -298,9 +298,9 @@ func stationRules() []archtest.Rule {
 		{
 			Name:  "stationrun-runs-only-the-journaled-actions-of-a-checked-order",
 			Files: archtest.Files{Under: []string{"internal/stationrun"}, Tests: archtest.SkipTests},
-			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/host/hostchange", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/stationrun",
+			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/host/hostchange", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/profile", "internal/host/profilehost", "internal/host/profileoffer", "internal/stationrun",
 				"internal/nofollow", "internal/software/recipes", "internal/stationgate", "internal/stationorder", "internal/stationperms", "internal/stationrecords"),
-			Hint: "the station runner is root for an order it did not write: it knows the check of the order, the registered actions with their journal, the readers of the services and packages and the recipes, and no service or network",
+			Hint: "the station runner is root for an order it did not write: it knows the check of the order, the registered actions with their journal, the readers of the services and packages, the recipes and the comparison of a profile with the host, and no service or network",
 		},
 		{
 			Name:  "handover-knows-the-proposals-and-the-archive-only",

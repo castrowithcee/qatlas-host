@@ -200,9 +200,10 @@ func (m *View) ctlKind(p control.CoupledProposal) string {
 	if id, ok := stackKinds[p.Action]; ok {
 		return t.Lookup(id, stackLabel(p.Stack, p.Engine))
 	}
+	if p.Profile != nil {
+		return m.profileKind(*p.Profile)
+	}
 	switch {
-	case p.Profile != nil:
-		return t.Lookup(textCtlKindProfile, m.layerWord(p.Profile.Layer))
 	case p.Action == actionUpgrade:
 		return t.Lookup(textCtlKindUpdates)
 	case p.Action == actionSecurity && arg == "":
@@ -289,6 +290,9 @@ func (m *View) ctlProposalRows(w int) []string {
 			out = append(out, "")
 		}
 		out = append(out, m.panelFields([]field{{m.proposalTime(p.Submitted), state + ": " + m.ctlKind(p), tone}}, w)...)
+		if p.Profile != nil && p.Profile.Rest {
+			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textProfRestNote), w)...)
+		}
 		if p.State == control.ProposalRejected && p.Message != "" {
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleText, t.Lookup(textCtlPropAdmin, kittui.Escape(p.Message)), w)...)
 		}

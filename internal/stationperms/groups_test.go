@@ -20,6 +20,7 @@ var grouped = map[string]string{
 	"packages.upgrade-security": stationperms.GroupUpdates,
 	"recipe.install":            stationperms.GroupRecipes,
 	"recipe.configure":          stationperms.GroupRecipes,
+	"profile.receive":           stationperms.GroupProfiles,
 }
 
 // The actions on stacks are those a person may grant a user at a deploy service, and no action of the host administration.
@@ -40,8 +41,10 @@ var accessAreas = []string{"user", "group", "ssh", "firewall", "vpn", "control",
 
 // A control station prints the command that permits it something with the name of the group.
 func TestTheGroupAControlStationNamesIsOneOfAHost(t *testing.T) {
-	if !slices.Contains(stationperms.Actions(control.StationGroupServices), hostchange.ActionServiceRestart) {
-		t.Errorf("no host knows a group %q that restarts services", control.StationGroupServices)
+	for group, action := range map[string]string{control.StationGroupServices: hostchange.ActionServiceRestart, control.StationGroupProfiles: hostchange.ActionProfileReceive} {
+		if !slices.Contains(stationperms.Actions(group), action) {
+			t.Errorf("no host knows a group %q with %s", group, action)
+		}
 	}
 }
 
@@ -53,10 +56,12 @@ func TestOnlyTheNamedActionsAreInAGroup(t *testing.T) {
 		for _, action := range stationperms.Actions(g) {
 			groupOf[action] = g
 			d, ok := registry.Lookup(action)
-			if !ok || d.WantsSecret {
+			// The input of a profile is its text, which stands beside the order, and it has a proposal of its own kind.
+			isProfile := action == hostproposal.ProfileAction
+			if !ok || d.WantsSecret != isProfile {
 				t.Errorf("%s is no action of the host without a secret input", action)
 			}
-			if slices.Contains(hostproposal.NotProposable(), action) {
+			if slices.Contains(hostproposal.NotProposable(), action) != isProfile {
 				t.Errorf("%s may not even be proposed", action)
 			}
 			if area, _, _ := strings.Cut(action, "."); slices.Contains(accessAreas, area) {

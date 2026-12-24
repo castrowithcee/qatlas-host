@@ -35,6 +35,12 @@ const (
 	textOfferOpen            kittui.TextID = "prop.offer.open"
 	textKeyOfferNext         kittui.TextID = "key.offernext"
 	textOfferDone            kittui.TextID = "prop.offer.done"
+	textOfferRest            kittui.TextID = "prop.offer.rest"
+	textOfferRestView        kittui.TextID = "prop.offer.restview"
+	textAskOfferRest         kittui.TextID = "ask.profileofferrest"
+	textWhatOfferRest        kittui.TextID = "what.profileofferrest"
+	textAskOfferRestRun      kittui.TextID = "ask.profileofferrestrun"
+	textOfferRestDone        kittui.TextID = "prop.offer.restdone"
 	textOfferDoneAll         kittui.TextID = "prop.offer.doneall"
 	textOfferDoneRest        kittui.TextID = "prop.offer.donerest"
 	textOfferNotAssigned     kittui.TextID = "prop.offer.notassigned"
@@ -82,6 +88,12 @@ func profileOfferEnglish() map[kittui.TextID]string {
 		textOfferOpen:            "These differences stay, Qatlas Host has no change for them",
 		textKeyOfferNext:         "next change",
 		textOfferDone:            "The profile is assigned to the layer %s. Matched: %d, failed: %d, open: %d.",
+		textOfferRest:            "The order of the control station %s assigned this profile already and ran what needs no approval. Only the changes that need one are shown. Nothing is assigned again.",
+		textOfferRestView:        "Yes compares the host with the profile through sudo and shows the changes that still need an approval. Nothing is changed before you answer that sheet.",
+		textAskOfferRest:         "Run the ticked changes of the profile that the control station %s assigned to the layer %s?",
+		textWhatOfferRest:        "The changes run one after the other, each with its own entry under Host > Changes. The first that fails ends the run, and what ran before it stays. What does not run stays a difference under Settings > Profiles.",
+		textAskOfferRestRun:      "Run %[3]d changes of the profile that the control station %[1]s assigned to the layer %[2]s, with the initial password you entered?",
+		textOfferRestDone:        "The waiting changes of the layer %s ran. Matched: %d, failed: %d, open: %d.",
 		textOfferDoneAll:         "No difference is left of what this approval showed. Settings > Profiles compares the host again.",
 		textOfferDoneRest:        "What failed or is open stays a difference. Settings > Profiles compares the host again and offers it.",
 		textOfferNotAssigned:     "The profile was not assigned to the layer %s",
@@ -130,6 +142,12 @@ func profileOfferGerman() map[kittui.TextID]string {
 		textOfferOpen:            "Diese Abweichungen bleiben, Qatlas Host hat keine Änderung dafür",
 		textKeyOfferNext:         "nächste Änderung",
 		textOfferDone:            "Das Profil ist der Ebene %s zugewiesen. Angeglichen: %d, gescheitert: %d, offen: %d.",
+		textOfferRest:            "Der Auftrag der Control station %s hat dieses Profil bereits zugewiesen und ausgeführt, was keine Genehmigung braucht. Gezeigt werden nur die Änderungen, die eine brauchen. Zugewiesen wird nichts erneut.",
+		textOfferRestView:        "Ja vergleicht den Host mit sudo mit dem Profil und zeigt die Änderungen, die noch eine Genehmigung brauchen. Vor deiner Antwort auf jenes Blatt ändert sich nichts.",
+		textAskOfferRest:         "Die angehakten Änderungen des Profils ausführen, das die Control station %s der Ebene %s zugewiesen hat?",
+		textWhatOfferRest:        "Die Änderungen laufen nacheinander, jede mit eigenem Eintrag unter Host > Änderungen. Die erste, die scheitert, beendet den Lauf, und was vorher lief, bleibt. Was nicht läuft, bleibt eine Abweichung unter Einstellungen > Profile.",
+		textAskOfferRestRun:      "%[3]d Änderungen des Profils ausführen, das die Control station %[1]s der Ebene %[2]s zugewiesen hat, mit dem eingegebenen Startpasswort?",
+		textOfferRestDone:        "Die wartenden Änderungen der Ebene %s sind gelaufen. Angeglichen: %d, gescheitert: %d, offen: %d.",
 		textOfferDoneAll:         "Von dem, was diese Freigabe zeigte, ist keine Abweichung übrig. Einstellungen > Profile vergleicht den Host neu.",
 		textOfferDoneRest:        "Was gescheitert oder offen ist, bleibt eine Abweichung. Einstellungen > Profile vergleicht den Host neu und bietet sie an.",
 		textOfferNotAssigned:     "Das Profil wurde der Ebene %s nicht zugewiesen",

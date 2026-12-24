@@ -288,7 +288,7 @@ func askDevice(s *station.Station, command string, raw json.RawMessage) (any, er
 		return decoded(raw, func(a control.DeviceProposeArgs) (any, error) { return s.ProposeDevice(a) })
 	case control.ControlDeviceImportCommand:
 		return decoded(raw, func(a control.DeviceImportArgs) (any, error) { return s.ImportDevice(a) })
-	case control.ControlProfileProposeCommand:
+	case control.ControlProfileProposeCommand, control.ControlProfileAssignCommand:
 		return decoded(raw, func(a control.ProfileProposeArgs) (any, error) {
 			format, err := profile.CheckOutgoing(a.Layer, a.Profile)
 			if err != nil {

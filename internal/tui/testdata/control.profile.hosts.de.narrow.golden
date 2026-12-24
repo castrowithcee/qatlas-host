@@ -3,8 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────
   Profil senden                                                                 
                                                                                 
-  Hake die Hosts an, die das Profil bekommen. Jeder bekommt einen eigenen       
-  Vorschlag.                                                                    
+  Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er
+  das erlaubt, sonst bekommt er einen Vorschlag.                                
   1 angehakt                                                                    
                                                                                 
       HOST                 PROFIL                GRUPPE                         

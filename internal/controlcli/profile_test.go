@@ -1,6 +1,7 @@
 package controlcli
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"io"
@@ -9,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
@@ -40,16 +42,28 @@ func proposeTheProfile(t *testing.T, b Backend, stdin string, args ...string) (i
 	return runControl(t, b, stdinOf(stdin), append([]string{"propose", "profile"}, args...)...)
 }
 
-// profileSent returns the profile the station was asked to send, and that it was asked once at most.
+// sentProfile returns what the station was asked about the profile: the request that sends it, else the look. It asserts
+// that there is one look before at most one request that sends.
 func sentProfile(t *testing.T, b fakeBackend) (a control.ProfileProposeArgs, ok bool) {
 	t.Helper()
+	looks, sends := 0, 0
 	for _, line := range *b.asked {
-		if raw, found := strings.CutPrefix(line, control.ControlProfileProposeCommand+" "); found {
-			if err := json.Unmarshal([]byte(raw), &a); err != nil || ok {
-				t.Fatalf("asked %q, %v", *b.asked, err)
-			}
-			ok = true
+		command, raw, _ := strings.Cut(line, " ")
+		if command != control.ControlProfileProposeCommand && command != control.ControlProfileAssignCommand {
+			continue
 		}
+		a = control.ProfileProposeArgs{}
+		if err := json.Unmarshal([]byte(raw), &a); err != nil {
+			t.Fatalf("asked %q, %v", *b.asked, err)
+		}
+		if ok = true; a.Confirm {
+			sends++
+		} else {
+			looks++
+		}
+	}
+	if looks > 1 || sends > 1 || sends > 0 && looks == 0 {
+		t.Fatalf("asked %q", *b.asked)
 	}
 	return a, ok
 }
@@ -188,8 +202,8 @@ func TestEveryOutcomeOfAHostNamesItsNextStepAndIsNotRepeated(t *testing.T) {
 }
 
 func TestALostAnswerOfTheHostServiceSaysThatTheProfileMayHaveArrived(t *testing.T) {
-	b := profileFake(false)
-	b.failures[control.ControlProfileProposeCommand] = errors.New("read the answer: timeout")
+	// Only the request that sends loses its answer; the look before it changes nothing.
+	b := lostSend{profileFake(false, control.ProfileHostReady)}
 	code, _, stderr := proposeTheProfile(t, b, webProfile, "role", "--file", "-", "--host", "a", "--confirm")
 	if code != 1 || !strings.Contains(stderr, "may have got the profile") || !strings.Contains(stderr, "qhost control proposals") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
@@ -198,6 +212,16 @@ func TestALostAnswerOfTheHostServiceSaysThatTheProfileMayHaveArrived(t *testing.
 	if code, _, stderr = proposeTheProfile(t, b, webProfile, "role", "--file", "-", "--group", "Friends", "--confirm"); code != 2 || !strings.Contains(stderr, "qhost control hosts") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
+}
+
+// lostSend is a station whose answer to the request that sends a profile is lost.
+type lostSend struct{ fakeBackend }
+
+func (f lostSend) Run(ctx context.Context, d time.Duration, command string, args, result any) error {
+	if a, ok := args.(control.ProfileProposeArgs); ok && a.Confirm {
+		return errors.New("read the answer: timeout")
+	}
+	return f.fakeBackend.Run(ctx, d, command, args, result)
 }
 
 func TestTheOwnStationSendsAProfileAndShowsHowItStands(t *testing.T) {

@@ -57,6 +57,9 @@ func normalizeProfileProposal(by string, content json.RawMessage) (any, *control
 	if err := proposals.DecodeStrict(content, &c); err != nil {
 		return nil, proposals.Invalid("the content of the %s proposal is not valid", control.ProposalKindStationProfile)
 	}
+	if c.Order != "" && !orderNumberForm.MatchString(c.Order) {
+		return nil, proposals.Invalid("the content of the %s proposal is not valid", control.ProposalKindStationProfile)
+	}
 	layer, err := profile.ParseLayer(c.Layer)
 	if err != nil {
 		return nil, proposals.Invalid("the layer of a profile is one of base, role and deviation")
@@ -74,6 +77,6 @@ func profileProposal(p control.StationProposal, o proposals.Owned) (control.Stat
 		return p, fmt.Errorf("read the profile of the proposal %s: %w", p.ID, err)
 	}
 	p.Action, p.Args = hostproposal.ProfileAction, []string{c.Layer}
-	p.Profile = &control.StationProfile{Layer: c.Layer, Result: o.Outcome}
+	p.Profile = &control.StationProfile{Layer: c.Layer, Rest: c.Order != "", Result: o.Outcome}
 	return p, nil
 }

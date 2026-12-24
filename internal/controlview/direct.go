@@ -162,7 +162,8 @@ func unsupported(err error) bool {
 
 // actionWords are the actions of the permissions in words; one this version does not know shows as it came.
 var actionWords = map[string]kittui.TextID{actionRestartService: textCtlDoRestartService, actionUpgrade: textCtlDoUpgrade,
-	actionSecurity: textCtlDoSecurity, actionRefresh: textCtlDoRefresh, actionInstall: textCtlDoInstall, actionConfigure: textCtlDoConfigure}
+	actionSecurity: textCtlDoSecurity, actionRefresh: textCtlDoRefresh, actionInstall: textCtlDoInstall, actionConfigure: textCtlDoConfigure,
+	control.ActionStationProfile: textCtlDoProfile}
 
 // controlPermissionLines is the section Permissions: what runs without an approval, and the key an administrator names.
 func (m *View) controlPermissionLines(w int) []string {

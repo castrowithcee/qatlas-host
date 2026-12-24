@@ -3,7 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Profil senden                                                                                                         
                                                                                                                         
-  Hake die Hosts an, die das Profil bekommen. Jeder bekommt einen eigenen Vorschlag.                                    
+  Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er das erlaubt, sonst bekommt er einen    
+  Vorschlag.                                                                                                            
   1 angehakt                                                                                                            
                                                                                                                         
       HOST                 PROFIL                GRUPPE  ZUSTAND                              VERSION                   
@@ -17,7 +18,6 @@
   [ ] far.example.org      möglich               Family  erreichbar                           v0.12.0-rc.5              
   [ ] slow.example.org     möglich               -       erreichbar                           v0.12.0-rc.5              
   [ ] old.example.org      braucht v0.12.0-rc.5  -       erreichbar                           v0.11.0                   
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

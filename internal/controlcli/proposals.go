@@ -71,7 +71,8 @@ func newProposalsCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"expired are proposals nobody decides any more, and unknown is a state this version does not know. Why a change failed is\n" +
 			"shown on that host only. For a profile, action is profile.receive with the layer in args, and once it is approved outcome is\n" +
 			"aligned, partly-aligned with the number of differences that stay open in open_differences, or no-result while that host told no\n" +
-			"numbers." + coupledHelp,
+			"numbers. rest marks the proposal of the changes that waited after a profile was assigned directly: it holds only those and\n" +
+			"assigns nothing." + coupledHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			b, err := env.openCoupled(c, "proposals", host, nil)
@@ -236,10 +237,10 @@ func coupledFailure(b Backend, err error, host string) error {
 	return &cli.Failure{Code: r.code, Message: remote.Message, NextStep: onThisHost(b, r.next), Usage: r.usage, Cause: err}
 }
 
-var coupledColumns = []string{"id", "state", "action", "args", "reason", "submitted", "expires", "decided", "message", "outcome", "open_differences"}
+var coupledColumns = []string{"id", "state", "action", "args", "reason", "submitted", "expires", "decided", "message", "outcome", "open_differences", "rest"}
 
 // listColumns are those of the list, which has proposals for stacks as well.
-var listColumns = []string{"id", "state", "action", "args", "engine", "stack", "reason", "submitted", "expires", "decided", "message", "outcome", "open_differences"}
+var listColumns = []string{"id", "state", "action", "args", "engine", "stack", "reason", "submitted", "expires", "decided", "message", "outcome", "open_differences", "rest"}
 
 func coupledRow(format output.Format, p control.CoupledProposal, reason string) output.Row {
 	args := make([]string, len(p.Args))
@@ -251,7 +252,11 @@ func coupledRow(format output.Format, p control.CoupledProposal, reason string) 
 	if outcome == control.ProfileOutcomeAligned || outcome == control.ProfileOutcomePartly {
 		differences = open
 	}
-	return output.Row{"outcome": outcome, "open_differences": differences, "id": clitext.Text(format, p.ID), "state": clitext.Text(format, p.State), "action": clitext.Text(format, p.Action), "args": clitext.ListValue(format, args, " "),
+	var rest any
+	if p.Profile != nil && p.Profile.Rest {
+		rest = true
+	}
+	return output.Row{"rest": rest, "outcome": outcome, "open_differences": differences, "id": clitext.Text(format, p.ID), "state": clitext.Text(format, p.State), "action": clitext.Text(format, p.Action), "args": clitext.ListValue(format, args, " "),
 		"engine": clitext.Text(format, p.Engine), "stack": clitext.Text(format, p.Stack),
 		"reason": reason, "submitted": clitext.Time(p.Submitted), "expires": clitext.Time(p.Expires), "decided": clitext.Time(p.Decided), "message": clitext.Text(format, p.Message)}
 }

@@ -12,13 +12,13 @@
   kept nowhere. The Changes tab takes the invitation back. The station can also 
   keep the keys of the backups of this host, each encrypted so that only the    
   station reads it. A station that pairs without this stays without them.       
+  profiles: Assign a profile and, as root, match updates, recipes and areas to  
+  it without an approval, also with recipes off. Never admins, SSH or the       
+  firewall.                                                                     
   recipes: Install and set up software from a fixed list, as root. Never with a 
   secret, and no port is opened.                                                
   services: Restart services, except those for access and protection, such as   
   SSH.                                                                          
-  stacks: Restart all stacks of the system engine and update them within their  
-  rule, also later ones. Rootless stacks: an admin with sudo allows them on     
-  their instance.                                                               
-  lines 1-7 of 12                                                               
+  lines 1-7 of 15                                                               
 [ y yes, with sudo ] [ n/esc/enter cancel ] [ ↑/↓ scroll ] [ pgup/pgdown page ] 
 [ k actions ]                                                                   

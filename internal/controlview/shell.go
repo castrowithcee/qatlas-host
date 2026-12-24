@@ -95,6 +95,8 @@ type Command struct {
 	Secret []byte
 	// Live shows what the command says while it runs, for one that takes a while.
 	Live bool
+	// Start, where set, is called when the command starts, after the person confirmed it.
+	Start func()
 	// Done gets what it printed and the error it ended with.
 	Done func(out []byte, err error) tea.Cmd
 }

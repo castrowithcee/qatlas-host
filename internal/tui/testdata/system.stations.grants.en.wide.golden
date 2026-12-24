@@ -6,6 +6,7 @@
                                                                                                                         
   PERMISSION                        STATE        UNTIL                                                                  
   ─────────────────────────────────────────────────────                                                                 
+  profiles                          off          -                                                                      
   recipes                           off          -                                                                      
   services                          off          -                                                                      
   stacks                            off          -                                                                      
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                           9/9
+[ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                         10/10

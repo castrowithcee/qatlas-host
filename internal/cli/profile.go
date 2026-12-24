@@ -96,7 +96,10 @@ func newProfileCommand(program *cobracli.Program, state *notRunning, secrets *re
 }
 
 // profileHost is the access of the building blocks to this host.
-func profileHost() profile.Env {
+func profileHost() profile.Env { return profileHostFor(changeEnv.sudoUID) }
+
+// profileHostFor is profileHost for the person with the UID that actor names, 0 when nobody knows who that is.
+func profileHostFor(actor func() int) profile.Env {
 	e := profilehost.Env(updatesEnv, func() (profilehost.Place, error) {
 		s, _, err := schedule.Read(schedulePaths())
 		if err != nil {
@@ -105,7 +108,7 @@ func profileHost() profile.Env {
 		p := s.HostUpdates()
 		return profilehost.Place{Days: p.Days.Names(), Start: p.Start, Zone: s.Zone}, nil
 	}, deployInstalled, profilehost.Areas{File: areaFile(), Present: deployPresent}, hostEnv.reader,
-		profilehost.SSH{Host: hostchange.DefaultSSHHost, Actor: changeEnv.sudoUID}, profilehost.Firewall{Host: hostchange.DefaultFirewallHost, Look: lookAtFirewall})
+		profilehost.SSH{Host: hostchange.DefaultSSHHost, Actor: actor}, profilehost.Firewall{Host: hostchange.DefaultFirewallHost, Look: lookAtFirewall})
 	e.Root = hostEnv.euid() == 0
 	return e
 }

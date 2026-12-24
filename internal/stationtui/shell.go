@@ -153,6 +153,9 @@ func (s shell) RunCommand(c controlview.Command) tea.Cmd {
 		return nil
 	}
 	s.m.busy = textBusyCommand
+	if c.Start != nil {
+		c.Start()
+	}
 	session := s.m.session
 	return func() tea.Msg {
 		out, err := session.Command(c.Args, c.Secret)

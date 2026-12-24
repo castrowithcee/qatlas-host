@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
@@ -27,9 +29,13 @@ func TestStationRunnerKnowsTheActionsOfItsGroupsOnly(t *testing.T) {
 			t.Errorf("network %v", r.Network)
 		}
 		var want []string
+		if network {
+			// What the run of a profile makes. The setup of a user, a key, SSH or the firewall is not even known here.
+			want = []string{hostchange.ActionAreaOn, hostchange.ActionUpdatesAutoSetup}
+		}
 		for _, g := range stationperms.Groups() {
 			for _, action := range stationperms.Actions(g) {
-				if g != stationperms.GroupStacks && (g == stationperms.GroupUpdates || g == stationperms.GroupRecipes) == network {
+				if g != stationperms.GroupStacks && (g != stationperms.GroupServices) == network {
 					want = append(want, action)
 				}
 			}
@@ -38,5 +44,17 @@ func TestStationRunnerKnowsTheActionsOfItsGroupsOnly(t *testing.T) {
 		if got := r.Changes(nil, "desk").Registry.IDs(); !slices.Equal(got, want) {
 			t.Errorf("network %v: actions %v, want %v", network, got, want)
 		}
+	}
+}
+
+// Without a person behind sudo the hardening of SSH would only be shown, so an administrator with a key stands in.
+func TestTheRunnerComparesForAnAdministratorWhoCouldApprove(t *testing.T) {
+	useHostFixture(t, 0)
+	if got := approvingAdmin(); got != 1000 {
+		t.Errorf("UID %d", got)
+	}
+	hostEnv.accounts = func(bool) *hostadmin.Host { return &hostadmin.Host{} }
+	if got := approvingAdmin(); got != 0 {
+		t.Errorf("UID %d of a host without a readable administrator", got)
 	}
 }

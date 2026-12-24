@@ -209,6 +209,10 @@ func (m *View) askProfileSend() tea.Cmd {
 	}
 	t, u := m.Text(), m.mv
 	hosts := u.prof.ready()
+	if direct := u.prof.direct(); len(direct) > 0 {
+		m.askProfileDirect(direct)
+		return nil
+	}
 	lead := make([]string, 0, maxAskedHosts+1)
 	for i, name := range hosts {
 		if i == maxAskedHosts {
@@ -278,20 +282,25 @@ func (m *View) profileDone(u *moveUI, gen int, res control.ProfileProposeResult,
 			why, _ := m.ctlFailure(err)
 			m.Warn(t.Lookup(textProfFailed) + " " + why + " " + t.Lookup(textProfMayHave))
 		} else {
-			m.Note(t.Lookup(textProfDone, u.prof.got(), len(u.prof.answers)))
+			m.Note(u.prof.sum(t))
 		}
 	}
-	// The open view of a host has a new proposal in its list.
-	return m.readProposals()
+	// The open view of a host has a new proposal or a new direct action in its list.
+	return tea.Batch(m.readProposals(), m.readDirect())
 }
 
-// got is how many hosts have the proposal.
-func (p *profileSend) got() int {
+// count is how many hosts are in state.
+func (p *profileSend) count(state string) int {
 	n := 0
 	for _, h := range p.answers {
-		if h.State == control.ProfileHostSubmitted {
+		if h.State == state {
 			n++
 		}
 	}
 	return n
+}
+
+// got is how many hosts assigned the profile or have the proposal.
+func (p *profileSend) got() int {
+	return p.count(control.ProfileHostSubmitted) + p.count(control.ProfileHostDone)
 }

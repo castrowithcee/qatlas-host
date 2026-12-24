@@ -34,7 +34,10 @@ const stationProfileApplyHelp = "A proposal of the kind station-profile holds a 
 	"process without a terminal to ask at needs it; if anything of it changed, nothing runs, the new state is shown and the\n" +
 	"command fails with state-changed. The initial password of a new administrator is asked before anything changes, twice at a\n" +
 	"terminal, else as one line of standard input. The control station learns only how many changes were made and how many\n" +
-	"differences stay open."
+	"differences stay open.\n\n" +
+	"A proposal that is the rest of a profile comes from an order of the control station, which this host permitted and\n" +
+	"which assigned the profile and ran what needs no approval. It shows and runs only the other changes and assigns nothing.\n" +
+	"It is refused once the layer has another profile or another origin."
 
 // proposingStation refuses a control station that may not propose any more, as root reads it; tests replace it.
 var proposingStation = hostchange.RequireProposingStation
@@ -113,7 +116,7 @@ func stationProfileOf(res control.ProposalShowResult) (profileoffer.Offer, error
 	if err := profile.CheckForeign(layer, content.Profile); err != nil {
 		return refuse(shortText(err.Error()))
 	}
-	return profileoffer.Offer{Proposal: res.ID, Fingerprint: res.Fingerprint, Station: res.Station, Layer: layer, Profile: content.Profile}, nil
+	return profileoffer.Offer{Proposal: res.ID, Fingerprint: res.Fingerprint, Station: res.Station, Layer: layer, Profile: content.Profile, Order: content.Order}, nil
 }
 
 // look works out what the approval does now. It refuses what cannot run now, before anything is shown.
@@ -125,6 +128,10 @@ func (a *profileApproval) look() (profileoffer.Preview, error) {
 		return profileoffer.Preview{}, err
 	}
 	p, err := profileoffer.Look(a.c.Context(), profileoffer.Host{Dir: profileDir(), Env: profileEnvOf(), Registry: changeEnv.registry()}, a.offer)
+	if errors.Is(err, profileoffer.ErrLayerChanged) {
+		return p, &cli.Failure{Code: codeChangeRefused, Message: "refused: " + err.Error() + ", so these changes are out of date", Cause: err,
+			NextStep: rejectProposal(a.o.id)}
+	}
 	if err != nil {
 		return p, &cli.Failure{Code: output.CodeRuntime, Message: "the profile cannot be compared with the host: " + plainText(err.Error()), Cause: err,
 			NextStep: "Fix or remove the profile the message names with 'sudo qhost profile assign' or 'sudo qhost profile unassign', or reject the proposal."}
@@ -148,6 +155,9 @@ func (a *profileApproval) decide(p profileoffer.Preview) error {
 	case !stdinIsTerminal():
 		return usageFailure("there is no terminal to ask; pass --expect-effect with the effect fingerprint of the preview you reviewed. Nothing was applied",
 			"Run 'sudo qhost host apply --proposal "+id+"' without --confirm, review it and pass the effect fingerprint it prints.")
+	}
+	if p.Rest() {
+		return askApproval(a.c, "Run these changes of the assigned profile?")
 	}
 	return askApproval(a.c, "Assign this profile and run the changes?")
 }
@@ -216,7 +226,7 @@ func runningSteps(p profileoffer.Preview, states []profileoffer.State) []profile
 	return steps
 }
 
-// run takes the approval, assigns the profile, runs the steps and tells the host service what became of it.
+// run takes the approval, assigns the profile unless it is a rest, runs the steps and tells the host service what became of it.
 func (a *profileApproval) run(p profileoffer.Preview, states []profileoffer.State, steps []profile.Step, inputs [][]byte) error {
 	journal, err := changeEnv.openJournal()
 	if err != nil {
@@ -230,13 +240,16 @@ func (a *profileApproval) run(p profileoffer.Preview, states []profileoffer.Stat
 	ctx, stop := handoverInterrupt(a.c.Context())
 	defer stop()
 	runner := changeEnv.liveRunner(journal, a.c.ErrOrStderr())
-	assigned := profilehost.RunSteps(context.WithoutCancel(ctx), runner, []profile.Step{p.Assign.Step}, [][]byte{[]byte(p.Profile)}, 0, func(profile.Step) {})[0]
-	if assigned.Result != hostchange.ResultApplied {
-		a.report(control.ProposalResultArgs{Message: assigned.Problem})
-		if err := a.rows(p, states, assigned, nil); err != nil {
-			return err
+	var assigned profilehost.StepResult
+	if !p.Rest() {
+		assigned = profilehost.RunSteps(context.WithoutCancel(ctx), runner, []profile.Step{p.Assign.Step}, [][]byte{[]byte(p.Profile)}, 0, func(profile.Step) {})[0]
+		if assigned.Result != hostchange.ResultApplied {
+			a.report(control.ProposalResultArgs{Message: assigned.Problem})
+			if err := a.rows(p, states, assigned, nil); err != nil {
+				return err
+			}
+			return changeFailed(errors.New("the profile was not assigned: " + assigned.Problem))
 		}
-		return changeFailed(errors.New("the profile was not assigned: " + assigned.Problem))
 	}
 	a.report(control.ProposalResultArgs{Applied: true})
 	results := profilehost.RunSteps(ctx, runner, steps, inputs, 0, func(s profile.Step) { showStepPort(a.c.ErrOrStderr(), s) })

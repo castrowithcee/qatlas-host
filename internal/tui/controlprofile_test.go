@@ -307,3 +307,43 @@ func TestControlProfileGoldens(t *testing.T) {
 		}
 	}
 }
+
+// A host that was shown as direct assigns the profile through the command, one that was shown as proposal stays one.
+func TestAProfileIsAssignedDirectlyWherePermitted(t *testing.T) {
+	h := demoProfileHosts()
+	direct := control.ProfileHost{State: control.ProfileHostReady, Way: control.ProfileWayDirect}
+	h.profiles.before = map[string]control.ProfileHost{"web.example.org": direct,
+		"spare.example.org": {State: control.ProfileHostReady, Way: control.ProfileWayProposal},
+		"far.example.org":   {State: control.ProfileHostNotReached, Code: control.CodeCoupledUnreachable}}
+	m := movesModel(t, i18n.English, h, wideWidth, 60, profileToPreview...)
+	contains(t, m, "web.example.org: assigns the profile directly", "spare.example.org: takes the profile as a proposal", "Directly means")
+	root := &fakeRoot{report: `{"layer":"role","hosts":[` +
+		`{"name":"web.example.org","state":"done","way":"direct","id":"h-0123456789abcdef","aligned":2,"waiting":3,"open":0,"number":"7","reason":""},` +
+		`{"name":"spare.example.org","state":"submitted","way":"proposal","id":"hp-8","reason":""}]}`}
+	m.root = root.hook()
+	send(m, "enter")
+	contains(t, m, "Assigned directly: 1. As a proposal: 1.", "web.example.org: directly", "spare.example.org: as a proposal", "--direct=web.example.org")
+	send(m, "y")
+	want := []string{"control", "propose", "profile", "role", "--file=-", "--host=web.example.org", "--direct=web.example.org",
+		"--host=spare.example.org", "--confirm", "--output", "json"}
+	if len(root.reqs) == 0 || !slices.Equal(root.reqs[len(root.reqs)-1].Args, want) || string(root.stdins[len(root.stdins)-1]) != h.profiles.asked[0].Profile || len(h.profiles.sent) != 0 {
+		t.Fatalf("requests %+v, sent %+v", root.reqs, h.profiles.sent)
+	}
+	contains(t, m, "Hosts that assigned the profile directly: 1, hosts with the proposal: 1, of 3.", "web.example.org: assigned directly",
+		"Matched directly: 2, waiting for an approval: 3, still open: 0.", "The waiting changes are the proposal h-0123456789abcdef.", "spare.example.org: has the proposal hp-8")
+}
+
+func TestAProfileCommandWithoutAnAnswerIsNotSentAgain(t *testing.T) {
+	h := demoProfileHosts()
+	h.profiles.before = map[string]control.ProfileHost{"web.example.org": {State: control.ProfileHostReady, Way: control.ProfileWayDirect}}
+	m := movesModel(t, i18n.English, h, wideWidth, 60, profileToPreview...)
+	root := &fakeRoot{runErr: errors.New("exit status 1")}
+	m.root = root.hook()
+	send(m, "enter", "y")
+	contains(t, m, "The hosts may have the profile already.")
+	ran := len(root.reqs)
+	send(m, "enter", "R")
+	if len(root.reqs) != ran || len(h.profiles.sent) != 0 {
+		t.Fatalf("sent again: %+v", root.reqs)
+	}
+}

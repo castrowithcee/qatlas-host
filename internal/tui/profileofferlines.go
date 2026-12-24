@@ -23,12 +23,19 @@ func (m *Model) offerLines(o *profileOffer, picks *sheetPicks, width int) []stri
 		lines = append(m.wrapped(detailMargin, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(textOfferChanged), width), "")
 	}
 	lines = append(lines, m.reasonLines(o.info.Reason, width)...)
+	if p.Rest() {
+		lines = append(lines, append(m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textOfferRest, p.Station), width), "")...)
+	}
 	lines = append(lines, m.offeredText(p.Layer, p.Profile, width)...)
-	lines = append(append(lines, ""), m.replacedLines(p, width)...)
+	if !p.Rest() {
+		lines = append(append(lines, ""), m.replacedLines(p, width)...)
+	}
 	lines = append(append(lines, ""), m.wantedLines(p, width)...)
-	lines = append(lines, "", m.heading(textOfferAssign, width))
-	lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, p.Assign.Sentence, width)...)
-	lines = append(lines, m.offerCommands(p.Assign, width)...)
+	if !p.Rest() {
+		lines = append(lines, "", m.heading(textOfferAssign, width))
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, p.Assign.Sentence, width)...)
+		lines = append(lines, m.offerCommands(p.Assign, width)...)
+	}
 	lines = append(lines, "", m.heading(textOfferChanges, width))
 	if picks == nil {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textOfferNoChange), width)...)

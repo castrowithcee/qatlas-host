@@ -73,6 +73,23 @@ const (
 	textProfMayHave     kittui.TextID = "ctlprof.mayhave"
 
 	textProfReady       kittui.TextID = "ctlprof.host.ready"
+	textProfReadyDirect kittui.TextID = "ctlprof.host.readydirect"
+	textProfDirectMeans kittui.TextID = "ctlprof.direct.means"
+	textAskProfDirect   kittui.TextID = "ask.ctlprofiledirect"
+	textProfWayDirect   kittui.TextID = "ctlprof.direct.way"
+	textProfWayProposal kittui.TextID = "ctlprof.direct.proposalway"
+	textProfDoneDirect  kittui.TextID = "ctlprof.done.direct"
+	textProfRanDone     kittui.TextID = "ctlprof.ran.done"
+	textProfRanRunning  kittui.TextID = "ctlprof.ran.running"
+	textProfRanFailed   kittui.TextID = "ctlprof.ran.failed"
+	textProfRanCounts   kittui.TextID = "ctlprof.ran.counts"
+	textProfRanWaiting  kittui.TextID = "ctlprof.ran.waiting"
+	textProfRanNoID     kittui.TextID = "ctlprof.ran.noid"
+	textProfRanReview   kittui.TextID = "ctlprof.ran.review"
+	textProfRanAsk      kittui.TextID = "ctlprof.ran.ask"
+	textCtlKindRest     kittui.TextID = "ctlp.kind.profilerest"
+	textProfRestNote    kittui.TextID = "ctlp.rest.note"
+	textCtlDoProfile    kittui.TextID = "ctld.do.profile"
 	textProfSubmitted   kittui.TextID = "ctlprof.host.submitted"
 	textProfHostRefused kittui.TextID = "ctlprof.host.refused"
 	textProfNotReached  kittui.TextID = "ctlprof.host.notreached"
@@ -114,15 +131,16 @@ var profileTexts = map[kittui.TextID]tuiparts.Pair{
 	textProfLayerDeviation: {"Deviation", "Abweichung"},
 
 	textProfHostsTitle: {"Send a profile", "Profil senden"},
-	textProfHostsNote:  {"Tick the hosts that get the profile. Each one gets a proposal of its own.", "Hake die Hosts an, die das Profil bekommen. Jeder bekommt einen eigenen Vorschlag."},
-	textProfAllHosts:   {"All that take a profile", "Alle, die ein Profil annehmen"},
-	textProfGroup:      {"Group %s", "Gruppe %s"},
-	textProfTickOne:    {"Tick at least one host first.", "Hake zuerst mindestens einen Host an."},
-	textProfReadRole:   {"This station only has the role read there. A profile needs the role propose.", "Diese Leitstelle hat dort nur die Rolle lesen. Ein Profil braucht die Rolle anfragen."},
-	textColProfile:     {"Profile", "Profil"},
-	textColProfFrom:    {"From", "Quelle"},
-	textColProfLayer:   {"Layer", "Ebene"},
-	textColProfNote:    {"About", "Beschreibung"},
+	textProfHostsNote: {"Tick the hosts that get the profile. A host assigns it directly where it permits that, else it gets a proposal.",
+		"Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er das erlaubt, sonst bekommt er einen Vorschlag."},
+	textProfAllHosts: {"All that take a profile", "Alle, die ein Profil annehmen"},
+	textProfGroup:    {"Group %s", "Gruppe %s"},
+	textProfTickOne:  {"Tick at least one host first.", "Hake zuerst mindestens einen Host an."},
+	textProfReadRole: {"This station only has the role read there. A profile needs the role propose.", "Diese Leitstelle hat dort nur die Rolle lesen. Ein Profil braucht die Rolle anfragen."},
+	textColProfile:   {"Profile", "Profil"},
+	textColProfFrom:  {"From", "Quelle"},
+	textColProfLayer: {"Layer", "Ebene"},
+	textColProfNote:  {"About", "Beschreibung"},
 
 	textProfPickTitle:   {"Choose the profile. Ticked hosts: %d", "Profil wählen. Angehakte Hosts: %d"},
 	textProfPickNote:    {"You see its text before anything is sent.", "Du siehst seinen Inhalt, bevor etwas gesendet wird."},
@@ -154,7 +172,25 @@ var profileTexts = map[kittui.TextID]tuiparts.Pair{
 	textProfFailed:      {"The profile could not be sent.", "Das Profil ließ sich nicht senden."},
 	textProfMayHave:     {"The hosts may have the profile already. Look at the proposals of each host before you send it again.", "Die Hosts können das Profil schon haben. Sieh dir die Vorschläge jedes Hosts an, bevor du es noch einmal sendest."},
 
-	textProfReady:       {"takes the profile", "nimmt das Profil an"},
+	textProfReady:       {"takes the profile as a proposal", "nimmt das Profil als Vorschlag an"},
+	textProfReadyDirect: {"assigns the profile directly, without an approval", "weist das Profil direkt zu, ohne Genehmigung"},
+	textProfDirectMeans: {"Directly means: the host assigns the profile and matches updates, recipes and areas to it without an approval, also where it does not permit the group recipes. Administrators, SSH, the firewall and every other change wait for an approval there.",
+		"Direkt heißt: Der Host weist das Profil zu und gleicht Updates, Recipes und Bereiche ohne Genehmigung an, auch wo er die Gruppe recipes nicht erlaubt. Admins, SSH, die Firewall und jede andere Änderung warten dort auf eine Genehmigung."},
+	textAskProfDirect:   {"Send the profile %s for the layer %s? Assigned directly: %d. As a proposal: %d.", "Das Profil %s für die Ebene %s senden? Direkt zugewiesen: %d. Als Vorschlag: %d."},
+	textProfWayDirect:   {"%s: directly", "%s: direkt"},
+	textProfWayProposal: {"%s: as a proposal", "%s: als Vorschlag"},
+	textProfDoneDirect:  {"Hosts that assigned the profile directly: %d, hosts with the proposal: %d, of %d.", "Hosts mit direkt zugewiesenem Profil: %d, mit dem Vorschlag: %d, von %d."},
+	textProfRanDone:     {"assigned directly", "direkt zugewiesen"},
+	textProfRanRunning:  {"still running", "läuft noch"},
+	textProfRanFailed:   {"failed", "fehlgeschlagen"},
+	textProfRanCounts:   {"Matched directly: %d, waiting for an approval: %d, still open: %d.", "Direkt angeglichen: %d, wartet auf Freigabe: %d, offen: %d."},
+	textProfRanWaiting:  {"The waiting changes are the proposal %s.", "Die wartenden Änderungen sind der Vorschlag %s."},
+	textProfRanNoID:     {"The host lists no proposal for the waiting changes yet.", "Der Host listet für die wartenden Änderungen noch keinen Vorschlag."},
+	textProfRanReview:   {"An administrator of that host reviews and applies the waiting changes there.", "Ein Admin jenes Hosts prüft die wartenden Änderungen dort und übernimmt sie."},
+	textProfRanAsk:      {"Do not send it again before you know. The view of that host lists the direct actions.", "Sende es nicht erneut, bevor du es weißt. Die Ansicht jenes Hosts listet die direkten Aktionen."},
+	textCtlKindRest:     {"Rest of a profile for the layer %s", "Rest eines Profils für die Ebene %s"},
+	textProfRestNote:    {"The profile is assigned. This proposal holds only the changes that wait for an approval.", "Das Profil ist zugewiesen. Dieser Vorschlag enthält nur die Änderungen, die auf eine Freigabe warten."},
+	textCtlDoProfile:    {"assign profiles", "Profile zuweisen"},
 	textProfSubmitted:   {"has the proposal %s", "hat den Vorschlag %s"},
 	textProfHostRefused: {"refused", "abgewiesen"},
 	textProfNotReached:  {"not reached", "nicht erreicht"},

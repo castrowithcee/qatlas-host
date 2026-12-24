@@ -42,16 +42,30 @@ type StepResult struct {
 // step that does not stand, at one with a deadline and before the next one once ctx is done; a step that runs goes to its
 // end.
 func RunSteps(ctx context.Context, r *hostchange.Runner, steps []profile.Step, inputs [][]byte, revertAfter time.Duration, before func(profile.Step)) []StepResult {
+	return runSteps(ctx, r, steps, revertAfter, func(i int, s profile.Step) (hostchange.Result, error) {
+		before(s)
+		return r.Apply(context.WithoutCancel(ctx), s.Action, s.Args, inputs[i])
+	})
+}
+
+// RunStepsHeld is RunSteps for a caller that holds the lock of the journal, with steps that take no input. A step that
+// runs is broken off with ctx.
+func RunStepsHeld(ctx context.Context, r *hostchange.Runner, steps []profile.Step) []StepResult {
+	return runSteps(ctx, r, steps, 0, func(_ int, s profile.Step) (hostchange.Result, error) {
+		return r.ApplyHeld(ctx, s.Action, s.Args, nil)
+	})
+}
+
+func runSteps(ctx context.Context, r *hostchange.Runner, steps []profile.Step, revertAfter time.Duration, apply func(int, profile.Step) (hostchange.Result, error)) []StepResult {
 	var out []StepResult
 	for i, s := range steps {
 		if ctx.Err() != nil {
 			break
 		}
-		before(s)
 		plan, _ := Describe(r.Registry, s) // Apply reports why a step cannot be planned
 		r.RevertAfter = StepDeadline(plan, revertAfter)
 		done := StepResult{Step: s, Result: hostchange.ResultFailed}
-		if res, err := r.Apply(context.WithoutCancel(ctx), s.Action, s.Args, inputs[i]); err != nil {
+		if res, err := apply(i, s); err != nil {
 			done.Problem = err.Error()
 		} else {
 			done.Entry = res.Entry

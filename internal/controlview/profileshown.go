@@ -69,6 +69,9 @@ func (m *View) profilePreviewLines(width int) []string {
 	if !u.loading && len(p.answers) > 0 && len(p.ready()) == 0 {
 		out = m.say(out, detailIndent, kittui.StyleWarn, t.Lookup(textProfNobody), width)
 	}
+	if !u.loading && len(p.direct()) > 0 {
+		out = m.say(out, detailIndent, kittui.StyleWarn, t.Lookup(textProfDirectMeans), width)
+	}
 	out = m.section(out, textHeadProfText, width)
 	return append(m.say(out, detailIndent, kittui.StyleText, strings.TrimRight(strings.ReplaceAll(p.text, "\t", "    "), "\r\n"), width), "")
 }
@@ -88,16 +91,23 @@ func (m *View) profileResultLines(width int) []string {
 	case u.loading:
 		return m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textProfSending, len(p.ready())), width)
 	case u.err != nil:
-		out = m.profileFailure(out, width)
+		var command profileCommandFailed
+		if errors.As(u.err, &command) {
+			out = m.say(out, detailMargin, kittui.StyleFail, command.Error(), width)
+		} else {
+			out = m.profileFailure(out, width)
+		}
 		if !nothingSent(u.err) {
 			out = m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textProfMayHave), width)
 		}
 		return out
 	}
-	out = m.say(out, detailMargin, kittui.StyleText, t.Lookup(textProfDone, p.got(), len(p.answers)), width)
+	out = m.say(out, detailMargin, kittui.StyleText, p.sum(t), width)
 	out = m.profileHostLines(append(out, ""), width)
-	out = m.say(append(out, ""), detailMargin, kittui.StyleHint, t.Lookup(textProfDoneNote), width)
-	if p.got() < len(p.answers) {
+	if p.count(control.ProfileHostSubmitted) > 0 {
+		out = m.say(append(out, ""), detailMargin, kittui.StyleHint, t.Lookup(textProfDoneNote), width)
+	}
+	if p.resendable() {
 		out = m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textProfAgain), width)
 	}
 	return out
@@ -126,11 +136,18 @@ func (m *View) profileHostLines(out []string, width int) []string {
 
 func (m *View) profileHostWords(h control.ProfileHost) (word string, tone kittui.TextStyle, why, next string) {
 	t := m.Text()
+	if h.Way == control.ProfileWayDirect && h.State != control.ProfileHostReady && orderedState(h.State) {
+		return m.profileRanWords(h)
+	}
 	switch h.State {
 	case control.ProfileHostReady:
+		if h.Way == control.ProfileWayDirect {
+			return t.Lookup(textProfReadyDirect), kittui.StyleWarn, "", ""
+		}
 		return t.Lookup(textProfReady), kittui.StyleOK, "", ""
 	case control.ProfileHostSubmitted:
-		return t.Lookup(textProfSubmitted, kittui.Escape(h.ID)), kittui.StyleOK, "", ""
+		// Message says why a host shown as direct got the proposal.
+		return t.Lookup(textProfSubmitted, kittui.Escape(h.ID)), kittui.StyleOK, kittui.Escape(h.Message), ""
 	case control.ProfileHostTooOld:
 		return t.Lookup(textMoveCellTooOld, kittui.Escape(h.NeedsVersion)), kittui.StyleWarn, t.Lookup(textProfTooOld, kittui.Escape(h.NeedsVersion)), t.Lookup(textProfTooOldNext)
 	case control.ProfileHostFormat:

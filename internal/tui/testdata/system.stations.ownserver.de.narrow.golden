@@ -13,12 +13,12 @@
   Der Reiter Änderungen nimmt die Einladung zurück. Die Leitstelle kann außerdem
   die Schlüssel der Backups dieses Hosts verwahren, jeden so verschlüsselt, dass
   nur sie ihn liest. Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.      
+  profiles: Ein Profil zuweisen und Updates, Rezepte und Bereiche mit           
+  root-Rechten ohne Freigabe daran angleichen, auch wenn recipes aus ist. Nie   
+  Admins, SSH oder Firewall.                                                    
   recipes: Software aus einer festen Liste mit root-Rechten installieren und    
   einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.                 
   services: Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.   
-  stacks: Alle Stacks der System-Engine neu starten und nach ihrer Regel        
-  aktualisieren, auch spätere. Rootless Stacks erlaubt ein Admin mit sudo auf   
-  ihrer Instanz.                                                                
-  Zeilen 1-6 von 11                                                             
+  Zeilen 1-6 von 14                                                             
 [ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ ↑/↓ Scrollen ]                   
 [ pgup/pgdown Seite ] [ k Aktionen ]                                            

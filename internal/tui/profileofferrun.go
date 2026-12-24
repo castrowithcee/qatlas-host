@@ -63,8 +63,12 @@ func (m *Model) submitOfferPassword(f *settingsForm, v map[kittui.FieldID]kittui
 		return nil
 	}
 	t := m.text
-	m.askCommands(textTitleOfferApprove, t.Lookup(textAskOfferRun, o.shown.Station, m.layerLabel(o.shown.Layer), len(o.running())),
-		t.Lookup(textWhatOffer), false, o.givesAccess(), nil, []string{sudoCommand(o.args())},
+	ask, what := textAskOfferRun, textWhatOffer
+	if o.shown.Rest() {
+		ask, what = textAskOfferRestRun, textWhatOfferRest
+	}
+	m.askCommands(textTitleOfferApprove, t.Lookup(ask, o.shown.Station, m.layerLabel(o.shown.Layer), len(o.running())),
+		t.Lookup(what), false, o.givesAccess(), nil, []string{sudoCommand(o.args())},
 		func() tea.Cmd { return m.startProfileOffer(o, password) }, func() { clear(password) })
 	m.dropForm()
 	return nil
@@ -101,7 +105,8 @@ type offerRow struct {
 // so nothing ran.
 func (m *Model) profileOfferRan(o *profileOffer, r sudoRun) tea.Cmd {
 	var rows []offerRow
-	if r.decode(&rows) && len(rows) > 0 {
+	// A rest without any change left has no row.
+	if r.decode(&rows) && (len(rows) > 0 || o.shown.Rest()) {
 		m.decided()
 		m.showOfferResult(o, rows)
 		return m.afterProfileOffer()
@@ -143,8 +148,11 @@ func (m *Model) showOfferResult(o *profileOffer, rows []offerRow) {
 		}
 	}
 	md := &modal{question: t.Lookup(textOfferDone, m.layerLabel(o.shown.Layer), matched, failed, open), consequence: t.Lookup(textOfferDoneRest)}
+	if o.shown.Rest() {
+		md.question = t.Lookup(textOfferRestDone, m.layerLabel(o.shown.Layer), matched, failed, open)
+	}
 	switch {
-	case byChange[0].Result != hostchange.ResultApplied:
+	case !o.shown.Rest() && byChange[0].Result != hostchange.ResultApplied:
 		md.question, md.consequence = t.Lookup(textOfferNotAssigned, m.layerLabel(o.shown.Layer)), t.Lookup(textOfferNotAssignedNote)
 	case failed+open == 0:
 		md.consequence = t.Lookup(textOfferDoneAll)

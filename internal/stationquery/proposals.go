@@ -183,7 +183,7 @@ func readStationProfile(p *control.StationProfile) *control.StationProfile {
 	if p == nil || !slices.Contains([]string{"base", "role", "deviation"}, p.Layer) {
 		return nil
 	}
-	out := &control.StationProfile{Layer: p.Layer}
+	out := &control.StationProfile{Layer: p.Layer, Rest: p.Rest}
 	if p.Result != nil && p.Result.Plausible() {
 		out.Result = p.Result
 	}

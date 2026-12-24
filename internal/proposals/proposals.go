@@ -36,9 +36,9 @@ const (
 	maxTextChars = 300
 	// recordSchema is the format number of a proposal file. Format 2 adds the reason of a proposal and lets a
 	// stack-settings proposal name only the sections it changes, format 3 adds the control station that submitted a
-	// proposal, format 4 adds the outcome of the run of a profile. Only a record with an outcome is written as 4, so
-	// every other one stays readable for a program of format 3.
-	recordSchema = 4
+	// proposal, format 4 adds the outcome of the run of a profile, format 5 the rest of a profile that an order assigned.
+	// Only a record with one is written as 4 or 5, so every other one stays readable for a program of format 3.
+	recordSchema = 5
 )
 
 // prefixRe is the form of an id prefix: lower-case letters and a dash.

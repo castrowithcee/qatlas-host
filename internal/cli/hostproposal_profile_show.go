@@ -29,8 +29,13 @@ func (a *profileApproval) show(p profileoffer.Preview, states []profileoffer.Sta
 		_, _ = fmt.Fprintf(w, "  Reason, as text of the submitter: %s\n", plainText(info.Reason))
 	}
 	showWantedProfile(w, p)
-	_, _ = fmt.Fprintf(w, "\nAssign the profile, %s. This runs first and cannot be left out.\n", p.Assign.Action)
-	showChangePlan(w, p.Assign.Plan, false)
+	if p.Rest() {
+		_, _ = fmt.Fprintf(w, "\nThe order of the control station %s assigned this profile already and ran what needs no approval. Only the\n"+
+			"changes that need one are below. Nothing is assigned again.\n", plainText(p.Station))
+	} else {
+		_, _ = fmt.Fprintf(w, "\nAssign the profile, %s. This runs first and cannot be left out.\n", p.Assign.Action)
+		showChangePlan(w, p.Assign.Plan, false)
+	}
 
 	steps := runningSteps(p, states)
 	changes := make([][]string, len(steps))
@@ -61,9 +66,14 @@ func (a *profileApproval) show(p profileoffer.Preview, states []profileoffer.Sta
 
 // showWantedProfile prints the profile, the one it replaces and the wanted state of the host with it.
 func showWantedProfile(w io.Writer, p profileoffer.Preview) {
-	_, _ = fmt.Fprintf(w, "\nThe proposed profile for the layer %s, word for word:\n", p.Layer)
+	title := "proposed"
+	if p.Rest() {
+		title = "assigned"
+	}
+	_, _ = fmt.Fprintf(w, "\nThe %s profile for the layer %s, word for word:\n", title, p.Layer)
 	clitext.QuoteLines(w, strings.Split(strings.TrimSuffix(p.Profile, "\n"), "\n"))
 	switch r := p.Replaces; {
+	case p.Rest():
 	case r == nil:
 		_, _ = fmt.Fprintf(w, "\nThe layer %s has no profile yet.\n", p.Layer)
 	case len(r.Diff) == 0:
@@ -123,7 +133,10 @@ func (a *profileApproval) rows(p profileoffer.Preview, states []profileoffer.Sta
 		return output.Row{"change": c.Number, "block": c.Block, "action": c.Action, "result": r.Result, "journal_id": r.Entry.ID,
 			"error": text(a.program.Format(), r.Problem), "revert_at": timeField(r.Entry.RevertAt)}
 	}
-	rows := []output.Row{row(p.Assign, assigned)}
+	rows := []output.Row{}
+	if !p.Rest() {
+		rows = append(rows, row(p.Assign, assigned))
+	}
 	for i, c := range p.Changes {
 		r := profilehost.StepResult{Result: map[profileoffer.State]string{profileoffer.LeftOut: resultLeftOut, profileoffer.Waits: resultWaits,
 			profileoffer.Runs: resultNotReached}[states[i]]}
@@ -152,8 +165,13 @@ func stationProfileFields(res control.ProposalShowResult) []output.Field {
 	if res.Kind != control.ProposalKindStationProfile {
 		return nil
 	}
+	warning := "approving this assigns a profile and changes the host, also who gets into it; see every change first"
+	var content control.ProposalStationProfile
+	if json.Unmarshal(res.Content, &content) == nil && content.Order != "" {
+		warning = "this is what an order for a profile left waiting; approving changes the host, also who gets into it; see every change first"
+	}
 	return []output.Field{
-		{Name: "warning", Value: "approving this assigns a profile and changes the host, also who gets into it; see every change first"},
+		{Name: "warning", Value: warning},
 		{Name: "full_effect", Value: "sudo qhost host apply --proposal " + plainText(res.ID)},
 	}
 }

@@ -6,19 +6,19 @@
                                                                                 
   BERECHTIGUNG  ZUSTAND  BIS                                                    
   ──────────────────────────                                                    
-> recipes       aus      -                                                      
+> profiles      aus      -                                                      
+  recipes       aus      -                                                      
   services      aus      -                                                      
   stacks        aus      -                                                      
   updates       aus      -                                                      
   Zugang        nie      -                                                      
                                                                                 
-    Software aus einer festen Liste mit root-Rechten installieren und           
-    einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.               
+    Ein Profil zuweisen und Updates, Rezepte und Bereiche mit root-Rechten ohne 
+    Freigabe daran angleichen, auch wenn recipes aus ist. Nie Admins, SSH oder  
+    Firewall.                                                                   
                                                                                 
   Ohne Freigabe ausgeführt                                                      
     2026-10-27 08:15  service.restart  erledigt                                 
     2026-10-26 08:15  service.restart  unklar                                   
-                                                                                
-                                                                                
 [ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]   
-[ ? Hilfe ] [ k Aktionen ]                                                   1/5
+[ ? Hilfe ] [ k Aktionen ]                                                   1/6
