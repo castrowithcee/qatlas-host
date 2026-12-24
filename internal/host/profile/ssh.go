@@ -55,9 +55,17 @@ func sshNeed(want *yaml.Node, have any) (SSHNeed, error) {
 	if !ok {
 		return SSHNeed{}, errors.New("no access to the SSH server")
 	}
+	w, err := wantedSSH(want)
+	if err != nil {
+		return SSHNeed{}, err
+	}
+	return plan(w)
+}
+
+func wantedSSH(want *yaml.Node) (SSHWant, error) {
 	m, probs := fields(want, "harden", "port")
 	if m == nil || len(append(probs, (sshBlock{}).Validate(want, Options{})...)) > 0 {
-		return SSHNeed{}, errors.New("the entry ssh of the profile does not fit the format")
+		return SSHWant{}, errors.New("the entry ssh of the profile does not fit the format")
 	}
 	var w SSHWant
 	if h, ok := m["harden"]; ok {
@@ -68,7 +76,7 @@ func sshNeed(want *yaml.Node, have any) (SSHNeed, error) {
 		w.Random = p.Value == PortRandom
 		w.Port, _ = intOf(p)
 	}
-	return plan(w)
+	return w, nil
 }
 
 // readable reports a host whose SSH cannot be compared, so that it is neither a match nor a difference.

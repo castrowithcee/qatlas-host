@@ -10,9 +10,9 @@ import (
 // StatusNeedsRoot means the state of the host can be read only as root, and the comparison ran without it.
 const StatusNeedsRoot Status = "needs-root"
 
-// RootReader is a Planner whose Read needs root. The host service never compares such a block; a person does with sudo.
+// RootReader is a Block whose Read needs root. The host service never compares such a block; a person does with sudo.
 type RootReader interface {
-	Planner
+	Block
 	ReadsAsRoot()
 }
 
@@ -33,18 +33,25 @@ func CompareWanted(ctx context.Context, eff Effective, e Env) []Drift {
 }
 
 func compareWanted(ctx context.Context, eff Effective, e Env, known []Block) []Drift {
+	for _, s := range eff.Blocks {
+		var entry yaml.Node
+		if s.Block == (sshBlock{}).Name() && entry.Encode(s.Value) == nil {
+			e.ssh, _ = wantedSSH(&entry)
+		}
+	}
 	out := make([]Drift, 0, len(eff.Blocks))
 	for _, s := range eff.Blocks {
-		d := Drift{Block: s.Block, Layer: s.Layer, Status: StatusUnsupported, Message: "qhost cannot compare this building block yet"}
-		if p, ok := plannerOf(s.Block, known); ok {
-			compareBlock(ctx, e, p, s.Value, &d)
+		// Merge takes the entries of known blocks only.
+		if b, ok := blockOf(s.Block, known); ok {
+			d := Drift{Block: s.Block, Layer: s.Layer}
+			compareBlock(ctx, e, b, s.Value, &d)
+			out = append(out, d)
 		}
-		out = append(out, d)
 	}
 	return out
 }
 
-func compareBlock(ctx context.Context, e Env, p Planner, value any, d *Drift) {
+func compareBlock(ctx context.Context, e Env, p Block, value any, d *Drift) {
 	if _, ok := p.(RootReader); ok && !e.Root {
 		d.Status, d.Message = StatusNeedsRoot, "only root can read this; run 'sudo qhost profile compare'"
 		return
@@ -63,14 +70,24 @@ func compareBlock(ctx context.Context, e Env, p Planner, value any, d *Drift) {
 		return
 	}
 	diff := p.Compare(&want, have)
-	if len(diff) == 0 {
-		d.Status, d.Message = StatusFits, "fits"
+	if d.Status, d.Message = outcome(p, diff, &want, have); d.Status == StatusFits {
 		return
 	}
-	d.Status, d.Message = StatusDiffers, join(diff)
 	if d.Steps, err = p.Plan(ctx, e, &want, have); err != nil {
 		d.Steps, d.Message = nil, d.Message+"; the change cannot be planned: "+err.Error()
 	}
+}
+
+// outcome is the status and the message of a comparison: "fits" or the differences, then what the block notes besides.
+func outcome(p Block, diff []string, want *yaml.Node, have any) (Status, string) {
+	status := StatusDiffers
+	if len(diff) == 0 {
+		status, diff = StatusFits, []string{string(StatusFits)}
+	}
+	if n, ok := p.(noter); ok {
+		diff = append(diff, n.notes(want, have)...)
+	}
+	return status, join(diff)
 }
 
 // ErrNoBlock marks a building block that the wanted state does not hold.

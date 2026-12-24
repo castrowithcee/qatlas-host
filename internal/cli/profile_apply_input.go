@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -38,6 +39,35 @@ func showStepInput(w io.Writer, s profile.Step) {
 	if s.Password {
 		_, _ = fmt.Fprintf(w, "The initial password of %s is asked when the step runs.\n", s.Args[0])
 	}
+	showStepPort(w, s)
+}
+
+// showStepPort names what is known of a port before its step closes it. The reason and the programs are quoted, since
+// they come from others.
+func showStepPort(w io.Writer, s profile.Step) {
+	if s.Port == nil {
+		return
+	}
+	reason, listening := "no reason in the firewall", "nothing seen listening"
+	if s.Port.Reason != "" {
+		reason = fmt.Sprintf("reason %q", s.Port.Reason)
+	}
+	if len(s.Port.Listening) > 0 {
+		listening = fmt.Sprintf("listening %q", strings.Join(s.Port.Listening, ", "))
+	}
+	_, _ = fmt.Fprintf(w, "Port %s (%s) closes: %s, %s.\n", s.Args[0], s.Args[1], reason, listening)
+	if s.Port.Docker {
+		_, _ = fmt.Fprintln(w, "Docker publishes this port for a container, which then cannot be reached on it from outside.")
+	}
+}
+
+// portValue is the port of a step for JSON and TOON.
+func portValue(p profile.PortUse) map[string]any {
+	listening := make([]any, len(p.Listening))
+	for i, l := range p.Listening {
+		listening[i] = l
+	}
+	return map[string]any{"reason": p.Reason, "listening": listening, "docker": p.Docker}
 }
 
 // stepInputs is the standard input of the action of each step; a password is read from the person.

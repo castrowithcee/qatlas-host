@@ -44,7 +44,7 @@ func TestUpdatesAreComparedWithTheHostAndPlanned(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			p, _ := plannerOf("updates", blocks)
+			p, _ := blockOf("updates", blocks)
 			steps, err := p.Plan(context.Background(), e, valueOf(root, "updates"), c.have)
 			if err != nil || (len(steps) == 1) != c.planned || c.planned && (steps[0].Action != step.Action || !slices.Equal(steps[0].Args, step.Args)) {
 				t.Fatalf("steps %+v, %v", steps, err)

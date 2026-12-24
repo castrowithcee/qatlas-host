@@ -329,7 +329,7 @@ var entries = []Entry{
 		"them are security updates, whether a restart is needed and when the package list was refreshed. Counts only, never a package name. "+
 		"The host service keeps a reading for 5 minutes; while a slow reading is in progress it answers updates-busy and the next question has the result.", none),
 	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
-		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
+		"not-read), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
 		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
 		object(nil, props{"refresh": boolean()}), "profile compare"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",

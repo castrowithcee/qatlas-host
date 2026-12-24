@@ -47,11 +47,11 @@ func TestProfilesPageNamesWhereTheHostDiffersAndWhatIsOnlyShown(t *testing.T) {
 		lang i18n.Lang
 		want []string
 	}{
-		{i18n.English, []string{"The host differs: automatic updates are off.", "cannot compare this building block yet", "e match host"}},
-		{i18n.German, []string{"Der Host weicht ab: automatische Updates sind aus.", "noch nicht vergleichen", "e Host angleichen"}},
+		{i18n.English, []string{"The host differs: automatic updates are off.", "Not compared: demo", "e match host"}},
+		{i18n.German, []string{"Der Host weicht ab: automatische Updates sind aus.", "Nicht verglichen: demo", "e Host angleichen"}},
 	} {
 		src := &fakeCompare{res: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
-			drift("updates", profile.StatusDiffers, profile.UpdatesOff, step), drift("recipes", profile.StatusUnsupported, "demo")}}}
+			drift("updates", profile.StatusDiffers, profile.UpdatesOff, step), drift("recipes", profile.StatusUnread, "demo")}}}
 		m, _ := driftModel(t, tt.lang, src)
 		contains(t, m, tt.want...)
 		if src.fresh == 0 {
@@ -91,7 +91,7 @@ func TestProfilesPageAsksBeforeItBringsTheHostToTheProfileAndComparesAgain(t *te
 func TestOverviewNamesADifferenceFromTheProfilesAndOpensThePage(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
 	alertsMsg{alertsRead{profileRead: true, profile: control.ProfileCompareResult{Blocks: []control.ProfileDrift{
-		drift("updates", profile.StatusFits, "fits"), drift("recipes", profile.StatusUnsupported, "demo")}}}}.applyTo(m)
+		drift("updates", profile.StatusFits, "fits"), drift("recipes", profile.StatusUnread, "demo")}}}}.applyTo(m)
 	if h := m.hostHints(); len(h) != 0 {
 		t.Fatalf("a host that matches is named: %+v", h)
 	}

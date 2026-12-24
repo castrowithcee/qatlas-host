@@ -62,17 +62,16 @@ func (m *Model) driftLines(block string, width int) []string {
 		return nil
 	}
 	t := m.text
-	text, style := kittui.Escape(d.Message), kittui.StyleHint
+	text, style, notes := kittui.Escape(d.Message), kittui.StyleHint, ""
+	if block == "firewall" && (d.Status == string(profile.StatusFits) || d.Status == string(profile.StatusDiffers)) {
+		text, notes = m.firewallDrift(d.Message)
+	}
 	switch profile.Status(d.Status) {
 	case profile.StatusFits:
 		text, style = t.Lookup(textDriftFits), kittui.StyleOK
 	case profile.StatusDiffers:
-		if id, known := driftTexts[d.Message]; known {
-			text = t.Lookup(id)
-		} else if block == "admin" || block == "recipes" || block == "areas" {
-			text = m.namedDrift(d.Message)
-		} else if block == "ssh" {
-			text = m.sshDrift(d.Message)
+		if block != "firewall" {
+			text = m.differs(block, d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
 		if len(d.Steps) == 0 {
@@ -80,12 +79,28 @@ func (m *Model) driftLines(block string, width int) []string {
 		}
 	case profile.StatusNeedsRoot:
 		text = t.Lookup(textDriftNeedsRoot)
-	case profile.StatusUnsupported:
-		text = t.Lookup(textDriftUnsupported)
 	case profile.StatusUnread:
 		text, style = t.Lookup(textDriftUnread, text), kittui.StyleWarn
 	}
-	return m.wrapped(detailIndent+2, style, text, width)
+	lines := m.wrapped(detailIndent+2, style, text, width)
+	if notes != "" {
+		lines = append(lines, m.wrapped(detailIndent+2, kittui.StyleHint, notes, width)...)
+	}
+	return lines
+}
+
+// differs translates the differences of every building block but the firewall.
+func (m *Model) differs(block, message string) string {
+	if id, known := driftTexts[message]; known {
+		return m.text.Lookup(id)
+	}
+	switch block {
+	case "admin", "recipes", "areas":
+		return m.namedDrift(message)
+	case "ssh":
+		return m.sshDrift(message)
+	}
+	return kittui.Escape(message)
 }
 
 // namedDrift translates the differences that end in a name or key, of admin, recipes and areas; the reason why a recipe has no step
@@ -160,6 +175,7 @@ func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, passwor
 		lead:     lead,
 		then:     func(bool) tea.Cmd { return m.matched() }}
 	m.sshStep(step, &a)
+	m.firewallStep(step, &a)
 	if password != "" {
 		a.mask = [][]byte{[]byte(password)}
 	}
@@ -193,7 +209,6 @@ const (
 	textDriftDiffers            kittui.TextID = "drift.differs"
 	textDriftShownOnly          kittui.TextID = "drift.shownonly"
 	textDriftNeedsRoot          kittui.TextID = "drift.needsroot"
-	textDriftUnsupported        kittui.TextID = "drift.unsupported"
 	textDriftUnread             kittui.TextID = "drift.unread"
 	textDriftNoAnswer           kittui.TextID = "drift.noanswer"
 	textDriftUpdatesOff         kittui.TextID = "drift.updates.off"
@@ -218,7 +233,6 @@ func profileDriftEnglish() map[kittui.TextID]string {
 		textDriftDiffers:            "The host differs: %s.",
 		textDriftShownOnly:          "Qatlas Host only shows this and has no change for it.",
 		textDriftNeedsRoot:          "Only root can read this. Compare with sudo to see it.",
-		textDriftUnsupported:        "Qatlas Host cannot compare this building block yet.",
 		textDriftUnread:             "Not compared: %s",
 		textDriftNoAnswer:           "The host service did not compare the profiles with the host: %s",
 		textDriftUpdatesOff:         "automatic updates are off",
@@ -244,7 +258,6 @@ func profileDriftGerman() map[kittui.TextID]string {
 		textDriftDiffers:            "Der Host weicht ab: %s.",
 		textDriftShownOnly:          "Qatlas Host zeigt das nur an und hat keine Änderung dafür.",
 		textDriftNeedsRoot:          "Das kann nur root lesen. Vergleiche mit sudo, um es zu sehen.",
-		textDriftUnsupported:        "Diesen Baustein kann Qatlas Host noch nicht vergleichen.",
 		textDriftUnread:             "Nicht verglichen: %s",
 		textDriftNoAnswer:           "Der Host-Dienst hat die Profile nicht mit dem Host verglichen: %s",
 		textDriftUpdatesOff:         "automatische Updates sind aus",

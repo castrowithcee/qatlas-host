@@ -34,7 +34,7 @@ func statuses(r Report) map[string]Status {
 	return m
 }
 
-func TestValidEntriesOfBlocksWithoutPlannerAreNotSupportedYet(t *testing.T) {
+func TestValidEntriesOfEveryBlockFit(t *testing.T) {
 	doc := "format: 1\nadmin:\n  user: alice\n  keys: [\"" + testKey(t) + "\"]\nssh:\n  harden: true\n  port: random\n" +
 		"firewall:\n  ports:\n    - {port: 443, reason: web}\nupdates:\n  automatic: true\nrecipes: [example-recipe]\nareas: [deploy]\n"
 	r, err := Check([]byte(doc), Options{})
@@ -45,11 +45,7 @@ func TestValidEntriesOfBlocksWithoutPlannerAreNotSupportedYet(t *testing.T) {
 		t.Fatalf("report = %+v", r)
 	}
 	for _, e := range r.Entries {
-		want := StatusUnsupported
-		if e.Name != "firewall" {
-			want = StatusFits
-		}
-		if e.Status != want {
+		if e.Status != StatusFits {
 			t.Errorf("%s: %s %s", e.Name, e.Status, e.Message)
 		}
 	}
