@@ -20,6 +20,9 @@ const (
 	HostNotChecked  = "not-checked"
 	HostReachable   = "reachable"
 	HostUnreachable = "unreachable"
+	// HostWaiting: the host came with a list from another control station and has not accepted a login of this one yet.
+	// Admission says how the proposal for it stood.
+	HostWaiting = "waiting"
 )
 
 // HostsResult answers HostsCommand. AreaOn is false when the purpose area control is off: the host service then
@@ -51,6 +54,10 @@ type HostEntry struct {
 
 	// Route is the way the latest query that came through took: RouteDirect or RouteRelay, empty before the first one.
 	Route string `json:"route,omitempty"`
+
+	// Admission is set until the host accepted the first login of this station: the state of ValidDeviceState the other
+	// control station last read there. Only a newer list changes it.
+	Admission string `json:"admission,omitempty"`
 
 	State  string `json:"state"`
 	Reason string `json:"reason,omitempty"`

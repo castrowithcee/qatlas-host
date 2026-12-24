@@ -351,8 +351,8 @@ scenario_tui() {
 	tui_send Right
 	tui_wait 'The backups of this host go to these targets' 10
 	tui_send Right
-	# Started with sudo, Logs reads at once and names qhost logs without sudo.
-	tui_wait 'Read with: qhost logs' 30
+	# Monitoring opens on Usage, which draws the load in charts.
+	tui_wait '7 days' 30
 	tui_send Right
 	tui_wait software 10 tui_main_shown
 	tui_send Right
@@ -839,7 +839,7 @@ scenario_tui() {
 	tui_wait 'Läufe' 10
 	tui_wait_action 'q Beenden' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
-	tui_excerpt 'qhost' 4
+	tui_excerpt 'Qatlas Host' 4
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true

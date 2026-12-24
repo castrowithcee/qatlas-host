@@ -14,15 +14,15 @@ import (
 )
 
 const (
-	stateSchema = 5
+	stateSchema = 6
 	// keepRuns bounds the run history, and with it the run logs, per stack.
 	keepRuns = 50
 )
 
-// stateOlder are the older numbers of the state that are still read. Formats 2 to 5 only added optional
+// stateOlder are the older numbers of the state that are still read. Formats 2 to 6 only added optional
 // fields and a result word, so an older file is valid as it is; it is rewritten with stateSchema on the next
 // change.
-var stateOlder = []int{1, 2, 3, 4}
+var stateOlder = []int{1, 2, 3, 4, 5}
 
 // Results of a run.
 const (
@@ -60,7 +60,7 @@ const (
 	FindingDiff         = "diff-failed"   // the changes since the deployed commit cannot be determined
 	FindingRemoved      = "removed"       // the folder is gone or unreadable; nothing is stopped
 	FindingPaused       = "paused"        // a rollback failed; no run starts until the stack is resumed
-	FindingStopped      = "stopped"       // the operator stopped the stack; no run starts until it is started
+	FindingStopped      = "stopped"       // the stack was stopped, through qhost or outside; no run starts until it is started
 	// FindingDataDirMissing means bind-mount source directories are missing and the image runs as a non-root
 	// user, so Docker would create them owned by root; no run starts until they exist.
 	FindingDataDirMissing = "data-dir-missing"
@@ -82,7 +82,7 @@ const (
 	FailureExited      = "exited"       // a container exited or died without a stop through qhost
 	FailureUnhealthy   = "unhealthy"    // a container stayed unhealthy
 	FailureRestartLoop = "restart-loop" // a container's restart count keeps rising
-	FailureMissing     = "missing"      // a container of the deployed stack is gone
+	FailureMissing     = "missing"      // a deployed stack has no container and nothing tells why
 )
 
 var (
@@ -140,6 +140,8 @@ type StackState struct {
 	// Stopped is set by a stop through qhost and cleared only by a start: polls, the window and manual
 	// restarts leave the stack as it is.
 	Stopped *Hold `json:"stopped,omitempty"`
+	// Outside is set while containers of the stack are stopped or removed outside qhost; a start clears it.
+	Outside *OutsideStop `json:"outside,omitempty"`
 	// DataDirs is set while the stack waits for missing data directories.
 	DataDirs *DataDirWait `json:"data_dirs,omitempty"`
 	// Updates is the result of the last update detection; nil for a stack that was never checked.
@@ -373,7 +375,7 @@ func validateState(s State) error {
 			return err
 		}
 		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions),
-			validateReadiness(st.Readiness), validateWindow(st.Window), validateFailureCause(st.Failure)); err != nil {
+			validateReadiness(st.Readiness), validateWindow(st.Window), validateFailureCause(st.Failure), validateOutside(st.Outside)); err != nil {
 			return err
 		}
 	}
@@ -442,7 +444,7 @@ func (s State) clone() State {
 		}
 		v.OperatorPause = clonePtr(v.OperatorPause)
 		v.Pin = clonePtr(v.Pin)
-		v.Stopped = clonePtr(v.Stopped)
+		v.Stopped, v.Outside = clonePtr(v.Stopped), v.Outside.clone()
 		if v.Updates != nil {
 			u := *v.Updates
 			u.Items = append([]UpdateItem(nil), u.Items...)

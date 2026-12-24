@@ -1,11 +1,11 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                             
                                                                                 
-The host installs updates by itself at the time of the schedule. qhost sets this
-up, or takes over what is already there.                                        
+The host installs updates by itself at the time of the schedule. Qatlas Host    
+sets this up, or takes over what is already there.                              
                                                                                 
                              ╔═════════════════════════════════════════════════╗
 > Install                    ║ security updates only                         ▾ ║

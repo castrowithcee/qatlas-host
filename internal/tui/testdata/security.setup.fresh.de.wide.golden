@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -13,11 +13,11 @@
   Nächster Schritt                                                                                                      
                                                                                                                         
   Lege den Administrator an, als der du ab jetzt arbeitest: ein Benutzer mit sudo, einem Passwort und deinem SSH-       
-  Schlüssel. Lässt du das Passwort leer, erzeugt qhost ein zufälliges und zeigt es einmal an.                           
+  Schlüssel. Lässt du das Passwort leer, erzeugt Qatlas Host ein zufälliges und zeigt es einmal an.                     
                                                                                                                         
   Danach meldest du dich in einer neuen Sitzung mit deinem Schlüssel als dieser Benutzer an, um es zu testen.           
                                                                                                                         
-  Oder drücke p und füge eine Einrichtungsdatei ein: qhost prüft sie, zeigt, was sie tut, und führt nach einer          
+  Oder drücke p und füge eine Einrichtungsdatei ein: Qatlas Host prüft sie, zeigt, was sie tut, und führt nach einer    
   Bestätigung alles aus, soweit es in dieser Anmeldung geht.                                                            
                                                                                                                         
                                                                                                                         
@@ -28,5 +28,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter Administrator anlegen ] [ p Einrichtungsdatei ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]            
-[ k Aktionen ]                                                                                             ↑/↓ Auswählen
+[ enter Administrator anlegen ] [ p Einrichtungsdatei ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]         
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

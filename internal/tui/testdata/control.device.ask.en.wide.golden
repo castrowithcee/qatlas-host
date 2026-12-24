@@ -1,0 +1,50 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /        
+      ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
+  ▾ ■ Customers (1)                                                                                                     
+>     web.example.org      r╔═ Propose the device to the hosts ════════════════════════════╗12 %    25 %    40 %        
+  ▾ ■ Family (1)            ║ ⚠ Propose the device laptop with the role read? Hosts that   ║                            
+      db.example.org:2222  u║   get the proposal: 2.                                       ║   -       -       -        
+  ▾ ■ Without a group (1)   ║                                                              ║                            
+      new.example.org      n║ A proposal gives no access: an administrator of each host    ║   -       -       -        
+                            ║ decides there. Then the list of the hosts appears, with      ║                            
+                            ║ addresses, host keys and groups and no secret. Permissions   ║                            
+                            ║ and kept backup keys of this control station do not go       ║                            
+                            ║ along.                                                       ║                            
+                            ║ Key of the device:                                           ║                            
+                            ║ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo           ║                            
+                            ║                                                              ║                            
+                            ║ gets the proposal: web.example.org, new.example.org          ║                            
+                            ║                                                              ║                            
+                            ║ only with a token: db.example.org:2222                       ║                            
+                            ║ That host gave this station the role read, which cannot      ║                            
+                            ║ propose.                                                     ║                            
+                            ║ Next step: An administrator of the host makes a token for    ║                            
+                            ║ the device there under Host > Control stations, and you pair ║                            
+                            ║ the device with it.                                          ║                            
+                            ║                                                              ║                            
+                            ║ only with a token: old.example.org                           ║                            
+                            ║ That host has an earlier release of Qatlas Host, which takes ║                            
+                            ║ no device from a control station.                            ║                            
+                            ║ Next step: Update Qatlas Host there and do this step again.  ║                            
+                            ║ An administrator of the host makes a token for the device    ║                            
+                            ║ there under Host > Control stations, and you pair the device ║                            
+                            ║ with it.                                                     ║                            
+                            ║                                                              ║                            
+                            ║ rejected: no.example.org                                     ║                            
+                            ║ Reason of the administrator: not known here                  ║                            
+                            ║ Next step: An administrator of the host makes a token for    ║                            
+                            ║ the device there under Host > Control stations, and you pair ║                            
+                            ║ the device with it.                                          ║                            
+                            ║ $ sudo qhost control device propose --stdin --output json    ║                            
+                            ║   --role=read --confirm                                      ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+  This host logs in to each ╚══════════════════════════════════════════════════════════════╝sks only fixed read         
+  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
+  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
+  Press R to ask them now.                                                                                              
+[ ? help ] [ k actions ]                                                                                             1/3

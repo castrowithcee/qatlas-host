@@ -1,11 +1,11 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
-│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur        │
+│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur  │
 │ Regeln: gelesen                                                              │
 │ Docker nutzt: Docker ist nicht installiert                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
@@ -20,5 +20,5 @@
   Drücke N, um nftables in zwei Schritten zu übernehmen, jeder mit eigener      
   Rückfrage. Schritt 1 schaltet ufw mit den Regeln oben ein, während nftables an
   bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und      
-[ n Firewall übernehmen ] [ e Port-Grund ] [ m Menü ] [ R Neu laden ]           
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen
+[ n Firewall übernehmen ] [ e Port-Grund ] [ esc Zurück ] [ m Menü ]            
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        

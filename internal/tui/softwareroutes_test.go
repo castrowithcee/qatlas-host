@@ -109,7 +109,7 @@ func TestRoutesRemovesTheMarkedRouteAfterAsking(t *testing.T) {
 		t.Fatal("route not in the list")
 	}
 	send(m, "d")
-	contains(t, m, "Die Route für blog.example.org entfernen?", "verlässt der Proxy das Netz qhost-proxy-blog")
+	contains(t, m, "Die Route für blog.example.org entfernen?", "verlässt der Proxy das Netz", "qhost-proxy-blog")
 	send(m, "y")
 	requestWith(t, f, "host", "apply", "--confirm", "--output", "json", "--", hostchange.ActionRouteRemove, "blog.example.org")
 }

@@ -249,6 +249,8 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 	res := m.mouseMap.Handle(msg)
 	switch {
+	case m.usageBarClick(res):
+		return m.openUsagePage(res.Item)
 	case m.navOpen():
 		if res.WheelSteps != 0 {
 			m.pnav.Wheel(res.WheelSteps)
@@ -267,6 +269,12 @@ func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 	return m.mouse(msg)
 }
 
+// usageBarClick reports whether res is a click on a value of the usage line while the screen takes clicks.
+func (m *Model) usageBarClick(res kittui.MouseResult) bool {
+	return res.Handled && res.Action == actOpenUsage && !m.navOpen() && m.modal == nil && !m.helpOpen && !m.overlayOpen() &&
+		!m.doctorConfirming()
+}
+
 // navTarget reports whether res is a click on the path or on the choice field while the screen takes clicks.
 func (m *Model) navTarget(res kittui.MouseResult) bool {
 	if !res.Handled || res.Area == "" || res.Item != "" || m.modal != nil || m.helpOpen || m.overlayOpen() {
@@ -280,7 +288,7 @@ func (m *Model) navOverlay(spec kittui.FrameSpec, view string, room kittui.Rect)
 	if over, ot, ok := m.pnav.Overlay(m.styles, view, m.width, m.height, room); ok {
 		return over, ot
 	}
-	spec.Footer, spec.Input, spec.Position, spec.Back = m.pnav.Hints(), kittui.InputNavigation, "", nil
+	spec.Footer, spec.Input, spec.Position = m.pnav.Hints(), kittui.InputNavigation, ""
 	room = m.frame().Workspace(spec)
 	wv, wt := m.pnav.View(m.styles, room.Width, room.Height)
 	spec.Workspace = wv
@@ -294,7 +302,7 @@ func (m *Model) logFilterOverlay(lv *kittui.LogView, spec kittui.FrameSpec, view
 	if over, ot, ok := lv.ModalOverlay(m.styles, view, m.width, m.height, room); ok {
 		return over, ot
 	}
-	spec.Footer, spec.Input, spec.Position, spec.Back = lv.Hints(), lv.Input(), "", nil
+	spec.Footer, spec.Input, spec.Position = lv.Hints(), lv.Input(), ""
 	room = m.frame().Workspace(spec)
 	wv, wt := lv.ModalView(m.styles, room.Width, room.Height)
 	spec.Workspace = wv

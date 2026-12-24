@@ -1,4 +1,4 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -8,9 +8,9 @@
       [ ] demo-stack        ╔═ Stack folders ══════════════════════════════════════════════╗ning                        
       [ ] mail-relay        ║ ⚠ Release the stack folder /srv/stacks-example?              ║                            
       [ ] old-tool          ║                                                              ║                            
-      [ ] photo-album       ║ qhost no longer deploys from it. Nothing is deleted and no   ║or                          
-      [ ] web-shop          ║ container is stopped; the permissions, the systemd drop-in   ║                            
-      [ ] wiki              ║ entry and the deploy key stay.                               ║nings                       
+      [ ] photo-album       ║ Qatlas Host no longer deploys from it. Nothing is deleted    ║or                          
+      [ ] web-shop          ║ and no container is stopped. The permissions, the systemd    ║                            
+      [ ] wiki              ║ drop-in entry and the deploy key stay.                       ║nings                       
                             ║ $ sudo qhost source remove --yes --output json --            ║                            
                             ║   /srv/stacks-example                                        ║                            
                             ║                                                              ║                            

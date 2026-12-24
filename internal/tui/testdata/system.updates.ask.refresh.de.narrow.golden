@@ -1,16 +1,16 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-  Automatische Updates: laufen ohne qhost. Zeit ihres Platzes: so um 05:00      
+  Automatische Updates: laufen ohne Qatlas Host. Zeit ihres Platzes: so um 05:00
   (UTC).                                                                        
         ╔═ Host ändern ════════════════════════════════════════════════╗        
   Die Pa║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║schienen
   sind, ║                                                              ║        
   Dieser║ Die Paketverwaltung fragt die Paketquellen über das          ║u       
-  nutzen║ Netzwerk, welche Updates es gibt. Es wird nichts             ║ur dann 
-  von al║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║erlangt 
-  von: l║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║        
+  nutzen║ Netzwerk, welche Updates es gibt. Es wird nichts             ║ ihn nur
+  dann v║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║nd.     
+  Verlan║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║        
         ║ Minuten darauf.                                              ║        
   PAKET ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
   ──────║   apt-get -o DPkg::Lock::Timeout=600 update                  ║────    

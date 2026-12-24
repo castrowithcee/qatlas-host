@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
   web.example.org                                       
@@ -86,5 +86,5 @@
                                                         
                                                         
                                                         
-[ I install updates ] [ p recipe ]                      
-[ S restart a service ] [ ? help ] [ k actions ]        
+[ I install updates ] [ p recipe ] [ esc back ]         
+[ ? help ] [ k actions ]                                

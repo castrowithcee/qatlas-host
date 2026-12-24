@@ -28,7 +28,7 @@ func (e *Engine) take(name, label string) error {
 	if _, busy := e.active[name]; busy {
 		return ErrRunActive
 	}
-	e.active[name] = label
+	e.occupy(name, label)
 	e.holds++
 	e.wg.Add(1)
 	return nil
@@ -42,7 +42,7 @@ func (e *Engine) free(name string, held bool) {
 
 func (e *Engine) unslot(name string) {
 	e.mu.Lock()
-	delete(e.active, name)
+	e.vacate(name)
 	delete(e.runs, name) // runs is a subset of active
 	e.disarm(name)
 	e.mu.Unlock()
@@ -64,7 +64,7 @@ func (e *Engine) endRun(name string, freeSlot bool) {
 	}
 	delete(e.runs, name)
 	if freeSlot {
-		delete(e.active, name)
+		e.vacate(name)
 		e.disarm(name)
 	}
 	e.mu.Unlock()

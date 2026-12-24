@@ -3,8 +3,8 @@
 # A profile says what a host should look like. Fill it in, then check it:
 #   qhost profile check <file>
 # Checking changes nothing on the host and needs no root.
-# Delete the entries you do not want. Today qhost compares only "updates" with the
-# host; check reports every other valid entry as "not-supported-yet".
+# Delete the entries you do not want. qhost compares "updates", "recipes" and "areas"
+# with the host; check reports every other valid entry as "not-supported-yet".
 
 # The version of this file format. Keep it as the first line.
 format: 1
@@ -39,10 +39,10 @@ firewall:
 updates:
   automatic: true
 
-# Recipes to install, by name.
+# Recipes the host needs, by name: at least these; others are left alone.
 # recipes:
 #   - docker
 
-# Purpose areas to show: only "deploy" exists today.
+# Purpose areas the host needs on, at least these: only "deploy" exists today.
 # areas:
 #   - deploy

@@ -16,7 +16,7 @@ func releaseEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textReleaseAvailable:    "%s available",
 		textTitleReleaseHint:    "Newer release",
-		textAskReleaseHint:      "qhost %s is available. Update before you install?",
+		textAskReleaseHint:      "Qatlas Host %s is available. Update before you install?",
 		textWhatReleaseHint:     "Fixes to recipes come with releases only. After an update, restart the interface and install then.",
 		textAnswerUpdateFirst:   "Update first",
 		textAnswerInstallAnyway: "Install anyway",
@@ -27,7 +27,7 @@ func releaseGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textReleaseAvailable:    "%s verfügbar",
 		textTitleReleaseHint:    "Neueres Release",
-		textAskReleaseHint:      "qhost %s ist verfügbar. Vor dem Installieren aktualisieren?",
+		textAskReleaseHint:      "Qatlas Host %s ist verfügbar. Vor dem Installieren aktualisieren?",
 		textWhatReleaseHint:     "Korrekturen an Rezepten kommen nur mit einem Release. Nach dem Update die Oberfläche neu starten und dann installieren.",
 		textAnswerUpdateFirst:   "Zuerst aktualisieren",
 		textAnswerInstallAnyway: "Trotzdem installieren",

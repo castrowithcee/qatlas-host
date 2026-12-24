@@ -56,7 +56,7 @@ func proposalHostEnglish() map[kittui.TextID]string {
 		textHostPropPassword:     "The initial password is never part of the proposal: you enter it when you approve.",
 
 		textRiskSetDocker: "The Docker right means full control over this host.",
-		textRiskEnable:    "Enabling gives this administrator access to qhost, which controls the host.",
+		textRiskEnable:    "Enabling gives this administrator access to Qatlas Host, which controls the host.",
 
 		textTitleHostPropPassword: "Initial password",
 		textAskHostProposal:       "Apply proposal %s to the host: %s",
@@ -89,7 +89,7 @@ func proposalHostGerman() map[kittui.TextID]string {
 		textHostPropPassword:     "Das Startpasswort ist nie Teil des Vorschlags: Du gibst es bei der Freigabe ein.",
 
 		textRiskSetDocker: "Das Docker-Recht bedeutet volle Kontrolle über diesen Host.",
-		textRiskEnable:    "Das Freischalten gibt diesem Administrator Zugang zu qhost, das den Host steuert.",
+		textRiskEnable:    "Das Freischalten gibt diesem Administrator Zugang zu Qatlas Host, das den Host steuert.",
 
 		textTitleHostPropPassword: "Startpasswort",
 		textAskHostProposal:       "Vorschlag %s auf den Host anwenden: %s",

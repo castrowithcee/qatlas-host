@@ -7,7 +7,10 @@
 # lower layer is the wanted state again. qhost profile compare names the automatic updates, which the host has off and the
 # base wants on, as a difference with its step; sudo qhost profile apply sets them up only with --confirm, and the host then
 # matches. A timer switched off by hand is a difference again: the Overview names it, and Platform > Profiles brings the
-# host back after its question. The undo of both changes leaves the host as it was. The section sets the host without a profile folder as it started, with the
+# host back after its question. The undo of both changes leaves the host as it was. A profile with the recipe tmux, which
+# the image has without qhost, and the area deploy, switched off, is two differences with their steps; apply takes tmux
+# over and switches the area on, and the undo of both brings the differences back. While the unit of the deploy service is
+# set aside, the step names its setup too; the section does not run that one. The section sets the host without a profile folder as it started, with the
 # folder and the files it found put back.
 # scenario_profile_source proves the profile source: a Git repository as a folder on the host and one with a remote on
 # the git server of the environment. The host service reads both, shows a new state as a deviation of the layer that took
@@ -20,6 +23,8 @@
 # Sourced by run.sh; defines only functions and constants.
 
 pf_dir=/etc/qhost/profile pf_save=/var/tmp/e2e-profile-before
+pf_state=/var/tmp/e2e-profile-state-before pf_unit=/usr/local/lib/systemd/system/qhost-deploy.service
+pf_files='/etc/qhost/areas.json /etc/qhost/recipes.json'
 
 # pf_prepare keeps the folder that was found, with its files, and leaves the host without an assignment.
 pf_prepare() {
@@ -31,11 +36,34 @@ pf_prepare() {
 
 # pf_restore puts the folder back as it was found: with its files, or missing; it is safe to run twice.
 pf_restore() {
+	pf_restore_state
 	docker exec "$host" sh -c "
 		rm -rf '$pf_dir'
 		if [ -d '$pf_save' ]; then cp -a '$pf_save' '$pf_dir'; fi
 		rm -rf '$pf_save' '$pf_save.absent'" || true
 	as_admin 'rm -f ~/e2e-profile-*.yaml' || true
+}
+
+# pf_keep_state keeps the files the recipe and the area change, as they were found.
+pf_keep_state() {
+	docker exec "$host" sh -c "
+		rm -rf '$pf_state'; mkdir -p '$pf_state'
+		for p in $pf_files; do
+			if [ -e \"\$p\" ]; then cp -a \"\$p\" '$pf_state/'; fi
+		done" || fail 'cannot keep the files of the areas and the recipes'
+}
+
+# pf_restore_state puts those files back, or removes them when they were not there, and the unit of the deploy service
+# when it is set aside; it does nothing without a kept state.
+pf_restore_state() {
+	docker exec "$host" sh -c "
+		[ -d '$pf_state' ] || exit 0
+		for p in $pf_files; do
+			rm -f \"\$p\"
+			if [ -e \"$pf_state/\${p##*/}\" ]; then cp -a \"$pf_state/\${p##*/}\" \"\$p\"; fi
+		done
+		if [ -e '$pf_state/unit' ]; then mv '$pf_state/unit' '$pf_unit'; fi
+		rm -rf '$pf_state'" || true
 }
 
 # pf_show prints the rows of qhost profile show, as an administrator without sudo, one JSON row per line.
@@ -53,12 +81,13 @@ pf_status() {
 	as_admin 'qhost --output json profile compare 2>/dev/null' | jq -r --arg b "$1" '.[] | select(.block == $b) | .status'
 }
 
-# pf_undo takes the newest change updates.auto-setup that still stands back.
+# pf_undo takes the newest change of the action $1 (default updates.auto-setup) that still stands back.
 pf_undo() {
+	pf_action=${1:-updates.auto-setup}
 	pf_id=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' |
-		jq -r '[.. | objects | select(.action? == "updates.auto-setup" and .result? == "applied" and .reversible? == true)][0].id')
-	[ -n "$pf_id" ] && [ "$pf_id" != null ] || fail 'the journal lists no reversible updates.auto-setup'
-	out=$(as_admin "sudo qhost host undo $pf_id --confirm 2>&1") || fail "undo of updates.auto-setup $pf_id failed: $out"
+		jq -r --arg a "$pf_action" '[.. | objects | select(.action? == $a and .result? == "applied" and .reversible? == true)][0].id')
+	[ -n "$pf_id" ] && [ "$pf_id" != null ] || fail "the journal lists no reversible $pf_action"
+	out=$(as_admin "sudo qhost host undo $pf_id --confirm 2>&1") || fail "undo of $pf_action $pf_id failed: $out"
 }
 
 # pf_drift proves the comparison of the base profile, which wants automatic updates, with the host, which has them off.
@@ -108,6 +137,41 @@ pf_drift() {
 	docker exec "$host" systemctl enable --now "$pf_timer" >/dev/null 2>&1 || fail "cannot switch $pf_timer on"
 	pf_undo
 	docker exec "$host" test ! -e "$pf_conf" || fail "the undo left $pf_conf"
+}
+
+# pf_recipes_areas proves the comparison of a profile with a recipe and a purpose area and the changes that match it.
+pf_recipes_areas() {
+	step 'a profile with a recipe that is there without qhost and an area that is off names both differences with their steps'
+	pf_keep_state
+	as_admin "printf 'format: 1\nrecipes:\n  - tmux\nareas:\n  - deploy\n' >~/e2e-profile-host.yaml" || fail 'cannot write the invented profile'
+	as_admin 'sudo qhost area off deploy' >/dev/null || fail 'cannot turn the area deploy off'
+	out=$(as_admin 'sudo qhost profile assign base ~/e2e-profile-host.yaml --confirm 2>&1') || fail "profile assign failed: $out"
+	docker exec "$host" mv "$pf_unit" "$pf_state/unit" || fail 'cannot set the unit of the deploy service aside'
+	out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
+	docker exec "$host" mv "$pf_state/unit" "$pf_unit" || fail 'cannot put the unit of the deploy service back'
+	printf '%s' "$out" | jq -e '.[] | select(.block == "areas") | .steps[0].args == ["deploy", "--enable-deploy"]' >/dev/null ||
+		fail "the area on a host without a deploy service is not planned with its setup: $out"
+	out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
+	printf '%s' "$out" | jq -e '.[] | select(.block == "recipes") | .status == "differs" and .steps[0].action == "recipe.take-over" and .steps[0].args == ["tmux"]' >/dev/null ||
+		fail "qhost profile compare does not name tmux as a difference with its step: $out"
+	printf '%s' "$out" | jq -e '.[] | select(.block == "areas") | .status == "differs" and .steps[0].action == "area.on" and .steps[0].args == ["deploy"]' >/dev/null ||
+		fail "qhost profile compare does not name the area as a difference with its step: $out"
+
+	step 'sudo qhost profile apply takes the tool over and switches the area on'
+	out=$(as_admin 'sudo qhost profile apply --confirm 2>&1') || fail "profile apply failed: $out"
+	[ "$(pf_status recipes)" = fits ] || fail "recipes are '$(pf_status recipes)' after profile apply, want fits"
+	[ "$(pf_status areas)" = fits ] || fail "areas are '$(pf_status areas)' after profile apply, want fits"
+	docker exec "$host" grep -q '"deploy": *true' /etc/qhost/areas.json || fail 'profile apply did not switch the area deploy on'
+
+	step 'the undo of both changes brings both differences back and keeps the tool'
+	pf_undo area.on
+	pf_undo recipe.take-over
+	docker exec "$host" grep -q '"deploy": *false' /etc/qhost/areas.json || fail 'the undo did not put the choice of the area back'
+	[ "$(pf_status areas)" = differs ] || fail "areas are '$(pf_status areas)' after the undo, want differs"
+	[ "$(pf_status recipes)" = differs ] || fail "recipes are '$(pf_status recipes)' after the undo, want differs"
+	[ -n "$(docker exec "$host" tmux -V 2>/dev/null)" ] || fail 'the undo of the take-over removed tmux'
+	out=$(as_admin 'sudo qhost profile unassign base --confirm 2>&1') || fail "profile unassign base failed: $out"
+	pf_restore_state
 }
 
 # scenario_profiles proves the assignment per layer, the merge per block with its origin and the removal.
@@ -182,6 +246,7 @@ scenario_profiles() {
 	pf_drift
 	out=$(as_admin 'sudo qhost profile unassign base --confirm 2>&1') || fail "profile unassign base failed: $out"
 	[ -z "$(pf_show)" ] || fail "qhost profile show lists blocks without an assignment: $(pf_show)"
+	pf_recipes_areas
 
 	pf_restore
 	log 'scenario: a profile was assigned to each layer, show named the layer of each block, and unassign took them away'

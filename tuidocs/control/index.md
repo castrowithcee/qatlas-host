@@ -12,6 +12,7 @@ The list has one line per host: its name (the address, with the port when it is 
 
 - **reachable**: the last query got an answer.
 - **not checked yet**: no query has finished since the host service started.
+- **waiting for admission**: the host came with the list of another control station and has not let this one in yet, see Add a device.
 - **unreachable**, with the cause: no connection, host key changed, access refused, invalid answer or no answer in time.
 
 The host service asks each host over SSH every 5 minutes, with the key of this host, and sends only fixed read questions: the version, the load, the alerts, the last backup, the open updates, the stacks and, if this station may keep them, the backup keys. The answer to the alerts holds only the time, the program and the service of each entry. The answer to the backup holds only when the last run ended and how. The answer to the updates holds only counts. The answer to the stacks holds, for each stack, its name, engine, state, the version of each image variable with the version an update within its update rule goes to, and the result and time of its last run, never a path, address, image, commit, log or error text. No error text or package name is sent. The names of the backup targets and their keys, encrypted for this station alone, are sent only if the host let this station keep the backup keys. Before it logs in, it compares the host key with the one saved when the host was paired. If the key differs, nothing is sent.
@@ -31,6 +32,8 @@ The panel Stacks of the view of a host lists the stacks the host reported: name,
 The view of a host also has a panel Backup keys. If the host was paired with the backup keys kept, the panel lists each backup target of the host with "kept since" and the time, or "open" while the host has not yet encrypted that key for this station. For an open key, run `sudo qhost backup target keep-keys` on that host, or choose "keep keys" under Backups, targets. "Not kept" means the pairing was made without it, and "older version" that the host is too old to offer it. A pairing made before this version keeps nothing: remove it and invite this station again.
 
 {ctlshowkeys} shows the kept backup keys of the marked host in plain text, also when the host cannot be reached, which is what it is for after a host was lost. sudo asks for your password, then the keys stay on the screen until you close the message. The journal and the action log record only that they were shown. The keys open the repositories of the targets, not their address or access: save those yourself.
+
+{ctldevice} brings another control station to these hosts, or the hosts of another one here, see Add a device.
 
 An empty list means no host is coupled yet. Couple one under Host > Control stations with "pair with a host": the host gives you an invitation to paste there.
 

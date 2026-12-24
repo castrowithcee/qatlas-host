@@ -1,12 +1,12 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                             
-  Already running here without qhost, through the system's service unattended-  
-  upgrades. Taking them over keeps that service and adds qhost's own settings on
-  top. Files of the system are not changed.                                     
-  Set before qhost: the daily run is switched on, the timer apt-daily-          
+  Already running here without Qatlas Host, through the system's service        
+  unattended-upgrades. Taking them over keeps that service and adds Qatlas      
+  Host's own settings on top. Files of the system are not changed.              
+  Set before Qatlas Host: the daily run is switched on, the timer apt-daily-    
   upgrade.timer is active.                                                      
   Once set up, they start sun at 05:00 (UTC), in the place "Updates of the host"
   of the schedule, which comes after the backup and the deployment.             
@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ l refresh list ] [ e automatic updates ] [ / search ] [ m menu ] [ R reload ] 
-[ q quit ] [ ? help ] [ k actions ]                                   ↑/↓ choose
+[ l refresh list ] [ e automatic updates ] [ / search ] [ esc back ] [ m menu ] 
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                

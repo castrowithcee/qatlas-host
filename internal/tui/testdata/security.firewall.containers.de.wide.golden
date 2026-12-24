@@ -1,11 +1,11 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
-│ Wer sie führt: qhost kann sie führen                                                                                 │
+│ Wer sie führt: Qatlas Host kann sie führen                                                                           │
 │ Regeln: gelesen                                                                                                      │
 │ Docker nutzt: iptables                                                                                               │
 │ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durch                                        │
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ n Port öffnen ] [ e Firewall für Container ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]      
+[ n Port öffnen ] [ e Firewall für Container ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
+[ k Aktionen ]                                                                                                          

@@ -1,6 +1,6 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
-  (Logs)  Alarme                                                                
+   Auslastung  (Logs)  Alarme                                                   
 ────────────────────────────────────────────────────────────────────────────────
   Systemprotokoll filtern                                                       
                                                                                 
@@ -10,7 +10,7 @@ leeres Feld schränkt nichts ein.
           ╔════════════════════════════════════════════════════════════════════╗
 > Dienst  ║ demo-failing.service_                                              ║
           ╚════════════════════════════════════════════════════════════════════╝
-          die systemd-Unit, etwa ssh.service oder ssh; leer für alle Dienste    
+          die systemd-Unit, etwa ssh.service oder ssh. Leer für alle Dienste    
           ╭────────────────────────────────────────────────────────────────────╮
   Schwere │ alle                                                             ▾ │
           ╰────────────────────────────────────────────────────────────────────╯

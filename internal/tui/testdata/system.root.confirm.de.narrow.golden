@@ -1,13 +1,13 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
  (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
-      ───────────────────────────────────────────────────────────────           
+      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN     
+      ─────────────────────────────────────────────────────────────────────     
   ▾ ■ Benutzer (3)                                                              
       ad╔═ Host ändern ════════════════════════════════════════════════╗        
       be║ ⚠ root sperren: Danach ist kein Login mehr möglich, weder    ║        
-      cl║   mit Passwort noch mit SSH-Schlüssel.                       ║        
+      cl║   mit Passwort noch mit SSH-Schlüssel.                       ║a       
   ▾ ■ Sy║                                                              ║        
 >     ro║ root ist das Konto mit allen Rechten auf diesem Host.        ║        
       da║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║        

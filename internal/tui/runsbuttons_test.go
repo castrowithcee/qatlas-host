@@ -66,7 +66,7 @@ func TestRunsActionsOfTheOpenLogIsSave(t *testing.T) {
 }
 
 func TestRunsFooterGivesWayOnANarrowWidth(t *testing.T) {
-	m := newTestModel(t, i18n.English, returnBackend(), 40, 24)
+	m := newTestModel(t, i18n.English, returnBackend(), 48, 24)
 	send(m, "go:runs", "down")
 	screen := m.render()
 	if !strings.Contains(screen, "[ B back to before update ]") || strings.Contains(screen, "[ v ") {
