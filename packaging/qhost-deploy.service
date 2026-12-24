@@ -13,6 +13,7 @@ ReadWritePaths=-/run/qhost-hook/system
 ReadWritePaths=-/var/spool/qhost-events/system
 ReadWritePaths=-/run/qhost-stations/read/system
 ReadWritePaths=-/run/qhost-stations/propose/system
+ReadWritePaths=-/run/qhost-traefik
 InaccessiblePaths=-/var/lib/qhost
 InaccessiblePaths=-/var/lib/qhost-host
 InaccessiblePaths=-/run/qhost

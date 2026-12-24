@@ -141,14 +141,15 @@ func TestSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 	want := []string{
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf",
 		"systemctl daemon-reload",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-traefik.conf",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl enable --now qhost-deploy",
 	}
 	if !slices.Equal(f.calls, want) {
 		t.Fatalf("commands run:\n%v\nwant\n%v", f.calls, want)
 	}
-	if got := len(plan.Commands()); got != len(want)+5 {
-		t.Fatalf("the plan lists %d steps, want %d: %v", got, len(want)+5, plan.Commands())
+	if got := len(plan.Commands()); got != len(want)+6 {
+		t.Fatalf("the plan lists %d steps, want %d: %v", got, len(want)+6, plan.Commands())
 	}
 
 	if i, j := slices.Index(plan.Commands(), "mkdir /etc/qhost-deploy (root, mode 0755)"), slices.Index(plan.Commands(), "systemctl enable --now qhost-deploy"); i < 0 || i > j {
@@ -298,7 +299,7 @@ func TestPlanNeverAddsTheServiceUserToQhost(t *testing.T) {
 // makeEventFolders makes the folders of the events rule and of that of the control stations when line creates it, like the real systemd-tmpfiles.
 func (f *fakeHost) makeEventFolders(line string) {
 	conf, ok := strings.CutPrefix(line, "systemd-tmpfiles --create ")
-	if !ok || !strings.HasSuffix(conf, "qhost-events.conf") && conf != StationsTmpfilesConf {
+	if !ok || !strings.HasSuffix(conf, "qhost-events.conf") && conf != StationsTmpfilesConf && conf != ProxySocketTmpfilesConf {
 		return
 	}
 	for _, l := range strings.Split(f.read(conf), "\n") {

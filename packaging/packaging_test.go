@@ -191,7 +191,7 @@ func TestHostUnitNamesNoCredentialAndTheKeyLiesApart(t *testing.T) {
 // systemWritable are the only writable paths of the deploy unit, as instanceWritable for the template.
 var systemWritable = map[string]bool{"ReadWritePaths=/run/qhost-deploy": true, "ReadWritePaths=-/run/qhost-hook/system": true,
 	"ReadWritePaths=-/var/spool/qhost-events/system": true, "ReadWritePaths=-/run/qhost-stations/read/system": true,
-	"ReadWritePaths=-/run/qhost-stations/propose/system": true}
+	"ReadWritePaths=-/run/qhost-stations/propose/system": true, "ReadWritePaths=-/run/qhost-traefik": true}
 
 // The deploy service's channel directory is made by the setup, not by systemd, so the unit only releases it
 // for writing. The stack folders are the host's choice and reach the unit only through a drop-in.
@@ -206,6 +206,7 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 		"ReadWritePaths=-/var/spool/qhost-events/system",
 		"ReadWritePaths=-/run/qhost-stations/read/system",
 		"ReadWritePaths=-/run/qhost-stations/propose/system",
+		"ReadWritePaths=-/run/qhost-traefik",
 		"InaccessiblePaths=-/run/qhost",
 		"InaccessiblePaths=-/var/lib/qhost",
 		"StateDirectory=qhost-deploy",

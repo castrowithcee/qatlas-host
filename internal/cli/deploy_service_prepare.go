@@ -84,6 +84,7 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 func finishPrepare(c *cobra.Command, program *cobracli.Program) {
 	removeStaleChannel(c.ErrOrStderr())
 	reportEvents(c.Context(), deploySetup.host.Root, c.ErrOrStderr())
+	reportProxySocket(c.Context(), deploySetup.host.Root, c.ErrOrStderr())
 	reportManpages(program, deploySetup.host.Root, c.ErrOrStderr())
 }
 
@@ -92,6 +93,14 @@ func finishPrepare(c *cobra.Command, program *cobracli.Program) {
 func reportEvents(ctx context.Context, root string, w io.Writer) {
 	if err := deployHost(root).RefreshEvents(ctx); err != nil {
 		_, _ = fmt.Fprintf(w, "warning: make the drop folders for events: %v\n", err)
+	}
+}
+
+// reportProxySocket makes the folder of the socket for the proxy and warns when that fails: without it the
+// service runs and only routes from labels are missing.
+func reportProxySocket(ctx context.Context, root string, w io.Writer) {
+	if err := deployHost(root).RefreshProxySocket(ctx); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: make the folder of the socket for the proxy: %v\n", err)
 	}
 }
 

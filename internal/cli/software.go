@@ -197,7 +197,7 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 	}
 	origin, settings := "", map[string]string(nil)
 	if d.Entry != nil {
-		origin, settings = string(d.Entry.Origin), d.Entry.Settings
+		origin, settings = string(d.Entry.Origin), rec.Stored(d.Entry.Settings)
 	}
 	return output.Object{Fields: []output.Field{
 		{Name: "name", Value: rec.Name},

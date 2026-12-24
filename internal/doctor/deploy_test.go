@@ -41,6 +41,8 @@ func (f *fixture) setUpDeploy() {
 	f.t.Helper()
 	f.write(deploysetup.UnitPath(), packaging.DeployUnit, 0o644)
 	f.write("/etc/tmpfiles.d/qhost-deploy.conf", []byte(deployRule), 0o644)
+	f.write(deploysetup.ProxySocketTmpfilesConf, []byte("d /run/qhost-traefik 0700 root root -\n"), 0o644)
+	f.dir("/run/qhost-traefik", 0o700)
 	f.write("/etc/passwd", []byte("root:x:0:0:root:/root:/bin/sh\n"), 0o644)
 	f.write("/etc/group", []byte("root:x:0:\nsudo:x:27:\nqhost:x:990:\n"), 0o644)
 	f.dir(DeployConfigDir, 0o755)
