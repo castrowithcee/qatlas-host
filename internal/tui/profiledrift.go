@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
+	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -144,7 +145,11 @@ func (m *Model) askDrift() tea.Cmd {
 	}
 	if len(m.rev.list) > 0 {
 		// A change that runs could hold up the take-back of the one that waits.
-		m.warn(m.text.Lookup(textDriftOrderOpen))
+		text := m.text.Lookup(textDriftOrderOpen)
+		if i := slices.IndexFunc(m.rev.list, func(o roothelper.OpenOrder) bool { return o.Unfinished }); i >= 0 {
+			text = m.unfinishedText(m.rev.list[i].At)
+		}
+		m.warn(text)
 		return m.readRevert()
 	}
 	if step.Password {

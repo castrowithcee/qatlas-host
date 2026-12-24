@@ -92,17 +92,19 @@ func TestProfilesPageHardensSSHAsTheSecurityPageDoes(t *testing.T) {
 }
 
 func TestProfilesPageOffersNoStepWhileAChangeWaitsForItsConfirmation(t *testing.T) {
-	m, f := rootDriftModel(t, i18n.English, sshBlocks(profile.SSHNotHardened, `{"action":"ssh.harden","args":[]}`))
-	m.orders = func() ([]roothelper.OpenOrder, error) {
-		return []roothelper.OpenOrder{{ID: "demo", Made: m.now(), At: m.now().Add(time.Minute)}}, nil
+	for want, unfinished := range map[string]bool{"waits for its confirmation": false, "did not finish": true} {
+		m, f := rootDriftModel(t, i18n.English, sshBlocks(profile.SSHNotHardened, `{"action":"ssh.harden","args":[]}`))
+		m.orders = func() ([]roothelper.OpenOrder, error) {
+			return []roothelper.OpenOrder{{ID: "demo", Made: m.now(), At: m.now().Add(time.Minute), Unfinished: unfinished}}, nil
+		}
+		send(m, "v")
+		ran := len(f.reqs)
+		send(m, "e")
+		if m.modal != nil || len(f.reqs) != ran {
+			t.Fatalf("a step is asked for beside the change that waits:\n%s", m.render())
+		}
+		contains(t, m, want)
 	}
-	send(m, "v")
-	ran := len(f.reqs)
-	send(m, "e")
-	if m.modal != nil || len(f.reqs) != ran {
-		t.Fatalf("a step is asked for beside the change that waits:\n%s", m.render())
-	}
-	contains(t, m, "waits for its confirmation")
 }
 
 func TestProfilesPageKeepsWhatItShowsWhenTheComparisonAsRootFails(t *testing.T) {
@@ -126,7 +128,7 @@ func TestProfilesPageAsRootComparesDirectly(t *testing.T) {
 }
 
 func TestSSHDifferencesAreNamedInBothLanguages(t *testing.T) {
-	all := []string{profile.SSHNotHardened, profile.SSHNeedsAdmin, profile.SSHStaysHardened, profile.SSHPortDiffers + "demo", profile.SSHPortWaits + "demo",
+	all := []string{profile.SSHNotHardened, profile.SSHNeedsAdmin, profile.SSHStaysHardened, profile.SSHPortDiffers + "demo", profile.SSHPortWaits + "demo", profile.SSHPortUnfinished + "2030-01-02T03:04:05Z",
 		profile.SSHHardenByHand + "demo", profile.SSHPortByHand + "demo"}
 	m, _ := rootDriftModel(t, i18n.German, "")
 	for _, text := range all {
