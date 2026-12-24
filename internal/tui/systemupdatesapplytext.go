@@ -29,10 +29,10 @@ func updatesActionEnglish() map[kittui.TextID]string {
 		textWhatUpdRefresh: "The package manager asks the package sources, over the network, which updates exist. Nothing is installed. " +
 			"Its output shows here while it runs.",
 		textWhatUpdAll: "The updates are installed now. This can take several minutes, and the previous versions are not kept, so it cannot be undone. " +
-			"Programs that are updated may restart; some updates only take effect after the host restarts, and this page says so afterwards. " +
+			"Programs that are updated may restart. Some updates only take effect after the host restarts, and this page says so afterwards. " +
 			"Packages that are held back stay as they are. The output of the package manager shows here while it runs.",
 		textWhatUpdSecurity: "Only these packages are updated, nothing else. This can take several minutes, and the previous versions are not kept, so it cannot be undone. " +
-			"Programs that are updated may restart; some updates only take effect after the host restarts, and this page says so afterwards. " +
+			"Programs that are updated may restart. Some updates only take effect after the host restarts, and this page says so afterwards. " +
 			"The output of the package manager shows here while it runs.",
 		textWaitBounded:   "If another update is running, it waits up to %d minutes for it to finish.",
 		textWaitUnbounded: "If another update is running, it waits for it to finish, however long that takes.",

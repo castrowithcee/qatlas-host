@@ -1,4 +1,4 @@
-◆ qhost                                                                                                           v1.2.3
+◆ Qatlas Host                                                                                                     v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -27,4 +27,4 @@
                                                                                                                         
                                                                                                                         
 [ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
-[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        ↑/↓ choose  1/2
+[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                    1/2

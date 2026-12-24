@@ -48,7 +48,7 @@ func (m *Model) backupRegularKey(id kittui.ActionID) (tea.Cmd, bool) {
 // regularOn says the regular backup was read and is switched on, which off and run now need.
 func (m *Model) regularOn() bool { return m.bk.reg.read && m.bk.reg.err == nil && m.bk.reg.res.Enabled }
 
-func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) backupRegularFooter(common []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actBackupOn, Label: textKeyBkOn, Priority: 3}}
 	if _, list := m.bk.reg.listed(); len(list) > 0 {
 		own = append(own, kittui.Hint{Action: actBackupBrowse, Label: textKeyBkBrowse, Priority: 2},
@@ -65,7 +65,7 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, kittui.Hint{Action: actBackupNow, Label: textKeyBkNow, Priority: 3},
 			kittui.Hint{Action: actBackupOff, Label: textKeyBkOff, Priority: 2})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) backupRegularButtons() []kittui.Hint {

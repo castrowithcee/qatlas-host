@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks Changes(Runs)Containers Proposals +5›          
 ────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
 [ x cancel run ] [ l service log ] [ f this stack ]     
-[ enter log ] [ / search ] [ ? help ] [ k actions ]     
+[ enter log ] [ esc back ] [ ? help ] [ k actions ]     

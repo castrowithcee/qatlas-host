@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
   (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -15,8 +15,9 @@
                             ║                                                              ║                            
                             ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                             ║ machen.                                                      ║                            
-                            ║ qhost bringt das Werkzeug auf den Stand dieses Release. Die  ║                            
-                            ║ gespeicherten Einstellungen bleiben, wie sie sind.           ║                            
+                            ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║                            
+                            ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║                            
+                            ║ sind.                                                        ║                            
                             ║   Das Werkzeug behält sein Log eine Woche.                   ║                            
                             ║   Startet neu: demo-tool.service                             ║                            
                             ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║                            
@@ -28,7 +29,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

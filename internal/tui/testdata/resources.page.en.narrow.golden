@@ -1,6 +1,6 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups[Monitoring]Software Network Deployment Platform
-   Logs  (Alerts)                                                               
+   Usage   Logs  (Alerts)                                                       
 ────────────────────────────────────────────────────────────────────────────────
   The host service measures every 10 seconds. A level applies only after a value
   stayed beyond its threshold for the time in Held for, and ends after it stayed
@@ -20,5 +20,5 @@
 │ The used share of every file system, each on its own, such as /srv. A full   │
 │ disk stops databases and containers from writing. Warning and critical each  │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ e/enter change ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]   
-[ k actions ]                                                    ↑/↓ choose  1/5
+[ e/enter change ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] 
+[ ? help ] [ k actions ]                                                     1/5

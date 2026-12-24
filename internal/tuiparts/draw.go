@@ -11,6 +11,9 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
+// ProductName is the name of the product as a person reads it; commands keep the name of the binary.
+const ProductName = "Qatlas Host"
+
 const (
 	// Margin is the indent of a text on a page, Indent the one of a line that a panel frames.
 	Margin = 2

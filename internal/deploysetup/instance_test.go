@@ -372,7 +372,7 @@ func TestRootlessUsersListsOwnersOfAnEngine(t *testing.T) {
 // makeFolders makes the folders the tmpfiles file conf creates: the channel directory of an instance rule or the
 // folders of the events rule.
 func (h *instanceHost) makeFolders(conf string) {
-	if strings.HasSuffix(conf, "qhost-events.conf") || conf == StationsTmpfilesConf {
+	if strings.HasSuffix(conf, "qhost-events.conf") || conf == StationsTmpfilesConf || conf == ProxySocketTmpfilesConf {
 		h.makeEventFolders("systemd-tmpfiles --create " + conf)
 		return
 	}

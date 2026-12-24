@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -13,7 +13,8 @@
   Nächster Schritt                                                                                                      
                                                                                                                         
   Teste jetzt die Anmeldung: Öffne auf deinem Rechner ein neues Terminal und melde dich mit deinem Schlüssel als demo-  
-  admin an, zum Beispiel ssh demo-admin@<dieser Host>. qhost wartet hier und geht weiter, sobald diese Anmeldung klappt.
+  admin an, zum Beispiel ssh demo-admin@<dieser Host>. Qatlas Host wartet hier und geht weiter, sobald diese Anmeldung  
+  klappt.                                                                                                               
                                                                                                                         
   Bei der ersten Anmeldung muss demo-admin ein neues Passwort wählen. SSH schließt danach eventuell die Verbindung, dann
   melde dich noch einmal an.                                                                                            
@@ -28,5 +29,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                        ↑/↓ Auswählen
+[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                      

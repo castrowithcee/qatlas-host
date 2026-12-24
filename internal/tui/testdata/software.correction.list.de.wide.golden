@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
   (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F korrigieren ] [ e Einstellungen ] [ d entfernen ] [ enter Details ] [ m Menü ] [ R Neu laden ] [ q Beenden ]        
-[ ? Hilfe ] [ k Aktionen ]                                                                                 ↑/↓ Auswählen
+[ F korrigieren ] [ e Einstellungen ] [ d entfernen ] [ enter Details ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]       
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                                

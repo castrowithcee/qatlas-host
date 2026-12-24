@@ -193,8 +193,8 @@ func (m *Model) vpnHints() []kittui.Hint {
 	return m.vpnHubHints()
 }
 
-func (m *Model) vpnFooter(common, nav []kittui.Hint) []kittui.Hint {
-	return append(append(m.vpnHints(), common...), nav...)
+func (m *Model) vpnFooter(common []kittui.Hint) []kittui.Hint {
+	return append(m.vpnHints(), common...)
 }
 
 // vpnAction runs a key of the tab; handled is false for a key it has no action for.

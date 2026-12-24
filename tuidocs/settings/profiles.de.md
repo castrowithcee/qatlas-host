@@ -16,7 +16,7 @@ Ein Profil sagt, wie ein Host aussehen soll. Es gehört zu einer von drei Ebenen
 - {reload} liest die Profile neu und vergleicht sie mit dem Host.
 - {yes} bestätigt eine Frage und {no} bricht ab. Eine Änderung braucht root, deshalb folgt eine weitere Frage, wenn du nicht root bist.
 
-Eine höhere Ebene, die einen Baustein enthält, ersetzt ihn ganz: Vom Baustein der tieferen Ebene bleibt nichts, auch kein Listeneintrag. Jeder Baustein kommt also aus genau einer Ebene. Die Ports der Firewall gelten genau so, alles andere ist geschlossen. Eine Liste von Rezepten heißt mindestens diese Rezepte: qhost entfernt nie ein Rezept, weil es im Profil fehlt.
+Eine höhere Ebene, die einen Baustein enthält, ersetzt ihn ganz: Vom Baustein der tieferen Ebene bleibt nichts, auch kein Listeneintrag. Jeder Baustein kommt also aus genau einer Ebene. Die Ports der Firewall gelten genau so, alles andere ist geschlossen. Eine Liste von Rezepten heißt mindestens diese Rezepte: Qatlas Host entfernt nie ein Rezept, weil es im Profil fehlt.
 Eine Datei mit Passwort oder eine, die nicht zum Format passt, wird abgelehnt, und es wird nichts geschrieben. Ein Profil auf dem Host, das sich nicht lesen lässt, steht als Problem da. Ersetze oder entferne es.
 Ein zugewiesenes Profil ändert allein nichts am Host. Unter jedem Baustein steht, ob der Host übereinstimmt, wo er abweicht oder warum nicht verglichen wurde. Eine Abweichung ohne Änderung wird nur angezeigt: qhost hat keine Aktion dafür, oder jemand anderes führt diese Einrichtung. Der Host-Dienst vergleicht alle 15 Minuten ohne root, und die Übersicht nennt eine Abweichung. Was nur root lesen kann, vergleicht `sudo qhost profile compare`.
 

@@ -24,7 +24,13 @@ type Station struct {
 	// Internal returns the answer for an error of the station itself, where what says what failed.
 	Internal func(what string, err error) error
 
+	// Background says that RunMoves runs, so the moves of stacks go on without a caller.
+	Background bool
+	// MoveTimer makes the waits of RunMoves; nil is time.After.
+	MoveTimer func(time.Duration) <-chan time.Time
+
 	transfers transfers
+	moves     moveLoop
 }
 
 // ReadToken decodes the token of an invitation and checks its form.
@@ -101,6 +107,9 @@ func (s *Station) Rekey() (control.RekeyResult, error) {
 		r := results[hostwatch.Key(p)]
 		res.Hosts = append(res.Hosts, control.RekeyHost{Name: stationquery.Name(p), StationID: p.ID, Fingerprint: p.HostKeyFingerprint,
 			Swapped: r.Swapped, Reason: string(r.Reason), Code: r.Code, Detail: r.Detail, Direct: p.Address != ""})
+		if p.Waiting() {
+			res.Hosts[len(res.Hosts)-1].Reason = control.HostWaiting
+		}
 	}
 	return res, nil
 }

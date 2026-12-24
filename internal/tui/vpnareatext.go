@@ -48,20 +48,20 @@ var vpnTexts = map[kittui.TextID][2]string{
 		"A VPN connects your own hosts and devices through a private network that only you run, with no third party. One host is the hub: " +
 			"all others connect to it and reach each other through it. Devices find the hub by a DNS name, so a move of the hub to another " +
 			"host does not touch them. Nothing has changed on this host yet.\n" +
-			"Setting it up makes this host the hub. Behind the confirmation, qhost installs WireGuard (wireguard-tools) if it is missing, " +
+			"Setting it up makes this host the hub. Behind the confirmation, Qatlas Host installs WireGuard (wireguard-tools) if it is missing, " +
 			"makes the private key of the hub on this host and keeps it only in /etc/wireguard/qhost0.conf (readable by root only, never shown), " +
 			"turns on forwarding of IPv4, adds a firewall rule that forwards traffic only inside the VPN network, opens the UDP port in the firewall, and " +
 			"starts the interface qhost0 now and at every boot. It needs ufw or firewalld as the firewall, and the DNS name must already point to this host: " +
-			"qhost sets no DNS record. The confirmation shows every command, and the setup can be undone.\n" +
+			"Qatlas Host sets no DNS record. The confirmation shows every command, and the setup can be undone.\n" +
 			"If another host is the hub already and is moving here, import its moving package instead: the key and the members come with it, so no host and no device changes.",
 		"Ein VPN verbindet deine eigenen Hosts und Geräte über ein privates Netz, das nur du betreibst, ohne Dritte. Ein Host ist die Zentrale: " +
 			"alle anderen verbinden sich mit ihr und erreichen einander über sie. Geräte finden die Zentrale über einen DNS-Namen, ein Umzug " +
 			"der Zentrale auf einen anderen Host berührt sie also nicht. Auf diesem Host hat sich noch nichts geändert.\n" +
-			"Das Einrichten macht diesen Host zur Zentrale. Hinter der Bestätigung installiert qhost WireGuard (wireguard-tools), falls es fehlt, " +
+			"Das Einrichten macht diesen Host zur Zentrale. Hinter der Bestätigung installiert Qatlas Host WireGuard (wireguard-tools), falls es fehlt, " +
 			"erzeugt den privaten Schlüssel der Zentrale auf diesem Host und legt ihn nur in /etc/wireguard/qhost0.conf ab (nur für root lesbar, " +
 			"nie angezeigt), schaltet die Weiterleitung von IPv4 ein, fügt eine Firewall-Regel hinzu, die Verkehr nur innerhalb des VPN-Netzes weiterleitet, " +
 			"öffnet den UDP-Port in der Firewall und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Es braucht ufw oder firewalld als Firewall, und der DNS-Name " +
-			"muss schon auf diesen Host zeigen: qhost setzt keinen DNS-Eintrag. Die Bestätigung zeigt jeden Befehl, und das Einrichten lässt sich zurücknehmen.\n" +
+			"muss schon auf diesen Host zeigen: Qatlas Host setzt keinen DNS-Eintrag. Die Bestätigung zeigt jeden Befehl, und das Einrichten lässt sich zurücknehmen.\n" +
 			"Zieht eine andere Zentrale hierher um, spiele stattdessen ihr Umzugspaket ein: Schlüssel und Teilnehmer kommen mit, es ändert sich also kein Host und kein Gerät.",
 	},
 	textVPNRunning: {
@@ -97,8 +97,8 @@ var vpnTexts = map[kittui.TextID][2]string{
 	},
 	textFieldVPNDNS: {"DNS name of the hub", "DNS-Name der Zentrale"},
 	textHintVPNDNS: {
-		"Required, for example vpn.example.org. Hosts and devices connect to this name; it must point to this host. Not an IP address.",
-		"Pflicht, zum Beispiel vpn.example.org. Hosts und Geräte verbinden sich mit diesem Namen; er muss auf diesen Host zeigen. Keine IP-Adresse.",
+		"Required, for example vpn.example.org. Hosts and devices connect to this name. It must point to this host. Not an IP address.",
+		"Pflicht, zum Beispiel vpn.example.org. Hosts und Geräte verbinden sich mit diesem Namen. Er muss auf diesen Host zeigen. Keine IP-Adresse.",
 	},
 	textFieldVPNNetwork: {"Network of the VPN", "Netz des VPN"},
 	textHintVPNNetwork: {

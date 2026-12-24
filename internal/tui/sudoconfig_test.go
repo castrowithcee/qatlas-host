@@ -46,7 +46,7 @@ func TestFolderAndSettingsActionsWithoutRootRunTheirCommand(t *testing.T) {
 		done    string
 	}{
 		{"repo fetch", foldersBackend, onStackFolder, keys("F"), reportFetch,
-			[]string{"repo", "fetch", "--dir", stackDir, "--output", "json"}, "Fetched " + stackDir + "; the remote has newer commits"},
+			[]string{"repo", "fetch", "--dir", stackDir, "--output", "json"}, "Fetched " + stackDir + ". The remote has newer commits"},
 		{"source remove", foldersBackend, onStackFolder, keys("d"), reportRemove,
 			[]string{"source", "remove", "--yes", "--output", "json", "--", stackDir}, "The stack folder " + stackDir + " is released"},
 		{"key generate", keyHost, nil, toFolderKeyForm, reportKey,
@@ -149,7 +149,7 @@ func TestFolderAndSettingsActionsWithoutRootShowTheMessageOfTheCommand(t *testin
 				tt.to(t)(m)
 			}
 			send(m, tt.keys...)
-			contains(t, m, "qhost reported: example refusal of the command")
+			contains(t, m, "Qatlas Host reported: example refusal of the command")
 		})
 	}
 }

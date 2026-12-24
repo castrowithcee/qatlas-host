@@ -202,10 +202,10 @@ func TestLogsAsRootReadOnTheirOwn(t *testing.T) {
 	}
 }
 
-func TestMonitoringAsStartAreaOpensLogs(t *testing.T) {
+func TestMonitoringAsStartAreaOpensUsage(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	m.startArea(areaMonitoring)
-	if m.area != areaSystem || m.page() != "monitoring/logs" {
+	if m.area != areaSystem || m.page() != "monitoring/usage" {
 		t.Fatalf("the start in Monitoring shows %s as %s", m.area, m.page())
 	}
 }

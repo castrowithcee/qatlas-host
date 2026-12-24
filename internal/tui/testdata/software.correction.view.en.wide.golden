@@ -1,11 +1,11 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Test tool ─────────────────────────────────────────────────────────────────────────────────────── correction ready ─╮
 │ Installs one test package. Only for tests.                                                                           │
 │                                                                                                                      │
-│ Installed and led by qhost. Removing it removes only the packages qhost installed.                                   │
+│ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host installed.                       │
 │                                                                                                                      │
 │ Correction of this release                                                                                           │
 │ The tool keeps its log for a week.                                                                                   │

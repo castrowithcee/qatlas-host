@@ -1,12 +1,12 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung[Software]Netzwerk Deployment Plattform
   (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Testwerkzeug ───────────────────────────────────────────── als root prüfen ─╮
 │ Installiert ein Testpaket. Nur für Tests.                                    │
 │                                                                              │
-│ Installiert und von qhost geführt. Entfernen entfernt nur die Pakete, die    │
-│ qhost installiert hat.                                                       │
+│ Installiert und von Qatlas Host geführt. Entfernen entfernt nur die Pakete,  │
+│ die Qatlas Host installiert hat.                                             │
 │                                                                              │
 │ Korrektur dieses Release                                                     │
 │ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil nur     │
@@ -21,4 +21,4 @@
 │ Einstellungen                                                                │
 │ Begrüßung (greeting): hi                                                     │
 [ F korrigieren ] [ e Einstellungen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] 
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]           ↑/↓ Auswählen
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        

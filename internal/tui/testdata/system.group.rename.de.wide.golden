@@ -1,10 +1,10 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   media umbenennen                                                                                                      
                                                                                                                         
-Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an; sie behalten den alten Namen.                     
+Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie behalten den alten Namen.                     
                                                                                                                         
              ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Neuer Name ║ studio_                                                                                                 ║

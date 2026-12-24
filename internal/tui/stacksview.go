@@ -70,7 +70,7 @@ func (m *Model) keyView(width, height int) string {
 }
 
 // stacksFooter is the key line of the Stacks area: the keys of the marked row, and adding a folder in every case.
-func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) stacksFooter(common []kittui.Hint) []kittui.Hint {
 	if p := m.shownProgress(); p != nil {
 		return m.progressFooter(p, common)
 	}
@@ -119,7 +119,7 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if m.setupOffered() {
 		common = append(common, m.setupHints()...)
 	}
-	return m.listFooter(m.list, len(m.rows)+len(m.set.folderData), textKeyDetails, common, nav)
+	return m.listFooter(m.list, len(m.rows)+len(m.set.folderData), textKeyDetails, common)
 }
 
 // note is a dimmed sentence wrapped into width cells and indented like the rows of a list.

@@ -29,6 +29,7 @@ func (s *server) stationCommand(role, name string) (control.Command, bool) {
 		control.StationProposeCommand:   s.stationPropose,
 		control.StationWithdrawCommand:  s.stationWithdraw,
 		control.StationProposalsCommand: s.stationProposals,
+		control.StationDeviceCommand:    s.stationProposeDevice,
 
 		control.StationOrderCommand:       s.orders.run,
 		control.StationOrderStatusCommand: s.orders.status,
@@ -50,7 +51,7 @@ func (s *server) notifySubmission(p proposals.Submission) {
 func stationArgs(command string) bool {
 	switch command {
 	case control.StationPairCommand, control.StationRekeyCommand, control.StationProposeCommand, control.StationWithdrawCommand,
-		control.StationOrderCommand, control.StationOrderStatusCommand:
+		control.StationDeviceCommand, control.StationOrderCommand, control.StationOrderStatusCommand:
 		return true
 	}
 	return false
@@ -68,7 +69,7 @@ func (s *server) stationAction(command string) string {
 		return auditlog.OperationStationOrderStatus
 	case control.StationPermissionsCommand:
 		return auditlog.OperationStationPermissions
-	case control.StationProposeCommand:
+	case control.StationProposeCommand, control.StationDeviceCommand:
 		command = control.ProposalSubmitCommand
 	case control.StationWithdrawCommand:
 		command = control.ProposalWithdrawCommand
@@ -127,7 +128,7 @@ func (s *server) stationProposals(c *call) (any, error) {
 
 // reduceProposals is the answer to a list of own, the newest of them that fit into stationListBytes.
 func reduceProposals(own []proposals.Owned) (control.StationProposalsResult, error) {
-	res := control.StationProposalsResult{Proposals: []control.StationProposal{}}
+	res := control.StationProposalsResult{Proposals: []control.StationProposal{}, Devices: true}
 	size := 0
 	for _, o := range own {
 		p, err := stationProposal(o)
@@ -162,6 +163,9 @@ func stationProposal(o proposals.Owned) (control.StationProposal, error) {
 		Submitted: o.Submitted, Expires: o.Expires, Decided: o.Decided}
 	if o.State == control.ProposalRejected {
 		p.Message = o.Message
+	}
+	if o.Kind == control.ProposalKindStationDevice {
+		return deviceProposal(p)
 	}
 	return p, nil
 }

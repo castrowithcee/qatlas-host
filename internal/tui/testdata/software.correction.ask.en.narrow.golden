@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring[Software]Network Deployment Platform
   (Recipes)  Routes                                                             
 ────────────────────────────────────────────────────────────────────────────────
@@ -7,8 +7,8 @@
   Demo v║ ⚠ Apply the correction of Test tool?                         ║.       
   Test s║                                                              ║tack. O…
 > Test t║ Runs with sudo, goes into the journal and can be undone.     ║y for t…
-        ║ qhost brings the tool to what this release sets up. The      ║        
-        ║ stored settings stay as they are.                            ║        
+        ║ Qatlas Host brings the tool to what this release sets up.    ║        
+        ║ The stored settings stay as they are.                        ║        
         ║   The tool keeps its log for a week.                         ║        
         ║   Restarts: demo-tool.service                                ║        
         ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        

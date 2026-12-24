@@ -1,4 +1,4 @@
-◆ qhost                                                       v1.2.3  [esc] back
+◆ Qatlas Host                                                             v1.2.3
  [Overview]Host Security Backups Monitoring Software Network Deployment Platform
    Overview  (Proposals (3))                                                    
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
 [ y approve ] [ x reject ] [ f filter ] [ enter details ] [ / search ]          
-[ m menu ] [ R reload ] [ q quit ] [ space tick ] [ ? help ] [ k actions ]   1/5
+[ esc back ] [ R reload ] [ q quit ] [ space tick ] [ ? help ] [ k actions ]    

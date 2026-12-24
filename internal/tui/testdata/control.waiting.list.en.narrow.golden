@@ -1,0 +1,22 @@
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+  Waiting for admission: a host has not let this control
+  station in yet. Its view shows the next step.         
+                                                        
+  HOST                 STATE                    KEY SWAP
+  ──────────────────────────────────────────────────────
+> web.example.org      reachable                -       
+  db.example.org:2222  waiting for admission:…  -       
+  new.example.org      unreachable: no connec…  -       
+                                                        
+                                                        
+  This host logs in to each host in the list over SSH   
+  every 5 minutes with its own key and asks only fixed  
+  read questions: version, load, alerts, last backup,   
+  open updates, stacks and the encrypted backup keys    
+  this station may keep. It changes nothing on the hosts
+  by itself: a proposal is sent only when you send one  
+  from the view of a host. Press R to ask them now.     
+[ g group ] [ o way ] [ A add device ] [ enter details ]
+[ / search ] [ esc back ] [ ? help ] [ k actions ]      

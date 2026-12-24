@@ -73,7 +73,7 @@ func (m *Model) settingValue(r recipeRow, s recipe.Setting) string {
 	t := m.text
 	stored := ""
 	if r.det.Entry != nil {
-		stored = r.det.Entry.Settings[s.Key]
+		stored = r.rec.Stored(r.det.Entry.Settings)[s.Key]
 	}
 	switch {
 	case s.Secret():

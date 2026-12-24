@@ -29,26 +29,17 @@ func (b *fileBuilder) recipes() {
 	if slices.ContainsFunc(names, func(n string) bool { return slices.Contains(banRecipes, n) }) {
 		b.covered[StepBans] = true
 	}
-	members, err := recipe.Members(reg, b.findRecipe, names)
+	changes, err := b.planRecipes(reg, names)
 	if err != nil {
 		b.set(EntryResult{Name: "recipes", Status: EntryNoFit, Reason: err.Error()})
 		return
 	}
 	runs, open := false, []string{}
-	for _, m := range members {
-		rec, _ := reg.Get(m.Recipe)
-		if m.Do == recipe.DoKeep {
+	for _, c := range changes {
+		if c.Open != "" {
+			open = append(open, c.Recipe+": "+c.Open)
 			continue
 		}
-		reason, act := b.recipeOpen(reg, rec, m.Do), b.recipeAction(rec, m.Do)
-		if reason == "" && b.in.Refusal != nil {
-			reason = b.in.Refusal(act.ID, act.Args)
-		}
-		if reason != "" {
-			open = append(open, m.Recipe+": "+reason)
-			continue
-		}
-		b.acts = append(b.acts, act)
 		runs = true
 	}
 	for _, reason := range open {
@@ -62,6 +53,54 @@ func (b *fileBuilder) recipes() {
 		r.Status, r.Reason, r.Way = EntryElsewhere, strings.Join(open, "; "), wayAllRecipes
 	}
 	b.set(r)
+}
+
+// RecipeChange is what one wanted recipe still needs: the action, or why there is none.
+type RecipeChange struct {
+	Recipe string
+	// TakeOver says the tool is there without qhost.
+	TakeOver bool
+	Action   Action
+	Open     string
+}
+
+// PlanRecipes plans the named recipes on a host in state s as the setup from a file does, Docker first and container
+// recipes last. A recipe that qhost leads needs nothing and is not listed. An unknown name is an error.
+func (s State) PlanRecipes(names []string) ([]RecipeChange, error) {
+	reg := recipes.Default().For(s.Backend)
+	for _, n := range names {
+		if _, ok := reg.Get(n); !ok {
+			return nil, reg.Unknown(n)
+		}
+	}
+	b := &fileBuilder{s: s}
+	return b.planRecipes(reg, orderRecipes(reg, names))
+}
+
+// planRecipes lists the changes of the ordered names and collects their actions in b.acts.
+func (b *fileBuilder) planRecipes(reg *recipe.Registry, names []string) ([]RecipeChange, error) {
+	members, err := recipe.Members(reg, b.findRecipe, names)
+	if err != nil {
+		return nil, err
+	}
+	var out []RecipeChange
+	for _, m := range members {
+		rec, _ := reg.Get(m.Recipe)
+		if m.Do == recipe.DoKeep {
+			continue
+		}
+		reason, act := b.recipeOpen(reg, rec, m.Do), b.recipeAction(rec, m.Do)
+		if reason == "" && b.in.Refusal != nil {
+			reason = b.in.Refusal(act.ID, act.Args)
+		}
+		c := RecipeChange{Recipe: m.Recipe, TakeOver: m.Do == recipe.DoTakeOver, Open: reason}
+		if reason == "" {
+			c.Action = act
+			b.acts = append(b.acts, act)
+		}
+		out = append(out, c)
+	}
+	return out, nil
 }
 
 // orderRecipes returns the names once each: Docker, the packages and the containers, otherwise as the file has them.

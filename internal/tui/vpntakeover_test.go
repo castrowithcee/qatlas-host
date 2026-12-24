@@ -32,7 +32,7 @@ func TestVPNTabShowsFoundWireGuardAndHeadscale(t *testing.T) {
 		Others: []vpndetect.Other{{Kind: "headscale", State: "running"}, {Kind: "tailscale", State: "connected"}}}}
 	m, _ := vpnModel(t, i18n.English, r)
 	s := flat(m.render())
-	for _, w := range []string{"Found on this host", "wg0", "hub", "10.8.0.1/24", demoPeerKey, "10.8.0.2/32", "never", "qhost can take it over", "Headscale (running)", "take over WireGuard"} {
+	for _, w := range []string{"Found on this host", "wg0", "hub", "10.8.0.1/24", demoPeerKey, "10.8.0.2/32", "never", "Qatlas Host can take it over", "Headscale (running)", "take over WireGuard"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}

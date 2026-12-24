@@ -26,7 +26,7 @@ const (
 func historyEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldHistory:        "Usage history",
-		textHintHistory:         "records the load of the host; off stops recording and existing data ages out",
+		textHintHistory:         "records the load of the host. With off, recording stops and existing data ages out",
 		textHintHistoryBroken:   "the settings file cannot be used, so there is no history and no change here",
 		textHistOn:              "on",
 		textHistOff:             "off",
@@ -49,7 +49,7 @@ func historyEnglish() map[kittui.TextID]string {
 func historyGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldHistory:        "Verlauf der Auslastung",
-		textHintHistory:         "zeichnet die Last des Hosts auf; aus beendet das Aufzeichnen, vorhandene Daten altern aus",
+		textHintHistory:         "zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene Daten altern aus",
 		textHintHistoryBroken:   "die Einstellungsdatei ist nicht nutzbar, daher gibt es keinen Verlauf und hier keine Änderung",
 		textHistOn:              "an",
 		textHistOff:             "aus",

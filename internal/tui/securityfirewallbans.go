@@ -336,17 +336,17 @@ func (m *Model) bansView(width, height int) string {
 }
 
 // bansFooter is the key line of the section.
-func (m *Model) bansFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) bansFooter(common []kittui.Hint) []kittui.Hint {
 	p := &m.sec.bn
 	if !p.read {
-		return append(common, nav...)
+		return common
 	}
 	if p.list.Searching() {
-		return m.listFooter(p.list, len(p.res.Bans), textKeyBanLift, nil, nil)
+		return m.listFooter(p.list, len(p.res.Bans), textKeyBanLift, nil)
 	}
 	own := m.bansHints()
 	if len(p.byID) > 0 {
 		own = append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }

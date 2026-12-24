@@ -27,7 +27,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Short: "Submit, list, show, withdraw, approve and reject proposals of changes to the setup and the host",
 		Long: "A proposal asks for a change of the setup, for example a stack folder, or of the host, for example a user.\n" +
 			"The service that owns its kind checks and stores it and changes nothing: the host service keeps the kinds\n" +
-			"host-change, command and host-notify-channel, a deploy service every other kind. A host has one deploy service for the system engine and\n" +
+			"host-change, station-device, command and host-notify-channel, a deploy service every other kind. A host has one deploy service for the system engine and\n" +
 			"one for each rootless engine, and a proposal belongs to the one it was submitted to; list shows the\n" +
 			"proposals of all services with their engine. Every command runs\n" +
 			"without sudo for an administrator in the group qhost; a proposal can be withdrawn by its submitter or by\n" +
@@ -322,7 +322,7 @@ func hostProposalID(id string) bool { return strings.HasPrefix(id, control.HostP
 
 // hostKind reports whether the host service keeps proposals of kind.
 func hostKind(kind string) bool {
-	return kind == control.ProposalKindHostChange || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel ||
+	return hostChangeKind(kind) || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel ||
 		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindHostNotifyRemove || hostServiceCmdKind(kind)
 }
 
@@ -355,7 +355,7 @@ func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Comman
 			}
 			format := program.Format()
 			fields := append(withProposalEngine(c, res.ID, proposalFields(format, res.ProposalInfo)), handoverProposalFields(res)...)
-			if res.Kind == control.ProposalKindHostChange {
+			if hostChangeKind(res.Kind) {
 				fields = append(fields, hostChangeFields(program, res)...)
 			}
 			if res.Kind == control.ProposalKindCommand {

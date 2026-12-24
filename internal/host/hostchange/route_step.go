@@ -192,7 +192,7 @@ func joinProxyNetwork(ctx context.Context, t routes.Target) error {
 // removed to files. It is the one place that writes the routes for a proxy, for the actions of the routes and for
 // moving them to another proxy.
 func writeProxyRoutes(ctx context.Context, p proxy, l routes.List, files *[]string) error {
-	changed, err := p.format.Sync(p.routesDir(), l, routeGateway)
+	changed, err := p.routeFormat().Sync(p.routesDir(), l, routeGateway)
 	if err != nil {
 		return err
 	}

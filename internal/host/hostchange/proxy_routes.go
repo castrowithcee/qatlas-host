@@ -72,7 +72,13 @@ func (p proxy) differingFiles() (files []string) {
 	if err != nil {
 		return nil
 	}
-	for _, n := range p.format.Differing(p.routesDir(), l, routeGateway) {
+	differing := p.format.Differing(p.routesDir(), l, routeGateway)
+	if p.recipe == recipe.TraefikRecipeName {
+		// Without its stack nothing says whether qhost wrote a file for a proxy that reads labels.
+		beside := routes.TraefikBesideLabels.Differing(p.routesDir(), l, routeGateway)
+		differing = slices.DeleteFunc(differing, func(n string) bool { return !slices.Contains(beside, n) })
+	}
+	for _, n := range differing {
 		files = append(files, p.dir+"/"+n)
 	}
 	if routes.OverrideDiffers(p.stackDir(), p.recipe, l) {

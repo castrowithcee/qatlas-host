@@ -1,10 +1,10 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Update demo-stack?                                                                                                  
                                                                                                                         
-  Each stack is backed up, committed and deployed step by step, one stack after another; a failed step is rolled back.  
+  Each stack is backed up, committed and deployed step by step, one stack after another. A failed step is rolled back.  
   The versions shown are from the last check, the service asks the registries again.                                    
                                                                                                                         
   demo-stack                                                                                                            

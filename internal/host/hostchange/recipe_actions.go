@@ -100,11 +100,31 @@ func (a recipeActions) parse(id string, args []string, noSettings bool) (recipe.
 		}
 		given[k] = v
 	}
+	if id == ActionRecipeConfigure {
+		if err := keepOlder(rec, given); err != nil {
+			return recipe.Recipe{}, nil, err
+		}
+	}
 	values, err := rec.Check(given)
 	if err != nil {
 		return recipe.Recipe{}, nil, Argf("%v", err)
 	}
 	return rec, values, nil
+}
+
+// keepOlder gives each setting with an Older that is not named the value the installation has.
+func keepOlder(rec recipe.Recipe, given map[string]string) error {
+	for _, s := range rec.Settings {
+		if _, named := given[s.Key]; named || s.Older == "" {
+			continue
+		}
+		st, err := readRecipeState()
+		if err != nil {
+			return err
+		}
+		given[s.Key] = rec.Stored(st.Recipes[rec.Name].Settings)[s.Key]
+	}
+	return nil
 }
 
 // guard reads the state file and the detection of the recipe, keeps the entry in run and lets want refuse.

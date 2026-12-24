@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   web.example.org                                                                                                       
@@ -56,5 +56,5 @@
 │ Gruppe                                  -                                                                            │
 │ Fingerabdruck des Host-Keys                                                                                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]       
-[ k Aktionen ]                                                                                       ↑/↓ Scrollen  55/65
+[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ v Stacks umziehen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]           
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                             ↑/↓ Scrollen  55/65

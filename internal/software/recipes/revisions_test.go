@@ -32,7 +32,7 @@ var revisions = map[string][]string{
 	"restic":    {"41fe451dc14d05cb"},
 	"tailscale": {before, "b211e536ceecee53"},
 	"tmux":      {"d93e50dd3f2578b5"},
-	"traefik":   {"494d20b11557aec6"},
+	"traefik":   {"a444f629d01d9981"},
 	"wireguard": {"7183e944edcf40c6"},
 }
 
