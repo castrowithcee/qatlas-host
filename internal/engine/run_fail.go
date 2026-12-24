@@ -13,6 +13,7 @@ func (r *run) fail(ctx context.Context, out outcome, failedAt string, err error,
 	r.rollingBack()
 	log := r.log
 	out.cause = fmt.Errorf("%s: %w", failedAt, err)
+	r.backupFailed = failedAt == "backup"
 
 	if r.deployed == "" {
 		// Nothing to go back to: the new stack is stopped and the commit is marked failed.

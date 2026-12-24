@@ -65,6 +65,8 @@ type run struct {
 	trackedOK bool
 	// findings is what the diagnosis of the rollback found out, for the event.
 	findings Findings
+	// backupFailed says the run failed at its backup, keptOff that its rollback left containers off; see restart.
+	backupFailed, keptOff bool
 }
 
 // outcome is what a run ended with. cause is why the run failed, rollbackErr why its rollback failed and
@@ -197,7 +199,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 		}
 		if slices.Contains([]string{ResultSucceeded, ResultRolledBack, ResultNotReady}, rec.Result) {
 			cur.DeployedTag = rec.Tag
-			cur.Images, cur.Outside = rec.Images, nil
+			cur.Images, cur.Outside = rec.Images, r.outsideAfter(cur.Outside)
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingTagRejected })
 			if tagErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,

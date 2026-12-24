@@ -722,3 +722,17 @@ func TestStopOutsideThroughTheEventStream(t *testing.T) {
 		t.Fatalf("events = %+v", evs)
 	}
 }
+
+func TestMonitorRepairLeavesAContainerStoppedThroughQhostOff(t *testing.T) {
+	r := outsideRig(t)
+	r.stopMark("2")
+	r.end("2", "die")
+	r.end("1", "die")
+	for range 60 {
+		r.poll(30 * time.Second)
+	}
+	if len(r.eng.repairs) != engine.MaxRepairAttempts || r.eng.stackRestarts != 0 ||
+		!slices.Equal(r.dock.restarted, []string{"1", "1", "1"}) {
+		t.Fatalf("repairs %d, containers %v, stack %d", len(r.eng.repairs), r.dock.restarted, r.eng.stackRestarts)
+	}
+}
