@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
@@ -44,4 +44,4 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ No backups.                                          │
 [ l log ] [ s clear settings ] [ G check registries ]   
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

@@ -170,7 +170,7 @@ func TestFreeRunWithoutReportExplainsTheFailure(t *testing.T) {
 func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toFreeProposal(t, m, demoFreeProposals(t, false))
-	for _, hint := range m.hostProposalFooter(nil, nil, nil) {
+	for _, hint := range m.hostProposalFooter(nil, nil) {
 		if hint.Action == actApprove {
 			t.Fatalf("the footer offers a run: %+v", hint)
 		}
@@ -196,7 +196,7 @@ func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 func TestFreeProposalOffersRunWhileTheSwitchIsOn(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toFreeProposal(t, m, demoFreeProposals(t, true))
-	if !slices.ContainsFunc(m.hostProposalFooter(nil, nil, nil), func(h kittui.Hint) bool { return h.Action == actApprove }) {
+	if !slices.ContainsFunc(m.hostProposalFooter(nil, nil), func(h kittui.Hint) bool { return h.Action == actApprove }) {
 		t.Fatal("the footer offers no run while the switch is on")
 	}
 	send(m, "enter")

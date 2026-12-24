@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -35,6 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 Warnung: 3 offene Vorschläge warten auf dich. Öffne Übersicht > Vorschläge im Menü (m), um sie zu prüfen.               
-[ enter Details ] [ / Suchen ] [ space markieren ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  
+[ enter Details ] [ / Suchen ] [ space markieren ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]  
+[ k Aktionen ]                                                                                                       1/5

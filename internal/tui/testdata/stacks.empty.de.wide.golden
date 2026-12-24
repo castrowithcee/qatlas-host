@@ -1,8 +1,8 @@
-◆ qhost                                                                                                           v1.2.3
+◆ Qatlas Host                                                                                                     v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Noch keine Stack-Ordner. n fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>                      
+  Noch keine Stack-Ordner. n fügt einen hinzu. Auf der Kommandozeile: sudo qhost source add <path>                      
                                                                                                                         
                                                                                                                         
                                                                                                                         

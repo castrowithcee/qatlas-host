@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
   info pull example/shop:5.2.0                          
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-6 of 6
 [ A save log ] [ / search ] [ L follow ] [ T period ]   
-[ w wrap lines ] [ q quit ] [ ? help ] [ k actions ]    
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

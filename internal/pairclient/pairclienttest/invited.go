@@ -1,10 +1,12 @@
 package pairclienttest
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -22,8 +24,12 @@ type Invited struct {
 	Token string
 	// OnPair, when set, runs after the host registered a key and before it answers.
 	OnPair func()
+	// Earlier makes it a host of an earlier release, which takes no device.
+	Earlier atomic.Bool
 
 	mu        sync.Mutex
+	keys      map[string]ssh.PublicKey
+	asked     int
 	recipient string
 	backupKey string
 	proposals []control.StationProposal
@@ -45,6 +51,32 @@ func StartInvited(t testing.TB, id, backupKey string) *Invited {
 	return h
 }
 
+// DeviceRequests is how often a control station asked the host to admit a device, refused ones included.
+func (h *Invited) DeviceRequests() int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return h.asked
+}
+
+// Decide gives every open proposal of a device state and message, as an administrator of the host would. With
+// control.ProposalApplied the host accepts the key of the device from then on.
+func (h *Invited) Decide(state, message string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	for i := range h.proposals {
+		p := &h.proposals[i]
+		if p.Device == nil || p.State != control.ProposalOpen {
+			continue
+		}
+		p.State, p.Message = state, message
+		if state == control.ProposalApplied {
+			h.Station.mu.Lock()
+			h.devices = append(h.devices, h.keys[p.ID])
+			h.Station.mu.Unlock()
+		}
+	}
+}
+
 func (h *Invited) answer(line string) []byte {
 	var req struct {
 		Question string
@@ -59,7 +91,7 @@ func (h *Invited) answer(line string) []byte {
 		return h.pair(req.Key, req.Escrow)
 	case req.Question == control.StationBackupKeysCommand:
 		return h.sealed()
-	case req.Question == control.StationProposeCommand, req.Question == control.StationWithdrawCommand, req.Question == control.StationProposalsCommand:
+	case req.Question == control.StationProposeCommand, req.Question == control.StationDeviceCommand, req.Question == control.StationWithdrawCommand, req.Question == control.StationProposalsCommand:
 		return h.propose(req.Question, req.Args)
 	}
 	return h.Station.answer(line)
@@ -95,12 +127,35 @@ func (h *Invited) sealed() []byte {
 func (h *Invited) propose(question string, args json.RawMessage) []byte {
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	if question == control.StationDeviceCommand {
+		h.asked++
+		if h.Earlier.Load() {
+			return refuse(control.CodeNotAllowed)
+		}
+	}
 	switch question {
 	case control.StationProposeCommand:
 		var a control.StationProposeArgs
 		_ = json.Unmarshal(args, &a)
 		p := control.StationProposal{ID: fmt.Sprintf("%s%016d", control.HostProposalIDPrefix, len(h.proposals)), State: control.ProposalOpen,
 			Action: a.Action, Args: a.Args, Reason: a.Reason, Submitted: time.Now().UTC(), Expires: time.Now().Add(time.Hour).UTC()}
+		h.proposals = append(h.proposals, p)
+		return result(p)
+	case control.StationDeviceCommand:
+		var a control.StationDeviceArgs
+		_ = json.Unmarshal(args, &a)
+		raw, _ := base64.StdEncoding.DecodeString(a.Key)
+		k, err := ssh.ParsePublicKey(raw)
+		if err != nil {
+			return refuse("invalid-argument")
+		}
+		p := control.StationProposal{ID: fmt.Sprintf("%s%016d", control.HostProposalIDPrefix, len(h.proposals)), State: control.ProposalOpen,
+			Action: "control.admit", Args: []string{a.Name, a.Role}, Reason: a.Reason, Submitted: time.Now().UTC(), Expires: time.Now().Add(time.Hour).UTC(),
+			Device: &control.StationDevice{Name: a.Name, Role: a.Role, Fingerprint: ssh.FingerprintSHA256(k), KeepsBackupKeys: a.Escrow != ""}}
+		if h.keys == nil {
+			h.keys = map[string]ssh.PublicKey{}
+		}
+		h.keys[p.ID] = k
 		h.proposals = append(h.proposals, p)
 		return result(p)
 	case control.StationWithdrawCommand:
@@ -114,7 +169,7 @@ func (h *Invited) propose(question string, args json.RawMessage) []byte {
 		}
 		return refuse("no-such-proposal")
 	}
-	return result(control.StationProposalsResult{Proposals: h.proposals})
+	return result(control.StationProposalsResult{Proposals: h.proposals, Devices: !h.Earlier.Load()})
 }
 
 func result(v any) []byte {

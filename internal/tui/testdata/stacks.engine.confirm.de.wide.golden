@@ -1,4 +1,4 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -6,10 +6,10 @@
                                                                                                                         
   Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn seine Liste unverändert ist.
   Der Ordner gehört zur Engine rootless:alice. Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte  
-  Container erzeugen und deren Ports doppelt belegen. qhost warnt nur.                                                  
+  Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur.                                            
                                                                                                                         
     Ordner: /srv/files-example                                                                                          
-    Fall: files (Dateien ohne Repository; ein erster Commit nimmt die aufgeführten Dateien)                             
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
     Engine: rootless:alice                                                                                              
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
@@ -34,7 +34,7 @@
   Änderungen nach Ja                                                                                                    
     Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien als qhost angelegt. Es wird
     als lokaler Stack-Ordner übernommen.                                                                                
-    Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von qhost markierten Block angelegt, und der erste     
-    Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                                  
+    Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von Qatlas Host markierten Block angelegt, und der     
+    erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                            
     3 paths get the group of the service account with group write; the owner stays                                      
 [ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]            ↑/↓ Scrollen  35/36

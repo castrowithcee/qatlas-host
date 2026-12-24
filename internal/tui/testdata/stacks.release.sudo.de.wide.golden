@@ -1,4 +1,4 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -8,9 +8,9 @@
       [ ] demo-stack        ╔═ Stack-Ordner ═══════════════════════════════════════════════╗nung                        
       [ ] mail-relay        ║ ⚠ Den Stack-Ordner /srv/stacks-example lösen?                ║                            
       [ ] old-tool          ║                                                              ║                            
-      [ ] photo-album       ║ qhost rollt nicht mehr daraus aus. Nichts wird gelöscht und  ║ler                         
-      [ ] web-shop          ║ kein Container gestoppt; die Rechte, der Eintrag im systemd- ║                            
-      [ ] wiki              ║ Drop-in und der Deploy-Schlüssel bleiben.                    ║nungen                      
+      [ ] photo-album       ║ Qatlas Host rollt nicht mehr daraus aus. Nichts wird         ║ler                         
+      [ ] web-shop          ║ gelöscht und kein Container gestoppt. Die Rechte, der        ║                            
+      [ ] wiki              ║ Eintrag im systemd-Drop-in und der Deploy-Schlüssel bleiben. ║nungen                      
                             ║ $ sudo qhost source remove --yes --output json --            ║                            
                             ║   /srv/stacks-example                                        ║                            
                             ║                                                              ║                            

@@ -1,4 +1,4 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
@@ -8,8 +8,8 @@
   ║ ⚠ demo-stack neu starten (restart)?              ║  
   ║                                                  ║  
   ║ Startet die Container des Stacks neu und prüft   ║er
-  ║ den Stack. Ein über qhost gestoppter Stack wird  ║  
-  ║ abgelehnt; starte ihn stattdessen.               ║u…
+  ║ den Stack. Ein über Qatlas Host gestoppter Stack ║  
+  ║ wird abgelehnt. Starte ihn stattdessen.          ║u…
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  

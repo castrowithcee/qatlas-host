@@ -1,4 +1,4 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -9,7 +9,7 @@
                                                                                                                         
     folder: /srv/empty-example                                                                                          
     case: empty (the folder is missing or empty; it becomes an empty stack folder without a remote or gets a clone)     
-    the folder is missing; the nearest existing folder is /srv                                                          
+    the folder is missing. The nearest existing folder is /srv                                                          
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
     permissions are set: no                                                                                             

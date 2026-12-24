@@ -1,13 +1,13 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ───────────────────────────────────────────────────────────────────       
   ▾ ■ Users (3)                                                                 
-      ada        1000   yes                 yes     unknown                     
+      ada        1000   yes                       yes     unknown               
       be╔═ Change the host ════════════════════════════════════════════╗        
->     cl║ ⚠ Make cleo an administrator with access to qhost.           ║        
+>     cl║ ⚠ Make cleo an administrator with access to Qatlas Host.     ║        
   ▾ ■ Sy║                                                              ║        
       ro║ Admin and Docker rights allow practically everything on this ║        
       da║ host. Runs with sudo, goes into the journal and can be       ║        

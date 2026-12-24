@@ -1,4 +1,4 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -9,7 +9,7 @@
       [ ] mail-relay        ╔═ Stack-Ordner ═══════════════════════════════════════════════╗                            
       [ ] old-tool          ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt abrufen?        ║                            
       [ ] photo-album       ║                                                              ║ler                         
-      [ ] web-shop          ║ Aktualisiert den Remote-Zweig; die Arbeitskopie bleibt       ║                            
+      [ ] web-shop          ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie bleibt       ║                            
       [ ] wiki              ║ unverändert.                                                 ║nungen                      
                             ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
                             ║   json                                                       ║                            

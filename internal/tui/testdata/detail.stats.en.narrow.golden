@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
@@ -47,4 +47,4 @@
 │   A limit was reached: memory limit 3 times (2       │
 │   processes ended); 5 new processes refused; CPU     │
 [ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+[ esc back ] [ ? help ] [ k actions ]                   

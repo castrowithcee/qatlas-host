@@ -1,14 +1,14 @@
-◆ qhost   Host ▾ ›[Users ▾]                                                      ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host   Host ▾ ›[Users ▾]                                                            ⠋ Run web-shop 0:42  v1.2.3
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
-      ─────────────────────────────────────────────────────────────                                                     
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
+      ───────────────────────────────────────────────────────────────────                                               
   ▾ ■ Users (3)                                                                                                         
-      ada        1000   yes                 yes     unknown                                                             
-      ben        1001   yes, without qhost  no      unknown                                                             
+      ada        1000   yes                       yes     unknown                                                       
+      ben        1001   yes, without Qatlas Host  no      unknown                                                       
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
 │ Primary group: ada                                                                                                   │
 │ Further groups: -                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ tab zone ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]  
-[ k actions ]                                                                     enter open or confirm  ↑/↓ choose  1/6
+[ n new user ] [ e/enter change ] [ d delete ] [ / search ] [ tab zone ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                                                      enter open or confirm  1/6

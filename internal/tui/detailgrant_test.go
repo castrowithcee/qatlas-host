@@ -180,7 +180,7 @@ func TestGrantAddAnswerWithoutAnIDFails(t *testing.T) {
 	f.report = `{"removed":true}`
 	send(m, toGrantForm...)
 	send(m, "f2", "y")
-	contains(t, m, "The answer of qhost could not be read.")
+	contains(t, m, "The answer of Qatlas Host could not be read.")
 }
 
 func TestGrantConfirmationSaysWhatTheStackHasSetUp(t *testing.T) {

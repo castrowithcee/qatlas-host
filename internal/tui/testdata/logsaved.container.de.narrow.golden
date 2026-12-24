@@ -1,4 +1,4 @@
-◆ qhost    ⠋ Lauf web-shop 3:00:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host            ⠋ Lauf web-shop 3:00:00  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen Läufe(Container)Vorschläge +6›      
 ────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@ Noch keine Zeilen.
 Log gespeichert unter /home/demo/qhost/qhost-container- 
 legacy-blog-db-1-20261030-180000.log                    
 [ / Suchen ] [ L mitlaufen ] [ T Zeitraum ]             
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                
+[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

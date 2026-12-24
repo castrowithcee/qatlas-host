@@ -1,4 +1,4 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -8,8 +8,8 @@
   [ ] mail-relay   3.1      ║ ⚠ demo-stack neu starten (restart)?                          ║10              keine       
   [ ] old-tool     -        ║                                                              ║                keine       
   [ ] photo-album  2.0.1    ║ Startet die Container des Stacks neu und prüft den Stack.    ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ Ein über qhost gestoppter Stack wird abgelehnt; starte ihn   ║2:00            keine       
-  [ ] wiki         1.41.0   ║ stattdessen.                                                 ║10              2 Warnungen 
+  [ ] web-shop     5.2.0, 16║ Ein über Qatlas Host gestoppter Stack wird abgelehnt. Starte ║2:00            keine       
+  [ ] wiki         1.41.0   ║ ihn stattdessen.                                             ║10              2 Warnungen 
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            

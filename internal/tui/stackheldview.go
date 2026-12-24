@@ -81,13 +81,13 @@ func (m *Model) heldButtons(v *heldView) []kittui.Hint {
 }
 
 // heldFooter are the keys of the view.
-func (m *Model) heldFooter(v *heldView, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) heldFooter(v *heldView) []kittui.Hint {
 	own := append(m.heldButtons(v), kittui.Hint{Action: actToggle, Label: textKeyTick, Priority: 1},
 		kittui.Hint{Action: actBack, Label: textKeyHeldLeave, Priority: 1})
 	if v.list.Query() != "" {
 		own = own[:len(own)-1]
 	}
-	return m.listFooter(v.list, len(v.res.Stacks), textKeyTick, own, nav)
+	return m.listFooter(v.list, len(v.res.Stacks), textKeyTick, own)
 }
 
 // heldListHint is the key of the view under the list of stacks.

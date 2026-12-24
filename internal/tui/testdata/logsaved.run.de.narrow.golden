@@ -1,4 +1,4 @@
-◆ qhost    ⠋ Lauf web-shop 3:00:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host            ⠋ Lauf web-shop 3:00:00  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
 Log gespeichert unter /home/demo/qhost/qhost-run-       
 20261030T140200Z-0000000c-20261030-180000.log           
 [ A Log speichern ] [ / Suchen ] [ L mitlaufen ]        
-[ T Zeitraum ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

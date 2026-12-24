@@ -1,4 +1,4 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -8,7 +8,7 @@
   ▾ [ ] ■ /srv/stacks-exampl║   ssh://git.example.test/ops/stacks.git vertrauen?           ║ufen 2026-10-30 14:30       
 >     [ ] demo-stack        ║                                                              ║nung                        
       [ ] mail-relay        ║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║                            
-      [ ] old-tool          ║ Noch wird nichts gespeichert; der Schlüssel wird erst nach   ║                            
+      [ ] old-tool          ║ Noch wird nichts gespeichert. Der Schlüssel wird erst nach   ║                            
       [ ] photo-album       ║ der letzten Frage weitergegeben.                             ║ler                         
       [ ] web-shop          ║ Host: example.test                                           ║                            
       [ ] wiki              ║ Schlüsseltyp: ssh-ed25519                                    ║nungen                      

@@ -1,4 +1,4 @@
-◆ qhost                                                       ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted  [esc] back
+◆ Qatlas Host                                                             ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ /srv/stacks-example                                                                                                  │
 │ + commits these files as one commit, pushes it where the folder has a remote, and rolls the stack out.               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
-[ ? help ] [ k actions ]                                                                                 ↑/↓ choose  1/7
+[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ esc back ] [ m menu ]           
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                                     1/7

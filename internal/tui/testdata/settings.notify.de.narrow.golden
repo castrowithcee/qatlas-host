@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
 ────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                         
                                                         
 [ n hinzufügen ] [ e ändern ] [ t Test senden ]         
-[ d entfernen ] [ ? Hilfe ] [ k Aktionen ]              
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

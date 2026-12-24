@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
@@ -17,7 +17,7 @@
 │ Keine Container dieses Stacks. Sein Deploy legt sie an.                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Fehler: das braucht root; beende und starte sudo qhost                                                               │
+│ Fehler: das braucht root: beende und starte sudo qhost                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                                                                                      │
@@ -44,4 +44,4 @@
 │ fehlgeschlagen  10-29 02:00  poll  850ms                                                                             │
 │   20261029T020000Z-00000010                                                                                          │
 [ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
-[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 
+[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  

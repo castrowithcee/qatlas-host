@@ -1,4 +1,4 @@
-◆ qhost                                                       ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted  [esc] back
+◆ Qatlas Host                                                             ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ invented detail of run-active                                                                                        │
 │ N opens the folder, where a change is discarded and a conflict settled.                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
-[ ? help ] [ k actions ]                                                                                 ↑/↓ choose  4/5
+[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ esc back ] [ m menu ]           
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                                     4/5

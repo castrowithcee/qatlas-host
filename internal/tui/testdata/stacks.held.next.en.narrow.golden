@@ -1,4 +1,4 @@
-◆ qhost                               v1.2.3  [esc] back
+◆ Qatlas Host                                     v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
@@ -22,5 +22,5 @@
   [ ] new-008  apps/new-008  starts                     
   [ ] new-009  apps/new-009  starts                     
   [ ] new-010  apps/new-010  starts                     
-[ z let all start ] [ e raise limit ] [ W next source ] 
-[ enter/space tick ] [ ? help ] [ k actions ]           
+[ z let all start ] [ enter/space tick ]                
+[ esc leave as it is ] [ ? help ] [ k actions ]         

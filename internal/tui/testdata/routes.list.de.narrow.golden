@@ -1,4 +1,4 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+1 Host Sicherheit Backups Überwachung[Software]Netzwerk Deployment Plattform
 >  Rezepte  (Routen)                                                            
 ────────────────────────────────────────────────────────────────────────────────
@@ -15,10 +15,10 @@
 │ app-1)                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   the labels of container odd-1 could not be read: no such container            
-  qhost schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik,
-  und führt die Liste im Repository der Stacks. Deine Compose-Dateien ändert es 
-  nie. Die Labels oben gehören zu Stacks und Containern, die Traefik schon      
-  selbst sagen, was zu tun ist: qhost zeigt sie an und lässt sie in Ruhe.       
-                                                                                
-[ n Route anlegen ] [ d Route entfernen ] [ m Menü ] [ R Neu laden ]            
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen
+  Qatlas Host schreibt je Route eine Datei für Traefik, den Proxy des Rezepts   
+  Traefik, und führt die Liste im Repository der Stacks. Deine Compose-Dateien  
+  ändert es nie. Die Labels oben gehören zu Stacks und Containern, die Traefik  
+  schon selbst sagen, was zu tun ist: Qatlas Host zeigt sie an und lässt sie in 
+  Ruhe.                                                                         
+[ n Route anlegen ] [ d Route entfernen ] [ esc Zurück ] [ m Menü ]             
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        

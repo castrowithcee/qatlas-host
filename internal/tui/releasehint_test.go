@@ -32,8 +32,8 @@ func confirmInstall(t *testing.T, m *Model) {
 
 func TestInstallAsksAboutANewerReleaseAndInstallAnywayRunsIt(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{
-		i18n.English: {"qhost v1.3.0 is available", "Update first", "Install anyway", "cancel"},
-		i18n.German:  {"qhost v1.3.0 ist verfügbar", "Zuerst aktualisieren", "Trotzdem installieren"},
+		i18n.English: {"Qatlas Host v1.3.0 is available", "Update first", "Install anyway", "cancel"},
+		i18n.German:  {"Qatlas Host v1.3.0 ist verfügbar", "Zuerst aktualisieren", "Trotzdem installieren"},
 	} {
 		m, f := softwareModel(t, lang, wideWidth, 40)
 		releaseKnows(m, newerRelease, nil)
@@ -59,7 +59,7 @@ func TestCancelAndUpdateFirstDoNotInstall(t *testing.T) {
 	}
 	confirmInstall(t, m)
 	send(m, "y")
-	contains(t, m, "Update qhost from v1.2.3 to v1.3.0?")
+	contains(t, m, "Update Qatlas Host from v1.2.3 to v1.3.0?")
 	if len(applyActions(f)) != 0 {
 		t.Fatalf("update first installed: %v", f.reqs)
 	}
@@ -108,7 +108,7 @@ func TestCollectionAndSetupFileAskAboutANewerReleaseBeforeTheyInstall(t *testing
 	releaseKnows(m, newerRelease, nil)
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
 	send(m, "I", "right", "f2", "y")
-	contains(t, m, "qhost v1.3.0 is available")
+	contains(t, m, "Qatlas Host v1.3.0 is available")
 	if len(f.reqs) != 0 {
 		t.Fatalf("the collection ran before the answer: %v", f.reqs)
 	}
@@ -123,7 +123,7 @@ func TestCollectionAndSetupFileAskAboutANewerReleaseBeforeTheyInstall(t *testing
 	releaseKnows(m, newerRelease, nil)
 	pasteFile(t, m, setupFile(t, "recipes: [docker]"))
 	send(m, "y")
-	contains(t, m, "qhost v1.3.0 is available")
+	contains(t, m, "Qatlas Host v1.3.0 is available")
 	if len(applyActions(f)) != 0 {
 		t.Fatalf("the file ran before the answer: %v", f.reqs)
 	}

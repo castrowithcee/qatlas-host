@@ -1,8 +1,8 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Keine Zugangsdaten gespeichert; qhost arbeitet anonym. n legt eine an.                                                
+  Keine Zugangsdaten gespeichert. Registries und GitHub werden ohne Anmeldung abgefragt. n legt eine an.                
                                                                                                                         
                                                                                                                         
                                                                                                                         

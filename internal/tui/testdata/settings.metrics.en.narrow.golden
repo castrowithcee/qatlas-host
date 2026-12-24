@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   ‹+1 Host Security Backups Monitoring Software Network Deployment[Platform]    
   (General)  Schedule   Host channels   Storage   Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@
 > Keep container metrics ║ 90d_                                                ║
                          ╚═════════════════════════════════════════════════════╝
                          hourly values of CPU, memory and processes per         
-                         container, 7d to 1825d, such as 90d; minute values     
+                         container, 7d to 1825d, such as 90d. Minute values     
                          always stay 48 hours                                   
                          ╭─────────────────────────────────────────────────────╮
   Display name           │ empty                                               │

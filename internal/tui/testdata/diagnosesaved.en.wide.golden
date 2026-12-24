@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Run web-shop 3:00:00  v1.2.3  [esc] back
+◆ Qatlas Host                                                                             ⠋ Run web-shop 3:00:00  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
 Diagnostic package saved to /home/demo/qhost/qhost-diagnose-demo-20261030-170000.tar.gz. It holds the host name and     
 paths: check it before you pass it on.                                                                                  
 [ / search ] [ L follow ] [ T period ] [ w wrap lines ] [ t timestamps ] [ A save log ] [ o level ] [ D diagnose ]      
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                   ↑/↓ scroll
+[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                      ↑/↓ scroll

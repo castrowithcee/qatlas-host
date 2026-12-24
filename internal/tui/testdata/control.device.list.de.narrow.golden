@@ -1,0 +1,50 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  Die Liste der Hosts für laptop                        
+                                                        
+  Kopiere den Text am Ende, von qhost- bis zum Punkt,   
+  und wähle auf laptop wieder 'Gerät hinzufügen', um ihn
+  zu übernehmen. Dieser Schritt lässt sich jederzeit    
+  wiederholen: Er sendet nichts doppelt und erzeugt eine
+  Liste mit dem Stand von dann.                         
+                                                        
+  offen: web.example.org, new.example.org               
+  Nächster Schritt: Ein Admin des Hosts vergleicht den  
+  Schlüssel und übernimmt den Vorschlag dort unter      
+  Übersicht > Vorschläge.                               
+                                                        
+  nur mit einem Token: db.example.org:2222              
+  Der Host hat dieser Leitstelle die Rolle lesen        
+  gegeben, die nichts vorschlagen darf.                 
+  Nächster Schritt: Ein Admin des Hosts erzeugt dort    
+  unter Host > Leitstellen ein Token für das Gerät, und 
+  du koppelst das Gerät damit.                          
+                                                        
+  nur mit einem Token: old.example.org                  
+  Jener Host hat eine frühere Version von Qatlas Host,  
+  die kein Gerät von einer Leitstelle annimmt.          
+  Nächster Schritt: Aktualisiere Qatlas Host dort und   
+  wiederhole diesen Schritt. Ein Admin des Hosts erzeugt
+  dort unter Host > Leitstellen ein Token für das Gerät,
+  und du koppelst das Gerät damit.                      
+                                                        
+  abgelehnt: no.example.org                             
+  Grund des Admins: not known here                      
+  Nächster Schritt: Ein Admin des Hosts erzeugt dort    
+  unter Host > Leitstellen ein Token für das Gerät, und 
+  du koppelst das Gerät damit.                          
+                                                        
+  qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDe
+  moDemoDemoDemoDemoDemo                                
+  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDe
+  moDemoDemoDemoDemoDemo                                
+  DemoDemoDemoDemoDemo.                                 
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ c Kopieren ] [ n/esc/enter schließen ] [ k Aktionen ] 

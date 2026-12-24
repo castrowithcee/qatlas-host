@@ -1,8 +1,8 @@
 ---
-title: Einrichtung aus einem Profil von qhost
+title: Einrichtung aus einem Profil von Qatlas Host
 keywords: [mitgeliefertes Profil, Grundlage, Rolle, Web-Host, Traefik, Caddy, Ersteinrichtung, sicherer Grundhost]
 ---
-# Einrichtung aus einem Profil von qhost
+# Einrichtung aus einem Profil von Qatlas Host
 
 Sobald ein Administrator besteht, bietet {fsprofile} auf der Seite Ersteinrichtung die Profile an, die qhost mitbringt, du brauchst also keine eigene Datei. Wähle eine Grundlage, eine Rolle oder beides.
 

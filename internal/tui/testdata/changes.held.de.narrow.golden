@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Lauf web-shop 19:00:30  v1.2.3  [esc] Zurück
+◆ Qatlas Host           ⠋ Lauf web-shop 19:00:30  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks(Änderungen)Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ N öffnet den Ordner. Dort lässt sich eine Änderung   │
 │ verwerfen und ein Konflikt lösen.                    │
 ╰──────────────────────────────────────────────────────╯
-[ + committen ] [ a alle bereiten ] [ N Ordner ]        
-[ enter Dateien ] [ ? Hilfe ] [ k Aktionen ]            
+[ + committen ] [ a alle bereiten ] [ enter Dateien ]   
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -23,4 +23,4 @@
   [ ] new-010  apps/new-010  startet                                                                                    
   [ ] new-011  apps/new-011  startet                                                                                    
 [ l markierte starten lassen ] [ z alle starten lassen ] [ e Grenze anheben ] [ enter/space markieren ] [ / Suchen ]    
-[ esc so lassen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]               ↑/↓ Auswählen  3/300
+[ esc so lassen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                              3/300

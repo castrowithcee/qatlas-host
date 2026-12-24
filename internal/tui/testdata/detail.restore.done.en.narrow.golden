@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
@@ -21,4 +21,4 @@
 Backup 20261023T031000Z-4567cdef restored for the stack 
 demo-stack.                                             
 [ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+[ esc back ] [ ? help ] [ k actions ]                   

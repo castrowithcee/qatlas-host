@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Key swap open: a host still accepts only an older key of this control station. It is moved at its next contact while  
@@ -12,9 +12,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
   This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
   questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
   keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
   Press R to ask them now.                                                                                              
-[ g group ] [ o way ] [ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     1/3
+[ g group ] [ o way ] [ A add device ] [ enter details ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]   
+[ ? help ] [ k actions ]                                                                                             1/3

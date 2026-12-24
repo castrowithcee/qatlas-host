@@ -1,14 +1,15 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Start a git repository in /srv/files-example and take it over?                                                      
                                                                                                                         
   Yes looks at the folder once more and makes the changes listed below only if its list is unchanged. Containers of     
-  these stacks already run, so deploying would create duplicate containers and take their ports twice. qhost only warns.
+  these stacks already run, so deploying would create duplicate containers and take their ports twice. Qatlas Host only 
+  warns.                                                                                                                
                                                                                                                         
     folder: /srv/files-example                                                                                          
-    case: files (files without a repository; a first commit takes the listed files)                                     
+    case: files (files without a repository: a first commit takes the listed files)                                     
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
     permissions are set: yes                                                                                            
@@ -20,5 +21,4 @@
   Unclear files (2), data or a secret may be in them                                                                    
     They stay out unless you choose them; choosing replans the folder. A chosen file with secret content is still       
     checked before anything is pushed.                                                                                  
-    [ ] demo/acme.json: writable-file                                                                                   
-[ y yes, do it ] [ w with a remote ] [ c choose files ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]            19/40
+[ y yes, do it ] [ w with a remote ] [ c choose files ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]            19/41

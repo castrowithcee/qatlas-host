@@ -1,6 +1,6 @@
 ---
 title: Alerts
-order: 2
+order: 4
 keywords: [alerts, resource alerts, disk space, inodes, memory, swap, CPU load, forecast, threshold, warning, critical, hold time, notification, sudo]
 screens: [monitoring/resources]
 ---

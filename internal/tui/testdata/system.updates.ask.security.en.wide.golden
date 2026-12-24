@@ -1,21 +1,21 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Automatic updates                                                                                                     
-  Already running here without qhost, through the system's service unattended-upgrades. Taking them over keeps that     
-  service and adds qhost's own settings on top. Files of the system are not changed.                                    
-  Set before qhost: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                          
+  Already running here without Qatlas Host, through the system's service unattended-upgrades. Taking them over keeps    
+  that service and adds Qatlas Host's own settings on top. Files of the system are not changed.                         
+  Set before Qatlas Host: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                    
   Once set up, they start sun at 05:00 (UTC), in the place "Updates of the host" of the schedule, which comes after the 
   backup and the deployment.                                                                                            
                                                                                                                         
   The list of packages was r╔═ Change the host ════════════════════════════════════════════╗                            
-  This host needs a restart ║ ⚠ Install the security updates listed below?                 ║rsions keep running. qhost  
-  restarts it by itself only║                                                              ║mage-demo.                  
+  This host needs a restart ║ ⚠ Install the security updates listed below?                 ║rsions keep running. Qatlas 
+  Host restarts it by itself║                                                              ║nux-image-demo.             
                             ║ Only these packages are updated, nothing else. This can take ║                            
   PACKAGE      INSTALLED  AV║ several minutes, and the previous versions are not kept, so  ║                            
-  ──────────────────────────║ it cannot be undone. Programs that are updated may restart;  ║                            
-> libdemo1     1.2.3-1    1.║ some updates only take effect after the host restarts, and   ║                            
+  ──────────────────────────║ it cannot be undone. Programs that are updated may restart.  ║                            
+> libdemo1     1.2.3-1    1.║ Some updates only take effect after the host restarts, and   ║                            
   demo-tools   2.0-1      2.║ this page says so afterwards. The output of the package      ║                            
   demo-server  3.1-2      3.║ manager shows here while it runs. If another update is       ║                            
                             ║ running, it waits up to 10 minutes for it to finish.         ║                            

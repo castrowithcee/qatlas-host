@@ -1,4 +1,4 @@
-◆ qhost                             v1.2.3  [esc] Zurück
+◆ Qatlas Host                                     v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
@@ -22,5 +22,5 @@
   [ ] new-006  apps/new-006  startet                    
   [ ] new-007  apps/new-007  startet                    
   [ ] new-008  apps/new-008  startet                    
-[ z alle starten lassen ] [ e Grenze anheben ]          
-[ enter/space markieren ] [ ? Hilfe ] [ k Aktionen ]    
+[ z alle starten lassen ] [ enter/space markieren ]     
+[ esc so lassen ] [ ? Hilfe ] [ k Aktionen ]            

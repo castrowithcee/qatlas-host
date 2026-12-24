@@ -37,6 +37,7 @@ const (
 	onFolders       = onHost + string(pageFolders)
 	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
 	onSetup         = string(areaSecurity) + "/" + string(secSetup)
+	onUsage         = string(areaMonitoring) + "/" + string(pageUsage)
 	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
@@ -88,7 +89,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCommitMerge:  {onStacks},
 	// The container log opens from Containers and the stack detail, the service log from Runs.
 	actContainerLogs:  {onContainers, onDetail},
-	actStatsPeriod:    {onContainers, onDetail},
+	actStatsPeriod:    {onContainers, onDetail, onUsage},
 	actSaveLog:        {onRuns, onContainers, onDetail, onHostLog},
 	actServiceLog:     {onRuns},
 	actLogLevel:       {onRuns},

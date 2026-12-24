@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster(Benachrichtigungen)Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -12,12 +12,12 @@
              ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
              ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ereignisse ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered   ║
-             ║  [ ] recovery-failed  [ ] stopped-outside (außerhalb von qhost gestoppt)                                ║
+             ║  [ ] recovery-failed  [ ] stopped-outside (außerhalb von Qatlas Host gestoppt)                          ║
              ║  [ ] stacks-held (neue Stacks angehalten)  [ ] update-available  [ ] patch-available  [ ] not-ready     ║
              ║  [ ] ready  [ ] check-failed  [ ] resource-limit-near (Container nahe an einem Limit)                   ║
              ║  [ ] recurring-failure (wiederkehrend)  [ ] proposal-submitted (Vorschlag)                              ║
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-             Leertaste hakt an; nichts angehakt heißt alle außer proposal-submitted                                     
+             Leertaste hakt an. Nichts angehakt heißt alle außer proposal-submitted                                     
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

@@ -198,7 +198,7 @@ func (m *Model) backupTargetsKey(id kittui.ActionID) (tea.Cmd, bool) {
 	return m.tabKey(id)
 }
 
-func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) backupTargetsFooter(common []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actAdd, Label: textKeyBkAdd, Priority: 3}}
 	own = append(own, m.keptKeysHints()...)
 	if _, _, ok := m.selectedBackupTarget(); ok {
@@ -207,7 +207,7 @@ func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actBackupShowKey, Label: textKeyBkShowKey, Priority: 2},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 2})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) backupTargetsButtons() []kittui.Hint {

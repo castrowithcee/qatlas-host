@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -36,5 +36,5 @@ No lines yet.
                                                                                                                         
                                                                                                                         
 [ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]                            
-[ / search ] [ L follow ] [ T period ] [ w wrap lines ] [ t timestamps ] [ A save log ] [ m menu ] [ R reload ]         
-[ q quit ] [ ? help ] [ k actions ]                                                                           ↑/↓ scroll
+[ / search ] [ L follow ] [ T period ] [ w wrap lines ] [ t timestamps ] [ A save log ] [ esc back ] [ m menu ]         
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                              ↑/↓ scroll

@@ -1,4 +1,4 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
@@ -22,5 +22,5 @@
   [ ] new-008  apps/new-008  starts                     
   [ ] new-009  apps/new-009  starts                     
   [ ] new-010  apps/new-010  starts                     
-[ l let ticked start ] [ z let all start ]              
-[ enter/space tick ] [ ? help ] [ k actions ]           
+[ l let ticked start ] [ enter/space tick ]             
+[ esc leave as it is ] [ ? help ] [ k actions ]         

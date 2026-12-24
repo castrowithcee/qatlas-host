@@ -185,7 +185,7 @@ func (m *Model) commandScreen(screen string) (string, []kittui.Target) {
 		return over, ts
 	}
 	spec := m.frameSpec()
-	spec.Footer, spec.Input, spec.Position, spec.Back = m.cmdline.Hints(), kittui.InputText, "", nil
+	spec.Footer, spec.Input, spec.Position = m.cmdline.Hints(), kittui.InputText, ""
 	room := m.frame().Workspace(spec)
 	body, targets := m.cmdline.View(m.styles, room.Width, room.Height)
 	spec.Workspace = body

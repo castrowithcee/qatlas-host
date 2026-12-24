@@ -125,6 +125,9 @@ func registerStationActions(r *Registry) error {
 	if err := r.Register(Definition{ID: ActionBackupRestoreStations, Plan: planRestoreStations, Inverse: inverseRestoreStations}); err != nil {
 		return err
 	}
+	if err := r.Register(Definition{ID: ActionControlAdmit, Plan: planStationAdmit, Inverse: inverseFileWrite}); err != nil {
+		return err
+	}
 	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseStationInvite})
 }
 
@@ -300,6 +303,9 @@ func runStationStep(c Command) error { return runStationStepWith(c, systemFileOp
 func runStationStepWith(c Command, ops fileOps) error {
 	if permissionSteps[c.Argv[0]] != nil {
 		return permissionSteps[c.Argv[0]](c.Argv[1:])
+	}
+	if c.Argv[0] == stepStationAdmit {
+		return runStationAdmit(c.Argv[1:], ops)
 	}
 	args, keepKeys := cutKeepKeys(c.Argv[0], c.Argv[1:])
 	role := StationRoleRead

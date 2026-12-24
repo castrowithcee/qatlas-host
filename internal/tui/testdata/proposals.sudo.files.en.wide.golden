@@ -1,4 +1,4 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -8,10 +8,10 @@
   Yes marks the proposal as approved and then makes the changes shown, the way adding the folder by hand makes them.    
   Right before that the proposal and its effect are read again, and nothing is applied if either differs from what you  
   saw. The result is kept on the proposal. Containers of these stacks already run, so deploying would create duplicate  
-  containers and take their ports twice. qhost only warns.                                                              
+  containers and take their ports twice. Qatlas Host only warns.                                                        
                                                                                                                         
     folder: /srv/files-example                                                                                          
-    case: files (files without a repository; a first commit takes the listed files)                                     
+    case: files (files without a repository: a first commit takes the listed files)                                     
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
     permissions are set: no                                                                                             
@@ -35,6 +35,6 @@
   Changes after yes                                                                                                     
     A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a 
     local stack folder.                                                                                                 
-    A .gitignore is created with the 2 paths left out in a block marked by qhost, and the first commit holds it. No     
-    other file in the folder is written.                                                                                
+    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and the first commit holds it.  
+    No other file in the folder is written.                                                                             
 [ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                   ↑/↓ scroll  35/40

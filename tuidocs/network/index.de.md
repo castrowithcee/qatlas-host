@@ -44,7 +44,7 @@ Das Feld nennt den Zustand und sagt in einem Satz, was er bedeutet und was zu tu
 - **läuft nicht**: Der Hintergrunddienst `tailscaled` läuft nicht.
 - **ausgeschaltet**: Der Client wurde mit `tailscale down` ausgeschaltet.
 - **startet**: Der Client ist noch nicht verbunden.
-- **unbekannter Zustand**: Der Client meldet einen Zustand, den diese qhost-Version nicht kennt.
+- **unbekannter Zustand**: Der Client meldet einen Zustand, den diese Version von Qatlas Host nicht kennt.
 
 Der Auth-Key wird hier nie angezeigt.
 

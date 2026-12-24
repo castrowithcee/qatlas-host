@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
@@ -9,7 +9,7 @@
       be║ ⚠ Rename the group media to studio.                          ║        
       cl║                                                              ║        
 >     me║ Configurations such as sudoers address a group by its name   ║        
-      ba║ and keep the old one; they stop working until they are       ║        
+      ba║ and keep the old one. They stop working until they are       ║        
   ▾ ■ Sy║ changed too. Runs with sudo, goes into the journal and can   ║        
       ro║ be undone.                                                   ║        
       da║ $ groupmod -n studio media                                   ║        

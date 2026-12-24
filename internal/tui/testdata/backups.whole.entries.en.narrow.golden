@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
   Overview Host Security[Backups]Monitoring Software Network Deployment Platform
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
@@ -20,5 +20,5 @@
       [ ] linux-image-demo        kernel, drivers, boot loader and packages of …
                                                                                 
   repo.example.org                                                              
-[ enter restore ticked ] [ s leave out ] [ space tick ] [ m menu ] [ R reload ] 
-[ q quit ] [ ? help ] [ k actions ]                                   ↑/↓ choose
+[ enter restore ticked ] [ s leave out ] [ space tick ] [ esc back ] [ m menu ] 
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                

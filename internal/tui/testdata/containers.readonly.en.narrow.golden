@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
 │       old-shop-web-1  stopped  example.inv…  -       0         -             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 [ l log ] [ s start ] [ n adopt ] [ enter details ] [ / search ] [ S stop ]     
-[ ctrl+r restart ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  
+[ ctrl+r restart ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]

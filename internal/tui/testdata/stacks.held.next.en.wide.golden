@@ -1,4 +1,4 @@
-◆ qhost                                                                                               v1.2.3  [esc] back
+◆ Qatlas Host                                                                                                     v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -23,4 +23,4 @@
   [ ] new-011  apps/new-011  starts                                                                                     
   [ ] new-012  apps/new-012  starts                                                                                     
 [ z let all start ] [ e raise limit ] [ W next source ] [ enter/space tick ] [ / search ] [ esc leave as it is ]        
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                             ↑/↓ choose  1/12
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                         1/12

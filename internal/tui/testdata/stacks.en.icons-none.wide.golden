@@ -1,4 +1,4 @@
-qhost                                                                                        ⠋ Run web-shop 0:42  v1.2.3
+Qatlas Host                                                                                  ⠋ Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network  [Deployment]  Platform                       
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@ qhost                                                                           
   [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
 [ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
-[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        ↑/↓ choose  1/6
+[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                    1/6

@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
@@ -22,5 +22,5 @@
   [ ] new-007  apps/new-007  startet                    
   [ ] new-008  apps/new-008  startet                    
   [ ] new-009  apps/new-009  startet                    
-[ l markierte starten lassen ] [ z alle starten lassen ]
-[ enter/space markieren ] [ ? Hilfe ] [ k Aktionen ]    
+[ l markierte starten lassen ] [ enter/space markieren ]
+[ esc so lassen ] [ ? Hilfe ] [ k Aktionen ]            

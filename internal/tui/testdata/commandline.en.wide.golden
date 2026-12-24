@@ -1,4 +1,4 @@
-◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host               ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ S║ : search or run a command…                                   ║Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Contai║                                                              ║bhooks Backups Limits       
 ────────────────────────────║ > go overview    Open the area Overview                      ║────────────────────────────
@@ -8,7 +8,7 @@
   [ ] mail-relay   3.1      ║   go monitoring  Open the area Monitoring                    ║        none                
   [ ] old-tool     -        ║   go software    Open the area Software                      ║        none                
   [ ] photo-album  2.0.1    ║   go network     Open the area Network                       ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ 1-7 of 147                                                   ║00      none                
+  [ ] web-shop     5.2.0, 16║ 1-7 of 148                                                   ║00      none                
   [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
 [ a deploy ] [ u update ] [ ║ enter open or confirm  esc back                              ║ ] [ / search ]             
-[ space tick ] [ n add ] [ Q╚══════════════════════════════════════════════════════════════╝ons ]        ↑/↓ choose  1/6
+[ space tick ] [ n add ] [ Q╚══════════════════════════════════════════════════════════════╝ons ]                    1/6

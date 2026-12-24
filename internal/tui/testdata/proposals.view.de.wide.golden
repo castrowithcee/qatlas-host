@@ -1,4 +1,4 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
   Wirkung bei Anwendung jetzt                                                                                           
                                                                                                                         
     Ordner: /srv/files-example                                                                                          
-    Fall: files (Dateien ohne Repository; ein erster Commit nimmt die aufgeführten Dateien)                             
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
     Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
     der Dienst kann ihn schreiben: nein                                                                                 
     Rechte werden gesetzt: ja                                                                                           

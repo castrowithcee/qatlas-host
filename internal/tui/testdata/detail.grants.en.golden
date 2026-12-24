@@ -1,4 +1,4 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
@@ -45,4 +45,4 @@
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
 [ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
-[ G check registries ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         
+[ G check registries ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]         

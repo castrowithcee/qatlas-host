@@ -1,4 +1,4 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
 │ poll failed: the working copy has uncommitted changes in demo/compose.yaml                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ n add ] [ A add remote ] [ d release ] [ enter details ] [ / search ] [ space tick ] [ h history ] [ I files ]        
-[ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                 ↑/↓ choose  1/6
+[ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                             1/6

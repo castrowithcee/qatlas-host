@@ -1715,7 +1715,7 @@ const (
 // person with root applies later; submitting stores it and has no other effect. ProposalSubmitCommand and
 // ProposalWithdrawCommand are open to root and the administrators of the service group, and touch the user's own
 // proposals only; withdrawing another user's proposal is root's. Both services serve these commands, each for
-// its own kinds: the host service for ProposalKindHostChange, the deploy service for every other kind.
+// its own kinds: the host service for ProposalKindHostChange and the other kinds of the host, the deploy service for the rest.
 //
 // ProposalApproveCommand, ProposalRejectCommand and ProposalResultCommand are root's. An approval is accepted
 // before anything is applied and closes the proposal against withdrawing and a second approval; the person

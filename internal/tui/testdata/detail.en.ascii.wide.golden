@@ -1,4 +1,4 @@
-qhost                                                                            | Run web-shop 0:42  v1.2.3  [esc] back
+Qatlas Host                                                                                  | Run web-shop 0:42  v1.2.3
    Overview   Host   Security   Backups   Monitoring   Software   Network  [Deployment]  Platform                       
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    >Overview   Update rules   Backup   Compose   Check                                                                  
@@ -11,4 +11,4 @@ qhost                                                                           
                                                                                                                         
 +- Image versions -----------------------------------------------------------------------------------------------------+
 | APP_VERSION  example/app                                                                                             |
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ ? help ] [ k actions ] 
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ esc back ] [ ? help ] [ k actions ]           
