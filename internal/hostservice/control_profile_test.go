@@ -61,3 +61,12 @@ func TestTheHostServiceSendsNoProfileThatDoesNotFit(t *testing.T) {
 	off := startCoupled(t, false, control.StationRolePropose, always("x\n"), nil)
 	wantCode(t, off.env.do(control.ControlProfileProposeCommand, profileFor(off, offeredProfile), nil), control.CodeControlAreaOff)
 }
+
+// Who may only propose must not reach an order through the command that proposes.
+func TestTheCommandThatProposesSendsNoOrder(t *testing.T) {
+	f := startCoupled(t, true, control.StationRolePropose, always("broken\n"), nil)
+	a := profileFor(f, offeredProfile)
+	a.Direct = a.Hosts
+	wantCode(t, f.env.do(control.ControlProfileProposeCommand, a, nil), control.CodeBadRequest)
+	wantCode(t, f.env.do(control.ControlProfileAssignCommand, a, nil), control.CodeNotRoot)
+}

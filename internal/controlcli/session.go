@@ -53,7 +53,11 @@ func (s *Session) ControlPropose(ctx context.Context, a control.ControlProposeAr
 }
 
 func (s *Session) ControlProposeProfile(ctx context.Context, a control.ProfileProposeArgs) (res control.ProfileProposeResult, err error) {
-	err = s.Run(ctx, control.ControlProfileTimeout, control.ControlProfileProposeCommand, a, &res)
+	command := control.ControlProfileProposeCommand
+	if len(a.Direct) > 0 {
+		command = control.ControlProfileAssignCommand
+	}
+	err = s.Run(ctx, control.ControlProfileTimeout, command, a, &res)
 	return res, err
 }
 

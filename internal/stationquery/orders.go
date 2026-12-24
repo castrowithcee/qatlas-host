@@ -22,6 +22,11 @@ func SendOrder(ctx context.Context, p pairings.Pairing, keys pairings.Keys, numb
 	return sendOrder(ctx, p, keys, control.StationOrderCommand, control.StationOrderArgs{Order: order}, number)
 }
 
+// SendProfileOrder is SendOrder for an order for a profile, whose text travels beside it.
+func SendProfileOrder(ctx context.Context, p pairings.Pairing, keys pairings.Keys, number string, order []byte, text string) (control.StationOrderResult, error) {
+	return sendOrder(ctx, p, keys, control.StationOrderCommand, control.StationOrderArgs{Order: order, Profile: text}, number)
+}
+
 func sendOrder(ctx context.Context, p pairings.Pairing, keys pairings.Keys, question string, args any, number string) (control.StationOrderResult, error) {
 	raw, err := askOnce(ctx, p, keys, question, args, true)
 	if err != nil {

@@ -1,6 +1,8 @@
 package station
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"slices"
@@ -11,8 +13,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationquery"
 )
 
-// ProposeProfile asks each host of a whether it takes the profile and, with a.Confirm, proposes it once to every one that
-// does. A host that is not reached or takes none is named with the reason and holds up no other. The caller has checked
+// ProposeProfile asks each host of a whether it takes the profile and which way it goes there. With a.Confirm it sends it
+// once to every one that does: as an order to those named in a.Direct, else as a proposal. A host that is not reached or takes none is named with the reason and holds up no other. The caller has checked
 // the profile and read its format version, since a station builds without the format.
 func (s *Station) ProposeProfile(a control.ProfileProposeArgs, format int) (control.ProfileProposeResult, error) {
 	var none control.ProfileProposeResult
@@ -63,9 +65,71 @@ func (s *Station) profileAt(p pairings.Pairing, a control.ProfileProposeArgs, fo
 		h.State, h.HostFormat = control.ProfileHostFormat, list.ProfileFormat
 		h.Message = fmt.Sprintf("the profile has the format version %d, and its release reads versions up to %d", format, list.ProfileFormat)
 		return h
-	case !a.Confirm:
+	}
+	h.Way, h.KeyFingerprint = control.ProfileWayProposal, p.KeyFingerprint
+	if !a.Confirm {
+		if s.permitsProfile(p) {
+			h.Way = control.ProfileWayDirect
+		}
 		return h
 	}
+	if slices.Contains(a.Direct, h.Name) {
+		return s.assignAt(p, h, a)
+	}
+	return s.proposeAt(p, h, a)
+}
+
+// permitsProfile says the host of p assigns a profile from an order right now. A host that does not say permits nothing.
+func (s *Station) permitsProfile(p pairings.Pairing) bool {
+	res, err := s.Hosts.Permissions(p)
+	return err == nil && slices.ContainsFunc(res.Groups, func(g control.StationPermission) bool {
+		return slices.Contains(g.Actions, control.ActionStationProfile)
+	})
+}
+
+// assignAt sends the order for the profile once. A host that says it runs nothing gets the proposal instead; nothing is
+// sent again where the order may run.
+func (s *Station) assignAt(p pairings.Pairing, h control.ProfileHost, a control.ProfileProposeArgs) control.ProfileHost {
+	var raw [16]byte
+	_, _ = rand.Read(raw[:]) // never fails
+	number := hex.EncodeToString(raw[:])
+	res, err := s.Hosts.SendProfileOrder(p, number, a.Layer, a.Profile)
+	if err == nil {
+		h.Way, h.Number = control.ProfileWayDirect, number
+		return h.Ordered(res)
+	}
+	var ce *control.Error
+	if !errors.As(err, &ce) {
+		ce = control.NewError(control.CodeOrderUnclear, "no valid answer came back, so it may run")
+	}
+	switch ce.Code {
+	case control.CodeOrderNotPermitted, control.CodeOrderNeedsApproval, control.CodeOrderUnavailable, control.CodeCoupledUnsupported:
+		h = s.proposeAt(p, h, a)
+		if h.State == control.ProfileHostSubmitted {
+			h.Message = "nothing ran directly: " + ce.Message
+		}
+		return h
+	}
+	h.Way, h.Code, h.Message = control.ProfileWayDirect, ce.Code, ce.Message
+	if _, order := control.ErrOrder(ce.Code); !order {
+		h = failedProfile(h, ce)
+		if h.State == control.ProfileHostUnclear {
+			h.Number = number
+		}
+		return h
+	}
+	switch ce.Code {
+	case control.CodeOrderUnclear, control.CodeOrderUsed:
+		h.State, h.Number = control.ProfileHostUnclear, number
+	default:
+		h.State = control.ProfileHostRefused
+	}
+	return h
+}
+
+// proposeAt sends the proposal of the profile once.
+func (s *Station) proposeAt(p pairings.Pairing, h control.ProfileHost, a control.ProfileProposeArgs) control.ProfileHost {
+	h.Way = control.ProfileWayProposal
 	sent, err := s.Hosts.ProposeProfile(p, control.StationProfileArgs{Layer: a.Layer, Profile: a.Profile, Reason: a.Reason})
 	if err != nil {
 		return failedProfile(h, err)

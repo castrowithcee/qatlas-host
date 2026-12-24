@@ -14,7 +14,7 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 - qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
 - qhost profile compare shows where the host differs from it, with the change that fixes each difference. sudo qhost profile apply runs those changes after --confirm.
 - qhost profile source takes profiles from a Git repository, with a remote over SSH or as a folder on this host. A new state shows up as a deviation and is taken only by a person.
-- qhost control propose profile <layer> sends a profile from a control station to coupled hosts as a proposal, one for each host.
+- qhost control propose profile <layer> sends a profile from a control station to coupled hosts, directly where a host permits that, else as a proposal.
 - A plain password is allowed only in a one-time setup file (check --setup). It is never stored and never printed.
 - sudo qhost setup --file <file> applies a setup file in the first setup after one confirmation and lists what stays open.
 
@@ -88,10 +88,11 @@ Shipped profiles:
 - qhost profile list lists them, qhost profile show <name> prints one as a commented file (--language de for German), which you can save, change and assign. Choosing them in the first setup changes nothing before the overview is confirmed.
 
 Sending a profile to other hosts:
-- A control station proposes a profile to the hosts it is coupled to with qhost control propose profile <layer>, where the pairing has the role propose. The profile is one that qhost brings (--shipped <name>), a file of the profile source of the host the control station runs on (--source-file <path>) or a file or standard input (--file <path or ->). Your own control station, as on a PC or a Mac, has no profile source.
-- The hosts are named with --host, repeated for more, or with --group. Without --confirm the command shows the profile, asks each host whether it takes one and sends nothing (exit code 2). With --confirm each of them gets a proposal of its own, once.
+- A control station sends a profile to the hosts it is coupled to with qhost control propose profile <layer>, where the pairing has the role propose. The profile is one that qhost brings (--shipped <name>), a file of the profile source of the host the control station runs on (--source-file <path>) or a file or standard input (--file <path or ->). Your own control station, as on a PC or a Mac, has no profile source.
+- The hosts are named with --host, repeated for more, or with --group. Without --confirm the command shows the profile, asks each host whether it takes one and which way it goes there, and sends nothing (exit code 2). With --confirm each of them gets it once, that way.
+- A host that permits the station the group profiles (qhost help host-admin) assigns it directly, from a signed order: it matches updates, recipes and areas to it and never administrators, SSH or the firewall. What waits for an approval becomes a proposal of those changes only (rest), which assigns nothing. --as-proposal sends a proposal everywhere, and every other host gets one.
 - It is checked before it leaves the computer: one that does not fit the format, or holds a password or a control character, goes to no host. Whether a host has a recipe that the profile names is decided by that host.
-- Each host has its own result: submitted with the id of the proposal, refused with the reason, read-only (the pairing has the role read), too-old (that release takes no profile), format-too-new, not-reached, or unclear when no clear answer came back. One that fails holds up no other, and nothing is sent again by itself. Look with qhost control proposals after unclear.
+- Each host has its own result: done, failed, running or unclear with the number of changes matched, waiting and open for a direct run, else submitted with the id of the proposal, refused with the reason, read-only (the pairing has the role read), too-old (that release takes no profile), format-too-new, not-reached, or unclear when no clear answer came back. One that fails holds up no other, and nothing is sent again by itself. Look with qhost control proposals after unclear.
 - qhost control proposals --host <name> shows how it stands: open, rejected with the reason, or approved with the outcome aligned, partly-aligned with the number of differences that stay open, or no-result while the host told no numbers.
 - The other host learns the layer, the text with its comments and the reason you give, never the path or the origin of the profile, and nothing about other hosts. An agent cannot send a profile.
 
