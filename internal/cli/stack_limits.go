@@ -22,8 +22,8 @@ func newStackLimitsCommand(program *cobracli.Program, state *notRunning) *cobra.
 			"stacks of one deploy service over all its sources (default 256), max-new the new stacks a poll finds together\n" +
 			"with those still held back (default 10). When the new stacks of a poll go over one of them, none of them\n" +
 			"starts until a person decides ('qhost stack held', 'qhost stack admit' or a higher limit). Known stacks keep\n" +
-			"running and stay listed. What a person confirms, such as binding a source, taking over or importing a stack\n" +
-			"or deploying one by hand, may go over a limit.",
+			"running and stay listed. What a person confirms, such as binding a source, taking over or importing a stack,\n" +
+			"installing a container recipe or deploying a stack by hand, may go over a limit.",
 	}
 	group.AddCommand(newStackLimitsShow(program, state), newStackLimitsSet(program, state))
 	return group

@@ -93,12 +93,7 @@ func (s *inspectService) handleFolderCommit(ctx context.Context, raw json.RawMes
 
 // commitFolder commits the folder. Its stack counts as confirmed, so no limit holds it back.
 func commitFolder(ctx context.Context, src *source, a control.SourceFolderCommitArgs, paths []string) (string, error) {
-	list, err := src.load()
-	if err != nil {
-		return "", err
-	}
-	list = slices.DeleteFunc(list, func(st stacks.Stack) bool { return st.Folder != a.Folder })
-	if err := src.eng.Confirm(list...); err != nil {
+	if err := confirmStacks(src.eng, src.conf.Path, paths); err != nil {
 		return "", err
 	}
 	return src.eng.CommitChanges(ctx, a.Head, paths, committer(a.SudoUID), false)

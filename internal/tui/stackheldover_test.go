@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -75,7 +76,9 @@ func limitsAt(known, total, atOnce int) func(*fakeBackend) {
 }
 
 func TestAConfirmedActionNamesTheLimitItGoesOver(t *testing.T) {
-	for name, open := range overCases(t) {
+	cases := overCases(t)
+	maps.Copy(cases, overRecipeCases(t))
+	for name, open := range cases {
 		t.Run(name, func(t *testing.T) {
 			m := open(limitsAt(20, 20, 10))
 			screen := flat(m.render())

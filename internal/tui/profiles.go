@@ -148,8 +148,7 @@ func (m *Model) profileAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case actProfileSource, actProfileSourceRemove, actFetch, actProfileTake:
 		return m.sourceAction(id), true
 	case actEdit:
-		m.askDrift()
-		return nil, true
+		return m.askDrift(), true
 	case actRemove:
 		return m.openForm(m.profileForm(formProfileRemove, textTitleProfileRemove, m.set.profilePage.assigned)), true
 	}

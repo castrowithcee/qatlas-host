@@ -1131,6 +1131,10 @@ type SourceCommitArgs struct {
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 	Force   bool     `json:"force,omitempty"`
+	// ConfirmStacks says a person confirmed the stacks the files lie in, as with the install of a container recipe: no
+	// limit on new stacks holds them back. It is for root alone and never through a grant; without it a new stack
+	// counts as one that Git brings.
+	ConfirmStacks bool `json:"confirm_stacks,omitempty"`
 	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
 	Binding *SourceBinding `json:"binding,omitempty"`
 }

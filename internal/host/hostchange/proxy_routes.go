@@ -125,7 +125,7 @@ func commitProxyRoutes(ctx context.Context, name string, stackFiles []string, le
 	if err != nil {
 		return err
 	}
-	return stackService.Commit(ctx, recipe.StackRoot, files)
+	return stackService.Commit(ctx, recipe.StackRoot, files, true)
 }
 
 // clearProxyRoutes removes the files qhost wrote for the routes of the proxy, and their folder when it is empty then.

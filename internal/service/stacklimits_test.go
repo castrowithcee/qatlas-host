@@ -151,6 +151,26 @@ func TestAProjectTakenOverIsConfirmedOverALimit(t *testing.T) {
 	h.awaitHeld(2)
 }
 
+// Only the stacks of the files that a commit confirms come in; every other commit is one that Git brings.
+func TestACommitConfirmsOnlyTheStacksOfItsFiles(t *testing.T) {
+	h, _ := heldHarness(t)
+	dir := h.heldSource().Path
+	writeTree(t, dir, stackFiles("box", "other"))
+	commit := func(confirm bool, stack string) {
+		t.Helper()
+		a := control.SourceCommitArgs{Path: dir, Files: []string{stack + "/compose.yaml", stack + "/.env"}, Head: headOf(t, dir), ConfirmStacks: confirm}
+		if err := h.call(control.SourceCommitCommand, a, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	commit(true, "box")
+	commit(false, "other")
+	h.waitStatus("the confirmed stack", func(st control.StatusResult) bool { return len(stacksNamed(st, "box")) == 1 })
+	if st := h.awaitHeld(4); len(st.Engine.Stacks) != 4 || len(stacksNamed(st, "other")) != 0 {
+		t.Fatalf("stacks = %+v", st.Engine.Stacks)
+	}
+}
+
 func TestStackLimitsAreCheckedAndKept(t *testing.T) {
 	h := start(t)
 	if got := h.showLimits(control.StackLimitsShowArgs{}); got.MaxStacks != 256 || got.MaxNew != 10 || got.Highest != engine.HighestLimit {

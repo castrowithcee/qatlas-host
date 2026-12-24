@@ -256,6 +256,7 @@ func applyChangeTo(c *cobra.Command, program *cobracli.Program, secrets *redact.
 	if !ok {
 		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
 	}
+	noteRecipesOver(c, args)
 	if unconfirmed != nil {
 		return previewChange(c, program, def, args, revertAfter, unconfirmed)
 	}

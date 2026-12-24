@@ -119,8 +119,7 @@ func (m *Model) softwareAction(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	a := recipeActs[i]
 	if a.key == actRemove || len(r.rec.Settings) == 0 {
-		m.askRecipe(r, a, nil, nil, nil)
-		return nil, true
+		return m.askRecipe(r, a, nil, nil, nil), true
 	}
 	return m.openRecipeForm(r, a), true
 }
@@ -189,10 +188,7 @@ func (m *Model) submitRecipe(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		f.problem(err.Error(), t.Lookup(textFormFix))
 		return nil
 	}
-	if m.askRecipe(r, f.rcp.act, plain, secret, f) {
-		m.dropForm()
-	}
-	return nil
+	return m.askRecipe(r, f.rcp.act, plain, secret, f)
 }
 
 func (m *Model) recipeNamed(name string) (recipeRow, bool) {
@@ -204,8 +200,22 @@ func (m *Model) recipeNamed(name string) (recipeRow, bool) {
 	return recipeRow{}, false
 }
 
-// askRecipe asks for the action with the settings given; it reports whether the confirmation is open.
-func (m *Model) askRecipe(r recipeRow, a recipeAct, plain, secret map[string]string, f *settingsForm) bool {
+// askRecipe asks for the action with the settings given; the form f, if any, closes once the confirmation is open.
+func (m *Model) askRecipe(r recipeRow, a recipeAct, plain, secret map[string]string, f *settingsForm) tea.Cmd {
+	var brings []recipe.Recipe
+	if a.key == actRecipeInstall {
+		brings = append(brings, r.rec)
+	}
+	return m.withRecipesOver(brings, func(over []kittui.DialogLine) tea.Cmd {
+		if m.askHost(m.recipeAsk(r, a, plain, secret, over), f) && f != nil {
+			m.dropForm()
+		}
+		return nil
+	})
+}
+
+// recipeAsk is the change of the action; over are lines for the end of its lead.
+func (m *Model) recipeAsk(r recipeRow, a recipeAct, plain, secret map[string]string, over []kittui.DialogLine) hostAsk {
 	t := m.text
 	args := []string{r.rec.Name}
 	for _, s := range r.rec.Settings {
@@ -218,7 +228,7 @@ func (m *Model) askRecipe(r recipeRow, a recipeAct, plain, secret map[string]str
 		args = append(args, hostchange.OptionEnableDeploy)
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
-	ask := hostAsk{id: a.action, args: args, question: t.Lookup(a.ask, r.rec.Title.In(string(m.lang))), lead: lead,
+	ask := hostAsk{id: a.action, args: args, question: t.Lookup(a.ask, r.rec.Title.In(string(m.lang))), lead: append(lead, over...),
 		danger: a.key == actRemove, then: func(bool) tea.Cmd { return m.readSoftware() }}
 	if len(secret) > 0 {
 		ask.secret, _ = json.Marshal(secret)
@@ -227,7 +237,7 @@ func (m *Model) askRecipe(r recipeRow, a recipeAct, plain, secret map[string]str
 		}
 		ask.apply = append(append([]string{"software", a.verb}, args...), "--secrets-stdin", "--confirm", "--output", "json")
 	}
-	return m.askHost(ask, f)
+	return ask
 }
 
 // recipeLead are the lines of the question above the commands: what the action does, the settings it writes, old

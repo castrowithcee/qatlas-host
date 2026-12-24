@@ -47,11 +47,12 @@ const (
 
 // StackService is what the Stack block asks of the deploy service of the system engine. Commit commits those of
 // the files (paths below root) that are changes and none when there is nothing to commit; Changed lists those
-// that still are changes. Stop stops the stack and is no error for a stack the service does not know.
+// that still are changes. With confirmed, a person confirmed the stacks the files lie in, so no limit on new stacks holds
+// them back. Stop stops the stack and is no error for a stack the service does not know.
 type StackService interface {
 	Bound(ctx context.Context, root string) (bool, error)
 	Changed(ctx context.Context, root string, files []string) ([]string, error)
-	Commit(ctx context.Context, root string, files []string) error
+	Commit(ctx context.Context, root string, files []string, confirmed bool) error
 	Stop(ctx context.Context, stack string) error
 	// Start starts a run of a stack whose files were just committed; a run the commit started already will do.
 	Start(ctx context.Context, stack string) error
@@ -73,9 +74,11 @@ func (noStackService) Bound(context.Context, string) (bool, error) { return fals
 func (noStackService) Changed(context.Context, string, []string) ([]string, error) {
 	return nil, errNoStackService
 }
-func (noStackService) Commit(context.Context, string, []string) error { return errNoStackService }
-func (noStackService) Stop(context.Context, string) error             { return errNoStackService }
-func (noStackService) Start(context.Context, string) error            { return errNoStackService }
+func (noStackService) Commit(context.Context, string, []string, bool) error {
+	return errNoStackService
+}
+func (noStackService) Stop(context.Context, string) error  { return errNoStackService }
+func (noStackService) Start(context.Context, string) error { return errNoStackService }
 func (noStackService) SetSecret(context.Context, string, string, string) error {
 	return errNoStackService
 }
@@ -162,7 +165,7 @@ func runStackStep(c Command) error {
 	case c.Argv[0] == stepStackStart && len(files) == 0:
 		return stackService.Start(ctx, c.Argv[1])
 	case c.Argv[0] == stepStackCommit && len(files) > 0:
-		return stackService.Commit(ctx, recipe.StackRoot, files)
+		return stackService.Commit(ctx, recipe.StackRoot, files, true)
 	}
 	return bad
 }
