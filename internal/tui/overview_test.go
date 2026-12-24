@@ -185,7 +185,7 @@ func TestRunsListsActiveAndRecordedRunsNewestFirst(t *testing.T) {
 	b := demoBackend()
 	// An active run is in the status only; it is recorded when it ends.
 	b.runs.Runs = b.runs.Runs[1:]
-	rows := runRows(b.snapshot())
+	rows := runRows(b.snapshot(), nil)
 	if len(rows) != 7 || rows[0].id != activeRun || !rows[0].active || rows[0].stack != "web-shop" ||
 		rows[0].started != at(30, 15, 0) {
 		t.Fatalf("rows = %+v", rows[0])

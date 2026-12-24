@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os/user"
 	"slices"
 	"strconv"
@@ -92,7 +93,7 @@ func commitHandler(eng *sourceSet) control.Command {
 			return nil, err
 		}
 		if len(a.Files) == 0 || len(a.Files) > control.MaxDiscardPaths {
-			return nil, control.NewError(control.CodeInvalid, "name between one and 200 files to commit")
+			return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("name between one and %d files to commit", control.MaxDiscardPaths))
 		}
 		if !commitIDRe.MatchString(a.Head) {
 			return nil, control.NewError(control.CodeInvalid, "the head must be a full commit id")

@@ -146,7 +146,7 @@ type stackRow struct {
 	observeUntil time.Time
 	// outside is set while containers of the stack are stopped or removed outside qhost.
 	outside *control.OutsideStopInfo
-	// lastResult is the result of the last finished run, lastAt its start; zero when only the status knew it.
+	// lastResult is the result of the last finished run, lastAt its start; zero when nothing names it.
 	lastResult string
 	lastAt     time.Time
 	errors     int
@@ -197,14 +197,15 @@ func buildRows(s snapshot) []stackRow {
 			paths[stackRef{si.Engine, si.Source}] = si.SourceDir
 		}
 	}
+	stands := primaries(s.status.Engine.Stacks)
 	for i, st := range s.status.Engine.Stacks {
 		r := row(st.Engine, st.Name)
 		k := stackRef{st.Engine, st.Name}
 		// Another source's entry of the name, such as one blocked by name-collision, adds only its findings.
-		if primary(s.status.Engine.Stacks, i) {
+		if stands[i] {
 			source[k] = st.Source
 			r.setState(st)
-			r.lastResult = st.LastRun
+			r.lastResult, r.lastAt = st.LastRun, st.LastRunAt
 		}
 		r.addStatusFindings(st.Findings)
 	}
@@ -244,17 +245,7 @@ func buildRows(s snapshot) []stackRow {
 		}
 		applyUpdates(r, su)
 	}
-	seen := map[stackRef]bool{}
-	for _, run := range s.runs.Runs {
-		k := stackRef{run.Engine, run.Stack}
-		if run.Result == "" || seen[k] {
-			continue
-		}
-		seen[k] = true
-		if r, ok := byName[k]; ok {
-			r.lastResult, r.lastAt = run.Result, run.Started
-		}
-	}
+	takeLastRuns(byName, s.runs.Runs)
 	rows := make([]stackRow, 0, len(byName))
 	for k, r := range byName {
 		src := source[k]
@@ -268,6 +259,21 @@ func buildRows(s snapshot) []stackRow {
 		return cmp.Or(strings.Compare(a.name, b.name), strings.Compare(a.engine, b.engine))
 	})
 	return rows
+}
+
+// takeLastRuns gives each row the result and the start of its last finished run; runs has the newest first.
+func takeLastRuns(rows map[stackRef]*stackRow, runs []control.RunInfo) {
+	seen := map[stackRef]bool{}
+	for _, run := range runs {
+		k := stackRef{run.Engine, run.Stack}
+		if run.Result == "" || seen[k] {
+			continue
+		}
+		seen[k] = true
+		if r, ok := rows[k]; ok {
+			r.lastResult, r.lastAt = run.Result, run.Started
+		}
+	}
 }
 
 func stateOf(st control.StackStatus) stackState {

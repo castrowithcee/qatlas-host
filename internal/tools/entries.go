@@ -46,7 +46,7 @@ var entries = []Entry{
 	deployCmd("status", ClassRead, ScopeDeploy, "Show the state of the deploy service, its sources and stacks.", none, "status"),
 	deployCmd("deploy", ClassChange, ScopeStack, "Start a manual run of a stack.", stackArg, "stack deploy", "stack datadir"),
 	deployCmd("runs", ClassRead, ScopeStack, "List the recorded runs, newest first.",
-		object(nil, props{"stack": str()}), "stack runs"),
+		object(nil, props{"stack": str(), "before": str()}), "stack runs"),
 	deployCmd("changes.wait", ClassRead, ScopeDeploy, "Wait until the state of the stacks or containers changes, at most a few seconds, and answer a version number only.",
 		object(nil, props{"since": integer()})),
 	deployCmd("log", ClassRead, ScopeDeploy, "Show the protocol of one run.", object([]string{"id"}, props{"id": str()}), "stack log"),

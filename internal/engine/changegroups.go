@@ -84,7 +84,7 @@ func (e *Engine) GroupedChanges(ctx context.Context) (GroupedChanges, error) {
 }
 
 // maxStateChanges is the most changes whose state is read: the number one commit takes.
-const maxStateChanges = 200
+const maxStateChanges = 4000
 
 // groupState hashes the changes of a group as BindChanges does for a discard, so a link is hashed by its target.
 // A change that cannot be hashed (too large, gone, no regular file) leaves it empty, as does a group of more

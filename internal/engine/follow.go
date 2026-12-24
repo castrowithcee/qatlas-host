@@ -87,7 +87,7 @@ func (e *Engine) followStacks(ctx context.Context, b Binding, plan FollowPlan) (
 		return nil, err
 	}
 	local := classify(changes, list)
-	folders := &diffCache{ctx: ctx, copy: b.Copy, memo: map[[2]string][]string{}}
+	folders := newDiffCache(ctx, b.Copy)
 	var redeploy []string
 	for _, st := range list {
 		deployed := snap.Stacks[st.Name].Deployed

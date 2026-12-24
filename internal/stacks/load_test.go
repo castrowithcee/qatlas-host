@@ -35,7 +35,7 @@ func TestLoadReadsMoreStacksThanTheDefaultLimit(t *testing.T) {
 
 func TestLoadBoundsTheStacksReadAndStillReadsKnownOnes(t *testing.T) {
 	root := manyStacks(t, 6)
-	list, err := loadWithin(root, func(f string) bool { return f == "app-0005" }, 3, MaxReadBytes)
+	list, err := loadWithin(root, func(f string) bool { return f == "app-0005" }, 3, MaxReadBytes, readFolder)
 	if err != nil || len(list) != 6 {
 		t.Fatalf("list = %d, err %v", len(list), err)
 	}
@@ -49,7 +49,7 @@ func TestLoadBoundsTheBytesReadAlsoOfBrokenStacks(t *testing.T) {
 	for _, n := range []string{"a", "b", "c"} {
 		write(t, root, n+"/compose.yaml", "services: [unclosed\n# "+strings.Repeat("x", 1000))
 	}
-	list, err := loadWithin(root, nil, MaxReadStacks, 2000)
+	list, err := loadWithin(root, nil, MaxReadStacks, 2000, readFolder)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -63,7 +63,7 @@ func TestAStackThatIsNotReadTakesNoName(t *testing.T) {
 	write(t, root, "a/compose.yaml", appCompose)
 	write(t, root, "b/compose.yaml", appCompose)
 	write(t, root, "c/compose.yaml", "name: b\n"+appCompose)
-	list, err := loadWithin(root, func(f string) bool { return f == "c" }, 1, MaxReadBytes)
+	list, err := loadWithin(root, func(f string) bool { return f == "c" }, 1, MaxReadBytes, readFolder)
 	if err != nil {
 		t.Fatal(err)
 	}

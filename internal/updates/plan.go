@@ -121,6 +121,16 @@ func (d *Detector) PromoteDigest() engine.ManifestDigest {
 // Without target, a variable is left out when its path would visit the version failed[variable], a version
 // whose update failed and was rolled back; failed is not consulted with target.
 func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable string, failed map[string]string) ([]engine.VersionStep, error) {
+	return d.Planner()(ctx, st, target, variable, failed)
+}
+
+// Planner returns a Plan for the stacks of one request. It asks a registry for a repository once, however many of the
+// stacks use it, and is not for concurrent use.
+func (d *Detector) Planner() func(ctx context.Context, st stacks.Stack, target, variable string, failed map[string]string) ([]engine.VersionStep, error) {
+	return (&run{d: d, clients: map[string]*registry.Client{}, creds: map[string]error{}, tags: map[string]tagResult{}}).plan
+}
+
+func (r *run) plan(ctx context.Context, st stacks.Stack, target, variable string, failed map[string]string) ([]engine.VersionStep, error) {
 	if err := updatable(st); err != nil {
 		return nil, err
 	}
@@ -137,7 +147,6 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		}
 	}
 
-	run := &run{d: d, clients: map[string]*registry.Client{}, creds: map[string]error{}, tags: map[string]tagResult{}}
 	var steps []engine.VersionStep
 	var done []string
 	for _, img := range vars {
@@ -148,7 +157,7 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		for _, m := range members {
 			done = append(done, m.Var)
 		}
-		got, err := run.planGroup(ctx, st, members, target, failed)
+		got, err := r.planGroup(ctx, st, members, target, failed)
 		if err != nil {
 			return nil, err
 		}

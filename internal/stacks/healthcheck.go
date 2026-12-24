@@ -29,7 +29,7 @@ type hcState struct {
 func (s *Stack) readComposeFacts(root, folder string, files []string, env map[string]string) {
 	dir := filepath.Join(root, folder)
 	s.BindMounts = readBindMounts(dir, files, env)
-	s.Refs = readRefs(root, folder, files, env)
+	s.Refs, s.basis.mounts = readRefs(root, folder, files, env)
 	s.Volumes, _ = readVolumes(dir, files)
 	s.Healthchecks = readHealthchecks(dir, files)
 	s.Ports = readServicePorts(dir, files)

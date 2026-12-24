@@ -352,13 +352,13 @@ func (w *windowService) windowEnd() time.Time {
 
 // store keeps the fresh registry check of every stack.
 func (w *windowService) store(list []stacks.Stack, fresh map[string]engine.UpdateCheck) {
+	of := make(map[string]engine.UpdateCheck, len(list))
 	for _, st := range list {
 		if check, ok := fresh[st.Name]; ok {
-			if err := w.upd.eng.RecordUpdates(st.Name, check); err != nil {
-				w.log.Warn("maintenance window: the registry check cannot be stored", "stack", st.Name, "error", err)
-			}
+			of[st.Name] = check
 		}
 	}
+	w.upd.storeChecks(of, w.log, w.label)
 }
 
 // halt says why no further stack begins in this opening, empty when one may: the window has closed, or a run
