@@ -279,10 +279,22 @@ build_base() {
 	fi
 }
 
+# pull_image pulls the image $1 and tries again twice after a short pause, because a registry can fail for a moment.
+pull_image() {
+	for pause in 5 15 ''; do
+		if reason=$(docker pull -q "$1" 2>&1 >/dev/null); then
+			return 0
+		fi
+		[ -n "$pause" ] || fail "pulling $1 failed three times: $reason"
+		log "pulling $1 failed, trying again in $pause s: $reason"
+		sleep "$pause"
+	done
+}
+
 deps() {
 	log 'pulling and building the base images (needs the internet)'
 	for image in $base_from $(traefik_ref) $(caddy_ref) $postgres_ref; do
-		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
+		pull_image "$image"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
 	build_base "building the base image of the host $host_os failed" --target "$host_target" $host_target_args -t "$(host_image)"
