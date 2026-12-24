@@ -18,7 +18,7 @@ type AreaHost struct{ File string }
 
 // RegisterAreaActions adds the action of the purpose areas, reading the host through h.
 func RegisterAreaActions(r *Registry, h AreaHost) error {
-	return r.Register(Definition{ID: ActionAreaOn, Plan: h.planOn, Inverse: h.inverseOn})
+	return r.Register(Definition{ID: ActionAreaOn, Plan: h.planOn, Inverse: h.inverseOn, CutOff: cutOff(cutOffFile)})
 }
 
 func (h AreaHost) planOn(args []string, _ []byte) (Plan, error) {
@@ -38,18 +38,23 @@ func (h AreaHost) planOn(args []string, _ []byte) (Plan, error) {
 		Sentence:     sentence,
 		Commands:     cmds,
 		PartialSteps: true,
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			if enable && !dockerInstalled() {
 				return nil, Refusef("the deploy service needs Docker and this host has none. Install it first with the recipe docker: " +
 					"sudo qhost software install docker. qhost changed nothing")
 			}
-			if _, err := areas.Read(h.File); err != nil {
+			choices, err := areas.Read(h.File)
+			if err != nil {
 				return nil, Refusef("%v", err)
 			}
-			var err error
 			if st, err = captureFile(h.File); err != nil {
 				return nil, err
 			}
+			content, err := areas.Content(choices, areas.Deploy, true)
+			if err != nil {
+				return nil, err
+			}
+			st.writes(ctx, content)
 			return json.Marshal(st)
 		},
 		Seal: func(context.Context) (json.RawMessage, error) {

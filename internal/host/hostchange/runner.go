@@ -127,11 +127,12 @@ func (r *Runner) jobOf(id string, args []string, secret []byte) (job, error) {
 	}
 	return job{
 		action: id, args: args, plan: plan, secret: secret, reversible: reversible,
-		restore: func(prev json.RawMessage) (Plan, error) {
+		restore: func(ctx context.Context, prev json.RawMessage) (Plan, error) {
 			if !reversible {
 				return Plan{}, fmt.Errorf("not reversible: %s", plan.NotReversible)
 			}
-			return def.Inverse(prev)
+			// Only a change with a deadline records all that CutOff needs.
+			return inverseOf(ctx, def, prev, plan.RevertAfter > 0)
 		},
 	}, nil
 }
@@ -188,14 +189,29 @@ func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definit
 	if !ok || def.Inverse == nil {
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("action %q is not known to this build", orig.Action)
 	}
-	prev := orig.Previous
-	if def.CutOff != nil && (orig.halfMade() || r.undoStopped(orig.ID)) {
-		if prev, err = def.CutOff(ctx, prev); err != nil {
-			return Entry{}, Definition{}, Plan{}, fmt.Errorf("read what stands of the change: %w", err)
-		}
-	}
-	plan, err := def.Inverse(prev)
+	ctx = context.WithValue(withEntryID(ctx, orig.ID), runnerKey{}, r)
+	plan, err := inverseOf(ctx, def, orig.Previous, orig.halfMade() || r.undoStopped(orig.ID))
 	return orig, def, plan, err
+}
+
+// inverseOf builds the plan that takes a change back. half says that only a part of it may stand, so the recorded state is
+// first completed from the host; see Definition.CutOff and Reveal.
+func inverseOf(ctx context.Context, def Definition, prev json.RawMessage, half bool) (Plan, error) {
+	read := def.Reveal
+	if half && def.CutOff != nil {
+		read = def.CutOff
+	}
+	if read != nil {
+		stands, err := read(ctx, prev)
+		if err != nil {
+			return Plan{}, fmt.Errorf("read what stands of the change: %w", err)
+		}
+		if stands == nil && prev != nil {
+			return Plan{Sentence: "Nothing of the change stands, so there is nothing to take back."}, nil
+		}
+		prev = stands
+	}
+	return def.Inverse(prev)
 }
 
 // Undo runs the inverse of a reversible, applied entry.
@@ -217,7 +233,7 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 	plan.NotReversible, plan.RevertAfter = "an undo is not undone", 0
 	res, err := r.runLocked(ctx, job{
 		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence,
-		restore: func(json.RawMessage) (Plan, error) {
+		restore: func(context.Context, json.RawMessage) (Plan, error) {
 			if orig.halfMade() {
 				return Plan{}, errors.New("the change did not finish or did not succeed, so it is not made again")
 			}
@@ -283,7 +299,7 @@ type job struct {
 	byDeadline bool
 	takenBack  string
 	// restore builds the plan that takes the change back, from the captured previous state.
-	restore func(previous json.RawMessage) (Plan, error)
+	restore func(ctx context.Context, previous json.RawMessage) (Plan, error)
 }
 
 func (r *Runner) run(ctx context.Context, j job) (Result, error) {
@@ -329,7 +345,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	}
 
 	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub, j.plan.Live)
-	if j.plan.Seal != nil && (problem == "" || failed > 0) {
+	if j.plan.Seal != nil && (problem == "" || failed > 0 || j.plan.PartialSteps) {
 		if sealed, serr := j.plan.Seal(ctx); serr != nil {
 			if problem == "" {
 				problem, failed = "record the resulting state: "+scrub(serr.Error()), len(j.plan.Commands)
@@ -350,7 +366,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 // restore returns an empty problem when the previous state is back, with the notice of the plan that brought it back,
 // otherwise the reason it is not.
 func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub func(string) string) (notice, problem string) {
-	plan, err := j.restore(prev)
+	plan, err := j.restore(ctx, prev)
 	if err != nil {
 		return "", scrub(err.Error())
 	}

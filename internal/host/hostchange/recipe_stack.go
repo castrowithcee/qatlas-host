@@ -421,7 +421,12 @@ func runStackRelease(ctx context.Context) error {
 	if len(entries) != 1 || entries[0].Name() != ".git" || !entries[0].IsDir() {
 		return nil
 	}
-	if err := stackService.Release(ctx, root); err != nil {
+	// A source that is not bound yet, or not any more, has nothing to release.
+	bound, err := stackService.Bound(ctx, root)
+	if err == nil && bound {
+		err = stackService.Release(ctx, root)
+	}
+	if err != nil {
 		return err
 	}
 	// The file steps never write in a .git folder, so the folder this change made is taken away here: only .git

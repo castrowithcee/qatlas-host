@@ -266,33 +266,6 @@ func writeFile(path string, content []byte, ops fileOps) error {
 	return nil
 }
 
-// createFileAt creates the file name in dir with the owner and group of dir. It leaves nothing behind when a
-// step fails.
-func createFileAt(dir int, name, path string, content []byte, ops fileOps) error {
-	var parent unix.Stat_t
-	if err := unix.Fstat(dir, &parent); err != nil {
-		return err
-	}
-	fd, err := unix.Openat(dir, name, unix.O_RDWR|unix.O_CREAT|unix.O_EXCL|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0o600)
-	if err != nil {
-		return fmt.Errorf("create %s: %w", path, err)
-	}
-	err = writeInPlace(fd, content)
-	if err == nil {
-		err = ops.chown(fd, int(parent.Uid), int(parent.Gid))
-	}
-	if err == nil {
-		err = unix.Fchmod(fd, newFileMode(parent.Mode&0o7777))
-	}
-	if err != nil {
-		_ = unlinkSame(dir, name, fd, 0)
-		unix.Close(fd)
-		return fmt.Errorf("create %s: %w", path, err)
-	}
-	unix.Close(fd)
-	return unix.Fsync(dir)
-}
-
 // unlinkSame removes name from dir only while it still names the open entry fd.
 func unlinkSame(dir int, name string, fd int, flags int) error {
 	var open, named unix.Stat_t
@@ -345,6 +318,9 @@ func createFolder(path string, ops fileOps) error {
 
 func removeFolder(path string) error {
 	dir, name, err := openParentDir(path)
+	if errors.As(err, new(missingFolderError)) {
+		return nil // the folder is gone with the one around it
+	}
 	if err != nil {
 		return err
 	}
