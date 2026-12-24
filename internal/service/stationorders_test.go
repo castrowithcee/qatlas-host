@@ -452,6 +452,11 @@ func TestTheHostGroupReachesEveryStackOfTheSystemEngine(t *testing.T) {
 	if err := r.call(control.DeployCommand, control.DeployArgs{Stack: "later-stack"}, nil); err != nil {
 		t.Fatal(err)
 	}
+	// The run is recorded before it gives up the slot of the stack, and a restart needs the slot.
+	r.waitStatus("the deploy ends", func(st control.StatusResult) bool {
+		later := stacksNamed(st, "later-stack")
+		return len(later) == 1 && later[0].LastRun == "succeeded" && later[0].ActiveRun == "" && later[0].Busy == ""
+	})
 	r.done("desk", restartOf("later-stack"))
 	r.permit()
 	r.refused("taken back", second(r.order("desk", restartOf("demo-stack"))), control.CodeOrderNotPermitted)
