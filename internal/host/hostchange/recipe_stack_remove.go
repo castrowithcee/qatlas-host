@@ -23,9 +23,13 @@ func stackRemoveParts(rec recipe.Recipe, files *recipeFiles) []recipePart {
 		Sentence: fmt.Sprintf("Stop the containers of the stack %s through the deploy service. The stack is marked as stopped; no "+
 			"container and no volume is deleted.", rec.Name),
 		Commands: []Command{stackCommand(stepStackStop, rec.Name, nil)},
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			run.existing = existingOf(paths)
-			return json.Marshal(stackHeadState{Recipe: rec.Name, Files: filesOf(run.existing, rec.Name)})
+			before, err := committedBeforeRemoval(ctx, rec.Name, names, filesOf(run.existing, rec.Name))
+			if err != nil {
+				return nil, err
+			}
+			return json.Marshal(before)
 		},
 	}
 	commit := stackCommitPart(rec.Name, names)

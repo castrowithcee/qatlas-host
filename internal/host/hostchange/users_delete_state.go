@@ -33,6 +33,8 @@ type deleteState struct {
 	Warn     string   `json:"warn"`
 	Inactive string   `json:"inactive"`
 	Expire   string   `json:"expire"`
+	// Created says that an undo of the delete made the account already, so that only its shadow entry is missing.
+	Created bool `json:"created,omitempty"`
 }
 
 // passwd is the passwd line the state restores.

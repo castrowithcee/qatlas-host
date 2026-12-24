@@ -4,32 +4,26 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of the Backups page of the Settings area.
 const (
-	textPageBackups         kittui.TextID = "page.backups"
-	textKeyHostBackupsOff   kittui.TextID = "key.hostbackupsoff"
-	textKeyHostBackupsOn    kittui.TextID = "key.hostbackupson"
-	textHostBackupsOn       kittui.TextID = "hostbackups.on"
-	textHostBackupsOff      kittui.TextID = "hostbackups.off"
-	textHostBackupsUnusable kittui.TextID = "hostbackups.unusable"
-	textHostBackupsOnBody   kittui.TextID = "hostbackups.onbody"
-	textHostBackupsOffBody  kittui.TextID = "hostbackups.offbody"
-	textHostBackupsProblem  kittui.TextID = "hostbackups.problem"
-	textTitleHostBackups    kittui.TextID = "title.hostbackups"
-	textAskHostBackupsOff   kittui.TextID = "ask.hostbackupsoff"
-	textWhatHostBackupsOff  kittui.TextID = "what.hostbackupsoff"
-	textAskHostBackupsOn    kittui.TextID = "ask.hostbackupson"
-	textWhatHostBackupsOn   kittui.TextID = "what.hostbackupson"
-	textDoneHostBackupsOff  kittui.TextID = "done.hostbackupsoff"
-	textDoneHostBackupsOn   kittui.TextID = "done.hostbackupson"
+	textPageBackups        kittui.TextID = "page.backups"
+	textKeyHostBackupsOff  kittui.TextID = "key.hostbackupsoff"
+	textKeyHostBackupsOn   kittui.TextID = "key.hostbackupson"
+	textHostBackupsOnBody  kittui.TextID = "hostbackups.onbody"
+	textHostBackupsOffBody kittui.TextID = "hostbackups.offbody"
+	textHostBackupsProblem kittui.TextID = "hostbackups.problem"
+	textTitleHostBackups   kittui.TextID = "title.hostbackups"
+	textAskHostBackupsOff  kittui.TextID = "ask.hostbackupsoff"
+	textWhatHostBackupsOff kittui.TextID = "what.hostbackupsoff"
+	textAskHostBackupsOn   kittui.TextID = "ask.hostbackupson"
+	textWhatHostBackupsOn  kittui.TextID = "what.hostbackupson"
+	textDoneHostBackupsOff kittui.TextID = "done.hostbackupsoff"
+	textDoneHostBackupsOn  kittui.TextID = "done.hostbackupson"
 )
 
 func hostBackupsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textPageBackups:         "Backups",
-		textKeyHostBackupsOff:   "switch off",
-		textKeyHostBackupsOn:    "switch on",
-		textHostBackupsOn:       "on",
-		textHostBackupsOff:      "off",
-		textHostBackupsUnusable: "file not usable",
+		textPageBackups:       "Backups",
+		textKeyHostBackupsOff: "switch off",
+		textKeyHostBackupsOn:  "switch on",
 		textHostBackupsOnBody: "Backups on this host are on. Before a run that changes a stack, its data is saved. A stack can switch its " +
 			"own backups off in its Backup form.",
 		textHostBackupsOffBody: "Backups on this host are off for all stacks. No run saves a stack's data first, and a rollback restores " +
@@ -48,12 +42,9 @@ func hostBackupsEnglish() map[kittui.TextID]string {
 
 func hostBackupsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textPageBackups:         "Backups",
-		textKeyHostBackupsOff:   "ausschalten",
-		textKeyHostBackupsOn:    "einschalten",
-		textHostBackupsOn:       "an",
-		textHostBackupsOff:      "aus",
-		textHostBackupsUnusable: "Datei nicht nutzbar",
+		textPageBackups:       "Backups",
+		textKeyHostBackupsOff: "ausschalten",
+		textKeyHostBackupsOn:  "einschalten",
 		textHostBackupsOnBody: "Backups auf diesem Host sind an. Vor einem Lauf, der einen Stack ändert, werden seine Daten gesichert. " +
 			"Ein Stack kann seine Backups im Formular Backup selbst ausschalten.",
 		textHostBackupsOffBody: "Backups auf diesem Host sind für alle Stacks aus. Kein Lauf sichert vorher die Daten eines Stacks, und " +

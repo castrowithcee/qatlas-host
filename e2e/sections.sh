@@ -85,6 +85,7 @@ proxy-network  scenario_proxy_leave
 stack-remove   scenario_stack_remove
 stack-move     scenario_stack_move
 stack-handover scenario_stack_handover
+stack-moves    scenario_stack_moves
 rootless-move  scenario_rootless_move
 rootless-handover scenario_rootless_handover
 heal           scenario_repair_start
@@ -176,6 +177,7 @@ uninstall      scenario_uninstall
 old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
+recipe-corrections scenario_recipe_corrections
 '
 
 # Each section, followed by the sections it needs, in the order of their first unit.
@@ -208,6 +210,7 @@ proxy-network  deploy
 stack-remove   deploy
 stack-move     install
 stack-handover install
+stack-moves    install
 rootless-move  install
 rootless-handover install
 access         deploy
@@ -232,6 +235,7 @@ selfupdate     deploy
 control        selfupdate
 uninstall      selfupdate rootless backups
 old-release
+recipe-corrections
 '
 
 # The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). The final check
@@ -283,6 +287,7 @@ selfupdate
 control
 access
 uninstall
+recipe-corrections
 '
 
 # scenario_sections prints the names of all sections.

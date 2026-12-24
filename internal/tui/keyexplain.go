@@ -49,6 +49,7 @@ var keyNotes = []keyNote{
 	{actOpenPort, "Opens a port of the stack that the firewall blocks.", "Gibt einen Port des Stacks frei, den die Firewall sperrt."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
+	{actRebootList, "Lists the packages that ask for the restart of the host, one per line.", "Listet die Pakete, die den Neustart des Hosts verlangen, je eines pro Zeile."},
 	{actHostReboot, "Restarts the whole host after you confirm. Every service and stack stops while it restarts.", "Startet den ganzen Host nach Ihrer Bestätigung neu. Alle Dienste und Stacks stoppen, während er neu startet."},
 	{actServiceStart, "Starts the marked service now.", "Startet den markierten Dienst jetzt."},
 	{actServiceStop, "Stops the marked service now.", "Stoppt den markierten Dienst jetzt."},
@@ -67,6 +68,7 @@ var keyNotes = []keyNote{
 	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},
 	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},
 	{actRecipeTakeOver, "Hands the marked tool, which is here without Qatlas Host, to Qatlas Host without changing a package.", "Übergibt das markierte Werkzeug, das ohne Qatlas Host da ist, an Qatlas Host, ohne ein Paket zu ändern."},
+	{actRecipeCorrect, "Brings the marked tool to what this release of Qatlas Host sets up, with its stored settings, after your confirmation.", "Bringt das markierte Werkzeug mit seinen gespeicherten Einstellungen auf den Stand dieses Release von Qatlas Host, nachdem du bestätigt hast."},
 	{actUpdatesSecurity, "Installs only the security updates, after you confirm.", "Spielt nur die Sicherheitsupdates ein, nachdem du bestätigt hast."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},

@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 │ shop  failing                                                                                                        │
 │   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2; last run: failed 10-28 03:05                                       │
@@ -41,4 +41,4 @@
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
-[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]
+[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ ? help ] [ k actions ]           

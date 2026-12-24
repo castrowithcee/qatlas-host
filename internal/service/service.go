@@ -305,7 +305,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
-	stations := newStationService(cfg, db, eng, props, grantSvc, log)
+	stations := newStationService(cfg, db, eng, props, grantSvc, moves, log)
 	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves), stations.register(registry, cfg.StateDir)); err != nil {
 		return err
 	}
@@ -329,7 +329,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers, stations.orders.own = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers, containers.ownContainers
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers, stations.orders.own, stations.preview.history = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers, containers.ownContainers, metrics.store
 	eng.history.Store(metrics.history)
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {

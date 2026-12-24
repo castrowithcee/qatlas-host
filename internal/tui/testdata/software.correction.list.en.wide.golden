@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
+  (Recipes)  Routes                                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  RECIPE       STATE             VERSION  DESCRIPTION                                                                   
+  ───────────────────────────────────────────────────────────────────────────────────────────                           
+  Demo viewer  installed         2.0-1    An invented tool for the tests.                                               
+  Test stack   correction ready           Runs one test container as a stack. Only for tests.                           
+> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F correct ] [ e settings ] [ d remove ] [ enter details ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]  
+[ k actions ]                                                                                                           

@@ -1,8 +1,8 @@
 ◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
+  ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+7 Notifications Webhooks(Backups)Limits             
 ────────────────────────────────────────────────────────
-╭─ Backups ────────────────────────────────────── off ─╮
+╭─ Backups ────────────────────────────────────────────╮
 │ Backups on this host are off for all stacks. No run  │
 │ saves a stack's data first, and a rollback restores  │
 │ only the commit. A backup you create yourself and a  │

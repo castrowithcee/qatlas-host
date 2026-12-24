@@ -1,5 +1,5 @@
 ◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
   web.example.org                                       
                                                         
@@ -57,4 +57,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backup-Schlüssel ───────────────────────────────────╮
 [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

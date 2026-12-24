@@ -73,7 +73,7 @@ tui_place() {
 	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
 	monitoring/*) tp_icon=$tui_icon_monitoring tp_title='Monitoring|Überwachung' ;;
 	deployment/*) tp_icon=$tui_icon_deployment tp_title=Deployment ;;
-	platform/*) tp_icon=$tui_icon_platform tp_title='Platform|Plattform' ;;
+	platform/*) tp_icon=$tui_icon_platform tp_title='Settings|Einstellungen' ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	case $1 in

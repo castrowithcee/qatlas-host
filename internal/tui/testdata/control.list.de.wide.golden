@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER   
   ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
@@ -16,5 +16,5 @@
   feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup- 
   Schlüssel, die diese Leitstelle verwahren darf. Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur   
   raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
-[ g Gruppe ] [ o Weg ] [ A Gerät hinzufügen ] [ enter Details ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]  
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                             1/3
+[ g Gruppe ] [ o Weg ] [ A Gerät hinzufügen ] [ enter Details ] [ / Suchen ] [ V Umzüge ] [ esc Zurück ] [ m Menü ]     
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                             1/3

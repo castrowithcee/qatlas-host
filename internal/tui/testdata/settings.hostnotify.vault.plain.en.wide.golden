@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
     Credentials without a vault: 2 credential(s) of the host lie unencrypted. $ sets up a vault that encrypts them.     

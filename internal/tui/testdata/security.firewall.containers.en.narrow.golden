@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                │
 │ Who leads it: Qatlas Host can lead it                                        │
 │ Rules: read                                                                  │
@@ -17,8 +17,8 @@
   container only on a port that ufw allows. A port that a container publishes   
   later stays closed until you open it. You can take this back with undo.       
 ╭─ Ports that can be reached ────────────────────────────────────────────── 2 ─╮
-│ and 2 more, qhost host firewall lists all of them                            │
+│ 22/tcp    0.0.0.0         host: sshd (root)  let through                     │
+│ 8080/tcp  0.0.0.0         container web (docker)  let through                │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
 [ n open port ] [ e firewall for containers ] [ esc back ] [ m menu ]           
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                      ↑/↓ scroll

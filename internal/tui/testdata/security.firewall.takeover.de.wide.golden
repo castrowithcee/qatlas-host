@@ -1,9 +1,9 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                                                                   │
 │ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur                                          │
 │ Regeln: gelesen                                                                                                      │
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
 [ n Firewall übernehmen ] [ e Port-Grund ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]          
-[ k Aktionen ]                                                                                                          
+[ k Aktionen ]                                                                                              ↑/↓ Scrollen

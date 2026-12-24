@@ -1,0 +1,24 @@
+◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
+────────────────────────────────────────────────────────────────────────────────
+  2 Stacks vergleichen: web.example.org nach spare.example.org                  
+                                                                                
+  Stacks                                                                        
+    shop: gesperrt                                                              
+      Sperre: nicht committete Änderungen im Stack-Ordner                       
+      Warnungen: ein Webhook ruft ihn auf                                       
+    web: unbekannt, die Quelle hat nicht geantwortet                            
+                                                                                
+  Mögliche Konflikte                                                            
+    Die Auswahl brauchte in der Spitze 6.0 GiB Arbeitsspeicher, das Ziel hat 8.0
+    GiB, davon 3.0 GiB belegt: Das reicht vielleicht nicht.                     
+      Grundlage: die Spitzen der Stacks aus bis zu 7 Tagen, addiert, die Summe  
+      liegt daher hoch                                                          
+                                                                                
+  Hinweise                                                                      
+    Der Bedarf an Arbeitsspeicher und CPU ist für web unbekannt.                
+      Grundlage: keine Lastwerte dieser Stacks auf der Quelle                   
+    A rule of a later release.                                                  
+      Grundlage: something new                                                  
+[ enter Umzug starten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] 
+[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  19/25

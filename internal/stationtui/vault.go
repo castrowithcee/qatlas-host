@@ -262,7 +262,7 @@ func (m *model) takeVault(msg vaultMsg) tea.Cmd {
 	if msg.key != "" {
 		m.showRecoveryKey(msg.key)
 	}
-	return m.ctl.Read(false)
+	return tea.Batch(m.ctl.Read(false), m.ctl.ResumeMoves())
 }
 
 // vaultFailed names the reason of a failure at the form. A station that was made without its recovery key is there from

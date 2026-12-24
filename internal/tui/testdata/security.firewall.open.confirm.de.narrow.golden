@@ -3,7 +3,7 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                │
 │ Wer si╔═ Host ändern ════════════════════════════════════════════════╗       │
 │ Regeln║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║       │

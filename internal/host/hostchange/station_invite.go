@@ -121,7 +121,7 @@ func planStationInvite(args []string, _ []byte) (Plan, error) {
 	return Plan{
 		Sentence: a.sentence(),
 		Commands: []Command{{Argv: inviteArgv(a.role, a.keepKeys, a.id, a.stamp, a.blob), Builtin: true}, a.permissionsStep()},
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			st, err := captureFile(path)
 			if err != nil {
 				return nil, err
@@ -140,7 +140,9 @@ func planStationInvite(args []string, _ []byte) (Plan, error) {
 			if err := checkCouplings(a.id); err != nil {
 				return nil, err
 			}
-			state, want = st, sha256Hex(appendLine(st.Content, a.line()))
+			content := appendLine(st.Content, a.line())
+			st.writes(ctx, content)
+			state, want = st, sha256Hex(content)
 			return json.Marshal(st)
 		},
 		Seal: func(context.Context) (json.RawMessage, error) {

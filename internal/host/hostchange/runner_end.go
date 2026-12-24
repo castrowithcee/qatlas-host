@@ -8,6 +8,9 @@ import (
 // finish writes the entry of a run that ended and reports it.
 func (r *Runner) finish(ctx context.Context, j job, e Entry, scrub func(string) string) Result {
 	res := Result{Entry: e, Warning: scrub(j.plan.notice(e))}
+	if e.NotRestored {
+		res.NotRestored = e
+	}
 	if err := r.Journal.Write(e); err != nil {
 		res.Warning = joinWarning(res.Warning, "the journal entry could not be completed: "+err.Error())
 	} else if err := r.cancelRevert(ctx, j.plan, e); err != nil {
@@ -30,9 +33,11 @@ func (r *Runner) finish(ctx context.Context, j job, e Entry, scrub func(string) 
 }
 
 // settle sets the result of a run: without a problem the change stands, else it is taken back from the previous state of
-// the entry. failed is the index of the command that failed.
-func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) {
+// the entry. failed is the index of the command that failed. It returns what the person has to know about a change that
+// was taken back.
+func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) (notice string) {
 	e.Result = ResultApplied
+	ordered := e.RevertAt
 	if problem != "" {
 		e.RevertAt = time.Time{}
 	}
@@ -48,11 +53,25 @@ func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, fa
 		e.Result = ResultFailed
 	default:
 		e.Error, e.Result = problem, ResultFailed
-		if rerr := r.restore(ctx, j, e.Previous, scrub); rerr != "" {
+		rerr := ""
+		if notice, rerr = r.restore(ctx, j, e.Previous, scrub); rerr != "" {
 			e.Error += "; restore failed: " + rerr
+			if j.plan.RevertAfter > 0 {
+				r.keepOrder(ctx, j.plan.RevertAfter, e, ordered)
+			}
 		} else {
 			e.Restored, e.Result = true, ResultRestored
 		}
+	}
+	return notice
+}
+
+// keepOrder leaves the order of a change that could not be restored for one more attempt. Its time counts from now, as
+// that of a change that stands; where the order cannot move, the one ordered before the first command stays.
+func (r *Runner) keepOrder(ctx context.Context, after time.Duration, e *Entry, ordered time.Time) {
+	e.NotRestored, e.RevertAt = true, ordered
+	if at := revertTime(r.Now(), after); r.OrderRevert(ctx, e.ID, at) == nil {
+		e.RevertAt = at
 	}
 }
 

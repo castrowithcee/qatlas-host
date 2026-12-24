@@ -16,7 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
-// The Profiles page of Platform shows the profile assigned to each layer and, per building block, the wanted state
+// The Profiles page of Settings shows the profile assigned to each layer and, per building block, the wanted state
 // that follows from merging them with the layer it comes from. Assigning and removing are changes of the host: they
 // go through the register of host changes with the sentence, the exact commands and y, like every change as root.
 

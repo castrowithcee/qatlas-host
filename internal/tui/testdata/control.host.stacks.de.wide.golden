@@ -1,5 +1,5 @@
 ◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   web.example.org                                                                                                       
                                                                                                                         
@@ -56,5 +56,5 @@
 │ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu verwahren. Entferne diese         │
 │ Leitstelle nach dem Update auf jenem Host und lade sie dort neu ein.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]       
-[ k Aktionen ]                                                                                       ↑/↓ Scrollen  55/60
+[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ v Stacks umziehen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]           
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                             ↑/↓ Scrollen  55/60

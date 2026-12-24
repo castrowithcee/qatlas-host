@@ -260,7 +260,7 @@ func interfaceRules() []archtest.Rule {
 		{
 			Name:  "station-interface-builds-for-every-system",
 			Files: archtest.Files{Under: []string{"internal/tuiparts", "internal/controlview", "internal/stationtui"}},
-			Check: archtest.AllowImports("internal/client", "internal/control", "internal/controlcli", "internal/controlview", "internal/devicetext", "internal/displayname", "internal/host/usage",
+			Check: archtest.AllowImports("internal/client", "internal/control", "internal/controlcli", "internal/controlview", "internal/devicetext", "internal/displayname", "internal/host/usage", "internal/movepreview",
 				"internal/ownstation", "internal/pairings", "internal/pairtoken", "internal/software/recipes", "internal/tuiparts", "tuidocs/own"),
 			Hint: "the page Control and the interface of an own control station also run in the program for macOS, so they reach a station only through the reader they are given and know neither internal/tui nor a package of the host administration",
 		},
@@ -353,7 +353,7 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "control-station-knows-neither-a-service-nor-a-surface",
 			Files: archtest.Files{Under: []string{"internal/station", "internal/ownstation", "internal/hostwatch", "internal/pairings"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/control", "internal/devicetext", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/pairclient", "internal/pairclient/pairclienttest",
+			Check: archtest.AllowImports("internal/control", "internal/devicetext", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/movepreview", "internal/pairclient", "internal/pairclient/pairclienttest",
 				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationorder", "internal/stationquery", "internal/testwait"),
 			Hint: "the host service and the own control station of a person share what a control station does, so it knows neither the host service, the purpose areas of a host nor the command surface",
 		},

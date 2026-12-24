@@ -6,7 +6,7 @@ screens: []
 ---
 # Handover from the command line
 
-This station leads the move of a stack from one coupled host to another only on the command line for now. This screen offers no keys for it. Both hosts need the role propose for this station.
+This station leads the handover of a single stack only on the command line. Several stacks move in the interface, see Moving stacks. Both hosts need the role propose for this station.
 
 - `qhost control handover start <stack> --from <host> --to <host>` has the target make a key for this move and proposes the export on the source.
 - `qhost control handover continue` does the next step the states of both hosts allow: it passes the archive on, proposes the import and, once the stack runs on the target, proposes the removal on the source. `--wait` goes on until an approval is missing.

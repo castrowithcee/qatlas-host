@@ -16,8 +16,8 @@ import (
 )
 
 // The actions on a recipe. Install, take over and the settings open the form of the settings of the recipe first,
-// where it has any; remove asks at once. Every one asks with the sentence and the exact commands of `qhost host
-// apply`. A secret setting never is an argument: where the form holds one, y runs `qhost software <verb>
+// where it has any; correct and remove ask at once. Every one asks with the sentence and the exact commands of `qhost
+// host apply`. A secret setting never is an argument: where the form holds one, y runs `qhost software <verb>
 // --secrets-stdin` instead, which hands it on standard input to the vault of the host service before the change.
 
 // formRecipe is the form of the settings of a recipe.
@@ -29,10 +29,11 @@ const (
 )
 
 // recipeKeys are the own actions of the area: i is the standard info action, so install takes I, and t and T belong
-// to the log views, so take over takes o.
+// to the log views, so take over takes o. F corrects, as it fixes a finding of the assessment.
 func recipeKeys() []kittui.Action {
 	return []kittui.Action{act(actRecipeInstall, kittui.LevelLetter, textKeyRcpInstall, "I"),
 		act(actRecipeTakeOver, kittui.LevelLetter, textKeyRcpTakeOver, "o"),
+		act(actRecipeCorrect, kittui.LevelLetter, textKeyRcpCorrect, "F"),
 		act(actInstallAnyway, kittui.LevelConfirm, textAnswerInstallAnyway, "i")}
 }
 
@@ -50,6 +51,7 @@ type recipeAct struct {
 var recipeActs = []recipeAct{
 	{actRecipeInstall, hostchange.ActionRecipeInstall, "install", textKeyRcpInstall, textAskRcpInstall, (*Model).canInstall},
 	{actRecipeTakeOver, hostchange.ActionRecipeTakeOver, "take-over", textKeyRcpTakeOver, textAskRcpTakeOver, (*Model).canTakeOver},
+	{actRecipeCorrect, hostchange.ActionRecipeCorrect, "correct", textKeyRcpCorrect, textAskRcpCorrect, (*Model).canCorrect},
 	{actEdit, hostchange.ActionRecipeConfigure, "configure", textKeyRcpConfigure, textAskRcpConfigure, (*Model).canConfigure},
 	{actRemove, hostchange.ActionRecipeRemove, "remove", textKeyRcpRemove, textAskRcpRemove, (*Model).canRemove},
 }
@@ -118,7 +120,7 @@ func (m *Model) softwareAction(id kittui.ActionID) (tea.Cmd, bool) {
 		return nil, false
 	}
 	a := recipeActs[i]
-	if a.key == actRemove || len(r.rec.Settings) == 0 {
+	if a.key == actRemove || a.key == actRecipeCorrect || len(r.rec.Settings) == 0 {
 		return m.askRecipe(r, a, nil, nil, nil), true
 	}
 	return m.openRecipeForm(r, a), true
@@ -246,11 +248,15 @@ func (m *Model) recipeLead(r recipeRow, a recipeAct, plain, secret map[string]st
 	t := m.text
 	_, container := r.rec.Stack()
 	note := map[kittui.ActionID]kittui.TextID{actRecipeInstall: textRcpInstallNote, actRecipeTakeOver: textRcpTakeOverNote,
-		actEdit: textRcpConfigureNote, actRemove: textRcpRemoveNote}[a.key]
+		actRecipeCorrect: textRcpCorrectNote,
+		actEdit:          textRcpConfigureNote, actRemove: textRcpRemoveNote}[a.key]
 	if a.key == actRemove && container {
 		note = textRcpRemoveStackNote
 	}
 	lead := []kittui.DialogLine{{Text: t.Lookup(note)}}
+	if a.key == actRecipeCorrect {
+		return append(lead, m.correctionLead(r.pending)...)
+	}
 	var keys []string
 	for _, s := range r.rec.Settings {
 		old, now := m.storedOrDefault(r, s), plain[s.Key]

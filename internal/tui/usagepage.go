@@ -217,7 +217,7 @@ func (m *Model) usageFooter(own, common []kittui.Hint) []kittui.Hint {
 	return append(own, common...)
 }
 
-// openHistorySetting shows Platform > General, which holds the setting of the history.
+// openHistorySetting shows Settings > General, which holds the setting of the history.
 func (m *Model) openHistorySetting() tea.Cmd {
 	return m.showTab(areaPlatform, kittui.TabID(pageGeneral), false)
 }
