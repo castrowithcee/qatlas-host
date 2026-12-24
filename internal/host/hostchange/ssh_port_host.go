@@ -175,8 +175,8 @@ func (h SSHHost) refuseClosedInFirewall(ctx context.Context, port int) error {
 	default:
 		return nil
 	}
-	return Refusef("%s leads the firewall and does not let port %d (tcp) in yet, so nobody could log in on it; open it first "+
-		"with 'sudo qhost host apply firewall.open %d tcp %q'", name, port, port, SSHPortReason)
+	return closedPortError{Refusef("%s leads the firewall and does not let port %d (tcp) in yet, so nobody could log in on it; open it first "+
+		"with 'sudo qhost host apply firewall.open %d tcp %q'", name, port, port, SSHPortReason)}
 }
 
 // tcpListening are the TCP ports something on the host listens on, from proc/net in fsys.
@@ -236,7 +236,10 @@ func knownPort(p int) bool {
 // nothing listens over TCP. fsys is the root file system, of which it reads proc/net without needing root; pick
 // returns a number from 0 to n-1, such as rand.IntN.
 func SuggestSSHPort(fsys fs.FS, pick func(n int) int) (int, error) {
-	used := tcpListening(fsys)
+	return pickSSHPort(tcpListening(fsys), pick)
+}
+
+func pickSSHPort(used map[int]bool, pick func(n int) int) (int, error) {
 	for range 1000 {
 		p := SSHPortLow + pick(SSHPortHigh-SSHPortLow+1)
 		if !knownPort(p) && !used[p] {

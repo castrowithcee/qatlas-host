@@ -13,6 +13,14 @@ import (
 
 // readAdmin reads the accounts, which needs root for the shadow file and the keys of other users.
 func readAdmin(h *hostadmin.Host) (profile.AdminPlanner, error) {
+	users, err := usersAsRoot(h)
+	if err != nil {
+		return nil, err
+	}
+	return adminPlanner(users), nil
+}
+
+func usersAsRoot(h *hostadmin.Host) ([]hostadmin.User, error) {
 	users, err := h.Users()
 	if err != nil {
 		return nil, err
@@ -20,7 +28,7 @@ func readAdmin(h *hostadmin.Host) (profile.AdminPlanner, error) {
 	if slices.ContainsFunc(users, func(u hostadmin.User) bool { return u.Locked == nil }) {
 		return nil, errors.New("run 'sudo qhost profile compare': the shadow file of the accounts cannot be read")
 	}
-	return adminPlanner(users), nil
+	return users, nil
 }
 
 func adminPlanner(users []hostadmin.User) profile.AdminPlanner {

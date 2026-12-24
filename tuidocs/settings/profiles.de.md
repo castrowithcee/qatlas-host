@@ -1,6 +1,6 @@
 ---
 title: Profile
-keywords: [Profile, Profil, Ebene, Grundlage, Rolle, Abweichung, zuweisen, entfernen, Soll, Baustein, Profilquelle, Git, Repository, Deploy-Schlüssel, Hostschlüssel, Fingerabdruck, Commit, neuer Stand, vergleichen, abweichen, angleichen]
+keywords: [Profile, Profil, Ebene, Grundlage, Rolle, Abweichung, zuweisen, entfernen, Soll, Baustein, Profilquelle, Git, Repository, Deploy-Schlüssel, Hostschlüssel, Fingerabdruck, Commit, neuer Stand, vergleichen, abweichen, angleichen, sudo, Administrator, SSH]
 ---
 # Profile
 
@@ -8,7 +8,8 @@ Ein Profil sagt, wie ein Host aussehen soll. Es gehört zu einer von drei Ebenen
 
 - {new} fragt nach einer Ebene und dem Pfad einer Profildatei, prüft die Datei und fragt dann mit dem genauen Befehl, bevor das Profil zugewiesen wird. Eine Ebene hat ein Profil, Zuweisen ersetzt also das vorhandene.
 - {delete} fragt nach einer Ebene, die ein Profil hat, und entfernt es nach der Frage mit dem Befehl. Das Journal unter Host > Änderungen kann es zurücknehmen.
-- {edit} gleicht den Host an seine Profile an, wo er abweicht: Es fragt mit dem genauen Befehl nach der nächsten Änderung, die eine Abweichung behebt, führt sie aus und vergleicht neu.
+- {edit} gleicht den Host an seine Profile an, wo er abweicht: Es fragt mit dem genauen Befehl nach der nächsten Änderung, die eine Abweichung behebt, führt sie aus und vergleicht neu. Ein neuer Administrator braucht zuerst ein Startpasswort: Gib es zweimal ein. Es dient sudo und muss bei der ersten Anmeldung geändert werden.
+- {profilecompare} vergleicht als root mit `sudo qhost profile compare`, damit auch Administrator und SSH gelesen werden. Es ändert nichts. Die Taste erscheint nur, solange ein Baustein root zum Lesen braucht.
 - {profilesource} richtet die Profilquelle ein oder ersetzt sie, siehe unten.
 - {fetch} liest die Profilquelle jetzt statt zur nächsten Stunde.
 - {profiletake} zeigt, was eine Datei der Profilquelle im Profil einer Ebene ändern würde, und gibt der Ebene nach deiner Bestätigung genau diese Datei.
@@ -18,7 +19,8 @@ Ein Profil sagt, wie ein Host aussehen soll. Es gehört zu einer von drei Ebenen
 
 Eine höhere Ebene, die einen Baustein enthält, ersetzt ihn ganz: Vom Baustein der tieferen Ebene bleibt nichts, auch kein Listeneintrag. Jeder Baustein kommt also aus genau einer Ebene. Die Ports der Firewall gelten genau so, alles andere ist geschlossen. Eine Liste von Rezepten heißt mindestens diese Rezepte: Qatlas Host entfernt nie ein Rezept, weil es im Profil fehlt.
 Eine Datei mit Passwort oder eine, die nicht zum Format passt, wird abgelehnt, und es wird nichts geschrieben. Ein Profil auf dem Host, das sich nicht lesen lässt, steht als Problem da. Ersetze oder entferne es.
-Ein zugewiesenes Profil ändert allein nichts am Host. Unter jedem Baustein steht, ob der Host übereinstimmt, wo er abweicht oder warum nicht verglichen wurde. Eine Abweichung ohne Änderung wird nur angezeigt: qhost hat keine Aktion dafür, oder jemand anderes führt diese Einrichtung. Der Host-Dienst vergleicht alle 15 Minuten ohne root, und die Übersicht nennt eine Abweichung. Was nur root lesen kann, vergleicht `sudo qhost profile compare`.
+Ein zugewiesenes Profil ändert allein nichts am Host. Unter jedem Baustein steht, ob der Host übereinstimmt, wo er abweicht oder warum nicht verglichen wurde. Eine Abweichung ohne Änderung wird nur angezeigt: qhost hat keine Aktion dafür, oder jemand anderes führt diese Einrichtung. Der Host-Dienst vergleicht alle 15 Minuten ohne root, und die Übersicht nennt eine Abweichung. Was nur root lesen kann, vergleicht {profilecompare}. Nach jeder Änderung verfällt dieser Vergleich, vergleiche also für die nächste Abweichung erneut.
+Angleichen macht SSH nie unsicherer und entfernt keinen Administrator und keinen Schlüssel. Es härtet SSH nur, wenn es einen Administrator mit Passwort und SSH-Schlüssel gibt. Gehärtetes SSH und ein neuer SSH-Port werden nach 10 Minuten zurückgenommen, wenn du sie nicht aus einer neuen Anmeldung bestätigst, den Port über diesen Port. Bis dahin fragt die Seite nach keiner anderen Änderung.
 
 ## Profilquelle
 

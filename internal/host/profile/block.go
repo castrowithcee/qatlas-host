@@ -54,6 +54,8 @@ type Env struct {
 	Root bool
 	// Admin reads the accounts, as root, and returns what plans a wanted administrator against them.
 	Admin func(ctx context.Context) (AdminPlanner, error)
+	// SSH reads the settings of the SSH server, as root, and returns what plans a wanted entry against them.
+	SSH func(ctx context.Context) (SSHPlanner, error)
 	// Updates reads the automatic updates, without root.
 	Updates func(ctx context.Context) (pkgmgr.AutoUpdates, error)
 	// SetUpUpdates returns the step that sets the automatic updates up on a host in the given state, at the place of
@@ -66,8 +68,8 @@ type Env struct {
 	Areas func(ctx context.Context) (AreaPlanner, error)
 }
 
-// blocks lists the building blocks, in the order of the template. Only admin, updates, recipes and areas
-// implement Planner; for the others reading the host and the actions that apply them are still missing.
+// blocks lists the building blocks, in the order of the template, in which their steps run too: the administrator comes
+// before SSH. The firewall does not implement Planner yet.
 var blocks = []Block{adminBlock{}, sshBlock{}, firewallBlock{}, updatesBlock{}, recipesBlock{}, areasBlock{}}
 
 // BlockNames returns the names of the building blocks of the current format.

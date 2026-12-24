@@ -39,11 +39,15 @@ func readDrift(ctx context.Context, src ProfileCompare) (map[string]control.Prof
 	if err != nil {
 		return nil, err.Error()
 	}
-	drift := make(map[string]control.ProfileDrift, len(res.Blocks))
-	for _, d := range res.Blocks {
+	return driftByBlock(res.Blocks), ""
+}
+
+func driftByBlock(blocks []control.ProfileDrift) map[string]control.ProfileDrift {
+	drift := make(map[string]control.ProfileDrift, len(blocks))
+	for _, d := range blocks {
 		drift[d.Block] = d
 	}
-	return drift, ""
+	return drift
 }
 
 // driftTexts are the differences the interface knows in both languages; any other is shown as the host service names it.
@@ -67,6 +71,8 @@ func (m *Model) driftLines(block string, width int) []string {
 			text = t.Lookup(id)
 		} else if block == "admin" || block == "recipes" || block == "areas" {
 			text = m.namedDrift(d.Message)
+		} else if block == "ssh" {
+			text = m.sshDrift(d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
 		if len(d.Steps) == 0 {
@@ -114,22 +120,32 @@ func (m *Model) driftStep() (profile.Source, control.ProfileStep, bool) {
 
 // askDrift asks for that change with its exact commands. Each change is asked on its own; the page then compares again
 // and offers the next one.
-func (m *Model) askDrift() {
+func (m *Model) askDrift() tea.Cmd {
 	b, step, ok := m.driftStep()
 	if !ok {
-		return
+		return nil
+	}
+	if len(m.rev.list) > 0 {
+		// A change that runs could hold up the take-back of the one that waits.
+		m.warn(m.text.Lookup(textDriftOrderOpen))
+		return m.readRevert()
 	}
 	if step.Password {
 		m.openDriftPassword(b, step)
-		return
+		return nil
 	}
 	m.askDriftStep(b, step, "", nil)
+	return nil
 }
 
 // askDriftStep asks for one step; password is that of a step that needs one and f the form that took it.
 func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, password string, f *settingsForm) bool {
 	t := m.text
-	lead := []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}}
+	what := textWhatDrift
+	if m.set.profilePage.byRoot && m.euid() != 0 {
+		what = textWhatDriftRoot
+	}
+	lead := []kittui.DialogLine{{Text: t.Lookup(what), Style: kittui.StyleHint}}
 	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
@@ -142,11 +158,8 @@ func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, passwor
 	a := hostAsk{id: step.Action, args: step.Args, secret: secret,
 		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
 		lead:     lead,
-		then: func(bool) tea.Cmd {
-			// A step can show or hide an area of the interface.
-			m.readChoice()
-			return m.loadPage(true)
-		}}
+		then:     func(bool) tea.Cmd { return m.matched() }}
+	m.sshStep(step, &a)
 	if password != "" {
 		a.mask = [][]byte{[]byte(password)}
 	}
@@ -204,7 +217,7 @@ func profileDriftEnglish() map[kittui.TextID]string {
 		textDriftFits:               "The host matches.",
 		textDriftDiffers:            "The host differs: %s.",
 		textDriftShownOnly:          "Qatlas Host only shows this and has no change for it.",
-		textDriftNeedsRoot:          "Only root can read this: sudo qhost profile compare compares it.",
+		textDriftNeedsRoot:          "Only root can read this. Compare with sudo to see it.",
 		textDriftUnsupported:        "Qatlas Host cannot compare this building block yet.",
 		textDriftUnread:             "Not compared: %s",
 		textDriftNoAnswer:           "The host service did not compare the profiles with the host: %s",
@@ -230,7 +243,7 @@ func profileDriftGerman() map[kittui.TextID]string {
 		textDriftFits:               "Der Host stimmt überein.",
 		textDriftDiffers:            "Der Host weicht ab: %s.",
 		textDriftShownOnly:          "Qatlas Host zeigt das nur an und hat keine Änderung dafür.",
-		textDriftNeedsRoot:          "Das kann nur root lesen: sudo qhost profile compare vergleicht es.",
+		textDriftNeedsRoot:          "Das kann nur root lesen. Vergleiche mit sudo, um es zu sehen.",
 		textDriftUnsupported:        "Diesen Baustein kann Qatlas Host noch nicht vergleichen.",
 		textDriftUnread:             "Nicht verglichen: %s",
 		textDriftNoAnswer:           "Der Host-Dienst hat die Profile nicht mit dem Host verglichen: %s",

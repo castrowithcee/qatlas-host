@@ -131,6 +131,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actStorageClean: {onStorage},
 	// The actions of the profile source act on the Profiles page only.
 	actProfileSource: {onProfiles}, actProfileSourceRemove: {onProfiles}, actProfileTake: {onProfiles},
+	actProfileCompare: {onProfiles},
 	// The service actions act on Host > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
