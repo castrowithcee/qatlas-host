@@ -38,7 +38,7 @@ var ownTexts = map[kittui.TextID]tuiparts.Pair{
 		"The host did not accept the key of this control station. It has removed its access, or the pairing is gone on its side.",
 		"Der Host hat den Schlüssel dieser Leitstelle nicht angenommen. Er hat ihren Zugang entfernt, oder die Kopplung ist auf seiner Seite weg.",
 	},
-	textCtlWhyOther: {"The cause is one this version of qhost does not know: %s.", "Die Ursache ist eine, die diese qhost-Version nicht kennt: %s."},
+	textCtlWhyOther: {"The cause is one this version of Qatlas Host does not know: %s.", "Die Ursache ist eine, die diese Version von Qatlas Host nicht kennt: %s."},
 	textCtlNextNoConn: {
 		"Check that the host runs and that its SSH port is open to this computer, then press {reload}.",
 		"Prüfe, ob der Host läuft und sein SSH-Port für diesen Rechner offen ist, und drücke dann {reload}.",

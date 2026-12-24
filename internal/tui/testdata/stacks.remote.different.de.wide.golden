@@ -6,7 +6,7 @@
     example.git setzen und pushen?                                                                                      
                                                                                                                         
   Die Dateien unterscheiden sich. Ja fügt einen Commit mit den Dateien des Hosts auf die Historie des Remotes und pusht 
-  ihn; die Historie des Remotes bleibt erhalten und wird nie überschrieben.                                             
+  ihn. Die Historie des Remotes bleibt erhalten und wird nie überschrieben.                                             
                                                                                                                         
     Ordner: /srv/local-example                                                                                          
     Adresse: ssh://git.example.test/ops/local-example.git                                                               

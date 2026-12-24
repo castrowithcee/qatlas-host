@@ -5,9 +5,9 @@
   Einen Stack importieren                               
                                                         
 Hier wird ein Stack aus dem Archiv eingerichtet, das    
-'Export' auf einem anderen Host geschrieben hat. qhost  
-liest zuerst das ganze Archiv und zeigt dir, was der    
-Import tun würde. Vor deiner Bestätigung ändert sich    
+'Export' auf einem anderen Host geschrieben hat. Qatlas 
+Host liest zuerst das ganze Archiv und zeigt dir, was   
+der Import tun würde. Vor deiner Bestätigung ändert sich
 nichts.                                                 
                                                         
              ╔═════════════════════════════════════════╗

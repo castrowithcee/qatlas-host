@@ -278,9 +278,9 @@ func (m *Model) multiState(r multiRow) (word string, movable bool, tone kittui.T
 	case len(r.prev.Blocks) > 0:
 		var parts []string
 		for _, b := range r.prev.Blocks {
-			parts = append(parts, t.Lookup(textMultiBlocked, b.Code, b.Reason, b.Fix))
+			parts = append(parts, strings.TrimSuffix(t.Lookup(textMultiBlocked, b.Code, b.Reason, b.Fix), "."))
 		}
-		return strings.Join(parts, "; "), false, kittui.StyleFail
+		return strings.Join(parts, ". "), false, kittui.StyleFail
 	case multiDowntime(*r.prev):
 		return t.Lookup(textMultiDowntime), true, kittui.StyleWarn
 	}

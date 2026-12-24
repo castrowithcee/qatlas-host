@@ -90,7 +90,7 @@ func TestPreviewWaitsForThePause(t *testing.T) {
 	if last.Variable != "APP_VERSION" || last.Filter != "^1" || last.Stack != "demo-stack" {
 		t.Fatalf("asked %+v", last)
 	}
-	contains(t, m, "Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more", "qhost would choose: 1.5.0")
+	contains(t, m, "Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more", "Qatlas Host would choose: 1.5.0")
 }
 
 func TestPreviewOfAClosedEntryIsDropped(t *testing.T) {

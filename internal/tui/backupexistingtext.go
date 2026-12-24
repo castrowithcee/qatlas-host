@@ -26,16 +26,16 @@ const (
 var backupExistingTexts = map[kittui.TextID][2]string{
 	textFieldBkRepo: {"Repository", "Repository"},
 	textHintBkRepo: {
-		"Create a new one, or use one that qhost made before, for example on a host that was lost. That needs its key.",
-		"Ein neues anlegen oder eines benutzen, das qhost früher angelegt hat, etwa auf einem verlorenen Host. Dafür brauchst du seinen Schlüssel.",
+		"Create a new one, or use one that Qatlas Host made before, for example on a host that was lost. That needs its key.",
+		"Ein neues anlegen oder eines benutzen, das Qatlas Host früher angelegt hat, etwa auf einem verlorenen Host. Dafür brauchst du seinen Schlüssel.",
 	},
 	textBkRepoNew:        {"create a new one", "neu anlegen"},
 	textBkRepoExisting:   {"use an existing one", "vorhandenes benutzen"},
 	textTitleBkAttachKey: {"Key of the repository of %s", "Schlüssel des Repositorys von %s"},
 	textLeadBkAttachKey: {
-		"Type the key of the backups you saved when the repository was made. qhost opens the repository with it, keeps it encrypted on this host and never shows it here. " +
+		"Type the key of the backups you saved when the repository was made. Qatlas Host opens the repository with it, keeps it encrypted on this host and never shows it here. " +
 			"If it does not fit, nothing is set up.",
-		"Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. qhost öffnet das Repository damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn hier nie an. " +
+		"Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. Qatlas Host öffnet das Repository damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn hier nie an. " +
 			"Passt er nicht, wird nichts eingerichtet.",
 	},
 	textHintBkAttachKey: {"the key with all its groups and dashes", "der Schlüssel mit allen Gruppen und Bindestrichen"},
@@ -44,8 +44,8 @@ var backupExistingTexts = map[kittui.TextID][2]string{
 		"Das Backup-Ziel %s mit dem vorhandenen Repository unter %s einrichten: es mit dem eingegebenen Schlüssel öffnen und Schlüssel und Zugang verschlüsselt auf diesem Host ablegen.",
 	},
 	textNoteBkAttach: {
-		"Nothing in the repository changes, and the regular backup is not switched on. Then qhost reads its snapshots and shows them.",
-		"Im Repository ändert sich nichts, und das regelmäßige Backup wird nicht eingeschaltet. Danach liest qhost seine Stände und zeigt sie.",
+		"Nothing in the repository changes, and the regular backup is not switched on. Then Qatlas Host reads its snapshots and shows them.",
+		"Im Repository ändert sich nichts, und das regelmäßige Backup wird nicht eingeschaltet. Danach liest Qatlas Host seine Stände und zeigt sie.",
 	},
 	textKeyBkSnapshots:   {"snapshots", "Stände"},
 	textTitleBkSnapshots: {"Snapshots of a target", "Stände eines Ziels"},

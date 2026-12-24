@@ -8,7 +8,7 @@
 │ Last run: failed at 2026-03-04 10:00 after 31s in the step backup            │
 │ Error: repository is locked, the target /mnt/backup/restic is not reachable  │
 │ Weekly check: FAILED at 2026-03-04 07:00 after 12s in the step restoring the │
-│ files (restore). It was set to read 5% of the data; 3 of 5 chosen files were │
+│ files (restore). It was set to read 5% of the data. 3 of 5 chosen files were │
 │ restored intact. The backups may not be restorable, look at the repository   │
 │ soon.                                                                        │
 │ Check error: ciphertext verification failed                                  │

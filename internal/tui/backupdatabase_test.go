@@ -47,7 +47,7 @@ func TestBackupFormOffersTheDatabaseWaysAndNeedsTheCommandForOwnCommand(t *testi
 	b.stackSettings["demo-stack"] = s
 	m := newSettingsModel(t, b)
 	send(m, toDatabase...)
-	contains(t, m, "none: files as they are", "it needs a command", "the stack is down meanwhile")
+	contains(t, m, "none: files as they are", "It needs a command", "The stack is down meanwhile")
 	send(m, "right")
 	contains(t, m, "own command")
 	send(m, "f2")

@@ -25,7 +25,7 @@
                            ╔║ n/esc/enter schließen                                        ║═══════════════════════════╗
 > Aufbewahren (Anzahl)     ║╚══════════════════════════════════════════════════════════════╝                           ║
                            ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-                           so viele neueste Backups bleiben, mindestens 1; leer behält 7, wenn kein Alter gesetzt ist   
+                           so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist   
                            ╭───────────────────────────────────────────────────────────────────────────────────────────╮
   Höchstalter (Tage)       │ 30                                                                                        │
                            ╰───────────────────────────────────────────────────────────────────────────────────────────╯

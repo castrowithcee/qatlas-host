@@ -9,8 +9,8 @@
 │ Jedes Backup sichert: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-       │
 │ deploy*, /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,      │
 │ /var/lib/qhost-control-propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts (host.json: System,     │
-│ Hardware, Software, Konten, Netz und Einrichtung von qhost, nie ein Geheimnis) und die Liste der installierten       │
-│ Pakete. Von /usr/local fehlen die Dateien von qhost.                                                                 │
+│ Hardware, Software, Konten, Netz und Einrichtung von Qatlas Host, nie ein Geheimnis) und die Liste der installierten │
+│ Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12 monatliche Stände) ändern sich mit:    

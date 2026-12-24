@@ -10,7 +10,7 @@
                            ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
 > Backups für diesen Stack ║ an                                                                                      ▾ ║
                            ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-                           aus stoppt die automatischen Backups dieses Stacks vor einem Lauf; die Listen unten bleiben  
+                           aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Die Listen unten bleiben  
                            erhalten                                                                                     
                            ╭───────────────────────────────────────────────────────────────────────────────────────────╮
   Datenordner              │ data/db                                                                                   │

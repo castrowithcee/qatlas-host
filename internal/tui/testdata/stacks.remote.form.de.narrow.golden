@@ -8,7 +8,7 @@
 > SSH-URL ║ _                                          ║
           ╚════════════════════════════════════════════╝
           Adresse des Repositorys für den markierten    
-          Stack-Ordner; sie wird verglichen, bevor sich 
+          Stack-Ordner. Sie wird verglichen, bevor sich 
           etwas ändert                                  
                                                         
                                                         

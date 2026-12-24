@@ -59,7 +59,7 @@ func TestTheMajorPreviewSaysWhatTheCheckProves(t *testing.T) {
 		check *control.StackCheckSettings
 		want  string
 	}{
-		{"none", nil, "The check of this stack only proves that the containers run; a success does not prove a working migration."},
+		{"none", nil, "The check of this stack only proves that the containers run. A success does not prove a working migration."},
 		{"http", &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "https://shop.example.invalid/health"}},
 			"The HTTP check of this stack only proves that https://shop.example.invalid/health answers."},
 		{"contains", &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{Service: "web", Port: 8080, Path: "/status", Contains: "ready"}},

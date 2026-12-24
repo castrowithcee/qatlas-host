@@ -3,8 +3,8 @@
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
   Schritt 6 von 18: Software-Rezepte und Docker                                 
-  Richtet Docker und die Werkzeuge ein, die qhost installiert hatte, mit ihren  
-  alten Einstellungen.                                                          
+  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit  
+  ihren alten Einstellungen.                                                    
                                                                                 
   Der Schritt ist gescheitert: the package lists did not load                   
   Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.           

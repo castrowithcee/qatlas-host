@@ -78,7 +78,7 @@ func rekeyEnglish() map[kittui.TextID]string {
 		textRkNextCouple:   "Pair again with a new token from that host.",
 		textRkNextNotSaved: "Read the cause with 'journalctl -u qhost', then replace the key again.",
 		textRkNextRefused:  "The action log of the host names the cause. It is moved at the next contact or by the next replacement of the key.",
-		textRkNextOld:      "The host runs a version of qhost without the swap. Update qhost there, then replace the key again.",
+		textRkNextOld:      "The host runs a version of Qatlas Host without the swap. Update Qatlas Host there, then replace the key again.",
 		textRkNextRemove:   "The key file there holds the line of this station more than once or in another form. An administrator of that host removes the station, then you pair again with a new token.",
 
 		textColCtlKeySwap: "Key swap",
@@ -124,7 +124,7 @@ func rekeyGerman() map[kittui.TextID]string {
 		textRkNextCouple:   "Koppele mit einem neuen Token von diesem Host neu.",
 		textRkNextNotSaved: "Lies die Ursache mit 'journalctl -u qhost' und ersetze den Schlüssel dann erneut.",
 		textRkNextRefused:  "Das Aktionslog des Hosts nennt die Ursache. Er wird beim nächsten Kontakt oder beim nächsten Tausch des Schlüssels nachgezogen.",
-		textRkNextOld:      "Der Host läuft mit einer qhost-Version ohne den Tausch. Aktualisiere qhost dort und ersetze den Schlüssel dann erneut.",
+		textRkNextOld:      "Der Host läuft mit einer Version von Qatlas Host ohne den Tausch. Aktualisiere Qatlas Host dort und ersetze den Schlüssel dann erneut.",
 		textRkNextRemove:   "Die Schlüsseldatei dort enthält die Zeile dieser Leitstelle mehrfach oder in anderer Form. Ein Admin dieses Hosts entfernt die Leitstelle, danach koppelst du mit einem neuen Token neu.",
 
 		textColCtlKeySwap: "Schlüsseltausch",

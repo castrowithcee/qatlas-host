@@ -58,8 +58,8 @@ func TraefikRecipe() recipe.Recipe {
 		Name:  recipe.TraefikRecipeName,
 		Title: recipe.Text{EN: "Traefik", DE: "Traefik"},
 		Summary: recipe.Text{
-			EN: "A reverse proxy as a container (Traefik) that sends each domain to one of your apps over HTTPS, with certificates from Let's Encrypt. qhost writes the routes; the proxy gets no access to Docker.",
-			DE: "Ein Reverse-Proxy als Container (Traefik), der jede Domain per HTTPS zu einer Ihrer Apps leitet, mit Zertifikaten von Let's Encrypt. qhost schreibt die Routen, der Proxy bekommt keinen Zugriff auf Docker.",
+			EN: "A reverse proxy as a container (Traefik) that sends each domain to one of your apps over HTTPS, with certificates from Let's Encrypt. Qatlas Host writes the routes. The proxy gets no access to Docker.",
+			DE: "Ein Reverse-Proxy als Container (Traefik), der jede Domain per HTTPS zu einer Ihrer Apps leitet, mit Zertifikaten von Let's Encrypt. Qatlas Host schreibt die Routen, der Proxy bekommt keinen Zugriff auf Docker.",
 		},
 		Settings: []recipe.Setting{
 			{Key: "acme-email", Kind: tui.FieldText, Valid: checkACMEEmail,

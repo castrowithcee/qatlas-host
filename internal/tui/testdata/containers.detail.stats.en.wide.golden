@@ -2,9 +2,9 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  uptime                      3h2m                                                                                      
-  restarts                    0                                                                                         
-  restarts by qhost (7 days)  0                                                                                         
+  uptime                            3h2m                                                                                
+  restarts                          0                                                                                   
+  restarts by Qatlas Host (7 days)  0                                                                                   
                                                                                                                         
 ╭─ Health check ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ no health check                                                                                                      │

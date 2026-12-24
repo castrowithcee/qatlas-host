@@ -29,10 +29,10 @@
 ╰─╚══════════════════════════════════════════════════╝─╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  gestört                                        │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
 │   letzter Lauf: failed 10-28 03:05                   │
 │ web  läuft                                           │
-│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28    │
 │   03:05                                              │
 │ blog  rootless:alice  pausiert                       │
 │ mail  rootless:alice  gesperrt                       │

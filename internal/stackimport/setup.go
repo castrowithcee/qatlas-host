@@ -105,7 +105,7 @@ var outcomes = map[string]Outcome{
 	PortClosed:       {State: StateClosed, Why: "the firewall of the old host did not have it open, so it stays as it is"},
 	PortUnknown:      {State: StateNotPossible, Why: "the export could not read whether the firewall of the old host had it open", Fix: "Open the port by hand if it has to be reached from outside."},
 	PortNotPublished: {State: StateNotPossible, Why: "the compose files do not publish this port to the outside, and only ports of the stack are opened", Fix: "Check on the old host what the port is for."},
-	PortNoFirewall:   {State: StateNotPossible, Why: "qhost does not lead the firewall of this host", Fix: "Turn on ufw or firewalld with 'sudo qhost host apply " + hostchange.ActionFirewallEnable + " --confirm', or open the port in the firewall you use."},
+	PortNoFirewall:   {State: StateNotPossible, Why: "Qatlas Host does not lead the firewall of this host", Fix: "Turn on ufw or firewalld with 'sudo qhost host apply " + hostchange.ActionFirewallEnable + " --confirm', or open the port in the firewall you use."},
 	PortUnreadable:   {State: StateUnchecked, Why: "the ports the firewall has open cannot be read", Fix: "The import looks again as root before it opens the port."},
 }
 

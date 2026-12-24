@@ -80,7 +80,7 @@ func snapshotRecipes(ctx context.Context, name string, t backuptarget.Target, sn
 	}
 	st, err := recipe.ParseState(data)
 	if err != nil {
-		return recipe.NewState(), "the recipes.json of the snapshot cannot be read by this version of qhost", nil
+		return recipe.NewState(), "the recipes.json of the snapshot cannot be read by this version of Qatlas Host", nil
 	}
 	return st, "", nil
 }
@@ -122,7 +122,7 @@ func checkRecipe(ctx context.Context, name string, old recipe.State) (RecipeChec
 		c.Reason = "the snapshot holds no settings of it"
 		return c, nil
 	case !known:
-		c.Reason = "this version of qhost has no recipe of this name"
+		c.Reason = "this version of Qatlas Host has no recipe of this name"
 		return c, nil
 	}
 	rec = rec.For(backend)
@@ -131,9 +131,9 @@ func checkRecipe(ctx context.Context, name string, old recipe.State) (RecipeChec
 	case err != nil:
 		return c, err
 	case d.Entry != nil && !d.Stale:
-		c.Status, c.Reason = RestorePresent, "qhost leads it here"
+		c.Status, c.Reason = RestorePresent, "Qatlas Host leads it here"
 	case d.Status == recipe.Foreign:
-		c.Status, c.Reason = RestorePresent, "it is installed here without qhost; 'sudo qhost software take-over "+name+"' hands it over"
+		c.Status, c.Reason = RestorePresent, "it is installed here without Qatlas Host; 'sudo qhost software take-over "+name+"' hands it over"
 	default:
 		c.Reason = notBroughtBack(rec, backend)
 		if c.Reason == "" {
@@ -165,7 +165,7 @@ func oldSettings(rec recipe.Recipe, entry recipe.Entry) (settings []string, reas
 	for k, v := range entry.Settings {
 		i := slices.IndexFunc(rec.Settings, func(s recipe.Setting) bool { return s.Key == k })
 		if i < 0 {
-			return nil, "it has a setting this version of qhost does not know: run 'sudo qhost software install " + rec.Name + "'"
+			return nil, "it has a setting this version of Qatlas Host does not know: run 'sudo qhost software install " + rec.Name + "'"
 		}
 		if !rec.Settings[i].Secret() {
 			plain[k] = v

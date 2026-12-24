@@ -24,7 +24,7 @@ func proposalActionEnglish() map[kittui.TextID]string {
 		textPropActionStop: "Stack %s: its containers are stopped but not removed, and it is marked stopped. " +
 			"It is offline until someone starts it, and new commits, the maintenance window and updates leave it stopped.",
 		textPropActionRestart: "Stack %s: its containers are restarted, so it is briefly unavailable, and the check of the stack runs. " +
-			"A stack stopped through qhost is refused; it needs a start.",
+			"A stack stopped through Qatlas Host is refused. It needs a start.",
 		textPropActionDeploy: "Stack %s: a run starts at the commit of the working copy. The images are pulled while the stack keeps running. " +
 			"A deployed stack with backup rules is then stopped and its data backed up, which takes it offline for that time. " +
 			"The new version is started and checked. If a step fails, the run is rolled back and the data restored from the backup of the run.",
@@ -33,8 +33,8 @@ func proposalActionEnglish() map[kittui.TextID]string {
 			"and a commit that puts the stack folder back is pushed to the branch. That commit counts as failed, " +
 			"so no automatic run starts for it until someone deploys. Without a run in progress the command is refused.",
 		textPropActionUpdate: "Stack %s: updated within its update rule, one step per version. Each step pulls the new version, stops the stack and backs it up if it has backup rules, " +
-			"commits and pushes the change of the .env file, then starts and checks the stack; a failed step is rolled back. Versions now offered by the stored check:",
-		textPropActionNoUpdate: "The stored update check offers no update within the rule of the stack any more. The proposal cannot be approved; reject it.",
+			"commits and pushes the change of the .env file, then starts and checks the stack. A failed step is rolled back. Versions now offered by the stored check:",
+		textPropActionNoUpdate: "The stored update check offers no update within the rule of the stack any more. The proposal cannot be approved. Reject it.",
 		textDonePropAction:     "Ran %s on the stack %s.",
 	}
 }
@@ -47,7 +47,7 @@ func proposalActionGerman() map[kittui.TextID]string {
 		textPropActionStop: "Stack %s: Seine Container werden gestoppt, aber nicht entfernt, und er wird als gestoppt markiert. " +
 			"Er ist offline, bis jemand ihn startet, und neue Commits, das Wartungsfenster und Updates lassen ihn gestoppt.",
 		textPropActionRestart: "Stack %s: Seine Container werden neu gestartet, er ist also kurz nicht erreichbar, und die Prüfung des Stacks läuft. " +
-			"Ein über qhost gestoppter Stack wird abgelehnt, er braucht einen Start.",
+			"Ein über Qatlas Host gestoppter Stack wird abgelehnt. Er braucht einen Start.",
 		textPropActionDeploy: "Stack %s: Ein Lauf startet beim Commit der Arbeitskopie. Die Images werden geladen, während der Stack weiterläuft. " +
 			"Ein ausgerollter Stack mit Backup-Regeln wird danach gestoppt und seine Daten werden gesichert, dadurch ist er in dieser Zeit offline. " +
 			"Die neue Version wird gestartet und geprüft. Scheitert ein Schritt, wird der Lauf zurückgerollt und die Daten aus dem Backup des Laufs wiederhergestellt.",
