@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
 )
 
 // The comparison of the assigned profiles with the host, as the host service makes it without root: a line of the
@@ -64,7 +65,7 @@ func (m *Model) driftLines(block string, width int) []string {
 	case profile.StatusDiffers:
 		if id, known := driftTexts[d.Message]; known {
 			text = t.Lookup(id)
-		} else if block == "recipes" || block == "areas" {
+		} else if block == "admin" || block == "recipes" || block == "areas" {
 			text = m.namedDrift(d.Message)
 		}
 		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
@@ -81,7 +82,7 @@ func (m *Model) driftLines(block string, width int) []string {
 	return m.wrapped(detailIndent+2, style, text, width)
 }
 
-// namedDrift translates the differences that end in a name, of recipes and areas; the reason why a recipe has no step
+// namedDrift translates the differences that end in a name or key, of admin, recipes and areas; the reason why a recipe has no step
 // is left to the Software page.
 func (m *Model) namedDrift(message string) string {
 	parts := strings.Split(message, "; ")
@@ -89,7 +90,9 @@ func (m *Model) namedDrift(message string) string {
 		parts[i] = kittui.Escape(p)
 		for prefix, id := range map[string]kittui.TextID{profile.RecipeMissing: textDriftRecipeMissing,
 			profile.RecipeForeign: textDriftRecipeForeign, profile.RecipeByHand: textDriftRecipeByHand,
-			profile.AreaOff: textDriftAreaOff, profile.AreaNeedsDocker: textDriftAreaDocker} {
+			profile.AreaOff: textDriftAreaOff, profile.AreaNeedsDocker: textDriftAreaDocker,
+			profile.AdminUserMissing: textDriftAdminMissing, profile.AdminRightMissing: textDriftAdminRight,
+			profile.AdminKeyMissing: textDriftAdminKey, profile.AdminByHand: textDriftAdminByHand} {
 			if name, ok := strings.CutPrefix(p, prefix); ok {
 				name, _, _ = strings.Cut(name, " (")
 				parts[i] = m.text.Lookup(id, kittui.Escape(name))
@@ -116,19 +119,41 @@ func (m *Model) askDrift() {
 	if !ok {
 		return
 	}
+	if step.Password {
+		m.openDriftPassword(b, step)
+		return
+	}
+	m.askDriftStep(b, step, "", nil)
+}
+
+// askDriftStep asks for one step; password is that of a step that needs one and f the form that took it.
+func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, password string, f *settingsForm) bool {
 	t := m.text
 	lead := []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}}
 	if step.Action == hostchange.ActionAreaOn && slices.Contains(step.Args, hostchange.OptionEnableDeploy) {
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn})
 	}
-	m.askHost(hostAsk{id: step.Action, args: step.Args,
+	lead = append(lead, m.stepKeyLines(step)...)
+	secret, err := profilehost.Input(profileStep(step), []byte(password))
+	if err != nil {
+		m.failure = t.Lookup(kittui.TextError, err.Error())
+		return false
+	}
+	a := hostAsk{id: step.Action, args: step.Args, secret: secret,
 		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
 		lead:     lead,
 		then: func(bool) tea.Cmd {
 			// A step can show or hide an area of the interface.
 			m.readChoice()
 			return m.loadPage(true)
-		}}, nil)
+		}}
+	if password != "" {
+		a.mask = [][]byte{[]byte(password)}
+	}
+	if b.Block == "admin" {
+		a.note = t.Lookup(textHostPowerNote)
+	}
+	return m.askHost(a, f)
 }
 
 // profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.

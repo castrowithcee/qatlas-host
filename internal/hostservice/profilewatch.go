@@ -10,6 +10,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
@@ -50,7 +51,8 @@ func newProfileWatch(cfg Config, now func() time.Time) *profileWatch {
 	}
 	w.env = profilehost.Env(pkgmgr.SystemEnv, func() (profilehost.Place, error) { return updatesPlace(cfg.Schedule) },
 		func() bool { return cfg.DeploySetUp != nil && cfg.DeploySetUp() },
-		profilehost.Areas{File: cmp.Or(cfg.areaFile, areas.FilePath), Present: cfg.DeployPresent})
+		profilehost.Areas{File: cmp.Or(cfg.areaFile, areas.FilePath), Present: cfg.DeployPresent},
+		func() *hostadmin.Host { return hostadmin.NewHost(false) })
 	return w
 }
 
@@ -121,7 +123,7 @@ func wireDrifts(drifts []profile.Drift) []control.ProfileDrift {
 	for i, d := range drifts {
 		steps := make([]control.ProfileStep, len(d.Steps))
 		for n, st := range d.Steps {
-			steps[n] = control.ProfileStep{Action: st.Action, Args: st.Args}
+			steps[n] = control.ProfileStep{Action: st.Action, Args: st.Args, Keys: st.Keys, Password: st.Password}
 		}
 		out[i] = control.ProfileDrift{Block: d.Block, Layer: string(d.Layer), Status: string(d.Status), Message: d.Message, Steps: steps}
 	}

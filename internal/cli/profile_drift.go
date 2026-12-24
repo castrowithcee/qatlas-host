@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
@@ -77,7 +78,7 @@ func stepValue(f output.Format, steps []profile.Step) any {
 	return out
 }
 
-func newProfileApply(program *cobracli.Program) *cobra.Command {
+func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
 		Use:   "apply [block]",
@@ -85,7 +86,8 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 		Long: "apply compares the host with its assigned profiles as 'qhost profile compare' does and runs the steps that fix the\n" +
 			"differences, all of them or only those of the named building block. Each step is its own change of the host with the same\n" +
 			"rules, journal entry and undo as with 'qhost host apply'. The command shows every sentence and the exact commands first;\n" +
-			"without --confirm it stops there and changes nothing (exit code 2). The first step that does not stand ends the run, and\n" +
+			"without --confirm it stops there and changes nothing (exit code 2). A new administrator gets the initial password you\n" +
+			"enter before the first step runs, hidden at a terminal and twice, else one line of standard input each. The first step that does not stand ends the run, and\n" +
 			"the ones before it stay. A difference without a step is named and left as it is.",
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -109,7 +111,7 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 					return previewProfileSteps(c, program, steps, unconfirmed)
 				}
 			}
-			return runProfileSteps(c, program, steps)
+			return runProfileSteps(c, program, secrets, steps)
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -137,7 +139,7 @@ func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
 
 func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step, unconfirmed error) error {
 	for i, s := range steps {
-		plan, err := changeEnv.registry().Preview(s.Action, s.Args)
+		plan, err := previewStep(s)
 		if err != nil {
 			if refused, ok := refusedChange(c, program, s.Action, err); ok {
 				return refused
@@ -146,14 +148,20 @@ func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []pr
 		}
 		_, _ = fmt.Fprintf(c.ErrOrStderr(), "\nStep %d of %d, %s\n", i+1, len(steps), s.Action)
 		showChangePlan(c.ErrOrStderr(), plan, false)
+		showStepInput(c.ErrOrStderr(), s)
 	}
 	return unconfirmed
 }
 
 // runProfileSteps runs the changes in order and reports one row for each that ran, also when one stops the run.
-func runProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step) error {
+func runProfileSteps(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, steps []profile.Step) error {
 	rows := []output.Row{}
 	var stop error
+	// Every input is asked before the first step runs, so that a mistyped password changes nothing.
+	inputs, err := stepInputs(c, secrets, steps)
+	if err != nil {
+		return err
+	}
 	if len(steps) > 0 {
 		journal, err := changeEnv.openJournal()
 		if err != nil {
@@ -162,7 +170,7 @@ func runProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profil
 		runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
 		for i, s := range steps {
 			result, id, problem := hostchange.ResultFailed, "", ""
-			if res, err := runner.Apply(c.Context(), s.Action, s.Args, nil); err != nil {
+			if res, err := runner.Apply(c.Context(), s.Action, s.Args, inputs[i]); err != nil {
 				problem = err.Error()
 			} else {
 				result, id, problem = res.Entry.Result, res.Entry.ID, res.Entry.Error

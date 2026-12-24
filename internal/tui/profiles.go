@@ -47,6 +47,9 @@ type profilePage struct {
 	// drift is the comparison of each building block with the host by its name; driftErr says why there is none.
 	drift    map[string]control.ProfileDrift
 	driftErr string
+	// pending is the step whose password the open form asks for, of the building block from.
+	pending control.ProfileStep
+	from    profile.Source
 }
 
 // profileReader reads the assigned profiles, where one is assigned their comparison with the host, and the profile
@@ -192,6 +195,9 @@ func readProfileFile(path string) ([]byte, kittui.TextID) {
 
 // submitProfileForm asks for the assignment or the removal chosen in the form.
 func (m *Model) submitProfileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formProfilePassword {
+		return m.submitDriftPassword(f, v)
+	}
 	if f.kind >= formProfileSource {
 		return m.submitSourceForm(f, v)
 	}

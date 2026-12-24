@@ -55,6 +55,9 @@ func compareBlock(ctx context.Context, e Env, p Planner, value any, d *Drift) {
 	if err == nil {
 		have, err = p.Read(ctx, e)
 	}
+	if v, ok := p.(verifier); ok && err == nil {
+		err = v.readable(&want, have)
+	}
 	if err != nil {
 		d.Status, d.Message = StatusUnread, "the state of the host could not be read: "+err.Error()
 		return
