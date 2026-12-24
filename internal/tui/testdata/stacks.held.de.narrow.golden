@@ -1,0 +1,26 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+────────────────────────────────────────────────────────
+  Angehaltene neue Stacks in /srv/stacks-example        
+  300 neue Stacks warten auf deine Entscheidung, keiner 
+  davon läuft. Angehalten seit Fr 2026-10-30 14:00. Über
+  der Grenze: 10 neue Stacks auf einmal.                
+  Lass sie einmalig starten, hebe die Grenze an oder    
+  lass sie, wie sie sind. Die übrigen Stacks laufen     
+  weiter wie bisher.                                    
+                                                        
+      STACK    ORDNER        NACH DEM ZULASSEN          
+      ──────────────────────────────────────────────────
+  [-] alle (300)                                        
+  [ ] new-001  apps/new-001  kann nicht starten: nicht …
+  [ ] new-002  apps/new-002  kann nicht starten: nicht …
+> [x] new-003  apps/new-003  kann nicht starten: Name s…
+  [ ] new-004  apps/new-004  startet                    
+  [ ] new-005  apps/new-005  startet                    
+  [ ] new-006  apps/new-006  startet                    
+  [ ] new-007  apps/new-007  startet                    
+  [ ] new-008  apps/new-008  startet                    
+  [ ] new-009  apps/new-009  startet                    
+[ l markierte starten lassen ] [ enter/space markieren ]
+[ esc so lassen ] [ ? Hilfe ] [ k Aktionen ]            

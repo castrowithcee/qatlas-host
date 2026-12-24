@@ -48,6 +48,7 @@ var storagePlainFiles = []struct{ key, name string }{
 	{"notify-updates.json", "Notified updates"},
 	{"sources.json", "Stack sources"},
 	{"window.json", "Maintenance window"},
+	{stackLimitsFile, "Limits for stacks"},
 	{"sizes.json", "Stack sizes"},
 	{notifier.FollowFile, "Following the host channels"},
 	{stationAccessFile, "Access of the control stations"},

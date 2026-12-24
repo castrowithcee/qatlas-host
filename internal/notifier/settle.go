@@ -21,6 +21,10 @@ func subjectOf(ev Event) Subject {
 		return ev.Subject
 	}
 	switch ev.Type {
+	case EventStacksHeld:
+		if ev.Held != nil {
+			return Subject{Area: "source", Name: ev.Held.Source}
+		}
 	case EventRebootRequired:
 		return Subject{Area: "host", Name: "restart"}
 	case EventChangeTakenBack:

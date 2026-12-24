@@ -118,6 +118,7 @@ type fakeBackend struct {
 	returnHead string
 	noRestore  bool
 	promoteFake
+	fakeLimits
 	// stackSettings: settings by stack (none: only deployed); stackBackup: the effective backup the read reports (none: older
 	// service); settingsSets, settingsRemoves: the writes; errs "settings:<stack>", "settingsset:<stack>", "settingsremove:<stack>".
 	stackSettings   map[string]control.StackSettings
@@ -155,8 +156,7 @@ type fakeBackend struct {
 	svcLog  []control.ServiceLogEntry
 	svcPage int
 	svcArgs []control.ServiceLogArgs
-	// diagCalls counts the packages asked for; diagCall is what they are built from (nil: every part answers
-	// empty) and diagGate, when set, holds the build until it is closed.
+	// diagCalls counts the packages; diagCall is what they are built from (nil: empty), diagGate holds the build while open.
 	diagCalls int
 	diagCall  diagnose.Call
 	diagGate  chan struct{}

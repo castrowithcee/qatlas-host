@@ -15,7 +15,8 @@ func newStackCommand(program *cobracli.Program, state *notRunning, secrets *reda
 		Long: "The stack commands act on the stacks of the bound stacks repository through the running service.\n" +
 			"Run 'qhost stack <command> --help' for one command.",
 	}
-	group.AddCommand(newStacksCommand(program, state), newCheckCommand(program, state), newDeployCommand(program, state),
+	group.AddCommand(newStacksCommand(program, state), newStackLimitsCommand(program, state), newStackHeldCommand(program, state),
+		newStackAdmitCommand(program, state), newCheckCommand(program, state), newDeployCommand(program, state),
 		newUpdateCommand(program, state), newPromoteCommand(program, state), newRollbackCommand(program, state), newUpdatesCommand(program, state), newChangelogCommand(program, state),
 		newRunsCommand(program, state), newLogCommand(program, state), newCancelCommand(program, state), newResumeCommand(program, state),
 		newBackupCommand(program, state), newPauseCommand(program, state), newUnpauseCommand(program, state),

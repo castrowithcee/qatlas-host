@@ -23,6 +23,8 @@ type snapshot struct {
 	// changes counts the uncommitted changes of each stack folder by engine and path; a folder whose changes
 	// could not be read is missing.
 	changes map[stackRef]int
+	// limits are the limits for new stacks by engine, of the services that hold some back.
+	limits map[string]control.StackLimits
 	// noRepo is set when no stacks repository is bound; check and updates are not asked then.
 	noRepo  bool
 	check   control.StacksCheckResult
@@ -59,6 +61,7 @@ func fetch(ctx context.Context, b Backend) refreshMsg {
 	// The list of engines only widens what the interface shows; the lists name their engines themselves.
 	msg.snap.engines, _ = b.Engines(ctx)
 	msg.snap.changes = readFolderChanges(ctx, b, msg.snap.status.Engine.Sources)
+	msg.snap.limits = readHeldLimits(ctx, b, msg.snap)
 	var remote *control.Error
 	msg.snap.stacks, err = b.Stacks(ctx)
 	if errors.As(err, &remote) && remote.Code == control.CodeNoRepo {

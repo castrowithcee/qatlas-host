@@ -17,7 +17,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
-	"sort"
 	"strings"
 	"time"
 
@@ -27,8 +26,6 @@ import (
 const (
 	// MaxFileSize bounds every file read from the working copy.
 	MaxFileSize = 1 << 20
-	// MaxStacks bounds the number of stack folders.
-	MaxStacks = 256
 	// MaxComposeFiles bounds the compose files of one stack.
 	MaxComposeFiles = 16
 
@@ -177,80 +174,6 @@ func (s Stack) ObserveTime() time.Duration {
 		return DefaultObserveMinutes * time.Minute
 	}
 	return s.Rules.Update.Observe
-}
-
-// Load reads every stack below dir. When the root of dir holds a compose file, dir is one root stack and its
-// subfolders are not read as stacks. Otherwise every subfolder with a compose file is a stack; hidden
-// folders, symlinked folders and folders without a compose file are skipped. It fails only when dir itself
-// cannot be read or holds more than MaxStacks stack folders; a stack that cannot be read comes back with Err
-// set.
-func Load(dir string) ([]Stack, error) {
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		return nil, fmt.Errorf("read stacks directory: %w", err)
-	}
-	settings := func(project string) (*Rules, error) { return readSettings(dir, project) }
-	if s, ok := loadStack(dir, RootFolder, settings); ok && isRootStack(dir, s) {
-		s.Ignored = ignoredFolders(dir, entries)
-		return []Stack{s}, nil
-	}
-	var stacks []Stack
-	for _, e := range entries {
-		name := e.Name()
-		if !isStackDir(e) {
-			continue
-		}
-		s, ok := loadStack(dir, name, settings)
-		if !ok {
-			continue
-		}
-		if len(stacks) == MaxStacks {
-			return nil, fmt.Errorf("more than %d stacks in %s", MaxStacks, dir)
-		}
-		stacks = append(stacks, s)
-	}
-	owner := map[string]string{}
-	for i := range stacks {
-		st := &stacks[i]
-		if first, taken := owner[st.Name]; taken {
-			st.Err = fmt.Errorf("stack %s: the project name %q is already used by the folder %s", st.Name, st.Name, first)
-			continue
-		}
-		owner[st.Name] = st.Folder
-	}
-	sort.Slice(stacks, func(i, j int) bool { return stacks[i].Name < stacks[j].Name })
-	return stacks, nil
-}
-
-// isStackDir reports whether the entry of the repository root may be a stack folder.
-func isStackDir(e os.DirEntry) bool {
-	// e.IsDir is false for symlinks: a link is never followed out of the working copy.
-	return !strings.HasPrefix(e.Name(), ".") && e.IsDir()
-}
-
-// isRootStack reports whether s, read from the root of dir, is a stack. The root's own compose files count, or
-// those of its settings when they exist there; a root that holds none, broken or not, keeps the subfolder
-// layout, so settings or a broken .env meant for a subfolder stack never hide the other stacks.
-func isRootStack(dir string, s Stack) bool {
-	return len(s.ComposeFiles) > 0 || hasAnyCompose(dir) || s.Env["COMPOSE_FILE"] != ""
-}
-
-// ignoredFolders lists the subfolders of a root stack that would be stacks of their own, found as Load finds
-// stacks but without settings, at most MaxStacks.
-func ignoredFolders(dir string, entries []os.DirEntry) []string {
-	var out []string
-	for _, e := range entries {
-		if len(out) == MaxStacks {
-			break
-		}
-		if !isStackDir(e) {
-			continue
-		}
-		if _, ok := loadStack(dir, e.Name(), func(string) (*Rules, error) { return nil, nil }); ok {
-			out = append(out, e.Name())
-		}
-	}
-	return out
 }
 
 var defaultComposeNames = []string{"compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"}

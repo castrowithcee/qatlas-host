@@ -83,8 +83,10 @@ func TestSwitchProxyMovesTheRoutesToCaddyAndBack(t *testing.T) {
 	if _, ok := w.state().Recipes[recipe.CaddyRecipeName]; ok {
 		t.Error("Caddy is still in the state")
 	}
-	if got := strings.Join(f.deployed, " "); got != "caddy traefik" {
-		t.Errorf("runs after the commits: %q, want the target of each switch", got)
+	// The install of Traefik comes first; each switch confirms the stack it removes and then the one it brings.
+	const want = "caddy traefik, confirmed traefik traefik caddy caddy traefik"
+	if got := strings.Join(f.deployed, " ") + ", confirmed " + strings.Join(f.confirmed, " "); got != want {
+		t.Errorf("runs after the commits: %q, want the target of each switch: %q", got, want)
 	}
 }
 

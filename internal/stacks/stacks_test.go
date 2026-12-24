@@ -190,16 +190,6 @@ func TestSizeBound(t *testing.T) {
 	wantErr(t, one(t, map[string]string{"compose.yaml": appCompose, settingsKey: big}), "larger than")
 }
 
-func TestStackCountBound(t *testing.T) {
-	root := t.TempDir()
-	for i := 0; i <= MaxStacks; i++ {
-		write(t, root, "s"+strings.Repeat("x", 1)+string(rune('a'+i%26))+strings.Repeat("0", i/26)+"/compose.yaml", appCompose)
-	}
-	if _, err := Load(root); err == nil || !strings.Contains(err.Error(), "more than") {
-		t.Fatalf("err = %v", err)
-	}
-}
-
 func TestBrokenStackDoesNotHideOthers(t *testing.T) {
 	root := t.TempDir()
 	write(t, root, "good/compose.yaml", appCompose)

@@ -63,7 +63,7 @@ func deployStack(ctx context.Context, eng *sourceSet, a control.DeployArgs) (eng
 func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult, hostBackupOff func() bool) error {
 	commands := map[string]control.Command{
 		control.StatusCommand: reading(func(ctx context.Context, _ json.RawMessage) (any, error) {
-			return control.StatusResult{Version: version, StartedAt: started, Engine: withRecurring(ctx, eng.history.Load(), time.Now(), engineStatus(eng.snapshotsEach())), Backups: backupSwitch(hostBackupOff), Window: window()}, nil
+			return control.StatusResult{Version: version, StartedAt: started, Engine: withRecurring(ctx, eng.history.Load(), time.Now(), eng.withLimits(engineStatus(eng.snapshotsEach()))), Backups: backupSwitch(hostBackupOff), Window: window()}, nil
 		}),
 		control.DeployCommand: inStack(changing(noticed(eng, control.ObserveActionDeploy, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.DeployArgs
@@ -186,7 +186,7 @@ func holdHandler(set func(context.Context, string, bool) (bool, error), on bool)
 		switch {
 		case err == nil:
 			return control.HoldResult{Stack: printable(a.Stack), Active: on, Changed: changed}, nil
-		case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrBusy):
+		case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrBusy), errors.Is(err, engine.ErrHeld):
 			return nil, runsAnswer(err)
 		}
 		return nil, errors.New("the engine state cannot be written")
@@ -207,7 +207,7 @@ func engineStatus(snaps []sourceSnapshot) control.EngineStatus {
 		st := ss.snap.State
 		res.Sources = append(res.Sources, control.SourceStatus{
 			ID: ss.conf.ID, Path: ss.conf.Path, Kind: ss.conf.Kind, URL: ss.conf.URL, LastPoll: st.LastPoll, PollError: printable(st.PollError),
-			Note: printable(st.Note), GitUnsafe: printable(st.GitUnsafe), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead),
+			Note: printable(st.Note), GitUnsafe: printable(st.GitUnsafe), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead), Held: heldInfo(st.Held),
 		})
 		for _, item := range stackStatuses(ss.snap) {
 			if item.Observe != nil && ss.log != nil {
