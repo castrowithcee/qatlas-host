@@ -19,6 +19,7 @@ const (
 
 	textCtlReachable   kittui.TextID = "control.state.reachable"
 	textCtlNotChecked  kittui.TextID = "control.state.notchecked"
+	textCtlWaiting     kittui.TextID = "control.state.waiting"
 	textCtlUnreachable kittui.TextID = "control.state.unreachable"
 	textCtlNever       kittui.TextID = "control.never"
 	textCtlNotAvail    kittui.TextID = "control.notavailable"
@@ -81,7 +82,7 @@ func controlEnglish() map[kittui.TextID]string {
 		textColCtlMemory: "Memory", textColCtlDisk: "Disk /", textColCtlAlerts: "Alerts", textColCtlBackup: "Last backup",
 		textColCtlUpdates: "Open updates", textColCtlChecked: "Checked",
 
-		textCtlReachable: "reachable", textCtlNotChecked: "not checked yet", textCtlUnreachable: "unreachable",
+		textCtlReachable: "reachable", textCtlNotChecked: "not checked yet", textCtlWaiting: "waiting for admission", textCtlUnreachable: "unreachable",
 		textCtlNever: "never", textCtlNotAvail: "not available",
 
 		textCtlShortNoConn: "no connection", textCtlShortHostKey: "host key changed", textCtlShortReject: "access refused",
@@ -104,7 +105,7 @@ func controlEnglish() map[kittui.TextID]string {
 		textCtlReading: "Reading the hosts from the host service ...",
 		textCtlAsking:  "Asking the hosts now. This can take a while; the list stays usable.",
 		textCtlEmpty: "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host' there. " +
-			"The host gives you an invitation to paste there.",
+			"The host gives you an invitation to paste there. If another control station of yours is coupled already, {ctldevice} brings its hosts here.",
 		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may keep. " +
 			"It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press {reload} to ask them now.",
 		textCtlNoChannel: "The hosts cannot be read here: the interface does not reach the host service.",
@@ -132,7 +133,7 @@ func controlGerman() map[kittui.TextID]string {
 		textColCtlMemory: "Speicher", textColCtlDisk: "Platte /", textColCtlAlerts: "Alarme", textColCtlBackup: "Letztes Backup",
 		textColCtlUpdates: "Offene Updates", textColCtlChecked: "Abgefragt",
 
-		textCtlReachable: "erreichbar", textCtlNotChecked: "noch nicht abgefragt", textCtlUnreachable: "nicht erreichbar",
+		textCtlReachable: "erreichbar", textCtlNotChecked: "noch nicht abgefragt", textCtlWaiting: "wartet auf Zulassung", textCtlUnreachable: "nicht erreichbar",
 		textCtlNever: "nie", textCtlNotAvail: "nicht verfügbar",
 
 		textCtlShortNoConn: "keine Verbindung", textCtlShortHostKey: "Host-Key geändert", textCtlShortReject: "Zugang abgewiesen",
@@ -155,7 +156,7 @@ func controlGerman() map[kittui.TextID]string {
 		textCtlReading: "Die Hosts werden vom Host-Dienst gelesen ...",
 		textCtlAsking:  "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
 		textCtlEmpty: "Keine Hosts mit dieser Leitstelle gekoppelt. Zum Koppeln öffne Host > Leitstellen und wähle dort 'mit Host koppeln'. " +
-			"Den Einladungstext gibt dir der Host, du fügst ihn dort ein.",
+			"Den Einladungstext gibt dir der Host, du fügst ihn dort ein. Ist eine andere deiner Leitstellen schon gekoppelt, bringt {ctldevice} deren Hosts hierher.",
 		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup-Schlüssel, die diese Leitstelle verwahren darf. " +
 			"Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit {reload} fragst du sie sofort ab.",
 		textCtlNoChannel: "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",

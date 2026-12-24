@@ -16,9 +16,10 @@ import (
 // ActCtlShowKeys asks to show the backup keys kept of the open host.
 const ActCtlShowKeys kittui.ActionID = "ctlshowkeys"
 
-// controlKeysHints is the key of the view that shows the kept keys; any open host has it, reachable or not.
+// controlKeysHints is the key of the view that shows the kept keys; any open host that let this station in has it,
+// reachable or not.
 func (m *View) controlKeysHints() []kittui.Hint {
-	if _, ok := m.openHostEntry(); !ok {
+	if h, ok := m.openHostEntry(); !ok || waiting(h) {
 		return nil
 	}
 	return []kittui.Hint{{Action: ActCtlShowKeys, Label: textKeyCtlShowKeys, Priority: 2}}
@@ -60,7 +61,7 @@ func (m *View) controlBackupKeyLines(h control.HostEntry, w int) []string {
 // controlKeysAction runs the key of the view that shows the kept keys; handled is false for another key.
 func (m *View) controlKeysAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	h, ok := m.openHostEntry()
-	if id != ActCtlShowKeys || !ok {
+	if id != ActCtlShowKeys || !ok || waiting(h) {
 		return nil, false
 	}
 	t := m.Text()

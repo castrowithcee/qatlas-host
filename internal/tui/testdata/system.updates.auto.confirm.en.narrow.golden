@@ -19,6 +19,6 @@
 > libdem║ lines 1-6 of 34                                              ║        
   demo-t║                                                              ║        
   demo-s║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║        
         ╚══════════════════════════════════════════════════════════════╝        
 [ ? help ] [ k actions ]                                                     1/3

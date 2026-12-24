@@ -208,7 +208,7 @@ func TestArchitecture(t *testing.T) {
 // the packages that change a host out of them, so a station can run on a PC.
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
-		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/stationorder", "./internal/ownstation"}
+		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/stationorder", "./internal/ownstation", "./internal/devicetext"}
 	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
 	commands := []string{"./internal/controlcli", "./internal/clitext", "./internal/tuiparts", "./internal/controlview", "./internal/stationtui", "./tuidocs/own"}
 	run := func(args ...string) string {
@@ -241,7 +241,7 @@ func commandRules() []archtest.Rule {
 		{
 			Name:  "control-commands-build-for-every-system",
 			Files: archtest.Files{Under: []string{"internal/controlcli", "internal/clitext"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/ownstation", "internal/pairclient/pairclienttest",
+			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/devicetext", "internal/ownstation", "internal/pairclient/pairclienttest",
 				"internal/pairtoken", "internal/software/recipes", "internal/station"),
 			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
 		},
@@ -260,7 +260,7 @@ func interfaceRules() []archtest.Rule {
 		{
 			Name:  "station-interface-builds-for-every-system",
 			Files: archtest.Files{Under: []string{"internal/tuiparts", "internal/controlview", "internal/stationtui"}},
-			Check: archtest.AllowImports("internal/client", "internal/control", "internal/controlcli", "internal/controlview", "internal/displayname", "internal/host/usage",
+			Check: archtest.AllowImports("internal/client", "internal/control", "internal/controlcli", "internal/controlview", "internal/devicetext", "internal/displayname", "internal/host/usage",
 				"internal/ownstation", "internal/pairings", "internal/pairtoken", "internal/software/recipes", "internal/tuiparts", "tuidocs/own"),
 			Hint: "the page Control and the interface of an own control station also run in the program for macOS, so they reach a station only through the reader they are given and know neither internal/tui nor a package of the host administration",
 		},
@@ -353,7 +353,7 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "control-station-knows-neither-a-service-nor-a-surface",
 			Files: archtest.Files{Under: []string{"internal/station", "internal/ownstation", "internal/hostwatch", "internal/pairings"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/pairclient", "internal/pairclient/pairclienttest",
+			Check: archtest.AllowImports("internal/control", "internal/devicetext", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/pairclient", "internal/pairclient/pairclienttest",
 				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationorder", "internal/stationquery", "internal/testwait"),
 			Hint: "the host service and the own control station of a person share what a control station does, so it knows neither the host service, the purpose areas of a host nor the command surface",
 		},

@@ -1,0 +1,34 @@
+◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  db.example.org:2222                                   
+                                                        
+╭─ Zustand ────────────────────────────────────────────╮
+│ Zustand            wartet auf Zulassung: offen       │
+│ Zuletzt abgefragt  2026-10-28 09:30:00               │
+│                                                      │
+│ Dieser Host kam mit der Liste einer anderen          │
+│ Leitstelle und hat diese noch nicht zugelassen. Der  │
+│ Zustand oben ist der letzte, den die Liste nannte.   │
+│ Es entscheidet nur der Host.                         │
+│                                                      │
+│ Nächster Schritt: Ein Admin des Hosts vergleicht den │
+│ Schlüssel dieser Leitstelle und übernimmt den        │
+│ Vorschlag dort unter Übersicht > Vorschläge. Die     │
+│ nächste Abfrage kommt dann durch, R fragt sofort.    │
+╰──────────────────────────────────────────────────────╯
+╭─ Kopplung ───────────────────────────────────────────╮
+│ Adresse                                 db.example.… │
+│ Port                                    2222         │
+│ Über qrelay                             -            │
+│ Zuletzt genutzter Weg                   -            │
+│ Typ des Host-Keys                       ssh-ed25519  │
+│ Kennung dieser Leitstelle auf dem Host  office       │
+│ Rolle                                   anfragen     │
+│ Gekoppelt seit                          -            │
+│ Gruppe                                  -            │
+│ Fingerabdruck des Host-Keys                          │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+[ g Gruppe ] [ o Weg ] [ esc Zurück ] [ m Menü ]        
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

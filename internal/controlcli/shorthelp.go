@@ -100,6 +100,55 @@ Examples:
   sudo qhost control redeem
   sudo qhost control redeem --relay-person Ada --relay-machine tower --relay-only`,
 
+	"control device": `device brings a new device, on a server or on your own computer, to the hosts of a control station that is coupled already, without a token for each host.
+
+1. qhost control device request on the new device prints a text with its name and its public keys.
+2. qhost control device propose on the coupled control station takes that text, asks each host to admit the device and prints the list of the hosts.
+3. qhost control device import on the new device takes the list. Each host waits there until its administrator applies the proposal.
+
+- Every device keeps its own key. No private key, no kept backup key and no permission goes along; each host decides itself.
+- The steps can be repeated: nothing is proposed twice, and a host that is coupled already is never changed.
+- Neither text is a secret, but compare the names and fingerprints before you confirm. An agent cannot run any of it.
+
+Examples:
+  qhost control device request laptop
+  sudo qhost control device propose --role propose --confirm
+  qhost control device import --confirm`,
+
+	"control device request": `request prints the text of this control station as a new device: its name, its public SSH key and the public key for the backup keys of the hosts. Run it on the new device. The name has 1 to 32 lowercase letters, digits and dashes and becomes its id on each host. The keys are made on first use, and your own control station as well; no host is contacted.
+
+- The text goes to standard output and holds no secret; name and fingerprint go to standard error. Take it to qhost control device propose.
+- After qhost control rekey make a new text, since the hosts would admit a key this device no longer has.
+- It needs sudo where the host service is the control station. An agent cannot run it.
+
+Examples:
+  qhost control device request laptop
+  sudo qhost control device request backup-desk > device.txt`,
+
+	"control device propose": `propose takes the text of a new device, shows its name and key fingerprint and asks each coupled host how it stands there. With --confirm it proposes the device once to every host that has no proposal for it yet and prints the list for the device; without it stops there (exit code 2). Run it on the control station that is coupled already.
+
+- Nothing changes on a host until an administrator there applies the proposal, which grants access to the device.
+- --role is read or propose. --group limits it to one group. --reason says why.
+- A host with the role read or an earlier release needs a token for the device; an unreachable one gets the proposal with the next run. next_step says so.
+- Run it again to read the states anew and to print the list again; nothing is sent twice. A rejected proposal is not sent again.
+- The text is pasted at the terminal or read with --stdin. It needs the purpose area control (sudo qhost area on control). An agent cannot run it.
+
+Examples:
+  sudo qhost control device propose --role propose
+  sudo qhost control device propose --role read --stdin --confirm < device.txt > hosts.txt`,
+
+	"control device import": `import takes the list of qhost control device propose on the new device and shows what it adds. With --confirm it keeps the new hosts with their groups and asks every host; without it stops there (exit code 2).
+
+- The host key must be the one in the list, or nothing is sent.
+- outcome is new, updated, kept (already here, unchanged), conflict (another host is coupled at this address) or skipped (rejected, or to be coupled with a token).
+- state is admitted once the host accepted a login. Before that it is what the coupled control station last read there, such as open or rejected; propose again there and import the new list for the present state.
+- A waiting host is asked with the others and is coupled like any other from its first login on; qhost control hosts shows it.
+- Only the device whose key the list names takes it. It needs sudo where the host service is the control station. An agent cannot run it.
+
+Examples:
+  qhost control device import
+  qhost control device import --stdin --confirm < hosts.txt`,
+
 	"control rekey": `rekey makes a new SSH key for this host as a control station, saves it first and keeps the old one. It then logs in to each coupled host with the old key, checks the host key against the pairing and sends only the public half of the new key. The host puts the new key in place of the old one in the line of this station; this host confirms with a login with the new key.
 
 - A host that is not reached or does not confirm stays open and keeps accepting the old key until it is moved: at its next contact while the purpose area control is on, or by the next rekey.
