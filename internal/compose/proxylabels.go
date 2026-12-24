@@ -69,7 +69,7 @@ func (x *Executor) withLabels(ctx context.Context, st stacks.Stack, log Logger) 
 	if out, err = x.Joins.WithLabels(st, services); err != nil {
 		return st, none, err
 	}
-	return out, func() { logProxy(log, x.SyncProxy(ctx, log)) }, x.ensureNetworkOf(ctx, st, log, st.Name)
+	return out, func() { logProxy(log, x.SyncProxy(ctx, log)) }, x.ensureNetworksOf(ctx, st, log, st.Name)
 }
 
 // labelServices finds the services whose labels are active and that name no network of their own for the proxy, from the
