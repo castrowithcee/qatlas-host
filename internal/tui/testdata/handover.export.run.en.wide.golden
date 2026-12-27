@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-  stack handover: export                                                                                          p-0030
+  stack handover: export                                                                                         p-0030 
                                                                                                                         
   from       control station office                                                                                     
   submitted  10-30 15:00                                                                                                
@@ -14,8 +14,8 @@
   stack            shop     ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║                            
   other host       host-b   ║   host-b now?                                                ║                            
   key fingerprint  SHA256:0+║                                                              ║                            
-    Compare the fingerprint ║ Yes runs the command shown. It stops the stack, exports it   ║Proposals or in 'qhost stack
-    handover list'. They mus║ encrypted for the key of the other host and keeps the        ║                            
+    Compare the fingerprint ║ Yes runs the command shown. It stops the stack, exports it   ║Proposals or in 'qhost      
+    stack handover list'. Th║ encrypted for the key of the other host and keeps the        ║                            
                             ║ archive for the control station to fetch. If the proposal or ║                            
   Effect if applied now     ║ the effect differs from what you read, nothing is done. The  ║                            
     The whole effect is work║ progress shows on the terminal.                              ║e check, the preview of the 

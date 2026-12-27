@@ -57,9 +57,7 @@ type proposalView struct {
 	flow      *addFlow
 	kind      *kindEffect
 	effectErr error
-	top       int
-	total     int
-	rows      int
+	scroll    *kittui.ScrollArea
 	// full is set while the content of a proposal shown difference first is unfolded; foldAt is the line of the
 	// fold heading in the lines last built, -1 for none.
 	full   bool
@@ -346,7 +344,6 @@ func (m *Model) applyProposal(msg proposalMsg) {
 
 // proposalsView is the Proposals area: the list, or the proposal chosen in it.
 func (m *Model) proposalsView(width, height int) string {
-	m.scrollNote = ""
 	switch {
 	case m.pv.open:
 		return m.proposalDetailView(width, height)
@@ -362,19 +359,14 @@ func (m *Model) proposalsView(width, height int) string {
 func (m *Model) proposalDetailView(width, height int) string {
 	v := &m.pv
 	v.foldAt = -1
-	lines := m.proposalOrHandoverLines(width)
-	v.total, v.rows = len(lines), height
-	v.top = max(min(v.top, v.total-v.rows), 0)
-	if v.total > v.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", v.top+v.rows, v.total)
+	area := m.scrollArea(&v.scroll)
+	inner := area.ContentWidth(width)
+	lines := m.proposalOrHandoverLines(inner)
+	var targets []kittui.Target
+	if v.foldAt >= 0 {
+		targets = []kittui.Target{{Rect: kittui.Rect{Y: v.foldAt, Width: inner, Height: 1}, Zone: kittui.ZoneDetail, Action: actToggle}}
 	}
-	scroll := func(steps int) { v.top = wheeled(v.top, v.total, v.rows, steps) }
-	m.textPart(scroll, width, height, 0)
-	if y := v.foldAt - v.top; v.foldAt >= 0 && y >= 0 && y < height {
-		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: 1}, scroll: scroll,
-			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: 1}, Zone: kittui.ZoneDetail, Action: actToggle}}})
-	}
-	return strings.Join(lines[v.top:min(v.top+height, len(lines))], "\n")
+	return m.scrollPart(area, lines, targets, width, height, 0)
 }
 
 // proposalLines are the content of the open proposal and below it what applying it would change. Every value

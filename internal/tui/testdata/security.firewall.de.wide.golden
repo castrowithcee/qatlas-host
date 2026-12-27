@@ -4,21 +4,21 @@
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Port öffnen • Menü • Neu laden • Beenden • Zurück                                                     Aktionen • Hilfe 
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: ufw                                                                                                        │
-│ Wer sie führt: Qatlas Host kann sie führen                                                                           │
-│ Regeln: nicht gelesen, sie brauchen root                                                                             │
-│ Docker nutzt: iptables                                                                                               │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Firewall: ufw                                                                                                       │ 
+│ Wer sie führt: Qatlas Host kann sie führen                                                                          │ 
+│ Regeln: nicht gelesen, sie brauchen root                                                                            │ 
+│ Docker nutzt: iptables                                                                                              │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
   Der Deploy-Dienst der Engine rootless:alice konnte nicht gefragt werden (connection refused), darum fehlen die Ports  
   seiner Container.                                                                                                     
   Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                                                 
-  Ob die Firewall einen Port durchlässt, ist unbekannt, denn ihre Regeln liest nur root. R liest sie mit sudo und ändert
-  nichts.                                                                                                               
-╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 2 ─╮
-│ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                                               │
-│ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  Ob die Firewall einen Port durchlässt, ist unbekannt, denn ihre Regeln liest nur root. R liest sie mit sudo und       
+  ändert nichts.                                                                                                        
+╭─ Erreichbare Ports ───────────────────────────────────────────────────────────────────────────────────────────── 2 ─╮ 
+│ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                                              │ 
+│ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                                                         │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         

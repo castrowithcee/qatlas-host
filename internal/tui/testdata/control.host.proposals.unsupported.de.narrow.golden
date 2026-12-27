@@ -2,43 +2,43 @@
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
  Updates einspielen • Zurück           Aktionen • Hilfe 
-│ shop  gestört                                        │
-│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
-│   letzter Lauf: failed 10-28 03:05                   │
-│ web  läuft                                           │
-│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28    │
-│   03:05                                              │
-│ blog  rootless:alice  pausiert                       │
-│ mail  rootless:alice  gesperrt                       │
-│   4.1                                                │
-╰──────────────────────────────────────────────────────╯
-╭─ Kopplung ───────────────────────────────────────────╮
-│ Adresse                                 web.example… │
-│ Port                                    22           │
-│ Über qrelay                             -            │
-│ Zuletzt genutzter Weg                   -            │
-│ Typ des Host-Keys                       ssh-ed25519  │
-│ Kennung dieser Leitstelle auf dem Host  office       │
-│ Rolle                                   anfragen     │
-│ Gekoppelt seit                          2026-10-20 … │
-│ Gruppe                                  -            │
-│ Fingerabdruck des Host-Keys                          │
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
-╰──────────────────────────────────────────────────────╯
-╭─ Backup-Schlüssel ───────────────────────────────────╮
-│ Dieser Host hat eine ältere Version und bietet nicht │
-│ an, seine Backup-Schlüssel zu verwahren. Entferne    │
-│ diese Leitstelle nach dem Update auf jenem Host und  │
-│ lade sie dort neu ein.                               │
-╰──────────────────────────────────────────────────────╯
-╭─ Vorschläge ─────────────────────────────────────────╮
-│ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt.                           │
-│                                                      │
-│ Die Version von Qatlas Host auf dem Host kennt keine │
-│ Vorschläge einer Leitstelle.                         │
-│ Nächster Schritt: Aktualisiere Qatlas Host auf dem   │
-│ Host und drücke dann R.                              │
-╰──────────────────────────────────────────────────────╯
-────────────────────────────────────────────────────────
-                                                   65/65
+╰─────────────────────────────────────────────────────╯▕
+╭─ Stacks ────────────────────────────────────────────╮▕
+│ shop  gestört                                       │▕
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,  │▕
+│   letzter Lauf: failed 10-28 03:05                  │▕
+│ web  läuft                                          │▕
+│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28   │▕
+│   03:05                                             │▕
+│ blog  rootless:alice  pausiert                      │▕
+│ mail  rootless:alice  gesperrt                      │▕
+│   4.1                                               │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Kopplung ──────────────────────────────────────────╮▕
+│ Adresse                                 web.exampl… │▕
+│ Port                                    22          │▕
+│ Über qrelay                             -           │▐
+│ Zuletzt genutzter Weg                   -           │▐
+│ Typ des Host-Keys                       ssh-ed25519 │▐
+│ Kennung dieser Leitstelle auf dem Host  office      │▐
+│ Rolle                                   anfragen    │▐
+│ Gekoppelt seit                          2026-10-20… │▐
+│ Gruppe                                  -           │▐
+│ Fingerabdruck des Host-Keys                         │▐
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Backup-Schlüssel ──────────────────────────────────╮▐
+│ Dieser Host hat eine ältere Version und bietet      │▐
+│ nicht an, seine Backup-Schlüssel zu verwahren.      │▐
+│ Entferne diese Leitstelle nach dem Update auf jenem │▐
+│ Host und lade sie dort neu ein.                     │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Vorschläge ────────────────────────────────────────╮▐
+│ Auf dem Host ändert sich nichts, bis dort ein Admin │▐
+│ einen Vorschlag übernimmt.                          │▐
+│                                                     │▐
+│ Die Version von Qatlas Host auf dem Host kennt      │▐
+│ keine Vorschläge einer Leitstelle.                  │▐
+│ Nächster Schritt: Aktualisiere Qatlas Host auf dem  │▐
+│ Host und drücke dann R.                             │▐
+╰─────────────────────────────────────────────────────╯▐

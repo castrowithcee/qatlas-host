@@ -157,13 +157,13 @@ func TestFirewallPageNamesItsKindOnceAndScrollsThroughEveryPort(t *testing.T) {
 			}
 			send(m, "pgdown")
 		}
-		if len(seen) != 60 || !strings.HasPrefix(m.scrollNote, strings.Split(m.scrollNote, "/")[1]+"/") {
-			t.Fatalf("%s: %d of 60 ports seen, note %q", lang, len(seen), m.scrollNote)
+		if len(seen) != 60 || !barShown(m) {
+			t.Fatalf("%s: %d of 60 ports seen", lang, len(seen))
 		}
 		// Up at the first line leads out of the content.
 		send(m, "home", "up")
-		if m.sec.fw.top != 0 || m.focus() == kittui.ZoneRows {
-			t.Fatalf("%s: top %d, focus %v", lang, m.sec.fw.top, m.focus())
+		if top := offsetOf(m, &m.sec.fw.scroll); top != 0 || m.focus() == kittui.ZoneRows {
+			t.Fatalf("%s: top %d, focus %v", lang, top, m.focus())
 		}
 	}
 }
@@ -176,7 +176,7 @@ func TestFirewallPageTakesTheWheel(t *testing.T) {
 			p.scroll(1)
 		}
 	}
-	if m.render(); m.sec.fw.top == 0 {
+	if m.render(); offsetOf(m, &m.sec.fw.scroll) == 0 {
 		t.Fatal("the wheel does not move the page")
 	}
 }

@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────╔═ Back to the state before ═══════════════════════════════ × ═╗────────────────────────────
                             ║ ⚠ Set demo-stack back to the state before the update run     ║             actions • help 
-  demo-stack                ║   20261030T140200Z-0000000c?                                 ║                            
-                            ║                                                              ║                            
-  mode      automatic       ║ The stack is pinned afterwards, so no update or window moves ║                            
-  state     deployed        ║ it on. Choose what happens to its data.                      ║                            
-  findings  1 warning       ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
-                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-╭─ Image versions ──────────║ With data: Everything written since this update is lost.     ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ Version only: The data stays, the old version may not        ║                           │
-│   1.4.2 -> 1.5.0  update a║ understand migrated data.                                    ║                           │
-╰───────────────────────────║ This run made no backup, so only the version can go back.    ║───────────────────────────╯
-╭─ Containers ──────────────║                                                              ║───────────────────────────╮
-│ No containers of this stac║                                 > cancel <  [ version only ] ║                           │
-╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
-│   source example/app                                                                                                 │
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                   16/66
+  demo-stack                ║   20261030T140200Z-0000000c?                                 ║                           ▐
+                            ║                                                              ║                           ▐
+  mode      automatic       ║ The stack is pinned afterwards, so no update or window moves ║                           ▐
+  state     deployed        ║ it on. Choose what happens to its data.                      ║                           ▐
+  findings  1 warning       ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           ▐
+                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                           ▕
+╭─ Image versions ──────────║ With data: Everything written since this update is lost.     ║──────────────────────────╮▕
+│ APP_VERSION  example/app  ║ Version only: The data stays, the old version may not        ║                          │▕
+│   1.4.2 -> 1.5.0  update a║ understand migrated data.                                    ║                          │▕
+╰───────────────────────────║ This run made no backup, so only the version can go back.    ║──────────────────────────╯▕
+╭─ Containers ──────────────║                                                              ║──────────────────────────╮▕
+│ No containers of this stac║                                 > cancel <  [ version only ] ║                          │▕
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
+╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▕
+│   source example/app                                                                                                │▕
+│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▕
+│     Adds a dark theme.                                                                                              │▕

@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  storage cleanup                                                                                                 p-0040
+  storage cleanup                                                                                                p-0040 
                                                                                                                         
   why proposed: disk is filling up                                                                                      
                                                                                                                         

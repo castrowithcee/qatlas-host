@@ -60,13 +60,13 @@ func (m *Model) majorLines(width int) []string {
 	if note, ready := m.partNote(d.mj, width); !ready {
 		return note
 	}
-	return m.majorNoteLines(d.major, "", width)
+	return m.majorNoteLines(d.major, "", width, m.foldRelease("major"))
 }
 
 // majorNoteLines is the notes of the major releases of the items of variable (all when empty): per release its link
 // and the excerpt about breaking changes and migration, never the whole note. The excerpt is text of the release
 // author, so it stands under a line that says so.
-func (m *Model) majorNoteLines(res control.ChangelogResult, variable string, width int) []string {
+func (m *Model) majorNoteLines(res control.ChangelogResult, variable string, width int, release releaseBlock) []string {
 	t := m.text
 	var out []string
 	for _, it := range res.Items {
@@ -86,17 +86,10 @@ func (m *Model) majorNoteLines(res control.ChangelogResult, variable string, wid
 				out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, it.Reason, width)...)
 			}
 		}
-		for _, rel := range it.Releases {
-			out = append(out, m.line(detailIndent+2, kittui.StyleActive, m.releaseHead(rel), width))
-			if rel.URL != "" {
-				out = append(out, m.wrapped(detailIndent+4, kittui.StyleHint, t.Lookup(textChangelogLink, rel.URL), width)...)
-			}
-			if rel.Excerpt == "" {
-				out = append(out, m.wrapped(detailIndent+4, kittui.StyleHint, t.Lookup(textMajorNoExcerpt), width)...)
-				continue
-			}
-			out = append(out, m.wrapped(detailIndent+4, kittui.StyleHint, t.Lookup(textMajorForeign), width)...)
-			out = append(out, m.bodyLines(rel.Excerpt, detailIndent+6, width)...)
+		for i, rel := range it.Releases {
+			out = append(out, release(len(out), it.Variable, i, rel, width, func(indent, width int) []string {
+				return m.majorBodyLines(rel, indent, width)
+			})...)
 		}
 		if it.Omitted > 0 {
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textChangelogOmitted, it.Omitted), width)...)
@@ -109,6 +102,20 @@ func (m *Model) majorNoteLines(res control.ChangelogResult, variable string, wid
 		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textMajorUnread), width)
 	}
 	return out
+}
+
+// majorBodyLines is the link of a major release and its excerpt.
+func (m *Model) majorBodyLines(rel control.ChangelogRelease, indent, width int) []string {
+	t := m.text
+	var out []string
+	if rel.URL != "" {
+		out = m.wrapped(indent, kittui.StyleHint, t.Lookup(textChangelogLink, rel.URL), width)
+	}
+	if rel.Excerpt == "" {
+		return append(out, m.wrapped(indent, kittui.StyleHint, t.Lookup(textMajorNoExcerpt), width)...)
+	}
+	out = append(out, m.wrapped(indent, kittui.StyleHint, t.Lookup(textMajorForeign), width)...)
+	return append(out, m.bodyLines(rel.Excerpt, indent+2, width)...)
 }
 
 // releaseHead is the version, name and date of a release.
@@ -127,9 +134,9 @@ func (m *Model) releaseHead(rel control.ChangelogRelease) string {
 // major releases for a jump.
 func (m *Model) previewNoteLines(p plan, e *changelogEntry, width int) []string {
 	if p.to == nil {
-		return m.changelogItemLines(e.res, width)
+		return m.changelogItemLines(e.res, width, m.flatRelease)
 	}
-	return m.majorNoteLines(e.res, p.to.variable, width)
+	return m.majorNoteLines(e.res, p.to.variable, width, m.flatRelease)
 }
 
 // previewFailLines is the failure of reading the notes of a preview; a jump says that the notes are not read, and

@@ -81,31 +81,17 @@ func FieldLines(s kittui.Styles, fields []Field, width int) []string {
 	return out
 }
 
-// Scrolled is the first shown line after a scroll key, kept inside a text of total lines shown in rows lines.
-func Scrolled(top, total, rows int, id kittui.ActionID) int {
-	page := max(rows-1, 1)
-	switch id {
-	case ActUp:
-		top--
-	case ActDown:
-		top++
-	case ActPageUp:
-		top -= page
-	case ActPageDown:
-		top += page
-	case ActFirst:
-		top = 0
-	case ActLast:
-		top = total
-	default:
-		return top
+// ScrollArea is the area held in at, made at its first use, so a view that is reset starts at its top again.
+func ScrollArea(at **kittui.ScrollArea, keys *kittui.Keymap) *kittui.ScrollArea {
+	if *at == nil {
+		a, err := kittui.NewScrollArea(kittui.ScrollAreaSpec{Keys: kittui.ScrollAreaKeys{
+			Up: ActUp, Down: ActDown, PageUp: ActPageUp, PageDown: ActPageDown, First: ActFirst, Last: ActLast}}, keys)
+		if err != nil {
+			panic(err) // every key table of a page has these actions
+		}
+		*at = a
 	}
-	return max(min(top, total-rows), 0)
-}
-
-// Wheeled is the first shown line after steps notches of the wheel, kept inside the text like a key.
-func Wheeled(top, total, rows, steps int) int {
-	return max(min(top+steps*kittui.WheelTextLines, total-rows), 0)
+	return *at
 }
 
 // DialogLines are texts as the plain lines of a dialog.
@@ -153,19 +139,4 @@ func (mem ListMemory) Restore(l *kittui.List) {
 	if mem.selected != "" {
 		l.Select(mem.selected)
 	}
-}
-
-// RoomWithPosition is the workspace of spec with the footer line for the position of a text the room cannot show whole.
-// probe draws the page into a room and returns its position "<last line>/<lines>", empty while it fits. The probe room is
-// the smallest one, so that drawing it moves no text that is scrolled to its end.
-func RoomWithPosition(frame *kittui.Frame, spec kittui.FrameSpec, probe func(kittui.Rect) string) kittui.Rect {
-	room := frame.Workspace(spec)
-	spec.Position = "0000/0000"
-	_, total, _ := strings.Cut(probe(frame.Workspace(spec)), "/")
-	if n, _ := strconv.Atoi(total); n <= room.Height {
-		return room
-	}
-	// The widest counter keeps the footer height the same while scrolling.
-	spec.Position = total + "/" + total
-	return frame.Workspace(spec)
 }

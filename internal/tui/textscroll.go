@@ -1,14 +1,10 @@
 package tui
 
 import (
-	"fmt"
-	"strings"
-
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
-)
 
-// textScroll is the scroll position of a text: its first shown line, all its lines and the rows it was drawn in last.
-type textScroll struct{ top, total, rows int }
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
 
 // scrollKey reports whether the key moves in a scrolled text.
 func scrollKey(id kittui.ActionID) bool {
@@ -19,14 +15,23 @@ func scrollKey(id kittui.ActionID) bool {
 	return false
 }
 
-// scrollText draws the lines from the scroll position of s on and registers them for the wheel. The frame shows the
-// position while they do not fit.
-func (m *Model) scrollText(s *textScroll, lines []string, width, height int) string {
-	s.total, s.rows = len(lines), height
-	s.top = max(min(s.top, s.total-s.rows), 0)
-	if s.total > s.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", s.top+s.rows, s.total)
+// scrollArea is the area of a text that keeps its position in at.
+func (m *Model) scrollArea(at **kittui.ScrollArea) *kittui.ScrollArea {
+	return tuiparts.ScrollArea(at, m.keys)
+}
+
+// scrollPart draws lines in area at row y of the workspace and registers the wheel, the scroll bar and targets, which
+// count from the first cell of the first line. It is the one way a text of the interface scrolls.
+func (m *Model) scrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string {
+	view, shown := area.View(m.styles, lines, targets, width, height)
+	// The first target is the whole area, whose clicks the frame beneath already takes.
+	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: height}, scroll: area.Wheel, targets: shown[min(1, len(shown)):]})
+	return view
+}
+
+// scrollText runs a scroll key on the text that keeps its position in at; up at its first line leads to the line above.
+func (m *Model) scrollText(at **kittui.ScrollArea, id kittui.ActionID) {
+	if !m.scrollArea(at).Act(id) && id == actUp {
+		m.setZone(m.above())
 	}
-	m.textPart(func(steps int) { s.top = wheeled(s.top, s.total, s.rows, steps) }, width, height, 0)
-	return strings.Join(lines[s.top:min(s.top+height, len(lines))], "\n")
 }

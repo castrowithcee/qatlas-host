@@ -3,7 +3,7 @@
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Stack halten                                                                                                    p-0021
+  Stack halten                                                                                                   p-0021 
                                                                                                                         
   von          ana (1001)                                                                                               
   eingereicht  10-30 14:00                                                                                              
@@ -16,8 +16,8 @@
     Grund: freeze before the release                                                                                    
                                                                                                                         
   Wirkung bei Anwendung jetzt                                                                                           
-    Stack demo: Die Pause nach einem gescheiterten Rollback und der Stopp der automatischen Reparatur werden aufgehoben.
-    Nichts wird gestartet, der gescheiterte Commit bleibt markiert.                                                     
+    Stack demo: Die Pause nach einem gescheiterten Rollback und der Stopp der automatischen Reparatur werden            
+    aufgehoben. Nichts wird gestartet, der gescheiterte Commit bleibt markiert.                                         
     Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf 20261029T031000Z-0000000a)                             
                                                                                                                         
                                                                                                                         

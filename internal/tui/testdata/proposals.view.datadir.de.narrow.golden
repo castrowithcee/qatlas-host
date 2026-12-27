@@ -3,22 +3,22 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Datenordner                                                             p-0021
-                                                                                
-  von          ana (1001)                                                       
-  eingereicht  10-30 14:00                                                      
-  läuft ab     11-13 14:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    Stack: demo                                                                 
-    Besitzer: der, den der Befund vorschlägt                                    
-    Modus: 0750                                                                 
-    Grund: after the import                                                     
-                                                                                
-  Wirkung bei Anwendung jetzt                                                   
-    Stack demo: Diese Ordner fehlen und werden unter seinem Ordner angelegt, mit
-    Eigentümer 999:999 und Modus 0750:                                          
-      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/22
+  Datenordner                                                            p-0021▐
+                                                                               ▐
+  von          ana (1001)                                                      ▐
+  eingereicht  10-30 14:00                                                     ▐
+  läuft ab     11-13 14:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Vorgeschlagen                                                                ▐
+    Stack: demo                                                                ▐
+    Besitzer: der, den der Befund vorschlägt                                   ▐
+    Modus: 0750                                                                ▐
+    Grund: after the import                                                    ▐
+                                                                               ▐
+  Wirkung bei Anwendung jetzt                                                  ▐
+    Stack demo: Diese Ordner fehlen und werden unter seinem Ordner angelegt,   ▐
+    mit Eigentümer 999:999 und Modus 0750:                                     ▐
+      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999               ▕
+      logs  Besitzer 999:999                                                   ▕
+    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-      ▕

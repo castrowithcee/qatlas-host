@@ -327,7 +327,6 @@ func (m *Model) systemInput() kittui.InputFocus {
 // systemView draws the System area in width by height cells.
 func (m *Model) systemView(width, height int) string {
 	s := m.sys
-	m.scrollNote = ""
 	if s.page == pageUsage {
 		return m.usageView(width, height) // it reads no account files
 	}

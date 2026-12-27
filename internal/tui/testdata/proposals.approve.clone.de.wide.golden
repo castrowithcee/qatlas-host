@@ -3,8 +3,8 @@
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“ Vorschlag p-0004 freigeben und diese
-    Änderungen an /srv/new-example anwenden?                                                                            
+  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“ Vorschlag p-0004 freigeben und      
+    diese Änderungen an /srv/new-example anwenden?                                                                      
                                                                                                                         
   Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so wie das Hinzufügen des      
   Ordners von Hand. Direkt davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird angewendet, wenn   

@@ -21,8 +21,8 @@
        + nachher: "-c"                                  
     !! backup.command[2]                                
        - vorher:  -                                     
-       + nachher: "tar czf /backup/demo.tgz /srv/demo &&
-       curl -T /backup/demo.tgz                         
+       + nachher: "tar czf /backup/demo.tgz /srv/demo   
+       && curl -T /backup/demo.tgz                      
        https://backup.example.test/upload/end-of-the-   
        command"                                         
        backup.paths[0]                                  
