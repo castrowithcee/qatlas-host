@@ -150,7 +150,7 @@ func (m *Model) heldLines(width, height int) []string {
 		}
 		at := kittui.Rect{Y: len(lines), Width: width, Height: len(entry)}
 		m.parts = append(m.parts, mousePart{rect: at, click: func(kittui.MouseResult) tea.Cmd { return m.openHeld(src) },
-			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: len(entry)}, Zone: kittui.ZoneRows, Item: heldKey(src)}}})
+			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: len(entry)}, Zone: kittui.ZoneRows, Item: heldKey(src), Tip: m.keyTip(textTipHeld, actHeld)}}})
 		lines = append(lines, entry...)
 	}
 	return lines

@@ -90,6 +90,7 @@ type config struct {
 	rel       releaseState
 	// sudo makes sudo forget its password; zero value leaves sudo alone.
 	sudo SudoForget
+	tips tuiparts.Tooltips
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
 	// hostStorage reads the stores of the host service; nil when the interface cannot reach it.
@@ -210,6 +211,8 @@ type Model struct {
 	mouseOn  bool
 	mouseMap *kittui.MouseMap
 	clicks   kittui.Clicks
+	ptr      tuiparts.Pointer
+	tips     tuiparts.Tooltips
 	win      windowDrawer
 	sel      kittui.TextSelection
 	// The System area: the users and groups read, and the way to run changes as root. hostReg describes the
@@ -298,7 +301,7 @@ func newModel(c config) (*Model, error) {
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		inbox: inboxState{tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]inboxRow{}},
 		ticks: map[string]map[propRef]string{},
-		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
+		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, tips: c.tips, orders: c.orders}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -1118,15 +1121,6 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		spec.Footer = nil // the question shows its own keys
 	}
 	return spec
-}
-
-func (m *Model) View() tea.View {
-	v := tea.NewView(m.render())
-	v.AltScreen = true
-	if m.mouseOn {
-		v.MouseMode = tea.MouseModeCellMotion
-	}
-	return v
 }
 
 // render draws the whole screen in the size of the terminal.

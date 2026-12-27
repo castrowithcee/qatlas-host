@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Options is what Run needs to start the interface on a terminal.
@@ -37,6 +38,8 @@ type Options struct {
 	// Sudo makes sudo forget its password when the interface ends and after the idle time; the zero value leaves sudo
 	// alone.
 	Sudo SudoForget
+	// Tooltips is whether tooltips show and how the device store learns a change.
+	Tooltips tuiparts.Tooltips
 	// HostRun builds the qhost commands the interface runs as root, as the changes of the System area and, without
 	// root, the changes the deploy service would refuse; nil offers no such change.
 	HostRun HostRunner
@@ -141,7 +144,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, stationGrants: opts.StationGrants, hosts: opts.HostsReader, controlArea: opts.ControlArea, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, stationGrants: opts.StationGrants, hosts: opts.HostsReader, controlArea: opts.ControlArea, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo, tips: opts.Tooltips})
 	if err != nil {
 		return err
 	}

@@ -112,6 +112,26 @@ scenario_tui_system() {
 	tui_send y
 	tui_wait "Done: Create the group $ts_group." 60
 	tui_send Enter
+
+	step 'a right click on the group opens its context menu, esc closes it, and a resting pointer shows a tooltip'
+	tui_wait "$ts_group" 10
+	tui_pointer 2 "$ts_group"
+	i=0
+	until tui_screen | grep -q '║.* delete '; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "the right click opened no context menu: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_send Escape
+	i=0
+	while tui_screen | grep -q '║.* delete '; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "esc did not close the context menu: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_pointer 35 'help'
+	tui_wait 'Opens the help with topics' 10
+	tui_pointer 35 "$ts_group"
 	docker exec "$host" getent group "$ts_group" >/dev/null || fail "the group $ts_group does not exist after the interface created it"
 
 	step 'the interface without sudo creates a user with an initial password in that group, through sudo -v and sudo -n'
