@@ -184,7 +184,7 @@ func (ch *stackChange) run(c *cobra.Command, program *cobracli.Program, env Env,
 		if err := b.Allow("control propose "+ch.name, true); err != nil {
 			return err
 		}
-		return ch.gate.Run(cobracli.Request{Changes: true}, func() error { return sendStackOrder(c, program, b, order, key) })
+		return sendStackOrderAsked(c, program, b, clitext.ConsentOf(program, ch.gate), order, key)
 	}
 	if !f.directOnly {
 		_, _ = fmt.Fprintf(w, "The %s of the stack %s on %s is sent as a proposal: %s.\n", ch.direct, clitext.Plain(stack), clitext.Plain(f.host), why)
@@ -255,7 +255,7 @@ func directOnlyStackCommand(program *cobracli.Program, env Env, cmd cobra.Comman
 		if err := b.Allow("control propose "+name, true); err != nil {
 			return err
 		}
-		return gate.Run(cobracli.Request{Changes: true}, func() error { return sendStackOrder(c, program, b, order, key) })
+		return sendStackOrderAsked(c, program, b, clitext.ConsentOf(program, gate), order, key)
 	}
 	addStackFlags(&cmd, &f)
 	gate = program.AddGate(&cmd, cobracli.Gates{Change: true})

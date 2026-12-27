@@ -200,14 +200,6 @@ func changeProblem(c *cobra.Command, program *cobracli.Program, action string, e
 	return changeFailed(fmt.Errorf("host apply: %w", err))
 }
 
-// addPlanFlag adds the option of the terminal interface, which reads the plan of a command that has the terminal and
-// asks for itself. The option is hidden: a person only answers no.
-func addPlanFlag(cmd *cobra.Command, planOnly *bool) {
-	cmd.Flags().BoolVar(planOnly, "plan", false, "show what the command would do and change nothing, without a question")
-	_ = cmd.Flags().MarkHidden("plan")
-	cmd.MarkFlagsMutuallyExclusive("plan", "confirm")
-}
-
 // undoChange takes a change of the journal back, on the way of applyChange.
 func undoChange(c *cobra.Command, program *cobracli.Program, yes clitext.Consent, id string) error {
 	problem := func(err error) error {

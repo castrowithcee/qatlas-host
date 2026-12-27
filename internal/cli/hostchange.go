@@ -164,10 +164,7 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 			if err := requireRoot("host apply"); err != nil {
 				return err
 			}
-			yes := clitext.ConsentOf(program, gate)
-			if planOnly {
-				yes = yes.ShowOnly()
-			}
+			yes := clitext.ConsentOf(program, gate).ShowOnly(planOnly)
 			if proposal.id != "" {
 				proposal.replace, proposal.yes = replaceArgs(replace), yes
 				return applyHostProposal(c, program, state, secrets, proposal)
@@ -184,7 +181,7 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it")
 	addReplaceChangedFlag(cmd, &replace)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
-	addPlanFlag(cmd, &planOnly)
+	clitext.AddPlanFlag(cmd, &planOnly)
 	return cmd
 }
 

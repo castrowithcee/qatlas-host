@@ -2,9 +2,11 @@ package cli
 
 import (
 	"cmp"
+	"context"
 	"errors"
 	"fmt"
 	"io"
+	"reflect"
 	"slices"
 	"strings"
 	"time"
@@ -16,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
@@ -117,32 +120,8 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 			if err := checkDeadline(revertAfter); err != nil {
 				return err
 			}
-			drifts, err := profileDrifts(c)
-			if err != nil {
-				return err
-			}
-			steps, err := profile.PlannedSteps(drifts, strings.Join(args, ""))
-			if errors.Is(err, profile.ErrNoBlock) {
-				return usageFailure(err.Error(), "Run 'qhost profile show' for the building blocks of this host.")
-			}
-			nameUnplanned(c.ErrOrStderr(), drifts, strings.Join(args, ""))
-			if slices.ContainsFunc(steps, installsARecipe) {
-				hintNewerRelease(c.Context(), c.ErrOrStderr())
-			}
-			changes := make([][]string, len(steps))
-			for i, s := range steps {
-				changes[i] = append([]string{s.Action}, s.Args...)
-			}
-			noteRecipesOver(c, changes...)
-			if len(steps) > 0 {
-				if err := refuseBesideDeadline("sudo qhost profile apply"); err != nil {
-					return err
-				}
-				if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-					return previewProfileSteps(c, program, steps, revertAfter, unconfirmed)
-				}
-			}
-			return runProfileSteps(c, program, secrets, steps, revertAfter)
+			p := &profileRun{c: c, program: program, secrets: secrets, block: strings.Join(args, ""), revertAfter: revertAfter, yes: clitext.ConsentOf(program, gate)}
+			return p.confirmed()
 		},
 	}
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take a new SSH port or a firewall that is turned on back after this time unless a new login confirms it (default 10m)")
@@ -171,62 +150,151 @@ func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
 	}
 }
 
-func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step, revertAfter time.Duration, unconfirmed error) error {
+// profileRun is one run of 'profile apply'.
+type profileRun struct {
+	c           *cobra.Command
+	program     *cobracli.Program
+	secrets     *redact.Redactor
+	block       string
+	revertAfter time.Duration
+	yes         clitext.Consent
+	steps       []profile.Step
+	// shown are the plans that the person who is asked saw, by the index of their step; nil with --confirm.
+	shown map[int]hostchange.Plan
+}
+
+func (p *profileRun) planned() ([]profile.Drift, []profile.Step, error) {
+	drifts, err := profileDrifts(p.c)
+	if err != nil {
+		return nil, nil, err
+	}
+	steps, err := profile.PlannedSteps(drifts, p.block)
+	if errors.Is(err, profile.ErrNoBlock) {
+		err = usageFailure(err.Error(), "Run 'qhost profile show' for the building blocks of this host.")
+	}
+	return drifts, steps, err
+}
+
+// confirmed gets the yes for the steps that are needed now and runs them.
+func (p *profileRun) confirmed() error {
+	w := p.c.ErrOrStderr()
+	drifts, steps, err := p.planned()
+	if err != nil {
+		return err
+	}
+	p.steps = steps
+	nameUnplanned(w, drifts, p.block)
+	if slices.ContainsFunc(steps, installsARecipe) {
+		hintNewerRelease(p.c.Context(), w)
+	}
+	changes := make([][]string, len(steps))
 	for i, s := range steps {
+		changes[i] = append([]string{s.Action}, s.Args...)
+	}
+	noteRecipesOver(p.c, changes...)
+	if len(steps) == 0 {
+		return p.run()
+	}
+	if err := refuseBesideDeadline("sudo qhost profile apply"); err != nil {
+		return err
+	}
+	what := "this host"
+	if p.block != "" {
+		what = p.block + " of this host"
+	}
+	return p.yes.Change(w, "Bring "+what+" to the assigned profiles with these steps?", p.show, func() error {
+		if p.shown != nil {
+			_, now, err := p.planned()
+			if err == nil {
+				err = refuseBesideDeadline("sudo qhost profile apply")
+			}
+			if err != nil {
+				return err
+			}
+			if !reflect.DeepEqual(now, p.steps) {
+				if p.steps = now; len(now) > 0 {
+					return clitext.ErrShownChanged
+				}
+			}
+		}
+		return p.run()
+	})
+}
+
+func (p *profileRun) show() error {
+	w, shown := p.c.ErrOrStderr(), map[int]hostchange.Plan{}
+	for i, s := range p.steps {
 		plan, err := profilehost.Describe(changeEnv.registry(), s)
-		if err == nil {
-			plan.RevertAfter = cmp.Or(profilehost.StepDeadline(plan, revertAfter), plan.RevertAfter)
+		deadline := profilehost.StepDeadline(plan, p.revertAfter)
+		plan.RevertAfter = cmp.Or(deadline, plan.RevertAfter)
+		if err == nil && p.yes.Asks() && !s.ByPerson() { // a step with an input is planned with a placeholder for it only
+			plan, err = lookOrPreview(p.c.Context(), append([]string{s.Action}, s.Args...), nil, deadline)
 		}
 		if err != nil {
-			if refused, ok := refusedChange(c, program, s.Action, err); ok {
+			if refused, ok := refusedChange(p.c, p.program, s.Action, err); ok {
 				return refused
 			}
 			return changeFailed(fmt.Errorf("profile apply: %w", err))
 		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "\nStep %d of %d, %s\n", i+1, len(steps), s.Action)
-		showChangePlan(c.ErrOrStderr(), plan, false)
-		showStepInput(c.ErrOrStderr(), s)
+		shown[i] = plan
+		_, _ = fmt.Fprintf(w, "\nStep %d of %d, %s\n", i+1, len(p.steps), s.Action)
+		showChangePlan(w, plan, false)
+		showStepInput(w, s)
 		if plan.RevertAfter > 0 {
-			showStepsWait(c.ErrOrStderr(), len(steps)-i-1)
+			showStepsWait(w, len(p.steps)-i-1)
 			break
 		}
 	}
-	return unconfirmed
+	if p.yes.Asks() {
+		p.shown = shown
+	}
+	return nil
 }
 
-// runProfileSteps runs the changes in order and reports one row for each that ran, also when one stops the run. It ends
-// at a change with a deadline.
-func runProfileSteps(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, steps []profile.Step, revertAfter time.Duration) error {
+// run runs the changes in order and reports one row for each that ran, also when one stops the run. It ends at a change
+// with a deadline.
+func (p *profileRun) run() error {
 	rows := []output.Row{}
 	var stop error
 	// Every input is asked before the first step runs, so that a mistyped password changes nothing.
-	inputs, err := stepInputs(c, secrets, steps)
+	inputs, err := stepInputs(p.c, p.secrets, p.steps)
 	if err != nil {
 		return err
 	}
-	if len(steps) > 0 {
-		journal, err := changeEnv.openJournal()
+	if len(p.steps) > 0 {
+		results, err := p.runSteps(inputs)
 		if err != nil {
-			return changeFailed(fmt.Errorf("profile apply: %w", err))
+			return err
 		}
-		w := c.ErrOrStderr()
-		results := profilehost.RunSteps(c.Context(), changeEnv.liveRunner(journal, w), steps, inputs, revertAfter, func(s profile.Step) { showStepPort(w, s) })
 		for i, r := range results {
 			rows = append(rows, output.Row{"action": r.Step.Action, "result": r.Result, "journal_id": r.Entry.ID, "error": r.Problem, "revert_at": timeField(r.Entry.RevertAt)})
 			switch {
 			case r.Result != hostchange.ResultApplied:
-				stop = fmt.Errorf("profile apply stopped at step %d of %d, %s: %s", i+1, len(steps), r.Step.Action, r.Problem)
+				stop = fmt.Errorf("profile apply stopped at step %d of %d, %s: %s", i+1, len(p.steps), r.Step.Action, r.Problem)
 			case !r.Entry.RevertAt.IsZero():
-				showRevertAt(c, r.Entry)
-				showStepsWait(w, len(steps)-i-1)
+				showRevertAt(p.c, r.Entry)
+				showStepsWait(p.c.ErrOrStderr(), len(p.steps)-i-1)
 			}
 		}
 	}
-	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: []string{"action", "result", "journal_id", "error", "revert_at"}, Rows: rows}); err != nil {
+	if err := output.Encode(p.c.OutOrStdout(), p.program.Format(), output.Collection{Columns: []string{"action", "result", "journal_id", "error", "revert_at"}, Rows: rows}); err != nil {
 		return err
 	}
 	if stop != nil {
 		return changeFailed(stop)
 	}
 	return nil
+}
+
+func (p *profileRun) runSteps(inputs [][]byte) ([]profilehost.StepResult, error) {
+	journal, err := changeEnv.openJournal()
+	if err != nil {
+		return nil, changeFailed(fmt.Errorf("profile apply: %w", err))
+	}
+	w, ctx := p.c.ErrOrStderr(), p.c.Context()
+	run := changeSteps{c: p.c, yes: p.yes, runner: changeEnv.liveRunner(journal, w), shown: p.shown}
+	return profilehost.RunStepsWith(ctx, run.runner, p.steps, p.revertAfter, func(i int, s profile.Step) (hostchange.Result, error) {
+		showStepPort(w, s)
+		return run.apply(context.WithoutCancel(ctx), i, append([]string{s.Action}, s.Args...), inputs[i])
+	}), nil
 }

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 
 	"github.com/spf13/cobra"
 
@@ -75,7 +76,7 @@ func newDeviceRequestCommand(program *cobracli.Program, env Env) *cobra.Command 
 
 func newDeviceProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var gate *cobracli.Gate
-	var stdin bool
+	var stdin, planOnly bool
 	var group string
 	var a control.DeviceProposeArgs
 	cmd := &cobra.Command{
@@ -96,7 +97,7 @@ func newDeviceProposeCommand(program *cobracli.Program, env Env) *cobra.Command 
 			if c.Flags().Changed("group") {
 				a.Group = &group
 			}
-			return proposeDevice(c, program, env, gate, stdin, a)
+			return proposeDevice(c, program, env, clitext.ConsentOf(program, gate).ShowOnly(planOnly), stdin, a)
 		},
 	}
 	cmd.Flags().StringVar(&a.Role, "role", "", "role the device gets on the hosts: read or propose (required)")
@@ -104,12 +105,13 @@ func newDeviceProposeCommand(program *cobracli.Program, env Env) *cobra.Command 
 	cmd.Flags().StringVar(&a.Reason, "reason", "", "why, in at most 500 characters; the administrator of the host reads it")
 	addDeviceStdin(cmd, &stdin)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	clitext.AddPlanFlag(cmd, &planOnly)
 	return cmd
 }
 
 func newDeviceImportCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var gate *cobracli.Gate
-	var stdin bool
+	var stdin, planOnly bool
 	cmd := &cobra.Command{
 		Use:   "import [--stdin]",
 		Short: "On the new device: take the list of hosts and show which of them admitted it (needs root, but not for your own control station)",
@@ -125,10 +127,13 @@ func newDeviceImportCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"'qhost control hosts' shows it.\n" +
 			"The list is taken only by the device whose key it names.\n" + deviceTextNote + ownHelp,
 		Args: cobra.NoArgs,
-		RunE: func(c *cobra.Command, _ []string) error { return importDevice(c, program, env, gate, stdin) },
+		RunE: func(c *cobra.Command, _ []string) error {
+			return importDevice(c, program, env, clitext.ConsentOf(program, gate).ShowOnly(planOnly), stdin)
+		},
 	}
 	addDeviceStdin(cmd, &stdin)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	clitext.AddPlanFlag(cmd, &planOnly)
 	return cmd
 }
 
@@ -173,7 +178,7 @@ func (e Env) readDeviceText(c *cobra.Command, stdin bool, what string) (string, 
 	return text, nil
 }
 
-func proposeDevice(c *cobra.Command, program *cobracli.Program, env Env, gate *cobracli.Gate, stdin bool, a control.DeviceProposeArgs) error {
+func proposeDevice(c *cobra.Command, program *cobracli.Program, env Env, yes clitext.Consent, stdin bool, a control.DeviceProposeArgs) error {
 	b, err := env.openDevice(c, program, "propose")
 	if err != nil {
 		return err
@@ -191,34 +196,82 @@ func proposeDevice(c *cobra.Command, program *cobracli.Program, env Env, gate *c
 	}
 	w := c.ErrOrStderr()
 	_, _ = fmt.Fprintf(w, "The new device is %s with the key %s. Compare both with what it shows itself.\n", req.Name, req.Fingerprint())
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-	a.Confirm = unconfirmed == nil
 	if err := b.Open(c, false); err != nil {
 		return err
 	}
-	var res control.DeviceProposeResult
-	if err := b.Run(c.Context(), control.ControlDeviceTimeout, control.ControlDeviceProposeCommand, a, &res); err != nil {
-		return deviceFailure(b, err)
-	}
-	hosts := deviceHosts(b, program.Format(), res.Hosts)
-	fields := []output.Field{{Name: "name", Value: res.Name}, {Name: "fingerprint", Value: res.Fingerprint}, {Name: "hosts", Value: nestedRows(hosts)}}
-	if unconfirmed != nil {
+	p := &deviceProposal{c: c, program: program, b: b, args: a}
+	if !yes.Given() && !yes.Asks() {
+		if err := p.run(false); err != nil {
+			return err
+		}
 		_, _ = fmt.Fprintf(w, "With --confirm the hosts in the state %s without a next step get a proposal to admit it with the role %s.\n", control.DeviceNotProposed, a.Role)
-		if err := writeDeviceHosts(c, program, fields, hosts); err != nil {
+		if err := writeDeviceHosts(c, program, p.fields(), deviceHosts(b, program.Format(), p.res.Hosts)); err != nil {
 			return err
 		}
-		return unconfirmed
+		return yes.Ask("")
 	}
-	if !clitext.Structured(program.Format()) {
-		if err := output.Encode(w, program.Format(), hosts); err != nil {
+	return yes.ChangeText(w, p.question, p.look, func() error {
+		if err := p.run(true); err != nil {
 			return err
 		}
-	}
-	_, _ = fmt.Fprintf(w, "Take the text to %s and run 'qhost control device import' there. It lets the device in nowhere: an administrator of each host does.\n", res.Name)
-	return writeDeviceText(c, program, res.Text, fields)
+		return p.write()
+	})
 }
 
-func importDevice(c *cobra.Command, program *cobracli.Program, env Env, gate *cobracli.Gate, stdin bool) error {
+// deviceProposal is one run of 'control device propose' with the last answer about the hosts.
+type deviceProposal struct {
+	c       *cobra.Command
+	program *cobracli.Program
+	b       Backend
+	args    control.DeviceProposeArgs
+	res     control.DeviceProposeResult
+}
+
+func (p *deviceProposal) run(confirm bool) error {
+	p.args.Confirm, p.res = confirm, control.DeviceProposeResult{}
+	if err := p.b.Run(p.c.Context(), control.ControlDeviceTimeout, control.ControlDeviceProposeCommand, p.args, &p.res); err != nil {
+		return deviceFailure(p.b, err)
+	}
+	return nil
+}
+
+func (p *deviceProposal) look() (string, error) {
+	if err := p.run(false); err != nil {
+		return "", err
+	}
+	text, err := tableText(deviceHosts(p.b, output.FormatTable, p.res.Hosts))
+	return text + fmt.Sprintf("The hosts in the state %s without a next step get a proposal to admit it with the role %s. Then the list for the device is printed.\n",
+		control.DeviceNotProposed, p.args.Role), err
+}
+
+func (p *deviceProposal) question() string {
+	n := 0
+	for _, h := range p.res.Hosts {
+		if h.State == control.DeviceNotProposed && deviceHostStep(p.b, h) == "" {
+			n++
+		}
+	}
+	return fmt.Sprintf("Propose the device %s with the role %s to %d hosts and print the list for it?", clitext.Plain(p.res.Name), p.args.Role, n)
+}
+
+func (p *deviceProposal) fields() []output.Field {
+	return []output.Field{{Name: "name", Value: p.res.Name}, {Name: "fingerprint", Value: p.res.Fingerprint},
+		{Name: "hosts", Value: nestedRows(deviceHosts(p.b, p.program.Format(), p.res.Hosts))}}
+}
+
+// write prints the list for the device after the proposals were sent.
+func (p *deviceProposal) write() error {
+	w := p.c.ErrOrStderr()
+	if !clitext.Structured(p.program.Format()) {
+		if err := output.Encode(w, p.program.Format(), deviceHosts(p.b, p.program.Format(), p.res.Hosts)); err != nil {
+			return err
+		}
+	}
+	_, _ = fmt.Fprintf(w, "Take the text to %s and run 'qhost control device import' there. It lets the device in nowhere: an administrator of each host does.\n", p.res.Name)
+	return writeDeviceText(p.c, p.program, p.res.Text, p.fields())
+}
+
+func importDevice(c *cobra.Command, program *cobracli.Program, env Env, yes clitext.Consent, stdin bool) error {
 	b, err := env.openDevice(c, program, "import")
 	if err != nil {
 		return err
@@ -231,28 +284,52 @@ func importDevice(c *cobra.Command, program *cobracli.Program, env Env, gate *co
 	if _, err := devicetext.DecodeList(a.Text); err != nil {
 		return deviceFailure(b, control.NewError(control.CodeDeviceText, err.Error()))
 	}
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-	a.Confirm = unconfirmed == nil
 	if err := b.Open(c, false); err != nil {
 		return err
 	}
 	var res control.DeviceImportResult
-	if err := b.Run(c.Context(), control.ControlDeviceTimeout, control.ControlDeviceImportCommand, a, &res); err != nil {
-		return deviceFailure(b, err)
+	run := func(confirm bool) error {
+		a.Confirm, res = confirm, control.DeviceImportResult{}
+		if err := b.Run(c.Context(), control.ControlDeviceTimeout, control.ControlDeviceImportCommand, a, &res); err != nil {
+			return deviceFailure(b, err)
+		}
+		return nil
 	}
-	hosts := importedHosts(b, program.Format(), res.Hosts)
 	w := c.ErrOrStderr()
-	switch {
-	case unconfirmed != nil:
+	write := func() error {
+		hosts := importedHosts(b, program.Format(), res.Hosts)
+		return writeDeviceHosts(c, program, []output.Field{{Name: "fingerprint", Value: res.Fingerprint}, {Name: "area_on", Value: res.AreaOn}, {Name: "hosts", Value: nestedRows(hosts)}}, hosts)
+	}
+	if !yes.Given() && !yes.Asks() {
+		if err := run(false); err != nil {
+			return err
+		}
 		_, _ = fmt.Fprintln(w, "With --confirm the new hosts are added and the waiting ones updated. The others stay as they are.")
-	case !res.AreaOn:
-		_, _ = fmt.Fprintln(w, "The hosts are kept, but none was asked: the purpose area control is off. Run 'sudo qhost area on control'.")
+		if err := write(); err != nil {
+			return err
+		}
+		return yes.Ask("")
 	}
-	fields := []output.Field{{Name: "fingerprint", Value: res.Fingerprint}, {Name: "area_on", Value: res.AreaOn}, {Name: "hosts", Value: nestedRows(hosts)}}
-	if err := writeDeviceHosts(c, program, fields, hosts); err != nil {
-		return err
+	look := func() (string, error) {
+		if err := run(false); err != nil {
+			return "", err
+		}
+		text, err := tableText(importedHosts(b, output.FormatTable, res.Hosts))
+		return text + "The new hosts are added and the waiting ones updated. The others stay as they are.\n", err
 	}
-	return unconfirmed
+	question := func() string {
+		n := len(slices.DeleteFunc(slices.Clone(res.Hosts), func(h control.DeviceImportHost) bool { return h.Outcome != control.DeviceHostNew }))
+		return fmt.Sprintf("Add %d new hosts to this control station and update the waiting ones?", n)
+	}
+	return yes.ChangeText(w, question, look, func() error {
+		if err := run(true); err != nil {
+			return err
+		}
+		if !res.AreaOn {
+			_, _ = fmt.Fprintln(w, "The hosts are kept, but none was asked: the purpose area control is off. Run 'sudo qhost area on control'.")
+		}
+		return write()
+	})
 }
 
 // writeDeviceText writes text as the whole output in the formats for people, or with fields in the structured ones.

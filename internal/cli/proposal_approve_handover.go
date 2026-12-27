@@ -138,7 +138,8 @@ func (a *handoverApproval) effectChanged() error {
 		NextStep: "Run 'sudo qhost proposal approve " + a.first.ID + "' again and review the new effect."}
 }
 
-// decide asks the person, or, bound to a reviewed fingerprint, takes the effect the person saw in an earlier run.
+// decide asks the person, or, bound to a reviewed fingerprint with --confirm, takes the effect the person saw in an earlier
+// run.
 func (a *handoverApproval) decide(shown string) error {
 	if a.o.asks() {
 		if a.confirm != nil {
@@ -154,9 +155,9 @@ func (a *handoverApproval) decide(shown string) error {
 	switch {
 	case a.o.expectEffect != "" && a.o.expectEffect != effect:
 		return a.effectChanged()
-	case a.o.unconfirmed != nil:
-		return a.o.unconfirmed
-	case a.o.expectEffect == "":
+	case !a.o.yes.Given() && (a.confirm == nil || !a.o.yes.Asks()):
+		return a.o.yes.Ask(a.question)
+	case a.o.yes.Given() && a.o.expectEffect == "":
 		return usageFailure("with --fingerprint and --confirm a proposal of a handover also needs --expect-effect; nothing was applied",
 			"Run the command without --confirm, review the effect and pass the effect fingerprint it prints.")
 	case a.confirm != nil:

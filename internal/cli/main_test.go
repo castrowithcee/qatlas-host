@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
 	"github.com/castrowithcee/qatlas-host/internal/clitext"
+	"github.com/castrowithcee/qatlas-host/internal/clitext/asktest"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
@@ -53,7 +54,7 @@ func TestMain(m *testing.M) {
 	}
 	// Nobody is asked, also where the tests run in a terminal; a test of the question sets its own answers.
 	realTerminal = clitext.Terminal
-	clitext.Terminal.Attached = func() bool { return false }
+	asktest.Nobody()
 	code := m.Run()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)

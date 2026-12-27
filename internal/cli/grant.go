@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -162,41 +163,47 @@ func newGrantRemove(program *cobracli.Program, state *notRunning) *cobra.Command
 			if err := routeInstance(c, engine); err != nil {
 				return err
 			}
-			if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-				var list control.GrantListResult
-				if err := credentialCall(c, state, control.GrantListCommand, control.GrantListArgs{}, &list); err != nil {
+			var g control.Grant
+			look := func() (text string, err error) { g, text, err = grantRemoval(c, state, args[0]); return text, err }
+			question := func() string { return "Take the grant " + args[0] + " away from the " + grantHolder(g) + "?" }
+			return clitext.ConsentOf(program, gate).ChangeText(c.ErrOrStderr(), question, look, func() error {
+				var res control.GrantRemoveResult
+				if err := credentialCall(c, state, control.GrantRemoveCommand, control.GrantRemoveArgs{ID: args[0]}, &res); err != nil {
 					return err
 				}
-				i := slices.IndexFunc(list.Grants, func(g control.GrantInfo) bool { return g.ID == args[0] })
-				if i < 0 {
-					return &cli.Failure{Code: output.CodeNotFound, Message: "no grant has this ID",
-						NextStep: "Check the IDs with 'qhost grant list' and the engine with --engine."}
-				}
-				g := list.Grants[i]
-				without := "without sudo"
-				if g.Station != "" {
-					without = "without an approval"
-				}
-				what := "the action " + g.Action + " for the stack " + plainText(g.Stack)
-				if g.AllStacks {
-					what = "any action on the stacks by this grant"
-				}
-				_, _ = fmt.Fprintf(c.ErrOrStderr(), "Remove the grant %s: %s may no longer take %s on the engine %s %s.\n",
-					g.ID, grantHolder(g.Grant), what, targetOf(c.Context()).id(), without)
-				return unconfirmed
-			}
-			var res control.GrantRemoveResult
-			if err := credentialCall(c, state, control.GrantRemoveCommand, control.GrantRemoveArgs{ID: args[0]}, &res); err != nil {
-				return err
-			}
-			fields := append([]output.Field{{Name: "id", Value: res.Grant.ID}}, grantHolderFields(res.Grant)...)
-			fields = append(fields, output.Field{Name: "action", Value: grantedAction(res.Grant)},
-				output.Field{Name: "stack", Value: grantedStack(res.Grant)}, output.Field{Name: "engine", Value: targetOf(c.Context()).id()},
-				output.Field{Name: "removed", Value: true})
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+				fields := append([]output.Field{{Name: "id", Value: res.Grant.ID}}, grantHolderFields(res.Grant)...)
+				fields = append(fields, output.Field{Name: "action", Value: grantedAction(res.Grant)},
+					output.Field{Name: "stack", Value: grantedStack(res.Grant)}, output.Field{Name: "engine", Value: targetOf(c.Context()).id()},
+					output.Field{Name: "removed", Value: true})
+				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+			})
 		},
 	}
 	addEngineFlag(cmd, &engine, instanceEngineUsage, grantEngineNote)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// grantRemoval is the grant id and what its removal means.
+func grantRemoval(c *cobra.Command, state *notRunning, id string) (control.Grant, string, error) {
+	var list control.GrantListResult
+	if err := credentialCall(c, state, control.GrantListCommand, control.GrantListArgs{}, &list); err != nil {
+		return control.Grant{}, "", err
+	}
+	i := slices.IndexFunc(list.Grants, func(g control.GrantInfo) bool { return g.ID == id })
+	if i < 0 {
+		return control.Grant{}, "", &cli.Failure{Code: output.CodeNotFound, Message: "no grant has this ID",
+			NextStep: "Check the IDs with 'qhost grant list' and the engine with --engine."}
+	}
+	g := list.Grants[i].Grant
+	without := "without sudo"
+	if g.Station != "" {
+		without = "without an approval"
+	}
+	what := "the action " + g.Action + " for the stack " + plainText(g.Stack)
+	if g.AllStacks {
+		what = "any action on the stacks by this grant"
+	}
+	return g, fmt.Sprintf("Remove the grant %s: %s may no longer take %s on the engine %s %s.\n",
+		g.ID, grantHolder(g), what, targetOf(c.Context()).id(), without), nil
 }

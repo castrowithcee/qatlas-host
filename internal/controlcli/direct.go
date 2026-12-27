@@ -190,7 +190,14 @@ func directCommand(program *cobracli.Program, env Env, c cobra.Command, set func
 		if err := b.Allow("control propose "+name, true); err != nil {
 			return err
 		}
-		return gate.Run(cobracli.Request{Changes: true}, func() error { return sendOrder(c, program, b, a, ch, key) })
+		look := func() (now, why string, err error) {
+			if now, err = stationKey(c, b, a.Host); err == nil {
+				_, why, err = directPermission(c, b, a.Host, ch)
+			}
+			return now, why, err
+		}
+		question := "Run this on " + clitext.Plain(a.Host) + " now: " + strings.ToLower(ch.title[:1]) + clitext.Plain(ch.title[1:]) + "?"
+		return sendAsked(c, clitext.ConsentOf(program, gate), question, key, look, func() error { return sendOrder(c, program, b, a, ch, key) })
 	}
 	addCoupledHostFlag(&c, &a.Host)
 	c.Flags().StringVar(&a.Reason, "reason", "", "why the change is proposed, at most 500 characters (optional); a direct run has none")

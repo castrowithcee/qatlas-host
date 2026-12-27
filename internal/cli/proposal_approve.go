@@ -19,6 +19,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 )
@@ -79,8 +80,7 @@ func newProposalApprove(program *cobracli.Program, state *notRunning, secrets *r
 			"The result has the fields of 'qhost grant add' and proposal.\n" + "A proposal of the kind source-move shows the folder, the source, the target, the stack and the preview of 'qhost source move' with its blocks and warnings, and says that the project is down meanwhile, and that other stacks cannot be reached during the move when it publishes port 80 or 443. The preview is worked out again and must be the state the proposal was submitted with, else nothing is applied (proposal-changed); a block stops the move as for 'qhost source move'. The move is then run as 'sudo qhost source move' runs it, with its way back; the result is that of 'qhost source move'.\n\n\n" + updateVersionApproveHelp + "\n" + rollbackApproveHelp + "\n" + sourceChangesApproveHelp + "\n" + actionApproveHelp + "\n" + handoverApproveHelp,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
-			// Without --confirm a run with --fingerprint shows the proposal and this error then ends it.
-			o.unconfirmed = gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			o.yes = clitext.ConsentOf(program, gate).ShowOnly(o.planOnly)
 			return runProposalApprove(c, program, state, secrets, args[0], o)
 		},
 	}
@@ -97,6 +97,7 @@ func newProposalApprove(program *cobracli.Program, state *notRunning, secrets *r
 	addChoiceFlags(c, &o)
 	c.Flags().StringArrayVar(&o.include, "include", nil, "source-add: "+includeUsage)
 	gate = program.AddGate(c, cobracli.Gates{Change: true})
+	clitext.AddPlanFlag(c, &o.planOnly)
 	return c
 }
 
@@ -289,11 +290,7 @@ func approveSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 			return err
 		}
 	}
-	approveQuestion := "Approve proposal " + shown.ID + " and apply these changes?"
-	if warn := conflictConsequence(sa.res); warn != "" {
-		approveQuestion = warn + " " + approveQuestion
-	}
-	if err := askApproval(c, approveQuestion); err != nil {
+	if err := askApproval(c, approveSourceQuestion(sa.res, shown.ID)); err != nil {
 		return err
 	}
 

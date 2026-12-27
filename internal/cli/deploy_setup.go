@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/areas"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
@@ -156,19 +157,17 @@ func newDeploySetupCommand(program *cobracli.Program) *cobra.Command {
 				}
 			}
 			ctx := c.Context()
-			plan, err := target.plan(ctx)
-			if err != nil {
-				return setupFailure(err, false)
+			var plan deploysetup.Plan
+			look := func() (_ string, err error) {
+				if plan, err = target.plan(ctx); err != nil {
+					return "", setupFailure(err, false)
+				}
+				if plan.Empty() {
+					return "", errNothingToDo
+				}
+				return planText(plan), nil
 			}
-			if plan.Empty() {
-				return emitDeploySetup(c, program, target, 0)
-			}
-			// The plan is shown first; without --confirm the request then fails before anything is changed.
-			_, _ = fmt.Fprint(c.ErrOrStderr(), planText(plan))
-			if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
-				return err
-			}
-			return gate.Run(cobracli.Request{Question: target.question(), Changes: true}, func() error {
+			return changeBySteps(c, clitext.ConsentOf(program, gate), target.question, look, func() error {
 				if target.user != "" {
 					adoptHostWindow(c.ErrOrStderr())
 				}
@@ -181,7 +180,7 @@ func newDeploySetupCommand(program *cobracli.Program) *cobra.Command {
 					}
 				}
 				return emitDeploySetup(c, program, target, len(plan.Steps))
-			})
+			}, func() error { return emitDeploySetup(c, program, target, 0) })
 		},
 	}
 	cmd.Flags().StringVar(&target.user, "rootless", "",

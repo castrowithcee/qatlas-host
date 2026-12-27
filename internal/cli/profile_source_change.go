@@ -2,7 +2,9 @@ package cli
 
 import (
 	"fmt"
+	"io"
 	"path/filepath"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -38,8 +40,7 @@ func newProfileSourceSet(program *cobracli.Program, state *notRunning) *cobra.Co
 			if err := requireRoot("profile source set"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return setProfileSource(c, program, state, args[0], fingerprint, unconfirmed)
+			return setProfileSource(c, program, state, args[0], fingerprint, clitext.ConsentOf(program, gate))
 		},
 	}
 	cmd.Flags().StringVar(&fingerprint, "fingerprint", "", "expected SHA256 fingerprint of the server's host key; required without a terminal")
@@ -47,34 +48,55 @@ func newProfileSourceSet(program *cobracli.Program, state *notRunning) *cobra.Co
 	return cmd
 }
 
-func setProfileSource(c *cobra.Command, program *cobracli.Program, state *notRunning, source, fingerprint string, unconfirmed error) error {
+func setProfileSource(c *cobra.Command, program *cobracli.Program, state *notRunning, source, fingerprint string, yes clitext.Consent) error {
 	a := control.ProfileSourceSetArgs{Source: source, Fingerprint: fingerprint}
+	var probe control.RepoProbeResult
+	look := func() (string, error) {
+		return fmt.Sprintf("Take profiles from the Git repository %s on this host. The host service reads what is committed on its checked-out branch\n"+
+			"once an hour, as the user qhost, and changes nothing in it. No layer gets another profile by this.\n", plainText(source)), nil
+	}
+	question := func() string { return "Take profiles from the repository " + shortText(source) + " on this host?" }
 	if !filepath.IsAbs(source) {
 		if err := gitrepo.ValidateURL(source); err != nil {
 			return usageFailure(err.Error()+", or the absolute path of a repository on this host", "Pass an SSH address such as user@host:path, or an absolute path.")
 		}
-		var probe control.RepoProbeResult
-		if err := profileSourceCall(c, state, control.ProfileSourceProbeCommand, control.RepoProbeArgs{URL: source}, &probe); err != nil {
+		look = func() (string, error) {
+			err := profileSourceCall(c, state, control.ProfileSourceProbeCommand, control.RepoProbeArgs{URL: source}, &probe)
+			if err != nil {
+				return "", err
+			}
+			var b strings.Builder
+			showRemoteSource(&b, source, probe, yes.Asks())
+			if yes.Asks() {
+				err = refuseSourceHostKey(c, probe, fingerprint)
+			}
+			return b.String(), err
+		}
+		question = func() string {
+			if probe.Pinned || fingerprint != "" {
+				return "Take profiles from the repository " + shortText(source) + "?"
+			}
+			return "Trust the host key " + probe.Fingerprint + " and take profiles from the repository " + shortText(source) + "?"
+		}
+		if yes.Given() {
+			if _, err := look(); err != nil {
+				return err
+			}
+			if err := trustSourceHostKey(c, probe, fingerprint); err != nil {
+				return err
+			}
+		}
+	}
+	return yes.ChangeText(c.ErrOrStderr(), question, look, func() error {
+		if !filepath.IsAbs(source) {
+			a.Fingerprint = probe.Fingerprint
+		}
+		var res control.ProfileSourceResult
+		if err := profileSourceCall(c, state, control.ProfileSourceSetCommand, a, &res); err != nil {
 			return err
 		}
-		if unconfirmed != nil {
-			showRemoteSource(c, source, probe)
-			return unconfirmed
-		}
-		if err := trustSourceHostKey(c, probe, fingerprint); err != nil {
-			return err
-		}
-		a.Fingerprint = probe.Fingerprint
-	} else if unconfirmed != nil {
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Take profiles from the Git repository %s on this host. The host service reads what is committed on its checked-out branch\n"+
-			"once an hour, as the user qhost, and changes nothing in it. No layer gets another profile by this.\n", plainText(source))
-		return unconfirmed
-	}
-	var res control.ProfileSourceResult
-	if err := profileSourceCall(c, state, control.ProfileSourceSetCommand, a, &res); err != nil {
-		return err
-	}
-	return output.Encode(c.OutOrStdout(), program.Format(), profileSourceObject(program.Format(), res))
+		return output.Encode(c.OutOrStdout(), program.Format(), profileSourceObject(program.Format(), res))
+	})
 }
 
 func newProfileSourceProbe(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -107,8 +129,8 @@ func newProfileSourceProbe(program *cobracli.Program, state *notRunning) *cobra.
 	}
 }
 
-func showRemoteSource(c *cobra.Command, source string, probe control.RepoProbeResult) {
-	w := c.ErrOrStderr()
+// showRemoteSource says what a remote source is and whose host key it shows; asked is for a person who answers right below.
+func showRemoteSource(w io.Writer, source string, probe control.RepoProbeResult, asked bool) {
 	_, _ = fmt.Fprintf(w, "Take profiles from the Git repository %s. The host service reads it once an hour over SSH with a deploy key of its own,\n"+
 		"whose private part stays with its other credentials, and never writes to it. No layer gets another profile by this.\n", plainText(source))
 	_, _ = fmt.Fprintf(w, "Host key of %s\n  type:        %s\n  fingerprint: %s\n", probeTarget(probe), probe.KeyType, probe.Fingerprint)
@@ -118,19 +140,35 @@ func showRemoteSource(c *cobra.Command, source string, probe control.RepoProbeRe
 	case probe.Pinned:
 		_, _ = fmt.Fprintln(w, "You confirmed this host key before.")
 	}
-	if !probe.Pinned {
+	switch {
+	case probe.Pinned:
+	case asked:
+		_, _ = fmt.Fprintln(w, "Compare the fingerprint with the Git platform before you answer.")
+	default:
 		_, _ = fmt.Fprintf(w, "Compare the fingerprint with the Git platform, then add --fingerprint %s --confirm.\n", probe.Fingerprint)
 	}
 }
 
 // trustSourceHostKey is trustProbe, where a host key that changed is never confirmed by a plain yes.
 func trustSourceHostKey(c *cobra.Command, probe control.RepoProbeResult, fingerprint string) error {
+	if err := refuseSourceHostKey(c, probe, fingerprint); err != nil {
+		return err
+	}
+	return trustProbe(c, probe, fingerprint)
+}
+
+// refuseSourceHostKey refuses a host key that a yes does not cover: one that changed, unless the person named it, and
+// another one than the person named.
+func refuseSourceHostKey(c *cobra.Command, probe control.RepoProbeResult, fingerprint string) error {
 	if probe.Changed && fingerprint == "" {
 		return &cli.Failure{Code: output.CodeAuth, Message: fmt.Sprintf("the host key of %s changed: you confirmed %s, the server now shows %s; nothing was stored",
 			probeTarget(probe), probe.PinnedFingerprint, probe.Fingerprint),
 			NextStep: "Verify the new host key with the operator of the Git platform, then run the command again with --fingerprint " + probe.Fingerprint + "."}
 	}
-	return trustProbe(c, probe, fingerprint)
+	if fingerprint != "" {
+		return trustProbe(c, probe, fingerprint) // asks nobody when it has a fingerprint
+	}
+	return nil
 }
 
 func newProfileSourceRemove(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -146,15 +184,18 @@ func newProfileSourceRemove(program *cobracli.Program, state *notRunning) *cobra
 			if err := requireRoot("profile source remove"); err != nil {
 				return err
 			}
-			var res control.ProfileSourceResult
-			if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-				_, _ = fmt.Fprintln(c.ErrOrStderr(), "Remove the profile source: its deploy key and the copy of the host service are deleted. The repository and the profiles of the layers stay.")
-				return unconfirmed
-			}
-			if err := profileSourceCall(c, state, control.ProfileSourceRemoveCommand, nil, &res); err != nil {
+			w := c.ErrOrStderr()
+			show := func() error {
+				_, err := fmt.Fprintln(w, "Remove the profile source: its deploy key and the copy of the host service are deleted. The repository and the profiles of the layers stay.")
 				return err
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), profileSourceObject(program.Format(), res))
+			return clitext.ConsentOf(program, gate).Change(w, "Remove the profile source of this host with its deploy key?", show, func() error {
+				var res control.ProfileSourceResult
+				if err := profileSourceCall(c, state, control.ProfileSourceRemoveCommand, nil, &res); err != nil {
+					return err
+				}
+				return output.Encode(c.OutOrStdout(), program.Format(), profileSourceObject(program.Format(), res))
+			})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

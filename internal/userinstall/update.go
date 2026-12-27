@@ -158,15 +158,16 @@ func (e Env) update(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	if err != nil {
 		return err
 	}
-	// A request without --confirm shows the plan and fails before the release server is asked.
-	if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
+	replaced := fmt.Sprintf("These are replaced:\n  %s\n  the qhost manpages in %s\n  the documents in %s\n", i.Program(), i.manDir(), i.docDir())
+	// Where nobody can say yes, the plan is shown and the request fails before the release server is asked.
+	yes := clitext.ConsentOf(program, gate)
+	if !yes.Given() && !yes.Asks() {
 		to := "the newest stable release"
 		if tag != "" {
 			to = "release " + tag
 		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Update qhost from %s to %s. The release server is asked, and the version checked, only with --confirm.\n"+
-			"These are replaced:\n  %s\n  the qhost manpages in %s\n  the documents in %s\n", e.Version, to, i.Program(), i.manDir(), i.docDir())
-		return err
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Update qhost from %s to %s. The release server is asked, and the version checked, only with --confirm.\n%s", e.Version, to, replaced)
+		return yes.Ask("")
 	}
 	updater := e.client()
 	updater.Executable = i.Program()
@@ -182,9 +183,32 @@ func (e Env) update(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 		return emitUpdate(c, program, e.Version, e.Version, false)
 	}
 	question := fmt.Sprintf("Update qhost from %s to %s.", e.Version, target.Version)
-	return gate.Run(cobracli.Request{Question: question, Changes: true}, func() error {
+	if !yes.Given() {
+		question = fmt.Sprintf("Update qhost from %s to %s now?", e.Version, target.Version)
+	}
+	show := func() error {
+		_, err := fmt.Fprintf(c.ErrOrStderr(), "qhost %s is updated to %s.\n%s", e.Version, target.Version, replaced)
+		return err
+	}
+	check := StillInstalled(i.Program())
+	return yes.Change(c.ErrOrStderr(), question, show, func() error {
+		if err := check(); !yes.Given() && err != nil {
+			return err
+		}
 		return install(c, program, updater, target, i)
 	})
+}
+
+// StillInstalled remembers the program at exe. The check it returns fails once another one is there, such as a newer release
+// that was installed while a person had the question open.
+func StillInstalled(exe string) func() error {
+	before, err := os.Lstat(exe)
+	return func() error {
+		if now, nowErr := os.Lstat(exe); err == nil && nowErr == nil && os.SameFile(before, now) && before.ModTime().Equal(now.ModTime()) {
+			return nil
+		}
+		return Failure(errors.New("the installed program changed while you were asked; nothing was changed by this update"))
+	}
 }
 
 func install(c *cobra.Command, program *cobracli.Program, updater *selfupdate.Client, target selfupdate.Target, i Install) error {

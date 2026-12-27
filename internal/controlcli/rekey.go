@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -63,20 +64,23 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return err
 			}
 			defer b.Close()
-			if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-				_, _ = fmt.Fprintln(c.ErrOrStderr(), "Swap the SSH key of this host as a control station: make a new key, keep the old one "+
+			w := c.ErrOrStderr()
+			show := func() error {
+				_, err := fmt.Fprintln(w, "Swap the SSH key of this host as a control station: make a new key, keep the old one "+
 					"until no host holds it, and have each coupled host take the new key in place of the old one.")
-				return unconfirmed
-			}
-			if err := b.Open(c, false); err != nil {
 				return err
 			}
-			var res control.RekeyResult
-			if err := b.Run(c.Context(), control.RekeyTimeout, control.ControlRekeyCommand, nil, &res); err != nil {
-				return b.Failure(err)
-			}
-			_, _ = fmt.Fprintln(c.ErrOrStderr(), onThisHost(b, rekeySummary(res)))
-			return output.Encode(c.OutOrStdout(), program.Format(), rekeyCollection(b, res.Hosts))
+			return clitext.ConsentOf(program, gate).Change(w, "Swap the key of this control station on every coupled host now?", show, func() error {
+				if err := b.Open(c, false); err != nil {
+					return err
+				}
+				var res control.RekeyResult
+				if err := b.Run(c.Context(), control.RekeyTimeout, control.ControlRekeyCommand, nil, &res); err != nil {
+					return b.Failure(err)
+				}
+				_, _ = fmt.Fprintln(w, onThisHost(b, rekeySummary(res)))
+				return output.Encode(c.OutOrStdout(), program.Format(), rekeyCollection(b, res.Hosts))
+			})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

@@ -92,7 +92,7 @@ func TestConsentGetsOneYesForWhatWasShown(t *testing.T) {
 }
 
 func TestConsentOnlyShowsForACallerThatAsksItself(t *testing.T) {
-	c := Consent{missing: errors.New("missing"), asks: true}.ShowOnly()
+	c := Consent{missing: errors.New("missing"), asks: true}.ShowOnly(true)
 	if c.Asks() || c.Given() || c.Ask("Do it?") == nil {
 		t.Errorf("%+v", c)
 	}

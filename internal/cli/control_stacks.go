@@ -16,6 +16,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/controlserve"
 	"github.com/castrowithcee/qatlas-host/internal/service"
@@ -122,14 +123,14 @@ func newControlStacksAccessCommand(program *cobracli.Program, state *notRunning)
 				return showStacksAccess(c, program, res)
 			}
 			on := args[0] == "on"
-			if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
-				_, _ = fmt.Fprintln(c.ErrOrStderr(), stacksAccessSentence(targetOf(c.Context()).id(), on))
-				return err
-			}
-			if err := credentialCall(c, state, control.StationAccessSetCommand, control.StationAccessArgs{On: &on}, &res); err != nil {
-				return err
-			}
-			return showStacksAccess(c, program, res)
+			sentence := stacksAccessSentence(targetOf(c.Context()).id(), on)
+			show := func() error { _, err := fmt.Fprintln(c.ErrOrStderr(), sentence); return err }
+			return clitext.ConsentOf(program, gate).Change(c.ErrOrStderr(), stacksAccessQuestion(targetOf(c.Context()).id(), on), show, func() error {
+				if err := credentialCall(c, state, control.StationAccessSetCommand, control.StationAccessArgs{On: &on}, &res); err != nil {
+					return err
+				}
+				return showStacksAccess(c, program, res)
+			})
 		},
 	}
 	addEngineFlag(cmd, &engine, instanceEngineUsage, stacksAccessEngineNote)
@@ -142,6 +143,13 @@ func stacksAccessSentence(engine string, on bool) string {
 		return "Let the deploy service of the engine " + engine + " answer every control station of this host about its stacks: name, state, versions and last run."
 	}
 	return "Stop the deploy service of the engine " + engine + " from answering control stations; they no longer see that it exists."
+}
+
+func stacksAccessQuestion(engine string, on bool) string {
+	if on {
+		return "Show the stacks of the engine " + engine + " to every control station of this host?"
+	}
+	return "Hide the stacks of the engine " + engine + " from the control stations of this host?"
 }
 
 func showStacksAccess(c *cobra.Command, program *cobracli.Program, res control.StationAccessInfo) error {

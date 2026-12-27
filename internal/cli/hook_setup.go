@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
@@ -59,23 +60,23 @@ func newHookSetupCommand(program *cobracli.Program) *cobra.Command {
 				listen = ""
 			}
 			ctx := c.Context()
-			plan, err := deploySetup.host.PlanHook(ctx, listen)
-			if err != nil {
-				return hookSetupFailure(err, false)
+			var plan deploysetup.Plan
+			look := func() (_ string, err error) {
+				if plan, err = deploySetup.host.PlanHook(ctx, listen); err != nil {
+					return "", hookSetupFailure(err, false)
+				}
+				if plan.Empty() {
+					return "", errNothingToDo
+				}
+				return planText(plan), nil
 			}
-			if plan.Empty() {
-				return emitHookSetup(c, program, plan, 0)
-			}
-			_, _ = fmt.Fprint(c.ErrOrStderr(), planText(plan))
-			if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
-				return err
-			}
-			return gate.Run(cobracli.Request{Question: hookQuestion(plan.Listen), Changes: true}, func() error {
+			question := func() string { return hookQuestion(plan.Listen) }
+			return changeBySteps(c, clitext.ConsentOf(program, gate), question, look, func() error {
 				if err := recordedApply(c, control.LocalHookServiceSetup, plan.Apply); err != nil {
 					return hookSetupFailure(err, true)
 				}
 				return emitHookSetup(c, program, plan, len(plan.Steps))
-			})
+			}, func() error { return emitHookSetup(c, program, plan, 0) })
 		},
 	}
 	cmd.Flags().StringVar(&listen, "listen", "",

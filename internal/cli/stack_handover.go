@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/handover"
 )
@@ -183,8 +184,17 @@ func resolveHandover(c *cobra.Command, program *cobracli.Program, gate *cobracli
 	if outcome == handoverGone {
 		says = "Nothing of the stack " + h.Stack + " is left on this host. " + shortText(h.Peer) + " starts it again once the control station ends the handover."
 	}
-	_, _ = fmt.Fprintln(c.ErrOrStderr(), "You say: "+says)
-	return gate.Run(cobracli.Request{Question: "Report this and end the handover?", Changes: true}, func() error {
+	yes, w := clitext.ConsentOf(program, gate), c.ErrOrStderr()
+	show := func() error { _, err := fmt.Fprintln(w, "You say: "+says); return err }
+	if yes.Given() {
+		_ = show()
+	}
+	return yes.Change(w, "Report this and end the handover?", show, func() error {
+		if !yes.Given() {
+			if err := stillResolvable(c.Context(), h, outcome); err != nil {
+				return err
+			}
+		}
 		done := control.HandoverDoneArgs{ID: h.ID, Stack: h.Stack, Outcome: control.HandoverOutcomeDone}
 		if outcome == handoverGone {
 			done.Outcome, done.Message = control.HandoverOutcomeFailed, "an administrator said that nothing of the stack is left here"
@@ -196,6 +206,19 @@ func resolveHandover(c *cobra.Command, program *cobracli.Program, gate *cobracli
 		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "handover", Value: info.ID}, {Name: "stack", Value: info.Stack},
 			{Name: "state", Value: info.State}, {Name: "engine", Value: targetOf(c.Context()).id()}}})
 	})
+}
+
+// stillResolvable looks again after the person took time to answer: the handover must be as it was, and nothing may
+// contradict the outcome by now.
+func stillResolvable(ctx context.Context, h control.HandoverInfo, outcome string) error {
+	var now control.HandoverListResult
+	if err := callFor(ctx, client.CallTimeout, targetOf(ctx).endpoint(), control.HandoverListCommand, control.HandoverListArgs{ID: h.ID}, &now); err != nil {
+		return targetFailure(ctx, err)
+	}
+	if len(now.Handovers) != 1 || now.Handovers[0].Side != h.Side || now.Handovers[0].State != h.State || now.Handovers[0].Stack != h.Stack {
+		return usageFailure("the handover "+h.ID+" changed while you were asked; nothing was changed", "List the handovers with 'qhost stack handover list'.")
+	}
+	return checkResolved(ctx, h, outcome)
 }
 
 // holdImport takes the lock of an import nobody reported, which an import that still works holds.

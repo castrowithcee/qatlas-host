@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -174,7 +175,9 @@ func newBackupGuidedDiscardCommand(program *cobracli.Program) *cobra.Command {
 			if err := requireRoot("backup restore-host discard"); err != nil {
 				return err
 			}
-			return gate.Run(cobracli.Request{Changes: true}, func() error {
+			const question = "What was restored stays, and a new start reads every step again. Delete the progress of the guided restore on this host?"
+			nothingToShow := func() error { return nil }
+			return clitext.ConsentOf(program, gate).Change(c.ErrOrStderr(), question, nothingToShow, func() error {
 				if err := restoreGuide(nil).Discard(); err != nil {
 					return guidedFailure(err)
 				}

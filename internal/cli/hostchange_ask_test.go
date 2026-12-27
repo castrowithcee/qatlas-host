@@ -347,9 +347,11 @@ func TestAProfileProposalAsksAgainForAChangeThatIsAnotherOne(t *testing.T) {
 // cliChange makes the child of the terminal tests run in the change fixture.
 const cliChange = "QHOST_CLI_PTY_CHANGE"
 
-// The question goes to the terminal itself, so standard input stays free for the secret.
+// The question goes to the terminal itself, so standard input stays free for the secret. What was typed or pasted before
+// the question is no answer to it.
 func TestTheQuestionComesFromTheTerminal(t *testing.T) {
-	for answer, want := range map[string]int{"y\n": 0, "n\n": cli.ExitUsage} {
+	for typed, want := range map[string]int{"|y\n": 0, "|n\n": cli.ExitUsage, "y\n|n\n": cli.ExitUsage} {
+		before, answer, _ := strings.Cut(typed, "|")
 		path, args, env := childCommand(t, "host", "apply", "demo.set", "alpha", "new")
 		term, err := ptytest.Start(ptytest.Command{Path: path, Args: args, Env: append(env, cliChange+"=1"), Size: ptytest.Size{Columns: 100, Rows: 24}})
 		if errors.Is(err, errors.ErrUnsupported) {
@@ -359,6 +361,9 @@ func TestTheQuestionComesFromTheTerminal(t *testing.T) {
 			t.Fatal(err)
 		}
 		defer term.Close()
+		if _, err := term.Write([]byte(before)); err != nil {
+			t.Fatal(err)
+		}
 		if err := term.WaitForText(10*time.Second, "Run demo.set alpha new on this host as shown? [y/N]"); err != nil {
 			t.Fatalf("%v\n%q", err, term.Output())
 		}
@@ -366,7 +371,7 @@ func TestTheQuestionComesFromTheTerminal(t *testing.T) {
 			t.Fatal(err)
 		}
 		if code, err := term.Wait(10 * time.Second); err != nil || code != want || strings.Contains(string(term.Output()), "applied") != (want == 0) {
-			t.Fatalf("%q: exit code %d, %v\n%q", answer, code, err, term.Output())
+			t.Fatalf("%q: exit code %d, %v\n%q", typed, code, err, term.Output())
 		}
 	}
 }

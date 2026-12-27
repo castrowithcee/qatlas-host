@@ -3,7 +3,6 @@ package cli
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"maps"
 	"path/filepath"
 	"slices"
@@ -11,13 +10,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/spf13/cobra"
-
-	"github.com/castrowithcee/qatlas-kit/cli"
-	"github.com/castrowithcee/qatlas-kit/cobracli"
-	"github.com/castrowithcee/qatlas-kit/output"
-
-	"github.com/castrowithcee/qatlas-host/internal/clitext"
+	"github.com/castrowithcee/qatlas-host/internal/clitext/asktest"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -27,34 +20,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-// stillConfirmOnly are the commands that do not ask at a terminal yet; the list only shrinks and then goes.
-var stillConfirmOnly = strings.Fields(`backup-restore-host-discard control-device-import control-device-propose control-propose-check-stack
-	control-propose-profile control-propose-recipe control-propose-restart-container control-propose-restart-service
-	control-propose-restart-stack control-propose-update-stack control-propose-updates control-rekey control-stacks-access
-	deploy-service-setup doctor grant-add grant-remove hook-service-setup profile-apply profile-source-remove profile-source-set
-	proposal-approve proposal-run stack-handover-resolve stack-promote uninstall update`)
+// useAnswers puts a person at the terminal, see asktest.Answers.
+var useAnswers = asktest.Answers
 
-// useAnswers puts a person at the terminal who gives the answers in turn and no once they are used up. An answer runs
-// first what before holds under its index. The questions are returned.
-func useAnswers(t *testing.T, before map[int]func(), answers ...bool) *[]string {
-	t.Helper()
-	old := clitext.Terminal
-	t.Cleanup(func() { clitext.Terminal = old })
-	asked := &[]string{}
-	clitext.Terminal = clitext.AskTerminal{Attached: func() bool { return true }, Ask: func(_ *cobracli.Gate, question string) error {
-		i := len(*asked)
-		*asked = append(*asked, question)
-		if f := before[i]; f != nil {
-			f()
-		}
-		if i < len(answers) && answers[i] {
-			return nil
-		}
-		return &cli.Failure{Code: output.CodeConfirmationDeclined, Usage: true, Message: "confirmation was declined",
-			NextStep: "No change was made."}
-	}}
-	return asked
-}
+// asksByTheKit are the commands with --confirm whose question the kit asks at a terminal by itself, where the answers of
+// useAnswers do not reach. doctor also ends without an error where nobody can answer, since it reports in any case.
+var asksByTheKit = []string{"doctor"}
 
 // ranActions keeps the actions of the demo registry that ran.
 type ranActions []string
@@ -85,6 +56,8 @@ func demoActions(t *testing.T) *hostchange.Registry {
 type confirmCall struct {
 	args        []string
 	want, stdin string
+	// did reads what the command did instead of an action of the host.
+	did func() string
 }
 
 func call1(want string, args ...string) func(*testing.T) confirmCall {
@@ -294,39 +267,20 @@ func appliedChange(t *testing.T) string {
 	return decode(t, out)["journal_id"].(string)
 }
 
-// TestEveryCommandWithConfirmAsksAtATerminal runs every command line that takes --confirm three times without it: where
-// nobody can answer it ends as unconfirmed, at a terminal the answer no changes nothing, and one yes runs its action.
+// TestEveryCommandWithConfirmAsksAtATerminal checks every command line that takes --confirm as asktest.Check says.
 func TestEveryCommandWithConfirmAsksAtATerminal(t *testing.T) {
 	root, _, _, err := newRoot()
 	if err != nil {
 		t.Fatal(err)
 	}
-	rest := slices.Clone(stillConfirmOnly)
-	var paths []string
-	var walk func(c *cobra.Command)
-	walk = func(c *cobra.Command) {
-		if c.Flags().Lookup("confirm") != nil {
-			path := strings.TrimPrefix(c.CommandPath(), root.Name()+" ")
-			if i := slices.Index(rest, strings.ReplaceAll(path, " ", "-")); i >= 0 {
-				rest = slices.Delete(rest, i, i+1)
-			} else {
-				paths = append(paths, path)
-			}
-		}
-		for _, s := range c.Commands() {
-			walk(s)
-		}
+	calls := maps.Clone(confirmCalls)
+	maps.Copy(calls, confirmServiceCalls)
+	paths := asktest.Paths(root)
+	if known := slices.Sorted(slices.Values(slices.Concat(slices.Collect(maps.Keys(calls)), asksByTheKit))); !slices.Equal(paths, known) {
+		t.Fatalf("give every command with --confirm a command line in confirmCalls or confirmServiceCalls\ncommands %q\nknown    %q", paths, known)
 	}
-	walk(root)
-	if len(rest) > 0 {
-		t.Errorf("no longer commands with --confirm: %v", rest)
-	}
-	slices.Sort(paths)
-	if known := slices.Sorted(maps.Keys(confirmCalls)); !slices.Equal(paths, known) {
-		t.Fatalf("give every command with --confirm that asks at a terminal a command line in confirmCalls\ncommands %q\nknown    %q", paths, known)
-	}
-	for _, path := range paths {
-		t.Run(path, func(t *testing.T) { checkAsks(t, confirmCalls[path]) })
+	for _, path := range slices.Sorted(maps.Keys(calls)) {
+		t.Run(path, func(t *testing.T) { checkAsks(t, calls[path]) })
 	}
 }
 
@@ -341,29 +295,14 @@ func checkAsks(t *testing.T, prepare func(*testing.T) confirmCall) {
 		demo := demoActions(t)
 		changeEnv.registry = func() *hostchange.Registry { return demo }
 	}
-	// outcome is the exit code, the number of questions and what ran.
-	outcome := func(asked *[]string, code int, errText string) string {
+	if call.did == nil {
+		call.did = func() string { return strings.Join(*ran, " ") }
+	}
+	asktest.Check(t, func() (int, string) {
 		if call.stdin != "" {
 			useStdin(t, strings.NewReader(call.stdin))
 		}
-		got, _, errOut := run(t, call.args...)
-		if got != code || !strings.Contains(errOut, errText) {
-			t.Fatalf("code %d, want %d with %q, stderr %q", got, code, errText, errOut)
-		}
-		return fmt.Sprintf("%d asked, ran %s", len(*asked), strings.Join(*ran, " "))
-	}
-	if got := outcome(&[]string{}, cli.ExitUsage, string(output.CodeConfirmationRequired)); got != "0 asked, ran " {
-		t.Fatalf("without a terminal: %s", got)
-	}
-	asked := useAnswers(t, nil)
-	if got := outcome(asked, cli.ExitUsage, string(output.CodeConfirmationDeclined)); got != "1 asked, ran " {
-		t.Fatalf("no: %s, %q", got, *asked)
-	}
-	if q := (*asked)[0]; len(strings.Fields(q)) < 4 || !strings.HasSuffix(q, "?") {
-		t.Errorf("the question names no effect: %q", q)
-	}
-	asked = useAnswers(t, nil, true)
-	if got := outcome(asked, 0, ""); got != "1 asked, ran "+call.want {
-		t.Fatalf("yes: %s, %q", got, *asked)
-	}
+		code, _, stderr := run(t, call.args...)
+		return code, stderr
+	}, call.did, call.want)
 }

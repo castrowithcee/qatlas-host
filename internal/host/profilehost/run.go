@@ -38,17 +38,7 @@ type StepResult struct {
 	Entry           hostchange.Entry
 }
 
-// RunSteps runs the steps in their order with r, each with its input and before called first. The run ends at the first
-// step that does not stand, at one with a deadline and before the next one once ctx is done; a step that runs goes to its
-// end.
-func RunSteps(ctx context.Context, r *hostchange.Runner, steps []profile.Step, inputs [][]byte, revertAfter time.Duration, before func(profile.Step)) []StepResult {
-	return RunStepsWith(ctx, r, steps, revertAfter, func(i int, s profile.Step) (hostchange.Result, error) {
-		before(s)
-		return r.Apply(context.WithoutCancel(ctx), s.Action, s.Args, inputs[i])
-	})
-}
-
-// RunStepsHeld is RunSteps for a caller that holds the lock of the journal, with steps that take no input. A step that
+// RunStepsHeld is RunStepsWith for a caller that holds the lock of the journal, with steps that take no input. A step that
 // runs is broken off with ctx.
 func RunStepsHeld(ctx context.Context, r *hostchange.Runner, steps []profile.Step) []StepResult {
 	return RunStepsWith(ctx, r, steps, 0, func(_ int, s profile.Step) (hostchange.Result, error) {
@@ -56,7 +46,8 @@ func RunStepsHeld(ctx context.Context, r *hostchange.Runner, steps []profile.Ste
 	})
 }
 
-// RunStepsWith is RunSteps with apply, which runs the step at its index with r.
+// RunStepsWith runs the steps in their order with apply, which runs the step at its index with r. The run ends at the first
+// step that does not stand, at one with a deadline and before the next one once ctx is done.
 func RunStepsWith(ctx context.Context, r *hostchange.Runner, steps []profile.Step, revertAfter time.Duration, apply func(int, profile.Step) (hostchange.Result, error)) []StepResult {
 	var out []StepResult
 	for i, s := range steps {

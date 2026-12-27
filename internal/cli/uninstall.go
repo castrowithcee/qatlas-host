@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"fmt"
 	"os"
 	"strings"
 
@@ -11,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/uninstall"
@@ -87,24 +87,23 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 				return &cli.Failure{Code: output.CodePermission, Message: "uninstalling qhost needs root; run with sudo",
 					NextStep: "Run the same command with sudo."}
 			}
-			plan, err := uninstaller.host.Plan(purge, manpageNames(c.Root()), service.BoundDirs(stateDir()))
-			if err != nil {
-				return uninstallFailure(err, false)
+			var plan uninstall.Plan
+			look := func() (_ string, err error) {
+				if plan, err = uninstaller.host.Plan(purge, manpageNames(c.Root()), service.BoundDirs(stateDir())); err != nil {
+					return "", uninstallFailure(err, false)
+				}
+				if plan.Empty() {
+					return "", errNothingToDo
+				}
+				return uninstallText(plan), nil
 			}
-			if plan.Empty() {
-				return emitUninstall(c, program, purge, 0)
-			}
-			// The plan is shown first; without --confirm the request then fails before anything is changed.
-			_, _ = fmt.Fprint(c.ErrOrStderr(), uninstallText(plan))
-			if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
-				return err
-			}
-			return gate.Run(cobracli.Request{Question: "Remove qhost with these steps?", Changes: true}, func() error {
+			question := func() string { return "Remove qhost with these steps?" }
+			return changeBySteps(c, clitext.ConsentOf(program, gate), question, look, func() error {
 				if err := plan.Apply(c.Context()); err != nil {
 					return uninstallFailure(err, true)
 				}
 				return emitUninstall(c, program, purge, len(plan.Steps))
-			})
+			}, func() error { return emitUninstall(c, program, purge, 0) })
 		},
 	}
 	cmd.Flags().BoolVar(&purge, "purge", false, "also delete the state of both services, the journal of the host changes, the configuration of the webhook receiver, the system users and the group qhost")
