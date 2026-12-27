@@ -16,7 +16,7 @@ The list shows every recipe of this version with its state on this host, read wi
 - installed: qhost installed it and leads it. taken over: it was there before and qhost leads it now.
 - correction ready: qhost leads it, and this version of qhost corrects something in what an older one set up. check as root: only root can tell, because only root may read a file that shows it.
 
-{enter} opens the view of a recipe: its packages, the installed versions, the files and services it touches and its settings. A secret setting is never shown. A view longer than the screen scrolls with {up}, {down}, {pageup}, {pagedown}, {first} and {last} and with the mouse wheel, and the footer shows the position.
+{enter} opens the view of a recipe: its packages, the installed versions, the files and services it touches and its settings. A secret setting is never shown. A view longer than the screen scrolls with {up}, {down}, {pageup}, {pagedown}, {first} and {last} and with the mouse wheel.
 
 - {recipeinstall} installs the tool, {recipetakeover} hands a tool that is present to qhost, {edit} changes its settings and {delete} removes it. Install, take over and settings open the form of the settings first.
 - A tool that comes from its own signed release, such as Qatlas Argus, is a program and no package. Its view names the repository, the user and the path of the program. Install and take over offer the users of the host, and the first entry stands for the administrator who confirms. It has no settings to change: to have it for another user, remove it and install it again. It updates itself.

@@ -2,43 +2,43 @@
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
                                        Aktionen • Hilfe 
-  web.example.org                                       
-                                                        
-╭─ Zustand ────────────────────────────────────────────╮
-│ Zustand            erreichbar                        │
-│ Zuletzt abgefragt  2026-10-28 09:30:00               │
-╰──────────────────────────────────────────────────────╯
-╭─ Messwerte ──────────────────────────────────────────╮
-│ Version                  v1.4.0                      │
-│ CPU                      12 %                        │
-│ Kerne                    4                           │
-│ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
-│ Speicher                 2.0 GiB / 8.0 GiB  25 %     │
-│ ╔═ Dienst neu starten ═════════════════════════ × ═╗ │
-│ ║ ⚠ Den Dienst demo-app.service auf                ║ │
-│ ║   web.example.org jetzt neu starten?             ║ │
-│ ║                                                  ║ │
-│ ║ Es läuft direkt auf web.example.org, ohne        ║ │
-│ ║ Genehmigung dort. Es wird genau einmal gesendet. ║ │
-╰─║ $ sudo qhost control propose restart-service     ║─╯
-╭─║   demo-app.service --host=web.example.org        ║─╮
-│ ║   --confirm --output json                        ║ │
-╰─║                                                  ║─╯
-╭─║                  > abbrechen <  [ ja, mit sudo ] ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
-│ 2026-10-27 22:15:00  demo (demo-app.service)         │
-╰──────────────────────────────────────────────────────╯
-╭─ Stacks ─────────────────────────────────────────────╮
-│ shop  gestört                                        │
-│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
-│   letzter Lauf: failed 10-28 03:05                   │
-│ web  läuft                                           │
-│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28    │
-│   03:05                                              │
-│ blog  rootless:alice  pausiert                       │
-│ mail  rootless:alice  gesperrt                       │
-│   4.1                                                │
-╰──────────────────────────────────────────────────────╯
-╭─ Kopplung ───────────────────────────────────────────╮
-────────────────────────────────────────────────────────
-                                                   38/88
+  web.example.org                                      ▐
+                                                       ▐
+╭─ Zustand ───────────────────────────────────────────╮▐
+│ Zustand            erreichbar                       │▐
+│ Zuletzt abgefragt  2026-10-28 09:30:00              │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Messwerte ─────────────────────────────────────────╮▐
+│ Version                  v1.4.0                     │▐
+│ CPU                      12 %                       │▐
+│ Kerne                    4                          │▐
+│ Last 1/5/15 min          0.50 / 0.40 / 0.30         │▐
+│ Speicher                 2.0 GiB / 8.0 GiB  25 %    │▐
+│ ╔═ Dienst neu starten ═════════════════════════ × ═╗│▐
+│ ║ ⚠ Den Dienst demo-app.service auf                ║│▐
+│ ║   web.example.org jetzt neu starten?             ║│▐
+│ ║                                                  ║│▐
+│ ║ Es läuft direkt auf web.example.org, ohne        ║│▐
+│ ║ Genehmigung dort. Es wird genau einmal gesendet. ║│▐
+╰─║ $ sudo qhost control propose restart-service     ║╯▕
+╭─║   demo-app.service --host=web.example.org        ║╮▕
+│ ║   --confirm --output json                        ║│▕
+╰─║                                                  ║╯▕
+╭─║                  > abbrechen <  [ ja, mit sudo ] ║╮▕
+│ ╚══════════════════════════════════════════════════╝│▕
+│ 2026-10-27 22:15:00  demo (demo-app.service)        │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Stacks ────────────────────────────────────────────╮▕
+│ shop  gestört                                       │▕
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,  │▕
+│   letzter Lauf: failed 10-28 03:05                  │▕
+│ web  läuft                                          │▕
+│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28   │▕
+│   03:05                                             │▕
+│ blog  rootless:alice  pausiert                      │▕
+│ mail  rootless:alice  gesperrt                      │▕
+│   4.1                                               │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Kopplung ──────────────────────────────────────────╮▕
+│ Adresse                                 web.exampl… │▕
+│ Port                                    22          │▕

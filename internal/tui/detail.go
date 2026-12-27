@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -55,8 +54,7 @@ type detailState struct {
 	hk     part
 	grants control.GrantListResult
 	gr     part
-	// top is the first shown line; total and rows are what the last drawing found.
-	top, total, rows int
+	scroll *kittui.ScrollArea
 	// tab is the page shown, read whether its form page has read its settings.
 	tab  detailTab
 	read bool
@@ -107,44 +105,22 @@ func (m *Model) applyChangelog(msg changelogMsg) {
 	d.cl.loaded, d.changelog = true, msg.res
 }
 
-// scrollDetail moves the first shown line of the detail and keeps it inside the text.
-func (m *Model) scrollDetail(id kittui.ActionID) {
-	d := &m.detail
-	d.top = scrolled(d.top, d.total, d.rows, id)
-}
-
-// scrolled is the first shown line after a scroll key, kept inside a text of total lines shown in rows lines.
-func scrolled(top, total, rows int, id kittui.ActionID) int {
-	return tuiparts.Scrolled(top, total, rows, id)
-}
-
-// wheeled is the first shown line after steps notches of the wheel, kept inside the text like a key.
-func wheeled(top, total, rows, steps int) int {
-	return tuiparts.Wheeled(top, total, rows, steps)
-}
-
 // detailView is the stack chosen in Stacks: its versions, changelogs, backups, last runs and functions,
-// scrolled to the first shown line.
+// scrolled.
 func (m *Model) detailView(width, height int) string {
 	r, ok := m.rows[m.chosen]
 	if !ok {
 		return m.note(m.text.Lookup(textDetailNone), width)
 	}
+	d := &m.detail
+	area := m.scrollArea(&d.scroll)
 	var lines []string
 	if m.formTab() {
-		lines = m.detailTabLines(width)
+		lines = m.detailTabLines(area.ContentWidth(width))
 	} else {
-		lines = m.detailLines(r, width)
+		lines = m.detailLines(r, area.ContentWidth(width))
 	}
-	d := &m.detail
-	d.total, d.rows = len(lines), height
-	d.top = max(min(d.top, d.total-d.rows), 0)
-	m.scrollNote = ""
-	if d.total > d.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", d.top+d.rows, d.total)
-	}
-	m.textPart(func(steps int) { d.top = wheeled(d.top, d.total, d.rows, steps) }, width, height, 0)
-	return strings.Join(lines[d.top:min(d.top+height, len(lines))], "\n")
+	return m.scrollPart(area, lines, nil, width, height, 0)
 }
 
 // line is text in a style at an indent, cut to the width.

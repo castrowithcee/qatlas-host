@@ -3,22 +3,22 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  lokale Änderungen                                                       p-0030
-                                                                                
-  Begründung: Our bot changed the version of the demo stack.                    
-                                                                                
-  von          ana (1001)                                                       
-  eingereicht  10-30 18:00                                                      
-  läuft ab     11-13 18:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    Ordner: /srv/stacks-example                                                 
-    Aktion: diese Dateien committen                                             
-    Dateien (2):                                                                
-      demo-stack/.env                                                           
-      demo-stack/compose.yaml                                                   
-                                                                                
-  Wirkung bei Anwendung jetzt                                                   
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/38
+  lokale Änderungen                                                      p-0030▐
+                                                                               ▐
+  Begründung: Our bot changed the version of the demo stack.                   ▐
+                                                                               ▐
+  von          ana (1001)                                                      ▐
+  eingereicht  10-30 18:00                                                     ▐
+  läuft ab     11-13 18:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Vorgeschlagen                                                                ▐
+    Ordner: /srv/stacks-example                                                ▕
+    Aktion: diese Dateien committen                                            ▕
+    Dateien (2):                                                               ▕
+      demo-stack/.env                                                          ▕
+      demo-stack/compose.yaml                                                  ▕
+                                                                               ▕
+  Wirkung bei Anwendung jetzt                                                  ▕
+    betroffene Stacks: demo-stack                                              ▕
+    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen Dateien   ▕

@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  webhook removal                                                                                                 h-0060
+  webhook removal                                                                                                h-0060 
                                                                                                                         
   from       ana (1001)                                                                                                 
   submitted  10-30 15:00                                                                                                
@@ -16,8 +16,8 @@
   Effect if applied now                                                                                                 
     The webhook h-0a1b2c3d of the stack demo is removed from the webhook receiver. Its secret address then gets 404     
     within ten seconds and cannot be brought back. A person can add a new webhook.                                      
-    WARNING: The secret address of this webhook stops working for the stack demo. Other webhooks of the stack that stay:
-    1.                                                                                                                  
+    WARNING: The secret address of this webhook stops working for the stack demo. Other webhooks of the stack that      
+    stay: 1.                                                                                                            
                                                                                                                         
                                                                                                                         
                                                                                                                         

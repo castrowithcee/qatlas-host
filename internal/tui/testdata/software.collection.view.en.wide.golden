@@ -3,18 +3,18 @@
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  install • menu • reload • quit • back                                                                   actions • help 
-╭─ Web host ────────────────────────────────────────────────────────────────────────────────────────── partly present ─╮
-│ Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in one go, in this order. Tools that are      │
-│ already there are taken over, not replaced.                                                                          │
-│                                                                                                                      │
-│ A collection sets up several recipes with one confirmation, in this order. Each one is its own change with its own   │
-│ journal entry: if one stops, the ones before it stay and the report names the one that stopped.                      │
-│                                                                                                                      │
-│ In this order                                                                                                        │
-│ 1. Docker: is there and will be taken over, nothing is replaced                                                      │
-│ 2. Reverse proxy: Traefik / Caddy, your choice: will be installed                                                    │
-│ 3. fail2ban: will be installed                                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Web host ───────────────────────────────────────────────────────────────────────────────────────── partly present ─╮ 
+│ Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in one go, in this order. Tools that are     │ 
+│ already there are taken over, not replaced.                                                                         │ 
+│                                                                                                                     │ 
+│ A collection sets up several recipes with one confirmation, in this order. Each one is its own change with its own  │ 
+│ journal entry: if one stops, the ones before it stay and the report names the one that stopped.                     │ 
+│                                                                                                                     │ 
+│ In this order                                                                                                       │ 
+│ 1. Docker: is there and will be taken over, nothing is replaced                                                     │ 
+│ 2. Reverse proxy: Traefik / Caddy, your choice: will be installed                                                   │ 
+│ 3. fail2ban: will be installed                                                                                      │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         

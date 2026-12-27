@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
  log • update • back to before update • clear settings • back    actions • help 
-  demo-stack                                                                    
-                                                                                
-  mode      automatic                                                           
-  state     deployed                                                            
-  findings  1 warning                                                           
-                                                                                
-╭─ Image versions ─────────────────────────────────────────────────────────────╮
-│ APP_VERSION  example/app                                                     │
-│   1.4.2 -> 1.5.0  update available                                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────╭──────────────────────────────────────────╮╮
-│ No containers of this stack. Depl│ ● The stack demo-stack has no settings.  ││
-╰──────────────────────────────────│   It is already deploy only. Nothing was │╯
-╭─ Changelog ──────────────────────│   removed.                               │╮
-│ APP_VERSION  1.4.2 -> 1.5.0      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
-│   source example/app             ╰──────────────────────────────────────────╯│
-────────────────────────────────────────────────────────────────────────────────
-                                                                           16/68
+  demo-stack                                                                   ▐
+                                                                               ▐
+  mode      automatic                                                          ▐
+  state     deployed                                                           ▐
+  findings  1 warning                                                          ▐
+                                                                               ▕
+╭─ Image versions ────────────────────────────────────────────────────────────╮▕
+│ APP_VERSION  example/app                                                    │▕
+│   1.4.2 -> 1.5.0  update available                                          │▕
+╰─────────────────────────────────────────────────────────────────────────────╯▕
+╭─ Containers ────────────────────────────────────────────────────────────────╮▕
+│ No containers of this stack. Deploying it creates them.                     │▕
+╰──────────────────────────────────╭──────────────────────────────────────────╮▕
+╭─ Changelog ──────────────────────│ ● The stack demo-stack has no settings.  │▕
+│ APP_VERSION  1.4.2 -> 1.5.0      │   It is already deploy only. Nothing was │▕
+│   source example/app             │   removed.                               │▕
+│   1.5.0  Spring release  2026-10-│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+│     Adds a dark theme.           ╰──────────────────────────────────────────╯▕

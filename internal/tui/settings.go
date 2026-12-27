@@ -724,7 +724,6 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 // settingsView draws the Settings area in width by height cells.
 func (m *Model) settingsView(width, height int) string {
 	s := m.set
-	m.scrollNote = ""
 	if s.form != nil {
 		return m.formView(width, height)
 	}

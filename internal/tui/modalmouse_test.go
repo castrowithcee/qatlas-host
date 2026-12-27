@@ -112,29 +112,34 @@ func TestTheWheelScrollsASheetAndStopsAtBothEnds(t *testing.T) {
 	m.mouseOn = true
 	drain(m, press(m, "u"))
 	m.render()
-	md := m.modal
-	if md.total <= md.rows {
-		t.Skipf("sheet fits: %d/%d", md.total, md.rows)
+	at := &m.modal.view
+	if !barShown(m) {
+		t.Fatal("the sheet fits, so this proves nothing about the wheel")
 	}
 	wheelAt(m, 5, 5, tea.MouseWheelUp)
-	if md.top != 0 {
-		t.Fatalf("top = %d above the start", md.top)
+	if top := offsetOf(m, at); top != 0 {
+		t.Fatalf("top = %d above the start", top)
 	}
 	wheelAt(m, 5, 5, tea.MouseWheelDown)
-	if md.top != min(3, md.total-md.rows) || !strings.HasSuffix(m.scrollNote, "/"+itoa(md.total)) {
-		t.Fatalf("top = %d note = %q", md.top, m.scrollNote)
+	m.render()
+	if top := offsetOf(m, at); top == 0 || top > kittui.WheelTextLines {
+		t.Fatalf("top = %d after one notch", top)
 	}
-	for range md.total {
+	for range 100 {
 		wheelAt(m, 5, 5, tea.MouseWheelDown)
 	}
-	if md.top != md.total-md.rows || m.scrollNote != itoa(md.total)+"/"+itoa(md.total) {
-		t.Fatalf("top = %d note = %q at the end", md.top, m.scrollNote)
+	m.render()
+	end := offsetOf(m, at)
+	send(m, "home", "end")
+	m.render()
+	if top := offsetOf(m, at); top != end {
+		t.Fatalf("top = %d at the end, the key says %d", end, top)
 	}
-	for range md.total {
+	for range 100 {
 		wheelAt(m, 5, 5, tea.MouseWheelUp)
 	}
-	if md.top != 0 {
-		t.Fatalf("top = %d at the start", md.top)
+	if top := offsetOf(m, at); top != 0 {
+		t.Fatalf("top = %d at the start", top)
 	}
 }
 

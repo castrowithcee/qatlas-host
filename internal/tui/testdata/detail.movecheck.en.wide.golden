@@ -14,8 +14,8 @@
                                                                                                                         
   Blocks (2)                                                                                                            
   The move does not work as long as they stand.                                                                         
-    The stack is the whole folder of its source, so it does not fit into a source that already exists on the other host.
-    It can still be imported as a source of its own.                                                                    
+    The stack is the whole folder of its source, so it does not fit into a source that already exists on the other      
+    host. It can still be imported as a source of its own.                                                              
       To do: Import it on the other host as a new source.                                                               
       This stops only the import into a source that exists.                                                             
     A folder or a volume keeps its data outside the stack folder, and what lies there does not move with the stack.     

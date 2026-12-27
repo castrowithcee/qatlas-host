@@ -2,43 +2,43 @@
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
  Gruppe • Weg • Zurück                 Aktionen • Hilfe 
-  db.example.org:2222                                   
-                                                        
-╭─ Zustand ────────────────────────────────────────────╮
-│ Zustand            nicht erreichbar                  │
-│ Zuletzt abgefragt  2026-10-28 09:30:00               │
-│                                                      │
-│ Der Host-Key, den der Host gezeigt hat, ist nicht    │
-│ der, der beim Koppeln gespeichert wurde. Es wurde    │
-│ nichts gesendet: Die Verbindung endete, bevor sich   │
-│ dieser Host angemeldet hat. Der Host kann neu        │
-│ installiert worden sein, oder jemand sitzt           │
-│ dazwischen.                                          │
-│                                                      │
-│ Nächster Schritt: Finde heraus, warum sich der       │
-│ Schlüssel geändert hat. Traust du der Änderung,      │
-│ koppele den Host unter Host > Leitstellen neu. Wenn  │
-│ nicht, nutze den Host nicht, bis du es weißt.        │
-╰──────────────────────────────────────────────────────╯
-╭─ Messwerte ──────────────────────────────────────────╮
-│ Version         -                                    │
-│ CPU             -                                    │
-│ Alarme          nicht verfügbar                      │
-│ Letztes Backup  nicht verfügbar                      │
-│ Offene Updates  nicht verfügbar                      │
-│                                                      │
-│ Der Host hat noch nicht geantwortet, darum gibt es   │
-│ keine Messwerte.                                     │
-╰──────────────────────────────────────────────────────╯
-╭─ Stacks ─────────────────────────────────────────────╮
-│ Der Host hat nicht geantwortet, seine Stacks sind    │
-│ daher nicht bekannt.                                 │
-╰──────────────────────────────────────────────────────╯
-╭─ Kopplung ───────────────────────────────────────────╮
-│ Adresse                                 db.example.… │
-│ Port                                    2222         │
-│ Über qrelay                             -            │
-│ Zuletzt genutzter Weg                   -            │
-│ Typ des Host-Keys                       ssh-ed25519  │
-────────────────────────────────────────────────────────
-                                                   38/59
+  db.example.org:2222                                  ▐
+                                                       ▐
+╭─ Zustand ───────────────────────────────────────────╮▐
+│ Zustand            nicht erreichbar                 │▐
+│ Zuletzt abgefragt  2026-10-28 09:30:00              │▐
+│                                                     │▐
+│ Der Host-Key, den der Host gezeigt hat, ist nicht   │▐
+│ der, der beim Koppeln gespeichert wurde. Es wurde   │▐
+│ nichts gesendet: Die Verbindung endete, bevor sich  │▐
+│ dieser Host angemeldet hat. Der Host kann neu       │▐
+│ installiert worden sein, oder jemand sitzt          │▐
+│ dazwischen.                                         │▐
+│                                                     │▐
+│ Nächster Schritt: Finde heraus, warum sich der      │▐
+│ Schlüssel geändert hat. Traust du der Änderung,     │▐
+│ koppele den Host unter Host > Leitstellen neu. Wenn │▐
+│ nicht, nutze den Host nicht, bis du es weißt.       │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Messwerte ─────────────────────────────────────────╮▐
+│ Version         -                                   │▐
+│ CPU             -                                   │▐
+│ Alarme          nicht verfügbar                     │▐
+│ Letztes Backup  nicht verfügbar                     │▐
+│ Offene Updates  nicht verfügbar                     │▐
+│                                                     │▐
+│ Der Host hat noch nicht geantwortet, darum gibt es  │▐
+│ keine Messwerte.                                    │▐
+╰─────────────────────────────────────────────────────╯▕
+╭─ Stacks ────────────────────────────────────────────╮▕
+│ Der Host hat nicht geantwortet, seine Stacks sind   │▕
+│ daher nicht bekannt.                                │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Kopplung ──────────────────────────────────────────╮▕
+│ Adresse                                 db.example… │▕
+│ Port                                    2222        │▕
+│ Über qrelay                             -           │▕
+│ Zuletzt genutzter Weg                   -           │▕
+│ Typ des Host-Keys                       ssh-ed25519 │▕
+│ Kennung dieser Leitstelle auf dem Host  office      │▕
+│ Rolle                                   lesen       │▕

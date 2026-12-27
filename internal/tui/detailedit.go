@@ -281,7 +281,6 @@ func (m *Model) pickView(width, height int) string {
 
 // formView draws the open form of the Settings area or of the detail.
 func (m *Model) formView(width, height int) string {
-	m.scrollNote = ""
 	f := m.set.form
 	if f.editor != nil {
 		return m.editorView(f.editor, width, height)
