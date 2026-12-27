@@ -39,6 +39,8 @@ The complete text is in the manual: man qhost.`
 
 const overviewShort = `qhost is a platform of modules for a Linux host. It runs as a service and manages the host through modules: host administration, and the deployment of its Docker stacks from a stacks repository, which keeps them rolled out and up to date.
 
+Two ways to install it: install.sh sets up a Linux host as root with the service, install-user.sh a control station of your own for one user without root on macOS, Linux and WSL. The manual names both commands.
+
 More help:
 - qhost --help: all commands and help topics
 - qhost <command> --help: one command

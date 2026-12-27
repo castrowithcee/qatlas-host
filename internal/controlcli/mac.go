@@ -33,7 +33,10 @@ func Run(args []string, stdout, stderr io.Writer, version string, open func(in, 
 		Short: "Control other hosts of qhost from this computer",
 		Long: "qhost on this computer is a control station of your own: it couples to hosts with a token from 'qhost control invite' on\n" +
 			"that host, asks them for their state and sends them proposals. Everything that administers a host runs on that host.\n" +
-			"Without a command at a terminal it opens the terminal interface, as 'qhost tui' does.",
+			"Without a command at a terminal it opens the terminal interface, as 'qhost tui' does.\n" +
+			"install-user.sh of a release installs it for one user without root and without a service:\n" +
+			"curl -fsSL https://github.com/castrowithcee/qatlas-host/releases/latest/download/install-user.sh | sh\n" +
+			"'qhost update' updates it, 'qhost uninstall' removes it and keeps the vault unless --delete-vault is given.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	secrets := &redact.Redactor{}
