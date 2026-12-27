@@ -2,7 +2,10 @@ package roothelper
 
 import (
 	"bufio"
+	"bytes"
 	"errors"
+	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -59,7 +62,12 @@ func readTimer(path string) (at time.Time, unfinished, ok bool) {
 		return time.Time{}, false, false
 	}
 	defer f.Close()
-	s := bufio.NewScanner(f)
+	return parseTimer(f)
+}
+
+func parseTimer(r io.Reader) (at time.Time, unfinished, ok bool) {
+	s := bufio.NewScanner(r)
+	var err error
 	for s.Scan() {
 		if s.Text() == stateUnfinished {
 			unfinished = true
@@ -70,4 +78,17 @@ func readTimer(path string) (at time.Time, unfinished, ok bool) {
 		}
 	}
 	return time.Time{}, false, false
+}
+
+// WritesOrder reports whether content is what Orders.Add writes to the unit file at path in the default folder.
+func WritesOrder(path string, content []byte) bool {
+	id, ok := OrderID(filepath.Base(path))
+	if !ok || filepath.Dir(path) != DefaultUnitDir {
+		return false
+	}
+	if strings.HasSuffix(path, ".service") {
+		return string(content) == fmt.Sprintf(revertService, id)
+	}
+	at, unfinished, ok := parseTimer(bytes.NewReader(content))
+	return ok && string(content) == timerText(id, at, !unfinished)
 }

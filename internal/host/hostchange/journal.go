@@ -101,6 +101,9 @@ type Entry struct {
 	// stands of it is still there. RevertAt is then the time of the one second attempt. Earlier entries have no such
 	// field and stay as they are.
 	NotRestored bool `json:"not_restored,omitempty"`
+	// EndedAt is when the change was done, a take-back of it included. An entry without it did not finish or is from an
+	// earlier release.
+	EndedAt time.Time `json:"ended_at,omitzero"`
 }
 
 // RevertOpen reports whether the change still waits for its deadline: it stands, has not finished or is not restored,

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 )
 
 // Client sends one request per connection to the helper.
@@ -45,6 +46,13 @@ func (c Client) Fail2banBans(ctx context.Context) (Fail2banBans, error) {
 func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	var res SSHKeys
 	err := c.call(ctx, TaskSSHKeys, nil, &res)
+	return res, err
+}
+
+// Persistence asks for what makes a program run again by itself or with the rights of root.
+func (c Client) Persistence(ctx context.Context) (persistence.Report, error) {
+	var res persistence.Report
+	err := c.call(ctx, TaskPersistence, nil, &res)
 	return res, err
 }
 

@@ -743,7 +743,51 @@ scenario_security_watch() {
 	as_admin "sudo qhost host security clear $bi_id 'e2e test'" || fail 'host security clear failed'
 	if bi_suspected "$sw_user" "$bi_addr"; then fail 'the suspicion is still listed after it was cleared'; fi
 	docker exec "$host" userdel -r "$sw_user" >/dev/null 2>&1 || true
+	scenario_security_traces
 	log "scenario: the watch reported the login of $sw_user from $sw_addr (try $sw_try), the page listed it and marked its origin as known through sudo"
+}
+
+# pt_found prints how many open findings host security show lists for the file $1.
+pt_found() {
+	as_admin 'qhost --output json host security show' |
+		jq -r --arg p "$1" '[.[] | select(.kind == "autostart-added" and .detail == $p)] | length'
+}
+
+pt_reported() { [ "$(pt_found "$1")" = 1 ]; }
+
+# scenario_security_traces proves that the watch reports a service somebody set up by hand, once, and nothing that a
+# package or qhost brought. A look at the traces runs when the host service starts and every few minutes, so a restart
+# saves the wait.
+scenario_security_traces() {
+	pt_unit=/etc/systemd/system/e2e-by-hand.service
+	case $host_os in rocky*) pt_install='rpm -i /var/lib/qhost-e2e/traces/e2e-packaged.rpm' pt_remove='rpm -e e2e-packaged' ;;
+	*) pt_install='dpkg -i /var/lib/qhost-e2e/traces/e2e-packaged.deb' pt_remove='dpkg -P e2e-packaged' ;;
+	esac
+
+	step 'a service set up by hand is exactly one finding; a package and an action of qhost are none'
+	docker exec "$host" sh -ec "$pt_install >/dev/null" || fail 'cannot install the package with a unit and a cron job'
+	out=$(as_admin "sudo qhost --output json host apply updates.auto-setup security no-reboot mon 03:00 local --confirm 2>&1") ||
+		fail "updates.auto-setup failed: $out"
+	pt_change=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	docker exec "$host" sh -ec "printf '[Unit]\nDescription=e2e by hand\n[Service]\nExecStart=/bin/true\n' >$pt_unit" || fail "cannot write $pt_unit"
+	docker exec "$host" systemctl restart qhost || fail 'cannot restart the host service'
+	wait_for "the finding of $pt_unit" 90 pt_reported "$pt_unit"
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e '[.[] | select((.kind == "autostart-added" or .kind == "root-access-added") and
+		(.detail | test("e2e-packaged|apt-daily|dnf-automatic|unattended")))] | length == 0' >/dev/null ||
+		fail "a package or an action of qhost is a finding: $out"
+	pt_id=$(printf '%s' "$out" | jq -r --arg p "$pt_unit" '.[] | select(.kind == "autostart-added" and .detail == $p) | .id')
+
+	step 'after a restart the finding is still one, and only sudo marks it as known'
+	docker exec "$host" systemctl restart qhost || fail 'cannot restart the host service'
+	wait_for 'host security show to answer' 60 as_admin 'qhost host security show'
+	pt_reported "$pt_unit" || fail "the finding of $pt_unit is not listed exactly once after a restart"
+	if as_admin "qhost host security accept $pt_id 2>&1"; then fail 'host security accept worked without sudo'; fi
+	as_admin "sudo qhost host security accept $pt_id" || fail 'host security accept failed'
+	[ "$(pt_found "$pt_unit")" = 0 ] || fail 'the finding is still listed after it was accepted'
+
+	out=$(as_admin "sudo qhost --output json host undo $pt_change --confirm 2>&1") || fail "host undo of updates.auto-setup failed: $out"
+	docker exec "$host" sh -ec "$pt_remove >/dev/null; rm -f $pt_unit /etc/cron.d/e2e-packaged; systemctl daemon-reload" || fail 'cannot remove the unit and the package'
 }
 
 # probe_unit is the temporary probe instance of the helper unit.

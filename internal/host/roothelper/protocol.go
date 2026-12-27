@@ -26,6 +26,8 @@ const (
 	TaskOOMEvents = "oom-events"
 	// TaskFail2banBans lists the addresses fail2ban blocks, by jail.
 	TaskFail2banBans = "fail2ban-bans"
+	// TaskPersistence lists what makes a program run again by itself or with the rights of root, see persistence.Scanner.
+	TaskPersistence = "persistence"
 	// TaskRevert is not offered on the socket: only the order of a change starts it, see Helper.Revert.
 	TaskRevert = "revert"
 	// TaskStationPair swaps the valid invitation of a control station for the line of its permanent key.

@@ -84,6 +84,7 @@ var commandClasses = map[string]control.Class{
 	control.HostSecurityCommand:               control.ClassRead,
 	control.HostSecurityKnownCommand:          control.ClassChange,
 	control.HostSecurityClearCommand:          control.ClassChange,
+	control.HostSecurityAcceptCommand:         control.ClassChange,
 	control.ProfileCompareCommand:             control.ClassRead,
 	control.HostBackupCommand:                 control.ClassRead,
 	control.HostUpdatesCommand:                control.ClassRead,

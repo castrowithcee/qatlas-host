@@ -35,4 +35,5 @@ var notifyEvents = []struct {
 	{control.NotifyEventSecurityAlert, textEventSecurityAlert}, {control.NotifyEventSecurityFinding, textEventSecurityFinding},
 	{control.NotifyEventStationAction, textEventStationAction},
 	{control.NotifyEventBreakInSuspicion, textEventBreakInSuspicion},
+	{control.NotifyEventAutostartAdded, textEventAutostartAdded}, {control.NotifyEventRootAccessAdded, textEventRootAccessAdded},
 }

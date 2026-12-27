@@ -196,3 +196,23 @@ func (h BackupHost) Reschedule(ctx context.Context, days []string, start int, zo
 	}
 	return true, retime(ctx, h.Env, h.path(backuprun.TimerPath), backuprun.Timer(calendar), backuprun.TimerUnit, calendar)
 }
+
+// WritesService reports whether content is what this version writes to path for the settings and the target that are here:
+// the service of the regular backup or that of its weekly check.
+func (h BackupHost) WritesService(path string, content []byte) bool {
+	build := map[string]func(backuprun.Settings, backuptarget.Target) (backupFile, error){
+		backuprun.ServicePath: h.serviceFile, backuprun.CheckServicePath: h.checkServiceFile}[path]
+	if build == nil {
+		return false
+	}
+	s, err := h.settings()
+	if err != nil {
+		return false
+	}
+	t, err := h.target(s)
+	if err != nil {
+		return false
+	}
+	f, err := build(s, t)
+	return err == nil && f.content == string(content)
+}

@@ -10,6 +10,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
+	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
@@ -45,6 +46,8 @@ const (
 	srcPorts  = "ports"
 	// srcBreakIn is the judgement of break-ins: a host that had its logins baseline before gets this one as well.
 	srcBreakIn = "breakin"
+	// srcPersistence are the programs that run again by themselves or with the rights of root.
+	srcPersistence = "persistence"
 )
 
 // securityHooks replace the outside world of the watch. A zero field means the real one; tests set them.
@@ -52,6 +55,8 @@ type securityHooks struct {
 	Auth   func(ctx context.Context, since time.Time) (roothelper.AuthEvents, error)
 	Keys   func(ctx context.Context) (roothelper.SSHKeys, error)
 	Admins func() ([]string, error)
+	// Persistence reads the programs that run again by themselves or with the rights of root.
+	Persistence func(ctx context.Context) (persistence.Report, error)
 	// Ports lists the protocol and port of every socket that waits for connections, with its address.
 	Ports func() []securityPort
 	// Assess makes the security assessment; nil turns the assessment and the report off. Schedule reads the
@@ -84,6 +89,8 @@ type securityWatch struct {
 	// last reported. Both live in memory only: a restart forgets a burst in progress, which is reported when it goes on.
 	fails   map[string][]time.Time
 	alerted map[string]time.Time
+	// persistenceAt is the last look at the traces, busySince since when looks were skipped for changes on the host.
+	persistenceAt, busySince time.Time
 }
 
 func (w *securityWatch) run(ctx context.Context) {
@@ -110,6 +117,8 @@ func (w *securityWatch) look(ctx context.Context) {
 	w.lookKeys(ctx)
 	w.lookAdmins(ctx)
 	w.lookPorts(ctx)
+	// After the logins, so a suspicion of this look makes its findings urgent.
+	w.lookPersistence(ctx)
 }
 
 // warn logs a condition once until it is over.
