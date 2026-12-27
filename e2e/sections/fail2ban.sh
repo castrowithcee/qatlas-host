@@ -211,7 +211,7 @@ f2b_tui_measures() {
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area security/anomalies
 	tui_wait 'BREAK-IN SUSPECTED' 15
-	tui_send Down
+	tui_send Home
 	tui_cursor_shown
 	tui_wait_action 'run all proposals' 15
 	tui_excerpt 'BREAK-IN SUSPECTED' 6
