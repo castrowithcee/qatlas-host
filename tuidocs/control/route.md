@@ -15,6 +15,6 @@ A coupled host is reached directly at its address and SSH port, over qrelay, or 
 - Only over qrelay is needed when the address in the token leads to another computer from here, for example a private address that another machine has in your own network. Otherwise that machine answers first with a wrong host key, and the connection ends there. With it, no direct address is kept.
 - Take qrelay away leaves the direct way. It is refused for a host without a direct address.
 
-The list shows the way used last in the column Way, and the view of a host in the panel Pairing. If qrelay does not connect, the cause names the next step. If an address is set, both ways failed. When the host service runs as the user qhost, that user needs the group qrelay-users and a right from `sudo qrelay right assign`, and the service must be restarted once.
+The list shows the way used last in the column Way, and the view of a host in the panel Pairing. If qrelay does not connect, the cause names the next step. If an address is set, both ways failed. When the host service runs as the user `qhost`, that user needs the group qrelay-users and a right from `sudo qrelay right assign`, and the service must be restarted once.
 
 Details: `qhost control route --help`, `qhost control redeem --help`.

@@ -15,7 +15,7 @@ Auf einer Ordnerzeile:
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
 - {merge} mergt den Remote in die lokalen Commits eines solchen Ordners, nach einer Vorschau, und pusht den Merge.
 - {follow} folgt dem Remote eines Ordners, dessen Abruf an Commits scheiterte, die dem Remote fehlen, nach einer Vorschau und sichert sie unter einem Ref.
-- {secure} macht das .git eines Ordners nur für root beschreibbar, wenn die Zeile sagt, dass dort kein Git läuft. Ohne root läuft sudo qhost source secure.
+- {secure} macht das .git eines Ordners nur für root beschreibbar, wenn die Zeile sagt, dass dort kein Git läuft. Ohne root läuft `sudo qhost source secure`.
 - {delete} löst den Ordner.
 - {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat, und {commit} committet sie.
 
@@ -31,7 +31,7 @@ Auf einer Stack-Zeile:
 
 Auf jeder Zeile:
 
-- {update} sucht nach einem neueren qhost und installiert es nach einer Frage über sudo. Die Oberfläche bietet danach das Beenden an und muss neu gestartet werden.
+- {update} sucht nach einer neueren Version von Qatlas Host und installiert es nach einer Frage über sudo. Die Oberfläche bietet danach das Beenden an und muss neu gestartet werden.
 - {search} filtert die Liste. {reload} liest sie neu.
 - {setupdeploy} richtet einen Deploy-Dienst ein oder öffnet die Befunde für einen, der nicht antwortet.
 - {menu} wechselt den Bereich.
@@ -44,6 +44,6 @@ In der Dateiansicht eines Ordners, geöffnet mit {files}:
 
 Die Spalte Modus nennt nach einem Punkt den höchsten Versionsschritt, bis zu dem der Stack von selbst aktualisiert: patch, minor oder major, im Modus automatic major in der Warnfarbe. Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird.
 Solange die HTTP-Prüfung eines Stacks nicht besteht, steht sein Zustand als nicht bereit in der Warnfarbe. Das endet, sobald die Prüfung wieder besteht, oder mit dem Zurückrollen am Ende der Beobachtungszeit.
-Der Ordner .git und die Einstellungen in .qatlas/qhost werden in der Dateiansicht nur gelesen.
+Der Ordner .git und die Einstellungen in `.qatlas/qhost` werden in der Dateiansicht nur gelesen.
 
 Details: `qhost help sources`, `qhost help stack-settings`, `qhost help containers`

@@ -15,7 +15,7 @@ The file view shows the opened file as text. Values in secrets.env are masked un
 - {edit} edits the file. Saving commits nothing: the change shows up in the uncommitted changes of the folder.
 - {back} closes the file and returns to the folder view.
 
-The folder .git and the settings in .qatlas/qhost are only read here.
+The folder .git and the settings in `.qatlas/qhost` are only read here.
 A data folder of a running container may be overwritten by it, so stop the stack first when in doubt.
 
 Details: `qhost help host-tui`
