@@ -62,6 +62,8 @@ func (a recipeActions) cutOffPart(kind string) completeState {
 		return cutOff(cutOffLogin)
 	case partCrowdSecCollections:
 		return cutOff(cutOffCollections)
+	case partReleaseRemove:
+		return cutOff(cutOffReleaseRemoval)
 	}
 	return nil
 }

@@ -20,12 +20,15 @@ const before = "before revisions were recorded"
 // correction: the heads of the files, and in the first of them that fail2ban and CrowdSec do not lengthen repeated blocks,
 // which the help leaves to configure.
 var revisions = map[string][]string{
+	"argus":     {"a1862ee3270f4c83"},
 	"borg":      {"3cb9f8dfe2755ec6"},
 	"caddy":     {"67044a6b2cee8ffb"},
 	"crowdsec":  {"34b0d9bf916134a7"},
 	"docker":    {"163dc6a2003078dc"},
 	"fail2ban":  {before, "ed2d5a90ff36ffaf"},
 	"fzf":       {"d2a225d43b3a5fac"},
+	"git":       {"5a6cd6c7b166653d"},
+	"make":      {"caea5a9262fd925f"},
 	"mc":        {"c4a9589c645847aa"},
 	"micro":     {"c9c797a3295e2af8"},
 	"netbird":   {before, "32a1a49b323a0548"},

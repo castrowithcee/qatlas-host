@@ -120,7 +120,7 @@ func TestControlProposeRecipeOffersOnlyWhatCanBeProposed(t *testing.T) {
 	if m.set.form == nil || m.set.form.title != "title.ctlrecipe" {
 		t.Fatal("the recipe form did not open")
 	}
-	send(m, "f2", "y")
+	send(m, "f2", "f2", "y") // the first recipe has a setting, which a second form asks for
 	if len(h.proposed) != 1 || h.proposed[0].Recipe == "" || h.proposed[0].RestartService != "" || h.proposed[0].Updates {
 		t.Fatalf("sent %+v", h.proposed)
 	}

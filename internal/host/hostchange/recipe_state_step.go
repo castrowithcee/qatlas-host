@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -37,8 +38,10 @@ var recipeInstalledVersion = func(pkg string) string {
 type recipeStateInput struct {
 	Origin recipe.Origin `json:"origin,omitempty"`
 	// Packages are the packages this change installed; Journal is the ID of its journal entry.
-	Packages []string          `json:"packages,omitempty"`
-	Journal  string            `json:"journal"`
+	Packages []string `json:"packages,omitempty"`
+	Journal  string   `json:"journal"`
+	// Version is the installed version of a tool without a package.
+	Version  string            `json:"version,omitempty"`
 	Settings map[string]string `json:"settings,omitempty"`
 	// Revision is the revision of the recipe that the host has after this change.
 	Revision int `json:"revision,omitempty"`
@@ -52,6 +55,9 @@ var journalIDPattern = regexp.MustCompile(`^[0-9A-Za-z.-]{1,64}$`)
 func (in recipeStateInput) check() error {
 	if !journalIDPattern.MatchString(in.Journal) {
 		return errors.New("the recorded journal ID is not valid")
+	}
+	if in.Version != "" && !toolrelease.IsRelease(in.Version) && in.Version != toolrelease.CheckoutVersion {
+		return errors.New("the recorded version is not valid")
 	}
 	for _, p := range in.Packages {
 		if err := pkgmgr.ValidPackage(p); err != nil {
@@ -111,8 +117,8 @@ func applyRecipeState(st recipe.State, c Command) (recipe.State, error) {
 		if in.Origin != recipe.OriginInstalled && in.Origin != recipe.OriginTakenOver {
 			return st, errors.New("the recorded origin of the recipe is not valid")
 		}
-		version := ""
-		if c.Argv[3] != "" { // a container recipe has no package
+		version := in.Version
+		if c.Argv[3] != "" { // a container recipe and a release have no package
 			version = recipeInstalledVersion(c.Argv[3])
 		}
 		return st.With(name, &recipe.Entry{Origin: in.Origin, Version: version,

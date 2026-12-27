@@ -29,6 +29,9 @@ var shipped = []Shipped{
 	{"web-host-caddy", LayerRole, map[string]string{
 		"en": "Web host with Docker and Caddy: ports 22, 80 and 443",
 		"de": "Web-Host mit Docker und Caddy: Ports 22, 80 und 443"}},
+	{"test-server", LayerRole, map[string]string{
+		"en": "Test server: runs the tests of your projects with Qatlas Argus, Git and Make",
+		"de": "Testserver: führt die Tests deiner Projekte mit Qatlas Argus, Git und Make aus"}},
 }
 
 // ShippedProfiles lists the profiles of the binary: the base first, then the roles.

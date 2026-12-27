@@ -1,0 +1,40 @@
+◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Einstellungen             
+  (Rezepte)  Routen                                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Einstellungen von Qatlas Argus                                                                                        
+                                                                                                                        
+Qatlas Argus wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert, und die genauen Befehle,     
+bevor etwas läuft.                                                                                                      
+                                                                                                                        
+           ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Benutzer ║ der Administrator, der bestätigt                                                                        ▾ ║
+           ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+           Das Programm kommt nach ~/.local/bin dieses Benutzers und läuft mit dessen Rechten, nie mit denen von root.  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                      tab Nächstes Feld
