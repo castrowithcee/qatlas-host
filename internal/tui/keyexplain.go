@@ -63,6 +63,7 @@ var keyNotes = []keyNote{
 	{actKnown, "Marks the marked finding or the place of the marked login as known, after asking.", "Markiert den markierten Fund oder den Ort der markierten Anmeldung nach Rückfrage als bekannt."},
 	{actClear, "Clears the marked suspicion of a break-in with a reason, after asking.", "Markiert den markierten Einbruchsverdacht mit einem Grund und nach Rückfrage als geklärt."},
 	{actProgramCheck, "Compares the program files with their packages now, after asking.", "Vergleicht nach Rückfrage die Programmdateien jetzt mit ihren Paketen."},
+	{actFileCheck, "Looks for changed system files with AIDE now, after asking.", "Sieht nach Rückfrage jetzt mit AIDE nach geänderten Systemdateien."},
 	{actUnban, "Lifts the ban of the marked address as root, after you confirm. The question shows the exact command.", "Hebt die Sperre der markierten Adresse als root auf, nachdem du bestätigt hast. Die Rückfrage zeigt den genauen Befehl."},
 	{actShowBans, "Opens the list of blocked addresses on Security > Firewall.", "Öffnet die Liste der gesperrten Adressen unter Sicherheit > Firewall."},
 	{actSkip, "Leaves the step shown for later, in the first setup an optional one and in the restore of a host any of them. It can be done at any time.", "Lässt den gezeigten Schritt für später aus, in der Ersteinrichtung einen optionalen, beim Wiederherstellen eines Hosts jeden. Er lässt sich jederzeit nachholen."},

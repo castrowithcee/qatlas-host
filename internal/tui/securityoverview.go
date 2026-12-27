@@ -35,7 +35,7 @@ func (m *Model) securityWatchLines() []ovLine {
 	if more := len(list) - overviewSuspicions; more > 0 {
 		line(ovSuspicionKey+"more", t.Lookup(textOvBreakIn), t.Lookup(textOvBreakInMore, more), kittui.StyleFail)
 	}
-	if n := len(p.res.Findings) + len(p.res.Programs); n > 0 {
+	if n := len(p.res.Findings) + len(p.res.Programs) + len(p.res.FileGroups); n > 0 {
 		line(ovFindingsKey, t.Lookup(textOvFindings), strconv.Itoa(n), kittui.StyleWarn)
 	}
 	return out
