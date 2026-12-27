@@ -188,6 +188,26 @@ func (d redactingDeployer) Create(ctx context.Context, st stacks.Stack, log *eng
 	return c.Create(ctx, st, log)
 }
 
+// NetworkGone implements engine.ContainerCreator; a deployer without it knows of none.
+func (d redactingDeployer) NetworkGone(ctx context.Context, st stacks.Stack, log *engine.Log) (bool, error) {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return false, nil
+	}
+	d.r.register(st)
+	return c.NetworkGone(ctx, st, log)
+}
+
+// Recreate implements engine.ContainerCreator; it is only called after NetworkGone found one.
+func (d redactingDeployer) Recreate(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return d.Start(ctx, st, log)
+	}
+	d.r.register(st)
+	return c.Recreate(ctx, st, log)
+}
+
 // StartExcept implements engine.ContainerKeeper; a deployer without it starts the whole stack.
 func (d redactingDeployer) StartExcept(ctx context.Context, st stacks.Stack, off []string, log *engine.Log) error {
 	k, ok := d.next.(engine.ContainerKeeper)

@@ -25,6 +25,15 @@ var ErrStackStopped = errors.New("the stack was stopped by the operator")
 // ErrStackStopped. ErrNoDeployer without a deployer, ErrRunActive while a run is active. Containers are never
 // removed, and only a start creates missing ones, see StartHeld.
 func (e *Engine) StackAction(ctx context.Context, name, action string) error {
+	return e.stackAction(ctx, name, action, false)
+}
+
+// StartRecreating is the start of StackAction that may create the containers anew when a network of theirs is gone.
+func (e *Engine) StartRecreating(ctx context.Context, name string) error {
+	return e.stackAction(ctx, name, ActionStart, true)
+}
+
+func (e *Engine) stackAction(ctx context.Context, name, action string, recreate bool) error {
 	d := e.cfg.Deployer
 	if d == nil {
 		return ErrNoDeployer
@@ -37,7 +46,7 @@ func (e *Engine) StackAction(ctx context.Context, name, action string) error {
 		case ActionStop:
 			return e.StopHeld(ctx, st)
 		case ActionStart:
-			return e.StartHeld(ctx, st)
+			return e.StartHeld(ctx, st, recreate)
 		}
 		cur, _, err := e.Stack(name)
 		if err != nil {

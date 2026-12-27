@@ -129,7 +129,7 @@ func applyAction(ctx context.Context, b Backend, c control.ProposalStackAction) 
 	var err error
 	switch c.Action {
 	case control.StackActionStart:
-		_, err = b.StackStart(ctx, c.Stack)
+		_, err = b.StackStart(ctx, c.Stack, true)
 	case control.StackActionStop:
 		_, err = b.StackStop(ctx, c.Stack)
 	case control.StackActionRestart:

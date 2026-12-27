@@ -23,9 +23,16 @@ func registerStackActionCommands(r *control.Registry, eng *sourceSet, redact fun
 			if !backup.ValidStack(a.Stack) {
 				return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
 			}
+			if a.Recreate && action != engine.ActionStart {
+				return nil, control.NewError(control.CodeInvalid, "only a start creates containers anew")
+			}
 			ctx, cancel := context.WithTimeout(ctx, control.StackActionTimeout)
 			defer cancel()
-			err := eng.StackAction(ctx, a.Stack, action)
+			act := func() error { return eng.StackAction(ctx, a.Stack, action) }
+			if a.Recreate {
+				act = func() error { return eng.StartRecreating(ctx, a.Stack) }
+			}
+			err := act()
 			if err != nil {
 				ans := stackActionAnswer(err, func(t string) string { return redact(a.Stack, t) })
 				result := "failed"
