@@ -26,7 +26,7 @@ Die Ansicht eines Hosts hat den Abschnitt Berechtigungen. Er listet, was der Hos
 
 - services startet Dienste neu, außer denen, von denen der Zugang zum Host oder sein Schutz abhängt.
 - updates spielt Updates ein und frischt die Paketliste auf.
-- recipes installiert Rezepte aus einer festen Liste von qhost und stellt sie ein. Keines davon hat ein Geheimnis, und kein Port wird geöffnet. Die Meldung am Ende nennt die Ports, die ein Rezept braucht.
+- recipes installiert Rezepte aus einer festen Liste von Qatlas Host und stellt sie ein. Keines davon hat ein Geheimnis, und kein Port wird geöffnet. Die Meldung am Ende nennt die Ports, die ein Rezept braucht.
 
 Beim Installieren eines Rezepts wird eine Einstellung, die du auf der Voreinstellung lässt, nicht gesendet, und der Host nimmt seine Voreinstellung. Beim Einstellen weiß diese Leitstelle nicht, was dort gerade gilt: Das Formular zeigt die Voreinstellungen, alle werden gesendet, und sie ersetzen jede Einstellung auf dem Host. Wurde dort eine Datei des Rezepts von Hand geändert, ändert ein direkter Lauf nichts und sagt das.
 

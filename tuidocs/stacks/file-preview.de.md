@@ -13,7 +13,7 @@ Die Dateiansicht zeigt die geöffnete Datei als Text. Werte in secrets.env sind 
 - {edit} bearbeitet die Datei. Speichern committet nichts: Die Änderung erscheint in den nicht committeten Änderungen des Ordners.
 - {back} schließt die Datei und führt zur Ordneransicht zurück.
 
-Der Ordner .git und die Einstellungen in .qatlas/qhost werden hier nur gelesen.
+Der Ordner .git und die Einstellungen in `.qatlas/qhost` werden hier nur gelesen.
 Einen Datenordner eines laufenden Containers kann dieser überschreiben, stoppe im Zweifel also zuerst den Stack.
 
 Details: `qhost help host-tui`
