@@ -4,7 +4,7 @@ keywords: [Zeitplan, Anker, Abstand, Tage, Dauer, Zeitzone, Backup, Deployment, 
 ---
 # Zeitplan
 
-Dieser Reiter ist der Zeitplan des Hosts, mit oder ohne Deployment. Er hat drei Plätze im Abstand: Backup am Anker, Deployment und Updates des Hosts. Ein Platz ohne Aufgabe zeigt noch nicht eingerichtet. Ist der Zeitplan nicht lesbar, etwa ohne die Gruppe qhost, nennt der Reiter den Grund und bietet kein Formular an.
+Dieser Reiter ist der Zeitplan des Hosts, mit oder ohne Deployment. Er hat drei Plätze im Abstand: Backup am Anker, Deployment und Updates des Hosts. Ein Platz ohne Aufgabe zeigt noch nicht eingerichtet. Ist der Zeitplan nicht lesbar, etwa ohne die Gruppe `qhost`, nennt der Reiter den Grund und bietet kein Formular an.
 
 Die Seite ist das Formular des Zeitplans. Die Eingabe beginnt nach ↓ oder einem Klick ins Formular, oder mit {edit}. Die Felder sind:
 

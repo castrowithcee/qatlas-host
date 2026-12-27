@@ -90,6 +90,9 @@ func hostDialogCases() []screenCase {
 			m.hostProps = demoAnomalies(t)
 			send(m, "tab:security/anomalies", "down", "down", "M")
 		}},
+		{id: "title:title.anoclear", window: true, open: anomaliesOpen("down", "x")},
+		{id: "title:title.anoaccept", window: true, open: anomaliesOpen("down", "down", "down", "M")},
+		{id: "title:title.anocheck", window: true, open: anomaliesOpen("G")},
 	}
 }
 
@@ -158,4 +161,30 @@ func proposalDialogCases() []screenCase {
 		{id: "title:title.propsecrets", window: true, backend: channelBackend,
 			open: dialogAsRoot(seq(keys("go:proposals"), slices.Repeat(keys("down"), channelHookRow), keys("enter", "y"))...)},
 	}
+}
+
+// anomaliesOpen opens the Unusual activity page on invented findings as a person without root and presses keys.
+func anomaliesOpen(keys ...string) func(*testing.T, *Model) {
+	return func(t *testing.T, m *Model) {
+		personHost(m)
+		m.hostProps = demoFindings(t)
+		send(m, append([]string{"tab:security/anomalies"}, keys...)...)
+	}
+}
+
+// withWatch gives the Unusual activity page and the Overview the invented findings of the security watch.
+func withWatch(cases []screenCase) []screenCase {
+	for i := range cases {
+		switch cases[i].id {
+		case "security/anomalies":
+			cases[i].open = anomaliesOpen()
+		case "overview/overview":
+			cases[i].open = func(t *testing.T, m *Model) {
+				personHost(m)
+				m.hostProps = demoFindings(t)
+				send(m, "go:system", "go:overview")
+			}
+		}
+	}
+	return cases
 }

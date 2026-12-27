@@ -8,7 +8,7 @@ screens: [backups/targets, title:title.bksnapshots, title:title.bkshowkey, title
 
 The first page of Backups. It lists the targets the backups go to with restic or borg: a folder on this host or an extra disk, an SFTP server such as a Storage Box, an S3 bucket or a restic REST server. Each row shows the name, the kind, the tool, the repository without credentials, how this host logs in and which control stations keep the key of the target.
 
-The list is the file `/etc/qhost/backup.json` and holds no secret. The key of the backups and the access to a target are encrypted on this host with systemd-creds below `/etc/credstore.encrypted` and never written in plain text. Reading the list needs root or the group qhost; every change runs with sudo. The tool of each target must be installed: Software > Recipes installs `restic` or `borg`.
+The list is the file `/etc/qhost/backup.json` and holds no secret. The key of the backups and the access to a target are encrypted on this host with systemd-creds below `/etc/credstore.encrypted` and never written in plain text. Reading the list needs root or the group `qhost`; every change runs with sudo. The tool of each target must be installed: Software > Recipes installs `restic` or `borg`.
 
 - {new} sets up a target in three steps; the key is shown once. It can also use a repository that exists, with its key. See "Set up a backup target".
 - {bkcheck} checks the marked target as root: the free space of a folder or an SFTP server, and whether the repository opens with its key. The output appears while it runs, and its last lines in the result.
@@ -18,7 +18,7 @@ The list is the file `/etc/qhost/backup.json` and holds no secret. The key of th
 - {delete} removes the marked target from this host: its encrypted key and access are deleted. The repository at the target stays with its backups, and from then on only the key you saved opens it.
 - {reload} reads the list again.
 
-A control station keeps the key of a target only if it was invited with "Keep the backup keys" (the default), see Pairing. Then it fetches its copy within a few minutes and, after the host is lost, shows the key with sudo under Control. The column shows "kept by" and the ids, "open for" while a copy is missing, or "no station keeps it". It shows "-" while the stations or the file cannot be read, which needs the group qhost. Removing a target also removes its copies. Only the key is kept, never the address or access of the target.
+A control station keeps the key of a target only if it was invited with "Keep the backup keys" (the default), see Pairing. Then it fetches its copy within a few minutes and, after the host is lost, shows the key with sudo under Control. The column shows "kept by" and the ids, "open for" while a copy is missing, or "no station keeps it". It shows "-" while the stations or the file cannot be read, which needs the group `qhost`. Removing a target also removes its copies. Only the key is kept, never the address or access of the target.
 
 Backups of a stack before an update are a setting of Deployment, not a target here.
 

@@ -48,6 +48,8 @@ type settingsForm struct {
 	// user is what a form of Host > Users is about, group what a form of Host > Groups is about.
 	user  *userForm
 	group *hostadmin.Group
+	// suspicion is what a form that clears a suspicion is about.
+	suspicion *control.HostSuspicion
 	// rekey is the host key a rekey form is about.
 	rekey *rekeyFlow
 	// src is the profile source a host key form is about.

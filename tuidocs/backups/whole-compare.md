@@ -10,4 +10,4 @@ screens: [backups/whole/compare]
 
 Below them the plan names each part of the host. {choose} turns parts on and off, and {yes} takes the plan over: the later steps then start from your choice, also in a new login. You can still tick or untick single entries in each step.
 
-Until you leave qhost, the later steps show the conflicts that matter for them. Same on the command line: `sudo qhost backup compare`.
+Until you leave Qatlas Host, the later steps show the conflicts that matter for them. Same on the command line: `sudo qhost backup compare`.

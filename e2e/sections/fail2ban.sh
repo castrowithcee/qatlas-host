@@ -69,8 +69,9 @@ f2b_etc_sum() {
 
 # f2b_failed_login makes one SSH login from the client container fail: an unknown user without a key, which sshd
 # logs as "Invalid user ... from <address>", a line the filter sshd of fail2ban counts.
+# timeout runs in the container: ConnectTimeout does not end a login whose open connection a ban cuts off.
 f2b_failed_login() {
-	docker exec "$f2b_client" ssh -o BatchMode=yes -o PubkeyAuthentication=no -o StrictHostKeyChecking=no \
+	docker exec "$f2b_client" timeout 8 ssh -o BatchMode=yes -o PubkeyAuthentication=no -o StrictHostKeyChecking=no \
 		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 "e2e-f2b-nobody@$host" true >/dev/null 2>&1 || true
 }
 

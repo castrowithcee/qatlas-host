@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
+   Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung               
+────────────────────────────────────────────────────────────────────────────────
+ Verdacht klären • Programme vergleichen • Suchen • Zurück     Aktionen • Hilfe 
+  ZEIT              WAS GESCHAH        BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+  ───────────────────────────────────────────────────────────────────────────── 
+> 2026-10-30 09:30  EINBRUCHSVERDACHT  deploy    203.0.113.9 (v…               ▐
+  2026-10-30 09:40  neuer Dienst ode…  root      /etc/systemd/s…               ▐
+  2026-10-30 03:00  Programm verände…            /usr/bin/demo …               ▐
+  2026-10-29 11:00  neuer Cronjob      ben       /etc/cron.d/de…               ▐
+  2026-10-29 10:00  neues Konto mit …  demo0     /etc/passwd                   ▕
+  2026-10-29 09:00  neue vorgeladene…  root      /etc/ld.so.pre…               ▕
+                                                                                
+  EINBRUCHSVERDACHT deploy: 203.0.113.9 (vorher 14 fehlgeschlagene Anmeldungen, 
+  gesperrt durch fail2ban)                                                      
+                                                                                
+  Letzter Vergleich der Programmdateien: 2026-10-27 03:10, unvollständig: einige
+  Programme ließen sich nicht lesen.                                            
+  Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.             
+                                                                                
+  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen       
+  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht  
+  die Programmdateien einmal am Tag.                                            

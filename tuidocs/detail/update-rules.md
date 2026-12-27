@@ -21,9 +21,9 @@ In the editor:
 - {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor and writes the entries to the field.
 - An entry names a variable of the stack and a regular expression, a GitHub repository as owner/name, or the release line major or minor. {save} applies the entry and {back} discards it.
 - For a variable without an entry the editor lists a suggestion, marked as such. {edit} on it opens it as a new entry.
-- A tag filter shows a preview of the matching tags, newest first, and the version qhost would choose. It asks the registry after a short pause in the typing. The Template choice fills the pattern, which you can edit freely.
+- A tag filter shows a preview of the matching tags, newest first, and the version Qatlas Host would choose. It asks the registry after a short pause in the typing. The Template choice fills the pattern, which you can edit freely.
 
-Release line: per variable, minor makes every update go one release line at a time, so a stack never skips a line, and major (the default) takes the newest version the ceiling allows. The ceiling stays as it is, the line only sets the step size. An empty list writes no line to the settings file, so older qhost versions still read it.
+Release line: per variable, minor makes every update go one release line at a time, so a stack never skips a line, and major (the default) takes the newest version the ceiling allows. The ceiling stays as it is, the line only sets the step size. An empty list writes no line to the settings file, so older versions of Qatlas Host still read it.
 Ceiling major always follows the newest version, also across major versions, and the major jump sets the way. For a single jump leave the ceiling and use {updatemajor} in the stack detail, which updates once to the newest version, also beyond the release line.
 The question marks a change to mode automatic, ceiling major, major jump direct or observation off.
 A failure within the observation time rolls the update back with its backup, so data written since is lost. Set it to cover the migration after a major update and set the HTTP check in the check form too, because a healthcheck that is already green does not catch its errors.

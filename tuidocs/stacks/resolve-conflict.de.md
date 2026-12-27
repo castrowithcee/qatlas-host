@@ -11,6 +11,6 @@ Solange ein Merge in einem Stack-Ordner offen ist, markiert die Liste der Änder
 
 Jedes Lösen fragt zuerst. Ohne root zeigt die Rückfrage den sudo-Befehl, den Ja ausführt. Der Befehl liest den Merge selbst, wie es root tut. Hat sich der Merge oder die Datei seit dem Lesen der Liste geändert, wird nichts geändert und die Liste neu gelesen. Ein laufender Lauf eines Stacks des Ordners lehnt es ab.
 
-Ist kein Pfad mehr im Konflikt, committet {commitmerge} den Merge. Die Rückfrage nennt, dass der Merge ins Remote gepusht wird und es danach kein Undo gibt. qhost prüft, dass jeder Stack des Ordners lädt und kein Secret mitgeht. Der Merge wird mit beiden Eltern committet, und die Stacks laufen wieder. Bis zum Commit nimmt {abortconflict} den ganzen Merge zurück.
+Ist kein Pfad mehr im Konflikt, committet {commitmerge} den Merge. Die Rückfrage nennt, dass der Merge ins Remote gepusht wird und es danach kein Undo gibt. Qatlas Host prüft, dass jeder Stack des Ordners lädt und kein Secret mitgeht. Der Merge wird mit beiden Eltern committet, und die Stacks laufen wieder. Bis zum Commit nimmt {abortconflict} den ganzen Merge zurück.
 
 Details: `qhost help sources`, `man qhost-source-resolve`, `man qhost-source-commit-merge`.
