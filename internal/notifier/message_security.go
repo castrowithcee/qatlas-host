@@ -7,6 +7,10 @@ import "strconv"
 func securityMessage(ev Event) (string, []string) {
 	when := "Time: " + utc(ev.Time)
 	switch ev.Type {
+	case EventBreakInSuspicion:
+		return "Host: suspicion of a break-in from " + ev.Address, []string{
+			"The account " + ev.User + " logged in over SSH from " + ev.Address + " after " + ev.Detail + ". Someone may have guessed the password.",
+			"If it was not you, change the password or key of the account and check the host. Then clear the suspicion with a reason: sudo qhost host security clear.", when}
 	case EventLoginNewOrigin:
 		return "Host: SSH login from a new address " + ev.Address, []string{
 			"The account " + ev.User + " logged in over SSH from " + ev.Address + ", an address that has not logged in to this host before.",
