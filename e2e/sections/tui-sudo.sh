@@ -633,7 +633,7 @@ scenario_tui_secrets() {
 	tui_log=$work/tui-secrets-screens.log
 	: >"$tui_log"
 	ts_login=E2e-admin-Login-5581
-	ts_key=E2E_TUI_SECRET
+	ts_secret_key=E2E_TUI_SECRET
 	ts_secret=tui-secret-e2e-7731
 	ts_reg_host=e2e-secret.example.test
 	ts_reg_user=e2e-secret-user
@@ -670,15 +670,15 @@ scenario_tui_secrets() {
 	tui_wait 'Secrets' 15
 	tui_send n
 	tui_wait 'Set a secret' 10
-	tui_type "$ts_key"
+	tui_type "$ts_secret_key"
 	tui_send Tab
 	ts_paste "$ts_secret"
 	sleep 0.5
 	tui_send C-s
-	tui_wait "Set the secret $ts_key of the stack demo-stack?" 10
+	tui_wait "Set the secret $ts_secret_key of the stack demo-stack?" 10
 	tui_has 'sudo qhost stack secret set' || fail "the question does not show the command: $(tui_screen)"
 	tui_has "$ts_secret" && fail "the question shows the value: $(tui_screen)"
-	tui_excerpt "Set the secret $ts_key" 12
+	tui_excerpt "Set the secret $ts_secret_key" 12
 	tui_send y
 	tui_wait "[sudo] password for $admin" 30
 	tui_type "$ts_login"
@@ -686,10 +686,10 @@ scenario_tui_secrets() {
 	tui_wait "set for the stack demo-stack" 60
 	tui_send Enter
 	# The expected line goes on standard input: on a command line the watcher would catch the value.
-	printf '%s\n' "$ts_key='$ts_secret'" | docker exec -i "$host" grep -qxF -f - "$ts_env" || fail "secrets.env does not hold the secret: $(docker exec "$host" cat "$ts_env")"
+	printf '%s\n' "$ts_secret_key='$ts_secret'" | docker exec -i "$host" grep -qxF -f - "$ts_env" || fail "secrets.env does not hold the secret: $(docker exec "$host" cat "$ts_env")"
 	[ "$(docker exec "$host" stat -c %U:%a "$ts_env")" = root:600 ] || fail 'secrets.env has the wrong owner or mode'
-	qd stack secret list demo-stack | grep -q "$ts_key" || fail "the key is not listed: $(qd stack secret list demo-stack)"
-	log "scenario: the interface set $ts_key of demo-stack through sudo"
+	qd stack secret list demo-stack | grep -q "$ts_secret_key" || fail "the key is not listed: $(qd stack secret list demo-stack)"
+	log "scenario: the interface set $ts_secret_key of demo-stack through sudo"
 
 	step 'Deployment > Credentials stores a registry login without sudo the same way and qhost credential list shows it'
 	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
@@ -749,7 +749,7 @@ scenario_tui_secrets() {
 	log 'scenario: no value in a command line, a captured screen, the system journal, a log or the state; the token only in the credential store, the secret only in secrets.env'
 
 	step 'the secret, the login, the password and the sudo timestamp are put back'
-	out=$(qd stack secret delete demo-stack "$ts_key" --yes) || fail "secret delete failed: $out"
+	out=$(qd stack secret delete demo-stack "$ts_secret_key" --yes) || fail "secret delete failed: $out"
 	[ "$ts_had_env" = yes ] || docker exec "$host" rm -f "$ts_env"
 	out=$(qd credential delete "registry.$ts_reg_host" --yes) || fail "credential delete failed: $out"
 	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin again"
