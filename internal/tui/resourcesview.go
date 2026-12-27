@@ -7,6 +7,8 @@ import (
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+
 	"github.com/castrowithcee/qatlas-host/internal/host/resourcealert"
 )
 
@@ -26,12 +28,13 @@ func (m *Model) resourcesView(width, height int) string {
 	p, t := &m.sys.res, m.text
 	if p.cur == nil {
 		var lines []string
-		switch {
-		case p.broken != "":
-			lines = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, p.broken), width)
-		case p.err != nil:
-			lines = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, t.Lookup(textResFailed, p.err.Error())), width)
-		default:
+		cause := p.broken
+		if cause == "" && p.err != nil {
+			cause = p.err.Error()
+		}
+		if cause != "" {
+			lines = m.cardsAbove(nil, []tuiparts.Card{m.failedCard("resources.read", t.Lookup(textCardResources), cause, false)}, nil, width, height)
+		} else {
 			lines = []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textResReading), width)}
 		}
 		return strings.Join(lines[:min(len(lines), height)], "\n")

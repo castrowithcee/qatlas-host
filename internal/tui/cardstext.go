@@ -11,7 +11,7 @@ const (
 	textCardOlder       kittui.TextID = "card.older"
 	textCardStale       kittui.TextID = "card.stale"
 	textCardStaleDo     kittui.TextID = "card.stale.do"
-	textCardServiceDown kittui.TextID = "card.servicedown"
+	textCardServiceDown               = tuiparts.TextCardServiceDown
 
 	textCardUpdFailed    kittui.TextID = "card.updates.failed"
 	textCardUpdNoList    kittui.TextID = "card.updates.nolist"
@@ -80,12 +80,9 @@ const (
 )
 
 var cardTexts = map[kittui.TextID]tuiparts.Pair{
-	textCardOlder:   {"The page shows what was read before.", "Die Seite zeigt, was vorher gelesen wurde."},
-	textCardStale:   {"The host was changed since this page was read.", "Der Host wurde geändert, seit diese Seite gelesen wurde."},
-	textCardStaleDo: {"Read it again to see how it is now.", "Lies sie neu, um den jetzigen Stand zu sehen."},
-	textCardServiceDown: {"The host service is not running, and this interface cannot start it. Host > Services shows its state and its last log lines.",
-		"Der Host-Dienst läuft nicht, und diese Oberfläche kann ihn nicht starten. Host > Dienste zeigt seinen Zustand und seine letzten Logzeilen."},
-
+	textCardOlder:     {"The page shows what was read before.", "Die Seite zeigt, was vorher gelesen wurde."},
+	textCardStale:     {"The host was changed since this page was read.", "Der Host wurde geändert, seit diese Seite gelesen wurde."},
+	textCardStaleDo:   {"Read it again to see how it is now.", "Lies sie neu, um den jetzigen Stand zu sehen."},
 	textCardUpdFailed: {"The updates cannot be read.", "Die Updates lassen sich nicht lesen."},
 	textCardUpdNoList: {"The package list of the source %s is not loaded yet.", "Die Paketliste der Quelle %s ist noch nicht geladen."},
 	textCardUpdNoListDo: {"Without it nobody can tell which updates exist. Refreshing asks the package sources over the network and installs nothing.",

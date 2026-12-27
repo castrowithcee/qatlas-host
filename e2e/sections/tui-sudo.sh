@@ -326,7 +326,7 @@ EOF2
 	tui_send Home
 	tui_cursor_to "$ds_stack"
 	tui_send Enter
-	tui_wait 'Missing data directories' 15
+	tui_wait 'The stack is missing data directories' 15
 	tui_wait 'owner 1000:1000' 10
 	tui_send D
 	tui_wait 'Create data directories' 10
@@ -873,7 +873,7 @@ scenario_tui_stack_files() {
 	docker exec "$host" grep -qxF "$sf_mark" "$sf_env" || fail "$sf_env does not hold the new text: $(docker exec "$host" cat "$sf_env")"
 	[ "$(docker exec "$host" stat -c %U:%G:%a "$sf_env")" = "$sf_stat" ] ||
 		fail "$sf_env is $(docker exec "$host" stat -c %U:%G:%a "$sf_env") after the write, want $sf_stat"
-	tui_wait 'This folder has uncommitted changes' 30
+	tui_wait 'The folder has uncommitted changes' 30
 	i=0
 	until tui_screen | grep -q '/opt/stacks (.*uncommitted'; do
 		i=$((i + 1))
@@ -937,7 +937,7 @@ scenario_tui_stack_changes() {
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
-	tui_wait 'This folder has uncommitted changes' 30
+	tui_wait 'The folder has uncommitted changes' 30
 	tui_send N
 	tui_wait 'Uncommitted changes of /opt/stacks' 15
 	tui_wait 'demo-stack/compose.yaml' 15

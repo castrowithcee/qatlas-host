@@ -10,6 +10,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The file browser of System over one stack folder: the files key on the row of the folder in Stacks, and in the
@@ -293,15 +294,9 @@ func (m *Model) stackFilesView(v *fileView, width, height int) string {
 	if !m.folderChanged(m.sf.folder) || height < 4 {
 		return m.filesView(v, width, height)
 	}
-	note := m.line(detailMargin, kittui.StyleWarn, m.text.Lookup(textDetailUncommitted), width)
-	// The parts of the browser lie one row lower.
-	from := len(m.parts)
-	view := m.filesView(v, width, height-1)
-	for i := from; i < len(m.parts); i++ {
-		m.parts[i].rect.Y++
-	}
-	m.changesTarget(0, width, 1)
-	return note + "\n" + view
+	c := m.pageCard("folder.uncommitted", kittui.NoticeWarning, textCardUncommitted, m.text.Lookup(textCardUncommittedDo))
+	c = offer(c, m.changesHint(m.sf.folder), actCommit)
+	return m.cardsOver(nil, []tuiparts.Card{c}, width, height, func(height int) string { return m.filesView(v, width, height) })
 }
 
 // stacksOfFolder are the stacks the service reads from the stack folder f.

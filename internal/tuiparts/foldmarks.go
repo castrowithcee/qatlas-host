@@ -29,6 +29,8 @@ type FoldMarks struct {
 	fixed  []kittui.Target
 	height int
 	cursor string
+	// CardsStay has ToggleAll leave the cards as they are, where they share the marks with sections.
+	CardsStay bool
 	// show brings the marked title line into sight with the next drawing.
 	show bool
 }
@@ -178,6 +180,9 @@ func (f *FoldMarks) Toggle(area *kittui.ScrollArea) {
 func (f *FoldMarks) ToggleAll(open bool, area *kittui.ScrollArea) {
 	f.show = f.Current(area) >= 0
 	for _, m := range f.marks {
+		if _, card := m.Fold.(cardFold); card && f.CardsStay {
+			continue
+		}
 		if m.Fold.Open() != open {
 			m.Fold.Toggle()
 		}

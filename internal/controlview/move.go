@@ -280,6 +280,11 @@ func (m *View) moveFooter(common []kittui.Hint) []kittui.Hint {
 
 // drawMove draws the shown page: a list below its head, or a scrolled text.
 func (m *View) drawMove(width, height int) string {
+	return m.CardsOver(m.mv.list, m.moveCards(), width, height, func(height int) string { return m.drawMovePage(width, height) })
+}
+
+// drawMovePage draws the page of the move shown.
+func (m *View) drawMovePage(width, height int) string {
 	u := m.mv
 	switch u.page {
 	case movePagePreview:

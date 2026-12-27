@@ -3,24 +3,24 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        Aktionen • Hilfe 
-  Angehaltene neue Stacks in /srv/stacks-example                                                                        
-  300 neue Stacks warten auf deine Entscheidung, keiner davon läuft. Angehalten seit Fr 2026-10-30 14:00. Über der      
-  Grenze: 10 neue Stacks auf╔═ Neue Stacks starten lassen ═════════════════════════════ × ═╗                            
-  Lass sie einmalig starten,║ ⚠ 2 neue Stacks trotz der Grenze zulassen?                   ║cks laufen weiter wie       
-  bisher.                   ║                                                              ║                            
-                            ║ Danach startet 1 Stack. 1 davon kann noch nicht starten, die ║                            
-      STACK    ORDNER       ║ Liste der Stacks nennt dann den Grund. 298 Stacks bleiben    ║                            
-      ──────────────────────║ angehalten. Die Grenzen bleiben, wie sie sind.               ║                            
-  [-] alle (300)            ║ new-003                                                      ║                           ▐
-  [ ] new-001  apps/new-001 ║ new-004                                                      ║                           ▕
-  [ ] new-002  apps/new-002 ║                                                              ║                           ▕
-  [x] new-003  apps/new-003 ║                             > abbrechen <  [ ja, ausführen ] ║                           ▕
-> [x] new-004  apps/new-004 ╚══════════════════════════════════════════════════════════════╝                           ▕
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                                                     │
+│     300 neue Stacks sind s╔═ Neue Stacks starten lassen ═════════════════════════════ × ═╗ Grenze: 10 neue Stacks    │
+│     auf einmal.           ║ ⚠ 2 neue Stacks trotz der Grenze zulassen?                   ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+  Angehaltene neue Stacks in║ Danach startet 1 Stack. 1 davon kann noch nicht starten, die ║                            
+  Lass sie einmalig starten,║ Liste der Stacks nennt dann den Grund. 298 Stacks bleiben    ║cks laufen weiter wie       
+  bisher.                   ║ angehalten. Die Grenzen bleiben, wie sie sind.               ║                            
+                            ║ new-003                                                      ║                            
+      STACK    ORDNER       ║ new-004                                                      ║                            
+      ──────────────────────║                                                              ║                            
+  [-] alle (300)            ║                             > abbrechen <  [ ja, ausführen ] ║                           ▐
+  [ ] new-001  apps/new-001 ╚══════════════════════════════════════════════════════════════╝                           ▕
+  [ ] new-002  apps/new-002  kann nicht starten: nicht committete Änderungen                                           ▕
+  [x] new-003  apps/new-003  kann nicht starten: Name schon vergeben                                                   ▕
+> [x] new-004  apps/new-004  startet                                                                                   ▕
   [ ] new-005  apps/new-005  startet                                                                                   ▕
   [ ] new-006  apps/new-006  startet                                                                                   ▕
   [ ] new-007  apps/new-007  startet                                                                                   ▕
   [ ] new-008  apps/new-008  startet                                                                                   ▕
   [ ] new-009  apps/new-009  startet                                                                                   ▕
-  [ ] new-010  apps/new-010  startet                                                                                   ▕
-  [ ] new-011  apps/new-011  startet                                                                                   ▕
-  [ ] new-012  apps/new-012  startet                                                                                   ▕

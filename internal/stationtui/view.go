@@ -86,7 +86,13 @@ func (m *model) move(action kittui.ActionID) {
 	switch action {
 	case tuiparts.ActDown:
 		m.zone = kittui.StepZoneLevel(m.zones(), m.zone, 1)
-	case tuiparts.ActUp, kittui.ActionBack:
+	case tuiparts.ActUp:
+		// Up from the content goes to the cards above it first.
+		if m.zone == m.workZone() && m.cards.marks.Current(nil) < 0 && m.cards.marks.Last() {
+			return
+		}
+		m.zone = kittui.StepZoneLevel(m.zones(), m.zone, -1)
+	case kittui.ActionBack:
 		m.zone = kittui.StepZoneLevel(m.zones(), m.zone, -1)
 	case tuiparts.ActEnter:
 		switch {
@@ -189,7 +195,7 @@ func (m *model) frameSpec() kittui.FrameSpec {
 	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
 		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
-		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.footerHints())}
+		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.cardHints(m.footerHints()))}
 	if mark, ok := m.msgs.Inbox.Mark(m.text); ok {
 		spec.Status = append(spec.Status, mark)
 	}
@@ -215,6 +221,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 // workspace draws the page into the room and leaves its targets in m.body.
 func (m *model) workspace(room kittui.Rect) string {
 	m.body, m.wheel = nil, nil
+	m.cards.marks.Reset(0)
 	inside := !m.onNav() && !m.windows.Active()
 	m.start.SetFocused(inside)
 	m.ctl.SetFocused(inside)

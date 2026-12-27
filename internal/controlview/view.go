@@ -319,26 +319,27 @@ func (m *View) Draw(width, height int) string {
 	if m.open {
 		return m.controlHostView(width, height)
 	}
-	var head []string
 	switch {
 	case m.err != nil && len(m.byID) == 0:
-		lines := m.wrapped(detailMargin, kittui.StyleFail, m.controlError(m.err), width)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+		return m.CardsOver(nil, m.listCards(), width, height, func(int) string { return "" })
 	case !m.read:
 		return m.line(detailMargin, kittui.StyleHint, t.Lookup(textCtlReading), width)
-	case m.err != nil:
-		head = m.wrapped(detailMargin, kittui.StyleFail, m.controlError(m.err)+" "+t.Lookup(textCtlStale), width)
-	case m.refresh:
-		head = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlAsking), width)
+	}
+	return m.CardsOver(m.list, m.listCards(), width, height, func(height int) string { return m.drawHosts(width, height) })
+}
+
+// drawHosts draws the list of the hosts with the notes around it.
+func (m *View) drawHosts(width, height int) string {
+	t := m.Text()
+	var head []string
+	if m.err == nil && m.refresh {
+		head = m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textCtlAsking), width)
 	}
 	if slices.ContainsFunc(m.entries, func(h control.HostEntry) bool { return h.KeySwapOpen }) {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlSwapList), width)...)
-	}
-	if slices.ContainsFunc(m.entries, waiting) {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlWaitList), width)...)
+		head = append(head, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textCtlSwapList), width)...)
 	}
 	if m.drives() {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textMoveOnlyWhileOpen), width)...)
+		head = append(head, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textMoveOnlyWhileOpen), width)...)
 	}
 	if len(head) > 0 {
 		head = append(head, "")

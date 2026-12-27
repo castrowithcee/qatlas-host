@@ -5,7 +5,7 @@
  confirm port change • menu • reload • quit • back               actions • help 
 ╭─────────────────────────────────────────────────────────────────────────────╮▐
 │   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.            │▐
-│     Time left: 7 min left                                                   │▐
+│     Deadline: 7 min left.                                                   │▐
 │     Open a new SSH login through port 40222, start Qatlas Host there and    │▐
 │     confirm on this page. Only a login through the new port can confirm.    │▐
 │     Without it the host takes the change back by itself, and SSH keeps the  │▐

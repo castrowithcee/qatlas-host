@@ -5,7 +5,7 @@
  Portwechsel bestätigen • Menü • Neu laden • Beenden • Zurück                                          Aktionen • Hilfe 
 ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
 │   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine Bestätigung.                                              │ 
-│     Restzeit: noch 7 Min.                                                                                           │ 
+│     Frist: noch 7 Min..                                                                                             │ 
 │     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas Host und bestätige auf dieser Seite. Nur eine │ 
 │     Anmeldung über den neuen Port kann bestätigen. Ohne sie nimmt der Host die Änderung von selbst zurück, und SSH  │ 
 │     behält den alten Port.                                                                                          │ 

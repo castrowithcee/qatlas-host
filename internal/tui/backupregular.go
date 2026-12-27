@@ -180,25 +180,28 @@ func (m *Model) backupRegularView(width, height int) string {
 	default:
 		state = t.Lookup(textBkrOff)
 	}
-	head := m.framed(t.Lookup(textBkrTitle), state, width, 0, m.regularLines)
 	l := m.backupSnapshotList()
-	head = append(head, m.regularSnapshotHead(width)...)
-	head = head[:min(len(head), max(height-minListRows, 0))]
-	if l == nil {
-		return strings.Join(head, "\n")
-	}
-	l.SetFocused(m.focus() == kittui.ZoneRows)
-	return strings.Join(append(head, m.listView(l, width, max(height-len(head), 1), len(head))), "\n")
+	return m.cardsOver(l, m.regularCards(), width, height, func(height int) string {
+		head := m.framed(t.Lookup(textBkrTitle), state, width, 0, m.regularLines)
+		head = append(head, m.regularSnapshotHead(width)...)
+		head = head[:min(len(head), max(height-minListRows, 0))]
+		if l == nil {
+			return strings.Join(head, "\n")
+		}
+		l.SetFocused(m.focus() == kittui.ZoneRows && !m.markedCard())
+		return strings.Join(append(head, m.listView(l, width, max(height-len(head), 1), len(head))), "\n")
+	})
 }
 
-// regularLines are the lines of the panel: target, time, the last run and what the Overview warns about.
+// regularLines are the lines of the panel: target, time and the last run. What went wrong stands on cards.
 func (m *Model) regularLines(width int) []string {
 	r, t := &m.bk.reg, m.text
-	if r.err != nil {
-		return m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrUnread, r.err.Error()), width)
-	}
-	if !r.read {
-		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textBkrReading), width)}
+	if r.err != nil || !r.read {
+		id := textBkrReading
+		if r.err != nil {
+			id = textCardNotRead
+		}
+		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(id), width)}
 	}
 	target, when := t.Lookup(textBkrNoTarget), t.Lookup(textBkrNoPlace)
 	if r.res.Target != "" {
@@ -215,80 +218,52 @@ func (m *Model) regularLines(width int) []string {
 	out = append(out, m.lastRunLines(width)...)
 	out = append(out, m.checkLines(width)...)
 	out = append(out, m.backupForeignLines(width)...)
-	if n, ok := backupNoticeTexts[r.res.Notice]; ok && r.res.Enabled {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
-	}
 	// The scope comes last, so a low window cuts it and not the results.
 	return append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrScope, strings.Join(backuprun.DefaultInclude, ", ")), width)...)
 }
 
-// lastRunLines tell the last result: when it ended, how long it took, how much it read and added, or what failed.
+// tookText is how long a run took.
+func (m *Model) tookText(seconds int64) string {
+	if seconds <= 0 {
+		return m.text.Lookup(textNoValue)
+	}
+	return formatDuration(time.Duration(seconds) * time.Second)
+}
+
+// failedStep is the step a run failed at, else how its service ended.
+func (m *Model) failedStep(step, result string) string { return cmp.Or(step, result) }
+
+// lastRunLines tell the last good result: when it ended, how long it took, how much it read and added.
 func (m *Model) lastRunLines(width int) []string {
 	r, t := &m.bk.reg, m.text
 	last := r.res.Last
-	if last == nil {
-		if r.res.ResultError != "" {
-			return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrResultError, r.res.ResultError), width)
-		}
+	switch {
+	case last == nil && r.res.ResultError == "":
 		return []string{m.line(detailIndent, kittui.StyleText, t.Lookup(textBkrLastNone), width)}
+	case last == nil || !last.OK:
+		return nil
 	}
-	took := t.Lookup(textNoValue)
-	if last.Seconds > 0 {
-		took = formatDuration(time.Duration(last.Seconds) * time.Second)
-	}
-	at := m.alertTime(last.Finished)
-	var dumps []string
-	if len(last.DumpsFailed) > 0 {
-		dumps = m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrDumpsFailed, strings.Join(last.DumpsFailed, ", ")), width)
-	}
-	if last.OK {
-		return append(m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width), dumps...)
-	}
-	step := last.FailedStep
-	if step == "" {
-		step = last.ServiceResult
-	}
-	out := m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastFailed, at, took, step), width)
-	if last.Error != "" {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastError, last.Error), width)...)
-	}
-	return append(out, dumps...)
+	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, m.alertTime(last.Finished), m.tookText(last.Seconds),
+		sizeCell(last.Bytes), sizeCell(last.Added)), width)
 }
 
-// checkLines tell the last weekly check: when it ended, how much data it read, how many files came back intact, or the
-// step that failed and the end of its error text.
+// checkLines tell the last good weekly check: when it ended, how much data it read and how many files came back.
 func (m *Model) checkLines(width int) []string {
 	r, t := &m.bk.reg, m.text
 	c := r.res.Check
-	if c == nil {
-		if r.res.CheckError != "" {
-			return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrCheckUnread, r.res.CheckError), width)
-		}
-		if !r.res.Enabled {
+	switch {
+	case c == nil:
+		if r.res.CheckError != "" || !r.res.Enabled {
 			return nil
 		}
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckNone), width)
-	}
-	took := t.Lookup(textNoValue)
-	if c.Seconds > 0 {
-		took = formatDuration(time.Duration(c.Seconds) * time.Second)
-	}
-	at := m.alertTime(c.Finished)
-	switch {
 	case !c.OK:
-		step := cmp.Or(c.FailedStep, c.ServiceResult)
-		if id, ok := backupCheckSteps[step]; ok {
-			step = t.Lookup(id)
-		}
-		out := m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrCheckFailed, at, took, step, c.DataPercent, c.FilesRestored, c.FilesChosen), width)
-		if c.Error != "" {
-			out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrCheckError, c.Error), width)...)
-		}
-		return out
+		return nil
 	case c.Skipped:
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckSkipped, at, took, c.DataPercent), width)
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckSkipped, m.alertTime(c.Finished), m.tookText(c.Seconds), c.DataPercent), width)
 	}
-	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckOK, at, took, c.DataPercent, c.FilesRestored, c.FilesChosen), width)
+	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckOK, m.alertTime(c.Finished), m.tookText(c.Seconds),
+		c.DataPercent, c.FilesRestored, c.FilesChosen), width)
 }
 
 // regularSnapshotHead is the line above the list: how old the list is, why it was not refreshed and how many are left out.
@@ -300,12 +275,6 @@ func (m *Model) regularSnapshotHead(width int) []string {
 	out := []string{""}
 	if r.res.SnapshotsAt != nil {
 		out = append(out, m.line(detailMargin, kittui.StyleHint, t.Lookup(textBkrSnapAt, m.alertTime(*r.res.SnapshotsAt)), width))
-	}
-	if r.res.SnapshotsError != "" {
-		out = append(out, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textBkrSnapError, r.res.SnapshotsError), width)...)
-	}
-	if r.res.SnapshotsMore > 0 {
-		out = append(out, m.line(detailMargin, kittui.StyleWarn, t.Lookup(textBkrSnapMore, r.res.SnapshotsMore), width))
 	}
 	if r.read && r.err == nil {
 		out = append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBkrSettings), width)...)

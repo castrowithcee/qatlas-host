@@ -6,17 +6,18 @@
  Log • Zurück                          Aktionen • Hilfe 
   mail-relay                                           ▐
                                                        ▐
+╭─────────────────────────────────────────────────────╮▐
+│   ▾ ⚠ Gestoppt                                      │▐
+│     Gestoppt seit 10-29 16:40                       │▐
+│     Der Stack bleibt gestoppt: Commits, das         │▐
+│     Wartungsfenster und Updates lassen ihn aus. s   │▐
+│     in Deployment > Stacks startet ihn und hebt die │▐
+│     Markierung auf.                                 │▐
+╰─────────────────────────────────────────────────────╯▐
   Modus    manuell                                     ▐
   Zustand  gestoppt                                    ▐
   Befunde  keine                                       ▐
                                                        ▐
-╭─ Gestoppt ──────────────────────────────────────────╮▐
-│ Gestoppt seit 10-29 16:40                           │▐
-│ Der Stack bleibt gestoppt: Commits, das             │▐
-│ Wartungsfenster und Updates lassen ihn aus. s in    │▐
-│ Deployment > Stacks startet ihn und hebt die        │▐
-│ Markierung auf.                                     │▐
-╰─────────────────────────────────────────────────────╯▐
 ╭─ Image-Versionen ───────────────────────────────────╮▐
 │ RELAY_VERSION  example/relay                        │▐
 │   3.1  aktuell                                      │▐
@@ -37,11 +38,10 @@
 │ unter Deployment > Webhooks ein.                    │▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Freigaben ─────────────────────────────────────────╮▐
-│ Eine Freigabe gilt für den Benutzer und für jeden   │▐
+│ Eine Freigabe gilt für den Benutzer und für jeden   │▕
 │ Agenten, der unter seinem Konto arbeitet.           │▕
 │ Keine Freigaben für diesen Stack. z gibt eine       │▕
 │ Aktion darauf frei.                                 │▕
 ╰─────────────────────────────────────────────────────╯▕
 ╭─ Backups ───────────────────────────────────────────╮▕
 │ Keine Backups.                                      │▕
-╰─────────────────────────────────────────────────────╯▕

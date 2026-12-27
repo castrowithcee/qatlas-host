@@ -166,22 +166,20 @@ func (m *Model) selectedBackupTarget() (string, backuptarget.Target, bool) {
 // backupTargetsView draws the area: the state of the read and the list.
 func (m *Model) backupTargetsView(width, height int) string {
 	b, t := &m.bk, m.text
-	var head []string
-	switch {
-	case b.err != nil:
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textBkUnread, kittui.Escape(b.err.Error())), width)...)
-	case !b.read:
-		head = append(head, m.line(detailMargin, kittui.StyleHint, t.Lookup(textBkReading), width))
-	}
-	head = append(head, "")
-	head = append(head, m.keptKeysHint(width)...)
-	head = head[:min(len(head), max(height-minListRows, 0))]
 	l := m.backupList()
-	if l == nil {
-		return strings.Join(head, "\n")
-	}
-	l.SetFocused(m.focus() == kittui.ZoneRows)
-	return strings.Join(append(head, m.listView(l, width, max(height-len(head), 1), len(head))), "\n")
+	return m.cardsOver(l, m.targetsCards(), width, height, func(height int) string {
+		var head []string
+		if b.err == nil && !b.read {
+			head = append(head, m.line(detailMargin, kittui.StyleHint, t.Lookup(textBkReading), width))
+		}
+		head = append(head, "")
+		head = head[:min(len(head), max(height-minListRows, 0))]
+		if l == nil {
+			return strings.Join(head, "\n")
+		}
+		l.SetFocused(m.focus() == kittui.ZoneRows && !m.markedCard())
+		return strings.Join(append(head, m.listView(l, width, max(height-len(head), 1), len(head))), "\n")
+	})
 }
 
 // backupTargetsKey moves through the list; up from its first row and esc lead to the tab line.

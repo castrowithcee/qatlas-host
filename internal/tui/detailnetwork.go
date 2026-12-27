@@ -88,9 +88,6 @@ func (m *Model) networkLines(width int) []string {
 	if res.File != "" {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textNetPath, res.File), width)...)
 	}
-	if res.Problem != "" {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textNetProblem, res.Problem), width)...)
-	}
 	if res.Note != "" {
 		out = append(out, hint(res.Note)...)
 	}

@@ -3,9 +3,12 @@
    Overview  (Proposals (3))                                                    
 ────────────────────────────────────────────────────────────────────────────────
  approve • reject • filter • details • search • tick • back      actions • help 
-  The deploy service rootless:alice does not answer, its proposals are missing: 
-  no answer                                                                     
-                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Not every service gives its proposals.                                 │
+│     The deploy service rootless:alice does not answer, its proposals are     │
+│     missing: no answer                                                       │
+│     [ reload (R) ]                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
       AREA                 KIND        FROM  REASON        EXPIRES     STATE    
       ───────────────────────────────────────────────────────────────────────── 
 > [ ] Host                 host chan…  ada   -             11-13 09:…  open     
@@ -13,9 +16,6 @@
   [ ] Host                 host chan…  ben   Cleo needs …  11-13 16:…  open     
   [ ] Host                 host chan…  ada   -             11-12 12:…  applied  
   [ ] Host                 host chan…  ben   -             11-11 08:…  rejected 
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 

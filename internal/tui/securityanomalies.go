@@ -156,9 +156,11 @@ func (m *Model) anomaliesView(width, height int) string {
 		}
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
-	note := m.anomalyNotes(width, height-minListRows)
-	view := m.listView(p.list, width, height-len(note), 0)
-	return strings.Join(append([]string{view}, note...), "\n")
+	return m.cardsOver(p.list, m.checkCards(), width, height, func(height int) string {
+		note := m.anomalyNotes(width, height-minListRows)
+		view := m.listView(p.list, width, height-len(note), 0)
+		return strings.Join(append([]string{view}, note...), "\n")
+	})
 }
 
 // anomalyNotes are the lines under the list in at most room lines: the comparison of the program files stays longest,

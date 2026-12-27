@@ -105,7 +105,7 @@ func controlRouteEnglish() map[kittui.TextID]string {
 		textCtlWhyBoth:           "Both ways failed: there is no direct connection, and",
 		textCtlRelaySaid:         "qrelay said: %s",
 		textCtlNextRelayMissing:  "Install qrelay on this computer and set up its client, then press {reload}.",
-		textCtlNextRelayDenied:   "The host service connects as the user qhost: add it to the group qrelay-users with 'sudo usermod -aG qrelay-users qhost', assign the right with 'sudo qrelay right assign', run 'sudo systemctl restart qhost', then press {reload}.",
+		textCtlNextRelayDenied:   "The host service connects as the user qhost, which may not use qrelay, and Qatlas Host cannot grant that from here. An administrator of this server puts the user into the group of qrelay, assigns the right and restarts the host service. Then press {reload}.",
 		textCtlNextRelayNotFound: "Check the service, person and machine with 'qrelay right list', correct them with {ctlroute}, then press {reload}.",
 		textCtlNextRelayDown:     "Check with 'qrelay status' that the client of qrelay runs on this computer and is connected and that the other host is on, then press {reload}.",
 	}
@@ -154,7 +154,7 @@ func controlRouteGerman() map[kittui.TextID]string {
 		textCtlWhyBoth:           "Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und",
 		textCtlRelaySaid:         "qrelay meldete: %s",
 		textCtlNextRelayMissing:  "Installiere qrelay auf diesem Rechner und richte seinen Client ein, dann drücke {reload}.",
-		textCtlNextRelayDenied:   "Der Host-Dienst verbindet als Benutzer qhost: Nimm ihn mit 'sudo usermod -aG qrelay-users qhost' in die Gruppe qrelay-users auf, ordne das Recht mit 'sudo qrelay right assign' zu, führe 'sudo systemctl restart qhost' aus, dann drücke {reload}.",
+		textCtlNextRelayDenied:   "Der Host-Dienst verbindet als Benutzer qhost, der qrelay nicht nutzen darf, und Qatlas Host kann das von hier aus nicht vergeben. Ein Administrator dieses Servers nimmt den Benutzer in die Gruppe von qrelay auf, ordnet das Recht zu und startet den Host-Dienst neu. Dann drücke {reload}.",
 		textCtlNextRelayNotFound: "Prüfe Dienst, Person und Rechner mit 'qrelay right list', korrigiere sie mit {ctlroute}, dann drücke {reload}.",
 		textCtlNextRelayDown:     "Prüfe mit 'qrelay status', dass der Client von qrelay auf diesem Rechner läuft und verbunden ist und dass der andere Host an ist, dann drücke {reload}.",
 	}

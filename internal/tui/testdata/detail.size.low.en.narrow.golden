@@ -4,6 +4,9 @@
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
  log • update • back                     actions • help 
+│ 20261016T031000Z-89abcdef                           │▕
+│   0 B  incomplete                                   │▕
+╰─────────────────────────────────────────────────────╯▕
 ╭─ Size ──────────────────────────────────────────────╮▕
 │ Data (data/): 12.0 MiB                              │▕
 │ Volume db: at least 2.0 GiB                         │▕
@@ -11,10 +14,7 @@
 │ count once per image                                │▕
 │ Last backup: 1.0 GiB                                │▕
 │ Next backup expected: 1.0 GiB (last backup)         │▕
-│ Free where backups are kept: 3.0 MiB                │▕
-│ Little space for the backup: less is free than the  │▕
-│ next backup is expected to need. The backup is not  │▕
-│ blocked.                                            │▐
+│ Free where backups are kept: 3.0 MiB                │▐
 │ Measured 10-30 14:30                                │▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Last runs ─────────────────────────────────────────╮▐

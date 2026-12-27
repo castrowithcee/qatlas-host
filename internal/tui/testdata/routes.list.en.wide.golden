@@ -3,6 +3,11 @@
 >  Recipes  (Routes)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  add route • remove route • menu • reload • quit • back                                                  actions • help 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Not every route could be read.                                                                                 │
+│     the stacks could not be read: no answer                                                                          │
+│     [ reload (R) ]                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   DOMAIN              GOES TO                               CERTIFICATE        STATE                                    
   ─────────────────────────────────────────────────────────────────────────────────────────                             
   app.example.org     service web of stack shop, port 8080  made by the proxy                                           
@@ -13,12 +18,7 @@
   wiki.example.org    labels of wiki/web                                       active                                   
                                                                                                                         
                                                                                                                         
-  the stacks could not be read: no answer                                                                               
   Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves them alone.                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

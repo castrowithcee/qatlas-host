@@ -347,7 +347,7 @@ VALUES_END
 	acc_cursor_to n8n
 	prev=$(newest_run n8n)
 	tui_send Enter
-	tui_wait 'Missing data directories' 15
+	tui_wait 'The stack is missing data directories' 15
 	tui_wait 'owner 1000:1000' 10
 	tui_send D
 	tui_wait 'Create data directories' 10

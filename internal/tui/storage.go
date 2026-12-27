@@ -197,17 +197,6 @@ func (m *Model) showStore(service string, st control.StorageInfo) {
 		on: map[kittui.ActionID]func() tea.Cmd{actStorageClean: func() tea.Cmd { cmd, _ := m.storageAction(actStorageClean); return cmd }}}
 }
 
-// storageHead names the services that could not be read.
-func (m *Model) storageHead(width int) []string {
-	var lines []string
-	for _, r := range m.set.stores {
-		if r.err != nil {
-			lines = append(lines, m.wrapped(2, kittui.StyleWarn, m.text.Lookup(textStorageUnread, m.serviceLabel(r.service), m.serviceText(r.err)), width)...)
-		}
-	}
-	return lines
-}
-
 // storageReady reports whether the page has read its stores, so that cleaning up is offered.
 func (m *Model) storageReady() bool { return m.set.storage.loaded && m.set.storage.err == nil }
 

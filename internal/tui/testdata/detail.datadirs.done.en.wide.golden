@@ -6,19 +6,19 @@
                                                                                                          actions • help 
   demo-stack                ╔═ Done ═══════════════════════════════════════════════════ × ═╗                           ▐
                             ║ Data directories created for the stack demo-stack.           ║                           ▐
-  mode      automatic       ║                                                              ║                           ▐
-  state     needs data dirs ║ created: data/db                                             ║                           ▐
-  findings  1 warning       ║ parent directories: data                                     ║                           ▐
-                            ║ already existing: data/files                                 ║                           ▕
-╭─ Missing data directories ║ run 20261031T100000Z-demo-stack started at commit            ║──────────────────────────╮▕
-│ data/db  owner 1000:1000  ║ 222222222222                                                 ║                          │▕
-│ data/files  owner 1000:100║                                                              ║                          │▕
-│ The stack waits until thes║                                                    > close < ║onfirm, then deploys the  │▕
-│ stack.                    ╚══════════════════════════════════════════════════════════════╝                          │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+╭───────────────────────────║                                                              ║──────────────────────────╮▐
+│   ▾ ⚠ The stack is missing║ created: data/db                                             ║                          │▐
+│     data/db  owner 1000:10║ parent directories: data                                     ║                          │▕
+│     data/files  owner 1000║ already existing: data/files                                 ║                          │▕
+│     The stack waits until ║ run 20261031T100000Z-demo-stack started at commit            ║ou confirm, then deploys  │▕
+│     the stack.            ║ 222222222222                                                 ║                          │▕
+│     [ create data director║                                                              ║                          │▕
+╰───────────────────────────║                                                    > close < ║──────────────────────────╯▕
+  mode      automatic       ╚══════════════════════════════════════════════════════════════╝                           ▕
+  state     needs data dirs                                                                                            ▕
+  findings  1 warning                                                                                                  ▕
+                                                                                                                       ▕
 ╭─ Image versions ────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
 │ APP_VERSION  example/app                                                                                            │▕
 │   1.4.2 -> 1.5.0  update available                                                                                  │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Containers ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ No containers of this stack. Deploying it creates them.                                                             │▕

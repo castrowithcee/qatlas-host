@@ -81,7 +81,12 @@ func (m *Model) foldRelease(section string) releaseBlock {
 // noteClick folds the version whose title line was clicked and marks it.
 func (m *Model) noteClick(res kittui.MouseResult) tea.Cmd {
 	m.setZone(kittui.ZoneDetail)
-	m.detail.marks.Click(res)
+	if m.detail.marks.Click(res) {
+		return nil
+	}
+	if id := m.cards.cards.Click(res); id != "" {
+		return m.actionClick(id)
+	}
 	return nil
 }
 
@@ -121,7 +126,7 @@ func (m *Model) noteHints() []kittui.Hint {
 		count += releaseCount(d.major)
 	}
 	var out []kittui.Hint
-	if count > 0 {
+	if count > 0 || d.marks.Len() > 0 {
 		out = append(out, kittui.Hint{Action: actEnter, Label: kittui.TextSectionsFold, Priority: 3})
 	}
 	if count > 1 {

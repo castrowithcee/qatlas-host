@@ -7,6 +7,8 @@ import (
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -196,37 +198,33 @@ func (m *Model) changesPageView(width, height int) string {
 	if c.read.loaded && c.lang != m.lang {
 		m.fillChangesPage()
 	}
-	var head []string
-	if c.ro.running {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleActive, t.Lookup(textChgUnderWay, m.rolloutLabel()), width)...)
-	}
-	if c.read.err != nil || !c.read.loaded {
-		head = append(head, m.partLines(c.read, width)...)
-	}
-	for _, p := range c.problems {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, p, width)...)
-	}
-	if c.truncated {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textChgCut), width)...)
-	}
-	head = head[:min(len(head), max(height-minChangeRows, 0))]
-	if c.list == nil || !c.read.loaded {
-		return strings.Join(head, "\n")
-	}
-	var foot []string
-	if room := height - len(head) - minChangeRows; room >= 3 {
-		foot = m.changePanel(width, room)
-	}
-	c.list.SetFocused(m.focus() == kittui.ZoneRows)
-	y, rows := len(head), max(height-len(head)-len(foot), 1)
-	view, targets := c.list.View(m.styles, width, rows)
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: rows}, list: c.list, targets: targets,
-		click: func(res kittui.MouseResult) tea.Cmd {
-			cmd := m.rowClick(c.list, res)
-			m.takeChangeTicks()
-			return cmd
-		}})
-	return strings.Join(append(append(head, view), foot...), "\n")
+	return m.cardsOver(c.list, m.changesPageCards(c), width, height, func(height int) string {
+		var head []string
+		if c.ro.running {
+			head = append(head, m.wrapped(detailMargin, kittui.StyleActive, t.Lookup(textChgUnderWay, m.rolloutLabel()), width)...)
+		}
+		if !c.read.loaded {
+			head = append(head, m.partLines(c.read, width)...)
+		}
+		head = head[:min(len(head), max(height-minChangeRows, 0))]
+		if c.list == nil || !c.read.loaded {
+			return strings.Join(head, "\n")
+		}
+		var foot []string
+		if room := height - len(head) - minChangeRows; room >= 3 {
+			foot = m.changePanel(width, room)
+		}
+		c.list.SetFocused(m.focus() == kittui.ZoneRows)
+		y, rows := len(head), max(height-len(head)-len(foot), 1)
+		view, targets := c.list.View(m.styles, width, rows)
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: rows}, list: c.list, targets: targets,
+			click: func(res kittui.MouseResult) tea.Cmd {
+				cmd := m.rowClick(c.list, res)
+				m.takeChangeTicks()
+				return cmd
+			}})
+		return strings.Join(append(append(head, view), foot...), "\n")
+	})
 }
 
 // changePanel says what a commit of the marked group does, or why it is not ready and where that is settled.
@@ -251,4 +249,16 @@ func (m *Model) changePanel(width, rows int) []string {
 		}
 		return append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(id), width)...)
 	})
+}
+
+// changesPageCards say what the page of the changes could not read or cuts.
+func (m *Model) changesPageCards(c *changesPage) []tuiparts.Card {
+	cards := m.readCards("changespage.read", c.read, textCardChanges)
+	if len(c.problems) > 0 {
+		cards = append(cards, reloadable(m.pageCard("changespage.problems", kittui.NoticeError, textCardChangesPart, strings.Join(c.problems, "\n"))))
+	}
+	if c.truncated {
+		cards = append(cards, offer(m.pageCard("changespage.cut", kittui.NoticeWarning, textCardListCut, m.text.Lookup(textChgCut)), m.changesPageHints(), actCommit))
+	}
+	return cards
 }

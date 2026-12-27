@@ -124,7 +124,7 @@ func TestSSHPortWaitingShowsTheTimeAndTheWayAndConfirmsWithTheOverview(t *testin
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
 	m, f := sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
 	s := flat(m.render())
-	for _, w := range []string{"change waits for confirmation", "Time left: 7 min left", "The move of SSH to port 40222 waits for your confirmation.",
+	for _, w := range []string{"change waits for confirmation", "Deadline: 7 min left.", "The move of SSH to port 40222 waits for your confirmation.",
 		"Open a new SSH login through port 40222, start Qatlas Host there", "confirm port change (n)", "firewall of your provider"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("page lacks %q:\n%s", w, s)

@@ -3,18 +3,18 @@
   ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
 ────────────────────────────────────────────────────────
  Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
-╭─ Backups ────────────────────────────────────────────╮
-│ Der Backup-Schalter dieses Hosts ist nicht nutzbar:  │
-│ the host backup file cannot be used: /etc/qhost-     │
-│ deploy/backup.json is malformed. Die Datei bleibt,   │
-│ wie sie ist. Behebe das oder lege sie beiseite.      │
+╭──────────────────────────────────────────────────────╮
+│   ▾ ✗ Der Backup-Schalter dieses Hosts ist nicht     │
+│       nutzbar.                                       │
+│     the host backup file cannot be used: /etc/qhost- │
+│     deploy/backup.json is malformed. Die Datei       │
+│     bleibt, wie sie ist. Behebe das oder lege sie    │
+│     beiseite.                                        │
+│     [ Neu laden (R) ]                                │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+╭─ Backups ────────────────────────────────────────────╮
+│ Die Wahl lässt sich hier nicht ändern.               │
+╰──────────────────────────────────────────────────────╯
                                                         
                                                         
                                                         

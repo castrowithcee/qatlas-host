@@ -132,27 +132,27 @@ func (m *Model) networkView(width, height int) string {
 func (m *Model) netShowView(width, height int) string {
 	p, t := &m.ts.nw, m.text
 	if !p.loaded {
-		line := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textNSReading), width)
 		if p.err != nil {
-			line = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, t.Lookup(textNSFailed, p.err.Error())), width)
+			return strings.Join(m.cardsAbove(nil, m.netCards(), nil, width, height), "\n")
 		}
-		return strings.Join(line[:min(len(line), height)], "\n")
+		return strings.Join(m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textNSReading), width), "\n")
 	}
+	return m.cardsOver(p.list, m.netCards(), width, height, func(height int) string { return m.netShowBody(width, height) })
+}
+
+func (m *Model) netShowBody(width, height int) string {
+	p := &m.ts.nw
 	if p.lang != m.lang {
 		m.fillNetDomains()
 	}
-	var stale []string
-	if p.err != nil {
-		stale = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textNSStale), width)
-	}
 	listHeight := min(max(len(p.rep.Domains)+3, 5), max(height/2, 5))
 	top := m.netShowPanels(width)
-	room := max(height-listHeight-len(stale), 0)
+	room := max(height-listHeight, 0)
 	top = top[:min(len(top), room)]
 	if p.list != nil {
 		p.list.SetFocused(m.focus() == kittui.ZoneRows)
 	}
-	lines := append(append(stale, top...), m.listView(p.list, width, listHeight, len(stale)+len(top)))
+	lines := append(top, m.listView(p.list, width, listHeight, len(top)))
 	return strings.Join(lines[:min(len(lines), max(height, 1))], "\n")
 }
 
@@ -201,7 +201,7 @@ func (m *Model) netPublicPanel(width int) []string {
 	if p.Enabled {
 		switch {
 		case p.Err != "":
-			body, style = t.Lookup(textNSPublicFailed, p.URL, p.Err), kittui.StyleWarn
+			body = t.Lookup(textCardNotRead)
 		default:
 			body = t.Lookup(textNSPublicOn, p.Addr.String(), p.URL)
 		}

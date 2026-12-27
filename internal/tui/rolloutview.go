@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"slices"
 	"strings"
 	"unicode"
@@ -158,7 +159,8 @@ func (m *Model) rolloutView(r *changeRollout, width, height int) string {
 	}
 	head := []string{"  " + m.styles.TitleLine(t.Lookup(textTitleRollout), state, max(width-2, 1)), ""}
 	if r.problem != "" {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, r.problem, width)...)
+		c := m.pageCard("rollout.problem", kittui.NoticeError, textCardRollout, r.problem)
+		head = append(m.cardsAbove(nil, []tuiparts.Card{c}, nil, width, max(height-minProgressLog, 0)), head...)
 	}
 	foot := m.rolloutPanel(r, width)
 	rows := len(r.rows) + listHead

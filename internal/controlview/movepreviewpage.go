@@ -115,9 +115,7 @@ func (m *View) previewLines(width int) []string {
 	out := m.moveTitle(t.Lookup(textMovePreviewTitle, len(u.ticked), kittui.Escape(u.source), kittui.Escape(u.target)), width)
 	switch {
 	case u.err != nil:
-		why, next := m.ctlFailure(u.err)
-		out = m.say(out, detailMargin, kittui.StyleFail, why, width)
-		return m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textCtlNextStep, next), width)
+		return out
 	case u.preview == nil:
 		return m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textMoveComparing), width)
 	}

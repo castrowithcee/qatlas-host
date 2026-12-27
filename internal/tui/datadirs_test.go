@@ -48,7 +48,7 @@ func TestDataDirFindingIsShownInTheDetailWithTheAction(t *testing.T) {
 	m, _ := dataDirModel(t, dataDirBackend(), 0)
 	contains(t, m, "no dirs")
 	send(m, "enter")
-	contains(t, m, "Missing data directories", "data/db  owner 1000:1000", "data/files", "D creates them", "create data directories")
+	contains(t, m, "The stack is missing data directories.", "data/db  owner 1000:1000", "data/files", "D creates them", "create data directories")
 }
 
 func TestDataDirActionIsAbsentWithoutTheFinding(t *testing.T) {

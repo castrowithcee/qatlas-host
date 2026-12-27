@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"maps"
 	"strings"
 	"testing"
 	"time"
@@ -11,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // openCards unfolds every card of the page drawn last.
@@ -151,7 +153,7 @@ func TestCardsOfAPageOfTextScrollWithItAndFoldWithTheKeys(t *testing.T) {
 }
 
 func TestEveryCardTextIsInBothLanguagesWithoutSemicolonOrCommand(t *testing.T) {
-	for id, pair := range cardTexts {
+	for id, pair := range joinPairs(cardTexts, pageCardTexts) {
 		for i, text := range pair {
 			if text == "" || strings.Contains(text, ";") || strings.Contains(text, "systemctl") || strings.Contains(text, "sudo qhost") || !strings.HasSuffix(text, ".") {
 				t.Errorf("%s in language %d: %q", id, i, text)
@@ -197,4 +199,12 @@ func TestGoldenSecuritySSHPortWaits(t *testing.T) {
 		m.root = f.hook()
 		send(m, "tab:security/ssh", "R")
 	})
+}
+
+func joinPairs(sets ...map[kittui.TextID]tuiparts.Pair) map[kittui.TextID]tuiparts.Pair {
+	all := map[kittui.TextID]tuiparts.Pair{}
+	for _, set := range sets {
+		maps.Copy(all, set)
+	}
+	return all
 }

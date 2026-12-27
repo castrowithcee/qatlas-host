@@ -54,7 +54,7 @@ func securitySSHPortEnglish() map[kittui.TextID]string {
 		textSecPortIdle: "Moving SSH to another port keeps bots that try port 22 away. Steps: 1. Qatlas Host opens the new port in the firewall where it leads ufw or firewalld. " +
 			"2. Qatlas Host lets SSH listen on the old and the new port, checks the settings and takes the change back by itself after %s unless you confirm. " +
 			"3. You log in anew through the new port and confirm there. 4. Qatlas Host lets SSH listen on the new port only and closes the old port in the firewall. Open sessions stay open.",
-		textSecPortLeft:      "Time left: %s",
+		textSecPortLeft:      "Deadline: %s.",
 		textSecPortElsewhere: "SSH listens on several ports and no change waits for a confirmation. To finish the move, open Qatlas Host in an SSH login that came in on the new port: this page then offers the last step.",
 		textSecPortProvider:  hostchange.SSHPortProviderNote.EN,
 		textSecPortForeignFW: hostchange.SSHPortForeignFirewallNote.EN,
@@ -95,7 +95,7 @@ func securitySSHPortGerman() map[kittui.TextID]string {
 		textSecPortIdle: "Ein anderer Port für SSH hält Bots fern, die Port 22 probieren. Schritte: 1. Qatlas Host gibt den neuen Port in der Firewall frei, wo es ufw oder firewalld führt. " +
 			"2. Qatlas Host lässt SSH auf dem alten und dem neuen Port lauschen, prüft die Einstellungen und nimmt die Änderung nach %s von selbst zurück, wenn du nicht bestätigst. " +
 			"3. Du meldest dich neu über den neuen Port an und bestätigst dort. 4. Qatlas Host lässt SSH nur noch auf dem neuen Port lauschen und schließt den alten Port in der Firewall. Offene Sitzungen bleiben offen.",
-		textSecPortLeft:      "Restzeit: %s",
+		textSecPortLeft:      "Frist: %s.",
 		textSecPortElsewhere: "SSH lauscht auf mehreren Ports, und keine Änderung wartet auf Bestätigung. Öffne zum Abschließen Qatlas Host in einer SSH-Anmeldung über den neuen Port: Diese Seite bietet dort den letzten Schritt an.",
 		textSecPortProvider:  hostchange.SSHPortProviderNote.DE,
 		textSecPortForeignFW: hostchange.SSHPortForeignFirewallNote.DE,
