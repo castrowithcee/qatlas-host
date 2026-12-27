@@ -318,11 +318,13 @@ var entries = []Entry{
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("security.read", ClassRead, "Read the anomalies the security watch of the host service found, newest first (limit 1 to 1000, default 200): "+
 		"login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened, each with time, account, address, detail "+
-		"(key fingerprint, or protocol and port) and count. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
+		"(key fingerprint, or protocol and port) and count. Also lists the open suspicions of a break-in (a successful login after many failed ones or a ban), each with its ID and reason. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
 		object(nil, props{"limit": integer()}), "host security show"),
 	hostCmd("security.known", ClassChange, "Mark a client address as a known origin of SSH logins, so that a login from it is no longer a new origin. "+
 		"Only the host service writes the list of known origins.",
 		object([]string{"address"}, props{"address": str()}), "host security known"),
+	hostCmd("security.clear", ClassChange, "Clear an open suspicion of a break-in, named by its ID from security.read, with the reason why it is resolved.",
+		object([]string{"id", "reason"}, props{"id": integer(), "reason": str()}), "host security clear"),
 	hostCmd("backup.read", ClassRead, "Read the regular backup of the host: whether it is switched on, its target, the result of its last run (time, duration, "+
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
