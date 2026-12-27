@@ -4,8 +4,6 @@ import (
 	"context"
 	"os"
 	"os/signal"
-	"os/user"
-	"strconv"
 	"syscall"
 
 	"github.com/spf13/cobra"
@@ -14,7 +12,6 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
-	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -46,11 +43,7 @@ func newProgramCheckCommand() *cobra.Command {
 			if err := requireRoot(programCheckCommand); err != nil {
 				return err
 			}
-			group, err := user.LookupGroup(control.HostEndpoint().Group)
-			if err != nil {
-				return err
-			}
-			gid, err := strconv.Atoi(group.Gid)
+			gid, err := hostGroup()
 			if err != nil {
 				return err
 			}
@@ -89,7 +82,7 @@ func newHostSecurityCheckCommand(program *cobracli.Program) *cobra.Command {
 				return err
 			}
 			_, env := programCheckHost()
-			state, err := programcheck.Start(c.Context(), func(ctx context.Context, args ...string) ([]byte, error) { return env.Run(ctx, "systemctl", args...) })
+			state, err := programcheck.Start(c.Context(), func(ctx context.Context, args ...string) ([]byte, error) { return env.Run(ctx, "systemctl", args...) }, programcheck.ServiceUnit)
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the comparison of the installed programs was not started: " + err.Error(), Cause: err,
 					NextStep: "Run 'sudo qhost doctor' if the unit is missing, or read 'systemctl status " + programcheck.ServiceUnit + "'."}
@@ -104,14 +97,18 @@ func newHostSecurityCheckCommand(program *cobracli.Program) *cobra.Command {
 // rescheduleProgramCheck moves the timer of the comparison of the installed programs to its time in s; without the timer
 // nothing changes.
 func rescheduleProgramCheck(ctx context.Context, s schedule.Schedule) (attempted bool, err error) {
+	return retime(ctx, s, programcheck.TimerPath, programcheck.TimerUnit, deploysetup.ProgramCheckTimer)
+}
+
+// retime moves the timer at path, whose content comes from the schedule, and does nothing without it.
+func retime(ctx context.Context, s schedule.Schedule, path, unit string, timer func(schedule.Schedule) (content, calendar string, err error)) (attempted bool, err error) {
 	root, env := programCheckHost()
-	path := root + programcheck.TimerPath
-	if _, err := os.Lstat(path); err != nil {
+	if _, err := os.Lstat(root + path); err != nil {
 		return false, nil
 	}
-	content, calendar, err := deploysetup.ProgramCheckTimer(s)
+	content, calendar, err := timer(s)
 	if err != nil {
 		return false, err
 	}
-	return true, hostchange.Retime(ctx, env, path, content, programcheck.TimerUnit, calendar)
+	return true, hostchange.Retime(ctx, env, root+path, content, unit, calendar)
 }

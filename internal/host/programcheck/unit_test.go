@@ -26,7 +26,7 @@ func TestStartAsksOnlyWhenNoRunIsThere(t *testing.T) {
 		got, err := Start(context.Background(), func(_ context.Context, args ...string) ([]byte, error) {
 			asked = append(asked, strings.Join(args, " "))
 			return []byte(tc.show), nil
-		})
+		}, ServiceUnit)
 		if got != tc.want || (err != nil) != tc.fails || slices.Contains(asked, "start --no-block -- "+ServiceUnit) != tc.started {
 			t.Errorf("%s: %q, %v, asked %q", name, got, err, asked)
 		}

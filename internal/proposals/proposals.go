@@ -36,9 +36,10 @@ const (
 	maxTextChars = 300
 	// recordSchema is the format number of a proposal file. Format 2 adds the reason of a proposal and lets a
 	// stack-settings proposal name only the sections it changes, format 3 adds the control station that submitted a
-	// proposal, format 4 adds the outcome of the run of a profile, format 5 the rest of a profile that an order assigned.
-	// Only a record with one is written as 4 or 5, so every other one stays readable for a program of format 3.
-	recordSchema = 5
+	// proposal, format 4 adds the outcome of the run of a profile, format 5 the rest of a profile that an order assigned,
+	// format 6 the origin of a proposal of qhost itself. Only a record with one is written as 4 to 6, so every other one
+	// stays readable for a program of format 3.
+	recordSchema = 6
 )
 
 // prefixRe is the form of an id prefix: lower-case letters and a dash.
@@ -61,10 +62,13 @@ type record struct {
 	SubmitterUID  uint32          `json:"submitter_uid"`
 	SubmitterName string          `json:"submitter_name"`
 	// Station is the id of the control station that submitted the proposal, StationEnded that its coupling ended.
-	Station      string    `json:"station,omitempty"`
-	StationEnded bool      `json:"station_ended,omitempty"`
-	Submitted    time.Time `json:"submitted"`
-	State        string    `json:"state"`
+	Station      string `json:"station,omitempty"`
+	StationEnded bool   `json:"station_ended,omitempty"`
+	// Origin and Suspicion are those of control.ProposalInfo.
+	Origin    string    `json:"origin,omitempty"`
+	Suspicion int64     `json:"suspicion,omitempty"`
+	Submitted time.Time `json:"submitted"`
+	State     string    `json:"state"`
 	// Decided is when the approval was accepted or the proposal was rejected; Message is the reason or failure.
 	Decided time.Time `json:"decided,omitzero"`
 	Message string    `json:"message,omitempty"`
@@ -216,7 +220,8 @@ func (s *Store) Submit(ctx context.Context, raw json.RawMessage) (any, error) {
 }
 
 // newRecord checks and normalizes a submission and returns the record to store, without an id. The reason is
-// cut and cleaned like every text of others. The fingerprint covers it and the control station only when they are set.
+// cut and cleaned like every text of others. The fingerprint covers it, the control station and the origin only when they
+// are set.
 func (s *Store) newRecord(ctx context.Context, by Submitter, a control.ProposalSubmitArgs) (record, error) {
 	if utf8.RuneCountInString(a.Reason) > control.ProposalMaxReasonChars {
 		return record{}, Invalid("the reason may hold at most %d characters", control.ProposalMaxReasonChars)
@@ -230,28 +235,31 @@ func (s *Store) newRecord(ctx context.Context, by Submitter, a control.ProposalS
 	if err != nil {
 		return record{}, err
 	}
-	fp, err := fingerprint(a.Kind, data, reason, by.Station)
-	if err != nil {
-		return record{}, err
+	rec := record{Kind: a.Kind, Content: data, Reason: reason, SubmitterUID: by.UID, SubmitterName: s.userName(by.UID),
+		Station: by.Station, Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}
+	if by.Qhost {
+		rec.SubmitterName, rec.Origin, rec.Suspicion = control.ProposalQhostName, control.ProposalOriginQhost, by.Suspicion
 	}
-	return record{Kind: a.Kind, Content: data, Reason: reason, Fingerprint: fp, SubmitterUID: by.UID,
-		SubmitterName: s.userName(by.UID), Station: by.Station, Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}, nil
+	rec.Fingerprint, err = fingerprint(rec.Kind, data, reason, rec.Station, rec.Origin, rec.Suspicion)
+	return rec, err
 }
 
 // fingerprint covers what a person decides about.
-func fingerprint(kind string, content json.RawMessage, reason, station string) (string, error) {
+func fingerprint(kind string, content json.RawMessage, reason, station, origin string, suspicion int64) (string, error) {
 	return approval.Fingerprint(fingerprintLabel, struct {
-		Kind    string          `json:"kind"`
-		Content json.RawMessage `json:"content"`
-		Reason  string          `json:"reason,omitempty"`
-		Station string          `json:"station,omitempty"`
-	}{kind, content, reason, station})
+		Kind      string          `json:"kind"`
+		Content   json.RawMessage `json:"content"`
+		Reason    string          `json:"reason,omitempty"`
+		Station   string          `json:"station,omitempty"`
+		Origin    string          `json:"origin,omitempty"`
+		Suspicion int64           `json:"suspicion,omitempty"`
+	}{kind, content, reason, station, origin, suspicion})
 }
 
-// Bound reports whether the fingerprint of p is that of the very content, reason and control station p shows. A reader
+// Bound reports whether the fingerprint of p is that of the very content, reason, control station and origin p shows. A reader
 // that checks it need not trust the service that a later read of the same fingerprint holds the same change.
 func Bound(p control.ProposalShowResult) bool {
-	fp, err := fingerprint(p.Kind, p.Content, p.Reason, p.Station)
+	fp, err := fingerprint(p.Kind, p.Content, p.Reason, p.Station, p.Origin, p.Suspicion)
 	return err == nil && fp == p.Fingerprint
 }
 
@@ -386,6 +394,8 @@ func (s *Store) Result(_ context.Context, raw json.RawMessage) (any, error) {
 	switch {
 	case a.Applied:
 		rec.State, rec.Message, rec.Outcome = control.ProposalApplied, "", a.Profile
+	case a.Moot:
+		rec.State, rec.Message = control.ProposalWithdrawn, Printable(a.Message)
 	case a.Retry:
 		// A refusal that may pass later: the proposal is open again, with the reason as its note.
 		rec.State, rec.Decided, rec.Message = control.ProposalOpen, time.Time{}, Printable(a.Message)
@@ -443,7 +453,7 @@ func (s *Store) info(r record) control.ProposalInfo {
 		msg = "the approval did not finish"
 	}
 	return control.ProposalInfo{ID: r.ID, Kind: r.Kind, State: st, Fingerprint: r.Fingerprint,
-		SubmitterUID: r.SubmitterUID, SubmitterName: Printable(r.SubmitterName), Station: r.Station, Submitted: r.Submitted,
+		SubmitterUID: r.SubmitterUID, SubmitterName: Printable(r.SubmitterName), Station: r.Station, Origin: r.Origin, Suspicion: r.Suspicion, Submitted: r.Submitted,
 		Expires: r.Submitted.Add(control.ProposalLifetime), Reason: printable(r.Reason, control.ProposalMaxReasonChars), Message: msg}
 }
 

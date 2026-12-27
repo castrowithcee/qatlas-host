@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 )
 
@@ -22,6 +23,8 @@ type Helper struct {
 	Host *hostadmin.Host
 	// Journal reads the entries of sshd from the system journal.
 	Journal Journal
+	// Sessions lists the sessions of systemd-logind; nil leaves the logins without one.
+	Sessions func(ctx context.Context) ([]loginsession.Session, error)
 	// KernelJournal reads the messages of the kernel from the system journal.
 	KernelJournal Journal
 	// Fail2ban runs fail2ban-client, whose socket only root may open.
@@ -50,6 +53,9 @@ type Helper struct {
 // New returns a Helper for the real host that logs to log and serves root and the users in allowed.
 func New(log io.Writer, allowed ...uint32) *Helper {
 	return &Helper{Host: hostadmin.NewHost(true), Journal: ReadJournal, KernelJournal: ReadKernelJournal, Fail2ban: ReadFail2ban, Now: time.Now, Log: log,
+		Sessions: func(ctx context.Context) ([]loginsession.Session, error) {
+			return loginsession.List(ctx, loginsession.System)
+		},
 		Restrict: RestrictCapabilities, Peer: PeerUID, Allowed: allowed}
 }
 
@@ -57,6 +63,7 @@ type task func(h *Helper, ctx context.Context, args json.RawMessage) (any, error
 
 // tasks is the fixed list of the helper.
 var tasks = map[string]task{
+	TaskAdmins:       (*Helper).admins,
 	TaskAuthEvents:   (*Helper).authEvents,
 	TaskFail2banBans: (*Helper).fail2banBans,
 	TaskOOMEvents:    (*Helper).oomEvents,

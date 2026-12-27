@@ -15,11 +15,13 @@ func securityRows(res control.HostSecurityResult) []output.Row {
 	for _, x := range res.Suspicions {
 		rows = append(rows, output.Row{"id": x.ID, "time": x.Time.UTC().Format(time.RFC3339), "kind": "break-in-suspicion",
 			"user": x.User, "address": x.Address, "detail": x.Reason, "count": x.Failures, "known": false})
+		rows = append(rows, countermeasureRows(x)...)
 	}
 	for _, x := range res.Findings {
 		rows = append(rows, findingRow(x))
 	}
 	rows = append(rows, programRows(res)...)
+	rows = append(rows, fileRows(res)...)
 	for _, a := range res.Anomalies {
 		rows = append(rows, output.Row{"id": a.ID, "time": a.Time.UTC().Format(time.RFC3339), "kind": a.Kind, "user": a.User,
 			"address": a.Address, "detail": a.Detail, "count": a.Count, "known": a.Known})

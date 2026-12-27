@@ -186,24 +186,26 @@ const (
 	textLastAdmin     kittui.TextID = "host.lastadmin"
 	textNoKeys        kittui.TextID = "host.nokeys"
 
-	textTitleHostChange                = tuiparts.TextTitleHostChange
-	textTitleHostResult                = tuiparts.TextTitleHostResult
-	textAnswerRunChange  kittui.TextID = "answer.runchange"
-	textHostReversible   kittui.TextID = "host.reversible"
-	textHostIrreversible kittui.TextID = "host.irreversible"
-	textHostDone         kittui.TextID = "host.done"
-	textHostDoneUndo     kittui.TextID = "host.doneundo"
-	textHostDoneFinal    kittui.TextID = "host.donefinal"
-	textHostRefused      kittui.TextID = "host.refused"
-	textHostRefusedNote  kittui.TextID = "host.refusednote"
-	textHostRestored     kittui.TextID = "host.restored"
-	textHostRestoredNote kittui.TextID = "host.restorednote"
-	textHostFailed       kittui.TextID = "host.failed"
-	textHostFailedNote   kittui.TextID = "host.failednote"
-	textHostCheckPassed  kittui.TextID = "host.checkpassed"
-	textHostCheckFailed  kittui.TextID = "host.checkfailed"
-	textHostAuditWarning kittui.TextID = "host.auditwarning"
-	textHostRegroup      kittui.TextID = "host.regroup"
+	textTitleHostChange                 = tuiparts.TextTitleHostChange
+	textTitleHostResult                 = tuiparts.TextTitleHostResult
+	textAnswerRunChange   kittui.TextID = "answer.runchange"
+	textHostReversible    kittui.TextID = "host.reversible"
+	textHostIrreversible  kittui.TextID = "host.irreversible"
+	textHostDone          kittui.TextID = "host.done"
+	textHostDoneUndo      kittui.TextID = "host.doneundo"
+	textHostDoneFinal     kittui.TextID = "host.donefinal"
+	textHostRefused       kittui.TextID = "host.refused"
+	textHostRefusedNote   kittui.TextID = "host.refusednote"
+	textHostRestored      kittui.TextID = "host.restored"
+	textHostRestoredNote  kittui.TextID = "host.restorednote"
+	textHostUnchanged     kittui.TextID = "host.unchanged"
+	textHostUnchangedNote kittui.TextID = "host.unchangednote"
+	textHostFailed        kittui.TextID = "host.failed"
+	textHostFailedNote    kittui.TextID = "host.failednote"
+	textHostCheckPassed   kittui.TextID = "host.checkpassed"
+	textHostCheckFailed   kittui.TextID = "host.checkfailed"
+	textHostAuditWarning  kittui.TextID = "host.auditwarning"
+	textHostRegroup       kittui.TextID = "host.regroup"
 
 	textHostChangeFailed     kittui.TextID = "host.changefailed"
 	textHostReadFailed       kittui.TextID = "host.readfailed"
@@ -397,22 +399,24 @@ func systemEnglish() map[kittui.TextID]string {
 		textLastAdmin:     "%s is the last administrator with access to Qatlas Host and stays one. First make another user an administrator in Host › Users.",
 		textNoKeys:        "%s has no SSH key.",
 
-		textAnswerRunChange:  "yes, with sudo",
-		textHostReversible:   "Runs with sudo, goes into the journal and can be undone.",
-		textHostIrreversible: "Runs with sudo. This cannot be undone.",
-		textHostDone:         "Done: %s",
-		textHostDoneUndo:     "Journal entry %s. Host > Changes takes it back.",
-		textHostDoneFinal:    "This change cannot be undone.",
-		textHostRefused:      "Not changed: %s",
-		textHostRefusedNote:  "A rule of the host refused this change before anything was done.",
-		textHostRestored:     "Failed, previous state restored: %s",
-		textHostRestoredNote: "The change or its check failed and the previous state is back.",
-		textHostFailed:       "Failed: %s",
-		textHostFailedNote:   "The change did not succeed. Read sudo qhost host journal for what ran.",
-		textHostCheckPassed:  "Check: passed.",
-		textHostCheckFailed:  "Check failed: %s",
-		textHostAuditWarning: "Warning: %s",
-		textHostRegroup:      "This session does not have the group qhost yet. Start qhost tui again to use it.",
+		textAnswerRunChange:   "yes, with sudo",
+		textHostReversible:    "Runs with sudo, goes into the journal and can be undone.",
+		textHostIrreversible:  "Runs with sudo. This cannot be undone.",
+		textHostDone:          "Done: %s",
+		textHostDoneUndo:      "Journal entry %s. Host > Changes takes it back.",
+		textHostDoneFinal:     "This change cannot be undone.",
+		textHostRefused:       "Not changed: %s",
+		textHostRefusedNote:   "A rule of the host refused this change before anything was done.",
+		textHostRestored:      "Failed, previous state restored: %s",
+		textHostRestoredNote:  "The change or its check failed and the previous state is back.",
+		textHostUnchanged:     "Nothing left to change: %s",
+		textHostUnchangedNote: "This is already the case, so nothing was changed.",
+		textHostFailed:        "Failed: %s",
+		textHostFailedNote:    "The change did not succeed. Read sudo qhost host journal for what ran.",
+		textHostCheckPassed:   "Check: passed.",
+		textHostCheckFailed:   "Check failed: %s",
+		textHostAuditWarning:  "Warning: %s",
+		textHostRegroup:       "This session does not have the group qhost yet. Start qhost tui again to use it.",
 
 		textHostChangeFailed:     "The host was not changed as asked",
 		textHostReadFailed:       "Reading as root failed",
@@ -607,22 +611,24 @@ func systemGerman() map[kittui.TextID]string {
 		textLastAdmin:     "%s ist der letzte Administrator mit Zugang zu Qatlas Host und bleibt es. Mach zuerst einen anderen Benutzer unter Host › Benutzer zum Administrator.",
 		textNoKeys:        "%s hat keinen SSH-Schlüssel.",
 
-		textAnswerRunChange:  "ja, mit sudo",
-		textHostReversible:   "Läuft mit sudo, steht im Journal und lässt sich rückgängig machen.",
-		textHostIrreversible: "Läuft mit sudo. Das lässt sich nicht rückgängig machen.",
-		textHostDone:         "Erledigt: %s",
-		textHostDoneUndo:     "Journaleintrag %s. Host > Änderungen nimmt ihn zurück.",
-		textHostDoneFinal:    "Diese Änderung lässt sich nicht rückgängig machen.",
-		textHostRefused:      "Nicht geändert: %s",
-		textHostRefusedNote:  "Eine Regel des Hosts hat die Änderung abgelehnt, bevor etwas geschah.",
-		textHostRestored:     "Fehlgeschlagen, vorheriger Zustand zurückgestellt: %s",
-		textHostRestoredNote: "Die Änderung oder ihre Prüfung ist fehlgeschlagen, der vorherige Zustand ist wieder da.",
-		textHostFailed:       "Fehlgeschlagen: %s",
-		textHostFailedNote:   "Die Änderung ist nicht gelungen. sudo qhost host journal zeigt, was lief.",
-		textHostCheckPassed:  "Prüfung: bestanden.",
-		textHostCheckFailed:  "Prüfung fehlgeschlagen: %s",
-		textHostAuditWarning: "Warnung: %s",
-		textHostRegroup:      "Dieser Sitzung fehlt die Gruppe qhost noch. Starte qhost tui neu, um sie zu nutzen.",
+		textAnswerRunChange:   "ja, mit sudo",
+		textHostReversible:    "Läuft mit sudo, steht im Journal und lässt sich rückgängig machen.",
+		textHostIrreversible:  "Läuft mit sudo. Das lässt sich nicht rückgängig machen.",
+		textHostDone:          "Erledigt: %s",
+		textHostDoneUndo:      "Journaleintrag %s. Host > Änderungen nimmt ihn zurück.",
+		textHostDoneFinal:     "Diese Änderung lässt sich nicht rückgängig machen.",
+		textHostRefused:       "Nicht geändert: %s",
+		textHostRefusedNote:   "Eine Regel des Hosts hat die Änderung abgelehnt, bevor etwas geschah.",
+		textHostRestored:      "Fehlgeschlagen, vorheriger Zustand zurückgestellt: %s",
+		textHostRestoredNote:  "Die Änderung oder ihre Prüfung ist fehlgeschlagen, der vorherige Zustand ist wieder da.",
+		textHostUnchanged:     "Nichts mehr zu ändern: %s",
+		textHostUnchangedNote: "Das ist bereits so, darum wurde nichts geändert.",
+		textHostFailed:        "Fehlgeschlagen: %s",
+		textHostFailedNote:    "Die Änderung ist nicht gelungen. sudo qhost host journal zeigt, was lief.",
+		textHostCheckPassed:   "Prüfung: bestanden.",
+		textHostCheckFailed:   "Prüfung fehlgeschlagen: %s",
+		textHostAuditWarning:  "Warnung: %s",
+		textHostRegroup:       "Dieser Sitzung fehlt die Gruppe qhost noch. Starte qhost tui neu, um sie zu nutzen.",
 
 		textHostChangeFailed:     "Der Host wurde nicht wie gewünscht geändert",
 		textHostReadFailed:       "Lesen als root fehlgeschlagen",

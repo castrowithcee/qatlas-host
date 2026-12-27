@@ -93,6 +93,11 @@ func hostDialogCases() []screenCase {
 		{id: "title:title.anoclear", window: true, open: anomaliesOpen("down", "x")},
 		{id: "title:title.anoaccept", window: true, open: anomaliesOpen("down", "down", "down", "M")},
 		{id: "title:title.anocheck", window: true, open: anomaliesOpen("G")},
+		{id: "title:title.anofiles", window: true, open: func(t *testing.T, m *Model) {
+			personHost(m)
+			m.hostProps = demoFiles(t)
+			send(m, "tab:security/anomalies", "F")
+		}},
 	}
 }
 
@@ -177,7 +182,11 @@ func withWatch(cases []screenCase) []screenCase {
 	for i := range cases {
 		switch cases[i].id {
 		case "security/anomalies":
-			cases[i].open = anomaliesOpen()
+			cases[i].open = func(t *testing.T, m *Model) {
+				personHost(m)
+				m.hostProps = demoMeasures(t)
+				send(m, "tab:security/anomalies")
+			}
 		case "overview/overview":
 			cases[i].open = func(t *testing.T, m *Model) {
 				personHost(m)

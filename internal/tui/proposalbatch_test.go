@@ -224,3 +224,41 @@ func TestGoldenBatch(t *testing.T) {
 		}
 	}
 }
+
+// The countermeasures of a suspicion run so that the login ends last, whatever the order of the list, and one that has
+// nothing left to change does not stop the others.
+func TestBatchEndsTheSessionLastAndGoesOnWhenNothingIsLeftToChange(t *testing.T) {
+	h := demoHostProposals(t)
+	demo := h.list[0]
+	h.list = nil
+	for i, c := range []control.ProposalHostChange{
+		{Action: hostchange.ActionSessionEnd, Args: []string{"demo", "42", "2030-01-02T03:04:05Z"}},
+		{Action: hostchange.ActionAddressBlock, Args: []string{"192.0.2.50", "24h"}},
+		{Action: hostchange.ActionUserLock, Args: []string{"demo"}},
+		{Action: hostchange.ActionUserRemoveKey, Args: []string{"demo", "SHA256:" + strings.Repeat("A", 43)}},
+	} {
+		p := demo
+		p.ID = "h-010" + string(rune('0'+i))
+		p.Fingerprint, p.Origin, p.SubmitterName, p.Expires = "fp-"+p.ID, control.ProposalOriginQhost, control.ProposalQhostName, at(30, i, 0)
+		h.list, h.content[p.ID] = append(h.list, p), c
+	}
+	m, root := batchModel(t, &inboxBackend{fakeBackend: twoEnginesBackend()}, h, nil)
+	reports := root.reports
+	root.reports = func(argv []string) string {
+		if slices.Contains(argv, "h-0102") {
+			raw, _ := json.Marshal(hostReport{Result: hostchange.ResultUnchanged})
+			return string(raw)
+		}
+		return reports(argv)
+	}
+	tickRows(m, 0, 1, 2, 3)
+	send(m, "y", "y")
+	var ran []string
+	for _, c := range commandsRun(root) {
+		ran = append(ran, strings.Fields(c)[3])
+	}
+	if want := refs("h-0102", "h-0103", "h-0101", "h-0100"); !slices.Equal(ran, want) {
+		t.Fatalf("ran %v, want %v", ran, want)
+	}
+	contains(t, m, "4 done, 0 failed")
+}

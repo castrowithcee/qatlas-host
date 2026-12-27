@@ -1,0 +1,11 @@
+# Written by qhost. Do not change this file: qhost writes it again with the next block of an address.
+# The jail of the addresses that an administrator blocks through qhost. It reads no log and bans nothing by itself. The ban
+# time is the longest a block may take, since fail2ban forgets a longer ban when it starts; each block has its own time.
+
+[qhost-block]
+enabled = true
+filter =
+backend = polling
+action = qhost-block
+bantime = 90d
+bantime.increment = false

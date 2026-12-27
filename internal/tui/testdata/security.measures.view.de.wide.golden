@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
+   Übersicht  (Vorschläge (2))                                                                                          
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ schließen • freigeben                                                                                 Aktionen • Hilfe 
+  ⚠ Begründung: „Suspicion of a break-in: deploy logged in from 203.0.113.9.“ Vorschlag h-0100 von Qatlas Host selbst   
+                                                                                                                        
+  Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.                                               
+  Begründung: Suspicion of a break-in: deploy logged in from 203.0.113.9.                                               
+                                                                                                                        
+  von          Qatlas Host selbst                                                                                       
+  eingereicht  10-30 16:00                                                                                              
+  läuft ab     10-30 00:00                                                                                              
+  Zustand      offen                                                                                                    
+  Anlass       Einbruchsverdacht, siehe Sicherheit > Auffälligkeiten                                                    
+                                                                                                                        
+  Die Änderung                                                                                                          
+    Lock deploy: no login is possible any more, with a password or an SSH key.                                          
+                                                                                                                        
+  Befehle, wie von Hand eingegeben                                                                                      
+    $ usermod -L -e 1 deploy                                                                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

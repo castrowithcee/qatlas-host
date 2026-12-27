@@ -13,7 +13,7 @@ import (
 // stationAccount is the user ID the invented control stations share.
 const stationAccount = 4301
 
-var office, desk = Submitter{stationAccount, "office"}, Submitter{stationAccount, "desk"}
+var office, desk = Submitter{UID: stationAccount, Station: "office"}, Submitter{UID: stationAccount, Station: "desk"}
 
 func (h *harness) submitAs(by Submitter) (Owned, error) {
 	h.t.Helper()

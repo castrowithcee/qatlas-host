@@ -36,6 +36,8 @@ const (
 	NotifyEventRootAccessAdded = "root-access-added"
 	// NotifyEventProgramChanged are program files that differ from what their packages brought, sent at once.
 	NotifyEventProgramChanged = "program-changed"
+	// NotifyEventSystemFilesChanged are system files that neither an update nor qhost changed, sent at once.
+	NotifyEventSystemFilesChanged = "system-files-changed"
 	// The events of a run of the regular backup that did not end well, sent at once, and of one that did, collected.
 	NotifyEventBackupFailed = "backup-failed"
 	NotifyEventBackupDone   = "backup-done"

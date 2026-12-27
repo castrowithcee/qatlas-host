@@ -8,9 +8,7 @@ func securityMessage(ev Event) (string, []string) {
 	when := "Time: " + utc(ev.Time)
 	switch ev.Type {
 	case EventBreakInSuspicion:
-		return "Host: suspicion of a break-in from " + ev.Address, []string{
-			"The account " + ev.User + " logged in over SSH from " + ev.Address + " after " + ev.Detail + ". Someone may have guessed the password.",
-			"If it was not you, change the password or key of the account and check the host. Then clear the suspicion with a reason: sudo qhost host security clear.", when}
+		return "Host: suspicion of a break-in from " + ev.Address, breakInText(ev, when)
 	case EventAutostartAdded:
 		return "Host: new program that starts by itself for " + ev.User, []string{
 			"A new or changed service, timer or cron job runs a program for the account " + ev.User + ", and neither a package nor qhost brought it: " + ev.Detail,
@@ -31,6 +29,15 @@ func securityMessage(ev Event) (string, []string) {
 			"The daily check found program files whose content is not what their package installed: " + ev.Detail,
 			"Someone may have replaced them, for example to hide a break-in. Updates and changed configuration do not cause this.",
 			"If you changed a file on purpose, accept it: qhost host security show, then sudo qhost host security accept <id>. If not, reinstall its package (apt-get install --reinstall or dnf reinstall) and check the host.", when}
+	case EventSystemFilesChanged:
+		title := "Host: a system file changed"
+		if ev.Count > 1 {
+			title = "Host: " + strconv.Itoa(ev.Count) + " system files changed"
+		}
+		return title, []string{
+			"The daily check found changes that neither an update nor qhost made: " + ev.Detail,
+			"If you or someone you know made them, accept them: qhost host security show, then sudo qhost host security accept <id>.",
+			"If nobody did, the host may be broken into: check what changed.", when}
 	case EventLoginNewOrigin:
 		return "Host: SSH login from a new address " + ev.Address, []string{
 			"The account " + ev.User + " logged in over SSH from " + ev.Address + ", an address that has not logged in to this host before.",
@@ -54,4 +61,21 @@ func securityMessage(ev Event) (string, []string) {
 	return "Host: new open port " + ev.Detail, []string{
 		"Something now listens on " + ev.Detail + " and can be reached from other machines unless the firewall blocks it.",
 		"If you did not expect this, find the program that opened it.", when}
+}
+
+// breakInText is the text of a suspicion of a break-in: what was seen, the countermeasures that are ready and what to do.
+func breakInText(ev Event, when string) []string {
+	text := []string{"The account " + ev.User + " logged in over SSH from " + ev.Address + " after " + ev.Detail + ". Someone may have guessed the password."}
+	if ev.Proposals > 0 {
+		n := strconv.Itoa(ev.Proposals) + " countermeasures are"
+		if ev.Proposals == 1 {
+			n = "1 countermeasure is"
+		}
+		text = append(text, n+" ready as proposals. Nothing runs until you approve it in Overview > Proposals, one by one or several together. "+
+			"On the command line qhost host security show lists them, and sudo qhost host apply --proposal <id> applies one.")
+	}
+	if ev.NoBlockingTool {
+		text = append(text, "No tool is installed that can block the address. The recipe fail2ban does: sudo qhost software install fail2ban.")
+	}
+	return append(text, "If it was not you, change the password or key of the account and check the host. Then clear the suspicion with a reason: sudo qhost host security clear.", when)
 }

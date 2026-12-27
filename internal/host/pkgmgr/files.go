@@ -32,13 +32,16 @@ type packageFiles struct {
 	owners func(ctx context.Context, env Env, want map[string]bool, canon func(string) string) (map[string]FileOwner, error)
 	// verify compares the files with the packages, see VerifyPrograms.
 	verify func(ctx context.Context, env Env, run VerifyTool, canon func(string) string) (verified, error)
+	// inventory reads every file of every package, scripts what the installation scripts of packages say.
+	inventory func(ctx context.Context, env Env, canon func(string) string) (Inventory, error)
+	scripts   func(ctx context.Context, env Env, packages []string) ([]byte, error)
 	// locks are held while packages change; data are the files such a change writes last.
 	locks, data []string
 }
 
 var packageFilesOf = map[string]packageFiles{
-	"apt": {dpkgOwners, verifyDpkg, []string{"var/lib/dpkg/lock-frontend", "var/lib/dpkg/lock"}, []string{dpkgStatus}},
-	"dnf": {rpmOwners, verifyRpm, []string{"var/lib/rpm/.rpm.lock"}, []string{"var/lib/rpm/rpmdb.sqlite", "var/lib/rpm/rpmdb.sqlite-wal"}},
+	"apt": {dpkgOwners, verifyDpkg, dpkgInventory, dpkgScripts, []string{"var/lib/dpkg/lock-frontend", "var/lib/dpkg/lock"}, []string{dpkgStatus}},
+	"dnf": {rpmOwners, verifyRpm, rpmInventory, rpmScripts, []string{"var/lib/rpm/.rpm.lock"}, []string{"var/lib/rpm/rpmdb.sqlite", "var/lib/rpm/rpmdb.sqlite-wal"}},
 }
 
 // FileOwners returns the package of each path that one brought. A path nobody brought is missing from the map. It reads

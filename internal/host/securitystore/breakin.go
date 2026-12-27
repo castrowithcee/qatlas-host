@@ -33,6 +33,10 @@ type Suspicion struct {
 	Failures int
 	// BannedBy lists the blocking tools that banned the address in that day, empty without a ban.
 	BannedBy string
+	// Session is the ID of the session of systemd-logind that the login opened and SessionStart its beginning, both empty
+	// where they are not known.
+	Session      string
+	SessionStart time.Time
 }
 
 // Reason says in words why the login is suspicious.
@@ -126,8 +130,12 @@ func covers(banned string, addr netip.Addr) bool {
 
 // AddSuspicion opens a suspicion; added is false when one of the account and address is open already.
 func (s *Store) AddSuspicion(ctx context.Context, x Suspicion) (added bool, err error) {
-	res, err := s.db.ExecContext(ctx, "INSERT OR IGNORE INTO suspicion (ts, user, address, failures, banned_by) VALUES (?, ?, ?, ?, ?)",
-		x.Time.Unix(), x.User, x.Address, x.Failures, x.BannedBy)
+	var start int64
+	if !x.SessionStart.IsZero() {
+		start = x.SessionStart.UnixMicro()
+	}
+	res, err := s.db.ExecContext(ctx, "INSERT OR IGNORE INTO suspicion (ts, user, address, failures, banned_by, session, session_start) VALUES (?, ?, ?, ?, ?, ?, ?)",
+		x.Time.Unix(), x.User, x.Address, x.Failures, x.BannedBy, x.Session, start)
 	if err != nil {
 		return false, err
 	}
@@ -138,7 +146,7 @@ func (s *Store) AddSuspicion(ctx context.Context, x Suspicion) (added bool, err 
 // OpenSuspicions returns the suspicions nobody cleared, newest first. An empty result means there is no open
 // suspicion of a break-in.
 func (s *Store) OpenSuspicions(ctx context.Context) ([]Suspicion, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT id, ts, user, address, failures, banned_by FROM suspicion WHERE cleared_at IS NULL ORDER BY id DESC")
+	rows, err := s.db.QueryContext(ctx, "SELECT id, ts, user, address, failures, banned_by, session, session_start FROM suspicion WHERE cleared_at IS NULL ORDER BY id DESC")
 	if err != nil {
 		return nil, err
 	}
@@ -146,11 +154,14 @@ func (s *Store) OpenSuspicions(ctx context.Context) ([]Suspicion, error) {
 	out := []Suspicion{}
 	for rows.Next() {
 		var x Suspicion
-		var ts int64
-		if err := rows.Scan(&x.ID, &ts, &x.User, &x.Address, &x.Failures, &x.BannedBy); err != nil {
+		var ts, start int64
+		if err := rows.Scan(&x.ID, &ts, &x.User, &x.Address, &x.Failures, &x.BannedBy, &x.Session, &start); err != nil {
 			return nil, err
 		}
 		x.Time = time.Unix(ts, 0).UTC()
+		if start != 0 {
+			x.SessionStart = time.UnixMicro(start).UTC()
+		}
 		out = append(out, x)
 	}
 	return out, rows.Err()
