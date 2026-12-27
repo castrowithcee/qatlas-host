@@ -161,6 +161,9 @@ f2b_tui_lift() {
 	tui_area security
 	tui_subtab_click Firewall sub-tab
 	tui_wait 'Blocked addresses' 10
+	# The page moves while it still loads, so that a click can miss.
+	tui_wait 'Ports that can be reached' 30
+	sleep 1
 	tui_click 'Blocked addresses'
 	tui_wait "$f2b_ip" 30
 	tui_send Down
