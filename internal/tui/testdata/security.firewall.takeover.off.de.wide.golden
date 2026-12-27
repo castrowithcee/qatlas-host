@@ -1,22 +1,20 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: nftables                                                                                                   │
-│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur                                          │
-│ Regeln: gelesen                                                                                                      │
-│ Docker nutzt: Docker ist n╔═ Host ändern ════════════════════════════════════════════════╗                           │
-╰───────────────────────────║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║───────────────────────────╯
-  Qatlas Host führt diese Fi║   nftables abschalten?                                       ║st aber festhalten, warum   
-  ein Port offen ist: Qatlas║                                                              ║                            
-╭─ Erreichbare Ports ───────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─────────────────────── 1 ─╮
-│ 22/tcp    0.0.0.0         ║ machen.                                                      ║                           │
-╰───────────────────────────║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║───────────────────────────╯
-                            ║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║                            
-                            ║ anmelden kannst.                                             ║                            
-                            ║ Qatlas Host löscht die Regeln von nftables für eingehende    ║                            
+│ Firewall: nftables        ╔═ Host ändern ════════════════════════════════════════════ × ═╗                           │
+│ Wer sie führt: ein anderes║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║                           │
+│ Regeln: gelesen           ║   nftables abschalten?                                       ║                           │
+│ Docker nutzt: Docker ist n║                                                              ║                           │
+╰───────────────────────────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║───────────────────────────╯
+  Qatlas Host führt diese Fi║ machen.                                                      ║st aber festhalten, warum   
+  ein Port offen ist: Qatlas║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║                            
+╭─ Erreichbare Ports ───────║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║─────────────────────── 1 ─╮
+│ 22/tcp    0.0.0.0         ║ anmelden kannst.                                             ║                           │
+╰───────────────────────────║ Qatlas Host löscht die Regeln von nftables für eingehende    ║───────────────────────────╯
                             ║ Verbindungen und verhindert, dass seine Dienste sie beim     ║                            
                             ║ nächsten Start laden. Danach entscheidet allein ufw, welche  ║                            
                             ║ Verbindungen hereinkommen. Antworte mit Nein, um beide       ║                            
@@ -30,11 +28,13 @@
                             ║   <family> <table> <chain>'                                  ║                            
                             ║ $ systemctl disable nftables.service                         ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

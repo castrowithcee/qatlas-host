@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                                                            
-                                                                                                                        
-  Modus    automatisch      ╔═ Backup einspielen ══════════════════════════════════════════╗                            
-  Zustand  deployt          ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║                            
-  Befunde  1 Warnung        ║   einspielen?                                                ║                            
-                            ║                                                              ║                            
-╭─ Image-Versionen ─────────║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ dem Backup überschrieben. Danach wird der Stack wieder       ║                           │
-│   1.4.2 -> 1.5.0  Update v║ gestartet. Das lässt sich nicht rückgängig machen.           ║                           │
-╰───────────────────────────║ 10-23 03:10                                                  ║───────────────────────────╯
-╭─ Container ───────────────║ 11.0 MiB                                                     ║───────────────────────────╮
-│ Keine Container dieses Sta║                                                              ║                           │
-╰───────────────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
-╭─ Changelog ───────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
+                                                                                                       Aktionen • Hilfe 
+  demo-stack                ╔═ Backup einspielen ══════════════════════════════════════ × ═╗                            
+                            ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║                            
+  Modus    automatisch      ║   einspielen?                                                ║                            
+  Zustand  deployt          ║                                                              ║                            
+  Befunde  1 Warnung        ║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║                            
+                            ║ dem Backup überschrieben. Danach wird der Stack wieder       ║                            
+╭─ Image-Versionen ─────────║ gestartet. Das lässt sich nicht rückgängig machen.           ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ 10-23 03:10                                                  ║                           │
+│   1.4.2 -> 1.5.0  Update v║ 11.0 MiB                                                     ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Container ───────────────║                             > abbrechen <  [!ja, ausführen ] ║───────────────────────────╮
+│ Keine Container dieses Sta╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
 │   Quelle example/app                                                                                                 │
-│   1.5.0  Spring release  2026-10-29                                                                                  │
-│     Adds a dark theme.                                                                                               │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         18/66
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/66

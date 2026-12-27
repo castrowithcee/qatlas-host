@@ -240,7 +240,7 @@ type refusal struct {
 
 // refusals holds the diagnostics of the service refusals that need no more than a fixed next step.
 var refusals = map[string]refusal{
-	control.CodeGrantsUnreadable: {code: output.CodeRuntime, next: "Run 'sudo qhost doctor --fix' to set the grants file aside; qhost never rewrites it."},
+	control.CodeGrantsUnreadable: {code: output.CodeRuntime, next: "Run 'sudo qhost doctor' to set the grants file aside; qhost never rewrites it."},
 	control.CodeGitUnsafe:        {code: output.CodeRuntime, next: "For a folder of the system engine run 'sudo qhost source secure <path>' to make its .git root-only."},
 	control.CodeNotRoot:          {code: output.CodePermission, next: "Run the same command with sudo, or let root add a grant for it with 'qhost grant add'."},
 	control.CodeNoAccess:         {code: output.CodePermission, message: "qhost is reserved for administrators (sudo)", next: "Ask an administrator for access, or run the command as root."},

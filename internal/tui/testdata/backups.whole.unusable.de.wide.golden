@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Fortschritt verwerfen • Menü • Neu laden • Beenden • Zurück                                           Aktionen • Hilfe 
   Der notierte Fortschritt der Wiederherstellung ist unbrauchbar.                                                       
                                                                                                                         
   Qatlas Host meldet: the progress of the guided restore cannot be used: it is damaged                                  
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ d Fortschritt verwerfen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          

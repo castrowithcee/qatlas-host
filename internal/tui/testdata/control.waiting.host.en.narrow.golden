@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ group • way • menu • reload • back      actions • help 
   db.example.org:2222                                   
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -30,5 +31,4 @@
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-[ g group ] [ o way ] [ esc back ] [ m menu ]           
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

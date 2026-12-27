@@ -111,14 +111,14 @@ func TestFirstSetupCreatesTheAdministratorAndWaitsForItsLogin(t *testing.T) {
 	}
 	h := &fakeSetup{st: freshHost(), keys: []hostchange.Key{key}}
 	m, f := setupModel(t, i18n.English, wideWidth, 40, 0, h)
-	lacks(t, "page", flat(m.render()), "Administrator with SSH key: open", "Password of root locked: open", "create administrator")
+	lacks(t, "page", shown(m), "Administrator with SSH key: open", "Password of root locked: open", "create administrator")
 	send(m, "enter")
 	if m.set.form == nil || m.set.form.kind != formFsAdmin {
 		t.Fatalf("no form:\n%s", m.render())
 	}
-	lacks(t, "form", flat(m.render()), "Keys of root", key.Fingerprint)
+	lacks(t, "form", shown(m), "Keys of root", key.Fingerprint)
 	m.submitFsAdmin(m.set.form, map[kittui.FieldID]kittui.FormValue{fieldUserName: {Text: "demo-admin"}, fieldFsRootKeys: {Selected: []kittui.ChoiceID{"0"}}})
-	screen := flat(m.render())
+	screen := shown(m)
 	lacks(t, "question", screen, "Create the user demo-admin?", "useradd", "chage -d 0 demo-admin", "Then: Make demo-admin an administrator",
 		"usermod -aG sudo,qhost demo-admin", "Then: Store the SSH key "+key.Fingerprint, "must choose a new password", "shown only this once")
 	password := regexp.MustCompile(`shown only this once: (\S+)`).FindStringSubmatch(screen)
@@ -132,7 +132,7 @@ func TestFirstSetupCreatesTheAdministratorAndWaitsForItsLogin(t *testing.T) {
 	}
 	secretsOnStdinOnly(t, f, password[1], key.Line)
 	send(m, "esc")
-	screen = flat(m.render())
+	screen = shown(m)
 	lacks(t, "wait", screen, "Administrator with SSH key: demo-admin", "Test the login now", "admin@<this host>")
 	fsHasNot(t, "the wait", screen, password[1], "harden SSH")
 	timersOf[m].fire(t, m)
@@ -141,7 +141,7 @@ func TestFirstSetupCreatesTheAdministratorAndWaitsForItsLogin(t *testing.T) {
 	}
 	h.session = true
 	timersOf[m].fire(t, m)
-	screen = flat(m.render())
+	screen = shown(m)
 	lacks(t, "after the login", screen, "Login with the key tested: done", "The login as demo-admin works", "sudo qhost setup")
 	if len(applyActions(f)) != 3 || m.fsKey() != "" {
 		t.Fatalf("the session of root goes on after the test: %q", applyActions(f))
@@ -210,7 +210,7 @@ func TestFirstSetupMovesThePortAndSendsThePersonToTheNewLogin(t *testing.T) {
 	if m.set.form == nil || !strings.Contains(m.render(), "24680") {
 		t.Fatalf("no form with the suggestion:\n%s", m.render())
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	lacks(t, "question", flat(m.render()), "Open port 24680 in the firewall", "Then: Move SSH to port 24680?", "00-qhost-port.conf", "within 10m")
 	h.st.Ports, h.st.Port, h.st.NewPort, h.st.OldPort, h.st.TrialID = []int{22, 24680}, firstsetup.PortTrial, 24680, 22, "demo-trial"
 	send(m, "y")

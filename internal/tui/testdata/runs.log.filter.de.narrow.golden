@@ -1,7 +1,8 @@
-◆ Qatlas Host            ⠋ Lauf web-shop 3:00:00  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Lauf web-shop 3:00:00
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Log speichern • Suchen • Zurück       Aktionen • Hilfe 
   demo-stack      erfolgreich  20261030T140200Z-0000000c
   info middle line                                      
   info late line                                        
@@ -9,6 +10,5 @@
                                                         
                                                         
                                                         
-[ L an ]  [ / ]  [ T letzte 2 Std. ]    Zeilen 1-2 von 2
-[ A Log speichern ] [ / Suchen ] [ L mitlaufen ]        
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+                                                        
+[ mitlaufend ]  [ Suchen ]              Zeilen 1-2 von 2

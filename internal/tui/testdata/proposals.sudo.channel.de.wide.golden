@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
   ⚠ Vorschlag p-0013 freigeben und den Kanal deploy-hook (webhook) anlegen?                                             
                                                                                                                         
   Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann den Kanal mit den          
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Scrollen

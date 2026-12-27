@@ -187,30 +187,14 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	send(m, toGeneral...)
 	contains(t, m, "usage line", "footer", "up to two lines")
 	toGeneralField(t, m, uiprefs.FieldUsageLine)
-	send(m, "right")         // off
-	send(m, "down", "right") // footer: one line
+	send(m, "pick:next")         // off
+	send(m, "down", "pick:prev") // footer: one line
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].UsageLine || s.calls[0].FooterRows != 1 {
 		t.Fatalf("saved %+v, want the line off and one footer row", s.calls)
 	}
 	if m.usage.on || m.prefs.FooterRows != 1 {
 		t.Fatalf("not applied at once: chain %v, footer rows %d", m.usage.on, m.prefs.FooterRows)
-	}
-}
-
-func TestFooterWithTwoRowsKeepsHintsTheOneRowDrops(t *testing.T) {
-	// The second line opens only while the workspace keeps kittui.FooterMinWorkspace rows.
-	one := newTestModel(t, i18n.English, demoBackend(), narrowWidth, 30)
-	two := newTestModel(t, i18n.English, demoBackend(), narrowWidth, 30)
-	one.prefs.FooterRows, two.prefs.FooterRows = 1, 2
-	lines := func(m *Model) []string { return strings.Split(strings.TrimRight(m.render(), "\n"), "\n") }
-	a, b := lines(one), lines(two)
-	if len(a) != len(b) {
-		t.Fatalf("the screen height changed: %d and %d", len(a), len(b))
-	}
-	words := func(ls []string) int { return len(strings.Fields(strings.Join(ls[len(ls)-2:], " "))) }
-	if words(b) <= words(a) {
-		t.Fatalf("two footer rows show no more hints:\n%s\n\n%s", strings.Join(a[len(a)-2:], "\n"), strings.Join(b[len(b)-2:], "\n"))
 	}
 }
 

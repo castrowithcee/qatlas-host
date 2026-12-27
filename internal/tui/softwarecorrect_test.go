@@ -175,7 +175,7 @@ func TestSoftwareSaysWhereOnlyRootCanTellOfACorrection(t *testing.T) {
 			contains(t, m, want[1], unreadFile)
 			send(m, "F")
 			if m.modal == nil {
-				t.Fatalf("no question: %s", m.failure)
+				t.Fatalf("no question: %s", toldFailure(m))
 			}
 			contains(t, m, want[1])
 		})

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
 > Stacks Changes Runs Containers Proposals | Credentials(Maintenance window)Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ own window • previous page • next page • follow host • menu • reload • quit • back                      actions • help 
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────── host window ─╮
 │ days: sun                                                                                                            │
 │ start: 03:00, duration: 2h, time zone: UTC                                                                           │
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n own window ] [ ← previous page ] [ → next page ] [ d follow host ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]  
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        

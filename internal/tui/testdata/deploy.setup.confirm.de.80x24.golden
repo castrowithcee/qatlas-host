@@ -2,9 +2,8 @@
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.             
-        ╔═ Deploy-Dienst ══════════════════════════════════════════════╗        
-        ║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║        
+        ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗• Hilfe 
+  Der De║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║        
         ║                                                              ║        
         ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
         ║ Dienst als root, von systemd auf die Stack-Ordner und den    ║        
@@ -16,9 +15,10 @@
         ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║        
         ║ $ systemctl enable --now qhost-deploy                        ║        
         ║                                                              ║        
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
+        ║                             > abbrechen <  [ ja, ausführen ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                      
+                                                                                
+                                                                                
+                                                                                

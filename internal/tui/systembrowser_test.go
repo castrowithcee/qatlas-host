@@ -263,7 +263,7 @@ func TestGitFoldersAreOnlyRead(t *testing.T) {
 		t.Errorf("the permissions of a .git folder offer a change:\n%s", m.render())
 	}
 	send(m, "e")
-	if m.set.form != nil || !strings.Contains(flat(m.render()), "lies in a .git folder, which is only read here.") {
+	if m.set.form != nil || !strings.Contains(shown(m), "lies in a .git folder, which is only read here.") {
 		t.Fatalf("e changed a .git folder:\n%s", m.render())
 	}
 	send(m, "esc", "esc", "esc") // the permissions, the filter, the folder

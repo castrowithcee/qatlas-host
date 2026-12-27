@@ -158,17 +158,6 @@ func (m *View) Open() bool {
 	return m.open
 }
 
-// Position is the counter of the list, empty while the view of a host covers it.
-func (m *View) Position() string {
-	switch {
-	case m.mv != nil && m.mv.list != nil:
-		return m.mv.list.Position()
-	case m.mv != nil || m.open:
-		return ""
-	}
-	return m.list.Position()
-}
-
 // Input is the input focus of the view: a list takes text while it searches.
 func (m *View) Input() kittui.InputFocus {
 	if m.mv != nil && m.mv.list != nil {
@@ -178,6 +167,19 @@ func (m *View) Input() kittui.InputFocus {
 		return kittui.InputNavigation
 	}
 	return m.list.Input()
+}
+
+// Covered reports whether the view of a host, a move or a profile to send covers the list.
+func (m *View) Covered() bool { return m.mv != nil || m.open }
+
+// Paste gives a paste of the terminal to the search of the shown list.
+func (m *View) Paste(text string) {
+	switch {
+	case m.mv != nil && m.mv.list != nil:
+		m.mv.list.Paste(text)
+	case m.mv == nil && !m.open:
+		m.list.Paste(text)
+	}
 }
 
 // controlWord is the state of a host in the words of the list; an unreachable host names its cause in short.

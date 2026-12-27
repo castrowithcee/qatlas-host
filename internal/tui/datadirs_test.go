@@ -82,7 +82,7 @@ func TestDataDirFormLeavesTheOwnerEmptyForDifferentProposals(t *testing.T) {
 	if v := m.set.form.form.Values(); v["owner"].Text != "" {
 		t.Fatalf("owner %q", v["owner"].Text)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "The owner must be UID:GID")
 	if m.modal != nil {
 		t.Fatal("an empty owner reached the confirmation")
@@ -94,7 +94,7 @@ func TestDataDirFormRefusesInvalidOwnerAndMode(t *testing.T) {
 	send(m, toDataDirs...)
 	send(m, "backspace", "backspace", "x")
 	send(m, "down", "backspace", "backspace", "backspace", "backspace", "4", "7", "5", "0")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "The owner must be UID:GID", "The mode must be octal")
 	if m.modal != nil || len(d.reqs) != 0 {
 		t.Fatal("an invalid form reached the confirmation or the creation")
@@ -105,7 +105,7 @@ func TestDataDirsAreCreatedOnlyAfterConfirmationThenDeployed(t *testing.T) {
 	b := dataDirBackend()
 	m, d := dataDirModel(t, b, 0)
 	send(m, toDataDirs...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Create the missing data directories", "/srv/stacks/demo-stack",
 		"owner: 1000:1000", "mode: 0750", "data/files")
 	// Cancel is the default: enter creates nothing.
@@ -113,7 +113,7 @@ func TestDataDirsAreCreatedOnlyAfterConfirmationThenDeployed(t *testing.T) {
 	if len(d.reqs) != 0 || slices.Contains(b.actions(), "deploy:demo-stack") {
 		t.Fatal("created by the default answer")
 	}
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	want := datadir.Request{StackDir: "/srv/stacks/demo-stack", Paths: []string{"data/db", "data/files"},
 		Owner: datadir.Owner{UID: 1000, GID: 1000}, Mode: 0o750}
 	if len(d.reqs) != 1 || !slices.Equal(d.reqs[0].Paths, want.Paths) || d.reqs[0].StackDir != want.StackDir ||
@@ -139,11 +139,11 @@ func TestDataDirsCancelAtEveryStepCreatesNothing(t *testing.T) {
 	if m.set.form != nil {
 		t.Fatal("esc keeps the form")
 	}
-	send(m, "D", "f2", "n")
+	send(m, "D", "ctrl+s", "n")
 	if m.modal != nil || m.set.form == nil {
 		t.Fatal("n should close the question and keep the form")
 	}
-	send(m, "f2", "esc")
+	send(m, "ctrl+s", "esc")
 	send(m, "esc")
 	if len(d.reqs) != 0 || len(b.actions()) != 0 {
 		t.Fatalf("created %v, actions %v", d.reqs, b.actions())
@@ -155,7 +155,7 @@ func TestDataDirsCreationFailureStaysInTheForm(t *testing.T) {
 	m, d := dataDirModel(t, b, 0)
 	d.err = errTest("disk full")
 	send(m, toDataDirs...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	contains(t, m, "Cannot create the data directories: disk full")
 	if m.set.form == nil || slices.Contains(b.actions(), "deploy:demo-stack") {
 		t.Fatal("the form was closed or a run was started after a failure")
@@ -167,7 +167,7 @@ func TestDataDirsDeployFailureKeepsTheCreationVisible(t *testing.T) {
 	b.errs["deploy:demo-stack"] = errServiceBusy()
 	m, _ := dataDirModel(t, b, 0)
 	send(m, toDataDirs...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	contains(t, m, "Data directories created", "created: data/db", "The run could not be started")
 }
 
@@ -193,7 +193,7 @@ func TestDataDirsWithoutRootRunTheCommandWithTheShownValues(t *testing.T) {
 	// The owner and the mode are changed in the form; the command takes the changed values.
 	send(m, "ctrl+u")
 	send(m, keys("2", "0", "0", "0", ":", "2", "0", "0", "0")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "$ sudo qhost stack datadir --owner 2000:2000 --mode 0750", "--yes --output json -- demo-stack")
 	if len(f.reqs) != 0 {
 		t.Fatalf("sudo ran before the answer: %+v", f.reqs)
@@ -213,8 +213,8 @@ func TestDataDirsWithoutRootRunTheCommandWithTheShownValues(t *testing.T) {
 func TestDataDirsWithoutRootCancelChangesNothing(t *testing.T) {
 	m, d, f := sudoDataDirModel(t, dataDirBackend(), dataDirsJSON)
 	send(m, toDataDirs...)
-	send(m, "f2", "n")
-	send(m, "f2", "enter")
+	send(m, "ctrl+s", "n")
+	send(m, "ctrl+s", "enter")
 	if len(f.reqs) != 0 || len(d.reqs) != 0 || m.modal != nil {
 		t.Fatalf("a cancelled question ran something: %+v %v", f.reqs, d.reqs)
 	}
@@ -224,7 +224,7 @@ func TestDataDirsWithoutRootFailureStaysInTheForm(t *testing.T) {
 	m, _, f := sudoDataDirModel(t, dataDirBackend(), "")
 	f.runErr = errTest("exit status 1")
 	send(m, toDataDirs...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if m.set.form == nil {
 		t.Fatal("the form was closed after a failure")
 	}

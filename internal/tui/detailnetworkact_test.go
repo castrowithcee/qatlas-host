@@ -130,8 +130,8 @@ func TestNetworkJoinListsTheServicesAndRefusesOneThatCannotJoin(t *testing.T) {
 	send(m, "+")
 	contains(t, m, "Join the proxy network", "app", "sniffer", "Cannot join: service sniffer of stack demo-stack uses network_mode: host")
 	send(m, "down", "enter")
-	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(m.notice, "sniffer cannot join the network") {
-		t.Fatalf("modal %v actions %v notice %q", m.modal != nil, b.actions(), m.notice)
+	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(toldNotice(m), "sniffer cannot join the network") {
+		t.Fatalf("modal %v actions %v notice %q", m.modal != nil, b.actions(), toldNotice(m))
 	}
 }
 
@@ -182,8 +182,8 @@ func TestNetworkJoinRefusedByTheServiceShowsItsReason(t *testing.T) {
 	m, b := netModel(t, "none")
 	b.errs = map[string]error{"netjoin:demo-stack/app": errors.New("the service cannot join the proxy network: it uses network_mode: host")}
 	send(m, "+", "enter", "y")
-	if m.failure == "" || !strings.Contains(m.failure, "network_mode: host") || m.modal != nil {
-		t.Fatalf("failure %q modal %v", m.failure, m.modal != nil)
+	if toldFailure(m) == "" || !strings.Contains(toldFailure(m), "network_mode: host") || m.modal != nil {
+		t.Fatalf("failure %q modal %v", toldFailure(m), m.modal != nil)
 	}
 }
 

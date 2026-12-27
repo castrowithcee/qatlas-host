@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
       NAME        GID    MEMBERS                                                
-      ──────────────────────────                                                
-  ▾ ■ Groups (5)                                                                
-      ad╔═ Change the host ════════════════════════════════════════════╗        
-      be║ ⚠ Rename the group media to studio.                          ║        
-      cl║                                                              ║        
->     me║ Configurations such as sudoers address a group by its name   ║        
-      ba║ and keep the old one. They stop working until they are       ║        
-  ▾ ■ Sy║ changed too. Runs with sudo, goes into the journal and can   ║        
-      ro║ be undone.                                                   ║        
-      da║ $ groupmod -n studio media                                   ║        
+      ──╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ▾ ■ Gr║ ⚠ Rename the group media to studio.                          ║        
       ad║                                                              ║        
-      su║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-      us║ y yes, with sudo  n/esc/enter cancel                         ║        
-      qh╚══════════════════════════════════════════════════════════════╝        
+      be║ Configurations such as sudoers address a group by its name   ║        
+      cl║ and keep the old one. They stop working until they are       ║        
+>     me║ changed too. Runs with sudo, goes into the journal and can   ║        
+      ba║ be undone.                                                   ║        
+  ▾ ■ Sy║ $ groupmod -n studio media                                   ║        
+      ro║                                                              ║        
+      da║                               > cancel <  [!yes, with sudo ] ║        
+      ad╚══════════════════════════════════════════════════════════════╝        
+      sudo        27     ada,ben                                                
+      users       100                                                           
+      qhost       998    ada                                                    
       docker      999    ada                                                    
       nogroup     65534  nobody                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                    4/13

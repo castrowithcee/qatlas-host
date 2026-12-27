@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • restart • stop • start • stack detail • menu • reload • quit • back                               actions • help 
   demo-stack-app-1                                                                                                      
                                                                                                                         
   group                             own stack demo-stack                                                                
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ m menu ] [ R reload ] [ q quit ]  
-[ ? help ] [ k actions ]                                                                                      ↑/↓ scroll
+                                                                                                                        

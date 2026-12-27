@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Schritt 18 von 18: Server zur Probe neu starten                                                                       
   Erst ein Neustart zeigt, dass alles von selbst hochkommt. Er beendet deine Sitzung. Melde dich danach neu an und öffne
   diese Seite: Hier geht es weiter.                                                                                     
@@ -9,9 +10,7 @@
   Mache besser zuerst diese Schritte:                                                                                   
     Host mit dem Doctor prüfen                                                                                          
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Host ändern ════════════════════════════════════════════════╗                            
+                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
                             ║   kurz, solange er neu startet, und alle angemeldeten        ║                            
                             ║   Personen werden getrennt. Sie starten von allein wieder,   ║                            
@@ -25,8 +24,7 @@
                             ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
                             ║   updates'                                                   ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

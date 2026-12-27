@@ -1,7 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
 > ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+4›     
 ────────────────────────────────────────────────────────
+ eigenes Fenster • Instanz • Zurück    Aktionen • Hilfe 
   Instanz: system                                       
 ╭─ system ────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                             │
@@ -26,5 +27,4 @@
                                                         
                                                         
                                                         
-[ n eigenes Fenster ] [ I Instanz ] [ esc Zurück ]      
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

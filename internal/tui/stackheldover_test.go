@@ -28,14 +28,14 @@ func overCases(t *testing.T) map[string]func(b func(*fakeBackend)) *Model {
 			return files(p, foldersBackend(), addKeys(filesDir)...)
 		},
 		"take a foreign project over": func(p func(*fakeBackend)) *Model {
-			return files(p, adoptBackend(localResult(foreignStack())), "go:containers", "n", "f2")
+			return files(p, adoptBackend(localResult(foreignStack())), "go:containers", "n", "ctrl+s")
 		},
 		"move one project": func(p func(*fakeBackend)) *Model {
 			b := moveBackend()
 			p(b)
 			m, _ := moveModel(t, i18n.English, b, false, wideWidth, 60, jsonOf(t, movePreview(nil)), "")
 			toMoveChoice(m)
-			send(m, "right", "f2")
+			send(m, "pick:next", "ctrl+s")
 			return m
 		},
 		"move several projects": func(p func(*fakeBackend)) *Model {
@@ -97,7 +97,7 @@ func TestAConfirmedActionNamesTheLimitItGoesOver(t *testing.T) {
 				}
 				b.errs["limits:"] = control.NewError(control.CodeUnknownCommand, "unknown command")
 			})
-			if old.modal == nil || old.failure != "" || strings.Contains(flat(old.render()), "goes over") {
+			if old.modal == nil || toldFailure(old) != "" || strings.Contains(flat(old.render()), "goes over") {
 				t.Fatalf("an older service changes the question:\n%s", old.render())
 			}
 		})
@@ -119,7 +119,7 @@ func TestACloneAsksWithoutTheLimits(t *testing.T) {
 	b.dirKeys = map[string]control.KeyResult{cloneDir: {Fingerprint: fingerprint}}
 	limitsAt(20, 20, 10)(b)
 	m := newSettingsModel(t, b)
-	send(m, seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "y"))...)
+	send(m, seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s", "y"))...)
 	if m.modal == nil || strings.Contains(flat(m.render()), "goes over") || b.called("limits") != 0 {
 		t.Fatalf("the question of a clone asks for the limits:\n%s", m.render())
 	}

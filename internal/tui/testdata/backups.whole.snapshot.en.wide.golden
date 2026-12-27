@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
    ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ use snapshot • menu • reload • quit • back                                                              actions • help 
   Step 2 of 18: Choose the snapshot                                                                                     
   Choose the day the server goes back to. The newest snapshot is usually right.                                         
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter use snapshot ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                         

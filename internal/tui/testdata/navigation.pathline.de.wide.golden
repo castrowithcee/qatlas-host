@@ -1,14 +1,14 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
 >  Host ▾ ›[Benutzer ▾]                                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ neuer Benutzer • ändern • löschen • Suchen • Zone • Menü • Neu laden • Beenden • Zurück               Aktionen • Hilfe 
       NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                                             
       ─────────────────────────────────────────────────────────────────────                                             
-  ▾ ■ Benutzer (3)                                                                                                      
-      ada           1000   ja                    ja      unbekannt                                                      
-      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                      
+  ▾ ■ Benutzer (3)                                                                                                     ▐
+      ada           1000   ja                    ja      unbekannt                                                     ▕
+      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                     ▕
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
 │ Primäre Gruppe: ada                                                                                                  │
+│ Weitere Gruppen: -                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ n neuer Benutzer ] [ e/enter ändern ] [ d löschen ] [ / Suchen ] [ tab Zone ] [ esc Zurück ] [ m Menü ]               
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                               enter Öffnen oder bestätigen  1/6

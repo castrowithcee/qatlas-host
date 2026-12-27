@@ -1,8 +1,9 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
+ Log • update • Zurück                 Aktionen • Hilfe 
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -42,6 +43,5 @@
 │ Agenten, der unter seinem Konto arbeitet.            │
 │ Keine Freigaben für diesen Stack. z gibt eine Aktion │
 │ darauf frei.                                         │
-╰──────────────────────────────────────────────────────╯
-[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               
+────────────────────────────────────────────────────────
+                                                   39/74

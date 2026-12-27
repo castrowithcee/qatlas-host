@@ -1,7 +1,8 @@
-◆ Qatlas Host                                             ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich  v1.2.3
+◆ Qatlas Host  v1.2.3                                             ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ schließen • Log zeigen                                                                                Aktionen • Hilfe 
   deploy beendet: 1 ok, 0 fehlgeschlagen                                                                                
                                                                                                                         
   demo-stack  ok                                                                                                        
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter schließen ] [ l Log zeigen ] [ ? Hilfe ] [ k Aktionen ]                                       ↑/↓ Scrollen

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+ schließen • Profile öffnen                                    Aktionen • Hilfe 
   Das Profil ist der Ebene Rolle zugewiesen. Angeglichen: 3, gescheitert: 0,    
   offen: 3.                                                                     
                                                                                 
@@ -19,6 +20,5 @@
     Close port 8080/tcp.                                                        
     Journaleintrag 20261102T090003-0002. Host > Änderungen nimmt ihn zurück.    
                                                                                 
-  Änderung 4 von 5: ssh, ssh.port  angeglichen, aus einer neuen Anmeldung bestä…
-    Move SSH to port 40222.                                                     
-[ c Profile öffnen ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]  19/28
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/28

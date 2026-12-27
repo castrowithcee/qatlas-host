@@ -100,7 +100,7 @@ func (m *Model) fillSections(rows []stackRow, ids []kittui.ItemID) {
 		if list == nil {
 			l, err := m.newStackList(m.text)
 			if err != nil {
-				m.failure = m.text.Lookup(kittui.TextError, err.Error())
+				m.fail(err.Error())
 				continue
 			}
 			list, m.secLists[e] = l, l
@@ -127,7 +127,7 @@ func (m *Model) fillSections(rows []stackRow, ids []kittui.ItemID) {
 			sec.ids[ids[i]] = true
 		}
 		if err := list.SetItems(items); err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textErrUnshownStacks, err.Error()))
+			m.holdUnshown(holdStacks, err)
 		}
 		m.fillFolderGroups(list, src, e)
 		sec.shown = len(items) + len(src)

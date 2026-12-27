@@ -1,18 +1,18 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
-  HOST                 ZUSTAND           SCHLÜSSELTAUSCH
-  ──────────────────────────────────────────────────────
-> web.example.org      erreichbar        -              
-  db.example.org:2222  nicht erreichba…  -              
-  new.example.org      noch nicht abge…  -              
-  laptop (alice)       erreichbar        -              
+                                       Aktionen • Hilfe 
+  HOST                 ZUSTAND          SCHLÜSSELTAUSCH 
+  ───────────────────────────────────────────────────── 
+> web.example.org      erreichbar       -               
+  db.example.org:2222  nicht erreichb…  -               
+  new.example.org      noch nicht abg…  -               
+  laptop (alice)       erreichbar       -               
                                                         
                                                         
                                                         
                                                         
-                                                        
-  ╔═ Weg zum Host ═══════════════════════════════════╗  
+  ╔═ Weg zum Host ═══════════════════════════════ × ═╗  
   ║ ⚠ Den Weg über qrelay vom Host web.example.org   ║  
   ║   entfernen?                                     ║  
   ║                                                  ║  
@@ -26,9 +26,10 @@
   ║ $ sudo qhost control route clear --output json   ║  
   ║   --host=web.example.org                         ║  
   ║                                                  ║  
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
+  ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
                                                         
                                                         
                                                         
@@ -41,4 +42,3 @@
   Dieser Host stellt jedem Host der Liste alle 5 Minuten
   per SSH nur feste Lesefragen und ändert von sich aus  
   nichts.                                               
-[ ? Hilfe ] [ k Aktionen ]                           1/4

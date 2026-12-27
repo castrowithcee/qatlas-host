@@ -178,7 +178,7 @@ func (m *View) keepProfileTicks() {
 	_ = u.list.SetTicked(keep)
 	if id, ok := u.list.Selected(); ok {
 		if _, why := m.profileRefusal(u.hosts[id]); why != "" {
-			m.Warn(why)
+			m.Note(why)
 		}
 	}
 }
@@ -194,7 +194,7 @@ func (m *View) chooseProfile() tea.Cmd {
 		hosts = append(hosts, u.hosts[id].Name)
 	}
 	if len(hosts) == 0 {
-		m.Warn(m.Text().Lookup(textProfTickOne))
+		m.Note(m.Text().Lookup(textProfTickOne))
 		return nil
 	}
 	u.prof.hosts = hosts
@@ -267,21 +267,27 @@ func (p *profileSend) args(hosts []string) control.ProfileProposeArgs {
 	return control.ProfileProposeArgs{Hosts: hosts, Layer: p.layer, Profile: p.text, Reason: p.reason}
 }
 
-// profileDone takes what became of the profile. Where its page is gone, the status line has the sum.
+// profileDone takes what became of the profile. Where its page is gone, a message has the sum.
 func (m *View) profileDone(u *moveUI, gen int, res control.ProfileProposeResult, err error) tea.Cmd {
 	for i, h := range u.prof.answers {
 		if j := slices.IndexFunc(res.Hosts, func(r control.ProfileHost) bool { return r.Name == h.Name }); j >= 0 {
 			u.prof.answers[i] = res.Hosts[j]
 		}
 	}
+	if err == nil {
+		m.Settle("ctl.profile")
+	}
 	if m.current(gen) {
 		u.loading, u.err = false, err
 	} else {
 		t := m.Text()
-		if err != nil {
+		switch {
+		case err != nil:
 			why, _ := m.ctlFailure(err)
-			m.Warn(t.Lookup(textProfFailed) + " " + why + " " + t.Lookup(textProfMayHave))
-		} else {
+			m.WarnAbout("ctl.profile", t.Lookup(textProfFailed)+" "+why+" "+t.Lookup(textProfMayHave))
+		case u.prof.got()+u.prof.count(control.ProfileHostRunning) < len(u.prof.answers):
+			m.WarnAbout("ctl.profile", u.prof.sum(t))
+		default:
 			m.Note(u.prof.sum(t))
 		}
 	}

@@ -244,13 +244,13 @@ func (m *View) moveHints() []kittui.Hint {
 	u := m.mv
 	switch u.page {
 	case movePageSelect:
-		return []kittui.Hint{{Action: tuiparts.ActToggle, Label: textKeyMoveTick, Priority: 1},
-			{Action: actEnter, Label: textKeyMoveNext, Priority: 1, Button: kittui.ButtonPrimary}}
+		return []kittui.Hint{{Action: actEnter, Label: textKeyMoveNext, Priority: 1},
+			{Action: tuiparts.ActToggle, Label: textKeyMoveTick, Priority: 1}}
 	case movePageTarget:
-		return []kittui.Hint{{Action: actEnter, Label: textKeyMoveChoose, Priority: 1, Button: kittui.ButtonPrimary}}
+		return []kittui.Hint{{Action: actEnter, Label: textKeyMoveChoose, Priority: 1}}
 	case movePagePreview:
 		if m.canStart() {
-			return []kittui.Hint{{Action: actEnter, Label: textKeyMoveStart, Priority: 1, Button: kittui.ButtonPrimary}}
+			return []kittui.Hint{{Action: actEnter, Label: textKeyMoveStart, Priority: 1}}
 		}
 	case movePageProgress:
 		if f := m.follows[u.id]; f != nil && f.move.State == control.MoveRunning {

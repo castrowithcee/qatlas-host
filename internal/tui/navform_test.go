@@ -40,7 +40,7 @@ func TestGeneralSavesTheNavigationAtOnce(t *testing.T) {
 	send(m, toGeneral...)
 	contains(t, m, "navigation")
 	toGeneralField(t, m, uiprefs.FieldNavigation)
-	send(m, "right")
+	send(m, "pick:next")
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].Navigation != uiprefs.NavigationPathLine {
 		t.Fatalf("saved %+v", s.calls)

@@ -36,7 +36,7 @@ var (
 
 // remoteKeys mark the local folder, open the form, enter the address and confirm the host key.
 func remoteKeys() []string {
-	return seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "y"))
+	return seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("ctrl+s", "y"))
 }
 
 func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
@@ -72,7 +72,7 @@ func TestRemoteOfAnEmptyRepositoryPushesAfterYes(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formFolderURL {
 		t.Fatal("no form for the address")
 	}
-	send(m, seq(typed(remoteURL), keys("f2"))...)
+	send(m, seq(typed(remoteURL), keys("ctrl+s"))...)
 	contains(t, m, "Trust this host key for", "local-", localDir, fingerprint)
 	send(m, "y")
 	contains(t, m, "Push the history of "+localDir+" to "+remoteURL+" (branch main)?", "ssh-ed25519 AAAAexamplekey", "write access")
@@ -112,7 +112,7 @@ func TestRemoteOfADifferentRepositoryListsThePathsAndAsksForTheCommit(t *testing
 		if len(b.remotes) != 0 {
 			t.Fatalf("%s changed the folder: %v", k, b.remotes)
 		}
-		send(m, seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "y"))...)
+		send(m, seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("ctrl+s", "y"))...)
 	}
 	send(m, "y")
 	if len(b.remotes) != 1 || b.remotes[0].ExpectState != control.SourceRemoteDifferent || b.remotes[0].ExpectCommit != commitA {
@@ -164,14 +164,14 @@ func TestRemoteWithoutDeployKeyOpensTheKeyViewAndComparesNothing(t *testing.T) {
 	}
 	noChange(t, b)
 	// The key view of a local folder offers to generate the key; its public part is shown after.
-	send(m, "enter", "e", "right", "f2", "y", "enter")
+	send(m, "enter", "e", "pick:next", "ctrl+s", "y", "enter")
 	contains(t, m, "SHA256:ExampleKey", "public key")
 }
 
 func TestRemoteCancelAtEveryStepChangesNothing(t *testing.T) {
 	for name, ks := range map[string][]string{
 		"form":     seq(toFolders, keys("up", "up", "A", "esc")),
-		"host key": seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "n")),
+		"host key": seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("ctrl+s", "n")),
 		"question": seq(remoteKeys(), keys("n")),
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -209,7 +209,7 @@ func TestAClickOnRemoteActsLikeTheKeyAndTheAnswerLikeItsKey(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formFolderURL || m.set.add == nil || m.set.add.res.Path != localDir {
 		t.Fatal("a click on the key did not open the form for the marked folder")
 	}
-	send(m, seq(typed(remoteURL), keys("f2", "y"))...)
+	send(m, seq(typed(remoteURL), keys("ctrl+s", "y"))...)
 	x, y = cellOf(t, m, "put and push")
 	clickAt(m, x, y)
 	if len(b.remotes) != 1 || b.remotes[0].Path != localDir {
@@ -219,7 +219,7 @@ func TestAClickOnRemoteActsLikeTheKeyAndTheAnswerLikeItsKey(t *testing.T) {
 
 // Files without git, added together with the repository that holds content already.
 func filesRemoteKeys() []string {
-	return seq(addKeys(filesDir), keys("w"), typed(remoteURL), keys("f2", "y"))
+	return seq(addKeys(filesDir), keys("w"), typed(remoteURL), keys("ctrl+s", "y"))
 }
 
 func TestFolderOfFilesWithAddressComparesAndAddsAfterYes(t *testing.T) {
@@ -231,7 +231,7 @@ func TestFolderOfFilesWithAddressComparesAndAddsAfterYes(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formFolderURL {
 		t.Fatal("no address asked")
 	}
-	send(m, seq(typed(remoteURL), keys("f2", "y"))...)
+	send(m, seq(typed(remoteURL), keys("ctrl+s", "y"))...)
 	contains(t, m, "Put the state of the host in "+filesDir, "address: "+remoteURL, "Paths that differ (12)")
 	noChange(t, b)
 	if len(b.sourceAdds) != 0 {

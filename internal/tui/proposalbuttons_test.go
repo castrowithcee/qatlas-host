@@ -42,12 +42,12 @@ func TestProposalActionsShowButtonsInTheFooterAndAClickActs(t *testing.T) {
 	m := grantOpen(t, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true)
 	m.mouseOn = true
 	screen := m.render()
-	for _, b := range []string{"[ y approve ]", "[ x reject ]", "[ e expiry ]"} {
+	for _, b := range []string{" approve ", " reject ", " expiry "} {
 		if !strings.Contains(screen, b) {
 			t.Fatalf("no %s in the footer\n%s", b, screen)
 		}
 	}
-	clickOn(t, m, "[ e expiry ]")
+	clickOn(t, m, " expiry ")
 	if !formOpen(m) {
 		t.Fatalf("a click on expiry did not open the form the key opens\n%s", m.render())
 	}
@@ -61,7 +61,7 @@ func TestProposalFooterKeepsTheFirstOnANarrowWidth(t *testing.T) {
 	m.prefs.FooterRows = 1
 	send(m, "go:proposals", "enter")
 	screen := m.render()
-	if !strings.Contains(screen, "[ y approve ]") || strings.Contains(screen, "[ x reject ]") {
+	if !strings.Contains(screen, " approve ") || strings.Contains(screen, " grants ") {
 		t.Fatalf("a narrow footer keeps the most important action only\n%s", screen)
 	}
 }

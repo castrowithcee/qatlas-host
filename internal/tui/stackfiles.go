@@ -72,7 +72,7 @@ func (m *Model) openDetailFiles() tea.Cmd {
 	}
 	info, ok := m.stackInfo(stack)
 	if !ok || info.SourceDir == "" {
-		m.warn(m.text.Lookup(textStackFilesNoFolder, stack))
+		m.info(m.text.Lookup(textStackFilesNoFolder, stack))
 		return nil
 	}
 	f := control.SourceStatus{Path: info.SourceDir, Engine: info.Engine}
@@ -93,7 +93,7 @@ func (m *Model) openDetailFiles() tea.Cmd {
 func (m *Model) openStackFiles(f control.SourceStatus, dir []string) tea.Cmd {
 	s := &m.sf
 	if m.activeEdit() != nil {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.stackViewOf(f.Path)
@@ -223,7 +223,7 @@ func (m *Model) stacksAction(id kittui.ActionID) (tea.Cmd, bool) {
 	case act == nil:
 		return nil, false
 	case m.sys.busy:
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil, true
 	}
 	return act(), true
@@ -262,17 +262,6 @@ func (m *Model) stacksBack(msg tea.KeyPressMsg) tea.Cmd {
 // stackViewShown tells whether a view of a stack or folder covers the list of the Stacks area.
 func (m *Model) stackViewShown() bool {
 	return m.shownStackFiles() != nil || m.shownChanges() != nil || m.shownHistory() != nil || m.shownProgress() != nil || m.shownHeld() != nil
-}
-
-// stacksPosition is the position of the list in the Stacks area.
-func (m *Model) stacksPosition() string {
-	if v := m.shownHeld(); v != nil && m.shownProgress() == nil {
-		return v.list.Position()
-	}
-	if m.stackViewShown() {
-		return ""
-	}
-	return m.list.Position()
 }
 
 // reloadStackFiles reads what the browser shows again, as on R, with the mounts of the running containers; over it the

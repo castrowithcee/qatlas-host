@@ -31,7 +31,7 @@ func exportModel(t *testing.T, lang i18n.Lang, pkg string) (*Model, *fakeRoot) {
 }
 
 func fillExport(m *Model, path, pw, again string) {
-	send(m, seq(keys("M"), typed(path), keys("tab"), typed(pw), keys("tab"), typed(again), keys("f2"))...)
+	send(m, seq(keys("M"), typed(path), keys("tab"), typed(pw), keys("tab"), typed(again), keys("ctrl+s"))...)
 }
 
 func TestVPNMoveExportWritesThePackageToANewFileAndShowsNeitherItNorThePassword(t *testing.T) {
@@ -39,7 +39,7 @@ func TestVPNMoveExportWritesThePackageToANewFileAndShowsNeitherItNorThePassword(
 	m, f := exportModel(t, i18n.English, pkg+"\n")
 	path := filepath.Join(t.TempDir(), "hub-move.pkg")
 	fillExport(m, path, movePassword, movePassword)
-	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Make the moving package") || !strings.Contains(s, "hub-move.pkg") || strings.Contains(s, movePassword) {
+	if s := shown(m); m.modal == nil || !strings.Contains(s, "Make the moving package") || !strings.Contains(s, "hub-move.pkg") || strings.Contains(s, movePassword) {
 		t.Fatalf("no question, or it shows the password:\n%s", s)
 	}
 	if len(f.reqs) != 0 {
@@ -136,7 +136,7 @@ func importModel(t *testing.T, lang i18n.Lang, wireGuard bool) (*Model, *fakeRoo
 }
 
 func fillImport(m *Model, path, pw string) {
-	send(m, seq(keys("I"), typed(path), keys("tab"), typed(pw), keys("f2"))...)
+	send(m, seq(keys("I"), typed(path), keys("tab"), typed(pw), keys("ctrl+s"))...)
 }
 
 func TestVPNMoveImportOpensThePackageAsksWithItsContentAndChecksTheDNSName(t *testing.T) {
@@ -225,20 +225,20 @@ func TestVPNMoveKeysFollowTheRoleOfTheHost(t *testing.T) {
 		want []string
 		not  []string
 	}{
-		"hub":  {hubRead(time.Now().Add(time.Hour)), []string{"M move hub", "N check DNS name", "Moving the hub to another host"}, []string{"I import hub package"}},
-		"none": {vpnRead{}, []string{"I import hub package"}, []string{"M move hub", "N check DNS name"}},
+		"hub":  {hubRead(time.Now().Add(time.Hour)), []string{"move hub", "check DNS name", "Moving the hub to another host"}, []string{"import hub package"}},
+		"none": {vpnRead{}, []string{"import hub package"}, []string{"move hub", "check DNS name"}},
 		"member": {vpnRead{membership: &vpnhub.Membership{Interface: vpnhub.Interface, HubDNSName: "vpn.example.org", HubPort: 51820, Address: "10.99.0.5"}}, nil,
-			[]string{"I import hub package", "M move hub", "N check DNS name"}},
+			[]string{"import hub package", "move hub", "check DNS name"}},
 	} {
 		m, _ := vpnModel(t, i18n.English, tc.read)
-		s := flat(m.render())
+		s := shown(m)
 		for _, w := range tc.want {
 			if !strings.Contains(s, w) {
 				t.Errorf("%s: lacks %q:\n%s", name, w, s)
 			}
 		}
 		for _, w := range tc.not {
-			if strings.Contains(s, w) {
+			if strings.Contains(barText(m), " "+w+" ") {
 				t.Errorf("%s: shows %q:\n%s", name, w, s)
 			}
 		}

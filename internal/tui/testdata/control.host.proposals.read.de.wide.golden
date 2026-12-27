@@ -1,7 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
+ Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück                                 Aktionen • Hilfe 
 │ Alarme                   2                                                                                           │
 │ Letztes Backup           2026-10-28 03:05:00 ok                                                                      │
 │ Offene Updates           7 (2 Sicherheit), Neustart                                                                  │
@@ -40,5 +40,5 @@
 │ diese Leitstelle unter Host > Leitstellen und lädt sie mit der Rolle anfragen neu ein, danach koppelst du unter Host │
 │ > Leitstellen neu.                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]       
-[ k Aktionen ]                                                                                       ↑/↓ Scrollen  51/51
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   51/51

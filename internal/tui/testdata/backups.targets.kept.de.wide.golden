@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Ziel hinzufügen • Schlüssel verwahren • prüfen • Stände • Schlüssel zeigen • entfernen • Zurück       Aktionen • Hilfe 
                                                                                                                         
   Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.                                                    
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n Ziel hinzufügen ] [ v Schlüssel verwahren ] [ t prüfen ] [ b Stände ] [ s Schlüssel zeigen ] [ d entfernen ]        
-[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                      
+                                                                                                                        

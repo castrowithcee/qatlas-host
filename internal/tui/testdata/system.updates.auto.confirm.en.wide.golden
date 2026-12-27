@@ -1,40 +1,40 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Automatic updates are not ╔═ Change the host ════════════════════════════════════════════╗                            
-  Package list refreshed 2 d║ ⚠ Set up automatic updates: security updates only, with a    ║                            
-  Restart needed for 1 packa║   restart when an update needs one?                          ║                            
+◆ Qatlas Host  v1.2.3       ╔═ Change the host ════════════════════════════════════════ × ═╗         ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ S║ ⚠ Set up automatic updates: security updates only, with a    ║Deployment   ⚙ Settings     
+   Users   Groups   Folders ║   restart when an update needs one?                          ║ces                         
+────────────────────────────║                                                              ║────────────────────────────
+                            ║ The restart stops all services and all stacks of this host.  ║             actions • help 
+  Automatic updates are not ║ A late update run can hit the window of the deployment while ║                            
+  Package list refreshed 2 d║ it is still running. Runs with sudo, goes into the journal   ║                            
+  Restart needed for 1 packa║ and can be undone.                                           ║                            
+                            ║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║                            
+  PACKAGE      INSTALLED  AV║ of the host" of the schedule.                               ▐║                            
+  ──────────────────────────║ Qatlas Host writes three files of its own. Files of the     ▐║                            
+> libdemo1     1.2.3-1    1.║ system, such as the settings of the package, stay as they   ▐║                            
+  demo-tools   2.0-1      2.║ are:                                                        ▐║                            
+  demo-server  3.1-2      3.║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
+                            ║   f                                                         ▐║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║                            
+                            ║   onf                                                       ▐║                            
+                            ║ The package unattended-upgrades is not installed. It is     ▐║                            
+                            ║ installed now, from the package sources of this host.       ▐║                            
+                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
+                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            
+                            ║   Dpkg::Options::=--force-confdef -o                        ▐║                            
+                            ║   Dpkg::Options::=--force-confold install --no-upgrade --   ▐║                            
+                            ║   unattended-upgrades                                       ▐║                            
+                            ║ $ mkdir -p -- /etc/apt/apt.conf.d                           ▐║                            
+                            ║ $ mkdir -p -- /etc/systemd/system/apt-daily-upgrade.timer.d ▐║                            
+                            ║ $ mkdir -p --                                               ▐║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d           ▐║                            
+                            ║ $ [builtin] file-write                                      ▐║                            
+                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades <         ▐║                            
+                            ║   <content>                                                 ▐║                            
+                            ║ $ [builtin] file-write                                      ▐║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║                            
+                            ║   f < <content>                                             ▕║                            
+                            ║ $ [builtin] file-write                                      ▕║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
                             ║                                                              ║                            
-  PACKAGE      INSTALLED  AV║ The restart stops all services and all stacks of this host.  ║                            
-  ──────────────────────────║ A late update run can hit the window of the deployment while ║                            
-> libdemo1     1.2.3-1    1.║ it is still running. Runs with sudo, goes into the journal   ║                            
-  demo-tools   2.0-1      2.║ and can be undone.                                           ║                            
-  demo-server  3.1-2      3.║ They start on Sunday at 05:00 (UTC), in the place "Updates   ║                            
-                            ║ of the host" of the schedule.                                ║                            
-                            ║ Qatlas Host writes three files of its own. Files of the      ║                            
-                            ║ system, such as the settings of the package, stay as they    ║                            
-                            ║ are:                                                         ║                            
-                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
-                            ║   f                                                          ║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
-                            ║   onf                                                        ║                            
-                            ║ The package unattended-upgrades is not installed. It is      ║                            
-                            ║ installed now, from the package sources of this host.        ║                            
-                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
-                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
-                            ║   Dpkg::Options::=--force-confdef -o                         ║                            
-                            ║   Dpkg::Options::=--force-confold install --no-upgrade --    ║                            
-                            ║   unattended-upgrades                                        ║                            
-                            ║ $ mkdir -p -- /etc/apt/apt.conf.d                            ║                            
-                            ║ $ mkdir -p -- /etc/systemd/system/apt-daily-upgrade.timer.d  ║                            
-                            ║ $ mkdir -p --                                                ║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.service.d            ║                            
-                            ║ $ [builtin] file-write                                       ║                            
-                            ║ lines 1-22 of 34                                             ║                            
-                            ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-[ ? help ] [ k actions ]                                                                                             1/3

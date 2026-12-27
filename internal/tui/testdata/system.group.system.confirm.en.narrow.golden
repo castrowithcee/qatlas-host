@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
       NAME        GID    MEMBERS                                                
-      ──────────────────────────                                                
-  ▾ ■ Groups (5)                                                                
-      ad╔═ Change the host ════════════════════════════════════════════╗        
-      be║ ⚠ Add ben to the group docker.                               ║        
-      cl║                                                              ║        
-      me║ Members of the group docker use Docker, which is practically ║        
-      ba║ root. Packages or services may depend on a system group of   ║        
-  ▾ ■ Sy║ this change. Runs with sudo, goes into the journal and can   ║        
-      ro║ be undone.                                                   ║        
-      da║ $ gpasswd -a ben docker                                      ║        
+      ──╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ▾ ■ Gr║ ⚠ Add ben to the group docker.                               ║        
       ad║                                                              ║        
-      su║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-      us║ y yes, with sudo  n/esc/enter cancel                         ║        
-      qh╚══════════════════════════════════════════════════════════════╝        
+      be║ Members of the group docker use Docker, which is practically ║        
+      cl║ root. Packages or services may depend on a system group of   ║        
+      me║ this change. Runs with sudo, goes into the journal and can   ║        
+      ba║ be undone.                                                   ║        
+  ▾ ■ Sy║ $ gpasswd -a ben docker                                      ║        
+      ro║                                                              ║        
+      da║                               > cancel <  [!yes, with sudo ] ║        
+      ad╚══════════════════════════════════════════════════════════════╝        
+      sudo        27     ada,ben                                                
+      users       100                                                           
+      qhost       998    ada                                                    
 >     docker      999    ada                                                    
       nogroup     65534  nobody                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                   12/13

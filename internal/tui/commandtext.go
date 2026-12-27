@@ -26,6 +26,7 @@ type commandRow struct {
 var commandRows = []commandRow{
 	{actReload, "", "reload", "Read everything from the service again", "neu laden|reload", "Alles erneut vom Dienst lesen"},
 	{actSearch, "", "search", "Search the rows of the list", "suchen|search", "Die Zeilen der Liste durchsuchen"},
+	{kittui.ActionInbox, "", "messages", "Show the messages with their details", "meldungen|messages", "Die Meldungen mit ihren Einzelheiten zeigen"},
 	{actMenu, "", "menu|all areas", "Show all areas and their pages to choose one", "menü|menu|alle bereiche",
 		"Alle Bereiche und ihre Seiten zur Wahl zeigen"},
 	{actStackOnly, areaRuns, "stack filter", "Limit the runs to the stack marked in Stacks, or lift the limit",

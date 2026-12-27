@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ resolve • menu • reload • quit • back                           actions • help 
   stack handover: in                          m-00000000000000000000000000000002
                                                                                 
   stack            shop                                                         
@@ -19,6 +20,5 @@
   same.                                                                         
                                                                                 
   Note: the import broke off                                                    
-                                                                                
-[ esc back ] [ y resolve ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]        
-[ k actions ]                                                  ↑/↓ scroll  18/22
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/22

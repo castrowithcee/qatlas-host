@@ -6,6 +6,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // keyNote is the one-sentence explanation, English and German, of an own action of the key table. Standard
@@ -16,6 +17,7 @@ type keyNote struct {
 }
 
 var keyNotes = []keyNote{
+	{tuiparts.ActRemoveAll, "Removes every message.", "Entfernt alle Meldungen."},
 	{actUp, "Moves the selection up.", "Bewegt die Auswahl nach oben."},
 	{actDown, "Moves the selection down.", "Bewegt die Auswahl nach unten."},
 	{actLeft, "Moves to the previous tab or value.", "Wechselt zum vorigen Tab oder Wert."},
@@ -224,6 +226,7 @@ var labelNotes = []labelNote{
 	{actEnter, textFilterKeep, "Keeps the filter and goes back to the list.", "Behält den Filter und kehrt zur Liste zurück."},
 	{actEnter, kittui.TextKeyNext, "Moves on to the next field of the form.", "Wechselt zum nächsten Feld des Formulars."},
 	{actEnter, kittui.TextKeyChoose, "Opens the choices of the field, or takes the marked entry.", "Öffnet die Auswahl des Feldes oder übernimmt den markierten Eintrag."},
+	{actToggle, kittui.TextKeyChoose, "Opens the choices of the field.", "Öffnet die Auswahl des Feldes."},
 	{actEnter, kittui.TextKeyEdit, "Edits the value of the field.", "Ändert den Wert des Feldes."},
 	{actEnter, kittui.TextKeyCalendar, "Opens the calendar to pick a date.", "Öffnet den Kalender, um ein Datum zu wählen."},
 	{actEnter, kittui.TextKeyNewLine, "Starts a new line in the field.", "Beginnt eine neue Zeile im Feld."},

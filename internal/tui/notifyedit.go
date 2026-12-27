@@ -269,7 +269,7 @@ func decodeNotifyChanged(r sudoRun) (any, bool) {
 func (m *Model) openNotifyEdit() tea.Cmd {
 	c, ok := m.selectedChannel()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	return m.openForm(m.notifyEditForm(c))

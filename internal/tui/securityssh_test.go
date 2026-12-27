@@ -86,7 +86,7 @@ func TestSSHPortWithUFWOpensTheFirewallThenMovesSSH(t *testing.T) {
 	if s := flat(m.render()); !strings.Contains(s, "Move SSH to another port") || !strings.Contains(s, "24680") {
 		t.Fatalf("no form with the suggestion:\n%s", s)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	s = flat(m.render())
 	if m.modal == nil {
 		t.Fatalf("no question:\n%s", s)
@@ -114,7 +114,7 @@ func TestSSHPortWithoutUFWWarnsAndOnlyMovesSSH(t *testing.T) {
 	if s := flat(m.render()); !strings.Contains(s, "Qatlas Host führt die Firewall dieses Hosts nicht") || !strings.Contains(s, "Firewall deines Anbieters") || !strings.Contains(s, "Port ändern") {
 		t.Fatalf("notes missing:\n%s", s)
 	}
-	send(m, "n", "f2", "y")
+	send(m, "n", "ctrl+s", "y")
 	if got := applyActions(f); !slices.Equal(got, []string{hostchange.ActionSSHPort + " 24680"}) {
 		t.Fatalf("applied %q", got)
 	}

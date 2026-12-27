@@ -13,7 +13,7 @@ import (
 func (m *Model) openHelp() {
 	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	help.OpenScreen(m.helpScreens()...)
@@ -27,7 +27,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		if act, handled := m.helpPart().Update(msg); handled {
 			return m.helpAnswer(act, &msg), true
 		}
-		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
+		if id, ok := m.pageKeys().Match(msg, m.helpPart().Input()); ok && (id == actQuit || id == actForceQuit) {
 			return m.quit(), true
 		}
 		return nil, true
@@ -38,8 +38,8 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 // openByKey opens the help or the action overview for the key of its way in, and reports whether it did.
 func (m *Model) openByKey(msg tea.KeyPressMsg) bool {
 	id, ok := m.pageKeys().Match(msg, kittui.InputNavigation)
-	// The dialog and the form do not handle the question mark, so it is taken here where it types nothing.
-	byMark := id == actHelp && m.helpFocus() != kittui.InputText && (m.modal != nil || m.formFocused())
+	// The dialog, the form and the messages do not handle the question mark, so it is taken here where it types nothing.
+	byMark := id == actHelp && m.helpFocus() != kittui.InputText && (m.modal != nil || m.formFocused() || m.msgs.window != nil)
 	switch {
 	case ok && (id == actHelpF9 || byMark):
 		m.openHelp()
@@ -77,7 +77,7 @@ func (m *Model) helpScreen() []kittui.Hint {
 	}
 	hints = m.withMoreStackActions(hints)
 	// The host key of a remote folder is named by the help only, so the key line keeps its room for navigation.
-	if f, ok := m.selectedFolder(); ok && m.stackRowsShown() && m.modal == nil && f.Kind == control.SourceKindRemote {
+	if f, ok := m.selectedFolder(); ok && m.stackRowsShown() && !m.set.keyOpen && m.modal == nil && f.Kind == control.SourceKindRemote {
 		hints = append(hints, kittui.Hint{Action: actRekey, Label: textKeyRekey})
 	}
 	return hints

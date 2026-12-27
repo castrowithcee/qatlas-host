@@ -143,7 +143,7 @@ func firewallPorts(n int) string {
 func TestFirewallPageNamesItsKindOnceAndScrollsThroughEveryPort(t *testing.T) {
 	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
 		m, _, _ := firewallModel(t, lang, 0, firewallPorts(60), "")
-		if s := flat(m.render()); strings.Count(s, "ufw") != 1 || !strings.Contains(s, "8001/tcp") || strings.Contains(s, "8060/tcp") {
+		if s := shown(m); strings.Count(s, "ufw") != 1 || !strings.Contains(s, "8001/tcp") || strings.Contains(s, "8060/tcp") {
 			t.Fatalf("%s: the first screen:\n%s", lang, s)
 		}
 		send(m, "down", "down")

@@ -1,8 +1,9 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+                                         actions • help 
   demo-stack                                            
                                                         
   mode      automatic, webhook                          
@@ -25,17 +26,17 @@
 │                                                      │
 │     - faster start                                   │
 │     - fixes the upload limit                         │
-│   1.4.3  2026-10-20                                  │
-│     Fixes a crash on empty input.                    │
-│ ╔═ Add a webhook ══════════════════════════════════╗ │
-╰─║ ⚠ Give the stack demo-stack a webhook?           ║─╯
-╭─║                                                  ║─╮
-│ ║ A secret address is created. It is shown once    ║ │
-│ ║ after this and cannot be read again.             ║ │
-╰─║                                                  ║─╯
-╭─║ [ yes, do it ]  [ enter cancel ]                 ║─╮
-│ ║ y yes, do it  n/esc/enter cancel                 ║ │
+│ ╔═ Add a webhook ══════════════════════════════ × ═╗ │
+│ ║ ⚠ Give the stack demo-stack a webhook?           ║ │
+│ ║                                                  ║ │
+╰─║ A secret address is created. It is shown once    ║─╯
+╭─║ after this and cannot be read again.             ║─╮
+│ ║                                                  ║ │
+│ ║                       > cancel <  [ yes, do it ] ║ │
 ╰─╚══════════════════════════════════════════════════╝─╯
+╭─ Webhooks ───────────────────────────────────────────╮
+│ No webhook for this stack. h adds one.               │
+╰──────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
@@ -59,6 +60,5 @@
 ╭─ Functions ──────────────────────────────────────────╮
 │ Deploy  works                                        │
 │   Compose starts the stack from compose.yaml         │
-│ Update  works, automatic                             │
-│   the maintenance window updates APP_VERSION by      │
-[ ? help ] [ k actions ]                           58/72
+────────────────────────────────────────────────────────
+                                                   56/72

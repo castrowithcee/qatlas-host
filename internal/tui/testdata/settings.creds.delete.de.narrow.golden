@@ -1,24 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   NAME                GESPEICHERT                       
   ────────────────────────────────────                  
-> registry.docker.io  2026-10-30 09:00                  
-  github.com          2026-10-29 09:00                  
-  ╔═ Zugangsdaten ═══════════════════════════════════╗  
+> ╔═ Zugangsdaten ═══════════════════════════════ × ═╗  
   ║ ⚠ Die Zugangsdaten registry.docker.io löschen?   ║  
   ║                                                  ║  
   ║ Ohne sie fragt Qatlas Host diesen Dienst ohne    ║  
   ║ Anmeldung ab. Der Wert ist nicht                 ║  
   ║ wiederherstellbar.                               ║  
   ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                           1/2
+                                                        
+                                                        
+                                                        

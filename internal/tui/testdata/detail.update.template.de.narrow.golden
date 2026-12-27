@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Tag-Filter                                                                    
                                                                                 
-           ╭───────────────────────────────────────────────────────────────────╮
-  Variable │ APP_VERSION                                                     ▾ │
-           ╰───────────────────────────────────────────────────────────────────╯
-           ╭───────────────────────────────────────────────────────────────────╮
-  Muster   │ ^[0-9]+\.[0-9]+\.[0-9]+$                                          │
-           ╰───────────────────────────────────────────────────────────────────╯
-           ╔═══════════════════════════════════════════════════════════════════╗
-> Vorlage  ║ wählen, um das Muster zu füllen                                 ▾ ║
-           ╚═══════════════════════════════════════════════════════════════════╝
+           ╭──────────────────────────────────────────────────────────────────╮ 
+  Variable │ APP_VERSION                                                    ▾ │ 
+           ╰──────────────────────────────────────────────────────────────────╯ 
+           ╭──────────────────────────────────────────────────────────────────╮ 
+  Muster   │ ^[0-9]+\.[0-9]+\.[0-9]+$                                         │ 
+           ╰──────────────────────────────────────────────────────────────────╯ 
+           ╔══════════════════════════════════════════════════════════════════╗ 
+> Vorlage  ║ wählen, um das Muster zu füllen                                ▾ ║ 
+           ╚══════════════════════════════════════════════════════════════════╝ 
            füllt das Muster, das du danach ändern kannst                        
                                                                                 
-[ F2 übernehmen ]  [ esc Verwerfen ]                                            
+                                                                                
+                                                  [ Verwerfen ]  [ übernehmen ] 
                                                                                 
   Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere              
   Qatlas Host würde wählen: 1.5.0                                               
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

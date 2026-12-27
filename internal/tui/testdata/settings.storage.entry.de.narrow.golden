@@ -1,14 +1,13 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk Deployment[Einstellungen]       
   ‹+1 Zeitplan Host-Kanäle(Speicher)Bereiche Profile    
 ────────────────────────────────────────────────────────
-  DIENST                 NAME        GRÖßE  AUFBEWAHRUNG
-  ──────────────────────────────────────────────────────
-> ╔═ Gespeicherte Daten ═════════════════════════════╗  
-  ║ Was dieser Speicher enthält und wie lange er es  ║ä…
-  ║ aufbewahrt.                                      ║el
-  ║                                                  ║  
-  ║ Dienst            Host                           ║  
+                                       Aktionen • Hilfe 
+  ╔═ Gespeicherte Daten ═════════════════════════ × ═╗G 
+  ║ Was dieser Speicher enthält und wie lange er es  ║─ 
+> ║ aufbewahrt.                                      ║  
+  ║                                                  ║… 
+  ║ Dienst            Host                           ║l 
   ║ Name              Usage history                  ║  
   ║ Größe             3.0 MiB                        ║  
   ║ Ältester Eintrag  2026-10-02 03:04               ║  
@@ -16,9 +15,10 @@
   ║                   1000 Einträge                  ║  
   ║                   raw 24h, minutes 7d            ║  
   ║                                                  ║  
-  ║ [ enter schließen ]  [ aufräumen ]               ║  
-  ║ n/esc/enter schließen  u aufräumen               ║  
+  ║                     > schließen <  [ aufräumen ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                           1/3
+                                                        
+                                                        
+                                                        

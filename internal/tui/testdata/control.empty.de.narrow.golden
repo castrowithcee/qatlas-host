@@ -1,6 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Gerät hinzufügen • Umzüge • Zurück    Aktionen • Hilfe 
   Mit dieser Leitstelle ist kein Host gekoppelt. Öffne  
   zum Koppeln Host > Leitstellen und wähle 'mit Host    
   koppeln'. Ist eine andere deiner Leitstellen schon    
@@ -10,5 +11,4 @@
   per SSH nur feste Lesefragen und ändert von sich aus  
   nichts.                                               
                                                         
-[ A Gerät hinzufügen ] [ V Umzüge ] [ esc Zurück ]      
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

@@ -155,7 +155,7 @@ func TestSetupFailureIsShown(t *testing.T) {
 	m, _ := notSetUpModel(t, i18n.English, d, 0, wideWidth, 24)
 	send(m, "O", "y")
 	drain(m, press(m, "y"))
-	if screen := m.render(); !strings.Contains(screen, "systemd-tmpfiles: exit status 1") || !m.notSetUp {
+	if screen := shown(m); !strings.Contains(screen, "systemd-tmpfiles: exit status 1") || !m.notSetUp {
 		t.Fatalf("failure not shown:\n%s", screen)
 	}
 }
@@ -416,8 +416,8 @@ func TestRestoreStackWithoutDeployServiceSaysWhy(t *testing.T) {
 		m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
 		m.notSetUp, m.down = name == "notset", map[bool]deployDown{true: downRefused}[name == "down"]
 		send(m, "s")
-		if m.set.form != nil || !strings.Contains(m.notice, want) {
-			t.Errorf("%s: form %v, notice %q", name, m.set.form != nil, m.notice)
+		if m.set.form != nil || !strings.Contains(toldNotice(m), want) {
+			t.Errorf("%s: form %v, notice %q", name, m.set.form != nil, toldNotice(m))
 		}
 	}
 }

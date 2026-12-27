@@ -10,7 +10,7 @@ Tasten des Formulars:
 
 - {save} prüft den Ordner. {back} verwirft das Formular, nach einer Frage.
 - {next} und {prev} wechseln zwischen den Feldern.
-- Bei einer zweiten Engine kommt zuerst das Formular Engine. {left} und {right} wechseln die Engine, {enter} öffnet die Liste, und {save} übernimmt die Wahl.
+- Bei einer zweiten Engine kommt zuerst das Formular Engine. {enter} öffnet die Liste der Engines, und {save} übernimmt die Wahl.
 
 Tasten einer Frage:
 

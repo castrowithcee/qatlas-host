@@ -152,7 +152,7 @@ func (m *Model) fillServices() {
 		items = append(items, kittui.ListItem{ID: id, Cells: []string{s.Unit, m.serviceState(s), m.serviceBoot(s), desc}})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -333,11 +333,11 @@ func (m *Model) askServiceAction(id kittui.ActionID) tea.Cmd {
 	}
 	t := m.text
 	if s.Own {
-		m.warn(t.Lookup(textSvcOwnNote, s.Unit))
+		m.info(t.Lookup(textSvcOwnNote, s.Unit))
 		return nil
 	}
 	if !serviceApplies(s, id) {
-		m.warn(t.Lookup(textSvcNotNow, s.Unit))
+		m.info(t.Lookup(textSvcNotNow, s.Unit))
 		return nil
 	}
 	v := serviceVerbs[id]

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ öffnen • Menü • Neu laden • Beenden • Zurück                                                          Aktionen • Hilfe 
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > Host-Dienst                             -                                                                             
   Vorschläge                              -                                                                             
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     

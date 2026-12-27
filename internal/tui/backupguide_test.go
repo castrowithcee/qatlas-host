@@ -285,7 +285,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 		send(m, "down")
 		send(m, typed(secret)...)
 		noLeak(t, m.render(), secret)
-		send(m, "f2")
+		send(m, "ctrl+s")
 		noLeak(t, m.render(), secret)
 	}
 	send(m, "enter")
@@ -299,7 +299,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 	has(t, m, "The step failed: the passphrase is wrong", "try again")
 	delete(h.fails, guided.StepQhost)
 	send(m, "enter")
-	enter([]string{"right"}, right)
+	enter([]string{"pick:next"}, right)
 	send(m, "y")
 	has(t, m, "This step is done.")
 	if !slices.Equal(h.secrets, []string{wrong, right}) {
@@ -313,7 +313,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 		noLeak(t, strings.Join(r.Args, " "), wrong)
 		noLeak(t, strings.Join(r.Args, " "), right)
 	}
-	noLeak(t, m.failure+m.notice+m.result+m.render(), right)
+	noLeak(t, toldFailure(m)+toldNotice(m)+toldResult(m)+m.render(), right)
 }
 
 func TestTheGuideOutlivesTheRestartOfTheHostService(t *testing.T) {
@@ -408,7 +408,7 @@ func TestTheChoiceInThePlanPresetsTheStepsAlsoInANewLogin(t *testing.T) {
 	m := h.login(i18n.English, wideWidth, 50)
 	send(m, "enter", "enter", "c")
 	// Cron jobs off, host name on: only what differs from the preset is noted.
-	send(m, "space", "right", "space", "f2")
+	send(m, "space", "right", "space", "ctrl+s")
 	has(t, m, "[ ] Cron jobs", "[x] Host name", "take this plan")
 	send(m, "y")
 	if s := h.state(guided.StepCompare); s.State != guided.Done || !slices.Equal(s.Choice.Skip, []string{"cron"}) || !slices.Equal(s.Choice.Add, []string{"hostname"}) {
@@ -473,9 +473,9 @@ func TestATargetConnectedOnThePageLeadsToItsSnapshots(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formBackupTarget || m.set.form.form.Values()["repository"].Choice != bkRepoExisting {
 		t.Fatalf("no form set to a repository that exists:\n%s", m.render())
 	}
-	send(m, seq(typed("old"), keys("f2"), typed("/mnt/old"), keys("f2"), typed(placeholderBackupKey))...)
+	send(m, seq(typed("old"), keys("ctrl+s"), typed("/mnt/old"), keys("ctrl+s"), typed(placeholderBackupKey))...)
 	h.targets = []string{"old"}
-	send(m, "f2", "y", "esc")
+	send(m, "ctrl+s", "y", "esc")
 	has(t, m, "Step 2 of 18", "89abcdef db", "use snapshot")
 	if m.bk.page != bkWhole {
 		t.Errorf("the page is %s", m.bk.page)

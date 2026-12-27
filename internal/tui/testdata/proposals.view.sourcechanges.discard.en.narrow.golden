@@ -1,7 +1,8 @@
-◆ Qatlas Host                         ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted
+◆ Qatlas Host  v1.2.3                         ⠋ Run web-shop 0:42  ● uncommitted
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • menu • reload • quit • back                  actions • help 
   local changes                                                           p-0030
                                                                                 
   why proposed: Our bot changed the version of the demo stack.                  
@@ -19,6 +20,5 @@
       demo-stack/compose.yaml                                                   
                                                                                 
   Effect if applied now                                                         
-    affected stacks: demo-stack                                                 
-[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
-[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/22
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/22

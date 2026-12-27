@@ -39,7 +39,7 @@ func (m *Model) selectedSnapshot() (target, snapshot string, ok bool) {
 			return target, string(id), true
 		}
 	}
-	m.warn(m.text.Lookup(textChooseOne))
+	m.info(m.text.Lookup(textChooseOne))
 	return "", "", false
 }
 

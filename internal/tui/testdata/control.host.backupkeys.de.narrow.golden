@@ -1,7 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
-╭─ Messwerte ──────────────────────────────────────────╮
+ Gruppe • Weg • Zurück                 Aktionen • Hilfe 
 │ Version                  v1.4.0                      │
 │ CPU                      12 %                        │
 │ Kerne                    4                           │
@@ -56,5 +56,5 @@
 │ ein, danach koppelst du unter Host > Leitstellen     │
 │ neu.                                                 │
 ╰──────────────────────────────────────────────────────╯
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+────────────────────────────────────────────────────────
+                                                   61/61

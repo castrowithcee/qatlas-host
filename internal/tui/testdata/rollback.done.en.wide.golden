@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                                                     
-  ───────────────────────────────────────────────────────────────────────────────────────                               
-  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b                               
-> demo-stack   10-30 14:02  ╔═ Done ═══════════════════════════════════════════════════════╗                            
-  web-shop     10-30 12:00  ║ Stack demo-stack is back on the versions before the update   ║                            
-  photo-album  10-29 03:10  ║ run 20261030T140200Z-0000000c.                               ║                            
-  demo-stack   10-29 02:00  ║                                                              ║                            
-  mail-relay   10-28 03:10  ║ Versions: APP_VERSION 2.0.0 -> 1.9.0                         ║                            
-  wiki         10-27 03:10  ║ The stack is pinned on these versions: the maintenance       ║                            
-                            ║ window, the update check and webhooks leave it alone.        ║                            
-                            ║ Release it with unpin in Stacks.                             ║                            
+  ──────────────────────────╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
+  web-shop     10-30 15:00  ║ Stack demo-stack is back on the versions before the update   ║                            
+> demo-stack   10-30 14:02  ║ run 20261030T140200Z-0000000c.                               ║                            
+  web-shop     10-30 12:00  ║                                                              ║                            
+  photo-album  10-29 03:10  ║ Versions: APP_VERSION 2.0.0 -> 1.9.0                         ║                            
+  demo-stack   10-29 02:00  ║ The stack is pinned on these versions: the maintenance       ║                            
+  mail-relay   10-28 03:10  ║ window, the update check and webhooks leave it alone.        ║                            
+  wiki         10-27 03:10  ║ Release it with unpin in Stacks.                             ║                            
                             ║                                                              ║                            
-                            ║ [ enter close ]                                              ║                            
-                            ║ n/esc/enter close                                            ║                            
+                            ║                                                    > close < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             2/7
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

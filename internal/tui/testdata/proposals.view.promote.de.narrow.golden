@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             v1.2.3
+◆ Qatlas Host  v1.2.3                                                           
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
   Stack-Versionen übernehmen                                              p-0020
                                                                                 
   von          ana (1001)                                                       
@@ -19,6 +20,5 @@
     gelesen, den die Quelle mail-relay zuletzt ausgerollt hat, nicht aus ihrer  
     Arbeitskopie. Rollt sie vorher einen anderen Commit aus, wird nichts        
     angewendet.                                                                 
-    APP_VERSION: 1.4.2 -> 1.5.0                                                 
-[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/27
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/27

@@ -1,16 +1,17 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups[Monitoring]Software Network Deployment Settings
    Usage  (Logs)  Alerts                                                        
 ────────────────────────────────────────────────────────────────────────────────
+ filter • next page • search • menu • reload • quit • summary    actions • help 
   Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all,   
   since: 24h, until: now, text: -.                                              
   Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --  
   page-size=100 --output json                                                   
                                                                                 
   TIME                 LEVEL  SERVICE               MESSAGE                     
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Faile…
-  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main …
+  ───────────────────────────────────────────────────────────────────────────── 
+> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Fail… 
+  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main… 
                                                                                 
 ╭─ demo-failing.service ───────────────────────────────── 2026-03-02 09:00:00 ─╮
 │ error: demo-failing.service: Failed with result 'exit-code'.                 │
@@ -19,6 +20,5 @@
 │ systemd started or ran a service, and it ended with an error. The result in  │
 │ the message tells how: exit-code (the program quit with an error), signal    │
 │ (it was killed), timeout (it did not answer in time) or start-limit-hit (it  │
+│ failed repeatedly and systemd stopped retrying). Read the log of the service │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ f filter ] [ N next page ] [ esc summary ] [ / search ] [ m menu ]            
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                             1/2

@@ -1,9 +1,9 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-╰──────────────────────────────────────────────────────╯
+ Log • update • Zurück                 Aktionen • Hilfe 
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
 │   10-30 14:01  12.0 MiB                              │
@@ -46,5 +46,5 @@
 │   Limit                                              │
 │   Ein Limit wurde erreicht: Speicherlimit 3-mal (2   │
 │   Prozesse beendet), 5 neue Prozesse abgelehnt, CPU  │
-[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               
+────────────────────────────────────────────────────────
+                                                  87/115

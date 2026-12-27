@@ -71,8 +71,7 @@ func TestSaveRunLogWritesOnlyTheLinesOfThePeriod(t *testing.T) {
 	if st.Mode().Perm() != 0o600 || int(st.Sys().(*syscall.Stat_t).Uid) != os.Getuid() {
 		t.Fatalf("mode %v", st.Mode())
 	}
-	// The message wraps in the message line; the path is whole once the line breaks and their indent go.
-	if screen := strings.Join(strings.Fields(m.render()), ""); !strings.Contains(screen, filepath.Join(home, "qhost", name)) {
+	if !strings.Contains(shown(m), filepath.Join(home, "qhost", name)) {
 		t.Fatalf("the screen lacks the path:\n%s", m.render())
 	}
 }

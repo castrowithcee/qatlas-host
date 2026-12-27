@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                                                            
-                                                                                                                        
-  mode      automatic       ╔═ Restore a backup ═══════════════════════════════════════════╗                            
-  state     deployed        ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║                            
-  findings  1 warning       ║   demo-stack?                                                ║                            
-                            ║                                                              ║                            
-╭─ Image versions ──────────║ The stack is stopped and its current data is overwritten     ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ with the backup. The stack is started again afterwards. This ║                           │
-│   1.4.2 -> 1.5.0  update a║ cannot be undone.                                            ║                           │
-╰───────────────────────────║ 10-23 03:10                                                  ║───────────────────────────╯
-╭─ Containers ──────────────║ 11.0 MiB                                                     ║───────────────────────────╮
-│ No containers of this stac║                                                              ║                           │
-╰───────────────────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
-╭─ Changelog ───────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
+                                                                                                         actions • help 
+  demo-stack                ╔═ Restore a backup ═══════════════════════════════════════ × ═╗                            
+                            ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║                            
+  mode      automatic       ║   demo-stack?                                                ║                            
+  state     deployed        ║                                                              ║                            
+  findings  1 warning       ║ The stack is stopped and its current data is overwritten     ║                            
+                            ║ with the backup. The stack is started again afterwards. This ║                            
+╭─ Image versions ──────────║ cannot be undone.                                            ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ 10-23 03:10                                                  ║                           │
+│   1.4.2 -> 1.5.0  update a║ 11.0 MiB                                                     ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Containers ──────────────║                                   > cancel <  [!yes, do it ] ║───────────────────────────╮
+│ No containers of this stac╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
 │   source example/app                                                                                                 │
-│   1.5.0  Spring release  2026-10-29                                                                                  │
-│     Adds a dark theme.                                                                                               │
-[ ? help ] [ k actions ]                                                                                           18/66
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/66

@@ -68,9 +68,9 @@ func (m *Model) handoverAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case !isHandoverKind(v.info.Kind):
 		return nil, false
 	case m.settingsBusy():
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 	case !v.loaded || v.info.State != control.ProposalOpen:
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 	default:
 		return m.beginHandoverApproval(), true
 	}
@@ -210,9 +210,10 @@ func (m *Model) runHandoverEffect(f *handoverFlow, args []string) tea.Cmd {
 			f.effectFP = ""
 		}
 		if len(f.effect) == 0 && f.effectFP == "" {
-			m.failure = m.text.Lookup(kittui.TextError, m.sudoProblem(out, err))
+			m.failAs("handover.effect:"+f.id, m.sudoProblem(out, err))
 			return nil
 		}
+		m.msgs.Settle("handover.effect:" + f.id)
 		m.showHandoverEffect(f)
 		return nil
 	})
@@ -302,7 +303,7 @@ func (m *Model) submitHandoverRemove(form *settingsForm, v map[kittui.FieldID]ki
 func (m *Model) askHandoverRun(f *handoverFlow) {
 	t, texts := m.text, handoverKindTexts[f.kind]
 	if m.settingsBusy() {
-		m.warn(t.Lookup(textActionBusy))
+		m.info(t.Lookup(textActionBusy))
 		return
 	}
 	var gen int

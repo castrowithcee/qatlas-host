@@ -165,7 +165,7 @@ func (m *Model) fillHostProposals() {
 		p.byID[id] = it
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	m.applyTicks(tickPageHost)
 }
@@ -261,7 +261,7 @@ func (m *Model) askHostProposal(approve bool) tea.Cmd {
 	info, ok := m.selectedHostProposal()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case approve:
 		return m.askHostApprove(info)
@@ -271,7 +271,7 @@ func (m *Model) askHostProposal(approve bool) tea.Cmd {
 
 func (m *Model) readHostProposal(id string, approve bool) tea.Cmd {
 	if m.hostProps == nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(errNoHostProposals, textHostPropFailed))
+		m.fail(m.hostProposalError(errNoHostProposals, textHostPropFailed))
 		return nil
 	}
 	p := &m.sys.prop
@@ -292,8 +292,7 @@ func (m *Model) applyHostProposal(msg hostProposalMsg) tea.Cmd {
 	if msg.channel != nil {
 		return m.applyHostChannel(msg)
 	}
-	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(msg.err, textHostPropFailed))
+	if m.proposalUnread(msg) {
 		return nil
 	}
 	if isHostChannelKind(msg.res.Kind) {
@@ -450,7 +449,7 @@ func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
 		return m.askFreeRun(d)
 	}
 	if !d.approvable() {
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 		return nil
 	}
 	if hostproposal.NeedsPassword(d.change.Action) {
@@ -522,7 +521,7 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string, lead 
 func (m *Model) askHostProposalReject() tea.Cmd {
 	info, ok := m.selectedHostProposal()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	return m.askHostReject(info)
@@ -533,7 +532,7 @@ func (m *Model) runHostProposalReject(id string) tea.Cmd {
 		if err != nil {
 			m.hostFailed(out, err, true)
 		} else {
-			m.result = m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id)))
+			m.done(m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id))))
 		}
 		m.decided()
 		return m.rereadHostProposals()

@@ -1,15 +1,16 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                                                             Aktionen • Hilfe 
   Schlüssel des Repositorys von old                                                                                     
                                                                                                                         
 Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. Qatlas Host öffnet das Repository  
 damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn hier nie an. Passt er nicht, wird nichts eingerichtet.   
                                                                                                                         
-            ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Schlüssel ║ _                                                                                                        ║
-            ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+            ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Schlüssel ║ _                                                                                                       ║ 
+            ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
             der Schlüssel mit allen Gruppen und Bindestrichen                                                           
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@ damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn hier nie an. Pas
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                           [ Verwerfen ]  [ speichern ] 

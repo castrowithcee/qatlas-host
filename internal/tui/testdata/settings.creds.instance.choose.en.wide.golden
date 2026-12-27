@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ instance • add • remove • menu • reload • quit • back                                                   actions • help 
   Several deploy services exist and none is the default. I chooses the instance whose settings this page shows.         
                                                                                                                         
                                                                                                                         
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ I instance ] [ n add ] [ d remove ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]          

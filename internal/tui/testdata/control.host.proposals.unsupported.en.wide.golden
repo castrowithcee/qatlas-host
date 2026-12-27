@@ -1,7 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ File systems ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ install updates • recipe • restart a service • restart stack • update stack • deploy stack • back       actions • help 
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────────────────────────────────╮
@@ -40,5 +40,5 @@
 │ The version of Qatlas Host on that host does not know proposals from a control station.                              │
 │ Next step: Update Qatlas Host on that host, then press R.                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
-[ a deploy stack ] [ g group ] [ o way ] [ F send a profile ] [ s show keys ] [ esc back ] [ ? help ] [ k actions ]     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   58/58

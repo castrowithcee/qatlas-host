@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Update rules of a stack                                                       
                                                                                 
-  Rules of the stack demo-stack. Backup, check and compose files stay as they   
-  are.                                                                          
+  Rules ╔═ Done ═══════════════════════════════════════════════════ × ═╗ they   
+  are.  ║ Update rules of the stack demo-stack saved.                  ║        
+        ║                                                              ║        
+        ║ commit: 222222222222                                         ║══════╗▕
+●> Obser║                                                              ║s: 15 ║▕
+        ║                                                    > close < ║══════╝▕
+        ╚══════════════════════════════════════════════════════════════╝ls it  ▐
+                          back. Cover migrations after major updates, as a     ▐
+                          healthcheck that is green during the migration misses▐
+                          their errors (see check.http). 0 is off, at most 1440▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Run time limit         │ 30m                                               │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                                                                               ▕
                                                                                 
-  …     ╔═ Done ═══════════════════════════════════════════════════════╗        
-        ║ Update rules of the stack demo-stack saved.                  ║═══════╗
-> Observ║                                                              ║       ║
-        ║ commit: 222222222222                                         ║═══════╝
-        ║                                                              ║s it    
-        ║ [ enter close ]                                              ║a       
-        ║ n/esc/enter close                                            ║misses  
-        ╚══════════════════════════════════════════════════════════════╝t 1440  
-  …                                                                             
-                                                                                
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● 1 unsaved change                                         [ discard ]  [ save ]

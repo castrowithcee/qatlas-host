@@ -56,7 +56,8 @@ func TestContainerDetailShowsTheCommandInFullAndCutsTheOutput(t *testing.T) {
 	m := newTestModel(t, i18n.English, healthBackend(), ctNarrow, ctNarrowRows+2)
 	send(m, "go:containers", "down", "down", "down", "down", "down", "enter")
 	// The command is longer than the width, so it wraps; the last words must still be there.
-	screen := flat(m.render())
+	tall(m)
+	screen := shown(m)
 	for _, want := range []string{"shell command: curl", "--max-time 4 || exit 1", "every 30s, timeout 5s, retries 3",
 		"2030-01-02 03:04:06, exit code 1", "line 5", "[output shortened]"} {
 		if !strings.Contains(screen, want) {

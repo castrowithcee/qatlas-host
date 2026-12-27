@@ -1,8 +1,9 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                             actions • help 
   ⚠ Update demo-stack to version 2.0.0?                                         
                                                                                 
   One time only: the stack goes through every major version on the way, one run 
@@ -19,6 +20,5 @@
                                                                                 
   Changelog                                                                     
     APP_VERSION  1.5.0 -> 2.0.0                                                 
-      source example/app                                                        
-      2.0.0  Big release                                                        
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]           18/23
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/23

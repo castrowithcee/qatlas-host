@@ -99,7 +99,7 @@ func (m *Model) syncTicks() {
 			refused = true
 		case on && !had && aloneKinds[r.info.Kind].tick != "":
 			refused = true
-			m.warn(m.text.Lookup(aloneKinds[r.info.Kind].tick))
+			m.info(m.text.Lookup(aloneKinds[r.info.Kind].tick))
 		case on && !had:
 			if m.ticks[page] == nil {
 				m.ticks[page] = map[propRef]string{}

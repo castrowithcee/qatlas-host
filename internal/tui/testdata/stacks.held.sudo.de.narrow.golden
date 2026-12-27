@@ -1,7 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen             Aktionen • Hilfe 
   ⚠ 12 neue Stacks trotz der Grenze zulassen?           
                                                         
   Danach starten 9 Stacks. 3 davon können noch nicht    
@@ -19,6 +20,5 @@
     new-009                                             
     new-010                                             
     ... und 2 weitere                                   
-                                                        
-[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  18/21
+────────────────────────────────────────────────────────
+                                                   17/21

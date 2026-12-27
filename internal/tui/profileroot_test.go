@@ -45,14 +45,14 @@ func TestProfilesPageComparesWithSudoAndMovesSSHWithItsDeadline(t *testing.T) {
 		before, got []string
 		question    []string
 	}{
-		{i18n.English, []string{"Only root can read this", "v compare with sudo"}, []string{"The host differs: SSH port 22 -> 23456.", "the profile wants them off", "e match host"},
+		{i18n.English, []string{"Only root can read this", "compare with sudo"}, []string{"The host differs: SSH port 22 -> 23456.", "the profile wants them off", "match host"},
 			[]string{"Move SSH to port 23456?", "Unless you confirm from a new login through port 23456 within 10m", "firewall of your provider", "Compare with sudo again"}},
-		{i18n.German, []string{"Das kann nur root lesen", "v mit sudo vergleichen"}, []string{"Der Host weicht ab: SSH-Port 22 -> 23456.", "e Host angleichen"},
+		{i18n.German, []string{"Das kann nur root lesen", "mit sudo vergleichen"}, []string{"Der Host weicht ab: SSH-Port 22 -> 23456.", "Host angleichen"},
 			[]string{"SSH auf Port 23456 umstellen?", "nimmt der Host die Änderung von selbst zurück", "Vergleiche danach erneut mit sudo"}},
 	} {
 		m, f := rootDriftModel(t, tt.lang, sshBlocks(profile.SSHPortDiffers+"22 -> 23456", `{"action":"ssh.port","args":["23456"]}`))
 		contains(t, m, tt.before...)
-		if strings.Contains(m.render(), tt.got[len(tt.got)-1]) {
+		if strings.Contains(shown(m), tt.got[len(tt.got)-1]) {
 			t.Fatal("a change is offered before the comparison as root")
 		}
 		send(m, "v")
@@ -60,12 +60,12 @@ func TestProfilesPageComparesWithSudoAndMovesSSHWithItsDeadline(t *testing.T) {
 			t.Fatalf("command %q", got)
 		}
 		contains(t, m, tt.got...)
-		if strings.Contains(m.render(), tt.before[1]) {
+		if strings.Contains(shown(m), tt.before[1]) {
 			t.Error("the comparison is offered although every building block was read")
 		}
 		m.askDrift()
 		if m.modal == nil {
-			t.Fatalf("no question: %s", m.failure)
+			t.Fatalf("no question: %s", toldFailure(m))
 		}
 		lacks(t, "the question", dialogText(m), tt.question...)
 		send(m, "y")
@@ -110,8 +110,8 @@ func TestProfilesPageOffersNoStepWhileAChangeWaitsForItsConfirmation(t *testing.
 func TestProfilesPageKeepsWhatItShowsWhenTheComparisonAsRootFails(t *testing.T) {
 	m, _ := rootDriftModel(t, i18n.English, "")
 	send(m, "v")
-	if m.failure == "" || !m.rootCompareOffered() {
-		t.Fatalf("no failure, or the comparison is gone: %q", m.failure)
+	if toldFailure(m) == "" || !m.rootCompareOffered() {
+		t.Fatalf("no failure, or the comparison is gone: %q", toldFailure(m))
 	}
 }
 

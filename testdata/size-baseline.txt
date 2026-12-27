@@ -248,7 +248,7 @@ cx internal/stacks/rules.go:validateRules 33
 cx internal/stacks/stacks.go:composeFiles 19
 cx internal/stacks/stacks.go:loadStack 28
 cx internal/tools/tools_test.go:TestEveryEntryIsWellFormed 19
-cx internal/tui/containerlogs.go:Model.containerLogKey 18
+cx internal/tui/containerlogs.go:Model.containerLogKey 17
 cx internal/tui/containersections.go:Model.ctUpdate 19
 cx internal/tui/detailhook_test.go:holds 25
 cx internal/tui/enginesections.go:Model.fillSections 18
@@ -257,8 +257,7 @@ cx internal/tui/hostask.go:Model.hostFailed 19
 cx internal/tui/model.go:Model.dispatch 45
 cx internal/tui/model.go:Model.footer 27
 cx internal/tui/model.go:Model.input 20
-cx internal/tui/model.go:Model.key 97
-cx internal/tui/model.go:Model.render 23
+cx internal/tui/model.go:Model.key 96
 cx internal/tui/model_test.go:TestRowsShowTheMostPressingState 17
 cx internal/tui/mouse.go:Model.mouse 26
 cx internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 19
@@ -297,15 +296,15 @@ file internal/service/monitor.go 611
 file internal/service/servicetest/servicetest.go 560
 file internal/service/sourceremote.go 635
 file internal/service/sources.go 710
-file internal/tui/actions.go 737
+file internal/tui/actions.go 733
 file internal/tui/backend.go 542
 file internal/tui/detail.go 538
 file internal/tui/fakebackend_test.go 1190
-file internal/tui/folders.go 757
-file internal/tui/model.go 1311
-file internal/tui/settings.go 803
+file internal/tui/folders.go 738
+file internal/tui/model.go 1234
+file internal/tui/settings.go 793
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
-file internal/tui/systemproposals.go 541
+file internal/tui/systemproposals.go 540
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/text.go permanent: text catalog of the terminal interface, pure data
 len architecture_test.go:TestArchitecture 193
@@ -450,10 +449,9 @@ len internal/tui/general.go:Model.relocalize 68
 len internal/tui/keys.go:keyTable 73
 len internal/tui/model.go:Model.dispatch 97
 len internal/tui/model.go:Model.footer 62
-len internal/tui/model.go:Model.key 213
-len internal/tui/model.go:Model.render 80
+len internal/tui/model.go:Model.key 212
 len internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 72
-len internal/tui/settings.go:Model.applySetting 196
+len internal/tui/settings.go:Model.applySetting 195
 len internal/tui/settingsform.go:Model.submitForm 61
 len internal/tui/settingstext.go:settingsEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/settingstext.go:settingsGerman permanent: text catalog of the terminal interface, pure data

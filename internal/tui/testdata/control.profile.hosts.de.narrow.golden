@@ -1,6 +1,7 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
+ Profil wählen • anhaken • Suchen • Menü • Zurück              Aktionen • Hilfe 
   Profil senden                                                                 
                                                                                 
   Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er
@@ -20,5 +21,4 @@
   [ ] old.example.org      braucht v0.13.0-rc.1  -                              
                                                                                 
                                                                                 
-[ space anhaken ] [ enter Profil wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ]
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     1/7
+                                                                                

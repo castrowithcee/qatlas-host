@@ -125,9 +125,12 @@ func TestDoctorWithoutRootLeavesUncheckedAndExitsZero(t *testing.T) {
 	}
 }
 
-func TestDoctorTakesNoArgumentWithoutFix(t *testing.T) {
-	useHealthyHost(t, true)
-	if code, _, _ := run(t, "doctor", "host-unit"); code != 2 {
+func TestDoctorNamesOneFindingAndRefusesAnUnknownOne(t *testing.T) {
+	useHealthyHost(t, true, "later-step")
+	if code, stdout, _ := run(t, "doctor", "host-unit"); code != 0 || strings.Contains(stdout, "later-step") {
+		t.Fatalf("code %d, want 0 and only the named finding:\n%s", code, stdout)
+	}
+	if code, _, _ := run(t, "doctor", "no-such-finding"); code != 2 {
 		t.Fatalf("code %d, want 2", code)
 	}
 }

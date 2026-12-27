@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ search • follow • period • wrap lines • timestamps • back       actions • help 
   demo-stack-app-1                                                              
   app started on port 8080                                                      
   GET /health 200                                                               
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ L following ]  [ / search ]  [ T all ]  [ w off ]  [ t off ]    lines 1-3 of 3
-[ / search ] [ L follow ] [ T period ] [ w wrap lines ] [ t timestamps ]        
-[ A save log ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    
+                                                                                
+[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]    lines 1-3 of 3

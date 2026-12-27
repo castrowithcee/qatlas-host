@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
     Credentials without a vault: 2 credential(s) of the host lie unencrypted. $ sets up a vault that encrypts them.     
   NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
   ──────────────────────────────────────────                                                                            
@@ -12,17 +13,14 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Done ═══════════════════════════════════════════════════════╗                            
+                            ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
                             ║ The vault is set up.                                         ║                            
                             ║                                                              ║                            
                             ║ Recovery key: recovery-demo-key-0123456789                   ║                            
                             ║ It is shown only now. Keep it where the server does not hold ║                            
                             ║ it.                                                          ║                            
                             ║                                                              ║                            
-                            ║ [ enter close ]                                              ║                            
-                            ║ n/esc/enter close                                            ║                            
+                            ║                                                    > close < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/1
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

@@ -48,7 +48,7 @@ func TestProfilesExportShowsTheHostAndSavesItOnlyOverAFileWithConsent(t *testing
 		t.Fatalf("no save form:\n%s", m.render())
 	}
 	contains(t, m, path)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	saved := func() string {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -63,7 +63,7 @@ func TestProfilesExportShowsTheHostAndSavesItOnlyOverAFileWithConsent(t *testing
 		t.Fatal(err)
 	}
 	for _, answer := range []string{"n", "y"} {
-		send(m, "X", "y", "f2")
+		send(m, "X", "y", "ctrl+s")
 		contains(t, m, "Its content is lost.")
 		send(m, answer)
 		if got, want := saved(), map[string]string{"n": "keep", "y": exportedProfile}[answer]; got != want {
@@ -82,7 +82,7 @@ func TestProfilesExportNeverSavesThroughALink(t *testing.T) {
 	if err := os.Symlink(other, filepath.Join(home, "host-profile.yaml")); err != nil {
 		t.Fatal(err)
 	}
-	send(m, "X", "y", "f2")
+	send(m, "X", "y", "ctrl+s")
 	contains(t, m, "Verknüpfung")
 	if data, _ := os.ReadFile(other); string(data) != "keep" {
 		t.Fatalf("written through the link: %q", data)
@@ -100,7 +100,7 @@ func TestProfilesExportAsksForTheAdministratorOnlyWhenNeeded(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formProfileExportAdmin {
 		t.Fatalf("no choice:\n%s", m.render())
 	}
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	if args := strings.Join(f.lastArgs(t), " "); !strings.HasSuffix(args, "--admin demo-two") {
 		t.Fatalf("arguments %q", args)
 	}

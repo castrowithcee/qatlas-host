@@ -1,14 +1,14 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-      STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
-  ╔═ Help ═══════════════════════════════════════════╗──
-> ║ backup_                                          ║g 
-  ║ ▸ Stack detail › [Backup] of a stack             ║  
-  ║   [Backup] of a stack                            ║  
+ (╔═ Help ═══════════════════════════════════════ × ═╗  
+──║ backup_                                          ║──
+ d║ ▸ Stack detail › [Backup] of a stack            ▐║p 
+  ║   [Backup] of a stack                           ▕║  
+  ║                                                 ▕║─ 
+> ║   Stack detail › Restore a [backup]             ▕║g 
+  ║   Restore a [backup]                            ▕║  
   ║                                                  ║  
-  ║ enter choose  esc back              ↑ up  ↓ down ║  
-  ╚══════════════════════════════════════════════════╝gs
+  ║ enter choose  esc back                           ║  
+  ╚══════════════════════════════════════════════════╝  
+  [ ] wiki         1.41.0   unchecked  pinn…  2 warnin… 
                                                         
-[ enter details ] [ F9 help ] [ F4 actions ]         1/6

@@ -1,8 +1,6 @@
 package tui
 
 import (
-	"strconv"
-
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -83,7 +81,7 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		return nil, false
 	}
 	if s.busy {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil, true
 	}
 	return act(), true
@@ -164,18 +162,6 @@ func (m *Model) systemFooter(common []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRemove, Label: textKeyDelete, Priority: 3})
 	}
 	return m.listFooter(s.groupList, len(s.groups), textKeyMembers, append(own, common...))
-}
-
-// systemPosition is the position text of the header.
-func (m *Model) systemPosition() string {
-	if p := &m.sys.use; m.sys.page == pageUsage && p.total > p.rows && p.rows > 0 {
-		return strconv.Itoa(min(p.top+p.rows, p.total)) + "/" + strconv.Itoa(p.total)
-	}
-	l := m.sys.activeList()
-	if !m.sys.loaded || l == nil {
-		return ""
-	}
-	return l.Position()
 }
 
 // readPageFooter is the key line of a System page that reads its own data.

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
   ────────────────────────────────────────────────────────────────────────────────────────────────────                  
 > office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
@@ -11,9 +12,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Host ═══════════════════════════════════════════════════════╗                            
+                            ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
                             ║ Paired with 203.0.113.7, port 22                             ║                            
                             ║                                                              ║                            
                             ║ The other host knows this one as the control station office, ║                            
@@ -22,8 +21,7 @@
                             ║ This host keeps no backup keys of the other host.            ║                            
                             ║ The token does not work any more.                            ║                            
                             ║                                                              ║                            
-                            ║ [ enter close ]                                              ║                            
-                            ║ n/esc/enter close                                            ║                            
+                            ║                                                    > close < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/2
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

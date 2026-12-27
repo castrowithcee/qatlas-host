@@ -154,3 +154,18 @@ func (mem ListMemory) Restore(l *kittui.List) {
 		l.Select(mem.selected)
 	}
 }
+
+// RoomWithPosition is the workspace of spec with the footer line for the position of a text the room cannot show whole.
+// probe draws the page into a room and returns its position "<last line>/<lines>", empty while it fits. The probe room is
+// the smallest one, so that drawing it moves no text that is scrolled to its end.
+func RoomWithPosition(frame *kittui.Frame, spec kittui.FrameSpec, probe func(kittui.Rect) string) kittui.Rect {
+	room := frame.Workspace(spec)
+	spec.Position = "0000/0000"
+	_, total, _ := strings.Cut(probe(frame.Workspace(spec)), "/")
+	if n, _ := strconv.Atoi(total); n <= room.Height {
+		return room
+	}
+	// The widest counter keeps the footer height the same while scrolling.
+	spec.Position = total + "/" + total
+	return frame.Workspace(spec)
+}

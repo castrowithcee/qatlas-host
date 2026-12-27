@@ -53,7 +53,7 @@ func askedImport(b *fakeBackend) []string {
 }
 
 func fillImportInto(m *Model) {
-	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "right", "f2"))...)
+	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "pick:next", "ctrl+s"))...)
 }
 
 func TestStackImportFormOffersTheSourcesOfEveryEngineWithTheSystemEngineFirst(t *testing.T) {
@@ -99,7 +99,7 @@ func TestStackImportIntoAsksForTheSourceAndRunsWithInto(t *testing.T) {
 
 func TestStackImportIntoAFolderFieldIsAProblem(t *testing.T) {
 	m, _ := stackImportModel(t, i18n.English, importIntoBackend(importIntoPreview(), nil)())
-	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "right", "tab"), typed("/srv/x"), keys("f2"))...)
+	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "pick:next", "tab"), typed("/srv/x"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal != nil || !strings.Contains(screen, "Leave this field empty") {
 		t.Fatalf("a folder with a source went on:\n%s", screen)
 	}
@@ -110,11 +110,11 @@ func TestStackImportIntoNeedsTheServiceAndAsksNothing(t *testing.T) {
 	p.HostChecked = false
 	m, f := stackImportModel(t, i18n.German, importIntoBackend(p, nil)())
 	fillImportInto(m)
-	if screen := flat(m.render()); !strings.Contains(screen, "Ein Import in eine Quelle braucht ihn") {
+	if screen := shown(m); !strings.Contains(screen, "Ein Import in eine Quelle braucht ihn") {
 		t.Fatalf("the preview does not say the service is needed:\n%s", screen)
 	}
 	send(m, "y")
-	if screen := flat(m.render()); m.modal != nil || len(f.reqs) != 0 || !strings.Contains(screen, "Ein Import in eine Quelle braucht ihn") {
+	if screen := shown(m); m.modal != nil || len(f.reqs) != 0 || !strings.Contains(screen, "Ein Import in eine Quelle braucht ihn") {
 		t.Fatalf("a question was asked or the message is missing:\n%s", screen)
 	}
 }
@@ -149,5 +149,5 @@ func TestGoldenStackImportFormWithSources(t *testing.T) {
 
 func TestGoldenStackImportIntoPreview(t *testing.T) {
 	goldenScreens(t, "stacks.import.into", 40, importIntoBackend(importIntoPreview(), nil),
-		seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "right", "f2"))...)
+		seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "pick:next", "ctrl+s"))...)
 }

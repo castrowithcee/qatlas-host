@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ deploy • update • pause • check registries • check all • details • search • tick • add • import         actions • help 
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ────────────────────────────────────────────────────────────────────────────────────────────────────          
   ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
-[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                    1/6
+                                                                                                                        

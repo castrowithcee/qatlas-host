@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   ▸Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
-  Backup of a stack                                                             
-                                                                                
-  Backup of the stack demo-stack. Update rules, check and compose files stay as 
-  they a╔═ Backup of a stack ══════════════════════════════════════════╗        
+                                                                 actions • help 
+  Backup╔═ Backup of a stack ══════════════════════════════════════ × ═╗        
         ║ ⚠ Save the backup of the stack demo-stack?                   ║        
-  …     ║                                                              ║        
-        ║ A commit with the new settings is created in the stack       ║═══════╗
-> Keep (║ repository and pushed to its remote. The backup acts on the  ║       ║
-        ║ next update, the setting for another database on the next    ║═══════╝
-        ║ regular backup.                                              ║s 7     
-        ║ backup.retention.keep: 3 -> 4                                ║        
-        ║                                                              ║───────╮
-  Maximu║ [ yes, do it ]  [ enter cancel ]                             ║       │
-        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
-        ╚══════════════════════════════════════════════════════════════╝        
+  Backup║                                                              ║stay as 
+  they a║ A commit with the new settings is created in the stack       ║        
+        ║ repository and pushed to its remote. The backup acts on the  ║        
+        ║ next update, the setting for another database on the next    ║──────╮▕
+   Other║ regular backup.                                              ║    ▾ │▕
+        ║ backup.retention.keep: 3 -> 4                                ║──────╯▕
+        ║                                                              ║══════╗▕
+●> Keep ║                                   > cancel <  [ yes, do it ] ║as: 3 ║▕
+        ╚══════════════════════════════════════════════════════════════╝══════╝▕
+                          the newest backups kept, at least 1. Empty keeps 7   ▐
+                          unless an age is set                                 ▐
+                          ╭───────────────────────────────────────────────────╮▐
+   Maximum age (days)     │ 30                                                │▐
+                          ╰───────────────────────────────────────────────────╯▐
                                                                                 
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● 1 unsaved change                                         [ discard ]  [ save ]

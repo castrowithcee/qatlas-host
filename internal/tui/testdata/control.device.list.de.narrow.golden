@@ -1,13 +1,14 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ schließen • Kopieren                  Aktionen • Hilfe 
   Die Liste der Hosts für laptop                        
                                                         
   Kopiere den Text am Ende, von qhost- bis zum Punkt,   
-  und wähle auf laptop wieder 'Gerät hinzufügen', um ihn
-  zu übernehmen. Dieser Schritt lässt sich jederzeit    
-  wiederholen: Er sendet nichts doppelt und erzeugt eine
-  Liste mit dem Stand von dann.                         
+  und wähle auf laptop wieder 'Gerät hinzufügen', um    
+  ihn zu übernehmen. Dieser Schritt lässt sich          
+  jederzeit wiederholen: Er sendet nichts doppelt und   
+  erzeugt eine Liste mit dem Stand von dann.            
                                                         
   offen: web.example.org, new.example.org               
   Nächster Schritt: Ein Admin des Hosts vergleicht den  
@@ -25,9 +26,9 @@
   Jener Host hat eine frühere Version von Qatlas Host,  
   die kein Gerät von einer Leitstelle annimmt.          
   Nächster Schritt: Aktualisiere Qatlas Host dort und   
-  wiederhole diesen Schritt. Ein Admin des Hosts erzeugt
-  dort unter Host > Leitstellen ein Token für das Gerät,
-  und du koppelst das Gerät damit.                      
+  wiederhole diesen Schritt. Ein Admin des Hosts        
+  erzeugt dort unter Host > Leitstellen ein Token für   
+  das Gerät, und du koppelst das Gerät damit.           
                                                         
   abgelehnt: no.example.org                             
   Grund des Admins: not known here                      
@@ -35,10 +36,10 @@
   unter Host > Leitstellen ein Token für das Gerät, und 
   du koppelst das Gerät damit.                          
                                                         
-  qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDe
-  moDemoDemoDemoDemoDemo                                
-  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDe
-  moDemoDemoDemoDemoDemo                                
+  qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoD 
+  emoDemoDemoDemoDemoDemo                               
+  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoD 
+  emoDemoDemoDemoDemoDemo                               
   DemoDemoDemoDemoDemo.                                 
                                                         
                                                         
@@ -47,4 +48,3 @@
                                                         
                                                         
                                                         
-[ c Kopieren ] [ n/esc/enter schließen ] [ k Aktionen ] 

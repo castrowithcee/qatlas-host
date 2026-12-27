@@ -3,6 +3,8 @@ package tui
 import (
 	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The help screen IDs name a screen for the pages of tuidocs, the most specific first: a dialog or form
@@ -23,9 +25,12 @@ func (k actionKind) screen() string {
 }
 
 // helpScreens are the screen IDs of what the interface shows, the most specific first. It mirrors the branches
-// of footer, so the help opened from a screen shows the page of the keys the footer names.
+// of footer, so the help opened from a screen shows the page of the keys the screen offers.
 func (m *Model) helpScreens() []string {
 	var ids []string
+	if m.msgs.window != nil {
+		ids = append(ids, tuiparts.MessagesScreen)
+	}
 	if m.doctorShown() {
 		ids = append(ids, kitview.ScreenID)
 	}

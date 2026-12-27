@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
    Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
     Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem Neustart selbst.              
   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
   ─────────────────────────────────────────────                                                                         
-> host-hook  webhook  failed      täglich  -                                                                            
-                                                                                                                        
-                            ╔═ Benachrichtigungen ═════════════════════════════════════════╗                            
+> host-hook  webhook  failed╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                            
                             ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                            
                             ║                                                              ║                            
                             ║ Eine kurze Nachricht geht einmal an den Kanal, ohne          ║                            
                             ║ Wiederholung.                                                ║                            
                             ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
+                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/1
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

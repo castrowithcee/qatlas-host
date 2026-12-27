@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen(Webhooks)Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
 ╭─ Webhooks ─────────────────────────────────────────────────────────────────────────────────────────────────── läuft ─╮
-│ Hooks: 2                                                                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Webhook-Empfänger ══════════════════════════════════════════╗                            
-          ╔═════════════════║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║═══════════════════════════╗
-> Adresse ║ 0.0.0.0:8480_   ║                                                              ║                           ║
-          ╚═════════════════║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║═══════════════════════════╝
-          host:port mit eine║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║                            
-                            ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║                            
-                            ║ sollte HTTPS bieten.                                         ║                            
+│ Hooks: 2                  ╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗                           │
+╰───────────────────────────║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║───────────────────────────╯
+                            ║                                                              ║                            
+           ╔════════════════║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║══════════════════════════╗ 
+●> Adresse ║ 0.0.0.0:8480_  ║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║   vorher: 127.0.0.1:8480 ║ 
+           ╚════════════════║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║══════════════════════════╝ 
+           host:port mit ein║ sollte HTTPS bieten.                                         ║                            
                             ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
                             ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
+                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                           [ Verwerfen ]  [ speichern ] 

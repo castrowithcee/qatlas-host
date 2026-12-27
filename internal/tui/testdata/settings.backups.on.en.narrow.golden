@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+7 Notifications Webhooks(Backups)Limits             
 ────────────────────────────────────────────────────────
+ switch off • menu • reload • back       actions • help 
 ╭─ Backups ────────────────────────────────────────────╮
 │ Backups on this host are on, and a stack's data is   │
 │ saved before a run changes it.                       │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ e switch off ] [ esc back ] [ m menu ] [ R reload ]   
-[ q quit ] [ ? help ] [ k actions ]                     
+                                                        

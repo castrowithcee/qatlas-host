@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                        ⠋ Run web-shop 0:42  ● Pin 3 stacks: failed  v1.2.3
+◆ Qatlas Host  v1.2.3                                                        ⠋ Run web-shop 0:42  ● Pin 3 stacks: failed
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close                                                                                                   actions • help 
   pin finished: 2 ok, 1 failed                                                                                          
                                                                                                                         
   demo-stack  ok                                                                                                        
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ ? help ] [ k actions ]                                                                ↑/↓ scroll

@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-  demo-stack                                            
-                                                        
-  ╔═ Restore a backup ═══════════════════════════════╗  
+                                         actions • help 
+  ╔═ Restore a backup ═══════════════════════════ × ═╗  
   ║ ⚠ Restore the backup 20261023T031000Z-4567cdef   ║  
   ║   of the stack demo-stack?                       ║  
   ║                                                  ║  
-╭─║ The stack is stopped and its current data is     ║─╮
-│ ║ overwritten with the backup. The stack is        ║ │
-│ ║ started again afterwards. This cannot be undone. ║ │
-╰─║ 10-23 03:10                                      ║─╯
-╭─║ 11.0 MiB                                         ║─╮
-│ ║                                                  ║ │
-│ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
-╰─║ y yes, do it  n/esc/enter cancel                 ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
+  ║ The stack is stopped and its current data is     ║  
+  ║ overwritten with the backup. The stack is        ║  
+╭─║ started again afterwards. This cannot be undone. ║─╮
+│ ║ 10-23 03:10                                      ║ │
+│ ║ 11.0 MiB                                         ║ │
+╰─║                                                  ║─╯
+╭─║                       > cancel <  [!yes, do it ] ║─╮
+│ ╚══════════════════════════════════════════════════╝ │
+│ them.                                                │
+╰──────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
-│   source example/app                                 │
-│   1.5.0  Spring release  2026-10-29                  │
-[ ? help ] [ k actions ]                           18/73
+────────────────────────────────────────────────────────
+                                                   16/73

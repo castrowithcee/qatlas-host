@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ hinzufügen • ändern • entfernen • nach oben • nach unten • fertig                                     Aktionen • Hilfe 
   Compose-Dateien                                                                                                       
   Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.                                     
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n hinzufügen ] [ e ändern ] [ d entfernen ] [ K nach oben ] [ J nach unten ] [ esc fertig ] [ ? Hilfe ] [ k Aktionen ]

@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch, Webhook                                                                                         
@@ -24,19 +25,19 @@
 │                                                                                                                      │
 │     - faster start                                                                                                   │
 │     - fixes the upload limit                                                                                         │
-│   1.4.3  2026-10-20                                                                                                  │
-│     Fixes a crash on empty input.                                                                                    │
-│   mehr unter https://example.invalid/app/releases                                                                    │
-╰───────────────────────────╔═ Webhook entfernen ══════════════════════════════════════════╗───────────────────────────╯
-╭─ Geheimnisse ─────────────║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║───────────────────────────╮
-│ API_SIGNING_KEY           ║                                                              ║                           │
-│ DB_PASSWORD               ║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║                           │
-╰───────────────────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╯
-╭─ Webhooks ────────────────║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║───────────────────────────╮
-│ h-a1b2c3d0  2026-01-02 03:║                                                              ║                           │
-│ h-a1b2c3d1  -             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
-╰───────────────────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╯
-╭─ Freigaben ───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│   1.4.3  2026-10-20       ╔═ Webhook entfernen ══════════════════════════════════════ × ═╗                           │
+│     Fixes a crash on empty║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║                           │
+│   mehr unter https://examp║                                                              ║                           │
+╰───────────────────────────║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║───────────────────────────╯
+╭─ Geheimnisse ─────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╮
+│ API_SIGNING_KEY           ║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                           │
+│ DB_PASSWORD               ║                                                              ║                           │
+╰───────────────────────────║                              > abbrechen <  [!ja, mit sudo ] ║───────────────────────────╯
+╭─ Webhooks ────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ h-a1b2c3d0  2026-01-02 03:04                                                                                         │
+│ h-a1b2c3d1  -                                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -59,6 +60,5 @@
 │ Deploy  geht                                                                                                         │
 │   Compose starts the stack from compose.yaml                                                                         │
 │ Update  geht, automatisch                                                                                            │
-│   the maintenance window updates APP_VERSION by itself                                                               │
-│ Rollback mit Daten  geht                                                                                             │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         58/67
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   56/67

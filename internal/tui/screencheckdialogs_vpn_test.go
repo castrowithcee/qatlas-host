@@ -46,7 +46,7 @@ func vpnDialogCases() []screenCase {
 		return vpnOpen(hubOf(), func(t *testing.T, m *Model) {
 			m.root = (&fakeRoot{report: appliedReport(hostchange.ActionVPNDeviceAdd),
 				stderr: "reload ok\n" + deviceConf(t, deviceDemoPrivate, "") + "done\n"}).hook()
-			send(m, seq(keys("D"), typed("phone"), keys("f2", "y"), ks)...)
+			send(m, seq(keys("D"), typed("phone"), keys("ctrl+s", "y"), ks)...)
 		})
 	}
 	found := vpnRead{detected: vpndetect.Report{Root: true, WireGuard: []vpndetect.WireGuard{demoFoundHub()}}}

@@ -1,12 +1,14 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
-  HOST                 STATE                    KEY SWAP
-  ──────────────────────────────────────────────────────
-> web.example.org      reachable                -       
-  db.example.org:2222  unreachable: qrelay de…  -       
-  new.example.org      not checked yet          -       
-  laptop (alice)       reachable                -       
+ group • way • send a profile • back     actions • help 
+  HOST                 STATE                   KEY SWAP 
+  ───────────────────────────────────────────────────── 
+> web.example.org      reachable               -        
+  db.example.org:2222  unreachable: qrelay d…  -        
+  new.example.org      not checked yet         -        
+  laptop (alice)       reachable               -        
+                                                        
                                                         
                                                         
                                                         
@@ -16,5 +18,3 @@
   This host asks every host in the list over SSH every 5
   minutes only fixed read questions and changes nothing 
   on its own.                                           
-[ g group ] [ o way ] [ F send a profile ]              
-[ enter details ] [ esc back ] [ ? help ] [ k actions ] 

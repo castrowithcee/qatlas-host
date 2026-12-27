@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -13,20 +14,20 @@
 │ Kerne                    4                                                                                           │
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
-│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
-│ Alarme                   2╔═ Dienst neu starten ═════════════════════════════════════════╗                           │
-│ Letztes Backup           2║ ⚠ Den Dienst demo-app.service auf web.example.org jetzt neu  ║                           │
-│ Offene Updates           7║   starten?                                                   ║                           │
-│ Neustart nötig           j║                                                              ║                           │
-│ Paketliste aktualisiert  2║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                           │
-╰───────────────────────────║ Es wird genau einmal gesendet.                               ║───────────────────────────╯
-╭─ Dateisysteme ────────────║ $ sudo qhost control propose restart-service                 ║───────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  4║   demo-app.service --host=web.example.org --confirm --output ║                           │
-╰───────────────────────────║   json                                                       ║───────────────────────────╯
-╭─ Alarme: Speicher voll, le║                                                              ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
-│ 2026-10-27 22:15:00  demo ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
-╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+│ Swap                     0╔═ Dienst neu starten ═════════════════════════════════════ × ═╗                           │
+│ Alarme                   2║ ⚠ Den Dienst demo-app.service auf web.example.org jetzt neu  ║                           │
+│ Letztes Backup           2║   starten?                                                   ║                           │
+│ Offene Updates           7║                                                              ║                           │
+│ Neustart nötig           j║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                           │
+│ Paketliste aktualisiert  2║ Es wird genau einmal gesendet.                               ║                           │
+╰───────────────────────────║ $ sudo qhost control propose restart-service                 ║───────────────────────────╯
+╭─ Dateisysteme ────────────║   demo-app.service --host=web.example.org --confirm --output ║───────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  4║   json                                                       ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Alarme: Speicher voll, le║                              > abbrechen <  [ ja, mit sudo ] ║───────────────────────────╮
+│ 2026-10-28 03:40:00  worke╚══════════════════════════════════════════════════════════════╝                           │
+│ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  gestört                                                                                                        │
 │   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2, letzter Lauf: failed 10-28 03:05                                  │
@@ -39,6 +40,5 @@
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
-│ Über qrelay                             -                                                                            │
-│ Zuletzt genutzter Weg                   -                                                                            │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         40/79
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   38/79

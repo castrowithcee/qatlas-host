@@ -1,24 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   Einstellungen des Kanals                              
                                                         
-                    ╭──────────────────────────────────╮
-  Webhook-URL       │ (eingegeben, verborgen)          │
-                    ╰──────────────────────────────────╯
-  ╔═ Benachrichtigungskanal anlegen ═════════════════╗═╗
-> ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║ ║
-  ║                                                  ║═╝
-  ║ Der Dienst speichert die geheimen Teile und      ║  
-  ║ zeigt sie nie wieder.                            ║─╮
-  ║                                                  ║ │
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
-  ╚══════════════════════════════════════════════════╝  
+                    ╭─────────────────────────────────╮ 
+  ╔═ Benachrichtigungskanal anlegen ═════════════ × ═╗│ 
+  ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║╯ 
+  ║                                                  ║╗ 
+> ║ Der Dienst speichert die geheimen Teile und      ║║ 
+  ║ zeigt sie nie wieder.                            ║╝ 
+  ║                                                  ║  
+  ║                 > abbrechen <  [ ja, ausführen ] ║╮ 
+  ╚══════════════════════════════════════════════════╝│ 
+                    ╰─────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

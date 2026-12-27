@@ -177,7 +177,7 @@ func TestSoftwareInstallsThroughTheFormAndHostApply(t *testing.T) {
 	markRecipe(t, m, recipes.TestRecipeName)
 	send(m, "I")
 	contains(t, m, "Settings of Test tool", "Greeting", "Mode", "Token")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Install Test tool?", "greeting=hello", "mode=quiet", "/etc/default/qhost-test-tool"} {
 		if !strings.Contains(screen, want) {
@@ -193,7 +193,7 @@ func TestSoftwareHandsASecretToTheVaultOnStandardInputOnly(t *testing.T) {
 	m, f := softwareModel(t, i18n.English, wideWidth, 40)
 	m.sw.open = recipes.TestStackRecipeName
 	secret := rand.Text() // made at run time, so no test holds a value that looks like a real token
-	send(m, seq(keys("e", "tab", "tab"), typed(secret), keys("f2"))...)
+	send(m, seq(keys("e", "tab", "tab"), typed(secret), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Apply the new settings of Test stack?", "The secret settings token go to the vault"} {
 		if !strings.Contains(screen, want) {
@@ -234,7 +234,7 @@ func TestSoftwareTakesOverAndRemovesWithoutAForm(t *testing.T) {
 func TestSoftwareRefusesABadValueInTheForm(t *testing.T) {
 	m, f := softwareModel(t, i18n.English, wideWidth, 40)
 	m.sw.open = recipes.TestStackRecipeName
-	send(m, seq(keys("e", "tab"), typed(" words"), keys("f2"))...)
+	send(m, seq(keys("e", "tab"), typed(" words"), keys("ctrl+s"))...)
 	if m.modal != nil || m.set.form == nil {
 		t.Fatalf("the form did not stay open with its problem:\n%s", m.render())
 	}

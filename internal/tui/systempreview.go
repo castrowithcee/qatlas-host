@@ -99,7 +99,7 @@ func (m *Model) previewView(p *fileView, width, height int) string {
 		lines = append(append(lines, ""), m.wrapped(detailMargin, kittui.StyleWarn, pv.note, width)...)
 	default:
 		view, targets := v.View(m.styles, width, max(height-1, 1))
-		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: 1, Width: width, Height: max(height-1, 1)}, targets: targets,
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: 1, Width: width, Height: max(height-1, 1)}, text: v, targets: targets,
 			scroll: v.Wheel, click: func(res kittui.MouseResult) tea.Cmd { v.Click(res); revealAsked(v); return nil }})
 		lines = append(lines, view)
 	}

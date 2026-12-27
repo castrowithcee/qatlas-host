@@ -1,14 +1,14 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-  ╔═ Hilfe ══════════════════════════════════════════╗──
-> ║ backup_                                          ║u…
-  ║ ▸ Stack-Details › [Backup] eines Stacks          ║  
-  ║   [Backup] eines Stacks                          ║  
-  ║                                                  ║er
-  ║ enter Auswählen  esc Zurück     ↑ Hoch  ↓ Runter ║  
-  ╚══════════════════════════════════════════════════╝u…
+ (╔═ Hilfe ══════════════════════════════════════ × ═╗  
+──║ backup_                                          ║──
+ D║ ▸ Stack-Details › [Backup] eines Stacks         ▐║e 
+  ║   [Backup] eines Stacks                         ▕║E 
+  ║                                                 ▕║─ 
+> ║   Stack-Details › [Backup] einspielen           ▕║… 
+  ║   [Backup] wiederherstellen                     ▕║  
+  ║                                                  ║  
+  ║ enter Auswählen  esc Zurück                      ║… 
+  ╚══════════════════════════════════════════════════╝  
+  [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warn… 
                                                         
-[ enter Details ] [ F9 Hilfe ] [ F4 Aktionen ]       1/6

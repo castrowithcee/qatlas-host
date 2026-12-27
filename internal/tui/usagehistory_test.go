@@ -60,9 +60,9 @@ func TestGoldenSettingsUsageHistoryQuestion(t *testing.T) {
 			send(m, "go:settings")
 			toGeneralField(t, m, fieldHistory)
 		}
-		send(m, "right", "down", "down", "down")
+		send(m, "pick:next", "down", "down", "down")
 		send(m, clearAndType(4, "730d")...)
-		send(m, "f2")
+		send(m, "ctrl+s")
 	})
 }
 
@@ -83,8 +83,8 @@ func TestUsageHistoryOffAsksAndRunsTheSetCommandOverSudo(t *testing.T) {
 	toHistoryField(t, m, demoHistory(t))
 	contains(t, m, "Usage history", "Keep raw values", "Keep minutes", "Keep hours")
 	f.report = `{"enabled":false}`
-	send(m, "right", "f2")
-	screen := flat(m.render())
+	send(m, "pick:next", "ctrl+s")
+	screen := shown(m)
 	for _, want := range []string{"Change the settings of the usage history?", "$ sudo qhost host usage-history-settings set --enabled=false"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the question lacks %q:\n%s", want, screen)
@@ -98,7 +98,7 @@ func TestUsageHistoryOffAsksAndRunsTheSetCommandOverSudo(t *testing.T) {
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
 	}
-	if !strings.Contains(flat(m.render()), "settings of the usage history are saved") {
+	if !strings.Contains(shown(m), "settings of the usage history are saved") {
 		t.Fatalf("no result:\n%s", m.render())
 	}
 }
@@ -106,7 +106,7 @@ func TestUsageHistoryOffAsksAndRunsTheSetCommandOverSudo(t *testing.T) {
 func TestUsageHistoryWithoutChangeAsksNothing(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toHistoryField(t, m, demoHistory(t))
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving without a change asked or ran something: %v", f.reqs)
 	}
@@ -118,7 +118,7 @@ func TestUsageHistoryRetentionIsSentAsTyped(t *testing.T) {
 	f.report = `{"enabled":true}`
 	send(m, "down", "down")
 	send(m, clearAndType(2, "30d")...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	want := []string{"sudo-fake", "qhost-fake", "host", "usage-history-settings", "set", "--minutes", "30d", "--output", "json"}
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
@@ -130,7 +130,7 @@ func TestUsageHistoryRefusesTextThatIsNoDurationBeforeAsking(t *testing.T) {
 	toHistoryField(t, m, demoHistory(t))
 	send(m, "down")
 	send(m, clearAndType(2, "soon")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(flat(m.render()), "Keep raw values is not a duration: soon") {
 		t.Fatalf("a text that is no duration was not refused in the form:\n%s", m.render())
 	}
@@ -142,8 +142,8 @@ func TestUsageHistoryShowsTheMessageOfTheServiceForABadValue(t *testing.T) {
 	f.report, f.runErr = "", &hostRunError{err: exitError(t, 1), stderr: "qhost: bad-request: the retention of raw must be between 1h0m0s and 168h0m0s\n"}
 	send(m, "down")
 	send(m, clearAndType(2, "30d")...)
-	send(m, "f2", "y")
-	if screen := flat(m.render()); !strings.Contains(screen, "the retention of raw must be between") {
+	send(m, "ctrl+s", "y")
+	if screen := shown(m); !strings.Contains(screen, "the retention of raw must be between") {
 		t.Fatalf("the message of the service is not shown:\n%s", screen)
 	}
 }
@@ -157,7 +157,7 @@ func TestUsageHistoryWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	if !strings.Contains(screen, "/var/lib/qhost/usage-history.json") || strings.Contains(screen, "Keep raw values") {
 		t.Fatalf("the form does not name the file or still offers fields:\n%s", screen)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.reqs)
 	}
@@ -181,7 +181,7 @@ func TestUsageHistoryTextsExistInBothLanguages(t *testing.T) {
 func bothChanged(t *testing.T, m *Model, h *fakeUsageHistory) {
 	t.Helper()
 	toHistoryField(t, m, h)
-	send(m, "right", "up", "left", "f2")
+	send(m, "pick:next", "up", "pick:prev", "ctrl+s")
 }
 
 func TestSavingBothSwitchesAsksForEachAndRunsBoth(t *testing.T) {

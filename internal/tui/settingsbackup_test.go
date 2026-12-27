@@ -132,7 +132,7 @@ func TestBackupsSwitchWithoutRootFailureIsShown(t *testing.T) {
 	f.report = `{}`
 	send(m, toHostBackups...)
 	send(m, "e", "y")
-	if m.failure == "" {
+	if toldFailure(m) == "" {
 		t.Fatal("no failure shown")
 	}
 }
@@ -153,7 +153,7 @@ func TestBackupsRefusedWriteIsShownAndKeepsTheFile(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 24)
 	send(m, toHostBackups...)
 	send(m, "e", "y")
-	if m.failure == "" {
+	if toldFailure(m) == "" {
 		t.Fatal("no failure shown")
 	}
 	contains(t, m, "switch off")

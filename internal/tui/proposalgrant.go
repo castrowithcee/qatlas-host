@@ -154,7 +154,7 @@ func (m *Model) grantExpiryAction() (cmd tea.Cmd, handled bool) {
 		return nil, false
 	}
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil, true
 	}
 	value := eff.expires

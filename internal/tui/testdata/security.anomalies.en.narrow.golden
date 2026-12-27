@@ -1,13 +1,15 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host[Security]Backups Monitoring Software Network Deployment Settings
    Assessment   SSH   Firewall  (Unusual activity)  First setup                 
 ────────────────────────────────────────────────────────────────────────────────
-  TIME              WHAT HAPPENED           USER   FROM OR DETAIL    KNOWN PLACE
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-10-30 09:05  many failed logins             203.0.113.9 12 …  no         
-  2026-10-30 08:40  login from a new place  ben    198.51.100.7      no         
+ mark known • search • menu • reload • quit • back               actions • help 
+  TIME              WHAT HAPPENED           USER   FROM OR DETAIL   KNOWN PLACE 
+  ───────────────────────────────────────────────────────────────────────────── 
+> 2026-10-30 09:05  many failed logins             203.0.113.9 12…  no          
+  2026-10-30 08:40  login from a new place  ben    198.51.100.7     no          
   2026-10-29 17:02  new open port                  tcp/8443                     
-  2026-10-28 07:30  login from a new place  alice  192.0.2.44        yes        
+  2026-10-28 07:30  login from a new place  alice  192.0.2.44       yes         
+                                                                                
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +22,3 @@
   Every minute Qatlas Host looks for unusual logins, new administrators, new SSH
   keys and newly opened ports, and sends each finding to your notification      
   channels.                                                                     
-[ M mark known ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]   
-[ ? help ] [ k actions ]                                                     1/4

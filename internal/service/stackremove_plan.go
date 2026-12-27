@@ -291,7 +291,7 @@ func (s *removeService) planState(_ context.Context, p *removalPlan) error {
 	}
 	list, err := s.grants.List()
 	if err != nil {
-		p.Warnings = append(p.Warnings, "the grants file cannot be read, so grants on the stack are neither shown nor removed; 'sudo qhost doctor --fix' sets it aside")
+		p.Warnings = append(p.Warnings, "the grants file cannot be read, so grants on the stack are neither shown nor removed; 'sudo qhost doctor' sets it aside")
 	}
 	for _, g := range list {
 		if g.Stack == p.Stack {

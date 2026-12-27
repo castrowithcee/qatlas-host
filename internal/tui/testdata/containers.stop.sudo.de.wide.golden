@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.              
       ────────────────────────────────────────────────────────────────────────────────────────────────────              
   ▾ ■ eigener Stack demo-stack (2)                                                                                      
@@ -9,13 +10,11 @@
       demo-stack-db-1    ungesund  example.invalid/db:16      1m        2          2                                    
   ▾ ■ einzelne Container (1)                                                                                            
       example-cache      ok        example.invalid/cache:7    45s       0          -                                    
-  ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
-      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
-      legacy-blog-web-1  ok ╔═ stop ═══════════════════════════════════════════════════════╗                            
-  ▾ ■ fremdes Projekt wiki [║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║                            
-      wiki-app-1         Neu║   stoppen (stop)?                                            ║                            
-                            ║                                                              ║                            
-                            ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║                            
+  ▾ ■ fremdes Projekt legacy╔═ stop ═══════════════════════════════════════════════════ × ═╗                            
+      legacy-blog-db-1   ges║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║                            
+      legacy-blog-web-1  ok ║   stoppen (stop)?                                            ║                            
+  ▾ ■ fremdes Projekt wiki [║                                                              ║                            
+      wiki-app-1         Neu║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║                            
                             ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║                            
                             ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║                            
                             ║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║                            
@@ -25,8 +24,7 @@
                             ║ $ sudo qhost container stop --yes --output json --           ║                            
                             ║   0123456789ab                                               ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

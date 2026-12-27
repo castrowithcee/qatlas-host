@@ -40,7 +40,7 @@ func regularSource(res control.HostBackupResult) func(context.Context) (control.
 
 // toExistingKey leads through the forms to the key of an existing repository in a folder.
 func toExistingKey() []string {
-	return seq(keys("n"), typed("old"), keys("down", "down", "down", "right", "f2"), typed("/srv/backup"), keys("f2"))
+	return seq(keys("n"), typed("old"), keys("down", "down", "down", "pick:next", "ctrl+s"), typed("/srv/backup"), keys("ctrl+s"))
 }
 
 func TestBackupTargetWithAnExistingRepositoryAsksForItsKeyAndShowsItsSnapshots(t *testing.T) {
@@ -50,11 +50,11 @@ func TestBackupTargetWithAnExistingRepositoryAsksForItsKeyAndShowsItsSnapshots(t
 	if m.set.form == nil || m.set.form.kind != formBackupAttachKey || strings.Contains(m.render(), placeholderBackupKey) {
 		t.Fatalf("no form for the key, or a new key shows:\n%s", m.render())
 	}
-	send(m, seq(typed("short"), keys("f2"))...)
+	send(m, seq(typed("short"), keys("ctrl+s"))...)
 	if m.modal != nil || !strings.Contains(flat(m.render()), "8 to 4096 characters") {
 		t.Fatalf("a short key went on:\n%s", m.render())
 	}
-	send(m, seq(keys("backspace", "backspace", "backspace", "backspace", "backspace"), typed(key), keys("f2"))...)
+	send(m, seq(keys("backspace", "backspace", "backspace", "backspace", "backspace"), typed(key), keys("ctrl+s"))...)
 	if m.modal == nil || !strings.Contains(flat(m.render()), "regular backup is not switched on") {
 		t.Fatalf("no question:\n%s", m.render())
 	}

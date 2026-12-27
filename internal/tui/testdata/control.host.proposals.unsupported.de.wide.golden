@@ -1,7 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
+ Updates einspielen • Rezept • Einen Dienst neu starten • Stack neu starten • Zurück                   Aktionen • Hilfe 
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Alarme: Speicher voll, letzte 24 h ─────────────────────────────────────────────────────────────────────────────────╮
@@ -40,5 +40,5 @@
 │ Die Version von Qatlas Host auf dem Host kennt keine Vorschläge einer Leitstelle.                                    │
 │ Nächster Schritt: Aktualisiere Qatlas Host auf dem Host und drücke dann R.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ I Updates einspielen ] [ p Rezept ] [ S Einen Dienst neu starten ] [ ctrl+r Stack neu starten ]                       
-[ u Stack aktualisieren ] [ a Stack ausrollen ] [ g Gruppe ] [ o Weg ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   58/58

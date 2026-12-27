@@ -27,7 +27,7 @@ var newerRelease = SelfUpdateStatus{Installed: "v1.2.3", Latest: "v1.3.0", Avail
 func confirmInstall(t *testing.T, m *Model) {
 	t.Helper()
 	markRecipe(t, m, recipes.TestRecipeName)
-	send(m, "I", "f2", "y")
+	send(m, "I", "ctrl+s", "y")
 }
 
 func TestInstallAsksAboutANewerReleaseAndInstallAnywayRunsIt(t *testing.T) {
@@ -107,7 +107,7 @@ func TestCollectionAndSetupFileAskAboutANewerReleaseBeforeTheyInstall(t *testing
 	m, f := collectionModel(t, i18n.English, wideWidth, 50, fakePackages{}, recipe.NewState())
 	releaseKnows(m, newerRelease, nil)
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
-	send(m, "I", "right", "f2", "y")
+	send(m, "I", "pick:next", "ctrl+s", "y")
 	contains(t, m, "Qatlas Host v1.3.0 is available")
 	if len(f.reqs) != 0 {
 		t.Fatalf("the collection ran before the answer: %v", f.reqs)

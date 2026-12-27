@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Port öffnen • Firewall für Container • Menü • Neu laden • Beenden • Zurück                            Aktionen • Hilfe 
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                                                        │
 │ Wer sie führt: Qatlas Host kann sie führen                                                                           │
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n Port öffnen ] [ e Firewall für Container ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
-[ k Aktionen ]                                                                                              ↑/↓ Scrollen
+                                                                                                                        

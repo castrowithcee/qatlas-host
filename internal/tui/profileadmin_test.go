@@ -33,7 +33,7 @@ func TestProfilesPageShowsTheKeysOfAStepBeforeItRuns(t *testing.T) {
 		m.hostReg = hostchange.Default()
 		m.askDrift()
 		if m.modal == nil {
-			t.Fatalf("no question: %s", m.failure)
+			t.Fatalf("no question: %s", toldFailure(m))
 		}
 		contains(t, m, want, "demokey")
 	}
@@ -48,7 +48,7 @@ func TestProfilesPageShowsTheKeysOfAStepBeforeItRuns(t *testing.T) {
 	m.hostReg = hostchange.Default()
 	m.submitDriftPassword(m.set.form, map[kittui.FieldID]kittui.FormValue{fieldUserFirst: {Text: "demo-password"}, fieldUserRepeat: {Text: "demo-password"}})
 	if m.modal == nil || strings.Contains(m.render(), "demo-password") {
-		t.Fatalf("no question, or the password is shown: %s", m.failure)
+		t.Fatalf("no question, or the password is shown: %s", toldFailure(m))
 	}
 	contains(t, m, "SSH key of alice")
 }

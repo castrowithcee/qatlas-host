@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   erfolgreich 10-30 14:02              1 Warnung   
-  [ ] mail-relay   3.1          aktuell        man · major   offen     erfolgreich 10-28 03:10              keine       
-  [ ] old-tool     -        ╔═ Lauf abbrechen ═════════════════════════════════════════════╗                keine       
-  [ ] photo-album  2.0.1    ║ ⚠ Den Lauf des Stacks web-shop abbrechen?                    ║en 10-29 03:10  1 Fehler    
-> [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
-  [ ] wiki         1.41.0   ║ Der Lauf endet als abgebrochen. Der Stack wird               ║10              2 Warnungen 
-                            ║ zurückgerollt, falls der Lauf ihn schon verändert hat, und   ║                            
-                            ║ seine Daten werden aus dem Backup des Laufs                  ║                            
+  [ ] demo-stack   1.4.2    ╔═ Lauf abbrechen ═════════════════════════════════════════ × ═╗02              1 Warnung   
+  [ ] mail-relay   3.1      ║ ⚠ Den Lauf des Stacks web-shop abbrechen?                    ║10              keine       
+  [ ] old-tool     -        ║                                                              ║                keine       
+  [ ] photo-album  2.0.1    ║ Der Lauf endet als abgebrochen. Der Stack wird               ║en 10-29 03:10  1 Fehler    
+> [ ] web-shop     5.2.0, 16║ zurückgerollt, falls der Lauf ihn schon verändert hat, und   ║2:00            keine       
+  [ ] wiki         1.41.0   ║ seine Daten werden aus dem Backup des Laufs                  ║10              2 Warnungen 
                             ║ wiederhergestellt.                                           ║                            
                             ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
+                            ║                             > abbrechen <  [!ja, ausführen ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           5/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

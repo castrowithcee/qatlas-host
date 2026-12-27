@@ -1,13 +1,15 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
    Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung               
 ────────────────────────────────────────────────────────────────────────────────
-  ZEIT              WAS GESCHAH         BENUTZER  VON ODER DETAIL  BEKANNTER ORT
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-10-30 09:05  viele fehlgeschla…            203.0.113.9 12…  nein         
-  2026-10-30 08:40  Anmeldung von ein…  ben       198.51.100.7     nein         
-  2026-10-29 17:02  neuer offener Port            tcp/8443                      
-  2026-10-28 07:30  Anmeldung von ein…  alice     192.0.2.44       ja           
+ als bekannt markieren • Suchen • Menü • Neu laden • Zurück    Aktionen • Hilfe 
+  ZEIT              WAS GESCHAH        BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+  ───────────────────────────────────────────────────────────────────────────── 
+> 2026-10-30 09:05  viele fehlgeschl…            203.0.113.9 12…  nein          
+  2026-10-30 08:40  Anmeldung von ei…  ben       198.51.100.7     nein          
+  2026-10-29 17:02  neuer offener Po…            tcp/8443                       
+  2026-10-28 07:30  Anmeldung von ei…  alice     192.0.2.44       ja            
+                                                                                
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +22,3 @@
   Qatlas Host sucht jede Minute nach auffälligen Anmeldungen, neuen             
   Administratoren, neuen SSH-Schlüsseln und neu geöffneten Ports und schickt    
   jeden Fund an deine Benachrichtigungskanäle.                                  
-[ M als bekannt markieren ] [ / Suchen ] [ esc Zurück ] [ m Menü ]              
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     1/4

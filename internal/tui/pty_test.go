@@ -124,7 +124,7 @@ func TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("%v\n%q", err, term.Output())
 	}
-	step("", "\x1bOQ") // F2
+	step("", "\x13") // ctrl+s
 	step("Set the secret PTY_SECRET", "y")
 	step("The change applies at the next deployment", "\r")
 	step("PTY_SECRET", "")

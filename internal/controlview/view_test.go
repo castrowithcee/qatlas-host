@@ -53,6 +53,8 @@ func (s *testShell) Deliver(apply func()) tea.Msg       { return applied{apply} 
 func (s *testShell) AreaOn(bool) bool                   { return false }
 func (s *testShell) Note(text string)                   { s.note = text }
 func (s *testShell) Warn(text string)                   { s.note = text }
+func (s *testShell) WarnAbout(_, text string)           { s.note = text }
+func (s *testShell) Settle(string)                      {}
 func (s *testShell) Notice(string, []kittui.DialogLine) { s.notice++ }
 func (s *testShell) ScrollNote(string)                  {}
 

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             v1.2.3
+◆ Qatlas Host  v1.2.3                                                           
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • menu • reload • quit • back                  actions • help 
   stack promote                                                           p-0020
                                                                                 
   from       ana (1001)                                                         
@@ -19,6 +20,5 @@
     89abcdef0123456789abcdef0123456789abcdef that the source mail-relay deployed
     last, not from its working copy. If it deploys another commit before the    
     approval runs, nothing is applied.                                          
-    APP_VERSION: 1.4.2 -> 1.5.0                                                 
-[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
-[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/26
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/26

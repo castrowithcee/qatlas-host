@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Set a credential                                                                                                      
                                                                                                                         
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Credential    │ registry login                                                                                     ▾ │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                ╭───────────╔═ Set a credential ═══════════════════════════════════════════╗───────────────────────────╮
-  Registry host │ Registry.E║ ⚠ Store the credential registry.registry.example.test-5000?  ║                           │
-                ╰───────────║                                                              ║───────────────────────────╯
-                ╭───────────║ The service stores the value and never shows it again. A     ║───────────────────────────╮
-  Registry user │ alice     ║ credential of that name is replaced.                         ║                           │
-                ╰───────────║                                                              ║───────────────────────────╯
-                ╔═══════════║ [ yes, do it ]  [ enter cancel ]                             ║═══════════════════════════╗
-> Token         ║ ••••••••••║ y yes, do it  n/esc/enter cancel                             ║                           ║
-                ╚═══════════╚══════════════════════════════════════════════════════════════╝═══════════════════════════╝
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Credential    │ registry l╔═ Set a credential ═══════════════════════════════════════ × ═╗                        ▾ │ 
+                ╰───────────║ ⚠ Store the credential registry.registry.example.test-5000?  ║──────────────────────────╯ 
+                ╭───────────║                                                              ║──────────────────────────╮ 
+  Registry host │ Registry.E║ The service stores the value and never shows it again. A     ║                          │ 
+                ╰───────────║ credential of that name is replaced.                         ║──────────────────────────╯ 
+                ╭───────────║                                                              ║──────────────────────────╮ 
+  Registry user │ alice     ║                                   > cancel <  [ yes, do it ] ║                          │ 
+                ╰───────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
+                ╔═════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Token         ║ ••••••••••••••••••••••••_                                                                           ║ 
+                ╚═════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                 hidden: the registry token, or the GitHub token                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+● not saved yet                                                                                    [ discard ]  [ save ]

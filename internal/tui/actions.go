@@ -168,14 +168,10 @@ func (m *Model) targets() (names, engines []string) {
 	return nil, nil
 }
 
-func (m *Model) warn(text string) {
-	m.notice = m.text.Lookup(kittui.TextWarning, text)
-}
-
 // beginAction asks for the confirmation of an action. Nothing reaches the service before the answer.
 func (m *Model) beginAction(kind actionKind) tea.Cmd {
 	if m.busy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	if !m.loaded {
@@ -186,7 +182,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		p.engines = m.engines()
 	} else {
 		if p.stacks, p.engines = m.targets(); len(p.stacks) == 0 {
-			m.warn(m.text.Lookup(textActionNoStack))
+			m.info(m.text.Lookup(textActionNoStack))
 			return nil
 		}
 	}
@@ -195,7 +191,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		// refuses the whole action rather than leaving a ticked stack out unseen.
 		for i, name := range p.stacks {
 			if !m.resumable(p.engineAt(i), name) {
-				m.warn(m.text.Lookup(textActionNotResumable, name))
+				m.info(m.text.Lookup(textActionNotResumable, name))
 				return nil
 			}
 		}
@@ -208,7 +204,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		}
 		for i, name := range p.stacks {
 			if stopped[stackRef{p.engineAt(i), name}] {
-				m.warn(m.text.Lookup(textActionStopped, name))
+				m.info(m.text.Lookup(textActionStopped, name))
 				return nil
 			}
 		}
@@ -283,7 +279,7 @@ func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		return m.answer(answer)
 	}
-	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok {
+	if id, ok := m.pageKeys().Match(msg, md.dialog.Input()); ok {
 		if id == actForceQuit {
 			return m.quit()
 		}
@@ -502,7 +498,7 @@ func (m *Model) finish() tea.Cmd {
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return m.reloadNow()
 	}
 	md.dialog = dialog

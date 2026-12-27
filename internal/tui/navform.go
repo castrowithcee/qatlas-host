@@ -4,9 +4,10 @@ import (
 	"slices"
 
 	tea "charm.land/bubbletea/v2"
-
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // navigations are the navigation forms the interface offers, in the order the field shows them.
@@ -31,7 +32,9 @@ func navForm(name string) kittui.NavForm {
 const actMenu = kittui.ActionMenu
 
 // navActions are the actions the navigation forms add to the key table.
-func navActions() []kittui.Action { return []kittui.Action{std(actMenu, kittui.TextKeyMenu)} }
+func navActions() []kittui.Action {
+	return []kittui.Action{std(actMenu, kittui.TextKeyMenu), kittui.InboxAction(kittui.LevelLetter, "!"), tuiparts.RemoveAllAction()}
+}
 
 func pathNavKeys() kittui.PathNavKeys {
 	return kittui.PathNavKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
@@ -76,7 +79,7 @@ func (m *Model) navOpen() bool { return m.pnav != nil && m.pnav.Open() }
 func (m *Model) openNav(open func(*kittui.PathNav, kittui.FrameSpec) bool) {
 	nav, err := kittui.NewPathNav(pathNavKeys(), m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if open(nav, m.frameSpec()) {
@@ -204,7 +207,7 @@ func (m *Model) navCommon(common []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRight, Label: textKeyNextArea, Priority: 3},
 			kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
-	nav = append(nav, kittui.Hint{Action: actMenu, Label: kittui.TextKeyMenu, Priority: 3})
+	nav = append(nav, kittui.Hint{Action: actMenu, Label: kittui.TextKeyMenu, Priority: 5})
 	return append(nav, common...)
 }
 
@@ -247,7 +250,7 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 // navMouse is the mouse of the navigation forms: the open overlay takes every click, and a click on the
 // path or on the choice field opens one. Everything else takes the way of the screen.
 func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
-	res := m.mouseMap.Handle(msg)
+	res := m.mouseMap.Handle(msg) // once for each event: a second time would make a click a double one
 	switch {
 	case m.usageBarClick(res):
 		return m.openUsagePage(res.Item)
@@ -266,7 +269,7 @@ func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 		}
 		return nil
 	}
-	return m.mouse(msg)
+	return m.overlayMouse(msg, res)
 }
 
 // usageBarClick reports whether res is a click on a value of the usage line while the screen takes clicks.
@@ -281,31 +284,4 @@ func (m *Model) navTarget(res kittui.MouseResult) bool {
 		return false
 	}
 	return m.pathForm() && res.Zone == kittui.ZonePath || m.choiceForm() && res.Zone == kittui.ZoneTabs
-}
-
-// navOverlay draws the open overlay over the frame, or in the workspace where the screen is too small.
-func (m *Model) navOverlay(spec kittui.FrameSpec, view string, room kittui.Rect) (string, []kittui.Target) {
-	if over, ot, ok := m.pnav.Overlay(m.styles, view, m.width, m.height, room); ok {
-		return over, ot
-	}
-	spec.Footer, spec.Input, spec.Position = m.pnav.Hints(), kittui.InputNavigation, ""
-	room = m.frame().Workspace(spec)
-	wv, wt := m.pnav.View(m.styles, room.Width, room.Height)
-	spec.Workspace = wv
-	view, _ = m.frame().Render(m.styles, spec)
-	return view, kittui.OffsetTargets(wt, room.X, room.Y)
-}
-
-// logFilterOverlay draws the period form of a log over the frame, or in the workspace where the screen is
-// too small.
-func (m *Model) logFilterOverlay(lv *kittui.LogView, spec kittui.FrameSpec, view string, room kittui.Rect) (string, []kittui.Target) {
-	if over, ot, ok := lv.ModalOverlay(m.styles, view, m.width, m.height, room); ok {
-		return over, ot
-	}
-	spec.Footer, spec.Input, spec.Position = lv.Hints(), lv.Input(), ""
-	room = m.frame().Workspace(spec)
-	wv, wt := lv.ModalView(m.styles, room.Width, room.Height)
-	spec.Workspace = wv
-	view, _ = m.frame().Render(m.styles, spec)
-	return view, kittui.OffsetTargets(wt, room.X, room.Y)
 }

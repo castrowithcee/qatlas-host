@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   Übersicht Host[Sicherheit]Backups Überwachung +4›     
   ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
 ────────────────────────────────────────────────────────
+ Port ändern • überspringen • Zurück • Aktionen • Hilfe 
 ╭─ Ersteinrichtung ────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: demo-admin          │
 │ Anmeldung mit dem Schlüssel getestet: erledigt       │
@@ -28,5 +29,4 @@
   Host kann sie weder sehen noch ändern: Gib den neuen  
   Port auch dort frei, bevor du dich darüber anmeldest, 
   sonst scheitert die Anmeldung, und die Änderung wird  
-[ enter Port ändern ] [ s überspringen ] [ esc Zurück ] 
-[ ? Hilfe ] [ k Aktionen ]                              
+  nach ihrer Frist zurückgenommen.                      

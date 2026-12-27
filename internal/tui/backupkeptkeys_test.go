@@ -99,12 +99,12 @@ func TestStationInviteKeepsTheBackupKeysUnlessTheFormSaysNo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	f.report = inviteReport(demoPairToken(t, testNow.Add(time.Hour)))
 	toStationsPage(t, m, demoStations())
-	send(m, seq(keys("n"), typed("camp"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("camp"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); !strings.Contains(screen, "--keep-backup-keys=true") || !strings.Contains(screen, "keep the keys of the backups of this host") {
 		t.Fatalf("the question does not name the default:\n%s", screen)
 	}
 	send(m, "n")
-	send(m, seq(keys("n"), typed("camp"), keys("down", "down", "down", "down", "down", "right", "f2"))...)
+	send(m, seq(keys("n"), typed("camp"), keys("down", "down", "down", "down", "down", "pick:next", "ctrl+s"))...)
 	if screen := flat(m.render()); !strings.Contains(screen, "--keep-backup-keys=false") || !strings.Contains(screen, "keeps no key of the backups") {
 		t.Fatalf("the question does not name the choice:\n%s", screen)
 	}
@@ -116,7 +116,7 @@ func TestStationPairedNamesWhetherTheKeysAreKept(t *testing.T) {
 	toStationsPage(t, m, demoStations())
 	send(m, "p")
 	paste(m, demoPairToken(t, testNow.Add(time.Hour)))
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if screen := flat(m.render()); !strings.Contains(screen, "keeps the backup keys of the other host") {
 		t.Fatalf("the result does not say it:\n%s", screen)
 	}
@@ -175,7 +175,7 @@ func TestControlShowKeysRunsThroughSudoAndForgetsTheKeys(t *testing.T) {
 	if !slices.Equal(f.lastArgs(t), []string{"backup-keys", "--output", "json", "--host=web.example.org"}) {
 		t.Fatalf("arguments %q", f.lastArgs(t))
 	}
-	if screen := m.render(); !strings.Contains(screen, key) || strings.Contains(m.failure+m.notice+m.result, key) {
+	if screen := m.render(); !strings.Contains(screen, key) || strings.Contains(toldFailure(m)+toldNotice(m)+toldResult(m), key) {
 		t.Fatalf("the key is not shown, or it reached a message line:\n%s", screen)
 	}
 	send(m, "esc")

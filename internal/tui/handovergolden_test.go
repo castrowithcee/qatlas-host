@@ -46,7 +46,7 @@ func TestGoldenHandoverImportPlace(t *testing.T) {
 }
 
 func TestGoldenHandoverImportEffect(t *testing.T) {
-	goldenHandover(t, "handover.import", hovImportEffect, rowKeys(hovFirstRow+1, "y", "f2", "y")...)
+	goldenHandover(t, "handover.import", hovImportEffect, rowKeys(hovFirstRow+1, "y", "ctrl+s", "y")...)
 }
 
 func TestGoldenHandoverRemoveEffect(t *testing.T) {

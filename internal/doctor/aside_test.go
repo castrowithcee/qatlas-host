@@ -96,7 +96,7 @@ func TestDamagedStateFileIsAFindingOfItsOwnThatIsSetAside(t *testing.T) {
 	f.stored("sources.json", `{"version":2,"sources":[{"id":`)
 	got := f.want("deploy-stored.var-lib-qhost-deploy-sources-json", kit.SeverityError)
 	if !strings.Contains(got.Cause, "damaged") || strings.Contains(got.Cause, "format number") ||
-		!strings.Contains(got.NextStep, "sudo qhost doctor --fix") {
+		!strings.Contains(got.NextStep, "sudo qhost doctor deploy-stored.var-lib-qhost-deploy-sources-json") {
 		t.Errorf("finding %+v", got)
 	}
 	a, c := f.asideEnv()

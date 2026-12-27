@@ -78,7 +78,7 @@ func (m *Model) backupRegularButtons() []kittui.Hint {
 		out = append(out, pageButton(actBackupAdopt, textKeyBkAdopt))
 	}
 	if m.regularOn() {
-		out = append(out, pageButton(actBackupNow, textKeyBkNow), dangerButton(actBackupOff, textKeyBkOff))
+		out = append(out, pageButton(actBackupNow, textKeyBkNow), pageButton(actBackupOff, textKeyBkOff))
 	}
 	return out
 }
@@ -106,7 +106,7 @@ func (m *Model) backupRegularAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 		return m.openBackupImport(), true
 	case actBackupOff, actBackupNow:
 		if !m.regularOn() {
-			m.warn(m.text.Lookup(textBkrNotOn))
+			m.info(m.text.Lookup(textBkrNotOn))
 		} else if id == actBackupOff {
 			m.askBackupOff()
 		} else {
@@ -122,7 +122,7 @@ func (m *Model) openBackupEnable() tea.Cmd {
 	t, r := m.text, &m.bk.reg
 	switch {
 	case !m.bk.read || len(m.bk.st.Targets) == 0:
-		m.warn(t.Lookup(textBkrNeedTarget))
+		m.info(t.Lookup(textBkrNeedTarget))
 		return nil
 	case r.placeProblem != "":
 		m.warn(t.Lookup(textBkrNoPlaceWarn, r.placeProblem))

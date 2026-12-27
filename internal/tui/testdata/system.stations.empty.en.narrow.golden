@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
+ invite station • pair with a host • replace key • menu • back • actions • help 
   No control station is set up. n invites one, and p pairs this host with       
   another one.                                                                  
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ n invite station ] [ p pair with a host ] [ u replace key ] [ esc back ]      
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                     
+                                                                                

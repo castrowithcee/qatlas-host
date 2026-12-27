@@ -175,7 +175,7 @@ func (m *Model) openACLChange() tea.Cmd {
 	}
 	who := m.aclWhoChoices(f)
 	if len(who) == 0 {
-		m.warn(m.text.Lookup(textACLNoNames))
+		m.info(m.text.Lookup(textACLNoNames))
 		return nil
 	}
 	first := string(who[0].ID)

@@ -1,20 +1,20 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-      ──────────────────────────────────────────────────
-> ╔═ pin ════════════════════════════════════════════╗u…
-  ║ ⚠ demo-stack pinnen?                             ║  
-  ║                                                  ║  
-  ║ Wartungsfenster und update lassen die Image-     ║er
+                                       Aktionen • Hilfe 
+  ╔═ pin ════════════════════════════════════════ × ═╗E 
+  ║ ⚠ demo-stack pinnen?                             ║─ 
+> ║                                                  ║… 
+  ║ Wartungsfenster und update lassen die Image-     ║  
   ║ Versionen des Stacks unverändert, bis du den Pin ║  
-  ║ aufhebst.                                        ║u…
+  ║ aufhebst.                                        ║… 
   ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ║                 > abbrechen <  [ ja, ausführen ] ║… 
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                           1/6
+                                                        
+                                                        
+                                                        

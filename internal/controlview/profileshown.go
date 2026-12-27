@@ -188,11 +188,11 @@ func (u *moveUI) profilePages() bool {
 // profilePageHints are the buttons of the shown page of a profile.
 func (m *View) profilePageHints() []kittui.Hint {
 	next := func(label kittui.TextID) kittui.Hint {
-		return kittui.Hint{Action: actEnter, Label: label, Priority: 1, Button: kittui.ButtonPrimary}
+		return kittui.Hint{Action: actEnter, Label: label, Priority: 1}
 	}
 	switch {
 	case m.mv.page == pageProfileHosts:
-		return []kittui.Hint{{Action: tuiparts.ActToggle, Label: textKeyMoveTick, Priority: 1}, next(textKeyProfNext)}
+		return []kittui.Hint{next(textKeyProfNext), {Action: tuiparts.ActToggle, Label: textKeyMoveTick, Priority: 1}}
 	case m.mv.page == pageProfilePick:
 		return []kittui.Hint{next(textKeyProfChoose)}
 	case m.canSendProfile():

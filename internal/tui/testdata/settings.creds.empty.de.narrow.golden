@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
 ────────────────────────────────────────────────────────
+ hinzufügen • entfernen • Zurück       Aktionen • Hilfe 
   Keine Zugangsdaten gespeichert, darum werden          
   Registries und GitHub ohne Anmeldung abgefragt. n legt
   eine an.                                              
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ n hinzufügen ] [ d entfernen ] [ esc Zurück ]         
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

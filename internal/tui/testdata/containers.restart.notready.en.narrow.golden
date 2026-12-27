@@ -1,7 +1,8 @@
-◆ Qatlas Host    ⠋ Run web-shop 0:42  ● Restart demo-stack-app-1: failed  v1.2.3
+◆ Qatlas Host  v1.2.3    ⠋ Run web-shop 0:42  ● Restart demo-stack-app-1: failed
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ close                                                           actions • help 
   restart finished: 0 ok, 1 failed                                              
                                                                                 
   demo-stack-app-1  failed                                                      
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ n/esc/enter close ] [ ? help ] [ k actions ]                        ↑/↓ scroll

@@ -1,8 +1,9 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
+ Log • Zurück                          Aktionen • Hilfe 
   mail-relay                                            
                                                         
   Modus    manuell                                      
@@ -42,6 +43,5 @@
 │ erfolgreich  10-28 03:10  poll  31s                  │
 │   20261028T031000Z-0000000e                          │
 │   qhost/example-host/mail-relay/20261028T031000Z-00… │
-╰──────────────────────────────────────────────────────╯
-[ l Log ] [ s Einstellungen entfernen ] [ esc Zurück ]  
-[ ? Hilfe ] [ k Aktionen ]                              
+────────────────────────────────────────────────────────
+                                                   39/43

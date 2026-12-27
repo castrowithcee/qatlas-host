@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ edit • new • rename • copy • back       actions • help 
   /srv/stacks-example                                   
   NAME         SIZE  MODIFIED          RIGHTS     OWNER 
   ───────────────────────────────────────────────────── 
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ e edit ] [ n new ] [ r rename ] [ c copy ]            
-[ d delete ] [ esc back ] [ ? help ] [ k actions ]      
+                                                        

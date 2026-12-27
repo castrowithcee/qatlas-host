@@ -23,7 +23,7 @@ func (m *Model) guideList() *kittui.List {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColGdStep}, {Title: textColGdState}, {Title: textColGdNote, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textGdReading}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	g.list, g.lang = l, m.lang
@@ -43,7 +43,7 @@ func (m *Model) fillGuide() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(s.ID), Cells: []string{m.guideNumbered(i, s.ID), m.guideStateText(s), kittui.Escape(m.guideNote(s))}}
 	}
 	if err := l.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if g.open != "" {
@@ -189,7 +189,7 @@ func (m *Model) guideButtons() []kittui.Hint {
 	}
 	switch {
 	case g.unusable:
-		return []kittui.Hint{dangerButton(actRemove, textKeyGdDiscard)}
+		return []kittui.Hint{pageButton(actRemove, textKeyGdDiscard)}
 	case g.err != "" || !g.read:
 		return []kittui.Hint{pageButton(actEnter, textKeyGdRead)}
 	case g.open != "":
@@ -197,7 +197,7 @@ func (m *Model) guideButtons() []kittui.Hint {
 	}
 	out := []kittui.Hint{pageButton(actEnter, textKeyGdOpen)}
 	if g.view.Snapshot != "" {
-		out = append(out, dangerButton(actRemove, textKeyGdDiscard))
+		out = append(out, pageButton(actRemove, textKeyGdDiscard))
 	}
 	return out
 }

@@ -20,7 +20,7 @@ func TestTheRestOfAProfileShowsOnlyTheWaitingChangesAndNoAssignment(t *testing.T
 		m, f := offerModel(t, lang, wideWidth, 40, p, h, `[{"change":1,"result":"applied","journal_id":"20261102T090000-0001"}]`)
 		send(m, "y")
 		if m.modal == nil {
-			t.Fatalf("no sheet: %s", m.failure)
+			t.Fatalf("no sheet: %s", toldFailure(m))
 		}
 		text := sheetText(m)
 		lacks(t, "the approval", text, want...)

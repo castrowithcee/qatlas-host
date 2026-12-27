@@ -100,7 +100,7 @@ func directModel(t *testing.T, lang i18n.Lang, h HostsReader, width, rows int) (
 }
 
 func askRestart(m *Model) {
-	send(m, seq(keys("S"), typed("demo-app.service"), keys("f2"))...)
+	send(m, seq(keys("S"), typed("demo-app.service"), keys("ctrl+s"))...)
 }
 
 func TestControlDirectRunsThroughSudoAfterTheQuestion(t *testing.T) {
@@ -160,12 +160,12 @@ func TestGoldenControlDirect(t *testing.T) {
 				keys  []string
 			}{
 				"control.host.permissions":  {demoPermHosts, keys("end")},
-				"control.direct.ask":        {demoPermHosts, seq(keys("S"), typed("demo-app.service"), keys("f2"))},
+				"control.direct.ask":        {demoPermHosts, seq(keys("S"), typed("demo-app.service"), keys("ctrl+s"))},
 				"control.host.permits.all":  {demoAllPermHosts, keys("end")},
 				"control.direct.updates":    {demoAllPermHosts, keys("I")},
 				"control.direct.recipe":     {demoAllPermHosts, chooseRecipe("borg", false)},
-				"control.direct.recipe.set": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("f2"))},
-				"control.direct.recipe.ask": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("f2", "f2"))},
+				"control.direct.recipe.set": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("ctrl+s"))},
+				"control.direct.recipe.ask": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("ctrl+s", "ctrl+s"))},
 			} {
 				t.Run(prefix+"."+name+"."+size, func(t *testing.T) {
 					m, _ := directModel(t, lang, c.hosts(), width, 44)

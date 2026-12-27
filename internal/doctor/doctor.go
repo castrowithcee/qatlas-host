@@ -1,7 +1,8 @@
 // Package doctor holds the checks of 'qhost doctor': the host service, the deploy service, the transitions of a
 // release, the stored state and the installed program. It builds a registry for the doctor package of the kit; every check reads files and asks
 // systemd and works below a root directory, so tests run on a copy of the tree with a faked systemd. Only the
-// checks listed in repairable offer a repair (repair.go); 'qhost doctor --fix' runs it after a confirmation.
+// checks listed in repairable offer a repair (repair.go); 'qhost doctor' runs it after a yes or with
+// --confirm.
 //
 // A further area adds its checks by writing one function beside the ones in New and calling it at its place in the
 // order. A check that needs root says so in its doctor.Check, and reads the root through Env, never through the

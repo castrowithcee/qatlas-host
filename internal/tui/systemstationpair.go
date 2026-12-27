@@ -183,7 +183,7 @@ func (m *Model) showStationToken(token string, tok pairtoken.Token) {
 		Notice: true, Details: details, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleStationToken), dialog: dialog, full: true}

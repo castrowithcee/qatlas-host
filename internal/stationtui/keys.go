@@ -35,7 +35,7 @@ func keyTable(host bool) []kittui.Action {
 		}
 	}
 	add(nil, tuiparts.Std(kittui.ActionLock, kittui.TextKeyLock), tuiparts.Std(kittui.ActionMenu, kittui.TextKeyMenu),
-		tuiparts.Std(kittui.ActionSave, tuiparts.TextKeySave),
+		tuiparts.Std(kittui.ActionSave, tuiparts.TextKeySave), tuiparts.Std(kittui.ActionUpdate, textKeyUpdate),
 		tuiparts.Act(tuiparts.ActNext, kittui.LevelMove, tuiparts.TextKeyNext, "tab"),
 		tuiparts.Act(tuiparts.ActPrev, kittui.LevelMove, tuiparts.TextKeyPrev, "shift+tab"),
 		tuiparts.Act(tuiparts.ActToggle, kittui.LevelMove, tuiparts.TextKeyTick, "space"),
@@ -44,6 +44,7 @@ func keyTable(host bool) []kittui.Action {
 	if host {
 		add(nil, tuiparts.Act(actHost, kittui.LevelLetter, textKeyHost, "H"))
 	}
+	add([]string{tuiparts.MessagesPage}, tuiparts.Std(kittui.ActionDelete, kittui.TextInboxRemove), tuiparts.RemoveAllAction())
 	add([]string{onControl}, slices.Concat(controlview.OwnKeys(), controlview.SharedKeys(), []kittui.Action{
 		tuiparts.Std(kittui.ActionNew, controlview.TextKeyPair), tuiparts.Std(kittui.ActionCopy, kittui.TextKeyCopy),
 		tuiparts.Act(actRekey, kittui.LevelLetter, controlview.TextKeyRekey, "K"),

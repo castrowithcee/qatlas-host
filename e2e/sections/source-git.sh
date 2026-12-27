@@ -660,7 +660,7 @@ scenario_tui_move() {
 	tui_wait "moved into the source $tinto" 10
 	tui_walk_down "the source $tinto" grep -Eq "[│║] > *moved into the source $tinto +[│║]"
 	tui_send Enter
-	tui_send F2
+	tui_send C-s
 	tui_wait "Move the project tuimove into the source $tinto as the folder $tinto/tuimove?" 60
 	tui_wait "target folder: $tinto/tuimove" 10
 	tui_wait 'compose.yaml' 10
@@ -756,7 +756,7 @@ scenario_tui_remote() {
 	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Trust this host key for' 30
 	tui_has "$(git_ed25519_fingerprint)" || fail "the host key question does not show the fingerprint: $(tui_screen)"
 	tui_send y
@@ -777,7 +777,7 @@ scenario_tui_remote() {
 	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Trust this host key for' 30
 	tui_send y
 	tui_wait 'Push the history of' 30
@@ -791,7 +791,7 @@ scenario_tui_remote() {
 	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Trust this host key for' 30
 	tui_send y
 	tui_wait 'Push the history of' 30
@@ -809,7 +809,7 @@ scenario_tui_remote() {
 	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url3"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Trust this host key for' 30
 	tui_send y
 	tui_wait 'Put the state of the host' 30

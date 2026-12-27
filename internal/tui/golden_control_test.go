@@ -60,7 +60,7 @@ func TestGoldenControlProposeForms(t *testing.T) {
 }
 
 func TestGoldenControlProposeAsk(t *testing.T) {
-	goldenControl(t, "control.propose.ask", 44, demoProposeHosts, "enter", "I", "f2")
+	goldenControl(t, "control.propose.ask", 44, demoProposeHosts, "enter", "I", "ctrl+s")
 }
 
 func TestGoldenControlStacksList(t *testing.T) {
@@ -92,7 +92,7 @@ func TestGoldenControlStackForms(t *testing.T) {
 }
 
 func TestGoldenControlStackAsk(t *testing.T) {
-	goldenControl(t, "control.propose.stack.ask", 44, demoProposeHosts, "enter", "u", "f2")
+	goldenControl(t, "control.propose.stack.ask", 44, demoProposeHosts, "enter", "u", "ctrl+s")
 }
 
 func TestGoldenControlMixedProposals(t *testing.T) {

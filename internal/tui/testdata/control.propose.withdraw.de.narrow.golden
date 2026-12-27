@@ -1,15 +1,16 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Auswählen • verwerfen                 Aktionen • Hilfe 
   Vorschlag zurückziehen                                
                                                         
 Schließt einen offenen Vorschlag dieser Leitstelle auf  
 dem Host. Ein Vorschlag, über den ein Admin schon       
 entschieden hat, bleibt, wie er ist.                    
                                                         
-            ╔══════════════════════════════════════════╗
-> Vorschlag ║ 10-28 10:00  Den Stack web aktualisie… ▾ ║
-            ╚══════════════════════════════════════════╝
+            ╔═════════════════════════════════════════╗ 
+> Vorschlag ║ 10-28 10:00  Den Stack web aktualisi… ▾ ║ 
+            ╚═════════════════════════════════════════╝ 
             Nur offene Vorschläge lassen sich           
             zurückziehen.                               
                                                         
@@ -25,6 +26,5 @@ entschieden hat, bleibt, wie er ist.
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
-[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

@@ -26,7 +26,7 @@ func moveOpen(multi bool) func(*testing.T, *Model) {
 		}
 		send(m, "go:containers")
 		m.ctList.Select(kittui.ItemID("legacy-blog-db-1"))
-		send(m, "n", "right", "f2")
+		send(m, "n", "pick:next", "ctrl+s")
 	}
 }
 

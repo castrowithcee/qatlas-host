@@ -28,11 +28,11 @@ func TestGoldenLimitsForm(t *testing.T) {
 }
 
 func TestGoldenLimitsQuestion(t *testing.T) {
-	goldenScreens(t, "settings.limits.question", settingsRows, heldBackend, seq(toLimits, limitKeys("400", "300"), keys("f2"))...)
+	goldenScreens(t, "settings.limits.question", settingsRows, heldBackend, seq(toLimits, limitKeys("400", "300"), keys("ctrl+s"))...)
 }
 
 func TestGoldenLimitsQuestionWithoutRoot(t *testing.T) {
-	goldenSudoSettings(t, "settings.limits.sudo", heldBackend, seq(toLimits, limitKeys("400", "300"), keys("f2"))...)
+	goldenSudoSettings(t, "settings.limits.sudo", heldBackend, seq(toLimits, limitKeys("400", "300"), keys("ctrl+s"))...)
 }
 
 // limitKeys open the form and replace both limits.
@@ -50,7 +50,7 @@ func TestRaisingALimitNamesHowManyStart(t *testing.T) {
 	} {
 		b := heldBackend()
 		m := newTestModel(t, i18n.English, b, wideWidth, settingsRows)
-		send(m, seq(toLimits, limitKeys(tc.total, tc.atOnce), keys("f2"))...)
+		send(m, seq(toLimits, limitKeys(tc.total, tc.atOnce), keys("ctrl+s"))...)
 		if screen := unboxed(m.render()); !strings.Contains(screen, tc.want) || len(b.limitSets) != 0 {
 			t.Fatalf("the question lacks %q or set the limits already:\n%s", tc.want, m.render())
 		}
@@ -71,7 +71,7 @@ func TestTheFormRefusesWhatIsNoLimit(t *testing.T) {
 		b := heldBackend()
 		m := newTestModel(t, i18n.English, b, wideWidth, 40)
 		calls := b.called("limits")
-		send(m, seq(toLimits, limitKeys(tc.total, tc.atOnce), keys("f2"))...)
+		send(m, seq(toLimits, limitKeys(tc.total, tc.atOnce), keys("ctrl+s"))...)
 		contains(t, m, tc.want)
 		if m.modal != nil || b.called("limits") != calls+1 {
 			t.Errorf("%s/%s: asked or read the limits again", tc.total, tc.atOnce)
@@ -86,7 +86,7 @@ func TestTheViewRaisesTheLimitOfItsService(t *testing.T) {
 		return `{"max_stacks":256,"max_new":20,"highest":2000,"known":20,"held":12,"starts":12,"left":0}`
 	}
 	b.heldBy["rootless:alice"][0].Limits = []string{control.StackLimitNew}
-	send(m, seq(keys("W", "W", "e", "backspace", "backspace"), typed("20"), keys("f2"))...)
+	send(m, seq(keys("W", "W", "e", "backspace", "backspace"), typed("20"), keys("ctrl+s"))...)
 	if screen := unboxed(m.render()); !strings.Contains(screen, "limits for new stacks of rootless:alice?") || !strings.Contains(screen, "After this 12 stacks start.") {
 		t.Fatalf("no question for the service of the view:\n%s", m.render())
 	}

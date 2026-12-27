@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Settings of the channel                                                                                               
                                                                                                                         
-              ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Webhook URL │ (entered, hidden)                                                                                      │
-              ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-              ╔═════════════╔═ Add a notification channel ═════════════════════════════════╗═══════════════════════════╗
-> Signing key ║ ••••••••••••║ ⚠ Add the channel deploy-hook (webhook)?                     ║                           ║
-              ╚═════════════║                                                              ║═══════════════════════════╝
-              hidden, signs ║ The service stores the secret parts and never shows them     ║                            
-              ╭─────────────║ again.                                                       ║───────────────────────────╮
-  Send logs   │ off         ║                                                              ║                         ▾ │
-              ╰─────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
+              ╭───────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Webhook URL │ (entered, hi╔═ Add a notification channel ═════════════════════════════ × ═╗                          │ 
+              ╰─────────────║ ⚠ Add the channel deploy-hook (webhook)?                     ║──────────────────────────╯ 
+              ╔═════════════║                                                              ║══════════════════════════╗ 
+> Signing key ║ ••••••••••••║ The service stores the secret parts and never shows them     ║                          ║ 
+              ╚═════════════║ again.                                                       ║══════════════════════════╝ 
+              hidden, signs ║                                                              ║                            
+              ╭─────────────║                                   > cancel <  [ yes, do it ] ║──────────────────────────╮ 
+  Send logs   │ off         ╚══════════════════════════════════════════════════════════════╝                        ▾ │ 
+              ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+● not saved yet                                                                                    [ discard ]  [ save ]

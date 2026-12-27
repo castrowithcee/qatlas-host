@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close • copy                                                                                            actions • help 
   The list of the hosts for laptop                                                                                      
                                                                                                                         
   Copy the text at the end, from qhost- to the point, and choose 'add device' on laptop again to take it. This step can 
@@ -11,8 +12,8 @@
                                                                                                                         
   only with a token: db.example.org:2222                                                                                
   That host gave this station the role read, which cannot propose.                                                      
-  Next step: An administrator of the host makes a token for the device there under Host > Control stations, and you pair
-  the device with it.                                                                                                   
+  Next step: An administrator of the host makes a token for the device there under Host > Control stations, and you     
+  pair the device with it.                                                                                              
                                                                                                                         
   only with a token: old.example.org                                                                                    
   That host has an earlier release of Qatlas Host, which takes no device from a control station.                        
@@ -21,8 +22,8 @@
                                                                                                                         
   rejected: no.example.org                                                                                              
   Reason of the administrator: not known here                                                                           
-  Next step: An administrator of the host makes a token for the device there under Host > Control stations, and you pair
-  the device with it.                                                                                                   
+  Next step: An administrator of the host makes a token for the device there under Host > Control stations, and you     
+  pair the device with it.                                                                                              
                                                                                                                         
   qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemo                                          
   DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemo                                          
@@ -47,4 +48,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ c copy ] [ n/esc/enter close ] [ k actions ]                                                                          

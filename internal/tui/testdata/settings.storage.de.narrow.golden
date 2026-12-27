@@ -1,13 +1,14 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk Deployment[Einstellungen]       
   ‹+1 Zeitplan Host-Kanäle(Speicher)Bereiche Profile    
 ────────────────────────────────────────────────────────
-  DIENST         NAME                GRÖßE  AUFBEWAHRUNG
-  ──────────────────────────────────────────────────────
-> Host           Usage history     3.0 MiB  eigene Regel
-  Host           Host change rec…  4.0 KiB  keine       
-  Deploy system  Action log        2.0 KiB  90d         
-  Deploy system  Run history          10 B  50 Einträge 
+ aufräumen • Details • Menü • Zurück • Aktionen • Hilfe 
+  DIENST         NAME               GRÖßE  AUFBEWAHRUNG 
+  ───────────────────────────────────────────────────── 
+> Host           Usage history    3.0 MiB  eigene Regel 
+  Host           Host change re…  4.0 KiB  keine        
+  Deploy system  Action log       2.0 KiB  90d          
+  Deploy system  Run history         10 B  50 Einträge  
                                                         
                                                         
                                                         
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ u aufräumen ] [ enter Details ] [ esc Zurück ]        
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

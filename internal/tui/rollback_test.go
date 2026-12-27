@@ -51,7 +51,7 @@ func TestRollbackIsOfferedOnlyOnSuccessfulUpdateRuns(t *testing.T) {
 	}
 	send(m, "up", "B")
 	contains(t, m, "Back to the state before", updateRun)
-	// The footer names the key on the update run only.
+	// The action is named on the update run only.
 	send(m, "n")
 	contains(t, m, "back to before update")
 }

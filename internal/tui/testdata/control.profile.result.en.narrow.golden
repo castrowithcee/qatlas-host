@@ -1,6 +1,7 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   ‹+2 Security Backups Monitoring Software Network Deployment[Control]Settings  
 ────────────────────────────────────────────────────────────────────────────────
+ menu • reload • quit • back                                     actions • help 
   Result for web-host-traefik                                                   
                                                                                 
   Hosts that have the proposal: 1 of 3.                                         
@@ -21,4 +22,3 @@
   are missing, because each ticked host gets a new proposal.                    
                                                                                 
                                                                                 
-[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

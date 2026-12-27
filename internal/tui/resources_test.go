@@ -83,7 +83,7 @@ func TestResourcesChangeAsksAndRunsTheSetCommandOverSudo(t *testing.T) {
 	}
 	send(m, clearAndType(2, "90")...)
 	send(m, seq(keys("down", "down"), clearAndType(2, "10m"))...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if screen := flat(m.render()); !strings.Contains(screen, "$ sudo qhost host resource-alert-settings set --disk-warning=90 --disk-duration=10m0s") {
 		t.Fatalf("the question lacks the command:\n%s", screen)
 	}
@@ -98,9 +98,9 @@ func TestResourcesForecastSwitchAndHorizon(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toResources(m, demoResources(t))
 	f.report = `{"forecast":false}`
-	send(m, "down", "down", "down", "down", "enter", "right")
+	send(m, "down", "down", "down", "down", "enter", "pick:next")
 	send(m, seq(keys("down"), clearAndType(1, "14"))...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	want := []string{"sudo-fake", "qhost-fake", "host", "resource-alert-settings", "set", "--forecast=false", "--forecast-days=14", "--output", "json"}
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
@@ -110,7 +110,7 @@ func TestResourcesForecastSwitchAndHorizon(t *testing.T) {
 func TestResourcesWithoutChangeAsksNothing(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toResources(m, demoResources(t))
-	send(m, "enter", "f2")
+	send(m, "enter", "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 || m.formShown() {
 		t.Fatalf("saving without a change asked or ran something: %v", f.reqs)
 	}
@@ -121,7 +121,7 @@ func TestResourcesRefuseANumberThatIsNone(t *testing.T) {
 	toResources(m, demoResources(t))
 	send(m, "enter")
 	send(m, clearAndType(2, "lots")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(flat(m.render()), "Warning at is not valid: lots") {
 		t.Fatalf("a text that is no number was not refused in the form:\n%s", m.render())
 	}

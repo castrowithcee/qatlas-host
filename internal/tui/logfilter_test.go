@@ -30,19 +30,23 @@ func filterModel(t *testing.T, b *fakeBackend, width int) *Model {
 }
 
 // lastFilter chooses "last <count> <unit>" in the period form. Choices wrap, so the kind and the unit are reached
-// by steps to the right from what the form opens on: kind all or last, unit minutes, hours or days.
+// by steps through the list from what the form opens on: kind all or last, unit minutes, hours or days. A negative unitSteps is one step back.
 func lastFilter(m *Model, kindSteps int, count string, unitSteps int) {
 	send(m, "T")
+	const step = "pick:next"
 	for range kindSteps {
-		send(m, "right")
+		send(m, step)
 	}
 	send(m, "tab", "backspace", "backspace", "backspace")
 	send(m, strings.Split(count, "")...)
 	send(m, "tab")
 	for range unitSteps {
-		send(m, "right")
+		send(m, step)
 	}
-	send(m, "f2")
+	if unitSteps < 0 {
+		send(m, "pick:prev")
+	}
+	send(m, "ctrl+s")
 }
 
 func TestLogFilterLastHidesAndWidensWithoutReading(t *testing.T) {
@@ -57,14 +61,14 @@ func TestLogFilterLastHidesAndWidensWithoutReading(t *testing.T) {
 		t.Fatalf("lines %d:\n%s", m.log.view.Len(), screen)
 	}
 
-	lastFilter(m, 0, "1", 2) // 1 minute: nothing
+	lastFilter(m, 0, "1", -1) // 1 minute: nothing
 	if m.log.view.Len() != 0 {
 		t.Fatalf("lines %d, want none", m.log.view.Len())
 	}
 
 	// Widening brings the hidden lines back from the text already read.
 	lastFilter(m, 0, "1", 2) // 1 day
-	if m.log.view.Len() != 4 || !strings.Contains(m.render(), "early line") {
+	if m.log.view.Len() != 4 || !strings.Contains(shown(m), "early line") {
 		t.Fatalf("lines %d:\n%s", m.log.view.Len(), m.render())
 	}
 	if got := b.called("log"); got != reads {
@@ -79,17 +83,17 @@ func TestLogFilterRange(t *testing.T) {
 	layout := "2006-01-02 15:04"
 	from := time.Date(2026, time.October, 30, 13, 0, 0, 0, time.UTC).In(time.Local).Format(layout)
 	until := time.Date(2026, time.October, 30, 17, 0, 0, 0, time.UTC).In(time.Local).Format(layout)
-	send(m, "T", "right", "right", "tab")
+	send(m, "T", "pick:next", "pick:next", "tab")
 	send(m, strings.Split(from, "")...)
 	send(m, "tab")
 	send(m, strings.Split(until, "")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := m.render()
 	if m.log.view.Len() != 2 || !strings.Contains(screen, "early line") || !strings.Contains(screen, "middle line") ||
 		strings.Contains(screen, "late line") {
 		t.Fatalf("lines %d:\n%s", m.log.view.Len(), screen)
 	}
-	send(m, "T", "right", "f2") // all again
+	send(m, "T", "pick:prev", "pick:prev", "ctrl+s") // all again
 	if m.log.view.Len() != 4 || b.called("log") != reads {
 		t.Fatalf("lines %d, reads %d after %d", m.log.view.Len(), b.called("log"), reads)
 	}

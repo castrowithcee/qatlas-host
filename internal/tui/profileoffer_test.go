@@ -167,7 +167,7 @@ func TestApprovingAProfileShowsItsWholeEffect(t *testing.T) {
 		m, f := offerModel(t, lang, wideWidth, 40, demoOffer(t, h), h, "")
 		send(m, "y")
 		if m.modal == nil {
-			t.Fatalf("no sheet: %s", m.failure)
+			t.Fatalf("no sheet: %s", toldFailure(m))
 		}
 		lacks(t, "the approval", sheetText(m), want...)
 		if len(f.reqs) != 1 || strings.Join(f.reqs[0].Args, " ") != "host apply --proposal h-0010 --fingerprint "+h.list[0].Fingerprint+" --output json" {
@@ -223,7 +223,7 @@ func TestAProfileWithANewAdministratorAsksForItsPasswordFirst(t *testing.T) {
 		if m.set.form == nil || len(confirmed(f)) != 0 {
 			t.Fatalf("no form, or a run before the password: %v", f.reqs)
 		}
-		send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("f2"))...)
+		send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("ctrl+s"))...)
 		if m.modal == nil || m.set.form != nil {
 			t.Fatalf("no question after the password:\n%s", m.render())
 		}

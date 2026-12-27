@@ -213,7 +213,7 @@ func (m *Model) openHeld(src control.SourceStatus) tea.Cmd {
 		Columns: []kittui.Column{{Title: textColStack}, {Title: textColMultiFolder, Optional: true},
 			{Title: textColHeldState, Flex: true, Tone: m.heldTone}}}, m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	l.SetFocused(true)
@@ -270,9 +270,7 @@ func (msg heldMsg) applyTo(m *Model) {
 		}
 	}
 	v.open = false
-	if m.result == "" {
-		m.result = m.text.Lookup(textHeldGone, v.src.Path)
-	}
+	m.join(kittui.MessageResult, m.text.Lookup(textHeldGone, v.src.Path))
 }
 
 func (m *Model) fillHeld() {
@@ -282,7 +280,7 @@ func (m *Model) fillHeld() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(s.Name + "/" + s.Folder), Cells: []string{s.Name, s.Folder, m.heldState(s)}}
 	}
 	if err := v.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

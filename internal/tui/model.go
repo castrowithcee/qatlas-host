@@ -5,7 +5,6 @@ import (
 	"errors"
 	"os"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -150,12 +149,8 @@ type Model struct {
 	rows            map[kittui.ItemID]stackRow
 	snap            snapshot
 	loaded, loading bool
-	// failure is the error of the last refresh; notice a warning that stays until the next key.
-	failure, notice string
-	// keep is a failure that the refresh a decided proposal starts must not wipe; each refresh puts it back until the next key.
-	keep string
-	// result is the success of a change without details; it stays until the next key.
-	result string
+	// msgs takes every message to the person.
+	msgs messageState
 	// chosen is the stack the detail shows, detailFrom the area it was opened from and esc returns to.
 	chosen     kittui.ItemID
 	detailFrom kittui.AreaID
@@ -214,6 +209,8 @@ type Model struct {
 	// mouseOn is the mouse preference, mouseMap the click targets of the frame drawn last, sel the text selection.
 	mouseOn  bool
 	mouseMap *kittui.MouseMap
+	clicks   kittui.Clicks
+	win      windowDrawer
 	sel      kittui.TextSelection
 	// The System area: the users and groups read, and the way to run changes as root. hostReg describes the
 	// changes, human is the person behind the interface; tests replace both.
@@ -327,10 +324,10 @@ func newModel(c config) (*Model, error) {
 	}
 	m.setZone(kittui.ZoneTabs)
 	if !m.restyle() {
-		m.notice = text.Lookup(kittui.TextWarning, text.Lookup(kittui.TextThemeUnknown, c.theme, kittui.ThemeTerminal))
+		m.warn(text.Lookup(kittui.TextThemeUnknown, c.theme, kittui.ThemeTerminal))
 	}
-	if len(c.warnings) > 0 {
-		m.notice = text.Lookup(kittui.TextWarning, c.warnings[0])
+	for _, w := range c.warnings {
+		m.join(kittui.MessageWarning, w)
 	}
 	return m, nil
 }
@@ -468,7 +465,7 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.sys.busy = false
 		return m, msg.after(msg.out, msg.err)
 	case tea.PasteMsg:
-		m.paste(msg)
+		return m, m.paste(msg)
 	case logMsg:
 		return m, m.applyLog(msg)
 	case logTickMsg:
@@ -504,28 +501,27 @@ func (m *Model) apply(msg refreshMsg) {
 	if msg.err != nil {
 		if m.updatedTo != "" {
 			// The deploy service restarts after the installation: say so instead of reporting an outage.
-			m.failure = ""
-			m.warn(m.text.Lookup(textSelfUpdateInstalled, m.updatedTo))
+			m.hold(holdService, kittui.MessageWarning, m.text.Lookup(kittui.TextWarning, m.text.Lookup(textSelfUpdateInstalled, m.updatedTo)))
 			return
 		}
 		if m.markNotSetUp(msg.err) {
-			m.failure, m.loaded = "", true
+			m.msgs.Settle(holdService)
+			m.loaded = true
 			return
 		}
-		m.failure = m.errorText(msg.err)
+		m.hold(holdService, kittui.MessageError, m.errorText(msg.err))
 		return
 	}
 	m.clearOutage()
-	m.snap, m.loaded, m.failure = msg.snap, true, ""
+	m.snap, m.loaded = msg.snap, true
 	if m.modal != nil {
 		m.modal.blocks = nil
 	}
 	m.ownRuns.read = false
 	if msg.problem != nil {
-		m.failure = m.errorText(msg.problem)
-	}
-	if m.keep != "" && m.failure == "" {
-		m.failure = m.keep
+		m.hold(holdService, kittui.MessageError, m.errorText(msg.problem))
+	} else {
+		m.msgs.Settle(holdService)
 	}
 	m.fillStacks()
 	m.fillProposals()
@@ -533,6 +529,7 @@ func (m *Model) apply(msg refreshMsg) {
 
 // fillStacks sets the rows of the stacks list and of the runs list from the snapshot read last.
 func (m *Model) fillStacks() {
+	m.msgs.Settle(holdStacks)
 	rows := buildRows(m.snap)
 	ids := itemIDs(rows)
 	clear(m.tones)
@@ -557,14 +554,14 @@ func (m *Model) fillStacks() {
 		}
 	}
 	if err := m.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textErrUnshownStacks, err.Error()))
+		m.holdUnshown(holdStacks, err)
 	}
 	// The groups come after the rows, so a first reading marks the first stack, as a flat list does.
 	m.folderGroups()
 	m.rebuildRuns()
 }
 
-// errorText says in the message line why the service could not answer.
+// errorText says in a message why the service could not answer.
 func (m *Model) errorText(err error) string {
 	return m.text.Lookup(kittui.TextError, m.serviceText(err))
 }
@@ -680,7 +677,6 @@ func (m *Model) typed(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 }
 
 func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
-	m.notice, m.result, m.keep = "", "", ""
 	if cmd, handled := m.helpKey(msg); handled {
 		return cmd
 	}
@@ -698,7 +694,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if m.area == areaRuns && m.log.open && m.log.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
-		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+		if m.pageKeys().Is(msg, actForceQuit, m.log.view.Input()) {
 			return m.quit()
 		}
 		m.log.view.Update(msg)
@@ -1021,7 +1017,7 @@ func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.Inp
 	return m.zoneKey(id)
 }
 
-// footer is the key line of the screen without the weight of the main actions, see footerHints.
+// footer are the hints of the screen without the weight of the main actions, see footerHints.
 func (m *Model) footer() []kittui.Hint {
 	if m.modal != nil {
 		if m.modal.sheet() {
@@ -1031,8 +1027,8 @@ func (m *Model) footer() []kittui.Hint {
 		return nil
 	}
 	common := []kittui.Hint{
-		{Action: actReload, Label: kittui.TextKeyReload, Priority: 2},
-		{Action: actQuit, Label: kittui.TextKeyQuit, Priority: 1},
+		{Action: actReload, Label: kittui.TextKeyReload, Priority: 5},
+		{Action: actQuit, Label: kittui.TextKeyQuit, Priority: 6},
 	}
 	common = m.navCommon(common)
 	switch {
@@ -1110,44 +1106,16 @@ func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, com
 	return tuiparts.ListHints(list, rows, enter, common)
 }
 
-func (m *Model) message() *kittui.Message {
-	switch {
-	case m.area == areaContainers && m.ct.err != nil && m.ct.loaded:
-		return &kittui.Message{Kind: kittui.MessageError, Text: m.containerErrorText(m.ct.err)}
-	case m.failure != "":
-		return &kittui.Message{Kind: kittui.MessageError, Text: m.failure}
-	case m.notice != "":
-		return &kittui.Message{Kind: kittui.MessageWarning, Text: m.notice}
-	case m.result != "":
-		return &kittui.Message{Kind: kittui.MessageResult, Text: m.result}
-	}
-	return nil
-}
-
 func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
-		Message: m.message(), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, Position: m.changesPagePosition(),
+		Version: m.headerVersion(), Bar: tuiparts.Bar(m.pageButtons()), Footer: append(m.footerHints(), m.helpHint()),
+		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows,
 	}
-	switch {
-	case m.clogShown(), m.doctorShown(), m.pageFormArea() && m.set.form != nil, m.area == areaStacks && m.set.keyOpen:
-	case m.onSystemLists():
-		spec.Position = m.sectionPosition()
-	case m.area == areaStacks:
-		spec.Position = m.stacksPosition()
-	case m.area == areaRuns && !m.log.open:
-		spec.Position = m.runsList.Position()
-	case m.area == areaSettings:
-		spec.Position = m.settingsPosition()
-	case m.area == areaContainers:
-		spec.Position = m.ctPosition()
-	case m.area == areaProposals, m.area == areaInbox:
-		if !m.pv.open {
-			spec.Position = m.pageList().Position()
-		}
+	if m.doctorConfirming() {
+		spec.Footer = nil // the question shows its own keys
 	}
 	return spec
 }
@@ -1173,74 +1141,29 @@ func (m *Model) render() string {
 	spec := m.frameSpec()
 	room := m.frame().Workspace(spec)
 	scrolls := m.scrolls()
-	if scrolls && room.Height > 1 {
-		// Probe one row short, so the counter and the scroll position are known before the footer is sized.
-		m.workspace(room.Width, room.Height-1)
-		if _, total, ok := strings.Cut(m.scrollNote, "/"); ok {
-			if n, _ := strconv.Atoi(total); n > room.Height {
-				// The widest counter keeps the footer height the same while scrolling.
-				sized := spec
-				sized.Position = total + "/" + total
-				room = m.frame().Workspace(sized)
-			}
-		}
+	if scrolls {
+		room = tuiparts.RoomWithPosition(m.frame(), spec, func(r kittui.Rect) string {
+			m.workspace(r.Width, r.Height)
+			return m.scrollNote
+		})
 	}
 	spec.Workspace = m.workspace(room.Width, room.Height)
 	if scrolls {
 		spec.Position = m.scrollNote
 	}
-	view, targets := m.frame().Render(m.styles, spec)
-	frameTargets := targets
-	if m.modal != nil {
-		// Nothing of the screen beneath takes a click while a question or a sheet is open; a sheet keeps the
-		// answers and the help key of its footer.
-		targets = nil
-		if m.modal.sheet() {
-			targets = m.sheetTargets(frameTargets, room)
-		}
-	}
-	if m.modal != nil && !m.modal.sheet() {
-		over, ot, ok := "", []kittui.Target(nil), false
-		if !m.modal.full {
-			over, ot, ok = m.modal.dialog.Overlay(m.styles, view, m.width, m.height, room)
-		}
-		if ok {
-			view, targets = over, ot
-		} else {
-			m.modal.dialog.View(m.styles, room.Width, room.Height) // for the scroll keys, which the footer names only once it was drawn
-			spec.Footer, spec.Input, spec.Position = m.modal.dialog.Hints(), kittui.InputNavigation, ""
-			room = m.frame().Workspace(spec)
-			var wt, ft []kittui.Target
-			spec.Workspace, wt = m.modal.dialog.View(m.styles, room.Width, room.Height)
-			view, ft = m.frame().Render(m.styles, spec)
-			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog.Hints(), ft)...)
-		}
-	}
-	if lv := m.filteringLogView(); lv != nil {
-		view, targets = m.logFilterOverlay(lv, spec, view, room)
-	}
-	if m.helpOpen {
-		if over, ot, ok := m.helpPart().Overlay(m.styles, view, m.width, m.height, room); ok {
-			view, targets = over, ot
-		} else {
-			spec.Footer, spec.Input, spec.Position = m.helpPart().Hints(), m.helpPart().Input(), ""
-			room = m.frame().Workspace(spec)
-			var wt []kittui.Target
-			spec.Workspace, wt = m.helpPart().View(m.styles, room.Width, room.Height)
-			var ft []kittui.Target
-			view, ft = m.frame().Render(m.styles, spec)
-			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.helpPart().Hints(), ft)...)
-		}
-	}
-	if m.modal == nil && m.filteringLogView() == nil && !m.helpOpen {
+	view, targets, windows := m.drawScreen(spec)
+	switch {
+	case windows:
+	case m.modal != nil:
+		// Nothing of the screen beneath takes a click while a sheet is open.
+		targets = m.sheetTargets(targets, room)
+	default:
 		// The parts lie on top of the frame; the map puts elements above zones whatever their order.
 		pt, parts := m.partTargets(room)
 		targets, m.mouseParts = append(targets, pt...), parts
 	}
-	if m.navOpen() {
-		view, targets = m.navOverlay(spec, view, room)
-	}
-	return m.paint(view, targets)
+	m.setMouse(targets)
+	return m.styles.Paint(view, m.width, m.height)
 }
 
 // filteringLogView is the log view whose period form is open, nil when none is.

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   ‹+5 Credentials Maintenance window(Notifications)Webhooks Backups Limits      
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Settings of the channel                                                       
                                                                                 
-              ╭────────────────────────────────────────────────────────────────╮
-  Webhook URL │ (entered, hidden)                                              │
-        ╔═ Add a notification channel ═════════════════════════════════╗───────╯
-        ║ ⚠ Add the channel deploy-hook (webhook)?                     ║═══════╗
-> Signin║                                                              ║       ║
-        ║ The service stores the secret parts and never shows them     ║═══════╝
-        ║ again.                                                       ║        
-        ║ $ sudo qhost notify add --type webhook --events succeeded    ║───────╮
-  Send l║   --output json -- deploy-hook                               ║     ▾ │
-        ║                                                              ║───────╯
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ╔═ Add a notification channel ═════════════════════════════ × ═╗──────╮ 
+  Webhoo║ ⚠ Add the channel deploy-hook (webhook)?                     ║      │ 
+        ║                                                              ║──────╯ 
+        ║ The service stores the secret parts and never shows them     ║══════╗ 
+> Signin║ again.                                                       ║      ║ 
+        ║ $ sudo qhost notify add --type webhook --events succeeded    ║══════╝ 
+        ║   --output json -- deploy-hook                               ║        
+        ║                                                              ║──────╮ 
+  Send l║                               > cancel <  [ yes, with sudo ] ║    ▾ │ 
+        ╚══════════════════════════════════════════════════════════════╝──────╯ 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+                                                                                
+                                                                                
+                                                                                
+● not saved yet                                            [ discard ]  [ save ]

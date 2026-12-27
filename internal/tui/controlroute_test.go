@@ -41,26 +41,26 @@ func TestControlRouteShowsTheWaysAndTheReasonOfBoth(t *testing.T) {
 
 func TestControlRouteSetAsksWithTheExactCommand(t *testing.T) {
 	m := controlModel(t, i18n.English, demoHosts(), 170, 40)
-	send(m, seq(keys("end", "o", "down"), typed("alice"), keys("down"), typed("laptop"), keys("f2"))...)
+	send(m, seq(keys("end", "o", "down"), typed("alice"), keys("down"), typed("laptop"), keys("ctrl+s"))...)
 	containsDialog(t, m, "Change the way to the host new.example.org: over qrelay as alice/laptop/ssh?",
 		"$ sudo qhost control route set --output json --host=new.example.org --relay-person=alice --relay-machine=laptop --relay-service=ssh")
 }
 
 func TestControlRouteOnlyOverQrelayLeavesTheAddress(t *testing.T) {
 	m := controlModel(t, i18n.English, demoHosts(), 170, 40)
-	send(m, seq(keys("end", "o", "down"), typed("alice"), keys("down"), typed("laptop"), keys("down", "down", "right", "f2"))...)
+	send(m, seq(keys("end", "o", "down"), typed("alice"), keys("down"), typed("laptop"), keys("down", "down", "pick:next", "ctrl+s"))...)
 	containsDialog(t, m, "over qrelay only", "--relay-service=ssh --relay-only")
 }
 
 func TestControlRouteChecksTheEntries(t *testing.T) {
 	m := controlModel(t, i18n.English, demoHosts(), 170, 40)
 	// A name that starts with a hyphen could be read as an option: it is refused before any command.
-	send(m, seq(keys("end", "o", "down"), typed("-x"), keys("down"), typed("laptop"), keys("f2"))...)
+	send(m, seq(keys("end", "o", "down"), typed("-x"), keys("down"), typed("laptop"), keys("ctrl+s"))...)
 	if m.modal != nil || !strings.Contains(m.render(), "1 to 200 printable characters") {
 		t.Fatalf("a name with a leading hyphen was not refused:\n%s", m.render())
 	}
 	// Only over qrelay needs the way over qrelay.
-	send(m, "esc", "y", "o", "down", "down", "down", "down", "right", "f2")
+	send(m, "esc", "y", "o", "down", "down", "down", "down", "pick:next", "ctrl+s")
 	if m.modal != nil || !strings.Contains(m.render(), "needs the way over qrelay") {
 		t.Fatalf("only over qrelay without a way was accepted:\n%s", m.render())
 	}
@@ -68,9 +68,9 @@ func TestControlRouteChecksTheEntries(t *testing.T) {
 
 func TestControlRouteClearAsksAndRefusesWithoutAnAddress(t *testing.T) {
 	m := controlModel(t, i18n.English, demoRelayHosts(), 170, 40)
-	send(m, "o", "right", "f2")
+	send(m, "o", "pick:next", "ctrl+s")
 	containsDialog(t, m, "Take the way over qrelay away from the host web.example.org?", "$ sudo qhost control route clear --output json --host=web.example.org")
-	send(m, "n", "end", "o", "right", "f2")
+	send(m, "n", "end", "o", "pick:next", "ctrl+s")
 	if m.modal != nil || !strings.Contains(m.render(), "no direct address") {
 		t.Fatalf("clear without a direct address was accepted:\n%s", m.render())
 	}
@@ -90,7 +90,7 @@ func TestStationPairWithAWayOverQrelayOnly(t *testing.T) {
 	toStationsPage(t, m, demoStations())
 	send(m, "p")
 	paste(m, demoPairToken(t, testNow.Add(1<<40)))
-	send(m, seq(keys("down"), typed("alice"), keys("down"), typed("laptop"), keys("down", "down", "right", "f2"))...)
+	send(m, seq(keys("down"), typed("alice"), keys("down"), typed("laptop"), keys("down", "down", "pick:next", "ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"over qrelay only, as its control station office?", "alice/laptop/ssh",
 		"--stdin --output json --relay-person=alice --relay-machine=laptop --relay-service=ssh --relay-only"} {
@@ -109,7 +109,7 @@ func TestStationPairRefusesOnlyOverQrelayWithoutAWay(t *testing.T) {
 	toStationsPage(t, m, demoStations())
 	send(m, "p")
 	paste(m, demoPairToken(t, testNow.Add(1<<40)))
-	send(m, "down", "down", "down", "down", "right", "f2")
+	send(m, "down", "down", "down", "down", "pick:next", "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.render(), "needs the way over qrelay") {
 		t.Fatalf("only over qrelay without a way was accepted:\n%s", m.render())
 	}
@@ -128,5 +128,5 @@ func TestGoldenControlRouteForm(t *testing.T) {
 }
 
 func TestGoldenControlRouteAsk(t *testing.T) {
-	goldenControl(t, "control.route.ask", 44, demoRelayHosts, "o", "right", "f2")
+	goldenControl(t, "control.route.ask", 44, demoRelayHosts, "o", "pick:next", "ctrl+s")
 }

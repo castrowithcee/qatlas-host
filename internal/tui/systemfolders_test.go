@@ -56,7 +56,7 @@ func showFolder(t *testing.T, m *Model, path string) {
 
 // changeBelow opens the change of the folder shown, sets Everything below it to yes and saves.
 func changeBelow(m *Model) {
-	send(m, "e", "down", "down", "down", "down", "down", "right", "f2")
+	send(m, "e", "down", "down", "down", "down", "down", "pick:next", "ctrl+s")
 }
 
 func TestFolderShowsOwnerGroupAndLevelsInPlainWords(t *testing.T) {
@@ -127,7 +127,7 @@ func TestSystemPathAsksRedAndPassesTheAcknowledgement(t *testing.T) {
 	if !strings.Contains(m.render(), "This is a system path: a wrong owner or permission here can break the host.") {
 		t.Fatalf("the system path is not named:\n%s", m.render())
 	}
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	if m.modal == nil {
 		t.Fatalf("no confirmation:\n%s", m.render())
 	}
@@ -186,7 +186,7 @@ func TestAFileIsNotChanged(t *testing.T) {
 	toFolderPage(t, m)
 	showFolder(t, m, "/srv/media/note.txt")
 	send(m, "e")
-	if m.set.form != nil || !strings.Contains(m.render(), "Only a folder can be changed here, not a file.") {
+	if m.set.form != nil || !strings.Contains(shown(m), "Only a folder can be changed here, not a file.") {
 		t.Fatalf("a file got a form:\n%s", m.render())
 	}
 }

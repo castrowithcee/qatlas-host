@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host[Security]Backups Monitoring Software Network Deployment Settings
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────────────╮
-│ Firewall: ufw                                                                │
-│ Who leads it: Qatlas Host can lead it                                        │
-│ Rules:╔═ Change the host ════════════════════════════════════════════╗       │
-│ Docker║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║       │
-╰───────║   Reason: demo blog                                          ║───────╯
-╭─ Ports║                                                              ║─── 4 ─╮
-│ 22/tcp║ Runs with sudo, goes into the journal and can be undone.     ║       │
-│ 8443/t║ $ ufw allow 8080/tcp comment 'demo blog'                     ║server │
-│ 5432/t║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║       │
-│ 9090/t║   < <content>                                                ║hrough │
-╰───────║                                                              ║───────╯
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+                                                                 actions • help 
+╭─ Firew╔═ Change the host ════════════════════════════════════════ × ═╗───────╮
+│ Firewa║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║       │
+│ Who le║   Reason: demo blog                                          ║       │
+│ Rules:║                                                              ║       │
+│ Docker║ Runs with sudo, goes into the journal and can be undone.     ║       │
+╰───────║ $ ufw allow 8080/tcp comment 'demo blog'                     ║───────╯
+╭─ Ports║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║─── 4 ─╮
+│ 22/tcp║   < <content>                                                ║       │
+│ 8443/t║                                                              ║server │
+│ 5432/t║                               > cancel <  [ yes, with sudo ] ║       │
+│ 9090/t╚══════════════════════════════════════════════════════════════╝hrough │
+╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                        
+                                                                                
+                                                                                
+                                                                                

@@ -42,7 +42,7 @@ func (e Env) checkHookConfig(ctx context.Context) ([]kit.Finding, error) {
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
 		return bad("missing", "the file does not exist, so the receiver does not start",
-			"Run 'sudo qhost hook-service setup' to write it, or 'sudo qhost doctor --fix'.", e.hookConfigSetup()), nil
+			"Run 'sudo qhost hook-service setup' to write it, or 'sudo qhost doctor "+hookConfigCheck+".missing'.", e.hookConfigSetup()), nil
 	case err != nil:
 		return bad("read", "the file cannot be examined: "+reason(err), "Fix the access to the file, then run 'qhost doctor' again.", nil), nil
 	case !info.Mode().IsRegular():
@@ -59,13 +59,13 @@ func (e Env) checkHookConfig(ctx context.Context) ([]kit.Finding, error) {
 	}
 	if size > hookservice.MaxConfigBytes {
 		return bad("size", "the file is larger than the receiver reads, so it does not start",
-			"Set it aside with 'sudo qhost doctor --fix', which keeps it and sets the receiver up afresh.",
+			"Set it aside with 'sudo qhost doctor "+hookConfigCheck+".size', which keeps it and sets the receiver up afresh.",
 			e.hookConfigAside(data)), nil
 	}
 	cfg, err := hookservice.ParseConfigShared(full, data)
 	if err != nil {
 		return bad("valid", "the file does not validate as the configuration of the receiver, so it does not start",
-			"Set it aside with 'sudo qhost doctor --fix', which keeps it and sets the receiver up afresh.",
+			"Set it aside with 'sudo qhost doctor "+hookConfigCheck+".valid', which keeps it and sets the receiver up afresh.",
 			e.hookConfigAside(data)), nil
 	}
 	out, err := e.hookConfigOwnerMode(ctx)
@@ -74,7 +74,7 @@ func (e Env) checkHookConfig(ctx context.Context) ([]kit.Finding, error) {
 	}
 	if ids := hookservice.SharedHashIDs(cfg); len(ids) > 0 {
 		out = append(out, bad("shared", "hooks share a hash with another hook, so the receiver does not start: "+strings.Join(ids, ", "),
-			"Remove them with 'sudo qhost doctor --fix' and issue them again with 'qhost hook add'.", e.hookConfigDropShared(ids))...)
+			"Remove them with 'sudo qhost doctor "+hookConfigCheck+".shared' and issue them again with 'qhost hook add'.", e.hookConfigDropShared(ids))...)
 	}
 	return out, nil
 }

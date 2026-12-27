@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +5›     
 ────────────────────────────────────────────────────────
+ mit Remote • abbrechen • ja, ausfü… • Aktionen • Hilfe 
   ⚠ Begründung: „The demo stacks live in this folder and
     should be deployed from it.“ Vorschlag p-0005       
     freigeben und diese Änderungen an /srv/files-example
@@ -35,6 +36,5 @@
   Stacks (1)                                            
     demo (Ordner demo)                                  
       funktioniert: deploy                              
-      funktioniert nicht: backup                        
-[ y ja, ausführen ] [ w mit Remote ]                    
-[ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]    
+────────────────────────────────────────────────────────
+                                                   33/59

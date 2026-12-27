@@ -1,19 +1,18 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy ha…
+          ───────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy h… 
   ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
       [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
       [ ] mail-relay               3.1          up to date     man · major   pending   none                             
       [ ] old-tool                 -            unchecked      -             removed   none                             
-      [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
-      [ ] wiki              ╔═ Add a remote ═══════════════════════════════════════════════╗nings                       
-                            ║ ⚠ Compare /srv/local-example with the repository at          ║                            
-                            ║   ssh://git.example.test/ops/local-example.git?              ║                            
+      [ ] photo-album       ╔═ Add a remote ═══════════════════════════════════════════ × ═╗or                          
+      [ ] web-shop          ║ ⚠ Compare /srv/local-example with the repository at          ║                            
+      [ ] wiki              ║   ssh://git.example.test/ops/local-example.git?              ║nings                       
                             ║                                                              ║                            
                             ║ This asks the git server of the address, so the request      ║                            
                             ║ leaves the host. Nothing in the folder or the repository     ║                            
@@ -24,9 +23,11 @@
                             ║   json -- /srv/local-example                                 ║                            
                             ║   ssh://git.example.test/ops/local-example.git               ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
 │ last poll: Fri 2026-10-30 14:25                                                                                      │
 │ poll failed: the working copy has uncommitted changes in demo/compose.yaml                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                                                             1/6

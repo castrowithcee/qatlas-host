@@ -1,7 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+4 Monitoring Software Network[Deployment]Settings   
 > ‹+5 Credentials(Maintenance window)Notifications +3›  
 ────────────────────────────────────────────────────────
+ own window • instance • back            actions • help 
   Instance: system                                      
 ╭─ system ─────────────────────────────── host window ─╮
 │ days: sun                                            │
@@ -26,5 +27,4 @@
                                                         
                                                         
                                                         
-[ n own window ] [ I instance ] [ esc back ]            
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

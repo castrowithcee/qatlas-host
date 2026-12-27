@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Does the stack demo-stack go on, into the folder /srv/stacks-example/demo-stack, once you have read what it may do  
     on this host?                                                                                                       
                                                                                                                         
@@ -35,6 +36,5 @@
   Data                                                                                                                  
     12.0 MiB in all                                                                                                     
     Folder data                                                                                                         
-    Volume demo-stack_db                                                                                                
-    Volume demo-stack_cache, which had no data yet                                                                      
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                       ↑/↓ scroll  35/52
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   33/52

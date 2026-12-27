@@ -88,7 +88,7 @@ func TestProfilesPageWithoutAssignmentOffersOnlyToAssign(t *testing.T) {
 
 func TestProfilesPageShowsAProfileThatDoesNotFitAndStillAllowsRemoving(t *testing.T) {
 	m, _, _ := profileModel(t, i18n.English, map[profile.Layer]string{profile.LayerRole: "format: 1\nunknown: 1\n"})
-	contains(t, m, "cannot be merged", "role profile does not fit", "Role: profile assigned", "d remove")
+	contains(t, m, "cannot be merged", "role profile does not fit", "Role: profile assigned", "remove")
 }
 
 func TestProfilesAssignAsksWithTheCommandAndSendsTheFile(t *testing.T) {
@@ -101,8 +101,8 @@ func TestProfilesAssignAsksWithTheCommandAndSendsTheFile(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formProfileAssign {
 		t.Fatalf("no form:\n%s", m.render())
 	}
-	send(m, seq(keys("right", "down"), typed(file), keys("f2"))...)
-	if m.modal == nil || !strings.Contains(m.render(), "role.yaml to the layer Role?") {
+	send(m, seq(keys("pick:next", "down"), typed(file), keys("ctrl+s"))...)
+	if m.modal == nil || !strings.Contains(shown(m), "role.yaml to the layer Role?") {
 		t.Fatalf("no question:\n%s", m.render())
 	}
 	send(m, "y")
@@ -122,7 +122,7 @@ func TestProfilesAssignRefusesAFileThatDoesNotFit(t *testing.T) {
 		t.Fatal(err)
 	}
 	send(m, "n")
-	send(m, seq(keys("down"), typed(file), keys("f2"))...)
+	send(m, seq(keys("down"), typed(file), keys("ctrl+s"))...)
 	if m.modal != nil || m.set.form == nil || len(f.reqs) != 0 {
 		t.Fatalf("a profile that does not fit was asked for:\n%s", m.render())
 	}
@@ -139,7 +139,7 @@ func TestProfilesRemoveAsksForTheLayerThatHasAProfile(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formProfileRemove {
 		t.Fatalf("no form:\n%s", m.render())
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "Das Profil der Ebene Rolle entfernen?") {
 		t.Fatalf("no question:\n%s", flat(m.render()))
 	}

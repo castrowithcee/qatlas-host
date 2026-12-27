@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • weiter                                            Aktionen • Hilfe 
   ⚠ Den Stack shop von diesem Host entfernen, nachdem er an host-b übergeben    
     wurde? Lies unten die ganze Wirkung.                                        
                                                                                 
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   ↑/↓ Scrollen

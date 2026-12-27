@@ -92,7 +92,7 @@ func newHostSecurityCheckCommand(program *cobracli.Program) *cobra.Command {
 			state, err := programcheck.Start(c.Context(), func(ctx context.Context, args ...string) ([]byte, error) { return env.Run(ctx, "systemctl", args...) })
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the comparison of the installed programs was not started: " + err.Error(), Cause: err,
-					NextStep: "Run 'sudo qhost doctor --fix' if the unit is missing, or read 'systemctl status " + programcheck.ServiceUnit + "'."}
+					NextStep: "Run 'sudo qhost doctor' if the unit is missing, or read 'systemctl status " + programcheck.ServiceUnit + "'."}
 			}
 			answer := programCheckAnswers[state]
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{

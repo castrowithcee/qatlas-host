@@ -99,7 +99,7 @@ func (m *Model) settingsChangeLines(changes []approval.Change) (lines []kittui.D
 func (m *Model) askSettingsChange(f *settingsForm, title kittui.TextID, question, consequence string, was, now any, edit settingsEdit) {
 	changes, err := approval.Diff(shownJSON(was), shownJSON(now))
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if len(changes) == 0 {
@@ -113,7 +113,7 @@ func (m *Model) askSettingsChange(f *settingsForm, title kittui.TextID, question
 // askLines is ask with detail lines of their own style.
 func (m *Model) askLines(title kittui.TextID, question, consequence string, lines []kittui.DialogLine, destructive bool, yes func() tea.Cmd) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: lines,
@@ -124,7 +124,7 @@ func (m *Model) askLines(title kittui.TextID, question, consequence string, line
 	}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes}

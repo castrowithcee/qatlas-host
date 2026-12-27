@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /        
       ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
   ▾ ■ Customers (1)                                                                                                     
@@ -14,8 +15,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                            ╔═ Group of the host ══════════════════════════════════════════╗                            
+                            ╔═ Group of the host ══════════════════════════════════════ × ═╗                            
                             ║ ⚠ Put the host new.example.org into the group Customers?     ║                            
                             ║                                                              ║                            
                             ║ This only changes how this control station orders its list.  ║                            
@@ -23,9 +23,10 @@
                             ║ $ sudo qhost control group set --output json                 ║                            
                             ║   --host=new.example.org -- Customers                        ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -41,4 +42,3 @@
                                                                                                                         
   This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
   own.                                                                                                                  
-[ ? help ] [ k actions ]                                                                                             3/3

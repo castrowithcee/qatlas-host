@@ -105,11 +105,11 @@ func TestSelectedContainerFailedEventIsSentWithTheChannel(t *testing.T) {
 	send(m, "n")
 	sendHidden(t, m, hidden, typed("deploy-hook")...)
 	// The events are listed in the order of the notifier; container-failed is the fifth.
-	sendHidden(t, m, hidden, "down", "down", "right", "right", "right", "right", "space", "f2")
+	sendHidden(t, m, hidden, "down", "down", "right", "right", "right", "right", "space", "ctrl+s")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenB)...)
-	sendHidden(t, m, hidden, "f2", "y")
+	sendHidden(t, m, hidden, "ctrl+s", "y")
 	if len(b.adds) != 1 || !slices.Equal(b.adds[0].Events, []string{control.NotifyEventContainerFailed}) {
 		t.Fatalf("adds = %+v", b.adds)
 	}

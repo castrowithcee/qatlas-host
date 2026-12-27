@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ group • way • show keys • menu • back • actions • help 
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -56,5 +57,4 @@
 │ Control stations and invites it again with the role  │
 │ propose. Then pair again under Host > Control        │
 │ stations.                                            │
-[ g group ] [ o way ] [ s show keys ] [ esc back ]      
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+╰──────────────────────────────────────────────────────╯

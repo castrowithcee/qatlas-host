@@ -19,7 +19,7 @@ const (
 	homeDelete = "delete"
 )
 
-// openUserDelete asks whether the home of the marked user goes too; F2 leads to the red confirmation. Keeping
+// openUserDelete asks whether the home of the marked user goes too, and save leads to the red confirmation. Keeping
 // the home is the default and the only delete that can be undone.
 func (m *Model) openUserDelete() tea.Cmd {
 	u, ok := m.selectedUser()
@@ -27,7 +27,7 @@ func (m *Model) openUserDelete() tea.Cmd {
 		return nil
 	}
 	if msg := m.selfGuard(u, textSelfDelete, true); msg != "" {
-		m.warn(msg)
+		m.info(msg)
 		return nil
 	}
 	f := m.userForm(formUserDelete, textTitleDeleteUser, userForm{user: u}, []kittui.FormField{

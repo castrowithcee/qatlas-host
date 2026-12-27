@@ -70,7 +70,7 @@ func TestUpdateRulesAreSavedAfterConfirmationAndKeepTheRest(t *testing.T) {
 	// Mode manual, ceiling major, major jump stepwise, observation off.
 	send(m, "enter", "down", "enter", "down", "enter", "down", "down", "enter", "down", "enter", "up", "enter")
 	send(m, "down", "backspace", "backspace", "0")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Save the update rules of the stack demo-stack?", "pushed to its remote", `update.mode: "automatic" -> "manual"`,
 		`update.ceiling: "patch" -> "major"`, `update.major: "direct" -> "stepwise"`, "update.observe: 15 -> 0")
 	if screen := m.render(); strings.Contains(screen, "update.promote_source") {
@@ -99,7 +99,7 @@ func TestUpdateSavedWithoutChangeIsRefused(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toUpdateForm...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Nothing differs from the saved settings")
 	if m.modal != nil || m.set.form == nil || len(b.settingsSets) != 0 {
 		t.Fatal("a save without a change reached the confirmation or the service")
@@ -109,7 +109,7 @@ func TestUpdateSavedWithoutChangeIsRefused(t *testing.T) {
 func TestUpdateSavedWithoutChangeOfAStackWithoutSettingsIsRefused(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toUpdateForm...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Nothing differs from the saved settings")
 	if m.modal != nil {
 		t.Fatal("a save without a change reached the confirmation")
@@ -121,7 +121,7 @@ func TestUpdateConfirmationNamesTheKindOfTheStackFolder(t *testing.T) {
 	b.status.Engine.Sources[0].Kind = control.SourceKindLocal
 	m := newSettingsModel(t, b)
 	send(m, toUpdateForm...)
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	contains(t, m, "in the local stack")
 	if screen := m.render(); strings.Contains(screen, "pushed") {
 		t.Fatalf("a local folder pushes nothing:\n%s", screen)
@@ -132,7 +132,7 @@ func TestUpdateFormRefusesALocalMistakeAtTheField(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toObserve...)
-	send(m, "backspace", "backspace", "9", "9", "9", "9", "f2")
+	send(m, "backspace", "backspace", "9", "9", "9", "9", "ctrl+s")
 	contains(t, m, "whole number of minutes from 0 to 1440")
 	if m.modal != nil || len(b.settingsSets) != 0 {
 		t.Fatal("a refused form reached the confirmation or the service")
@@ -144,7 +144,7 @@ func TestUpdateFormRefusesWhatTheServiceRefusesAtTheField(t *testing.T) {
 	b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: update.tags.APP_VERSION: not an image variable of the stack")
 	m := newSettingsModel(t, b)
 	send(m, toUpdateForm...)
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	contains(t, m, "update.tags.APP_VERSION: not an image")
 	if m.set.form == nil || m.set.form.form.Focused() != "tags" {
 		t.Fatalf("the problem is not at the tag field: %+v", m.set.form)
@@ -156,7 +156,7 @@ func TestUpdateFormShowsOtherServiceErrorsAtTheForm(t *testing.T) {
 	b.errs["settingsset:demo-stack"] = control.NewError(control.CodeRemote, "push rejected")
 	m := newSettingsModel(t, b)
 	send(m, toUpdateForm...)
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	contains(t, m, "push rejected", "Correct the form")
 	if m.set.form == nil {
 		t.Fatal("the form closed on a failure")
@@ -167,7 +167,7 @@ func TestRunTimeLimitOutsideItsBoundsIsRefusedAtTheField(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toUpdateForm...)
-	send(m, "down", "down", "down", "down", "backspace", "backspace", "backspace", "1", "m", "f2")
+	send(m, "down", "down", "down", "down", "backspace", "backspace", "backspace", "1", "m", "ctrl+s")
 	contains(t, m, "The run time limit is a duration such as 30m or 2h, from 5m to 6h.")
 	if len(b.settingsSets) != 0 {
 		t.Fatalf("sets %+v", b.settingsSets)
@@ -189,7 +189,7 @@ func TestEditorShowsTheEntriesAndTheVariablesOfTheStack(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
 	send(m, toTags...)
 	send(m, "enter")
-	contains(t, m, "Tag filters", "VARIABLE", `APP_VERSION  ^1\.[0-9.]+$`, "n add", "e edit", "d remove")
+	contains(t, m, "Tag filters", "VARIABLE", `APP_VERSION  ^1\.[0-9.]+$`, "add", "edit", "remove")
 	send(m, "e")
 	contains(t, m, "APP_VERSION", `^1\.[0-9.]+$`)
 }
@@ -199,11 +199,11 @@ func TestEditorAddsChangesAndRemovesPairs(t *testing.T) {
 	send(m, toTags...)
 	send(m, "enter", "n", "down")
 	send(m, typed("^2")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "APP_VERSION  ^2")
 	// Change the pattern of the entry.
 	send(m, "e", "down", "backspace", "3")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "APP_VERSION  ^3")
 	// Leaving the editor gives the summary to the field of the form.
 	send(m, "esc")
@@ -219,16 +219,16 @@ func TestEditorRefusesWhatTheRulesRefuse(t *testing.T) {
 	send(m, toTags...)
 	send(m, "enter", "n", "down")
 	send(m, "(")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Not a valid regular expression")
 	send(m, "esc", "esc", "down")
 	send(m, "enter", "n", "down")
 	send(m, typed("nowhere")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Use a GitHub repository as owner/name.")
 	send(m, "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("example/app")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "APP_VERSION  example/app")
 }
 
@@ -237,7 +237,7 @@ func TestEditorRefusesAKeyTwice(t *testing.T) {
 	send(m, toTags...)
 	send(m, "enter", "n", "down")
 	send(m, typed("^1")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "APP_VERSION is already in the list.")
 }
 
@@ -290,7 +290,7 @@ func TestUpdateFormPollingIsSavedWithTheMinimumInterval(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toInterval...)
-	send(m, "backspace", "backspace", "3", "0", "f2")
+	send(m, "backspace", "backspace", "3", "0", "ctrl+s")
 	contains(t, m, `update.trigger: "window" -> "interval"`, "update.interval: none -> 30")
 	send(m, "y")
 	if len(b.settingsSets) != 1 {
@@ -306,7 +306,7 @@ func TestUpdateFormRefusesAnIntervalBelowTheMinimumAtTheField(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toInterval...)
-	send(m, "backspace", "backspace", "2", "9", "f2")
+	send(m, "backspace", "backspace", "2", "9", "ctrl+s")
 	contains(t, m, "whole number of seconds from 30 to 86400")
 	if m.modal != nil || len(b.settingsSets) != 0 || m.set.form.form.Focused() != "interval" {
 		t.Fatal("a refused interval reached the confirmation or the service")
@@ -320,12 +320,12 @@ func TestUpdateFormWritesNoIntervalForOtherTriggers(t *testing.T) {
 			m := newSettingsModel(t, b)
 			// The mode changes so that the save has a change; the interval typed below does not count.
 			send(m, toUpdateForm...)
-			send(m, "right", "down", "down", "down", "down", "down")
+			send(m, "pick:next", "down", "down", "down", "down", "down")
 			if tc.trigger != "" {
 				send(m, "enter", "down", "down", "enter")
 			}
 			// An invalid interval is ignored while the trigger is not Polling.
-			send(m, "down", "backspace", "backspace", "1", "f2", "y")
+			send(m, "down", "backspace", "backspace", "1", "ctrl+s", "y")
 			if len(b.settingsSets) != 1 {
 				t.Fatalf("sets %+v", b.settingsSets)
 			}
@@ -348,7 +348,7 @@ func TestUpdateFormSetsAndClearsThePromoteSource(t *testing.T) {
 	send(m, toPromote...)
 	send(m, "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("wiki")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, `update.promote_source: "mail-relay" -> "wiki"`)
 	send(m, "y")
 	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update.PromoteSource != "wiki" {
@@ -359,7 +359,7 @@ func TestUpdateFormSetsAndClearsThePromoteSource(t *testing.T) {
 	m = newSettingsModel(t, b)
 	send(m, toPromote...)
 	send(m, "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace")
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update.PromoteSource != "" {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}
@@ -371,7 +371,7 @@ func TestUpdateFormRefusesTheStackAsItsOwnPromoteSource(t *testing.T) {
 	send(m, toPromote...)
 	send(m, "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("demo-stack")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "name of another stack, not this one")
 	if m.modal != nil || len(b.settingsSets) != 0 {
 		t.Fatal("a refused form reached the confirmation or the service")
@@ -398,25 +398,18 @@ func wantRiskyModeChange(t *testing.T, m *Model) {
 	}
 }
 
-func TestAnArrowKeyOnTheFocusedModeShowsInTheConfirmation(t *testing.T) {
-	m := newSettingsModel(t, manualBackend())
-	send(m, toUpdateForm...)
-	send(m, "right", "f2")
-	wantRiskyModeChange(t, m)
-}
-
 func TestEnterWithASelectionInTheValueListShowsInTheConfirmation(t *testing.T) {
 	m := newSettingsModel(t, manualBackend())
 	send(m, toUpdateForm...)
 	// Enter opens the list, up moves to the first value, enter takes it.
-	send(m, "enter", "up", "enter", "f2")
+	send(m, "enter", "up", "enter", "ctrl+s")
 	wantRiskyModeChange(t, m)
 }
 
 func TestARiskyChangeIsMarkedAndAnyOtherIsNot(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
 	send(m, toUpdateForm...)
-	send(m, "right", "f2") // mode automatic -> manual
+	send(m, "pick:next", "ctrl+s") // mode automatic -> manual
 	contains(t, m, `update.mode: "automatic" -> "manual"`)
 	if strings.Contains(m.render(), "! update.mode") {
 		t.Fatal("a change to manual updates is marked")
@@ -444,7 +437,7 @@ func TestOnlyTheFourRiskyChangesAreMarked(t *testing.T) {
 // savedLine saves the open form and returns the line setting of the one set the backend received.
 func savedLine(t *testing.T, m *Model, b *fakeBackend) map[string]string {
 	t.Helper()
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update == nil {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}
@@ -463,7 +456,7 @@ func TestLineEditorSetsAVariableAndTheFormSavesIt(t *testing.T) {
 	send(m, toLine...)
 	send(m, "enter", "n", "down")
 	send(m, typed("minor")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	send(m, "esc")
 	contains(t, m, "APP_VERSION → minor")
 	if got := savedLine(t, m, b); !reflect.DeepEqual(got, map[string]string{"APP_VERSION": "minor"}) {
@@ -477,7 +470,7 @@ func TestLineEditorChangesAndRemovesAVariable(t *testing.T) {
 	send(m, toLine...)
 	send(m, "enter", "e", "down", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("major")...)
-	send(m, "f2", "esc")
+	send(m, "ctrl+s", "esc")
 	contains(t, m, "APP_VERSION → major")
 	if got := savedLine(t, m, b); !reflect.DeepEqual(got, map[string]string{"APP_VERSION": "major"}) {
 		t.Fatalf("line %v", got)
@@ -497,7 +490,7 @@ func TestLineEditorRefusesAValueOtherThanMajorOrMinor(t *testing.T) {
 	send(m, toLine...)
 	send(m, "enter", "n", "down")
 	send(m, typed("later")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "The release line is major or minor.")
 }
 

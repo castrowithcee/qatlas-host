@@ -174,6 +174,7 @@ func testConfig(t testing.TB, env tuitest.Env, dir string, st *fakeStation) conf
 		ctx: t.Context(), profile: env.ColorProfile(), charset: kittui.CharsetUnicode, loc: time.UTC, now: func() time.Time { return clock }}
 	// The timer of a move would only make a screen wait.
 	c.after = func(time.Duration, func(time.Time) tea.Msg) tea.Cmd { return nil }
+	c.pulse = c.after
 	if st != nil {
 		c.newStation = func(context.Context, string) (keeper, source, error) { return st, st, nil }
 	}

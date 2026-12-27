@@ -1,6 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Gruppe • Weg • Menü • Zurück          Aktionen • Hilfe 
   db.example.org:2222                                   
                                                         
 ╭─ Zustand ────────────────────────────────────────────╮
@@ -30,5 +31,4 @@
 │ Fingerabdruck des Host-Keys                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-[ g Gruppe ] [ o Weg ] [ esc Zurück ] [ m Menü ]        
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

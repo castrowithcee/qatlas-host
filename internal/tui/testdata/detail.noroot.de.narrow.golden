@@ -1,8 +1,9 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
+ Log • update • Zurück                 Aktionen • Hilfe 
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -42,6 +43,5 @@
 │   10-23 03:10  11.0 MiB                              │
 │ 20261016T031000Z-89abcdef                            │
 │   0 B  unvollständig                                 │
-╰──────────────────────────────────────────────────────╯
-[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               
+────────────────────────────────────────────────────────
+                                                   39/66

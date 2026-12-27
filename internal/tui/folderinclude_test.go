@@ -29,7 +29,7 @@ func withUnclear(b *fakeBackend) *fakeBackend {
 // chooseFirst opens the choice, ticks the first unclear file and saves.
 func chooseFirst(m *Model) {
 	send(m, "c")
-	send(m, "space", "f2")
+	send(m, "space", "ctrl+s")
 }
 
 func TestUnclearFilesAreShownApartAndNotChosen(t *testing.T) {
@@ -79,7 +79,7 @@ func TestChoiceCanBeTakenBackAndAFileThatChangedBreaksTheAdd(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, addKeys(filesDir)...)
 	chooseFirst(m)
-	send(m, "c", "space", "f2")
+	send(m, "c", "space", "ctrl+s")
 	contains(t, m, "[ ] "+unclearData)
 	send(m, "y")
 	if len(b.sourceAdds) != 1 || len(b.sourceAdds[0].Include) != 0 {
@@ -113,7 +113,7 @@ func TestChoosingWithARemoteSendsTheChoiceToTheComparisonAndTheAdd(t *testing.T)
 	chooseFirst(m)
 	send(m, "w")
 	send(m, typed(remoteURL)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	send(m, "y")
 	if len(b.compares) == 0 || !slices.Equal(b.compares[len(b.compares)-1].Include, []string{unclearData}) {
 		t.Fatalf("comparisons = %+v", b.compares)
@@ -185,7 +185,7 @@ func TestChoiceWithoutRootAndARemoteSendsItToTheComparison(t *testing.T) {
 	chooseFirst(m)
 	send(m, "w")
 	send(m, typed(remoteURL)...)
-	send(m, "f2", "y", "y")
+	send(m, "ctrl+s", "y", "y")
 	compare := []string{"source", "compare", "--fingerprint", fingerprint, "--include", unclearData, "--output", "json", "--", filesDir, remoteURL}
 	showsCommand(t, m, compare)
 	send(m, "y")
@@ -246,6 +246,6 @@ func TestUnusedFileThatMayBeChosenIsOfferedWithTheUnclearOnes(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, addKeys(filesDir)...)
 	contains(t, m, "Unclear files (1)", "[ ] README.md: not-referenced", "dump.sql: not-referenced", "choose files")
-	send(m, "c", "space", "f2")
+	send(m, "c", "space", "ctrl+s")
 	contains(t, m, "[x] README.md: not-referenced")
 }

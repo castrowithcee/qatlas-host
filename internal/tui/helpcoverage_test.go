@@ -14,6 +14,7 @@ import (
 
 // helpStateTable lists the states of helpState.
 var helpStateTable = []string{
+	"messages",
 	"deployment/stacks/setup", "detail/setup", "deployment/runs/setup", "deployment/containers/setup", "deployment/proposals/setup",
 	"detail/clog", "deployment/containers/clog", "deployment/runs/clog",
 	"deployment/stacks/key", "deployment/stacks/changes", "deployment/changes/setup", "deployment/changes/progress", "deployment/stacks/history", "deployment/stacks/held", "deployment/stacks/progress",

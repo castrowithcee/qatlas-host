@@ -2,7 +2,6 @@ package tui
 
 import (
 	"context"
-	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -85,16 +84,11 @@ func (r releaseMsg) step(m *Model) tea.Cmd {
 // step checks again if a day has passed and arms the next tick.
 func (releaseTickMsg) step(m *Model) tea.Cmd { return tea.Batch(m.releaseCmd(), m.releaseTick()) }
 
-// releaseMarks are the running version, always, and the newer release beside it once one was found.
-func (m *Model) releaseMarks() []kittui.StatusMark {
-	r := m.rel
-	if r.version == "" {
-		return nil
+// headerVersion is the running version beside the product name, and the step to the newer release once one was found.
+func (m *Model) headerVersion() kittui.HeaderVersion {
+	v := kittui.HeaderVersion{Running: m.rel.version}
+	if m.releaseWanted() {
+		v.Newer, v.Action = m.rel.latest, actSelfUpdate
 	}
-	marks := []kittui.StatusMark{{Text: r.version, Short: []string{strings.TrimPrefix(r.version, "v")}, Rank: kittui.MarkAlways}}
-	if r.latest != "" && m.releaseWanted() {
-		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: m.text.Lookup(textReleaseAvailable, r.latest),
-			Short: []string{r.latest}, Rank: kittui.MarkBeforeBack, Action: actSelfUpdate})
-	}
-	return marks
+	return v
 }

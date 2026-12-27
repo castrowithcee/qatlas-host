@@ -235,14 +235,14 @@ func (m *Model) noteProposals() {
 		host = openProposals(hp.items)
 	}
 	n := deploy + host
-	if n == 0 || m.notice != "" {
+	if n == 0 {
 		return
 	}
 	id := textPropNotice
 	if n == 1 {
 		id = textPropNoticeOne
 	}
-	m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(id, n, m.place(textAreaOverview, textAreaProposals)))
+	m.join(kittui.MessageStatus, m.text.Lookup(id, n, m.place(textAreaOverview, textAreaProposals)))
 }
 
 func (m *Model) proposalTime(t time.Time) string {

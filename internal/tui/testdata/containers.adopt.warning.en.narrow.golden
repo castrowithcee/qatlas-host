@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                             actions • help 
   ⚠ Take over the repository /srv/demo-foreign as a local stack folder?         
                                                                                 
   Yes makes the changes listed below.                                           
@@ -19,6 +20,5 @@
     use blog                                                                    
     compose files: the running containers use /srv/demo-foreign/compose.yaml, a 
     deploy would pass /srv/demo-foreign/compose.yml                             
-    env files: the running containers use /srv/demo-foreign/.env, a deploy would
-    pass -                                                                      
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]           19/36
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/36

@@ -37,7 +37,7 @@ func TestCheckFormShowsTheSuggestionMarkedAndKeepsTheFieldsUntouched(t *testing.
 		t.Fatalf("the form asked %+v", a)
 	}
 	// Nothing is part of the check before it is chosen: saving what was shown commits nothing.
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Nothing differs from the saved settings")
 	if len(b.settingsSets) != 0 {
 		t.Fatal("a suggestion was saved without being taken")
@@ -47,8 +47,8 @@ func TestCheckFormShowsTheSuggestionMarkedAndKeepsTheFieldsUntouched(t *testing.
 func TestCheckSuggestionBecomesASettingOnlyAfterSaving(t *testing.T) {
 	b := suggestingBackend()
 	m := newSettingsModel(t, b)
-	send(m, seq(toSuggestChoice, keys("right"))...)
-	send(m, "f2")
+	send(m, seq(toSuggestChoice, keys("pick:next"))...)
+	send(m, "ctrl+s")
 	contains(t, m, "Save the check of the stack demo-stack?", "check.http.service: none -> \"app\"", "check.http.port: none -> \"80\"", "check.http.path: none -> \"/status.php\"",
 		"check.http.contains", "check.http.excludes")
 	if len(b.settingsSets) != 0 {
@@ -66,7 +66,7 @@ func TestCheckSuggestionBecomesASettingOnlyAfterSaving(t *testing.T) {
 
 func TestCheckWeakSuggestionIsMarkedWeakInTheChoice(t *testing.T) {
 	m := newSettingsModel(t, suggestingBackend())
-	send(m, seq(toSuggestChoice, keys("right", "right"))...)
+	send(m, seq(toSuggestChoice, keys("pick:next", "pick:next"))...)
 	contains(t, m, "web, port 8080, /", "(weak)")
 }
 
@@ -85,7 +85,7 @@ func TestCheckLiveRequestShowsStatusAndTextsNeverContent(t *testing.T) {
 		t.Fatal("foreign text reached the screen unescaped")
 	}
 	// The second suggestion is asked for after it is chosen, and says its failure plainly.
-	send(m, seq(downs(12), keys("right", "right", "ctrl+x"))...)
+	send(m, seq(downs(12), keys("pick:next", "pick:next", "ctrl+x"))...)
 	contains(t, m, "Asked: status 503, not as expected")
 }
 

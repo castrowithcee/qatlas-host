@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks(Backups)Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Menü • Neu laden • Beenden • Zurück                                                                   Aktionen • Hilfe 
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Der Backup-Schalter dieses Hosts ist nicht nutzbar: the host backup file cannot be used: /etc/qhost-                 │
 │ deploy/backup.json is malformed. Die Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.                   │
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                      

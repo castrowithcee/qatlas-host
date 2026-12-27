@@ -168,8 +168,8 @@ func TestServiceThatDoesNotApplySaysSo(t *testing.T) {
 	toServicesPage(t, m, &fakeServices{})
 	selectService(t, m, "demo-web.service")
 	send(m, "s")
-	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.notice, "does not apply to demo-web.service") {
-		t.Fatalf("notice %q, modal %v", m.notice, m.modal)
+	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(toldNotice(m), "does not apply to demo-web.service") {
+		t.Fatalf("notice %q, modal %v", toldNotice(m), m.modal)
 	}
 }
 

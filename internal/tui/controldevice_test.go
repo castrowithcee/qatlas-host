@@ -80,17 +80,17 @@ func deviceListText(t *testing.T) string { _, _, list := demoDevice(t); return l
 
 // deviceDialogCases are the forms, questions and messages of Add device.
 func deviceDialogCases() []screenCase {
-	propose, list := []string{"A", "f2"}, []string{"A", "right", "f2"}
+	propose, list := []string{"A", "ctrl+s"}, []string{"A", "pick:next", "ctrl+s"}
 	return []screenCase{
 		{id: "title:title.ctldevice", window: true, open: deviceOpen([]string{"A"}, nil)},
-		{id: "title:title.ctldevicename", window: true, open: deviceOpen([]string{"A", "left", "f2"}, nil)},
-		{id: "title:title.ctldeviceshown", window: true, open: deviceOpen([]string{"A", "left", "f2"}, func(*testing.T) string { return "laptop" }, "f2", "y")},
+		{id: "title:title.ctldevicename", window: true, open: deviceOpen([]string{"A", "pick:prev", "ctrl+s"}, nil)},
+		{id: "title:title.ctldeviceshown", window: true, open: deviceOpen([]string{"A", "pick:prev", "ctrl+s"}, func(*testing.T) string { return "laptop" }, "ctrl+s", "y")},
 		{id: "title:title.ctldevicetext", window: true, open: deviceOpen(propose, nil)},
-		{id: "title:title.ctldevicerole", window: true, open: deviceOpen(propose, deviceRequestText, "f2")},
-		{id: "title:title.ctldeviceask", window: true, open: deviceOpen(propose, deviceRequestText, "f2", "right", "f2")},
-		{id: "title:title.ctldevicelist", window: true, open: deviceOpen(propose, deviceRequestText, "f2", "right", "f2", "y")},
+		{id: "title:title.ctldevicerole", window: true, open: deviceOpen(propose, deviceRequestText, "ctrl+s")},
+		{id: "title:title.ctldeviceask", window: true, open: deviceOpen(propose, deviceRequestText, "ctrl+s", "pick:next", "ctrl+s")},
+		{id: "title:title.ctldevicelist", window: true, open: deviceOpen(propose, deviceRequestText, "ctrl+s", "pick:next", "ctrl+s", "y")},
 		{id: "title:title.ctldeviceimport", window: true, open: deviceOpen(list, nil)},
-		{id: "title:title.ctldevicetake", window: true, open: deviceOpen(list, deviceListText, "f2")},
+		{id: "title:title.ctldevicetake", window: true, open: deviceOpen(list, deviceListText, "ctrl+s")},
 	}
 }
 
@@ -108,9 +108,9 @@ func TestAddDeviceMakesTheTextOfThisStationWithSudo(t *testing.T) {
 	if !strings.Contains(flat(m.render()), "A brings its hosts here") {
 		t.Fatalf("the empty list does not name the way:\n%s", m.render())
 	}
-	send(m, "A", "f2")
+	send(m, "A", "ctrl+s")
 	paste(m, "laptop")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	containsDialog(t, m, "Make the text of this control station as the new device laptop?", "$ sudo qhost control device request --output json laptop")
 	if len(f.reqs) != 0 {
 		t.Fatal("a command ran before the answer")
@@ -118,7 +118,7 @@ func TestAddDeviceMakesTheTextOfThisStationWithSudo(t *testing.T) {
 	send(m, "y")
 	contains(t, m, "This device is laptop", "SHA256:demoDemoDemo", devicetext.RequestPrefix)
 	send(m, "c")
-	if m.modal == nil || m.result == "" {
+	if m.modal == nil || toldResult(m) == "" {
 		t.Fatalf("copying closed the text:\n%s", m.render())
 	}
 	contains(t, m, "This device is laptop")
@@ -127,20 +127,20 @@ func TestAddDeviceMakesTheTextOfThisStationWithSudo(t *testing.T) {
 func TestAddDeviceProposesOnlyAfterTheAnswerAndGroupsTheHosts(t *testing.T) {
 	m, f := addDeviceModel(t, i18n.English, demoGroupHosts())
 	req, request, _ := demoDevice(t)
-	send(m, "A", "f2")
+	send(m, "A", "ctrl+s")
 	paste(m, devicetext.Wrap(request))
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "laptop", req.Fingerprint(), "please choose")
-	send(m, "f2")
-	if len(f.reqs) != 0 || !strings.Contains(m.render(), "Choose the role") {
+	send(m, "ctrl+s")
+	if len(f.reqs) != 0 || !strings.Contains(shown(m), "Choose the role") {
 		t.Fatalf("a role was taken that nobody chose:\n%s", m.render())
 	}
-	send(m, "right", "right", "down", "right", "f2")
+	send(m, "pick:next", "pick:next", "down", "pick:next", "ctrl+s")
 	want := []string{"device", "propose", "--stdin", "--output", "json", "--role=propose", "--group=Customers"}
 	if got := f.lastArgs(t); !slices.Equal(got, want) || string(f.stdins[len(f.stdins)-1]) != request+"\n" {
 		t.Fatalf("the look ran %q", got)
 	}
-	screen := flat(m.render())
+	screen := shown(m)
 	for _, words := range []string{"Propose the device laptop with the role propose? Hosts that get the proposal: 2.", "gets the proposal: web.example.org, new.example.org", "only with a token: db.example.org:2222",
 		"which cannot propose", "an earlier release of Qatlas Host", "Reason of the administrator: not known here", "--confirm"} {
 		if !strings.Contains(screen, words) {
@@ -157,12 +157,12 @@ func TestAddDeviceProposesOnlyAfterTheAnswerAndGroupsTheHosts(t *testing.T) {
 func TestAddDeviceTakesTheListAndNamesWhatStandsInTheWay(t *testing.T) {
 	m, f := addDeviceModel(t, i18n.English, demoHosts())
 	_, request, list := demoDevice(t)
-	send(m, "A", "right", "f2")
+	send(m, "A", "pick:next", "ctrl+s")
 	paste(m, request)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "This list cannot be used")
 	paste(m, list)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	containsDialog(t, m, "Take over the hosts of this list? New ones: 2.", "new: web.example.org, bad.example.org", "another host key at this address: other.example.org", "stays out, rejected: no.example.org")
 	send(m, "y")
 	if got := string(f.stdins[len(f.stdins)-1]); got != list+"\n" {

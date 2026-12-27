@@ -1,39 +1,38 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   ▸Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Backup of a stack                                                                                                     
                                                                                                                         
   Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
                                                                                                                         
-                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
-> Backups for this stack ║ on                                                                                        ▾ ║
-                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         off stops the automatic backups of this stack before a run. The lists below stay as they are   
-                    ╔═ Actions ════════════════════════════════════════════════════════════════════╗───────────────────╮
-  Data directories  ║ / search…                                                                    ║                   │
-                    ║                                                                              ║───────────────────╯
-                    ║ This screen                                                                  ║───────────────────╮
-  Volumes           ║ > enter      open or confirm  Opens the choices of the field, or takes the   ║s)                 │
-                    ║ >                             marked entry.                                  ║───────────────────╯
-                    ║   F2         save             Saves your changes.                            ║───────────────────╮
-  Command           ║   tab        next field       Moves to the next field of the form.           ║                   │
-                    ║   shift+tab  previous field   Moves to the previous field of the form.       ║───────────────────╯
-                    ║                                                                              ║───────────────────╮
-  Other database    ║ Everywhere                                                                   ║                 ▾ │
-                    ║   ?/F9       help             Opens the help with topics and the keys of     ║───────────────────╯
-                    ║                               this screen.                                   ║───────────────────╮
-  Keep (number)     ║   :          commands         Goes to a page or runs an action by its name.  ║                   │
-                    ║   F3         running work     Lists the work under way and how the last work ║───────────────────╯
-                    ║                               ended.                                         ║───────────────────╮
-  Maximum age (days)║   ctrl+c     quit             Ends the program at once, without asking.      ║                   │
-                    ║   esc        back             Goes back one step or closes what is open.     ║───────────────────╯
-                    ║   k/F4       actions          Lists the actions of this screen and those     ║                    
-                    ║                               that work everywhere, each with its key and a  ║                    
+                    ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗══════════════════╗ 
+ > Backups for this ║ / search…                                                                    ║                ▾ ║ 
+                    ║                                                                              ║══════════════════╝ 
+                    ║ This screen                                                                  ║w stay as they are  
+                    ║ > enter      open or confirm  Opens the choices of the field, or takes the   ║──────────────────╮ 
+   Data directories ║ >                             marked entry.                                  ║                  │ 
+                    ║   tab        next field       Moves to the next field of the form.           ║──────────────────╯ 
+                    ║   shift+tab  previous field   Moves to the previous field of the form.       ║──────────────────╮ 
+   Volumes          ║   ctrl+s     save             Saves your changes.                            ║ks)               │ 
+                    ║   space      tick             Opens the choices of the field.                ║──────────────────╯ 
+                    ║                                                                              ║──────────────────╮ 
+   Command          ║ Everywhere                                                                   ║                  │ 
+                    ║   ?/F9       help             Opens the help with topics and the keys of     ║──────────────────╯ 
+                    ║                               this screen.                                   ║──────────────────╮ 
+   Other database   ║   :          commands         Goes to a page or runs an action by its name.  ║                ▾ │ 
+                    ║   F3         running work     Lists the work under way and how the last work ║──────────────────╯ 
+                    ║                               ended.                                         ║──────────────────╮ 
+   Keep (number)    ║   !          messages         Shows the messages with their details.         ║                  │ 
+                    ║   ctrl+c     quit             Ends the program at once, without asking.      ║──────────────────╯ 
+                    ║   esc        back             Goes back one step or closes what is open.     ║──────────────────╮ 
+   Maximum age (days║   k/F4       actions          Lists the actions of this screen and those     ║                  │ 
+                    ║                               that work everywhere, each with its key and a  ║──────────────────╯ 
                     ║                               sentence.                                      ║                    
                     ║                                                                              ║                    
-                    ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
+                    ║ enter run  / search  esc/k close                                             ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                                                                                                                         
                                                                                                                         
@@ -43,5 +42,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

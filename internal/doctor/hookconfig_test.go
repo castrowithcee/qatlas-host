@@ -73,7 +73,7 @@ func TestHookConfigModeRepairKeepsTheFileAndRestarts(t *testing.T) {
 	f.write(hookservice.DefaultConfigPath, []byte(`{"version":2,"listen":"127.0.0.1:8480","hooks":[]}`), 0o666)
 	got, rep := f.repair("hook-config.file")
 	noContent(t, got)
-	if !strings.Contains(got.Cause, "mode is 0666, want 0644") {
+	if !strings.Contains(got.Cause, "mode is 0666 instead of 0644") {
 		t.Errorf("cause %q", got.Cause)
 	}
 	if err := rep.Run(context.Background()); err != nil {

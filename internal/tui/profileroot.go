@@ -41,9 +41,10 @@ func (m *Model) compareAsRoot() tea.Cmd {
 	return m.runSudo([]string{"profile", "compare", "--output", "json"}, func(r sudoRun) tea.Cmd {
 		var blocks []control.ProfileDrift
 		if !r.decode(&blocks) || slices.ContainsFunc(blocks, func(d control.ProfileDrift) bool { return d.Block == "" || d.Status == "" }) {
-			m.failure = m.text.Lookup(kittui.TextError, r.problem)
+			m.failAs("profile.read", r.problem)
 			return nil
 		}
+		m.msgs.Settle("profile.read")
 		p := &m.set.profilePage
 		p.drift, p.driftErr, p.byRoot = driftByBlock(blocks), "", true
 		return m.readRevert()

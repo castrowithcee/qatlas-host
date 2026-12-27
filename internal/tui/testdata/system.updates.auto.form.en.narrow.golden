@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                actions • help 
   Automatic updates                                                             
                                                                                 
 Already running here without Qatlas Host, through unattended-upgrades. Taking   
@@ -10,15 +11,14 @@ Sunday at 05:00 (UTC), in the schedule place "Updates of the host". Set before
 Qatlas Host: the daily run is switched on, the timer apt-daily-upgrade.timer is 
 active.                                                                         
                                                                                 
-                             ╔═════════════════════════════════════════════════╗
-> Install                    ║ security updates only                         ▾ ║
-                             ╚═════════════════════════════════════════════════╝
+                             ╔════════════════════════════════════════════════╗ 
+> Install                    ║ security updates only                        ▾ ║ 
+                             ╚════════════════════════════════════════════════╝ 
                              Security updates fix known holes and rarely change 
                              how software behaves. All updates also bring new   
                              versions.                                          
-                             ╭─────────────────────────────────────────────────╮
-  Restart the host by itself │ no                                            ▾ │
-                             ╰─────────────────────────────────────────────────╯
+                             ╭────────────────────────────────────────────────╮ 
+  Restart the host by itself │ no                                           ▾ │ 
+                             ╰────────────────────────────────────────────────╯ 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           
+● not saved yet                                            [ discard ]  [ save ]

@@ -1,6 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Gruppe • Weg • Zurück                 Aktionen • Hilfe 
   web.example.org                                       
                                                         
 ╭─ Zustand ────────────────────────────────────────────╮
@@ -55,6 +56,5 @@
 │ Über qrelay                             -            │
 │ Zuletzt genutzter Weg                   -            │
 │ Typ des Host-Keys                       ssh-ed25519  │
-│ Kennung dieser Leitstelle auf dem Host  office       │
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               
+────────────────────────────────────────────────────────
+                                                   54/75

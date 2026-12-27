@@ -73,13 +73,13 @@ func (r handoverApplied) finish(m *Model, _ func(string, ...string)) tea.Cmd {
 // tellStyled reports the result of a change in a notice dialog with lines of their own style.
 func (m *Model) tellStyled(title kittui.TextID, text string, lines []kittui.DialogLine) {
 	if len(lines) == 0 {
-		m.result = text
+		m.done(text)
 		return
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true, Details: lines,
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog}

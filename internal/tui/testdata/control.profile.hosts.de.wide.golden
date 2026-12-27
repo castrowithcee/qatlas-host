@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Profil wählen • anhaken • Suchen • Menü • Neu laden • Beenden • Zurück                                Aktionen • Hilfe 
   Profil senden                                                                                                         
                                                                                                                         
   Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er das erlaubt, sonst bekommt er einen    
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ space anhaken ] [ enter Profil wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]          
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/7
+                                                                                                                        

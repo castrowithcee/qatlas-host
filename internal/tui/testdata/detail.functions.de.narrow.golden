@@ -1,9 +1,9 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-│   compose pull failed: registry unreachable          │
+ Log • update • Zurück                 Aktionen • Hilfe 
 ╰──────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────╮
 │ Deploy  geht                                         │
@@ -24,5 +24,5 @@
 │   Zu tun: Add the line 'secrets.env' to the          │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               
+────────────────────────────────────────────────────────
+                                                   74/74

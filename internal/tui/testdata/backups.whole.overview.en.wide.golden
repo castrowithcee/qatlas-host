@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
    ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ open step • discard progress • menu • reload • quit • back                                              actions • help 
   From the snapshot 89abcdef of the target disk.                                                                        
                                                                                                                         
   STEP                                        STATE       RESULT                                                        
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter open step ] [ d discard progress ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     

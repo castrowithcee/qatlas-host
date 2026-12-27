@@ -37,7 +37,7 @@ func TestOverviewOfAConflictNamesTheEditOfTheConflictFile(t *testing.T) {
 	m, _ := changesModel(t, mergeBackend(), false)
 	markConflict(t, m, envFile)
 	send(m, "k")
-	containsFlat(t, m, "Edits the marked conflict file in the editor, then settles it with the result, after asking.")
+	contains(t, m, "Edits the marked conflict file in the", "editor, then settles it with the result,")
 }
 
 // The keys that settle a merge exist only for a merge in conflict, on a conflict file; a rebase has the abort alone.
@@ -202,7 +202,7 @@ func TestEditedWritesTheFileAndAsksToResolveWithIt(t *testing.T) {
 	markConflict(t, m, composeFile)
 	send(m, editConflictKey)
 	if len(e.reqs) != 1 || e.reqs[0].Name != "compose.yaml" {
-		t.Fatalf("editor requests %+v, notice %q, failure %q:\n%s", e.reqs, m.notice, m.failure, m.render())
+		t.Fatalf("editor requests %+v, notice %q, failure %q:\n%s", e.reqs, toldNotice(m), toldFailure(m), m.render())
 	}
 	edited(m, exteditor.ChangedMsg{Text: []byte("services: {}\n")})
 	containsFlat(t, m, "Write the edited file")

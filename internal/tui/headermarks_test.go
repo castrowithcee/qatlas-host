@@ -54,13 +54,13 @@ func TestAClickOnAStateOfTheHeaderOpensItsPage(t *testing.T) {
 
 func TestEveryStateOfTheHeaderTakesAClick(t *testing.T) {
 	m := markModel(t, 1)
-	m.rel.version, m.loading = "v1.2.3", true
+	m.loading = true
 	marks := m.marks()
-	if len(marks) != 5 {
+	if len(marks) != 4 {
 		t.Fatalf("marks = %+v", marks)
 	}
 	for _, k := range marks {
-		if k.Action == "" && k.Text != "v1.2.3" {
+		if k.Action == "" {
 			t.Errorf("%q takes no click", k.Text)
 		}
 	}

@@ -45,11 +45,11 @@ func TestGoldenBackupCommandEditor(t *testing.T) {
 }
 
 func TestGoldenBackupFieldProblem(t *testing.T) {
-	goldenUpdate(t, "detail.backup.problem", settingsBackend, seq(toBackupForm, keys("f2"))...)
+	goldenUpdate(t, "detail.backup.problem", settingsBackend, seq(toBackupForm, keys("ctrl+s"))...)
 }
 
 func TestGoldenBackupKeepProblem(t *testing.T) {
-	goldenUpdate(t, "detail.backup.keepproblem", backupBackend, seq(toKeep, keys("backspace", "0", "f2"))...)
+	goldenUpdate(t, "detail.backup.keepproblem", backupBackend, seq(toKeep, keys("backspace", "0", "ctrl+s"))...)
 }
 
 func TestGoldenBackupServiceProblem(t *testing.T) {
@@ -57,15 +57,15 @@ func TestGoldenBackupServiceProblem(t *testing.T) {
 		b := backupBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: backup.volumes[1]: \"old volume\" is not a volume name")
 		return b
-	}, seq(toKeep, keys("backspace", "4", "f2", "y"))...)
+	}, seq(toKeep, keys("backspace", "4", "ctrl+s", "y"))...)
 }
 
 func TestGoldenBackupConfirm(t *testing.T) {
-	goldenUpdate(t, "detail.backup.confirm", backupBackend, seq(toKeep, keys("backspace", "4", "f2"))...)
+	goldenUpdate(t, "detail.backup.confirm", backupBackend, seq(toKeep, keys("backspace", "4", "ctrl+s"))...)
 }
 
 func TestGoldenBackupDone(t *testing.T) {
-	goldenUpdate(t, "detail.backup.done", backupBackend, seq(toKeep, keys("backspace", "5", "f2", "y"))...)
+	goldenUpdate(t, "detail.backup.done", backupBackend, seq(toKeep, keys("backspace", "5", "ctrl+s", "y"))...)
 }
 
 func TestGoldenComposeForm(t *testing.T) {
@@ -77,13 +77,13 @@ func TestGoldenComposeEditor(t *testing.T) {
 }
 
 func TestGoldenComposeFieldProblem(t *testing.T) {
-	goldenUpdate(t, "detail.compose.problem", manyComposeFilesBackend, seq(toComposeForm, keys("f2"))...)
+	goldenUpdate(t, "detail.compose.problem", manyComposeFilesBackend, seq(toComposeForm, keys("ctrl+s"))...)
 }
 
 func TestGoldenComposeConfirm(t *testing.T) {
-	goldenUpdate(t, "detail.compose.confirm", backupBackend, seq(toComposeForm, keys("enter", "J", "esc", "f2"))...)
+	goldenUpdate(t, "detail.compose.confirm", backupBackend, seq(toComposeForm, keys("enter", "J", "esc", "ctrl+s"))...)
 }
 
 func TestGoldenComposeDone(t *testing.T) {
-	goldenUpdate(t, "detail.compose.done", backupBackend, seq(toComposeForm, keys("enter", "J", "esc", "f2", "y"))...)
+	goldenUpdate(t, "detail.compose.done", backupBackend, seq(toComposeForm, keys("enter", "J", "esc", "ctrl+s", "y"))...)
 }

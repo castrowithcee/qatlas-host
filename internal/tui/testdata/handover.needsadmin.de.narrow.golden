@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ beenden • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
   Stack-Übergabe: an                          m-00000000000000000000000000000002
                                                                                 
   Stack         shop                                                            
@@ -19,6 +20,5 @@
   gleich sein.                                                                  
                                                                                 
   Hinweis: the import broke off                                                 
-                                                                                
-[ esc Zurück ] [ y beenden ] [ m Menü ] [ R Neu laden ] [ q Beenden ]           
-[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  18/23
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/23

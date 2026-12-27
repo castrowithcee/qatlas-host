@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   ‹+2 Security Backups Monitoring Software Network Deployment[Control]Settings  
 ────────────────────────────────────────────────────────────────────────────────
+ choose profile • tick • search • menu • reload • quit • back    actions • help 
   Send a profile                                                                
                                                                                 
   Tick the hosts that get the profile. A host assigns it directly where it      
   permits that, else it gets a proposal.                                        
   1 ticked                                                                      
                                                                                 
-      HOST                 PROFILE         GROUP   STATE                        
-      ──────────────────────────────────────────────────────────────────────────
+      HOST                 PROFILE        GROUP   STATE                         
+      ───────────────────────────────────────────────────────────────────────── 
   [-] All that take a profile (4)                                               
   [ ] Group Family (2)                                                          
-> [x] web.example.org      possible        -       reachable                    
-  [ ] db.example.org:2222  role read only  -       unreachable: host key changed
-  [ ] new.example.org      role read only  -       not checked yet              
-  [ ] spare.example.org    possible        Family  reachable                    
-  [ ] far.example.org      possible        Family  reachable                    
-  [ ] slow.example.org     possible        -       reachable                    
-  [ ] old.example.org      needs v0.13.0…  -       reachable                    
+> [x] web.example.org      possible       -       reachable                     
+  [ ] db.example.org:2222  role read on…  -       unreachable: host key changed 
+  [ ] new.example.org      role read on…  -       not checked yet               
+  [ ] spare.example.org    possible       Family  reachable                     
+  [ ] far.example.org      possible       Family  reachable                     
+  [ ] slow.example.org     possible       -       reachable                     
+  [ ] old.example.org      needs v0.13.…  -       reachable                     
                                                                                 
                                                                                 
-[ space tick ] [ enter choose profile ] [ / search ] [ esc back ] [ m menu ]    
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                             1/7
+                                                                                

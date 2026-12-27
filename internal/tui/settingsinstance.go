@@ -70,7 +70,7 @@ func (m *Model) needInstance() bool {
 	if m.instanceChosen() {
 		return false
 	}
-	m.warn(m.text.Lookup(textInstanceChoose))
+	m.info(m.text.Lookup(textInstanceChoose))
 	return true
 }
 

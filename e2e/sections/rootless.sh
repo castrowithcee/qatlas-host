@@ -380,18 +380,18 @@ scenario_tui_engine_choice() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type "$tc_dir"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'whose deploy service runs the stacks' 60
 	tui_excerpt 'Add a stack folder' 8
 	if list_has_path "$tc_dir"; then fail 'the folder is bound at the question for the engine'; fi
-	tui_send Right
+	tui_next_choice
 	i=0
 	until tui_has "$tc_engine"; do
 		i=$((i + 1))
 		[ "$i" -lt 20 ] || fail "the choice does not reach $tc_engine: $(tui_screen)"
 		sleep 0.25
 	done
-	tui_send F2
+	tui_send C-s
 	tui_wait "Start a git repository in $tc_dir and take it over?" 60
 	tui_has "engine: $tc_engine" || fail "the question does not show the engine: $(tui_screen)"
 	# The command stands at the end of the sheet, below the window.

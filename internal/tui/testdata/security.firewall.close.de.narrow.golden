@@ -1,16 +1,17 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
    Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Port schließen                                                                
                                                                                 
 Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port  
 des SSH-Servers wird nie geschlossen.                                           
                                                                                 
-                     ╔═════════════════════════════════════════════════════════╗
-> Port zum Schließen ║ 8443/tcp: web server of the demo shop                 ▾ ║
-                     ╚═════════════════════════════════════════════════════════╝
+                     ╔════════════════════════════════════════════════════════╗ 
+> Port zum Schließen ║ 8443/tcp: web server of the demo shop                ▾ ║ 
+                     ╚════════════════════════════════════════════════════════╝ 
                      Ports, die die Firewall durchlässt, mit ihrem Grund.       
                                                                                 
                                                                                 
@@ -19,6 +20,5 @@ des SSH-Servers wird nie geschlossen.
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                
+                                                   [ Verwerfen ]  [ speichern ] 

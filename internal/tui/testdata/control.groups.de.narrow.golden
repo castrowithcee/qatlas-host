@@ -1,14 +1,16 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
-      HOST                 ZUSTAND       SCHLÜSSELTAUSCH
-      ──────────────────────────────────────────────────
+ Gruppe • Gruppe umbenennen • Zurück • Aktionen • Hilfe 
+      HOST                 ZUSTAND      SCHLÜSSELTAUSCH 
+      ───────────────────────────────────────────────── 
   ▾ ■ Customers (1)                                     
->     web.example.org      erreichbar    -              
+>     web.example.org      erreichbar   -               
   ▾ ■ Family (1)                                        
-      db.example.org:2222  nicht errei…  -              
+      db.example.org:2222  nicht erre…  -               
   ▾ ■ Ohne Gruppe (1)                                   
-      new.example.org      noch nicht …  -              
+      new.example.org      noch nicht…  -               
+                                                        
                                                         
                                                         
                                                         
@@ -16,5 +18,3 @@
   Dieser Host stellt jedem Host der Liste alle 5 Minuten
   per SSH nur feste Lesefragen und ändert von sich aus  
   nichts.                                               
-[ g Gruppe ] [ r Gruppe umbenennen ] [ enter Details ]  
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

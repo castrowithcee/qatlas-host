@@ -1,16 +1,15 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /        
-      ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
-  ▾ ■ Customers (1)                                                                                                     
->     web.example.org      r╔═ Propose the device to the hosts ════════════════════════════╗12 %    25 %    40 %        
-  ▾ ■ Family (1)            ║ ⚠ Propose the device laptop with the role read? Hosts that   ║                            
-      db.example.org:2222  u║   get the proposal: 2.                                       ║   -       -       -        
-  ▾ ■ Without a group (1)   ║                                                              ║                            
-      new.example.org      n║ A proposal gives no access: an administrator of each host    ║   -       -       -        
-                            ║ decides there. Then the list of the hosts appears, with      ║                            
-                            ║ addresses, host keys and groups and no secret. Permissions   ║                            
+      ──────────────────────╔═ Propose the device to the hosts ════════════════════════ × ═╗────────────────────        
+  ▾ ■ Customers (1)         ║ ⚠ Propose the device laptop with the role read? Hosts that   ║                            
+>     web.example.org      r║   get the proposal: 2.                                       ║12 %    25 %    40 %        
+  ▾ ■ Family (1)            ║                                                              ║                            
+      db.example.org:2222  u║ A proposal gives no access: an administrator of each host    ║   -       -       -        
+  ▾ ■ Without a group (1)   ║ decides there. Then the list of the hosts appears, with      ║                            
+      new.example.org      n║ addresses, host keys and groups and no secret. Permissions   ║   -       -       -        
                             ║ and kept backup keys of this control station do not go       ║                            
                             ║ along.                                                       ║                            
                             ║ Key of the device:                                           ║                            
@@ -41,10 +40,11 @@
                             ║ $ sudo qhost control device propose --stdin --output json    ║                            
                             ║   --role=read --confirm                                      ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
   This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
   own.                                                                                                                  
-[ ? help ] [ k actions ]                                                                                             1/3

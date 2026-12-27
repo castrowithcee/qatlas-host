@@ -122,7 +122,7 @@ func (m *View) openPicked(id kittui.ItemID) tea.Cmd {
 	case !ok:
 		return nil
 	case r.problem != "":
-		m.Warn(m.Text().Lookup(textProfUnusable, kittui.Escape(r.problem)))
+		m.Note(m.Text().Lookup(textProfUnusable, kittui.Escape(r.problem)))
 		return nil
 	}
 	m.mv.prof.row = r

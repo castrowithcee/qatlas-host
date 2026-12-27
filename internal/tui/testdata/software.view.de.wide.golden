@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Einstellungen             
   (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Einstellungen • entfernen • Menü • Neu laden • Beenden • Zurück                                       Aktionen • Hilfe 
 ╭─ Teststack ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Betreibt einen Testcontainer als Stack. Nur für Tests.                                                               │
 │                                                                                                                      │
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ e Einstellungen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  

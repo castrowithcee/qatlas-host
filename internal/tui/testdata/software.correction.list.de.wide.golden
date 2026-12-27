@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Einstellungen             
   (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ korrigieren • Einstellungen • entfernen • Details • Menü • Neu laden • Beenden • Zurück               Aktionen • Hilfe 
   REZEPT           STAND             VERSION  BESCHREIBUNG                                                              
   ──────────────────────────────────────────────────────────────────────────────────────────────────                    
   Demo-Betrachter  installiert       2.0-1    Ein erfundenes Werkzeug für die Tests.                                    
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F korrigieren ] [ e Einstellungen ] [ d entfernen ] [ enter Details ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]       
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                                
+                                                                                                                        

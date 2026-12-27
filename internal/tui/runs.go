@@ -167,7 +167,9 @@ func (m *Model) rebuildRuns() {
 		m.runByID[ids[i]] = r
 	}
 	if err := m.runsList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textErrUnshownStacks, err.Error()))
+		m.holdUnshown(holdRuns, err)
+	} else {
+		m.msgs.Settle(holdRuns)
 	}
 	if m.log.open {
 		// The record of a run that has ended replaces what the status alone knew; the log keeps its own view of
@@ -185,7 +187,7 @@ func (m *Model) chosenName() string { return m.rows[m.chosen].name }
 // toggleStackOnly limits the runs to the chosen stack or lifts the limit.
 func (m *Model) toggleStackOnly() {
 	if !m.runsOnly && m.chosenName() == "" {
-		m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(textRunsNoStack))
+		m.info(m.text.Lookup(textRunsNoStack))
 		return
 	}
 	m.runsOnly = !m.runsOnly
@@ -230,7 +232,7 @@ func (m *Model) openLog(id kittui.ItemID) tea.Cmd {
 func (m *Model) showLog(row runRow) tea.Cmd {
 	view, err := m.newLogView(kittui.LogFilter{})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.log = runLog{open: true, row: row, view: view, active: row.active, busy: true, gen: m.log.gen + 1}

@@ -160,7 +160,7 @@ func TestAChangeFromTheInterfaceMarksTheJournalOlderThanTheHost(t *testing.T) {
 	send(m, "left", "left", "down")
 	showFolder(t, m, "/srv/media")
 	// The keys of the scenario: everyone else may nothing.
-	send(m, "e", "down", "down", "down", "down", "left", "f2", "y")
+	send(m, "e", "down", "down", "down", "down", "pick:prev", "ctrl+s", "y")
 	want := []string{"apply", "--confirm", "--output", "json", "--", hostchange.ActionFolderSetPermissions, "/srv/media", "cleo", "media",
 		"read-write", "read", "nothing"}
 	if got := f.lastArgs(t); !slices.Equal(got, want) {

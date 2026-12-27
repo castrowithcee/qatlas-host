@@ -98,7 +98,7 @@ func TestDeployServicePrepareNeedsRootAndAFailureStopsTheStart(t *testing.T) {
 	deploySetup.host.Run = func(context.Context, string, ...string) error { return errors.New("exit status 1") }
 	// The undo applies the restored rule again, which fails too: what is left is named.
 	code, _, stderr := run(t, "deploy-service", "prepare")
-	if code == 0 || !strings.Contains(stderr, "transition deploy-service-as-root") || !strings.Contains(stderr, "not taken back: deploy-service-as-root") ||
+	if code == 0 || !strings.Contains(stderr, "transition deploy-service-as-root") || !strings.Contains(stderr, "Not taken back: deploy-service-as-root") ||
 		!strings.Contains(stderr, "the deploy service does not start") || !strings.Contains(stderr, "sudo qhost doctor") {
 		t.Fatalf("failure: code %d, stderr %q", code, stderr)
 	}
@@ -127,7 +127,7 @@ func TestDeployServicePrepareTakesTheWholeRunBackWhenALaterTransitionFailsAndDoe
 	useInventedFailureAtStart(t, deployRootTransition)
 	code, _, stderr := run(t, "deploy-service", "prepare")
 	if code == 0 || !strings.Contains(stderr, "transition invented-failure failed: apply: invented failure") ||
-		!strings.Contains(stderr, "transition deploy-service-as-root: taken back\n") || !strings.Contains(stderr, "the run was taken back") ||
+		!strings.Contains(stderr, "transition deploy-service-as-root: taken back\n") || !strings.Contains(stderr, "The run was taken back") ||
 		!strings.Contains(stderr, "the deploy service does not start") || !strings.Contains(stderr, "sudo qhost doctor") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}

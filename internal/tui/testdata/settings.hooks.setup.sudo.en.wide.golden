@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
 > Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host check a stack at once. A     │
-│ first setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                   │
-╰───────────────────────────╔═ Webhook receiver ═══════════════════════════════════════════╗───────────────────────────╯
-                            ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480?             ║                            
-          ╭─────────────────║                                                              ║───────────────────────────╮
-  Address │ empty           ║ This creates the system user qhost-hook, its configuration   ║                           │
-          ╰─────────────────║ and the unit qhost-hook.service and starts it. It changes    ║───────────────────────────╯
-                            ║ nothing for the stacks.                                      ║                            
-                            ║ $ sudo qhost hook-service setup --confirm --yes --output     ║                            
+│ The webhook receiver is no╔═ Webhook receiver ═══════════════════════════════════════ × ═╗eck a stack at once. A     │
+│ first setup listens only o║ ⚠ Set up the webhook receiver on 127.0.0.1:8480?             ║herwise.                   │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+                            ║ This creates the system user qhost-hook, its configuration   ║                            
+           ╭────────────────║ and the unit qhost-hook.service and starts it. It changes    ║──────────────────────────╮ 
+   Address │ empty          ║ nothing for the stacks.                                      ║                          │ 
+           ╰────────────────║ $ sudo qhost hook-service setup --confirm --yes --output     ║──────────────────────────╯ 
                             ║   json                                                       ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                  [ discard ]  [ save ] 

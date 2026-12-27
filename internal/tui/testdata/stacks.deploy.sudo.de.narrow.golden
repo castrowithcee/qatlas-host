@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                
-      ──────────────────────────────────────────────────────────────            
-> [ ] de╔═ deploy ═════════════════════════════════════════════════════╗        
-  [ ] ma║ ⚠ Deploy von demo-stack starten?                             ║        
-  [ ] ol║                                                              ║        
-  [ ] ph║ Startet sofort einen Lauf: er lädt zuerst die Images,        ║        
-  [ ] we║ während der Stack weiterläuft, dann wird ein Stack mit       ║        
-  [ ] wi║ Backup-Regeln gestoppt und gesichert, und der Lauf startet   ║        
-        ║ und prüft den Stack und macht bei einem später               ║        
-        ║ fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln  ║        
+                                                               Aktionen • Hilfe 
+      ST╔═ deploy ═════════════════════════════════════════════════ × ═╗        
+      ──║ ⚠ Deploy von demo-stack starten?                             ║        
+> [ ] de║                                                              ║        
+  [ ] ma║ Startet sofort einen Lauf: er lädt zuerst die Images,        ║        
+  [ ] ol║ während der Stack weiterläuft, dann wird ein Stack mit       ║        
+  [ ] ph║ Backup-Regeln gestoppt und gesichert, und der Lauf startet   ║        
+  [ ] we║ und prüft den Stack und macht bei einem später               ║        
+  [ ] wi║ fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln  ║        
         ║ läuft der Stack weiter und nur geänderte Container werden    ║        
         ║ neu erzeugt.                                                 ║        
         ║ $ sudo qhost stack deploy --output json -- demo-stack        ║        
         ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ║                              > abbrechen <  [ ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   1/6
+                                                                                
+                                                                                
+                                                                                

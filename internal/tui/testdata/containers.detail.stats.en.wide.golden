@@ -1,8 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  uptime                            3h2m                                                                                
+ log • restart • stop • start • stack detail • period • menu • reload • quit • back                      actions • help 
   restarts                          0                                                                                   
   restarts by Qatlas Host (7 days)  0                                                                                   
                                                                                                                         
@@ -36,5 +36,5 @@
 │ APP_MODE                                                                                                             │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ W period ] [ m menu ] [ R reload ]
-[ q quit ] [ ? help ] [ k actions ]                                                                    ↑/↓ scroll  39/39
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   39/39

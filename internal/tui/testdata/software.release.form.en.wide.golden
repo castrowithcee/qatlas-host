@@ -1,14 +1,15 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Settings of Qatlas Argus                                                                                              
                                                                                                                         
 Qatlas Argus is set up with these settings. Saving shows what changes and the exact commands before anything runs.      
                                                                                                                         
-       ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> User ║ the administrator who confirms                                                                              ▾ ║
-       ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+       ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> User ║ the administrator who confirms                                                                             ▾ ║ 
+       ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
        The program goes to ~/.local/bin of this user and runs with the rights of this user, never of root.              
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@ Qatlas Argus is set up with these settings. Saving shows what changes and the ex
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+                                                                                                  [ discard ]  [ save ] 

@@ -1,8 +1,9 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zurück     Aktionen • Hilfe 
   demo-stack                                                      alle Container
   demo-stack-app-1 app started on port 8080                                     
   demo-stack-db-1  database system is ready                                     
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ L mitlaufend ]  [ / ]  [ T alle ]  [ w aus ]  [ t aus ]       Zeilen 1-5 von 5
-[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ]              
-[ t Zeitstempel ] [ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]       
+                                                                                
+[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]                  Zeilen 1-5 von 5

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Update rules of a stack                                                       
+        ╔═ Update rules of a stack ════════════════════════════════ × ═╗        
+  Rules ║ ⚠ Save the update rules of the stack demo-stack?             ║ they   
+  are.  ║                                                              ║        
+        ║ A commit with the new rules is created in the local stack    ║        
+        ║ folder. The rules act on the next update.                    ║══════╗▐
+●> Mode ║ update.mode: "automatic" -> "manual"                         ║matic ║▐
+        ║                                                              ║══════╝▐
+        ║                                   > cancel <  [ yes, do it ] ║anual  ▕
+        ╚══════════════════════════════════════════════════════════════╝       ▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Ceiling                │ patch                                           ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Major jump             │ direct                                          ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
                                                                                 
-  Rules of the stack demo-stack. Backup, check and compose files stay as they   
-  are.                                                                          
-        ╔═ Update rules of a stack ════════════════════════════════════╗        
-        ║ ⚠ Save the update rules of the stack demo-stack?             ║═══════╗
-> Mode  ║                                                              ║     ▾ ║
-        ║ A commit with the new rules is created in the local stack    ║═══════╝
-        ║ folder. The rules act on the next update.                    ║nual    
-        ║ update.mode: "automatic" -> "manual"                         ║        
-        ║                                                              ║───────╮
-  Ceilin║ [ yes, do it ]  [ enter cancel ]                             ║     ▾ │
-        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
-  …     ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● 1 unsaved change                                         [ discard ]  [ save ]

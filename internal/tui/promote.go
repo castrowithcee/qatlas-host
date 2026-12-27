@@ -69,7 +69,7 @@ func (m *Model) openPromotePick() tea.Cmd {
 		return nil
 	}
 	if len(rows) == 0 {
-		m.warn(m.text.Lookup(textPromoteNoSource))
+		m.info(m.text.Lookup(textPromoteNoSource))
 		return nil
 	}
 	items := make([]kittui.ListItem, len(rows))
@@ -116,11 +116,14 @@ func (m *Model) applyPromoteCheck(msg promoteCheckMsg) {
 		return
 	}
 	t := m.text
+	if msg.err == nil {
+		m.msgs.Settle("promote.read:" + msg.target)
+	}
 	switch {
 	case msg.err != nil:
-		m.failure = t.Lookup(kittui.TextError, m.serviceText(msg.err))
+		m.failAs("promote.read:"+msg.target, m.serviceText(msg.err))
 	case len(msg.res.Steps) == 0:
-		m.warn(t.Lookup(textPromoteNothing, msg.target, msg.source))
+		m.info(t.Lookup(textPromoteNothing, msg.target, msg.source))
 	default:
 		m.askPromote(msg)
 	}
@@ -182,13 +185,13 @@ func (m *Model) promoteDone(res control.PromoteRunResult, done func(string, ...s
 	t := m.text
 	switch {
 	case len(res.Steps) == 0:
-		m.warn(t.Lookup(textPromoteNothing, res.Stack, res.Source))
+		m.info(t.Lookup(textPromoteNothing, res.Stack, res.Source))
 	case res.Result == "not-ready":
-		m.warn(t.Lookup(textPromoteNotReady, res.Stack, res.Run))
+		m.warnAs("promote:"+res.Stack, t.Lookup(textPromoteNotReady, res.Stack, res.Run))
 	case res.Result != "succeeded":
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPromoteFailed, res.Stack, res.Result, res.Run))
-		m.keep = m.failure
+		m.failAs("promote:"+res.Stack, t.Lookup(textPromoteFailed, res.Stack, res.Result, res.Run))
 	default:
+		m.msgs.Settle("promote:" + res.Stack)
 		parts := make([]string, len(res.Steps))
 		for i, s := range res.Steps {
 			parts[i] = fmt.Sprintf("%s %s -> %s", s.Variable, s.From, s.To)

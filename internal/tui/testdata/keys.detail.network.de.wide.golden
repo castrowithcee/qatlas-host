@@ -1,47 +1,47 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack        ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
-                    ║ / suchen…                                                                    ║                    
-  Modus    automatis║                                                                              ║                    
-  Zustand  deployt  ║ Dieser Bildschirm                                                            ║                    
-  Befunde  1 Warnung║ > l          Log                 Zeigt die Ausgabe des Containers oder des   ║                    
-                    ║ >                                ganzen Stacks.                              ║                    
-╭─ Image-Versionen ─║   u          update              Setzt den Stack auf die neuesten Versionen, ║───────────────────╮
-│ APP_VERSION  examp║                                  die seine Regeln erlauben.                  ║                   │
-│   1.4.2 -> 1.5.0  ║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║                   │
-╰───────────────────║                                  letzten Update zurück.                      ║───────────────────╯
-╭─ Container ───────║   s          Einstellungen ent…  Entfernt alle Einstellungen des Stacks,     ║───────────────────╮
-│ Keine Container di║                                  nach Rückfrage.                             ║                   │
-╰───────────────────║   G          Registries prüfen   Sucht in den Registries nach neueren Images ║───────────────────╯
-╭─ Netz ────────────║                                  des Stacks.                                 ║───────────────────╮
-│ qhost-proxy-demo-s║   e          ändern              Bearbeitet den gewählten Eintrag.           ║                   │
-│ Dienste: app      ║   b          Backup              Öffnet die Sicherungseinstellungen des      ║                   │
-│ Datei: /var/lib/qh║                                  Stacks.                                     ║                   │
-│ Um den Beitritt st║   p          Compose             Öffnet die Compose-Einstellungen des        ║                   │
-│   services:       ║                                  Stacks.                                     ║                   │
-│     app:          ║   H          Prüfung             Öffnet die Prüfungen, die entscheiden, ob   ║                   │
-│       networks:   ║                                  der Stack gut läuft.                        ║                   │
-│         - qhost-pr║   I          Dateien             Öffnet die Dateien des Stack-Ordners.       ║                   │
-╰───────────────────║   n          hinzufügen          Legt einen neuen Eintrag an.                ║───────────────────╯
-╭─ Changelog ───────║   d          entfernen           Löscht den gewählten Eintrag nach einer     ║───────────────────╮
-│ APP_VERSION  1.4.2║                                  Rückfrage.                                  ║                   │
-│   Quelle example/a║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║                   │
-│   1.5.0  Spring re║                                  wieder her.                                 ║                   │
-│     Adds a dark th║   z          freigeben           Erlaubt einem Benutzer oder einer           ║                   │
-│                   ║                                  Leitstelle, eine Aktion auf dem Stack       ║                   │
-│     - faster start║                                  auszuführen.                                ║                   │
-│     - fixes the up║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║                   │
-│   1.4.3  2026-10-2║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
-│     Fixes a crash ║                                  Das liest nur.                              ║                   │
-│   mehr unter https║   Q          Export              Schreibt den Stack in eine neue             ║                   │
-╰───────────────────║                                  verschlüsselte Datei, um ihn auf einen      ║───────────────────╯
-╭─ Geheimnisse ─────║                                  anderen Host zu ziehen: fragt nach der      ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-15 von 32                                                                  ║                   │
-│ DB_PASSWORD       ║                                                                              ║                   │
-╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯
-╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮
-[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
-[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  
+◆ Qatlas Host  v1.2.╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗⠋ Lauf web-shop 0:42
+   Übersicht   Host ║ / suchen…                                                                    ║llungen             
+ (Stacks)Änderungen ║                                                                              ║hooks Backups Limits
+   ▸Übersicht   Upda║ Dieser Bildschirm                                                           ▐║                    
+────────────────────║ > l          Log                 Zeigt die Ausgabe des Containers oder des  ▐║────────────────────
+ Log • update • zurü║ >                                ganzen Stacks.                             ▐║   Aktionen • Hilfe 
+  demo-stack        ║   u          update              Setzt den Stack auf die neuesten Versionen,▐║                    
+                    ║                                  die seine Regeln erlauben.                 ▐║                    
+  Modus    automatis║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem   ▐║                    
+  Zustand  deployt  ║                                  letzten Update zurück.                     ▐║                    
+  Befunde  1 Warnung║   s          Einstellungen ent…  Entfernt alle Einstellungen des Stacks,    ▐║                    
+                    ║                                  nach Rückfrage.                            ▐║                    
+╭─ Image-Versionen ─║   G          Registries prüfen   Sucht in den Registries nach neueren Images▐║───────────────────╮
+│ APP_VERSION  examp║                                  des Stacks.                                ▐║                   │
+│   1.4.2 -> 1.5.0  ║   e          ändern              Bearbeitet den gewählten Eintrag.          ▐║                   │
+╰───────────────────║   b          Backup              Öffnet die Sicherungseinstellungen des     ▐║───────────────────╯
+╭─ Container ───────║                                  Stacks.                                    ▐║───────────────────╮
+│ Keine Container di║   p          Compose             Öffnet die Compose-Einstellungen des       ▐║                   │
+╰───────────────────║                                  Stacks.                                    ▐║───────────────────╯
+╭─ Netz ────────────║   H          Prüfung             Öffnet die Prüfungen, die entscheiden, ob  ▐║───────────────────╮
+│ qhost-proxy-demo-s║                                  der Stack gut läuft.                       ▐║                   │
+│ Dienste: app      ║   I          Dateien             Öffnet die Dateien des Stack-Ordners.      ▐║                   │
+│ Datei: /var/lib/qh║   n          hinzufügen          Legt einen neuen Eintrag an.               ▐║                   │
+│ Um den Beitritt st║   delete/d   entfernen           Löscht den gewählten Eintrag nach einer    ▐║                   │
+│   services:       ║                                  Rückfrage.                                 ▐║                   │
+│     app:          ║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks▕║                   │
+│       networks:   ║                                  wieder her.                                ▕║                   │
+│         - qhost-pr║   z          freigeben           Erlaubt einem Benutzer oder einer          ▕║                   │
+╰───────────────────║                                  Leitstelle, eine Aktion auf dem Stack      ▕║───────────────────╯
+╭─ Changelog ───────║                                  auszuführen.                               ▕║───────────────────╮
+│ APP_VERSION  1.4.2║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen  ▕║                   │
+│   Quelle example/a║                                  anderen Host mitnimmt und was ihn aufhält. ▕║                   │
+│   1.5.0  Spring re║                                  Das liest nur.                             ▕║                   │
+│     Adds a dark th║   Q          Export              Schreibt den Stack in eine neue            ▕║                   │
+│                   ║                                  verschlüsselte Datei, um ihn auf einen     ▕║                   │
+│     - faster start║                                  anderen Host zu ziehen: fragt nach der     ▕║                   │
+│     - fixes the up║                                  Datei, prüft den Stack, zeigt einmal eine  ▕║                   │
+│   1.4.3  2026-10-2║                                  Passphrase und fragt nach ihrer letzten    ▕║                   │
+│     Fixes a crash ║                                  Gruppe, dann fragt es nochmals. Der Stack  ▕║                   │
+│   mehr unter https║                                  wird angehalten, wenn du ihn nicht         ▕║                   │
+╰───────────────────║                                  weiterlaufen lässt.                        ▕║───────────────────╯
+╭─ Geheimnisse ─────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des  ▕║───────────────────╮
+│ API_SIGNING_KEY   ║                                  Bildschirms.                               ▕║                   │
+│ DB_PASSWORD       ║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des   ▕║                   │
+╰───────────────────║                                                                              ║───────────────────╯
+────────────────────║ enter ausführen  / Suchen  esc/k Schließen                                   ║────────────────────
+                    ╚══════════════════════════════════════════════════════════════════════════════╝               39/76

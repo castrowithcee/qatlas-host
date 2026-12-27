@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ Log • start • übernehmen • stop • restart • Menü • Zurück     Aktionen • Hilfe 
   legacy-blog-db-1                                                              
                                                                                 
   Gruppe                                fremdes Projekt legacy-blog             
@@ -19,6 +20,5 @@
 │ /srv/demo-foreign/.env                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
-│ kein Healthcheck                                                             │
-[ l Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ]                
-[ ctrl+r restart ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/34

@@ -10,8 +10,8 @@ import (
 )
 
 const (
-	saveButton    = "[ F2 save ]"
-	discardButton = "[ esc discard ]"
+	saveButton    = "[ save ]"
+	discardButton = "[ discard ]"
 )
 
 func newFormMouseModel(t *testing.T, to ...string) *Model {
@@ -41,7 +41,7 @@ func TestAClickOnSaveActsLikeEnterOnSave(t *testing.T) {
 	m = newFormMouseModel(t, secretFormKeysFromStart()...)
 	clickOn(t, m, saveButton)
 	if m.modal == nil {
-		t.Fatal("a click on save did not ask for the confirmation F2 asks for")
+		t.Fatal("a click on save did not ask for the confirmation ctrl+s asks for")
 	}
 }
 
@@ -130,7 +130,7 @@ func TestNoClickActsWhileAKeyIsCaptured(t *testing.T) {
 		t.Fatalf("input = %v", key.Input())
 	}
 	m.render()
-	clickOn(t, m, discardButton)
+	clickOn(t, m, "discard")
 	if !formOpen(m) {
 		t.Fatal("a click acted while a key was captured")
 	}
@@ -157,7 +157,7 @@ func TestAClickInTheValueListOfTheModeShowsInTheConfirmation(t *testing.T) {
 	clickOn(t, m, "manual")
 	m.render()
 	clickOn(t, m, "automatic")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	wantRiskyModeChange(t, m)
 }
 

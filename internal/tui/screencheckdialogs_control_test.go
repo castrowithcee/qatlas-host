@@ -52,7 +52,7 @@ func controlDialogCases() []screenCase {
 		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "S")},
 		{id: "title:title.ctldirectservice", window: true, open: directOpen("S")},
 		{id: "title:title.ctldirectupdates", window: true, open: directOpen("I")},
-		{id: "title:title.ctlrecipeset", window: true, open: directOpen(seq(chooseRecipe("caddy", true), keys("f2"))...)},
+		{id: "title:title.ctlrecipeset", window: true, open: directOpen(seq(chooseRecipe("caddy", true), keys("ctrl+s"))...)},
 		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "I")},
 		{id: "title:title.ctlstrestart", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
 		{id: "title:title.ctlstupdate", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},

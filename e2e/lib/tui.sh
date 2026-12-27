@@ -38,13 +38,13 @@ tui_subtab_click() {
 # menu draws in a frame (│, or ║ in other charsets), a marked row starts with '>' and an area with pages shows a
 # triangle before its title.
 tui_area_marked() {
-	grep -qE "[│║] > *(▾ |▸ )?($1) *[│║]"
+	grep -qE "[│║] > *(▾ |▸ )?($1) *(▐|▕)?[│║]"
 }
 
 # tui_area_folded tells whether the marked row of the open menu is the area title matched by the pattern $1 with a
 # triangle, that is with pages.
 tui_area_folded() {
-	grep -qE "[│║] > *(▾|▸) ($1) *[│║]"
+	grep -qE "[│║] > *(▾|▸) ($1) *(▐|▕)?[│║]"
 }
 
 # tui_menu_open tells whether the menu of all areas is on the screen, by its title in either language.
@@ -267,14 +267,66 @@ tui_send() {
 	done
 }
 
-tui_has() {
-	tui_screen | grep -qF -- "$1"
+# tui_toast prints the text of the toast at the lower right as one line, nothing where none stands: a toast wraps
+# at about 40 columns, so a longer sentence never stands on one line of the screen. It finds the card by its bar
+# and takes, line by line above it, the cells between the columns of the card's borders.
+tui_toast() {
+	tui_screen | LC_ALL=C awk '
+		function cells(s, c,    n) {
+			while (match(s, /^([\001-\177]|[\300-\367][\200-\277]*)/)) {
+				c[++n] = substr(s, 1, RLENGTH)
+				s = substr(s, RLENGTH + 1)
+			}
+			return n
+		}
+		{ line[NR] = $0 }
+		index($0, "━") { bar = NR }
+		END {
+			if (!bar) exit
+			n = cells(line[bar], c)
+			for (i = n; i > 0 && c[i] != "━"; i--);
+			for (right = i; right <= n && c[right] != "│"; right++);
+			for (left = i; left > 0 && c[left] != "│"; left--);
+			for (l = bar - 1; l > 0; l--) {
+				split("", c)
+				cells(line[l], c)
+				if (c[left] != "│" || c[right] != "│") break
+				part = ""
+				for (i = left + 1; i < right; i++) part = part c[i]
+				text = part " " text
+			}
+			print text
+		}' | sed 's/  */ /g'
 }
 
-# tui_has_action checks that the footer offers the hint $1, a key and its label such as 'd release'. A button
-# pads the gap between key and label, so any run of spaces matches and the key must not end a longer word.
+# tui_has tells whether the text $1 is on the screen, in one line or in the toast. A wrapped toast is compared
+# without spaces, as its line breaks may fall anywhere.
+tui_has() {
+	tui_screen | grep -qF -- "$1" && return
+	tui_toast | tr -d ' ' | grep -qF -- "$(printf '%s' "$1" | tr -d ' ')"
+}
+
+# tui_has_action checks that the interface offers the action $1, a name or a pattern of names such as
+# 'release|deploy', in the action bar or as a button of a dialog or form. The bar ends with the action overview
+# and the help.
 tui_has_action() {
-	tui_screen | grep -qE -- "(^|[^[:alnum:]])$(printf '%s' "$1" | sed 's/  */ +/g')"
+	tui_screen | grep -E '(actions • help|Aktionen • Hilfe) *$|\[[ !]|> ' |
+		grep -qE -- "(^ |• |\[[ !]|> )($1)( •|  | \]| <|\$)"
+}
+
+# tui_tabs_focused tells whether the main point line has the focus, which marks its start with '>'.
+tui_tabs_focused() {
+	tui_screen | grep -m 1 -E 'Overview|Übersicht' | grep -q '^>'
+}
+
+# tui_next_choice and tui_prev_choice take the next or the previous value of the focused choice field from its list,
+# which opens on the value in force and does not wrap. The arrows left and right change no choice.
+tui_next_choice() {
+	tui_send Enter Down Enter
+}
+
+tui_prev_choice() {
+	tui_send Enter Up Enter
 }
 
 # tui_keep_engine waits up to $1 seconds for the choice of the engine, which follows the inspection of a folder
@@ -289,8 +341,8 @@ tui_keep_engine() {
 		fi
 		sleep 0.25
 	done
-	tui_screen | grep -qE '> Engine +│ system' || fail "the choice of the engine does not preselect system: $(tui_screen)"
-	tui_send F2
+	tui_screen | grep -qE '> Engine +[│║] system' || fail "the choice of the engine does not preselect system: $(tui_screen)"
+	tui_send C-s
 }
 
 # tui_cursor_on_screen tells whether a list draws its cursor row; a list draws none while a line above it has the
@@ -329,7 +381,7 @@ tui_wait() {
 	done
 }
 
-# tui_wait_action waits up to $2 seconds until the footer offers the hint $1, see tui_has_action.
+# tui_wait_action waits up to $2 seconds until the interface offers the action $1, see tui_has_action.
 tui_wait_action() {
 	tui_wait "$1" "$2" tui_has_action
 }
@@ -345,13 +397,13 @@ tui_walk_down() {
 	tw_seen=$tw_sep
 	tw_screen=$(tui_screen)
 	while ! printf '%s\n' "$tw_screen" | "$@"; do
-		tw_cursor=$(printf '%s\n' "$tw_screen" | grep -nE '(^|[│║] )> ' || true)
+		tw_cursor=$(printf '%s\n' "$tw_screen" | grep -nE '(^|^ |^●|[│║] )> ' || true)
 		tui_send Down
 		tw_n=0
 		while :; do
 			sleep 0.1
 			tw_screen=$(tui_screen)
-			tw_now=$(printf '%s\n' "$tw_screen" | grep -nE '(^|[│║] )> ' || true)
+			tw_now=$(printf '%s\n' "$tw_screen" | grep -nE '(^|^ |^●|[│║] )> ' || true)
 			[ "$tw_now" != "$tw_cursor" ] && break
 			tw_n=$((tw_n + 1))
 			[ "$tw_n" -lt 20 ] || fail "the cursor does not reach $tw_target, it stops at '${tw_cursor:-no cursor row}': $tw_screen"
@@ -368,7 +420,7 @@ tui_walk_down() {
 tui_adopt_own() {
 	tui_wait 'Take over as' 30
 	tui_wait 'a source of its own' 10
-	tui_send F2
+	tui_send C-s
 }
 
 # tui_cursor_to moves the cursor of the Stacks list to the stack $1. The list draws no cursor without the focus, so
@@ -390,6 +442,18 @@ tui_folder_to() {
 tui_click() {
 	cell=$(tui_screen | LC_ALL=C awk -v t="$1" 'i = index($0, t) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR; exit }')
 	[ -n "$cell" ] || fail "cannot click '$1', it is not on the screen: $(tui_screen)"
+	set -- $cell
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+}
+
+# tui_click_last clicks the word $1 at the end of the lowest line that ends with it, such as the main button of the
+# save bar. A button with a colour has no brackets.
+tui_click_last() {
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" '
+		{ sub(/ *$/, ""); sub(/ \]$/, "") }
+		substr($0, length($0) - length(t)) == " " t { p = substr($0, 1, length($0) - length(t)); gsub(/[\200-\277]/, "", p); c = length(p) + 1; r = NR }
+		END { if (r) print c, r }')
+	[ -n "$cell" ] || fail "cannot click '$1', no line of the screen ends with it: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 }
@@ -495,9 +559,9 @@ tui_detail_tab() {
 tui_key_generate() {
 	tui_send e
 	tui_wait 'store an existing key' 10
-	tui_send Right
+	tui_next_choice
 	sleep 0.3
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Generate the deploy key for' 15
 	tui_send y
 	tui_wait 'The deploy key is generated' 30

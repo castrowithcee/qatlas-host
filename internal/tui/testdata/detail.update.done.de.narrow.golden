@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   Update-Regeln eines Stacks                                                    
                                                                                 
-  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
-  unverändert.                                                                  
+  Regeln╔═ Erledigt ═══════════════════════════════════════════════ × ═╗ben     
+  unverä║ Update-Regeln des Stacks demo-stack gespeichert.             ║        
+        ║                                                              ║        
+        ║ Commit: 222222222222                                         ║══════╗▕
+●> Beoba║                                                              ║r: 15 ║▕
+        ║                                                > schließen < ║══════╝▕
+        ╚══════════════════════════════════════════════════════════════╝setzt  ▐
+                           es zurück. Decke Migrationen nach Major-Updates ab, ▐
+                           denn ein Healthcheck, der während der Migration     ▐
+                           schon grün ist, erkennt deren Fehler nicht (siehe   ▕
+                           check.http). 0 ist aus, höchstens 1440              ▕
+                           ╭──────────────────────────────────────────────────╮▕
+   Höchstdauer eines Laufs │ 30m                                              │▕
+                           ╰──────────────────────────────────────────────────╯▕
                                                                                 
-  …     ╔═ Erledigt ═══════════════════════════════════════════════════╗        
-        ║ Update-Regeln des Stacks demo-stack gespeichert.             ║═══════╗
-> Beobac║                                                              ║       ║
-        ║ Commit: 222222222222                                         ║═══════╝
-        ║                                                              ║etzt es 
-        ║ [ enter schließen ]                                          ║b, denn 
-        ║ n/esc/enter schließen                                        ║on grün 
-        ╚══════════════════════════════════════════════════════════════╝ttp). 0 
-                          ist aus, höchstens 1440                               
-  …                                                                             
-                                                                                
-                                                                                
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ ? Hilfe ] [ k Aktionen ]                                                      
+● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]

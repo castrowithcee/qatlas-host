@@ -34,7 +34,7 @@ func TestGoldenForeignContainerDetail(t *testing.T) {
 }
 
 func TestGoldenAdoptForm(t *testing.T) {
-	goldenForeign(t, "containers.adopt", sameFiles, "n", "f2")
+	goldenForeign(t, "containers.adopt", sameFiles, "n", "ctrl+s")
 }
 
 // Without a source that could take the project the question still comes, with the reason and the way to one.
@@ -49,7 +49,7 @@ func TestGoldenAdoptWarning(t *testing.T) {
 		st.ComposeFiles = []string{foreignDir + "/compose.yml"}
 		st.EnvFiles = nil
 		return adoptBackend(localResult(st))
-	}, "n", "f2")
+	}, "n", "ctrl+s")
 }
 
 func TestGoldenAdoptRejected(t *testing.T) {

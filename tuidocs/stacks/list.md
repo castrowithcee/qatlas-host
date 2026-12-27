@@ -24,12 +24,12 @@ On a folder row:
 On a stack row:
 
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
-- {stackupdate}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
+- {stackupdate}, {deploy} and the further letter keys of the actions run an action on the ticked stacks, or on the marked one.
 - {cancelrun} cancels the run of the marked stack after a question. It is offered only while the stack has a run that is going.
 - {stackremove} removes the marked stack for good, with its data, after you typed its name. It is offered for stacks of the system engine, also for one that is marked removed.
 - {check} asks the registries about the ticked stacks, or the marked one, each in its engine. {checkall} asks them about all stacks of all engines you may read. Both change nothing in the stacks.
 - A stack for which the last two or more maintenance windows in a row ended skipped shows "N windows skipped in a row" in the Findings column in the warning colour; its detail gives the reason.
-- A stack whose folder has uncommitted changes shows "uncommitted" in the Findings column in the warning colour, and the header carries the same mark. {changes} opens Deployment > Changes with the stack ticked, {commit} also asks to commit it, and the command `:diff` is another name of `:changes`. {changes} is also in the footer.
+- A stack whose folder has uncommitted changes shows "uncommitted" in the Findings column in the warning colour, and the header carries the same mark. {changes} opens Deployment > Changes with the stack ticked, {commit} also asks to commit it, and the command `:diff` is another name of `:changes`. {changes} is also one of the actions of the page.
 
 On every row:
 
@@ -42,7 +42,7 @@ In the file view of a folder, opened with {files}:
 
 - {enter} opens a folder or a file. {search} filters the entries. A filter that starts with an asterisk searches below the shown folder.
 - {back} clears the filter, goes up one folder, and at the root returns to the list.
-- {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. {changes} opens the uncommitted changes, where there are any, and {commit} commits them. After a save the message line says that nothing is committed yet. {reload} reads the folder again.
+- {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. {changes} opens the uncommitted changes, where there are any, and {commit} commits them. After a save a notice says that nothing is committed yet. {reload} reads the folder again.
 
 The Mode column adds, after a dot, the highest release step the stack updates to by itself: patch, minor or major, with major in the warning colour in the mode automatic. The State column shows "observed until HH:MM" while an update is under observation.
 While the HTTP check of a stack does not pass, its state reads not ready in the warning colour. It ends when the check passes again, or with the rollback at the end of the observation time.

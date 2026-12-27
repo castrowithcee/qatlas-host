@@ -1,7 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
-│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+ install updates • recipe • back         actions • help 
 ╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  failing                                        │
@@ -40,5 +40,5 @@
 │ Next step: Update Qatlas Host on that host, then     │
 │ press R.                                             │
 ╰──────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ] [ esc back ]         
-[ ? help ] [ k actions ]                                
+────────────────────────────────────────────────────────
+                                                   63/63

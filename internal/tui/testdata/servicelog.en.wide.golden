@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ search • follow • period • wrap lines • timestamps • save log • level • diagnose • menu • back          actions • help 
   Service log                                                                                                 all levels
   INFO service started version=1.2.3                                                                                    
   DEBUG poll tick                                                                                                       
@@ -9,6 +10,5 @@
   ERROR registry unreachable                                                                                            
                                                                                                                         
                                                                                                                         
-[ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]              lines 1-4 of 4
-[ / search ] [ L follow ] [ T period ] [ w wrap lines ] [ t timestamps ] [ A save log ] [ o level ] [ D diagnose ]      
-[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                      ↑/↓ scroll
+                                                                                                                        
+[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                        lines 1-4 of 4

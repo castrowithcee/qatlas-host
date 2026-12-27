@@ -1,34 +1,32 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                                                        │
 │ Wer sie führt: Qatlas Host kann sie führen                                                                           │
 │ Regeln: gelesen                                                                                                      │
-│ Docker nutzt: iptables                                                                                               │
-│ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durch                                        │
-╰───────────────────────────╔═ Host ändern ════════════════════════════════════════════════╗───────────────────────────╯
-  Docker veröffentlicht die ║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║ ufw sie nicht. Drücke E, um
-  das zu ändern: Jeder Port,║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║"published by Docker"       
-  geöffnet, damit nichts aus║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║ngen nur zu einem Port eines
-  Containers durch, den ufw ║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║bt zu, bis du ihn öffnest.  
-  Mit Rückgängig machst du d║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║                            
-╭─ Erreichbare Ports ───────║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║─────────────────────── 2 ─╮
-│ 22/tcp    0.0.0.0         ║                                                              ║                           │
-│ 8080/tcp  0.0.0.0         ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                           │
-╰───────────────────────────║ machen.                                                      ║───────────────────────────╯
-                            ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║                            
-                            ║   Docker'                                                    ║                            
+│ Docker nutzt: iptables    ╔═ Host ändern ════════════════════════════════════════════ × ═╗                           │
+│ Firewall für Container: au║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║                           │
+╰───────────────────────────║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║───────────────────────────╯
+  Docker veröffentlicht die ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║ ufw sie nicht. Drücke E, um
+  das zu ändern: Jeder Port,║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║"published by Docker"       
+  geöffnet, damit nichts aus║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║ngen nur zu einem Port eines
+  Containers durch, den ufw ║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║bt zu, bis du ihn öffnest.  
+  Mit Rückgängig machst du d║                                                              ║                            
+╭─ Erreichbare Ports ───────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─────────────────────── 2 ─╮
+│ 22/tcp    0.0.0.0         ║ machen.                                                      ║                           │
+│ 8080/tcp  0.0.0.0         ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║                           │
+╰───────────────────────────║   Docker'                                                    ║───────────────────────────╯
                             ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
                             ║   < <content>                                                ║                            
                             ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║                            
                             ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║                            
                             ║ $ ufw reload                                                 ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

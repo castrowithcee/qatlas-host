@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen             Aktionen • Hilfe 
   ⚠ Das Repository /srv/repo-example als lokalen Stack- 
     Ordner übernehmen?                                  
                                                         
@@ -36,5 +37,4 @@
                                                         
                                                         
                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen
+                                                        

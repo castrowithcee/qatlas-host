@@ -1,8 +1,9 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host[Security]Backups Monitoring Software Network Deployment Settings
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
+ port reason • menu • reload • quit • back                       actions • help 
 ╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                           │
 │ Who leads it: another tool leads it, Qatlas Host only assesses it            │
@@ -19,6 +20,5 @@
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
 │   -> not needed: ufw blocks incoming connections by default too              │
-╰──────────────────────────────────────────────────────────────────────────────╯
-[ e port reason ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                  ↑/↓ scroll  17/26
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/26

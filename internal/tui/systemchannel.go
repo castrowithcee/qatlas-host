@@ -26,18 +26,19 @@ func (m *Model) applyHostChannel(msg hostProposalMsg) tea.Cmd {
 	r, t := *msg.channel, m.text
 	switch {
 	case r.err != nil:
-		m.failure = t.Lookup(kittui.TextError, m.hostProposalError(r.err, textHostPropFailed))
+		m.failAs("proposal.read:"+msg.id, m.hostProposalError(r.err, textHostPropFailed))
 		return nil
 	case r.bad || r.kind == nil:
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPropContentBad))
+		m.failAs("proposal.read:"+msg.id, t.Lookup(textPropContentBad))
 		return nil
 	}
+	m.msgs.Settle("proposal.read:" + msg.id)
 	eff, info := r.kind, r.res.ProposalInfo
 	shown := &proposalCtx{id: info.ID, fingerprint: info.Fingerprint, effect: eff.sig, gen: msg.gen, engine: engineHost}
 	approvable := info.State == control.ProposalOpen && eff.worked
 	if msg.approve {
 		if !approvable {
-			m.warn(t.Lookup(textPropNotOpen))
+			m.info(t.Lookup(textPropNotOpen))
 			return nil
 		}
 		return m.approveHostChannel(eff, shown)

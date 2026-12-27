@@ -163,7 +163,7 @@ func (m *Model) proposalIsOpen(ref propRef) bool {
 }
 
 // advanceProposal opens the next open proposal after a decision, once its result was read and nothing else is on the
-// screen. Without another one the view closes and the message line says so.
+// screen. Without another one the view closes and a message says so.
 func (m *Model) advanceProposal() tea.Cmd {
 	d := m.decision
 	if d == nil || !d.done || m.modal != nil || m.set.form != nil || m.set.busy || m.loading || m.stale {
@@ -208,11 +208,7 @@ func (m *Model) showNextProposal(d *propDecision) tea.Cmd {
 	if m.pv.open {
 		m.pv = proposalView{gen: m.pv.gen}
 	}
-	none := m.text.Lookup(textPropNoneLeft)
-	if m.result != "" {
-		none = m.result + " " + none
-	}
-	m.result = none
+	m.join(kittui.MessageResult, m.text.Lookup(textPropNoneLeft))
 	return nil
 }
 
@@ -254,11 +250,11 @@ func (m *Model) hostDecisionHints(info control.ProposalInfo) []kittui.Hint {
 // askHostApprove reads the proposal info again and goes on to its approval.
 func (m *Model) askHostApprove(info control.ProposalInfo) tea.Cmd {
 	if info.State != control.ProposalOpen {
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 		return nil
 	}
 	if info.Kind == control.ProposalKindCommand && !m.free.enabled {
-		m.warn(m.text.Lookup(textFreeSwitchOff))
+		m.info(m.text.Lookup(textFreeSwitchOff))
 		return nil
 	}
 	return m.readHostProposal(info.ID, true)
@@ -267,7 +263,7 @@ func (m *Model) askHostApprove(info control.ProposalInfo) tea.Cmd {
 // askHostReject asks to reject the proposal info of the host.
 func (m *Model) askHostReject(info control.ProposalInfo) tea.Cmd {
 	if info.State != control.ProposalOpen {
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 		return nil
 	}
 	t, id := m.text, info.ID

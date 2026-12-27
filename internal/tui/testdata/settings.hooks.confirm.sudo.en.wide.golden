@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────── running ─╮
-│ Hooks: 2                                                                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Webhook receiver ═══════════════════════════════════════════╗                            
-          ╔═════════════════║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║═══════════════════════════╗
-> Address ║ 0.0.0.0:8480_   ║                                                              ║                           ║
-          ╚═════════════════║ The receiver restarts on the new address. The hooks stay as  ║═══════════════════════════╝
-          host:port with a p║ they are. The address is not local and the receiver speaks   ║                            
-                            ║ plain HTTP: a reverse proxy should provide HTTPS.            ║                            
-                            ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
+│ Hooks: 2                  ╔═ Webhook receiver ═══════════════════════════════════════ × ═╗                           │
+╰───────────────────────────║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║───────────────────────────╯
+                            ║                                                              ║                            
+           ╔════════════════║ The receiver restarts on the new address. The hooks stay as  ║══════════════════════════╗ 
+●> Address ║ 0.0.0.0:8480_  ║ they are. The address is not local and the receiver speaks   ║      was: 127.0.0.1:8480 ║ 
+           ╚════════════════║ plain HTTP: a reverse proxy should provide HTTPS.            ║══════════════════════════╝ 
+           host:port with a ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
                             ║ $ sudo qhost hook-service setup --listen 0.0.0.0:8480        ║                            
                             ║   --confirm --yes --output json                              ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                  [ discard ]  [ save ] 

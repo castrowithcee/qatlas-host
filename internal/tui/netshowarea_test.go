@@ -86,7 +86,7 @@ func TestAddDomainAsksWithTheActionAndNothingElse(t *testing.T) {
 		t.Fatal(err)
 	}
 	m.hostReg = reg
-	send(m, seq(keys("n"), typed("Shop.Example.org"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("Shop.Example.org"), keys("ctrl+s"))...)
 	s := flat(m.render())
 	if m.modal == nil || !strings.Contains(s, "Add shop.example.org") || !strings.Contains(s, "file-write /etc/qhost/network.json") {
 		t.Fatalf("no question:\n%s", s)
@@ -99,7 +99,7 @@ func TestAddDomainAsksWithTheActionAndNothingElse(t *testing.T) {
 
 func TestAddDomainRefusesWhatIsNoDomainAtTheField(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
-	send(m, seq(keys("n"), typed("192.0.2.4"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("192.0.2.4"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "an IP address is not a domain") {
 		t.Fatalf("not refused:\n%s", s)
 	}

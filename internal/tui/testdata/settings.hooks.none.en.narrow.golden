@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
 > ‹+7 Notifications(Webhooks)Backups Limits             
 ────────────────────────────────────────────────────────
+ set up receiver • back                  actions • help 
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ The webhook receiver is not set up. It lets a call   │
 │ of a secret address make Qatlas Host check a stack   │
@@ -10,15 +11,14 @@
 │ otherwise.                                           │
 ╰──────────────────────────────────────────────────────╯
                                                         
-          ╭────────────────────────────────────────────╮
-  Address │ empty                                      │
-          ╰────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────╮ 
+   Address │ empty                                    │ 
+           ╰──────────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ n set up receiver ] [ ← previous page ] [ esc back ]  
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        
+                                  [ discard ]  [ save ] 

@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -14,18 +15,18 @@
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
 │ Swap                     0 B / 2.0 GiB  0 %                                                                          │
-│ Alarme                   2                                                                                           │
-│ Letztes Backup           2╔═ Vorschlag: Stack aktualisieren ═════════════════════════════╗                           │
-│ Offene Updates           7║ ⚠ Dem Host web.example.org vorschlagen, den Stack shop zu    ║                           │
-│ Neustart nötig           j║   aktualisieren?                                             ║                           │
-│ Paketliste aktualisiert  2║                                                              ║                           │
-╰───────────────────────────║ Auf web.example.org ändert sich nichts, bis dort ein Admin   ║───────────────────────────╯
-╭─ Dateisysteme ────────────║ den Vorschlag übernimmt. Der Host prüft ihn mit seinen       ║───────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  4║ eigenen Regeln und kann ihn ablehnen.                        ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Alarme: Speicher voll, le║ [ ja, Vorschlag senden ]  [ enter abbrechen ]                ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║ y ja, Vorschlag senden  n/esc/enter abbrechen                ║                           │
-│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                           │
+│ Alarme                   2╔═ Vorschlag: Stack aktualisieren ═════════════════════════ × ═╗                           │
+│ Letztes Backup           2║ ⚠ Dem Host web.example.org vorschlagen, den Stack shop zu    ║                           │
+│ Offene Updates           7║   aktualisieren?                                             ║                           │
+│ Neustart nötig           j║                                                              ║                           │
+│ Paketliste aktualisiert  2║ Auf web.example.org ändert sich nichts, bis dort ein Admin   ║                           │
+╰───────────────────────────║ den Vorschlag übernimmt. Der Host prüft ihn mit seinen       ║───────────────────────────╯
+╭─ Dateisysteme ────────────║ eigenen Regeln und kann ihn ablehnen.                        ║───────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  4║                                                              ║                           │
+╰───────────────────────────║                      > abbrechen <  [ ja, Vorschlag senden ] ║───────────────────────────╯
+╭─ Alarme: Speicher voll, le╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ 2026-10-28 03:40:00  worker                                                                                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  gestört                                                                                                        │
@@ -39,6 +40,5 @@
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
-│ Über qrelay                             -                                                                            │
-│ Zuletzt genutzter Weg                   -                                                                            │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         40/65
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   38/65

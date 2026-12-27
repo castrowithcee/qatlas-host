@@ -28,7 +28,19 @@ import (
 // flat is a screen with the frame of a dialog taken out and every run of blanks one space, so a text the dialog
 // wrapped reads as one line.
 func flat(screen string) string {
-	return strings.Join(strings.Fields(strings.ReplaceAll(screen, "║", " ")), " ")
+	var page, window strings.Builder
+	open := false
+	for line := range strings.SplitSeq(screen, "\n") {
+		// A window stands between parts of the page, so its text is read apart from them. Its frame has a title, that of
+		// a field of a form has none.
+		open = (open || strings.Contains(line, "╔═ ")) && !strings.Contains(line, "═╝")
+		if first, last := strings.Index(line, "║"), strings.LastIndex(line, "║"); open && first >= 0 && first < last {
+			window.WriteString(line[first:last] + " ")
+			line = line[:first] + " " + line[last+len("║"):]
+		}
+		page.WriteString(line + " ")
+	}
+	return strings.Join(strings.Fields(strings.ReplaceAll(page.String()+window.String(), "║", " ")), " ")
 }
 
 // packageDir is the folder of the package; TestScreens runs in another one.
@@ -239,7 +251,7 @@ func TestSystemIsNotHiddenByTheMissingDeployService(t *testing.T) {
 func TestInitialPasswordIsNeverOnTheCommandLineOfTheChild(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	f.report = appliedReport(hostchange.ActionUserCreate)
-	send(m, seq(keys("n"), typed("dora"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenA), keys("f2"))...)
+	send(m, seq(keys("n"), typed("dora"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenA), keys("ctrl+s"))...)
 	if m.modal == nil {
 		t.Fatalf("no confirmation:\n%s", m.render())
 	}
@@ -276,9 +288,9 @@ func TestInitialPasswordIsNeverOnTheCommandLineOfTheChild(t *testing.T) {
 
 func TestCreateConfirmationShowsTheCommandsWithoutTheSecret(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
-	send(m, seq(keys("n"), typed("dora"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenA), keys("down", "right", "tab", "tab", "tab"))...)
+	send(m, seq(keys("n"), typed("dora"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenA), keys("down", "pick:next", "tab", "tab", "tab"))...)
 	m.Update(tea.PasteMsg{Content: demoKey(t, 7)})
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost dora", "chpasswd < <password>", "chage -d 0 dora",
 		"<ssh key SHA256:", "Admin and Docker rights allow practically everything"} {
@@ -295,7 +307,7 @@ func TestCreateConfirmationShowsTheCommandsWithoutTheSecret(t *testing.T) {
 
 func TestCreateFormRefusesWhatTheRootActionWouldRefuse(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
-	send(m, seq(keys("n"), typed("cleo"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenB), keys("f2"))...)
+	send(m, seq(keys("n"), typed("cleo"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenB), keys("ctrl+s"))...)
 	screen := m.render()
 	if m.modal != nil || !strings.Contains(screen, "This user exists already.") || !strings.Contains(screen, "The two passwords differ.") {
 		t.Fatalf("the form did not refuse:\n%s", screen)
@@ -358,7 +370,7 @@ func TestOwnAccountIsNotLockedOrDeleted(t *testing.T) {
 func TestDeleteKeepsTheHomeUnlessChosen(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toUser(t, m, "cleo")
-	send(m, "d", "f2")
+	send(m, "d", "ctrl+s")
 	if screen := flat(m.render()); !strings.Contains(screen, "The home and its files stay.") {
 		t.Fatalf("the delete question:\n%s", screen)
 	}
@@ -368,7 +380,7 @@ func TestDeleteKeepsTheHomeUnlessChosen(t *testing.T) {
 	}
 	send(m, "esc")
 	toUser(t, m, "cleo")
-	send(m, "d", "right", "f2")
+	send(m, "d", "pick:next", "ctrl+s")
 	if screen := flat(m.render()); !strings.Contains(screen, "This cannot be undone: the home /home/cleo") {
 		t.Fatalf("the delete of the home:\n%s", screen)
 	}
@@ -444,7 +456,7 @@ func TestRootInterfaceRunsWithoutSudo(t *testing.T) {
 	f.report = appliedReport(hostchange.ActionUserSetPassword)
 	toUser(t, m, "cleo")
 	pickChangeRow(t, m, chgSecret)
-	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("f2", "y"))...)
+	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("ctrl+s", "y"))...)
 	if len(f.execs) != 0 || len(f.bgs) != 1 || f.bgs[0].Args[0] != "qhost-fake" {
 		t.Fatalf("as root: execs %d, runs %d", len(f.execs), len(f.bgs))
 	}
@@ -481,7 +493,7 @@ func TestRemoveKeyReadsTheKeysAsRootFirst(t *testing.T) {
 		t.Fatalf("no form after the read:\n%s", m.render())
 	}
 	f.report = appliedReport(hostchange.ActionUserRemoveKey)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if got := f.lastArgs(t); got[len(got)-1] != "SHA256:"+strings.Repeat("A", 43) {
 		t.Fatalf("arguments %q", got)
 	}
@@ -491,7 +503,7 @@ func TestAddGroupsTicksSeveral(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toUser(t, m, "ben")
 	pickChangeRow(t, m, chgAddGroups)
-	send(m, "space", "right", "space", "f2")
+	send(m, "space", "right", "space", "ctrl+s")
 	screen := m.render()
 	if !strings.Contains(screen, "usermod -aG") || !strings.Contains(screen, "Packages or services may depend on a system group") {
 		t.Fatalf("the question:\n%s", screen)
@@ -541,7 +553,7 @@ func TestSecretRunWithoutHeldPasswordIsExplained(t *testing.T) {
 		f.report, f.runErr, f.stderr = "", exitError(t, 1), tt.stderr
 		toUser(t, m, "cleo")
 		pickChangeRow(t, m, chgSecret)
-		send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("f2", "y"))...)
+		send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("ctrl+s", "y"))...)
 		screen := flat(m.render())
 		noLeak(t, screen, hiddenA)
 		if !strings.Contains(screen, tt.want) {

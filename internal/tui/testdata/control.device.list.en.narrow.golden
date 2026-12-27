@@ -1,13 +1,14 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ close • copy                            actions • help 
   The list of the hosts for laptop                      
                                                         
   Copy the text at the end, from qhost- to the point,   
   and choose 'add device' on laptop again to take it.   
   This step can be done again at any time: it sends     
-  nothing twice and makes a list with the states at that
-  time.                                                 
+  nothing twice and makes a list with the states at     
+  that time.                                            
                                                         
   open: web.example.org, new.example.org                
   Next step: An administrator of the host compares the  
@@ -22,8 +23,8 @@
   and you pair the device with it.                      
                                                         
   only with a token: old.example.org                    
-  That host has an earlier release of Qatlas Host, which
-  takes no device from a control station.               
+  That host has an earlier release of Qatlas Host,      
+  which takes no device from a control station.         
   Next step: Update Qatlas Host there and do this step  
   again. An administrator of the host makes a token for 
   the device there under Host > Control stations, and   
@@ -35,10 +36,10 @@
   for the device there under Host > Control stations,   
   and you pair the device with it.                      
                                                         
-  qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDe
-  moDemoDemoDemoDemoDemo                                
-  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDe
-  moDemoDemoDemoDemoDemo                                
+  qhost-hosts-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoD 
+  emoDemoDemoDemoDemoDemo                               
+  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoD 
+  emoDemoDemoDemoDemoDemo                               
   DemoDemoDemoDemoDemo.                                 
                                                         
                                                         
@@ -47,4 +48,3 @@
                                                         
                                                         
                                                         
-[ c copy ] [ n/esc/enter close ] [ k actions ]          

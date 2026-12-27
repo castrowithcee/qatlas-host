@@ -1,14 +1,14 @@
-◆ Qatlas Host            ⠋ Lauf web-shop 3:00:00  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Lauf web-shop 3:00:00
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Log speichern • Suchen • Zurück       Aktionen • Hilfe 
   demo-stack      erfolgreich  20261030T140200Z-0000000c
-  info pull example/app:1.4.2                           
-  info up -d finished                                   
-  step verify                                           
-  info all services healthy                             
-[ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 6-9 von 9
-Log gespeichert unter /home/demo/qhost/qhost-run-       
-20261030T140200Z-0000000c-20261030-180000.log           
-[ A Log speichern ] [ / Suchen ] [ L mitlaufen ]        
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+  step backup                                          ▕
+  info backup ╭───────────────────────────────────────╮▕
+  step deploy │ ✓ Log gespeichert unter               │▐
+  info pull ex│   /home/demo/qhost/qhost-run-         │▐
+  info up -d f│   20261030T140200Z-0000000c-20261030- │▐
+  step verify │   180000.log                          │▐
+  info all ser│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
+[ mitlaufend ]╰───────────────────────────────────────╯9

@@ -96,7 +96,7 @@ scenario_rootless_instance() {
 	tui_send Enter
 	tui_wait "the user $ri_docker_user is in the group docker" 15
 	log 'scenario: the interface refuses the user in the group docker:'
-	tui_excerpt "the user $ri_docker_user is in the group docker" 2
+	tui_toast | sed 's/^/e2e:   | /'
 	if out=$(qd deploy-service setup --rootless "$ri_docker_user" --confirm --yes); then fail "the setup accepted a user in the group docker: $out"; fi
 	printf '%s' "$out" | grep -q "the user $ri_docker_user is in the group docker" || fail "the refusal does not name the group docker: $out"
 	if docker exec "$host" test -e "/etc/tmpfiles.d/$ri_svc-$ri_docker_user.conf"; then fail "the refused setup wrote the rule of $ri_docker_user"; fi

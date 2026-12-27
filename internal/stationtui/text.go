@@ -60,6 +60,15 @@ const (
 	textBusyChange        kittui.TextID = "busy.change"
 	textBusyCommand       kittui.TextID = "busy.command"
 
+	textKeyUpdate    kittui.TextID = "key.selfupdate"
+	textTitleUpdate  kittui.TextID = "title.selfupdate"
+	textAskUpdate    kittui.TextID = "ask.selfupdate"
+	textWhatUpdate   kittui.TextID = "what.selfupdate"
+	textAnswerUpdate kittui.TextID = "answer.selfupdate"
+	textBusyUpdate   kittui.TextID = "busy.selfupdate"
+	textUpdated      kittui.TextID = "selfupdate.done"
+	textUpdateFailed kittui.TextID = "selfupdate.failed"
+
 	textGeneralSaved      kittui.TextID = "general.saved"
 	textGeneralCannotSave kittui.TextID = "general.cannotsave"
 	textGeneralSaveFailed kittui.TextID = "general.savefailed"
@@ -76,6 +85,7 @@ const (
 	textCmdDevice     kittui.TextID = "cmd.device"
 	textCmdPassphrase kittui.TextID = "cmd.passphrase"
 	textCmdLock       kittui.TextID = "cmd.lock"
+	textCmdMessages   kittui.TextID = "cmd.messages"
 	textCmdHelp       kittui.TextID = "cmd.help"
 	textCmdQuit       kittui.TextID = "cmd.quit"
 	textCmdHost       kittui.TextID = "cmd.host"
@@ -149,6 +159,15 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textBusyChange:        {"changing", "wird geändert"},
 	textBusyCommand:       {"working", "läuft"},
 
+	textKeyUpdate:    {"update Qatlas Host", "Qatlas Host aktualisieren"},
+	textTitleUpdate:  {"Update Qatlas Host", "Qatlas Host aktualisieren"},
+	textAskUpdate:    {"Update Qatlas Host from %s to %s?", "Qatlas Host von %s auf %s aktualisieren?"},
+	textWhatUpdate:   {"The release is downloaded from GitHub and installed for the whole computer, and sudo asks for your password. The running interface keeps the old version until you open it again.", "Das Release wird von GitHub geladen und für den ganzen Rechner installiert, und sudo fragt nach deinem Passwort. Die laufende Oberfläche bleibt auf der alten Version, bis du sie neu öffnest."},
+	textAnswerUpdate: {"update", "aktualisieren"},
+	textBusyUpdate:   {"updating", "wird aktualisiert"},
+	textUpdated:      {"Qatlas Host is updated. Quit and open it again to use the new release.", "Qatlas Host ist aktualisiert. Beende die Oberfläche und öffne sie neu, um das neue Release zu nutzen."},
+	textUpdateFailed: {"Qatlas Host was not updated: %s", "Qatlas Host wurde nicht aktualisiert: %s"},
+
 	textGeneralSaved:      {"The settings are saved.", "Die Einstellungen sind gespeichert."},
 	textGeneralCannotSave: {"The settings cannot be saved here: this device has no place for them.", "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür."},
 	textGeneralSaveFailed: {"The settings could not be saved: %s", "Die Einstellungen konnten nicht gespeichert werden: %s"},
@@ -165,6 +184,7 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textCmdRekey:      {"replace-key", "schlüssel-ersetzen"},
 	textCmdPassphrase: {"passphrase", "passphrase"},
 	textCmdLock:       {"lock", "sperren"},
+	textCmdMessages:   {"messages", "meldungen"},
 	textCmdHelp:       {"help", "hilfe"},
 	textCmdQuit:       {"quit", "beenden"},
 	textCmdHost:       {"manage-host", "host-verwalten"},
@@ -173,26 +193,27 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 // explains are the one-sentence explanations of the actions that are not standard ones of the kit.
 var explains = func() map[kittui.ActionID]tuiparts.Pair {
 	notes := map[kittui.ActionID]tuiparts.Pair{
-		tuiparts.ActUp:       {"Moves the selection or the focus up.", "Bewegt die Auswahl oder den Fokus nach oben."},
-		tuiparts.ActDown:     {"Moves the selection or the focus down.", "Bewegt die Auswahl oder den Fokus nach unten."},
-		tuiparts.ActLeft:     {"Moves to the previous main point or value.", "Wechselt zum vorigen Hauptpunkt oder Wert."},
-		tuiparts.ActRight:    {"Moves to the next main point or value.", "Wechselt zum nächsten Hauptpunkt oder Wert."},
-		tuiparts.ActFirst:    {"Jumps to the first entry.", "Springt zum ersten Eintrag."},
-		tuiparts.ActLast:     {"Jumps to the last entry.", "Springt zum letzten Eintrag."},
-		tuiparts.ActPageUp:   {"Moves the selection up by a page.", "Bewegt die Auswahl um eine Seite nach oben."},
-		tuiparts.ActPageDown: {"Moves the selection down by a page.", "Bewegt die Auswahl um eine Seite nach unten."},
-		tuiparts.ActEnter:    {"Opens or confirms the selected entry.", "Öffnet oder bestätigt den gewählten Eintrag."},
-		tuiparts.ActNext:     {"Moves to the next field or part of the screen.", "Wechselt zum nächsten Feld oder Teil des Bildschirms."},
-		tuiparts.ActPrev:     {"Moves to the previous field or part of the screen.", "Wechselt zum vorigen Feld oder Teil des Bildschirms."},
-		tuiparts.ActToggle:   {"Ticks or unticks the selected entry.", "Setzt oder entfernt das Häkchen am gewählten Eintrag."},
-		tuiparts.ActOutline:  {"Shows or hides the outline of the help topics.", "Zeigt oder verbirgt die Gliederung der Hilfethemen."},
-		tuiparts.ActYes:      {"Confirms the question.", "Bestätigt die Frage."},
-		tuiparts.ActNo:       {"Declines the question.", "Lehnt die Frage ab."},
-		kittui.ActionNew:     {"Pairs this control station with a host: the token that host made is pasted and traded for a permanent key.", "Koppelt diese Leitstelle mit einem Host: Das Token jenes Hosts wird eingefügt und gegen einen dauerhaften Schlüssel getauscht."},
-		kittui.ActionLock:    {"Locks the open control station, whose keys and hosts then leave the memory, or asks for the passphrase of the locked one.", "Sperrt die offene Leitstelle, deren Schlüssel und Hosts dann den Speicher verlassen, oder fragt nach der Passphrase der gesperrten."},
-		actRekey:             {"Replaces the key of this control station on every coupled host, without pairing again.", "Ersetzt den Schlüssel dieser Leitstelle auf jedem gekoppelten Host, ohne neu zu koppeln."},
-		actPassphrase:        {"Changes the passphrase that opens this control station.", "Ändert die Passphrase, die diese Leitstelle öffnet."},
-		actHost:              {"Leaves this interface and opens the one that sets up and manages this host.", "Verlässt diese Oberfläche und öffnet die, die diesen Host einrichtet und verwaltet."},
+		tuiparts.ActRemoveAll: {"Removes every message.", "Entfernt alle Meldungen."},
+		tuiparts.ActUp:        {"Moves the selection or the focus up.", "Bewegt die Auswahl oder den Fokus nach oben."},
+		tuiparts.ActDown:      {"Moves the selection or the focus down.", "Bewegt die Auswahl oder den Fokus nach unten."},
+		tuiparts.ActLeft:      {"Moves to the previous main point or value.", "Wechselt zum vorigen Hauptpunkt oder Wert."},
+		tuiparts.ActRight:     {"Moves to the next main point or value.", "Wechselt zum nächsten Hauptpunkt oder Wert."},
+		tuiparts.ActFirst:     {"Jumps to the first entry.", "Springt zum ersten Eintrag."},
+		tuiparts.ActLast:      {"Jumps to the last entry.", "Springt zum letzten Eintrag."},
+		tuiparts.ActPageUp:    {"Moves the selection up by a page.", "Bewegt die Auswahl um eine Seite nach oben."},
+		tuiparts.ActPageDown:  {"Moves the selection down by a page.", "Bewegt die Auswahl um eine Seite nach unten."},
+		tuiparts.ActEnter:     {"Opens or confirms the selected entry.", "Öffnet oder bestätigt den gewählten Eintrag."},
+		tuiparts.ActNext:      {"Moves to the next field or part of the screen.", "Wechselt zum nächsten Feld oder Teil des Bildschirms."},
+		tuiparts.ActPrev:      {"Moves to the previous field or part of the screen.", "Wechselt zum vorigen Feld oder Teil des Bildschirms."},
+		tuiparts.ActToggle:    {"Ticks or unticks the selected entry.", "Setzt oder entfernt das Häkchen am gewählten Eintrag."},
+		tuiparts.ActOutline:   {"Shows or hides the outline of the help topics.", "Zeigt oder verbirgt die Gliederung der Hilfethemen."},
+		tuiparts.ActYes:       {"Confirms the question.", "Bestätigt die Frage."},
+		tuiparts.ActNo:        {"Declines the question.", "Lehnt die Frage ab."},
+		kittui.ActionNew:      {"Pairs this control station with a host: the token that host made is pasted and traded for a permanent key.", "Koppelt diese Leitstelle mit einem Host: Das Token jenes Hosts wird eingefügt und gegen einen dauerhaften Schlüssel getauscht."},
+		kittui.ActionLock:     {"Locks the open control station, whose keys and hosts then leave the memory, or asks for the passphrase of the locked one.", "Sperrt die offene Leitstelle, deren Schlüssel und Hosts dann den Speicher verlassen, oder fragt nach der Passphrase der gesperrten."},
+		actRekey:              {"Replaces the key of this control station on every coupled host, without pairing again.", "Ersetzt den Schlüssel dieser Leitstelle auf jedem gekoppelten Host, ohne neu zu koppeln."},
+		actPassphrase:         {"Changes the passphrase that opens this control station.", "Ändert die Passphrase, die diese Leitstelle öffnet."},
+		actHost:               {"Leaves this interface and opens the one that sets up and manages this host.", "Verlässt diese Oberfläche und öffnet die, die diesen Host einrichtet und verwaltet."},
 	}
 	maps.Copy(notes, controlview.Notes)
 	for _, n := range controlview.SharedNotes {

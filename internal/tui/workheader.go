@@ -269,7 +269,7 @@ func (m *Model) workMarks() []kittui.StatusMark {
 		if n > 1 {
 			text = fmt.Sprintf("%s +%d", text, n-1)
 		}
-		marks = append(marks, kittui.StatusMark{Kind: e.kind, Text: text, Rank: kittui.MarkBeforeBack, Action: actWork})
+		marks = append(marks, kittui.StatusMark{Kind: e.kind, Text: text, Rank: kittui.MarkBeforeNormal, Action: actWork})
 	}
 	return marks
 }
@@ -298,7 +298,6 @@ func (m *Model) workKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		m.area == areaRuns && m.log.open && m.log.view.FilterOpen() {
 		return nil, false
 	}
-	m.notice, m.result, m.keep = "", "", ""
 	return m.openWorkList(), true
 }
 
@@ -317,7 +316,7 @@ func (m *Model) openWorkList() tea.Cmd {
 		lines = append(lines, kittui.DialogLine{Text: e.text, Style: endStyles[e.kind]})
 	}
 	if len(lines) == 0 {
-		m.result = t.Lookup(textWorkNone)
+		m.info(t.Lookup(textWorkNone))
 		return nil
 	}
 	answers := []kittui.Answer{{Action: actNo, Label: textAnswerClose}}
@@ -327,7 +326,7 @@ func (m *Model) openWorkList() tea.Cmd {
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleWork, Question: t.Lookup(textWorkCount, len(items)),
 		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleWork), dialog: dialog,

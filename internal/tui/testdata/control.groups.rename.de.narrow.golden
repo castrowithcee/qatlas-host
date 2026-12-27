@@ -1,14 +1,15 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ verwerfen                             Aktionen • Hilfe 
   Gruppe umbenennen                                     
                                                         
 Der neue Name gilt für jeden Host der Gruppe. Es ändert 
 sich nur die Liste dieser Leitstelle.                   
                                                         
-             ╔═════════════════════════════════════════╗
-> Neuer Name ║ Customers_                              ║
-             ╚═════════════════════════════════════════╝
+             ╔════════════════════════════════════════╗ 
+> Neuer Name ║ Customers_                             ║ 
+             ╚════════════════════════════════════════╝ 
              1 bis 40 Zeichen, keine nicht druckbaren   
              Zeichen.                                   
                                                         
@@ -25,6 +26,5 @@ sich nur die Liste dieser Leitstelle.
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
-[ F4 Aktionen ]                   tab Nächstes Feld  1/3
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

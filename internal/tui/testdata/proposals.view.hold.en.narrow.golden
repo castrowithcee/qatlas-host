@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             v1.2.3
+◆ Qatlas Host  v1.2.3                                                           
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • menu • reload • quit • back                  actions • help 
   stack hold                                                              p-0021
                                                                                 
   from       ana (1001)                                                         
@@ -20,5 +21,4 @@
     The pause was set because: rollback of demo failed (run 20261029T031000Z-   
     0000000a)                                                                   
                                                                                 
-[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
-[ ? help ] [ k actions ]                                              ↑/↓ scroll
+                                                                                

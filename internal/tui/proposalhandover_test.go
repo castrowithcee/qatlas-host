@@ -102,8 +102,8 @@ func TestHandoverImportAsksWhereTheStackGoesAndPassesIt(t *testing.T) {
 		keys []string
 		flag []string
 	}{
-		"default folder": {keys("f2"), nil},
-		"own folder":     {seq(keys("tab"), typed("/srv/shop-new"), keys("f2")), []string{"--folder", "/srv/shop-new"}},
+		"default folder": {keys("ctrl+s"), nil},
+		"own folder":     {seq(keys("tab"), typed("/srv/shop-new"), keys("ctrl+s")), []string{"--folder", "/srv/shop-new"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			m, f := handoverOpen(t, handoverBackend(), hovFirstRow+1)
@@ -132,13 +132,13 @@ func TestHandoverRemoveNeedsTheNameAndTakesTheChoiceOfPorts(t *testing.T) {
 	if strings.Contains(m.render(), "53/udp") {
 		t.Fatal("a port that cannot be closed is offered")
 	}
-	send(m, "x", "f2")
+	send(m, "x", "ctrl+s")
 	if len(f.reqs) != 1 || m.set.form == nil {
 		t.Fatalf("the removal went on with a wrong name: %+v", f.reqs)
 	}
 	f.stderr, f.runErr = "", nil
 	args := []string{"proposal", "approve", "p-0032", "--fingerprint", "fp-p-0032", "--confirm", "--expect-effect", hovEffectFP, "--confirm-stack", "shop", "--output", "json"}
-	send(m, seq(keys("backspace"), typed("shop"), keys("f2"))...)
+	send(m, seq(keys("backspace"), typed("shop"), keys("ctrl+s"))...)
 	showsCommand(t, m, args)
 }
 
@@ -197,7 +197,7 @@ func TestANeedsAdminHandoverOfTheTargetIsEndedWithResolve(t *testing.T) {
 	contains(t, m, "the stack runs rightly on this host")
 	send(m, "enter", "down", "enter")
 	contains(t, m, "nothing of the stack is left on this host")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	args := []string{"stack", "handover", "resolve", hovImportID, "--outcome", "failed", "--confirm", "--output", "json"}
 	showsCommand(t, m, args)
 	f.reports = func([]string) string { return `{"handover":"` + hovImportID + `","stack":"shop","state":"failed"}` }

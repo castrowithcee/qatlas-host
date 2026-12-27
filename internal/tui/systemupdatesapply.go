@@ -70,13 +70,13 @@ func (m *Model) askUpdatesAction(id kittui.ActionID) tea.Cmd {
 		return nil
 	}
 	if p.noList != "" {
-		m.warn(t.Lookup(textUpdNoList, p.noList))
+		m.info(t.Lookup(textUpdNoList, p.noList))
 		return nil
 	}
 	security := id == actUpdatesSecurity
 	list := p.installable(security)
 	if len(list) == 0 {
-		m.warn(t.Lookup(textUpdNothing))
+		m.info(t.Lookup(textUpdNothing))
 		return nil
 	}
 	a := hostAsk{id: hostchange.ActionPackagesUpgrade, live: true, question: t.Lookup(textAskUpdAll),

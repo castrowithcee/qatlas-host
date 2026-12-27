@@ -1,14 +1,15 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
   Gerät hinzufügen                                                                                                      
                                                                                                                         
 Eine neue Leitstelle, auf einem Server oder auf deinem eigenen Rechner, bekommt die Hosts und Gruppen einer schon       
 gekoppelten. Sie behält ihren eigenen Schlüssel, und jeder Host entscheidet selbst, ob er sie zulässt.                  
                                                                                                                         
-                   ╔═══════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Diese Leitstelle ║ ist gekoppelt: neues Gerät vorschlagen                                                          ▾ ║
-                   ╚═══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                   ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Diese Leitstelle ║ ist gekoppelt: neues Gerät vorschlagen                                                         ▾ ║ 
+                   ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                    Zuerst macht das neue Gerät seinen Text, dann macht die gekoppelte Leitstelle daraus die Liste der   
                    Hosts, dann übernimmt das neue Gerät diese Liste.                                                    
                                                                                                                         
@@ -46,5 +47,4 @@ gekoppelten. Sie behält ihren eigenen Schlüssel, und jeder Host entscheidet se
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                 tab Nächstes Feld  1/3
+                                                                                           [ Verwerfen ]  [ speichern ] 

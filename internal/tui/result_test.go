@@ -1,25 +1,29 @@
 package tui
 
 import (
+	"errors"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-func TestResultWithoutDetailsIsAMessageLine(t *testing.T) {
+func TestResultWithoutDetailsIsAToastThatExpires(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toCreds...)
 	send(m, "d", "y")
 	if m.modal != nil {
 		t.Fatal("a result without details opened a dialog")
 	}
-	if m.result == "" || !strings.Contains(m.render(), m.result) {
-		t.Fatalf("the message line lacks the result %q:\n%s", m.result, m.render())
+	if toldResult(m) == "" || !strings.Contains(shown(m), toldResult(m)) {
+		t.Fatalf("the screen lacks the result %q:\n%s", toldResult(m), m.render())
 	}
-	send(m, "down")
-	if m.result != "" {
-		t.Error("a key did not clear the result")
+	text, clock := toldResult(m), m.now
+	m.now = func() time.Time { return clock().Add(time.Minute) }
+	if strings.Contains(flat(m.render()), text) {
+		t.Errorf("the toast still stands after its time:\n%s", m.render())
 	}
 }
 
@@ -42,19 +46,34 @@ func TestResultWithDetailsIsACalmNotice(t *testing.T) {
 	}
 }
 
-func TestFailureStaysBeforeResult(t *testing.T) {
-	m := newSettingsModel(t, settingsBackend())
-	m.failure, m.notice, m.result = "boom", "careful", "done"
-	if got := m.message(); got.Kind != kittui.MessageError {
-		t.Errorf("kind = %v", got.Kind)
+func TestAProblemOfTheRefreshIsToldOnceUntilItIsGone(t *testing.T) {
+	b := demoBackend()
+	m := newTestModel(t, i18n.English, b, wideWidth, 40)
+	b.statusErr = errors.New("no answer")
+	load(t, m)
+	if toldFailure(m) == "" || !strings.Contains(shown(m), "no answer") {
+		t.Fatalf("the failure is not told: %q\n%s", toldFailure(m), m.render())
 	}
-	m.failure = ""
-	if got := m.message(); got.Kind != kittui.MessageWarning {
-		t.Errorf("kind = %v", got.Kind)
+	m.msgs.Drop()
+	if load(t, m); toldFailure(m) != "" {
+		t.Fatalf("the same failure was told again: %q", toldFailure(m))
 	}
-	m.notice = ""
-	if got := m.message(); got.Kind != kittui.MessageResult || got.Text != "done" {
-		t.Errorf("message = %+v", got)
+	b.statusErr = nil
+	load(t, m)
+	b.statusErr = errors.New("no answer")
+	if load(t, m); toldFailure(m) == "" {
+		t.Fatal("a failure that came back was not told")
+	}
+}
+
+func TestAClickClosesTheToastAndNothingElse(t *testing.T) {
+	m, _ := newMouseModel(t)
+	send(m, "a") // the question stands under the toast
+	m.done("invented result")
+	x, y := cellOf(t, m, "invented result")
+	clickAt(m, x, y)
+	if toldResult(m) != "" || m.modal == nil {
+		t.Fatalf("toast %q, question open %v", toldResult(m), m.modal != nil)
 	}
 }
 

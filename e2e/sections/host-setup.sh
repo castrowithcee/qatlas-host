@@ -388,7 +388,7 @@ scenario_host_setup() {
 	hs_start 'sudo qhost setup'
 	tui_wait 'Administrator with SSH key: open' 30
 	tui_has 'Password of root locked: open' || fail "the page does not show the password of root as open: $(tui_screen)"
-	tui_has_action 'p setup file' || fail "the page does not offer the setup file as an action: $(tui_screen)"
+	tui_has_action 'setup file' || fail "the page does not offer the setup file as an action: $(tui_screen)"
 	tui_has 'Or press p and paste a setup file' || fail "the page does not point to the setup file: $(tui_screen)"
 	tui_send Enter
 	tui_wait 'Keys of root' 10
@@ -401,7 +401,7 @@ scenario_host_setup() {
 	tui_type "$hs_pw"
 	tui_send Down
 	tui_send Space
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the user $hs_name?" 10
 	tui_has 'Store the SSH key' || fail "the question does not store the key of root: $(tui_screen)"
 	tui_has "$hs_pw" && fail 'the password is on the screen'
@@ -653,12 +653,13 @@ scenario_host_setup_recipes() {
 		fail 'cannot make the administrator of the profile steps'
 	packages_provide_updates || fail 'cannot refresh the local package source'
 	hs_admin_setup
-	tui_wait_action 'P shipped profile' 60
+	tui_wait_action 'shipped profile' 60
 	tui_send P
 	tui_wait 'Setup from a profile of Qatlas Host' 15
 	# Base secure-base is preselected; the role steps from None to Traefik.
-	tui_send Tab Right
-	tui_send F2
+	tui_send Tab
+	tui_next_choice
+	tui_send C-s
 	tui_wait 'Set up the host from the profiles?' 60
 	tui_has 'What the profiles ask for:' || fail "the overview does not name the profiles: $(tui_screen)"
 	if tui_has 'Setup from a file' || tui_has 'the setup file'; then fail "the overview of a shipped profile speaks of a file: $(tui_screen)"; fi

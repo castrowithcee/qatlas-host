@@ -1,18 +1,17 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Automatic updates run without Qatlas Host, through unattended-upgrades.                                               
   Package list refreshed 2 days ago. Newer updates are not shown.                                                       
   Restart needed for 1 package.                                                                                         
                                                                                                                         
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
-  ──────────────────────────────────────────────────────────────────                                                    
-> libdemo1     1.2.3-1    1.2.4-1    security                                                                           
-  demo-tools   2.0-1      2.╔═ Change the host ════════════════════════════════════════════╗                            
-  demo-server  3.1-2      3.║ ⚠ Install all available updates, as listed below?            ║                            
-                            ║                                                              ║                            
-                            ║ The updates are installed now. This can take several         ║                            
+  ──────────────────────────╔═ Change the host ════════════════════════════════════════ × ═╗                            
+> libdemo1     1.2.3-1    1.║ ⚠ Install all available updates, as listed below?            ║                            
+  demo-tools   2.0-1      2.║                                                              ║                            
+  demo-server  3.1-2      3.║ The updates are installed now. This can take several         ║                            
                             ║ minutes, and the previous versions are not kept, so it       ║                            
                             ║ cannot be undone. Programs that are updated may restart.     ║                            
                             ║ Some updates only take effect after the host restarts, and   ║                            
@@ -27,8 +26,7 @@
                             ║   Dpkg::Options::=--force-confdef -o                         ║                            
                             ║   Dpkg::Options::=--force-confold upgrade                    ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/3
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

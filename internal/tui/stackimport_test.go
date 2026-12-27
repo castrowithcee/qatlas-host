@@ -89,7 +89,7 @@ func stackImportModel(t *testing.T, lang i18n.Lang, b *fakeBackend) (*Model, *fa
 }
 
 func fillImportForm(m *Model, folder string) {
-	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab"), typed(folder), keys("f2"))...)
+	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab"), typed(folder), keys("ctrl+s"))...)
 }
 
 func TestStackImportFormNeedsFileAndPassphrase(t *testing.T) {
@@ -97,11 +97,11 @@ func TestStackImportFormNeedsFileAndPassphrase(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formStackImport {
 		t.Fatalf("the key does not open the form on an empty page:\n%s", m.render())
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if screen := flat(m.render()); m.set.form == nil || strings.Count(screen, "required") < 2 && !strings.Contains(screen, "must") {
 		t.Fatalf("the empty form went on:\n%s", screen)
 	}
-	send(m, seq(typed("relative.tar.age"), keys("tab"), typed("x"), keys("f2"))...)
+	send(m, seq(typed("relative.tar.age"), keys("tab"), typed("x"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal != nil || !strings.Contains(screen, "absolute path") {
 		t.Fatalf("a relative file went on:\n%s", screen)
 	}
@@ -222,11 +222,11 @@ func TestStackImportCancelDropsEverything(t *testing.T) {
 }
 
 func TestGoldenStackImportPreview(t *testing.T) {
-	goldenScreens(t, "stacks.import.preview", 40, importBackend(importPreviewOK(), nil), seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("f2"))...)
+	goldenScreens(t, "stacks.import.preview", 40, importBackend(importPreviewOK(), nil), seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("ctrl+s"))...)
 }
 
 func TestGoldenStackImportBlocked(t *testing.T) {
-	goldenScreens(t, "stacks.import.blocked", 40, importBackend(importBlocked(), nil), seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("f2"))...)
+	goldenScreens(t, "stacks.import.blocked", 40, importBackend(importBlocked(), nil), seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("ctrl+s"))...)
 }
 
 func TestGoldenStackImportForm(t *testing.T) {

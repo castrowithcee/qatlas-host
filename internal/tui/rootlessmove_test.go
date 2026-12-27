@@ -41,7 +41,7 @@ func TestRestoreStackOfARootlessEngineNamesTheEngineAndBothRanges(t *testing.T) 
 	if screen := flat(m.render()); !strings.Contains(screen, "Engine") || !strings.Contains(screen, "automatic") {
 		t.Fatalf("the form has no choice of the engine:\n%s", screen)
 	}
-	send(m, seq(typed("shop"), keys("f2"))...)
+	send(m, seq(typed("shop"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"rootless engine rootless:alice", "0:100000:65536 and the group IDs 0:100000:65536", "/home/alice/stacks/shop/data"} {
 		if m.modal == nil || !strings.Contains(screen, want) {
@@ -60,11 +60,11 @@ func TestRestoreStackOfARootlessEngineNamesTheEngineAndBothRanges(t *testing.T) 
 func TestRestoreStackWithTheNameInSeveralEnginesAsksForTheChoice(t *testing.T) {
 	m, _, engine := rootlessRestoreModel(t, i18n.German, control.StackInfo{Name: "shop", Engine: control.EngineSystem}, control.StackInfo{Name: "shop", Engine: aliceEngine})
 	send(m, "s")
-	send(m, seq(typed("shop"), keys("f2"))...)
+	send(m, seq(typed("shop"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal != nil || m.set.form == nil || !strings.Contains(screen, "Mehrere Engines haben einen Stack shop: rootless:alice, system") {
 		t.Fatalf("no choice was asked for:\n%s", screen)
 	}
-	send(m, seq(keys("right"), keys("right"), keys("f2"))...)
+	send(m, seq(keys("pick:next"), keys("pick:next"), keys("ctrl+s"))...)
 	if m.modal == nil || *engine != aliceEngine {
 		t.Fatalf("the chosen engine %q was not used:\n%s", *engine, m.render())
 	}
@@ -73,8 +73,8 @@ func TestRestoreStackWithTheNameInSeveralEnginesAsksForTheChoice(t *testing.T) {
 func TestStackExportOfARootlessEngineNamesItInTheAction(t *testing.T) {
 	m, f, _ := stackExportModel(t, i18n.English, control.StackMoveCheckResult{Engine: aliceEngine})
 	m.detail.engine = aliceEngine
-	send(m, "f2")
-	send(m, seq(typed(backuptarget.ConfirmPart(exportPassphrase)), keys("f2"))...)
+	send(m, "ctrl+s")
+	send(m, seq(typed(backuptarget.ConfirmPart(exportPassphrase)), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "rootless engine rootless:alice") {
 		t.Fatalf("the question does not name the engine:\n%s", screen)
 	}
@@ -129,7 +129,7 @@ func TestStackImportChoosesTheEngineAndShowsTheBlocksOfTheEngine(t *testing.T) {
 	m, _ := stackImportModel(t, i18n.German, b)
 	m.snap.engines = []string{control.EngineSystem, aliceEngine}
 	send(m, "esc", "Q")
-	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab"), keys("tab"), keys("right"), keys("right"), keys("f2"))...)
+	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab"), keys("tab"), keys("pick:next"), keys("pick:next"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, w := range []string{"Keine Engine dieses Hosts nimmt das Archiv", "deploy-service setup --rootless", "keinen Platz", "/data/db: user ID 70000"} {
 		if !strings.Contains(screen, w) {

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       NAME        GID    MEMBERS                                                                                        
       ──────────────────────────                                                                                        
   ▾ ■ Groups (5)                                                                                                        
@@ -11,19 +12,16 @@
 >     media       1003   cleo                                                                                           
       backup-ops  1004                                                                                                  
   ▾ ■ System groups (8)                                                                                                 
-      root        0      root                                                                                           
-      daemon      1      daemon                                                                                         
-      adm         4         ╔═ Change the host ════════════════════════════════════════════╗                            
-      sudo        27     ada║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║                            
-      users       100       ║   group media.                                               ║                            
-      qhost       998    ada║                                                              ║                            
-      docker      999    ada║ Runs with sudo, goes into the journal and can be undone.     ║                            
-      nogroup     65534  nob║ $ gpasswd -a ada media                                       ║                            
-                            ║ $ gpasswd -a ben media                                       ║                            
-                            ║ $ gpasswd -d cleo media                                      ║                            
+      root        0      roo╔═ Change the host ════════════════════════════════════════ × ═╗                            
+      daemon      1      dae║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║                            
+      adm         4         ║   group media.                                               ║                            
+      sudo        27     ada║                                                              ║                            
+      users       100       ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+      qhost       998    ada║ $ gpasswd -a ada media                                       ║                            
+      docker      999    ada║ $ gpasswd -a ben media                                       ║                            
+      nogroup     65534  nob║ $ gpasswd -d cleo media                                      ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                            4/13
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

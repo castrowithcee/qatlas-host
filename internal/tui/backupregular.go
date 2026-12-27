@@ -125,7 +125,7 @@ func (m *Model) backupSnapshotList() *kittui.List {
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: columns, Keys: listKeys(), Search: kittui.SearchNone, Empty: textBkrSnapEmpty}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	r.list, r.lang, r.hosts = l, m.lang, hosts
@@ -148,7 +148,7 @@ func (m *Model) fillBackupSnapshots() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(s.ID), Cells: cells}
 	}
 	if err := l.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

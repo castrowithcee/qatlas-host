@@ -59,13 +59,13 @@ func processLines(procs []hostchange.Process) []kittui.DialogLine {
 }
 
 // askChain confirms the steps as one question and runs them in order. It reports whether the confirmation is open;
-// a refusal of a step, or of the engine and linger checks, goes to the form f or the message line.
+// a refusal of a step, or of the engine and linger checks, goes to the form f or a message.
 func (m *Model) askChain(question, final string, procs []hostchange.Process, u hostadmin.User, steps []hostAsk, f *settingsForm) bool {
 	refuse := func(text string) bool {
 		if f != nil {
 			f.problem(text, m.text.Lookup(textFormFix))
 		} else {
-			m.failure = m.text.Lookup(kittui.TextError, text)
+			m.fail(text)
 		}
 		return false
 	}
@@ -118,7 +118,7 @@ func deleteSteps(u hostadmin.User, del hostAsk) []hostAsk {
 // with running processes. handled is false where the plain question follows.
 func (m *Model) pickLock(u hostadmin.User) (handled bool, cmd tea.Cmd) {
 	if msg := m.selfGuard(u, textSelfLock, true); msg != "" {
-		m.warn(msg)
+		m.info(msg)
 		return true, nil
 	}
 	if len(m.userProcesses(u)) > 0 {

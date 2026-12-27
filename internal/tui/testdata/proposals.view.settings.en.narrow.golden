@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • show content • menu • reload • quit • back • actions • help 
   stack settings                                                          p-0011
                                                                                 
   from       ana (1001)                                                         
@@ -19,6 +20,5 @@
        + after:  "-c"                                                           
     !! backup.command[2]                                                        
        - before: -                                                              
-       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz
-[ y approve ] [ x reject ] [ esc back ] [ space show content ] [ m menu ]       
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ scroll  18/30
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/30

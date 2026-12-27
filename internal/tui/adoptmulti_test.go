@@ -205,7 +205,7 @@ func TestMultiAsksForTheSourceWhenSeveralCanTakeAProject(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formAdoptMulti || len(f.reqs) != 0 {
 		t.Fatalf("form %+v, runs %d\n%s", m.set.form, len(f.reqs), m.render())
 	}
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	wantCommands(t, m, f, []string{"source", "move", "--into", "/srv/more-example", "--output", "json", "--", foreignDir, multiShop, multiTidy})
 	contains(t, m, "Target source: /srv/more-example")
 }

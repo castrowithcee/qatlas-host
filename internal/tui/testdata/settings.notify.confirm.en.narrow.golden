@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+6 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
+                                         actions • help 
   Settings of the channel                               
                                                         
-              ╭────────────────────────────────────────╮
-  Webhook URL │ (entered, hidden)                      │
-              ╰────────────────────────────────────────╯
-  ╔═ Add a notification channel ═════════════════════╗═╗
-> ║ ⚠ Add the channel deploy-hook (webhook)?         ║ ║
-  ║                                                  ║═╝
-  ║ The service stores the secret parts and never    ║  
-  ║ shows them again.                                ║─╮
-  ║                                                  ║ │
-  ║ [ yes, do it ]  [ enter cancel ]                 ║─╯
-  ║ y yes, do it  n/esc/enter cancel                 ║  
-  ╚══════════════════════════════════════════════════╝  
+              ╭───────────────────────────────────────╮ 
+  ╔═ Add a notification channel ═════════════════ × ═╗│ 
+  ║ ⚠ Add the channel deploy-hook (webhook)?         ║╯ 
+  ║                                                  ║╗ 
+> ║ The service stores the secret parts and never    ║║ 
+  ║ shows them again.                                ║╝ 
+  ║                                                  ║  
+  ║                       > cancel <  [ yes, do it ] ║╮ 
+  ╚══════════════════════════════════════════════════╝│ 
+              ╰───────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ ? help ] [ k actions ]                                
+                                                        
+                                                        
+● not saved yet                    [ discard ]  [ save ]

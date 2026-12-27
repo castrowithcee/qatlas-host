@@ -1,19 +1,18 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Address of the repository to clone                                                                                    
                                                                                                                         
-          ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> SSH URL ║ ssh://git.example.test/ops/stacks.git_                                                                     ║
-          ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+          ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> SSH URL ║ ssh://git.example.test/ops/stacks.git_                                                                    ║ 
+          ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
           user@host:path or ssh://[user@]host[:port]/path                                                               
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Add a stack folder ═════════════════════════════════════════╗                            
+                            ╔═ Add a stack folder ═════════════════════════════════════ × ═╗                            
                             ║ ⚠ Read the host key of the server of                         ║                            
                             ║   ssh://git.example.test/ops/stacks.git?                     ║                            
                             ║                                                              ║                            
@@ -23,8 +22,7 @@
                             ║ $ sudo qhost repo probe --output json --                     ║                            
                             ║   ssh://git.example.test/ops/stacks.git                      ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -36,5 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                  [ discard ]  [ save ] 

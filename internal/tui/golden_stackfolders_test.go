@@ -77,7 +77,7 @@ func TestGoldenStacksKeyNone(t *testing.T) {
 }
 
 func TestGoldenStacksKeyShown(t *testing.T) {
-	goldenScreens(t, "stacks.key.shown", settingsRows, oneFolderBackend, seq(toKey, keys("e", "right", "f2", "y", "enter"))...)
+	goldenScreens(t, "stacks.key.shown", settingsRows, oneFolderBackend, seq(toKey, keys("e", "pick:next", "ctrl+s", "y", "enter"))...)
 }
 
 func TestGoldenStacksKeyForm(t *testing.T) {
@@ -89,7 +89,7 @@ func TestGoldenStacksKeyStoreForm(t *testing.T) {
 }
 
 func TestGoldenStacksKeyStoreProblem(t *testing.T) {
-	goldenScreens(t, "stacks.key.problem", settingsRows, oneFolderBackend, seq(toKey, keys("e", "f2"))...)
+	goldenScreens(t, "stacks.key.problem", settingsRows, oneFolderBackend, seq(toKey, keys("e", "ctrl+s"))...)
 }
 
 func TestGoldenStacksKeyReplaceQuestion(t *testing.T) {
@@ -97,7 +97,7 @@ func TestGoldenStacksKeyReplaceQuestion(t *testing.T) {
 		b := oneFolderBackend()
 		b.key = &control.KeyResult{PublicKey: "ssh-ed25519 AAAAexamplekey qhost", Fingerprint: fingerprint}
 		return b
-	}, seq(toKey, keys("e", "down"), typed(hiddenA), keys("f2"))...)
+	}, seq(toKey, keys("e", "down"), typed(hiddenA), keys("ctrl+s"))...)
 }
 
 func unclearBackend() *fakeBackend { return withUnclear(foldersBackend()) }
@@ -111,5 +111,5 @@ func TestGoldenStacksAddUnclearChoice(t *testing.T) {
 }
 
 func TestGoldenStacksAddUnclearChosen(t *testing.T) {
-	goldenScreens(t, "stacks.add.unclear.chosen", settingsRows, unclearBackend, seq(addKeys(filesDir), keys("c", "space", "f2"))...)
+	goldenScreens(t, "stacks.add.unclear.chosen", settingsRows, unclearBackend, seq(addKeys(filesDir), keys("c", "space", "ctrl+s"))...)
 }

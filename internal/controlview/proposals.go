@@ -124,6 +124,9 @@ func (m *View) takeList(msg ctlPropListMsg) {
 
 func (msg ctlSentMsg) applyTo(m *View) {
 	t, host := m.Text(), kittui.Escape(msg.host)
+	if msg.err == nil {
+		m.Settle("ctl.send:" + msg.host)
+	}
 	title, note := textCtlSentTitle, textCtlSentNote
 	if msg.withdrawn {
 		title, note = textCtlWithdrawnTitle, textCtlWithdrawnNote
@@ -135,7 +138,7 @@ func (msg ctlSentMsg) applyTo(m *View) {
 			return
 		}
 		why, _ := m.ctlFailure(msg.err)
-		m.Warn(t.Lookup(textCtlFailTitle, host) + " " + why)
+		m.WarnAbout("ctl.send:"+msg.host, t.Lookup(textCtlFailTitle, host)+" "+why)
 		return
 	}
 	m.props.sending = false

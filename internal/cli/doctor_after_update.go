@@ -45,7 +45,7 @@ func warnAfterUpdate(ctx context.Context, stderr io.Writer, skip ...string) {
 	}
 	next := "Run 'sudo qhost doctor' for the causes"
 	if repair {
-		next += ", then 'sudo qhost doctor --fix' to repair what it can"
+		next += "; it repairs what it can after a question"
 	}
 	_, _ = fmt.Fprintf(stderr, "warning: the doctor found problems on the host after the update (%s).\n%s.\n", strings.Join(errs, ", "), next)
 }

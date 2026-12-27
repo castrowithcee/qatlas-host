@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.              
       ────────────────────────────────────────────────────────────────────────────────────────────────────              
   ▾ ■ eigener Stack demo-stack (2)                                                                                      
@@ -10,12 +11,10 @@
   ▾ ■ einzelne Container (1)                                                                                            
 >     example-cache      ok        example.invalid/cache:7    45s       0          -                                    
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
-      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
-      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0          -                                    
-  ▾ ■ fremdes Projekt wiki [╔═ restart ════════════════════════════════════════════════════╗                            
-      wiki-app-1         Neu║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
-                            ║   (restart)?                                                 ║                            
-                            ║                                                              ║                            
+      legacy-blog-db-1   ges╔═ restart ════════════════════════════════════════════════ × ═╗                            
+      legacy-blog-web-1  ok ║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
+  ▾ ■ fremdes Projekt wiki [║   (restart)?                                                 ║                            
+      wiki-app-1         Neu║                                                              ║                            
                             ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            
                             ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║                            
                             ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║                            
@@ -24,8 +23,7 @@
                             ║ $ sudo qhost container restart --yes --output json --        ║                            
                             ║   feedfacecafe                                               ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           3/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

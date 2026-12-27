@@ -46,7 +46,7 @@ func TestDiagnoseNamesTheIncompleteParts(t *testing.T) {
 	b.diagCall = func(_ context.Context, _ string, _, _ any) error { return errors.New("service is down") }
 	m := openServiceLog(t, b)
 	send(m, "D")
-	if !strings.Contains(m.render(), "parts have a problem") {
+	if !strings.Contains(shown(m), "parts have a problem") {
 		t.Fatalf("screen %s", m.render())
 	}
 }

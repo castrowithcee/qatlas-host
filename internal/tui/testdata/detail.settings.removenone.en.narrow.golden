@@ -1,8 +1,9 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ log • update • back to before update • clear settings • back    actions • help 
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -13,12 +14,11 @@
 │ APP_VERSION  example/app                                                     │
 │   1.4.2 -> 1.5.0  update available                                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────────────────────────────────────────────────╮
-│ No containers of this stack. Deploying it creates them.                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-warning: The stack demo-stack has no settings. It is already deploy only.       
-Nothing was removed.                                                            
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
-[ G check registries ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]         
+╭─ Containers ─────────────────────╭──────────────────────────────────────────╮╮
+│ No containers of this stack. Depl│ ● The stack demo-stack has no settings.  ││
+╰──────────────────────────────────│   It is already deploy only. Nothing was │╯
+╭─ Changelog ──────────────────────│   removed.                               │╮
+│ APP_VERSION  1.4.2 -> 1.5.0      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
+│   source example/app             ╰──────────────────────────────────────────╯│
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/68

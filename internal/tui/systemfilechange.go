@@ -74,7 +74,7 @@ func (m *Model) pageFolderAction(id kittui.ActionID) (tea.Cmd, bool) {
 	case act == nil:
 		return nil, false
 	case m.sys.busy:
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil, true
 	}
 	return act(), true
@@ -130,7 +130,7 @@ func (m *Model) fileChange(v *fileView, a kittui.FileAction) (cmd tea.Cmd, ok bo
 		return nil, true
 	}
 	if refusal := m.fileChangeRefusal(v, t, a.Action); refusal != "" {
-		m.warn(refusal)
+		m.info(refusal)
 		return nil, true
 	}
 	switch a.Action {
@@ -278,7 +278,7 @@ func (m *Model) fileNewAsk(target string, folder bool) hostAsk {
 func (m *Model) askFileRemove(v *fileView, t fileTarget) {
 	a, problem := m.sizedAsk(v, t, hostchange.ActionFileRemove, "")
 	if problem != "" {
-		m.warn(problem)
+		m.info(problem)
 		return
 	}
 	a.danger = true

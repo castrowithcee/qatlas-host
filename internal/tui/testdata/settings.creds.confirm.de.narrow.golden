@@ -1,24 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   Zugangsdaten setzen                                   
                                                         
-                    ╭──────────────────────────────────╮
-  Zugangsdaten      │ Registry-Login                 ▾ │
-  ╔═ Zugangsdaten setzen ════════════════════════════╗─╯
-  ║ ⚠ Die Zugangsdaten                               ║─╮
-  ║   registry.registry.example.test-5000 speichern? ║ │
-  ║                                                  ║─╯
-  ║ Der Dienst speichert den Wert und zeigt ihn nie  ║─╮
-  ║ wieder. Zugangsdaten gleichen Namens werden      ║ │
-  ║ ersetzt.                                         ║─╯
-  ║                                                  ║═╗
-> ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ ║
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║═╝
-  ╚══════════════════════════════════════════════════╝  
+  ╔═ Zugangsdaten setzen ════════════════════════ × ═╗╮ 
+  ║ ⚠ Die Zugangsdaten                               ║│ 
+  ║   registry.registry.example.test-5000 speichern? ║╯ 
+  ║                                                  ║╮ 
+  ║ Der Dienst speichert den Wert und zeigt ihn nie  ║│ 
+  ║ wieder. Zugangsdaten gleichen Namens werden      ║╯ 
+  ║ ersetzt.                                         ║╮ 
+  ║                                                  ║│ 
+  ║                 > abbrechen <  [ ja, ausführen ] ║╯ 
+  ╚══════════════════════════════════════════════════╝╗ 
+> Token             ║ ••••••••••••••••••••••••_       ║ 
+                    ╚═════════════════════════════════╝ 
+                    verborgen: das Registry-Token oder  
                     das GitHub-Token                    
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ ? Hilfe ] [ k Aktionen ]                              
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

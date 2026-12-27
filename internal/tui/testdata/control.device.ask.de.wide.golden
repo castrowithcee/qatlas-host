@@ -1,16 +1,15 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU         
-      ─────────────────────────────────────────────────────────────────────────────────────────────────────────         
-  ▾ ■ Customers (1)                                                                                                     
->     web.example.org      e╔═ Gerät den Hosts vorschlagen ════════════════════════════════╗gbar  v1.4.0   12 %         
-  ▾ ■ Family (1)            ║ ⚠ Das Gerät laptop mit der Rolle lesen vorschlagen? Hosts,   ║                            
-      db.example.org:2222  n║   die den Vorschlag bekommen: 2.                             ║gbar  -           -         
-  ▾ ■ Ohne Gruppe (1)       ║                                                              ║                            
-      new.example.org      n║ Ein Vorschlag gibt keinen Zugang: Ein Admin jedes Hosts      ║gbar  -           -         
-                            ║ entscheidet dort. Danach erscheint die Liste der Hosts, mit  ║                            
-                            ║ Adressen, Host-Schlüsseln und Gruppen und ohne Geheimnis.    ║                            
+      ──────────────────────╔═ Gerät den Hosts vorschlagen ════════════════════════════ × ═╗───────────────────         
+  ▾ ■ Customers (1)         ║ ⚠ Das Gerät laptop mit der Rolle lesen vorschlagen? Hosts,   ║                            
+>     web.example.org      e║   die den Vorschlag bekommen: 2.                             ║gbar  v1.4.0   12 %         
+  ▾ ■ Family (1)            ║                                                              ║                            
+      db.example.org:2222  n║ Ein Vorschlag gibt keinen Zugang: Ein Admin jedes Hosts      ║gbar  -           -         
+  ▾ ■ Ohne Gruppe (1)       ║ entscheidet dort. Danach erscheint die Liste der Hosts, mit  ║                            
+      new.example.org      n║ Adressen, Host-Schlüsseln und Gruppen und ohne Geheimnis.    ║gbar  -           -         
                             ║ Berechtigungen und verwahrte Backup-Schlüssel dieser         ║                            
                             ║ Leitstelle gehen nicht mit.                                  ║                            
                             ║ Schlüssel des Geräts:                                        ║                            
@@ -41,10 +40,11 @@
                             ║ $ sudo qhost control device propose --stdin --output json    ║                            
                             ║   --role=read --confirm                                      ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
   Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.   
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/3

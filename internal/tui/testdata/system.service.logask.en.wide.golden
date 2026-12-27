@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
 ╭─ demo-web.service ───────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Description: Demo web server                                                                                         │
 │ State: running (systemd: active, running)                                                                            │
@@ -12,9 +13,7 @@
 │ Reading the log...                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Read as root ═══════════════════════════════════════════════╗                            
+                            ╔═ Read as root ═══════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Only root may read the log of demo-web.service. Read it    ║                            
                             ║   with sudo?                                                 ║                            
                             ║                                                              ║                            
@@ -22,8 +21,7 @@
                             ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                             ║   demo-web.service                                           ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

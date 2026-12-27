@@ -114,8 +114,8 @@ func TestChangesPageTicksWholeGroupsThatAreReady(t *testing.T) {
 	markChange(t, m, "wiki")
 	send(m, "space")
 	wantTicked(t, m, "shop, shop-worker")
-	if !strings.Contains(m.notice, "wiki cannot be ticked: run under way") {
-		t.Fatalf("notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "wiki cannot be ticked: run under way") {
+		t.Fatalf("notice %q", toldNotice(m))
 	}
 	markChange(t, m, "")
 	send(m, "space")
@@ -151,8 +151,8 @@ func TestChangesPageKeepsATickWhileTheStateIsTheSame(t *testing.T) {
 	// A refresh of the service reads the page again too.
 	drain(m, m.reload())
 	wantTicked(t, m, "shop, shop-worker")
-	if !strings.Contains(m.notice, "no longer ticked: demo-stack, mail-relay") {
-		t.Fatalf("notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "no longer ticked: demo-stack, mail-relay") {
+		t.Fatalf("notice %q", toldNotice(m))
 	}
 }
 
@@ -251,8 +251,8 @@ func TestWaysToTheChangesPage(t *testing.T) {
 	held, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
 	send(held, "+")
 	onPage(t, held)
-	if held.modal != nil || !strings.Contains(held.notice, "demo-stack cannot be ticked: does not load") {
-		t.Fatalf("a stack that is not ready: notice %q", held.notice)
+	if held.modal != nil || !strings.Contains(toldNotice(held), "demo-stack cannot be ticked: does not load") {
+		t.Fatalf("a stack that is not ready: notice %q", toldNotice(held))
 	}
 	send(held, "go:stacks")
 	onFolder(t, held, stackDir)

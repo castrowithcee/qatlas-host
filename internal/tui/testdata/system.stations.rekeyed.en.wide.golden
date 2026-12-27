@@ -1,13 +1,12 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
   ────────────────────────────────────────────────────────────────────────────────────────────────────                  
-> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
-  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  no         never                                
-                            ╔═ Host ═══════════════════════════════════════════════════════╗                            
-                            ║ Key replaced                                                 ║                            
+> office   read     SHA256:A╔═ Host ═══════════════════════════════════════════════════ × ═╗8 09:30:00                  
+  lab      propose  SHA256:Z║ Key replaced                                                 ║                            
                             ║                                                              ║                            
                             ║ The new key is on 1 of 3 coupled hosts.                      ║                            
                             ║                                                              ║                            
@@ -30,11 +29,12 @@
                             ║ replace it too. Then remove this control station on every    ║                            
                             ║ coupled host and pair again with a new token from each.      ║                            
                             ║                                                              ║                            
-                            ║ [ enter close ]                                              ║                            
-                            ║ n/esc/enter close                                            ║                            
+                            ║                                                    > close < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/2
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

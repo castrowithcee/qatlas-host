@@ -64,11 +64,7 @@ func (m *Model) noteRevert(read bool) {
 	} else if o.At.After(now) {
 		text = m.text.Lookup(textRevertNotice, o.At.In(m.loc).Format(lastRunLayout))
 	}
-	text = m.text.Lookup(kittui.TextWarning, text)
-	if m.notice != "" {
-		text = m.notice + " " + text
-	}
-	m.notice = text
+	m.join(kittui.MessageWarning, m.text.Lookup(kittui.TextWarning, text))
 }
 
 // revertLeft is the time to the deadline in words, rounded up to a minute; empty once the deadline passed.
@@ -181,7 +177,7 @@ func (m *Model) runRevertConfirm(id string) tea.Cmd {
 		if err != nil {
 			m.hostFailed(out, err, true)
 		} else {
-			m.result = m.text.Lookup(textRevertDone)
+			m.done(m.text.Lookup(textRevertDone))
 		}
 		return tea.Batch(m.readRevert(), m.refreshGuide())
 	})

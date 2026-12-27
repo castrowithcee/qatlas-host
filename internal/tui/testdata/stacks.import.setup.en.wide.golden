@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Does the stack demo-stack go on, into the folder /srv/demo-stack, once you have read what it may do on this host?   
                                                                                                                         
   Nothing was changed so far. Anyone can make an archive, and its stack runs with the rights its files ask for. Read    
@@ -57,4 +58,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                              ↑/↓ scroll

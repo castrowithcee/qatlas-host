@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
-────────────────────────────────────────────────────────────────────────────────
-  Automa╔═ Host ändern ════════════════════════════════════════════════╗        
-  Paketl║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║        
-  Neusta║   mit Neustart, wenn ein Update ihn braucht?                 ║        
+◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗hop 0:42
+  Übersi║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║ment +1›
+  ‹+1 Gr║   mit Neustart, wenn ein Update ihn braucht?                 ║ Dienste
+────────║                                                              ║────────
+        ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║• Hilfe 
+  Automa║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║        
+  Paketl║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║        
+  Neusta║ steht im Journal und lässt sich rückgängig machen.           ║        
+        ║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates ▐║        
+  PAKET ║ des Hosts“ des Zeitplans.                                   ▐║        
+  ──────║ Qatlas Host schreibt drei eigene Dateien. Dateien des       ▐║────    
+> libdem║ Systems, etwa die Einstellungen des Pakets, bleiben         ▐║        
+  demo-t║ unverändert:                                                ▐║        
+  demo-s║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▕║eilt    
+        ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║        
+        ║   f                                                         ▕║        
+        ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║        
+        ║   onf                                                       ▕║        
+        ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▕║        
+        ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▕║        
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
         ║                                                              ║        
-  PAKET ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║        
-  ──────║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║────    
-> libdem║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║        
-  demo-t║ steht im Journal und lässt sich rückgängig machen.           ║        
-  demo-s║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates  ║eilt    
-        ║ des Hosts“ des Zeitplans.                                    ║        
-        ║ Qatlas Host schreibt drei eigene Dateien. Dateien des        ║        
-        ║ Systems, etwa die Einstellungen des Pakets, bleiben          ║        
-        ║ unverändert:                                                 ║        
-        ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-        ║ Zeilen 1-6 von 34                                            ║        
-        ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen  ↑/↓ Scrollen          ║        
+        ║                              > abbrechen <  [!ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
-[ ? Hilfe ] [ k Aktionen ]                                                   1/3

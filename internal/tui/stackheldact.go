@@ -40,7 +40,7 @@ func (m *Model) askAdmit(all bool) tea.Cmd {
 	}
 	stacks, args := v.tickedHeld(), control.AdmitStacksArgs{Source: v.res.Source}
 	if !all && len(stacks) == 0 {
-		m.warn(t.Lookup(textHeldTickOne))
+		m.info(t.Lookup(textHeldTickOne))
 		return nil
 	}
 	argv := []string{"stack", "admit", "--source", v.res.Source, "--yes", "--output", "json"}
@@ -128,7 +128,7 @@ func (a admitted) finish(m *Model, done func(string, ...string)) tea.Cmd {
 type heldChanged struct{}
 
 func (heldChanged) finish(m *Model, _ func(string, ...string)) tea.Cmd {
-	m.warn(m.text.Lookup(textHeldOther))
+	m.info(m.text.Lookup(textHeldOther))
 	_ = m.sf.held.list.SetTicked(nil)
 	return tea.Batch(m.readHeld(), m.reloadNow())
 }
@@ -141,7 +141,7 @@ func (m *Model) readLimits(engine string, args control.StackLimitsShowArgs, then
 		return nil
 	}
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	ctx := m.engineCtx(engine)

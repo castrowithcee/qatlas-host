@@ -61,16 +61,17 @@ bt_attach_form() {
 	tui_send n
 	tui_wait 'New backup target' 10
 	tui_type e2e-local
-	tui_send Down Down Down Right
+	tui_send Down Down Down
+	tui_next_choice
 	tui_wait 'use an existing one' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Backup target e2e-local' 10
 	tui_type "$bt_local"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Key of the repository of e2e-local' 10
 	tui_type "$1"
 	tui_has "$1" && fail "the form shows the key that was typed: $(tui_screen)"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'the regular backup is' 15
 	tui_has 'qhost-backup-e2e-local-adopt' || fail "the question does not show that the repository is opened: $(tui_screen)"
 	tui_send y
@@ -165,16 +166,16 @@ scenario_backup_target_tui() {
 	tui_send n
 	tui_wait 'New backup target' 10
 	tui_type e2e-local
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Backup target e2e-local' 10
 	tui_type "$bt_local"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Key of the backups of e2e-local' 15
 	tui_wait 'Last group' 10
 	bt_key=$(bt_key_on_screen)
 	[ -n "$bt_key" ] || fail "the form shows no key of the backups: $(tui_screen)"
 	tui_type 0000
-	tui_send F2
+	tui_send C-s
 	tui_wait 'This is not the last group' 10
 	bt_nothing_set_up e2e-local
 	if docker exec "$host" test -e "$bt_list"; then fail 'a wrong last group wrote the list of targets'; fi
@@ -183,7 +184,7 @@ scenario_backup_target_tui() {
 	step 'the right last group asks with the commands, sudo -v asks for the password and the target is set up; the key leaves the screen'
 	tui_clear
 	tui_type "${bt_key##*-}"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Set up the backup target e2e-local' 15
 	tui_has 'systemd-creds encrypt' || fail "the question does not show the commands: $(tui_screen)"
 	tui_has "$bt_key" && fail "the question shows the key: $(tui_screen)"

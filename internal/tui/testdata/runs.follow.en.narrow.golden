@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ save log • search • follow • back       actions • help 
   web-shop            running  20261030T150000Z-0000000b
   step check                                            
   info compose file is valid                            
@@ -9,6 +10,5 @@
   info backup 20261030T150001Z-0123abcd, 48.0 MiB       
   step deploy                                           
   info pull example/shop:5.2.0                          
-[ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-6 of 6
-[ A save log ] [ / search ] [ L follow ] [ T period ]   
-[ esc back ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        
+[ following ]  [ search ]                 lines 1-6 of 6

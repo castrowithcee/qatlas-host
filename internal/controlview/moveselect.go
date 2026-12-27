@@ -130,13 +130,13 @@ func (m *View) chooseTarget() tea.Cmd {
 	ticked := u.tickedStacks()
 	switch {
 	case !ok:
-		m.Warn(m.Text().Lookup(textCtlGone))
+		m.Note(m.Text().Lookup(textCtlGone))
 	case m.hostRefusal(h) != "":
-		m.Warn(m.hostRefusal(h))
+		m.Note(m.hostRefusal(h))
 	case len(ticked) == 0:
-		m.Warn(m.Text().Lookup(textMoveTickOne))
+		m.Note(m.Text().Lookup(textMoveTickOne))
 	case len(ticked) > control.MaxMoveStacks:
-		m.Warn(m.Text().Lookup(textMoveTooMany, control.MaxMoveStacks))
+		m.Note(m.Text().Lookup(textMoveTooMany, control.MaxMoveStacks))
 	default:
 		u.ticked = ticked
 		m.showTarget(u)

@@ -1,20 +1,20 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-  [ ] mail-relay   3.1      ╔═ pin ════════════════════════════════════════════════════════╗        none                
-  [ ] old-tool     -        ║ ⚠ Pin demo-stack?                                            ║        none                
-  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ The maintenance window and update leave the image versions   ║00      none                
-  [ ] wiki         1.41.0   ║ of the stack as they are until you unpin it.                 ║        2 warnings          
-                            ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+      ──────────────────────╔═ pin ════════════════════════════════════════════════════ × ═╗──────────────────          
+> [ ] demo-stack   1.4.2    ║ ⚠ Pin demo-stack?                                            ║        1 warning           
+  [ ] mail-relay   3.1      ║                                                              ║        none                
+  [ ] old-tool     -        ║ The maintenance window and update leave the image versions   ║        none                
+  [ ] photo-album  2.0.1    ║ of the stack as they are until you unpin it.                 ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║                                   > cancel <  [ yes, do it ] ║        2 warnings          
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

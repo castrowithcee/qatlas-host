@@ -1,22 +1,23 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ choose • discard                        actions • help 
   Install or set up a recipe                            
                                                         
 Proposes to install a software recipe, or to set up the 
 one that is installed on the host.                      
                                                         
-                    ╔══════════════════════════════════╗
-> Recipe            ║ argus                          ▾ ║
-                    ╚══════════════════════════════════╝
+                    ╔═════════════════════════════════╗ 
+> Recipe            ║ argus                         ▾ ║ 
+                    ╚═════════════════════════════════╝ 
                     Only recipes that can be installed  
                     or set up from here are offered.    
-                    ╭──────────────────────────────────╮
-  Action            │ install                        ▾ │
-                    ╰──────────────────────────────────╯
-                    ╭──────────────────────────────────╮
-  Reason (optional) │ empty                            │
-                    ╰──────────────────────────────────╯
+                    ╭─────────────────────────────────╮ 
+  Action            │ install                       ▾ │ 
+                    ╰─────────────────────────────────╯ 
+                    ╭─────────────────────────────────╮ 
+  Reason (optional) │ empty                           │ 
+                    ╰─────────────────────────────────╯ 
                                                         
                                                         
                                                         
@@ -25,6 +26,5 @@ one that is installed on the host.
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] 
-[ k actions ]   tab next field  shift+tab previous field
+                                                        
+● not saved yet                    [ discard ]  [ save ]

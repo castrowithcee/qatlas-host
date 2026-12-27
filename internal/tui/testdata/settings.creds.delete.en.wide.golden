@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   NAME                STORED                                                                                            
   ────────────────────────────────────                                                                                  
 > registry.docker.io  2026-10-30 09:00                                                                                  
-  github.com          2026-10-29 09:00                                                                                  
-                                                                                                                        
-                            ╔═ Credentials ════════════════════════════════════════════════╗                            
+  github.com          2026-1╔═ Credentials ════════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Delete the credential registry.docker.io?                  ║                            
                             ║                                                              ║                            
                             ║ Without it Qatlas Host queries this service without login.   ║                            
                             ║ The value cannot be recovered.                               ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [!yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/2
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

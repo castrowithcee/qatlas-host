@@ -1,8 +1,9 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   ▸Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ add • edit • remove • move up • move down • done                actions • help 
   Backup command                                                                
   The program and its arguments, in order. K and J move the entry.              
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ n add ] [ e edit ] [ d remove ] [ K move up ] [ J move down ] [ esc done ]    
-[ ? help ] [ k actions ]                                                        
+                                                                                

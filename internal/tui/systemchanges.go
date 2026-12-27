@@ -132,7 +132,7 @@ func (m *Model) fillJournal() {
 			SearchText: e.Action})
 	}
 	if err := j.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -204,7 +204,7 @@ func (m *Model) askUndo() tea.Cmd {
 	}
 	t := m.text
 	if m.sys.busy {
-		m.warn(t.Lookup(textActionBusy))
+		m.info(t.Lookup(textActionBusy))
 		return nil
 	}
 	if !e.undoable() {

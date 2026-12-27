@@ -1,14 +1,15 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
   (Targets)  Regular backup   Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
+ add target • keep keys • check • snapshots • show key • back    actions • help 
                                                                                 
   Some control stations have no copy of a backup key yet.                       
                                                                                 
-  NAME     KIND    TOOL    REPOSITORY     LOGIN     KEYS KEPT BY                
-  ──────────────────────────────────────────────────────────────────────────────
-> disk     folder  restic  /mnt/backup/…  none      kept by office, open for lab
-  offsite  SFTP    restic  sftp:u100@19…  password  kept by office, lab         
+  NAME     KIND    TOOL    REPOSITORY    LOGIN     KEYS KEPT BY                 
+  ───────────────────────────────────────────────────────────────────────────── 
+> disk     folder  restic  /mnt/backup…  none      kept by office, open for lab 
+  offsite  SFTP    restic  sftp:u100@1…  password  kept by office, lab          
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ n add target ] [ v keep keys ] [ t check ] [ b snapshots ] [ s show key ]     
-[ d remove ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]      
+                                                                                

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Port ändern • überspringen • Einrichtungsdatei • Profil von Qatlas Host • Menü • Neu laden • Zurück • Aktionen • Hilfe 
 ╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
 │ Anmeldung mit dem Schlüssel getestet: erledigt                                                                       │
@@ -28,5 +29,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter Port ändern ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von Qatlas Host ] [ esc Zurück ] [ m Menü ] 
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                
+                                                                                                                        

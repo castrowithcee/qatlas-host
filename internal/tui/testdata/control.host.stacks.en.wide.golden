@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ group • way • show keys • move stacks • menu • reload • quit • back                                     actions • help 
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -55,6 +56,5 @@
 ╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
 │ on that host and invite it again.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ g group ] [ o way ] [ s show keys ] [ v move stacks ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]      
-[ k actions ]                                                                                          ↑/↓ scroll  55/60
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   54/60

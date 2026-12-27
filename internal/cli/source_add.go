@@ -66,7 +66,7 @@ const sourceAddLong = "add inspects the folder like 'source inspect', shows the 
 	"container_file_t (semanage fcontext), which containers confined by SELinux need for the folders they bind,\n" +
 	"and restorecon -R relabels it where its labels differ; a label with a private category, as the option Z of a\n" +
 	"bind mount gives it, stays, the mode of SELinux never changes, and a failure there is a warning that 'sudo qhost\n" +
-	"doctor --fix' repairs. The folder is then added\n" +
+	"doctor' repairs. The folder is then added\n" +
 	"to the systemd drop-in and the service restarts once. --yes does not confirm a server's host key: that\n" +
 	"takes the terminal or --fingerprint. Run it with sudo.\n" +
 	"--engine names the Docker engine the folder belongs to: system (the default) or rootless:<user>, for a\n" +

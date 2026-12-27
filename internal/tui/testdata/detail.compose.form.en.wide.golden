@@ -1,16 +1,17 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   Backup   ▸Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ edit • discard                                                                                          actions • help 
   Compose files of a stack                                                                                              
                                                                                                                         
   Compose files of the stack demo-stack. Update rules, backup and check stay as they are.                               
                                                                                                                         
-        ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Files ║ compose.yaml, compose.prod.yaml                                                                              ║
-        ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder. Empty uses the files Compose finds itself                         
+         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+ > Files ║ compose.yaml, compose.prod.yaml                                                                            ║ 
+         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+         in merge order, relative to the stack folder. Empty uses the files Compose finds itself                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter edit ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]             tab next field  shift+tab previous field
+                                                                                                  [ discard ]  [ save ] 

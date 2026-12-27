@@ -185,10 +185,10 @@ func (m *Model) adoptHints() []kittui.Hint {
 func (m *Model) beginAdopt(src foreignSource) tea.Cmd {
 	switch {
 	case m.busy() || m.settingsBusy():
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	case m.folders == nil && m.euid() == 0:
-		m.warn(m.text.Lookup(textFoldersNone))
+		m.info(m.text.Lookup(textFoldersNone))
 		return nil
 	}
 	if p, bad := adoptRejection(src, nil); bad {

@@ -95,7 +95,7 @@ func demoProfileHosts() *fakeHosts {
 }
 
 // profileToPreview leads from Control to the look at the second shipped profile for the marked host and the group Family.
-var profileToPreview = []string{"F", "home", "down", "space", "enter", "down", "enter", "f2"}
+var profileToPreview = []string{"F", "home", "down", "space", "enter", "down", "enter", "ctrl+s"}
 
 // profileSendCases are the pages, the form and the question of a profile to send.
 func profileSendCases() []screenCase {
@@ -166,9 +166,9 @@ func TestSendAProfileFromTheViewOfAHostAndItsRepository(t *testing.T) {
 	if m.set.form != nil {
 		t.Fatal("a file that does not fit opened the form")
 	}
-	send(m, "up", "enter", "f2")
+	send(m, "up", "enter", "ctrl+s")
 	contains(t, m, "Choose the layer the profile is for.")
-	send(m, seq(keys("right", "right", "down"), typed("tidy k"), keys("f2"))...)
+	send(m, seq(keys("pick:next", "pick:next", "down"), typed("tidy k"), keys("ctrl+s"))...)
 	contains(t, m, "Send roles/web.yaml", "Reason", "tidy k", "- tmux")
 	lists := h.lists
 	send(m, "enter", "y")
@@ -199,7 +199,7 @@ func TestAProfileFromAFileIsCheckedBeforeAnyHostIsAsked(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			h := demoProfileHosts()
-			m := movesModel(t, i18n.English, h, wideWidth, 60, seq(keys("F", "enter", "end", "enter"), typed(tc.path), keys("down", "right", "f2"))...)
+			m := movesModel(t, i18n.English, h, wideWidth, 60, seq(keys("F", "enter", "end", "enter"), typed(tc.path), keys("down", "pick:next", "ctrl+s"))...)
 			containsFlat(t, m, "This profile is not sent", tc.want)
 			send(m, "enter", "R", "enter")
 			if len(h.profiles.asked)+len(h.profiles.sent) != 0 || m.modal != nil {
@@ -225,7 +225,7 @@ func TestEveryStateOfAProfileOnAHostHasItsWords(t *testing.T) {
 	} {
 		h := demoProfileHosts()
 		h.profiles.before = map[string]control.ProfileHost{"web.example.org": answer}
-		m := movesModel(t, i18n.English, h, wideWidth, 60, "F", "enter", "enter", "f2")
+		m := movesModel(t, i18n.English, h, wideWidth, 60, "F", "enter", "enter", "ctrl+s")
 		containsFlat(t, m, want)
 		send(m, "enter")
 		if asks := m.modal != nil; asks != (answer.State == control.ProfileHostReady) {
@@ -253,6 +253,21 @@ func TestTheResultOfAProfileComesAfterItsPageWasLeft(t *testing.T) {
 	send(m, "esc")
 	drain(m, cmd)
 	contains(t, m, "Hosts that have the proposal: 3 of 3.")
+	if left := m.msgs.Inbox.Entries(); len(left) != 0 {
+		t.Fatalf("a complete result stays in the messages: %v", left)
+	}
+}
+
+func TestAProfileThatDidNotReachEveryHostStaysInTheMessages(t *testing.T) {
+	h := demoProfileHosts()
+	h.profiles.after = map[string]control.ProfileHost{"far.example.org": {State: control.ProfileHostFailed}}
+	m := movesModel(t, i18n.English, h, wideWidth, 60, seq(profileToPreview, keys("enter"))...)
+	cmd := pressKey(m, "y")
+	send(m, "esc")
+	drain(m, cmd)
+	if left := m.msgs.Inbox.Entries(); len(left) != 1 || !strings.Contains(left[0].Title, "Hosts that have the proposal: 2 of 3.") {
+		t.Fatalf("the messages hold %v", left)
+	}
 }
 
 func TestTheTextOfAProfileScrollsWithKeysAndWheel(t *testing.T) {

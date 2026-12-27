@@ -57,11 +57,11 @@ func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 func TestResumeIsOnlyForAStackPausedAfterRollback(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	if strings.Contains(m.render(), "g resume") {
+	if strings.Contains(shown(m), "resume") {
 		t.Error("resume is offered for a stack that is not paused after a rollback")
 	}
 	send(m, "g")
-	if m.modal != nil || !strings.Contains(m.render(), "demo-stack is neither paused after a rollback nor halted in its repair") {
+	if m.modal != nil || !strings.Contains(shown(m), "demo-stack is neither paused after a rollback nor halted in its repair") {
 		t.Fatalf("resume was not refused:\n%s", m.render())
 	}
 	// A ticked stack that is not paused refuses the whole action, whatever the cursor is on.
@@ -69,7 +69,7 @@ func TestResumeIsOnlyForAStackPausedAfterRollback(t *testing.T) {
 	if m.modal != nil || len(b.actions()) != 0 {
 		t.Fatal("resume went ahead with a stack that is not paused after a rollback")
 	}
-	if !strings.Contains(m.render(), "g resume") {
+	if !strings.Contains(shown(m), "resume") {
 		t.Error("resume is not offered for the stack paused after a rollback")
 	}
 }
@@ -84,7 +84,7 @@ func TestResumeReleasesAHaltedRepair(t *testing.T) {
 	}
 	m := newActionModel(t, b)
 	send(m, "down")
-	if !strings.Contains(m.render(), "g resume") {
+	if !strings.Contains(shown(m), "resume") {
 		t.Errorf("resume is not offered for the stack with a halted repair:\n%s", m.render())
 	}
 	send(m, "g")
@@ -130,7 +130,7 @@ func TestUpdateShowsWhatChangesAndTheChangelogBeforeConfirming(t *testing.T) {
 	}
 	drain(m, cmd)
 	screen = m.render()
-	for _, want := range []string{"Spring release", "Adds a dark theme.", "faster start", "y yes, do it"} {
+	for _, want := range []string{"Spring release", "Adds a dark theme.", "faster start", "yes, do it"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("preview misses %q:\n%s", want, screen)
 		}
@@ -158,7 +158,7 @@ func TestUpdatePreviewFlagsANewerMajorAndWorksWithoutChangelog(t *testing.T) {
 	if b.called("changelog") != 0 {
 		t.Error("the changelog was read for a stack without an update")
 	}
-	if !strings.Contains(screen, "y yes") {
+	if !strings.Contains(screen, "yes") {
 		t.Errorf("nothing to read, yet no yes answer:\n%s", screen)
 	}
 }
@@ -307,7 +307,7 @@ func TestASecondActionIsRefusedWhileOneRuns(t *testing.T) {
 		if m.modal != nil {
 			t.Fatalf("%s opened a question while an action runs", key)
 		}
-		if !strings.Contains(m.render(), "Another action is still running") {
+		if !strings.Contains(shown(m), "Another action is still running") {
 			t.Errorf("%s: no refusal shown:\n%s", key, m.render())
 		}
 	}
@@ -394,7 +394,7 @@ func TestDeployJumpsToTheLogOfTheRun(t *testing.T) {
 	m := newActionModel(t, b)
 	send(m, "a", "y")
 	screen := m.render()
-	for _, want := range []string{"run " + run + " started at commit " + commitB[:12], "l show log"} {
+	for _, want := range []string{"run " + run + " started at commit " + commitB[:12], "show log"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("summary misses %q:\n%s", want, screen)
 		}
@@ -403,7 +403,7 @@ func TestDeployJumpsToTheLogOfTheRun(t *testing.T) {
 	if m.area != areaRuns || !m.log.open || m.log.row.id != run {
 		t.Fatalf("area %s, log open %v, run %q", m.area, m.log.open, m.log.row.id)
 	}
-	if !strings.Contains(m.render(), "compose file is valid") {
+	if !strings.Contains(shown(m), "compose file is valid") {
 		t.Errorf("the log is not shown:\n%s", m.render())
 	}
 }
@@ -633,7 +633,7 @@ func TestRestartOfAStoppedStackIsRefusedBeforeAsking(t *testing.T) {
 	b := stoppedBackend()
 	m := newActionModel(t, b)
 	send(m, "space", "down", "space", "ctrl+r")
-	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(m.render(), "mail-relay is stopped, so restart does not apply") {
+	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(shown(m), "mail-relay is stopped, so restart does not apply") {
 		t.Fatalf("restart was not refused:\n%s", m.render())
 	}
 }

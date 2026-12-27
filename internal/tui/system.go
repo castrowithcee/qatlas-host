@@ -270,7 +270,7 @@ func (m *Model) fillSystem() {
 		},
 	} {
 		if err := step(); err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 	}

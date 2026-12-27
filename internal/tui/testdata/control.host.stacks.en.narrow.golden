@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ group • way • show keys • back          actions • help 
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -55,6 +56,5 @@
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backup keys ────────────────────────────────────────╮
-│ This host is of an older version and does not offer  │
-[ g group ] [ o way ] [ s show keys ] [ v move stacks ] 
-[ esc back ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────
+                                                   54/66

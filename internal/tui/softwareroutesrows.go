@@ -110,7 +110,7 @@ func (m *Model) fillRoutes() {
 			{Title: textColRtCert, Optional: true}, {Title: textColRtState, Tone: tone}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textRtEmpty},
 			m.keys.Page(onRoutes), t)
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		p.list, p.lang, p.tones = l, m.lang, tones
@@ -121,7 +121,7 @@ func (m *Model) fillRoutes() {
 		items = append(items, kittui.ListItem{ID: r.id, Cells: m.routeCells(r)})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if marked != "" {

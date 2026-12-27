@@ -133,9 +133,9 @@ func newTUICommand() *cobra.Command {
 			"Monitoring > Logs shows the system log of the host: a summary of the errors and warnings per service with\n" +
 			"explanations of known patterns, and all entries with filters (see qhost help host-tui). Only root may read it,\n" +
 			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +
-			"The mouse works too: click a tab, a key in the header or footer, or a row, and turn the wheel to scroll.\n" +
-			"A click does what the key does, so every action still asks first. The mouse is on by default; with it\n" +
-			"on, hold Shift to select text. Settings > General switches it off.\n\n" +
+			"The actions of a page stand in the action bar at the top; its buttons name no key, and k opens the overview of\n" +
+			"actions with their keys. The mouse works too: click a tab, an action or a button, or a row, and turn the wheel\n" +
+			"to scroll. A click does what the key does, so every action still asks first. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
 			"A small icon stands before the product name and before each area on the tab line. Settings > General\n" +
 			"chooses them under Icons: unicode (the default), nerdfont (needs a Nerd Font patched terminal font) or\n" +
 			"none. A terminal without Unicode shows no icons.\n\n" +
@@ -149,7 +149,7 @@ func newTUICommand() *cobra.Command {
 			"running, or refuses the channel is no failure: the Deployment pages say\n" +
 			"which of the three it is, and Host and Settings stay usable. With y after a question the interface can set it up\n" +
 			"(O; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, O opens the findings of the doctor on the deploy service instead.\n" +
-			"The command :doctor opens the findings of every check of qhost doctor on every page; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log in Host names why the service does not answer.\n" +
+			"The command :doctor opens the findings of every check of qhost doctor on every page; the repair action in the bar at the top repairs the marked finding after a question with its plan, through sudo qhost doctor without root, and R checks again. The service log in Host names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
 			"the defaults. Change them in Settings > General (theme, start area, language, icons and mouse)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
@@ -191,7 +191,7 @@ func openInterface(c *cobra.Command) error {
 func interfaceOptions(backend tui.Backend, in, out *os.File) (tui.Options, error) {
 	hostChannel := tui.NewHostChannel(hostEndpoint())
 	opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-		HostLog: hostChannel, HostStations: hostChannel, StationGrants: stationgate.System(), HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostProfiles: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1", RestorePending: restorePending}
+		HostLog: hostChannel, HostStations: hostChannel, StationGrants: stationgate.System(), HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostProfiles: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: noReleaseCheck(), RestorePending: restorePending}
 	if hostEnv.euid() == 0 {
 		opts.ProfileRoot = profileAsRoot{}
 	}

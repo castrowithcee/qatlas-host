@@ -179,14 +179,14 @@ func (m *Model) newGuideList(spec kittui.ListSpec) *kittui.List {
 	}
 	l, err := kittui.NewList(spec, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	return l
 }
 
 func (m *Model) setGuideItems(l *kittui.List, items []kittui.ListItem) {
 	if err := l.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.bk.guide.step.list, m.bk.guide.step.lang = l, m.lang
@@ -231,7 +231,7 @@ func (m *Model) fillGuideEntries() {
 	rank := map[string]int{guideGroupHere: 1, guideGroupNot: 2}
 	slices.SortStableFunc(groups, func(a, b kittui.ListGroup) int { return rank[a.Key] - rank[b.Key] })
 	if err := l.SetGroups(groups); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.setGuideItems(l, items)

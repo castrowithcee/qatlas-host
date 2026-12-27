@@ -128,10 +128,11 @@ func (m *Model) reloadAssess() tea.Cmd {
 		done: func(r sudoRun) tea.Cmd {
 			var rep assess.Report
 			if r.decode(&rep) && !rep.CheckedAt.IsZero() {
+				m.msgs.Settle("read.assess")
 				m.sec.as.rep, m.sec.as.read = rep, true
 				m.fillAssess()
 			} else {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("read.assess", r.problem)
 			}
 			return nil
 		}})
@@ -188,7 +189,7 @@ func (m *Model) fillAssess() {
 	if s.list == nil || s.lang != m.lang {
 		l, err := m.newAssessList()
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		s.list, s.lang = l, m.lang
@@ -213,7 +214,7 @@ func (m *Model) fillAssess() {
 	}
 	for _, step := range []func() error{func() error { return s.list.SetItems(items) }, func() error { return s.list.SetGroups(groups) }} {
 		if err := step(); err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 	}

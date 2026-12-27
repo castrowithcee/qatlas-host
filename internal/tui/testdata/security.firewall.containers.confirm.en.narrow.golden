@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host[Security]Backups Monitoring Software Network Deployment Settings
->  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
-   ▸Rules and ports   Blocked addresses                                         
-────────────────────────────────────────────────────────────────────────────────
-╭─ Firew╔═ Change the host ════════════════════════════════════════════╗───────╮
-│ Firewa║ ⚠ Let ufw decide for the ports of containers too? Every port ║       │
-│ Who le║   that Docker publishes now is opened in ufw with the reason ║       │
-│ Rules:║   "published by Docker", and Qatlas Host writes rules for    ║       │
-│ Docker║   the chain DOCKER-USER into the files of ufw and reloads    ║       │
-│ Firewa║   ufw. Ports that containers publish later stay closed until ║ ufw   │
-╰───────║   you open them.                                             ║───────╯
-  Docker║                                                              ║ does   
-  not pr║ Runs with sudo, goes into the journal and can be undone.     ║ublish  
-  now is║ $ ufw allow '<port>/<protocol>' comment 'published by        ║ stops  
-  workin║   Docker'                                                    ║ a      
-  contai║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║ishes   
-  later ║   < <content>                                                ║.       
-╭─ Ports║ lines 1-4 of 7                                               ║─── 2 ─╮
-│ 22/tcp║                                                              ║       │
-│ 8080/t║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
-╰───────║ y yes, with sudo  n/esc/enter cancel  ↑/↓ scroll             ║───────╯
-        ╚══════════════════════════════════════════════════════════════╝        
-[ ? help ] [ k actions ]                                                        
+>  Asses╔═ Change the host ════════════════════════════════════════ × ═╗        
+   ▸Rule║ ⚠ Let ufw decide for the ports of containers too? Every port ║        
+────────║   that Docker publishes now is opened in ufw with the reason ║────────
+        ║   "published by Docker", and Qatlas Host writes rules for    ║ • help 
+╭─ Firew║   the chain DOCKER-USER into the files of ufw and reloads    ║───────╮
+│ Firewa║   ufw. Ports that containers publish later stay closed until ║       │
+│ Who le║   you open them.                                             ║       │
+│ Rules:║                                                              ║       │
+│ Docker║ Runs with sudo, goes into the journal and can be undone.     ║       │
+│ Firewa║ $ ufw allow '<port>/<protocol>' comment 'published by        ║ ufw   │
+╰───────║   Docker'                                                    ║───────╯
+  Docker║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║ does   
+  not pr║   < <content>                                                ║ublish  
+  now is║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║ stops  
+  workin║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║ a      
+  contai║ $ ufw reload                                                 ║ishes   
+  later ║                                                              ║.       
+╭─ Ports║                               > cancel <  [ yes, with sudo ] ║─── 2 ─╮
+│ 22/tcp╚══════════════════════════════════════════════════════════════╝       │
+│ 8080/tcp  0.0.0.0         container web (docker)  let through                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                

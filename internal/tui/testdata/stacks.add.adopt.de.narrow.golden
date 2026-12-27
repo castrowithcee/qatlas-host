@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • weiter                    Aktionen • Hilfe 
   ⚠ Den Klon /srv/clone-example mit der Adresse         
     ssh://git.example.test/ops/stacks.git übernehmen?   
                                                         
@@ -19,6 +20,5 @@
                                                         
   Stacks (1)                                            
     wiki (Ordner wiki)                                  
-      funktioniert: deploy                              
-[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ]      
-[ k Aktionen ]                       ↑/↓ Scrollen  18/26
+────────────────────────────────────────────────────────
+                                                   17/26

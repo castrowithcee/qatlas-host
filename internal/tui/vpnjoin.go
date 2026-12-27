@@ -93,6 +93,6 @@ func (m *Model) copyInvitation(name string) tea.Cmd {
 
 // copied hands text to the clipboard through the terminal.
 func (m *Model) copied(text string) tea.Cmd {
-	m.result = m.text.Lookup(kittui.TextCopyHandedOver)
+	m.done(m.text.Lookup(kittui.TextCopyHandedOver))
 	return tea.SetClipboard(text)
 }

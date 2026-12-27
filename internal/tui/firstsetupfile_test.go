@@ -48,7 +48,7 @@ func zeroed(b []byte) bool { return len(b) > 0 && bytes.Count(b, []byte{0}) == l
 // fsFileLeaks fails where the password shows on the screen, in a message or on a command line.
 func fsFileLeaks(t *testing.T, m *Model, f *fakeRoot, password string) {
 	t.Helper()
-	noLeak(t, m.render()+m.failure+m.result, password)
+	noLeak(t, m.render()+toldFailure(m)+toldResult(m), password)
 	for _, r := range f.reqs {
 		noLeak(t, strings.Join(r.Args, " "), password)
 	}
@@ -128,6 +128,18 @@ func TestSetupFileEachPasteNeedsItsOwnConfirmationAndListsWhatStaysOpen(t *testi
 	pasteFile(t, m, data)
 	if m.modal == nil || len(applyActions(f)) != 2 {
 		t.Fatalf("a third file ran without a question: %q", applyActions(f))
+	}
+}
+
+func TestSetupFileReadTakesBackTheMessageOfTheFailedOne(t *testing.T) {
+	m, _ := setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: withAdmin(freshHost()), login: 22})
+	pasteFile(t, m, []byte("admin: ["))
+	if len(m.msgs.Inbox.Entries()) != 1 {
+		t.Fatalf("the failed reading left %v", m.msgs.Inbox.Entries())
+	}
+	pasteFile(t, m, setupFile(t, fileAdminNo, fileSSH))
+	if left := m.msgs.Inbox.Entries(); len(left) != 0 || m.modal == nil {
+		t.Fatalf("the read file left %v:\n%s", left, m.render())
 	}
 }
 
@@ -255,7 +267,7 @@ func TestSetupFromAShippedProfileIsOfferedOnlyOnceAnAdministratorExists(t *testi
 		t.Fatalf("a profile is offered without an administrator:\n%s", m.render())
 	}
 	m, _ = setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: openBasics(securedHost(22))})
-	lacks(t, "page", flat(m.render()), "P shipped profile")
+	lacks(t, "page", shown(m), "shipped profile")
 }
 
 func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(t *testing.T) {
@@ -267,11 +279,11 @@ func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(
 	}
 	lacks(t, "form", flat(m.render()), "Setup from a profile of Qatlas Host", "Base", "Role")
 	// The base is preselected, and the first step of the role is Traefik.
-	send(m, "tab", "right")
+	send(m, "tab", "pick:next")
 	if form := flat(m.render()); !strings.Contains(form, "Role Web host with Docker and Traefik") {
 		t.Fatalf("the first step of the role is not Traefik:\n%s", form)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	lacks(t, "overview", screen, "Setup from a profile of Qatlas Host", "Set up the host from the profiles?", "What the profiles ask for:",
 		"- firewall: runs", "- recipes: runs", "Turn on the firewall")

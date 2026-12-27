@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -11,24 +12,24 @@
 │ Version                  v1.4.0                                                                                      │
 │ CPU                      12 %                                                                                        │
 │ Kerne                    4                                                                                           │
-│ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
-│ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
-│ Swap                     0╔═ Einstellungen eines Rezepts ════════════════════════════════╗                           │
-│ Alarme                   2║ ⚠ Das Rezept caddy auf web.example.org jetzt einstellen?     ║                           │
-│ Letztes Backup           2║                                                              ║                           │
-│ Offene Updates           7║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                           │
-│ Neustart nötig           j║ Es wird genau einmal gesendet.                               ║                           │
-│ Paketliste aktualisiert  2║ acme-email: leer                                             ║                           │
-╰───────────────────────────║ Diese Werte ersetzen jede Einstellung auf dem Host, was auch ║───────────────────────────╯
-╭─ Dateisysteme ────────────║ immer dort gerade gilt. Geheimnisse bleiben, wie sie sind.   ║───────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  4║ Es braucht 80/tcp, 443/tcp offen auf dem Host. Kein Port     ║                           │
-╰───────────────────────────║ wird geöffnet.                                               ║───────────────────────────╯
-╭─ Alarme: Speicher voll, le║ $ sudo qhost control propose recipe caddy acme-email=        ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║   --configure --host=web.example.org --confirm --output json ║                           │
-│ 2026-10-27 22:15:00  demo ║                                                              ║                           │
-╰───────────────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╯
-╭─ Stacks ──────────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╮
-│ shop  gestört             ╚══════════════════════════════════════════════════════════════╝                           │
+│ Last 1/5/15 min          0╔═ Einstellungen eines Rezepts ════════════════════════════ × ═╗                           │
+│ Speicher                 2║ ⚠ Das Rezept caddy auf web.example.org jetzt einstellen?     ║                           │
+│ Swap                     0║                                                              ║                           │
+│ Alarme                   2║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                           │
+│ Letztes Backup           2║ Es wird genau einmal gesendet.                               ║                           │
+│ Offene Updates           7║ acme-email: leer                                             ║                           │
+│ Neustart nötig           j║ Diese Werte ersetzen jede Einstellung auf dem Host, was auch ║                           │
+│ Paketliste aktualisiert  2║ immer dort gerade gilt. Geheimnisse bleiben, wie sie sind.   ║                           │
+╰───────────────────────────║ Es braucht 80/tcp, 443/tcp offen auf dem Host. Kein Port     ║───────────────────────────╯
+╭─ Dateisysteme ────────────║ wird geöffnet.                                               ║───────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  4║ $ sudo qhost control propose recipe caddy acme-email=        ║                           │
+╰───────────────────────────║   --configure --host=web.example.org --confirm --output json ║───────────────────────────╯
+╭─ Alarme: Speicher voll, le║                                                              ║───────────────────────────╮
+│ 2026-10-28 03:40:00  worke║                              > abbrechen <  [ ja, mit sudo ] ║                           │
+│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ shop  gestört                                                                                                        │
 │   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2, letzter Lauf: failed 10-28 03:05                                  │
 │ web  läuft                                                                                                           │
 │   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28 03:05                                                              │
@@ -39,6 +40,5 @@
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
-│ Über qrelay                             -                                                                            │
-│ Zuletzt genutzter Weg                   -                                                                            │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         40/89
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   38/89

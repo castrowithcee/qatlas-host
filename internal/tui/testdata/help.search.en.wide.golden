@@ -1,14 +1,14 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
-      ────────────────╔═ Help ═══════════════════════════════════════════════════════════════════╗────────────          
-> [ ] demo-stack   1.4║ backup_                                                                  ║  1 warning           
-  [ ] mail-relay   3.1║ ▸ Stack detail › [Backup] of a stack                                     ║  none                
-  [ ] old-tool     -  ║   [Backup] of a stack                                                    ║  none                
-  [ ] photo-album  2.0║                                                                          ║  1 error             
-  [ ] web-shop     5.2║ enter choose  esc back                                      ↑ up  ↓ down ║  none                
-  [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝  2 warnings          
+ (Stacks)Changes Runs ╔═ Help ═══════════════════════════════════════════════════════════════ × ═╗ Backups Limits       
+──────────────────────║ backup_                                                                  ║──────────────────────
+ details              ║ ▸ Stack detail › [Backup] of a stack                                    ▐║       actions • help 
+      STACK        CUR║   [Backup] of a stack                                                   ▕║  FINDINGS            
+      ────────────────║                                                                         ▕║────────────          
+> [ ] demo-stack   1.4║   Stack detail › Restore a [backup]                                     ▕║  1 warning           
+  [ ] mail-relay   3.1║   Restore a [backup]                                                    ▕║  none                
+  [ ] old-tool     -  ║                                                                          ║  none                
+  [ ] photo-album  2.0║ enter choose  esc back                                                   ║  1 error             
+  [ ] web-shop     5.2╚══════════════════════════════════════════════════════════════════════════╝  none                
+  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
                                                                                                                         
-[ enter details ] [ F9 help ] [ F4 actions ]                                                                         1/6

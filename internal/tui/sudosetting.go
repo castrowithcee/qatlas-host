@@ -69,7 +69,7 @@ func (m *Model) askSettingSudo(c settingChange) {
 		lines = dialogLines(c.details)
 	}
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	var gen int

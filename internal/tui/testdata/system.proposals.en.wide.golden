@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ approve • reject • details • search • tick • menu • reload • quit • back                                actions • help 
       PROPOSAL  KIND         FROM  REASON                                     SUBMITTED    EXPIRES      STATE           
       ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
 > [ ] h-0001    host change  ben   Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  open            
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y approve ] [ x reject ] [ enter details ] [ / search ] [ space tick ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]
-[ ? help ] [ k actions ]                                                                                             1/4
+                                                                                                                        

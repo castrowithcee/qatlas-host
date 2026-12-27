@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ───────────────────────────────────────────────────────────────────────────────────────────────────────       
-> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                                abgerufen 2026-10-30 14:30       
-      [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployt   1 Warnung                        
-      [ ] mail-relay        ╔═ Stack-Ordner ═══════════════════════════════════════════════╗                            
-      [ ] old-tool          ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt abrufen?        ║                            
-      [ ] photo-album       ║                                                              ║ler                         
-      [ ] web-shop          ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie bleibt       ║                            
-      [ ] wiki              ║ unverändert.                                                 ║nungen                      
-                            ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
-                            ║   json                                                       ║                            
+> ▾ [ ] ■ /srv/stacks-exampl╔═ Stack-Ordner ═══════════════════════════════════════════ × ═╗ufen 2026-10-30 14:30       
+      [ ] demo-stack        ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt abrufen?        ║nung                        
+      [ ] mail-relay        ║                                                              ║                            
+      [ ] old-tool          ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie bleibt       ║                            
+      [ ] photo-album       ║ unverändert.                                                 ║ler                         
+      [ ] web-shop          ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
+      [ ] wiki              ║   json                                                       ║nungen                      
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git                                                                       │
 │ letzter Abruf: Fr 2026-10-30 14:30                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/6

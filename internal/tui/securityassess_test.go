@@ -113,12 +113,12 @@ func TestAssessFixAsksWithTheExactCommandAndReadsAgain(t *testing.T) {
 
 func TestAssessAcceptNeedsAReasonAndAsksWithTheCommand(t *testing.T) {
 	m, f, _ := assessModel(t, i18n.English, 0, asRootJSON, asRootJSON)
-	send(m, seq(keys("y"), keys("f2"))...)
-	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "a reason is required") {
+	send(m, seq(keys("y"), keys("ctrl+s"))...)
+	if s := shown(m); m.modal != nil || !strings.Contains(s, "a reason is required") {
 		t.Fatalf("an empty reason was not refused at the field:\n%s", s)
 	}
-	send(m, seq(typed("demo host sits behind a VPN"), keys("f2"))...)
-	s := flat(m.render())
+	send(m, seq(typed("demo host sits behind a VPN"), keys("ctrl+s"))...)
+	s := shown(m)
 	for _, w := range []string{"Accept the finding SSH login with a password? Reason: demo host sits behind a VPN", "/etc/qhost/security.json"} {
 		if m.modal == nil || !strings.Contains(s, w) {
 			t.Fatalf("question lacks %q:\n%s", w, s)
@@ -137,7 +137,7 @@ func TestAssessFixWithAReasonOpensTheFormFirst(t *testing.T) {
 	if m.set.form == nil {
 		t.Fatalf("no form:\n%s", m.render())
 	}
-	send(m, seq(typed("demo blog"), keys("f2"))...)
+	send(m, seq(typed("demo blog"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Reason to save: demo blog") {
 		t.Fatalf("no question with the reason:\n%s", s)
 	}

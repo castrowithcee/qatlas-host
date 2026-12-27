@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Usage)  Logs   Alerts                                                                                                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ period • history setting • previous value • next value • menu • reload • quit • back                    actions • help 
  [CPU] Load  Memory  Swap  Disk  GPU  Network                                                                           
   Live [1 hour] 24 hours  7 days                                                                                        
     History is off or unreadable. Open its setting.                                                                     
@@ -22,7 +23,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                   ⣤    
+                                                                                                                        
+                                                                                                                   ⣿    
                                                                                                                    ⣿    
                                                                                                                    ⣿    
                                                                                                                    ⣿    
@@ -36,5 +38,3 @@
                                                                                                                    ⣿    
     -7 min                                                                                                       now    
                                                                                                                         
-[ W period ] [ enter history setting ] [ ← previous value ] [ → next value ] [ esc back ] [ m menu ] [ R reload ]       
-[ q quit ] [ ? help ] [ k actions ]                                                                                     

@@ -103,7 +103,7 @@ func (m *Model) planHost(a hostAsk) (hostPlanned, string) {
 }
 
 // askHost plans the change and shows its confirmation; a refused plan goes to the form that asked, or to the
-// message line. It reports whether the confirmation is open.
+// toast. It reports whether the confirmation is open.
 func (m *Model) askHost(a hostAsk, f *settingsForm) bool {
 	p, refusal := m.planHost(a)
 	if refusal != "" {
@@ -111,7 +111,7 @@ func (m *Model) askHost(a hostAsk, f *settingsForm) bool {
 		if f != nil {
 			f.problem(refusal, m.text.Lookup(textFormFix))
 		} else {
-			m.failure = m.text.Lookup(kittui.TextError, refusal)
+			m.fail(refusal)
 		}
 		return false
 	}
@@ -171,7 +171,7 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 		if drop != nil {
 			drop()
 		}
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes, drop: drop}
@@ -333,7 +333,7 @@ func (m *Model) hostNotice(title string, details []kittui.DialogLine) {
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleHostResult, Question: title, Notice: true, Details: details,
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleHostResult), dialog: dialog}

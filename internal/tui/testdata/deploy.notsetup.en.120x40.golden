@@ -2,6 +2,7 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ set up deploy service • menu • reload • quit                                                            actions • help 
   The deploy service is not set up yet. O sets it up.                                                                   
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ O set up deploy service ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                 

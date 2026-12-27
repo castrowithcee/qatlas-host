@@ -55,9 +55,9 @@ func TestHostChannelIsAddedAndRemovedThroughTheHost(t *testing.T) {
 	send(m, toHostNotify...)
 	send(m, "n")
 	send(m, typed("chat")...)
-	send(m, "down", "right", "f2") // slack
+	send(m, "down", "pick:next", "ctrl+s") // slack
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.adds) != 1 || !slices.Contains(b.engineLog, "notifyadd:chat@host") {
 		t.Fatalf("adds %+v, log %v", b.adds, b.engineLog)
 	}
@@ -110,7 +110,7 @@ func TestHostChannelsPageShowsAndChangesTheReport(t *testing.T) {
 	contains(t, m, "REPORT", "daily")
 	send(m, "e", "down", "down") // events, then the report
 	contains(t, m, "Security report", "security-alert")
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	if len(b.sets) != 1 || b.sets[0].Report != control.NotifyReportWeekly || b.sets[0].Name != "host-hook" {
 		t.Fatalf("sets = %+v", b.sets)
 	}
@@ -120,7 +120,7 @@ func TestHostChannelReportStaysUnsetWhenNotChanged(t *testing.T) {
 	b := hostChannelBackend()
 	m := newSettingsModel(t, b)
 	send(m, toHostNotify...)
-	send(m, "e", "down", "space", "f2", "y")
+	send(m, "e", "space", "ctrl+s", "y")
 	if len(b.sets) != 1 || b.sets[0].Report != "" {
 		t.Fatalf("sets = %+v", b.sets)
 	}
@@ -132,10 +132,10 @@ func TestNewHostChannelGetsAWeeklyReportAndInstanceChannelsHaveNone(t *testing.T
 	send(m, toHostNotify...)
 	send(m, "n")
 	send(m, typed("chat")...)
-	send(m, "down", "right", "f2") // slack
+	send(m, "down", "pick:next", "ctrl+s") // slack
 	contains(t, m, "Security report")
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.adds) != 1 || b.adds[0].Report != control.NotifyReportWeekly {
 		t.Fatalf("adds = %+v", b.adds)
 	}
@@ -143,7 +143,7 @@ func TestNewHostChannelGetsAWeeklyReportAndInstanceChannelsHaveNone(t *testing.T
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("chat")...)
-	send(m, "down", "right", "f2")
+	send(m, "down", "pick:next", "ctrl+s")
 	if strings.Contains(m.render(), "Security report") {
 		t.Fatalf("a channel of a deploy service has a report:\n%s", m.render())
 	}

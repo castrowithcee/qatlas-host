@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
   [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Overview  (Proposals (3))                                                                                            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ approve • reject • filter • details • search • tick • menu • reload • quit • back                       actions • help 
   The deploy service rootless:alice does not answer, its proposals are missing: no answer                               
                                                                                                                         
       AREA                 KIND                FROM  REASON                                     EXPIRES      STATE      
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y approve ] [ x reject ] [ f filter ] [ enter details ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]  
-[ space tick ] [ ? help ] [ k actions ]                                                                              1/5
+                                                                                                                        

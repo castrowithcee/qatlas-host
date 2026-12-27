@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • continue                                                                                       actions • help 
   ⚠ Export the stack shop for the host host-b? Read the whole effect below.                                             
                                                                                                                         
   The stack stands still from the export until it runs on the other host or the handover ends. All of it goes into the  
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                                ↑/↓ scroll

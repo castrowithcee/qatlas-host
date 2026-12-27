@@ -18,6 +18,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	kit "github.com/castrowithcee/qatlas-kit/auditlog"
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -264,6 +265,25 @@ func TestAnEntryThatCannotBeWrittenIsTriedAgainAndToldOnlyThen(t *testing.T) {
 	round()
 	if open, err := h.Records.Open(); err != nil || len(open) != 0 || len(audit.entries) != 1 {
 		t.Fatalf("open %+v, %v, entries %v", open, err, audit.entries)
+	}
+}
+
+// retentionAudit writes every entry and cannot remove an expired day file.
+type retentionAudit struct{ entries int }
+
+func (r *retentionAudit) Append(auditlog.Fields) error {
+	r.entries++
+	return &kit.RetentionError{Err: errors.New("permission denied")}
+}
+
+func TestAnEntryIsWrittenOnceWhenOnlyOldDayFilesStay(t *testing.T) {
+	audit := &retentionAudit{}
+	o := newStationOrders(Config{}, &server{log: slog.New(slog.DiscardHandler), audit: audit, now: time.Now, drift: &profileWatch{}})
+	out := stationrun.Outcome{Number: "0123456789abcdef", Station: "office", State: control.StationOrderFailed}
+	o.settle(t.Context(), out)
+	o.settle(t.Context(), out)
+	if audit.entries != 1 {
+		t.Fatalf("%d entries for one outcome", audit.entries)
 	}
 }
 

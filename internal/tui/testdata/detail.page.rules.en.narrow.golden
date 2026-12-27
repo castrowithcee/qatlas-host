@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 >  Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ previous page • next page • update rules • backup • back        actions • help 
   Update rules of a stack                                                       
                                                                                 
   Rules of the stack demo-stack. Backup, check and compose files stay as they   
   are.                                                                          
                                                                                 
-                         ╭─────────────────────────────────────────────────────╮
-  Mode                   │ automatic                                         ▾ │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────╮
-  Ceiling                │ patch                                             ▾ │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────╮
-  Major jump             │ direct                                            ▾ │
-                         ╰─────────────────────────────────────────────────────╯
-  …                                                                             
+                          ╭───────────────────────────────────────────────────╮▐
+   Mode                   │ automatic                                       ▾ │▐
+                          ╰───────────────────────────────────────────────────╯▐
+                          ╭───────────────────────────────────────────────────╮▕
+   Ceiling                │ patch                                           ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Major jump             │ direct                                          ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                                                                               ▕
+                                                                               ▕
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ ← previous page ] [ → next page ] [ e update rules ] [ b backup ]             
-[ p compose ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     
+                                                                                

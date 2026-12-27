@@ -1,15 +1,16 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
    Rezepte  (Routen)                                                            
 ────────────────────────────────────────────────────────────────────────────────
-  DOMAIN              ZIEL                      ZERTIFIKAT         STAND        
-  ──────────────────────────────────────────────────────────────────────────────
-  app.example.org     Dienst web von Stack sh…  vom Proxy erzeugt               
-  blog.example.org    Dienst web von Stack bl…  Let's Encrypt      ersetzt      
-  blog.example.org    Labels von blog/web                          aktiv        
-  files.example.org   Labels von files/web                         nicht prüfbar
-> legacy.example.org  Labels von legacy/web                        nicht aktiv  
-  wiki.example.org    Labels von wiki/web                          aktiv        
+ Route anlegen • Route stattdessen • Menü • Zurück             Aktionen • Hilfe 
+  DOMAIN              ZIEL                     ZERTIFIKAT         STAND         
+  ───────────────────────────────────────────────────────────────────────────── 
+  app.example.org     Dienst web von Stack s…  vom Proxy erzeugt                
+  blog.example.org    Dienst web von Stack b…  Let's Encrypt      ersetzt       
+  blog.example.org    Labels von blog/web                         aktiv         
+  files.example.org   Labels von files/web                        nicht prüfbar 
+> legacy.example.org  Labels von legacy/web                       nicht aktiv   
+  wiki.example.org    Labels von wiki/web                         aktiv         
                                                                                 
                                                                                 
 ╭─ legacy.example.org ─────────────────────────────────────────────────────────╮
@@ -19,6 +20,5 @@
 │ Du kannst stattdessen eine Route in Qatlas Host anlegen.                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   the stacks could not be read: no answer                                       
-                                                                                
-[ n Route anlegen ] [ enter Route stattdessen ] [ esc Zurück ] [ m Menü ]       
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                        
+  Routen aus Labels stammen von den Stacks und Containern selbst, und Qatlas    
+  Host lässt sie in Ruhe.                                                       

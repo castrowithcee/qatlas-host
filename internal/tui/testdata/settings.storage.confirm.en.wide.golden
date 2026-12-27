@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
    General   Schedule   Host channels  (Storage)  Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                                              
-  ─────────────────────────────────────────────────────────────────────────                                             
-> Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule                                               
-  Host           Host change╔═ Clean up stored data ═══════════════════════════════════════╗                            
-  Deploy system  Action log ║ ⚠ Delete everything that is older than its retention in      ║                            
-  Deploy system  Run history║   every store, and give the space back?                      ║                            
-                            ║                                                              ║                            
-                            ║ Only expired data goes, and it is gone for good. A store     ║                            
+  ──────────────────────────╔═ Clean up stored data ═══════════════════════════════════ × ═╗                            
+> Host           Usage histo║ ⚠ Delete everything that is older than its retention in      ║                            
+  Host           Host change║   every store, and give the space back?                      ║                            
+  Deploy system  Action log ║                                                              ║                            
+  Deploy system  Run history║ Only expired data goes, and it is gone for good. A store     ║                            
                             ║ with no retention keeps all it has. Backups of a stack keep  ║                            
                             ║ following the rules of their stack.                          ║                            
                             ║ $ sudo qhost storage clean --yes --output json               ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/4
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

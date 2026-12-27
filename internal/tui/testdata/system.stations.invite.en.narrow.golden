@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Invite a control station                                                      
                                                                                 
 A token lets one other machine become a control station of this host: it may    
 then ask questions over SSH, as far as the role you choose allows. Nothing      
 happens until you confirm with sudo. The token is shown once.                   
                                                                                 
-                       ╔═══════════════════════════════════════════════════════╗
-> Station id           ║ _                                                     ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       The name the station gets here: lower-case letters,      
-                       digits and dashes, at most 32. Empty makes one.          
-                       ╭───────────────────────────────────────────────────────╮
-  Role                 │ read                                                ▾ │
-                       ╰───────────────────────────────────────────────────────╯
-  …                                                                             
+                       ╔══════════════════════════════════════════════════════╗▐
+> Station id           ║ _                                                    ║▐
+                       ╚══════════════════════════════════════════════════════╝▐
+                       The name the station gets here: lower-case letters,     ▐
+                       digits and dashes, at most 32. Empty makes one.         ▐
+                       ╭──────────────────────────────────────────────────────╮▐
+  Role                 │ read                                               ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▕
+                       ╭──────────────────────────────────────────────────────╮▕
+  Approval             │ Approve every change                               ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▕
                                                                                 
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+● not saved yet                                            [ discard ]  [ save ]

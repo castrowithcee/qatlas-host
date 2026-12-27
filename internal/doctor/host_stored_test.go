@@ -21,7 +21,7 @@ func TestHostChannelsFileOfANewerFormatIsAFindingWithoutARepair(t *testing.T) {
 		t.Errorf("finding %+v", got)
 	}
 	// The action that sets a state file aside does not reach the state directory of the host service.
-	if got.Repair != nil || strings.Contains(got.NextStep, "--fix") {
+	if got.Repair != nil || strings.Contains(got.NextStep, "qhost doctor host-stored") {
 		t.Errorf("finding offers a repair: %+v", got)
 	}
 }

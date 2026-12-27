@@ -103,15 +103,16 @@ func (m *Model) askFreeSwitch(on bool, then func()) {
 				enabled, ok = v["enabled"].(bool)
 			}
 			if !ok {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("freeswitch", r.problem)
 				return nil
 			}
+			m.msgs.Settle("freeswitch")
 			m.free.known, m.free.enabled = true, enabled
 			m.refreshGeneral()
 			if enabled {
-				m.result = t.Lookup(textFreeSwitchedOn)
+				m.done(t.Lookup(textFreeSwitchedOn))
 			} else {
-				m.result = t.Lookup(textFreeSwitchedOff)
+				m.done(t.Lookup(textFreeSwitchedOff))
 			}
 			return nil
 		}})
@@ -134,9 +135,9 @@ func (m *Model) askFreeRun(d hostProposalDetail) tea.Cmd {
 	t := m.text
 	if !m.canRunFree(d) {
 		if d.err == nil && d.info.State == control.ProposalOpen {
-			m.warn(t.Lookup(textFreeSwitchOff))
+			m.info(t.Lookup(textFreeSwitchOff))
 		} else {
-			m.warn(t.Lookup(textPropNotOpen))
+			m.info(t.Lookup(textPropNotOpen))
 		}
 		return nil
 	}

@@ -43,7 +43,7 @@ func TestDisplayNameSetAsksAndRunsTheSetCommandOverSudo(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{})
 	f.report = `{"display_name":"Shop production","file":"/etc/qhost-deploy/display-name.json"}`
 	send(m, typed("Shop production")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Change the display name of this host?", "$ sudo qhost host display-name set --output json -- 'Shop"} {
 		if !strings.Contains(screen, want) {
@@ -68,7 +68,7 @@ func TestDisplayNameEmptiedRunsClear(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{Name: "Shop"})
 	f.report = `{"display_name":"","file":"/etc/qhost-deploy/display-name.json"}`
 	send(m, clearAndType(4, "")...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	want := []string{"sudo-fake", "qhost-fake", "host", "display-name", "clear", "--output", "json"}
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
@@ -80,7 +80,7 @@ func TestDisplayNameEmptiedRunsClear(t *testing.T) {
 
 func TestDisplayNameWithoutChangeAsksNothing(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{Name: "Shop"})
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving without a change asked or ran something: %v", f.reqs)
 	}
@@ -89,7 +89,7 @@ func TestDisplayNameWithoutChangeAsksNothing(t *testing.T) {
 func TestDisplayNameRefusesAnInvalidNameBeforeAsking(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{})
 	send(m, typed(strings.Repeat("x", 65))...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(flat(m.render()), "at most 64 characters of text without control characters") {
 		t.Fatalf("a name that is too long was not refused in the form:\n%s", m.render())
 	}
@@ -98,7 +98,7 @@ func TestDisplayNameRefusesAnInvalidNameBeforeAsking(t *testing.T) {
 func TestDisplayNameWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{Problem: "the display name file cannot be used: /etc/qhost-deploy/display-name.json is malformed"})
 	contains(t, m, "display-name.json is malformed")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.reqs)
 	}

@@ -465,7 +465,7 @@ $hook_signing_value
 	# $mid_release takes the failure of the transition step as a warning, restarts, and the start of the deploy service fails.
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') && fail "the update to $or_fail succeeded: $out"
 	for want in 'transition e2e-failure: failed: apply: invented failure of the e2e scenario' 'transition deploy-orphan-ids: taken back' \
-		'the run was taken back' "Run 'sudo qhost doctor' for the cause and the next step." \
+		'The run was taken back' "Run 'sudo qhost doctor' for the cause and the next step." \
 		'warning: the transitions of the new release did not all run: exit status 79' "systemctl restart qhost-deploy failed"; do
 		printf '%s' "$out" | grep -qF "$want" || fail "the update to $or_fail does not report '$want': $out"
 	done

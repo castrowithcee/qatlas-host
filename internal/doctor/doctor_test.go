@@ -191,7 +191,7 @@ func TestHostStateNeedsAnActiveService(t *testing.T) {
 func TestHostDirectories(t *testing.T) {
 	f := newFixture(t)
 	f.dir(HostRunDir, 0o755)
-	if got := f.want("host-run-dir.dir", kit.SeverityError); !strings.Contains(got.Cause, "mode is 0755, want 0750") {
+	if got := f.want("host-run-dir.dir", kit.SeverityError); !strings.Contains(got.Cause, "mode is 0755 instead of 0750") {
 		t.Errorf("cause %q", got.Cause)
 	}
 

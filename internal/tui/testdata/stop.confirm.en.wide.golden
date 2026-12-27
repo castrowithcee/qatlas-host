@@ -1,20 +1,20 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> [ ] demo-stack   1.4.2    ╔═ stop ═══════════════════════════════════════════════════════╗        1 warning           
-  [ ] mail-relay   3.1      ║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║        none                
-  [ ] old-tool     -        ║                                                              ║        none                
-  [ ] photo-album  2.0.1    ║ Stops the containers of the stack without removing them. The ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ stack stays stopped until it is started: commits, the        ║00      none                
-  [ ] wiki         1.41.0   ║ maintenance window and updates leave it out.                 ║        2 warnings          
-                            ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                                                                                                         actions • help 
+      STACK        CURRENT  ╔═ stop ═══════════════════════════════════════════════════ × ═╗        FINDINGS            
+      ──────────────────────║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║──────────────────          
+> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
+  [ ] mail-relay   3.1      ║ Stops the containers of the stack without removing them. The ║        none                
+  [ ] old-tool     -        ║ stack stays stopped until it is started: commits, the        ║        none                
+  [ ] photo-album  2.0.1    ║ maintenance window and updates leave it out.                 ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║                                   > cancel <  [ yes, do it ] ║        2 warnings          
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

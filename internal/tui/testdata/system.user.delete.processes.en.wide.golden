@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
       ───────────────────────────────────────────────────────────────────                                               
   ▾ ■ Users (3)                                                                                                         
@@ -10,10 +11,8 @@
 >     cleo       1002   no                        no      unknown  media                                                
   ▾ ■ System accounts (3)                                                                                               
       root       0      no                        no      unknown                                                       
-      daemon     1      no                        no      unknown                                                       
-      nobody     65534  no                        no      unknown                                                       
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
-                            ║ ⚠ Lock cleo and end its running processes first, which       ║                            
+      daemon     1      no  ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+      nobody     65534  no  ║ ⚠ Lock cleo and end its running processes first, which       ║                            
                             ║   cannot be undone. Delete the user cleo. The home and its   ║                            
                             ║   files stay.                                                ║                            
                             ║                                                              ║                            
@@ -24,9 +23,11 @@
                             ║ $ [builtin] end-processes cleo                               ║                            
                             ║ $ userdel cleo                                               ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
 ╭─ cleo ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -37,4 +38,3 @@
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                                                             3/6

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Grenzen für neue Stacks                                                                                               
-                                                                                                                        
-300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon starten.                           
-                            ╔═ Grenzen ändern ═════════════════════════════════════════════╗                            
-                         ╭──║ ⚠ Die Grenzen für neue Stacks ändern?                        ║───────────────────────────╮
-  Stacks insgesamt       │ 4║                                                              ║                           │
-                         ╰──║ Danach starten 300 Stacks.                                   ║───────────────────────────╯
-                         ╔══║ Stacks insgesamt: 256 -> 400                                 ║═══════════════════════════╗
-> Neue Stacks auf einmal ║ 3║ Neue Stacks auf einmal: 10 -> 300                            ║                           ║
-                         ╚══║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║═══════════════════════════╝
-                         neu║   --yes --output json                                        ║reinstellung 10             
+                            ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
+300 neue Stacks sind angehal║ ⚠ Die Grenzen für neue Stacks ändern?                        ║.                           
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                          ╭─║ Danach starten 300 Stacks.                                   ║──────────────────────────╮ 
+●  Stacks insgesamt       │ ║ Stacks insgesamt: 256 -> 400                                 ║              vorher: 256 │ 
+                          ╰─║ Neue Stacks auf einmal: 10 -> 300                            ║──────────────────────────╯ 
+                          ╔═║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║══════════════════════════╗ 
+●> Neue Stacks auf einmal ║ ║   --yes --output json                                        ║               vorher: 10 ║ 
+                          ╚═║                                                              ║══════════════════════════╝ 
+                          ne║                              > abbrechen <  [ ja, mit sudo ] ║oreinstellung 10            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● 2 ungespeicherte Änderungen                                                               [ Verwerfen ]  [ speichern ]

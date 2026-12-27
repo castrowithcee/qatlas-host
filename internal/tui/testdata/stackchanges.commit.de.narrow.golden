@@ -1,14 +1,13 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-  Nicht committete Änderungen in /srv/stacks-example    
-  ╔═ Committen ══════════════════════════════════════╗  
+  ╔═ Committen ══════════════════════════════════ × ═╗e 
   ║ ⚠ 2 Dateien von /srv/stacks-example committen?   ║  
   ║                                                  ║  
-> ║ Qatlas Host prüft, dass jeder Stack der Dateien  ║  
+  ║ Qatlas Host prüft, dass jeder Stack der Dateien  ║  
   ║ noch lädt und kein Secret mitgeht, committet     ║  
-  ║ sie, wie sie jetzt sind, und pusht den Commit.   ║  
+> ║ sie, wie sie jetzt sind, und pusht den Commit.   ║  
   ║ Danach rollt der normale Lauf ihre Stacks aus.   ║  
   ║ demo-stack/.env                                  ║  
   ║ demo-stack/compose.yaml                          ║  
@@ -16,9 +15,10 @@
   ║   1111111111111111111111111111111111111111       ║  
   ║   --output json -- /srv/stacks-example           ║  
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
-  ║                                                  ║, 
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║l 
-  ╚══════════════════════════════════════════════════╝  
+  ║                                                  ║  
+  ║                  > abbrechen <  [ ja, mit sudo ] ║  
+  ╚══════════════════════════════════════════════════╝, 
+  Datenordner und neue Dateien unter einem Bind-Mount,  
+  der Daten enthält, gehören dem Host und sind nie Teil 
+  davon. Neue Dateien in einem schreibgeschützt         
   eingebundenen Konfigurationsordner gehören dazu.      
-[ ? Hilfe ] [ k Aktionen ]                              

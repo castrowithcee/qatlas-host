@@ -115,7 +115,7 @@ func TestContainerMetricsBrokenFileIsReadOnlyAndAsksNothing(t *testing.T) {
 	b.errs = map[string]error{"system": control.NewError(control.CodeInternal, "the settings file /var/lib/qhost/container-metrics.json cannot be used")}
 	toMetricsField(t, m, b, "system")
 	contains(t, m, "/var/lib/qhost/container-metrics.json")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.execs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.execs)
 	}
@@ -126,7 +126,7 @@ func TestContainerMetricsRetentionAsksAndRunsTheSetCommandOverSudo(t *testing.T)
 	toMetricsField(t, m, oneService(), "system")
 	f.report = `{"raw":"48h","hours":"180d"}`
 	send(m, clearAndType(3, "180d")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Change how long the hourly container metrics are kept?")
 	if len(f.execs) != 0 {
 		t.Fatalf("something ran before the answer: %v", f.execs)
@@ -145,7 +145,7 @@ func TestContainerMetricsOnlyTheChangedInstanceIsSetWithItsEngine(t *testing.T) 
 	f.report = `{"hours":"7d"}`
 	send(m, "down")
 	send(m, clearAndType(3, "7d")...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	want := []string{"sudo-fake", "qhost-fake", "container", "metrics-settings", "set", "--hours", "7d", "--output", "json", "--engine", "rootless:alice"}
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
@@ -156,7 +156,7 @@ func TestContainerMetricsRefusesTextThatIsNoDurationBeforeAsking(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toMetricsField(t, m, oneService(), "system")
 	send(m, clearAndType(3, "soon")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.execs) != 0 || !strings.Contains(flat(m.render()), "Keep container metrics is not a duration: soon") {
 		t.Fatalf("a text that is no duration was not refused in the form:\n%s", m.render())
 	}
@@ -165,7 +165,7 @@ func TestContainerMetricsRefusesTextThatIsNoDurationBeforeAsking(t *testing.T) {
 func TestContainerMetricsWithoutChangeAsksNothing(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toMetricsField(t, m, twoServices(), "system", "rootless:alice")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.execs) != 0 {
 		t.Fatalf("saving without a change asked or ran something: %v", f.execs)
 	}
@@ -179,8 +179,8 @@ func TestSavingSeveralThingsAsksForEachAndALaterOneSurvivesARefusal(t *testing.T
 	send(m, clearAndType(3, "60d")...)
 	send(m, "down")
 	send(m, clearAndType(3, "7d")...)
-	send(m, "up", "up", "up", "up", "up", "right") // the hour field of the history, then the on/off choice above it
-	send(m, "f2")
+	send(m, "up", "up", "up", "up", "up", "pick:next") // the hour field of the history, then the on/off choice above it
+	send(m, "ctrl+s")
 	contains(t, m, "Change the settings of the usage history?")
 	send(m, "n")
 	contains(t, m, "Change how long the hourly container metrics are kept?", "--hours 60d")

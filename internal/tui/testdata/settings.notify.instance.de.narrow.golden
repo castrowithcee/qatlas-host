@@ -1,7 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
 ────────────────────────────────────────────────────────
+ hinzufügen • entfernen • Zurück       Aktionen • Hilfe 
   Instanz: rootless:alice                               
   NAME     GESPEICHERT                                  
   ─────────────────────────                             
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ n hinzufügen ] [ d entfernen ] [ I Instanz ]          
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+                                                        

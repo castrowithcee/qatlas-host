@@ -1,30 +1,30 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
+ verwerfen                             Aktionen • Hilfe 
   Datenordner anlegen                                   
                                                         
   Fehlend unter /srv/stacks/demo-stack:                 
     data/db                                             
     data/files                                          
                                                         
-           ╔═══════════════════════════════════════════╗
-> Besitzer ║ 1000:10x_                                 ║
-           ╚═══════════════════════════════════════════╝
+           ╔══════════════════════════════════════════╗ 
+> Besitzer ║ 1000:10x_                                ║ 
+           ╚══════════════════════════════════════════╝ 
            UID:GID des Benutzers, als der der Container 
            läuft, z. B. 1000:1000                       
            [!] Der Besitzer muss UID:GID mit            
-           Dezimalzahlen sein, z. B. 1000:1000. -       
+           Dezimalzahlen sein, z. B. 1000:1000.         
            Korrigiere das Feld.                         
-           ╭───────────────────────────────────────────╮
-  Modus    │ 0750                                      │
-           ╰───────────────────────────────────────────╯
+           ╭──────────────────────────────────────────╮ 
+  Modus    │ 0750                                     │ 
+           ╰──────────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
-[ F4 Aktionen ]                        tab Nächstes Feld
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

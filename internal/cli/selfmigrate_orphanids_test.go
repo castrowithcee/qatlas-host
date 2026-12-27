@@ -190,8 +190,8 @@ func TestTheHostWindowFailureNamesTheCommandThatFixesTheFolder(t *testing.T) {
 		err  error
 		want string
 	}{
-		{orphan, "Run 'sudo qhost update migrate' or 'sudo qhost doctor --fix', then retry."},
-		{other, "Run 'sudo qhost doctor --fix' to set /etc/qhost-deploy right, then retry."},
+		{orphan, "Run 'sudo qhost update migrate' or 'sudo qhost doctor', then retry."},
+		{other, "Run 'sudo qhost doctor' to set /etc/qhost-deploy right, then retry."},
 		{errors.New("damaged"), "Fix or move aside " + windowHostFile() + " if it is damaged, then retry."},
 	} {
 		if got := hostWindowNextStep(tc.err, "retry"); got != tc.want {

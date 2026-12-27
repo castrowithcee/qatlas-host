@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
 ────────────────────────────────────────────────────────
+ Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
 ╭─ Backups ────────────────────────────────────────────╮
 │ Der Backup-Schalter dieses Hosts ist nicht nutzbar:  │
 │ the host backup file cannot be used: /etc/qhost-     │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] 
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        

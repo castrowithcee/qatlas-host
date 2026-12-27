@@ -1,7 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
-│           install all updates                        │
+ install updates • recipe • back         actions • help 
 │           install security updates                   │
 │ recipes   install some recipes                       │
 │           set up some recipes                        │
@@ -40,5 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.ser… │
 │ Why a change failed is shown on that host only.      │
 ╰──────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ] [ esc back ]         
-[ ? help ] [ k actions ]                                
+────────────────────────────────────────────────────────
+                                                   98/98

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Liste auffrischen • alle einspielen • Sicherheit einspielen • Neustart-Pakete • Zurück                Aktionen • Hilfe 
   Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                                               
   Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
   Neustart nötig für 1 Paket.                                                                                           
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ l Liste auffrischen ] [ I alle einspielen ] [ s Sicherheit einspielen ] [ p Neustart-Pakete ] [ B Host neu starten ]  
-[ e automatische Updates ] [ / Suchen ] [ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]         
+                                                                                                                        

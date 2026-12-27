@@ -55,7 +55,7 @@ func TestStationAccessAsksWhichOfSeveralInstances(t *testing.T) {
 	f.report = `{"engine":"rootless:alice","answers_control_stations":true,"always":false}`
 	send(m, "R", "s")
 	contains(t, m, "Instanz", "rootless:alice", "Stacks einer rootless Instanz")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Soll der Deploy-Dienst von rootless:alice")
 	send(m, "y")
 	if got := strings.TrimPrefix(strings.Join(f.lastArgs(t), " "), "control "); got != "stacks-access on --engine rootless:alice --confirm --output json" {

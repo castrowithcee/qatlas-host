@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic, webhook                                                                                          
@@ -25,17 +26,17 @@
 │     - faster start                                                                                                   │
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
-│     Fixes a crash on empty input.                                                                                    │
-│   more at https://example.invalid/app/releases                                                                       │
-╰───────────────────────────╔═ Add a webhook ══════════════════════════════════════════════╗───────────────────────────╯
-╭─ Secrets ─────────────────║ ⚠ Give the stack demo-stack a webhook?                       ║───────────────────────────╮
-│ API_SIGNING_KEY           ║                                                              ║                           │
-│ DB_PASSWORD               ║ A secret address is created. It is shown once after this and ║                           │
-╰───────────────────────────║ cannot be read again.                                        ║───────────────────────────╯
-╭─ Webhooks ────────────────║                                                              ║───────────────────────────╮
-│ No webhook for this stack.║ [ yes, do it ]  [ enter cancel ]                             ║                           │
-╰───────────────────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╯
-╭─ Grants ──────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│     Fixes a crash on empty╔═ Add a webhook ══════════════════════════════════════════ × ═╗                           │
+│   more at https://example.║ ⚠ Give the stack demo-stack a webhook?                       ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Secrets ─────────────────║ A secret address is created. It is shown once after this and ║───────────────────────────╮
+│ API_SIGNING_KEY           ║ cannot be read again.                                        ║                           │
+│ DB_PASSWORD               ║                                                              ║                           │
+╰───────────────────────────║                                   > cancel <  [ yes, do it ] ║───────────────────────────╯
+╭─ Webhooks ────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ No webhook for this stack. h adds one.                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent working under the account of the user.                                │
 │ No grants for this stack. z grants an action on it.                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -59,6 +60,5 @@
 │   Compose starts the stack from compose.yaml                                                                         │
 │ Update  works, automatic                                                                                             │
 │   the maintenance window updates APP_VERSION by itself                                                               │
-│ Rollback with data  works                                                                                            │
-│   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-[ ? help ] [ k actions ]                                                                                           58/66
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   56/66

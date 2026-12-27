@@ -169,7 +169,7 @@ func (m *Model) fillInbox() {
 	in.list.SetNote(note, false)
 	in.list.SetEmpty(m.text.Lookup(empty))
 	if err := in.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	in.top, in.settled = "", !m.inboxPending()
 	if len(items) > 0 {
@@ -306,7 +306,9 @@ func (m *Model) inboxFilterHints() []kittui.Hint {
 
 func (m *Model) inboxFooter(common []kittui.Hint) []kittui.Hint {
 	own := append(m.inboxFilterHints(), common...)
-	own = append(own, m.tickHint())
+	if len(m.inbox.rows) > 0 {
+		own = append(own, m.tickHint())
+	}
 	for _, h := range m.inboxDecisions() {
 		h.Priority = 3
 		own = append(own, h)

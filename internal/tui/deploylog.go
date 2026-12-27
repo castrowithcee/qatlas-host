@@ -159,7 +159,7 @@ func (m *Model) fillDeployLog(engine string) {
 		return
 	}
 	if err := p.dlist.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

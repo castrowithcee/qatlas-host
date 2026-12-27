@@ -1,7 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ cancel • yes, do it                     actions • help 
   ⚠ Does the stack demo-stack go on, into the folder    
     /srv/demo-stack, once you have read what it may do  
     on this host?                                       
@@ -35,6 +36,5 @@
     ! The setting backup.command runs this command: "sh"
     "-c" "echo hi"                                      
     ! web: cap_add NET_ADMIN                            
-                                                        
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
-[ k actions ]                          ↑/↓ scroll  34/65
+────────────────────────────────────────────────────────
+                                                   33/65

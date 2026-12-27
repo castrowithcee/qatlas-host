@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • start • adopt • details • search • stop • restart • adopt several • menu • reload • quit • back • actions • help 
       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                   
       ───────────────────────────────────────────────────────────────────────────────────────────────                   
   ▾ ■ foreign project legacy-blog (2)                                                                                   
@@ -35,6 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   Engines without a deploy service are shown only with sudo.                                                            
-[ l log ] [ s start ] [ n adopt ] [ enter details ] [ / search ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
-[ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                             1/6

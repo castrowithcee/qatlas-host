@@ -90,12 +90,13 @@ func (m *Model) askDisplayName(args []string, then func()) {
 				Name *string `json:"display_name"`
 			}
 			if !r.decode(&v) || v.Name == nil {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("displayname", r.problem)
 				return nil
 			}
+			m.msgs.Settle("displayname")
 			m.free.display = displayRead{known: true, info: DisplayNameInfo{Name: *v.Name}}
 			m.refreshGeneral()
-			m.result = t.Lookup(textDisplaySaved)
+			m.done(t.Lookup(textDisplaySaved))
 			return nil
 		}})
 }

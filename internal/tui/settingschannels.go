@@ -26,7 +26,7 @@ func (m *Model) setChannels(list []control.NotifyChannelInfo) {
 		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, m.reportLabel(c.Report), channelTarget(c, m.text.Lookup(textNoValue))}}
 	}
 	if err := s.notifyList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

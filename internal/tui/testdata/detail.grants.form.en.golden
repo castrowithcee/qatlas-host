@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                actions • help 
   Grant an action                                                               
                                                                                 
-           ╔═══════════════════════════════════════════════════════════════════╗
-> Who      ║ ada                                                             ▾ ║
-           ╚═══════════════════════════════════════════════════════════════════╝
-           A user with access to Qatlas Host, or a control station with the role
-           propose.                                                             
-           ╭───────────────────────────────────────────────────────────────────╮
-  Action   │ restart the stack                                               ▾ │
-           ╰───────────────────────────────────────────────────────────────────╯
-           ╭───────────────────────────────────────────────────────────────────╮
-  Last day │ empty                                                             │
-           ╰───────────────────────────────────────────────────────────────────╯
+           ╔══════════════════════════════════════════════════════════════════╗ 
+> Who      ║ ada                                                            ▾ ║ 
+           ╚══════════════════════════════════════════════════════════════════╝ 
+           A user with access to Qatlas Host, or a control station with the     
+           role propose.                                                        
+           ╭──────────────────────────────────────────────────────────────────╮ 
+  Action   │ restart the stack                                              ▾ │ 
+           ╰──────────────────────────────────────────────────────────────────╯ 
+           ╭──────────────────────────────────────────────────────────────────╮ 
+  Last day │ empty                                                            │ 
+           ╰──────────────────────────────────────────────────────────────────╯ 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           
+● not saved yet                                            [ discard ]  [ save ]

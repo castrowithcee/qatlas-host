@@ -47,10 +47,10 @@ func (m *Model) applyProfileOffer(res control.ProposalShowResult, approve bool) 
 	if approve {
 		switch {
 		case !open:
-			m.warn(m.text.Lookup(textPropNotOpen))
+			m.info(m.text.Lookup(textPropNotOpen))
 			return nil
 		case err != nil:
-			m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textHostPropBad, err.Error()))
+			m.fail(m.text.Lookup(textHostPropBad, err.Error()))
 			return nil
 		}
 		return m.approveProfileOffer(res.ProposalInfo)
@@ -105,7 +105,7 @@ type profileOffer struct {
 func (m *Model) approveProfileOffer(info control.ProposalInfo) tea.Cmd {
 	m.decide(propRef{host: true, id: info.ID})
 	if len(m.rev.list) > 0 {
-		m.warn(m.text.Lookup(textOfferOrderOpen))
+		m.info(m.text.Lookup(textOfferOrderOpen))
 		return m.readRevert()
 	}
 	args := []string{"host", "apply", "--proposal", info.ID, "--fingerprint", info.Fingerprint, "--output", "json"}
@@ -142,7 +142,7 @@ func (m *Model) showProfileOffer(o *profileOffer) tea.Cmd {
 func (m *Model) openProfileOffer(o *profileOffer) {
 	t := m.text
 	if m.modal != nil || m.set.form != nil || m.settingsBusy() {
-		m.warn(t.Lookup(textActionBusy))
+		m.info(t.Lookup(textActionBusy))
 		return
 	}
 	ask, what := textAskOffer, textWhatOffer
@@ -168,7 +168,7 @@ func (m *Model) openOfferSheet(md *modal, spec kittui.DialogSpec) {
 	spec.Question, spec.Consequence, spec.Default, spec.Keys = md.question, md.consequence, actNo, kittui.DialogKeys{Enter: actEnter}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	md.kind, md.screen, md.dialog = modalSheet, titleScreen(spec.Title), dialog

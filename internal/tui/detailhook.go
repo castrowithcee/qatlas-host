@@ -79,11 +79,11 @@ func (m *Model) hookSectionLines(r stackRow, width int) []string {
 func (m *Model) hooksReady() bool {
 	d := &m.detail
 	if !d.hk.loaded {
-		m.warn(m.text.Lookup(textDetailLoading))
+		m.info(m.text.Lookup(textDetailLoading))
 		return false
 	}
 	if !d.hooks.SetUp {
-		m.warn(m.text.Lookup(textHooksNoReceiver))
+		m.info(m.text.Lookup(textHooksNoReceiver))
 		return false
 	}
 	return true
@@ -125,11 +125,11 @@ func (m *Model) openHookPick() tea.Cmd {
 	}
 	d := &m.detail
 	if !d.hk.loaded {
-		m.warn(m.text.Lookup(textDetailLoading))
+		m.info(m.text.Lookup(textDetailLoading))
 		return nil
 	}
 	if len(d.hooks.Hooks) == 0 {
-		m.warn(m.text.Lookup(textHooksNoneToRemove))
+		m.info(m.text.Lookup(textHooksNoneToRemove))
 		return nil
 	}
 	items := make([]kittui.ListItem, len(d.hooks.Hooks))
@@ -165,7 +165,7 @@ func (m *Model) hookAdded(res HookAddResult, stack string) tea.Cmd {
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	} else {
 		m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleHookSecret), dialog: dialog, full: true}
 	}

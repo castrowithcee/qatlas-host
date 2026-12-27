@@ -47,7 +47,7 @@ func hubRead(open time.Time) vpnRead {
 func TestVPNHubListsMembersAndInvitationsWithTheTextToCopy(t *testing.T) {
 	r := hubRead(time.Now().Add(time.Hour))
 	m, _ := vpnModel(t, i18n.English, r)
-	s := flat(m.render())
+	s := shown(m)
 	for _, w := range []string{"1 members, 1 open invitations", "db-1", "10.99.0.2", "last contact: not available", "sudo to see it",
 		"web-1", "invitation open until", "invite host", "paste answer", "remove member", "copy invitation"} {
 		if !strings.Contains(s, w) {
@@ -63,12 +63,13 @@ func TestVPNHubListsMembersAndInvitationsWithTheTextToCopy(t *testing.T) {
 		t.Error("shows a private key")
 	}
 	send(m, "c")
-	if m.result == "" {
+	if toldResult(m) == "" {
 		t.Error("copy handed nothing over")
 	}
 	r.seen = map[string]int64{vpnDemoKey: time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC).Unix()}
 	m, _ = vpnModel(t, i18n.German, r)
-	if s := flat(m.render()); !strings.Contains(s, "Teilnehmer") || strings.Contains(s, "nicht verfügbar") || !strings.Contains(s, "Einladung kopieren") {
+	offers(t, m, "Einladung kopieren")
+	if s := shown(m); !strings.Contains(s, "Teilnehmer") || strings.Contains(s, "nicht verfügbar") {
 		t.Errorf("German or last contact wrong:\n%s", s)
 	}
 }
@@ -76,13 +77,13 @@ func TestVPNHubListsMembersAndInvitationsWithTheTextToCopy(t *testing.T) {
 func TestVPNInviteAsksAndRunsTheAction(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, hubRead(time.Now().Add(time.Hour)))
 	standIn(t, m, hostchange.ActionVPNMemberInvite)
-	send(m, seq(keys("n"), typed("Web 2"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("Web 2"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "not a name for a member") {
 		t.Fatalf("a bad name was not refused at the field:\n%s", s)
 	}
 	m, f = vpnModel(t, i18n.English, hubRead(time.Now().Add(time.Hour)))
 	standIn(t, m, hostchange.ActionVPNMemberInvite)
-	send(m, seq(keys("n"), typed("web-2"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("web-2"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Invite the new host web-2") || !strings.Contains(s, "demo-vpn.member-invite") {
 		t.Fatalf("no question:\n%s", s)
 	}
@@ -96,14 +97,14 @@ func TestVPNInviteAsksAndRunsTheAction(t *testing.T) {
 func TestVPNAcceptPassesTheAnswerOnUnchanged(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, hubRead(time.Now().Add(time.Hour)))
 	standIn(t, m, hostchange.ActionVPNMemberAdd)
-	send(m, seq(keys("A"), typed("not-an-answer"), keys("f2"))...)
+	send(m, seq(keys("A"), typed("not-an-answer"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "is not an answer of qhost") {
 		t.Fatalf("garbage was not refused at the field:\n%s", s)
 	}
 	m, f = vpnModel(t, i18n.English, hubRead(time.Now().Add(time.Hour)))
 	standIn(t, m, hostchange.ActionVPNMemberAdd)
 	answer := vpnhub.Answer{ID: "0123456789abcdef", Key: vpnDemoKey}.String()
-	send(m, seq(keys("A"), typed(answer), keys("f2"))...)
+	send(m, seq(keys("A"), typed(answer), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Let the host web-1 (address 10.99.0.3) in") {
 		t.Fatalf("no question naming the host:\n%s", s)
 	}
@@ -117,7 +118,7 @@ func TestVPNAcceptPassesTheAnswerOnUnchanged(t *testing.T) {
 func TestVPNRemovePicksAMemberOrAnInvitation(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, hubRead(time.Now().Add(time.Hour)))
 	standIn(t, m, hostchange.ActionVPNMemberRemove)
-	send(m, seq(keys("x"), keys("f2"))...)
+	send(m, seq(keys("x"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Remove db-1 from the VPN") {
 		t.Fatalf("no question:\n%s", s)
 	}
@@ -153,7 +154,7 @@ func TestVPNMemberShowsTheMembershipAndTheAnswerAgain(t *testing.T) {
 		t.Error("offers a hub on a member")
 	}
 	send(m, "c")
-	if m.result == "" {
+	if toldResult(m) == "" {
 		t.Error("copy handed nothing over")
 	}
 }
@@ -161,14 +162,14 @@ func TestVPNMemberShowsTheMembershipAndTheAnswerAgain(t *testing.T) {
 func TestVPNJoinChecksTheInvitationAndAsksWithBothSteps(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{})
 	standIn(t, m, hostchange.ActionVPNJoin, hostchange.ActionRecipeInstall)
-	send(m, seq(keys("J"), typed("hello"), keys("f2"))...)
+	send(m, seq(keys("J"), typed("hello"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "is not an invitation of qhost") {
 		t.Fatalf("garbage was not refused at the field:\n%s", s)
 	}
 	m, f := vpnModel(t, i18n.English, vpnRead{})
 	standIn(t, m, hostchange.ActionVPNJoin, hostchange.ActionRecipeInstall)
 	inv := demoInvitation(time.Now().Add(time.Hour)).String()
-	send(m, seq(keys("J"), typed(inv), keys("f2"))...)
+	send(m, seq(keys("J"), typed(inv), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "WireGuard is not installed") || !strings.Contains(s, "vpn.example.org:51820") ||
 		!strings.Contains(s, "demo-recipe.install") || !strings.Contains(s, "demo-vpn.join") {
 		t.Fatalf("no question with both steps:\n%s", s)
@@ -183,7 +184,7 @@ func TestVPNJoinWithWireGuardPassesTheInvitationOnUnchanged(t *testing.T) {
 	m, f := vpnModel(t, i18n.German, vpnRead{wireGuardOn: true})
 	standIn(t, m, hostchange.ActionVPNJoin)
 	inv := demoInvitation(time.Now().Add(time.Hour)).String()
-	send(m, seq(keys("J"), typed(inv), keys("f2"))...)
+	send(m, seq(keys("J"), typed(inv), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Dem WireGuard-Netz der Zentrale vpn.example.org:51820") {
 		t.Fatalf("no question:\n%s", s)
 	}
