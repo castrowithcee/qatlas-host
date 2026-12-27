@@ -20,12 +20,12 @@ live_containers() {
 # deployed, a failing one is rolled back by a local revert commit, and removing the source leaves the files and the
 # containers alone. Then the existing clone /opt/stacks2 is released and taken over again with its origin and key.
 scenario_source_local() {
-	base=/srv/qd-local
+	local_base=/srv/qd-local
 	image=registry.$domain/demo/app
 
 	step 'a local repository without a remote is prepared as root, with an unversioned secrets file'
-	docker exec "$host" sh -ec "rm -rf '$base' && mkdir -p '$base/demo-local' && chmod 0755 '$base'" || fail 'cannot create the local folder'
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/demo-local/compose.yaml'"
+	docker exec "$host" sh -ec "rm -rf '$local_base' && mkdir -p '$local_base/demo-local' && chmod 0755 '$local_base'" || fail 'cannot create the local folder'
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/demo-local/compose.yaml'"
 name: demo-local
 
 services:
@@ -37,10 +37,10 @@ services:
       DEMO_VERSION: \${DEMO_APP_VERSION}
       DEMO_HEALTH: \${DEMO_HEALTH}
 EOF2
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/demo-local/.env'"
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_base/demo-local/.env'"
 	# demo-live pins its image and is started by hand before the source is added, as an existing stack would be.
-	docker exec "$host" sh -ec "mkdir -p '$base/demo-live'"
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/demo-live/compose.yaml'"
+	docker exec "$host" sh -ec "mkdir -p '$local_base/demo-live'"
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/demo-live/compose.yaml'"
 name: demo-live
 
 services:
@@ -52,13 +52,13 @@ services:
       DEMO_VERSION: 1.0.0
       DEMO_HEALTH: ok
 EOF2
-	printf 'secrets.env\ndata/\n' | docker exec -i "$host" sh -ec "cat >'$base/demo-local/.gitignore'"
-	docker exec "$host" sh -ec "umask 022 && cd '$base' && git init -q -b main && git add -A &&
+	printf 'secrets.env\ndata/\n' | docker exec -i "$host" sh -ec "cat >'$local_base/demo-local/.gitignore'"
+	docker exec "$host" sh -ec "umask 022 && cd '$local_base' && git init -q -b main && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the demo-local stack' &&
 		printf 'DEMO_SECRET=not-a-real-secret\n' >demo-local/secrets.env && chmod 0600 demo-local/secrets.env" ||
 		fail 'cannot create the local repository'
-	[ -z "$(docker exec "$host" git -C "$base" remote)" ] || fail 'the local repository has a remote'
-	secret_before=$(docker exec "$host" stat -c '%U:%G %a' "$base/demo-local/secrets.env")
+	[ -z "$(docker exec "$host" git -C "$local_base" remote)" ] || fail 'the local repository has a remote'
+	secret_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_base/demo-local/secrets.env")
 	[ "$secret_before" = 'root:root 600' ] || fail "unexpected secrets file: $secret_before"
 
 	step 'source list shows the earlier sources and not the local folder'
@@ -69,36 +69,36 @@ EOF2
 	printf '%s' "$out" | grep -qi 'source.opt-stacks.path' || fail "the text list does not show opt-stacks: $out"
 
 	step 'source inspect finds that the root service writes the folder and reads its secrets file, and changes nothing'
-	out=$(qd --output json source inspect "$base") || fail "source inspect failed: $out"
+	out=$(qd --output json source inspect "$local_base") || fail "source inspect failed: $out"
 	printf '%s' "$out" | jq -e '.access.service_can_write == true and .access.sets_permissions == false and
 		((.access.unreadable_env_files // []) | length) == 0' >/dev/null || fail "unexpected access of the folder: $out"
-	[ "$(docker exec "$host" stat -c '%U:%G %a' "$base/demo-local/secrets.env")" = "$secret_before" ] || fail 'source inspect changed the secrets file'
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$local_base/demo-local/secrets.env")" = "$secret_before" ] || fail 'source inspect changed the secrets file'
 
 	step 'source add without a terminal and without --yes is refused and changes nothing'
-	dir_before=$(docker exec "$host" stat -c '%U:%G %a' "$base")
-	out=$(qd_fails source add "$base") || fail "source add without --yes succeeded: $out"
+	dir_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_base")
+	out=$(qd_fails source add "$local_base") || fail "source add without --yes succeeded: $out"
 	printf '%s' "$out" | grep -q 'confirmation-required' || fail "source add without --yes does not ask for confirmation: $out"
-	[ "$(docker exec "$host" stat -c '%U:%G %a' "$base")" = "$dir_before" ] || fail 'a refused source add changed the folder'
-	if docker exec "$host" grep -qF "$base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf; then
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$local_base")" = "$dir_before" ] || fail 'a refused source add changed the folder'
+	if docker exec "$host" grep -qF "$local_base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf; then
 		fail 'a refused source add wrote the drop-in'
 	fi
-	if list_has_path "$base"; then fail 'a refused source add bound the folder'; fi
+	if list_has_path "$local_base"; then fail 'a refused source add bound the folder'; fi
 
 	step 'demo-live is started by hand before the source is added'
-	docker exec "$host" docker compose --project-directory "$base/demo-live" up -d >/dev/null 2>&1 || fail 'cannot start demo-live by hand'
+	docker exec "$host" docker compose --project-directory "$local_base/demo-live" up -d >/dev/null 2>&1 || fail 'cannot start demo-live by hand'
 	live_before=$(live_containers)
 	[ -n "$live_before" ] || fail 'demo-live has no running container'
 
 	step 'source add --yes binds the repository as a local source and changes no owner, group or mode of the work tree'
 	tree_added=$(local_tree)
 	# qd merges stderr, where the preview and the notices go; the JSON answer is the last line.
-	out=$(qd --output json source add "$base" --yes) || fail "source add failed: $out"
+	out=$(qd --output json source add "$local_base" --yes) || fail "source add failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e '.kind == "local" and .path == "/srv/qd-local"' >/dev/null || fail "unexpected source add result: $out"
 	wait_for 'the deploy service to answer' 30 qd status
 	[ "$(local_tree)" = "$tree_added" ] || fail "source add changed an owner, group or mode: $(local_tree)"
-	docker exec "$host" grep -qx "ReadWritePaths=-$base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'the drop-in does not grant /srv/qd-local'
-	list_has_path "$base" || fail "source list does not show the local folder: $(qd --output json source list)"
-	[ "$(qd --output json source list | jq -r --arg p "$base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'the local source has the wrong kind'
+	docker exec "$host" grep -qx "ReadWritePaths=-$local_base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'the drop-in does not grant /srv/qd-local'
+	list_has_path "$local_base" || fail "source list does not show the local folder: $(qd --output json source list)"
+	[ "$(qd --output json source list | jq -r --arg p "$local_base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'the local source has the wrong kind'
 
 	step 'demo-local is deployed at 1.0.0'
 	i=0
@@ -126,11 +126,11 @@ EOF2
 
 	step 'root commits a version, which is deployed'
 	prev=$(newest_run demo-local)
-	docker exec "$host" sh -ec "umask 022; cd $base && sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' demo-local/.env &&
+	docker exec "$host" sh -ec "umask 022; cd $local_base && sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' demo-local/.env &&
 		mkdir demo-local/notes && echo 'kept by root' >demo-local/notes/info.txt && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Update demo-local to 1.1.0'" ||
 		fail 'cannot commit a version in the local folder'
-	good_local=$(docker exec "$host" git -C "$base" rev-parse HEAD)
+	good_local=$(docker exec "$host" git -C "$local_base" rev-parse HEAD)
 	restart_service
 	run=$(next_run demo-local "$prev") || fail 'no run of demo-local started for the version change'
 	wait_for "the run $run" 240 run_finished demo-local "$run"
@@ -140,29 +140,29 @@ EOF2
 
 	step 'a failing version is rolled back by a revert commit of the service, and the folder has no remote'
 	prev=$run
-	docker exec "$host" sh -ec "umask 022; cd $base && sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=2.0.0/; s/^DEMO_HEALTH=.*/DEMO_HEALTH=fail/' demo-local/.env &&
+	docker exec "$host" sh -ec "umask 022; cd $local_base && sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=2.0.0/; s/^DEMO_HEALTH=.*/DEMO_HEALTH=fail/' demo-local/.env &&
 		echo 'edited for 2.0.0' >>demo-local/notes/info.txt &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Update demo-local to 2.0.0 with a broken healthcheck'" ||
 		fail 'cannot commit the failing version'
-	bad_local=$(docker exec "$host" git -C "$base" rev-parse HEAD)
+	bad_local=$(docker exec "$host" git -C "$local_base" rev-parse HEAD)
 	restart_service
 	run=$(next_run demo-local "$prev") || fail 'no run of demo-local started for the failing commit'
 	wait_for "the run $run" 240 run_finished demo-local "$run"
 	run_log=$(qd stack log "$run")
 	printf '%s' "$run_log" | grep -q ' result rolled-back' || fail "the run did not end rolled-back: $run_log"
-	revert=$(docker exec "$host" git -C "$base" rev-parse HEAD)
+	revert=$(docker exec "$host" git -C "$local_base" rev-parse HEAD)
 	[ "$revert" != "$bad_local" ] || fail 'no revert commit was made in the local folder'
-	meta=$(docker exec "$host" git -C "$base" log -1 --format='%an|%s|%P' "$revert")
+	meta=$(docker exec "$host" git -C "$local_base" log -1 --format='%an|%s|%P' "$revert")
 	[ "$meta" = "qhost|Revert demo-local to $(printf '%s' "$good_local" | cut -c 1-12)|$bad_local" ] ||
 		fail "the revert commit has the wrong author, subject or parent: $meta"
-	[ -z "$(docker exec "$host" git -C "$base" remote)" ] || fail 'the rollback gave the local repository a remote'
-	docker exec "$host" grep -qx DEMO_APP_VERSION=1.1.0 "$base/demo-local/.env" || fail 'the revert did not restore the version file'
-	[ "$(docker exec "$host" cat "$base/demo-local/notes/info.txt")" = 'kept by root' ] || fail 'the revert did not restore the notes of the folder'
+	[ -z "$(docker exec "$host" git -C "$local_base" remote)" ] || fail 'the rollback gave the local repository a remote'
+	docker exec "$host" grep -qx DEMO_APP_VERSION=1.1.0 "$local_base/demo-local/.env" || fail 'the revert did not restore the version file'
+	[ "$(docker exec "$host" cat "$local_base/demo-local/notes/info.txt")" = 'kept by root' ] || fail 'the revert did not restore the notes of the folder'
 	[ "$(stack_images demo-local)" = "$image:1.1.0" ] || fail "demo-local does not run the previous image 1.1.0: $(stack_images demo-local)"
 
 	step 'uncommitted changes of a stack folder are listed, shown and discarded, and the stack is deployed again'
 	prev=$(newest_run demo-local)
-	docker exec "$host" sh -ec "cd '$base/demo-local' && printf '# edited by hand\n' >>.env && printf 'scratch\n' >scratch.txt" ||
+	docker exec "$host" sh -ec "cd '$local_base/demo-local' && printf '# edited by hand\n' >>.env && printf 'scratch\n' >scratch.txt" ||
 		fail 'cannot edit the stack folder by hand'
 	# A hand edit wakes no poll; the restart starts the one that judges the findings.
 	restart_service
@@ -172,23 +172,23 @@ EOF2
 		[ "$i" -lt 120 ] || fail "demo-local has no finding local-changes: $(qd --output json status | tr ',' '\n' | grep demo-local)"
 		sleep 1
 	done
-	out=$(qd --output json source changes "$base") || fail "source changes failed: $out"
+	out=$(qd --output json source changes "$local_base") || fail "source changes failed: $out"
 	printf '%s' "$out" | jq -e '.path == "/srv/qd-local" and (.changes | sort_by(.path) == [{"path": "demo-local/.env", "kind": "modified", "stack": "demo-local"}, {"path": "demo-local/scratch.txt", "kind": "new", "stack": "demo-local"}])' >/dev/null ||
 		fail "unexpected source changes: $out"
 	if printf '%s' "$out" | grep -q secrets.env; then fail "source changes lists the host's own secrets file: $out"; fi
 	out=$(qd_fails stack deploy demo-local) || fail "a stack with local changes was deployed: $out"
 	printf '%s' "$out" | grep -qi 'local.changes' || fail "the refused deploy does not name the local changes: $out"
-	out=$(qd --output json source diff "$base" demo-local/.env) || fail "source diff failed: $out"
+	out=$(qd --output json source diff "$local_base" demo-local/.env) || fail "source diff failed: $out"
 	printf '%s' "$out" | jq -e '.diff | contains("+# edited by hand")' >/dev/null || fail "unexpected source diff: $out"
-	out=$(qd_fails source discard "$base" demo-local/.env demo-local/secrets.env --yes) || fail "source discard accepted the host's own secrets file: $out"
-	[ "$(docker exec "$host" tail -n 1 "$base/demo-local/.env")" = '# edited by hand' ] || fail 'a refused source discard changed .env'
-	out=$(qd_fails source discard "$base" demo-local/.env ../demo-live/compose.yaml --yes) || fail "source discard accepted a path outside the stack folder: $out"
-	out=$(qd --output json source discard "$base" demo-local/.env demo-local/scratch.txt --yes) || fail "source discard failed: $out"
+	out=$(qd_fails source discard "$local_base" demo-local/.env demo-local/secrets.env --yes) || fail "source discard accepted the host's own secrets file: $out"
+	[ "$(docker exec "$host" tail -n 1 "$local_base/demo-local/.env")" = '# edited by hand' ] || fail 'a refused source discard changed .env'
+	out=$(qd_fails source discard "$local_base" demo-local/.env ../demo-live/compose.yaml --yes) || fail "source discard accepted a path outside the stack folder: $out"
+	out=$(qd --output json source discard "$local_base" demo-local/.env demo-local/scratch.txt --yes) || fail "source discard failed: $out"
 	printf '%s' "$out" | jq -e '.discarded == ["demo-local/.env", "demo-local/scratch.txt"]' >/dev/null || fail "unexpected source discard result: $out"
-	docker exec "$host" grep -qx DEMO_APP_VERSION=1.1.0 "$base/demo-local/.env" || fail 'source discard did not restore .env'
-	if docker exec "$host" test -e "$base/demo-local/scratch.txt"; then fail 'source discard did not remove the named new file'; fi
-	docker exec "$host" test -f "$base/demo-local/secrets.env" || fail 'source discard removed the secrets file of the host'
-	[ "$(qd --output json source changes "$base" | jq '.changes | length')" = 0 ] || fail 'the stack folder still has changes after the discard'
+	docker exec "$host" grep -qx DEMO_APP_VERSION=1.1.0 "$local_base/demo-local/.env" || fail 'source discard did not restore .env'
+	if docker exec "$host" test -e "$local_base/demo-local/scratch.txt"; then fail 'source discard did not remove the named new file'; fi
+	docker exec "$host" test -f "$local_base/demo-local/secrets.env" || fail 'source discard removed the secrets file of the host'
+	[ "$(qd --output json source changes "$local_base" | jq '.changes | length')" = 0 ] || fail 'the stack folder still has changes after the discard'
 	i=0
 	while stack_field demo-local findings | grep -q local-changes; do
 		i=$((i + 1))
@@ -202,53 +202,53 @@ EOF2
 
 	step 'a merge left open by hand is listed as a conflict and aborted, and the stack is deployed again'
 	g="git -c user.name='E2E Root' -c user.email=root.qhoste2e.test"
-	secrets_before=$(docker exec "$host" cat "$base/demo-local/secrets.env")
+	secrets_before=$(docker exec "$host" cat "$local_base/demo-local/secrets.env")
 	# The conflicting file lies outside every stack folder, so its commits start no run.
-	docker exec "$host" sh -ec "cd '$base' && $g checkout -q -b side && echo side >shared.txt && git add shared.txt && $g commit -q -m side &&
+	docker exec "$host" sh -ec "cd '$local_base' && $g checkout -q -b side && echo side >shared.txt && git add shared.txt && $g commit -q -m side &&
 		git checkout -q main && echo main >shared.txt && git add shared.txt && $g commit -q -m main && ! $g merge side" >/dev/null 2>&1 ||
 		fail 'cannot leave a merge open in the local folder'
-	out=$(qd --output json source changes "$base") || fail "source changes failed during the merge: $out"
+	out=$(qd --output json source changes "$local_base") || fail "source changes failed during the merge: $out"
 	printf '%s' "$out" | jq -e '.operation == "merge" and any(.changes[]; .kind == "conflict" and .path == "shared.txt")' >/dev/null ||
 		fail "the open merge is not listed as a conflict: $out"
 	prev=$(newest_run demo-local)
-	out=$(qd source abort "$base" --yes) || fail "source abort failed: $out"
-	docker exec "$host" test ! -e "$base/.git/MERGE_HEAD" || fail 'source abort left the merge open'
-	[ "$(qd --output json source changes "$base" | jq '(.changes | length) + (.operation // "" | length)')" = 0 ] ||
+	out=$(qd source abort "$local_base" --yes) || fail "source abort failed: $out"
+	docker exec "$host" test ! -e "$local_base/.git/MERGE_HEAD" || fail 'source abort left the merge open'
+	[ "$(qd --output json source changes "$local_base" | jq '(.changes | length) + (.operation // "" | length)')" = 0 ] ||
 		fail 'the folder still has a conflict after the abort'
-	[ "$(docker exec "$host" cat "$base/demo-local/secrets.env")" = "$secrets_before" ] || fail 'source abort changed the secrets file of the host'
-	docker exec "$host" sh -ec "cd '$base' && git branch -q -D side" || fail 'cannot remove the side branch'
+	[ "$(docker exec "$host" cat "$local_base/demo-local/secrets.env")" = "$secrets_before" ] || fail 'source abort changed the secrets file of the host'
+	docker exec "$host" sh -ec "cd '$local_base' && git branch -q -D side" || fail 'cannot remove the side branch'
 	out=$(qd --output json stack deploy demo-local) || fail "demo-local cannot be deployed after the abort: $out"
 	run=$(next_run demo-local "$prev") || fail 'no run of demo-local after the abort'
 	wait_for "the run $run" 240 run_finished demo-local "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the abort did not succeed: $(qd stack log "$run")"
 
 	step 'the history of the stack folder is read without sudo, and its diffs only as root'
-	out=$(as_admin "qhost --output json source log $base") || fail "source log failed for the admin: $out"
+	out=$(as_admin "qhost --output json source log $local_base") || fail "source log failed for the admin: $out"
 	printf '%s' "$out" | jq -e --arg id "$bad_local" '.commits | map(select(.id == $id)) | length == 1 and .[0].author == "E2E Root" and
 		.[0].subject == "Update demo-local to 2.0.0 with a broken healthcheck" and (.[0].date | test("^20")) and
 		(.[0].paths | map(.path) | index("demo-local/.env") != null)' >/dev/null || fail "unexpected source log: $out"
-	out=$(as_admin "qhost --output json source log $base --limit 1") || fail "source log --limit 1 failed for the admin: $out"
+	out=$(as_admin "qhost --output json source log $local_base --limit 1") || fail "source log --limit 1 failed for the admin: $out"
 	[ "$(printf '%s' "$out" | jq '.commits | length')" = 1 ] || fail "source log --limit 1 does not list one commit: $out"
-	out=$(as_admin "qhost source show $base $bad_local" 2>&1) && fail "source show worked without sudo: $out"
+	out=$(as_admin "qhost source show $local_base $bad_local" 2>&1) && fail "source show worked without sudo: $out"
 	printf '%s' "$out" | grep -qi 'sudo\|root' || fail "source show without sudo does not point to sudo: $out"
-	out=$(qd --output json source show "$base" "$bad_local") || fail "source show failed: $out"
+	out=$(qd --output json source show "$local_base" "$bad_local") || fail "source show failed: $out"
 	printf '%s' "$out" | jq -e '.diff | contains("+edited for 2.0.0")' >/dev/null || fail "unexpected source show: $out"
 
 	step 'source remove asks first, then releases only the binding'
 	containers_before=$(docker exec "$host" docker ps -q --filter label=com.docker.compose.project=demo-local | sort)
 	[ -n "$containers_before" ] || fail 'demo-local has no running container'
 	tree_before=$(local_tree)
-	out=$(qd_fails source remove "$base") || fail "source remove without --yes succeeded: $out"
+	out=$(qd_fails source remove "$local_base") || fail "source remove without --yes succeeded: $out"
 	printf '%s' "$out" | grep -q 'confirmation-required' || fail "source remove without --yes does not ask for confirmation: $out"
-	list_has_path "$base" || fail 'a refused source remove released the folder'
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
+	list_has_path "$local_base" || fail 'a refused source remove released the folder'
+	out=$(qd --output json source remove "$local_base" --yes) || fail "source remove failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e '.id == "srv-qd-local" and .path == "/srv/qd-local"' >/dev/null || fail "unexpected source remove result: $out"
 	[ "$(local_tree)" = "$tree_before" ] || fail 'source remove changed a file of the folder'
 	[ "$(docker exec "$host" docker ps -q --filter label=com.docker.compose.project=demo-local | sort)" = "$containers_before" ] ||
 		fail 'source remove stopped or replaced a container of demo-local'
-	if list_has_path "$base"; then fail "source list still shows the released folder: $(qd --output json source list)"; fi
-	docker exec "$host" grep -qx "ReadWritePaths=-$base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'source remove took the folder out of the drop-in'
-	out=$(qd_fails source remove "$base" --yes) || fail "source remove of an unbound folder succeeded: $out"
+	if list_has_path "$local_base"; then fail "source list still shows the released folder: $(qd --output json source list)"; fi
+	docker exec "$host" grep -qx "ReadWritePaths=-$local_base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'source remove took the folder out of the drop-in'
+	out=$(qd_fails source remove "$local_base" --yes) || fail "source remove of an unbound folder succeeded: $out"
 	printf '%s' "$out" | grep -q 'not-found' || fail "source remove of an unbound folder is no not-found error: $out"
 	log 'scenario: a local repository was bound without a permission change, deployed, rolled back by a local revert and released without a change to its files'
 
@@ -340,7 +340,7 @@ EOF2
 # its own local repository below /srv/qd-private and removes the stack, the source, the credential and the folder
 # at its end.
 scenario_private_registry() {
-	base=/srv/qd-private
+	local_base=/srv/qd-private
 	image=private.$domain/demo/app
 	cred=registry.private.$domain
 	private_login=$(cat "$work/keys/private-login")
@@ -354,8 +354,8 @@ scenario_private_registry() {
 	docker exec "$host" test -x /var/lib/qhost-deploy/docker/bin/docker-credential-qhost || fail 'the service has no credential helper link'
 
 	step 'a local repository with a stack from the registry with a login is prepared'
-	docker exec "$host" sh -ec "rm -rf '$base' && mkdir -p '$base/demo-private' && chmod 0755 '$base'" || fail 'cannot create the private folder'
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/demo-private/compose.yaml'"
+	docker exec "$host" sh -ec "rm -rf '$local_base' && mkdir -p '$local_base/demo-private' && chmod 0755 '$local_base'" || fail 'cannot create the private folder'
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/demo-private/compose.yaml'"
 name: demo-private
 
 services:
@@ -367,12 +367,12 @@ services:
       DEMO_VERSION: \${DEMO_APP_VERSION}
       DEMO_HEALTH: \${DEMO_HEALTH}
 EOF2
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/demo-private/.env'"
-	docker exec "$host" sh -ec "umask 022; cd '$base' && git init -q -b main && git add -A &&
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_base/demo-private/.env'"
+	docker exec "$host" sh -ec "umask 022; cd '$local_base' && git init -q -b main && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the demo-private stack'" ||
 		fail 'cannot create the private repository'
 	if qd credential list | grep -qF "$cred"; then fail "a login for $cred is stored before the test: $(qd credential list)"; fi
-	out=$(qd --output json source add "$base" --yes) || fail "source add failed: $out"
+	out=$(qd --output json source add "$local_base" --yes) || fail "source add failed: $out"
 
 	step 'without a stored login the first run fails at the pull step'
 	wait_for 'the first run of demo-private' 180 stack_settled demo-private failed
@@ -415,7 +415,7 @@ EOF2
 	step 'the stack, the source, the login and the folder are removed again'
 	docker exec "$host" docker compose -p demo-private down >/dev/null 2>&1 || fail 'cannot stop demo-private'
 	docker exec "$host" docker rmi "$image:1.0.0" >/dev/null 2>&1 || true
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
+	out=$(qd --output json source remove "$local_base" --yes) || fail "source remove failed: $out"
 	cd_id=$(prop_admin_submit credential-delete "{\"name\":\"$cred\"}") || fail "proposal submit --kind credential-delete failed: $cd_id"
 	[ -n "$cd_id" ] || fail 'proposal submit printed no id for the credential deletion'
 	qd credential list | grep -qF "$cred" || fail 'submitting the deletion removed the credential'
@@ -425,7 +425,7 @@ EOF2
 	if qd credential list | grep -qF "$cred"; then fail 'the credential is listed after the approved deletion'; fi
 	out=$(qd_fails --agent credential delete "$cred" --yes) || fail "credential delete with --agent as root succeeded: $out"
 	printf '%s' "$out" | grep -q -- '--kind credential-delete' || fail "the refusal does not name the kind credential-delete: $out"
-	docker exec "$host" rm -rf "$base" || fail "cannot remove $base"
+	docker exec "$host" rm -rf "$local_base" || fail "cannot remove $local_base"
 }
 
 # files_state prints the content hash of every file below /srv/qd-files/web except .git and .gitignore, and the type,
@@ -442,12 +442,12 @@ files_state() {
 # was, a version committed by a person is deployed and a failing one is rolled back by a local revert commit. A second
 # folder holds a stack whose .env the service cannot read, which brings no file, and gets a new .gitignore.
 scenario_source_files() {
-	base=/srv/qd-files/web
+	local_base=/srv/qd-files/web
 	image=registry.$domain/demo/app
 
 	step 'a folder of files without a repository is prepared as root, with a .gitignore, backup copies, a log, data and a writable file the first commit leaves out'
-	docker exec "$host" sh -ec "rm -rf /srv/qd-files && mkdir -p '$base' && chmod 0755 /srv/qd-files '$base'" || fail 'cannot create the folder of files'
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/compose.yaml'"
+	docker exec "$host" sh -ec "rm -rf /srv/qd-files && mkdir -p '$local_base' && chmod 0755 /srv/qd-files '$local_base'" || fail 'cannot create the folder of files'
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/compose.yaml'"
 name: demo-files
 
 services:
@@ -462,18 +462,18 @@ services:
       - ./data:/srv/demo-data
       - ./acme.json:/srv/demo-acme.json
 EOF2
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/.env'"
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_base/.env'"
 	files_ignore_own=$(printf '# kept by the operator\n*.swp')
-	printf '%s\n' "$files_ignore_own" | docker exec -i "$host" sh -ec "cat >'$base/.gitignore'"
-	docker exec "$host" sh -ec "head -c 2097152 /dev/zero >'$base/big.bin' && mkdir -p '$base/data' && echo x >'$base/data/db.bin' &&
-		echo '{}' >'$base/acme.json' && echo old >'$base/app.log' && echo notes >'$base/notes.txt' &&
-		cp '$base/compose.yaml' '$base/compose.yaml.bak' && cp '$base/.env' '$base/.env.bak.1' &&
-		chmod 0644 '$base/big.bin' '$base/compose.yaml' '$base/.env' '$base/.gitignore' '$base/compose.yaml.bak' '$base/.env.bak.1' '$base/app.log' '$base/notes.txt' '$base/acme.json' '$base/data/db.bin'" ||
+	printf '%s\n' "$files_ignore_own" | docker exec -i "$host" sh -ec "cat >'$local_base/.gitignore'"
+	docker exec "$host" sh -ec "head -c 2097152 /dev/zero >'$local_base/big.bin' && mkdir -p '$local_base/data' && echo x >'$local_base/data/db.bin' &&
+		echo '{}' >'$local_base/acme.json' && echo old >'$local_base/app.log' && echo notes >'$local_base/notes.txt' &&
+		cp '$local_base/compose.yaml' '$local_base/compose.yaml.bak' && cp '$local_base/.env' '$local_base/.env.bak.1' &&
+		chmod 0644 '$local_base/big.bin' '$local_base/compose.yaml' '$local_base/.env' '$local_base/.gitignore' '$local_base/compose.yaml.bak' '$local_base/.env.bak.1' '$local_base/app.log' '$local_base/notes.txt' '$local_base/acme.json' '$local_base/data/db.bin'" ||
 		fail 'cannot create the files of the folder'
-	[ -z "$(docker exec "$host" ls -A "$base" | grep -x .git)" ] || fail 'the folder of files has a .git'
+	[ -z "$(docker exec "$host" ls -A "$local_base" | grep -x .git)" ] || fail 'the folder of files has a .git'
 
 	step 'source inspect names the referenced files to take, everything else with its reason and the lines for .gitignore'
-	out=$(qd --output json source inspect "$base") || fail "source inspect of the folder of files failed: $out"
+	out=$(qd --output json source inspect "$local_base") || fail "source inspect of the folder of files failed: $out"
 	printf '%s' "$out" | jq -e '.case == "files" and (.planned_files == [".env", ".gitignore", "compose.yaml"]) and
 		.ignore.action == "extend" and
 		.ignore.lines == ["/.env.bak.1", "/acme.json", "/app.log", "/big.bin", "/compose.yaml.bak", "/data", "/notes.txt"] and
@@ -484,43 +484,43 @@ EOF2
 		([.stacks[].name] | index("demo-files")) != null' >/dev/null || fail "unexpected inspection of the folder of files: $out"
 
 	step 'source add without a terminal and without --yes is refused and changes nothing'
-	dir_before=$(docker exec "$host" stat -c '%U:%G %a' "$base")
-	out=$(qd_fails source add "$base") || fail "source add of the files without --yes succeeded: $out"
+	dir_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_base")
+	out=$(qd_fails source add "$local_base") || fail "source add of the files without --yes succeeded: $out"
 	printf '%s' "$out" | grep -q 'confirmation-required' || fail "source add of the files without --yes does not ask for confirmation: $out"
-	if docker exec "$host" test -e "$base/.git"; then fail 'a refused source add made a repository'; fi
-	[ "$(docker exec "$host" stat -c '%U:%G %a' "$base")" = "$dir_before" ] || fail 'a refused source add changed the folder'
-	if docker exec "$host" grep -qF "$base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf; then
+	if docker exec "$host" test -e "$local_base/.git"; then fail 'a refused source add made a repository'; fi
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$local_base")" = "$dir_before" ] || fail 'a refused source add changed the folder'
+	if docker exec "$host" grep -qF "$local_base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf; then
 		fail 'a refused source add wrote the drop-in'
 	fi
-	if list_has_path "$base"; then fail 'a refused source add bound the folder'; fi
+	if list_has_path "$local_base"; then fail 'a refused source add bound the folder'; fi
 
 	step 'source add --yes starts a repository with the listed files and the extended .gitignore and changes no other file content'
 	state_before=$(files_state)
-	ignore_owner_before=$(docker exec "$host" stat -c '%U' "$base/.gitignore")
-	big_before=$(docker exec "$host" stat -c '%a %U:%G' "$base/big.bin")
+	ignore_owner_before=$(docker exec "$host" stat -c '%U' "$local_base/.gitignore")
+	big_before=$(docker exec "$host" stat -c '%a %U:%G' "$local_base/big.bin")
 	# qd merges stderr, where the preview and the notices go; the JSON answer is the last line.
-	out=$(qd --output json source add "$base" --yes) || fail "source add of the files failed: $out"
+	out=$(qd --output json source add "$local_base" --yes) || fail "source add of the files failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e '.kind == "local" and .path == "/srv/qd-files/web" and .files == 3' >/dev/null ||
 		fail "unexpected source add result for the files: $out"
 	printf '%s' "$out" | grep -qF 'Add 7 lines to the block marked by qhost at the end of .gitignore' || fail "the preview does not show the lines for .gitignore: $out"
 	wait_for 'the deploy service to answer' 30 qd status
-	docker exec "$host" test -d "$base/.git" || fail 'source add made no repository'
-	ignore_now=$(docker exec "$host" cat "$base/.gitignore")
+	docker exec "$host" test -d "$local_base/.git" || fail 'source add made no repository'
+	ignore_now=$(docker exec "$host" cat "$local_base/.gitignore")
 	[ "$(printf '%s\n' "$ignore_now" | head -n 2)" = "$files_ignore_own" ] || fail ".gitignore lost its own lines: $ignore_now"
 	[ "$(printf '%s\n' "$ignore_now" | grep -c '^# BEGIN qhost')" = 1 ] || fail ".gitignore has not exactly one block of qhost: $ignore_now"
-	[ "$(docker exec "$host" stat -c '%U' "$base/.gitignore")" = "$ignore_owner_before" ] || fail 'source add changed the owner of .gitignore'
+	[ "$(docker exec "$host" stat -c '%U' "$local_base/.gitignore")" = "$ignore_owner_before" ] || fail 'source add changed the owner of .gitignore'
 	[ "$(files_git rev-list --count HEAD)" = 1 ] || fail "the repository does not have exactly one commit: $(files_git log --oneline)"
 	[ "$(files_git log -1 --format=%an)" = qhost ] || fail "the first commit has the wrong author: $(files_git log -1 --format=%an)"
 	[ "$(files_git symbolic-ref --short HEAD)" = main ] || fail "the branch is not main: $(files_git symbolic-ref --short HEAD)"
 	[ "$(files_git ls-files)" = "$(printf '.env\n.gitignore\ncompose.yaml')" ] || fail "the first commit holds the wrong files: $(files_git ls-files)"
 	[ "$(files_git show HEAD:.gitignore)" = "$ignore_now" ] || fail "the first commit does not hold the .gitignore of the folder: $(files_git show HEAD:.gitignore)"
 	[ -z "$(files_git status --porcelain)" ] || fail "the new repository sees a local change: $(files_git status --porcelain)"
-	[ -z "$(docker exec "$host" sh -c "cat '$base/.git/info/exclude' 2>/dev/null")" ] || fail 'source add wrote the left-out paths to .git/info/exclude'
+	[ -z "$(docker exec "$host" sh -c "cat '$local_base/.git/info/exclude' 2>/dev/null")" ] || fail 'source add wrote the left-out paths to .git/info/exclude'
 	# A fresh clone, as when a host is restored from the repository, ignores what the first commit left out.
 	clone=$(docker exec "$host" mktemp -d) || fail 'cannot create a temporary folder for the clone'
 	# git takes safe.directory for the upload-pack of a local clone only from a config file.
-	printf '[safe]\n\tdirectory = %s\n\tdirectory = %s/.git\n' "$base" "$base" | docker exec -i "$host" sh -ec "cat >'$clone/gitconfig'"
-	docker exec -e GIT_CONFIG_GLOBAL="$clone/gitconfig" "$host" git clone -q "$base" "$clone/web" || fail 'cannot clone the folder of files'
+	printf '[safe]\n\tdirectory = %s\n\tdirectory = %s/.git\n' "$local_base" "$local_base" | docker exec -i "$host" sh -ec "cat >'$clone/gitconfig'"
+	docker exec -e GIT_CONFIG_GLOBAL="$clone/gitconfig" "$host" git clone -q "$local_base" "$clone/web" || fail 'cannot clone the folder of files'
 	for left in big.bin compose.yaml.bak .env.bak.1 app.log notes.txt acme.json data; do
 		docker exec "$host" git -C "$clone/web" check-ignore -q -- "$left" || fail "a clone does not ignore $left: $(docker exec "$host" cat "$clone/web/.gitignore")"
 	done
@@ -528,10 +528,10 @@ EOF2
 	docker exec "$host" rm -rf "$clone"
 	[ -z "$(files_git remote)" ] || fail 'the new repository has a remote'
 	[ "$(files_state)" = "$state_before" ] || fail 'source add changed the content, the owner or the size of a file'
-	[ "$(docker exec "$host" stat -c '%a %U:%G' "$base/big.bin")" = "$big_before" ] || fail 'source add changed the large file that is not listed'
-	[ "$(docker exec "$host" stat -c '%U:%G %a' "$base")" = "$dir_before" ] || fail 'source add changed the owner, group or mode of the folder'
-	docker exec "$host" grep -qx "ReadWritePaths=-$base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'the drop-in does not grant /srv/qd-files/web'
-	[ "$(qd --output json source list | jq -r --arg p "$base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'the folder of files is not a local source'
+	[ "$(docker exec "$host" stat -c '%a %U:%G' "$local_base/big.bin")" = "$big_before" ] || fail 'source add changed the large file that is not listed'
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$local_base")" = "$dir_before" ] || fail 'source add changed the owner, group or mode of the folder'
+	docker exec "$host" grep -qx "ReadWritePaths=-$local_base" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf || fail 'the drop-in does not grant /srv/qd-files/web'
+	[ "$(qd --output json source list | jq -r --arg p "$local_base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'the folder of files is not a local source'
 
 	step 'demo-files is deployed at 1.0.0'
 	i=0
@@ -545,7 +545,7 @@ EOF2
 
 	step 'root commits a version, which is deployed'
 	prev=$(newest_run demo-files)
-	docker exec "$host" sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' "$base/.env" || fail 'cannot change the version in the folder of files'
+	docker exec "$host" sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' "$local_base/.env" || fail 'cannot change the version in the folder of files'
 	files_git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Update demo-files to 1.1.0' || fail 'cannot commit a version in the folder of files'
 	good_files=$(files_git rev-parse HEAD)
 	restart_service
@@ -557,7 +557,7 @@ EOF2
 
 	step 'a failing version is rolled back by a revert commit of the service, and the folder has no remote'
 	prev=$run
-	docker exec "$host" sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=2.0.0/; s/^DEMO_HEALTH=.*/DEMO_HEALTH=fail/' "$base/.env" || fail 'cannot change the failing version'
+	docker exec "$host" sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=2.0.0/; s/^DEMO_HEALTH=.*/DEMO_HEALTH=fail/' "$local_base/.env" || fail 'cannot change the failing version'
 	files_git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Update demo-files to 2.0.0 with a broken healthcheck' ||
 		fail 'cannot commit the failing version'
 	bad_files=$(files_git rev-parse HEAD)
@@ -583,11 +583,11 @@ EOF2
 # writable, so the first commit leaves it out as writable-file (as the folder before shows). A path that is not
 # unclear is refused and changes nothing; --include acme.json with --yes takes the file into the first commit.
 scenario_source_files_include() {
-	base=/srv/qd-include
+	local_base=/srv/qd-include
 
 	step 'a folder of files with a writable single-file mount is prepared as root'
-	docker exec "$host" sh -ec "rm -rf '$base' && mkdir -p '$base' && chmod 0755 '$base'" || fail 'cannot create the folder with a writable file'
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/compose.yaml'"
+	docker exec "$host" sh -ec "rm -rf '$local_base' && mkdir -p '$local_base' && chmod 0755 '$local_base'" || fail 'cannot create the folder with a writable file'
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/compose.yaml'"
 name: demo-include
 
 services:
@@ -601,39 +601,39 @@ services:
     volumes:
       - ./acme.json:/srv/demo-acme.json
 EOF2
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/.env'"
-	docker exec "$host" sh -ec "echo '{}' >'$base/acme.json' && echo notes >'$base/notes.txt' && mkdir '$base/data' && echo kept >'$base/data/kept.txt' &&
-		chmod 0644 '$base/compose.yaml' '$base/.env' '$base/acme.json' '$base/notes.txt'" || fail 'cannot create the files of the folder with a writable file'
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_base/.env'"
+	docker exec "$host" sh -ec "echo '{}' >'$local_base/acme.json' && echo notes >'$local_base/notes.txt' && mkdir '$local_base/data' && echo kept >'$local_base/data/kept.txt' &&
+		chmod 0644 '$local_base/compose.yaml' '$local_base/.env' '$local_base/acme.json' '$local_base/notes.txt'" || fail 'cannot create the files of the folder with a writable file'
 
 	step 'source inspect leaves the writable file out, and with --include plans it and names it as included'
-	out=$(qd --output json source inspect "$base") || fail "source inspect of the folder with a writable file failed: $out"
+	out=$(qd --output json source inspect "$local_base") || fail "source inspect of the folder with a writable file failed: $out"
 	printf '%s' "$out" | jq -e '.case == "files" and (.planned_files == [".env", "compose.yaml"]) and
 		([.excluded[] | select(.path == "acme.json" and .reason == "writable-file")] | length) == 1 and (.included // []) == []' >/dev/null ||
 		fail "unexpected inspection without a choice: $out"
-	out=$(qd --output json source inspect "$base" --include acme.json) || fail "source inspect --include failed: $out"
+	out=$(qd --output json source inspect "$local_base" --include acme.json) || fail "source inspect --include failed: $out"
 	printf '%s' "$out" | jq -e '(.planned_files == [".env", "acme.json", "compose.yaml"]) and
 		([.included[] | select(.path == "acme.json" and .reason == "writable-file")] | length) == 1 and
 		([.excluded[] | select(.path == "acme.json")] | length) == 0' >/dev/null || fail "unexpected inspection with a choice: $out"
 
 	step 'a path that cannot be chosen is refused and nothing is created'
 	for bad in data/kept.txt compose.yaml missing.txt; do
-		out=$(qd_fails source add "$base" --include "$bad" --yes) || fail "source add --include $bad succeeded: $out"
-		if docker exec "$host" test -e "$base/.git"; then fail "a refused source add --include $bad made a repository"; fi
-		if list_has_path "$base"; then fail "a refused source add --include $bad bound the folder"; fi
+		out=$(qd_fails source add "$local_base" --include "$bad" --yes) || fail "source add --include $bad succeeded: $out"
+		if docker exec "$host" test -e "$local_base/.git"; then fail "a refused source add --include $bad made a repository"; fi
+		if list_has_path "$local_base"; then fail "a refused source add --include $bad bound the folder"; fi
 	done
 
 	step 'source add --include acme.json --yes takes the file into the first commit'
-	out=$(qd --output json source add "$base" --include acme.json --yes) || fail "source add --include failed: $out"
+	out=$(qd --output json source add "$local_base" --include acme.json --yes) || fail "source add --include failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e '.kind == "local" and .files == 4' >/dev/null || fail "unexpected source add --include result: $out"
 	wait_for 'the deploy service to answer' 30 qd status
-	[ "$(folder_git "$base" ls-files)" = "$(printf '.env\n.gitignore\nacme.json\ncompose.yaml')" ] ||
-		fail "the first commit holds the wrong files: $(folder_git "$base" ls-files)"
-	if docker exec "$host" grep -qx '/acme.json' "$base/.gitignore"; then fail 'the chosen file is in .gitignore'; fi
-	docker exec "$host" grep -qx '/notes.txt' "$base/.gitignore" || fail 'notes.txt is not in .gitignore'
+	[ "$(folder_git "$local_base" ls-files)" = "$(printf '.env\n.gitignore\nacme.json\ncompose.yaml')" ] ||
+		fail "the first commit holds the wrong files: $(folder_git "$local_base" ls-files)"
+	if docker exec "$host" grep -qx '/acme.json' "$local_base/.gitignore"; then fail 'the chosen file is in .gitignore'; fi
+	docker exec "$host" grep -qx '/notes.txt' "$local_base/.gitignore" || fail 'notes.txt is not in .gitignore'
 	wait_for 'the stack with the chosen file to be deployed' 180 stack_settled demo-include succeeded
 
 	step 'the folder with the chosen file is released and its containers are removed'
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove of the folder with a writable file failed: $out"
+	out=$(qd --output json source remove "$local_base" --yes) || fail "source remove of the folder with a writable file failed: $out"
 	docker exec "$host" docker compose -p demo-include down >/dev/null 2>&1 || fail 'cannot remove the containers of demo-include'
 	log 'scenario: an unclear file chosen with --include went into the first commit'
 }
@@ -648,35 +648,35 @@ empty_source_polled() {
 # a repository with one commit over an empty tree and no remote, and binds it as a local source. Status and the
 # source list show it without an error. The source is released and the folder removed at the end.
 scenario_source_empty() {
-	base=/srv/qd-empty
-	docker exec "$host" rm -rf "$base" || fail 'cannot clear the folder of the empty source'
+	local_base=/srv/qd-empty
+	docker exec "$host" rm -rf "$local_base" || fail 'cannot clear the folder of the empty source'
 
 	step 'source inspect finds a missing folder without an address to be case empty'
-	out=$(qd --output json source inspect "$base") || fail "source inspect failed: $out"
+	out=$(qd --output json source inspect "$local_base") || fail "source inspect failed: $out"
 	printf '%s' "$out" | jq -e '.case == "empty" and .missing == true' >/dev/null || fail "unexpected inspection of the missing folder: $out"
 
 	step 'source add without a terminal and without --yes is refused and creates nothing'
-	out=$(qd_fails source add "$base") || fail "source add without --yes succeeded: $out"
+	out=$(qd_fails source add "$local_base") || fail "source add without --yes succeeded: $out"
 	printf '%s' "$out" | grep -q 'confirmation-required' || fail "source add without --yes does not ask for confirmation: $out"
-	if docker exec "$host" test -e "$base"; then fail 'a refused source add created the folder'; fi
+	if docker exec "$host" test -e "$local_base"; then fail 'a refused source add created the folder'; fi
 
 	step 'source add --yes without --url creates an empty stack folder without a remote and binds it'
-	out=$(qd --output json source add "$base" --yes) || fail "source add of the empty folder failed: $out"
+	out=$(qd --output json source add "$local_base" --yes) || fail "source add of the empty folder failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e '.kind == "local" and .path == "/srv/qd-empty"' >/dev/null || fail "unexpected source add result: $out"
 	wait_for 'the deploy service to answer' 30 qd status
-	[ "$(docker exec "$host" ls -A "$base")" = .git ] || fail "the empty folder holds more than .git: $(docker exec "$host" ls -A "$base")"
-	[ "$(docker exec "$host" git -C "$base" rev-list --count HEAD)" = 1 ] || fail 'the empty folder has not exactly one commit'
-	[ -z "$(docker exec "$host" git -C "$base" ls-tree -r --name-only HEAD)" ] || fail 'the first commit of the empty folder holds files'
-	[ -z "$(docker exec "$host" git -C "$base" remote)" ] || fail 'the empty folder has a remote'
-	[ "$(docker exec "$host" git -C "$base" symbolic-ref --short HEAD)" = main ] || fail 'the empty folder is not on branch main'
+	[ "$(docker exec "$host" ls -A "$local_base")" = .git ] || fail "the empty folder holds more than .git: $(docker exec "$host" ls -A "$local_base")"
+	[ "$(docker exec "$host" git -C "$local_base" rev-list --count HEAD)" = 1 ] || fail 'the empty folder has not exactly one commit'
+	[ -z "$(docker exec "$host" git -C "$local_base" ls-tree -r --name-only HEAD)" ] || fail 'the first commit of the empty folder holds files'
+	[ -z "$(docker exec "$host" git -C "$local_base" remote)" ] || fail 'the empty folder has a remote'
+	[ "$(docker exec "$host" git -C "$local_base" symbolic-ref --short HEAD)" = main ] || fail 'the empty folder is not on branch main'
 
 	step 'status and the source list show the empty source without an error'
 	qd status >/dev/null || fail "status fails with an empty source: $(qd status)"
-	wait_for 'the empty source to be polled' 30 empty_source_polled "$base"
+	wait_for 'the empty source to be polled' 30 empty_source_polled "$local_base"
 
 	step 'source remove releases the empty source'
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
-	docker exec "$host" rm -rf "$base" || fail 'cannot remove the folder of the empty source'
+	out=$(qd --output json source remove "$local_base" --yes) || fail "source remove failed: $out"
+	docker exec "$host" rm -rf "$local_base" || fail 'cannot remove the folder of the empty source'
 	log 'scenario: an empty stack folder without a remote was created, bound and shown without an error'
 }
 
@@ -690,14 +690,14 @@ git_unsafe_shown() {
 # work tree alone. A .git made group-writable afterwards stops the fetch with the finding git-unsafe, so a new version
 # is not deployed; source secure asks first, then makes it root-only again, and the version is deployed.
 scenario_source_git_root_only() {
-	base=/srv/qd-gitsec
+	local_base=/srv/qd-gitsec
 	image=registry.$domain/demo/app
 	group=$(docker exec "$host" id -gn "$admin") || fail "cannot read the group of $admin"
-	tree_cmd="find '$base' -path '$base/.git' -prune -o -printf '%p %m %u:%g %s\n' | sort"
+	tree_cmd="find '$local_base' -path '$local_base/.git' -prune -o -printf '%p %m %u:%g %s\n' | sort"
 
 	step 'a folder with a group-writable .git and core.sharedRepository=group is prepared as root'
-	docker exec "$host" sh -ec "rm -rf '$base' && mkdir -p '$base/demo-gitsec' && chmod 0755 '$base'" || fail 'cannot create the folder'
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/demo-gitsec/compose.yaml'"
+	docker exec "$host" sh -ec "rm -rf '$local_base' && mkdir -p '$local_base/demo-gitsec' && chmod 0755 '$local_base'" || fail 'cannot create the folder'
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/demo-gitsec/compose.yaml'"
 name: demo-gitsec
 
 services:
@@ -709,43 +709,43 @@ services:
       DEMO_VERSION: \${DEMO_APP_VERSION}
       DEMO_HEALTH: \${DEMO_HEALTH}
 EOF2
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/demo-gitsec/.env'"
-	docker exec "$host" sh -ec "cd '$base' && git init -q -b main && git add -A &&
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_base/demo-gitsec/.env'"
+	docker exec "$host" sh -ec "cd '$local_base' && git init -q -b main && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the demo-gitsec stack' &&
 		git config core.sharedRepository group && chgrp -R '$group' .git && chmod -R g+w .git &&
 		chown '$admin:$group' demo-gitsec/compose.yaml && chmod 0664 demo-gitsec/compose.yaml" || fail 'cannot prepare the repository'
-	[ -n "$(docker exec "$host" find "$base/.git" -perm -g+w -print -quit)" ] || fail 'the prepared .git is not group-writable'
+	[ -n "$(docker exec "$host" find "$local_base/.git" -perm -g+w -print -quit)" ] || fail 'the prepared .git is not group-writable'
 	tree_before=$(docker exec "$host" sh -c "$tree_cmd")
 
 	step 'source add without --yes and without a terminal ends with code 2 and changes nothing'
 	rc=0
-	out=$(qd source add "$base") || rc=$?
+	out=$(qd source add "$local_base") || rc=$?
 	[ "$rc" = 2 ] || fail "source add without --yes ended with code $rc: $out"
 	printf '%s' "$out" | grep -q 'is not root-only' || fail "source add did not show the change of .git: $out"
-	[ -n "$(docker exec "$host" find "$base/.git" -perm -g+w -print -quit)" ] || fail 'a refused source add changed .git'
-	[ "$(docker exec "$host" git -c safe.directory="$base" -C "$base" config --get core.sharedRepository)" = group ] || fail 'a refused source add removed core.sharedRepository'
-	qd --output json source list | jq -e --arg p "$base" '[.sources[] | select(.path == $p)] | length == 0' >/dev/null || fail 'a refused source add bound the folder'
+	[ -n "$(docker exec "$host" find "$local_base/.git" -perm -g+w -print -quit)" ] || fail 'a refused source add changed .git'
+	[ "$(docker exec "$host" git -c safe.directory="$local_base" -C "$local_base" config --get core.sharedRepository)" = group ] || fail 'a refused source add removed core.sharedRepository'
+	qd --output json source list | jq -e --arg p "$local_base" '[.sources[] | select(.path == $p)] | length == 0' >/dev/null || fail 'a refused source add bound the folder'
 
 	step 'source add --yes first makes .git root:root without write for group and others and without core.sharedRepository, then takes the folder over'
-	out=$(qd --output json source add "$base" --yes) || fail "source add failed: $out"
+	out=$(qd --output json source add "$local_base" --yes) || fail "source add failed: $out"
 	wait_for 'the deploy service to answer' 30 qd status
-	[ -z "$(docker exec "$host" find "$base/.git" \( ! -user root -o ! -group root -o -perm /022 \) -print)" ] ||
-		fail ".git is not root-only after source add: $(docker exec "$host" find "$base/.git" \( ! -user root -o ! -group root -o -perm /022 \) -print | head -n 5)"
-	[ -z "$(docker exec "$host" git -c safe.directory="$base" -C "$base" config --get core.sharedRepository || true)" ] || fail 'source add left core.sharedRepository'
+	[ -z "$(docker exec "$host" find "$local_base/.git" \( ! -user root -o ! -group root -o -perm /022 \) -print)" ] ||
+		fail ".git is not root-only after source add: $(docker exec "$host" find "$local_base/.git" \( ! -user root -o ! -group root -o -perm /022 \) -print | head -n 5)"
+	[ -z "$(docker exec "$host" git -c safe.directory="$local_base" -C "$local_base" config --get core.sharedRepository || true)" ] || fail 'source add left core.sharedRepository'
 	[ "$(docker exec "$host" sh -c "$tree_cmd")" = "$tree_before" ] || fail 'source add changed an owner, group or mode of the work tree'
 	wait_for 'the first run of demo-gitsec' 180 stack_settled demo-gitsec succeeded
 	[ "$(stack_images demo-gitsec)" = "$image:1.0.0" ] || fail "demo-gitsec does not run 1.0.0: $(stack_images demo-gitsec)"
 
 	step 'a .git made group-writable afterwards stops the fetch with the finding git-unsafe, and a new version is not deployed'
 	prev=$(newest_run demo-gitsec)
-	docker exec "$host" sh -ec "chmod g+w '$base/.git/config' &&
-		sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' '$base/demo-gitsec/.env' &&
-		git -c safe.directory='$base' -C '$base' -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Update demo-gitsec to 1.1.0'" ||
+	docker exec "$host" sh -ec "chmod g+w '$local_base/.git/config' &&
+		sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' '$local_base/demo-gitsec/.env' &&
+		git -c safe.directory='$local_base' -C '$local_base' -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -am 'Update demo-gitsec to 1.1.0'" ||
 		fail 'cannot make .git group-writable and commit a version'
-	good=$(docker exec "$host" git -c safe.directory="$base" -C "$base" rev-parse HEAD)
+	good=$(docker exec "$host" git -c safe.directory="$local_base" -C "$local_base" rev-parse HEAD)
 	# The restart starts a poll, which finds the unsafe .git.
 	restart_service
-	wait_for 'the finding git-unsafe' 60 git_unsafe_shown "$base"
+	wait_for 'the finding git-unsafe' 60 git_unsafe_shown "$local_base"
 	sleep 3
 	[ "$(newest_run demo-gitsec)" = "$prev" ] || fail 'a run started although .git is unsafe'
 	[ "$(stack_images demo-gitsec)" = "$image:1.0.0" ] || fail "the new version was deployed although .git is unsafe: $(stack_images demo-gitsec)"
@@ -753,14 +753,14 @@ EOF2
 
 	step 'source secure without --yes and without a terminal ends with code 2 and changes nothing'
 	rc=0
-	out=$(qd source secure "$base") || rc=$?
+	out=$(qd source secure "$local_base") || rc=$?
 	[ "$rc" = 2 ] || fail "source secure without --yes ended with code $rc: $out"
-	[ -n "$(docker exec "$host" find "$base/.git" -perm -g+w -print -quit)" ] || fail 'a refused source secure changed .git'
-	git_unsafe_shown "$base" || fail 'a refused source secure cleared the finding'
+	[ -n "$(docker exec "$host" find "$local_base/.git" -perm -g+w -print -quit)" ] || fail 'a refused source secure changed .git'
+	git_unsafe_shown "$local_base" || fail 'a refused source secure cleared the finding'
 
 	step 'source secure --yes makes .git root-only, the finding goes and the new version is deployed'
-	out=$(qd --output json source secure "$base" --yes) || fail "source secure failed: $out"
-	[ -z "$(docker exec "$host" find "$base/.git" \( ! -user root -o ! -group root -o -perm /022 \) -print)" ] || fail '.git is not root-only after source secure'
+	out=$(qd --output json source secure "$local_base" --yes) || fail "source secure failed: $out"
+	[ -z "$(docker exec "$host" find "$local_base/.git" \( ! -user root -o ! -group root -o -perm /022 \) -print)" ] || fail '.git is not root-only after source secure'
 	# The finding goes at the next poll; the restart starts one.
 	restart_service
 	run=$(next_run demo-gitsec "$prev") || fail 'no run of demo-gitsec started after source secure'
@@ -768,10 +768,10 @@ EOF2
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after source secure did not succeed: $(qd stack log "$run")"
 	[ "$(stack_images demo-gitsec)" = "$image:1.1.0" ] || fail "demo-gitsec does not run 1.1.0: $(stack_images demo-gitsec)"
 	[ "$(stack_field demo-gitsec deployed)" = "$good" ] || fail "demo-gitsec is not recorded as deployed at $good"
-	if git_unsafe_shown "$base"; then fail 'the finding git-unsafe stays after source secure'; fi
+	if git_unsafe_shown "$local_base"; then fail 'the finding git-unsafe stays after source secure'; fi
 
 	step 'the folder is released and its containers are removed'
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
+	out=$(qd --output json source remove "$local_base" --yes) || fail "source remove failed: $out"
 	docker exec "$host" docker compose -p demo-gitsec down >/dev/null 2>&1 || fail 'cannot remove the containers of demo-gitsec'
 	log 'scenario: a .git of the system engine became root-only on takeover, a group-writable one stopped the fetch until source secure'
 }
@@ -786,13 +786,13 @@ source_polled_clean() {
 # answer shows no value of a .env, the first commit holds the files of both stacks and the source polls without an
 # error. The folder gets no remote, so its .env with a secret-like value is never pushed.
 scenario_source_files_root_reads() {
-	base=/srv/qd-multi
+	local_base=/srv/qd-multi
 
 	step 'a folder with a stack whose .env is readable by all and one whose .env is 0600 root is prepared as root'
-	docker exec "$host" sh -ec "rm -rf '$base' && mkdir -p '$base/qd-multi-ok' '$base/qd-multi-locked' && chmod 0755 '$base' '$base/qd-multi-ok' '$base/qd-multi-locked'" ||
+	docker exec "$host" sh -ec "rm -rf '$local_base' && mkdir -p '$local_base/qd-multi-ok' '$local_base/qd-multi-locked' && chmod 0755 '$local_base' '$local_base/qd-multi-ok' '$local_base/qd-multi-locked'" ||
 		fail 'cannot create the folder with two stacks'
 	for stack in qd-multi-ok qd-multi-locked; do
-		cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/$stack/compose.yaml'"
+		cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$local_base/$stack/compose.yaml'"
 services:
   app:
     image: registry.$domain/demo/app:\${DEMO_APP_VERSION}
@@ -802,45 +802,45 @@ services:
       DEMO_VERSION: \${DEMO_APP_VERSION}
       DEMO_HEALTH: \${DEMO_HEALTH}
 EOF2
-		printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/$stack/.env'"
+		printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_base/$stack/.env'"
 	done
 	# The value is made up; it must never show in an answer.
 	um_secret=e2e-not-a-real-secret-4711
-	printf 'DEMO_API_TOKEN=%s\n' "$um_secret" | docker exec -i "$host" sh -ec "cat >>'$base/qd-multi-ok/.env'"
-	docker exec "$host" sh -ec "echo notes >'$base/qd-multi-ok/notes.txt' && echo notes >'$base/qd-multi-locked/notes.txt' &&
-		chmod 0644 '$base/qd-multi-ok/compose.yaml' '$base/qd-multi-ok/.env' '$base/qd-multi-ok/notes.txt' '$base/qd-multi-locked/compose.yaml' '$base/qd-multi-locked/notes.txt' &&
-		chown root:root '$base/qd-multi-locked/.env' && chmod 0600 '$base/qd-multi-locked/.env'" || fail 'cannot set the modes of the stack files'
+	printf 'DEMO_API_TOKEN=%s\n' "$um_secret" | docker exec -i "$host" sh -ec "cat >>'$local_base/qd-multi-ok/.env'"
+	docker exec "$host" sh -ec "echo notes >'$local_base/qd-multi-ok/notes.txt' && echo notes >'$local_base/qd-multi-locked/notes.txt' &&
+		chmod 0644 '$local_base/qd-multi-ok/compose.yaml' '$local_base/qd-multi-ok/.env' '$local_base/qd-multi-ok/notes.txt' '$local_base/qd-multi-locked/compose.yaml' '$local_base/qd-multi-locked/notes.txt' &&
+		chown root:root '$local_base/qd-multi-locked/.env' && chmod 0600 '$local_base/qd-multi-locked/.env'" || fail 'cannot set the modes of the stack files'
 
 	step 'source inspect takes both stacks, as the service reads the .env of root'
-	out=$(qd --output json source inspect "$base") || fail "source inspect of the folder with two stacks failed: $out"
+	out=$(qd --output json source inspect "$local_base") || fail "source inspect of the folder with two stacks failed: $out"
 	printf '%s' "$out" | jq -e '.case == "files" and
 		(.planned_files == ["qd-multi-locked/.env", "qd-multi-locked/compose.yaml", "qd-multi-ok/.env", "qd-multi-ok/compose.yaml"]) and
 		([.excluded[] | select(.reason == "unreadable-stack")] | length) == 0 and
 		([.excluded[] | select(.path == "qd-multi-ok/notes.txt" and .reason == "not-referenced")] | length) == 1' >/dev/null ||
 		fail "unexpected inspection of the folder with two stacks: $out"
 	if printf '%s' "$out" | grep -qF "$um_secret"; then fail "source inspect shows a value of .env: $out"; fi
-	out=$(qd source inspect "$base") || fail "the text source inspect of the folder with two stacks failed: $out"
+	out=$(qd source inspect "$local_base") || fail "the text source inspect of the folder with two stacks failed: $out"
 	if printf '%s' "$out" | grep -qF "$um_secret"; then fail "the text source inspect shows a value of .env: $out"; fi
-	[ "$(docker exec "$host" stat -c '%U:%G %a' "$base/qd-multi-locked/.env")" = 'root:root 600' ] || fail 'source inspect changed the .env of root'
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$local_base/qd-multi-locked/.env")" = 'root:root 600' ] || fail 'source inspect changed the .env of root'
 
 	step 'source add --yes starts a repository with the files of both stacks, and the source polls without an error'
-	out=$(qd --output json source add "$base" --yes) || fail "source add of the folder with two stacks failed: $out"
+	out=$(qd --output json source add "$local_base" --yes) || fail "source add of the folder with two stacks failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e '.kind == "local" and .files == 5' >/dev/null || fail "unexpected source add result for two stacks: $out"
 	wait_for 'the deploy service to answer' 30 qd status
 	# The folder had no .gitignore; the one created holds the paths left out and is part of the first commit.
-	[ "$(folder_git "$base" ls-files)" = "$(printf '.gitignore\nqd-multi-locked/.env\nqd-multi-locked/compose.yaml\nqd-multi-ok/.env\nqd-multi-ok/compose.yaml')" ] ||
-		fail "the first commit holds the wrong files: $(folder_git "$base" ls-files)"
+	[ "$(folder_git "$local_base" ls-files)" = "$(printf '.gitignore\nqd-multi-locked/.env\nqd-multi-locked/compose.yaml\nqd-multi-ok/.env\nqd-multi-ok/compose.yaml')" ] ||
+		fail "the first commit holds the wrong files: $(folder_git "$local_base" ls-files)"
 	for left in qd-multi-locked/notes.txt qd-multi-ok/notes.txt; do
-		docker exec "$host" grep -qx "/$left" "$base/.gitignore" || fail "$left is not in the new .gitignore: $(docker exec "$host" cat "$base/.gitignore")"
+		docker exec "$host" grep -qx "/$left" "$local_base/.gitignore" || fail "$left is not in the new .gitignore: $(docker exec "$host" cat "$local_base/.gitignore")"
 	done
-	[ -z "$(folder_git "$base" status --porcelain)" ] || fail "the folder with two stacks sees a local change: $(folder_git "$base" status --porcelain)"
-	[ "$(docker exec "$host" stat -c '%U:%G %a' "$base/qd-multi-locked/.env")" = 'root:root 600' ] || fail 'source add changed the .env of root'
-	wait_for 'the first poll of the folder with two stacks' 120 source_polled_clean "$base"
+	[ -z "$(folder_git "$local_base" status --porcelain)" ] || fail "the folder with two stacks sees a local change: $(folder_git "$local_base" status --porcelain)"
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$local_base/qd-multi-locked/.env")" = 'root:root 600' ] || fail 'source add changed the .env of root'
+	wait_for 'the first poll of the folder with two stacks' 120 source_polled_clean "$local_base"
 	wait_for 'the stack with the readable .env to be deployed' 180 stack_settled qd-multi-ok succeeded
 	wait_for 'the stack with the .env of root to be deployed' 180 stack_settled qd-multi-locked succeeded
 
 	step 'the folder with two stacks is released and its containers are removed'
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove of the folder with two stacks failed: $out"
+	out=$(qd --output json source remove "$local_base" --yes) || fail "source remove of the folder with two stacks failed: $out"
 	for stack in qd-multi-ok qd-multi-locked; do
 		docker exec "$host" docker compose -p "$stack" down >/dev/null 2>&1 || fail "cannot remove the containers of $stack"
 	done

@@ -73,7 +73,7 @@ scenario_source_rootless() {
 	sr_dup=/srv/qd-rootless-dup
 	sr_engine=rootless:$rootless_user
 	sr_unit=qhost-deploy@$rootless_user.service
-	sr_dropin=/etc/systemd/system/$sr_unit.d/10-stack-folders.conf
+	sr_unit_dropin=/etc/systemd/system/$sr_unit.d/10-stack-folders.conf
 	sr_sysdropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
 
 	step 'two folders with a stack each are prepared as root'
@@ -89,24 +89,24 @@ scenario_source_rootless() {
 	step 'an engine without an instance is refused with its reason and changes nothing'
 	out=$(qd_fails source add "$sr_base" --engine rootless:e2e-noinstance --yes) || fail "source add into an engine without an instance succeeded: $out"
 	printf '%s' "$out" | grep -q 'no deploy service is set up for the rootless engine of' || fail "the refusal does not give the reason: $out"
-	if docker exec "$host" test -e "$sr_dropin"; then fail 'a refused engine wrote the drop-in of the instance'; fi
+	if docker exec "$host" test -e "$sr_unit_dropin"; then fail 'a refused engine wrote the drop-in of the instance'; fi
 
 	step 'a folder that is a stack folder of the system engine is refused'
 	out=$(qd_fails source add /opt/stacks --engine "$sr_engine" --yes) || fail "source add of a folder of the system engine succeeded: $out"
 	printf '%s' "$out" | grep -q 'overlaps the stack folder /opt/stacks of the system engine' || fail "the refusal does not name the overlap: $out"
-	if docker exec "$host" test -e "$sr_dropin"; then fail 'a refused overlap wrote the drop-in of the instance'; fi
+	if docker exec "$host" test -e "$sr_unit_dropin"; then fail 'a refused overlap wrote the drop-in of the instance'; fi
 
 	step 'a stack name that the system engine has is refused'
 	out=$(qd_fails source add "$sr_dup" --engine "$sr_engine" --yes) || fail "source add of a duplicate stack name succeeded: $out"
 	printf '%s' "$out" | grep -q 'engine already has a stack named demo-stack' || fail "the refusal does not name the stack: $out"
-	if docker exec "$host" test -e "$sr_dropin"; then fail 'a refused name wrote the drop-in of the instance'; fi
+	if docker exec "$host" test -e "$sr_unit_dropin"; then fail 'a refused name wrote the drop-in of the instance'; fi
 	[ "$(docker exec "$host" stat -c '%U:%G %a' "$sr_dup")" = "root:root 755" ] || fail 'a refused name changed the folder'
 
 	step "source add --engine $sr_engine takes the folder over into the instance"
 	out=$(qd --output json source add "$sr_base" --engine "$sr_engine" --yes) || fail "source add into the instance failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e --arg p "$sr_base" '.kind == "local" and .path == $p' >/dev/null || fail "unexpected source add result: $out"
-	[ "$(docker exec "$host" cat "$sr_dropin")" = "$(printf '[Service]\nReadWritePaths=-%s' "$sr_base")" ] ||
-		fail "the drop-in of the instance is not exactly the folder: $(docker exec "$host" cat "$sr_dropin")"
+	[ "$(docker exec "$host" cat "$sr_unit_dropin")" = "$(printf '[Service]\nReadWritePaths=-%s' "$sr_base")" ] ||
+		fail "the drop-in of the instance is not exactly the folder: $(docker exec "$host" cat "$sr_unit_dropin")"
 	[ "$(docker exec "$host" stat -c '%U:%G' "$sr_base")" = "root:$sr_group" ] ||
 		fail "the folder has the wrong owner or group: $(docker exec "$host" stat -c '%U:%G' "$sr_base")"
 	[ "$(docker exec "$host" systemctl is-active "$sr_unit")" = active ] || fail "$sr_unit does not run after the takeover"
