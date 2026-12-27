@@ -87,9 +87,9 @@ aide_timer() {
 scenario_aide() {
 	case $host_os in
 	rocky*) aide_unit_timer=aide-check.timer aide_v1='rpm -i /var/lib/qhost-e2e/traces/e2e-program_1.0.rpm'
-		aide_v2='rpm -U /var/lib/qhost-e2e/traces/e2e-program_2.0.rpm' aide_remove_program='rpm -e e2e-program' ;;
+		aide_v2='rpm -U /var/lib/qhost-e2e/traces/e2e-program_2.0.rpm' ;;
 	*) aide_unit_timer=dailyaidecheck.timer aide_v1='dpkg -i /var/lib/qhost-e2e/traces/e2e-program_1.0.deb'
-		aide_v2='dpkg -i /var/lib/qhost-e2e/traces/e2e-program_2.0.deb' aide_remove_program='dpkg -P e2e-program' ;;
+		aide_v2='dpkg -i /var/lib/qhost-e2e/traces/e2e-program_2.0.deb' ;;
 	esac
 	aide_packages >"$work/aide-packages"
 	aide_masked_before=$(aide_timer)
@@ -161,7 +161,7 @@ $hook_signing_value
 	[ "$(aide_timer)" != masked ] || fail "the timer $aide_unit_timer is still masked after software remove, before it was '$aide_masked_before'"
 	out=$(qd notify remove aide-hook --yes) || fail "notify remove aide-hook failed: $out"
 	aide_purge || fail 'cannot purge what AIDE brought'
-	docker exec "$host" sh -ec "$aide_remove_program >/dev/null; rm -rf $aide_dir $aide_own; rm -f /etc/qhost/recipes.json" ||
+	docker exec "$host" sh -ec "rm -rf $aide_dir $aide_own; rm -f /etc/qhost/recipes.json" ||
 		fail 'cannot clean up the files of the section'
 	packages_reset_updates || fail 'cannot reset the package source'
 	log "scenario: aide reported the hand changes once; $aide_install_id and its removal are journaled"
