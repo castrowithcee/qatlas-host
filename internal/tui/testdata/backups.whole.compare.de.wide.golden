@@ -20,8 +20,8 @@
     - disk /: up to 3.0 GiB saved, 80.0 GiB free                                                                        
                                                                                                                         
   Plan der Wiederherstellung                                                                                            
-    [ ] Netzwerkeinrichtung (/etc): auslassen, weil sie enthält die Adressen und die MAC des Netzwerks des alten Servers
-    (fest)                                                                                                              
+    [ ] Netzwerkeinrichtung (/etc): auslassen, weil sie enthält die Adressen und die MAC des Netzwerks des alten        
+    Servers (fest)                                                                                                      
     [x] Cron-Jobs und Timer der Konten: übernehmen, weil Konto für Konto                                                
     [ ] Hostname: auslassen, weil der Name dieses Servers bleibt, wenn du nicht den alten willst                        
                                                                                                                         

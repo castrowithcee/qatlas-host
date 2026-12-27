@@ -3,22 +3,22 @@
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
  log • restart • stop • start • stack detail • menu • back       actions • help 
-  demo-stack-app-1                                                              
-                                                                                
-  group                             own stack demo-stack                        
-  state                             ok (running)                                
-  image                             example.invalid/app:1.4.2                   
-  uptime                            3h2m                                        
-  restarts                          0                                           
-  restarts by Qatlas Host (7 days)  0                                           
-                                                                                
-╭─ Health check ───────────────────────────────────────────────────────────────╮
-│ shell command: curl --fail --silent --show-error http://localhost:8080/ready │
-│ --max-time 4 || exit 1                                                       │
-│ every 30s, timeout 5s, retries 3                                             │
-│ last result 2030-01-02 03:04:06, exit code 1                                 │
-│   line 1                                                                     │
-│   line 2                                                                     │
-│   line 3                                                                     │
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/40
+  demo-stack-app-1                                                             ▐
+                                                                               ▐
+  group                             own stack demo-stack                       ▐
+  state                             ok (running)                               ▐
+  image                             example.invalid/app:1.4.2                  ▐
+  uptime                            3h2m                                       ▐
+  restarts                          0                                          ▐
+  restarts by Qatlas Host (7 days)  0                                          ▐
+                                                                               ▐
+╭─ Health check ──────────────────────────────────────────────────────────────╮▕
+│ shell command: curl --fail --silent --show-error                            │▕
+│ http://localhost:8080/ready --max-time 4 || exit 1                          │▕
+│ every 30s, timeout 5s, retries 3                                            │▕
+│ last result 2030-01-02 03:04:06, exit code 1                                │▕
+│   line 1                                                                    │▕
+│   line 2                                                                    │▕
+│   line 3                                                                    │▕
+│   line 4                                                                    │▕
+│   line 5                                                                    │▕

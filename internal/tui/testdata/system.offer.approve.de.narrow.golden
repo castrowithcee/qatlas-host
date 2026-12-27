@@ -3,22 +3,22 @@
   Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
  abbrechen • ja, mit sudo • markieren • nächste Änderung       Aktionen • Hilfe 
-  ⚠ Das Profil der Control station office der Ebene Rolle zuweisen und die      
-    angehakten Änderungen ausführen?                                            
-                                                                                
-  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen nacheinander,   
-  jede mit eigenem Eintrag unter Host > Änderungen. Die erste, die scheitert,   
-  beendet den Lauf, und was vorher lief, bleibt. Was nicht läuft, bleibt eine   
-  Abweichung unter Einstellungen > Profile.                                     
-                                                                                
-  Begründung: The new web hosts.                                                
-                                                                                
-  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                       
-    > format: 1                                                                 
-    > # web hosts                                                               
-    > ssh:                                                                      
-    >   harden: true                                                            
-    >   port: 40222                                                             
-    > firewall:                                                                 
-────────────────────────────────────────────────────────────────────────────────
-                                                                          17/105
+  ⚠ Das Profil der Control station office der Ebene Rolle zuweisen und die     ▐
+    angehakten Änderungen ausführen?                                           ▐
+                                                                               ▐
+  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen nacheinander,  ▕
+  jede mit eigenem Eintrag unter Host > Änderungen. Die erste, die scheitert,  ▕
+  beendet den Lauf, und was vorher lief, bleibt. Was nicht läuft, bleibt eine  ▕
+  Abweichung unter Einstellungen > Profile.                                    ▕
+                                                                               ▕
+  Begründung: The new web hosts.                                               ▕
+                                                                               ▕
+  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                      ▕
+    > format: 1                                                                ▕
+    > # web hosts                                                              ▕
+    > ssh:                                                                     ▕
+    >   harden: true                                                           ▕
+    >   port: 40222                                                            ▕
+    > firewall:                                                                ▕
+    >   ports: []                                                              ▕
+    > updates:                                                                 ▕

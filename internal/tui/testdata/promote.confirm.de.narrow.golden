@@ -4,21 +4,21 @@
   ║ ⚠ Die Image-Versionen von demo-stack auf die     ║  
 ──║   setzen, die mail-relay betreibt?               ║──
   ║                                                  ║e 
-  ║ Der Stack wird gestoppt, gesichert, wenn er      ║  
-  ║ Backup-Regeln hat, seine .env bekommt die neuen  ║  
-  ║ Versionen in einem Commit, der gepusht wird, und ║  
-  ║ der Stack startet und wird geprüft. Ein          ║  
-  ║ fehlschlagender Lauf wird zurückgenommen.        ║  
-  ║ Gesetzt werden nur die Images, die beide Stacks  ║  
-╭─║ betreiben.                                       ║─╮
-│ ║ Quelle mail-relay bei Commit 89abcdef0123:       ║ │
-│ ║ letzter Lauf erfolgreich, gesund.                ║ │
-╰─║ Die Fingerabdrücke der Images werden nicht       ║─╯
-╭─║ verglichen (Einstellung promote.compare_images   ║─╮
-│ ║ ist aus).                                        ║ │
-│ ║ APP_VERSION: 1.4.2 -> 1.5.0                      ║ │
-╰─║                                                  ║─╯
-╭─║                 > abbrechen <  [ ja, ausführen ] ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
-────────────────────────────────────────────────────────
-                                                   16/74
+  ║ Der Stack wird gestoppt, gesichert, wenn er      ║ ▐
+  ║ Backup-Regeln hat, seine .env bekommt die neuen  ║ ▐
+  ║ Versionen in einem Commit, der gepusht wird, und ║ ▐
+  ║ der Stack startet und wird geprüft. Ein          ║ ▐
+  ║ fehlschlagender Lauf wird zurückgenommen.        ║ ▕
+  ║ Gesetzt werden nur die Images, die beide Stacks  ║ ▕
+╭─║ betreiben.                                       ║╮▕
+│ ║ Quelle mail-relay bei Commit 89abcdef0123:       ║│▕
+│ ║ letzter Lauf erfolgreich, gesund.                ║│▕
+╰─║ Die Fingerabdrücke der Images werden nicht       ║╯▕
+╭─║ verglichen (Einstellung promote.compare_images   ║╮▕
+│ ║ ist aus).                                        ║│▕
+│ ║ APP_VERSION: 1.4.2 -> 1.5.0                      ║│▕
+╰─║                                                  ║╯▕
+╭─║                 > abbrechen <  [ ja, ausführen ] ║╮▕
+│ ╚══════════════════════════════════════════════════╝│▕
+│   Quelle example/app                                │▕
+│   ▾ 1.5.0  Spring release  2026-10-29               │▕

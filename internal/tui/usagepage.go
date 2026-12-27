@@ -64,9 +64,7 @@ type usagePage struct {
 	reading bool
 	gen     int
 	live    []usageReading
-	top     int // the first line shown of the charts
-	rows    int // the lines the charts have room for
-	total   int
+	view    *kittui.ScrollArea // scrolls the charts
 }
 
 func (p *usagePage) shownMetric() string {
@@ -153,12 +151,12 @@ func (m *Model) stepUsagePeriod() tea.Cmd {
 // showUsagePeriod forgets the history of the period shown before and reads that of the chosen one.
 func (m *Model) showUsagePeriod() tea.Cmd {
 	p := &m.sys.use
-	p.res, p.err, p.top = nil, nil, 0
+	p.res, p.err, p.view = nil, nil, nil
 	return m.readUsageHistory()
 }
 
 func (m *Model) showUsageMetric(metric string) {
-	m.sys.use.metric, m.sys.use.top = metric, 0
+	m.sys.use.metric, m.sys.use.view = metric, nil
 }
 
 func (m *Model) stepUsageMetric(by int) {
@@ -179,10 +177,10 @@ func (m *Model) usageTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		m.stepUsageMetric(1)
 	case id == actEnter && m.historyHint():
 		return m.openHistorySetting(), true
-	case id == actUp && p.top == 0:
-		return nil, false
-	case id == actUp, id == actDown, id == actPageUp, id == actPageDown, id == actFirst, id == actLast:
-		p.top = scrolled(p.top, p.total, p.rows, id)
+	case id == actUp:
+		return nil, m.scrollArea(&p.view).Act(id)
+	case scrollKey(id):
+		m.scrollArea(&p.view).Act(id)
 	default:
 		return nil, false
 	}

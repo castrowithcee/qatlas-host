@@ -48,7 +48,7 @@ func TestSourceChangesViewShowsStacksConsequenceAndFilesWithoutDiffForNonRoot(t 
 
 func TestSourceChangesViewShowsTheDiffOfEveryFileForRoot(t *testing.T) {
 	m := proposalOpen(t, sourceBackend(control.SourceChangesCommit, commitA), true, 0)
-	m.pv.top = 0
+	m.scrollArea(&m.pv.scroll).SetOffset(0)
 	contains(t, m, "-APP_VERSION=1.4.2", "+APP_VERSION=1.5.0", "-image: web:1")
 	send(m, "end")
 	contains(t, m, "+image: web:2")

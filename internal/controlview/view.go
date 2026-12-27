@@ -29,14 +29,14 @@ type View struct {
 	reading bool
 	refresh bool // the read under way asks the hosts now
 	err     error
-	// open is the host whose view is shown, scrolled to top; total and rows are set by the drawing.
-	open             bool
-	openID           kittui.ItemID
-	top, total, rows int
-	props            ctlProps
-	grp              ctlGroupWork
-	dev              ctlDevice
-	route            string // the host the open route form is about
+	// open is the host whose view is shown, which scroll scrolls.
+	open   bool
+	openID kittui.ItemID
+	scroll *kittui.ScrollArea
+	props  ctlProps
+	grp    ctlGroupWork
+	dev    ctlDevice
+	route  string // the host the open route form is about
 	// keys are those of Build; mv is the page of a move over the view, follows the moves it knows.
 	keys    *kittui.Keymap
 	mv      *moveUI
@@ -312,7 +312,6 @@ func (m *View) controlError(err error) string {
 
 // Draw draws the list of the hosts, or the view of the host opened from it.
 func (m *View) Draw(width, height int) string {
-	m.ScrollNote("")
 	t := m.Text()
 	if m.mv != nil {
 		return m.drawMove(width, height)
@@ -401,7 +400,7 @@ func (m *View) selectedHost() (control.HostEntry, bool) {
 // openHost shows the view of the host id of the list.
 func (m *View) openHost(id kittui.ItemID) tea.Cmd {
 	if _, ok := m.byID[id]; ok {
-		m.open, m.openID, m.top = true, id, 0
+		m.open, m.openID, m.scroll = true, id, nil
 		return m.startProposals()
 	}
 	return nil
@@ -409,7 +408,7 @@ func (m *View) openHost(id kittui.ItemID) tea.Cmd {
 
 // Close leaves the view; the proposals read for it are dropped, and so is any answer still on its way.
 func (m *View) Close() {
-	m.open, m.openID, m.top, m.mv = false, "", 0, nil
+	m.open, m.openID, m.scroll, m.mv = false, "", nil, nil
 	m.props = ctlProps{gen: m.props.gen + 1}
 }
 
@@ -444,19 +443,13 @@ func (m *View) Footer(common []kittui.Hint) []kittui.Hint {
 
 // Scroll moves the open view by a scroll key; it leads to the tab line from the top.
 func (m *View) Scroll(id kittui.ActionID) {
+	at := &m.scroll
 	if u := m.mv; u != nil {
-		if id == actUp && u.top <= 0 {
-			m.Leave()
-			return
-		}
-		u.top = tuiparts.Scrolled(u.top, u.total, u.rows, id)
-		return
+		at = &u.scroll
 	}
-	if id == actUp && m.top <= 0 {
+	if !tuiparts.ScrollArea(at, m.keys).Act(id) && id == actUp {
 		m.Leave()
-		return
 	}
-	m.top = tuiparts.Scrolled(m.top, m.total, m.rows, id)
 }
 
 func usedShares(u control.HostUsageResult, none string) (cpu, mem, disk string) {

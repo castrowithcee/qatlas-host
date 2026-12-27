@@ -21,15 +21,15 @@ func fillLog(v *kittui.LogView, n int) {
 }
 
 func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
-	views := map[string]func(t *testing.T) (*Model, *int, func() (top, total, rows int)){
-		"stack detail": func(t *testing.T) (*Model, *int, func() (int, int, int)) {
+	views := map[string]func(t *testing.T) (*Model, **kittui.ScrollArea){
+		"stack detail": func(t *testing.T) (*Model, **kittui.ScrollArea) {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, wheelRows)
 			m.mouseOn = true
 			send(m, "enter")
 			m.render()
-			return m, &m.detail.top, func() (int, int, int) { return m.detail.top, m.detail.total, m.detail.rows }
+			return m, &m.detail.scroll
 		},
-		"container detail": func(t *testing.T) (*Model, *int, func() (int, int, int)) {
+		"container detail": func(t *testing.T) (*Model, **kittui.ScrollArea) {
 			m := newTestModel(t, i18n.English, containersBackend(), wideWidth, wheelRows)
 			m.mouseOn = true
 			send(m, "go:containers")
@@ -40,37 +40,37 @@ func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
 				t.Fatal("no container detail")
 			}
 			m.render()
-			return m, &m.ctv.top, func() (int, int, int) { return m.ctv.top, m.ctv.total, m.ctv.rows }
+			return m, &m.ctv.scroll
 		},
 	}
 	for name, setup := range views {
 		t.Run(name, func(t *testing.T) {
-			m, _, state := setup(t)
-			if _, total, rows := state(); total <= rows+kittui.WheelTextLines {
-				t.Fatalf("text of %d lines in %d rows does not scroll enough", total, rows)
+			m, at := setup(t)
+			send(m, "end")
+			end := offsetOf(m, at)
+			send(m, "home")
+			if end <= kittui.WheelTextLines {
+				t.Fatalf("the text does not scroll enough: %d lines", end)
 			}
 			zone := m.focus()
 			wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelDown)
-			if top, _, _ := state(); top != kittui.WheelTextLines {
+			if top := offsetOf(m, at); top != kittui.WheelTextLines {
 				t.Fatalf("one notch moved to %d, want %d", top, kittui.WheelTextLines)
 			}
 			wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelUp)
-			if top, _, _ := state(); top != 0 {
+			if top := offsetOf(m, at); top != 0 {
 				t.Fatalf("back up: %d", top)
 			}
 			wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelUp)
-			if top, _, _ := state(); top != 0 {
+			if top := offsetOf(m, at); top != 0 {
 				t.Fatalf("above the start: %d", top)
 			}
 			for range 100 {
 				wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelDown)
 			}
-			top, total, rows := state()
-			if top != total-rows {
-				t.Fatalf("end: top %d, total %d, rows %d", top, total, rows)
-			}
-			if want := fmt.Sprintf("%d/%d", total, total); m.scrollNote != want {
-				t.Fatalf("note %q, want %q", m.scrollNote, want)
+			m.render()
+			if top := offsetOf(m, at); top != end {
+				t.Fatalf("end: top %d, want %d", top, end)
 			}
 			if m.focus() != zone {
 				t.Fatalf("zone %s, want %s", m.focus(), zone)
@@ -204,7 +204,7 @@ func TestTheWheelUnderAnOpenQuestionScrollsNoLog(t *testing.T) {
 	m.ask(textAnswerYes, "Remove the thing?", "It is gone.", nil, false, func() tea.Cmd { return nil })
 	m.render()
 	wheelAt(m, 10, 8, tea.MouseWheelDown)
-	if m.detail.top != 0 {
-		t.Fatalf("the wheel scrolled the detail beneath a question: %d", m.detail.top)
+	if top := offsetOf(m, &m.detail.scroll); top != 0 {
+		t.Fatalf("the wheel scrolled the detail beneath a question: %d", top)
 	}
 }

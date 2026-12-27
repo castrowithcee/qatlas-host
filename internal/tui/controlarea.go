@@ -109,7 +109,6 @@ func (s controlShell) Now() time.Time                    { return s.m.now() }
 func (s controlShell) Ctx() context.Context              { return s.m.ctx }
 func (s controlShell) Source() controlview.Reader        { return s.m.hosts }
 func (s controlShell) Deliver(apply func()) tea.Msg      { return controlMsg{apply} }
-func (s controlShell) ScrollNote(note string)            { s.m.scrollNote = note }
 func (s controlShell) Leave()                            { s.m.setZone(s.m.above()) }
 func (s controlShell) Warn(text string)                  { s.m.warn(text) }
 func (s controlShell) Note(text string)                  { s.m.info(text) }
@@ -125,8 +124,8 @@ func (s controlShell) ListView(list *kittui.List, width, height, y int) string {
 	return s.m.listView(list, width, height, y)
 }
 
-func (s controlShell) TextPart(scroll func(steps int), width, height, y int) {
-	s.m.textPart(scroll, width, height, y)
+func (s controlShell) ScrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string {
+	return s.m.scrollPart(area, lines, targets, width, height, y)
 }
 
 // AreaOn leaves the area when it was switched off.

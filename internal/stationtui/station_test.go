@@ -53,7 +53,7 @@ func (u person) locked(host string) {
 	if m.station != nil || m.session != nil || m.live != nil || m.stop != nil || m.secret != nil || m.windows.Active() || m.form != nil || m.formOpen != nil {
 		u.Fatalf("the locked model still holds its station: %+v", m.vaultState)
 	}
-	if m.readHosts() != nil || m.position != "" {
+	if m.readHosts() != nil {
 		u.Fatal("the locked model still reads hosts")
 	}
 }

@@ -3,38 +3,38 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  stack folder                                                                                                    p-0005
-                                                                                                                        
-  why proposed: The demo stacks live in this folder and should be deployed from it.                                     
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 16:00                                                                                                
-  expires    11-13 16:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    path: /srv/files-example                                                                                            
-    address: none proposed                                                                                              
-                                                                                                                        
-  Effect if applied now                                                                                                 
-                                                                                                                        
-    folder: /srv/files-example                                                                                          
-    case: files (files without a repository: a first commit takes the listed files)                                     
-    owner: root, group: root, mode: 0755                                                                                
-    the service can write it: no                                                                                        
-    permissions are set: yes                                                                                            
-                                                                                                                        
-  Files of the first commit (2)                                                                                         
-    demo/.env                                                                                                           
-    demo/compose.yaml                                                                                                   
-                                                                                                                        
-  Left out (2), not needed by the stacks, kept out of git by .gitignore                                                 
-    demo/data: bind-mount (stack demo)                                                                                  
-    demo/notes.txt: not-referenced                                                                                      
-                                                                                                                        
-  Stacks (1)                                                                                                            
-    demo (folder demo)                                                                                                  
-      works: deploy                                                                                                     
-      does not work: backup                                                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                   33/44
+  stack folder                                                                                                   p-0005▐
+                                                                                                                       ▐
+  why proposed: The demo stacks live in this folder and should be deployed from it.                                    ▐
+                                                                                                                       ▐
+  from       ana (1001)                                                                                                ▐
+  submitted  10-30 16:00                                                                                               ▐
+  expires    11-13 16:00                                                                                               ▐
+  state      open                                                                                                      ▐
+                                                                                                                       ▐
+  Proposed                                                                                                             ▐
+    path: /srv/files-example                                                                                           ▐
+    address: none proposed                                                                                             ▐
+                                                                                                                       ▐
+  Effect if applied now                                                                                                ▐
+                                                                                                                       ▐
+    folder: /srv/files-example                                                                                         ▐
+    case: files (files without a repository: a first commit takes the listed files)                                    ▐
+    owner: root, group: root, mode: 0755                                                                               ▐
+    the service can write it: no                                                                                       ▐
+    permissions are set: yes                                                                                           ▐
+                                                                                                                       ▐
+  Files of the first commit (2)                                                                                        ▐
+    demo/.env                                                                                                          ▐
+    demo/compose.yaml                                                                                                  ▐
+                                                                                                                       ▐
+  Left out (2), not needed by the stacks, kept out of git by .gitignore                                                ▐
+    demo/data: bind-mount (stack demo)                                                                                 ▐
+    demo/notes.txt: not-referenced                                                                                     ▐
+                                                                                                                       ▕
+  Stacks (1)                                                                                                           ▕
+    demo (folder demo)                                                                                                 ▕
+      works: deploy                                                                                                    ▕
+      does not work: backup                                                                                            ▕
+      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                         ▕
+      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           ▕

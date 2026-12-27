@@ -76,12 +76,16 @@ func (s shell) ListView(list *kittui.List, width, height, y int) string {
 	return view
 }
 
-func (s shell) TextPart(scroll func(steps int), width, height, y int) {
-	s.m.wheel = scroll
-	s.m.body = append(s.m.body, kittui.Target{Rect: kittui.Rect{Y: y, Width: width, Height: height}, Zone: kittui.ZoneDetail})
+func (s shell) ScrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string {
+	view, shown := area.View(s.m.styles, lines, targets, width, height)
+	// The page takes no click on its text, so the zone of every target is the one of the text.
+	for i := range shown {
+		shown[i].Zone = kittui.ZoneDetail
+	}
+	s.m.wheel = area.Wheel
+	s.m.body = append(s.m.body, kittui.OffsetTargets(shown, 0, y)...)
+	return view
 }
-
-func (s shell) ScrollNote(note string) { s.m.position = note }
 
 func (s shell) Leave() { s.m.move(tuiparts.ActUp) }
 

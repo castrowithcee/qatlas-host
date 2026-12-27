@@ -3,7 +3,7 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
         ╔═ Übergabe: Export ═══════════════════════════════════════ × ═╗• Hilfe 
-  Stack-║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║  p-0030
+  Stack-║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║ p-0030 
         ║   host-b exportieren?                                        ║        
   von   ║                                                              ║        
   einger║ Ja führt den gezeigten Befehl aus. Er stoppt den Stack,      ║        
@@ -20,5 +20,5 @@
         ╚══════════════════════════════════════════════════════════════╝        
   Wirkung bei Anwendung jetzt                                                   
     Die ganze Wirkung wird beim Freigeben ausgearbeitet, weil das nur ein Lauf  
-    mit root kann: die Umzugsprüfung, die Vorschau des Imports oder der Plan des
-    Entfernens.                                                                 
+    mit root kann: die Umzugsprüfung, die Vorschau des Imports oder der Plan    
+    des Entfernens.                                                             

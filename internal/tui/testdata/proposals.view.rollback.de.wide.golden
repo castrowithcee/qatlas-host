@@ -3,7 +3,7 @@
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Rückweg                                                                                                         p-0030
+  Rückweg                                                                                                        p-0030 
                                                                                                                         
   Begründung: The update of the demo app broke the login.                                                               
                                                                                                                         
@@ -23,8 +23,8 @@
        DB_VERSION: 16.2 -> 16.1                                                                                         
     Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und kein Wartungsfenster bewegt ihn weiter, bis 
     du ihn freigibst.                                                                                                   
-    Du wählst bei der Freigabe, was mit den Daten geschieht. Der Vorschlag enthält keine Wahl, und keine ist vorgewählt.
-                                                                                                                        
+    Du wählst bei der Freigabe, was mit den Daten geschieht. Der Vorschlag enthält keine Wahl, und keine ist            
+    vorgewählt.                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         

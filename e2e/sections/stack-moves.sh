@@ -143,7 +143,7 @@ scenario_stack_moves() {
 
 	step 'a host of the role read, then one of an earlier release, cannot take part, and no move begins'
 	(cd "$root" && GOOS=linux GOARCH=$(host_arch) CGO_ENABLED=0 GOPROXY=off GOTOOLCHAIN=local \
-		go build -ldflags "-X github.com/castrowithcee/qatlas-host/internal/cli.version=$mv_need" -o "$work/qhost.newer" .) || fail 'cannot build the newer release'
+		go build -ldflags "-X github.com/castrowithcee/qatlas-host/internal/buildinfo.Version=$mv_need" -o "$work/qhost.newer" .) || fail 'cannot build the newer release'
 	docker exec "$sh_a" cp -p /usr/local/bin/qhost /root/qhost.e2e-moves || fail 'cannot keep the program of the first host'
 	mv_newer "$sh_a"
 	mv_preview '.source == $a + ": ready" and (.target | contains("role read")) and .findings == null and .fits == null'

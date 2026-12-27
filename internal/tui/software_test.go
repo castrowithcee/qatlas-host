@@ -293,14 +293,14 @@ func TestALongSoftwareViewScrollsToItsEnd(t *testing.T) {
 
 	m := open(t, 24)
 	screen := m.render()
-	if strings.Contains(screen, last) || m.scrollNote == "" || !strings.Contains(screen, m.scrollNote) {
-		t.Fatalf("the screen does not say that more follows (note %q):\n%s", m.scrollNote, screen)
+	if strings.Contains(screen, last) || !barShown(m) {
+		t.Fatalf("the screen does not say that more follows:\n%s", screen)
 	}
 	start := top(m)
 	send(m, "end")
 	contains(t, m, last)
 	send(m, "home")
-	for range m.sw.view.total {
+	for range 100 {
 		send(m, "down")
 	}
 	contains(t, m, last)
@@ -315,19 +315,20 @@ func TestALongSoftwareViewScrollsToItsEnd(t *testing.T) {
 	m = open(t, 24)
 	m.mouseOn = true
 	m.render()
-	for range m.sw.view.total {
+	for range 100 {
 		wheelAt(m, 10, 10, tea.MouseWheelDown)
 	}
 	contains(t, m, last)
+	end := offsetOf(m, &m.sw.view)
 	wheelAt(m, 10, 10, tea.MouseWheelUp)
-	if m.sw.view.top == m.sw.view.total-m.sw.view.rows {
+	if m.render(); offsetOf(m, &m.sw.view) >= end {
 		t.Error("the wheel does not scroll up")
 	}
 
 	m = open(t, 60)
 	contains(t, m, last)
-	if m.scrollNote != "" {
-		t.Errorf("a view that fits shows the position %q", m.scrollNote)
+	if barShown(m) {
+		t.Errorf("a view that fits shows a scroll bar:\n%s", m.render())
 	}
 }
 
@@ -336,11 +337,12 @@ func TestALongCollectionViewScrollsToItsEnd(t *testing.T) {
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
 	send(m, "enter")
 	before := m.render()
-	if m.scrollNote == "" {
+	if !barShown(m) {
 		t.Fatalf("the screen does not say that more follows:\n%s", before)
 	}
 	send(m, "end")
-	if after := m.render(); after == before || m.sw.view.top != m.sw.view.total-m.sw.view.rows {
-		t.Fatalf("the collection does not scroll: %+v\n%s", m.sw.view, after)
+	after, end := m.render(), offsetOf(m, &m.sw.view)
+	if send(m, "down"); after == before || offsetOf(m, &m.sw.view) != end {
+		t.Fatalf("the collection does not scroll to its end: %d\n%s", end, after)
 	}
 }
