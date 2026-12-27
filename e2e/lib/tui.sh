@@ -446,6 +446,18 @@ tui_click() {
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 }
 
+# tui_click_last clicks the word $1 at the end of the lowest line that ends with it, such as the main button of the
+# save bar. A button with a colour has no brackets.
+tui_click_last() {
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" '
+		{ sub(/ *$/, ""); sub(/ \]$/, "") }
+		substr($0, length($0) - length(t)) == " " t { p = substr($0, 1, length($0) - length(t)); gsub(/[\200-\277]/, "", p); c = length(p) + 1; r = NR }
+		END { if (r) print c, r }')
+	[ -n "$cell" ] || fail "cannot click '$1', no line of the screen ends with it: $(tui_screen)"
+	set -- $cell
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+}
+
 # tui_click_row clicks the stack $1 in the Stacks list and waits until the cursor marks it.
 tui_click_row() {
 	tui_click "$1"

@@ -183,7 +183,7 @@ scenario_tui_setup() {
 	tui_send Tab
 	tui_type "$tui_login_value"
 	sleep 0.5
-	tui_click '[ save ]'
+	tui_click_last save
 	tui_wait 'Store the credential' 10
 	tui_send y
 	tui_wait 'is stored' 20
