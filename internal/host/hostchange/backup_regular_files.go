@@ -194,7 +194,7 @@ func (h BackupHost) Reschedule(ctx context.Context, days []string, start int, zo
 	if !h.TimerExists() {
 		return false, nil
 	}
-	return true, retime(ctx, h.Env, h.path(backuprun.TimerPath), backuprun.Timer(calendar), backuprun.TimerUnit, calendar)
+	return true, Retime(ctx, h.Env, h.path(backuprun.TimerPath), backuprun.Timer(calendar), backuprun.TimerUnit, calendar)
 }
 
 // WritesService reports whether content is what this version writes to path for the settings and the target that are here:

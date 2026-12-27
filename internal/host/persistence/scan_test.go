@@ -278,7 +278,7 @@ func TestNamesAreMasked(t *testing.T) {
 	one(t, rep, `/etc/systemd/system/a\x0a\x1b[31mb\xff.service`)
 	one(t, rep, `/etc/systemd/system/snap-core\x2d24.service`)
 	long := strings.Repeat("ä", maxFieldBytes)
-	if a, b := mask(long+"1"), mask(long+"2"); a == b || len(a) > maxFieldBytes || strings.ContainsRune(a, '\uFFFD') {
+	if a, b := Mask(long+"1"), Mask(long+"2"); a == b || len(a) > maxFieldBytes || strings.ContainsRune(a, '\uFFFD') {
 		t.Errorf("long names: %d bytes, equal %v", len(a), a == b)
 	}
 }

@@ -1,8 +1,8 @@
 // Package securitystore keeps what the security watch of the host service needs between two looks, in its own
 // SQLite database: the origins of logins, the last seen administrators, SSH keys and open ports, the history of the
 // anomalies and of the bans of the blocking tools, the failed logins of the last day, the suspicions of a break-in,
-// the traces of programs that run again by themselves, and the findings and the daily score of the security assessment,
-// the history with a retention. The host service is its only writer.
+// the traces of programs that run again by themselves, the programs that differ from their packages, and the findings
+// and the daily score of the security assessment, the history with a retention. The host service is its only writer.
 package securitystore
 
 import (

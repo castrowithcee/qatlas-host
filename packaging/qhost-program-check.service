@@ -1,0 +1,47 @@
+[Unit]
+Description=qhost comparison of the installed programs with their packages
+# The turn in the line of heavy tasks, its instance named after this unit. Requires and not Wants: the turn fails when the
+# wait ends while another heavy task still runs, and this one then does not start.
+Requires=qhost-heavy-turn@%N.service
+After=qhost-heavy-turn@%N.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/qhost program-check
+# The program ends its run earlier by itself and says so in the result.
+TimeoutStartSec=75min
+TimeoutStopSec=30
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=20
+IOWeight=20
+MemoryMax=512M
+TasksMax=64
+# A member may give the result to the group of the host service without a capability. It cannot be the primary group, since
+# dpkg insists on that of root.
+SupplementaryGroups=qhost
+UMask=0077
+StateDirectory=qhost-program-check
+StateDirectoryMode=0755
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+ProtectKernelTunables=yes
+# No ProtectKernelModules, which hides the modules that are compared. Without CAP_SYS_MODULE none can be loaded.
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

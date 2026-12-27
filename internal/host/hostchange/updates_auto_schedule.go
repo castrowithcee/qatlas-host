@@ -51,12 +51,12 @@ func (h AutoHost) Reschedule(ctx context.Context, days []string, start int, zone
 	if _, err := os.Lstat(drop.Path); err != nil {
 		return false, nil
 	}
-	return true, retime(ctx, h.Env, drop.Path, drop.Content, spec.RunTimer, calendar)
+	return true, Retime(ctx, h.Env, drop.Path, drop.Content, spec.RunTimer, calendar)
 }
 
-// retime writes the timer file at path that qhost wrote with content, reloads systemd, restarts the timer unit,
+// Retime writes the timer file at path that qhost wrote with content, reloads systemd, restarts the timer unit,
 // so that it takes the new time, and checks that it runs at calendar. It runs as root.
-func retime(ctx context.Context, env pkgmgr.Env, path, content, unit, calendar string) error {
+func Retime(ctx context.Context, env pkgmgr.Env, path, content, unit, calendar string) error {
 	if err := rewriteFile(path, content); err != nil {
 		return err
 	}

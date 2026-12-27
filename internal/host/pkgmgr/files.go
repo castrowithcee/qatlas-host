@@ -30,13 +30,15 @@ const maxOwnerPaths = 20000
 type packageFiles struct {
 	// owners answers for the canonical paths in want.
 	owners func(ctx context.Context, env Env, want map[string]bool, canon func(string) string) (map[string]FileOwner, error)
+	// verify compares the files with the packages, see VerifyPrograms.
+	verify func(ctx context.Context, env Env, run VerifyTool, canon func(string) string) (verified, error)
 	// locks are held while packages change; data are the files such a change writes last.
 	locks, data []string
 }
 
 var packageFilesOf = map[string]packageFiles{
-	"apt": {dpkgOwners, []string{"var/lib/dpkg/lock-frontend", "var/lib/dpkg/lock"}, []string{dpkgStatus}},
-	"dnf": {rpmOwners, []string{"var/lib/rpm/.rpm.lock"}, []string{"var/lib/rpm/rpmdb.sqlite", "var/lib/rpm/rpmdb.sqlite-wal"}},
+	"apt": {dpkgOwners, verifyDpkg, []string{"var/lib/dpkg/lock-frontend", "var/lib/dpkg/lock"}, []string{dpkgStatus}},
+	"dnf": {rpmOwners, verifyRpm, []string{"var/lib/rpm/.rpm.lock"}, []string{"var/lib/rpm/rpmdb.sqlite", "var/lib/rpm/rpmdb.sqlite-wal"}},
 }
 
 // FileOwners returns the package of each path that one brought. A path nobody brought is missing from the map. It reads
@@ -93,7 +95,7 @@ func FileDatabase(env Env) (busy bool, changed time.Time, err error) {
 	return busy, changed, nil
 }
 
-// lockHeld asks the kernel whether another process holds a record lock on the file, without taking one.
+// lockHeld asks the kernel whether another process holds an exclusive record lock on the file, without taking one.
 func lockHeld(fsys fs.FS, name string) (bool, error) {
 	f, err := fsys.Open(name)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -111,7 +113,8 @@ func lockHeld(fsys fs.FS, name string) (bool, error) {
 	if err := unix.FcntlFlock(real.Fd(), unix.F_GETLK, &lock); err != nil {
 		return false, fmt.Errorf("read the lock %s: %w", name, err)
 	}
-	return lock.Type != unix.F_UNLCK, nil
+	// Who only reads the database, as rpm does for a query, holds a shared lock.
+	return lock.Type == unix.F_WRLCK, nil
 }
 
 // usrMerged returns the one name of a path on a host whose /bin, /lib and the like are links into /usr.
