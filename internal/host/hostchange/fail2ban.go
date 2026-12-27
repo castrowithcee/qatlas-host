@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"regexp"
 	"strings"
+	"time"
 )
 
 // The fail2ban action lifts the ban of one address in one jail, as root, because the socket of fail2ban is open
@@ -43,6 +44,8 @@ var fail2banRead = func(ctx context.Context, args ...string) (out string, found 
 type fail2banState struct {
 	Jail    string `json:"jail"`
 	Address string `json:"address"`
+	// Seconds is the time a ban in the jail of qhost had left, whose ban time is the longest block; 0 for every other jail.
+	Seconds int64 `json:"seconds,omitempty"`
 }
 
 func registerFail2banActions(r *Registry) error {
@@ -106,6 +109,7 @@ func planUnban(args []string) (Plan, error) {
 			if !ok {
 				return nil, Refusef("nothing to change: %s is not banned in the jail %s", st.Address, st.Jail)
 			}
+			st.Seconds = int64(jailBanLeft(ctx, st.Jail, st.Address) / time.Second)
 			return json.Marshal(st)
 		},
 		Check: func(ctx context.Context) error {
@@ -121,8 +125,8 @@ func planUnban(args []string) (Plan, error) {
 	}, nil
 }
 
-// unbanInverse bans the address again. The ban starts anew with the full ban time of the jail: the time that
-// was left is not recorded.
+// unbanInverse bans the address again. The ban starts anew with the full ban time of the jail, except in the jail of qhost,
+// where every ban has its own time and gets back what was left of it.
 func unbanInverse(prev json.RawMessage) (Plan, error) {
 	var st fail2banState
 	if err := decodeState(prev, &st); err != nil {
@@ -130,6 +134,13 @@ func unbanInverse(prev json.RawMessage) (Plan, error) {
 	}
 	if _, err := unbanArgs([]string{st.Jail, st.Address}); err != nil {
 		return Plan{}, fmt.Errorf("the recorded ban cannot be restored: %w", err)
+	}
+	if st.Jail == BlockJail && st.Seconds > 0 && st.Seconds <= int64(MaxBlockTime/time.Second) {
+		left := time.Duration(st.Seconds) * time.Second
+		return Plan{
+			Sentence: fmt.Sprintf("Take the change back: block %s again in the jail %s of fail2ban, for the %s its block had left when it was lifted.", st.Address, st.Jail, left),
+			Commands: banFor(st.Address, left),
+		}, nil
 	}
 	return Plan{
 		Sentence: fmt.Sprintf("Take the change back: ban %s again in the jail %s of fail2ban, for the full ban time of the jail.", st.Address, st.Jail),

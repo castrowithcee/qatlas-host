@@ -1,7 +1,7 @@
 ---
 title: Unusual activity
 order: 13
-keywords: [unusual activity, anomalies, break-in, suspicion, clear, finding, service, cron, root account, preload, program files, compare, login, new place, origin, known, root, failed logins, administrator, ssh key, port, sudo]
+keywords: [unusual activity, countermeasure, proposal, block address, lock account, end session, anomalies, break-in, suspicion, clear, finding, service, cron, root account, preload, program files, compare, login, new place, origin, known, root, failed logins, administrator, ssh key, port, sudo]
 screens: ["security/anomalies", "title:title.known", "title:title.anoclear", "title:title.anoaccept", "title:title.anocheck"]
 ---
 # Unusual activity
@@ -11,6 +11,21 @@ What the security watch of the host found, in three blocks from top to bottom. E
 1. **Break-in suspected**: someone logged in after many failed tries or after a ban of their address. It stays until an administrator clears it with a reason.
 2. **Open findings**: a service, timer or cron job that neither a package nor Qatlas Host set up, a new account with the rights of root, a new preloaded library, and program files that no longer match their package. A finding stays until you mark it as known, also when the thing itself is gone ("no longer there", "differs no longer").
 3. **History**: logins from a new place, many failed logins, logins as root, new administrators, new SSH keys and newly opened ports, newest first.
+
+## What you can do about a suspected break-in
+
+Under a suspicion stand the countermeasures that Qatlas Host proposes, in the order they are best applied, each with its state. Nothing runs without your confirmation. There are four:
+
+- **End the session**: cuts off that one login and every program it started, also one left running in the background such as tmux. It does not lock the account, and the person can log in again. It cannot be undone.
+- **Block the address**: fail2ban or CrowdSec refuses the address for 24 hours, and it can be taken back. A login that is open from there loses its connection, but its programs may go on until you end the session. The same person can come from another address.
+- **Lock the account**: nobody can log in to it any more, with a password or an SSH key. It does not end a login that is already open, and it does not stop services of the account.
+- **Remove a new SSH key**: takes away a key that appeared after the suspicious login. Older keys stay, and so does a login that is already open.
+
+What Qatlas Host does not propose is named under the marked suspicion with the reason. Without fail2ban and CrowdSec nothing can block an address; {recipeinstall} installs fail2ban.
+
+You cannot lock yourself out: the address your own login came from is not blocked and your own session is not ended. The account of the last administrator who can still log in is not locked, and their last keys are not removed. A new key does not count as a way in, because it may belong to the attacker. If you run this inside tmux, Qatlas Host cannot tell which login you are using, so it treats all of your sessions as your own and ends none of them. Log in again without tmux to end one of them.
+
+- {approve} on a suspicion runs all of its open proposals after one question; on the row of one proposal it runs only that one. One that a safety rule refuses changes nothing, and the others still run.
 
 Each row shows the time, what happened, the account (for a finding, who it runs as), the address, file or package, and for logins whether the place is known. A place is the address a login came from. The list cuts long lines; the marked row is shown in full below it.
 

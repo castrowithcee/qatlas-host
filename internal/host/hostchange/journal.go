@@ -43,6 +43,9 @@ const (
 	ResultUndone   = "undone"
 	// ResultRefused is reported by host apply and undo for a change a rule refused; no journal entry has it.
 	ResultRefused = "refused"
+	// ResultUnchanged is reported by host apply for a proposal of qhost itself that has nothing left to change; no journal
+	// entry has it.
+	ResultUnchanged = "unchanged"
 )
 
 // Outcomes of the check after a change.

@@ -31,7 +31,8 @@ func newRootHelperCommand() *cobra.Command {
 			"with the connection as standard input and output. It reads one request, runs exactly one task of its fixed list\n" +
 			"(auth-events: login attempts over SSH since a point in time; oom-events: the processes the kernel ended for\n" +
 			"lack of memory since a point in time, with time, program and service; ssh-keys: the fingerprints in the authorized_keys\n" +
-			"files of all local users; fail2ban-bans: the jail, address and times of the bans of fail2ban; persistence: the\n" +
+			"files of all local users; admins: the administrators who can still log in, with the fingerprints of their keys and whether\n" +
+			"they have a password; fail2ban-bans: the jail, address and times of the bans of fail2ban; persistence: the\n" +
 			"units, cron jobs, further accounts with UID 0 and preloaded libraries, each with path, user, package and checksum,\n" +
 			"never with what is in a file; station-pair:\n" +
 			"the line of a control station with its key in place of its valid invitation in the key file of\n" +

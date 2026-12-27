@@ -177,7 +177,11 @@ func withWatch(cases []screenCase) []screenCase {
 	for i := range cases {
 		switch cases[i].id {
 		case "security/anomalies":
-			cases[i].open = anomaliesOpen()
+			cases[i].open = func(t *testing.T, m *Model) {
+				personHost(m)
+				m.hostProps = demoMeasures(t)
+				send(m, "tab:security/anomalies")
+			}
 		case "overview/overview":
 			cases[i].open = func(t *testing.T, m *Model) {
 				personHost(m)

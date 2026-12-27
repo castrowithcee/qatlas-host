@@ -173,15 +173,15 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "root-helper-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange", "internal/host/persistence", "internal/host/rootresult"),
-			Hint: "the root helper runs as root and reaches the host only through the read model and, for its task revert, the undo " +
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange", "internal/host/loginsession", "internal/host/persistence", "internal/host/rootresult"),
+			Hint: "the root helper runs as root and reaches the host only through the read models and, for its task revert, the undo " +
 				"of a journaled change, so its reach stays the fixed task list",
 		},
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/ownermap", "internal/host/toolrelease/...", "internal/host/oldaccounts", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/stationperms", "internal/areas", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, write what a control station may run without an approval, move the owners of a rootless engine into the range of another with their ID mappings, compare the accounts of an old server with those here, install the signed release of a tool with the rights of its user, switch a purpose area on through internal/areas and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/ownermap", "internal/host/toolrelease/...", "internal/host/oldaccounts", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/loginsession", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/stationperms", "internal/areas", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, loginsession, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, write what a control station may run without an approval, move the owners of a rootless engine into the range of another with their ID mappings, compare the accounts of an old server with those here, install the signed release of a tool with the rights of its user, switch a purpose area on through internal/areas and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -393,7 +393,7 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
 				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/host/resourcealert", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/backuptarget", "internal/host/hostadmin", "internal/host/persistence", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/backuptarget", "internal/host/hostadmin", "internal/host/loginsession", "internal/host/persistence", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
 				"internal/security/assess", "internal/host/pkgmgr", "internal/host/profile", "internal/host/profilehost", "internal/schedule", "internal/window", "internal/heavy",
 				"internal/software/recipe", "internal/software/recipes",
 				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/keyescrow", "internal/pairtoken", "internal/station", "internal/stationquery", "internal/hostwatch", "internal/areas", "internal/displayname",

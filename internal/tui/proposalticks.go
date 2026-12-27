@@ -24,6 +24,8 @@ func (m *Model) tickPage() string {
 		return string(m.area)
 	case m.area == areaSystem && m.sys.page == pageProposals:
 		return tickPageHost
+	case m.area == areaSecurity && m.sec.page == secAnomalies:
+		return anomaliesTickPage
 	}
 	return ""
 }

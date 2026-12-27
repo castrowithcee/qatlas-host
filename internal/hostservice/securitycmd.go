@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
 	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
@@ -40,11 +41,16 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		return func() {}
 	}
 	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Persistence: s.helper.Persistence, Programs: readProgramCheck, Admins: adminNames, Ports: listeningPorts,
-		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{}}
+		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{},
+		WaysIn: s.helper.Admins, Sessions: func(ctx context.Context) ([]loginsession.Session, error) {
+			return loginsession.List(ctx, loginsession.System)
+		}}
 	if cfg.security != nil {
 		hooks = *cfg.security
 	}
-	w := &securityWatch{store: store, hooks: hooks, now: now, log: s.log}
+	w := &securityWatch{store: store, hooks: hooks, now: now, log: s.log, proposals: s.proposals, recordOwn: func(action string, start time.Time) {
+		s.record(auditlog.Fields{ClientUID: uint32(os.Getuid()), Action: action}, start, "")
+	}}
 	a := &securityAssessor{store: store, hooks: hooks, now: now, log: s.log, warned: map[string]bool{}}
 	if s.notify != nil {
 		w.submit, a.submit = s.notify.submit, s.notify.submit
@@ -142,9 +148,8 @@ func (s *server) securityRead(c *call) (any, error) {
 		res.Programs = append(res.Programs, control.HostProgramFinding{ID: x.ID, Time: x.Time, Path: maskText(x.Path),
 			Package: maskText(x.Target), Gone: x.Gone})
 	}
-	for _, x := range open {
-		res.Suspicions = append(res.Suspicions, control.HostSuspicion{ID: x.ID, Time: x.Time, User: maskText(x.User),
-			Address: maskText(x.Address), Failures: x.Failures, BannedBy: maskText(x.BannedBy), Reason: maskText(x.Reason())})
+	if res.Suspicions, err = s.suspicions(open); err != nil {
+		return nil, err
 	}
 	for _, x := range found {
 		res.Findings = append(res.Findings, control.HostTraceFinding{ID: x.ID, Time: x.Time, Kind: x.Kind, Path: maskText(x.Path),
@@ -155,6 +160,22 @@ func (s *server) securityRead(c *call) (any, error) {
 			Address: maskText(x.Address), Detail: maskText(x.Detail), Count: x.Count, Known: x.Known})
 	}
 	return res, nil
+}
+
+// suspicions are the open suspicions with the countermeasures that qhost proposed for each.
+func (s *server) suspicions(open []securitystore.Suspicion) (out []control.HostSuspicion, err error) {
+	if len(open) == 0 {
+		return nil, nil
+	}
+	made, gaps, err := s.security.countermeasures()
+	if err != nil {
+		return nil, err
+	}
+	for _, x := range open {
+		out = append(out, control.HostSuspicion{ID: x.ID, Time: x.Time, User: maskText(x.User), Address: maskText(x.Address), Failures: x.Failures,
+			BannedBy: maskText(x.BannedBy), Reason: maskText(x.Reason()), Proposals: made[x.ID], Gaps: gaps[x.ID]})
+	}
+	return out, nil
 }
 
 // securityKnown marks a client address as a known origin. Only a request of the class change reaches it, so the
@@ -200,6 +221,7 @@ func (s *server) securityClear(c *call) (any, error) {
 		s.log.Error("the suspicion cannot be cleared", "error", err)
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
+	s.security.retireOf(a.ID)
 	return control.HostSecurityClearResult{ID: a.ID}, nil
 }
 

@@ -118,6 +118,9 @@ func (p *hostProposalRun) plan(password string) (hostchange.Plan, []byte, error)
 
 // notBegun reports a change that was refused or failed before the approval, so the proposal stays open.
 func (p *hostProposalRun) notBegun(err error) error {
+	if why, ok := p.moot(err); ok {
+		return finishMoot(p.c, p.program, p.content.Action, why, output.Field{Name: "proposal_id", Value: p.first.ID})
+	}
 	if refused, ok := refusedChange(p.c, p.program, p.content.Action, err, output.Field{Name: "proposal_id", Value: p.first.ID}); ok {
 		return refused
 	}
@@ -214,7 +217,10 @@ func (p *hostProposalRun) report(res hostchange.Result, applyErr error) error {
 	id := p.first.ID
 	result := control.ProposalResultArgs{ID: id, Fingerprint: p.first.Fingerprint, Applied: applyErr == nil && res.Entry.Result == hostchange.ResultApplied}
 	var refusal *hostchange.RefusedError
+	why, moot := p.moot(applyErr)
 	switch {
+	case moot:
+		result.Moot, result.Message = true, why
 	case errors.As(applyErr, &refusal):
 		result.Message = proposalRefusal(refusal)
 	case applyErr != nil:
@@ -242,4 +248,21 @@ func (p *hostProposalRun) report(res hostchange.Result, applyErr error) error {
 	}
 	return &cli.Failure{Code: output.CodeRuntime, Message: note, Cause: resultErr,
 		NextStep: "Run 'qhost proposal show " + plainText(id) + "' to see its state."}
+}
+
+// moot tells whether nothing is left to change, and why. A proposal that qhost made by itself is then over without a
+// failure: its other proposals may have done it already.
+func (p *hostProposalRun) moot(err error) (why string, ok bool) {
+	var refusal *hostchange.RefusedError
+	if p.first.Origin != control.ProposalOriginQhost || !errors.As(err, &refusal) || !refusal.Moot {
+		return "", false
+	}
+	return refusal.Msg, true
+}
+
+// finishMoot reports a proposal that had nothing left to change.
+func finishMoot(c *cobra.Command, program *cobracli.Program, action, why string, extra output.Field) error {
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "journal_id", Value: ""},
+		{Name: "action", Value: action}, {Name: "result", Value: hostchange.ResultUnchanged}, {Name: "error", Value: ""},
+		{Name: "warning", Value: why}, extra}})
 }

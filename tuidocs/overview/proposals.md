@@ -8,7 +8,7 @@ screens: [overview/proposals, title:title.propfilter]
 
 Overview > Proposals lists the proposals of the host service and of every deploy service in one place. Host > Proposals and Deployment > Proposals show the same proposals, each for its area.
 
-Open proposals come first, the one that expires earlier on top. A row shows the area, the kind, who sent it, the reason as their text, when it expires and its state.
+Open proposals come first, the one that expires earlier on top. A row shows the area, the kind, who sent it ("Qatlas Host itself" for a countermeasure after a suspected break-in), the reason as their text, when it expires and its state.
 
 - {up} and {down} choose a row, {search} filters by what you type and {back} clears it.
 - {enter} opens the proposal the way its area does.

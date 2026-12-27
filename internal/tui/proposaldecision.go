@@ -173,6 +173,11 @@ func (m *Model) advanceProposal() tea.Cmd {
 		m.decision = nil
 		return nil
 	}
+	if d.area == areaSecurity {
+		// A countermeasure approved at its suspicion is not followed by another proposal.
+		m.decision = nil
+		return m.readAnomalies()
+	}
 	if wait, cmd := m.awaitProposals(d.ref); wait {
 		return cmd
 	}

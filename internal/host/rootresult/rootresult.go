@@ -15,6 +15,10 @@ type AuthEvent struct {
 	Success     bool   `json:"success"`
 	// Root says the login was for root or another account with UID 0.
 	Root bool `json:"root"`
+	// Session is the ID of the session of systemd-logind that a successful login opened and SessionStart its beginning.
+	// Both are empty when the session is over or cannot be told for certain.
+	Session      string    `json:"session,omitempty"`
+	SessionStart time.Time `json:"session_start,omitzero"`
 }
 
 // AuthEvents is the result of auth-events, oldest first.
@@ -37,6 +41,20 @@ type SSHKeys struct {
 	Unreadable []string `json:"unreadable"`
 	// Truncated says that the list ends early and is not complete.
 	Truncated bool `json:"truncated"`
+}
+
+// Admin is one administrator with access to qhost whose account has not ended, and the ways in it has.
+type Admin struct {
+	Name string `json:"name"`
+	// Password says that the account has a password that is not locked, whether SSH takes passwords or not.
+	Password bool `json:"password,omitempty"`
+	// Keys are the fingerprints of its SSH keys; keys that could not be read safely are left out.
+	Keys []string `json:"keys,omitempty"`
+}
+
+// Admins is the result of admins, in the order of passwd.
+type Admins struct {
+	Admins []Admin `json:"admins"`
 }
 
 // OOMEvent is one process the kernel ended because the memory was full. It holds these fields only, never the

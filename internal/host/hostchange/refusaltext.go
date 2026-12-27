@@ -7,6 +7,8 @@ const (
 	wayOtherAdminActs = "; another administrator can do that, so first make another user an administrator with " +
 		"'qhost host apply user.set-admin <name> on' (Host > Users in the terminal interface) if there is none"
 	wayOtherName = "; choose another name"
+	// wayCertainLogin lets qhost tell the own session from the others.
+	wayCertainLogin = "; run it right from a new SSH login, not in tmux, screen or the terminal of an editor"
 
 	wayOtherGroup  = "; choose another group"
 	wayStackConfig = "; change the settings of a stack with 'qhost stack settings set' or in the forms of the stack details"

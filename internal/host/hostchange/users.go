@@ -899,7 +899,7 @@ func (u userActions) planRemoveKey(args []string, _ []byte) (Plan, error) {
 	if !keyFingerprint.MatchString(args[1]) {
 		return Plan{}, Argf("%q is not a SHA256 key fingerprint", args[1])
 	}
-	return u.removeKeyPlan(args[0], anyUID, args[1], "Remove the SSH key "+args[1]+" from "+args[0]+"."), nil
+	return u.guardedRemoveKey(args[0], args[1]), nil
 }
 
 func (u userActions) removeKeyPlan(name string, uid int, fp, sentence string) Plan {
@@ -922,7 +922,7 @@ func (u userActions) removeKeyPlan(name string, uid int, fp, sentence string) Pl
 				}
 			}
 			if len(st.Lines) == 0 {
-				return nil, Refusef("%s has no SSH key %s", name, fp)
+				return nil, nothingToChangef("%s has no SSH key %s", name, fp)
 			}
 			return json.Marshal(st)
 		},

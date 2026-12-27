@@ -14,6 +14,6 @@ The line of a proposal does not show its full effect. Only its own view does.
 - {no} cancels and changes nothing.
 - {up} and {down} scroll the list.
 
-Approvals run one after another in the order of the list, each bound to the state you ticked. The first failure stops the rest, which stays open. A change of the host that waits for a confirmation from a new login stops it as well. The result says what was approved, failed, skipped and not attempted.
+Approvals run one after another in the order of the list, each bound to the state you ticked. The first failure stops the rest, which stays open. Only for the proposals of Qatlas Host itself after a suspected break-in, one that a safety rule refuses does not stop the others of Qatlas Host. A change of the host that waits for a confirmation from a new login stops it as well. The result says what was approved, failed, skipped and not attempted.
 
 Details: `qhost help proposals`, `man qhost-proposal-approve`.
