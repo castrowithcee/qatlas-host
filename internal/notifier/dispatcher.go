@@ -167,7 +167,7 @@ func route(list []Channel, ev Event) (now, later []Channel) {
 				now = append(now, c)
 			}
 		case !c.Subscribes(ev.Type):
-		case waits(c, ev.Type):
+		case !ev.Urgent && waits(c, ev.Type):
 			later = append(later, c)
 		default:
 			now = append(now, c)

@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/selinux"
 	"github.com/castrowithcee/qatlas-host/packaging"
@@ -64,6 +65,9 @@ func fixedUnitFiles() map[string]string {
 func (o ownUnitFiles) writes(file string, content []byte) bool {
 	if !strings.Contains(file, ownunits.Host) {
 		return false
+	}
+	if roothelper.WritesOrder(file, content) {
+		return true
 	}
 	text := string(content)
 	if want, ok := fixedUnitFiles()[file]; ok {

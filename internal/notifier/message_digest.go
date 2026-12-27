@@ -23,7 +23,8 @@ var states = map[string]string{
 	EventLoginNewOrigin: "login from a new address", EventLoginRoot: "root login", EventLoginFailures: "failed logins",
 	EventAdminAdded: "new administrator", EventSSHKeyAdded: "new SSH key", EventPortOpened: "new open port",
 	EventBreakInSuspicion: "suspicion of a break-in",
-	EventSecurityAlert:    "critical security finding", EventSecurityFinding: "security finding",
+	EventAutostartAdded:   "new program that starts by itself", EventRootAccessAdded: "new way to root rights",
+	EventSecurityAlert: "critical security finding", EventSecurityFinding: "security finding",
 	EventResourceLimitNear: "near a limit", EventRecurringFailure: "fails again and again", EventBackupFailed: "backup failed", EventBackupDone: "backup done", EventBackupCheckFailed: "backup check failed",
 }
 

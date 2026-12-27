@@ -74,6 +74,11 @@ const (
 	// EventBreakInSuspicion is a successful login that followed many failed ones or a ban of its address. Detail
 	// says which. It goes out at once, see urgentEvents.
 	EventBreakInSuspicion = "break-in-suspicion"
+	// EventAutostartAdded is a new unit of a service or timer or cron job that neither a package nor qhost brought;
+	// collected unless a break-in is suspected. EventRootAccessAdded is a further account with UID 0 or an entry of
+	// /etc/ld.so.preload, sent at once. Detail is the file, Cause the kind of the trace.
+	EventAutostartAdded  = "autostart-added"
+	EventRootAccessAdded = "root-access-added"
 	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
 	// that did, collected with the other events. Both come from the host service, once for each result.
 	EventBackupFailed = "backup-failed"
@@ -127,7 +132,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
 	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventBackupCheckFailed,
 	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding, EventStationAction,
-	EventBreakInSuspicion)
+	EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded)
 
 // The security of an SMTP channel.
 const (

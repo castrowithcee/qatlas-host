@@ -1,6 +1,10 @@
 package cli
 
 import (
+	"maps"
+	"os"
+	"path/filepath"
+	"slices"
 	"testing"
 	"testing/fstest"
 
@@ -42,6 +46,24 @@ func TestOwnUnitFilesAreToldByContent(t *testing.T) {
 	for _, p := range []string{system + "qhost-evil.service", system + "qhost.service", system + "ssh.service.d/10-stack-folders.conf", backuprun.ServicePath} {
 		if own.writes(p, []byte("[Service]\nReadWritePaths=-/srv \n")) {
 			t.Errorf("the name %s is enough", p)
+		}
+	}
+}
+
+// Every unit that ships with qhost has to be known as the own, or the watch reports it after the setup.
+func TestEveryShippedUnitIsKnownAsTheOwn(t *testing.T) {
+	shipped, err := filepath.Glob("../../packaging/*.service")
+	if err != nil || len(shipped) == 0 {
+		t.Fatalf("units = %v, %v", shipped, err)
+	}
+	known := slices.Collect(maps.Values(fixedUnitFiles()))
+	for _, p := range shipped {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !slices.Contains(known, string(data)) {
+			t.Errorf("%s is missing in fixedUnitFiles", filepath.Base(p))
 		}
 	}
 }

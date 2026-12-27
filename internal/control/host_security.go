@@ -10,6 +10,8 @@ const (
 	HostSecurityKnownCommand = "security.known"
 	// HostSecurityClearCommand clears a suspicion of a break-in with the reason of an administrator.
 	HostSecurityClearCommand = "security.clear"
+	// HostSecurityAcceptCommand marks a finding of a program that runs by itself or with the rights of root as known.
+	HostSecurityAcceptCommand = "security.accept"
 )
 
 // HostSecurityMaxReasonChars is the longest reason HostSecurityClearCommand takes.
@@ -52,10 +54,36 @@ type HostSuspicion struct {
 	Reason   string    `json:"reason"`
 }
 
-// HostSecurityResult answers HostSecurityCommand. Suspicions lists all open ones, newest first, whatever the limit.
+// HostTraceFinding is one open finding: a new way a program runs again by itself or with the rights of root that
+// neither a package nor qhost brought. Kind is unit, cron, root-account or preload, Path the file that holds it, User
+// the account it runs for and Target where a link leads or the library of a preload entry. Gone says that it is no
+// longer on the host; it stays open until an administrator accepts it.
+type HostTraceFinding struct {
+	ID     int64     `json:"id"`
+	Time   time.Time `json:"time"`
+	Kind   string    `json:"kind"`
+	Path   string    `json:"path"`
+	User   string    `json:"user"`
+	Target string    `json:"target,omitempty"`
+	Gone   bool      `json:"gone,omitempty"`
+}
+
+// HostSecurityAcceptArgs are the arguments of HostSecurityAcceptCommand: the ID of an open finding.
+type HostSecurityAcceptArgs struct {
+	ID int64 `json:"id"`
+}
+
+// HostSecurityAcceptResult answers HostSecurityAcceptCommand.
+type HostSecurityAcceptResult struct {
+	ID int64 `json:"id"`
+}
+
+// HostSecurityResult answers HostSecurityCommand. Suspicions and Findings list all open ones, newest first, whatever
+// the limit.
 type HostSecurityResult struct {
-	Suspicions []HostSuspicion `json:"suspicions,omitempty"`
-	Anomalies  []HostAnomaly   `json:"anomalies"`
+	Suspicions []HostSuspicion    `json:"suspicions,omitempty"`
+	Findings   []HostTraceFinding `json:"findings,omitempty"`
+	Anomalies  []HostAnomaly      `json:"anomalies"`
 }
 
 // HostSecurityClearArgs are the arguments of HostSecurityClearCommand: the ID of an open suspicion and why it is
