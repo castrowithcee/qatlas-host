@@ -11,6 +11,9 @@
 # interface without sudo lists a new ban on Security > Firewall > Blocked addresses and lifts it with u and y through
 # sudo (a password prompt is answered when sudo asks one): fail2ban no longer bans the address and the list is empty.
 # With a short first block set with software configure, the second ban of the same address lasts twice as long.
+# A login from the client container after many wrong passwords is a suspected break-in: its proposals, run together on
+# Security > Unusual activity in an SSH login of the administrator, end that session, lock the account and block the
+# address in the jail qhost-block; the block is then taken back.
 # Removing the recipe ends the section, and what the packages leave is purged, so the host has the packages it had before.
 # On the Rocky Linux hosts the jail bans through the own action of qhost, and the packages come from the copy of EPEL that
 # the section epel serves: the recipe sets EPEL up and installs fail2ban-server without fail2ban-firewalld, so that firewalld stays out of every jail.
@@ -188,6 +191,74 @@ f2b_tui_sudo_or_done() {
 	tui_has "[sudo] password for $admin" || tui_has 'Done: Lift the ban of'
 }
 
+# f2b_blocked succeeds when the jail qhost-block bans the address $1.
+f2b_blocked() {
+	docker exec "$host" fail2ban-client get qhost-block banip 2>/dev/null | grep -qFw "$1"
+}
+
+# f2b_tui_measures runs all proposals of the suspicion of $f2b_ip on Security > Unusual activity under one question, in an
+# interface that runs in an SSH login of the administrator. The password of $admin is set for sudo and put back.
+f2b_tui_measures() {
+	tui_log=$work/fail2ban-measures-screens.log
+	: >"$tui_log"
+	f2b_pw=E2e-f2b-Login-5531
+	f2b_hash=$(docker exec "$host" getent shadow "$admin" | cut -d: -f2)
+	printf '%s:%s\n' "$admin" "$f2b_pw" | docker exec -i "$host" chpasswd || fail "cannot give $admin a password"
+	sus_admin_login
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c '$(sus_ssh_admin) env LANG=C.UTF-8 qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area security/anomalies
+	tui_wait 'BREAK-IN SUSPECTED' 15
+	tui_send Down
+	tui_cursor_shown
+	tui_wait_action 'run all proposals' 15
+	tui_excerpt 'BREAK-IN SUSPECTED' 6
+	tui_send y
+	tui_wait 'Qatlas Host itself' 30
+	tui_send y
+	tui_wait 'sudo prompt or result' 60 f2b_tui_sudo_or_result
+	if tui_has "[sudo] password for $admin"; then
+		tui_type "$f2b_pw"
+		tui_send Enter
+	fi
+	tui_wait 'The sequence has ended.' 180
+	tui_has '3 done, 0 failed' || fail "not every proposal was carried out: $(tui_screen)"
+	if grep -qF -- "$f2b_pw" "$tui_log"; then fail 'the password typed for sudo shows on a captured screen'; fi
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" usermod -p "$f2b_hash" "$admin" || fail "cannot put the password of $admin back"
+	sus_admin_logout
+}
+
+f2b_tui_sudo_or_result() {
+	tui_has "[sudo] password for $admin" || tui_has 'The sequence has ended.'
+}
+
+# f2b_measures breaks in from the client container and lets the interface end the session, lock the account and block
+# the address; the block is then taken back and the host left without the jail qhost-block.
+f2b_measures() {
+	software_apply configure fail2ban maxretry=30 bantime=5m findtime=10m >/dev/null
+	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
+	docker exec "$host" fail2ban-client set sshd unbanip "$f2b_ip" >/dev/null 2>&1 || true
+	sus_break_in "$f2b_client"
+	sus_wait_proposals "$f2b_ip" session.end address.block user.lock
+	f2b_tui_measures
+	wait_for "the end of the session of $sus_user" 30 sus_logged_out
+	f2b_blocked "$f2b_ip" || fail "the jail qhost-block does not ban $f2b_ip"
+	docker exec "$host" nft list table inet qhost-block | grep -qFw "$f2b_ip" || fail "the nftables table qhost-block does not hold $f2b_ip"
+	[ "$(docker exec "$host" getent shadow "$sus_user" | cut -d: -f8)" = 1 ] || fail "the account $sus_user is not locked"
+	f2b_block=$(as_admin 'sudo qhost --output json host journal' |
+		jq -r '[.. | objects | select(.action? == "address.block" and .result? == "applied") | .id] | first // empty')
+	[ -n "$f2b_block" ] || fail 'the journal lacks the block of the address'
+	out=$(as_admin "sudo qhost --output json host undo $f2b_block --confirm 2>&1") || fail "undo of the block failed: $out"
+	if f2b_blocked "$f2b_ip"; then fail "$f2b_ip is still blocked after the undo"; fi
+	docker exec "$host" sh -c 'fail2ban-client stop qhost-block; rm -f /etc/fail2ban/jail.d/qhost-block.local /etc/fail2ban/action.d/qhost-block.conf
+		nft delete table inet qhost-block' >/dev/null 2>&1 || true
+	if docker exec "$host" nft list table inet qhost-block >/dev/null 2>&1; then fail 'the nftables table qhost-block is left'; fi
+	sus_cleanup "$f2b_ip"
+}
+
 # scenario_fail2ban runs the section; see its head.
 scenario_fail2ban() {
 	f2b_client=$prefix-fail2ban-client
@@ -307,6 +378,9 @@ scenario_fail2ban() {
 			fail "fail2ban does not ban $f2b_ip for $lasts seconds: $(docker exec "$host" sh -c 'fail2ban-client get sshd banip --with-time; tail -n 20 /var/log/fail2ban.log' 2>&1)"
 		fi
 	done
+
+	step 'a break-in from the client container is answered with proposals, which the interface runs under one question'
+	f2b_measures
 
 	step 'sudo qhost software remove removes the packages qhost installed'
 	software_apply remove fail2ban >/dev/null

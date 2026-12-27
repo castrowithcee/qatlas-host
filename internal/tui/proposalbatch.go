@@ -31,6 +31,8 @@ const (
 	batchSkipped
 	batchDone
 	batchFailed
+	// batchRefused is a countermeasure of qhost that a rule refused; it does not stop the others of qhost.
+	batchRefused
 )
 
 type batchItem struct {
@@ -57,6 +59,8 @@ type propBatch struct {
 	// waiting is the note of a change that has to be confirmed, host says a change of the host was approved.
 	waiting string
 	host    bool
+	// ownOnly says a countermeasure of qhost was refused, so only those of qhost still run.
+	ownOnly bool
 }
 
 type batchRead struct {
@@ -144,7 +148,11 @@ func (m *Model) batchReader(ref propRef) func() batchRead {
 
 func (m *Model) batchPlan(reject bool, reason string) tea.Cmd {
 	page := m.tickPage()
-	items := m.tickedItems(page)
+	return m.planItems(page, m.tickedItems(page), reject, reason)
+}
+
+// planItems reads the proposals of a sequence that is started on page and goes on to its question.
+func (m *Model) planItems(page string, items []*batchItem, reject bool, reason string) tea.Cmd {
 	if len(items) == 0 {
 		return nil
 	}
@@ -268,12 +276,16 @@ func (m *Model) applyBatchPlan(msg batchPlanMsg) {
 	orderBatch(b.items, msg.reads)
 	ready := 0
 	for i, it := range b.items {
+		it.bind(msg.reads[i])
 		m.batchCheck(b, it, msg.reads[i])
 		if it.verdict == batchReady {
 			ready++
 		}
 	}
 	title, question, consequence := batchTexts(b.reject, ready)
+	if !b.reject && onlyOwn(b.items) {
+		consequence = textWhatBatchOwn
+	}
 	what := m.text.Lookup(consequence)
 	var yes func() tea.Cmd
 	answers := []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
@@ -361,7 +373,7 @@ func (m *Model) runBatch(b *propBatch) tea.Cmd {
 // batchStep reads the next ready proposal again, or ends the sequence.
 func (m *Model) batchStep(b *propBatch) tea.Cmd {
 	for ; b.next < len(b.items); b.next++ {
-		if it := b.items[b.next]; it.verdict == batchReady {
+		if it := b.items[b.next]; it.verdict == batchReady && (!b.ownOnly || it.info.Origin == control.ProposalOriginQhost) {
 			read, gen := m.batchReader(it.ref), b.gen
 			m.beginSetting()
 			return func() tea.Msg { return batchStepMsg{gen: gen, read: read()} }
@@ -402,19 +414,12 @@ func (m *Model) batchRan(b *propBatch, it *batchItem, out []byte, err error) tea
 	if m.batch != b {
 		return nil
 	}
-	report, ok := parseReport(out)
-	hostChange := !b.reject && it.info.Kind == control.ProposalKindHostChange
-	switch {
-	case hostChange && ok && report.Result != hostchange.ResultApplied && report.Result != hostchange.ResultUnchanged:
-		it.verdict, it.why = batchFailed, report.Error
-	case err != nil, hostChange && !ok:
-		it.verdict, it.why = batchFailed, m.sudoProblem(out, err)
-	default:
-		it.verdict = batchDone
-		delete(m.ticks[b.page], it.ref)
-	}
+	report := m.batchVerdictOf(b, it, out, err)
 	b.host = b.host || it.ref.host
 	b.next++
+	if it.verdict == batchRefused {
+		return m.batchStep(b)
+	}
 	if it.verdict != batchDone {
 		return m.endBatch(b, "")
 	}
@@ -426,68 +431,44 @@ func (m *Model) batchRan(b *propBatch, it *batchItem, out []byte, err error) tea
 	return m.batchStep(b)
 }
 
-// endBatch shows what became of every proposal and reads the lists again; no proposal opens by itself.
-func (m *Model) endBatch(b *propBatch, problem string) tea.Cmd {
-	m.batch, m.decision = nil, nil
-	m.set.finish()
-	m.showBatchResult(b, problem)
-	cmds := []tea.Cmd{m.reloadNow(), m.rereadHostProposals()}
-	if b.host {
-		cmds = append(cmds, m.loadSystem(true), m.afterHostChange())
+// onlyOwn says every proposal that is ready is one that qhost made by itself.
+func onlyOwn(items []*batchItem) bool {
+	ready := false
+	for _, it := range items {
+		if it.verdict != batchReady {
+			continue
+		}
+		if it.info.Origin != control.ProposalOriginQhost {
+			return false
+		}
+		ready = true
 	}
-	return tea.Batch(cmds...)
+	return ready
 }
 
-func (m *Model) showBatchResult(b *propBatch, problem string) {
-	t := m.text
-	done := textBatchApproved
-	if b.reject {
-		done = textBatchRejected
+// batchVerdictOf sets what became of the proposal from what its command reported.
+func (m *Model) batchVerdictOf(b *propBatch, it *batchItem, out []byte, err error) hostReport {
+	report, ok := parseReport(out)
+	hostChange := !b.reject && it.info.Kind == control.ProposalKindHostChange
+	switch {
+	case hostChange && ok && report.Result == hostchange.ResultRefused && it.info.Origin == control.ProposalOriginQhost:
+		it.verdict, it.why = batchRefused, report.Error
+		delete(m.ticks[b.page], it.ref)
+		b.ownOnly = true
+	case hostChange && ok && report.Result != hostchange.ResultApplied && report.Result != hostchange.ResultUnchanged:
+		it.verdict, it.why = batchFailed, report.Error
+	case err != nil, hostChange && !ok:
+		it.verdict, it.why = batchFailed, m.sudoProblem(out, err)
+	default:
+		it.verdict = batchDone
+		delete(m.ticks[b.page], it.ref)
 	}
-	count := map[kittui.TextID]int{}
-	type entry struct {
-		group kittui.TextID
-		text  string
-		style kittui.TextStyle
+	return report
+}
+
+// bind takes a proposal of a sequence without ticks to the read that the question shows.
+func (it *batchItem) bind(r batchRead) {
+	if it.fingerprint == "" && r.err == nil {
+		it.fingerprint, it.info = r.res.Fingerprint, r.res.ProposalInfo
 	}
-	var entries []entry
-	for _, it := range b.items {
-		e := entry{group: textBatchNotTried, text: m.batchName(it), style: kittui.StyleText}
-		switch it.verdict {
-		case batchDone:
-			e.group = done
-		case batchFailed:
-			e.group, e.style = textBatchFailed, kittui.StyleFail
-		case batchSkipped:
-			e.group, e.style = textBatchSkipped, kittui.StyleWarn
-		case batchExcluded:
-			e.group, e.style = textBatchExcluded, kittui.StyleWarn
-		}
-		if it.why != "" {
-			e.text = t.Lookup(textBatchLeftOut, e.text, kittui.Escape(it.why))
-		}
-		count[e.group]++
-		entries = append(entries, e)
-	}
-	groups := []kittui.TextID{done, textBatchFailed, textBatchSkipped, textBatchExcluded, textBatchNotTried}
-	body := func(width int) []string {
-		var lines []string
-		for _, note := range []string{problem, b.waiting} {
-			if note != "" {
-				lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, kittui.Escape(note), width)...)
-			}
-		}
-		for _, g := range groups {
-			for _, e := range entries {
-				if e.group == g {
-					lines = append(lines, m.wrapped(detailMargin, e.style, t.Lookup(g, e.text), width)...)
-				}
-			}
-		}
-		return lines
-	}
-	sum := t.Lookup(textBatchSum, count[done], count[textBatchFailed],
-		count[textBatchSkipped]+count[textBatchExcluded], count[textBatchNotTried])
-	m.askSheet(textTitleBatchResult, t.Lookup(textBatchFinished), sum, body,
-		[]kittui.Answer{{Action: actNo, Label: textAnswerClose}}, nil)
 }

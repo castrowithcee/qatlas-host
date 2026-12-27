@@ -11,12 +11,15 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// anomalyRow is one row of the page; exactly one field is set.
+// anomalyRow is one row of the page; exactly one of suspicion, finding, program, anomaly and measure is set.
 type anomalyRow struct {
 	suspicion *control.HostSuspicion
-	finding   *control.HostTraceFinding
-	program   *control.HostProgramFinding
-	anomaly   *control.HostAnomaly
+	// measure is a proposal for the suspicion of.
+	measure *control.HostCountermeasure
+	of      *control.HostSuspicion
+	finding *control.HostTraceFinding
+	program *control.HostProgramFinding
+	anomaly *control.HostAnomaly
 }
 
 // The ID prefixes keep the rows of the four lists apart, whose numbers are independent.
@@ -35,7 +38,11 @@ func (m *Model) setAnomalyRows() {
 		items = append(items, kittui.ListItem{ID: id, Cells: m.anomalyCells(r)})
 	}
 	for i := range p.res.Suspicions {
-		add(rowID("s", p.res.Suspicions[i].ID), anomalyRow{suspicion: &p.res.Suspicions[i]})
+		s := &p.res.Suspicions[i]
+		add(rowID("s", s.ID), anomalyRow{suspicion: s})
+		for j := range s.Proposals {
+			add(kittui.ItemID("m:"+s.Proposals[j].ID), anomalyRow{measure: &s.Proposals[j], of: s})
+		}
 	}
 	type open struct {
 		at time.Time
@@ -68,6 +75,8 @@ func (m *Model) anomalyCells(r anomalyRow) []string {
 	t := m.text
 	stamp := func(at time.Time) string { return at.In(m.loc).Format("2006-01-02 15:04") }
 	switch {
+	case r.measure != nil:
+		return m.measureCells(*r.measure)
 	case r.suspicion != nil:
 		s := r.suspicion
 		return []string{stamp(s.Time), t.Lookup(textAnoSuspicion), s.User, s.Address + " " + m.suspicionReason(*s), ""}
@@ -157,5 +166,9 @@ func (m *Model) markedAnomalyLines(width int) []string {
 	if c[2] != "" {
 		words += " " + c[2]
 	}
-	return m.wrapped(detailMargin, kittui.StyleText, kittui.Escape(words+": "+c[3]), width)
+	lines := m.wrapped(detailMargin, kittui.StyleText, kittui.Escape(words+": "+c[3]), width)
+	if r.suspicion != nil {
+		lines = append(lines, m.gapLines(*r.suspicion, width)...)
+	}
+	return lines
 }

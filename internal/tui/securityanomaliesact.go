@@ -40,8 +40,9 @@ func (m *Model) anomalyHints() []kittui.Hint {
 	}
 	var out []kittui.Hint
 	if r, ok := m.markedAnomalyRow(); ok {
+		out = m.measureHints(r)
 		switch {
-		case r.suspicion != nil:
+		case r.suspicion != nil, r.of != nil:
 			out = append(out, kittui.Hint{Action: actClear, Label: textKeyClear, Priority: 3})
 		case r.finding != nil, r.program != nil, r.anomaly != nil && r.anomaly.Address != "" && !r.anomaly.Known:
 			out = append(out, kittui.Hint{Action: actKnown, Label: textKeyKnown, Priority: 3})
@@ -64,6 +65,10 @@ func (m *Model) anomalyAction(id kittui.ActionID) func() tea.Cmd {
 			return m.askKnown
 		case actClear:
 			return m.openClearForm
+		case actApprove:
+			return m.askMeasures
+		case actRecipeInstall:
+			return m.askBanTool
 		}
 		return m.askProgramCheck
 	}
@@ -124,6 +129,9 @@ func (m *Model) askAccept(id int64, what string) {
 // openClearForm asks why the marked suspicion is resolved.
 func (m *Model) openClearForm() tea.Cmd {
 	r, ok := m.markedAnomalyRow()
+	if r.of != nil {
+		r.suspicion = r.of
+	}
 	if !ok || r.suspicion == nil {
 		return nil
 	}

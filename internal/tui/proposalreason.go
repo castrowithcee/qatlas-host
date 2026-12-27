@@ -44,6 +44,8 @@ func (m *Model) reasonCell(reason string) string {
 // no account of the person, so its row shows neither the account nor its user ID.
 func (m *Model) proposalSubmitter(p control.ProposalInfo, withUID bool) string {
 	switch {
+	case p.Origin == control.ProposalOriginQhost:
+		return m.text.Lookup(textPropFromQhost)
 	case p.Station != "":
 		return m.text.Lookup(textPropFromStation, kittui.Escape(proposalShort(p.Station)))
 	case withUID:
@@ -63,6 +65,9 @@ func (m *Model) proposalHeader(p control.ProposalInfo, engine string, width int)
 		{t.Lookup(textPropFieldSubmitted), m.proposalTime(p.Submitted), kittui.StyleText},
 		{t.Lookup(textPropFieldExpires), m.proposalTime(p.Expires), kittui.StyleText},
 		{t.Lookup(textPropFieldState), state, tone},
+	}
+	if p.Origin == control.ProposalOriginQhost && p.Suspicion != 0 {
+		fields = append(fields, field{t.Lookup(textPropFieldOccasion), t.Lookup(textPropOccasion), kittui.StyleWarn})
 	}
 	if engine != "" {
 		fields = append(fields, field{t.Lookup(textPropFieldEngine), engine, kittui.StyleText})

@@ -273,6 +273,9 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 	case hostchange.ResultRefused:
 		title, note = t.Lookup(textHostRefused, r.Error), kittui.DialogLine{Text: t.Lookup(textHostRefusedNote), Style: kittui.StyleWarn}
 		r.Error = ""
+	case hostchange.ResultUnchanged:
+		title, note = t.Lookup(textHostUnchanged, a.question), kittui.DialogLine{Text: t.Lookup(textHostUnchangedNote), Style: kittui.StyleHint}
+		r.Error, r.Warning = r.Warning, ""
 	case hostchange.ResultRestored:
 		title, note = t.Lookup(textHostRestored, a.question), kittui.DialogLine{Text: t.Lookup(textHostRestoredNote), Style: kittui.StyleWarn}
 	default:

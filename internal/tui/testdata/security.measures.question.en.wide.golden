@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
+>  Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
+  ⚠ Approve 2 proposals, one after another?                                                                             
+                                                                                                                        
+  Each one is applied as root in the order shown. One that a safety rule refuses changes nothing, and the others still  
+  run. Any other failure stops the rest.                                                                                
+  Host · host change · h-0100                                                                                           
+    From Qatlas Host itself                                                                                             
+    Reason of the submitter: Suspicion of a break-in: deploy logged in from 203.0.113.9.                                
+    Lock deploy: no login is possible any more, with a password or an SSH key.                                          
+  Host · host change · h-0101                                                                                           
+    From Qatlas Host itself                                                                                             
+    Reason of the submitter: Suspicion of a break-in: deploy logged in from 203.0.113.9.                                
+    End the login session 42 of deploy that began at 2030-01-02 03:04:05 (UTC): the login is cut off and every program  
+    it started ends, also one left running in the background such as tmux. Every other session of deploy stays. Services
+    of deploy stay too, unless this was the last session: then the system stops them as after every logout, except with 
+    lingering. deploy can log in again. This cannot be undone.                                                          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

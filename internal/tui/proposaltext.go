@@ -31,6 +31,9 @@ const (
 
 	textPropFieldSubmitter kittui.TextID = "prop.field.submitter"
 	textPropFromStation    kittui.TextID = "prop.fromstation"
+	textPropFromQhost      kittui.TextID = "prop.fromqhost"
+	textPropFieldOccasion  kittui.TextID = "prop.field.occasion"
+	textPropOccasion       kittui.TextID = "prop.occasion"
 	textPropFieldSubmitted kittui.TextID = "prop.field.submitted"
 	textPropFieldExpires   kittui.TextID = "prop.field.expires"
 	textPropFieldState     kittui.TextID = "prop.field.state"
@@ -76,6 +79,9 @@ func proposalEnglish() map[kittui.TextID]string {
 
 		textPropFieldSubmitter: "from",
 		textPropFromStation:    "control station %s",
+		textPropFromQhost:      "Qatlas Host itself",
+		textPropFieldOccasion:  "Occasion",
+		textPropOccasion:       "Suspicion of a break-in, see Security > Unusual activity",
 		textPropFieldSubmitted: "submitted",
 		textPropFieldExpires:   "expires",
 		textPropFieldState:     "state",
@@ -122,6 +128,9 @@ func proposalGerman() map[kittui.TextID]string {
 
 		textPropFieldSubmitter: "von",
 		textPropFromStation:    "Leitstelle %s",
+		textPropFromQhost:      "Qatlas Host selbst",
+		textPropFieldOccasion:  "Anlass",
+		textPropOccasion:       "Einbruchsverdacht, siehe Sicherheit > Auffälligkeiten",
 		textPropFieldSubmitted: "eingereicht",
 		textPropFieldExpires:   "läuft ab",
 		textPropFieldState:     "Zustand",

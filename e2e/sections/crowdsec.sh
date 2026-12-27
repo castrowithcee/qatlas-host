@@ -11,6 +11,8 @@
 # changes nothing without --confirm, deletes the decision with it as a journal entry, and the undo makes it again.
 # Logs of failed SSH logins that CrowdSec reads once get their address a decision of four hours, and a longer one when
 # the same address comes back.
+# A login from a client container after many wrong passwords is a suspected break-in: the proposed block of its address,
+# applied in an SSH login of the administrator, makes a decision of CrowdSec, which the undo deletes.
 # Removing the recipe removes the packages qhost installed, the bouncer qhost-reader and its key; what the packages
 # leave is purged, so the host has the packages it had before.
 # Deviation of the test environment only: the host cannot reach the central API of CrowdSec, so every install here
@@ -170,6 +172,36 @@ cs_hours() {
 		sort -n | tail -n 1 | awk -v min="$2" -v max="$3" '{ ok = $1 >= min && $1 < max } END { exit !ok }'
 }
 
+# cs_block breaks in from a client container and lets the administrator, logged in over SSH, apply the proposed block
+# of its address, then takes it back. CrowdSec is stopped during the failed logins, or its bouncer would cut the client
+# off before the successful one.
+cs_block() {
+	cs_client=$prefix-crowdsec-client
+	docker run -d --name "$cs_client" --label "$label" --network "$net" "$(host_image)" sleep infinity >/dev/null ||
+		fail 'cannot start the client container'
+	cs_from=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$cs_client")
+	[ -n "$cs_from" ] || fail 'the client container has no address in the test network'
+	docker exec "$host" systemctl stop crowdsec || fail 'cannot stop CrowdSec'
+	sus_break_in "$cs_client"
+	docker exec "$host" systemctl start crowdsec || fail 'cannot start CrowdSec'
+	sus_wait_proposals "$cs_from" address.block
+	cs_id=$(sus_proposal "$cs_from" address.block)
+	cs_fp=$(as_admin "qhost --output json proposal show $cs_id" | jq -r '.fingerprint')
+	[ -n "$cs_fp" ] || fail "cannot read the proposal $cs_id"
+	sus_admin_login
+	out=$(as_admin "$(sus_ssh_admin) sudo qhost --output json host apply --proposal $cs_id --fingerprint $cs_fp --confirm" 2>&1 </dev/null) ||
+		fail "the proposal $cs_id was not applied: $out"
+	sus_admin_logout
+	cs_decided "$cs_from" || fail "CrowdSec holds no decision for $cs_from: $out"
+	cs_block_id=$(as_admin 'sudo qhost --output json host journal' |
+		jq -r '[.. | objects | select(.action? == "address.block" and .result? == "applied") | .id] | first // empty')
+	[ -n "$cs_block_id" ] || fail 'the journal lacks the block of the address'
+	out=$(as_admin "sudo qhost --output json host undo $cs_block_id --confirm 2>&1") || fail "undo of the block failed: $out"
+	if cs_decided "$cs_from"; then fail "CrowdSec still decides about $cs_from after the undo"; fi
+	sus_cleanup "$cs_from"
+	docker rm -f "$cs_client" >/dev/null || fail 'cannot remove the client container'
+}
+
 # scenario_crowdsec runs the section; see its head.
 scenario_crowdsec() {
 	case $host_os in
@@ -269,6 +301,9 @@ scenario_crowdsec() {
 	if ! (wait_for "a longer decision for $cs_back" 30 cs_hours "$cs_back" 7 169); then
 		fail "CrowdSec does not block $cs_back longer the second time: $(docker exec "$host" cscli decisions list -a 2>&1)"
 	fi
+
+	step 'a break-in is answered with a proposal to block the address, which blocks it through CrowdSec and can be taken back'
+	cs_block
 
 	step 'sudo qhost software remove removes the packages qhost installed, the bouncer qhost-reader and its key'
 	flat=$(software_apply remove crowdsec)

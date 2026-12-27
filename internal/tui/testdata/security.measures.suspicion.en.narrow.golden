@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
+>  Assessment   SSH   Firewall  (Unusual activity)  First setup                 
+────────────────────────────────────────────────────────────────────────────────
+ run all proposals • install fail2ban • clear suspicion • back • actions • help 
+  TIME              WHAT HAPPENED           USER    FROM OR DETAIL  KNOWN PLACE 
+  ───────────────────────────────────────────────────────────────────────────── 
+  2026-10-30 09:30  BREAK-IN SUSPECTED      deploy  203.0.113.9 (…             ▐
+                    proposal                        Lock the acco…             ▕
+                    proposal                        End the sessi…             ▕
+  2026-10-30 09:40  new service or timer    root    /etc/systemd/…             ▕
+                                                                                
+  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by    
+  fail2ban)                                                                     
+  Not proposed: block the address. Neither fail2ban nor CrowdSec is installed,  
+  so nothing here can block it.                                                 
+                                                                                
+  Last comparison of the program files: 2026-10-27 03:10, incomplete: some      
+  programs could not be read.                                                   
+  That is 84 hours ago, so the daily comparison seems to be missing.            
+                                                                                
+  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports,    
+  services and cron jobs every few minutes and compares the program files once a
+  day.                                                                          
