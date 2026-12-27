@@ -18,12 +18,12 @@ Example:
 
 	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, snapshots, show-key, keep-keys and remove run as root.
 
-- Each change first shows the sentence and the exact commands and changes nothing without --confirm (exit code 2).
+- Each change first shows the sentence and the exact commands, then asks; --confirm skips the question, for scripts and agents.
 - Each run is a journal entry and reaches the action log, never with the key or the access.
 - An agent cannot propose any of them. See 'qhost help host-admin'.
 
 Example:
-  sudo qhost backup target check offsite --confirm`,
+  sudo qhost backup target check offsite`,
 
 	"backup target list": `list prints each target with its kind, the repository without credentials, how it logs in and the files of its encrypted key and access.
 
@@ -41,14 +41,14 @@ Example:
 - --existing uses a repository qhost made before, for example on a lost host: it asks for its key, opens it, creates nothing and lists its snapshots. The regular backup stays as it is.
 
 Example:
-  sudo qhost backup target add disk local path=/srv/backup --confirm`,
+  sudo qhost backup target add disk local path=/srv/backup`,
 
 	"backup target check": `check shows the free space where the target has one (a folder, SFTP) and opens the repository with restic and the key.
 
 - The output appears while it runs. It changes nothing.
 
 Example:
-  sudo qhost backup target check offsite --confirm`,
+  sudo qhost backup target check offsite`,
 
 	"backup target snapshots": `snapshots opens the repository of a target with its key and lists the snapshots of every host that saves there, newest first.
 
@@ -56,14 +56,14 @@ Example:
 - browse and restore take the IDs it lists.
 
 Example:
-  sudo qhost backup target snapshots offsite --confirm`,
+  sudo qhost backup target snapshots offsite`,
 
 	"backup target show-key": `show-key decrypts the key of the backups of a target and shows it in the field key of the report.
 
 - The journal and the action log record that it was shown, never the key. An agent cannot run it.
 
 Example:
-  sudo qhost backup target show-key offsite --confirm`,
+  sudo qhost backup target show-key offsite`,
 
 	"backup target keep-keys": `keep-keys encrypts the key of every target for every control station that keeps the backup keys of this host, so that only that station reads it.
 
@@ -73,7 +73,7 @@ Example:
 - No key is shown or logged. An agent cannot run it.
 
 Example:
-  sudo qhost backup target keep-keys --confirm`,
+  sudo qhost backup target keep-keys`,
 
 	"backup target remove": `remove deletes the encrypted key and access of a target and takes it off the list.
 
@@ -81,7 +81,7 @@ Example:
 - The copies of the key for control stations go too; a station that fetched the key keeps it.
 
 Example:
-  sudo qhost backup target remove offsite --confirm`,
+  sudo qhost backup target remove offsite`,
 
 	"backup enable": `enable switches the regular backup on to a target, at the backup place of the schedule.
 
@@ -90,21 +90,21 @@ Example:
 - It saves /etc, /home, /root, /srv, /opt, /usr/local without the files of qhost, the crontabs, the Docker volumes, the state of qhost, the key files of the control stations, the package list and a description of the host. status lists the scope.
 
 Example:
-  sudo qhost backup enable offsite --confirm`,
+  sudo qhost backup enable offsite`,
 
 	"backup disable": `disable stops the timer of the regular backup and deletes the timer and the service.
 
 - A running backup still ends. Settings, targets and snapshots stay.
 
 Example:
-  sudo qhost backup disable --confirm`,
+  sudo qhost backup disable`,
 
 	"backup run": `run starts the regular backup now, out of its place, in the background.
 
 - It waits for its turn among the heavy tasks of the host like a backup at its place.
 
 Example:
-  sudo qhost backup run --confirm`,
+  sudo qhost backup run`,
 
 	"backup settings": `settings changes what the regular backup saves and leaves out and how many snapshots it keeps.
 
@@ -112,7 +112,7 @@ Example:
 - --keep-daily, --keep-weekly and --keep-monthly start at 7, 4 and 12.
 
 Example:
-  sudo qhost backup settings --exclude '/home/*/Downloads' --confirm`,
+  sudo qhost backup settings --exclude '/home/*/Downloads'`,
 
 	"backup dumps": `dumps lets every deploy service dump the databases of its stacks now, while they run.
 
@@ -133,7 +133,7 @@ Examples:
 - A value that cannot be read is named in unavailable; the backup goes on either way.
 
 Example:
-  sudo qhost backup run --confirm`,
+  sudo qhost backup run`,
 
 	"backup compare": `compare shows how a snapshot of a target fits this server and what a restore would do with each part; it changes nothing.
 
@@ -171,7 +171,7 @@ Example:
 - With borg, the retention and the lists of qhost touch only its own archives, qhost-*. 'sudo qhost host undo' gives the backup back to its old start.
 
 Example:
-  sudo qhost backup adopt 1a2b3c4d5e6f old local path=/srv/restic-repo --confirm`,
+  sudo qhost backup adopt 1a2b3c4d5e6f old local path=/srv/restic-repo`,
 
 	"backup snapshots": `snapshots lists the snapshots of the regular backup, newest first.
 
@@ -188,125 +188,125 @@ Example:
 - An agent cannot run it.
 
 Example:
-  sudo qhost backup browse offsite 1a2b3c4d /etc --confirm`,
+  sudo qhost backup browse offsite 1a2b3c4d /etc`,
 
 	"backup restore-packages": `restore-packages sets up the foreign package sources of the old server with their keys, then installs the packages chosen there that are missing.
 
-- Without --confirm it lists every entry with its state and whether it is taken over, and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every entry with its state and whether it is taken over, then asks; --confirm skips the question. --skip and --add change the choice.
 - What is here is never replaced and no package is removed. Packages that no source offers are named; kernels, drivers, the boot loader and packages of the provider are left out.
 - Sources of another distribution or release, and packages of the software recipes, are left out unless named with --add.
 - Each entry ends as applied, present or skipped with the reason. It cannot be undone. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-packages offsite 1a2b3c4d --confirm`,
+  sudo qhost backup restore-packages offsite 1a2b3c4d`,
 
 	"backup restore-recipes": `restore-recipes installs the software recipes of the old server with their settings and gives Docker its old daemon.json.
 
-- Without --confirm it lists every entry with its state and whether it is taken over, and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every entry with its state and whether it is taken over, then asks; --confirm skips the question. --skip and --add change the choice.
 - A recipe or a daemon.json that is here is never replaced; Docker comes first and takes the old file only before it holds containers or volumes.
 - A data-root in that file moves images, containers and volumes there; the list shows it. Secrets of settings are not in the backup.
 - Each entry ends as applied, present or skipped with the reason. Each installed recipe has its own journal entry to undo. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-recipes offsite 1a2b3c4d --confirm`,
+  sudo qhost backup restore-recipes offsite 1a2b3c4d`,
 
 	"backup restore-accounts": `restore-accounts creates the accounts and groups of the old server that are missing here, with their old numbers and passwords.
 
-- Without --confirm it lists every entry with its number, groups and rights and whether it is taken over, and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every entry with its number, groups and rights and whether it is taken over, then asks; --confirm skips the question. --skip and --add change the choice.
 - An account that was an administrator there becomes one here only through a group of the same name; the list says ADMINISTRATOR RIGHTS.
 - An account or group that is here stays as it is. A number that is taken here is replaced by a free one, and qhost keeps the old and the new number for the files.
 - Old SSH keys are left out unless you name them, for example with --add keys:anna. The administrator of the first setup and root are never changed.
 - Each entry ends as applied, present or skipped with the reason. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-accounts offsite 1a2b3c4d --confirm`,
+  sudo qhost backup restore-accounts offsite 1a2b3c4d`,
 	"backup restore-data": `restore-data brings the files of /home, /srv, /opt, /usr/local and, on your choice, /root back from a snapshot.
 Restore the accounts first, so every file gets the right owner. Only what is missing is added.
 
-- Without --confirm it lists every folder and file with its size and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every folder and file with its size, then asks; --confirm skips the question. --skip and --add change the choice.
 - A file that differs here stays and is named; only unchanged files of /etc/skel in a home are replaced.
 - A file whose old owner is not here, or whose number is taken here, goes to root, closed to others.
 - authorized_keys and the home of the administrator of the first setup never come. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-data offsite 1a2b3c4d --add /root/.ssh --confirm`,
+  sudo qhost backup restore-data offsite 1a2b3c4d --add /root/.ssh`,
 	"backup restore-services": `restore-services brings the jobs, own systemd units, kernel values, time zone, host lines and crontabs of the old server back from a snapshot.
 Restore accounts and data first, so units find their programs and crontabs their owners.
 
-- Without --confirm it lists every entry and what stays out, and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every entry and what stays out, then asks; --confirm skips the question. --skip and --add change the choice.
 - Left out by default: sudo rules (admin rights), WireGuard (the old server must be off), the host name, settings of packaged services such as /etc/nginx, own certificate authorities (trust anchors), and the crontabs of root and of the administrator of the first setup.
 - A file that differs here stays and is named, unless its package still has it unchanged. Firewall and SSH are not part of it. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-services offsite 1a2b3c4d --add /etc/nginx --confirm`,
+  sudo qhost backup restore-services offsite 1a2b3c4d --add /etc/nginx`,
 	"backup restore-qhost": `restore-qhost brings the state, the vault and the configuration of qhost of the old server back from a snapshot.
 What this server has of them is REPLACED and kept below /var/lib/qhost-host/replaced; the list names it first.
 
-- Without --confirm it lists every entry and what stays out, and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every entry and what stays out, then asks; --confirm skips the question. --skip and --add change the choice.
 - It asks for the passphrase of the old vault without echo, or with --recovery-key for its recovery key. A wrong one changes nothing.
 - The host service stops only for the exchange. If anything fails, the previous state comes back and the service runs with it.
 - Backup targets of this server stay, and the regular backup stays off until you switch it on. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-qhost offsite 1a2b3c4d --confirm`,
+  sudo qhost backup restore-qhost offsite 1a2b3c4d`,
 	"backup restore-deploy": `restore-deploy sets up the deploy services of the old server and binds their sources, with every stack stopped.
 Restore the accounts, the data and Docker first.
 
-- Without --confirm it lists every engine and source, and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every engine and source, then asks; --confirm skips the question. --skip and --add change the choice.
 - Channels, credentials, deploy keys and settings come back; what is here and differs stays and is named.
 - The history of runs and the rights of agents and control stations are not taken over. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-deploy offsite 1a2b3c4d --confirm`,
+  sudo qhost backup restore-deploy offsite 1a2b3c4d`,
 	"backup restore-stacks": `restore-stacks brings the data of all stopped stacks back from a snapshot and starts them, one after the other.
 Bind the sources with restore-deploy first.
 
-- Without --confirm it lists every stack and changes nothing (exit code 2); --skip and --add change the choice.
+- It lists every stack, then asks; --confirm skips the question. --skip and --add change the choice.
 - A stack that runs here is left out unless you name it with --add: its data would be REPLACED.
 - A stack that fails stays stopped and is named; the others go on. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-stacks offsite 1a2b3c4d --skip stack:system/shop --confirm`,
+  sudo qhost backup restore-stacks offsite 1a2b3c4d --skip stack:system/shop`,
 	"backup restore-firewall": `restore-firewall opens the ports of the old server in the firewall of this one, whatever firewall each has. Run it last.
 
-- Without --confirm it lists every port and every rule that does not come along, and changes nothing (exit code 2). --skip and --add change the choice.
+- It lists every port and every rule that does not come along, then asks; --confirm skips the question. --skip and --add change the choice.
 - Rules that are here stay, and SSH of this server stays open. The SSH port of the old server is left out unless you name it.
 - All ports are one change: log in anew and run 'sudo qhost host confirm <id>', or it is taken back after 10 minutes (--revert-after). An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-firewall offsite 1a2b3c4d --skip 8080/tcp --confirm`,
+  sudo qhost backup restore-firewall offsite 1a2b3c4d --skip 8080/tcp`,
 	"backup restore-ssh": `restore-ssh takes the SSH keys and SSH settings of the old server over. Run it after the other steps.
 
-- Without --confirm it lists the keys with their fingerprints and each setting with what becomes of it, and changes nothing (exit code 2). --skip and --add change the choice.
+- It lists the keys with their fingerprints and each setting with what becomes of it, then asks; --confirm skips the question. --skip and --add change the choice.
 - The keys come by default. Leave them out with --skip host-keys unless the old server is off and no attacker had access to it.
 - What this server sets itself stays, above all its hardening and its port. A setting that could lock somebody out is only listed.
 - All of it is one change: log in anew and run 'sudo qhost host confirm <id>', or it is taken back after 10 minutes (--revert-after). An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-ssh offsite 1a2b3c4d --skip setting:LogLevel --confirm`,
+  sudo qhost backup restore-ssh offsite 1a2b3c4d --skip setting:LogLevel`,
 	"backup restore-stations": `restore-stations couples the control stations of the old server to this one.
 
-- Without --confirm it lists each station with name, rights and fingerprint and each line that is left out, and changes nothing (exit code 2). --skip and --add change the choice.
+- It lists each station with name, rights and fingerprint and each line that is left out, then asks; --confirm skips the question. --skip and --add change the choice.
 - Only lines exactly as qhost writes them come. Open invitations are left out, and permissions to run actions do not come along.
 - Take the SSH keys of the server over with restore-ssh too, else each station warns about another host key.
 - It can be undone with 'sudo qhost host undo <id>'. An agent cannot run it.
 
 Example:
-  sudo qhost backup restore-stations offsite 1a2b3c4d --confirm`,
+  sudo qhost backup restore-stations offsite 1a2b3c4d`,
 	"backup restore-host": `restore-host shows how far the restore of a whole host is and what comes next. The progress survives an abort, a restart and a new login.
 
 The way on a fresh server, after 'sudo qhost setup':
 
-  1. target: sudo qhost backup target add <t> <kind> ... --existing --confirm
+  1. target: sudo qhost backup target add <t> <kind> ... --existing
   2. snapshot: sudo qhost backup restore-host start <t> <s>
   3. compare: sudo qhost backup compare <t> <s>
   4. old-server-off: switch the old server off
   5. packages, 6. recipes, 7. accounts, 8. data, 9. services, 10. qhost, 11. deploy, 12. stacks, 13. firewall, 14. ssh, 15. stations: sudo qhost backup restore-<step> <t> <s>
-  16. backup: sudo qhost backup enable <t> --confirm
+  16. backup: sudo qhost backup enable <t>
   17. doctor: sudo qhost doctor
   18. reboot: restart the server and look again
 
-- Steps 5 to 15 list their entries first. Choose with --skip and --add, then run them again with --confirm.
+- Steps 5 to 15 list their entries first. Choose with --skip and --add, a yes at the terminal, or --confirm, runs them.
 - Confirm firewall and ssh from a new login in time, or they are taken back.
 - Nothing is locked: 'restore-host skip <step>' leaves a step out, and its command does it later. A step that fails holds back no other.
 - Mark compare, old-server-off and doctor with 'restore-host done <step>'. An agent cannot run it.
@@ -323,7 +323,7 @@ Example:
 
 Example:
   sudo qhost backup restore-host skip recipes stations`,
-	"backup restore-host done": `done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran with --confirm.
+	"backup restore-host done": `done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran after a yes or with --confirm.
 
 - 'done compare --skip <part> --add <part>' keeps your choice in the plan. The interface presets the later steps with it.
 
@@ -332,18 +332,18 @@ Example:
 	"backup restore-host discard": `discard deletes the progress of the guided restore, also one that is damaged or comes from another server. What was restored stays.
 
 Example:
-  sudo qhost backup restore-host discard --confirm`,
+  sudo qhost backup restore-host discard`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
 - The whole selection is extracted into a private folder and read again against the repository first; only then is it copied over what exists, with owner and mode.
 - A snapshot from another server (its /etc/machine-id is not the one of this host, or it has none; the host name does not count) never brings back to their old place the parts of /etc that depend on the old server, such as fstab, network, machine-id, cloud, boot and accounts. They are named with their reason, one named by itself is refused, and with --to <folder> they always come back.
-- The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept; it cannot be undone.
+- The sentence names every path that is overwritten, then the command asks; --confirm skips the question. Overwritten files are not kept; it cannot be undone.
 - An agent cannot run it.
 
 Examples:
-  sudo qhost backup restore offsite 1a2b3c4d /etc/hosts --confirm
-  sudo qhost backup restore offsite 1a2b3c4d /srv/app --to /srv/restored --confirm`,
+  sudo qhost backup restore offsite 1a2b3c4d /etc/hosts
+  sudo qhost backup restore offsite 1a2b3c4d /srv/app --to /srv/restored`,
 
 	"backup restore-stack": `restore-stack brings a stack back from a snapshot of a target, into the engine it is bound to here.
 
@@ -356,19 +356,19 @@ Examples:
 - The replaced data is not kept; it cannot be undone. An agent cannot run it.
 
 Examples:
-  sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm
-  sudo qhost backup restore-stack offsite 1a2b3c4d shop --engine rootless:alice --confirm`,
+  sudo qhost backup restore-stack offsite 1a2b3c4d shop
+  sudo qhost backup restore-stack offsite 1a2b3c4d shop --engine rootless:alice`,
 
 	"backup export": `export writes a snapshot, or a folder of it, as a tar or zip archive file on this host.
 
 - The suffix of the file chooses the format: .tar or .zip. borg writes tar only; qhost makes the zip from its stream (hard links become symbolic links, zip keeps no owners).
 - The file is new: mode 0600, owned by the user behind sudo, put under its name only when complete. An existing file is never overwritten and no link is followed.
 - The archive holds the secrets of the host in plain (keys, passwords, tokens). Keep it private and delete it when it is no longer needed.
-- Without --confirm nothing happens (exit code 2). An agent cannot run it.
+- It asks first; --confirm skips the question, for scripts. An agent cannot run it.
 
 Examples:
-  sudo qhost backup export offsite 1a2b3c4d /srv/exports/host.tar --confirm
-  sudo qhost backup export offsite 1a2b3c4d /srv/exports/app.zip --path /srv/app --confirm`,
+  sudo qhost backup export offsite 1a2b3c4d /srv/exports/host.tar
+  sudo qhost backup export offsite 1a2b3c4d /srv/exports/app.zip --path /srv/app`,
 
 	"backup archive": `archive checks an archive file (tar or zip) and lists what it holds, without unpacking it.
 
@@ -385,11 +385,11 @@ Example:
 - The archive is not trusted: it is checked, then unpacked into a private folder (0700, root), where nothing may lie outside it. setuid and setgid bits are dropped. Only then is it copied over what exists.
 - An archive from another server (its /etc/machine-id is not the one of this host, or it has none) never brings back to their old place the parts of /etc that depend on the old server. They are named with their reason, one named by itself is refused, and with --to <folder> they always come back.
 - A tar archive keeps owner and mode; a zip archive has no owners, so its files belong to root.
-- The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept. An agent cannot run it.
+- The sentence names every path that is overwritten, then the command asks; --confirm skips the question. Overwritten files are not kept. An agent cannot run it.
 
 Examples:
-  sudo qhost backup import /srv/exports/host.tar /etc/hosts --confirm
-  sudo qhost backup import /srv/exports/host.zip / --to /srv/restored --confirm`,
+  sudo qhost backup import /srv/exports/host.tar /etc/hosts
+  sudo qhost backup import /srv/exports/host.zip / --to /srv/restored`,
 
 	"backup import-stack": `import-stack brings a stack back from an archive file (tar or zip), into the engine it is bound to here.
 
@@ -399,5 +399,5 @@ Examples:
 - If a step after the stop fails, the stack stays stopped. The replaced data is not kept. An agent cannot run it.
 
 Example:
-  sudo qhost backup import-stack /srv/exports/host.tar shop --confirm`,
+  sudo qhost backup import-stack /srv/exports/host.tar shop`,
 }

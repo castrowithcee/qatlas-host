@@ -18,8 +18,9 @@ const backupRestoreStacksLong = "restore-stacks brings the data of the stacks ba
 	"Taken by default are the stacks that are stopped or were never deployed here. A stack that runs is left out\n" +
 	"unless you name it with --add, because its data here is REPLACED; so a second run touches nothing that is back.\n" +
 	"A stack of the old server that no deploy service here has is named.\n\n" +
-	"With --confirm it runs the action backup.restore-stacks as root and reports each stack as applied or skipped\n" +
-	"with the reason. Without --confirm it changes nothing and stops with exit code 2. A stack that fails stays\n" +
+	"After your yes it runs the action backup.restore-stacks as root and reports each stack as applied or skipped\n" +
+	"with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2). A stack that fails stays\n" +
 	"stopped and does not hold back the others. 'qhost backup restore-stack' restores a single one.\n\n" +
 	"The files keep the numbers of their owners from the old server, since the containers run with them.\n\n" +
 	"--skip and --add take the id of an entry and can be repeated. The snapshot counts as foreign input; an agent\n" +

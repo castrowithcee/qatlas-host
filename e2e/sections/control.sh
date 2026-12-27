@@ -508,10 +508,10 @@ profile_submit() {
 
 # profile_preview reads what the approval of $cp_fid would do and sets $out to it.
 profile_preview() {
-	# The command asks for a terminal of its own, and the preview is the only JSON on its standard output.
+	# The command needs a terminal, at which it would ask without --plan, and the preview is the only JSON on its standard output.
 	rc=0
 	timeout 120 docker exec -t -u "$admin" "$host" sh -c \
-		"sudo qhost host apply --proposal $cp_fid --output json >$cp_seen.json 2>$cp_seen.err" || rc=$?
+		"sudo qhost host apply --proposal $cp_fid --plan --output json >$cp_seen.json 2>$cp_seen.err" || rc=$?
 	out=$(docker exec "$host" cat "$cp_seen.json")
 	[ "$rc" -eq 2 ] || fail "the preview ended with the code $rc, want 2: $out $(docker exec "$host" cat "$cp_seen.err")"
 	out=$(printf '%s' "$out" | jq -c 'select(.effect? != null)')

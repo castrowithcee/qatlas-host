@@ -63,7 +63,7 @@ func attachedFields(c *cobra.Command, program *cobracli.Program, name string) []
 	}
 	if err != nil {
 		_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: the target is set up, but its snapshots could not be read: %v\n"+
-			"Run 'sudo qhost backup target snapshots %s --confirm' to read them.\n", err, name)
+			"Run 'sudo qhost backup target snapshots %s' to read them.\n", err, name)
 	}
 	return fields
 }
@@ -122,7 +122,8 @@ func newBackupTargetSnapshotsCommand(program *cobracli.Program, secrets *redact.
 				f, unread = snapshotFields(c, program, out.String())
 				return f
 			}
-			err := runBackupAction(c, program, secrets, gate, hostchange.ActionBackupListSnapshots, args[:1], changeRun{live: &out, fields: fields})
+			err := runBackupAction(c, program, secrets, gate, hostChange{args: []string{hostchange.ActionBackupListSnapshots, args[0]},
+				question: "Open the repository of the backup target " + args[0] + " with its key and list its snapshots?", live: &out, fields: fields})
 			if err == nil && unread != nil {
 				return changeFailed(fmt.Errorf("the snapshots cannot be read: %w", unread))
 			}

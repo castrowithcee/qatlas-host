@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -83,7 +84,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Long: "A recipe installs and sets up one tool from fixed steps: packages or the signed release of the tool, files from a\n" +
 			"template, a service and a check. The commands list, show and bans read the host live and change nothing; install,\n" +
 			"configure, correct, remove, take-over, switch and unban change it as root. Each shows the sentence and the exact\n" +
-			"commands first and changes nothing without --confirm (exit code 2), and each is a journal entry that\n" +
+			"commands first and asks (--confirm skips the question), and each is a journal entry that\n" +
 			"'sudo qhost host undo' takes back. install installs only what is missing, configure writes the files again with new\n" +
 			"settings, correct brings a tool that is installed already to what this release of qhost sets up, with its stored\n" +
 			"settings, remove removes only what qhost installed, and take-over only records that qhost leads a tool that is\n" +
@@ -295,23 +296,21 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 			if err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed == nil && len(secret) > 0 {
-				c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
-				a := control.SoftwareSecretsSetArgs{Recipe: args[0], Secrets: secret}
-				if err := vaultCall(c, state, control.SoftwareSecretsSetCommand, a, nil); err != nil {
-					return err
-				}
-			}
+			change := hostChange{question: recipeQuestions[verb](args[0])}
 			if len(secret) > 0 {
 				// The values are known to this process alone; a step that needs one reads it from the context.
 				c.SetContext(hostchange.WithRecipeSecrets(c.Context(), secret))
+				change.before = func() error {
+					c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
+					a := control.SoftwareSecretsSetArgs{Recipe: args[0], Secrets: secret}
+					return vaultCall(c, state, control.SoftwareSecretsSetCommand, a, nil)
+				}
 			}
 			if verb == "install" {
 				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
-			args = changeArgs(args, enableDeploy, replace)
-			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
+			change.args = append([]string{action}, changeArgs(args, enableDeploy, replace)...)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), change)
 		},
 	}
 	if settings {
@@ -327,6 +326,16 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// recipeQuestions are the questions of newSoftwareChangeCommand, by its verb.
+var recipeQuestions = map[string]func(recipe string) string{
+	"install":   func(r string) string { return "Install the recipe " + r + " on this host?" },
+	"configure": func(r string) string { return "Change the settings of " + r + "?" },
+	"correct":   func(r string) string { return "Apply the corrections of this release to " + r + "?" },
+	"remove":    func(r string) string { return "Remove " + r + " from this host?" },
+	"take-over": func(r string) string { return "Let qhost lead " + r + " from now on?" },
+	"switch":    func(r string) string { return "Replace the reverse proxy of this host by " + r + "?" },
 }
 
 // changeArgs adds the options of the command to the arguments of its change.

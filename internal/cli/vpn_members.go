@@ -14,9 +14,9 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
-	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
 
@@ -55,12 +55,14 @@ func newVPNMembersCommand(program *cobracli.Program, secrets *redact.Redactor) *
 		"Let a new host in with its answer (needs root)", hostchange.ActionVPNMemberAdd,
 		"Runs the action vpn.member-add as root with the answer that 'qhost vpn join' showed on the new host. It adds the host as a\n"+
 			"peer with its public key and its address to "+vpnhub.ConfigPath+" and to the running interface, and records it as a member.\n"+
-			"An answer to an invitation that expired, was used or was removed is refused. The hub must run. 'sudo qhost host undo' takes it back."),
+			"An answer to an invitation that expired, was used or was removed is refused. The hub must run. 'sudo qhost host undo' takes it back.",
+		"Let the host of this answer into your VPN?"),
 		newVPNMembersListCommand(program), newVPNMemberChangeCommand(program, secrets, "remove <name>",
 			"Remove a member or take back an open invitation (needs root)", hostchange.ActionVPNMemberRemove,
 			"Runs the action vpn.member-remove as root. A member is taken off the running interface and out of "+vpnhub.ConfigPath+
 				" and\n"+vpnhub.StatePath+"; it can no longer reach the hub or the other members. An open invitation is removed, so its answer\n"+
-				"is refused. The configuration on the removed host stays. 'sudo qhost host undo' takes it back."))
+				"is refused. The configuration on the removed host stays. 'sudo qhost host undo' takes it back.",
+			"Remove %s from your VPN?"))
 	return cmd
 }
 
@@ -81,9 +83,8 @@ func newVPNMembersInviteCommand(program *cobracli.Program, secrets *redact.Redac
 			if err := vpnhub.CheckMemberName(args[0]); err != nil {
 				return usageFailure(err.Error(), "Give the new host a short name such as web-1.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChangeTo(c, program, secrets, []string{hostchange.ActionVPNMemberInvite, args[0]}, 0, unconfirmed,
-				changeRun{live: c.ErrOrStderr(), fields: func() []output.Field {
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionVPNMemberInvite, args[0]},
+				question: "Invite the host " + args[0] + " into your VPN?", fields: func() []output.Field {
 					st, _ := vpnhub.Read(vpnEnv.statePath)
 					inv, ok := st.Invitation(args[0])
 					if !ok {
@@ -98,18 +99,17 @@ func newVPNMembersInviteCommand(program *cobracli.Program, secrets *redact.Redac
 	return cmd
 }
 
-// newVPNMemberChangeCommand is a command of the hub that runs action with its one argument.
-func newVPNMemberChangeCommand(program *cobracli.Program, secrets *redact.Redactor, use, short, action, long string) *cobra.Command {
+// newVPNMemberChangeCommand is a command of the hub that runs action with its one argument, which stands for %s in question.
+func newVPNMemberChangeCommand(program *cobracli.Program, secrets *redact.Redactor, use, short, action, long, question string) *cobra.Command {
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
-		Use: use, Short: short, Long: long + "\nWithout --confirm it shows the sentence and the commands and exits with code 2.",
+		Use: use, Short: short, Long: long + "\nIt shows the sentence and the commands and asks; --confirm skips the question.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot(strings.TrimPrefix(c.CommandPath(), c.Root().Name()+" ")); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{action, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{action, args[0]}, question: strings.ReplaceAll(question, "%s", args[0])})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -181,32 +181,29 @@ func newVPNJoinCommand(program *cobracli.Program, secrets *redact.Redactor) *cob
 			"kept only in " + vpnhub.ConfigPath + " (root only); it never leaves this host. The configuration has the hub as its only\n" +
 			"peer; " + vpnhub.Unit + " starts now and at every boot, and " + vpnhub.StatePath + " records the membership. The output\n" +
 			"field answer is the text to paste on the hub with 'sudo qhost vpn members accept'; 'qhost vpn answer' shows it again.\n" +
-			"An expired invitation is refused. Without --confirm it shows the sentence and the commands of each step and exits with\n" +
-			"code 2. 'sudo qhost host undo' takes the join back; the recipe stays.",
+			"An expired invitation is refused. It shows the sentence and the commands of each step and asks; --confirm skips\n" +
+			"the question. 'sudo qhost host undo' takes the join back; the recipe stays.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("vpn join"); err != nil {
 				return err
 			}
-			if _, err := vpnhub.ParseInvitation(args[0]); err != nil {
+			inv, err := vpnhub.ParseInvitation(args[0])
+			if err != nil {
 				return usageFailure(err.Error(), "Paste the whole invitation as one argument; it starts with qhost-vpn-invitation-v1:.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			var first []hostChange
 			if !vpnEnv.wireGuardInstalled() {
-				recipe := []string{hostchange.ActionRecipeInstall, recipes.WireGuardRecipeName}
-				// An unconfirmed run shows the plan and ends with the missing confirmation; go on to show the next plan then.
-				if err := applyChange(c, program, secrets, recipe, 0, unconfirmed); err != nil && (unconfirmed == nil || !errors.Is(err, unconfirmed)) {
-					return err
-				}
+				first = []hostChange{{args: wireGuardRecipe()}}
 			}
-			return applyChangeTo(c, program, secrets, []string{hostchange.ActionVPNJoin, args[0]}, 0, unconfirmed,
-				changeRun{live: c.ErrOrStderr(), fields: func() []output.Field {
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), append(first, hostChange{args: []string{hostchange.ActionVPNJoin, args[0]},
+				question: "Join the VPN of the hub " + inv.DNSName + " with this host?", fields: func() []output.Field {
 					st, _ := vpnhub.Read(vpnEnv.statePath)
 					if st.Membership == nil {
 						return nil
 					}
 					return []output.Field{{Name: "answer", Value: st.Membership.Answer().String()}}
-				}})
+				}})...)
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

@@ -162,7 +162,7 @@ func (m *View) submitDeviceRole(v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 		args = append(args, "--reason="+reason)
 	}
 	d := m.dev
-	return m.RunCommand(Command{Args: args, Secret: d.input(), Done: func(out []byte, err error) tea.Cmd {
+	return m.RunCommand(Command{Args: append(slices.Clone(args), "--plan"), Secret: d.input(), Done: func(out []byte, err error) tea.Cmd {
 		var res proposedDevice
 		if !decode(out, &res) || res.Name == "" {
 			m.CommandFailed(textCtlDevFailed, out, err)
@@ -211,7 +211,7 @@ func (m *View) submitDeviceList(text string) tea.Cmd {
 	m.DropForm()
 	args := []string{"control", "device", "import", "--stdin", "--output", "json"}
 	d := ctlDevice{text: devicetext.Compact(text)}
-	return m.RunCommand(Command{Args: args, Secret: d.input(), Done: func(out []byte, err error) tea.Cmd {
+	return m.RunCommand(Command{Args: append(slices.Clone(args), "--plan"), Secret: d.input(), Done: func(out []byte, err error) tea.Cmd {
 		var res proposedDevice
 		if !decode(out, &res) || len(res.Hosts) == 0 {
 			m.CommandFailed(textCtlDevFailed, out, err)

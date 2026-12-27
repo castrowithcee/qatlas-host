@@ -25,7 +25,7 @@ const profileSourceLong = "The profile source is one Git repository that profile
 	"a deploy key of its own, or a folder on this host without one. The host service reads it once an hour and on 'fetch',\n" +
 	"and only ever reads. Every .yaml or .yml file in it can be a profile. A new state never has an effect by itself: status\n" +
 	"shows it as a deviation of the layers whose profile came from there, show prints a file or its difference to a layer, and\n" +
-	"take gives a layer the file exactly as shown, with sudo and --confirm. set, remove, fetch, probe and take need sudo; status, key\n" +
+	"take gives a layer the file exactly as shown, with sudo. set, remove, fetch, probe and take need sudo; status, key\n" +
 	"and show run without it for an administrator in the group qhost. See 'qhost help profiles'."
 
 func newProfileSourceCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
@@ -38,7 +38,7 @@ func newProfileSourceCommand(program *cobracli.Program, state *notRunning, secre
 
 // profileSourceNext are the next steps after a refusal of the profile source by its code.
 var profileSourceNext = map[string]string{
-	control.CodeNoProfileSource: "Set one with 'sudo qhost profile source set <ssh-url or folder> --confirm'.",
+	control.CodeNoProfileSource: "Set one with 'sudo qhost profile source set <ssh-url or folder>'.",
 	control.CodeHeadMoved:       "Run 'qhost profile source show <file> --layer <layer>' for the state of now, then take that one.",
 	control.CodeHostKey:         "Do not continue unless the difference is explained and verified with the operator of the Git platform.",
 	control.CodeVaultLocked:     "Open the vault with 'sudo qhost vault unlock', then run the command again.",
@@ -124,7 +124,7 @@ func newProfileSourceKey(program *cobracli.Program, state *notRunning) *cobra.Co
 			}
 			if res.PublicKey == "" {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "there is no key: this host has no profile source with a remote",
-					NextStep: "Set one with 'sudo qhost profile source set <ssh-url> --confirm'; a folder on this host needs no key."}
+					NextStep: "Set one with 'sudo qhost profile source set <ssh-url>'; a folder on this host needs no key."}
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "public_key", Value: res.PublicKey}}})
 		},
@@ -216,7 +216,7 @@ func sourceLayerText(l control.ProfileSourceLayer) string {
 func profileSourceStep(res control.ProfileSourceResult) string {
 	switch {
 	case !res.Set:
-		return "Set a Git repository with 'sudo qhost profile source set <ssh-url or folder> --confirm'."
+		return "Set a Git repository with 'sudo qhost profile source set <ssh-url or folder>'."
 	case res.CheckedAt == nil:
 		return "Enter the public key on the Git platform as a deploy key with read access, then run 'sudo qhost profile source fetch'."
 	}

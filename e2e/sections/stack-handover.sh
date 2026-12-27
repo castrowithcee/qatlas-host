@@ -92,7 +92,7 @@ sh_approve() {
 	shift
 	sh_prop=$(sh_field "$sh_at" proposal)
 	sh_fp=$(docker exec -u "$admin" "$sh_at" qhost --output json proposal show "$sh_prop" ${sh_engine:+--engine "$sh_engine"} | jq -er .fingerprint) || fail "the proposal $sh_prop has no fingerprint"
-	docker exec -u "$admin" "$sh_at" script -qec "sudo qhost --output json proposal approve $sh_prop --fingerprint $sh_fp ${sh_engine:+--engine $sh_engine} $* >/dev/null 2>/tmp/e2e-effect" /dev/null >/dev/null || true
+	docker exec -u "$admin" "$sh_at" script -qec "sudo qhost --output json proposal approve $sh_prop --fingerprint $sh_fp --plan ${sh_engine:+--engine $sh_engine} $* >/dev/null 2>/tmp/e2e-effect" /dev/null >/dev/null || true
 	sh_effect=$(docker exec "$sh_at" cat /tmp/e2e-effect)
 	sh_bound=$(printf '%s\n' "$sh_effect" | sed -n 's/^Effect fingerprint: //p' | tr -d '\r')
 	[ -n "$sh_bound" ] || fail "the effect of $sh_prop cannot be approved: $sh_effect"

@@ -222,18 +222,18 @@ func (r *Runner) Undo(ctx context.Context, journalID string) (Result, error) {
 		return Result{}, err
 	}
 	defer unlock()
-	return r.undoLocked(ctx, journalID, false)
+	return r.undoLocked(ctx, journalID, false, nil)
 }
 
-// undoLocked undoes the entry; byDeadline marks the audit entry as the take-back after a deadline.
-func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bool) (Result, error) {
+// undoLocked undoes the entry; byDeadline marks the audit entry as the take-back after a deadline. shown is job.shown.
+func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bool, shown *Plan) (Result, error) {
 	orig, def, plan, err := r.undoPlan(ctx, journalID)
 	if err != nil {
 		return Result{}, err
 	}
 	plan.NotReversible, plan.RevertAfter = "an undo is not undone", 0
 	res, err := r.runLocked(ctx, job{
-		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence,
+		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence, shown: shown,
 		restore: func(context.Context, json.RawMessage) (Plan, error) {
 			if orig.halfMade() {
 				return Plan{}, errors.New("the change did not finish or did not succeed, so it is not made again")
@@ -299,6 +299,8 @@ type job struct {
 	// byDeadline and takenBack: see AuditEntry.Deadline and TakenBack.
 	byDeadline bool
 	takenBack  string
+	// shown is the plan a person confirmed; nil when nobody was shown one.
+	shown *Plan
 	// restore builds the plan that takes the change back, from the captured previous state.
 	restore func(ctx context.Context, previous json.RawMessage) (Plan, error)
 }
@@ -313,32 +315,12 @@ func (r *Runner) run(ctx context.Context, j job) (Result, error) {
 }
 
 func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
-	ctx = context.WithValue(withRecipeVault(withActor(ctx, r.SudoUID), r.Vault), runnerKey{}, r)
-	for _, c := range j.plan.Commands {
-		if err := validateCommand(c); err != nil {
-			return Result{}, err
-		}
-	}
-	scrub := scrubber(j.plan.Commands, j.plan.Redact, j.secret)
-	if err := r.refuseBesideUnfinished(j); err != nil {
-		return Result{}, err
-	}
-	now := r.Now().UTC()
-	id, err := newID(now)
+	ctx, e, scrub, err := r.begin(ctx, &j)
 	if err != nil {
 		return Result{}, err
 	}
-	ctx = withDeadline(withEntryID(ctx, id), j.plan.RevertAfter > 0)
-	prev, err := j.capture(ctx, scrub)
-	if err != nil {
-		return Result{}, err
-	}
-	scrub = scrubber(j.plan.Commands, j.plan.Redact, j.secret)
-	e := Entry{
-		ID: id, Time: now, Action: j.action, Args: j.args, Sentence: j.plan.Sentence,
-		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID, Station: r.Station,
-		Reversible: j.reversible && j.undoOf == "", NotReversible: j.plan.NotReversible, Previous: prev,
-		Check: CheckNone, UndoOf: j.undoOf,
+	if j.shown != nil && !SameShown(*j.shown, shownPlan(j.plan, e.ID)) {
+		return Result{}, ErrPlanChanged
 	}
 	// The previous state and the way back are on disk before the first command runs; if this fails, nothing has changed.
 	if err := r.secure(ctx, j.plan, &e, scrub); err != nil {

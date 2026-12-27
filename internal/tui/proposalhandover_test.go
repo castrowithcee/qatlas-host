@@ -3,6 +3,7 @@ package tui
 import (
 	"encoding/json"
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 
@@ -69,7 +70,8 @@ func TestHandoverExportIsApprovedAfterReadingTheWholeEffect(t *testing.T) {
 	m, f := handoverOpen(t, b, hovFirstRow)
 	contains(t, m, "stack handover: export", "host-b", control.HandoverFingerprint(hovRecipient))
 	send(m, "y")
-	first := []string{"proposal", "approve", "p-0030", "--fingerprint", "fp-p-0030"}
+	bound := []string{"proposal", "approve", "p-0030", "--fingerprint", "fp-p-0030"}
+	first := append(slices.Clone(bound), "--plan")
 	showsCommand(t, m, first)
 	if len(f.reqs) != 0 {
 		t.Fatalf("a command ran before the answer: %+v", f.reqs)
@@ -79,7 +81,7 @@ func TestHandoverExportIsApprovedAfterReadingTheWholeEffect(t *testing.T) {
 	wantCommands(t, m, f, first)
 	says(t, m, control.HandoverFingerprint(hovRecipient), "Compare it with the fingerprint the other host shows", "Move check:", "the stack stands still")
 	send(m, "y")
-	last := append(append([]string{}, first...), "--confirm", "--expect-effect", hovEffectFP, "--output", "json")
+	last := append(slices.Clone(bound), "--confirm", "--expect-effect", hovEffectFP, "--output", "json")
 	showsCommand(t, m, last)
 	f.stderr, f.runErr = "", nil
 	f.reports = func([]string) string {
@@ -112,7 +114,7 @@ func TestHandoverImportAsksWhereTheStackGoesAndPassesIt(t *testing.T) {
 			contains(t, m, "Folder")
 			send(m, tt.keys...)
 			effectRun(f, "preview of the import")
-			args := append([]string{"proposal", "approve", "p-0031", "--fingerprint", "fp-p-0031"}, tt.flag...)
+			args := append([]string{"proposal", "approve", "p-0031", "--fingerprint", "fp-p-0031"}, append(slices.Clone(tt.flag), "--plan")...)
 			showsCommand(t, m, args)
 			send(m, "y")
 			says(t, m, hovSum, "Compare it with the checksum the other host shows", "preview of the import")

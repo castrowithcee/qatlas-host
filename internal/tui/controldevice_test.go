@@ -137,7 +137,7 @@ func TestAddDeviceProposesOnlyAfterTheAnswerAndGroupsTheHosts(t *testing.T) {
 	}
 	send(m, "pick:next", "pick:next", "down", "pick:next", "ctrl+s")
 	want := []string{"device", "propose", "--stdin", "--output", "json", "--role=propose", "--group=Customers"}
-	if got := f.lastArgs(t); !slices.Equal(got, want) || string(f.stdins[len(f.stdins)-1]) != request+"\n" {
+	if got := f.lastArgs(t); !slices.Equal(got, append(slices.Clone(want), "--plan")) || string(f.stdins[len(f.stdins)-1]) != request+"\n" {
 		t.Fatalf("the look ran %q", got)
 	}
 	screen := shown(m)

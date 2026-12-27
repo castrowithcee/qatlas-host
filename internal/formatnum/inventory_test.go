@@ -176,6 +176,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/dumps_restore.go", "none: it opens the folder a restore left a dump in through nofollow to read the dump and writes nothing"},
 	{"service/stackimport_commit.go", "the settings file of an imported stack as its archive holds it, whose version field stacks checks"},
 	{"service/stackremove_files.go", "deletes the folder and the settings file of a removed stack and writes nothing"},
+	{"clitext/consent.go", "opens /dev/tty to see whether a person can answer and to drop what was typed before the question; it stores nothing"},
 	{"controlcli/terminal.go", "opens /dev/tty to see whether the process has a terminal of its own and writes nothing"},
 	{"pairclient/pairclienttest/handover.go", "the archive a stand-in for a host makes in tests, in the folder of the handover"},
 	{"pairclient/pairclienttest/relay.go", "the calls of the stand-in for qrelay in tests, read by the same test"},

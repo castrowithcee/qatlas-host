@@ -48,8 +48,8 @@ const backupRestoreStackLong = "restore-stack runs the action backup.restore-sta
 	"it back. Anonymous volumes are not restored, since their names change with their containers: a database that keeps its\n" +
 	"data in one comes back through its dump, and the sentence says when the stack uses one. A stack without a data folder,\n" +
 	"a volume and a dump is refused. If a step after the stop fails, the stack stays stopped and the error says why. The\n" +
-	"sentence lists every folder, volume and database; without --confirm the command stops there with exit code 2 and\n" +
-	"changes nothing. The replaced data is not kept and the change cannot be undone. An agent cannot run it."
+	"sentence lists every folder, volume and database, then the command asks; --confirm skips the question.\n" +
+	"Where nobody can answer, it changes nothing (exit code 2). The replaced data is not kept and the change cannot be undone. An agent cannot run it."
 
 // restoreParts asks the deploy service of the engine of ctx (callStacksOf) what a restore of the stack puts back; tests replace it.
 var restoreParts = func(ctx context.Context, stack string) (control.RestoreParts, error) {
@@ -116,7 +116,8 @@ func newBackupRestoreStackCommand(program *cobracli.Program, secrets *redact.Red
 			if err != nil {
 				return err
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRestoreStack, append(slices.Clone(args), parts...), changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: slices.Concat([]string{hostchange.ActionBackupRestoreStack}, args, parts),
+				question: "Stop the stack " + args[2] + " and replace its data with the snapshot " + args[1] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

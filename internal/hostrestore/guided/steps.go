@@ -146,17 +146,17 @@ func (s Step) commands(target, snapshot string, v StepView) []string {
 	}
 	switch s.ID {
 	case StepTarget:
-		return []string{"sudo qhost backup target add <name> <kind> [key=value]... --existing --confirm"}
+		return []string{"sudo qhost backup target add <name> <kind> [key=value]... --existing"}
 	case StepSnapshot:
-		return []string{"sudo qhost backup target snapshots " + named + " --confirm", guide + " start " + named + " <snapshot>"}
+		return []string{"sudo qhost backup target snapshots " + named, guide + " start " + named + " <snapshot>"}
 	case StepBackup:
-		return []string{"sudo qhost backup enable " + named + " --confirm"}
+		return []string{"sudo qhost backup enable " + named}
 	case StepOldOff:
 		return []string{guide + " done " + string(s.ID)}
 	case StepDoctor:
 		return []string{"sudo qhost doctor", guide + " done " + string(s.ID)}
 	case StepReboot:
-		return []string{"sudo qhost host apply " + hostchange.ActionHostReboot + " --confirm"}
+		return []string{"sudo qhost host apply " + hostchange.ActionHostReboot}
 	}
 	switch {
 	case snapshot == "":

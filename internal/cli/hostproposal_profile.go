@@ -50,6 +50,9 @@ type profileApproval struct {
 	first   control.ProposalShowResult
 	offer   profileoffer.Offer
 	o       hostProposalApproval
+	// plans are the plans that a person who is asked said yes to, by the number of the change, 0 for the assignment; nil
+	// with --confirm.
+	plans map[int]hostchange.Plan
 }
 
 // approveStationProfile shows what the profile of the open proposal first does and, once confirmed, assigns it and
@@ -75,7 +78,11 @@ func approveStationProfile(c *cobra.Command, program *cobracli.Program, state *n
 	if err != nil {
 		return usageFailure("--without: "+err.Error(), "Use the numbers that the command shows without --confirm.")
 	}
-	a.show(shown, states)
+	asked := shown
+	if a.o.yes.Asks() {
+		asked = a.lookAtSteps(shown, states)
+	}
+	a.show(asked, states)
 	if err := a.decide(shown); err != nil {
 		return err
 	}
@@ -145,21 +152,49 @@ func (a *profileApproval) decide(p profileoffer.Preview) error {
 	switch {
 	case a.o.effect != "" && a.o.effect != p.Effect:
 		return a.changed(p)
-	case a.o.unconfirmed != nil:
+	case !a.o.yes.Given() && !a.o.yes.Asks():
 		if err := a.encode(p); err != nil {
 			return err
 		}
-		return a.o.unconfirmed
-	case a.o.effect != "":
+		return a.o.yes.Ask("")
+	case a.o.effect != "" && a.o.yes.Given():
 		return nil
-	case !stdinIsTerminal():
+	case a.o.yes.Given() && !stdinIsTerminal():
 		return usageFailure("there is no terminal to ask; pass --expect-effect with the effect fingerprint of the preview you reviewed. Nothing was applied",
 			"Run 'sudo qhost host apply --proposal "+id+"' without --confirm, review it and pass the effect fingerprint it prints.")
 	}
+	question := "Assign this profile and run the changes?"
 	if p.Rest() {
-		return askApproval(a.c, "Run these changes of the assigned profile?")
+		question = "Run these changes of the assigned profile?"
 	}
-	return askApproval(a.c, "Assign this profile and run the changes?")
+	if a.o.yes.Asks() {
+		return a.o.yes.Ask(question)
+	}
+	return askApproval(a.c, question)
+}
+
+// lookAtSteps returns p with the plans as they would run now, for a person who is asked, and keeps them. One that needs a
+// change before it is planned without the state of the host.
+func (a *profileApproval) lookAtSteps(p profileoffer.Preview, states []profileoffer.State) profileoffer.Preview {
+	a.plans = map[int]hostchange.Plan{}
+	look := func(key int, c *profileoffer.Change, secret []byte) {
+		if !c.Step.ByPerson() { // the plan of a step with keys names them, so it is planned with its input only
+			if plan, err := lookOrPreview(a.c.Context(), append([]string{c.Action}, c.Args...), secret, 0); err == nil {
+				c.Plan = plan
+			}
+		}
+		a.plans[key] = c.Plan
+	}
+	if !p.Rest() {
+		look(0, &p.Assign, []byte(p.Profile))
+	}
+	p.Changes = slices.Clone(p.Changes)
+	for i := range p.Changes {
+		if states[i] == profileoffer.Runs {
+			look(p.Changes[i].Number, &p.Changes[i], nil)
+		}
+	}
+	return p
 }
 
 // encode prints the preview as a structure where the format holds one; every format has the text on standard error. The
@@ -226,6 +261,17 @@ func runningSteps(p profileoffer.Preview, states []profileoffer.State) []profile
 	return steps
 }
 
+// runningNumbers are the numbers of the changes that run, in the order of runningSteps.
+func runningNumbers(p profileoffer.Preview, states []profileoffer.State) []int {
+	var out []int
+	for i, c := range p.Changes {
+		if states[i] == profileoffer.Runs {
+			out = append(out, c.Number)
+		}
+	}
+	return out
+}
+
 // run takes the approval, assigns the profile unless it is a rest, runs the steps and tells the host service what became of it.
 func (a *profileApproval) run(p profileoffer.Preview, states []profileoffer.State, steps []profile.Step, inputs [][]byte) error {
 	journal, err := changeEnv.openJournal()
@@ -240,9 +286,14 @@ func (a *profileApproval) run(p profileoffer.Preview, states []profileoffer.Stat
 	ctx, stop := handoverInterrupt(a.c.Context())
 	defer stop()
 	runner := changeEnv.liveRunner(journal, a.c.ErrOrStderr())
+	run := changeSteps{c: a.c, yes: a.o.yes, runner: runner, shown: a.plans}
+	apply := func(key int, s profile.Step, input []byte) (hostchange.Result, error) {
+		return run.apply(context.WithoutCancel(ctx), key, append([]string{s.Action}, s.Args...), input)
+	}
 	var assigned profilehost.StepResult
 	if !p.Rest() {
-		assigned = profilehost.RunSteps(context.WithoutCancel(ctx), runner, []profile.Step{p.Assign.Step}, [][]byte{[]byte(p.Profile)}, 0, func(profile.Step) {})[0]
+		assigned = profilehost.RunStepsWith(context.WithoutCancel(ctx), runner, []profile.Step{p.Assign.Step}, 0,
+			func(_ int, s profile.Step) (hostchange.Result, error) { return apply(0, s, []byte(p.Profile)) })[0]
 		if assigned.Result != hostchange.ResultApplied {
 			a.report(control.ProposalResultArgs{Message: assigned.Problem})
 			if err := a.rows(p, states, assigned, nil); err != nil {
@@ -252,7 +303,11 @@ func (a *profileApproval) run(p profileoffer.Preview, states []profileoffer.Stat
 		}
 	}
 	a.report(control.ProposalResultArgs{Applied: true})
-	results := profilehost.RunSteps(ctx, runner, steps, inputs, 0, func(s profile.Step) { showStepPort(a.c.ErrOrStderr(), s) })
+	keys := runningNumbers(p, states)
+	results := profilehost.RunStepsWith(ctx, runner, steps, 0, func(i int, s profile.Step) (hostchange.Result, error) {
+		showStepPort(a.c.ErrOrStderr(), s)
+		return apply(keys[i], s, inputs[i])
+	})
 	aligned := len(slices.DeleteFunc(slices.Clone(results), func(r profilehost.StepResult) bool { return r.Result != hostchange.ResultApplied }))
 	a.report(control.ProposalResultArgs{Applied: true, Profile: profileOutcome(p, aligned)})
 	if err := a.rows(p, states, assigned, results); err != nil {
