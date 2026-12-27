@@ -22,6 +22,7 @@ const (
 	textFsProfileBase      kittui.TextID = "fs.profile.secure-base"
 	textFsProfileTraefik   kittui.TextID = "fs.profile.web-host-traefik"
 	textFsProfileCaddy     kittui.TextID = "fs.profile.web-host-caddy"
+	textFsProfileTest      kittui.TextID = "fs.profile.test-server"
 )
 
 func firstSetupProfileEnglish() map[kittui.TextID]string {
@@ -48,6 +49,7 @@ func firstSetupProfileEnglish() map[kittui.TextID]string {
 		textFsProfileBase:      "Secure base host",
 		textFsProfileTraefik:   "Web host with Docker and Traefik",
 		textFsProfileCaddy:     "Web host with Docker and Caddy",
+		textFsProfileTest:      "Test server with Qatlas Argus",
 	}
 }
 
@@ -75,5 +77,6 @@ func firstSetupProfileGerman() map[kittui.TextID]string {
 		textFsProfileBase:      "Sicherer Grundhost",
 		textFsProfileTraefik:   "Web-Host mit Docker und Traefik",
 		textFsProfileCaddy:     "Web-Host mit Docker und Caddy",
+		textFsProfileTest:      "Testserver mit Qatlas Argus",
 	}
 }
