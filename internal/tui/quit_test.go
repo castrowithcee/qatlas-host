@@ -47,7 +47,7 @@ func TestQuitWithoutLossEndsAtOnce(t *testing.T) {
 
 func TestQuitAsksForAnUnsavedForm(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, seq(toGeneral, keys("pick:next"))...)
+	changeHostPage(t, m)
 	wantQuitQuestion(t, m, press(m, "ctrl+c"), "not saved")
 	send(m, "n")
 	if m.modal != nil || !formUnsaved(m.set.form) {
@@ -86,7 +86,7 @@ func TestQuitAsksForTheRestOfASequence(t *testing.T) {
 
 func TestStayRestoresTheQuestionBehind(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, seq(toGeneral, keys("pick:next", "up"))...)
+	send(m, seq(toSecretForm, typed("SERVICE_TOKEN"), keys("esc"))...)
 	discard := m.modal
 	if discard == nil {
 		t.Fatal("no discard question")
@@ -153,7 +153,7 @@ func TestQuitQuestionFitsAndIsTranslated(t *testing.T) {
 }
 
 func TestGoldenQuitQuestionForAForm(t *testing.T) {
-	goldenScreens(t, "quit.form", settingsRows, settingsBackend, seq(toGeneral, keys("pick:next", "ctrl+c"))...)
+	goldenScreens(t, "quit.form", settingsRows, settingsBackend, seq(toSecretForm, typed("SERVICE_TOKEN"), keys("esc", "ctrl+c"))...)
 }
 
 func TestGoldenQuitQuestionForASequence(t *testing.T) {

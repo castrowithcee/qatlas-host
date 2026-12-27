@@ -18,7 +18,7 @@ The defaults are 85 percent warning and 95 percent critical for disk space and i
 
 Disk space and inodes are measured for each file system on its own. The load is the load of the last minute divided by the number of cores: 1 means every core is busy.
 
-The disk forecast reads the hourly history of each file system (Settings > General keeps it), estimates from the trend of the last two weeks in how many days the disk is full, and warns when that is fewer days than the horizon, 7 by default and 1 to 90. Short peaks do not move the trend. It needs at least two days of history and rests while the history is off.
+The disk forecast reads the hourly history of each file system (Settings > Host keeps it), estimates from the trend of the last two weeks in how many days the disk is full, and warns when that is fewer days than the horizon, 7 by default and 1 to 90. Short peaks do not move the trend. It needs at least two days of history and rests while the history is off.
 
 - {up} and {down} mark a row, {enter} or {edit} changes it.
 - {reload} reads the settings again.
