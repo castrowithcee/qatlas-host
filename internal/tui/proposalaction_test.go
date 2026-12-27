@@ -52,20 +52,24 @@ func TestActionViewShowsTheEffectInPlainWords(t *testing.T) {
 func TestActionApproveRunsTheActionAndKeepsTheResult(t *testing.T) {
 	for i, action := range control.StackActions {
 		t.Run(action, func(t *testing.T) {
+			call := action + ":demo"
+			if action == control.StackActionStart {
+				call = "recreate:demo" // the approval names that containers may be created anew
+			}
 			b := stackActionBackend()
 			m := proposalOpen(t, b, true, stackActionFirstRow+i)
 			send(m, "y")
 			contains(t, m, "and run "+action+" on the stack demo?")
-			if slices.Contains(b.actions(), action+":demo") || len(b.proposalApproves) != 0 {
+			if slices.Contains(b.actions(), call) || len(b.proposalApproves) != 0 {
 				t.Fatal("something changed before the answer")
 			}
 			send(m, "y")
 			acts := b.actions()
-			if !slices.Contains(acts, action+":demo") || len(b.proposalApproves) != 1 ||
+			if !slices.Contains(acts, call) || len(b.proposalApproves) != 1 ||
 				len(b.proposalResults) != 1 || !b.proposalResults[0].Applied {
 				t.Fatalf("calls %v results %+v", acts, b.proposalResults)
 			}
-			if slices.Index(acts, action+":demo") < slices.Index(acts, "proposalapprove:"+b.proposals[stackActionFirstRow+i].ID) {
+			if slices.Index(acts, call) < slices.Index(acts, "proposalapprove:"+b.proposals[stackActionFirstRow+i].ID) {
 				t.Fatalf("the action ran before the approval: %v", acts)
 			}
 			contains(t, m, "Ran "+action+" on the stack demo.")
