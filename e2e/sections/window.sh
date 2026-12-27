@@ -359,9 +359,9 @@ scenario_tui() {
 	tui_wait 'Your own VPN (WireGuard hub)' 10
 	tui_send Right
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
-	tui_wait_action 'q quit' 10
+	tui_wait_action deploy 10
 	# The interface opens with the focus on the tab line.
-	tui_wait 'previous area' 10
+	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
 	log 'scenario: interface open, stacks listed'
 
 	step 'a click on a sub-tab switches the page and a click on a stack row marks it'
@@ -382,7 +382,7 @@ scenario_tui() {
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
 	tui_send n
-	tui_wait_action 'q quit' 10
+	tui_wait_action deploy 10
 	log 'scenario: the command line asked before the update and n cancelled it'
 
 	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
@@ -405,7 +405,7 @@ scenario_tui() {
 	tui_excerpt 'Update demo-cache to major' 14
 	tui_send n
 	tui_send Escape
-	tui_wait_action 'q quit' 10
+	tui_wait_action deploy 10
 	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "demo-cache changed by the major question: $(stack_images demo-cache)"
 	log 'scenario: the major question of demo-cache was cancelled'
 
@@ -502,7 +502,7 @@ scenario_tui() {
 	tui_wait 'Update 2 stacks?' 15
 	tui_wait '  demo-pinned' 15
 	# The question offers yes only once the changelogs of both stacks are read; an earlier y is ignored.
-	tui_wait_action 'y yes, do it' 60
+	tui_wait_action 'yes, do it' 60
 	log 'scenario: update question of two stacks:'
 	tui_excerpt 'Update 2 stacks' 14
 	[ "$(stack_images demo-paused)" = "$image:1.0.0" ] && [ "$(stack_images demo-pinned)" = "$image:1.0.0" ] ||
@@ -660,9 +660,13 @@ scenario_tui() {
 	tui_send End
 	# The demo app writes "demo tick" every 2 seconds: a line that comes in while the log is open was followed.
 	tui_wait 'demo tick' 10
-	tui_send T Right Tab BSpace BSpace BSpace
+	tui_send T
+	tui_next_choice
+	tui_send Tab BSpace BSpace BSpace
 	tui_type 1
-	tui_send Tab Right F2
+	tui_send Tab
+	tui_next_choice
+	tui_send C-s
 	sleep 1
 	tui_wait 'demo tick' 10
 	tui_screen | grep -qE 'T (period: )?all' && fail "the log still shows no period after the choice: $(tui_screen)"
@@ -762,21 +766,21 @@ scenario_tui() {
 	tui_wait 'STARTED' 10
 	tui_area deployment/stacks
 	tui_wait stacks 10 tui_page_shown
-	# The tab line has the focus while the footer offers "previous area"; Right and Left switch the main point
+	# The tab line with the focus starts with '>'; Right and Left switch the main point
 	# and open it on the page it showed last. The content shows the page: the Stacks list has the CURRENT
 	# column, Runs the STARTED column, and Settings opens on General.
 	tui_send Tab
-	tui_wait 'previous area' 10
+	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
 	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
 	tui_send Right
 	tui_wait 'start view' 10
 	tui_send Left
 	tui_wait 'CURRENT' 10
-	tui_has 'previous area' || fail "the tab line lost the focus while switching: $(tui_screen)"
+	tui_tabs_focused || fail "the tab line lost the focus while switching: $(tui_screen)"
 	# Tab leads on to the sub-tab line, where Right and Left switch the page, and then to the content.
 	tui_send Tab
 	sleep 0.5
-	tui_has 'previous area' && fail "Tab does not lead from the tab line to the sub-tab line: $(tui_screen)"
+	tui_tabs_focused && fail "Tab does not lead from the tab line to the sub-tab line: $(tui_screen)"
 	tui_send Right
 	tui_wait changes 10 tui_page_shown
 	tui_send Right
@@ -787,7 +791,7 @@ scenario_tui() {
 	tui_wait 'CURRENT' 10
 	tui_send Tab
 	sleep 0.5
-	tui_has 'previous area' && fail "Tab does not lead back to the content: $(tui_screen)"
+	tui_tabs_focused && fail "Tab does not lead back to the content: $(tui_screen)"
 	tui_has 'CURRENT' || fail "the page changed with Tab: $(tui_screen)"
 	log 'scenario: Tab, Right and Left switched the main point and the page without digits and Tab led back to the content'
 
@@ -801,7 +805,7 @@ scenario_tui() {
 	tui_wait changes 10 tui_page_shown
 	tui_send Right
 	tui_wait 'STARTED' 10
-	tui_has 'previous area' && fail "Up from the first row went past the sub-tab line: $(tui_screen)"
+	tui_tabs_focused && fail "Up from the first row went past the sub-tab line: $(tui_screen)"
 	tui_cursor_gone
 	tui_send Down
 	tui_cursor_shown
@@ -816,7 +820,7 @@ scenario_tui() {
 	tui_cursor_gone
 	tui_has 'STARTED' || fail "Escape in Runs left the page: $(tui_screen)"
 	tui_send Escape
-	tui_wait 'previous area' 10
+	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
 	tui_has 'STARTED' || fail "the second Escape in Runs left the page: $(tui_screen)"
 	log 'scenario: the arrows and Escape led between the lines and the content'
 
@@ -827,9 +831,9 @@ scenario_tui() {
 	tui_wait 'English' 10
 	tui_send Tab
 	tui_wait '> language' 10
-	tui_send Right
+	tui_next_choice
 	tui_wait 'Deutsch' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
 	# The German main point line drops its icons when it is too wide; Übersicht stands in it in German only.
 	tui_wait 'Übersicht' 10
@@ -837,7 +841,7 @@ scenario_tui() {
 	tui_wait 'Zeitplan' 10
 	tui_area deployment/stacks
 	tui_wait 'Läufe' 10
-	tui_wait_action 'q Beenden' 10
+	tui_wait_action 'Registries prüfen' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
 	tui_excerpt 'Qatlas Host' 4
 	tui_send q
@@ -847,14 +851,14 @@ scenario_tui() {
 		fail 'cannot start tmux for the interface'
 	tui_wait Übersicht 30
 	tui_wait 'Überwachung' 30
-	tui_wait_action 'q Beenden' 10
+	tui_wait_action 'Registries prüfen' 10
 	tui_area platform/general
 	tui_wait 'Startansicht' 10
 	tui_send Tab
 	tui_wait '> Sprache' 10
-	tui_send Left
+	tui_prev_choice
 	tui_wait 'English' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'The settings are saved.' 10
 	tui_send Escape
 	tui_wait 'Schedule' 10
@@ -868,14 +872,14 @@ scenario_tui() {
 	tui_area_menu platform/general
 	tui_wait '> theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
-	tui_send Right
-	tui_wait '│ path line' 10
-	tui_send F2
+	tui_next_choice
+	tui_wait '║ path line' 10
+	tui_send C-s
 	tui_wait 'The settings are saved.' 10
 	tui_wait 'Settings ▾ ›' 10
 	tui_has "$tui_icon_deployment Deployment" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
-	tui_wait_action 'm menu' 10
+	tui_wait_action menu 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true
@@ -886,10 +890,10 @@ scenario_tui() {
 	tui_wait 'Settings ▾ ›' 10
 	tui_wait '> theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
-	tui_wait '│ path line' 10
-	tui_send Left
-	tui_wait '│ tabs' 10
-	tui_send F2
+	tui_wait '║ path line' 10
+	tui_prev_choice
+	tui_wait '║ tabs' 10
+	tui_send C-s
 	tui_wait 'The settings are saved.' 10
 	tui_wait "$tui_icon_deployment Deployment" 10
 	log 'scenario: the path line stayed after the restart of the interface and tabs were saved back'

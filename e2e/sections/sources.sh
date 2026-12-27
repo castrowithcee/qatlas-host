@@ -271,13 +271,13 @@ scenario_key_set() {
 	tui_tmux paste-buffer -p -t qdtui || fail 'cannot paste the test key'
 	tui_wait '(hidden; lines: ' 10
 	tui_has "$body_b" && fail "the pasted private key is on the screen: $(tui_screen)"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Replace the existing deploy key?' 10
 	tui_send n
 	sleep 0.5
 	tui_has '(hidden; lines: ' || fail "answering n closed the form: $(tui_screen)"
 	[ "$(key_fp_field "$(qd --output json key show --dir /opt/stacks3)")" = "$fp_old3" ] || fail 'the answer n changed the key of /opt/stacks3'
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Replace the existing deploy key?' 10
 	tui_send y
 	tui_wait 'The deploy key is stored' 30

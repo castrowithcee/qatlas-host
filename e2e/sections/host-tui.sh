@@ -106,7 +106,7 @@ scenario_tui_system() {
 	tui_send n
 	tui_wait 'The system gives the group a regular group number.' 10
 	tui_type "$ts_group"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the group $ts_group." 10
 	tui_has 'groupadd' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -127,7 +127,7 @@ scenario_tui_system() {
 	tui_wait "$ts_group" 10
 	tui_click "$ts_group"
 	sleep 0.3
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the user $ts_user" 10
 	tui_has "$ts_group" || fail "the commands of the question do not put the user in $ts_group: $(tui_screen)"
 	tui_send y
@@ -200,9 +200,9 @@ scenario_tui_changes() {
 	tui_wait 'Everyone else may' 10
 	tui_send Down Down Down Down
 	sleep 0.2
-	tui_send Left
+	tui_prev_choice
 	sleep 0.2
-	tui_send F2
+	tui_send C-s
 	tui_wait 'everyone else nothing.' 10
 	tui_has 'chmod' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -286,16 +286,16 @@ scenario_tui_acl() {
 	tui_wait "Owner $admin may: read and write" 10
 	tui_send a
 	tui_wait 'User or group' 10
-	# Down moves to the field of the user or group; Right steps through the accounts until the test user shows.
+	# Down moves to the field of the user or group; its list steps through the accounts until the test user shows.
 	tui_send Down
 	i=0
 	until tui_screen | grep -q "user $ta_user"; do
 		i=$((i + 1))
 		[ "$i" -lt 100 ] || fail "the form does not offer $ta_user: $(tui_screen)"
-		tui_send Right
+		tui_next_choice
 		sleep 0.1
 	done
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Now: no entry' 10
 	tui_has 'folder-acl-edit' || fail "the question does not show the command: $(tui_screen)"
 	tui_has "user $ta_user" || fail "the question does not name $ta_user: $(tui_screen)"
@@ -368,7 +368,7 @@ scenario_tui_end_processes() {
 	done
 	tui_send d
 	tui_wait 'Delete user' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Processes to end (1)' 10
 	tui_has 'sleep 600' || fail "the question does not show the process: $(tui_screen)"
 	tui_has 'usermod -L' || fail "the question does not show the lock: $(tui_screen)"
@@ -695,7 +695,7 @@ scenario_tui_auto_updates() {
 	tui_wait 'Restart the host by itself' 10
 
 	step 'saving asks in plain words with the files and the time, and passes no install for the installed package'
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Set up automatic updates: security updates only,' 10
 	tui_has 'security updates only, no' && tui_has 'restart?' || fail "the question does not say that the host is not restarted: $(tui_screen)"
 	tui_has "$au_start" || fail "the question does not show the time $au_start of the place: $(tui_screen)"
@@ -865,7 +865,7 @@ scenario_tui_file_edit() {
 	tui_wait 'Creates an empty file or a folder.' 10
 	tui_send Down
 	tui_type e2e-new.txt
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the empty file $fe_dir/e2e-new.txt" 10
 	tui_has 'file-write' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -880,7 +880,7 @@ scenario_tui_file_edit() {
 	tui_wait 'The entry stays in its folder.' 10
 	tui_clear
 	tui_type e2e-renamed.txt
-	tui_send F2
+	tui_send C-s
 	tui_wait "Rename $fe_dir/e2e-new.txt" 10
 	tui_has 'file-rename' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -1018,7 +1018,7 @@ scenario_tui_host_proposal() {
 	tui_type "$hp_start"
 	tui_send Down
 	tui_type "$hp_start"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Apply proposal $hp_id to the host" 10
 	tui_has 'useradd' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -1231,14 +1231,14 @@ scenario_tui_reboot_needed() {
 	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
 	tui_wait "$rn_updates" 15
-	tui_wait_action 'B restart host' 10
+	tui_wait_action 'restart host' 10
 	case $host_os in
 	rocky*) ;;
 	*)
 		tui_send p
 		tui_wait "- $rn_pkg" 10
 		tui_send Enter
-		tui_wait_action 'B restart host' 10
+		tui_wait_action 'restart host' 10
 		;;
 	esac
 
@@ -1247,7 +1247,7 @@ scenario_tui_reboot_needed() {
 	tui_wait 'Restart the host?' 10
 	tui_has 'shutdown' || fail "the question does not show the command: $(tui_screen)"
 	tui_send n
-	tui_wait_action 'B restart host' 10
+	tui_wait_action 'restart host' 10
 	docker exec "$host" test ! -e /run/systemd/shutdown/scheduled || fail 'a restart was scheduled'
 
 	tui_send Escape
@@ -1566,7 +1566,7 @@ tsw_offer_release() {
 }
 
 # scenario_tui_software proves the main point Software with the test recipe: the list shows it as missing, I opens
-# the form of its settings, F2 the question with the settings and the commands, y runs the install through the root
+# the form of its settings, ctrl+s the question with the settings and the commands, y runs the install through the root
 # hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again.
 # With a newer release both the command line and the interface name it before they install. The token,
 # a secret, stays empty, since it needs the vault.
@@ -1583,11 +1583,11 @@ scenario_tui_software() {
 	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
 	tui_wait missing 10 tsw_row_has
 
-	step 'I opens the settings, F2 asks with the settings and the commands, y installs the package'
+	step 'I opens the settings, ctrl+s asks with the settings and the commands, y installs the package'
 	tui_send I
 	tui_wait 'Settings of Test tool' 10
 	tui_has 'Greeting' || fail "the form lacks the greeting: $(tui_screen)"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Install Test tool?' 10
 	tui_has 'greeting=hello' || fail "the question does not show the greeting: $(tui_screen)"
 	tui_has 'mode=quiet' || fail "the question does not show the mode: $(tui_screen)"
@@ -1619,7 +1619,7 @@ scenario_tui_software() {
 	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
 	tui_send I
 	tui_wait 'Settings of Test tool' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Install Test tool?' 10
 	tui_send y
 	tui_wait 'Qatlas Host v9.0.0 is available' 15
