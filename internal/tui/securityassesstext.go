@@ -64,8 +64,8 @@ func assessEnglish() map[kittui.TextID]string {
 		textColAsFinding:  "Finding",
 		textColAsNote:     "Fix or reason",
 		textAsEmpty:       "Nothing found.",
-		textAsNotRead:     "Not checked yet. Press r to check the host.",
-		textAsNeedRoot:    "Some checks can only be made as root. Press r to run them with sudo after you confirm, and they change nothing.",
+		textAsNotRead:     "Not checked yet. Press {reload} to check the host.",
+		textAsNeedRoot:    "Some checks can only be made as root. Press {reload} to run them with sudo after you confirm, and they change nothing.",
 		textAskAssess:     "Check the host with root? Some checks read what only root can read.",
 		textWhatAssess:    "sudo asks for your password. Nothing is changed.",
 		textAsScore:       "score %d of 100",
@@ -151,7 +151,7 @@ func assessFindingsEnglish() map[kittui.TextID]string {
 		textOvAsImportant:                        "Important findings",
 		textOvAsNote:                             "Notes",
 		textOvAsNotChecked:                       "Checks that need root did not run",
-		textOvAsRootHint:                         "open Security > Assessment and press r",
+		textOvAsRootHint:                         "open Security > Assessment and press {reload}",
 	}
 }
 
@@ -164,8 +164,8 @@ func assessGerman() map[kittui.TextID]string {
 		textColAsFinding:  "Befund",
 		textColAsNote:     "Behebung oder Grund",
 		textAsEmpty:       "Nichts gefunden.",
-		textAsNotRead:     "Noch nicht geprüft. Drücke r, um den Host zu prüfen.",
-		textAsNeedRoot:    "Manche Prüfungen gehen nur als root. r führt sie nach deiner Bestätigung mit sudo aus, und sie ändern nichts.",
+		textAsNotRead:     "Noch nicht geprüft. Drücke {reload}, um den Host zu prüfen.",
+		textAsNeedRoot:    "Manche Prüfungen gehen nur als root. {reload} führt sie nach deiner Bestätigung mit sudo aus, und sie ändern nichts.",
 		textAskAssess:     "Den Host mit root prüfen? Manche Prüfungen lesen, was nur root lesen darf.",
 		textWhatAssess:    "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
 		textAsScore:       "Punktzahl %d von 100",
@@ -251,6 +251,6 @@ func assessFindingsGerman() map[kittui.TextID]string {
 		textOvAsImportant:                        "Wichtige Befunde",
 		textOvAsNote:                             "Hinweise",
 		textOvAsNotChecked:                       "Prüfungen, die root brauchen, liefen nicht",
-		textOvAsRootHint:                         "Sicherheit > Bewertung öffnen und r drücken",
+		textOvAsRootHint:                         "Sicherheit > Bewertung öffnen und {reload} drücken",
 	}
 }

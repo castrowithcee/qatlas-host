@@ -10,7 +10,7 @@
 ╭─ Kritische Befunde ──────────────────╮ ╭─ Wichtige Befunde ──────────────────╮ ╭─ Hinweise ──────────────────────────╮
 │                  1                   │ │                  2                  │ │                  0                  │
 ╰──────────────────────────────────────╯ ╰─────────────────────────────────────╯ ╰─────────────────────────────────────╯
-  Prüfungen, die root brauchen, liefen      ⚠ Sicherheit > Bewertung öffnen und r drücken                               
+  Prüfungen, die root brauchen, liefen      ⚠ Sicherheit > Bewertung öffnen und R drücken                               
   nicht                                                                                                                 
   Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ CPU ────────────────╮ ╭─ Last ──────────────╮ ╭─ Arbeitsspeicher ───╮ ╭─ Swap ──────────────╮ ╭─ /srv/example ──────╮
