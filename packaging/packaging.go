@@ -45,6 +45,12 @@ var HelperServiceUnit []byte
 //go:embed qhost-heavy-turn@.service
 var HeavyTurnUnit []byte
 
+// ProgramCheckUnit is the unit that compares the installed programs with their packages once a day. The program writes it
+// with its timer, whose time comes from the schedule of the host; it is not in the release archive.
+//
+//go:embed qhost-program-check.service
+var ProgramCheckUnit []byte
+
 // StationRunnerSocketUnit is the socket unit of the runner of the orders of control stations, StationRunnerServiceUnit
 // the template unit it starts for each connection. The program writes both, as those of the root helper.
 //

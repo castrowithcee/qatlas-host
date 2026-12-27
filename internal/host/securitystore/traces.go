@@ -36,12 +36,18 @@ type TraceFinding struct {
 // SyncTraces stores what a look saw and returns the new findings. With quiet, the first look, none is a finding.
 // A known trace that was not seen is marked gone, unless missed says that the look cannot tell.
 func (s *Store) SyncTraces(ctx context.Context, now time.Time, seen []Trace, missed func(key string) bool, quiet bool) ([]TraceFinding, error) {
+	return s.sync(ctx, now, false, seen, missed, quiet)
+}
+
+// sync is SyncTraces for the traces or, with programs, for the programs that differ from their packages; each leaves the
+// others alone.
+func (s *Store) sync(ctx context.Context, now time.Time, programs bool, seen []Trace, missed func(key string) bool, quiet bool) ([]TraceFinding, error) {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
 	}
 	defer func() { _ = tx.Rollback() }()
-	gone, err := traceKeys(ctx, tx)
+	gone, err := traceKeys(ctx, tx, programs)
 	if err != nil {
 		return nil, err
 	}
@@ -98,9 +104,9 @@ func addTraces(ctx context.Context, tx *sql.Tx, now time.Time, seen []Trace, gon
 	return added, present, nil
 }
 
-// traceKeys returns the stored keys and whether each is gone.
-func traceKeys(ctx context.Context, tx *sql.Tx) (map[string]bool, error) {
-	rows, err := tx.QueryContext(ctx, "SELECT key, gone_at IS NOT NULL FROM trace")
+// traceKeys returns the stored keys of one of the two groups and whether each is gone.
+func traceKeys(ctx context.Context, tx *sql.Tx, programs bool) (map[string]bool, error) {
+	rows, err := tx.QueryContext(ctx, "SELECT key, gone_at IS NOT NULL FROM trace WHERE (kind = ?) = ?", kindProgram, programs)
 	if err != nil {
 		return nil, err
 	}
@@ -117,10 +123,15 @@ func traceKeys(ctx context.Context, tx *sql.Tx) (map[string]bool, error) {
 	return out, rows.Err()
 }
 
-// OpenTraceFindings returns the findings nobody accepted, newest first.
+// OpenTraceFindings returns the findings of traces nobody accepted, newest first.
 func (s *Store) OpenTraceFindings(ctx context.Context) ([]TraceFinding, error) {
+	return s.openFindings(ctx, false)
+}
+
+// openFindings lists one of the two groups on its own, so that a flood in one does not hide the other.
+func (s *Store) openFindings(ctx context.Context, programs bool) ([]TraceFinding, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT id, ts, kind, path, user, target, gone_at IS NOT NULL FROM trace
-		WHERE finding = 1 AND known_at IS NULL ORDER BY id DESC LIMIT ?`, MaxOpenTraceFindings)
+		WHERE finding = 1 AND known_at IS NULL AND (kind = ?) = ? ORDER BY id DESC LIMIT ?`, kindProgram, programs, MaxOpenTraceFindings)
 	if err != nil {
 		return nil, err
 	}

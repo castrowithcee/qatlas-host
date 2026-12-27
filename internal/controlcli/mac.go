@@ -17,7 +17,7 @@ import (
 // HostCommands are the commands of the top level of qhost on a host. The program for macOS has none of them: it
 // administers no host, it only controls others.
 var HostCommands = []string{"agent-guide", "area", "audit", "backup", "container", "credential", "deploy-service", "diagnose", "doctor", "grant",
-	"heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "mcp", "network", "notify", "profile", "proposal", "repo", "root-helper",
+	"heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "mcp", "network", "notify", "profile", "program-check", "proposal", "repo", "root-helper",
 	"route", "run", "schedule", "security", "service", "setup", "software", "source", "stack", "station-runner", "status", "storage", "uninstall", "update",
 	"vault", "vpn", "window"}
 

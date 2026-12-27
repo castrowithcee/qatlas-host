@@ -22,7 +22,8 @@ const scheduleLong = "The schedule of the host has one anchor time for every pla
 	"the host, one gap apart (2h by default). The anchor is the place of the backup, the deployment follows one gap\n" +
 	"later and the updates of the host two gaps later. The deployment place is the maintenance window of the host\n" +
 	"(see 'qhost help maintenance-window'); the backup and the updates of the host show 'not set up yet' until they are set up. The weekdays apply to\n" +
-	"the whole schedule. The schedule is the file " + schedule.FilePath + ", written only by the client under sudo."
+	"the whole schedule. The daily comparison of the installed programs with their packages follows every day after the\n" +
+	"place of the updates, by the gap but at most 2h. The schedule is the file " + schedule.FilePath + ", written only by the client under sudo."
 
 // scheduleStatus is what 'schedule show' says about a place.
 func scheduleStatus(p schedule.Place) string {

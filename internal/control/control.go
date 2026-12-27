@@ -1501,7 +1501,7 @@ type WindowResult struct {
 	LastRun     time.Time `json:"last_run,omitzero"`
 	Running     bool      `json:"running,omitempty"`
 	// WaitingFor is set while the run of the window waits for its turn among the heavy tasks of the host: the kind
-	// of the task that holds it, window, backup, host-update, report or other.
+	// of the task that holds it, window, backup, host-update, report, program-check or other.
 	WaitingFor string `json:"waiting_for,omitempty"`
 }
 

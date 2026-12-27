@@ -22,6 +22,15 @@ func securityMessage(ev Event) (string, []string) {
 		}
 		return "Host: new way to get the rights of root", []string{what,
 			"If you did not set this up, the host may be broken into: check it and remove the entry. If you did, accept it: qhost host security show, then sudo qhost host security accept <id>.", when}
+	case EventProgramChanged:
+		title := "Host: a program file differs from its package"
+		if ev.Count > 1 {
+			title = "Host: " + strconv.Itoa(ev.Count) + " program files differ from their packages"
+		}
+		return title, []string{
+			"The daily check found program files whose content is not what their package installed: " + ev.Detail,
+			"Someone may have replaced them, for example to hide a break-in. Updates and changed configuration do not cause this.",
+			"If you changed a file on purpose, accept it: qhost host security show, then sudo qhost host security accept <id>. If not, reinstall its package (apt-get install --reinstall or dnf reinstall) and check the host.", when}
 	case EventLoginNewOrigin:
 		return "Host: SSH login from a new address " + ev.Address, []string{
 			"The account " + ev.User + " logged in over SSH from " + ev.Address + ", an address that has not logged in to this host before.",

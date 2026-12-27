@@ -127,6 +127,13 @@ RUN set -eu; \
 	printf '[Unit]\nDescription=e2e packaged\n[Service]\nType=oneshot\nExecStart=/bin/true\n' >"$pkg/lib/systemd/system/e2e-packaged.service"; \
 	printf '17 4 * * * root /bin/true\n' >"$pkg/etc/cron.d/e2e-packaged"; \
 	dpkg-deb --build "$pkg" /var/lib/qhost-e2e/traces/e2e-packaged.deb >/dev/null; rm -rf "$pkg"; \
+	for v in 1.0 2.0; do \
+		pkg=$(mktemp -d); mkdir -p "$pkg/DEBIAN" "$pkg/usr/bin"; \
+		printf 'Package: e2e-program\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e package with a program\n' "$v" >"$pkg/DEBIAN/control"; \
+		printf '#!/bin/sh\necho %s\n' "$v" >"$pkg/usr/bin/e2e-program"; chmod 0755 "$pkg/usr/bin/e2e-program"; \
+		(cd "$pkg" && md5sum usr/bin/e2e-program >DEBIAN/md5sums); \
+		dpkg-deb --build "$pkg" "/var/lib/qhost-e2e/traces/e2e-program_$v.deb" >/dev/null; rm -rf "$pkg"; \
+	done; \
 	cd "$repo"; \
 	for suite in security updates; do \
 		dist=dists/bookworm-$suite; \
@@ -256,6 +263,14 @@ RUN set -eu; \
 		'%files' '/usr/lib/systemd/system/e2e-packaged.service' '/etc/cron.d/e2e-packaged' >"$top/p.spec"; \
 	rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
 	mv "$top"/out/noarch/e2e-packaged-*.rpm /var/lib/qhost-e2e/traces/e2e-packaged.rpm; \
+	for v in 1.0 2.0; do \
+		printf '%s\n' 'Name: e2e-program' "Version: $v" 'Release: 1' 'Summary: e2e package with a program' 'License: MIT' 'BuildArch: noarch' \
+			'%description' 'e2e package with a program' '%install' 'mkdir -p %{buildroot}/usr/bin' \
+			"printf '#!/bin/sh\\necho $v\\n' >%{buildroot}/usr/bin/e2e-program" \
+			'%files' '%attr(0755,root,root) /usr/bin/e2e-program' >"$top/p.spec"; \
+		rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
+		mv "$top/out/noarch/e2e-program-$v-1.noarch.rpm" "/var/lib/qhost-e2e/traces/e2e-program_$v.rpm"; \
+	done; \
 	rm -rf "$top"; \
 	rpm -i "$old"/*.rpm; \
 	dnf download --destdir "$repo" wireguard-tools; \

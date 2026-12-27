@@ -22,15 +22,31 @@ func backupDirs() []string {
 // planBackups adds the removal of the regular backup where it is set up: the timer is stopped and disabled and a
 // running backup stopped before both files go. A unit found sets reload, because systemd must read the units again.
 func (h Host) planBackups(plan *Plan, reload *bool, exists func(string) (bool, error), file func(string) error) error {
-	for _, u := range []struct {
-		path string
-		args []string
-	}{
+	if err := h.planUnitStops(plan, reload, exists, []unitStop{
 		{backuprun.TimerPath, []string{"disable", "--now", "--", backuprun.TimerUnit}},
 		{backuprun.ServicePath, []string{"stop", "--", backuprun.ServiceUnit}},
 		{backuprun.CheckTimerPath, []string{"disable", "--now", "--", backuprun.CheckTimerUnit}},
 		{backuprun.CheckServicePath, []string{"stop", "--", backuprun.CheckServiceUnit}},
-	} {
+	}); err != nil {
+		return err
+	}
+	for _, p := range backupUnits() {
+		if err := file(p); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// unitStop is a unit file and the arguments of systemctl that stop its unit.
+type unitStop struct {
+	path string
+	args []string
+}
+
+// planUnitStops stops each unit whose file is there.
+func (h Host) planUnitStops(plan *Plan, reload *bool, exists func(string) (bool, error), units []unitStop) error {
+	for _, u := range units {
 		ok, err := exists(u.path)
 		if err != nil {
 			return err
@@ -40,11 +56,6 @@ func (h Host) planBackups(plan *Plan, reload *bool, exists func(string) (bool, e
 			plan.Steps = append(plan.Steps, Step{Command: "systemctl " + strings.Join(args, " "),
 				do: func(ctx context.Context) error { return h.run(ctx, "systemctl", args...) }})
 			*reload = true
-		}
-	}
-	for _, p := range backupUnits() {
-		if err := file(p); err != nil {
-			return err
 		}
 	}
 	return nil

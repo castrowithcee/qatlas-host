@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
@@ -48,6 +49,8 @@ const (
 	srcBreakIn = "breakin"
 	// srcPersistence are the programs that run again by themselves or with the rights of root.
 	srcPersistence = "persistence"
+	// srcPrograms are the programs that differ from their packages.
+	srcPrograms = "programs"
 )
 
 // securityHooks replace the outside world of the watch. A zero field means the real one; tests set them.
@@ -57,6 +60,8 @@ type securityHooks struct {
 	Admins func() ([]string, error)
 	// Persistence reads the programs that run again by themselves or with the rights of root.
 	Persistence func(ctx context.Context) (persistence.Report, error)
+	// Programs reads the last daily comparison of the installed programs with their packages, false when there is none.
+	Programs func(now time.Time) (programcheck.Report, bool, error)
 	// Ports lists the protocol and port of every socket that waits for connections, with its address.
 	Ports func() []securityPort
 	// Assess makes the security assessment; nil turns the assessment and the report off. Schedule reads the
@@ -119,6 +124,7 @@ func (w *securityWatch) look(ctx context.Context) {
 	w.lookPorts(ctx)
 	// After the logins, so a suspicion of this look makes its findings urgent.
 	w.lookPersistence(ctx)
+	w.lookPrograms(ctx)
 }
 
 // warn logs a condition once until it is over.

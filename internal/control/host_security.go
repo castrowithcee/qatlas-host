@@ -10,7 +10,8 @@ const (
 	HostSecurityKnownCommand = "security.known"
 	// HostSecurityClearCommand clears a suspicion of a break-in with the reason of an administrator.
 	HostSecurityClearCommand = "security.clear"
-	// HostSecurityAcceptCommand marks a finding of a program that runs by itself or with the rights of root as known.
+	// HostSecurityAcceptCommand marks a finding of a program that runs by itself or with the rights of root, or of a
+	// program file that differs from its package, as known.
 	HostSecurityAcceptCommand = "security.accept"
 )
 
@@ -68,6 +69,34 @@ type HostTraceFinding struct {
 	Gone   bool      `json:"gone,omitempty"`
 }
 
+// HostProgramFinding is one open finding of the daily comparison: a program, library or kernel module whose content is
+// not the one Package brought. Package is empty when the package is gone meanwhile, Gone that the file is as its
+// package brought it again or removed; it stays open until an administrator accepts it.
+type HostProgramFinding struct {
+	ID      int64     `json:"id"`
+	Time    time.Time `json:"time"`
+	Path    string    `json:"path"`
+	Package string    `json:"package,omitempty"`
+	Gone    bool      `json:"gone,omitempty"`
+}
+
+// HostProgramCheck is how the last daily comparison of the installed programs with their packages went. Outcome is
+// empty when there was none yet, else started, complete, incomplete or failed; only after complete is a program that is
+// no finding as its package brought it. Reason says why it is incomplete or failed. Stale says that it is older than a
+// daily run should be, Unreadable that its result cannot be read.
+type HostProgramCheck struct {
+	Started  time.Time `json:"started,omitzero"`
+	Finished time.Time `json:"finished,omitzero"`
+	Outcome  string    `json:"outcome,omitempty"`
+	Reason   string    `json:"reason,omitempty"`
+	// Compared counts the programs with a checksum of their package, WithoutSums the packages with programs without one.
+	Compared    int   `json:"compared,omitempty"`
+	WithoutSums int   `json:"without_sums,omitempty"`
+	AgeSeconds  int64 `json:"age_seconds,omitempty"`
+	Stale       bool  `json:"stale,omitempty"`
+	Unreadable  bool  `json:"unreadable,omitempty"`
+}
+
 // HostSecurityAcceptArgs are the arguments of HostSecurityAcceptCommand: the ID of an open finding.
 type HostSecurityAcceptArgs struct {
 	ID int64 `json:"id"`
@@ -78,12 +107,15 @@ type HostSecurityAcceptResult struct {
 	ID int64 `json:"id"`
 }
 
-// HostSecurityResult answers HostSecurityCommand. Suspicions and Findings list all open ones, newest first, whatever
-// the limit.
+// HostSecurityResult answers HostSecurityCommand. Suspicions, Findings and Programs list all open ones, newest first,
+// whatever the limit.
 type HostSecurityResult struct {
 	Suspicions []HostSuspicion    `json:"suspicions,omitempty"`
 	Findings   []HostTraceFinding `json:"findings,omitempty"`
 	Anomalies  []HostAnomaly      `json:"anomalies"`
+
+	Programs     []HostProgramFinding `json:"programs,omitempty"`
+	ProgramCheck *HostProgramCheck    `json:"program_check,omitempty"`
 }
 
 // HostSecurityClearArgs are the arguments of HostSecurityClearCommand: the ID of an open suspicion and why it is

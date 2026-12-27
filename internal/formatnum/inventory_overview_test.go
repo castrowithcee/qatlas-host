@@ -84,6 +84,7 @@ var overview = map[string]struct {
 	"control-backup-keys.json":                                                          {Reason: "the backup keys of the coupled hosts, encrypted; nothing trims them, because a key is needed just when its host is lost"},
 	"~/.qatlas/qhost/control/document (encrypted)":                                      {Reason: "the own control station of a person, in the home folder, which no service reads"},
 	"/etc/qhost/backup-keys.json":                                                       {Reason: "a file below /etc, which no service keeps data in"},
+	"/var/lib/qhost-program-check/result.json (host service)":                           {Reason: "the last result of a unit of the system, one file that each run replaces, which the host service only reads"},
 	"control-escrow-key.json":                                                           {Reason: "the key this instance reads the backup keys of its coupled hosts with; it is never listed or measured"},
 }
 

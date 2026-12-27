@@ -79,6 +79,9 @@ const (
 	// /etc/ld.so.preload, sent at once. Detail is the file, Cause the kind of the trace.
 	EventAutostartAdded  = "autostart-added"
 	EventRootAccessAdded = "root-access-added"
+	// EventProgramChanged are program files that differ from their packages, sent at once: one event for all a daily
+	// comparison found new. Count is how many, Detail names the first of them with their packages.
+	EventProgramChanged = "program-changed"
 	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
 	// that did, collected with the other events. Both come from the host service, once for each result.
 	EventBackupFailed = "backup-failed"
@@ -132,7 +135,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
 	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventBackupCheckFailed,
 	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding, EventStationAction,
-	EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded)
+	EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged)
 
 // The security of an SMTP channel.
 const (
