@@ -17,7 +17,7 @@ On a folder row:
 - {remote} adds a remote to a local folder.
 - {merge} merges the remote into the local commits of the same kind of folder, after a preview, and pushes the merge.
 - {follow} follows the remote of a folder whose poll failed for commits the remote lacks, after a preview, and keeps them under a ref.
-- {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs sudo qhost source secure.
+- {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs `sudo qhost source secure`.
 - {delete} releases the folder.
 - {files} opens the files of the folder. {changes} opens its changes, where it has any, and {commit} commits them.
 
@@ -34,7 +34,7 @@ On a stack row:
 On every row:
 
 - {search} filters the list. {reload} reads it again.
-- {update} checks for a newer qhost and, after a question, installs it through sudo. The interface then offers to quit and has to be started again.
+- {update} checks for a newer version of Qatlas Host and, after a question, installs it through sudo. The interface then offers to quit and has to be started again.
 - {setupdeploy} sets up a deploy service, or opens the findings for one that does not answer.
 - {menu} switches the area.
 
@@ -46,6 +46,6 @@ In the file view of a folder, opened with {files}:
 
 The Mode column adds, after a dot, the highest release step the stack updates to by itself: patch, minor or major, with major in the warning colour in the mode automatic. The State column shows "observed until HH:MM" while an update is under observation.
 While the HTTP check of a stack does not pass, its state reads not ready in the warning colour. It ends when the check passes again, or with the rollback at the end of the observation time.
-The folder .git and the settings in .qatlas/qhost are only read in the file view.
+The folder .git and the settings in `.qatlas/qhost` are only read in the file view.
 
 Details: `qhost help sources`, `qhost help stack-settings`, `qhost help containers`

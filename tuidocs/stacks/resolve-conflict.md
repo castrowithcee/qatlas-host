@@ -13,6 +13,6 @@ While a merge is open in a stack folder, the changes list marks each unmerged pa
 
 Every resolution asks first. Without root the question shows the sudo command that Yes runs; the command reads the merge itself, as root does. If the merge or the file changed since the list was read, nothing is changed and the list is read again. A run of a stack of the folder under way refuses it.
 
-When no path is left in conflict, {commitmerge} commits the merge. The question says that the merge is pushed to the remote and that there is no undo afterwards. qhost checks that every stack of the folder loads and that no secret goes along. The merge is committed with both parents and the stacks run again. Until the commit, {abortconflict} takes the whole merge back.
+When no path is left in conflict, {commitmerge} commits the merge. The question says that the merge is pushed to the remote and that there is no undo afterwards. Qatlas Host checks that every stack of the folder loads and that no secret goes along. The merge is committed with both parents and the stacks run again. Until the commit, {abortconflict} takes the whole merge back.
 
 Details: `qhost help sources`, `man qhost-source-resolve`, `man qhost-source-commit-merge`.

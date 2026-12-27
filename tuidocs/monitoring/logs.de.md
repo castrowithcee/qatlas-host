@@ -4,7 +4,7 @@ keywords: [Logs, Journal, Systemprotokoll, journalctl, Fehler, Warnungen, Dienst
 ---
 # Logs
 
-Das Systemprotokoll (das Journal) hält die Meldungen des Hosts und seiner Dienste. Alles darin darf nur root lesen, darum liest die Seite nichts von selbst: {reload} startet `sudo qhost logs`, und sudo fragt im Terminal nach deinem Passwort. qhost liest das Journal mit `journalctl`, höchstens die neuesten 5000 Einträge, und nie über seinen Host-Dienst. Als root gestartet, liest die Oberfläche sofort.
+Das Systemprotokoll (das Journal) hält die Meldungen des Hosts und seiner Dienste. Alles darin darf nur root lesen, darum liest die Seite nichts von selbst: {reload} startet `sudo qhost logs`, und sudo fragt im Terminal nach deinem Passwort. Qatlas Host liest das Journal mit `journalctl`, höchstens die neuesten 5000 Einträge, und nie über seinen Host-Dienst. Als root gestartet, liest die Oberfläche sofort.
 
 Die Oberfläche lässt sudo das Passwort nach der Zeit ohne Eingabe vergessen, die unter Einstellungen > Allgemein eingestellt ist. Dann verwirft die Seite, was sie gelesen hat, und zeigt nichts aus dem Journal, bis {reload} neu liest.
 

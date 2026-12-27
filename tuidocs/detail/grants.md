@@ -13,7 +13,7 @@ A grant lets a user, and every agent working under the account of that user, do 
 - {back} discards the form and asks first when something changed.
 - {grantremove} opens the list of the grants, and choosing one opens its question. {yes} withdraws it, and the user and every agent need sudo for this again, or the control station an approval. {no} or {enter} cancels.
 
-A user needs access to qhost to hold a grant. Without such a user and without such a station a message says so. Allowing a control station every action on all stacks of a rootless instance is done in its Permissions under Host > Control stations.
+A user needs access to Qatlas Host to hold a grant. Without such a user and without such a station a message says so. Allowing a control station every action on all stacks of a rootless instance is done in its Permissions under Host > Control stations.
 Granting the same action again replaces the expiry.
 The Grants panel marks a grant as valid or says why it is not: expired, the stack is gone, the account changed, the key of the station changed or the station is not coupled.
 

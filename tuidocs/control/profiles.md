@@ -11,7 +11,7 @@ A profile says what a host should look like. This station sends one for a layer 
 Directly means: the host assigns the profile and matches updates, recipes and areas to it without an approval, also where it does not permit the group recipes. Administrators, SSH, the firewall and every other change wait there for an approval as a proposal that holds only these changes.
 
 1. {ctlprofile} in the list or in the view of a host shows the hosts. {toggle} ticks one, the rows at the top tick all that take a profile or those of a group. A host with the role read or an earlier release says why it cannot be ticked. {enter} goes on.
-2. The list shows the profiles that come with qhost, the files of the Git repository for profiles of this host (Settings > Profiles) and a file you name by its path. {enter} asks for the layer and an optional reason.
+2. The list shows the profiles that come with Qatlas Host, the files of the Git repository for profiles of this host (Settings > Profiles) and a file you name by its path. {enter} asks for the layer and an optional reason.
 3. The next page shows the text of the profile and asks each host whether it takes it and which way it goes there. {enter} sends it to those that do, after a question. Where a host assigns it directly, the question shows the command, which needs sudo except in your own control station. A host that does not permit it any more gets the proposal, one that permits more by then still gets the proposal that was shown.
 4. The last page has the result of each host: the proposal it keeps, or the number of changes matched directly, waiting for an approval and still open, or why it has none and what to do. A host that fails holds up no other.
 

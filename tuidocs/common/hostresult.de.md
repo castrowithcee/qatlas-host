@@ -4,7 +4,7 @@ keywords: [sudo, Ergebnis, Journal, rückgängig, abgelehnt, zurückgestellt, fe
 ---
 # Ergebnis eines sudo-Laufs
 
-Dieser Dialog meldet, was ein mit sudo ausgeführter Befehl getan hat: Erledigt, Nicht geändert, Fehlgeschlagen mit zurückgestelltem vorherigem Zustand oder Fehlgeschlagen. Weitere Zeilen nennen den Grund, die Prüfung, eine Audit-Warnung oder den Hinweis, dass diese Sitzung die Oberfläche neu starten muss, um die Gruppe qhost zu erhalten.
+Dieser Dialog meldet, was ein mit sudo ausgeführter Befehl getan hat: Erledigt, Nicht geändert, Fehlgeschlagen mit zurückgestelltem vorherigem Zustand oder Fehlgeschlagen. Weitere Zeilen nennen den Grund, die Prüfung, eine Audit-Warnung oder den Hinweis, dass diese Sitzung die Oberfläche neu starten muss, um die Gruppe `qhost` zu erhalten.
 
 - {no} und {enter} schließen den Dialog. Die Listen dahinter werden neu gelesen.
 

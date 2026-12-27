@@ -6,9 +6,9 @@ screens: [software]
 ---
 # Software
 
-The main point for the tools qhost sets up itself. It has two pages, as tabs below the main point:
+The main point for the tools Qatlas Host sets up itself. It has two pages, as tabs below the main point:
 
-- **Recipes:** the tools qhost can install and set up from a recipe, with their state on this host.
+- **Recipes:** the tools Qatlas Host can install and set up from a recipe, with their state on this host.
 - **Routes:** which domain leads to which app through the reverse proxy, and the Traefik and Caddy labels and Caddy containers that stacks and the host carry already.
 
 Everything here reads without sudo. Every change asks first with the exact commands and runs through `sudo qhost host apply`, so Host > Changes can undo it.

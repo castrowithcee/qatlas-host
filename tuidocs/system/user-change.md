@@ -9,7 +9,7 @@ screens: ["host/users/pick", "title:title.changeuser", "title:title.addgroups", 
 The choice lists what can be changed for the marked user.
 
 - {up} and {down} choose, {search} filters, {enter} picks, {back} closes the choice.
-- Make or take administrator, give or take access to Docker, or to qhost for an administrator without it, and unlock go straight to the question. Lock does too, unless the user has running processes: then a form asks about them.
+- Make or take administrator, give or take access to Docker, or to Qatlas Host for an administrator without it, and unlock go straight to the question. Lock does too, unless the user has running processes: then a form asks about them.
 - Add to groups, Remove from groups, Set a new password, Add an SSH key and Remove an SSH key open a form.
 - In the forms, {toggle} ticks a group, {enter} opens the list of a choice, {next} and {prev} move between fields, {save} leads to the question and {back} discards the form.
 
