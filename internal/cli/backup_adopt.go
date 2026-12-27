@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/backupforeign"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -34,7 +35,7 @@ const backupAdoptLong = "adopt takes over a backup with restic, resticprofile, b
 	"of qhost; the snapshots in it stay, and with borg the retention and the lists of qhost touch only the archives named\n" +
 	"qhost-*. A backup is refused while the regular backup of qhost is switched on. 'sudo qhost host undo' starts the old\n" +
 	"timer or cron line again, switches the regular backup off and removes the target with its encrypted key; the\n" +
-	"repository stays. Without --confirm it shows the sentence and the commands, asks for nothing and exits with code 2.\n" +
+	"repository stays. It shows the sentence and the commands and asks; --confirm skips the question, for scripts.\n" +
 	"Only a person at a terminal can take over a backup."
 
 func newBackupAdoptCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
@@ -57,16 +58,9 @@ func newBackupAdoptCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			if err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed != nil {
-				return applyChange(c, program, secrets, action, 0, unconfirmed)
-			}
-			input, err := askAdoptInput(c, f, args[1], t, keyFile, secrets)
-			if err != nil {
-				return err
-			}
-			return applyChangeTo(c, program, secrets, action, 0, nil,
-				changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field { return nil }})
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Take over the backup " + args[0] + " as the target " + args[1] + "?",
+				input:    func() ([]byte, error) { return askAdoptInput(c, f, args[1], t, keyFile, secrets) }})
 		},
 	}
 	cmd.Flags().StringVar(&keyFile, "ssh-key-file", "", "private SSH key without passphrase of an sftp target with auth=key")

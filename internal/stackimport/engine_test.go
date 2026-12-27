@@ -156,7 +156,7 @@ func TestARootlessEngineGetsNoRouteAndNamesLowPorts(t *testing.T) {
 	items := owned(content(compose)...)
 	p := enginePreview(t, m, into(alice()), items).AddHost(Host{Proxy: true, Unprivileged: 1024, Listening: []firewall.Port{}})
 	r := p.Routes[0]
-	if r.Code != RouteRootless || r.Command != "sudo qhost route add "+shopDomain+" host 8080 --cert acme --confirm" {
+	if r.Code != RouteRootless || r.Command != "sudo qhost route add "+shopDomain+" host 8080 --cert acme" {
 		t.Errorf("route = %+v", r)
 	}
 	setup := p.Setup()

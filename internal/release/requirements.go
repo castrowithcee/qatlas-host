@@ -101,7 +101,7 @@ func (r Requirements) Check(installed, target string) error {
 		return &Refusal{
 			Message: fmt.Sprintf("release %s updates directly only from %s or newer, and %s is installed; the installation is unchanged",
 				target, r.UpdatesFrom, installed),
-			NextStep: fmt.Sprintf("Update to %s first with 'sudo qhost update %s --confirm', then run this update again.", r.UpdatesFrom, r.UpdatesFrom),
+			NextStep: fmt.Sprintf("Update to %s first with 'sudo qhost update %s', then run this update again.", r.UpdatesFrom, r.UpdatesFrom),
 		}
 	}
 	return nil

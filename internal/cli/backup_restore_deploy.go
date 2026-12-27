@@ -18,8 +18,9 @@ const backupRestoreDeployLong = "restore-deploy sets up the deploy services of t
 	"one of each rootless engine it had, and binds their sources again. Each engine and each source is an entry.\n" +
 	"Restore the accounts with restore-accounts and the folders of the stacks with restore-data first, and install\n" +
 	"Docker with restore-recipes; a rootless engine must be set up for its user here.\n\n" +
-	"With --confirm it runs the action backup.restore-deploy as root and reports each entry as applied, present or\n" +
-	"skipped with the reason. Without --confirm it changes nothing and stops with exit code 2. One entry that fails\n" +
+	"After your yes it runs the action backup.restore-deploy as root and reports each entry as applied, present or\n" +
+	"skipped with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2). One entry that fails\n" +
 	"does not hold back the others.\n\n" +
 	"An engine gets what is missing of its message channels, credentials, deploy keys and settings; what is here and\n" +
 	"differs stays and is named. The history of its runs, its dumps and the rights given to agents and control\n" +

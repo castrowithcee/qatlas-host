@@ -12,6 +12,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext/asktest"
 	"github.com/castrowithcee/qatlas-host/internal/ownstation"
 )
 
@@ -27,6 +28,7 @@ func TestMain(m *testing.M) {
 	if scratch, err = os.MkdirTemp("", "qhost-controlcli-test-"); err != nil {
 		panic(err)
 	}
+	asktest.Nobody()
 	code := m.Run()
 	_ = os.RemoveAll(scratch)
 	os.Exit(code)

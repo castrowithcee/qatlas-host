@@ -137,6 +137,9 @@ type Definition struct {
 	// PreviewSecret stands in for the secret input where a plan is only shown, never run; empty means
 	// DefaultPreviewSecret. Set it when Plan rejects that default, as for a structured input.
 	PreviewSecret []byte
+	// LooksWithoutSecret says that Capture and Resolve do not depend on the secret input, so that Look reads the state of
+	// the host with the placeholder, before a person gives the input.
+	LooksWithoutSecret bool
 	// Plan validates the arguments and builds the plan. It reads nothing from the host: the TUI calls it to
 	// show the confirmation before it asks for root.
 	Plan func(args []string, secret []byte) (Plan, error)
@@ -259,14 +262,18 @@ func (r *Registry) Preview(id string, args []string) (Plan, error) {
 	if !ok {
 		return Plan{}, fmt.Errorf("unknown action %q", id)
 	}
-	var secret []byte
-	if d.WantsSecret {
-		secret = d.PreviewSecret
-		if len(secret) == 0 {
-			secret = []byte(DefaultPreviewSecret)
-		}
+	return d.Plan(args, d.placeholder())
+}
+
+// placeholder stands in for the secret input of the action, nil for an action without one.
+func (d Definition) placeholder() []byte {
+	switch {
+	case !d.WantsSecret:
+		return nil
+	case len(d.PreviewSecret) > 0:
+		return d.PreviewSecret
 	}
-	return d.Plan(args, secret)
+	return []byte(DefaultPreviewSecret)
 }
 
 // Describe builds the plan of an action without running or reading anything.

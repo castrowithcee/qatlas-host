@@ -108,7 +108,7 @@ func (m *Model) approveProfileOffer(info control.ProposalInfo) tea.Cmd {
 		m.info(m.text.Lookup(textOfferOrderOpen))
 		return m.readRevert()
 	}
-	args := []string{"host", "apply", "--proposal", info.ID, "--fingerprint", info.Fingerprint, "--output", "json"}
+	args := []string{"host", "apply", "--proposal", info.ID, "--fingerprint", info.Fingerprint, "--plan", "--output", "json"}
 	return m.runSudo(args, func(r sudoRun) tea.Cmd {
 		// The command ends with a failure after it printed the state, because nothing was confirmed.
 		if p, ok := decodeOffer(r, info); ok {

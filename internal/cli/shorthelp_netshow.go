@@ -31,24 +31,24 @@ Example:
 	"network domain add": `add adds a domain to the list that is checked by hand.
 
 - Use it for a domain that is not a route of qhost, for example one a proxy outside qhost serves. The name is lower-cased; an address or a wildcard is refused.
-- Without --confirm it shows the sentence and exits with code 2. 'sudo qhost host undo' takes it back. Run it with sudo.
+- It shows the sentence and asks; --confirm skips the question. 'sudo qhost host undo' takes it back. Run it with sudo.
 
 Example:
-  sudo qhost network domain add blog.example.org --confirm`,
+  sudo qhost network domain add blog.example.org`,
 
 	"network domain remove": `remove takes a domain off the list that is checked by hand.
 
-- A domain of a route stays checked as long as the route exists. Run it with sudo; without --confirm it shows the sentence and exits with code 2.
+- A domain of a route stays checked as long as the route exists. Run it with sudo; it shows the sentence and asks; --confirm skips the question.
 
 Example:
-  sudo qhost network domain remove blog.example.org --confirm`,
+  sudo qhost network domain remove blog.example.org`,
 
 	"network public": `public turns the lookup of the public address on or off.
 
 - It is off by default: with it on, each read of the network asks an outside service for the address it sees, which tells that service the address of this host. The default service is https://api.ipify.org (plain text, no account); --service chooses another https address.
 - With it off, nothing leaves the host and the DNS check compares the records with the addresses of the interfaces only. Behind NAT the public address matters for that.
-- Run it with sudo; without --confirm it shows the sentence and exits with code 2.
+- Run it with sudo; it shows the sentence and asks; --confirm skips the question.
 
 Example:
-  sudo qhost network public on --confirm`,
+  sudo qhost network public on`,
 }

@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
@@ -39,9 +40,9 @@ func newHookSetupCommand(program *cobracli.Program) *cobra.Command {
 			"local, and a later setup keeps the stored address. The port must be above 1024. A changed address is\n" +
 			"written to the configuration and restarts the receiver; hooks stay as they are. The receiver speaks plain\n" +
 			"HTTP: for an address that is not local a reverse proxy should provide HTTPS.\n" +
-			"Setting up needs root. It first shows what it will do and the exact commands; without --confirm it stops\n" +
-			"there and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers the\n" +
-			"question. Only the steps still needed run, so a repeated setup changes nothing, and a setup that stopped\n" +
+			"Setting up needs root. It first shows what it will do and the exact commands, then asks once; scripts and\n" +
+			"agents give --confirm and --yes instead. Without both, where nobody can answer, it changes nothing (exit\n" +
+			"code 2). Only the steps still needed run, so a repeated setup changes nothing, and a setup that stopped\n" +
 			"at a step continues from there.\n" +
 			"See 'qhost help hook-setup'.",
 		Args: cobra.NoArgs,
@@ -59,23 +60,23 @@ func newHookSetupCommand(program *cobracli.Program) *cobra.Command {
 				listen = ""
 			}
 			ctx := c.Context()
-			plan, err := deploySetup.host.PlanHook(ctx, listen)
-			if err != nil {
-				return hookSetupFailure(err, false)
+			var plan deploysetup.Plan
+			look := func() (_ string, err error) {
+				if plan, err = deploySetup.host.PlanHook(ctx, listen); err != nil {
+					return "", hookSetupFailure(err, false)
+				}
+				if plan.Empty() {
+					return "", errNothingToDo
+				}
+				return planText(plan), nil
 			}
-			if plan.Empty() {
-				return emitHookSetup(c, program, plan, 0)
-			}
-			_, _ = fmt.Fprint(c.ErrOrStderr(), planText(plan))
-			if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
-				return err
-			}
-			return gate.Run(cobracli.Request{Question: hookQuestion(plan.Listen), Changes: true}, func() error {
+			question := func() string { return hookQuestion(plan.Listen) }
+			return changeBySteps(c, clitext.ConsentOf(program, gate), question, look, func() error {
 				if err := recordedApply(c, control.LocalHookServiceSetup, plan.Apply); err != nil {
 					return hookSetupFailure(err, true)
 				}
 				return emitHookSetup(c, program, plan, len(plan.Steps))
-			})
+			}, func() error { return emitHookSetup(c, program, plan, 0) })
 		},
 	}
 	cmd.Flags().StringVar(&listen, "listen", "",

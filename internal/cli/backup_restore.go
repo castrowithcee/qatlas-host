@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"strings"
+
 	"github.com/spf13/cobra"
 
 	"github.com/castrowithcee/qatlas-kit/cobracli"
@@ -19,8 +21,8 @@ const backupRestoreLong = "restore runs the action backup.restore-files as root 
 	"that folder, each with its full path (/etc/hosts becomes <folder>/etc/hosts). Nothing is overwritten before the whole\n" +
 	"selection is extracted into a private folder and read again against the repository; then each path is copied over the\n" +
 	"old one with its owner and mode, file by file, and files that are not in the snapshot stay. Under SELinux they\n" +
-	"get the labels of their place. The sentence lists every path; without --confirm the command stops there with exit\n" +
-	"code 2 and changes nothing. The overwritten files are not kept\n" +
+	"get the labels of their place. The sentence lists every path, then the command asks; --confirm skips the question.\n" +
+	"Where nobody can answer, it changes nothing (exit code 2). The overwritten files are not kept\n" +
 	"and the change cannot be undone. A snapshot counts as from this server only when its /etc/machine-id is the one of this\n" +
 	"host; a different or missing one counts as another server's, whatever the host name. Then a restore to the old place leaves\n" +
 	"out the parts of /etc that belong to the old server (disks, network, machine-id, cloud, boot, accounts, credentials, packages,\n" +
@@ -35,7 +37,8 @@ func newBackupBrowseCommand(program *cobracli.Program, secrets *redact.Redactor)
 		Long:  backupBrowseLong,
 		Args:  cobra.RangeArgs(2, 3),
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupBrowse, args, changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupBrowse}, args...),
+				question: "Open the snapshot " + args[1] + " of the target " + args[0] + " with its key and list its files?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -57,8 +60,8 @@ func newBackupRestoreCommand(program *cobracli.Program, secrets *redact.Redactor
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRestoreFiles,
-				append([]string{args[0], args[1], to}, args[2:]...), changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupRestoreFiles, args[0], args[1], to}, args[2:]...),
+				question: "Restore " + shortText(strings.Join(args[2:], " ")) + " below " + to + " and overwrite what is there?"})
 		},
 	}
 	cmd.Flags().StringVar(&to, "to", "/", "folder to restore into, below which each path keeps its full path; / is the old place")

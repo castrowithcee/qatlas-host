@@ -160,7 +160,7 @@ func (m *Model) submitHandoverImport(form *settingsForm, v map[kittui.FieldID]ki
 func (f *handoverFlow) approveArgs(confirm bool) []string {
 	args := append([]string{"proposal", "approve", f.id, "--fingerprint", f.fingerprint}, f.flags...)
 	if !confirm {
-		return args
+		return append(args, "--plan") // the command has the terminal and would ask by itself
 	}
 	args = append(args, "--confirm", "--expect-effect", f.effectFP)
 	return append(append(args, f.confirm...), "--output", "json")

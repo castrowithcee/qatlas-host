@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -71,23 +72,24 @@ func newNetShowSubcommand(program *cobracli.Program) *cobra.Command {
 func newNetDomainCommand(program *cobracli.Program, secrets *redact.Redactor, add bool) *cobra.Command {
 	var gate *cobracli.Gate
 	use, action, short := "remove <domain>", hostchange.ActionNetworkDomainRemove, "Stop checking a domain that was added by hand (needs root)"
+	question := "Stop checking the domain "
 	if add {
 		use, action, short = "add <domain>", hostchange.ActionNetworkDomainAdd, "Check a domain by hand as well as those of the routes (needs root)"
+		question = "Check the domain "
 	}
 	cmd := &cobra.Command{
 		Use:   use,
 		Short: short,
 		Long: "Runs the action " + action + " as root: it changes the list of domains in " + netshow.StatePath + ". The domain is only looked up in the DNS\n" +
-			"and asked for its certificate; no DNS record and no network setting is changed. Without --confirm it shows the sentence and\n" +
-			"the command and exits with code 2. 'sudo qhost host undo' takes the change back.",
+			"and asked for its certificate; no DNS record and no network setting is changed. It shows the sentence and the command\n" +
+			"and asks; --confirm skips the question. 'sudo qhost host undo' takes the change back.",
 		Args:    exactlyOne("domain"),
-		Example: "  sudo qhost network domain " + use[:strings.Index(use, " ")] + " blog.example.org --confirm",
+		Example: "  sudo qhost network domain " + use[:strings.Index(use, " ")] + " blog.example.org",
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("network domain"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{action, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{action, args[0]}, question: question + args[0] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -104,9 +106,9 @@ func newNetPublicCommand(program *cobracli.Program, secrets *redact.Redactor) *c
 			"this host: each time the network is read, qhost asks the service for the address it sees, which tells that service the\n" +
 			"address of this host and that a program there asked. The default service is " + netshow.DefaultPublicURL + " (plain text, no account);\n" +
 			"--service chooses another https address that answers the address as plain text and is kept until changed. 'off' stops the\n" +
-			"requests. Setting is written to " + netshow.StatePath + ". Without --confirm it shows the sentence and exits with code 2.",
+			"requests. Setting is written to " + netshow.StatePath + ". It shows the sentence and asks; --confirm skips the question.",
 		Args:    cobra.ExactArgs(1),
-		Example: "  sudo qhost network public on --confirm",
+		Example: "  sudo qhost network public on",
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("network public"); err != nil {
 				return err
@@ -114,12 +116,12 @@ func newNetPublicCommand(program *cobracli.Program, secrets *redact.Redactor) *c
 			if args[0] != "on" && args[0] != "off" {
 				return usageFailure("public takes on or off", "Run 'qhost network public on' or 'qhost network public off'.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			action := []string{hostchange.ActionNetworkPublic, args[0]}
 			if service != "" {
 				action = append(action, service)
 			}
-			return applyChange(c, program, secrets, action, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Turn the lookup of the public address " + args[0] + "?"})
 		},
 	}
 	cmd.Flags().StringVar(&service, "service", "", "https address of the service that answers the public address (default "+netshow.DefaultPublicURL+")")

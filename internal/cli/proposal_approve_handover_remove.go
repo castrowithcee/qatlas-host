@@ -38,10 +38,14 @@ func approveHandoverRemove(c *cobra.Command, program *cobracli.Program, state *n
 		return text, refused, err
 	}
 	a.confirm = func() (err error) {
-		if !o.asks() && !c.Flags().Changed("confirm-stack") {
+		named := c.Flags().Changed("confirm-stack")
+		if o.yes.Given() && !named {
 			return usageFailure("removing a stack needs its name repeated; nothing was changed", "Run the command again with --confirm-stack "+a.stack+".")
 		}
-		ports, err = r.confirm(view)
+		// At a terminal the typed name is the answer; a name given in advance still needs one.
+		if ports, err = r.confirm(view); err == nil && named && !o.asks() && !o.yes.Given() {
+			err = o.yes.Ask("Approve proposal " + first.ID + " and remove the stack " + a.stack + " from this host for good?")
+		}
 		return err
 	}
 	a.work = func(ctx context.Context, _ control.HandoverWork) handoverReport {

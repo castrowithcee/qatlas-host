@@ -30,31 +30,31 @@ Example:
 - --expires sets the lifetime (default 1h, at most 24h); --id the id of the station; --address what the station connects to.
 - The station also keeps the backup keys of this host, without access to the targets; --keep-backup-keys=false leaves that out.
 - The token is not stored or logged; invite again if it is lost.
-- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- It shows the sentence and the exact commands, then asks; --confirm skips the question.
 - sudo qhost host undo <journal-id> takes the invitation back. An agent cannot run invite.
 
 Example:
-  sudo qhost control invite --id office --expires 30m --confirm
-  sudo qhost control invite --id desk --role propose --own-server --confirm`,
+  sudo qhost control invite --id office --expires 30m
+  sudo qhost control invite --id desk --role propose --own-server`,
 
 	"control stacks-access": `stacks-access shows or switches whether a deploy service answers control stations about its stacks. The deploy service of the system engine and the instance of an administrator always answer; the instance of any other user answers only after on, and until then no control station learns that it exists.
 
 - A station sees name, engine, state, versions, update within the update rule, and result and time of the last run; no path, image, log or error text.
 - Without an argument it shows the setting and needs no sudo for an administrator; on and off need root.
-- Without --confirm on and off say what changes and change nothing (exit code 2).
+- on and off say what changes, then ask; --confirm skips the question.
 
 Examples:
   qhost control stacks-access --engine rootless:alice
-  sudo qhost control stacks-access on --engine rootless:alice --confirm`,
+  sudo qhost control stacks-access on --engine rootless:alice`,
 
 	"control remove": `remove runs the action control.remove of host apply as root: it deletes the lines of the station from the key file that holds it, that of the account qhost-control or qhost-control-propose, so its key is not accepted any more, also not in an open session. Other lines stay. Its permissions are removed too.
 
-- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- It shows the sentence and the exact commands, then asks; --confirm skips the question.
 - An id that is in neither file changes nothing.
 - The journal keeps the previous file; sudo qhost host undo <journal-id> brings the station back, without permissions.
 
 Example:
-  sudo qhost control remove office --confirm`,
+  sudo qhost control remove office`,
 
 	"control permission": `A permission lets one control station of the role propose run a group of fixed actions on this host without an approval. A host allows nothing until an administrator adds a permission. The groups:
 
@@ -71,8 +71,8 @@ Administrators, users, SSH keys and settings, the firewall, the VPN, secrets, co
 
 Examples:
   qhost control permission list
-  sudo qhost control permission add desk services --key SHA256:... --expires 2030-12-31 --confirm
-  sudo qhost control permission remove desk services --confirm`,
+  sudo qhost control permission add desk services --key SHA256:... --expires 2030-12-31
+  sudo qhost control permission remove desk services`,
 
 	"control permission list": `list shows each permission with the station, the group, its actions, the last day and the state. Only valid allows anything; invited waits for the station to redeem its invitation, expired is past its last day, key-changed means the station holds another key now, not-coupled that no station of the role propose has the id.
 
@@ -87,18 +87,18 @@ Example:
 - The station must have the role propose.
 - --key is the fingerprint of its key and is required. Take it from the control station (station_key of qhost control allowed there), not from qhost control list on this host. If this host holds another key, nothing changes.
 - --expires is the last day as YYYY-MM-DD (UTC); without it the permission holds until it is removed. Adding it again replaces the last day and the key.
-- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- It shows the sentence and the exact commands, then asks; --confirm skips the question.
 - sudo qhost host undo <journal-id> takes it back while the permissions are unchanged since.
 - An agent cannot run it.
 
 Example:
-  sudo qhost control permission add desk services --key SHA256:... --confirm`,
+  sudo qhost control permission add desk services --key SHA256:...`,
 
 	"control permission remove": `remove runs the action control.permission-remove of host apply as root: the next order of the station needs an approval again. An action that runs already ends as usual.
 
-- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- It shows the sentence and the exact commands, then asks; --confirm skips the question.
 - To end the access of the station as a whole, use sudo qhost control remove <id>.
 
 Example:
-  sudo qhost control permission remove desk services --confirm`,
+  sudo qhost control permission remove desk services`,
 }

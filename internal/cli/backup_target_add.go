@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -42,8 +43,8 @@ const backupAddLong = "add runs the action backup.add-target as root. The kinds 
 	"key and the access with systemd-creds, creates the repository with restic init or borg init through the network of\n" +
 	"this host, and adds the target to the list. If the init fails, the encrypted files are removed again. A first SSH\n" +
 	"connection trusts the host key of the server and keeps it in the known hosts of root. 'sudo qhost host undo'\n" +
-	"removes the target again; the repository at the target stays. Without --confirm it shows the sentence and the\n" +
-	"commands with placeholders, asks for nothing and exits with code 2. For each control station that keeps the backup\n" +
+	"removes the target again; the repository at the target stays. It shows the sentence and the commands\n" +
+	"with placeholders and asks before it asks for any secret; --confirm skips the question. For each control station that keeps the backup\n" +
 	"keys of this host ('qhost control list') the key is encrypted as well, and the sentence names the stations. Only a\n" +
 	"person at a terminal can set up a target.\n\n" +
 	"--existing sets up a target at a repository that qhost made before, for example on a host that was lost, and runs the\n" +
@@ -83,21 +84,14 @@ func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redact
 				id = hostchange.ActionBackupAttachTarget
 			}
 			action := append([]string{id}, args...)
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed != nil {
-				return applyChange(c, program, secrets, action, 0, unconfirmed)
-			}
-			run := changeRun{live: c.ErrOrStderr(), fields: func() []output.Field { return nil }}
+			run := hostChange{args: action, question: "Set up the backup target " + args[0] + " and create its repository?",
+				input: func() ([]byte, error) { return askBackupInput(c, args[0], t, keyFile, secrets) }}
 			if existing {
+				run.question = "Set up the backup target " + args[0] + " with the repository that exists there?"
 				run.fields = func() []output.Field { return attachedFields(c, program, args[0]) }
-				run.secret, err = askExistingInput(c, t, keyFile, secrets)
-			} else {
-				run.secret, err = askBackupInput(c, args[0], t, keyFile, secrets)
+				run.input = func() ([]byte, error) { return askExistingInput(c, t, keyFile, secrets) }
 			}
-			if err != nil {
-				return err
-			}
-			return applyChangeTo(c, program, secrets, action, 0, nil, run)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), run)
 		},
 	}
 	cmd.Flags().StringVar(&keyFile, "ssh-key-file", "", "private SSH key without passphrase of an sftp target with auth=key")

@@ -38,7 +38,7 @@ func TestRequirementsCheck(t *testing.T) {
 			t.Errorf("%s: %v", installed, err)
 			continue
 		}
-		if refused && (!strings.Contains(refusal.Message, "v0.4.0") || !strings.Contains(refusal.NextStep, "sudo qhost update v0.4.0 --confirm")) {
+		if refused && (!strings.Contains(refusal.Message, "v0.4.0") || !strings.Contains(refusal.NextStep, "sudo qhost update v0.4.0'")) {
 			t.Errorf("%s: %+v", installed, refusal)
 		}
 	}

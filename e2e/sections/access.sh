@@ -82,11 +82,25 @@ scenario_grants() {
 	printf '%s' "$out" | jq -e --arg id "$grant_id" 'any(.[]; .command == "stack.restart" and .stack == "demo-stack" and .grant == $id)' >/dev/null ||
 		fail "the audit log of the deploy service does not name the grant $grant_id on the restart: $out"
 
-	step 'grant remove without --confirm keeps the grant and sudo qhost grant remove --confirm removes it'
+	step 'grant remove without a terminal keeps the grant, at a terminal a no keeps it and a yes removes it'
 	if out=$(as_admin "sudo qhost grant remove $grant_id 2>&1 </dev/null"); then fail "grant remove without --confirm succeeded: $out"; fi
 	out=$(as_user e2e-grantee 'qhost --output json grant list 2>&1') || fail "qhost grant list failed after the plan: $out"
 	printf '%s' "$out" | jq -e --arg id "$grant_id" 'any(.[]; .id == $id)' >/dev/null || fail "a remove without --confirm took the grant away: $out"
-	as_admin "sudo qhost grant remove $grant_id --confirm 2>&1 </dev/null" >/dev/null || fail "grant remove failed for $grant_id"
+	for answer in n y; do
+		tui_tmux kill-server >/dev/null 2>&1 || true
+		tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost grant remove $grant_id; echo remove-exit=\$?; sleep 600'" ||
+			fail 'cannot start tmux for grant remove'
+		tui_wait '[y/N]' 60
+		tui_type "$answer"
+		tui_send Enter
+		tui_wait 'remove-exit=' 60
+		if [ "$answer" = n ]; then
+			out=$(as_user e2e-grantee 'qhost --output json grant list 2>&1') || fail "qhost grant list failed after the no: $out"
+			printf '%s' "$out" | jq -e --arg id "$grant_id" 'any(.[]; .id == $id)' >/dev/null || fail "a no at the terminal took the grant away: $out"
+		fi
+	done
+	tui_has 'remove-exit=0' || fail "grant remove failed for $grant_id after the yes"
+	tui_tmux kill-server >/dev/null 2>&1 || true
 	out=$(as_user e2e-grantee 'qhost --output json grant list 2>&1') || fail "qhost grant list failed after the removal: $out"
 	printf '%s' "$out" | jq -e --arg id "$grant_id" 'any(.[]; .id == $id) | not' >/dev/null || fail "the grant $grant_id is still listed after the removal: $out"
 	if out=$(as_user e2e-grantee 'qhost stack restart demo-stack --yes 2>&1'); then fail "stack restart after the removal of the grant succeeded: $out"; fi

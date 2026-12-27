@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
@@ -61,11 +62,18 @@ func installCollection(c *cobra.Command, program *cobracli.Program, col recipe.C
 		changes[i] = append([]string{s.action}, s.args...)
 	}
 	noteRecipesOver(c, changes...)
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-	if unconfirmed != nil {
-		return previewCollection(c, program, col, steps, unconfirmed)
+	yes := clitext.ConsentOf(program, gate)
+	if !yes.Given() && !slices.ContainsFunc(steps, func(s collectionStep) bool { return s.do != recipe.DoKeep }) {
+		_, err := showCollection(c, program, col, steps, false)
+		return err
 	}
-	return runCollectionSteps(c, program, col, steps)
+	var shown map[int]hostchange.Plan
+	show := func() error {
+		shown, err = showCollection(c, program, col, steps, yes.Asks())
+		return err
+	}
+	return yes.Change(c.ErrOrStderr(), "Set up "+col.Title.EN+" on this host with these steps?", show,
+		func() error { return runCollectionSteps(c, program, col, steps, yes, shown) })
 }
 
 // splitCollectionArgs sorts key=value arguments into the answers to the questions of the collection and the
@@ -121,41 +129,47 @@ func collectionSteps(reg *recipe.Registry, members []recipe.Member, enableDeploy
 	return out
 }
 
-// previewCollection shows every change of the run with its sentence and commands, as 'host apply' does for one.
-func previewCollection(c *cobra.Command, program *cobracli.Program, col recipe.Collection, steps []collectionStep, unconfirmed error) error {
+// showCollection shows every change of the run with its sentence and commands, as 'host apply' does for one, and returns
+// the plans by the index of their step. asks takes the state of the host into the plans, as for a person who is asked.
+func showCollection(c *cobra.Command, program *cobracli.Program, col recipe.Collection, steps []collectionStep, asks bool) (map[int]hostchange.Plan, error) {
 	w := c.ErrOrStderr()
-	pending := 0
+	shown := map[int]hostchange.Plan{}
 	for i, s := range steps {
 		_, _ = fmt.Fprintf(w, "\nStep %d of %d, %s: %s\n", i+1, len(steps), s.recipe, s.do)
 		if s.do == recipe.DoKeep {
 			_, _ = fmt.Fprintf(w, "qhost leads %s already; it stays as it is.\n", s.recipe)
 			continue
 		}
-		plan, err := changeEnv.registry().Preview(s.action, s.args)
+		args := append([]string{s.action}, s.args...)
+		plan, err := previewPlan(args, 0)
+		if err == nil && asks {
+			plan, err = lookOrPreview(c.Context(), args, nil, 0)
+		}
 		if err != nil {
 			if refused, ok := refusedChange(c, program, s.action, err); ok {
-				return refused
+				return nil, refused
 			}
-			return usageFailure(fmt.Sprintf("step %d, %s: %v", i+1, s.recipe, err), "Correct the arguments of the collection.")
+			return nil, usageFailure(fmt.Sprintf("step %d, %s: %v", i+1, s.recipe, err), "Correct the arguments of the collection.")
 		}
 		showChangePlan(w, plan, false)
-		pending++
+		shown[i] = plan
 	}
-	if pending == 0 {
+	if len(shown) == 0 {
 		_, _ = fmt.Fprintf(w, "\n%s is complete: every tool of it is led by qhost already. Nothing to do.\n", col.Title.EN)
-		return nil
+		return nil, nil
 	}
 	_, _ = fmt.Fprintf(w, "\nEach step is its own change with its own journal entry. If one stops, the steps before it stay and none after it runs.\n")
-	return unconfirmed
+	return shown, nil
 }
 
-// runCollectionSteps runs the changes in order and reports one row per recipe, also when one stops the run.
-func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.Collection, steps []collectionStep) error {
+// runCollectionSteps runs the changes in order and reports one row per recipe, also when one stops the run. shown are the
+// plans a person said yes to, nil with --confirm.
+func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.Collection, steps []collectionStep, yes clitext.Consent, shown map[int]hostchange.Plan) error {
 	journal, err := changeEnv.openJournal()
 	if err != nil {
 		return changeFailed(fmt.Errorf("software install: %w", err))
 	}
-	runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
+	run := changeSteps{c: c, yes: yes, runner: changeEnv.liveRunner(journal, c.ErrOrStderr()), shown: shown}
 	var rows, ids []string
 	var done []string
 	var stop error
@@ -163,7 +177,7 @@ func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.
 	for i, s := range steps {
 		result, id, problem := "kept", "", ""
 		if s.do != recipe.DoKeep {
-			res, err := runner.Apply(c.Context(), s.action, s.args, nil)
+			res, err := run.apply(c.Context(), i, append([]string{s.action}, s.args...), nil)
 			switch {
 			case err != nil:
 				result, problem = hostchange.ResultFailed, err.Error()
