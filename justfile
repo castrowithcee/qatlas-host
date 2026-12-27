@@ -39,6 +39,11 @@ test-selinux *args:
 test-restore-vm *args:
     @TEST_KIND=e2e TEST_NET=1 {{run}} e2e/restore-vm.sh "$@"
 
+# Installation, start, update and uninstall of a control station for one user from a local test release; no root,
+# no Docker. scripts/test-run does not run on macOS, where CI calls the script directly.
+test-user-install:
+    @TEST_KIND=e2e {{run}} bash e2e/user-install.sh
+
 # Rewrites the golden files of the terminal interface and the HTML of emails; review the diff like code.
 snap-update:
     @{{run}} go test -count=1 ./internal/tui/ ./internal/notifier/ -update

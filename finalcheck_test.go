@@ -301,10 +301,13 @@ func TestFinalCheckGapsDetected(t *testing.T) {
 		},
 		"sections unused": func(s string) string { return strings.Replace(s, "just test-e2e $SECTIONS", "just test-e2e", 1) },
 		"selinux-vm not awaited": func(s string) string {
-			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm]", "needs: [part, restore-vm]", 1)
+			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm, user-install]", "needs: [part, restore-vm, user-install]", 1)
 		},
 		"restore-vm not awaited": func(s string) string {
-			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm]", "needs: [part, selinux-vm]", 1)
+			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm, user-install]", "needs: [part, selinux-vm, user-install]", 1)
+		},
+		"user-install not awaited": func(s string) string {
+			return strings.Replace(s, "needs: [part, selinux-vm, restore-vm, user-install]", "needs: [part, selinux-vm, restore-vm]", 1)
 		},
 		"report on every branch": func(s string) string {
 			return strings.Replace(s, " && github.ref == 'refs/heads/main'", "", 1)
