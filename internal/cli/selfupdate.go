@@ -269,7 +269,10 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"Installing needs root. The service restarts afterwards. It first shows on standard error what it would\n" +
 	"replace and restart, without asking the release server; without --confirm it stops there with exit\n" +
 	"code 2 and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
-	"the question. To update the image versions of stacks use 'qhost stack update'."
+	"the question. To update the image versions of stacks use 'qhost stack update'." +
+	"\n\nA qhost installed for one user with install-user.sh ('qhost help qhost') updates itself without root and without a\n" +
+	"service: 'qhost update [version] --confirm' verifies the release the same way and replaces the program, the manpages\n" +
+	"and the documents below the same prefix."
 
 // newSelfUpdateCommand is the self-update of the program. Stack updates are 'qhost stack update'.
 func newSelfUpdateCommand(program *cobracli.Program) *cobra.Command {

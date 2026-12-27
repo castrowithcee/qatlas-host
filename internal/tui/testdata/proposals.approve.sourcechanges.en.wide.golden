@@ -7,8 +7,8 @@
     of these files?                                                                                                     
                                                                                                                         
   Yes runs the command shown. It marks the proposal as approved, then deletes the local changes of exactly these files, 
-  as qhost source discard does. They cannot be brought back. It refuses and changes nothing if the head or a file is not
-  as it was when the proposal was submitted.                                                                            
+  as qhost source discard does. They cannot be brought back. It refuses and changes nothing if the head or a file is    
+  not as it was when the proposal was submitted.                                                                        
     folder: /srv/stacks-example                                                                                         
     action: DISCARD the local changes of these files                                                                    
     files (2):                                                                                                          

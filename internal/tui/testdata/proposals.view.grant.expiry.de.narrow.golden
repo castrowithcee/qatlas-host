@@ -3,22 +3,22 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Ablauf • Menü • Neu laden • Zurück     Aktionen • Hilfe 
-  Dauerfreigabe                                                           p-0020
-                                                                                
-  von          ana (1001)                                                       
-  eingereicht  10-30 18:00                                                      
-  läuft ab     11-13 18:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte  
-    Freigabe.                                                                   
-    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                          
-    Begründung des Einreichers, wie geschrieben                                 
-    > Our deploy bot restarts the demo app after each release.                  
-                                                                                
-  Wirkung bei Anwendung jetzt                                                   
-    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                         
-    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                 
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/21
+  Dauerfreigabe                                                          p-0020▐
+                                                                               ▐
+  von          ana (1001)                                                      ▐
+  eingereicht  10-30 18:00                                                     ▐
+  läuft ab     11-13 18:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Vorgeschlagen                                                                ▐
+    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte ▐
+    Freigabe.                                                                  ▐
+    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                         ▐
+    Begründung des Einreichers, wie geschrieben                                ▐
+    > Our deploy bot restarts the demo app after each release.                 ▐
+                                                                               ▐
+  Wirkung bei Anwendung jetzt                                                  ▐
+    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                        ▐
+    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                ▐
+    Backup des Stacks: eingerichtet                                            ▕
+    Prüfung des Stacks: nicht eingerichtet                                     ▕

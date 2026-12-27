@@ -46,7 +46,7 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaMonitoring: {"usage", "logs", "resources"},
 	areaDeployment: {"stacks", "changes", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups", "limits"},
-	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas", "profiles"},
+	areaPlatform: {"general", "host", "schedule", "hostnotifications", "storage", "areas", "profiles"},
 	areaOverview: {"overview", "proposals"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},
 	areaSoftware: {"software", "routes"},
@@ -78,6 +78,8 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 		}
 	}
 	m := areaNavModels(t)["with deployment"]
+	// Settings > Host stands only once a setting of the host was read.
+	readSwitch(m, demoFreeProposals(t, false))
 	for area, tabs := range pagePlaces {
 		for _, tab := range tabs {
 			m.enter(areaOverview)
@@ -94,6 +96,8 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 
 func TestTheArrowKeysOnTheSubtabLineReachEveryPageOfTheArea(t *testing.T) {
 	m := areaNavModels(t)["with deployment"]
+	// Settings > Host stands only once a setting of the host was read.
+	readSwitch(m, demoFreeProposals(t, false))
 	for area, tabs := range pagePlaces {
 		send(m, "tab:"+string(area)+"/"+string(tabs[0]))
 		var seen []kittui.TabID

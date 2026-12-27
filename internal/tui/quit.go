@@ -33,6 +33,7 @@ func (m *Model) quitAsked() bool {
 
 // quitNow ends the interface and keeps the lines Run writes after the end.
 func (m *Model) quitNow() tea.Cmd {
+	m.confirmGeneral()
 	m.closeUsage()
 	m.quitNotes = m.goingOn()
 	return tea.Quit

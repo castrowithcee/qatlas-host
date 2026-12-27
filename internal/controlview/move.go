@@ -56,9 +56,9 @@ type moveUI struct {
 	err      error
 	loading  bool
 	// starting is set from the answer yes until the station answered.
-	starting         bool
-	prof             *profileSend
-	top, total, rows int
+	starting bool
+	prof     *profileSend
+	scroll   *kittui.ScrollArea
 }
 
 // text reports whether the page is a text that scrolls, not a list.
@@ -74,7 +74,7 @@ func (m *View) mover() Mover {
 // showMove puts page over what is shown and gives it a new gen.
 func (m *View) showMove(u *moveUI, page movePage) {
 	m.moveGen++
-	u.page, u.gen, u.top, u.err, u.loading, u.list = page, m.moveGen, 0, nil, false, nil
+	u.page, u.gen, u.scroll, u.err, u.loading, u.list = page, m.moveGen, nil, nil, false, nil
 	m.mv = u
 }
 
@@ -283,13 +283,13 @@ func (m *View) drawMove(width, height int) string {
 	u := m.mv
 	switch u.page {
 	case movePagePreview:
-		return m.drawText(m.previewLines(width), width, height)
+		return m.drawText(m.previewLines, width, height)
 	case movePageProgress:
-		return m.drawText(m.progressLines(width), width, height)
+		return m.drawText(m.progressLines, width, height)
 	case pageProfilePreview:
-		return m.drawText(m.profilePreviewLines(width), width, height)
+		return m.drawText(m.profilePreviewLines, width, height)
 	case pageProfileResult:
-		return m.drawText(m.profileResultLines(width), width, height)
+		return m.drawText(m.profileResultLines, width, height)
 	}
 	head := m.moveHead(width)
 	if u.list == nil {

@@ -49,11 +49,8 @@ func generalModel(t *testing.T, s *savedPrefs) *Model {
 	return m
 }
 
-// The fields in focus order; a choice changes through its list, ctrl+s saves.
-var (
-	toLanguage = keys("down")
-	save       = keys("ctrl+s")
-)
+// The fields in focus order; a choice changes through its list and takes effect at once.
+var toLanguage = keys("down")
 
 func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
@@ -62,10 +59,10 @@ func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	if m.set.page != pageGeneral {
 		t.Fatalf("the first page is %q", m.set.page)
 	}
-	contains(t, m, "General", "theme", "start view", "language", "mouse", "terminal", "Host", "English", "off",
+	contains(t, m, "General", "Appearance", "Start and controls", "Updates and sudo", "theme", "language", "terminal", "English",
 		"Interface colors.")
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	contains(t, m, "Clicks and the wheel in the program.")
+	contains(t, m, "start view", "mouse", "off", "Clicks and the wheel in the program.")
 }
 
 func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
@@ -74,16 +71,15 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 	old := m.prefs
 	themes := m.themes.Names()
 	send(m, toGeneral...)
-	send(m, "pick:next")   // theme
-	send(m, toLanguage...) // language
-	send(m, "pick:next")   // deutsch
+	send(m, "pick:next", "esc") // theme, whose list stays open
+	send(m, toLanguage...)      // language
+	send(m, "pick:next")        // deutsch
 	toGeneralField(t, m, uiprefs.FieldMouse)
 	send(m, "pick:next") // off
-	send(m, save...)
-	if len(s.calls) != 1 {
+	if len(s.calls) != 3 {
 		t.Fatalf("%d saves", len(s.calls))
 	}
-	got := s.calls[0]
+	got := s.calls[2]
 	want := old
 	want.Theme = themes[(slices.Index(themes, old.Theme)+1)%len(themes)]
 	want.Language, want.MouseEnabled = uiprefs.LanguageGerman, false
@@ -95,7 +91,7 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 		t.Fatalf("theme %q mouse %v lang %v", m.theme, m.mouseOn, m.lang)
 	}
 	// The form and the message are in the new language in the next frame.
-	contains(t, m, "Allgemein", "Sprache", "Maus", "Deutsch", "Die Einstellungen sind gespeichert.")
+	contains(t, m, "Allgemein", "Start und Bedienung", "Maus", "aus")
 	send(m, "esc")
 	contains(t, m, "Allgemein", "Zeitplan")
 }
@@ -110,7 +106,9 @@ func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {
 	send(m, toGeneral...)
 	send(m, toLanguage...)
 	send(m, "pick:next")
-	send(m, save...)
+	if got := m.set.form.form.Focused(); got != uiprefs.FieldLanguage || m.focus() != kittui.ZoneForm {
+		t.Fatalf("after the change of the language the focus is on %q in %v", got, m.focus())
+	}
 	send(m, "esc", "go:stacks")
 	if !slices.Equal(m.list.Ticked(), ticked) || mustSelected(t, m.list) != selected {
 		t.Fatalf("ticked %v selected %q, before %v %q", m.list.Ticked(), mustSelected(t, m.list), ticked, selected)
@@ -132,23 +130,51 @@ func TestGeneralMouseOffTakesEffect(t *testing.T) {
 	send(m, toGeneral...)
 	toGeneralField(t, m, uiprefs.FieldMouse)
 	send(m, "pick:next")
-	send(m, save...)
 	if m.mouseOn {
 		t.Fatal("the mouse is still on")
 	}
 }
 
-func TestGeneralWriteErrorChangesNothing(t *testing.T) {
+// A theme is in force and in tui.yaml without a save.
+func TestGeneralAThemeAppliesAndIsStoredAtOnce(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := t.TempDir() + "/tui.yaml"
+	m := generalModel(t, nil)
+	m.savePrefs = func(p uiprefs.Prefs) error { return uiprefs.Save(path, p, schema) }
+	old := m.theme
+	send(m, toGeneral...)
+	send(m, "pick:next")
+	stored, warnings := uiprefs.Load(path, schema)
+	if len(warnings) != 0 || m.theme == old || stored.Theme != m.theme {
+		t.Fatalf("in force %q, stored %q with %v", m.theme, stored.Theme, warnings)
+	}
+	send(m, "esc", "esc") // the list of themes stays open
+	if m.modal != nil {
+		t.Fatal("leaving General asks")
+	}
+}
+
+func TestGeneralWriteErrorKeepsTheOldValueAndNamesTheReason(t *testing.T) {
 	s := &savedPrefs{err: errors.New("disk full in the example")}
 	m := generalModel(t, s)
 	old := m.prefs
 	send(m, toGeneral...)
-	send(m, "pick:next", "down", "pick:next", "down", "pick:next", "down", "pick:next")
-	send(m, save...)
+	send(m, "pick:next")
 	contains(t, m, "could not be saved", "disk full in the example")
-	if m.lang != i18n.English || m.theme != kittui.ThemeTerminal || !m.mouseOn || m.prefs.Language != old.Language ||
-		m.prefs.Start != old.Start || m.prefs.Theme != old.Theme || !m.prefs.MouseEnabled {
-		t.Fatalf("the running state changed: lang %v theme %q mouse %v prefs %+v", m.lang, m.theme, m.mouseOn, m.prefs)
+	if m.theme != old.Theme || m.prefs.Theme != old.Theme {
+		t.Fatalf("theme %q, prefs %+v", m.theme, m.prefs)
+	}
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	send(m, "pick:next")
+	if !m.mouseOn || !m.prefs.MouseEnabled {
+		t.Fatal("the mouse changed without a save")
+	}
+	send(m, "esc")
+	if m.modal != nil {
+		t.Fatal("leaving General asks")
 	}
 }
 
@@ -157,7 +183,6 @@ func TestGeneralWithoutCallbackSaysItCannotSave(t *testing.T) {
 	send(m, toGeneral...)
 	toGeneralField(t, m, uiprefs.FieldMouse)
 	send(m, "pick:next")
-	send(m, save...)
 	contains(t, m, "cannot be saved here")
 	if !m.mouseOn {
 		t.Fatal("the mouse changed without a save")
@@ -171,7 +196,6 @@ func TestGeneralSavesDuringAServiceCall(t *testing.T) {
 	m.set.busy = true
 	toGeneralField(t, m, uiprefs.FieldMouse)
 	send(m, "pick:next")
-	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].MouseEnabled || m.mouseOn {
 		t.Fatalf("saves %v, mouse %v", s.calls, m.mouseOn)
 	}
@@ -190,22 +214,28 @@ func TestGeneralEscLeadsToTheSubtabLineWithoutAQuestionWhenNothingChanged(t *tes
 	wantZone(t, m, kittui.ZoneSubtabs)
 }
 
+// A typed text takes effect once its field is left, also by leaving the form.
 func TestGeneralSavesTheEditorCommandLine(t *testing.T) {
-	s := &savedPrefs{}
-	m := generalModel(t, s)
-	send(m, toGeneral...)
-	toGeneralField(t, m, uiprefs.FieldEditor)
-	send(m, typed(" micro -demo ")...)
-	send(m, save...)
-	if len(s.calls) != 1 || s.calls[0].Editor != "micro -demo" || s.calls[0].Icons != uiprefs.IconsNerdFont {
-		t.Fatalf("saved %+v", s.calls)
-	}
-	if m.prefs.Editor != "micro -demo" {
-		t.Fatalf("the editor %q is not in effect", m.prefs.Editor)
+	for _, leave := range []string{"enter", "down", "esc"} {
+		s := &savedPrefs{}
+		m := generalModel(t, s)
+		send(m, toGeneral...)
+		toGeneralField(t, m, uiprefs.FieldEditor)
+		send(m, typed(" micro -demo ")...)
+		if len(s.calls) != 0 {
+			t.Fatalf("saved while typing: %+v", s.calls)
+		}
+		send(m, leave)
+		if len(s.calls) != 1 || s.calls[0].Editor != "micro -demo" || s.calls[0].Icons != uiprefs.IconsNerdFont {
+			t.Fatalf("%s: saved %+v", leave, s.calls)
+		}
+		if m.prefs.Editor != "micro -demo" {
+			t.Fatalf("%s: the editor %q is not in effect", leave, m.prefs.Editor)
+		}
 	}
 }
 
-// A file of an earlier version keeps every value when the page saves it unchanged.
+// A file of an earlier version keeps every other value when the page saves a change and its way back.
 func TestGeneralSavesAnExistingFileUnchanged(t *testing.T) {
 	schema, err := PrefsSchema()
 	if err != nil {
@@ -224,7 +254,8 @@ func TestGeneralSavesAnExistingFileUnchanged(t *testing.T) {
 	m.prefs = before
 	m.savePrefs = func(p uiprefs.Prefs) error { return uiprefs.Save(path, p, schema) }
 	send(m, toGeneral...)
-	send(m, save...)
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	send(m, "pick:next", "pick:next")
 	after, warnings := uiprefs.Load(path, schema)
 	if len(warnings) != 0 || !reflect.DeepEqual(after, before) {
 		t.Fatalf("after the save %+v with %v, want %+v", after, warnings, before)

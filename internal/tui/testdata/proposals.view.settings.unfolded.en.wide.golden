@@ -3,38 +3,38 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • hide content • menu • reload • quit • back                                           actions • help 
-  stack settings                                                                                                  p-0011
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 17:00                                                                                                
-  expires    11-13 17:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    These settings would change:                                                                                        
-    !! backup.command[0]                                                                                                
-       - before: -                                                                                                      
-       + after:  "sh"                                                                                                   
-    !! backup.command[1]                                                                                                
-       - before: -                                                                                                      
-       + after:  "-c"                                                                                                   
-    !! backup.command[2]                                                                                                
-       - before: -                                                                                                      
-       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-
-       of-the-command"                                                                                                  
-       backup.paths[0]                                                                                                  
-       - before: -                                                                                                      
-       + after:  "data"                                                                                                 
-       update.mode                                                                                                      
-       - before: "manual"                                                                                               
-       + after:  "automatic"                                                                                            
-                                                                                                                        
-    !! The backup command runs on the host later, before each update. Read every word of it.                            
-                                                                                                                        
-  ▾ Proposed, full content (7 values)                                                                                   
-    stack: demo                                                                                                         
-    !! backup.command[0]: "sh"                                                                                          
-    !! backup.command[1]: "-c"                                                                                          
-    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                   33/39
+  stack settings                                                                                                 p-0011▐
+                                                                                                                       ▐
+  from       ana (1001)                                                                                                ▐
+  submitted  10-30 17:00                                                                                               ▐
+  expires    11-13 17:00                                                                                               ▐
+  state      open                                                                                                      ▐
+                                                                                                                       ▐
+  Effect if applied now                                                                                                ▐
+    These settings would change:                                                                                       ▐
+    !! backup.command[0]                                                                                               ▐
+       - before: -                                                                                                     ▐
+       + after:  "sh"                                                                                                  ▐
+    !! backup.command[1]                                                                                               ▐
+       - before: -                                                                                                     ▐
+       + after:  "-c"                                                                                                  ▐
+    !! backup.command[2]                                                                                               ▐
+       - before: -                                                                                                     ▐
+       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                                       ▐
+       https://backup.example.test/upload/end-of-the-command"                                                          ▐
+       backup.paths[0]                                                                                                 ▐
+       - before: -                                                                                                     ▐
+       + after:  "data"                                                                                                ▐
+       update.mode                                                                                                     ▐
+       - before: "manual"                                                                                              ▐
+       + after:  "automatic"                                                                                           ▐
+                                                                                                                       ▐
+    !! The backup command runs on the host later, before each update. Read every word of it.                           ▐
+                                                                                                                       ▐
+  ▾ Proposed, full content (7 values)                                                                                  ▐
+    stack: demo                                                                                                        ▐
+    !! backup.command[0]: "sh"                                                                                         ▐
+    !! backup.command[1]: "-c"                                                                                         ▕
+    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                              ▕
+    https://backup.example.test/upload/end-of-the-command"                                                             ▕
+    backup.paths[0]: "data"                                                                                            ▕

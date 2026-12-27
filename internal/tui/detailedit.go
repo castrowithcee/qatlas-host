@@ -116,6 +116,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 		return m.openMoveCheck
 	case actStatsPeriod:
 		return m.openNextStatsPeriod
+	case actEnter, actNotesCollapse, actNotesExpand:
+		return m.noteOpener(id)
 	}
 	return nil
 }
@@ -281,7 +283,6 @@ func (m *Model) pickView(width, height int) string {
 
 // formView draws the open form of the Settings area or of the detail.
 func (m *Model) formView(width, height int) string {
-	m.scrollNote = ""
 	f := m.set.form
 	if f.editor != nil {
 		return m.editorView(f.editor, width, height)

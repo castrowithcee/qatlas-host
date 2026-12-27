@@ -4,21 +4,21 @@
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
  take over firewall • port reason • menu • reload • back         actions • help 
-╭─ Firewall ───────────────────────────────────────────────────────────────────╮
-│ Firewall: nftables                                                           │
-│ Who leads it: another tool leads it, Qatlas Host only assesses it            │
-│ Rules: read                                                                  │
-│ Docker uses: Docker is not installed                                         │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Taking the firewall over into ufw ─────────── every rule can be taken over ─╮
-│ nftables inet filter input (both): tcp dport 22 accept                       │
-│   -> ufw allow 22/tcp                                                        │
-│ nftables inet filter input (both): tcp dport 443 accept                      │
-│   -> ufw allow 443/tcp                                                       │
-│ nftables inet filter input (both): ct state established accept               │
-│   -> not needed: ufw blocks incoming connections by default too              │
-╰──────────────────────────────────────────────────────────────────────────────╯
-  Press N to take nftables over in two steps, each with its own question. Step 1
-  turns ufw on with the rules above while nftables stays on. Step 2 turns       
-────────────────────────────────────────────────────────────────────────────────
-                                                                           16/24
+╭─ Firewall ──────────────────────────────────────────────────────────────────╮▐
+│ Firewall: nftables                                                          │▐
+│ Who leads it: another tool leads it, Qatlas Host only assesses it           │▐
+│ Rules: read                                                                 │▐
+│ Docker uses: Docker is not installed                                        │▐
+╰─────────────────────────────────────────────────────────────────────────────╯▐
+╭─ Taking the firewall over into ufw ────────── every rule can be taken over ─╮▐
+│ nftables inet filter input (both): tcp dport 22 accept                      │▐
+│   -> ufw allow 22/tcp                                                       │▐
+│ nftables inet filter input (both): tcp dport 443 accept                     │▐
+│   -> ufw allow 443/tcp                                                      │▐
+│ nftables inet filter input (both): ct state established accept              │▐
+│   -> not needed: ufw blocks incoming connections by default too             │▐
+╰─────────────────────────────────────────────────────────────────────────────╯▐
+  Press N to take nftables over in two steps, each with its own question. Step ▕
+  1 turns ufw on with the rules above while nftables stays on. Step 2 turns    ▕
+  nftables off. If you do not log in anew and confirm within 10m, Qatlas Host  ▕
+  takes the step back. Each step can also be undone on Host > Changes.         ▕

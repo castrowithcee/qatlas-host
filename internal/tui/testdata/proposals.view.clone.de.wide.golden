@@ -3,7 +3,7 @@
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Stack-Ordner                                                                                                    p-0004
+  Stack-Ordner                                                                                                   p-0004 
                                                                                                                         
   Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy them.                                         
                                                                                                                         

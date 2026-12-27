@@ -4,21 +4,21 @@
    ▸Übersicht   Update-Regel╔═ Versionen übernehmen ═══════════════════════════════════ × ═╗                            
 ────────────────────────────║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║────────────────────────────
                             ║   mail-relay betreibt?                                       ║           Aktionen • Hilfe 
-  demo-stack                ║                                                              ║                            
-                            ║ Der Stack wird gestoppt, gesichert, wenn er Backup-Regeln    ║                            
-  Modus    automatisch      ║ hat, seine .env bekommt die neuen Versionen in einem Commit, ║                            
-  Zustand  deployt          ║ der gepusht wird, und der Stack startet und wird geprüft.    ║                            
-  Befunde  1 Warnung        ║ Ein fehlschlagender Lauf wird zurückgenommen. Gesetzt werden ║                            
-                            ║ nur die Images, die beide Stacks betreiben.                  ║                            
-╭─ Image-Versionen ─────────║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ erfolgreich, gesund.                                         ║                           │
-│   1.4.2 -> 1.5.0  Update v║ Die Fingerabdrücke der Images werden nicht verglichen        ║                           │
-╰───────────────────────────║ (Einstellung promote.compare_images ist aus).                ║───────────────────────────╯
-╭─ Container ───────────────║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║───────────────────────────╮
-│ Keine Container dieses Sta║                                                              ║                           │
-╰───────────────────────────║                             > abbrechen <  [ ja, ausführen ] ║───────────────────────────╯
-╭─ Changelog ───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
-│   Quelle example/app                                                                                                 │
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                   16/66
+  demo-stack                ║                                                              ║                           ▐
+                            ║ Der Stack wird gestoppt, gesichert, wenn er Backup-Regeln    ║                           ▐
+  Modus    automatisch      ║ hat, seine .env bekommt die neuen Versionen in einem Commit, ║                           ▐
+  Zustand  deployt          ║ der gepusht wird, und der Stack startet und wird geprüft.    ║                           ▐
+  Befunde  1 Warnung        ║ Ein fehlschlagender Lauf wird zurückgenommen. Gesetzt werden ║                           ▐
+                            ║ nur die Images, die beide Stacks betreiben.                  ║                           ▕
+╭─ Image-Versionen ─────────║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║──────────────────────────╮▕
+│ APP_VERSION  example/app  ║ erfolgreich, gesund.                                         ║                          │▕
+│   1.4.2 -> 1.5.0  Update v║ Die Fingerabdrücke der Images werden nicht verglichen        ║                          │▕
+╰───────────────────────────║ (Einstellung promote.compare_images ist aus).                ║──────────────────────────╯▕
+╭─ Container ───────────────║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║──────────────────────────╮▕
+│ Keine Container dieses Sta║                                                              ║                          │▕
+╰───────────────────────────║                             > abbrechen <  [ ja, ausführen ] ║──────────────────────────╯▕
+╭─ Changelog ───────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▕
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▕
+│   Quelle example/app                                                                                                │▕
+│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▕
+│     Adds a dark theme.                                                                                              │▕

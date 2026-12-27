@@ -3,22 +3,22 @@
   Stacks╔═ Approve a proposal ═════════════════════════════════════ × ═╗dow +4› 
 ────────║ ⚠ Why proposed: “The update of the demo app broke the        ║────────
         ║   login.” Approve proposal p-0030 and set the stack demo     ║ • help 
-  rollba║   back? It is pinned afterwards.                             ║  p-0030
-        ║                                                              ║        
-  why pr║ Yes runs the command shown. It marks the proposal as         ║        
-        ║ approved and then sets the stack back with the data handling ║        
-  from  ║ you chose, the way qhost stack rollback does. It refuses and ║        
-  submit║ applies nothing if the proposal or the way back is not the   ║        
-  expire║ one you see. The result is kept on the proposal.             ║        
-  state ║ Restore data: the stack is stopped, its current data is      ║        
-        ║ backed up if it has backup rules, and the backup of that     ║        
-  Propos║ update is put back.                                          ║        
-    stac║ !! Restoring discards everything written to the data since   ║        
-    upda║ that update. This cannot be undone.                          ║        
-        ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║        
-  Effect║   --restore-data --confirm --output json                     ║        
-    The ║                                                              ║01.     
-    Thes║                               > cancel <  [!yes, with sudo ] ║        
-       A╚══════════════════════════════════════════════════════════════╝        
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/22
+  rollba║   back? It is pinned afterwards.                             ║ p-0030▐
+        ║                                                              ║       ▐
+  why pr║ Yes runs the command shown. It marks the proposal as         ║       ▐
+        ║ approved and then sets the stack back with the data handling ║       ▐
+  from  ║ you chose, the way qhost stack rollback does. It refuses and ║       ▐
+  submit║ applies nothing if the proposal or the way back is not the   ║       ▐
+  expire║ one you see. The result is kept on the proposal.             ║       ▐
+  state ║ Restore data: the stack is stopped, its current data is      ║       ▐
+        ║ backed up if it has backup rules, and the backup of that     ║       ▐
+  Propos║ update is put back.                                          ║       ▐
+    stac║ !! Restoring discards everything written to the data since   ║       ▐
+    upda║ that update. This cannot be undone.                          ║       ▐
+        ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║       ▐
+  Effect║   --restore-data --confirm --output json                     ║       ▐
+    The ║                                                              ║01.    ▐
+    Thes║                               > cancel <  [!yes, with sudo ] ║       ▐
+       A╚══════════════════════════════════════════════════════════════╝       ▕
+       DB_VERSION: 16.2 -> 16.1                                                ▕
+    Afterwards the stack is pinned on these versions: no update and no         ▕

@@ -56,8 +56,7 @@ type containerView struct {
 	detail          control.ContainerDetail
 	loaded, loading bool
 	err             error
-	top, total      int
-	rows            int
+	scroll          *kittui.ScrollArea
 	// stack is the own stack the container belongs to, empty for any other container.
 	stack string
 }
@@ -322,7 +321,6 @@ func (m *Model) applyContainer(msg containerDetailMsg) {
 
 // containersView is the Containers area: the grouped list, or the detail of the container chosen in it.
 func (m *Model) containersView(width, height int) string {
-	m.scrollNote = ""
 	switch {
 	case m.adm.open:
 		return m.adoptMultiView(width, height)
@@ -349,15 +347,8 @@ func (m *Model) containersView(width, height int) string {
 }
 
 func (m *Model) containerDetailView(width, height int) string {
-	lines := m.containerLines(width)
-	v := &m.ctv
-	v.total, v.rows = len(lines), height
-	v.top = max(min(v.top, v.total-v.rows), 0)
-	if v.total > v.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", v.top+v.rows, v.total)
-	}
-	m.textPart(func(steps int) { v.top = wheeled(v.top, v.total, v.rows, steps) }, width, height, 0)
-	return strings.Join(lines[v.top:min(v.top+height, len(lines))], "\n")
+	area := m.scrollArea(&m.ctv.scroll)
+	return m.scrollPart(area, m.containerLines(area.ContentWidth(width)), nil, width, height, 0)
 }
 
 // field is a label and a value in its tone.

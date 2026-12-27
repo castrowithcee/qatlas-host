@@ -130,7 +130,6 @@ const (
 	textChangelogSource  kittui.TextID = "changelog.source"
 	textChangelogLink    kittui.TextID = "changelog.link"
 	textChangelogOmitted kittui.TextID = "changelog.omitted"
-	textChangelogMore    kittui.TextID = "changelog.more"
 	textBackupsNone      kittui.TextID = "backups.none"
 	textBackupIncomplete kittui.TextID = "backups.incomplete"
 	textKeyTick                        = tuiparts.TextKeyTick
@@ -315,8 +314,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], freeGerman())
 	maps.Copy(c[i18n.English], permanentEnglish())
 	maps.Copy(c[i18n.German], permanentGerman())
-	maps.Copy(c[i18n.English], joinTexts(historyEnglish(), metricsEnglish(), displayNameEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(historyGerman(), metricsGerman(), displayNameGerman()))
+	maps.Copy(c[i18n.English], joinTexts(historyEnglish(), metricsEnglish(), displayNameEnglish(), hostSettingsEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(historyGerman(), metricsGerman(), displayNameGerman(), hostSettingsGerman()))
 	maps.Copy(c[i18n.English], folderGitEnglish())
 	maps.Copy(c[i18n.German], folderGitGerman())
 	maps.Copy(c[i18n.English], followEnglish())
@@ -477,7 +476,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textChangelogSource:  "source %s",
 			textChangelogLink:    "more at %s",
 			textChangelogOmitted: "%d more releases left out",
-			textChangelogMore:    "… %d more lines",
 			textBackupsNone:      "No backups.",
 			textBackupIncomplete: "incomplete",
 
@@ -666,7 +664,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textChangelogSource:  "Quelle %s",
 			textChangelogLink:    "mehr unter %s",
 			textChangelogOmitted: "%d weitere Releases ausgelassen",
-			textChangelogMore:    "… %d weitere Zeilen",
 			textBackupsNone:      "Keine Backups.",
 			textBackupIncomplete: "unvollständig",
 

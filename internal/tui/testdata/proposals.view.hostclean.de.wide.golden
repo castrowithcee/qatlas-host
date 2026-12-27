@@ -6,8 +6,8 @@
   ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                                           
                                                                                                                         
   Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den Vorschlag und das, worauf er  
-  wirkt, noch einmal und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom Gezeigten
-  ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                               
+  wirkt, noch einmal und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom          
+  Gezeigten ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                     
   Begründung: disk is filling up                                                                                        
                                                                                                                         
   von          ana (1001)                                                                                               
@@ -20,8 +20,8 @@
                                                                                                                         
   Wirkung bei Anwendung jetzt                                                                                           
     Abgelaufene Protokolle und Verlaufseinträge des Host-Dienstes (Lastverlauf, Aktionsprotokoll, abgeschlossene        
-    Vorschläge) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem nächsten Schreiben selbst löschen würde.
-    Einträge innerhalb ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich nicht wiederherstellen. Der        
+    Vorschläge) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem nächsten Schreiben selbst löschen       
+    würde. Einträge innerhalb ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich nicht wiederherstellen. Der 
     Lastverlauf wird danach verdichtet, das braucht freien Platz so groß wie seine Datei. Backups, Kanäle und           
     Einstellungen bleiben unberührt.                                                                                    
                                                                                                                         

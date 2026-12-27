@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
  log • update • back                     actions • help 
-│ Data (data/): 12.0 MiB                               │
-│ Volume db: at least 2.0 GiB                          │
-│ Images (1): 180.0 MiB, layers that images share      │
-│ count once per image                                 │
-│ Last backup: 1.0 GiB                                 │
-│ Next backup expected: 1.0 GiB (last backup)          │
-│ Free where backups are kept: 48.0 GiB                │
-│ Measured 10-30 14:30                                 │
-╰──────────────────────────────────────────────────────╯
-╭─ Last runs ──────────────────────────────────────────╮
-│ succeeded  10-30 14:02  update  48s                  │
-│   20261030T140200Z-0000000c                          │
-│ failed  10-29 02:00  poll  850ms                     │
-│   20261029T020000Z-00000010                          │
-│   compose pull failed: registry unreachable          │
-╰──────────────────────────────────────────────────────╯
-────────────────────────────────────────────────────────
-                                                   64/83
+│ 20261016T031000Z-89abcdef                           │▕
+│   0 B  incomplete                                   │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Size ──────────────────────────────────────────────╮▕
+│ Data (data/): 12.0 MiB                              │▕
+│ Volume db: at least 2.0 GiB                         │▕
+│ Images (1): 180.0 MiB, layers that images share     │▕
+│ count once per image                                │▕
+│ Last backup: 1.0 GiB                                │▕
+│ Next backup expected: 1.0 GiB (last backup)         │▐
+│ Free where backups are kept: 48.0 GiB               │▐
+│ Measured 10-30 14:30                                │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Last runs ─────────────────────────────────────────╮▕
+│ succeeded  10-30 14:02  update  48s                 │▕
+│   20261030T140200Z-0000000c                         │▕
+│ failed  10-29 02:00  poll  850ms                    │▕
+│   20261029T020000Z-00000010                         │▕

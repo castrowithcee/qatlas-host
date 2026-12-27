@@ -13,11 +13,11 @@
       it again. It is never sent again by itself.                               
     far.example.org: refused                                                    
       The host refused: an unknown recipe                                       
-      Next step: Correct what the message names, or ask an administrator of that
-      host.                                                                     
+      Next step: Correct what the message names, or ask an administrator of     
+      that host.                                                                
                                                                                 
-  Nothing changes on a host until an administrator there applies it. The view of
-  each host shows how its proposal stands.                                      
+  Nothing changes on a host until an administrator there applies it. The view   
+  of each host shows how its proposal stands.                                   
   Nothing is sent again by itself. When you try again, tick only the hosts that 
   are missing, because each ticked host gets a new proposal.                    
                                                                                 

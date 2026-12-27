@@ -31,6 +31,9 @@ func (m *Model) areaHidden(id kittui.AreaID) bool {
 }
 
 func (m *Model) pageHidden(p settingsPage) bool {
+	if p == pageHost {
+		return !m.hasHostSettings()
+	}
 	return !m.deployShown() && slices.Contains(deployPages, p)
 }
 
@@ -65,9 +68,15 @@ func (m *Model) startArea(id kittui.AreaID) {
 	}
 }
 
-// filterAreas takes the hidden areas out of as.
+// filterAreas takes the hidden areas out of as, and the hidden pages out of Settings.
 func (m *Model) filterAreas(as []kittui.Area) []kittui.Area {
-	return slices.DeleteFunc(as, func(a kittui.Area) bool { return m.areaHidden(a.ID) })
+	as = slices.DeleteFunc(as, func(a kittui.Area) bool { return m.areaHidden(a.ID) })
+	for i := range as {
+		if as[i].ID == areaPlatform {
+			as[i].Tabs = slices.DeleteFunc(as[i].Tabs, func(t kittui.Tab) bool { return m.pageHidden(settingsPage(t.ID)) })
+		}
+	}
+	return as
 }
 
 // shownAreas are the areas of the tab line.
