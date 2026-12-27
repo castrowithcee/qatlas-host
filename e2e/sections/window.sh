@@ -851,7 +851,7 @@ scenario_tui() {
 		fail 'cannot start tmux for the interface'
 	tui_wait Übersicht 30
 	tui_wait 'Überwachung' 30
-	tui_wait_action 'Registries prüfen' 10
+	tui_wait_action Beenden 10
 	tui_area platform/general
 	tui_wait 'Startansicht' 10
 	tui_send Tab
