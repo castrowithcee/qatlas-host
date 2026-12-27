@@ -26,6 +26,8 @@ var revisions = map[string][]string{
 	"docker":    {"163dc6a2003078dc"},
 	"fail2ban":  {before, "ed2d5a90ff36ffaf"},
 	"fzf":       {"d2a225d43b3a5fac"},
+	"git":       {"5a6cd6c7b166653d"},
+	"make":      {"caea5a9262fd925f"},
 	"mc":        {"c4a9589c645847aa"},
 	"micro":     {"c9c797a3295e2af8"},
 	"netbird":   {before, "32a1a49b323a0548"},

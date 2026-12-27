@@ -18,6 +18,8 @@ var needsApproval = map[string]string{
 	"tailscale":         "VPN with a secret",
 	"netbird":           "VPN with a secret",
 	"wireguard":         "VPN",
+	"git":               "not opened to a station that acts without an approval",
+	"make":              "not opened to a station that acts without an approval",
 	TestRecipeName:      "has a secret",
 	TestStackRecipeName: "has a secret",
 }
