@@ -1,7 +1,7 @@
 ---
 title: Setup from a profile of Qatlas Host
 order: 16
-keywords: [shipped profile, base, role, web host, Traefik, Caddy, first setup, secure base]
+keywords: [shipped profile, base, role, web host, test server, Traefik, Caddy, first setup, secure base]
 screens: ["title:title.fsprofile"]
 ---
 # Setup from a profile of Qatlas Host
@@ -10,6 +10,7 @@ Once an administrator exists, {fsprofile} on the page First setup offers the pro
 
 - **Base, secure-base:** SSH with key login only (the port stays 22), the firewall on with nothing more open, automatic security updates and fail2ban.
 - **Role, web host with Traefik or Caddy:** Docker, the reverse proxy and fail2ban, and the ports 22 (SSH), 80 and 443 open, each with its reason. A role replaces the firewall and recipes of the base as a whole, which is why it names SSH and fail2ban again.
+- **Role, test server:** git, make, Qatlas Argus and fail2ban, for a host that runs the tests of your projects; the firewall stays that of the base. Argus goes to `~/.local` of the administrator who confirms. For another user, install it first under Software.
 
 qhost shows the same overview as for a setup file: per entry what it does, then every change in its order with its exact commands. Nothing runs before you confirm, and one confirmation runs all changes this login can run. Turning on the firewall opens the port of SSH first, so your login stays possible, and the ports of the role follow without opening one twice.
 

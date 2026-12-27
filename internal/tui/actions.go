@@ -72,6 +72,8 @@ type plan struct {
 	engines []string
 	// to is the one-time target of an update of a single stack; nil for the version the rules allow.
 	to *updateTarget
+	// recreate lets a start create the containers anew when a network of theirs is gone.
+	recreate bool
 }
 
 // engineAt is the engine of the stack at index i.
@@ -109,8 +111,10 @@ type outcome struct {
 	notRun, notReady bool
 	// local marks a refusal for uncommitted changes of the folder of the stack.
 	local bool
-	lines []string
-	runs  []runRef
+	// recreates marks a start that needs plan.recreate.
+	recreates bool
+	lines     []string
+	runs      []runRef
 }
 
 // running is the sequence of calls under way; only one exists at a time.
@@ -404,7 +408,7 @@ func callService(ctx context.Context, b Backend, kind actionKind, stack string, 
 	case kindResume:
 		return b.Resume(ctx, stack)
 	case kindStart:
-		return b.StackStart(ctx, stack)
+		return b.StackStart(ctx, stack, p.recreate)
 	case kindStop:
 		return b.StackStop(ctx, stack)
 	case kindRestart:
@@ -489,7 +493,7 @@ func (m *Model) finish() tea.Cmd {
 	if len(md.runs()) > 0 {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 	}
-	answers = m.offerChanges(md, answers)
+	answers = m.offerRecreate(md, m.offerChanges(md, answers))
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
@@ -522,6 +526,7 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	if msg.err != nil {
 		o.failed = true
 		o.local = errorCode(msg.err) == control.CodeLocalChanges
+		o.recreates = errorCode(msg.err) == control.CodeStartRecreates
 		o.lines = []string{m.stackActionError(kind, msg.err)}
 		return o
 	}
@@ -562,9 +567,29 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	return o
 }
 
+// offerRecreate gives the summary of a start that a gone network refused the answer that creates the containers anew.
+func (m *Model) offerRecreate(md *modal, answers []kittui.Answer) []kittui.Answer {
+	i := slices.IndexFunc(md.outcomes, func(o outcome) bool { return o.recreates })
+	if i < 0 {
+		return answers
+	}
+	p := plan{kind: kindStart, stacks: []string{md.outcomes[i].stack}, engines: []string{md.outcomes[i].engine}, recreate: true}
+	md.yes = func() tea.Cmd {
+		if m.euid() != 0 {
+			m.askSudoPlan(p)
+			return nil
+		}
+		return m.start(p)
+	}
+	return append(answers, kittui.Answer{Action: actYes, Label: textAnswerRecreate})
+}
+
 // stackActionError names what went wrong with a start, stop or restart in plain words; other failures keep the
 // text of the service.
 func (m *Model) stackActionError(kind actionKind, err error) string {
+	if errorCode(err) == control.CodeStartRecreates {
+		return m.text.Lookup(textErrStartRecreates)
+	}
 	var remote *control.Error
 	if kind.stopsAtFailure() && errors.As(err, &remote) {
 		switch remote.Code {

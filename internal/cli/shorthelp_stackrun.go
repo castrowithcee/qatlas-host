@@ -64,7 +64,8 @@ Example:
 
 	"stack start": `start starts the containers of the stack, clears the stopped mark and runs the stack's check.
 
-- Missing containers are created from the last rollout. A stack that was never deployed, or changed since and missing containers, fails: deploy it with 'qhost stack deploy'.
+- Missing containers are created from the last rollout. A stack that was never deployed, or changed since and missing containers or a network, fails: deploy it with 'qhost stack deploy'.
+- Existing containers are created anew only when a network of the stopped stack is gone, after a question of its own that --recreate answers, not --yes. Volumes and data stay.
 - It is refused while a run is active. It asks first (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
 - See 'qhost help containers' and 'qhost help grants'.
 

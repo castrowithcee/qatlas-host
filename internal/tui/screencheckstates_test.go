@@ -18,7 +18,7 @@ func pressKeys(keys ...string) func(*testing.T, *Model) {
 // notSetUp shows the area as a host without the deploy service shows it.
 func notSetUp(keys ...string) func(*testing.T, *Model) {
 	return func(_ *testing.T, m *Model) {
-		m.notSetUp = true
+		m.deploy, m.notSetUp = newFakeDeploy(), true
 		send(m, keys...)
 	}
 }
@@ -52,7 +52,7 @@ func stateCases() []screenCase {
 		{id: "deployment/proposals/setup", open: notSetUp("go:proposals")},
 		{id: "detail/setup", backend: detailGrantBackend, open: func(_ *testing.T, m *Model) {
 			send(m, "down", "enter")
-			m.notSetUp = true
+			m.deploy, m.notSetUp = newFakeDeploy(), true
 		}},
 		{id: "detail", backend: detailGrantBackend, open: pressKeys("down", "enter")},
 		{id: "detail/pick", backend: detailGrantBackend, open: func(_ *testing.T, m *Model) {

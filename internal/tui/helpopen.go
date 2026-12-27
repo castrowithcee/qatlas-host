@@ -77,7 +77,7 @@ func (m *Model) helpScreen() []kittui.Hint {
 	}
 	hints = m.withMoreStackActions(hints)
 	// The host key of a remote folder is named by the help only, so the key line keeps its room for navigation.
-	if f, ok := m.selectedFolder(); ok && m.stackRowsShown() && m.modal == nil && f.Kind == control.SourceKindRemote {
+	if f, ok := m.selectedFolder(); ok && m.stackRowsShown() && !m.set.keyOpen && m.modal == nil && f.Kind == control.SourceKindRemote {
 		hints = append(hints, kittui.Hint{Action: actRekey, Label: textKeyRekey})
 	}
 	return hints

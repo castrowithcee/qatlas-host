@@ -1,5 +1,5 @@
 // Package recipe is the framework of the software recipes: a recipe is fixed data in the binary that installs
-// and sets up one tool from a closed set of building blocks (Package, Source, File, Service, Verify). It has no
+// and sets up one tool from a closed set of building blocks (Package, Source, Release, File, Service, Verify). It has no
 // block that runs a script or a free command, so everything a recipe can do to the host is visible in the
 // blocks. The package holds only definitions, the check of settings, the rendering of templates, the stored
 // state and the live detection. Turning blocks into root actions is the job of the host changes.
@@ -147,10 +147,12 @@ func (r Recipe) Validate() error {
 	return errors.Join(r.checkCorrections(), r.checkTemplates())
 }
 
-// checkDetectable refuses a recipe that installs no package and is no container recipe: nothing would show that
-// it is there.
+// checkDetectable refuses a recipe that installs no package and no release and is no container recipe: nothing would
+// show that it is there.
 func (r Recipe) checkDetectable() error {
-	if _, container := r.Stack(); len(r.Packages()) == 0 && !container {
+	_, container := r.Stack()
+	_, release := r.Release()
+	if len(r.Packages()) == 0 && !container && !release {
 		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
 	}
 	return r.validateOthers()

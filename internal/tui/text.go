@@ -181,6 +181,9 @@ const (
 	textActionStopped       kittui.TextID = "action.stopped"
 	textErrStackStopped     kittui.TextID = "err.stackstopped"
 	textErrStartNeedsDeploy kittui.TextID = "err.startneedsdeploy"
+	textErrStartRecreates   kittui.TextID = "err.startrecreates"
+	textWhatStartRecreate   kittui.TextID = "what.startrecreate"
+	textAnswerRecreate      kittui.TextID = "answer.recreate"
 	textErrRunActive        kittui.TextID = "err.runactive"
 	textErrStackAction      kittui.TextID = "err.stackaction"
 	textAllStacks           kittui.TextID = "action.allstacks"
@@ -246,8 +249,8 @@ func translator(lang i18n.Lang, charset kittui.CharsetMode, keys kittui.KeyLabel
 
 func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish(), stoppedOutsideEnglish(), usagePageEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman(), stoppedOutsideGerman(), usagePageGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), rcpReleaseEnglish(), collectionEnglish(), controlview.Texts(i18n.English), tuiparts.Texts(i18n.English), routesEnglish(), failureResourcesEnglish(), stoppedOutsideEnglish(), usagePageEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), rcpReleaseGerman(), collectionGerman(), controlview.Texts(i18n.German), tuiparts.Texts(i18n.German), routesGerman(), failureResourcesGerman(), stoppedOutsideGerman(), usagePageGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -520,7 +523,10 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textActionNotResumable:  "%s is neither paused after a rollback nor halted in its repair, and resume applies only to such a stack.",
 			textActionStopped:       "%s is stopped, so restart does not apply. Start it first.",
 			textErrStackStopped:     "the stack is stopped: start it instead of restarting it",
-			textErrStartNeedsDeploy: "containers of the stack are missing and the repository has changed it since its last rollout, so nothing was started. Roll it out with deploy.",
+			textErrStartRecreates:   "A network of the stack is gone, so its containers cannot start again. Nothing was changed. They can be created anew from the last rollout. Volumes and data stay.",
+			textWhatStartRecreate:   "Creates the network and the containers of the stack anew from the last rollout, removes the stopped mark and checks the stack. Volumes and data stay.",
+			textAnswerRecreate:      "create containers anew",
+			textErrStartNeedsDeploy: "containers or a network of the stack are missing and the repository has changed it since its last rollout, so nothing was started. Roll it out with deploy.",
 			textErrRunActive:        "a run of the stack is active: try again when it has finished",
 			textErrStackAction:      "the stack action failed: %s",
 			textAllStacks:           "all stacks",
@@ -706,7 +712,10 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textActionNotResumable:  "%s ist weder nach einem Rollback pausiert noch in der Reparatur angehalten, und resume gilt nur für einen solchen Stack.",
 			textActionStopped:       "%s ist gestoppt, daher gilt restart dafür nicht. Starte ihn zuerst.",
 			textErrStackStopped:     "der Stack ist gestoppt: starte ihn, statt ihn neu zu starten",
-			textErrStartNeedsDeploy: "Container des Stacks fehlen, und das Repository hat ihn seit dem letzten Rollout geändert, deshalb wurde nichts gestartet. Rolle ihn mit deploy aus.",
+			textErrStartRecreates:   "Ein Netzwerk des Stacks fehlt, deshalb können seine Container nicht wieder starten. Es wurde nichts geändert. Sie lassen sich aus dem letzten Rollout neu erzeugen. Volumes und Daten bleiben.",
+			textWhatStartRecreate:   "Erzeugt das Netzwerk und die Container des Stacks aus dem letzten Rollout neu, hebt die Markierung „gestoppt“ auf und prüft den Stack. Volumes und Daten bleiben.",
+			textAnswerRecreate:      "Container neu erzeugen",
+			textErrStartNeedsDeploy: "Container oder ein Netzwerk des Stacks fehlen, und das Repository hat ihn seit dem letzten Rollout geändert, deshalb wurde nichts gestartet. Rolle ihn mit deploy aus.",
 			textErrRunActive:        "ein Lauf des Stacks ist aktiv: versuche es nach seinem Ende erneut",
 			textErrStackAction:      "die Stack-Aktion ist fehlgeschlagen: %s",
 			textAllStacks:           "alle Stacks",

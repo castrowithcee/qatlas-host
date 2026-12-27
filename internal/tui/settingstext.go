@@ -152,6 +152,7 @@ const (
 	textEventSecurityFinding   kittui.TextID = "event.securityfinding"
 	textEventProposal          kittui.TextID = "event.proposal"
 	textEventStationAction     kittui.TextID = "event.stationaction"
+	textEventBreakInSuspicion  kittui.TextID = "event.breakinsuspicion"
 	textEventBackupFailed      kittui.TextID = "event.backupfailed"
 	textEventBackupDone        kittui.TextID = "event.backupdone"
 	textEventBackupCheckFailed kittui.TextID = "event.backupcheckfailed"
@@ -451,6 +452,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventSecurityFinding:   "security-finding",
 		textEventProposal:          "proposal-submitted",
 		textEventStationAction:     "station-action",
+		textEventBreakInSuspicion:  "break-in-suspicion",
 		textEventBackupFailed:      "backup-failed",
 		textEventBackupDone:        "backup-done",
 		textEventBackupCheckFailed: "backup-check-failed",
@@ -753,6 +755,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventSecurityFinding:   "security-finding (neuer wichtiger Befund oder Hinweis)",
 		textEventProposal:          "proposal-submitted (Vorschlag)",
 		textEventStationAction:     "station-action (direkte Aktion einer Control station)",
+		textEventBreakInSuspicion:  "break-in-suspicion (Verdacht auf Einbruch)",
 		textEventBackupFailed:      "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:        "backup-done (Backup erledigt)",
 		textEventBackupCheckFailed: "backup-check-failed (Prüfung der Backups fehlgeschlagen, sofort)",

@@ -369,3 +369,15 @@ func TestSecurityCommandsRefuseWhoIsNotAnAdministrator(t *testing.T) {
 	wantCode(t, e.do(control.HostSecurityCommand, nil, &res), control.CodeNotAdmin)
 	wantCode(t, e.do(control.HostSecurityKnownCommand, control.HostSecurityKnownArgs{Address: "192.0.2.77"}, &out), control.CodeNotAdmin)
 }
+
+func TestSecurityClearClosesASuspicionWithAReason(t *testing.T) {
+	e := securityEnv(t, 0)
+	var res control.HostSecurityResult
+	var out control.HostSecurityClearResult
+	wantCode(t, e.do(control.HostSecurityClearCommand, control.HostSecurityClearArgs{ID: 1, Reason: "  "}, &out), control.CodeInvalid)
+	wantCode(t, e.do(control.HostSecurityClearCommand, control.HostSecurityClearArgs{ID: 1, Reason: "was me"}, &out), control.CodeInvalid)
+	if err := e.do(control.HostSecurityCommand, nil, &res); err != nil || len(res.Suspicions) != 0 {
+		t.Fatalf("read: %+v, %v", res, err)
+	}
+	wantCode(t, securityEnv(t, 4100).do(control.HostSecurityClearCommand, control.HostSecurityClearArgs{ID: 1, Reason: "was me"}, &out), control.CodeNotRoot)
+}

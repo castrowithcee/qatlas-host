@@ -105,7 +105,7 @@ const (
 	// OperationAlertsRead is the read of the kills for lack of memory the host service saw, for the Overview.
 	OperationAlertsRead = "alerts.read"
 	// OperationSecurityRead is the read of the anomalies of the security watch; OperationSecurityChange marks an
-	// origin as known.
+	// origin as known or clears a suspicion of a break-in.
 	OperationSecurityRead   = "security.read"
 	OperationSecurityChange = "security.change"
 	// OperationBackupRead is the read of the result and the snapshots of the regular backup.

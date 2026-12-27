@@ -8,7 +8,12 @@ const (
 	HostSecurityCommand = "security.read"
 	// HostSecurityKnownCommand marks a client address as a known origin of SSH logins.
 	HostSecurityKnownCommand = "security.known"
+	// HostSecurityClearCommand clears a suspicion of a break-in with the reason of an administrator.
+	HostSecurityClearCommand = "security.clear"
 )
+
+// HostSecurityMaxReasonChars is the longest reason HostSecurityClearCommand takes.
+const HostSecurityMaxReasonChars = 500
 
 // The most anomalies HostSecurityCommand answers, and how many it answers without a limit.
 const (
@@ -35,9 +40,34 @@ type HostAnomaly struct {
 	Known   bool      `json:"known,omitempty"`
 }
 
-// HostSecurityResult answers HostSecurityCommand.
+// HostSuspicion is one open suspicion of a break-in: a successful login that followed many failed ones or a ban of
+// its address. Reason says which.
+type HostSuspicion struct {
+	ID       int64     `json:"id"`
+	Time     time.Time `json:"time"`
+	User     string    `json:"user"`
+	Address  string    `json:"address"`
+	Failures int       `json:"failures,omitempty"`
+	BannedBy string    `json:"banned_by,omitempty"`
+	Reason   string    `json:"reason"`
+}
+
+// HostSecurityResult answers HostSecurityCommand. Suspicions lists all open ones, newest first, whatever the limit.
 type HostSecurityResult struct {
-	Anomalies []HostAnomaly `json:"anomalies"`
+	Suspicions []HostSuspicion `json:"suspicions,omitempty"`
+	Anomalies  []HostAnomaly   `json:"anomalies"`
+}
+
+// HostSecurityClearArgs are the arguments of HostSecurityClearCommand: the ID of an open suspicion and why it is
+// resolved, one line of printable text that must not be empty.
+type HostSecurityClearArgs struct {
+	ID     int64  `json:"id"`
+	Reason string `json:"reason"`
+}
+
+// HostSecurityClearResult answers HostSecurityClearCommand.
+type HostSecurityClearResult struct {
+	ID int64 `json:"id"`
 }
 
 // HostSecurityKnownArgs are the arguments of HostSecurityKnownCommand: a client address as sshd names it.

@@ -18,7 +18,7 @@ func laterMessage(ev Event) (string, []string) {
 		return hostAlertMessage(ev)
 	case EventResourceWarning, EventResourceCritical, EventResourceResolved:
 		return resourceMessage(ev)
-	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
+	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion:
 		return securityMessage(ev)
 	case EventSecurityAlert, EventSecurityFinding:
 		return securityFindingMessage(ev)

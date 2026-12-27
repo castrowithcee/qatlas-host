@@ -11,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -108,6 +109,10 @@ type pkgReader struct{ env pkgmgr.Env }
 
 func (r pkgReader) Installed(ctx context.Context, names []string) (map[string]string, error) {
 	return pkgmgr.Installed(ctx, r.env, names)
+}
+
+func (r pkgReader) Release(ctx context.Context, rel recipe.Release, user string) (recipe.ReleaseFound, error) {
+	return toolrelease.Find(ctx, r.env.FS, rel, user), nil
 }
 
 // detectRecipes finds every recipe of reg on the host.
@@ -214,8 +219,11 @@ func (m *Model) recipeStatus(d recipe.Detection) string {
 	return m.text.Lookup(id)
 }
 
-// recipeVersion is the installed version of the first package, else the one qhost recorded.
+// recipeVersion is the installed version of the first package or of the release, else the one qhost recorded.
 func recipeVersion(r recipeRow) string {
+	if rel, ok := r.rec.Release(); ok && r.det.Versions[rel.Program] != "" {
+		return r.det.Versions[rel.Program]
+	}
 	if p := r.rec.Packages(); len(p) > 0 && r.det.Versions[p[0]] != "" {
 		return r.det.Versions[p[0]]
 	}

@@ -651,6 +651,12 @@ sw_event_listed() {
 			'[.[] | select(.kind == "login-new-origin" and .user == $u and .address == $a and .known == $k)] | length == 1' >/dev/null
 }
 
+# bi_suspected succeeds when host security show lists an open suspicion of a break-in of the user $1 from the address $2.
+bi_suspected() {
+	as_admin 'qhost --output json host security show' |
+		jq -e --arg u "$1" --arg a "$2" '[.[] | select(.kind == "break-in-suspicion" and .user == $u and .address == $a)] | length == 1' >/dev/null
+}
+
 # scenario_security_watch proves the security watch of the host service after the update. The watch looks once a
 # minute, and its first look only learns the logins there are, so a login that falls into that look raises nothing:
 # each try logs in from another address of the loopback range, bound with -b since the kernel would pick 127.0.0.1 as
@@ -714,6 +720,28 @@ scenario_security_watch() {
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true
+
+	step 'failed logins and then a successful one from the same address are exactly one suspicion of a break-in'
+	bi_addr=127.0.0.20
+	bi_ssh="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -b $bi_addr -i /home/$admin/.ssh/id_ed25519"
+	# Only a refused password is a failed login to sshd; a refused key of an unknown account leaves no such line. Two
+	# connections with five tries each stay below the penalty with which a newer sshd refuses an address.
+	docker exec "$host" sh -ec "printf '#!/bin/sh\necho wrong\n' >/usr/local/bin/e2e-askpass; chmod 755 /usr/local/bin/e2e-askpass"
+	for _ in 1 2; do
+		if as_admin "SSH_ASKPASS=/usr/local/bin/e2e-askpass SSH_ASKPASS_REQUIRE=force ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o PubkeyAuthentication=no -o PreferredAuthentications=password -o NumberOfPasswordPrompts=5 -b $bi_addr $sw_user@$bi_addr true 2>/dev/null"; then
+			fail 'a login with a wrong password succeeded'
+		fi
+	done
+	docker exec "$host" rm -f /usr/local/bin/e2e-askpass
+	as_admin "$bi_ssh $sw_user@$bi_addr true" || fail "the SSH login of $sw_user from $bi_addr failed"
+	wait_for "the suspicion of a break-in from $bi_addr" 150 bi_suspected "$sw_user" "$bi_addr"
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e --arg a "$bi_addr" '[.[] | select(.kind == "break-in-suspicion" and .address == $a)] | length == 1' >/dev/null ||
+		fail "the login from $bi_addr is not one suspicion: $out"
+	bi_id=$(printf '%s' "$out" | jq -r --arg a "$bi_addr" '.[] | select(.kind == "break-in-suspicion" and .address == $a) | .id')
+	if as_admin "qhost host security clear $bi_id 'e2e test' 2>&1"; then fail 'host security clear worked without sudo'; fi
+	as_admin "sudo qhost host security clear $bi_id 'e2e test'" || fail 'host security clear failed'
+	if bi_suspected "$sw_user" "$bi_addr"; then fail 'the suspicion is still listed after it was cleared'; fi
 	docker exec "$host" userdel -r "$sw_user" >/dev/null 2>&1 || true
 	log "scenario: the watch reported the login of $sw_user from $sw_addr (try $sw_try), the page listed it and marked its origin as known through sudo"
 }

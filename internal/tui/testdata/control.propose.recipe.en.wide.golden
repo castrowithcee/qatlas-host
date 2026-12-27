@@ -7,7 +7,7 @@
 Proposes to install a software recipe, or to set up the one that is installed on the host.                              
                                                                                                                         
                     ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Recipe            ║ borg                                                                                          ▾ ║ 
+> Recipe            ║ argus                                                                                         ▾ ║ 
                     ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                     Only recipes that can be installed or set up from here are offered.                                 
                     ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 

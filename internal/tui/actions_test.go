@@ -567,6 +567,37 @@ func TestStackActionsCallTheServiceOnlyAfterConfirmation(t *testing.T) {
 	}
 }
 
+func TestStartOffersNewContainersOnlyForAGoneNetwork(t *testing.T) {
+	b := stoppedBackend()
+	b.errs["start:mail-relay"] = control.NewError(control.CodeStartRecreates, "a network is gone")
+	m := newActionModel(t, b)
+	send(m, "down", "s", "y")
+	screen := flat(m.render())
+	for _, want := range []string{"A network of the stack is gone", "Volumes and data stay", "create containers anew"} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("summary misses %q:\n%s", want, screen)
+		}
+	}
+	send(m, "enter") // the default answer closes
+	if got := b.actions(); m.modal != nil || !slices.Equal(got, []string{"start:mail-relay"}) {
+		t.Fatalf("calls = %v", got)
+	}
+	send(m, "s", "y", "y")
+	if got := b.actions(); !slices.Equal(got, []string{"start:mail-relay", "start:mail-relay", "recreate:mail-relay"}) {
+		t.Fatalf("calls = %v", got)
+	}
+	if got := sudoPlanArgs(plan{kind: kindStart, recreate: true}, "web"); !slices.Equal(got, []string{"stack", "start", "--recreate", "--yes", "--output", "json", "--", "web"}) {
+		t.Fatalf("sudo command = %v", got)
+	}
+
+	b.errs["start:mail-relay"] = control.NewError(control.CodeStackAction, "boom")
+	m = newActionModel(t, b)
+	send(m, "down", "s", "y")
+	if strings.Contains(m.render(), "create containers anew") {
+		t.Fatalf("another failure offers new containers:\n%s", m.render())
+	}
+}
+
 func TestStopSaysTheStackStaysStopped(t *testing.T) {
 	m := newActionModel(t, demoBackend())
 	send(m, "S")

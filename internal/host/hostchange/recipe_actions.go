@@ -153,6 +153,9 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	if _, container := rec.Stack(); enable && !container {
 		return Plan{}, Argf("%s is for container recipes only; %s is no container", OptionEnableDeploy, rec.Name)
 	}
+	if p, ok, err := a.planRelease(ActionRecipeInstall, rec, values); ok {
+		return p, err
+	}
 	if be := pkgmgr.BackendName(a.env); be != "" && !rec.InstallableOn(be) {
 		return Plan{}, Refusef("%s cannot be installed on this system: its package is not in the package sources of this system "+
 			"(on RHEL, Rocky Linux and AlmaLinux it is only in EPEL, which qhost does not set up). "+
@@ -286,6 +289,9 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	if p, ok, err := a.planRelease(ActionRecipeConfigure, rec, values); ok {
+		return p, err
+	}
 	parts, restarts, err := a.configureParts(rec, values, files)
 	if err != nil {
 		return Plan{}, err
@@ -352,6 +358,9 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	if p, ok, err := a.planRelease(ActionRecipeRemove, rec, nil); ok {
+		return p, err
+	}
 	run := &recipeRun{}
 	parts, tail, err := a.removeParts(rec, run, files)
 	if err != nil {
@@ -402,6 +411,9 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	rec, values, err := a.parse(ActionRecipeTakeOver, args, false)
 	if err != nil {
 		return Plan{}, err
+	}
+	if p, ok, err := a.planRelease(ActionRecipeTakeOver, rec, values); ok {
+		return p, err
 	}
 	if _, ok := rec.Stack(); ok {
 		return Plan{}, Refusef("%s is a container recipe: install it as a stack of the deployment, it is not taken over", rec.Name)
