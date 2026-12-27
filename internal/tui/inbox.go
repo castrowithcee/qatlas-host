@@ -306,7 +306,9 @@ func (m *Model) inboxFilterHints() []kittui.Hint {
 
 func (m *Model) inboxFooter(common []kittui.Hint) []kittui.Hint {
 	own := append(m.inboxFilterHints(), common...)
-	own = append(own, m.tickHint())
+	if len(m.inbox.rows) > 0 {
+		own = append(own, m.tickHint())
+	}
 	for _, h := range m.inboxDecisions() {
 		h.Priority = 3
 		own = append(own, h)
