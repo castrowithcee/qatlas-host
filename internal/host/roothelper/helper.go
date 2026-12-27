@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 )
 
 // Helper runs the tasks. Its fields are the only ways a task reaches the host, so tests replace them.
@@ -25,6 +26,8 @@ type Helper struct {
 	KernelJournal Journal
 	// Fail2ban runs fail2ban-client, whose socket only root may open.
 	Fail2ban Fail2banClient
+	// Persistence looks for units, cron jobs, accounts and libraries that make a program run; nil means the task fails.
+	Persistence func(ctx context.Context) (persistence.Report, error)
 	// Now supplies the time a request is checked against.
 	Now func() time.Time
 	// Log receives one line per run, without the result itself.
@@ -57,6 +60,7 @@ var tasks = map[string]task{
 	TaskAuthEvents:   (*Helper).authEvents,
 	TaskFail2banBans: (*Helper).fail2banBans,
 	TaskOOMEvents:    (*Helper).oomEvents,
+	TaskPersistence:  (*Helper).persistence,
 	TaskSSHKeys:      (*Helper).sshKeys,
 	TaskStationPair:  (*Helper).stationPair,
 	TaskStationRekey: (*Helper).stationRekey,

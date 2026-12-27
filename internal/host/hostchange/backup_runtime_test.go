@@ -119,3 +119,14 @@ func TestAServiceOfAnEarlierReleaseIsRenewedOnceToListPackagesWithoutADenial(t *
 		t.Fatalf("missing = %v, %v after the renewal", missing, err)
 	}
 }
+
+func TestTheOwnBackupServicesAreToldByTheirContent(t *testing.T) {
+	f := newRegularFixture(t)
+	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	for _, p := range []string{backuprun.ServicePath, backuprun.CheckServicePath} {
+		got := f.read(t, p)
+		if !f.host.WritesService(p, []byte(got)) || f.host.WritesService(p, []byte(got+"ExecStartPre=/tmp/x\n")) || f.host.WritesService(p+".d/x.conf", []byte(got)) {
+			t.Errorf("%s is not told from a changed one", p)
+		}
+	}
+}

@@ -90,3 +90,26 @@ func TestHostChannelOfFormat15GetsBreakInSuspicionOnUpdate(t *testing.T) {
 		t.Errorf("some = %v", got)
 	}
 }
+
+func TestHostChannelOfFormat16GetsPersistenceEventsOnUpdate(t *testing.T) {
+	dir := t.TempDir()
+	all, err := json.Marshal(hostEventsWithout([]string{EventAutostartAdded, EventRootAccessAdded}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(`{"schema":16,"channels":[`+
+		`{"name":"all","type":"telegram","chat_id":"-1001","events":`+string(all)+`,"report":"off"},`+
+		`{"name":"some","type":"telegram","chat_id":"-1002","events":["login-new-origin"],"report":"off"}]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s, err := OpenHostSettings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := eventsOf(t, s, "all"); !slices.Contains(got, EventAutostartAdded) || !slices.Contains(got, EventRootAccessAdded) {
+		t.Errorf("all = %v", got)
+	}
+	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{EventLoginNewOrigin}) {
+		t.Errorf("some = %v", got)
+	}
+}
