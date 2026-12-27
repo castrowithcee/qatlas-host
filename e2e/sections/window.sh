@@ -873,7 +873,7 @@ scenario_tui() {
 	tui_wait '> theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
 	tui_next_choice
-	tui_wait '║ path line' 10
+	tui_wait '│ path line' 10
 	tui_send C-s
 	tui_wait 'The settings are saved.' 10
 	tui_wait 'Settings ▾ ›' 10
@@ -890,9 +890,9 @@ scenario_tui() {
 	tui_wait 'Settings ▾ ›' 10
 	tui_wait '> theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
-	tui_wait '║ path line' 10
+	tui_wait '│ path line' 10
 	tui_prev_choice
-	tui_wait '║ tabs' 10
+	tui_wait '│ tabs' 10
 	tui_send C-s
 	tui_wait 'The settings are saved.' 10
 	tui_wait "$tui_icon_deployment Deployment" 10
