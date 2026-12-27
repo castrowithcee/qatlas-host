@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  Overview Host Security Backups Monitoring[Software]Network Deployment Settings
+  (Recipes)  Routes                                                             
+────────────────────────────────────────────────────────────────────────────────
+╭─ Qatlas Argus ───────────────────────────────────────────────────────────────╮
+│ Installs Qatlas Argus (qargus) for one user, which makes a codebase and its  │
+│ tests visible and runs the tests on this host. Qatlas Host checks the        │
+│ signature of the release. qargus updates itself and sets up its service      │
+│ itself.                                                                      │
+│                                                                              │
+│ Installed and led by Qatlas Host. Removing it removes only the program and   │
+│ manual page Qatlas Host installed. The tool updates itself.                  │
+│                                                                              │
+│ Repository: castrowithcee/qatlas-argus                                       │
+│ User: ben                                                                    │
+│ Program: /home/ben/.local/bin/qargus                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ d remove ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]         
+[ k actions ]                                                                   

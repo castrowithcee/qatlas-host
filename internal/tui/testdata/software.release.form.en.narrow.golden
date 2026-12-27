@@ -1,0 +1,24 @@
+◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+  Overview Host Security Backups Monitoring[Software]Network Deployment Settings
+  (Recipes)  Routes                                                             
+────────────────────────────────────────────────────────────────────────────────
+  Settings of Qatlas Argus                                                      
+                                                                                
+Qatlas Argus is set up with these settings. Saving shows what changes and the   
+exact commands before anything runs.                                            
+                                                                                
+       ╔═══════════════════════════════════════════════════════════════════════╗
+> User ║ the administrator who confirms                                      ▾ ║
+       ╚═══════════════════════════════════════════════════════════════════════╝
+       The program goes to ~/.local/bin of this user and runs with the rights of
+       this user, never of root.                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           

@@ -29,11 +29,16 @@ func (m *Model) recipeLines(r recipeRow, width int) []string {
 	for _, pkg := range slices.Sorted(maps.Keys(r.det.Versions)) {
 		versions = append(versions, pkg+" "+r.det.Versions[pkg])
 	}
+	rel, release := r.rec.Release()
+	if release {
+		m.releaseSource(r, rel, field)
+	}
 	field(textRcpPackages, r.rec.Packages())
 	field(textRcpVersions, versions)
 	field(textRcpFiles, recipeFiles(r.rec, m.sw.found.backend))
 	field(textRcpServices, r.rec.Units())
-	if len(r.rec.Settings) == 0 {
+	// The user is the only setting of a release, named above.
+	if release || len(r.rec.Settings) == 0 {
 		return out
 	}
 	out = append(out, "", m.line(detailIndent, kittui.StyleActive, t.Lookup(textRcpSettings), width))
@@ -49,23 +54,23 @@ func (m *Model) recipeState(r recipeRow) (string, kittui.TextStyle) {
 	_, container := r.rec.Stack()
 	switch {
 	case d.Stale:
-		return t.Lookup(textRcpSayStale), kittui.StyleWarn
+		return t.Lookup(recipeText(r.rec, textRcpSayStale)), kittui.StyleWarn
 	case d.Status == recipe.Missing && !m.installable(r):
 		return t.Lookup(textRcpSayNoSource), kittui.StyleWarn
 	case d.Status == recipe.Missing && container:
 		return t.Lookup(textRcpSayStack, recipe.StackDir(r.rec.Name)), kittui.StyleText
 	case d.Status == recipe.Missing:
-		return t.Lookup(textRcpSayMissing), kittui.StyleText
+		return t.Lookup(recipeText(r.rec, textRcpSayMissing)), kittui.StyleText
 	case d.Status == recipe.Partial:
 		return t.Lookup(textRcpSayPartial), kittui.StyleWarn
 	case d.Status == recipe.Foreign:
-		return t.Lookup(textRcpSayForeign), kittui.StyleText
+		return t.Lookup(recipeText(r.rec, textRcpSayForeign)), kittui.StyleText
 	case d.Status == recipe.TakenOver:
 		return t.Lookup(textRcpSayTakenOver), kittui.StyleText
 	case container:
 		return t.Lookup(textRcpSayStackLed, recipe.StackDir(r.rec.Name)), kittui.StyleText
 	}
-	return t.Lookup(textRcpSayInstalled), kittui.StyleText
+	return t.Lookup(recipeText(r.rec, textRcpSayInstalled)), kittui.StyleText
 }
 
 // settingValue is the value a setting has: a secret never shows one, any other the stored value or its default.
