@@ -93,6 +93,7 @@ func hostDialogCases() []screenCase {
 		{id: "title:title.anoclear", window: true, open: anomaliesOpen("down", "x")},
 		{id: "title:title.anoaccept", window: true, open: anomaliesOpen("down", "down", "down", "M")},
 		{id: "title:title.anocheck", window: true, open: anomaliesOpen("G")},
+		{id: "title:title.anoreaction", window: true, open: anomaliesOpen("e")},
 		{id: "title:title.anofiles", window: true, open: func(t *testing.T, m *Model) {
 			personHost(m)
 			m.hostProps = demoFiles(t)

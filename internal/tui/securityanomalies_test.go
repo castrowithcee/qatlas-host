@@ -27,11 +27,12 @@ func (f *fakeAnomalies) Anomalies(context.Context) (control.HostSecurityResult, 
 
 func demoAnomalies(t *testing.T) *fakeAnomalies {
 	t.Helper()
-	return &fakeAnomalies{fakeHostProposals: demoHostProposals(t), res: control.HostSecurityResult{Anomalies: []control.HostAnomaly{
-		{ID: 3, Time: at(30, 9, 5), Kind: "login-failures", Address: "203.0.113.9", Count: 12},
-		{ID: 2, Time: at(30, 8, 40), Kind: "login-new-origin", User: "ben", Address: "198.51.100.7"},
-		{ID: 1, Time: at(29, 17, 2), Kind: "port-opened", Detail: "tcp/8443"},
-		{ID: 0, Time: at(28, 7, 30), Kind: "login-new-origin", User: "alice", Address: "192.0.2.44", Known: true}}}}
+	return &fakeAnomalies{fakeHostProposals: demoHostProposals(t), res: control.HostSecurityResult{
+		Reaction: &control.HostReactionSetting{BlockSeconds: 3600}, Anomalies: []control.HostAnomaly{
+			{ID: 3, Time: at(30, 9, 5), Kind: "login-failures", Address: "203.0.113.9", Count: 12},
+			{ID: 2, Time: at(30, 8, 40), Kind: "login-new-origin", User: "ben", Address: "198.51.100.7"},
+			{ID: 1, Time: at(29, 17, 2), Kind: "port-opened", Detail: "tcp/8443"},
+			{ID: 0, Time: at(28, 7, 30), Kind: "login-new-origin", User: "alice", Address: "192.0.2.44", Known: true}}}}
 }
 
 func anomaliesModel(t *testing.T, lang i18n.Lang, euid int, h *fakeAnomalies) (*Model, *fakeRoot) {

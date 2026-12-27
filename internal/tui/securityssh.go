@@ -265,6 +265,8 @@ func (m *Model) submitSecurityForm(f *settingsForm, v map[kittui.FieldID]kittui.
 		return m.submitFsProfile(f, v)
 	case formSecurityClear:
 		return m.submitSecurityClear(f, v)
+	case formReaction:
+		return m.submitReaction(f, v)
 	}
 	return m.submitAssessReason(f, v)
 }

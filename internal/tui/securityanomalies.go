@@ -159,9 +159,11 @@ func (m *Model) anomaliesView(width, height int) string {
 		}
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
-	return m.cardsOver(p.list, slices.Concat(m.checkCards(), m.fileCheckCards()), width, height, func(height int) string {
-		note := m.anomalyNotes(width, height-minListRows)
-		view := m.listView(p.list, width, height-len(note), 0)
+	return m.cardsOver(p.list, slices.Concat(m.reactionCards(), m.checkCards(), m.fileCheckCards()), width, height, func(height int) string {
+		// Whether the host acts by itself stays in view; the other notes give way to the list first.
+		reaction := m.reactionLines(width)
+		note := append(reaction, m.anomalyNotes(width, height-minListRows-len(reaction))...)
+		view := m.listView(p.list, width, max(height-len(note), 1), 0)
 		return strings.Join(append([]string{view}, note...), "\n")
 	})
 }
@@ -180,8 +182,8 @@ func (m *Model) anomalyNotes(width, room int) []string {
 		room -= len(block) + 1
 		return append([]string{""}, block...)
 	}
-	// The countermeasures that are not proposed come before the comparison: they are what to do now.
-	if r, ok := m.markedAnomalyRow(); ok && r.suspicion != nil && len(r.suspicion.Gaps) > 0 {
+	// What was done and what is not proposed come first: they are what to look at now.
+	if r, ok := m.markedAnomalyRow(); ok && r.suspicion != nil && len(r.suspicion.Gaps)+len(r.suspicion.Reactions) > 0 {
 		marked, check, files = fits(marked), fits(check), fits(files)
 		explain = fits(explain)
 	} else {

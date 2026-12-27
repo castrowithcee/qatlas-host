@@ -2,7 +2,7 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung                                                       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- als bekannt markieren • Systemdateien prüfen • Suchen • Menü • Neu laden • Beenden • Zurück           Aktionen • Hilfe 
+ als bekannt markieren • Systemdateien prüfen • automatische Reaktion • Suchen • Menü • Zurück         Aktionen • Hilfe 
   ZEIT              WAS GESCHAH                        BENUTZER  VON ODER DETAIL             BEKANNTER ORT              
   ────────────────────────────────────────────────────────────────────────────────────────────────────────              
 > 2026-10-30 09:45  geänderte Systemdateien                      /etc (2 Dateien)                                       
@@ -30,7 +30,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+  Automatische Reaktion: aus.                                                                                           
                                                                                                                         
   geänderte Systemdateien: /etc (2 Dateien)                                                                             
                                                                                                                         

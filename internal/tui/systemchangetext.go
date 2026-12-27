@@ -26,6 +26,7 @@ const (
 	textJrnUndone      kittui.TextID = "journal.undone"
 	textJrnNotRestored kittui.TextID = "journal.notrestored"
 	textUndoPossible   kittui.TextID = "journal.undopossible"
+	textJrnAutomatic   kittui.TextID = "journal.automatic"
 	textJournalUndo    kittui.TextID = "journal.undo"
 	textNoUndoUndone   kittui.TextID = "journal.noundo.undone"
 	textNoUndoFailed   kittui.TextID = "journal.noundo.failed"
@@ -79,6 +80,7 @@ func changesEnglish() map[kittui.TextID]string {
 		textJrnUndone:      "undone",
 		textJrnNotRestored: "failed, not reverted",
 		textUndoPossible:   "possible",
+		textJrnAutomatic:   "Qatlas Host itself",
 		textJournalUndo:    "Undo: %s",
 		textNoUndoUndone:   "This change was undone already.",
 		textNoUndoFailed:   "This change did not stand, so there is nothing to undo.",
@@ -132,6 +134,7 @@ func changesGerman() map[kittui.TextID]string {
 		textJrnUndone:      "rückgängig gemacht",
 		textJrnNotRestored: "fehlgeschlagen, nicht zurückgenommen",
 		textUndoPossible:   "möglich",
+		textJrnAutomatic:   "Qatlas Host selbst",
 		textJournalUndo:    "Rückgängig: %s",
 		textNoUndoUndone:   "Diese Änderung wurde schon rückgängig gemacht.",
 		textNoUndoFailed:   "Diese Änderung ist nicht wirksam geworden, es gibt nichts rückgängig zu machen.",

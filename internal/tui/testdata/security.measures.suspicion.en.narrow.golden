@@ -16,9 +16,9 @@
   TIME              WHAT HAPPENED           USER    FROM OR DETAIL  KNOWN PLACE 
   ───────────────────────────────────────────────────────────────────────────── 
   2026-10-30 09:30  BREAK-IN SUSPECTED      deploy  203.0.113.9 (…             ▐
-                    proposal                        Lock the acco…             ▕
-                    proposal                        End the sessi…             ▕
-                                                                                
-  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports,    
-  services and cron jobs every few minutes and compares the program files once a
-  day.                                                                          
+                    proposal                        Lock the acco…             ▐
+                    proposal                        End the sessi…             ▐
+  2026-10-30 09:40  new service or timer    root    /etc/systemd/…             ▕
+  2026-10-30 03:00  program changed                 /usr/bin/demo…             ▕
+  2026-10-29 11:00  new cron job            ben     /etc/cron.d/d…             ▕
+  Automatic reaction: off.                                                      

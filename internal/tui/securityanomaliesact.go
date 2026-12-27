@@ -54,6 +54,10 @@ func (m *Model) anomalyHints() []kittui.Hint {
 	if p.res.FileCheck != nil {
 		out = append(out, kittui.Hint{Action: actFileCheck, Label: textKeyFileCheck, Priority: 2})
 	}
+	// Last, so that a narrow button row drops it before the actions on what was found.
+	if p.res.Reaction != nil {
+		out = append(out, kittui.Hint{Action: actEdit, Label: textKeyReaction, Priority: 1})
+	}
 	return out
 }
 
@@ -72,6 +76,8 @@ func (m *Model) anomalyAction(id kittui.ActionID) func() tea.Cmd {
 			return m.askMeasures
 		case actRecipeInstall:
 			return m.askBanTool
+		case actEdit:
+			return m.openReactionForm
 		}
 		if id == actFileCheck {
 			return m.askFileCheck

@@ -11,15 +11,17 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// anomalyRow is one row of the page; exactly one of suspicion, finding, program, anomaly, measure, files, file and more is
-// set.
+// anomalyRow is one row of the page; exactly one of suspicion, finding, program, anomaly, measure, reaction, files, file
+// and more is set.
 type anomalyRow struct {
 	suspicion *control.HostSuspicion
 	// measure is a proposal for the suspicion of.
 	measure *control.HostCountermeasure
-	of      *control.HostSuspicion
-	finding *control.HostTraceFinding
-	program *control.HostProgramFinding
+	// reaction is a change Qatlas Host made by itself for the suspicion of.
+	reaction *control.HostReaction
+	of       *control.HostSuspicion
+	finding  *control.HostTraceFinding
+	program  *control.HostProgramFinding
 	// files is a group of changed system files, file one of them, more the number that are not named.
 	files   *control.HostFileGroup
 	file    *control.HostFileChange
@@ -45,6 +47,9 @@ func (m *Model) setAnomalyRows() {
 	for i := range p.res.Suspicions {
 		s := &p.res.Suspicions[i]
 		add(rowID("s", s.ID), anomalyRow{suspicion: s})
+		for j := range s.Reactions {
+			add(kittui.ItemID("x:"+strconv.FormatInt(s.ID, 10)+":"+strconv.Itoa(j)), anomalyRow{reaction: &s.Reactions[j], of: s})
+		}
 		for j := range s.Proposals {
 			add(kittui.ItemID("m:"+s.Proposals[j].ID), anomalyRow{measure: &s.Proposals[j], of: s})
 		}
@@ -89,6 +94,8 @@ func (m *Model) anomalyCells(r anomalyRow) []string {
 	switch {
 	case r.measure != nil:
 		return m.measureCells(*r.measure)
+	case r.reaction != nil:
+		return m.reactionCells(*r.reaction)
 	case r.suspicion != nil:
 		s := r.suspicion
 		return []string{stamp(s.Time), t.Lookup(textAnoSuspicion), s.User, s.Address + " " + m.suspicionReason(*s), ""}
@@ -186,7 +193,11 @@ func (m *Model) markedAnomalyLines(width int) []string {
 	}
 	lines := m.wrapped(detailMargin, kittui.StyleText, kittui.Escape(words+": "+c[3]), width)
 	if r.suspicion != nil {
+		lines = append(lines, m.reactedLines(r.suspicion.Reactions, width)...)
 		lines = append(lines, m.gapLines(*r.suspicion, width)...)
+	}
+	if next := r.reaction; next != nil && m.reactionNext(*next) != "" {
+		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, kittui.Escape(m.reactionNext(*next)), width)...)
 	}
 	return lines
 }

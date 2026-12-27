@@ -32,6 +32,7 @@ type journalEntry struct {
 	Reversible   bool     `json:"reversible"`
 	SudoUID      int      `json:"sudo_uid"`
 	Station      string   `json:"station"`
+	Automatic    bool     `json:"automatic"`
 	UndoSentence string   `json:"undo_sentence"`
 	UndoCommands []string `json:"undo_commands"`
 	// NotRestored marks a change that did not succeed and was not taken back; SecondAttemptAt is empty once no
@@ -124,6 +125,9 @@ func (m *Model) fillJournal() {
 		who := m.uidName(e.SudoUID)
 		if e.Station != "" {
 			who = t.Lookup(textPropFromStation, e.Station)
+		}
+		if e.Automatic {
+			who = t.Lookup(textJrnAutomatic)
 		}
 		result := m.journalResult(e.Result)
 		if e.NotRestored {

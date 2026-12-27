@@ -4,7 +4,7 @@ keywords: [Änderungen, Journal, rückgängig, Verlauf]
 ---
 # Änderungen
 
-Die Liste zeigt die letzten Änderungen des Hosts aus seinem Journal, die neueste zuerst: Zeit, wer sie gemacht hat, die Änderung in einem Satz, das Ergebnis und ob ein Rückgängigmachen möglich ist. Darunter zeigt der markierte Eintrag sein Rückgängigmachen als Satz und die genauen Befehle.
+Die Liste zeigt die letzten Änderungen des Hosts aus seinem Journal, die neueste zuerst: Zeit, wer sie gemacht hat („Qatlas Host selbst“ bei einer Änderung der automatischen Reaktion, siehe Sicherheit > Auffälligkeiten), die Änderung in einem Satz, das Ergebnis und ob ein Rückgängigmachen möglich ist. Darunter zeigt der markierte Eintrag sein Rückgängigmachen als Satz und die genauen Befehle.
 
 - {up} und {down} markieren einen Eintrag, {search} filtert die Liste.
 - {enter} fragt, ob die markierte Änderung rückgängig gemacht wird. Die Frage zeigt die Befehle, {yes} führt sie mit sudo aus und {no} verwirft das Rückgängigmachen.
