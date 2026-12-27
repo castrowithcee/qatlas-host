@@ -1,10 +1,13 @@
 package service_test
 
 import (
+	"context"
 	"slices"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 func TestStackActionsMarkAndClearStopped(t *testing.T) {
@@ -84,4 +87,36 @@ func TestStoppedStackRefusesManualDeploy(t *testing.T) {
 		t.Fatal(err)
 	}
 	waitRun(t, h, dr.ID)
+}
+
+// networklessDeployer is a fakeDeployer whose stacks lost their network.
+type networklessDeployer struct{ *fakeDeployer }
+
+func (networklessDeployer) MissingContainers(context.Context, stacks.Stack, *engine.Log) (bool, error) {
+	return false, nil
+}
+func (networklessDeployer) Create(context.Context, stacks.Stack, *engine.Log) error { return nil }
+func (networklessDeployer) NetworkGone(context.Context, stacks.Stack, *engine.Log) (bool, error) {
+	return true, nil
+}
+func (d networklessDeployer) Recreate(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+	return d.Start(ctx, st, log)
+}
+
+func TestStartOfAStackWithoutItsNetworkNeedsRecreate(t *testing.T) {
+	h := bound(t, networklessDeployer{&fakeDeployer{}})
+	if err := h.call(control.StackStopCommand, control.StackActionArgs{Stack: "plain-stack"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	wantCode(t, h.call(control.StackStartCommand, control.StackActionArgs{Stack: "plain-stack"}, nil), control.CodeStartRecreates)
+	if stackStatus(t, h, "plain-stack").Stopped == nil {
+		t.Fatal("the refused start cleared the mark")
+	}
+	wantCode(t, h.call(control.StackRestartCommand, control.StackActionArgs{Stack: "plain-stack", Recreate: true}, nil), control.CodeInvalid)
+	if err := h.call(control.StackStartCommand, control.StackActionArgs{Stack: "plain-stack", Recreate: true}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if stackStatus(t, h, "plain-stack").Stopped != nil {
+		t.Fatal("the start kept the mark")
+	}
 }
