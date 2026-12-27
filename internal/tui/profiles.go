@@ -123,17 +123,12 @@ func (m *Model) profileLines(width int) []string {
 	}
 	out = append(out, "", m.heading(textProfileWanted, width))
 	switch {
-	case p.problem != "":
-		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textProfileProblem, p.problem), width)...)
-	case len(p.eff.Blocks) == 0:
+	case p.problem == "" && len(p.eff.Blocks) == 0:
 		out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textProfileEmpty), width)...)
 	}
 	for _, b := range p.eff.Blocks {
 		out = append(out, m.line(detailIndent, kittui.StyleText, t.Lookup(textProfileBlock, b.Block, m.layerLabel(b.Layer), profileValue(b.Value)), width))
 		out = append(out, m.driftLines(b.Block, width)...)
-	}
-	if p.driftErr != "" {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textDriftNoAnswer, p.driftErr), width)...)
 	}
 	out = append(out, "")
 	return append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textProfileNote), width)...)

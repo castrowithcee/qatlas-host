@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Where another tool leads the firewall (nftables, iptables or Plesk), the Firewall page shows its rules next to the
@@ -65,17 +66,28 @@ func (m *Model) takeoverLines(width int) []string {
 		}
 		return out
 	})
-	for _, p := range tk.Problems {
-		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textFwTakeUnclear, p), width)...)
-	}
-	if !tk.Ready() {
-		return append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textFwTakeAbort), width)...)
-	}
-	lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwTakeHow, m.kindLabel(tk.Kind), m.kindLabel(tk.Kind), m.kindLabel(tk.Kind), takeoverRevertAfter), width)...)
-	if tk.Kind == hostfirewall.TakeoverPlesk {
-		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textFwTakePlesk), width)...)
-	}
 	return lines
+}
+
+// takeoverCards say that the firewall of another tool can be taken over, or what stops it.
+func (m *Model) takeoverCards() []tuiparts.Card {
+	tk, t := m.sec.fw.take, m.text
+	if tk == nil {
+		return nil
+	}
+	label := m.kindLabel(tk.Kind)
+	if !tk.Ready() {
+		text := t.Lookup(textFwTakeAbort)
+		for _, p := range tk.Problems {
+			text += "\n" + p
+		}
+		return []tuiparts.Card{{ID: "fw.takeover", Kind: kittui.NoticeWarning, Title: t.Lookup(textCardTakeAbort, label), Text: text}}
+	}
+	text := t.Lookup(textFwTakeHow, label, label, takeoverRevertAfter)
+	if tk.Kind == hostfirewall.TakeoverPlesk {
+		text += "\n" + t.Lookup(textFwTakePlesk)
+	}
+	return []tuiparts.Card{{ID: "fw.takeover", Kind: kittui.NoticeInfo, Title: t.Lookup(textCardTake, label), Text: text, Button: pageButton(actAdd, textKeyFwTakeover)}}
 }
 
 // takeoverRule is one rule of the other firewall and what it becomes.

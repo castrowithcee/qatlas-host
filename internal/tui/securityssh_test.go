@@ -120,11 +120,12 @@ func TestSSHPortWithoutUFWWarnsAndOnlyMovesSSH(t *testing.T) {
 	}
 }
 
-func TestSSHPortWaitingShowsTimeAndCommandAndConfirmsWithTheOverview(t *testing.T) {
+func TestSSHPortWaitingShowsTheTimeAndTheWayAndConfirmsWithTheOverview(t *testing.T) {
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
 	m, f := sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
 	s := flat(m.render())
-	for _, w := range []string{"change waits for confirmation", "Time left: 7 min left", "sudo qhost host confirm " + revertID, "confirm port change", "ssh -p 40222"} {
+	for _, w := range []string{"change waits for confirmation", "Deadline: 7 min left.", "The move of SSH to port 40222 waits for your confirmation.",
+		"Open a new SSH login through port 40222, start Qatlas Host there", "confirm port change (n)", "firewall of your provider"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("page lacks %q:\n%s", w, s)
 		}
@@ -142,7 +143,7 @@ func TestSSHPortWaitingShowsTimeAndCommandAndConfirmsWithTheOverview(t *testing.
 func TestSSHPortFinishIsOfferedOnlyAfterTheConfirmationFromTheNewPort(t *testing.T) {
 	// No order is left and the login came in on 40222: confirmed.
 	m, f := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 40222), nil)
-	if s := flat(m.render()); !strings.Contains(s, "finish port change") || !strings.Contains(s, "Step 4") {
+	if s := flat(m.render()); !strings.Contains(s, "finish port change") || !strings.Contains(s, "The new port 40222 works and the change is confirmed.") {
 		t.Fatalf("finish not offered:\n%s", s)
 	}
 	send(m, "n")
@@ -181,7 +182,7 @@ func TestSSHPortWaitsOnlyForTheChangeOfSSHPort(t *testing.T) {
 	// The deadline of the change of ssh.port passed: the page names its port and asks for no confirmation.
 	orders = []roothelper.OpenOrder{{ID: revertID, Made: testNow.Add(-11 * time.Minute), At: testNow.Add(-time.Minute)}}
 	m, _ = sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
-	if s := flat(m.render()); !strings.Contains(s, "being taken back now") || !strings.Contains(s, "ssh -p 40222") {
+	if s := flat(m.render()); !strings.Contains(s, "The move of SSH to port 40222 is being taken back.") {
 		t.Fatalf("no late note with the port of the change:\n%s", s)
 	}
 	send(m, "n")

@@ -3,20 +3,20 @@
   Users ╔═ Change the host ════════════════════════════════════════ × ═╗rvices  
 ────────║ ⚠ Install all available updates, as listed below?            ║────────
         ║                                                              ║ • help 
-  Automa║ The updates are installed now. This can take several         ║.       
-  Packag║ minutes, and the previous versions are not kept, so it       ║        
-  Restar║ cannot be undone. Programs that are updated may restart.     ║        
-        ║ Some updates only take effect after the host restarts, and   ║        
-  PACKAG║ this page says so afterwards. Packages that are held back    ║        
-  ──────║ stay as they are. The output of the package manager shows    ║        
-> libdem║ here while it runs. If another update is running, it waits   ║        
-  demo-t║ up to 10 minutes for it to finish.                           ║        
-  demo-s║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
-        ║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
-        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-        ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
-        ║   Dpkg::Options::=--force-confdef -o                         ║        
-        ║   Dpkg::Options::=--force-confold upgrade                    ║        
+╭───────║ The updates are installed now. This can take several         ║───────╮
+│   ▾ ⚠ ║ minutes, and the previous versions are not kept, so it       ║       │
+│     1 ║ cannot be undone. Programs that are updated may restart.     ║rsions │
+│     ke║ Some updates only take effect after the host restarts, and   ║       │
+│     [ ║ this page says so afterwards. Packages that are held back    ║       │
+╰───────║ stay as they are. The output of the package manager shows    ║───────╯
+  Automa║ here while it runs. If another update is running, it waits   ║.       
+  Packag║ up to 10 minutes for it to finish.                           ║        
+        ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
+  PACKAG║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
+  ──────║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+> libdem║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
+  demo-t║   Dpkg::Options::=--force-confdef -o                         ║        
+  demo-s║   Dpkg::Options::=--force-confold upgrade                    ║        
         ║                                                              ║        
         ║                               > cancel <  [!yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        

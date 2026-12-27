@@ -3,16 +3,16 @@
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                          
 ────────────────────────────────────────────────────────────────────────────────
  Ziel hinzufügen • Schlüssel verwahren • prüfen • Zurück       Aktionen • Hilfe 
-                                                                                
-  Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.            
+╭──────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Kopien von Schlüsseln fehlen.                                          │
+│     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.       │
+│     [ Schlüssel verwahren (v) ]                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
   NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG             
   ─────────────────────────────────────────────────────────────────             
 > disk     Ordner  restic    /mnt/backup/restic           keine                 
   offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort              
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 

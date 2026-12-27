@@ -6,17 +6,18 @@
  log • clear settings • check registries • update rules • backup • compose • set secret • back           actions • help 
   mail-relay                                                                                                           ▐
                                                                                                                        ▐
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
+│   ▾ ⚠ Stopped outside Qatlas Host                                                                                   │▐
+│     stopped outside Qatlas Host since 10-29 16:40                                                                   │▐
+│     mail-relay-relay-1                                                                                              │▐
+│     spool (removed)                                                                                                 │▐
+│     The stack stays off: commits, the maintenance window and updates leave it out. s in Deployment > Stacks starts  │▐
+│     it and lifts the mark.                                                                                          │▐
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
   mode      manual                                                                                                     ▐
   state     stopped outside 10-29 16:40                                                                                ▐
   findings  none                                                                                                       ▐
                                                                                                                        ▐
-╭─ Stopped outside Qatlas Host ───────────────────────────────────────────────────────────────────────────────────────╮▐
-│ stopped outside Qatlas Host since 10-29 16:40                                                                       │▐
-│ mail-relay-relay-1                                                                                                  │▐
-│ spool (removed)                                                                                                     │▐
-│ The stack stays off: commits, the maintenance window and updates leave it out. s in Deployment > Stacks starts it   │▐
-│ and lifts the mark.                                                                                                 │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Image versions ────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ RELAY_VERSION  example/relay                                                                                        │▐
 │   3.1  up to date                                                                                                   │▐
@@ -40,8 +41,7 @@
 ╭─ Backups ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ No backups.                                                                                                         │▐
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Last runs ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ succeeded  10-28 03:10  poll  31s                                                                                   │▐
+╭─ Last runs ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
+│ succeeded  10-28 03:10  poll  31s                                                                                   │▕
 │   20261028T031000Z-0000000e                                                                                         │▕
 │   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                                           │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕

@@ -3,9 +3,12 @@
    Übersicht  (Vorschläge (3))                                                  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • filtern • Details • Suchen • Zurück    Aktionen • Hilfe 
-  Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no 
-  answer                                                                        
-                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Nicht jeder Dienst liefert seine Vorschläge.                           │
+│     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge       │
+│     fehlen: no answer                                                        │
+│     [ Neu laden (R) ]                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
       BEREICH              ART         VON  BEGRÜNDUNG    LÄUFT AB    ZUSTAND   
       ───────────────────────────────────────────────────────────────────────── 
 > [ ] Host                 Host-Ände…  ada  -             11-13 09:…  offen     
@@ -13,9 +16,6 @@
   [ ] Host                 Host-Ände…  ben  Cleo needs …  11-13 16:…  offen     
   [ ] Host                 Host-Ände…  ada  -             11-12 12:…  angewend… 
   [ ] Host                 Host-Ände…  ben  -             11-11 08:…  abgelehnt 
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -116,7 +116,7 @@ func (m *Model) resourceName(k resourcealert.Kind) string { return m.text.Lookup
 // fillResources builds the list from the settings read last, keeping cursor and search of the list before it.
 func (m *Model) fillResources() {
 	p, t := &m.sys.res, m.text
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColResource}, {Title: textColResWarning, Right: true}, {Title: textColResCritical, Right: true},
 		{Title: textColResHold, Right: true}}, Keys: listKeys(), Search: kittui.SearchByKey, Empty: textResEmpty}, m.keys.Page(onResources), t)
 	if err == nil {

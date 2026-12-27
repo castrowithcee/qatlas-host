@@ -151,7 +151,7 @@ func TestSectionsHaveAHeadingEach(t *testing.T) {
 
 func TestUnreachableInstanceIsANoteWithItsEngine(t *testing.T) {
 	screen := newTestModel(t, i18n.English, twoEnginesDown(), wideWidth, 30).render()
-	if !strings.Contains(screen, "Engine rootless:bob") || !strings.Contains(flat(screen), "engine rootless:bob was not checked: its deploy service is not running") {
+	if !strings.Contains(screen, "Engine rootless:bob") || !strings.Contains(flat(screen), "Engine rootless:bob: its deploy service is not running.") {
 		t.Fatalf("no note for the engine that was not asked:\n%s", screen)
 	}
 }

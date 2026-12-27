@@ -3,13 +3,13 @@
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  create administrator • setup file • menu • reload • quit • back                                         actions • help 
-╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Administrator with SSH key: open                                                                                     │
-│ Login with the key tested: open                                                                                      │
-│ SSH: keys only, no login as root: open                                                                               │
-│ Password of root locked: open                                                                                        │
-│ SSH port (optional): 22                                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ First setup ───────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Administrator with SSH key: open                                                                                    │ 
+│ Login with the key tested: open                                                                                     │ 
+│ SSH: keys only, no login as root: open                                                                              │ 
+│ Password of root locked: open                                                                                       │ 
+│ SSH port (optional): 22                                                                                             │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
   Next step                                                                                                             
                                                                                                                         

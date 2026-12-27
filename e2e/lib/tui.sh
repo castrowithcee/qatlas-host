@@ -446,6 +446,15 @@ tui_click() {
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 }
 
+# tui_pointer reports the mouse event $1 (SGR button code, 2 is the right button, 35 a motion without a button) at
+# the first cell of the text $2 on the screen.
+tui_pointer() {
+	cell=$(tui_screen | LC_ALL=C awk -v t="$2" 'i = index($0, t) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR; exit }')
+	[ -n "$cell" ] || fail "cannot point at '$2', it is not on the screen: $(tui_screen)"
+	set -- "$1" $cell
+	tui_send -l "$(printf '\033[<%d;%d;%dM' "$1" "$2" "$3")"
+}
+
 # tui_click_last clicks the word $1 at the end of the lowest line that ends with it, such as the main button of the
 # save bar. A button with a colour has no brackets.
 tui_click_last() {

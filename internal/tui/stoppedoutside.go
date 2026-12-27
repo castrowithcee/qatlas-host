@@ -55,35 +55,6 @@ func outsideSince(t kittui.Translator, o *control.OutsideStopInfo, loc *time.Loc
 	return t.Lookup(id, o.Since.In(loc).Format(lastRunLayout))
 }
 
-// stoppedOutsideSection is the mark of containers stopped or removed outside qhost: since when, which, and how to
-// bring them back.
-func (m *Model) stoppedOutsideSection(r stackRow, width int) []string {
-	o := r.outside
-	if o == nil {
-		return nil
-	}
-	t := m.text
-	hint := textStoppedOutsideRest
-	if o.Whole {
-		hint = textStoppedOutsideHint
-	}
-	return m.framed(t.Lookup(textDetailStoppedOutside), "", width, 0, func(width int) []string {
-		lines := m.wrapped(detailIndent, kittui.StyleWarn, outsideSince(t, o, m.loc), width)
-		for _, c := range o.Containers {
-			name := c.Name
-			if name == "" {
-				name = c.Service
-			}
-			name = kittui.Escape(name)
-			if c.Removed {
-				name = t.Lookup(textStoppedOutsideRemoved, name)
-			}
-			lines = append(lines, m.line(detailIndent, kittui.StyleText, name, width))
-		}
-		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(hint), width)...)
-	})
-}
-
 // outsideHints are the lines of the overview about stacks with containers stopped outside qhost. They are a notice
 // and count in no finding.
 func (m *Model) outsideHints(rows []stackRow) []ovLine {

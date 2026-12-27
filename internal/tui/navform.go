@@ -252,6 +252,8 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 	res := m.mouseMap.Handle(msg) // once for each event: a second time would make a click a double one
 	switch {
+	case m.win.menu != nil || res.Menu:
+		return m.menuMouse(res)
 	case m.usageBarClick(res):
 		return m.openUsagePage(res.Item)
 	case m.navOpen():

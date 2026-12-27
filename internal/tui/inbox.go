@@ -58,7 +58,7 @@ func (m *Model) newInboxList(text kittui.Translator) (*kittui.List, error) {
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColArea}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true},
 		{Title: textColExpires}, {Title: textColState, Tone: tone}},
 		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textInboxEmpty}, m.keys.Page(onInbox), text)
@@ -223,7 +223,7 @@ func (m *Model) silentServices() []string {
 	t := m.text
 	var out []string
 	if err := m.sys.prop.err; err != nil {
-		out = append(out, t.Lookup(textInboxHostDown, m.hostProposalError(err, textHostPropFailed)))
+		out = append(out, t.Lookup(textInboxHostDown, m.hostCause(err)))
 	}
 	if !m.deployShown() || m.notSetUp {
 		return out
@@ -249,19 +249,15 @@ func (m *Model) inboxView(width, height int) string {
 	if m.pv.open {
 		return m.proposalDetailView(width, height)
 	}
-	var head []string
-	for _, s := range m.silentServices() {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, s, width)...)
-	}
-	if len(m.inbox.all) == 0 && m.inboxPending() {
-		return strings.Join(append(head, m.line(detailMargin, kittui.StyleHint, m.text.Lookup(textPropLoading), width)), "\n")
-	}
-	if len(head) > 0 {
-		head = append(head, "")
-	}
-	head = append(head, m.tickedHead(width)...)
-	head = head[:min(len(head), max(height-minListRows, 0))]
-	return strings.Join(append(head, m.listView(m.inbox.list, width, max(height-len(head), 1), len(head))), "\n")
+	return m.cardsOver(m.inbox.list, m.inboxCards(), width, height, func(height int) string {
+		if len(m.inbox.all) == 0 && m.inboxPending() {
+			return m.line(detailMargin, kittui.StyleHint, m.text.Lookup(textPropLoading), width)
+		}
+		var head []string
+		head = append(head, m.tickedHead(width)...)
+		head = head[:min(len(head), max(height-minListRows, 0))]
+		return strings.Join(append(head, m.listView(m.inbox.list, width, max(height-len(head), 1), len(head))), "\n")
+	})
 }
 
 // selectedInbox is the row under the cursor.

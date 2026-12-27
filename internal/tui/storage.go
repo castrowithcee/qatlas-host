@@ -85,7 +85,7 @@ func (m *Model) storageReader() func() (any, error) {
 }
 
 func newStorageList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColStorageService}, {Title: textColName},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColStorageService}, {Title: textColName},
 		{Title: textColSize, Right: true}, {Title: textColOldest, Optional: true}, {Title: textColRetention, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStorageEmpty, ClickOpens: true}, keys, text)
 	if err == nil {
@@ -195,17 +195,6 @@ func (m *Model) showStore(service string, st control.StorageInfo) {
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleStorageEntry), dialog: dialog,
 		on: map[kittui.ActionID]func() tea.Cmd{actStorageClean: func() tea.Cmd { cmd, _ := m.storageAction(actStorageClean); return cmd }}}
-}
-
-// storageHead names the services that could not be read.
-func (m *Model) storageHead(width int) []string {
-	var lines []string
-	for _, r := range m.set.stores {
-		if r.err != nil {
-			lines = append(lines, m.wrapped(2, kittui.StyleWarn, m.text.Lookup(textStorageUnread, m.serviceLabel(r.service), m.serviceText(r.err)), width)...)
-		}
-	}
-	return lines
 }
 
 // storageReady reports whether the page has read its stores, so that cleaning up is offered.

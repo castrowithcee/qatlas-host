@@ -3,20 +3,20 @@
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
                                                                Aktionen • Hilfe 
-  Automa╔═ Host ändern ════════════════════════════════════════════ × ═╗.       
-  Paketl║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║        
-  Neusta║                                                              ║        
-        ║ Die Paketverwaltung fragt die Paketquellen über das          ║        
-  PAKET ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║        
-  ──────║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║────    
-> libdem║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║        
-  demo-t║ Minuten darauf.                                              ║        
-  demo-s║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║eilt    
-        ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [!ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
+╭───────╔═ Host ändern ════════════════════════════════════════════ × ═╗───────╮
+│   ▾ ⚠ ║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║       │
+│     1 ║                                                              ║       │
+│     Ve║ Die Paketverwaltung fragt die Paketquellen über das          ║       │
+│     [ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║       │
+╰───────║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║───────╯
+  Automa║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║.       
+  Paketl║ Minuten darauf.                                              ║        
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+  PAKET ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+  ──────║                                                              ║────    
+> libdem║                              > abbrechen <  [!ja, mit sudo ] ║        
+  demo-t╚══════════════════════════════════════════════════════════════╝        
+  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt    
                                                                                 
                                                                                 
                                                                                 

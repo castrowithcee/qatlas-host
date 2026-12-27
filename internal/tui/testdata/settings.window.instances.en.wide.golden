@@ -3,13 +3,16 @@
 > Stacks Changes Runs Containers Proposals | Credentials(Maintenance window)Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  own window • instance • previous page • next page • follow host • menu • reload • quit • back           actions • help 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ The maintenance window has a warning.                                                                          │
+│     Warning: the host window file is damaged; the default window applies                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Instance: system                                                                                                      
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────── host window ─╮
 │ days: sun                                                                                                            │
 │ start: 03:00, duration: 2h, time zone: UTC                                                                           │
 │ maintenance window closed                                                                                            │
 │ next opening: Sat 2026-10-31 03:00                                                                                   │
-│ Warning: the host window file is damaged; the default window applies                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ rootless:alice ──────────────────────────────────────────────────────────────────────────────────────── own window ─╮
 │ days: mon,thu                                                                                                        │
@@ -19,9 +22,6 @@
 │ last work began: Tue 2026-10-27 04:30                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
     The host window follows the Deployment place of the schedule. Change it on the Schedule page.                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

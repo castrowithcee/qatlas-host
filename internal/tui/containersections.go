@@ -266,9 +266,7 @@ func (m *Model) ctSectionsView(width, height int) string {
 	need, keep := make([]int, len(secs)), make([]int, len(secs))
 	notes := make([][]string, len(secs))
 	for i, s := range secs {
-		if s.reason != "" {
-			notes[i] = m.wrapped(0, kittui.StyleWarn, t.Lookup(textEngineNotChecked, s.engine, s.reason), inner)
-		}
+
 		if s.readOnly {
 			notes[i] = append(notes[i], m.wrapped(0, kittui.StyleHint, t.Lookup(textCtReadOnlyNote), inner)...)
 		}

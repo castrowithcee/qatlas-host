@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // SSH from outside, on the page SSH: where the host is part of the VPN, the page shows whether everyone or only the
@@ -76,12 +77,11 @@ func (m *Model) sshVPNLines(width int) []string {
 		return nil
 	}
 	state, body, style, args := textSecVPNStUnknown, textSecVPNUnknown, kittui.StyleHint, []any(nil)
-	unfinished := p.closeUnfinished && m.closeOrder() != nil
 	switch {
-	case unfinished:
-		state, body, style, args = textSecUnfinished, textUnfinishedNotice, kittui.StyleWarn, []any{m.closeOrder().At.In(m.loc).Format(lastRunLayout)}
-	case m.sshVPNClosed() && m.closeOrder() != nil:
-		state, body, style, args = textSecVPNStWaiting, textSecVPNWaiting, kittui.StyleWarn, []any{p.closeID}
+	case m.closeOrder() != nil && p.closeUnfinished:
+		state, body = textSecUnfinished, ""
+	case m.closeOrder() != nil && m.sshVPNClosed():
+		state, body = textSecVPNStWaiting, ""
 	case m.sshVPNClosed():
 		state, body, style = textSecVPNStVPN, textSecVPNClosed, kittui.StyleText
 	case p.external == string(hostchange.SSHExternalEveryone):
@@ -90,20 +90,31 @@ func (m *Model) sshVPNLines(width int) []string {
 	lines := m.framed(t.Lookup(textSecVPNTitle), t.Lookup(state), width, 0, func(w int) []string {
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textSecVPNNetwork, p.network), w)
 	})
-	hint := func(text string, style kittui.TextStyle) {
-		lines = append(append(lines, ""), m.wrapped(detailMargin, style, text, width)...)
+	if body == "" { // a card says it
+		return lines
 	}
-	if o := m.closeOrder(); o != nil && m.sshVPNClosed() && !unfinished {
-		if left := m.revertLeft(*o); left == "" {
-			hint(t.Lookup(textSecPortLate), kittui.StyleWarn)
-		} else {
-			hint(t.Lookup(textSecPortLeft, left), kittui.StyleWarn)
-		}
-		hint(t.Lookup(body, args...), style)
-	} else {
-		hint(t.Lookup(body, args...), style)
+	return append(append(lines, ""), m.wrapped(detailMargin, style, t.Lookup(body, args...), width)...)
+}
+
+// sshVPNCards is the closing of SSH that waits for its confirmation or did not finish.
+func (m *Model) sshVPNCards() []tuiparts.Card {
+	t, p, o := m.text, m.sec.port, m.closeOrder()
+	if p.network == "" || o == nil {
+		return nil
 	}
-	return lines
+	card := tuiparts.Card{ID: "ssh.vpn", Kind: kittui.NoticeWarning}
+	left := m.revertLeft(*o)
+	switch {
+	case p.closeUnfinished:
+		card.Kind, card.Title, card.Text = kittui.NoticeError, t.Lookup(textCardVPNBad), m.unfinishedText(o.At)
+	case !m.sshVPNClosed():
+		return nil
+	case left == "":
+		card.Title, card.Text = t.Lookup(textCardVPNLate), t.Lookup(textCardVPNLateDo)
+	default:
+		card.Title, card.Text = t.Lookup(textCardVPNWait), t.Lookup(textSecPortLeft, left)+"\n"+t.Lookup(textCardVPNWaitDo)
+	}
+	return []tuiparts.Card{card}
 }
 
 // sshPageLines are the sections of the page below the settings: the port and, on a host with a VPN, who reaches SSH.

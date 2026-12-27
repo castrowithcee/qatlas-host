@@ -3,8 +3,12 @@
   Stacks(Changes)Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
  commit • all ready • folder • back      actions • help 
-  The changes of /srv/local-example could not be read:  
-  cannot open the repository                            
+╭──────────────────────────────────────────────────────╮
+│   ▾ ✗ Not every folder gives its changes.            │
+│     The changes of /srv/local-example could not be   │
+│     read: cannot open the repository                 │
+│     [ reload (R) ]                                   │
+╰──────────────────────────────────────────────────────╯
       STACK                FILES  STATE                 
       ─────────────────────────────────────────         
   [ ] ▸ demo-stack         2      ready                 
@@ -12,10 +16,6 @@
   [ ] ▸ shop, shop-worker  1      ready                 
 > [ ] ▸ wiki               1      run under way         
   [ ] ▸ Other files        1      ready                 
-                                                        
-                                                        
-                                                        
-                                                        
 ╭─ wiki ─────────────────────────────── run under way ─╮
 │ /srv/stacks-example                                  │
 │ invented detail of run-active                        │

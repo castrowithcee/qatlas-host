@@ -23,7 +23,7 @@ func TestDetailWithoutRootShowsDataAndSaysTheChangelogNeedsRoot(t *testing.T) {
 	m := newTestModel(t, i18n.English, noRootBackend(), wideWidth, 47)
 	send(m, "enter")
 	screen := m.render()
-	for _, want := range []string{"this needs root: quit and run sudo qhost", "20261030T140100Z-0123abcd", "12.0 MiB",
+	for _, want := range []string{"Only root can read this, so this page cannot show it.", "20261030T140100Z-0123abcd", "12.0 MiB",
 		"1.4.2 -> 1.5.0"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("%q missing:\n%s", want, screen)

@@ -23,7 +23,7 @@ func (m *Model) windowLines(width, height int) []string {
 		}
 		lines = append(lines, m.framed(title, m.originText(w.res.Origin), width, 0, func(width int) []string {
 			if w.err != nil {
-				return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(w.err), width)
+				return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textCardNotRead), width)}
 			}
 			body := append(m.windowValues(w.res, width), m.windowState(w.res, width))
 			return append(body, m.windowFacts(w.res, width)...)
@@ -61,9 +61,6 @@ func (m *Model) windowFacts(w control.WindowResult, width int) []string {
 	}
 	if !w.LastRun.IsZero() {
 		lines = append(lines, m.line(detailIndent, kittui.StyleText, t.Lookup(textDetailLastRun, m.stamp(w.LastRun)), width))
-	}
-	if w.Warning != "" {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textWindowWarning, kittui.Escape(w.Warning)), width)...)
 	}
 	return lines
 }

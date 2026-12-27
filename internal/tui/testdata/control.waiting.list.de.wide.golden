@@ -2,16 +2,16 @@
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Gruppe • Weg • Profil senden • Gerät hinzufügen • Details • Suchen • Umzüge • Menü • Zurück           Aktionen • Hilfe 
-  Wartet auf Zulassung: Ein Host hat diese Leitstelle noch nicht zugelassen. Seine Ansicht zeigt den nächsten Schritt.  
-                                                                                                                        
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Ein Host hat diese Leitstelle noch nicht zugelassen.                                                           │
+│     Seine Ansicht zeigt den nächsten Schritt.                                                                        │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   HOST                 ZUSTAND                             SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER    
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────    
 > web.example.org      erreichbar                          -                              1  v1.4.0   12 %      25 %    
   db.example.org:2222  wartet auf Zulassung: offen         -                nicht verfügbar  -           -         -    
   new.example.org      nicht erreichbar: keine Verbindung  -                nicht verfügbar  -           -         -    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -238,16 +238,6 @@ func (m *Model) handoverContentLines(width int) []string {
 	return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textHovEffectLater), width)...)
 }
 
-// handoverStopLines names the handover that keeps a stack stopped, if one does.
-func (m *Model) handoverStopLines(r stackRow, width int) []string {
-	for _, h := range m.snap.handovers.Handovers {
-		if h.Side == control.HandoverSource && h.Stack == r.name && inEngine(h.Engine, r.engine) && !handoverEnded(h.State) && h.State != control.HandoverExportProposed {
-			return m.wrapped(detailIndent, kittui.StyleWarn, m.text.Lookup(textHovStopped, proposalShort(h.Peer), h.State), width)
-		}
-	}
-	return nil
-}
-
 // proposalState is the state of the open view of the Proposals area: a handover, else a proposal.
 func (m *Model) proposalState() string {
 	if m.pv.hov != "" {

@@ -115,7 +115,7 @@ func TestStoragePageNamesAServiceThatCannotBeReadAndShowsTheOthers(t *testing.T)
 	})
 	m := newTestModel(t, i18n.English, b, 160, 24)
 	send(m, toStorage...)
-	contains(t, m, "Usage history", "Deploy rootless:alice could not be read", "not running")
+	contains(t, m, "Usage history", "Deploy rootless:alice: ", "not running")
 }
 
 func TestStoragePageIsGerman(t *testing.T) {

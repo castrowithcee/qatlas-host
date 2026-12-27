@@ -3,6 +3,16 @@
    Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung                                                       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Verdacht klären • Programme vergleichen • Suchen • Menü • Neu laden • Beenden • Zurück                Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.                                                    │
+│     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht lesen.                                             │
+│     [ Programme vergleichen (G) ]                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Der Vergleich der Programmdateien ist alt.                                                                     │
+│     Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.                                                │
+│     [ Programme vergleichen (G) ]                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   ZEIT              WAS GESCHAH                        BENUTZER  VON ODER DETAIL                          BEKANNTER ORT 
   ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 > 2026-10-30 09:30  EINBRUCHSVERDACHT                  deploy    203.0.113.9 (vorher 14 fehlgeschlagene…                
@@ -24,17 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
   EINBRUCHSVERDACHT deploy: 203.0.113.9 (vorher 14 fehlgeschlagene Anmeldungen, gesperrt durch fail2ban)                
-                                                                                                                        
-  Letzter Vergleich der Programmdateien: 2026-10-27 03:10, unvollständig: einige Programme ließen sich nicht lesen.     
-  Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.                                                     
                                                                                                                         
   Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren, SSH-Schlüsseln, Ports,       
   Diensten und Cronjobs und vergleicht die Programmdateien einmal am Tag.                                               

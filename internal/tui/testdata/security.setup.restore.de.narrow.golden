@@ -3,18 +3,18 @@
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)              
 ────────────────────────────────────────────────────────────────────────────────
  aus Backup wiederherstellen • überspringen • Zurück           Aktionen • Hilfe 
-╭─ Ersteinrichtung ────────────────────────────────────────────────────────────╮
-│ Administrator mit SSH-Schlüssel: demo-admin                                  │
-│ Anmeldung mit dem Schlüssel getestet: erledigt                               │
-│ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                       │
-│ Passwort von root gesperrt: erledigt                                         │
-│ SSH-Port (optional): 24680                                                   │
-│ Firewall: an (ufw)                                                           │
-│ Aus einem Backup wiederherstellen: offen                                     │
-│ Automatische Sicherheitsupdates: eingeschaltet                               │
-│ Sperre bei Fehlanmeldungen: fail2ban                                         │
-│ Bereiche von Qatlas Host: gewählt                                            │
-╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Ersteinrichtung ───────────────────────────────────────────────────────────╮ 
+│ Administrator mit SSH-Schlüssel: demo-admin                                 │ 
+│ Anmeldung mit dem Schlüssel getestet: erledigt                              │ 
+│ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                      │ 
+│ Passwort von root gesperrt: erledigt                                        │ 
+│ SSH-Port (optional): 24680                                                  │ 
+│ Firewall: an (ufw)                                                          │ 
+│ Aus einem Backup wiederherstellen: offen                                    │ 
+│ Automatische Sicherheitsupdates: eingeschaltet                              │ 
+│ Sperre bei Fehlanmeldungen: fail2ban                                        │ 
+│ Bereiche von Qatlas Host: gewählt                                           │ 
+╰─────────────────────────────────────────────────────────────────────────────╯ 
                                                                                 
   Nächster Schritt                                                              
                                                                                 

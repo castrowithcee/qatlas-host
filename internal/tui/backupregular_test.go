@@ -64,7 +64,8 @@ func TestRegularBackupPageShowsTheLastRunAndTheSnapshots(t *testing.T) {
 }
 
 func TestRegularBackupPageNamesWhatFailed(t *testing.T) {
-	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularFailed())
+	m, _ := regularModel(t, i18n.English, wideWidth, 60, regularFailed())
+	openCards(m)
 	screen := flat(m.render())
 	for _, want := range []string{"failed at 2026-03-04 10:00", "in the step backup", "repository is locked", "Weekly check: FAILED", "in the step restoring the files (restore)", "3 of 5 chosen", "Check error: ciphertext verification failed", "did not end well",
 		"The list was not refreshed by the last run: the repository cannot be opened"} {
@@ -80,7 +81,7 @@ func TestRegularBackupPageUnreadableSaysWhy(t *testing.T) {
 		return control.HostBackupResult{}, errors.New("no host service")
 	}
 	send(m, "R")
-	if screen := flat(m.render()); !strings.Contains(screen, "cannot be read from the host service: no host service") {
+	if screen := flat(m.render()); !strings.Contains(screen, "The regular backup cannot be read. no host service.") {
 		t.Fatalf("no reason:\n%s", screen)
 	}
 }
@@ -179,8 +180,8 @@ func goldenRegular(t *testing.T, prefix string, res control.HostBackupResult, ke
 func TestRegularBackupPageShowsForeignBackupsAndWhatNeedsSudo(t *testing.T) {
 	for lang, wants := range map[i18n.Lang][]string{
 		i18n.English: {"exist but Qatlas Host does not run: 2", "restic, started by cron /etc/cron.d/backup, repository /srv/repo, schedule @daily, last run -",
-			"borg, started by timer borg.timer", "Not readable without sudo: /var/spool/cron/crontabs", "until you take one over"},
-		i18n.German: {"die es gibt und die Qatlas Host nicht führt: 2", "gestartet über cron /etc/cron.d/backup", "Ohne sudo nicht lesbar: /var/spool/cron/crontabs"},
+			"borg, started by timer borg.timer", "Only root can read these places: /var/spool/cron/crontabs.", "until you take one over"},
+		i18n.German: {"die es gibt und die Qatlas Host nicht führt: 2", "gestartet über cron /etc/cron.d/backup", "Nur root kann diese Orte lesen: /var/spool/cron/crontabs."},
 	} {
 		m, _ := regularModel(t, lang, wideWidth, 40, regularOn())
 		m.bk.reg.foreignSrc = func() backupforeign.Result {

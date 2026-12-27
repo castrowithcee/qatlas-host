@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The single grants of a control station stand in Permissions below the groups, one row each, from every deploy
@@ -95,26 +96,32 @@ func (m *Model) stationRowSentence(r stationRow) string {
 	return t.Lookup(textStationGrantWhy, m.grantActionText(r.grant.Action), kittui.Escape(r.grant.Stack), engine)
 }
 
-// stationUnasked says what the view cannot show, so that a missing grant is not read as no grant.
-func (m *Model) stationUnasked(v *stationView, width int) []string {
+// stationMissing says what the view cannot show, so that a missing grant or run is not read as none.
+func (m *Model) stationMissing(v *stationView) []tuiparts.Card {
 	t := m.text
-	var out []string
-	warn := func(text string) { out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, text, width)...) }
+	var causes []string
+	add := func(id kittui.TextID, args ...any) { causes = append(causes, t.Lookup(id, args...)) }
+	if v.runsErr != nil {
+		add(textRunsUnreadable, v.runsErr.Error())
+	}
 	if v.grantsErr != nil {
-		warn(t.Lookup(textStationGrantsUnread, v.grantsErr.Error()))
+		add(textStationGrantsUnread, v.grantsErr.Error())
 	}
 	for _, n := range v.grants.NotChecked {
-		warn(t.Lookup(textStationEngineUnread, kittui.Escape(n.Engine), kittui.Escape(n.Reason)))
+		add(textStationEngineUnread, n.Engine, n.Reason)
 	}
 	for _, e := range v.grants.Engines {
 		if e.Problem != "" {
-			warn(t.Lookup(textGrantsProblem, kittui.Escape(e.Problem)))
+			add(textGrantsProblem, e.Problem)
 		}
 		if e.LogProblem != "" {
-			warn(t.Lookup(textStationEngineLogUnread, kittui.Escape(e.Engine), kittui.Escape(e.LogProblem)))
+			add(textStationEngineLogUnread, e.Engine, e.LogProblem)
 		}
 	}
-	return out
+	if card, ok := m.missingCard("station.missing", textCardStnMissing, causes); ok {
+		return []tuiparts.Card{card}
+	}
+	return nil
 }
 
 // openStationAllStacks opens the form that allows all stacks of the marked rootless instance. Its fields start

@@ -3,6 +3,11 @@
 > ‹+7 Benachrichtigungen Webhooks Backups(Limits)       
 ────────────────────────────────────────────────────────
  Instanz • vorherige Seite • Zurück    Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.     │
+│     12 neue Stacks sind angehalten. Entscheide       │
+│     darüber in Deployment > Stacks.                  │
+╰──────────────────────────────────────────────────────╯
   Instanz: system                                       
 ╭─ system ─────────────────────────────────────────────╮
 │ Diese Version des Deploy-Dienstes hat keine Grenzen  │
@@ -14,15 +19,10 @@
 │ Neue Stacks auf einmal: höchstens 10 (Voreinstellung │
 │ 10, höchster Wert 2000)                              │
 │ bekannte Stacks: 20                                  │
-│ ⚠ 12 neue Stacks sind angehalten. Entscheide darüber │
-│ in Deployment > Stacks.                              │
 ╰──────────────────────────────────────────────────────╯
     Überschreiten neue Stacks aus Git eine Grenze,      
     startet keiner davon, bis du entscheidest. Bekannte 
     Stacks laufen weiter.                               
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

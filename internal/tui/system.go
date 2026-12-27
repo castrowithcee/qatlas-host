@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // areaSystem holds the users, groups, files and folder permissions of the host. It reads them from the account files
@@ -119,14 +120,14 @@ type systemMsg struct {
 func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error) {
 	s := &systemState{page: pageUsers, userByID: map[kittui.ItemID]hostadmin.User{}}
 	var err error
-	s.userList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	s.userList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColName}, {Title: textColUID}, {Title: textColAdmin}, {Title: textColDocker},
 		{Title: textColLogin}, {Title: textColGroups, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUsersEmpty, NoGroup: textGroupSystemUsers}, keys.Page(onUsers), text)
 	if err != nil {
 		return nil, err
 	}
-	s.groupList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	s.groupList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColName}, {Title: textColGID}, {Title: textColMembers, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textGroupsEmpty, NoGroup: textGroupSystemGroups}, keys.Page(onGroups), text)
 	if err != nil {
@@ -333,7 +334,7 @@ func (m *Model) systemView(width, height int) string {
 	if !s.loaded {
 		var lines []string
 		if s.err != nil {
-			lines = m.wrapped(detailIndent, kittui.StyleFail, m.text.Lookup(kittui.TextError, m.text.Lookup(textSystemReadFailed, s.err.Error())), width)
+			lines = m.cardsAbove(nil, []tuiparts.Card{m.failedCard("users.failed", m.text.Lookup(textCardUsersFailed), s.err.Error(), false)}, nil, width, height)
 		} else {
 			lines = []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textSystemLoading), width)}
 		}

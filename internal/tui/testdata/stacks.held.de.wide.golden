@@ -3,9 +3,12 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  markierte starten lassen • alle starten lassen • Grenze anheben • markieren • Suchen • so lassen      Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                                                     │
+│     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über der Grenze: 10 neue Stacks    │
+│     auf einmal.                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Angehaltene neue Stacks in /srv/stacks-example                                                                        
-  300 neue Stacks warten auf deine Entscheidung, keiner davon läuft. Angehalten seit Fr 2026-10-30 14:00. Über der      
-  Grenze: 10 neue Stacks auf einmal.                                                                                    
   Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen Stacks laufen weiter wie       
   bisher.                                                                                                               
                                                                                                                         
@@ -21,6 +24,3 @@
   [ ] new-007  apps/new-007  startet                                                                                   ▕
   [ ] new-008  apps/new-008  startet                                                                                   ▕
   [ ] new-009  apps/new-009  startet                                                                                   ▕
-  [ ] new-010  apps/new-010  startet                                                                                   ▕
-  [ ] new-011  apps/new-011  startet                                                                                   ▕
-  [ ] new-012  apps/new-012  startet                                                                                   ▕

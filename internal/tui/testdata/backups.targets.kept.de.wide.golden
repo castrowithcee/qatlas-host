@@ -3,16 +3,16 @@
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Ziel hinzufügen • Schlüssel verwahren • prüfen • Stände • Schlüssel zeigen • entfernen • Zurück       Aktionen • Hilfe 
-                                                                                                                        
-  Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.                                                    
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Kopien von Schlüsseln fehlen.                                                                                  │
+│     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.                                               │
+│     [ Schlüssel verwahren (v) ]                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON                                       
   ─────────────────────────────────────────────────────────────────────────────────────────────────────                 
 > disk     Ordner  restic    /mnt/backup/restic           keine      verwahrt von office, offen für lab                 
   offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   verwahrt von office, lab                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

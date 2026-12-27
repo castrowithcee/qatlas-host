@@ -46,6 +46,8 @@ type Shell interface {
 	// ListView draws a list and ScrollPart the lines of a text that scrolls, at row y of the workspace, and register them
 	// for the mouse. targets count from the first cell of the first line.
 	ListView(list *kittui.List, width, height, y int) string
+	// CardsOver draws the cards at the top of a page and below them the page, which draw makes in the rows left.
+	CardsOver(list *kittui.List, cards []tuiparts.Card, width, height int, draw func(height int) string) string
 	ScrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string
 	// Leave moves the focus to the line above the view, Back is esc in list.
 	Leave()

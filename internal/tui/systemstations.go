@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Control stations lists the control stations that may ask this host read-only questions over SSH, with
@@ -66,7 +67,7 @@ type hostStationsMsg struct {
 }
 
 func newStationList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColStation}, {Title: textColRole}, {Title: textColFingerprint, Flex: true}, {Title: textColKeepsKeys, Optional: true}, {Title: textColLastAccess}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStationsEmpty}, keys, text)
 	if err != nil {
@@ -164,47 +165,25 @@ func stationKeysFile(role string) string {
 	return a.KeysFile()
 }
 
-// stationError is the sentence of a failed call to the host service.
-func (m *Model) stationError(err error) string {
-	t := m.text
-	var remote *control.Error
-	switch {
-	case errors.Is(err, errNoHostStations):
-		return t.Lookup(textStationNoChannel)
-	case errors.Is(err, client.ErrNotRunning):
-		return t.Lookup(textLogNotRunning)
-	case errors.Is(err, client.ErrNoAccess),
-		errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
-		return t.Lookup(textLogNoAccess)
-	case errors.As(err, &remote):
-		return t.Lookup(textStationFailed, remote.Message)
-	}
-	return t.Lookup(textStationFailed, err.Error())
-}
-
 // stationsView draws the page in width by height cells.
 func (m *Model) stationsView(width, height int) string {
 	p, t := &m.sys.stn, m.text
 	if p.open != nil {
 		return m.permissionsView(p.open, width, height)
 	}
-	var head []string
+	var cards []tuiparts.Card
 	switch {
-	case p.err != nil && len(p.items) == 0:
-		lines := m.wrapped(detailMargin, kittui.StyleFail, m.stationError(p.err), width)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+	case p.err != nil:
+		cards = append(cards, m.failedCard("stations.failed", t.Lookup(textCardStnFailed), m.hostCause(p.err), len(p.items) > 0))
 	case !p.read:
 		return m.line(detailMargin, kittui.StyleHint, t.Lookup(textStationReading), width)
-	case p.err != nil:
-		head = m.wrapped(detailMargin, kittui.StyleFail, m.stationError(p.err), width)
 	case p.stale:
-		head = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textStationStale), width)
+		cards = append(cards, m.staleCard("stations.stale"))
 	}
-	if len(head) > 0 {
-		head = append(head, "")
+	if p.err != nil && len(p.items) == 0 {
+		return strings.Join(m.cardsAbove(nil, cards, nil, width, height), "\n")
 	}
-	head = append(head, m.stationAccessLines(width)...)
-	head = head[:min(len(head), max(height-minListRows, 0))]
+	head := m.cardsAbove(p.list, cards, m.stationAccessLines(width), width, height)
 	view := m.listView(p.list, width, max(height-len(head), 1), len(head))
 	return strings.Join(append(head, view), "\n")
 }

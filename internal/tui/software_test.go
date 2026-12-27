@@ -247,11 +247,11 @@ func TestSoftwareRefusesABadValueInTheForm(t *testing.T) {
 func TestSoftwareKeepsTheListWhenARereadFails(t *testing.T) {
 	m, _ := softwareModel(t, i18n.English, wideWidth, 30)
 	softwareMsg{gen: m.sw.gen, err: errors.New("boom")}.applyTo(m)
-	contains(t, m, "Demo editor", "could not be read again")
+	contains(t, m, "Demo editor", "The recipes shown are old.")
 	m2 := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m2.sw.src = func(context.Context) (softwareRead, error) { return softwareRead{}, errors.New("boom") }
 	send(m2, "go:software")
-	contains(t, m2, "The recipes could not be read: boom")
+	contains(t, m2, "The recipes cannot be read.", "boom")
 }
 
 func TestGoldenSoftware(t *testing.T) {

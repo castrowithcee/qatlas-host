@@ -109,7 +109,8 @@ type model struct {
 	startRows     int
 
 	vaultState
-	ctl *controlview.View
+	ctl   *controlview.View
+	cards pageCards
 
 	toHost bool
 	latest string // the newer release, empty while none is known
@@ -118,6 +119,7 @@ type model struct {
 	screen string
 	mouse  *kittui.MouseMap
 	clicks kittui.Clicks
+	ptr    tuiparts.Pointer
 	body   []kittui.Target
 	wheel  func(steps int)
 }
@@ -216,7 +218,12 @@ func (m *model) Init() tea.Cmd {
 }
 
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	cmd := tea.Batch(m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
+	m.ptr.Tip.Off = m.Tooltips.Off
+	quiet, tip := m.ptr.Update(msg)
+	if quiet {
+		return m, tip
+	}
+	cmd := tea.Batch(tip, m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
 	if !slices.Contains(m.zones(), m.zone) {
 		m.zone = m.workZone()
 	}
@@ -319,6 +326,8 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 // pageKey gives a key to the content of the page while it has the focus.
 func (m *model) pageKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	switch {
+	case m.area == areaControl && m.phase == phaseOpen && m.cardKey(msg):
+		return nil, true
 	case m.zone == kittui.ZoneForm:
 		act, handled := m.general.Update(msg)
 		return m.generalAnswer(act), handled || act != ""
@@ -346,6 +355,8 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 	}
 	res := m.mouse.Handle(msg)
 	switch {
+	case res.Menu:
+		return m.openContextMenu(res)
 	case m.unfoldedClick(res):
 		act, _ := m.general.Click(res)
 		return m.generalAnswer(act)
@@ -377,6 +388,9 @@ func (m *model) contentClick(res kittui.MouseResult) tea.Cmd {
 		act, _ := m.general.Click(res)
 		return m.generalAnswer(act)
 	case m.phase == phaseOpen:
+		if cmd, taken := m.cardClick(res); taken {
+			return cmd
+		}
 		return m.ctl.Click(res)
 	}
 	open, _ := m.start.Click(res)

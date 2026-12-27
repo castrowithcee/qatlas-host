@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -150,7 +151,7 @@ func (m *Model) heldLines(width, height int) []string {
 		}
 		at := kittui.Rect{Y: len(lines), Width: width, Height: len(entry)}
 		m.parts = append(m.parts, mousePart{rect: at, click: func(kittui.MouseResult) tea.Cmd { return m.openHeld(src) },
-			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: len(entry)}, Zone: kittui.ZoneRows, Item: heldKey(src)}}})
+			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: len(entry)}, Zone: kittui.ZoneRows, Item: heldKey(src), Tip: m.keyTip(textTipHeld, actHeld)}}})
 		lines = append(lines, entry...)
 	}
 	return lines
@@ -165,6 +166,17 @@ func (m *Model) heldWaits(src control.SourceStatus) string {
 
 // belowHeld draws the list of the Stacks area below the entries about stacks held back.
 func (m *Model) belowHeld(width, height int) string {
+	var cards []tuiparts.Card
+	for _, sec := range m.secs {
+		if sec.reason != "" {
+			cards = append(cards, m.engineCard(sec.engine, sec.reason))
+		}
+	}
+	return m.cardsOver(m.list, cards, width, height, func(height int) string { return m.heldAndList(width, height) })
+}
+
+// heldAndList draws the list below the entries about stacks held back.
+func (m *Model) heldAndList(width, height int) string {
 	head := m.heldLines(width, height)
 	from := len(m.parts)
 	view := m.stackListView(width, height-len(head))
@@ -209,7 +221,7 @@ func (m *Model) openNextHeld() (tea.Cmd, bool) {
 func (m *Model) openHeld(src control.SourceStatus) tea.Cmd {
 	keys := listKeys()
 	keys.Toggle = actToggle
-	l, err := kittui.NewList(kittui.ListSpec{Keys: keys, Search: kittui.SearchByKey, Ticks: true, AllRow: true, Empty: textHeldEmpty,
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Keys: keys, Search: kittui.SearchByKey, Ticks: true, AllRow: true, Empty: textHeldEmpty,
 		Columns: []kittui.Column{{Title: textColStack}, {Title: textColMultiFolder, Optional: true},
 			{Title: textColHeldState, Flex: true, Tone: m.heldTone}}}, m.pageKeys(), m.text)
 	if err != nil {

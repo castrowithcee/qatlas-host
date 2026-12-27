@@ -6,7 +6,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textPageFirstSetup  kittui.TextID = "page.firstsetup"
 	textFsOff           kittui.TextID = "fs.off"
-	textFsFailed        kittui.TextID = "fs.failed"
 	textFsRowAdmin      kittui.TextID = "fs.row.admin"
 	textFsRowTest       kittui.TextID = "fs.row.test"
 	textFsRowHarden     kittui.TextID = "fs.row.harden"
@@ -60,7 +59,6 @@ func firstSetupEnglish() map[kittui.TextID]string {
 		textPageFirstSetup: "First setup",
 		textFsOff: "The first setup secures a new host: an administrator who logs in with an SSH key, then no login with a password " +
 			"or as root. It runs as root: quit and start it with sudo qhost setup.",
-		textFsFailed:    "The host cannot be read: %s",
 		textFsRowAdmin:  "Administrator with SSH key",
 		textFsRowTest:   "Login with the key tested",
 		textFsRowHarden: "SSH: keys only, no login as root",
@@ -121,7 +119,6 @@ func firstSetupGerman() map[kittui.TextID]string {
 		textPageFirstSetup: "Ersteinrichtung",
 		textFsOff: "Die Ersteinrichtung sichert einen neuen Host: ein Administrator, der sich mit SSH-Schlüssel anmeldet, danach keine " +
 			"Anmeldung mit Passwort oder als root. Sie läuft als root: Beende Qatlas Host und starte sie mit sudo qhost setup.",
-		textFsFailed:    "Der Host kann nicht gelesen werden: %s",
 		textFsRowAdmin:  "Administrator mit SSH-Schlüssel",
 		textFsRowTest:   "Anmeldung mit dem Schlüssel getestet",
 		textFsRowHarden: "SSH: nur Schlüssel, keine Anmeldung als root",

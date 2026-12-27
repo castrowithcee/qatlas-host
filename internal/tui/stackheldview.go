@@ -12,25 +12,20 @@ import (
 // stack.
 func (m *Model) heldPageView(v *heldView, width, height int) string {
 	t := m.text
-	lines := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeldTitle, m.heldPlace(v.src)), width)}
-	if !v.read.loaded {
-		lines = append(lines, m.partLines(v.read, width)...)
-		if v.res.Source == "" {
-			return strings.Join(lines, "\n")
+	return m.cardsOver(v.list, m.heldCards(v), width, height, func(height int) string {
+		lines := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeldTitle, m.heldPlace(v.src)), width)}
+		if !v.read.loaded {
+			lines = append(lines, m.partLines(v.read, width)...)
+			if v.res.Source == "" {
+				return strings.Join(lines, "\n")
+			}
 		}
-	}
-	src := v.src
-	src.Held = &v.res.HeldInfo
-	facts := plural(t, v.res.Count, textHeldSinceOne, textHeldSince) + " " + m.stamp(v.res.Since.In(m.loc)) + "."
-	lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, strings.TrimSpace(facts+" "+m.heldLimits(src)), width)...)
-	lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textHeldHint), width)...)
-	if v.res.Truncated {
-		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textHeldCut, len(v.res.Stacks), v.res.Count), width)...)
-	}
-	lines = append(lines, "")
-	view := m.listView(v.list, width, max(height-len(lines), 1), len(lines))
-	out := strings.Split(strings.Join(append(lines, view), "\n"), "\n")
-	return strings.Join(out[:min(len(out), height)], "\n")
+		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textHeldHint), width)...)
+		lines = append(lines, "")
+		view := m.listView(v.list, width, max(height-len(lines), 1), len(lines))
+		out := strings.Split(strings.Join(append(lines, view), "\n"), "\n")
+		return strings.Join(out[:min(len(out), height)], "\n")
+	})
 }
 
 // heldTyped gives a key to the list; enter and a double click tick the marked stack, as there is nothing to open.

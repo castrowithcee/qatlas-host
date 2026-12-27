@@ -13,6 +13,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // areaProposals lists the proposals of the setup that people without root submitted.
@@ -96,7 +97,7 @@ func proposalColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []k
 }
 
 func (m *Model) newProposalList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: proposalColumns(text, m.propTones), Keys: stackListKeys(), Ticks: true,
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: proposalColumns(text, m.propTones), Keys: stackListKeys(), Ticks: true,
 		Search: kittui.SearchByKey, Empty: textPropEmpty}, m.keys.Page(onProposals), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -350,7 +351,7 @@ func (m *Model) proposalsView(width, height int) string {
 	case !m.prop.loaded:
 		return m.note(m.text.Lookup(textPropLoading), width)
 	case m.prop.err != nil:
-		return strings.Join(m.wrapped(2, kittui.StyleFail, m.errorText(m.prop.err), width), "\n")
+		return strings.Join(m.cardsAbove(nil, []tuiparts.Card{m.failedCard("proposals.read", m.text.Lookup(textCardPropFailed), m.cardError(m.prop.err), false)}, nil, width, height), "\n")
 	}
 	head := m.tickedHead(width)
 	return strings.Join(append(head, m.listView(m.propList, width, max(height-len(head), 1), len(head))), "\n")
@@ -361,6 +362,10 @@ func (m *Model) proposalDetailView(width, height int) string {
 	v.foldAt = -1
 	area := m.scrollArea(&v.scroll)
 	inner := area.ContentWidth(width)
+	if v.err != nil {
+		title := m.proposalKindWord(v.info.Kind)
+		return strings.Join(m.cardsAbove(nil, []tuiparts.Card{m.failedCard("proposal.read", m.text.Lookup(textCardPropFailed), title+" "+v.id+": "+m.cardError(v.err), false)}, nil, width, height), "\n")
+	}
 	lines := m.proposalOrHandoverLines(inner)
 	var targets []kittui.Target
 	if v.foldAt >= 0 {
@@ -375,8 +380,6 @@ func (m *Model) proposalLines(width int) []string {
 	t, v := m.text, &m.pv
 	lines := []string{"  " + m.styles.TitleLine(m.proposalKindWord(v.info.Kind), v.id, max(width-2, 1)), ""}
 	switch {
-	case v.err != nil:
-		return append(lines, m.wrapped(detailMargin, kittui.StyleFail, m.errorText(v.err), width)...)
 	case !v.loaded:
 		return append(lines, m.line(detailMargin, kittui.StyleHint, t.Lookup(textDetailLoading), width))
 	}

@@ -3,20 +3,20 @@
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
                                                                  actions • help 
-  Automatic updates run without Qatlas Host, through unattended-upgrades.       
-  Packag╔═ Change the host ════════════════════════════════════════ × ═╗        
-  Restar║ ⚠ Refresh the list of available packages?                    ║        
-        ║                                                              ║        
-  PACKAG║ The package manager asks the package sources, over the       ║        
-  ──────║ network, which updates exist. Nothing is installed. Its      ║        
-> libdem║ output shows here while it runs. If another update is        ║        
-  demo-t║ running, it waits up to 10 minutes for it to finish.         ║        
-  demo-s║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-        ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
-        ║                                                              ║        
-        ║                               > cancel <  [!yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+│     1 ║ ⚠ Refresh the list of available packages?                    ║rsions │
+│     ke║                                                              ║       │
+│     [ ║ The package manager asks the package sources, over the       ║       │
+╰───────║ network, which updates exist. Nothing is installed. Its      ║───────╯
+  Automa║ output shows here while it runs. If another update is        ║.       
+  Packag║ running, it waits up to 10 minutes for it to finish.         ║        
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+  PACKAG║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+  ──────║                                                              ║        
+> libdem║                               > cancel <  [!yes, with sudo ] ║        
+  demo-t╚══════════════════════════════════════════════════════════════╝        
+  demo-server  3.1-2      3.2-1      held back: rolled out in stages            
                                                                                 
                                                                                 
                                                                                 

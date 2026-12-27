@@ -240,11 +240,10 @@ func TestChangesOpenFromTheBrowserAndByClick(t *testing.T) {
 	fakeStackFiles(m)
 	send(m, "up", "I")
 	contains(t, m, "changes")
-	clickOn(t, m, "This folder has uncommitted changes")
+	clickOn(t, m, "[ commit (")
 	if m.shownChanges() == nil {
-		t.Fatalf("a click on the note in the browser did not open the changes:\n%s", m.render())
+		t.Fatalf("the button of the card did not open the changes:\n%s", m.render())
 	}
-	clickOn(t, m, " commit ")
 	containsFlat(t, m, "Commit 2 files of "+stackDir+"?")
 	send(m, "n", "esc")
 	if m.shownChanges() != nil || m.shownStackFiles() == nil {

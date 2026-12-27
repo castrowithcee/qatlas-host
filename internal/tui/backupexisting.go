@@ -159,7 +159,7 @@ func (m *Model) shownHead(width int) []string {
 	s, t := m.bk.reg.shown, m.text
 	out := append([]string{""}, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBkSnapshotsOf, s.target, m.alertTime(s.at)), width)...)
 	if len(s.others) > 0 {
-		out = append(out, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textBkOtherHosts, kittui.Escape(strings.Join(s.others, ", "))), width)...)
+		out = append(out, m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textBkOtherHosts, kittui.Escape(strings.Join(s.others, ", "))), width)...)
 	}
 	return out
 }
