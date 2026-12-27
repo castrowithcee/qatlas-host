@@ -84,6 +84,10 @@ scenario_uninstall() {
 	wait_for 'the services to answer' 30 service_serving
 	# The choice of the purpose areas is the file /etc/qhost/areas.json; it is written through the command.
 	as_admin 'sudo qhost area on deploy' >/dev/null || fail 'cannot write the choice of the purpose areas'
+	# The setting of the automatic reaction goes with the program, also without --purge.
+	as_admin 'sudo qhost host security reaction on --confirm' >/dev/null || fail 'cannot write the setting of the automatic reaction'
+	un_br=qhost-break-in-reaction
+	un_br_files="/usr/local/lib/systemd/system/$un_br.socket /usr/local/lib/systemd/system/$un_br@.service /run/$un_br.sock /etc/qhost/break-in-reaction.json"
 	image=registry.$domain/demo/app:1.0.0
 	docker exec "$host" docker rm -f "$prefix-uninstall-probe" >/dev/null 2>&1 || true
 	docker exec "$host" docker run -d --name "$prefix-uninstall-probe" "$image" >/dev/null || fail 'cannot start the probe container'
@@ -102,7 +106,7 @@ scenario_uninstall() {
 		/usr/local/lib/systemd/system/qhost-station-runner.socket /run/qhost-station-runner.sock \
 		/usr/local/lib/systemd/system/qhost-station-runner-net.socket /run/qhost-station-runner-net.sock \
 		/usr/local/lib/systemd/system/qhost-program-check.service /usr/local/lib/systemd/system/qhost-program-check.timer \
-		/usr/local/lib/systemd/system/qhost-file-check.service /usr/local/lib/systemd/system/qhost-file-check.timer; do
+		/usr/local/lib/systemd/system/qhost-file-check.service /usr/local/lib/systemd/system/qhost-file-check.timer $un_br_files; do
 		docker exec "$host" test -e "$p" || fail "$p is missing before the uninstall"
 	done
 	control_station_files present
@@ -123,7 +127,7 @@ scenario_uninstall() {
 	if out=$(as_admin 'sudo qhost uninstall --yes 2>&1'); then fail "uninstall without --confirm succeeded: $out"; fi
 	printf '%s' "$out" | grep -q 'Remove qhost' || fail "uninstall without --confirm does not show its plan: $out"
 	printf '%s' "$out" | grep -q 'rm /usr/local/bin/qhost' || fail "uninstall without --confirm does not show its commands: $out"
-	for want in 'systemctl disable --now qhost-station-runner.socket' 'systemctl disable --now qhost-station-runner-net.socket' 'systemctl disable --now qhost-helper.socket' 'systemctl disable --now qhost-hook' 'rm /etc/tmpfiles.d/qhost-hook.conf' 'rm -r /run/qhost-hook'; do
+	for want in 'systemctl disable --now qhost-station-runner.socket' 'systemctl disable --now qhost-station-runner-net.socket' "systemctl disable --now $un_br.socket" 'systemctl disable --now qhost-helper.socket' 'systemctl disable --now qhost-hook' 'rm /etc/tmpfiles.d/qhost-hook.conf' 'rm -r /run/qhost-hook'; do
 		printf '%s' "$out" | grep -qF -- "$want" || fail "uninstall without --confirm does not show '$want': $out"
 	done
 	if out=$(as_admin 'sudo qhost uninstall --confirm 2>&1 </dev/null'); then fail "uninstall without an answer succeeded: $out"; fi
@@ -168,11 +172,11 @@ scenario_uninstall() {
 		/usr/local/lib/systemd/system/qhost-station-runner.socket /run/qhost-station-runner.sock \
 		/usr/local/lib/systemd/system/qhost-station-runner-net.socket /run/qhost-station-runner-net.sock \
 		/usr/local/lib/systemd/system/qhost-program-check.service /usr/local/lib/systemd/system/qhost-program-check.timer \
-		/usr/local/lib/systemd/system/qhost-file-check.service /usr/local/lib/systemd/system/qhost-file-check.timer; do
+		/usr/local/lib/systemd/system/qhost-file-check.service /usr/local/lib/systemd/system/qhost-file-check.timer $un_br_files; do
 		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then fail "uninstall left $p: $out"; fi
 	done
 	docker exec "$host" test -f /etc/systemd/system/qhost-deploy.service.d/e2e.conf || fail 'uninstall removed a drop-in it does not own'
-	for u in qhost qhost-deploy qhost-hook qhost-helper.socket qhost-station-runner.socket qhost-station-runner-net.socket qhost-program-check.timer qhost-file-check.timer; do
+	for u in qhost qhost-deploy qhost-hook qhost-helper.socket qhost-station-runner.socket qhost-station-runner-net.socket "$un_br.socket" qhost-program-check.timer qhost-file-check.timer; do
 		[ "$(docker exec "$host" systemctl is-active "$u" || true)" != active ] || fail "$u still runs after the uninstall"
 		if docker exec "$host" systemctl is-enabled --quiet "$u"; then fail "$u is still enabled after the uninstall"; fi
 		if docker exec "$host" systemctl cat "$u" >/dev/null 2>&1; then fail "systemd still knows the unit $u after the uninstall"; fi

@@ -219,6 +219,8 @@ check_station_login() {
 check_station_runner() {
 	id=selinux-vm-order unit=e2e-restart.service
 	vm 'systemctl is-active -q qhost-station-runner.socket' || fail 'the socket of the station runner is not active'
+	vm 'systemctl is-active -q qhost-break-in-reaction.socket && test -S /run/qhost-break-in-reaction.sock' ||
+		fail 'the socket of the reaction to a break-in is not active'
 	vm "printf '[Service]\nExecStart=/bin/sleep infinity\n' >/etc/systemd/system/$unit && systemctl daemon-reload && systemctl start $unit" ||
 		fail "cannot start $unit"
 	first=$(vm systemctl show -p MainPID --value $unit)

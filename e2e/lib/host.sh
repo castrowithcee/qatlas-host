@@ -206,6 +206,7 @@ setup_service() {
 	wait_for 'the socket of the root helper' 20 docker exec "${host:-}" sh -c '[ "$(systemctl is-active qhost-helper.socket)" = active ] && test -S /run/qhost-helper.sock'
 	wait_for 'the socket of the station runner' 20 docker exec "${host:-}" sh -c '[ "$(systemctl is-active qhost-station-runner.socket)" = active ] && test -S /run/qhost-station-runner.sock'
 	wait_for 'the socket of the station runner with network' 20 docker exec "${host:-}" sh -c '[ "$(systemctl is-active qhost-station-runner-net.socket)" = active ] && test -S /run/qhost-station-runner-net.sock'
+	wait_for 'the socket of the reaction to a break-in' 20 docker exec "${host:-}" sh -c '[ "$(systemctl is-active qhost-break-in-reaction.socket)" = active ] && test -S /run/qhost-break-in-reaction.sock'
 	docker exec "${host:-}" id qhost-control >/dev/null 2>&1 || fail 'the installer did not create the account qhost-control'
 	wait_for 'the channel of the control stations' 20 docker exec "${host:-}" sh -c 'ls /run/qhost-control | grep -q sock'
 	docker exec "${host:-}" id qhost-control-propose >/dev/null 2>&1 || fail 'the installer did not create the account qhost-control-propose'

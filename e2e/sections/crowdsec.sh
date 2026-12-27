@@ -13,6 +13,8 @@
 # the same address comes back.
 # A login from a client container after many wrong passwords is a suspected break-in: the proposed block of its address,
 # applied in an SSH login of the administrator, makes a decision of CrowdSec, which the undo deletes.
+# The automatic reaction is off until then. Switched on, it ends the suspicious session alone and blocks the address
+# for a minute by itself, also for a login whose only suspicion is a decision that was deleted before it.
 # Removing the recipe removes the packages qhost installed, the bouncer qhost-reader and its key; what the packages
 # leave is purged, so the host has the packages it had before.
 # Deviation of the test environment only: the host cannot reach the central API of CrowdSec, so every install here
@@ -185,6 +187,7 @@ cs_block() {
 	sus_break_in "$cs_client"
 	docker exec "$host" systemctl start crowdsec || fail 'cannot start CrowdSec'
 	sus_wait_proposals "$cs_from" address.block
+	sus_br_off_check "$cs_from" cs_decided
 	cs_id=$(sus_proposal "$cs_from" address.block)
 	cs_fp=$(as_admin "qhost --output json proposal show $cs_id" | jq -r '.fingerprint')
 	[ -n "$cs_fp" ] || fail "cannot read the proposal $cs_id"
@@ -200,6 +203,66 @@ cs_block() {
 	if cs_decided "$cs_from"; then fail "CrowdSec still decides about $cs_from after the undo"; fi
 	sus_cleanup "$cs_from"
 	docker rm -f "$cs_client" >/dev/null || fail 'cannot remove the client container'
+}
+
+cs_free() { ! cs_decided "$1"; }
+
+cs_nft_free() { ! cs_nft_has "$1"; }
+
+# cs_looks prints how often the root helper has read the logins, which the security watch does once a minute.
+cs_looks() {
+	docker exec "$host" journalctl --no-pager -o cat -u 'qhost-helper@*' | grep -cx 'task auth-events: ok' || true
+}
+
+# cs_looked succeeds after two more reads than $1: the second belongs to a look that read the bans after the first
+# call.
+cs_looked() {
+	[ "$(cs_looks)" -ge $(($1 + 2)) ]
+}
+
+# cs_clean_client starts client containers until one has an address without a failed login; cs_clean counts them.
+cs_clean_client() {
+	for cs_clean in 1 2 3 4 5; do
+		sus_client "$prefix-crowdsec-clean$cs_clean"
+		docker exec "$host" sh -c "journalctl --no-pager -o cat _COMM=sshd + _COMM=sshd-session | grep -Eq '^(Failed|Invalid) .* from $sus_ip port'" ||
+			return 0
+	done
+	fail 'no client container has an address without failed logins'
+}
+
+# cs_reaction breaks in with the automatic reaction on: once after many wrong passwords, with CrowdSec stopped during
+# them as in cs_block, and once after none, from an address whose decision was deleted after the watch saw it, which
+# only the alerts of CrowdSec still tell.
+cs_reaction() {
+	cs_client=$prefix-crowdsec-reaction
+	sus_client "$cs_client"
+	sus_br_on
+	sus_other_session
+	docker exec "$host" systemctl stop crowdsec || fail 'cannot stop CrowdSec'
+	sus_fail_logins "$cs_client"
+	docker exec "$host" systemctl start crowdsec || fail 'cannot start CrowdSec'
+	sus_open_session "$cs_client"
+	sus_br_expect "$sus_ip" cs_decided
+	if ! (wait_for "the end of the block of $sus_ip" 150 cs_free "$sus_ip"); then fail "the block of $sus_ip does not end: $(sus_br_log)"; fi
+	sus_cleanup "$sus_ip"
+
+	cs_clean_client
+	sus_other_session
+	sus_askpass "$prefix-crowdsec-clean$cs_clean"
+	out=$(docker exec "$host" cscli decisions add --ip "$sus_ip" --duration 10m --reason 'e2e lifted' 2>&1) || fail "cscli decisions add failed: $out"
+	cs_seen=$(cs_looks)
+	if ! (wait_for 'the security watch to see the decision' 180 cs_looked "$cs_seen"); then fail "the security watch did not look: $(sus_br_log)"; fi
+	out=$(docker exec "$host" cscli decisions delete --ip "$sus_ip" 2>&1) || fail "cscli decisions delete failed: $out"
+	wait_for "the bouncer to lift $sus_ip" 60 cs_nft_free "$sus_ip"
+	sus_open_session "$prefix-crowdsec-clean$cs_clean"
+	sus_br_expect "$sus_ip" cs_decided
+	sus_cleanup "$sus_ip"
+	sus_br_off
+	docker rm -f "$cs_client" >/dev/null || fail 'cannot remove the client container'
+	while [ "$cs_clean" -gt 0 ]; do
+		docker rm -f "$prefix-crowdsec-clean$cs_clean" >/dev/null || fail 'cannot remove a client container'
+		cs_clean=$((cs_clean - 1))
+	done
 }
 
 # scenario_crowdsec runs the section; see its head.
@@ -304,6 +367,9 @@ scenario_crowdsec() {
 
 	step 'a break-in is answered with a proposal to block the address, which blocks it through CrowdSec and can be taken back'
 	cs_block
+
+	step 'with the automatic reaction on a break-in ends that session alone and blocks its address for a while'
+	cs_reaction
 
 	step 'sudo qhost software remove removes the packages qhost installed, the bouncer qhost-reader and its key'
 	flat=$(software_apply remove crowdsec)
