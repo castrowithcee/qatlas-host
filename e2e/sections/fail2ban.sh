@@ -238,9 +238,10 @@ f2b_tui_sudo_or_result() {
 # f2b_measures breaks in from the client container and lets the interface end the session, lock the account and block
 # the address; the block is then taken back and the host left without the jail qhost-block.
 f2b_measures() {
+	# Lifted before the restart, which would set the ban again a moment after the jail is there.
+	docker exec "$host" fail2ban-client set sshd unbanip "$f2b_ip" >/dev/null 2>&1 || true
 	software_apply configure fail2ban maxretry=30 bantime=5m findtime=10m >/dev/null
 	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
-	docker exec "$host" fail2ban-client set sshd unbanip "$f2b_ip" >/dev/null 2>&1 || true
 	sus_break_in "$f2b_client"
 	sus_wait_proposals "$f2b_ip" session.end address.block user.lock
 	f2b_tui_measures

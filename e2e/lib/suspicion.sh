@@ -20,9 +20,12 @@ sus_break_in() {
 			fail 'a login with a wrong password succeeded'
 		fi
 	done
-	docker exec -d -e SSH_ASKPASS=/tmp/sus-right -e SSH_ASKPASS_REQUIRE=force "$1" ssh $sus_opts "$sus_user@${host:-}" sleep 900 ||
-		fail 'cannot start the login'
-	wait_for "a session of $sus_user" 30 sus_logged_in
+	docker exec -d -e SSH_ASKPASS=/tmp/sus-right -e SSH_ASKPASS_REQUIRE=force "$1" \
+		sh -c "ssh $sus_opts $sus_user@${host:-} sleep 900 2>/tmp/sus-error" || fail 'cannot start the login'
+	if ! (wait_for "a session of $sus_user" 30 sus_logged_in); then
+		fail "$sus_user has no session: $(docker exec "$1" cat /tmp/sus-error 2>&1); $(docker exec "${host:-}" sh -c 'loginctl list-sessions
+			journalctl -n 40 --no-pager -o short _COMM=sshd + _COMM=sshd-session + _COMM=systemd-logind; nft list ruleset | grep -A8 "f2b\|crowdsec"' 2>&1)"
+	fi
 }
 
 # sus_logged_in succeeds while logind holds a session of $sus_user.
