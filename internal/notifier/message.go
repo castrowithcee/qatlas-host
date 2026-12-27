@@ -391,7 +391,7 @@ func webhookBody(ev Event) body {
 		resourceBody(&b, ev)
 	case EventResourceLimitNear, EventRecurringFailure:
 		b.Container, b.Resource, b.At = ev.Container, ev.Resource, utc(ev.Time)
-	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded:
+	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged:
 		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
 	case EventSecurityAlert, EventSecurityFinding:
 		b.Issue, b.At = safeIssue(ev.Issue), utc(ev.Time)

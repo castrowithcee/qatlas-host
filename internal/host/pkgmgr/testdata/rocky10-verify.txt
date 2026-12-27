@@ -1,0 +1,16 @@
+S.5....T.    /usr/lib/os-release
+S.5....T.  c /etc/bashrc
+missing   c /etc/profile
+.M.......    /
+.....UG..  g /proc
+....L....    /usr/lib64/libform.so.6
+missing     /usr/bin/df
+.M.D.UG..    /usr/bin/du
+....L....    /usr/bin/id
+S.5....T.    /usr/bin/ls
+.M.......    /usr/bin/who
+....L....    /etc/mtab
+........P    /usr/bin/newgidmap
+SM5....T.    /usr/bin/awk
+.......T.  c /etc/selinux/targeted/contexts/customizable_types
+S.5....T.    /usr/bin/ps

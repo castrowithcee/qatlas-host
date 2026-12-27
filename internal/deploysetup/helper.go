@@ -18,9 +18,9 @@ const (
 func HelperSocketPath() string   { return path.Join(path.Dir(UnitPath()), HelperSocket) }
 func HelperTemplatePath() string { return path.Join(path.Dir(UnitPath()), helperServiceTemplate) }
 
-// PlanHelper returns the steps that bring the units of the root helper to this program, see planSocket.
+// PlanHelper returns the steps that bring the units of the root helper to this program, see planUnits.
 func (h Host) PlanHelper(ctx context.Context) (Plan, error) {
-	return h.planSocket(ctx, "Set up the root helper: a socket that only root and the user qhost may connect to, which starts "+
+	return h.planUnits(ctx, "Set up the root helper: a socket that only root and the user qhost may connect to, which starts "+
 		"one locked-down helper process as root for each connection to read the logins and SSH key fingerprints of the host.",
 		unitFile{HelperTemplatePath(), packaging.HelperServiceUnit}, unitFile{HelperSocketPath(), packaging.HelperSocketUnit}), nil
 }
@@ -40,17 +40,17 @@ type unitFile struct {
 	want []byte
 }
 
-// planSocket returns the steps that bring a socket and the template unit it starts for each connection to this program:
-// write each unit that is missing or differs, reload systemd, enable and start the socket, and restart it when a unit
-// changed, because a running socket keeps its old settings. Both belong to every host, so nothing but the units decides.
-func (h Host) planSocket(ctx context.Context, sentence string, template, socket unitFile) Plan {
+// planUnits returns the steps that bring a socket or a timer, the last of files, and the units it starts to this program:
+// write each unit that is missing or differs, reload systemd, enable and start the last one, and restart it when a unit
+// changed, because a running one keeps its old settings. They belong to every host, so nothing but the units decides.
+func (h Host) planUnits(ctx context.Context, sentence string, files ...unitFile) Plan {
 	plan := Plan{sentence: sentence}
 	add := func(command string, do func(ctx context.Context) error) {
 		plan.Steps = append(plan.Steps, Step{Command: command, do: do})
 	}
-	name := path.Base(socket.path)
+	name := path.Base(files[len(files)-1].path)
 	changed := false
-	for _, u := range []unitFile{template, socket} {
+	for _, u := range files {
 		if h.differs(u.path, u.want) {
 			changed = true
 			add("write "+u.path+" (mode 0644)", func(context.Context) error { return h.write(u.path, u.want) })

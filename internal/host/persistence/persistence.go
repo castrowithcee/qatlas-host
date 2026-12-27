@@ -211,7 +211,7 @@ func (s *Scanner) Scan(ctx context.Context) (Report, error) {
 			rep.Truncated = true
 			break
 		}
-		rep.Unreadable = append(rep.Unreadable, mask(p))
+		rep.Unreadable = append(rep.Unreadable, Mask(p))
 	}
 	return rep, nil
 }

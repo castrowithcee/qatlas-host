@@ -133,6 +133,10 @@ var migrateStationRunnerHelp = "It does the same for the units of the station ru
 	"qhost-station-runner-net.socket and " + ownunits.Template(ownunits.StationRunnerNet) + ". They run the orders that\n" +
 	"'qhost control permission' allows; that permits nothing by itself. "
 
+// migrateProgramCheckHelp is what the help of migrate says about the comparison of the installed programs.
+const migrateProgramCheckHelp = "It then does the same for the service and the timer of the daily comparison of the installed\n" +
+	"programs with their packages, qhost-program-check, whose time follows the schedule. "
+
 func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:    migrateCommand + " [previous-version]",
@@ -157,7 +161,7 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
 			"services that are set up, which the update does before they restart; a failure there is a warning. " + migrateProxySocketHelp + "It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
 			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
-			"failure there is a warning too. " + migrateStationRunnerHelp + "On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
+			"failure there is a warning too. " + migrateStationRunnerHelp + migrateProgramCheckHelp + "On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
 			"/usr/bin/qhost to /usr/local/bin/qhost if nothing is there; something else there stays and is a warning. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
 			"module qhost where it is missing or differs (semodule --install), which lets the deploy services start the docker\n" +
 			"client under NoNewPrivileges, and sets the permanent rule\n" +
@@ -228,6 +232,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 	}
 	reportHelper(ctx, root, stderr)
 	reportStationRunner(ctx, root, stderr)
+	reportProgramCheck(ctx, root, stderr)
 	reportSudoLink(root, stderr)
 	reportSELinux(ctx, root, stderr)
 	reportManpages(program, root, stderr)

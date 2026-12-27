@@ -98,7 +98,7 @@ func TestPostInstallRestartsTheDeployServicesThatGotTheirStackChannels(t *testin
 	transitions = []transition{stationChannelsTransition}
 	restarts := func() (out []string) {
 		for _, c := range *commands {
-			if strings.Contains(c, "restart") && !strings.HasSuffix(c, ".socket") {
+			if strings.Contains(c, "restart") && !strings.HasSuffix(c, ".socket") && !strings.HasSuffix(c, ".timer") {
 				out = append(out, c)
 			}
 		}

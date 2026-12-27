@@ -34,6 +34,8 @@ const (
 	// account with UID 0 or library every program loads, sent at once.
 	NotifyEventAutostartAdded  = "autostart-added"
 	NotifyEventRootAccessAdded = "root-access-added"
+	// NotifyEventProgramChanged are program files that differ from what their packages brought, sent at once.
+	NotifyEventProgramChanged = "program-changed"
 	// The events of a run of the regular backup that did not end well, sent at once, and of one that did, collected.
 	NotifyEventBackupFailed = "backup-failed"
 	NotifyEventBackupDone   = "backup-done"

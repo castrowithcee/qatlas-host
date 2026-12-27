@@ -82,6 +82,13 @@ func (s Schedule) PlacesWith(backupSet, hostUpdatesSet bool) []Place {
 // HostUpdates returns the place of the updates of the host.
 func (s Schedule) HostUpdates() Place { return s.place(PlaceHostUpdates, 2) }
 
+// ProgramCheck returns the start (minutes after midnight) of the comparison of the installed programs with their packages:
+// after the updates of the host, by the gap but at most DefaultGap, so that it stays clear of the backup of the next day
+// with every gap. It runs every day, also on those the schedule leaves out, and is no place of the schedule.
+func (s Schedule) ProgramCheck() int {
+	return (s.HostUpdates().Start + int(min(s.Gap, DefaultGap)/time.Minute)) % minutesDay
+}
+
 func (s Schedule) place(name string, n int) Place {
 	at := s.Anchor + n*int(s.Gap/time.Minute)
 	return Place{Name: name, Start: at % minutesDay, Days: rotate(s.Days, at/minutesDay)}
