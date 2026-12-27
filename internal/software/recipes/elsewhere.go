@@ -11,9 +11,13 @@ import (
 
 // ElsewhereFields are the settings of the recipe name that may be given for another host: all that are no secret.
 // With configure those an installation keeps when they are not named are left out: this host does not know their value
-// there, and its own default would change them. It is empty for a recipe this program does not know.
+// there, and its own default would change them. It is empty for a recipe this program does not know, and with configure
+// for a release, which has nothing to set up after its install.
 func ElsewhereFields(name string, configure bool) []recipe.Setting {
 	rec, _ := Default().Get(name)
+	if _, release := rec.Release(); release && configure {
+		return nil
+	}
 	return slices.DeleteFunc(slices.Clone(rec.Settings), func(s recipe.Setting) bool { return s.Secret() || configure && s.Older != "" })
 }
 

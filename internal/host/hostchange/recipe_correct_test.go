@@ -406,6 +406,9 @@ func packageShowsNoCorrection(t *testing.T, rec recipe.Recipe, osRelease string)
 			fsys[f.Path[1:]] = &fstest.MapFile{Data: f.Content}
 		}
 		check("after "+verb, st)
+		if _, release := rec.Release(); release {
+			continue // there is nothing to configure
+		}
 		if p, err = a.planConfigure([]string{rec.Name}); err != nil {
 			t.Fatal(err)
 		}

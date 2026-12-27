@@ -84,6 +84,8 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 		return inverseReader(ps)
 	case partCrowdSecCollections:
 		return inverseCollections(ps)
+	case partReleaseInstall, partReleaseRemove:
+		return inverseRelease(ps)
 	}
 	return Plan{}, fmt.Errorf("the recorded state holds the unknown part %q", ps.Kind)
 }

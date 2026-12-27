@@ -38,7 +38,7 @@ func (h *Host) readShadow() (map[string]shadowEntry, error) {
 	if !h.Privileged {
 		return nil, nil
 	}
-	rows, err := readLines(h.ShadowPath)
+	rows, err := h.readLines(h.ShadowPath)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	}
