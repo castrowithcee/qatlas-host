@@ -119,9 +119,22 @@ func (d *Deployer) pull(ctx context.Context, st stacks.Stack, set map[string]str
 	return d.Exec.PullEnvImages(ctx, st, set, log)
 }
 
-// Up implements engine.Deployer.
+// Up implements engine.Deployer. A rollout may recreate containers, so one that fails because existing containers hold a
+// network that is gone creates them anew.
 func (d *Deployer) Up(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	return d.Exec.Up(ctx, st, log)
+	err := d.Exec.Up(ctx, st, log)
+	if err == nil {
+		return nil
+	}
+	cs, perr := d.Exec.Ps(ctx, st, log)
+	if perr != nil {
+		return err
+	}
+	if lost, lerr := d.Exec.lostNetwork(ctx, st, log, cs); lerr != nil || !lost {
+		return err
+	}
+	log.Printf("a network of existing containers is gone, so they are created anew")
+	return d.Exec.upWith(ctx, st, log, "--remove-orphans", "--force-recreate")
 }
 
 // Start implements engine.Deployer.

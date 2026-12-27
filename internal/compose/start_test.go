@@ -124,3 +124,28 @@ func TestRecreateKeepsVolumesAndUpdatesNothing(t *testing.T) {
 		t.Fatalf("up = %q", r.upArgs)
 	}
 }
+
+func TestARolloutRecreatesContainersOnlyForAGoneNetwork(t *testing.T) {
+	failed := &ExitError{Code: 1}
+	const ps = `{"ID":"a1","Service":"app","State":"exited"}` + "\n" + `{"ID":"b1","Service":"worker","State":"running"}` + "\n"
+	for name, tc := range map[string]struct {
+		networks string
+		ups      []error
+		calls    int
+		ok       bool
+	}{
+		"works":             {"id2\n", []error{nil}, 1, true},
+		"network gone":      {"id2\n", []error{failed, nil}, 2, true},
+		"another cause":     {"id1\n", []error{failed}, 1, false},
+		"still not working": {"id2\n", []error{failed, failed}, 2, false},
+	} {
+		r := &networkRunner{ps: ps, needs: "id1\n", networks: tc.networks, ups: tc.ups}
+		err := (&Deployer{Exec: &Executor{Runner: r}}).Up(context.Background(), newStack(t, false), nil)
+		if (err == nil) != tc.ok || len(r.upArgs) != tc.calls {
+			t.Errorf("%s: %v, up = %q", name, err, r.upArgs)
+		}
+		if tc.calls == 2 && r.upArgs[1] != "up -d --remove-orphans --force-recreate" {
+			t.Errorf("%s: second up = %q", name, r.upArgs[1])
+		}
+	}
+}
