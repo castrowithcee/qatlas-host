@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-  (General)  Schedule   Host channels   Storage   Areas   Profiles                                                      
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-╭──────────────────────────╮ ╔═════════════════════════════════════════════════════════════════════════════════════════╗
-│ > 1 Appearance         ● │ ║ Appearance                                                                              ║
-│   2 Start and controls   │ ║                                                                                         ║
-│   3 Updates and sudo     │╔═ Quit ═══════════════════════════════════════════════════ × ═╗═════════════════════════╗▐║
-╰──────────────────────────╯║ ⚠ Quit anyway?                                               ║        ▾  was: terminal ║▐║
-                            ║                                                              ║═════════════════════════╝▐║
-                            ║ Quitting now loses or breaks off what is listed.             ║ of your terminal.        ▐║
-                            ║ The open form has changes that are not saved. They are lost. ║─────────────────────────╮▐║
-                            ║                                                              ║                       ▾ │▐║
-                            ║                                           > Stay <  [!Quit ] ║─────────────────────────╯▐║
-                            ╚══════════════════════════════════════════════════════════════╝─────────────────────────╮▐║
-                             ║    icons      │ Unicode                                                             ▾ │▐║
-                             ║               ╰───────────────────────────────────────────────────────────────────────╯▐║
-                             ║               ╭───────────────────────────────────────────────────────────────────────╮▐║
-                             ║    usage line │ off                                                                 ▾ │▕║
-                             ║               ╰───────────────────────────────────────────────────────────────────────╯▕║
-                             ╚═════════════════════════════════════════════════════════════════════════════════════════╝
+  Set a secret                                                                                                          
                                                                                                                         
-● 1 unsaved change                                                                                 [ discard ]  [ save ]
+        ╔═══════════════════╔═ Quit ═══════════════════════════════════════════════════ × ═╗══════════════════════════╗ 
+> Name  ║ SERVICE_TOKEN_    ║ ⚠ Quit anyway?                                               ║                          ║ 
+        ╚═══════════════════║                                                              ║══════════════════════════╝ 
+        letters, digits, _ .║ Quitting now loses or breaks off what is listed.             ║                            
+        ╭───────────────────║ The open form has changes that are not saved. They are lost. ║──────────────────────────╮ 
+  Value │ empty             ║                                                              ║                          │ 
+        ╰───────────────────║                                           > Stay <  [!Quit ] ║──────────────────────────╯ 
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● not saved yet                                                                                    [ discard ]  [ save ]

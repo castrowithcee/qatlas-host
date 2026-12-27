@@ -21,6 +21,8 @@ type settingsState struct {
 	// busy is set while a write is under way; the interface takes no key but quit then. addStopped is the answer of the
 	// last folder form, see keepStopped.
 	busy, addStopped bool
+	// instant is what a change of General, which takes effect at once, leaves behind.
+	instant instantState
 	// work is what the write under way does, for the line of the form.
 	work workState
 	form *settingsForm
@@ -190,8 +192,6 @@ func (s *settingsState) activeList() *kittui.List {
 	}
 	return nil
 }
-
-func (m *Model) settingsBusy() bool { return m.set.busy }
 
 // showPage fills the page shown: General and Host are their forms, the others read what they show.
 func (m *Model) showPage(force bool) tea.Cmd {
@@ -678,7 +678,7 @@ func (m *Model) askNotifyTest() tea.Cmd {
 func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.set
 	if s.form != nil && m.formFocused() {
-		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
+		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: s.form.leaveLabel()})
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	var own []kittui.Hint

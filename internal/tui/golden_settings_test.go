@@ -11,10 +11,6 @@ func TestGoldenSettingsFocusedSubtabLine(t *testing.T) {
 	goldenScreens(t, "settings.subtabs", settingsRows, settingsBackend, seq(toSubtabs, keys("right"))...)
 }
 
-func TestGoldenSettingsGeneralDiscardQuestion(t *testing.T) {
-	goldenScreens(t, "settings.general.discard", settingsRows, settingsBackend, seq(toGeneral, keys("pick:next", "up"))...)
-}
-
 func TestGoldenSettingsGeneralForm(t *testing.T) {
 	goldenScreens(t, "settings.general", settingsRows, settingsBackend, toGeneral...)
 }

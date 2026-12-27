@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
- (Allgemein)Zeitplan Host-Kanäle Speicher Bereiche +1›  
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
                                        Aktionen • Hilfe 
-Darstellung                                            ▐
-                    ╔═════════════════════════════════╗▐
-●>╔═ Beenden ════════════════════════════════════ × ═╗║▐
-  ║ ⚠ Trotzdem beenden?                              ║║▐
-  ║                                                  ║╝▐
-  ║ Das Beenden verliert oder bricht ab, was hier    ║ ▕
-  ║ steht.                                           ║ ▕
-  ║ Das offene Formular hat Änderungen, die nicht    ║ ▕
-  ║ gespeichert sind. Sie gehen verloren.            ║╮▕
-  ║                                                  ║│▕
-  ║                         > Bleiben <  [!Beenden ] ║╯▕
-  ╚══════════════════════════════════════════════════╝╮▕
-   Symbole          │ Unicode                       ▾ │▕
-                    ╰─────────────────────────────────╯▕
-                                                       ▕
-                                                       ▕
+  Geheimnis setzen                                      
+  ╔═ Beenden ════════════════════════════════════ × ═╗  
+  ║ ⚠ Trotzdem beenden?                              ║╗ 
+> ║                                                  ║║ 
+  ║ Das Beenden verliert oder bricht ab, was hier    ║╝ 
+  ║ steht.                                           ║  
+  ║ Das offene Formular hat Änderungen, die nicht    ║  
+  ║ gespeichert sind. Sie gehen verloren.            ║╮ 
+  ║                                                  ║│ 
+  ║                         > Bleiben <  [!Beenden ] ║╯ 
+  ╚══════════════════════════════════════════════════╝  
                                                         
-● 1 ungespeicherte Änderung                             
-                            [ Verwerfen ]  [ speichern ]
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

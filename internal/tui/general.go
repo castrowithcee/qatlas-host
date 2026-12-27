@@ -60,35 +60,74 @@ func generalSection(id kittui.FieldID) kittui.SectionID {
 	return sectionControls
 }
 
-// submitGeneral writes the chosen values with the rest of the preferences unchanged. It reaches no service, so
-// it neither waits for nor blocks a call of the service. Nothing of the running state changes unless the
-// write succeeded.
-func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
+// instantState is what a change of General, which takes effect at once, leaves behind for the interface.
+type instantState struct {
+	// cmds are the commands of the changes; Update runs them.
+	cmds []tea.Cmd
+	// refused says a change was not taken, with its reason at the field.
+	refused bool
+}
+
+// instantCmd hands out the commands of the changes of General since the last call.
+func (m *Model) instantCmd() tea.Cmd {
+	cmds := m.set.instant.cmds
+	m.set.instant.cmds = nil
+	return tea.Batch(cmds...)
+}
+
+// applyGeneral checks, saves and puts in force one confirmed change of General. It reaches no service, so it
+// neither waits for nor blocks a call of the service. Nothing of the running state changes unless the write
+// succeeded.
+func (m *Model) applyGeneral(id kittui.FieldID, v kittui.FormValue) (problems []kittui.FormProblem) {
 	t := m.text
-	if m.savePrefs == nil {
-		f.problem(t.Lookup(textGeneralCannotSave), t.Lookup(textFormFix))
-		return nil
+	defer func() { m.set.instant.refused = m.set.instant.refused || len(problems) > 0 }()
+	refuse := func(cause, next string) []kittui.FormProblem {
+		return []kittui.FormProblem{{Field: id, Cause: cause, NextStep: next}}
 	}
-	v := f.form.Values()
+	if m.savePrefs == nil {
+		return refuse(t.Lookup(textGeneralCannotSave), t.Lookup(textFormFix))
+	}
 	settings, err := m.generalSettings()
 	if err != nil {
-		f.problem(err.Error(), t.Lookup(textFormRetry))
-		return nil
+		return refuse(err.Error(), t.Lookup(textFormRetry))
 	}
-	next, problems := settings.Take(m.prefs, v, t)
+	base := m.prefs
+	if base.Theme == "" {
+		base.Theme = m.theme
+	}
+	next, problems := settings.TakeOne(base, id, v, t)
 	if len(problems) > 0 {
-		f.problems(problems...)
-		return nil
+		return problems
 	}
 	oldMinutes := m.sudo.Minutes
-	m.setSudoMinutes(m.takeSudoField(v))
+	m.setSudoMinutes(m.takeSudoField(map[kittui.FieldID]kittui.FormValue{id: v}))
 	if err := m.savePrefs(next); err != nil {
 		m.setSudoMinutes(oldMinutes)
-		f.problem(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
-		return nil
+		return refuse(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
 	}
-	cmd := m.applyPrefs(next)
-	return tea.Batch(cmd, m.releaseCmd())
+	m.set.instant.cmds = append(m.set.instant.cmds, m.applyPrefs(next), m.releaseCmd())
+	return nil
+}
+
+// confirmGeneral hands General a text still typed into a field, as leaving the form does; false when it was
+// refused and the form shows why.
+func (m *Model) confirmGeneral() bool {
+	f := m.set.form
+	if f == nil || f.kind != formGeneral {
+		return true
+	}
+	m.set.instant.refused = false
+	f.form.SetFocused(false)
+	f.form.SetFocused(true)
+	return !m.set.instant.refused
+}
+
+// leaveLabel is what back does on the form: General has nothing left to discard.
+func (f *settingsForm) leaveLabel() kittui.TextID {
+	if f.kind == formGeneral {
+		return kittui.TextKeyBack
+	}
+	return textKeyCancelForm
 }
 
 // applyPrefs makes saved preferences effective at once, except the start area, which only the next start reads.
@@ -97,6 +136,9 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 	startChanged := next.Start != m.prefs.Start
 	if lang := uiprefs.Language(next.Language); lang != m.lang {
 		cmds = append(cmds, m.relocalize(lang))
+		if f := m.set.form; f != nil && f.kind == formGeneral {
+			f.form.SetTranslator(m.text)
+		}
 	}
 	if next.Theme != m.theme {
 		m.theme = next.Theme
@@ -108,8 +150,6 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 	m.mouseOn = next.MouseEnabled
 	m.prefs = next
 	cmds = append(cmds, m.usageCmd())
-	m.set.form = m.generalForm()
-	m.done(m.text.Lookup(textGeneralSaved))
 	if startChanged {
 		m.done(m.text.Lookup(textGeneralSavedStart))
 	}

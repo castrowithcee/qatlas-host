@@ -2,23 +2,23 @@
   ‹+4 Monitoring Software Network Deployment[Settings]  
  (General)Schedule Host channels Storage Areas Profiles 
 ────────────────────────────────────────────────────────
- choose • discard                        actions • help 
+ choose • back                           actions • help 
+Each change applies at once, without saving.            
+                                                        
 Appearance                                             ▐
-              ╔═══════════════════════════════════════╗▐
- > theme      ║ terminal                            ▾ ║▐
-              ╚═══════════════════════════════════════╝▐
-              Interface colors. The value terminal uses▐
-              those of your terminal.                  ▐
-              ╭───────────────────────────────────────╮▐
-   language   │ English                             ▾ │▕
-              ╰───────────────────────────────────────╯▕
-              ╭───────────────────────────────────────╮▕
-   icons      │ Unicode                             ▾ │▕
-              ╰───────────────────────────────────────╯▕
-              ╭───────────────────────────────────────╮▕
-   usage line │ off                                 ▾ │▕
-              ╰───────────────────────────────────────╯▕
+             ╔════════════════════════════════════════╗▐
+> theme      ║ terminal                             ▾ ║▐
+             ╚════════════════════════════════════════╝▐
+             Interface colors. The value terminal uses ▐
+             those of your terminal.                   ▐
+             ╭────────────────────────────────────────╮▐
+  language   │ English                              ▾ │▕
+             ╰────────────────────────────────────────╯▕
+             ╭────────────────────────────────────────╮▕
+  icons      │ Unicode                              ▾ │▕
+             ╰────────────────────────────────────────╯▕
+             ╭────────────────────────────────────────╮▕
+  usage line │ off                                  ▾ │▕
+             ╰────────────────────────────────────────╯▕
                                                        ▕
                                                        ▕
-                                                        
-                                                        

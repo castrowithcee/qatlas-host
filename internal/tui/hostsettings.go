@@ -65,14 +65,6 @@ func (m *Model) openOwnPage() tea.Cmd {
 	return m.openForm(m.generalForm())
 }
 
-// submitOwnSettings saves General or Host.
-func (m *Model) submitOwnSettings(f *settingsForm) tea.Cmd {
-	if f.kind == formHost {
-		return m.submitHost(f)
-	}
-	return m.submitGeneral(f)
-}
-
 // submitHost asks for every changed setting, one question after the other. The form counts as saved while the
 // questions are open and shows what the host holds once the last one ended, so a declined change does not stand.
 func (m *Model) submitHost(f *settingsForm) tea.Cmd {

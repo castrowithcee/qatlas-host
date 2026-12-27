@@ -10,8 +10,8 @@ This tab is one form with the preferences of this device, in the sections Appear
 
 - {next} and {prev} move between the fields.
 - {enter} opens the list of a field with choices, where {up} and {down} mark a value and {enter} takes it. Text fields take typing.
-- {save} stores the values. They apply at once, except the start view, which applies from the next start.
-- {back} discards the changes and returns to the tab line. With unsaved changes it asks first, and {yes} drops them.
+- A choice applies and is stored at once, and a text once {enter} takes it or the field is left, so there is nothing to save. The start view applies from the next start.
+- {back} returns to the tab line without a question.
 
 With the mouse on, hold Shift to select text as the terminal does.
 
@@ -19,4 +19,4 @@ Usage line shows or hides the line under the header with CPU, RAM, swap, the ful
 
 Forget sudo after (5 minutes by default) is the time without a key or mouse input after which qhost runs `sudo -k`, and it runs it when qhost ends too, also on a termination signal. `sudo` remembers the password for a while, for every command in this terminal. Forgetting it means the next action as root asks for the password again, as usual, and nothing new shows on screen. Other terminals keep what they remember. If qhost itself runs as root (`sudo qhost`), there is nothing to forget and the setting does not apply. It is stored as `sudo_forget_minutes` in `~/.qatlas/qhost/tui.yaml`, and an older qhost ignores that key.
 
-If this device has no place for the preferences, the form says so and stores nothing.
+If a value cannot be stored, for instance because this device has no place for the preferences, the form says why under the field and the earlier value stays in force.

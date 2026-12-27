@@ -10,6 +10,9 @@ import (
 // discarding them; a page form then starts again from the saved values and any other form is closed.
 func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 	f := m.set.form
+	if !m.confirmGeneral() {
+		return nil
+	}
 	if f == nil || !f.form.Changed() {
 		return leave()
 	}

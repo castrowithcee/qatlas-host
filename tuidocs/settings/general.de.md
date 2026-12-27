@@ -8,8 +8,8 @@ Dieser Reiter ist ein Formular mit den Voreinstellungen dieses Geräts in den Ab
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {enter} öffnet die Liste eines Felds mit Auswahl, darin markieren {up} und {down} einen Wert und {enter} übernimmt ihn. Textfelder nehmen Eingaben.
-- {save} speichert die Werte. Sie gelten sofort, außer der Startansicht, die ab dem nächsten Start gilt.
-- {back} verwirft die Änderungen und führt zur Reiterzeile zurück. Bei ungespeicherten Änderungen fragt es vorher, und {yes} wirft sie weg.
+- Eine Auswahl gilt und speichert sofort, ein Text, sobald {enter} ihn übernimmt oder du das Feld verlässt. Es gibt nichts zu speichern. Die Startansicht gilt ab dem nächsten Start.
+- {back} führt ohne Rückfrage zur Reiterzeile zurück.
 
 Bei eingeschalteter Maus markierst du Text wie im Terminal mit gedrückter Umschalttaste.
 
@@ -17,4 +17,4 @@ Auslastungszeile zeigt oder blendet die Zeile unter dem Kopf mit CPU, RAM, Swap,
 
 sudo vergessen nach (standardmäßig 5 Minuten) ist die Zeit ohne Tasten- oder Mauseingabe, nach der qhost `sudo -k` aufruft, und es ruft es auch beim Beenden von qhost auf, ebenso bei einem Beenden-Signal. `sudo` merkt sich das Passwort eine Weile, für jeden Befehl in diesem Terminal. Vergessen heißt: Die nächste Aktion mit root fragt wie gewohnt wieder nach dem Passwort, und auf dem Bildschirm erscheint nichts Neues. Andere Terminals behalten, was sie sich gemerkt haben. Läuft qhost selbst mit root (`sudo qhost`), gibt es nichts zu vergessen, und die Einstellung gilt nicht. Sie steht als `sudo_forget_minutes` in `~/.qatlas/qhost/tui.yaml`, und ein älteres qhost ignoriert den Schlüssel.
 
-Hat dieses Gerät keinen Ort für die Voreinstellungen, sagt das Formular es und speichert nichts.
+Lässt sich ein Wert nicht speichern, etwa weil dieses Gerät keinen Ort für die Voreinstellungen hat, steht der Grund unter dem Feld und der vorige Wert gilt weiter.
