@@ -24,29 +24,29 @@ copy_stacks3() {
 # the history of that repository, and one whose .env differs starts on it and is not touched without the
 # confirmation. Nothing here pushes with force.
 scenario_source_remote() {
-	base=/srv/qd-files/web
+	git_base=/srv/qd-files/web
 	url4=git@git.$domain:stacks4.git
 	url5=git@git.$domain:stacks5.git
 	url3=git@git.$domain:stacks3.git
 
 	step 'an empty remote: source remote without the confirmation changes nothing'
-	register_folder_key "$base"
+	register_folder_key "$git_base"
 	run_before=$(newest_run demo-files)
 	[ -n "$run_before" ] || fail 'demo-files has no run'
-	out=$(qd_fails source remote "$base" "$url4" --fingerprint "$(git_ed25519_fingerprint)") || fail "source remote without --yes succeeded: $out"
+	out=$(qd_fails source remote "$git_base" "$url4" --fingerprint "$(git_ed25519_fingerprint)") || fail "source remote without --yes succeeded: $out"
 	printf '%s' "$out" | grep -q 'confirmation-required' || fail "source remote without --yes does not ask for confirmation: $out"
 	[ -z "$(files_git remote)" ] || fail 'a refused source remote gave the folder a remote'
 	[ -z "$(remote_head "$url4")" ] || fail 'a refused source remote pushed'
-	[ "$(qd --output json source list | jq -r --arg p "$base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'a refused source remote changed the kind of the source'
+	[ "$(qd --output json source list | jq -r --arg p "$git_base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'a refused source remote changed the kind of the source'
 
 	step 'source remote --yes pushes the local history to the empty repository'
 	head_before=$(files_git rev-parse HEAD)
-	out=$(qd --output json source remote "$base" "$url4" --fingerprint "$(git_ed25519_fingerprint)" --yes) || fail "source remote failed: $out"
+	out=$(qd --output json source remote "$git_base" "$url4" --fingerprint "$(git_ed25519_fingerprint)" --yes) || fail "source remote failed: $out"
 	printf '%s\n' "$out" | tail -n 1 | jq -e --arg u "$url4" --arg h "$head_before" \
 		'.state == "empty" and .pushed == true and .branch == "main" and .url == $u and (.head | length) >= 7 and (.head as $x | $h | startswith($x))' >/dev/null ||
 		fail "unexpected source remote result: $out"
 	[ "$(remote_head "$url4")" = "$head_before" ] || fail "the repository does not hold the head of the folder: $(remote_head "$url4")"
-	[ "$(qd --output json source list | jq -r --arg p "$base" '.sources[] | select(.path == $p) | "\(.kind) \(.url)"')" = "remote $url4" ] ||
+	[ "$(qd --output json source list | jq -r --arg p "$git_base" '.sources[] | select(.path == $p) | "\(.kind) \(.url)"')" = "remote $url4" ] ||
 		fail "the folder is not a remote source with the address: $(qd --output json source list)"
 	[ "$(files_git rev-parse HEAD)" = "$head_before" ] || fail 'source remote moved the head of the folder'
 	[ "$(newest_run demo-files)" = "$run_before" ] || fail 'source remote started a run of demo-files'
@@ -234,7 +234,7 @@ move_meta() {
 # The data folder holds a file of 64 KiB: the result of the move and then stack size show data of at least that size,
 # the named volume, the image, the expected backup and the free space.
 scenario_source_move() {
-	base=/opt/qd-move/moveapp
+	git_base=/opt/qd-move/moveapp
 	into=/opt/stacks
 	secret_value=not-a-real-secret-4711
 
@@ -242,13 +242,13 @@ scenario_source_move() {
 
 	step 'a person starts a foreign Compose project with a data folder outside every source'
 	docker exec "$host" rm -rf /opt/qd-move || fail 'cannot clear /opt/qd-move'
-	move_project "$base" 1.0.0
+	move_project "$git_base" 1.0.0
 	# A data file of a known size: the sizes shown after the move must cover at least this much.
-	docker exec "$host" sh -ec "head -c 65536 /dev/zero >'$base/data/ballast.bin' && chmod 0644 '$base/data/ballast.bin'" ||
+	docker exec "$host" sh -ec "head -c 65536 /dev/zero >'$git_base/data/ballast.bin' && chmod 0644 '$git_base/data/ballast.bin'" ||
 		fail 'cannot write the data file of known size'
 	ids_before=$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=moveapp | sort)
 	[ -n "$ids_before" ] || fail 'the project to move has no running container'
-	sums_project=$(tree_sums "$base")
+	sums_project=$(tree_sums "$git_base")
 	sums_source=$(tree_sums "$into")
 	source_head=$(folder_git "$into" rev-parse HEAD)
 	# Earlier scenarios may leave untracked paths in the source; the preview must not add to them.
@@ -259,8 +259,8 @@ scenario_source_move() {
 	[ -n "$remote_before" ] || fail 'the remote of the source has no head'
 
 	step 'the preview shows the target folder, the files and the exclusions'
-	out=$(qd --output json source move "$base" --into "$into") || fail "source move failed: $out"
-	printf '%s' "$out" | jq -e --arg b "$base" --arg t "$into/moveapp" \
+	out=$(qd --output json source move "$git_base" --into "$into") || fail "source move failed: $out"
+	printf '%s' "$out" | jq -e --arg b "$git_base" --arg t "$into/moveapp" \
 		'.path == $b and .target == $t and .engine == "system" and .source_kind == "remote" and .project == "moveapp" and .new_project == "moveapp" and .movable == true and (.blocks | length) == 0' >/dev/null ||
 		fail "unexpected source move result: $out"
 	printf '%s' "$out" | jq -e '(.planned_files | index("compose.yaml")) != null and (.planned_files | index(".env")) != null and (.planned_files | index("app.conf")) != null and (.planned_files | index("conf.d/extra.conf")) != null and ([.planned_files[] | select(startswith("data"))] | length) == 0' >/dev/null ||
@@ -268,7 +268,7 @@ scenario_source_move() {
 	printf '%s' "$out" | jq -e '([.excluded[] | select(.path == "data" and .reason == "bind-mount")] | length) == 1 and .ignore.action == "create" and (.ignore.lines | index("/data")) != null' >/dev/null ||
 		fail "the data folder is not left out and put in the .gitignore: $out"
 	printf '%s' "$out" | jq -e '([.warnings[].code] | index("downtime")) != null' >/dev/null || fail "no downtime warning for a running project: $out"
-	out=$(qd source move "$base" --into "$into") || fail "source move in text failed: $out"
+	out=$(qd source move "$git_base" --into "$into") || fail "source move in text failed: $out"
 	printf '%s' "$out" | grep -qF "$into/moveapp" || fail "the text does not show the target folder: $out"
 	printf '%s' "$out" | grep -q '^PLANNED_FILE .*compose.yaml' || fail "the text does not list compose.yaml: $out"
 
@@ -276,30 +276,30 @@ scenario_source_move() {
 	[ "$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=moveapp | sort)" = "$ids_before" ] ||
 		fail 'the containers of the project changed'
 	stack_healthy moveapp || fail 'the project is not healthy after the preview'
-	[ "$(tree_sums "$base")" = "$sums_project" ] || fail 'the preview changed the project folder'
-	if docker exec "$host" test -e "$base/.gitignore"; then fail 'the preview wrote a .gitignore into the project folder'; fi
+	[ "$(tree_sums "$git_base")" = "$sums_project" ] || fail 'the preview changed the project folder'
+	if docker exec "$host" test -e "$git_base/.gitignore"; then fail 'the preview wrote a .gitignore into the project folder'; fi
 	[ "$(tree_sums "$into")" = "$sums_source" ] || fail 'the preview changed the source folder'
 	if docker exec "$host" test -e "$into/moveapp"; then fail 'the preview made the target folder'; fi
 	[ "$(folder_git "$into" rev-parse HEAD)" = "$source_head" ] || fail 'the preview committed to the source'
 	[ "$(folder_git "$into" status --porcelain)" = "$source_status" ] || fail "the preview left changes in the source: $(folder_git "$into" status --porcelain)"
-	if docker exec "$host" test -e "$base/.git"; then fail 'the preview made a repository in the project folder'; fi
+	if docker exec "$host" test -e "$git_base/.git"; then fail 'the preview made a repository in the project folder'; fi
 	[ "$(qd --output json source list | jq -c '[.sources[] | [.path, .kind, .head]]')" = "$sources_before" ] || fail 'the preview changed the sources'
 	[ -z "$(stack_field moveapp source)" ] || fail 'the preview made a stack moveapp'
 	[ "$(remote_head "$move_url")" = "$remote_before" ] || fail 'the preview changed the remote'
 
 	step 'a secret-like key in .env blocks the move into a source with a remote, by key and never by value'
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\nDEMO_API_TOKEN=%s\n' "$secret_value" | docker exec -i "$host" sh -ec "cat >'$base/.env'"
-	out=$(qd --output json source move "$base" --into "$into") || fail "source move with a secret in .env failed: $out"
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\nDEMO_API_TOKEN=%s\n' "$secret_value" | docker exec -i "$host" sh -ec "cat >'$git_base/.env'"
+	out=$(qd --output json source move "$git_base" --into "$into") || fail "source move with a secret in .env failed: $out"
 	printf '%s' "$out" | jq -e '.movable == false and ([.blocks[] | select(.code == "secrets-in-env" and .items == ["DEMO_API_TOKEN"] and (.reason | length) > 0 and (.fix | contains("secrets.env")))] | length) == 1' >/dev/null ||
 		fail "the secret in .env is not reported as a block with its key: $out"
 	if printf '%s' "$out" | grep -q "$secret_value"; then fail 'the preview shows the value of the secret'; fi
-	out=$(qd source move "$base" --into "$into") || fail "source move in text with a secret in .env failed: $out"
+	out=$(qd source move "$git_base" --into "$into") || fail "source move in text with a secret in .env failed: $out"
 	if printf '%s' "$out" | grep -q "$secret_value"; then fail 'the text shows the value of the secret'; fi
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/.env'"
-	[ "$(tree_sums "$base")" = "$sums_project" ] || fail 'the project folder is not as it was after the secret check'
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$git_base/.env'"
+	[ "$(tree_sums "$git_base")" = "$sums_project" ] || fail 'the project folder is not as it was after the secret check'
 
 	step 'a source that is a root stack is reported as a block with reason and fix'
-	out=$(qd --output json source move "$base" --into /opt/stacks3) || fail "source move into the root stack failed: $out"
+	out=$(qd --output json source move "$git_base" --into /opt/stacks3) || fail "source move into the root stack failed: $out"
 	printf '%s' "$out" | jq -e '.movable == false and ([.blocks[] | select(.code == "root-stack" and (.reason | length) > 0 and (.fix | length) > 0)] | length) == 1' >/dev/null ||
 		fail "the root stack is not reported as a block: $out"
 	if docker exec "$host" test -e /opt/stacks3/moveapp; then fail 'the preview made a folder in the root stack'; fi
@@ -307,12 +307,12 @@ scenario_source_move() {
 		fail 'the containers of the project changed'
 
 	step 'source move --yes moves the project into the source, pushes the commit and runs the project there'
-	data_inode=$(docker exec "$host" stat -c %i "$base/data/records.txt")
-	data_sum=$(docker exec "$host" sh -c "sha256sum <'$base/data/records.txt'")
+	data_inode=$(docker exec "$host" stat -c %i "$git_base/data/records.txt")
+	data_sum=$(docker exec "$host" sh -c "sha256sum <'$git_base/data/records.txt'")
 	volume_created=$(docker exec "$host" docker volume inspect -f '{{.CreatedAt}}' moveapp_state)
 	[ -n "$volume_created" ] || fail 'the project has no named volume moveapp_state'
 	rc=0
-	out=$(qd_stdout --output json source move "$base" --into "$into" --yes) || rc=$?
+	out=$(qd_stdout --output json source move "$git_base" --into "$into" --yes) || rc=$?
 	[ "$rc" = 0 ] || fail "source move --yes exited $rc: $out $(cat "$work/qd-stderr.log")"
 	printf '%s' "$out" | jq -e --arg t "$into/moveapp" \
 		'.result == "moved" and .moved == true and .location == $t and .project == "moveapp" and .run_result == "succeeded" and (.commit | length) >= 7 and has("revert") == false and
@@ -329,7 +329,7 @@ scenario_source_move() {
 	[ "$(remote_git ls-tree -r --name-only "$move_head" moveapp)" = "$(printf 'moveapp/.env\nmoveapp/.gitignore\nmoveapp/app.conf\nmoveapp/compose.yaml\nmoveapp/conf.d/extra.conf')" ] ||
 		fail "the remote holds the wrong files of moveapp: $(remote_git ls-tree -r --name-only "$move_head" moveapp)"
 	remote_git show "$move_head:moveapp/.gitignore" | grep -qx '/data' || fail 'the .gitignore in the remote does not leave out /data'
-	if docker exec "$host" test -e "$base"; then fail 'the old folder is still there'; fi
+	if docker exec "$host" test -e "$git_base"; then fail 'the old folder is still there'; fi
 	docker exec "$host" test -f "$into/moveapp/compose.yaml" || fail 'the folder is not in the source'
 	wait_for 'the source at the commit of the move' 60 source_head_is "$into" "$move_head"
 	wait_for 'the moved project' 60 stack_healthy moveapp

@@ -12,13 +12,13 @@
 # stack whose first deploy leaves the running containers alone (same ids). The project is shut down and the
 # source released at the end.
 scenario_adopt() {
-	base=/srv/qd-foreign/app
+	foreign_base=/srv/qd-foreign/app
 	image=registry.$domain/demo/app
 	source_id=srv-qd-foreign-app
 
 	step 'a person starts a foreign Compose project below /srv/qd-foreign'
-	docker exec "$host" sh -ec "rm -rf /srv/qd-foreign && mkdir -p '$base' && chmod 0755 /srv/qd-foreign '$base'" || fail 'cannot create the foreign project folder'
-	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$base/compose.yaml'"
+	docker exec "$host" sh -ec "rm -rf /srv/qd-foreign && mkdir -p '$foreign_base' && chmod 0755 /srv/qd-foreign '$foreign_base'" || fail 'cannot create the foreign project folder'
+	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$foreign_base/compose.yaml'"
 services:
   app:
     image: registry.$domain/demo/app:\${DEMO_APP_VERSION}
@@ -28,15 +28,15 @@ services:
       DEMO_VERSION: \${DEMO_APP_VERSION}
       DEMO_HEALTH: \${DEMO_HEALTH}
 EOF2
-	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/.env'"
-	docker exec "$host" sh -ec "chmod 0644 '$base/compose.yaml' '$base/.env'" || fail 'cannot set the modes of the foreign project files'
-	docker exec "$host" sh -ec "cd '$base' && docker compose up -d" >/dev/null 2>&1 || fail 'cannot start the foreign project'
+	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$foreign_base/.env'"
+	docker exec "$host" sh -ec "chmod 0644 '$foreign_base/compose.yaml' '$foreign_base/.env'" || fail 'cannot set the modes of the foreign project files'
+	docker exec "$host" sh -ec "cd '$foreign_base' && docker compose up -d" >/dev/null 2>&1 || fail 'cannot start the foreign project'
 	wait_for 'the foreign project app' 60 stack_healthy app
 	ids_before=$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=app | sort)
 	[ -n "$ids_before" ] || fail 'the foreign project has no running container'
-	[ "$(docker exec "$host" docker ps --filter label=com.docker.compose.project=app --format '{{.Label "com.docker.compose.project.working_dir"}}')" = "$base" ] ||
+	[ "$(docker exec "$host" docker ps --filter label=com.docker.compose.project=app --format '{{.Label "com.docker.compose.project.working_dir"}}')" = "$foreign_base" ] ||
 		fail 'the foreign project does not run from its folder'
-	if list_has_path "$base"; then fail 'the folder of the foreign project is bound before the takeover'; fi
+	if list_has_path "$foreign_base"; then fail 'the folder of the foreign project is bound before the takeover'; fi
 	[ -z "$(stack_field app source)" ] || fail 'a stack app exists before the takeover'
 
 	step 'the Containers area shows the project as foreign, with its folder and files'
@@ -49,9 +49,9 @@ EOF2
 	tui_ct_cursor_to app-app-1
 	tui_send Enter
 	tui_wait 'Compose files' 15
-	tui_wait "$base/compose.yaml" 10
+	tui_wait "$foreign_base/compose.yaml" 10
 	tui_wait 'Env files' 10
-	tui_has "$base" || fail "the detail does not show the folder: $(tui_screen)"
+	tui_has "$foreign_base" || fail "the detail does not show the folder: $(tui_screen)"
 	log 'scenario: the detail of a container of the foreign project shows its folder and files:'
 	tui_excerpt 'folder' 8
 
@@ -62,23 +62,23 @@ EOF2
 	tui_wait 'Start a git repository in /srv/qd-foreign/app and take it over?' 30
 	tui_wait 'Foreign project' 10
 	tui_wait 'project: app' 10
-	tui_wait "compose files (labels): $base/compose.yaml" 10
+	tui_wait "compose files (labels): $foreign_base/compose.yaml" 10
 	tui_wait "Compose reads the file .env of the folder" 10
 	if tui_has 'the running containers'; then fail "the takeover warns although qhost would pass the same project and files: $(tui_screen)"; fi
 	if tui_has 'create new containers'; then fail "the takeover warns about new containers: $(tui_screen)"; fi
-	if docker exec "$host" test -e "$base/.git"; then fail 'the question made a repository'; fi
-	if list_has_path "$base"; then fail 'the question bound the folder'; fi
+	if docker exec "$host" test -e "$foreign_base/.git"; then fail 'the question made a repository'; fi
+	if list_has_path "$foreign_base"; then fail 'the question bound the folder'; fi
 	[ "$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=app | sort)" = "$ids_before" ] ||
 		fail 'the question changed the containers'
 
 	step 'yes adds the folder as a local source with exactly one stack'
 	tui_send y
-	tui_wait "The stack folder $base is added" 120
+	tui_wait "The stack folder $foreign_base is added" 120
 	tui_send Enter
 	wait_for 'the deploy service to answer' 30 qd status
-	list_has_path "$base" || fail "source list does not show the folder: $(qd --output json source list)"
-	[ "$(qd --output json source list | jq -r --arg p "$base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'the folder is not a local source'
-	docker exec "$host" test -d "$base/.git" || fail 'the takeover made no repository'
+	list_has_path "$foreign_base" || fail "source list does not show the folder: $(qd --output json source list)"
+	[ "$(qd --output json source list | jq -r --arg p "$foreign_base" '.sources[] | select(.path == $p) | .kind')" = local ] || fail 'the folder is not a local source'
+	docker exec "$host" test -d "$foreign_base/.git" || fail 'the takeover made no repository'
 	out=$(qd --output json stack list) || fail "stack list failed: $out"
 	printf '%s' "$out" | jq -e --arg s "$source_id" '[.[] | select(.source == $s)] | (length == 1 and .[0].stack == "app")' >/dev/null ||
 		fail "stack list does not show exactly one stack app of the folder: $out"
@@ -94,7 +94,7 @@ EOF2
 		[ "$i" -lt 180 ] || fail "timeout waiting for the first run of app: $(qd --output json status | tr ',' '\n' | grep -e foreign -e '\.app\.')"
 		sleep 1
 	done
-	head=$(docker exec "$host" git -c safe.directory="$base" -C "$base" rev-parse HEAD)
+	head=$(docker exec "$host" git -c safe.directory="$foreign_base" -C "$foreign_base" rev-parse HEAD)
 	[ "$(stack_field app deployed)" = "$head" ] || fail "app is not recorded as deployed at $head: $(stack_field app deployed)"
 	[ "$(stack_images app)" = "$image:1.0.0" ] || fail "app does not run 1.0.0: $(stack_images app)"
 	ids_after=$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=app | sort)
@@ -103,9 +103,9 @@ EOF2
 
 	step 'the project is shut down and the source released'
 	tui_tmux kill-server >/dev/null 2>&1 || true
-	out=$(qd --output json source remove "$base" --yes) || fail "source remove of the foreign folder failed: $out"
-	if list_has_path "$base"; then fail 'source list still shows the foreign folder'; fi
-	docker exec "$host" sh -ec "cd '$base' && docker compose down" >/dev/null 2>&1 || fail 'cannot shut down the foreign project'
+	out=$(qd --output json source remove "$foreign_base" --yes) || fail "source remove of the foreign folder failed: $out"
+	if list_has_path "$foreign_base"; then fail 'source list still shows the foreign folder'; fi
+	docker exec "$host" sh -ec "cd '$foreign_base' && docker compose down" >/dev/null 2>&1 || fail 'cannot shut down the foreign project'
 	docker exec "$host" rm -rf /srv/qd-foreign
 	wait_for 'the deploy service to answer' 30 qd status
 }
