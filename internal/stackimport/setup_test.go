@@ -66,7 +66,7 @@ func TestEveryStateOfARoute(t *testing.T) {
 		if r.State != tc.state || r.Code != tc.code || !strings.Contains(r.Detail, tc.detail) || (r.Why == "") != (tc.code == "") || len(p.Blocks) != 0 {
 			t.Errorf("%s: %+v, blocks %+v", name, r, p.Blocks)
 		}
-		want := "sudo qhost route add shop.example.test stack shop web 80 --cert acme --confirm && sudo qhost stack deploy shop"
+		want := "sudo qhost route add shop.example.test stack shop web 80 --cert acme && sudo qhost stack deploy shop"
 		if (r.Command == want) != (tc.state != StateThere) || tc.state != StateThere && tc.state != StateSetUp && r.Fix == "" {
 			t.Errorf("%s: the way by hand is %q, %q", name, r.Command, r.Fix)
 		}
@@ -139,7 +139,7 @@ func TestEveryStateOfAPort(t *testing.T) {
 		code, reason   string
 		state, command string
 	}{
-		"free":                   {web, openHost(), "", "demo shop", StateSetUp, "'demo shop' --confirm"},
+		"free":                   {web, openHost(), "", "demo shop", StateSetUp, "'demo shop'"},
 		"in a range":             {stackarchive.Port{Service: "web", Port: 9001, Open: true, Reason: "x"}, openHost(), "", "x", StateSetUp, "firewall.open 9001 tcp x"},
 		"open already":           {web, Host{Open: []hostfirewall.OpenPort{{Port: 8080, Protocol: "tcp", Reason: "mine"}}}, PortThere, "demo shop", StateThere, ""},
 		"open for udp":           {web, Host{Open: []hostfirewall.OpenPort{{Port: 8080, Protocol: "udp"}}}, "", "demo shop", StateSetUp, "firewall.open"},

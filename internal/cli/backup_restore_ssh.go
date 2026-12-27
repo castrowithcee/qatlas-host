@@ -17,8 +17,8 @@ var restoreSSH = hostchange.CheckRestoreSSH
 const backupRestoreSSHLong = "restore-ssh takes the SSH keys and the SSH settings of the old server over from a snapshot. It lists the keys of\n" +
 	"the server as one entry with their fingerprints and each setting of sshd_config and sshd_config.d with what\n" +
 	"becomes of it. Run it after the other steps.\n\n" +
-	"With --confirm it runs the action backup.restore-ssh as root. Without --confirm it changes nothing and stops with\n" +
-	"exit code 2.\n\n" +
+	"After your yes it runs the action backup.restore-ssh as root. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2).\n\n" +
 	"SSH keys of the server: the entry host-keys is chosen by default, so that clients that know the old server do not\n" +
 	"warn. That is safe only when both hold: the old server is off for good, and no attacker ever had access to it.\n" +
 	"Otherwise leave it out with --skip host-keys. Clients that already know the present key of this server warn once\n" +

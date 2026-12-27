@@ -242,14 +242,14 @@ func commandRules() []archtest.Rule {
 		{
 			Name:  "control-commands-build-for-every-system",
 			Files: archtest.Files{Under: []string{"internal/controlcli", "internal/clitext"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/devicetext", "internal/host/profile", "internal/ownstation", "internal/pairclient/pairclienttest",
+			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/clitext/asktest", "internal/control", "internal/devicetext", "internal/host/profile", "internal/ownstation", "internal/pairclient/pairclienttest",
 				"internal/pairtoken", "internal/software/recipes", "internal/station", "internal/userinstall"),
 			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
 		},
 		{
 			Name:  "user-installation-builds-for-every-system",
 			Files: archtest.Files{Under: []string{"internal/userinstall"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/clitext", "internal/ownstation", "internal/release"),
+			Check: archtest.AllowImports("internal/clitext", "internal/clitext/asktest", "internal/ownstation", "internal/release"),
 			Hint:  "the update and the removal of a user installation also run in the program for macOS, so they know no package of the host administration",
 		},
 	}

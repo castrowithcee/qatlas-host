@@ -8,6 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -71,8 +72,8 @@ func newGrantAdd(program *cobracli.Program, state *notRunning) *cobra.Command {
 			"An equal grant is not stored twice: a new --expires replaces the old one. --expires is a date YYYY-MM-DD; the\n" +
 			"grant holds until the end of that day in UTC, and without it the grant does not expire.\n" +
 			"It first shows the plan on standard error: who, the action, the stack, the engine, the expiry and whether the\n" +
-			"stack has a backup and a check set up. Without --confirm it stops there with exit code 2 and changes\n" +
-			"nothing. Run it with sudo. A grant of a control station is never a proposal.",
+			"stack has a backup and a check set up. It then asks; --confirm skips the question. Where nobody can answer, it\n" +
+			"changes nothing (exit code 2). Run it with sudo. A grant of a control station is never a proposal.",
 		Args: flags.check,
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("grant add"); err != nil {
@@ -86,18 +87,7 @@ func newGrantAdd(program *cobracli.Program, state *notRunning) *cobra.Command {
 			} else if err := routeStacks(c, state, engine, req.Stack); err != nil {
 				return err
 			}
-			// Without --confirm the service answers with the plan; this error then ends the command.
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			req.Confirm = unconfirmed == nil
-			var res control.GrantAddResult
-			if err := credentialCall(c, state, control.GrantAddCommand, req, &res); err != nil {
-				return err
-			}
-			if !res.Applied {
-				showGrantPlan(c.ErrOrStderr(), targetOf(c.Context()).id(), res)
-				return unconfirmed
-			}
-			return output.Encode(c.OutOrStdout(), program.Format(), grantAddedObject(res, targetOf(c.Context()).id()))
+			return addGrant(c, program, state, clitext.ConsentOf(program, gate), req)
 		},
 	}
 	cmd.Flags().StringVar(&flags.expires, "expires", "", "last day the grant holds, as YYYY-MM-DD (UTC); without it the grant does not expire")
@@ -107,6 +97,39 @@ func newGrantAdd(program *cobracli.Program, state *notRunning) *cobra.Command {
 	addEngineFlag(cmd, &engine, stackEngineUsage, grantEngineNote)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// addGrant shows the plan the service makes of req, gets the yes and stores the grant.
+func addGrant(c *cobra.Command, program *cobracli.Program, state *notRunning, yes clitext.Consent, req control.GrantAddArgs) error {
+	engine := targetOf(c.Context()).id()
+	add := func(confirm bool) (res control.GrantAddResult, err error) {
+		req.Confirm = confirm
+		return res, credentialCall(c, state, control.GrantAddCommand, req, &res)
+	}
+	look := func() (string, error) {
+		res, err := add(false)
+		if err != nil {
+			return "", err
+		}
+		var b strings.Builder
+		showGrantPlan(&b, engine, res)
+		return b.String(), nil
+	}
+	question := func() string {
+		g := control.Grant{User: req.User, Station: req.Station, Action: req.Action, Stack: req.Stack, AllStacks: req.AllStacks}
+		without := "without sudo"
+		if req.Station != "" {
+			without = "without an approval"
+		}
+		return "Allow the " + grantHolder(g) + " " + grantedAction(g) + " on " + grantedStack(g) + " of the engine " + engine + " " + without + "?"
+	}
+	return yes.ChangeText(c.ErrOrStderr(), question, look, func() error {
+		res, err := add(true)
+		if err != nil {
+			return err
+		}
+		return output.Encode(c.OutOrStdout(), program.Format(), grantAddedObject(res, engine))
+	})
 }
 
 // grantAddedObject is the answer of a stored grant.

@@ -1148,7 +1148,7 @@ scenario_free_command_proposal() {
 	[ -n "$fc_fp" ] && [ "$fc_fp" != null ] || fail 'proposal show gave no fingerprint'
 	docker exec "$host" test ! -e "$fc_dir/ready" || fail 'submitting the proposal ran the command'
 
-	step 'approve and host apply do not take the proposal, and run without --confirm runs nothing'
+	step 'approve and host apply do not take the proposal, and run runs nothing after a no'
 	if out=$(fc_tty "sudo qhost host apply --proposal $fc_id --fingerprint $fc_fp --confirm 2>&1"); then fail "host apply took a proposal of free commands: $out"; fi
 	printf '%s' "$out" | grep -qF 'proposal run' || fail "host apply does not point to proposal run: $out"
 	if out=$(as_admin "qhost proposal run $fc_id --fingerprint $fc_fp --confirm 2>&1"); then fail "proposal run worked without sudo: $out"; fi
@@ -1156,7 +1156,14 @@ scenario_free_command_proposal() {
 	if out=$(as_admin "sudo qhost proposal run $fc_id --fingerprint $fc_fp --confirm 2>&1"); then fail "proposal run worked without a terminal: $out"; fi
 	printf '%s' "$out" | grep -q 'needs a terminal' || fail "proposal run without a terminal gives the wrong refusal: $out"
 	docker exec "$host" test ! -e "$fc_dir/ready" || fail 'proposal run without a terminal created the file'
-	if out=$(fc_tty "sudo qhost proposal run $fc_id --fingerprint $fc_fp 2>&1"); then fail "proposal run without --confirm succeeded: $out"; fi
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost proposal run $fc_id --fingerprint $fc_fp; echo run-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for proposal run'
+	tui_wait '[y/N]' 60
+	tui_type n
+	tui_send Enter
+	tui_wait 'run-exit=2' 60
+	tui_tmux kill-server >/dev/null 2>&1 || true
 	if out=$(fc_tty "sudo qhost proposal run $fc_id --fingerprint wrong --confirm 2>&1"); then fail "proposal run took a wrong fingerprint: $out"; fi
 	docker exec "$host" test ! -e "$fc_dir/ready" || fail 'a refused run created the file'
 

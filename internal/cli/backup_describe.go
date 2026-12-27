@@ -58,7 +58,7 @@ func newBackupDescribeCommand(program *cobracli.Program) *cobra.Command {
 			h := describeHost(s)
 			if _, err := os.Stat(h.Scratch); errors.Is(err, fs.ErrNotExist) {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "no regular backup is running, so there is nothing to describe the host for",
-					NextStep: "Start one with 'sudo qhost backup run --confirm'; its service runs this step."}
+					NextStep: "Start one with 'sudo qhost backup run'; its service runs this step."}
 			}
 			d := h.Collect(c.Context())
 			if err := d.Write(describePath); err != nil {

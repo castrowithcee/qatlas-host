@@ -363,5 +363,5 @@ func turnOnFirst(err error) error {
 	if !errors.As(err, &ref) {
 		return err
 	}
-	return Refusef("%s. Where no firewall is on, run 'sudo qhost host apply %s --confirm', confirm it from a new login and then repeat this step", ref.Msg, ActionFirewallEnable)
+	return Refusef("%s. Where no firewall is on, run 'sudo qhost host apply %s', confirm it from a new login and then repeat this step", ref.Msg, ActionFirewallEnable)
 }

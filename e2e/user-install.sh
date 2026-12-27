@@ -119,7 +119,7 @@ status=$("$bin" update status)
 printf '%s\n' "$status" | grep -qF "$new" || fail "update status does not name $new: $status"
 before=$(sum)
 rc=0
-"$bin" update >/dev/null 2>&1 || rc=$?
+"$bin" update </dev/null >/dev/null 2>&1 || rc=$?
 [ "$rc" = 2 ] || fail "update without --confirm ended with $rc, not 2"
 [ "$(sum)" = "$before" ] || fail 'update without --confirm changed the program'
 

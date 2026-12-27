@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -34,8 +35,8 @@ func newProposalRunCommand(program *cobracli.Program, state *notRunning, secrets
 		Short: "Run the commands of an open proposal of free commands as root (needs root)",
 		Long: "run is the only way the commands of a proposal of the kind command run, and only while the switch of\n" +
 			"'qhost proposal commands' is on. It shows the commands and the reason as text of the submitter, with control\n" +
-			"characters replaced, and the notice: " + commandProposalNotice + ". Without --confirm it stops there and runs\n" +
-			"nothing. With --confirm, and the fingerprint of the proposal as you reviewed it (or an answer at the terminal\n" +
+			"characters replaced, and the notice: " + commandProposalNotice + ". It then asks at the terminal; where\n" +
+			"nobody can answer it runs nothing. With --confirm, and the fingerprint of the proposal as you reviewed it (or an answer at the terminal\n" +
 			"when you pass none), it takes the approval for that fingerprint and runs the commands one after the other\n" +
 			"with /bin/sh -c as root: in a process group of its own, with the environment PATH, LANG=C and HOME=/root\n" +
 			"only, standard input closed, and a time limit for each command (--timeout, 5 minutes by default, at most 1 hour;\n" +
@@ -49,9 +50,7 @@ func newProposalRunCommand(program *cobracli.Program, state *notRunning, secrets
 			if err := requireRoot("proposal run"); err != nil {
 				return err
 			}
-			// Without --confirm the plan is shown and this error then ends the command; with it the commands run.
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return runCommandProposal(c, program, state, secrets, args[0], fingerprint, timeout, unconfirmed)
+			return runCommandProposal(c, program, state, secrets, args[0], fingerprint, timeout, clitext.ConsentOf(program, gate))
 		},
 	}
 	c.Flags().StringVar(&fingerprint, "fingerprint", "", "fingerprint of the proposal as you reviewed it")
@@ -84,7 +83,7 @@ func loadCommandProposal(c *cobra.Command, state *notRunning, id string) (contro
 }
 
 func runCommandProposal(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor,
-	id, reviewed string, timeout time.Duration, unconfirmed error) error {
+	id, reviewed string, timeout time.Duration, yes clitext.Consent) error {
 	if err := requireTerminalPerson(program, "running the commands of a proposal",
 		"Ask the person who runs the host to review the proposal and run 'sudo qhost proposal run "+plainText(id)+"'."); err != nil {
 		return err
@@ -117,17 +116,8 @@ func runCommandProposal(c *cobra.Command, program *cobracli.Program, state *notR
 		return changed()
 	}
 	showCommandPlan(c.ErrOrStderr(), first.ProposalInfo, content, timeout)
-	if unconfirmed != nil {
-		return unconfirmed
-	}
-	if reviewed == "" {
-		if !stdinIsTerminal() {
-			return usageFailure("there is no terminal to ask; pass --fingerprint of the proposal you reviewed",
-				"Review the proposal with 'qhost proposal show "+plainText(id)+"', then pass its fingerprint with --fingerprint.")
-		}
-		if err := askApproval(c, "Run these commands of proposal "+plainText(id)+" as root?"); err != nil {
-			return err
-		}
+	if err := reviewCommands(c, yes, id, reviewed); err != nil {
+		return err
 	}
 	journal, err := changeEnv.openJournal()
 	if err != nil {
@@ -179,6 +169,22 @@ func runCommandProposal(c *cobra.Command, program *cobracli.Program, state *notR
 		}
 	}
 	return reportErr
+}
+
+// reviewCommands gets the yes for the commands that were shown. --confirm needs the fingerprint of the review or an answer
+// on standard input besides.
+func reviewCommands(c *cobra.Command, yes clitext.Consent, id, reviewed string) error {
+	question := "Run these commands of proposal " + plainText(id) + " as root?"
+	switch {
+	case !yes.Given():
+		return yes.Ask(question)
+	case reviewed != "":
+		return nil
+	case !stdinIsTerminal():
+		return usageFailure("there is no terminal to ask; pass --fingerprint of the proposal you reviewed",
+			"Review the proposal with 'qhost proposal show "+plainText(id)+"', then pass its fingerprint with --fingerprint.")
+	}
+	return askApproval(c, question)
 }
 
 // showCommandPlan prints what running the proposal does. Everything of the submitter is shown with its control
@@ -263,7 +269,7 @@ func outputText(s string) string {
 // runInstead refuses the approval of a proposal of free commands elsewhere: only 'proposal run' runs it.
 func runInstead(id string) error {
 	return usageFailure("a proposal of the kind "+control.ProposalKindCommand+" is run with 'sudo qhost proposal run "+plainText(id)+"', not approved here",
-		"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost proposal run "+plainText(id)+" --fingerprint <fingerprint> --confirm'.")
+		"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost proposal run "+plainText(id)+" --fingerprint <fingerprint>'.")
 }
 
 // shortName is the name of the submitter as the journal keeps it: control characters replaced, at most 64 characters.

@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -85,8 +86,8 @@ const backupGuidedLong = "restore-host shows how far the restore of a whole host
 	"entries anew and changes nothing twice. note says what became of the last run. The command below the table goes on\n" +
 	"with the next step.\n\n" +
 	"The way on a fresh server, after 'sudo qhost setup'. <t> is the target and <s> the snapshot:\n\n" +
-	"   1. target: sudo qhost backup target add <t> <kind> [key=value]... --existing --confirm, with the key you saved\n" +
-	"   2. snapshot: sudo qhost backup target snapshots <t> --confirm, then sudo qhost backup restore-host start <t> <s>\n" +
+	"   1. target: sudo qhost backup target add <t> <kind> [key=value]... --existing, with the key you saved\n" +
+	"   2. snapshot: sudo qhost backup target snapshots <t>, then sudo qhost backup restore-host start <t> <s>\n" +
 	"   3. compare: sudo qhost backup compare <t> <s> shows possible conflicts and the plan. It never locks anything\n" +
 	"   4. old-server-off: switch the old server off. Two servers with the same stacks, VPN keys or SSH keys disturb\n" +
 	"      each other\n" +
@@ -101,11 +102,11 @@ const backupGuidedLong = "restore-host shows how far the restore of a whole host
 	"  13. firewall: sudo qhost backup restore-firewall <t> <s>\n" +
 	"  14. ssh: sudo qhost backup restore-ssh <t> <s>\n" +
 	"  15. stations: sudo qhost backup restore-stations <t> <s>\n" +
-	"  16. backup: sudo qhost backup enable <t> --confirm\n" +
+	"  16. backup: sudo qhost backup enable <t>\n" +
 	"  17. doctor: sudo qhost doctor\n" +
 	"  18. reboot: restart the server and look at it again. A restart after the last change counts by itself\n\n" +
-	"The commands of steps 5 to 15 list their entries first and change nothing. Choose with --skip and --add, then run\n" +
-	"them again with --confirm; only that is noted here. Confirm steps 13 and 14 from a new login with\n" +
+	"The commands of steps 5 to 15 list their entries first and then ask. Choose with --skip and --add; only a\n" +
+	"confirmed run is noted here. Confirm steps 13 and 14 from a new login with\n" +
 	"'sudo qhost host confirm <id>'. Mark steps 3, 4 and 17 with 'sudo qhost backup restore-host done <step>'.\n\n" +
 	"It reads the progress as root. An agent cannot run this command."
 
@@ -136,8 +137,8 @@ func newBackupGuidedDoneCommand(program *cobracli.Program) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "done <step>...",
 		Short: "Mark steps of the guided restore as done that only you can tell about (needs root)",
-		Long: "done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran with\n" +
-			"--confirm.\n\n" +
+		Long: "done marks compare, old-server-off, doctor or reboot as done. Every other step is done once its command ran after\n" +
+			"a yes or with --confirm.\n\n" +
 			"With the step compare alone, --skip and --add keep your choice in the plan: parts to leave out and parts to take\n" +
 			"although the plan leaves them out, each by its id. The interface presets the entries of the later steps with it. The\n" +
 			"commands of the steps take --skip and --add of their own. An agent cannot run it.",
@@ -168,13 +169,15 @@ func newBackupGuidedDiscardCommand(program *cobracli.Program) *cobra.Command {
 		Short: "Forget the progress of the guided restore (needs root)",
 		Long: "discard deletes the progress of the guided restore, also one that is damaged or comes from another server. Nothing\n" +
 			"that was restored changes, and a new start reads every step again. A change of the firewall or of SSH that waits for\n" +
-			"its confirmation still waits. Without --confirm it stops with exit code 2. An agent cannot run it.",
+			"its confirmation still waits. It asks first. An agent cannot run it.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("backup restore-host discard"); err != nil {
 				return err
 			}
-			return gate.Run(cobracli.Request{Changes: true}, func() error {
+			const question = "What was restored stays, and a new start reads every step again. Delete the progress of the guided restore on this host?"
+			nothingToShow := func() error { return nil }
+			return clitext.ConsentOf(program, gate).Change(c.ErrOrStderr(), question, nothingToShow, func() error {
 				if err := restoreGuide(nil).Discard(); err != nil {
 					return guidedFailure(err)
 				}
@@ -211,7 +214,7 @@ func runGuided(c *cobra.Command, program *cobracli.Program, change func(guided.G
 }
 
 func guidedFailure(err error) error {
-	const discard = "Forget the progress with 'sudo qhost backup restore-host discard --confirm', then start again. What is restored stays."
+	const discard = "Forget the progress with 'sudo qhost backup restore-host discard', then start again. What is restored stays."
 	var arg *hostchange.ArgumentError
 	switch {
 	case errors.As(err, &arg):
