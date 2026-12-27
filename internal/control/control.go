@@ -95,8 +95,10 @@ const (
 	CodeStackStopped     = "stack-stopped"
 	CodeStackAction      = "stack-action-failed"
 	CodeStartNeedsDeploy = "start-needs-deploy"
-	CodeNameCollision    = "name-collision"
-	CodeNoSettings       = "no-settings"
+	// CodeStartRecreates answers a start that needs StackActionArgs.Recreate; nothing was changed.
+	CodeStartRecreates = "start-recreates"
+	CodeNameCollision  = "name-collision"
+	CodeNoSettings     = "no-settings"
 	// CodeGitUnsafe answers a command on a folder whose .git root does not trust; the message gives the reason.
 	CodeGitUnsafe = "git-unsafe"
 	// CodeNotChanged answers a path that is none of the local changes of the stack.
@@ -394,9 +396,12 @@ const (
 // StackActionTimeout is how long a client should wait for a stack action: the Compose call and the check.
 const StackActionTimeout = 10 * time.Minute
 
-// StackActionArgs are the arguments of the stack actions.
+// StackActionArgs are the arguments of the stack actions. Recreate is for a start only: it lets the start create the
+// existing containers anew when a network of theirs is gone, which else answers CodeStartRecreates. In every other case
+// it changes nothing.
 type StackActionArgs struct {
-	Stack string `json:"stack"`
+	Stack    string `json:"stack"`
+	Recreate bool   `json:"recreate,omitempty"`
 }
 
 // StackActionResult answers them. Stopped is whether the stack carries the stopped mark afterwards.

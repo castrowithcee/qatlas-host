@@ -5,9 +5,9 @@
 # setting and its secret (the secret is in secrets.env, not in Git). A change by hand that was not committed is replaced
 # by a new setting, and the undo leaves it uncommitted beside the state committed before, without a run. Removing stops
 # the stack, removes the files with a commit and keeps secrets.env. A start brings the stack back with its data after its
-# containers were removed, and refuses once the source changed it, until a deploy rolls it out. Installed again with the
-# same settings the stack runs
-# again; the source is released afterwards, so later sections see the host as before.
+# containers were removed, asks before it creates them anew when only their network is gone, and refuses once the source
+# changed it, until a deploy rolls it out. Installed again with the same settings the stack runs again; the source is
+# released afterwards, so later sections see the host as before.
 # Needs install: the host service and the release with the recipe; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -87,6 +87,15 @@ recipe_stack_down() {
 	docker exec "$host" docker compose -p test-stack down >/dev/null 2>&1 || fail 'cannot take the containers of the stack away'
 }
 
+# recipe_stack_drop_networks removes the networks of the stopped test stack and leaves its containers.
+recipe_stack_drop_networks() {
+	nets=$(docker exec "$host" docker network ls -q --filter label=com.docker.compose.project=test-stack)
+	[ -n "$nets" ] || fail 'the test stack has no network of its own'
+	for net in $nets; do
+		docker exec "$host" docker network rm "$net" >/dev/null || fail 'cannot remove the network of the test stack'
+	done
+}
+
 scenario_software_stack() {
 	stack_dir=/srv/qhost/stacks/test-stack
 	# binding /srv/qhost/stacks writes the stack folders drop-in of the deploy service, and source remove keeps the
@@ -126,7 +135,7 @@ scenario_software_stack() {
 	recipe_stack_git log -p | grep -q "$stack_token" && fail 'the secret is in the history of the stack source'
 	qd --output json source list | grep -q '"path": *"/srv/qhost/stacks"' || fail 'the source /srv/qhost/stacks is not bound'
 
-	step 'a start creates the removed containers from what was rolled out, keeps existing ones and the data'
+	step 'a start keeps the existing containers'
 	docker exec "$host" sh -ec "cd '$stack_dir' && sed -i 's/^    restart: unless-stopped$/&\n    volumes:\n      - data:\/data/' compose.yaml && printf 'volumes:\n  data:\n' >>compose.yaml" ||
 		fail 'cannot give the test stack a volume'
 	# The volume does not exist yet: the backup before the run leaves it out and the run creates it.
@@ -138,6 +147,24 @@ scenario_software_stack() {
 	out=$(qd stack stop test-stack --yes) || fail "stack stop of test-stack failed: $out"
 	out=$(qd stack start test-stack --yes) || fail "stack start of the stopped test-stack failed: $out"
 	[ "$(recipe_stack_containers)" = "$id" ] || fail 'the start replaced an existing container'
+
+	step 'a start asks before it creates the containers anew because their network is gone, and keeps version and data'
+	out=$(qd stack stop test-stack --yes) || fail "stack stop of test-stack failed: $out"
+	recipe_stack_drop_networks
+	if out=$(qd stack start test-stack --yes); then fail "stack start created containers anew without being asked to: $out"; fi
+	printf '%s' "$out" | grep -qF -- '--recreate' || fail "the refused start does not name --recreate: $out"
+	[ "$(docker exec "$host" docker ps -aq --filter label=com.docker.compose.project=test-stack)" = "$id" ] || fail 'the refused start changed the containers'
+	stack_field test-stack stopped | grep -q . || fail 'the refused start cleared the stopped mark'
+	out=$(qd stack start test-stack --yes --recreate) || fail "stack start --recreate failed: $out"
+	recipe_stack_running || fail 'the stack does not run with its rolled out version after it was created anew'
+	[ "$(recipe_stack_containers)" != "$id" ] || fail 'the start with --recreate kept the container without a network'
+	[ "$(recipe_stack_marker "$(recipe_stack_containers)")" = kept ] || fail 'the start with --recreate lost the data of the volume'
+	id=$(recipe_stack_containers)
+	out=$(qd stack stop test-stack --yes) || fail "stack stop of test-stack failed: $out"
+	out=$(qd stack start test-stack --yes --recreate) || fail "stack start --recreate with its network failed: $out"
+	[ "$(recipe_stack_containers)" = "$id" ] || fail 'the start with --recreate replaced a container whose network exists'
+
+	step 'a start creates the removed containers from what was rolled out and keeps the data'
 	recipe_stack_down
 	out=$(qd stack start test-stack --yes) || fail "stack start without containers failed: $out"
 	recipe_stack_running || fail 'the stack does not run with its rolled out version after the start'

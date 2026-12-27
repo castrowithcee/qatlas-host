@@ -17,6 +17,9 @@ func sudoPlanArgs(p plan, stack string) []string {
 	kind := p.kind
 	switch kind {
 	case kindStart, kindStop, kindRestart:
+		if p.recreate {
+			return []string{"stack", ctVerbs[kind], "--recreate", "--yes", "--output", "json", "--", stack}
+		}
 		return []string{"stack", ctVerbs[kind], "--yes", "--output", "json", "--", stack}
 	case kindCheck:
 		return []string{"stack", "updates", "--refresh", "--output", "json", "--", stack}

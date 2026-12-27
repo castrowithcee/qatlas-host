@@ -260,6 +260,7 @@ var refusals = map[string]refusal{
 	control.CodeStackStopped:     {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost stack start <stack>' to start it and clear the mark, then run the command again."},
 	control.CodeStackAction:      {code: output.CodeRuntime, next: "Check the containers with 'qhost container list' and the service log. A stack that was never deployed needs 'qhost stack deploy <stack>'."},
 	control.CodeStartNeedsDeploy: {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost stack deploy <stack>' to roll out the current state of the stack."},
+	control.CodeStartRecreates:   {code: output.Code(control.CodeStartRecreates), usage: true, next: "Confirm it with 'sudo qhost stack start <stack> --recreate'."},
 	control.CodeStackHeld:        {code: output.CodeInvalidRequest, usage: true, next: "Let the stack in with 'sudo qhost stack admit <stack>' (see 'qhost stack held'), then run the command again."},
 	control.CodeNotHeld:          {code: output.CodeInvalidRequest, usage: true, next: "List the stacks held back with 'qhost stack held'."},
 	control.CodeHeldChanged:      {code: output.Code(control.CodeHeldChanged), next: "List the stacks held back again with 'qhost stack held' and repeat the command."},
