@@ -110,7 +110,7 @@ func (a recipeActions) inversePackages(ps recipePartState) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	plan.Commands, err = a.installCommands(st.Names, st.Ordered)
+	plan.Commands, err = a.installCommands(st.Names, installMode{st.Ordered, st.Lean})
 	return plan, err
 }
 
@@ -119,6 +119,8 @@ type recipePkgState struct {
 	Names []string `json:"names"`
 	// Ordered has an install take the packages one after the other; see recipe.Package.RPMOrdered.
 	Ordered bool `json:"ordered,omitempty"`
+	// Lean has an install leave out what the packages only recommend; see recipe.Package.NoRecommends.
+	Lean bool `json:"lean,omitempty"`
 }
 
 // pkgPlan installs (reinstall for an undo of a removal) or removes the packages. An install never upgrades a
@@ -174,25 +176,35 @@ func (a recipeActions) commandsFor(op pkgmgr.Operation, names []string) ([]Comma
 	return p.Commands, err
 }
 
+// installMode is how packages are installed, see recipePkgState.
+type installMode struct{ ordered, lean bool }
+
 // installCommands are the commands that install names: one for all, or one for each where they are ordered.
-func (a recipeActions) installCommands(names []string, ordered bool) ([]Command, error) {
-	if !ordered {
-		return a.commandsFor(pkgmgr.OpInstall, names)
+func (a recipeActions) installCommands(names []string, how installMode) ([]Command, error) {
+	groups := [][]string{names}
+	if how.ordered {
+		groups = slices.Collect(slices.Chunk(names, 1))
 	}
 	var out []Command
-	for _, n := range names {
-		c, err := a.commandsFor(pkgmgr.OpInstall, []string{n})
+	for _, g := range groups {
+		cmds, err := a.commandsFor(pkgmgr.OpInstall, g)
 		if err != nil {
 			return nil, err
 		}
-		out = append(out, c...)
+		for _, c := range cmds {
+			if i := slices.Index(c.Argv, "install"); how.lean && i >= 0 {
+				c.Argv = slices.Insert(slices.Clone(c.Argv), i+1, "--no-install-recommends")
+			}
+			out = append(out, c)
+		}
 	}
 	return out, nil
 }
 
-// ordered says the packages of p are installed one after the other on this host.
-func (a recipeActions) ordered(p recipe.Package) bool {
-	return p.RPMOrdered && pkgmgr.BackendName(a.env) == "dnf"
+// installMode says how the packages of p are installed on this host.
+func (a recipeActions) installMode(p recipe.Package) installMode {
+	backend := pkgmgr.BackendName(a.env)
+	return installMode{ordered: p.RPMOrdered && backend == "dnf", lean: p.NoRecommends && backend == "apt"}
 }
 
 // pkgInstallPart installs the packages that are missing. A package that is there already, such as a library
@@ -200,12 +212,12 @@ func (a recipeActions) ordered(p recipe.Package) bool {
 // so the undo and the removal later touch nothing else. When nothing is missing the tool is there already and
 // is taken over, not installed.
 func (a recipeActions) pkgInstallPart(p recipe.Package, run *recipeRun) (recipePart, error) {
-	names, ordered := p.Names, a.ordered(p)
+	names, how := p.Names, a.installMode(p)
 	plan, err := a.pkgPlan(pkgmgr.OpInstall, names, false)
 	if err != nil {
 		return recipePart{}, err
 	}
-	if plan.Commands, err = a.installCommands(names, ordered); err != nil {
+	if plan.Commands, err = a.installCommands(names, how); err != nil {
 		return recipePart{}, err
 	}
 	plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
@@ -219,7 +231,7 @@ func (a recipeActions) pkgInstallPart(p recipe.Package, run *recipeRun) (recipeP
 		run.installed = missing
 		return json.Marshal(recipePkgState{Names: missing})
 	}
-	plan.Resolve = func(context.Context) ([]Command, error) { return a.installCommands(run.installed, ordered) }
+	plan.Resolve = func(context.Context) ([]Command, error) { return a.installCommands(run.installed, how) }
 	plan.Check = func(ctx context.Context) error {
 		_, missing, err := a.installedAmong(ctx, names)
 		if err != nil {
@@ -237,7 +249,13 @@ func (a recipeActions) pkgInstallPart(p recipe.Package, run *recipeRun) (recipeP
 // that is none. The undo installs them again.
 func (a recipeActions) pkgRemovePart(rec recipe.Recipe, run *recipeRun) (recipePart, error) {
 	names := rec.Packages()
-	ordered := slices.ContainsFunc(rec.Steps, func(s recipe.Step) bool { p, ok := s.(recipe.Package); return ok && a.ordered(p) })
+	var how installMode
+	for _, s := range rec.Steps {
+		if p, ok := s.(recipe.Package); ok {
+			m := a.installMode(p)
+			how = installMode{how.ordered || m.ordered, how.lean || m.lean}
+		}
+	}
 	plan, err := a.pkgPlan(pkgmgr.OpRemove, names, false)
 	if err != nil {
 		return recipePart{}, err
@@ -252,7 +270,7 @@ func (a recipeActions) pkgRemovePart(rec recipe.Recipe, run *recipeRun) (recipeP
 			}
 			run.removable = have
 		}
-		return json.Marshal(recipePkgState{Names: run.removable, Ordered: ordered})
+		return json.Marshal(recipePkgState{Names: run.removable, Ordered: how.ordered, Lean: how.lean})
 	}
 	plan.Resolve = func(context.Context) ([]Command, error) { return a.commandsFor(pkgmgr.OpRemove, run.removable) }
 	plan.Check = func(ctx context.Context) error {

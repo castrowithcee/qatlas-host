@@ -66,8 +66,8 @@ func validAideFolders(v string) error {
 }
 
 // aideRecipe installs AIDE of the distribution with a configuration and database of qhost. It makes no first database:
-// that takes minutes and belongs to the daily run. aide-common is named so that removing takes it away too: its timer
-// and its cron script are part of it.
+// that takes minutes and belongs to the daily run. On Debian the package recommends aide-common, whose daily check needs a mail
+// server; an AIDE that is taken over may have it, so its timer and its cron script are switched off.
 func aideRecipe() recipe.Recipe {
 	sub, err := fs.Sub(templates, "templates")
 	if err != nil {
@@ -96,7 +96,7 @@ func aideRecipe() recipe.Recipe {
 			// First, so that the package finds its timer masked and does not start it.
 			recipe.Unschedule{Backend: "apt", Timer: "dailyaidecheck.timer"},
 			recipe.Unschedule{Backend: "dnf", Timer: "aide-check.timer"},
-			recipe.Package{Names: []string{"aide", "aide-common"}, RPMNames: []string{"aide"}},
+			recipe.Package{Names: []string{"aide"}, NoRecommends: true},
 			// Only Ubuntu 22.04 runs this script beside systemd; the newer one, dailyaidecheck, does nothing under systemd.
 			recipe.Unschedule{Backend: "apt", Cron: "/etc/cron.daily/aide"},
 			recipe.OwnFile{Path: AideConfigPath, Template: "aide.conf.tmpl"},

@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"regexp"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
@@ -20,7 +21,7 @@ const before = "before revisions were recorded"
 // correction: the heads of the files, and in the first of them that fail2ban and CrowdSec do not lengthen repeated blocks,
 // which the help leaves to configure.
 var revisions = map[string][]string{
-	"aide":      {"cb32d09454867770"},
+	"aide":      {"8bac2278977827c2"},
 	"argus":     {"a1862ee3270f4c83"},
 	"borg":      {"3cb9f8dfe2755ec6"},
 	"caddy":     {"67044a6b2cee8ffb"},
@@ -72,7 +73,8 @@ func fingerprint(t *testing.T, rec recipe.Recipe) string {
 		case recipe.Merge:
 			template(st.Template)
 		}
-		fmt.Fprintf(h, "%T %+v\n", s, s)
+		// A field that came later and that a recipe does not use changes nothing it does.
+		fmt.Fprintf(h, "%T %s\n", s, strings.Replace(fmt.Sprintf("%+v", s), " NoRecommends:false", "", 1))
 	}
 	for _, host := range []struct{ backend, major string }{{"apt", ""}, {"dnf", "9"}, {"dnf", "10"}} {
 		values, err := rec.Check(nil)
