@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/selfupdate"
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/release"
@@ -117,8 +118,8 @@ func (h selfUpdateHost) restart(ctx context.Context, services []string, result s
 	return nil
 }
 
-// planText says what an update replaces and restarts, from what is known without the release server: the target
-// version is checked only when the update runs.
+// planText says what an update would do, from what is known without the release server: the target version is checked
+// only when the update runs.
 func (h selfUpdateHost) planText(exe, tag string) string {
 	target := "the newest stable release"
 	if tag != "" {
@@ -127,8 +128,12 @@ func (h selfUpdateHost) planText(exe, tag string) string {
 	if exe == "" {
 		exe = "the running program"
 	}
+	return fmt.Sprintf("Update qhost from %s to %s. The release server is asked, and the version checked, only once the update is confirmed.\n", version, target) + h.effectText(exe)
+}
+
+// effectText says what an update replaces and restarts on the host as it is now.
+func (h selfUpdateHost) effectText(exe string) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "Update qhost from %s to %s. The release server is asked, and the version checked, only with --confirm.\n", version, target)
 	b.WriteString("These files are replaced:\n  " + exe + "\n")
 	for _, c := range h.companions() {
 		if c.Path != "" {
@@ -267,11 +272,11 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"Before it replaces a file, it waits up to 10 minutes for the runs of the deploy services to end, because a restart\n" +
 	"would cut a run off and pause its stack; if a run still works then, it changes nothing and names the stack.\n" +
 	"Installing needs root. The service restarts afterwards. It first shows on standard error what it would\n" +
-	"replace and restart, without asking the release server; without --confirm it stops there with exit\n" +
-	"code 2 and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
-	"the question. To update the image versions of stacks use 'qhost stack update'." +
+	"replace and restart, then asks once. Scripts and agents give\n" +
+	"--confirm and --yes instead; without both, where nobody can answer, it changes nothing (exit code 2).\n" +
+	"To update the image versions of stacks use 'qhost stack update'." +
 	"\n\nA qhost installed for one user with install-user.sh ('qhost help qhost') updates itself without root and without a\n" +
-	"service: 'qhost update [version] --confirm' verifies the release the same way and replaces the program, the manpages\n" +
+	"service: 'qhost update [version]' verifies the release the same way and replaces the program, the manpages\n" +
 	"and the documents below the same prefix."
 
 // newSelfUpdateCommand is the self-update of the program. Stack updates are 'qhost stack update'.
@@ -332,11 +337,12 @@ func runSelfUpdate(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 		return &cli.Failure{Code: output.CodePermission, Message: "updating qhost needs root; run with sudo",
 			NextStep: "Run the same command with sudo."}
 	}
-	// A request without --confirm shows the plan and fails before the release server is asked.
+	// Where nobody can say yes, the plan is shown and the request fails before the release server is asked.
 	exe, exeErr := selfUpdate.executable()
-	if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
+	yes := clitext.ConsentOf(program, gate)
+	if !yes.Given() && !yes.Asks() {
 		_, _ = fmt.Fprint(c.ErrOrStderr(), selfUpdate.planText(exe, tag))
-		return err
+		return yes.Ask("")
 	}
 	if exeErr != nil {
 		return selfUpdateFailure(fmt.Errorf("cannot find the running program: %w", exeErr))
@@ -356,7 +362,18 @@ func runSelfUpdate(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 		return emitSelfUpdate(c, program, version, version, false, false)
 	}
 	question := fmt.Sprintf("Update qhost from %s to %s. The service restarts.", version, target.Version)
-	return gate.Run(cobracli.Request{Question: question, Changes: true}, func() error {
+	if !yes.Given() {
+		question = fmt.Sprintf("Update qhost from %s to %s and restart its services now?", version, target.Version)
+	}
+	look := func() (string, error) {
+		services, updater.Companions = selfUpdate.services(), selfUpdate.companions()
+		return "qhost " + version + " is updated to " + target.Version + ".\n" + selfUpdate.effectText(exe), nil
+	}
+	check := userinstall.StillInstalled(exe)
+	return yes.ChangeText(c.ErrOrStderr(), func() string { return question }, look, func() error {
+		if err := check(); !yes.Given() && err != nil {
+			return err
+		}
 		err := installSelfUpdate(c, program, updater, target, services)
 		recordLocal(c, control.LocalUpdateInstall, err)
 		return err

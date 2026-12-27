@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -12,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/routefound"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
@@ -137,17 +139,17 @@ func newRouteAddCommand(program *cobracli.Program, secrets *redact.Redactor) *co
 			"service as <service>.<stack>.qhost, so equal service names in two stacks stay apart. A target on the host is reached on\n" +
 			"the gateway of the proxy network (10.213.42.1): qhost opens the port in ufw or firewalld for that network only, with\n" +
 			"the reason \"reverse proxy route to <domain>\", and refuses when neither is on or the host uses that range already. It\n" +
-			"first shows the sentence and the exact commands on standard error, and whether labels serve the domain already; without\n" +
-			"--confirm it stops there with exit code 2. 'qhost host undo' takes the change back.\n\n" + routeNote,
+			"first shows the sentence and the exact commands on standard error, and whether labels serve the domain already; then\n" +
+			"asks; --confirm skips the question. 'qhost host undo' takes the change back.\n\n" + routeNote,
 		Args:    cobra.MinimumNArgs(3),
-		Example: "  sudo qhost route add app.example.org stack shop web 8080 --confirm\n  sudo qhost route add admin.example.org host 9000 --confirm",
+		Example: "  sudo qhost route add app.example.org stack shop web 8080\n  sudo qhost route add admin.example.org host 9000",
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("route add"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			action := append([]string{hostchange.ActionRouteAdd, args[0], cert}, args[1:]...)
-			return applyChange(c, program, secrets, action, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Add the route from " + args[0] + " to " + strings.Join(args[1:], " ") + "?"})
 		},
 	}
 	cmd.Flags().StringVar(&cert, "cert", routes.CertACME, "certificate: acme (Let's Encrypt) or internal (made by the proxy)")
@@ -164,16 +166,15 @@ func newRouteRemoveCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"proxy that qhost wrote for it, and lets the deploy service commit both. When it was the last route to a port on the\n" +
 			"host, the firewall rule for the proxy network is deleted. When it was the last route to a stack, the\n" +
 			"proxy leaves the network of that stack at its next rollout. The app and its network stay. It first shows the sentence\n" +
-			"and the exact commands on standard error; without --confirm it stops there with exit code 2. 'qhost host undo' takes\n" +
+			"and the exact commands on standard error, then asks; --confirm skips the question. 'qhost host undo' takes\n" +
 			"the change back.\n\n" + routeNote,
 		Args:    exactlyOne("domain"),
-		Example: "  sudo qhost route remove app.example.org --confirm",
+		Example: "  sudo qhost route remove app.example.org",
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("route remove"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionRouteRemove, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionRouteRemove, args[0]}, question: "Remove the route of " + args[0] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

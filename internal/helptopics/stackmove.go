@@ -8,8 +8,8 @@ func init() {
 
 const stackMoveShort = `A stack moves as a whole through one encrypted file: export it on the old host, bring the file to the new one yourself, import it there, check it, and only then remove it from the old host.
 
-- Old host: qhost stack move-check shop shows what blocks the move. sudo qhost stack export shop /root/shop.tar.age --confirm stops the stack, writes the file and shows its passphrase once.
-- New host: sudo qhost stack import /root/shop.tar.age --confirm asks for the passphrase, shows a preview, makes /srv/shop as a source of its own and starts the stack. If it fails, it takes everything back.
+- Old host: qhost stack move-check shop shows what blocks the move. sudo qhost stack export shop /root/shop.tar.age stops the stack, writes the file and shows its passphrase once.
+- New host: sudo qhost stack import /root/shop.tar.age asks for the passphrase, shows a preview, makes /srv/shop as a source of its own and starts the stack. If it fails, it takes everything back.
 - With --into <id|folder> the stack joins a source that exists on the new host instead, in one commit that is pushed when the source has a remote.
 - Read the preview: an archive can come from anyone, and its stack runs with the rights its files ask for.
 - The import also adds the routes of the stack and opens its ports, as the preview lists them. The certificate of a domain needs its DNS record to point to the new host; qhost sets no DNS records.
@@ -29,7 +29,7 @@ const stackMoveTopic = `A stack moves from one host to another as a whole, throu
 - qhost stack move-check <stack> lists what blocks the move and what stays behind, such as external networks, webhooks, grants and registry logins. Clear the blocks first. A system path of the host (the Docker socket, /etc/localtime, /etc/timezone, /proc, /sys, /dev) only warns, and the import blocks when the new host lacks it; any other folder outside the stack folder blocks.
 
 2. Export on the old host:
-- sudo qhost stack export <stack> <file.tar.age> --confirm stops the stack, dumps its databases, writes the file and shows the passphrase once. Save it apart from the file. The stack stays stopped, so that the new host gets the last state.
+- sudo qhost stack export <stack> <file.tar.age> stops the stack, dumps its databases, writes the file and shows the passphrase once. Save it apart from the file. The stack stays stopped, so that the new host gets the last state.
 - Bring the file to the new host, for example with scp. It holds every secret of the stack; delete the copies when the move is done.
 
 3. Look at the preview on the new host:
@@ -40,7 +40,7 @@ const stackMoveTopic = `A stack moves from one host to another as a whole, throu
 - For a certificate of Let's Encrypt the preview says where the DNS record of the domain points. Change it to the new host yourself when the stack is ready there; the proxy gets the certificate only then.
 
 4. Import on the new host:
-- sudo qhost stack import <file.tar.age> --confirm does it. The folder is /srv/<stack>, or the one of --folder, and must not exist. It becomes a local source without a remote with the stack at its root; qhost source remote gives it a remote later.
+- sudo qhost stack import <file.tar.age> does it after a yes; scripts give --confirm and --yes. The folder is /srv/<stack>, or the one of --folder, and must not exist. It becomes a local source without a remote with the stack at its root; qhost source remote gives it a remote later.
 - On a host without a deploy service add --enable-deploy: that sets the service up and turns the area deploy on first. Both stay when the import is taken back. Docker must be there: sudo qhost software install docker.
 - The files keep their owners as numbers and their modes without setuid and setgid. ACLs and other extended attributes do not move. The folder itself and secrets.env belong to root. A rootless engine differs, see below.
 - Databases get their dump back; the output of a backup command is not loaded and stays in the archive.
@@ -49,7 +49,7 @@ const stackMoveTopic = `A stack moves from one host to another as a whole, throu
 - Then it adds the routes and opens the ports, each as a change of its own in qhost host journal. It opens only tcp ports that the firewall of the old host had open and that the compose files publish, with the reason of the old host. It looks for conflicts once more right before. What fails is taken back alone and named with the command; the stack runs on.
 
 Into a source that exists:
-- sudo qhost stack import <file.tar.age> --into <id|folder> --confirm puts the stack into that source, as a new folder with the name of the stack. qhost source list shows the sources. --folder and --enable-deploy do not go with it.
+- sudo qhost stack import <file.tar.age> --into <id|folder> puts the stack into that source, as a new folder with the name of the stack. qhost source list shows the sources. --folder and --enable-deploy do not go with it.
 - The folder and the settings file .qatlas/qhost/<stack>.yaml get one commit, named after the person behind sudo. When the source has a remote, the commit is pushed, and the preview says where to. Data and secrets.env are never in it: qhost adds what it leaves out to the .gitignore of the folder.
 - The blocks of qhost source move apply: the source is one root stack or cannot be read, the folder exists in it or overlaps another source, the settings file is there already, the name is taken or the Compose project would get another one, .env holds secret-like keys with a value and the source has a remote (without a remote this is only a note), a bind mount names the old folder with an absolute path.
 - A stack that was the whole folder of its source on the old host cannot join a source; qhost stack move-check names it. Import it as a source of its own.
@@ -87,7 +87,7 @@ Led by a control station (handover):
 - Old host, stack-handover-remove, once the new host proved the first run: the approval shows the plan of qhost stack remove and asks for the name of the stack. Without it the stack stays there, stopped. A stack of a rootless engine is not removed this way.
 - When the export, the transfer or the import fails, is rejected or interrupted, or the handover is ended, the old host starts the stack again if it ran before. It does not when it cannot know whether the stack runs on the new host: then the handover has the state needs-admin. Start the stack on the old host with sudo qhost stack start <stack> only when it does not run on the new one.
 - qhost control handover continue and cancel end a failed handover on the new host first, which makes an import impossible, and only then on the old one. When the new host does not answer and may have the whole archive, the old one is left as it is until it answers.
-- An import that broke off half way, for example by a power cut, is needs-admin on the new host. Look at the stack there. If it runs rightly, run sudo qhost stack handover resolve <id> --outcome imported --confirm. Else remove what is left as described above, then run it with --outcome failed, and the old host can start the stack again.
+- An import that broke off half way, for example by a power cut, is needs-admin on the new host. Look at the stack there. If it runs rightly, run sudo qhost stack handover resolve <id> --outcome imported. Else remove what is left as described above, then run it with --outcome failed, and the old host can start the stack again.
 
 Limits:
 - A stack never changes the kind of its engine: from the system engine it goes only into a system engine, from a rootless engine only into a rootless engine.

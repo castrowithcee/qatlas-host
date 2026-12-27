@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
@@ -122,8 +123,8 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"to the action log of the host service. A secret input (a password, an SSH key) is read from standard\n" +
 	"input only, never from an argument; file.write and recipe.tmux-config take their content, up to 1 MiB, the same way. A protection\n" +
 	"rule refuses a change before anything runs. It first shows the sentence and the commands on standard\n" +
-	"error; without --confirm it stops there with exit code 2 and changes nothing, and a secret input is not\n" +
-	"read. With --confirm there is no question. See 'qhost help host-admin' for the actions.\n\n" +
+	"error, then asks once; --confirm skips the question, for scripts and agents.\n" +
+	"Where nobody can answer, it changes nothing (exit code 2), and a secret input is read only after the yes. See 'qhost help host-admin' for the actions.\n\n" +
 	"With --revert-after, for example 10m, a change that can be undone exactly is taken back after that time\n" +
 	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': before the first command its\n" +
 	"order goes to the root helper as a systemd timer that also fires after a restart, so a change that is cut off,\n" +
@@ -137,8 +138,8 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"on the proposal. The proposed SSH keys come from the proposal; the initial password of user.create comes\n" +
 	"on standard input as {\"password\": \"...\"}. --fingerprint binds the run to the proposal as you reviewed it\n" +
 	"with 'qhost proposal show'; without it you are asked at the terminal, which a user.create proposal does\n" +
-	"not allow because standard input holds the password. Without --confirm the command shows the proposal\n" +
-	"and stops with exit code 2, without a question and without taking the approval. Only a person at a\n" +
+	"not allow because standard input holds the password. Where nobody can answer and\n" +
+	"--confirm is missing, the command shows the proposal and stops with exit code 2 without taking the approval. Only a person at a\n" +
 	"terminal may apply a proposal: --agent and a process without a terminal are refused.\n\n" +
 	stationProfileApplyHelp
 
@@ -147,6 +148,7 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 	var proposal hostProposalApproval
 	var revertAfter time.Duration
 	var replace []string
+	var planOnly bool
 	cmd := &cobra.Command{
 		Use: "apply <action-id> [args...] [--revert-after <duration>] | apply --proposal <id> [--fingerprint <fingerprint>]" +
 			" [--expect-effect <fingerprint>] [--without <number>...] [--replace-changed=<version>:<path>]",
@@ -162,13 +164,13 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 			if err := requireRoot("host apply"); err != nil {
 				return err
 			}
-			// Without --confirm the plan is shown and this error then ends the command; with it the change runs.
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			yes := clitext.ConsentOf(program, gate).ShowOnly(planOnly)
 			if proposal.id != "" {
-				proposal.replace, proposal.unconfirmed = replaceArgs(replace), unconfirmed
+				proposal.replace, proposal.yes = replaceArgs(replace), yes
 				return applyHostProposal(c, program, state, secrets, proposal)
 			}
-			return applyChange(c, program, secrets, append(args, replaceArgs(replace)...), revertAfter, unconfirmed)
+			args = append(args, replaceArgs(replace)...)
+			return applyChange(c, program, secrets, yes, hostChange{args: args, question: applyQuestion(args), revertAfter: revertAfter})
 		},
 	}
 	cmd.Flags().StringVar(&proposal.id, "proposal", "", "id of an open proposal of the host to apply")
@@ -179,6 +181,7 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it")
 	addReplaceChangedFlag(cmd, &replace)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	clitext.AddPlanFlag(cmd, &planOnly)
 	return cmd
 }
 
@@ -187,13 +190,13 @@ func checkApplyProposal(c *cobra.Command, args []string, revertAfter time.Durati
 	switch {
 	case c.Flags().Changed("yes"):
 		return usageFailure("--proposal takes no --yes",
-			"Pass --fingerprint, or answer the question at the terminal: 'sudo qhost host apply --proposal <id> --confirm'.")
+			"Pass --fingerprint, or answer the question at the terminal: 'sudo qhost host apply --proposal <id>'.")
 	case len(args) > 0:
 		return usageFailure("--proposal takes no action and no arguments; they come from the proposal",
-			"Run 'sudo qhost host apply --proposal <id> --confirm'.")
+			"Run 'sudo qhost host apply --proposal <id>'.")
 	case revertAfter != 0:
 		return usageFailure("--revert-after belongs to an action, not to --proposal",
-			"Run 'sudo qhost host apply --proposal <id> --confirm' without it.")
+			"Run 'sudo qhost host apply --proposal <id>' without it.")
 	}
 	return nil
 }
@@ -202,7 +205,7 @@ func checkApplyProposal(c *cobra.Command, args []string, revertAfter time.Durati
 func checkApplyAction(args []string, o hostProposalApproval) error {
 	switch {
 	case o.reviewed != "":
-		return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint> --confirm'.")
+		return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint>'.")
 	case o.effect != "" || len(o.without) > 0:
 		return usageFailure("--expect-effect and --without belong to --proposal", "Run 'sudo qhost host apply --proposal <id>' first.")
 	case len(args) == 0:
@@ -224,96 +227,13 @@ func showChangePlan(w io.Writer, plan hostchange.Plan, secretInput bool) {
 	if secretInput {
 		_, _ = fmt.Fprint(w, "The secret input is read from standard input when the change runs; it is shown as a placeholder.\n")
 	}
+	showDeadline(w, plan)
+}
+
+func showDeadline(w io.Writer, plan hostchange.Plan) {
 	if plan.RevertAfter > 0 {
 		_, _ = fmt.Fprintf(w, "Unless it is confirmed from a new login within %s, the root helper takes the change back.\n", plan.RevertAfter)
 	}
-}
-
-// previewChange shows the plan of an action and ends with the error of the missing confirmation. The plan is built
-// with a placeholder for a secret input, so standard input is not read and the state of the host is not captured;
-// the journal is not opened and nothing runs.
-func previewChange(c *cobra.Command, program *cobracli.Program, def hostchange.Definition, args []string, revertAfter time.Duration, unconfirmed error) error {
-	plan, err := changeEnv.registry().Preview(args[0], args[1:])
-	if err == nil && revertAfter != 0 {
-		plan.RevertAfter = revertAfter
-	}
-	if err == nil {
-		err = hostchange.CheckRevertAfter(plan)
-	}
-	if err != nil {
-		if refused, ok := refusedChange(c, program, args[0], err); ok {
-			return refused
-		}
-		var arg *hostchange.ArgumentError
-		if errors.As(err, &arg) {
-			return usageFailure(err.Error(), "Correct the arguments of the action.")
-		}
-		return changeFailed(fmt.Errorf("host apply: %w", err))
-	}
-	showChangePlan(c.ErrOrStderr(), plan, def.WantsSecret)
-	showLabelNote(c, args)
-	return unconfirmed
-}
-
-func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration, unconfirmed error) error {
-	return applyChangeWith(c, program, secrets, args, revertAfter, unconfirmed, nil)
-}
-
-// applyChangeWith is applyChange with fields that join the report only if the change stands.
-func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration,
-	unconfirmed error, standing []output.Field) error {
-	return applyChangeTo(c, program, secrets, args, revertAfter, unconfirmed,
-		changeRun{live: c.ErrOrStderr(), fields: func() []output.Field { return standing }})
-}
-
-// changeRun is how applyChangeTo runs a change: where the output of a plan that shows it goes, the secret input when
-// the command has it already (nil reads it from standard input), and the fields, built once the change ran, that
-// join the report only if the change stands.
-type changeRun struct {
-	live   io.Writer
-	secret []byte
-	fields func() []output.Field
-}
-
-func applyChangeTo(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration,
-	unconfirmed error, run changeRun) error {
-	def, ok := changeEnv.registry().Lookup(args[0])
-	if !ok {
-		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
-	}
-	noteRecipesOver(c, args)
-	if unconfirmed != nil {
-		return previewChange(c, program, def, args, revertAfter, unconfirmed)
-	}
-	secret := run.secret
-	if def.WantsSecret && secret == nil {
-		var err error
-		if secret, err = readActionSecret(def.ID, secrets); err != nil {
-			return err
-		}
-	}
-	journal, err := changeEnv.openJournal()
-	if err != nil {
-		return changeFailed(fmt.Errorf("host apply: %w", err))
-	}
-	runner := changeEnv.liveRunner(journal, run.live)
-	runner.RevertAfter = revertAfter
-	res, err := runner.Apply(c.Context(), args[0], args[1:], secret)
-	if err != nil {
-		if refused, ok := refusedChange(c, program, args[0], err); ok {
-			return refused
-		}
-		var arg *hostchange.ArgumentError
-		if errors.As(err, &arg) {
-			return usageFailure(err.Error(), "Correct the arguments of the action.")
-		}
-		return changeFailed(fmt.Errorf("host apply: %w", err))
-	}
-	var standing []output.Field
-	if res.Entry.Result == hostchange.ResultApplied {
-		standing = run.fields()
-	}
-	return finishChange(c, program, res, standing...)
 }
 
 func newHostUndoCommand(program *cobracli.Program) *cobra.Command {
@@ -323,54 +243,19 @@ func newHostUndoCommand(program *cobracli.Program) *cobra.Command {
 		Short: "Undo a journaled change of the host (needs root)",
 		Long: "Runs the inverse of a reversible change as root, with the same protection rules, check and restore\n" +
 			"as 'host apply', records the undo as a new journal entry and reports it to the action log. It first\n" +
-			"shows the sentence and the commands of the undo on standard error; without --confirm it stops there\n" +
-			"with exit code 2 and changes nothing. With --confirm there is no question.\n" +
+			"shows the sentence and the commands of the undo on standard error, then asks once; --confirm\n" +
+			"skips the question, for scripts and agents. Where nobody can answer, it changes nothing (exit code 2).\n" +
 			"It also takes back what stands of a change with a deadline that did not finish or could not be restored.",
 		Args: exactlyOne("journal id"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("host undo"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed != nil {
-				return previewUndo(c, program, args[0], unconfirmed)
-			}
-			return gate.Run(cobracli.Request{Changes: true}, func() error {
-				journal, err := changeEnv.openJournal()
-				if err != nil {
-					return changeFailed(fmt.Errorf("host undo: %w", err))
-				}
-				res, err := changeEnv.runner(journal).Undo(c.Context(), args[0])
-				if err != nil {
-					if refused, ok := refusedChange(c, program, "", err); ok {
-						return refused
-					}
-					return changeFailed(fmt.Errorf("host undo: %w", err))
-				}
-				return finishChange(c, program, res)
-			})
+			return undoChange(c, program, clitext.ConsentOf(program, gate), args[0])
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
-}
-
-// previewUndo shows the plan of the undo of a journal entry and ends with the error of the missing confirmation.
-// It reads the entry and changes nothing.
-func previewUndo(c *cobra.Command, program *cobracli.Program, id string, unconfirmed error) error {
-	journal, err := changeEnv.openJournal()
-	if err != nil {
-		return changeFailed(fmt.Errorf("host undo: %w", err))
-	}
-	plan, err := changeEnv.runner(journal).PreviewUndo(id)
-	if err != nil {
-		if refused, ok := refusedChange(c, program, "", err); ok {
-			return refused
-		}
-		return changeFailed(fmt.Errorf("host undo: %w", err))
-	}
-	showChangePlan(c.ErrOrStderr(), plan, false)
-	return unconfirmed
 }
 
 // refusedChange reports a change that a rule refused before anything ran: the report object with the result

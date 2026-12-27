@@ -6,6 +6,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -20,8 +21,8 @@ func newSoftwareUnbanCommand(program *cobracli.Program, secrets *redact.Redactor
 			"fail2ban is open to root only; the undo bans the address again for the full ban time of the jail. For\n" +
 			"CrowdSec give the address: cscli deletes every ban decision for exactly that address, also one from the shared\n" +
 			"block list of CrowdSec; the undo bans it again with cscli for the time its ban had left. A range is not lifted\n" +
-			"by qhost, because cscli matches a range by what it contains, never exactly. Without --confirm it shows the\n" +
-			"sentence and the exact command and changes nothing (exit code 2). The change is a journal entry that\n" +
+			"by qhost, because cscli matches a range by what it contains, never exactly. It shows the sentence\n" +
+			"and the exact command and asks; --confirm skips the question. The change is a journal entry that\n" +
 			"'sudo qhost host undo' takes back. A tool that is not installed or not running, a jail that fail2ban does not\n" +
 			"know and an address that is not banned are refused with a message.",
 		Args: func(_ *cobra.Command, args []string) error {
@@ -40,8 +41,7 @@ func newSoftwareUnbanCommand(program *cobracli.Program, secrets *redact.Redactor
 			if args[0] == control.BanToolCrowdSec {
 				action = hostchange.ActionCrowdSecUnban
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, append([]string{action}, args[1:]...), 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: append([]string{action}, args[1:]...), question: "Lift the ban of " + args[len(args)-1] + " in " + args[0] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

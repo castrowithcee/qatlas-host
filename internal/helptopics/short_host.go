@@ -37,14 +37,14 @@ The complete text is in the manual: man qhost.`
 const hostAdminShort = `The host commands read the local users, groups and folder permissions and change them through registered actions. Reading changes nothing; changing needs root.
 
 - Reading: qhost host users|user|groups|group|folder, and sudo qhost host file <path>; they run without sudo for root and the administrators of the group qhost.
-- Changing: sudo qhost host apply <action> [args...] --confirm. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
-- Every change is a journal entry with its undo: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
+- Changing: sudo qhost host apply <action> [args...]. It shows the sentence and the exact commands, then asks; --confirm skips the question, for scripts and agents. Without it nothing changes where nobody can answer (exit code 2).
+- Every change is a journal entry with its undo: sudo qhost host journal lists them, sudo qhost host undo <journal-id> takes one back.
 - Secrets, passwords and key texts are read from standard input only.
 - Nobody takes administrator rights from themselves or deletes the last administrator; the admin group (sudo, on RHEL wheel) and qhost are neither renamed nor deleted.
 
 Examples:
 - sudo qhost host apply user.lock anna
-- sudo qhost host apply user.lock anna --confirm
+- sudo qhost host apply user.lock anna
 
 The complete text is in the manual: man qhost.`
 

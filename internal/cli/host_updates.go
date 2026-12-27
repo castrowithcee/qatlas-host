@@ -63,7 +63,7 @@ func updatesResult(ctx context.Context, f output.Format) (output.Object, error) 
 	if noList != nil {
 		missing = noList.Source
 		note = "The package list of the source " + missing + " is not loaded yet, so the updates are unknown. Load it with 'sudo qhost host apply " +
-			hostchange.ActionPackagesRefresh + " --confirm'."
+			hostchange.ActionPackagesRefresh + "'."
 		if updates = nil; f != output.FormatJSON {
 			updates = "unknown"
 		}

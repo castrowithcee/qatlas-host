@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -47,7 +48,7 @@ func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobr
 		Long: "assign checks the file, or standard input when no file or - is given, as a stored profile (no password is allowed) and\n" +
 			"writes it as the profile of the layer in " + profile.Dir + ". A profile that does not fit is refused and nothing is written.\n" +
 			"If the old profile came from the profile source, the record of that goes with it.\n" +
-			"It first shows the sentence and the commands; without --confirm it changes nothing (exit code 2). See 'qhost help profiles'.",
+			"It first shows the sentence and the commands, then asks; --confirm skips the question. See 'qhost help profiles'.",
 		Args: cobra.RangeArgs(1, 2),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile assign"); err != nil {
@@ -65,9 +66,8 @@ func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobr
 				return &cli.Failure{Code: output.CodeInvalidRequest, Message: err.Error(),
 					NextStep: "Fix the file as the message says; 'qhost profile check' lists each entry."}
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChangeTo(c, program, secrets, []string{hostchange.ActionProfileAssign, string(layer)}, 0, unconfirmed,
-				changeRun{live: c.ErrOrStderr(), secret: data, fields: func() []output.Field { return nil }})
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionProfileAssign, string(layer)},
+				question: "Assign this profile to the layer " + string(layer) + "?", secret: data})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -80,14 +80,13 @@ func newProfileUnassign(program *cobracli.Program, secrets *redact.Redactor) *co
 		Use:   "unassign <base|role|deviation>",
 		Short: "Remove the profile of a layer (needs sudo)",
 		Long: "unassign removes the profile of the layer. The journal keeps the file, so that 'sudo qhost host undo' can put it back.\n" +
-			"Without --confirm it shows the plan and changes nothing (exit code 2).",
+			"It shows the plan and asks; --confirm skips the question, for scripts and agents.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile unassign"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionProfileUnassign, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionProfileUnassign, args[0]}, question: "Remove the profile of the layer " + args[0] + " from this host?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

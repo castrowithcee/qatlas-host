@@ -28,6 +28,17 @@ var HostControlCommands = []string{"list", "invite", "remove", "stacks-access", 
 // Run is the program for macOS: 'qhost control' with the own control station of the user, and nothing that administers a
 // host. open shows the interface of that station on a terminal. It returns the exit code.
 func Run(args []string, stdout, stderr io.Writer, version string, open func(in, out *os.File) error) int {
+	_, program, env, err := newMacProgram(stdout, version, open)
+	if err != nil {
+		return cli.ExitRuntime
+	}
+	if _, _, ok := env.streams(stdout); ok && len(args) == 0 {
+		args = []string{"tui"}
+	}
+	return program.Execute(args, stdout, stderr)
+}
+
+func newMacProgram(stdout io.Writer, version string, open func(in, out *os.File) error) (*cobra.Command, *cobracli.Program, Env, error) {
 	root := &cobra.Command{
 		Use:   "qhost",
 		Short: "Control other hosts of qhost from this computer",
@@ -42,12 +53,9 @@ func Run(args []string, stdout, stderr io.Writer, version string, open func(in, 
 	secrets := &redact.Redactor{}
 	program, err := cobracli.New(root, cobracli.Options{Version: version, Redactor: secrets})
 	if err != nil {
-		return cli.ExitRuntime
+		return nil, nil, Env{}, err
 	}
 	env := Env{Secrets: secrets, Terminal: DefaultTerminal(), agent: program.Agent}
-	if _, _, ok := env.streams(stdout); ok && len(args) == 0 {
-		args = []string{"tui"}
-	}
 	group := &cobra.Command{
 		Use:   "control",
 		Short: "Couple hosts to your own control station, ask them and propose changes",
@@ -75,7 +83,7 @@ func Run(args []string, stdout, stderr io.Writer, version string, open func(in, 
 		root.AddCommand(lacking(name, name))
 	}
 	clitext.ApplyShortHelp(root, ShortHelp)
-	return program.Execute(args, stdout, stderr)
+	return root, program, env, nil
 }
 
 func (e Env) newTUICommand(stdout io.Writer, open func(in, out *os.File) error) *cobra.Command {

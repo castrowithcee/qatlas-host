@@ -23,7 +23,7 @@ func hintNewerRelease(ctx context.Context, stderr io.Writer) {
 	latest, _ := releasehint.Lookup(ctx, newerRelease)
 	if latest != "" {
 		_, _ = fmt.Fprintf(stderr, "hint: qhost %s is available, and fixes to recipes come with releases only. "+
-			"Update with 'sudo qhost update --confirm'.\n", latest)
+			"Update with 'sudo qhost update'.\n", latest)
 	}
 }
 

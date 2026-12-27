@@ -196,12 +196,12 @@ Example:
 	"deploy-service setup": `setup creates what the deploy service needs and starts it: its channel directory and the unit qhost-deploy.service, which it enables and starts.
 
 - With --rootless <user> it sets up an instance for the rootless Docker engine of an existing user instead.
-- It shows what it will do and the exact commands; without --confirm it stops there and changes nothing. With --confirm it asks on a terminal, and --yes answers.
+- It shows what it will do and the exact commands, then asks once; scripts and agents give --confirm and --yes.
 - Only the steps still needed run, so a repeated setup changes nothing.
 - Setting up needs root. See 'qhost help deploy-setup'.
 
 Example:
-  sudo qhost deploy-service setup --confirm`,
+  sudo qhost deploy-service setup`,
 
 	"diagnose": `diagnose collects what a person or an agent needs to investigate a failure into one archive (tar.gz).
 
@@ -240,11 +240,11 @@ Example:
 
 - The user must exist and be an administrator in the group qhost; the stack must exist in the deploy service.
 - --expires is a date YYYY-MM-DD, valid until the end of that day in UTC; without it the grant does not expire. An equal grant is not stored twice.
-- It shows the plan first; without --confirm it stops there with exit code 2 and changes nothing.
+- It shows the plan first and asks; --confirm skips the question, for scripts and agents.
 - Run it with sudo.
 
 Example:
-  sudo qhost grant add alice stack.restart shop --confirm`,
+  sudo qhost grant add alice stack.restart shop`,
 
 	"grant list": `list shows the standing grants of one deploy service: id, user, action, stack, expiry, who made it and when, and the state.
 
@@ -258,9 +258,9 @@ Example:
 	"grant remove": `remove withdraws the grant with that ID, also one that is no longer valid.
 
 - 'grant list' shows the IDs.
-- It shows the grant first; without --confirm it stops there with exit code 2 and changes nothing.
+- It shows the grant first and asks; --confirm skips the question, for scripts and agents.
 - Run it with sudo.
 
 Example:
-  sudo qhost grant remove <id> --confirm`,
+  sudo qhost grant remove <id>`,
 }

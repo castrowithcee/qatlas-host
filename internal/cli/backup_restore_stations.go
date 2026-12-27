@@ -17,8 +17,8 @@ var restoreStations = hostchange.CheckRestoreStations
 const backupRestoreStationsLong = "restore-stations couples the control stations of the old server to this one, from the key files of the accounts\n" +
 	"qhost-control and qhost-control-propose of a snapshot. It lists each station with its name, whether it may only\n" +
 	"read or also propose, and the fingerprint of its key. The last rows name what is left out.\n\n" +
-	"With --confirm it runs the action backup.restore-stations as root. Without --confirm it changes nothing and stops\n" +
-	"with exit code 2.\n\n" +
+	"After your yes it runs the action backup.restore-stations as root. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2).\n\n" +
 	"The snapshot counts as foreign input: a line is taken only when it is exactly what qhost writes, and is written\n" +
 	"anew. Open invitations are left out, invite those stations again. A station that is here stays, and a name that\n" +
 	"is here with another key is not replaced. The accounts must be set up, which 'sudo qhost update migrate' does.\n" +

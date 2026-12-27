@@ -50,10 +50,10 @@ Example:
 - The user never joins the group docker or qhost. A running deploy service whose marker folder it creates is restarted with systemctl try-restart; a stopped one stays stopped.
 - --listen <host:port> sets the address; the port must be above 1024. Without it the first setup listens only locally and a later setup keeps the stored address.
 - The receiver speaks plain HTTP: for an address that is not local a reverse proxy should provide HTTPS.
-- It needs root and first shows what it will do; without --confirm it stops there and changes nothing. A repeated setup changes nothing, a stopped one continues from its step.
+- It needs root and first shows what it will do, then asks; --confirm with --yes skips the question. A repeated setup changes nothing, a stopped one continues from its step.
 
 Example:
-  sudo qhost hook-service setup --listen 127.0.0.1:8099 --confirm`,
+  sudo qhost hook-service setup --listen 127.0.0.1:8099`,
 
 	"key": `The service keeps the deploy keys. It creates one itself (generate) or stores one you already have (set).
 

@@ -33,7 +33,7 @@ var tmuxSystemOwner = 0
 
 func registerTmuxConfigAction(r *Registry, accounts *hostadmin.Host) error {
 	a := tmuxConfig{accounts: accounts}
-	return r.Register(markedFile(Definition{ID: ActionRecipeTmuxConfig, WantsSecret: true, Plan: a.plan}))
+	return r.Register(markedFile(Definition{ID: ActionRecipeTmuxConfig, WantsSecret: true, LooksWithoutSecret: true, Plan: a.plan}))
 }
 
 type tmuxConfig struct{ accounts *hostadmin.Host }

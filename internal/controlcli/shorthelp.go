@@ -114,8 +114,8 @@ Examples:
 
 Examples:
   qhost control device request laptop
-  sudo qhost control device propose --role propose --confirm
-  qhost control device import --confirm`,
+  sudo qhost control device propose --role propose
+  qhost control device import`,
 
 	"control device request": `request prints the text of this control station as a new device: its name, its public SSH key and the public key for the backup keys of the hosts. Run it on the new device. The name has 1 to 32 lowercase letters, digits and dashes and becomes its id on each host. The keys are made on first use, and your own control station as well; no host is contacted.
 
@@ -127,7 +127,7 @@ Examples:
   qhost control device request laptop
   sudo qhost control device request backup-desk > device.txt`,
 
-	"control device propose": `propose takes the text of a new device, shows its name and key fingerprint and asks each coupled host how it stands there. With --confirm it proposes the device once to every host that has no proposal for it yet and prints the list for the device; without it stops there (exit code 2). Run it on the control station that is coupled already.
+	"control device propose": `propose takes the text of a new device, shows its name and key fingerprint and asks each coupled host how it stands there. Then it asks; --confirm skips the question. After the yes it proposes the device once to every host that has no proposal for it yet and prints the list for the device. Run it on the control station that is coupled already.
 
 - Nothing changes on a host until an administrator there applies the proposal, which grants access to the device.
 - --role is read or propose. --group limits it to one group. --reason says why.
@@ -137,9 +137,9 @@ Examples:
 
 Examples:
   sudo qhost control device propose --role propose
-  sudo qhost control device propose --role read --stdin --confirm < device.txt > hosts.txt`,
+  sudo qhost control device propose --role read --stdin < device.txt > hosts.txt`,
 
-	"control device import": `import takes the list of qhost control device propose on the new device and shows what it adds. With --confirm it keeps the new hosts with their groups and asks every host; without it stops there (exit code 2).
+	"control device import": `import takes the list of qhost control device propose on the new device and shows what it adds. Then it asks; --confirm skips the question. After the yes it keeps the new hosts with their groups and asks every host.
 
 - The host key must be the one in the list, or nothing is sent.
 - outcome is new, updated, kept (already here, unchanged), conflict (another host is coupled at this address) or skipped (rejected, or to be coupled with a token).
@@ -149,18 +149,18 @@ Examples:
 
 Examples:
   qhost control device import
-  qhost control device import --stdin --confirm < hosts.txt`,
+  qhost control device import --stdin < hosts.txt`,
 
 	"control rekey": `rekey makes a new SSH key for this host as a control station, saves it first and keeps the old one. It then logs in to each coupled host with the old key, checks the host key against the pairing and sends only the public half of the new key. The host puts the new key in place of the old one in the line of this station; this host confirms with a login with the new key.
 
 - A host that is not reached or does not confirm stays open and keeps accepting the old key until it is moved: at its next contact while the purpose area control is on, or by the next rekey.
 - The output names each host with its result, the reason and the next step.
 - An old key is deleted once no host holds it. Both sides log the swap with the id of the station, never a key.
-- Without --confirm it shows what it will do and changes nothing (exit code 2).
+- It shows what it will do and asks; --confirm skips the question.
 - Lost key or someone else may have it: rekey does not help, since whoever has the old key could swap it too. On each host remove the station with sudo qhost control remove <id>, make a new token there with sudo qhost control invite and redeem it here.
 
 Example:
-  sudo qhost control rekey --confirm`,
+  sudo qhost control rekey`,
 
 	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. profile sends a profile to one or more hosts. restart-container and check-stack only run directly. Restarting the host itself cannot be proposed.
 
@@ -175,7 +175,7 @@ Example:
 	"control propose profile": `profile sends a profile for a layer (base, role or deviation) to coupled hosts (--host, repeatable, or --group) from one place: --shipped <name>, --source-file <path>, or --file <path> (- for standard input). Your own control station has no profile source.
 
 - One that does not fit, or holds a password or a control character, is sent nowhere. Whether a host has a recipe it names is decided there.
-- Without --confirm it shows the profile and which way each host goes, and stops (exit code 2). With --confirm each gets it once.
+- It shows the profile and which way each host goes, then asks; --confirm skips the question. After the yes each gets it once.
 - A host that permits this station the group profiles assigns it directly: updates, recipes and areas, never administrators, SSH or the firewall (sudo, except your own control station). Else, or with --as-proposal, it becomes a proposal.
 - state says per host how it went, next_step what to do; exit code 1 when one did not take it.
 - Nothing is sent again by itself. Running it again reaches every host named, so name only the missing ones.
@@ -184,11 +184,11 @@ Example:
 
 Examples:
   qhost control propose profile role --shipped web-host-caddy --host 198.51.100.7
-  qhost control propose profile base --file base.yaml --group Family --reason "new baseline" --confirm`,
+  qhost control propose profile base --file base.yaml --group Family --reason "new baseline"`,
 
 	"control propose updates": `updates installs all updates that are available on a coupled host when the change runs; --security installs the security updates only and --refresh only loads the package list. It never restarts the host; the output says when a restart is needed. It first says what that host permits this station and whether the updates run directly or become a proposal.
 
-- Direct only where an administrator there permits it (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
+- Direct only where an administrator there permits it (sudo qhost control permission add), after a yes or with --confirm, with sudo here (not for your own control station) and never with --agent.
 - Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one.
 - --security has no proposal: a host takes one only with package names, so without a direct run nothing is sent.
 - A direct order is followed for up to 15 minutes and never sent again by itself; qhost control order asks later.
@@ -203,7 +203,7 @@ Example:
 
 - A setting that is not named takes its default, also with --configure; only a configure that names all of them runs directly.
 - Secret settings, options and a recipe that needs or makes a secret are refused here. An unknown recipe is proposed without settings.
-- Direct only where permitted there (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station), never with --agent. Docker and recipes for bans or a VPN are always a proposal.
+- Direct only where permitted there (sudo qhost control permission add), after a yes or with --confirm, with sudo here (not for your own control station), never with --agent. Docker and recipes for bans or a VPN are always a proposal.
 - It opens no port and names the ports the software needs. A file changed by hand is never replaced.
 - A direct order is followed for up to 15 minutes; qhost control order asks later. A lost answer: look with qhost control proposals.
 - --reason says why; --as-proposal always sends a proposal.
@@ -215,7 +215,7 @@ Examples:
 
 	"control propose restart-service": `restart-service restarts one service on a coupled host, named by its full unit name. It does not restart the host. It first says what that host permits this station and whether the restart runs directly or becomes a proposal.
 
-- Direct only where an administrator there permits it (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent. Where the host needs an approval after all, a proposal is made and the output says so.
+- Direct only where an administrator there permits it (sudo qhost control permission add), after a yes or with --confirm, with sudo here (not for your own control station) and never with --agent. Where the host needs an approval after all, a proposal is made and the output says so.
 - Where a proposal is announced, nothing runs directly. --as-proposal always sends one.
 - A direct order is followed for up to 2 minutes and never sent again by itself; qhost control order asks later.
 - If no clear answer comes back, a proposal may have arrived: look with qhost control proposals before you send it again.
@@ -224,11 +224,11 @@ Examples:
 
 Examples:
   qhost control propose restart-service nginx.service --host 198.51.100.7
-  sudo qhost control propose restart-service nginx.service --host 198.51.100.7 --confirm`,
+  sudo qhost control propose restart-service nginx.service --host 198.51.100.7`,
 
 	"control propose restart-stack": `restart-stack <stack> restarts the containers of one stack. It first says whether it runs directly on the coupled host or becomes a proposal.
 
-- Direct only where an administrator there permits it (sudo qhost grant add --station, or the group stacks of qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
+- Direct only where an administrator there permits it (sudo qhost grant add --station, or the group stacks of qhost control permission add), after a yes or with --confirm, with sudo here (not for your own control station) and never with --agent.
 - Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one, --direct-only never.
 - A direct order is sent once and never turned into a proposal; qhost control order asks later.
 - --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
@@ -237,22 +237,22 @@ Examples:
 
 Examples:
   qhost control propose restart-stack web --host 198.51.100.7
-  sudo qhost control propose restart-stack web --host 198.51.100.7 --confirm`,
+  sudo qhost control propose restart-stack web --host 198.51.100.7`,
 
 	"control propose restart-container": `restart-container <stack> [container] restarts one container of a stack on a coupled host. Without a container it names those that host gives.
 
 - It runs directly or not at all: there is no proposal. An administrator there permits it first (sudo qhost grant add --station, or the group stacks of qhost control permission add).
-- It needs --confirm, with sudo here (not for your own control station), and never runs with --agent.
+- It needs a yes or --confirm, with sudo here (not for your own control station), and never runs with --agent.
 - A direct order is sent once; qhost control order asks later.
 - --engine is system or rootless:<user>.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
 Example:
-  sudo qhost control propose restart-container web web-app-1 --host 198.51.100.7 --confirm`,
+  sudo qhost control propose restart-container web web-app-1 --host 198.51.100.7`,
 
 	"control propose update-stack": `update-stack <stack> updates one stack to the version its update rule allows and the last check found; qhost control stacks shows it as update. It first says whether it runs directly on the coupled host or becomes a proposal.
 
-- Direct only where an administrator there permits it (sudo qhost grant add --station, or the group stacks of qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
+- Direct only where an administrator there permits it (sudo qhost grant add --station, or the group stacks of qhost control permission add), after a yes or with --confirm, with sudo here (not for your own control station) and never with --agent.
 - Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one, --direct-only never.
 - A direct order is sent once and never turned into a proposal; qhost control order asks later.
 - --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
@@ -261,18 +261,18 @@ Example:
 
 Examples:
   qhost control propose update-stack web --host 198.51.100.7
-  sudo qhost control propose update-stack web --host 198.51.100.7 --confirm`,
+  sudo qhost control propose update-stack web --host 198.51.100.7`,
 
 	"control propose check-stack": `check-stack <stack> makes the coupled host check the registries for a stack again, without the wait between two checks.
 
 - It runs directly or not at all: there is no proposal. An administrator there permits it first (sudo qhost grant add --station, or the group stacks of qhost control permission add).
-- It needs --confirm, with sudo here (not for your own control station), and never runs with --agent.
+- It needs a yes or --confirm, with sudo here (not for your own control station), and never runs with --agent.
 - A direct order is sent once; qhost control order asks later.
 - --engine is system or rootless:<user>.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
 Example:
-  sudo qhost control propose check-stack web --host 198.51.100.7 --confirm`,
+  sudo qhost control propose check-stack web --host 198.51.100.7`,
 
 	"control propose deploy-stack": `deploy-stack <stack> proposes on a coupled host to do this when the proposal is applied: it deploys one stack from its source as it is.
 
