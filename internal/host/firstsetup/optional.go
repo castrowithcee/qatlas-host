@@ -3,10 +3,12 @@ package firstsetup
 import (
 	"context"
 	"slices"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -86,22 +88,37 @@ func readRecipes(ctx context.Context, env pkgmgr.Env) map[string]recipe.Detectio
 	if err != nil {
 		return nil
 	}
+	out, _ := DetectRecipes(ctx, env, st)
+	return out
+}
+
+// DetectRecipes is what the host has of each recipe of the build, by name. A recipe that cannot be read is missing from
+// the result, and the first such failure is returned with it.
+func DetectRecipes(ctx context.Context, env pkgmgr.Env, st recipe.State) (map[string]recipe.Detection, error) {
+	var failed error
 	out := map[string]recipe.Detection{}
 	reg := recipes.Default().For(pkgmgr.BackendName(env))
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
-		if d, err := recipe.Detect(ctx, packages{env}, rec, st); err == nil {
+		d, err := recipe.Detect(ctx, packages{env}, rec, st)
+		if err == nil {
 			out[name] = d
+		} else if failed == nil {
+			failed = err
 		}
 	}
-	return out
+	return out, failed
 }
 
-// packages reads the installed packages for the detection of the recipes.
+// packages reads the installed packages and releases for the detection of the recipes.
 type packages struct{ env pkgmgr.Env }
 
 func (p packages) Installed(ctx context.Context, names []string) (map[string]string, error) {
 	return pkgmgr.Installed(ctx, p.env, names)
+}
+
+func (p packages) Release(ctx context.Context, rel recipe.Release, user string) (recipe.ReleaseFound, error) {
+	return toolrelease.Find(ctx, p.env.FS, rel, user), nil
 }
 
 func (s State) doneOptional(step Step) bool {
@@ -165,4 +182,13 @@ func firewallTrial(entries []hostchange.Entry) string {
 		return ""
 	}
 	return entries[i].ID
+}
+
+// takenBackAt is when the host takes back the change of the action that does not stand; zero when there is none.
+func takenBackAt(entries []hostchange.Entry, action string) time.Time {
+	i := slices.IndexFunc(entries, func(e hostchange.Entry) bool { return e.Action == action && e.OpenHalfMade() })
+	if i < 0 {
+		return time.Time{}
+	}
+	return entries[i].RevertAt
 }

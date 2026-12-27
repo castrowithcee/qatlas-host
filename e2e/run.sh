@@ -63,6 +63,8 @@ old_release=v0.6.0
 mid_release=v0.8.1
 # The last published release with a vault, a prerelease; scenario_old_vault builds it from its tag.
 vault_release=v0.12.0-rc.3
+# The last published release whose recipes the sources correct, a prerelease; the section recipe-corrections builds it.
+recipe_release=v0.12.0-rc.4
 tags='1.0.0 1.0.1 1.1.0 2.0.0 2.1.0-rc.1 3.0.0 4.0.0 5.0.0'
 unhealthy_tags='4.0.0'
 # The registry with a login: private.$domain, image demo/app, these tags; the user is fixed and the token is made per run.
@@ -277,10 +279,22 @@ build_base() {
 	fi
 }
 
+# pull_image pulls the image $1 and tries again twice after a short pause, because a registry can fail for a moment.
+pull_image() {
+	for pause in 5 15 ''; do
+		if reason=$(docker pull -q "$1" 2>&1 >/dev/null); then
+			return 0
+		fi
+		[ -n "$pause" ] || fail "pulling $1 failed three times: $reason"
+		log "pulling $1 failed, trying again in $pause s: $reason"
+		sleep "$pause"
+	done
+}
+
 deps() {
 	log 'pulling and building the base images (needs the internet)'
 	for image in $base_from $(traefik_ref) $(caddy_ref) $postgres_ref; do
-		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
+		pull_image "$image"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
 	build_base "building the base image of the host $host_os failed" --target "$host_target" $host_target_args -t "$(host_image)"
@@ -293,6 +307,7 @@ deps() {
 	old_modules "$old_release"
 	old_modules "$mid_release"
 	old_modules "$vault_release"
+	old_modules "$recipe_release"
 }
 
 # old_modules loads the Go modules of the release $1 into the module cache, which its offline build needs.

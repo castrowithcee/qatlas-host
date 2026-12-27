@@ -1,24 +1,24 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
-          ──────────────────╔═ Stack-Ordner hinzufügen ════════════════════════════════════╗────────────────────────────
-  ▾ [ ] ■ /srv/local-example║ ⚠ Diesem Hostschlüssel für                                   ║ fehlgeschlagen: the workin…
-  ▾ [ ] ■ /srv/stacks-exampl║   ssh://git.example.test/ops/stacks.git vertrauen?           ║ufen 2026-10-30 14:30       
->     [ ] demo-stack        ║                                                              ║nung                        
-      [ ] mail-relay        ║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║                            
-      [ ] old-tool          ║ Noch wird nichts gespeichert; der Schlüssel wird erst nach   ║                            
-      [ ] photo-album       ║ der letzten Frage weitergegeben.                             ║ler                         
-      [ ] web-shop          ║ Host: example.test                                           ║                            
-      [ ] wiki              ║ Schlüsseltyp: ssh-ed25519                                    ║nungen                      
-                            ║ Fingerabdruck:                                               ║                            
-                            ║ SHA256:ExampleFingerprintForTestsOnly0000000000              ║                            
+                            ╔═ Stack-Ordner hinzufügen ════════════════════════════════ × ═╗           Aktionen • Hilfe 
+          STACK             ║ ⚠ Diesem Hostschlüssel für                                   ║DE                          
+          ──────────────────║   ssh://git.example.test/ops/stacks.git vertrauen?           ║─────────────────────────── 
+  ▾ [ ] ■ /srv/local-example║                                                              ║ fehlgeschlagen: the worki… 
+  ▾ [ ] ■ /srv/stacks-exampl║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║ufen 2026-10-30 14:30       
+>     [ ] demo-stack        ║ Noch wird nichts gespeichert. Der Schlüssel wird erst nach   ║nung                        
+      [ ] mail-relay        ║ der letzten Frage weitergegeben.                             ║                            
+      [ ] old-tool          ║ Host: example.test                                           ║                            
+      [ ] photo-album       ║ Schlüsseltyp: ssh-ed25519                                    ║ler                         
+      [ ] web-shop          ║ Fingerabdruck:                                               ║                            
+      [ ] wiki              ║ SHA256:ExampleFingerprintForTestsOnly0000000000              ║nungen                      
                             ║ Ordner: /srv/clone-example                                   ║                            
                             ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
+                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

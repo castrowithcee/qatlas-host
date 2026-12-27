@@ -274,7 +274,7 @@ func (b *engineBackend) Runs(ctx context.Context, stack string) (control.RunsRes
 	}
 	res := control.RunsResult{NotChecked: g.notChecked}
 	for _, r := range g.ok {
-		res.Runs = append(res.Runs, tagRuns(r.value, r.target.id()).Runs...)
+		res.Runs, res.More = append(res.Runs, tagRuns(r.value, r.target.id()).Runs...), res.More || r.value.More
 	}
 	sort.SliceStable(res.Runs, func(i, j int) bool { return res.Runs[i].Started.After(res.Runs[j].Started) })
 	return res, nil
@@ -491,18 +491,6 @@ func (b *engineBackend) Unpin(ctx context.Context, stack string) (control.HoldRe
 
 func (b *engineBackend) Resume(ctx context.Context, stack string) (control.ResumeResult, error) {
 	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.ResumeResult, error) { return c.Resume(ctx, stack) })
-}
-
-func (b *engineBackend) StackStart(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.StackActionResult, error) { return c.StackStart(ctx, stack) })
-}
-
-func (b *engineBackend) StackStop(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.StackActionResult, error) { return c.StackStop(ctx, stack) })
-}
-
-func (b *engineBackend) StackRestart(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.StackActionResult, error) { return c.StackRestart(ctx, stack) })
 }
 
 func (b *engineBackend) ContainerStart(ctx context.Context, id string) (control.ContainerActionResult, error) {

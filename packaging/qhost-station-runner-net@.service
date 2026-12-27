@@ -1,5 +1,5 @@
 [Unit]
-Description=qhost station runner with network, one order for updates or a recipe for one connection
+Description=qhost station runner with network, one order for updates, a recipe or a profile for one connection
 # At a shutdown a run ends before the network goes.
 After=network.target
 # needrestart runs inside a run of apt and restarts every unit whose programs use an old library, this one included. A

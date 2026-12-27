@@ -114,7 +114,7 @@ func (a recipeActions) planSwitchProxy(args []string) (Plan, error) {
 		return Plan{}, err
 	}
 	guard := newFiles.checked(oldFiles.checked(a.switchGuard(oldRec, newRec, target)))
-	return composePlan(switchSentence(old, target, values, parts), guard, parts), nil
+	return composePlan(switchSentence(old, target, given, parts)+labelsTail(values), guard, parts), nil
 }
 
 // switchGuard refuses at capture what the state of the host does not allow: the new proxy led or foreign already, the
@@ -156,34 +156,25 @@ func switchParts(oldFiles *recipeFiles, old proxy, newFiles *recipeFiles, target
 // switchStatePart is one part for both changes of the state file: it is captured before and sealed after both, so the
 // undo restores the file once.
 func switchStatePart(old, target proxy, values map[string]string, files *recipeFiles) (recipePart, error) {
+	del, err := stateCommand(stateDelete, old.recipe, "", nil)
+	if err != nil {
+		return recipePart{}, err
+	}
 	set, err := statePlan(stateSet, target.recipe, "", func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Files: files.marks()}
-	})
-	if err != nil {
-		return recipePart{}, err
-	}
-	del, err := statePlan(stateDelete, old.recipe, "", nil)
-	if err != nil {
-		return recipePart{}, err
-	}
-	resolveSet := set.Resolve
-	set.Commands = append(set.Commands, del.Commands...)
-	set.Resolve = func(ctx context.Context) ([]Command, error) {
-		cmds, err := resolveSet(ctx)
-		return append(cmds, del.Commands...), err
-	}
-	return recipePart{partState, set}, nil
+		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Revision: files.rec.Revision, Files: files.marks()}
+	}, del)
+	return recipePart{partState, set}, err
 }
 
 // switchSentence is what the admin confirms.
-func switchSentence(old, target proxy, values map[string]string, parts []recipePart) string {
+func switchSentence(old, target proxy, given map[string]string, parts []recipePart) string {
 	s := fmt.Sprintf("Switch the reverse proxy from %s to %s. Both use the ports 80 and 443, so %s is stopped and removed first: from then until %s runs, "+
 		"usually some seconds, no domain is served. %s", old.title, target.title, old.title, target.title, joinSentences(parts))
 	s += fmt.Sprintf(" The list of routes, the networks of your app stacks and the data of both proxies stay: %s gets a file for every route and joins the same "+
 		"networks; the certificates of %s are not used by %s, which gets new ones. Undo puts the files of %s back, with a file for every route of the list as it is then, and stops %s; %s stays stopped until "+
 		"'qhost stack start %s'.", target.title, old.title, target.title, old.title, target.title, old.title, old.recipe)
-	if len(values) > 0 {
-		s += " Settings carried over: " + settingsText(values) + "."
+	if len(given) > 0 {
+		s += " Settings carried over: " + settingsText(given) + "."
 	}
 	return s
 }

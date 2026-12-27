@@ -10,9 +10,9 @@ The form creates a local account. The user must change the initial password at t
 
 - Name: lower-case letters, digits, _ and -, at most 32. The name must be free and cannot be root.
 - Initial password and Repeat: hidden while typed, never part of a command line. Both must match.
-- Admin: administrator with sudo and access to qhost.
+- Admin: administrator with sudo and access to Qatlas Host.
 - Docker: access to Docker, which is practically root.
 - Further groups: {toggle} ticks a group, several at once are fine.
 - SSH keys: optional, one public key per line in authorized_keys format, not shown afterwards.
-- {next} and {prev} move between the fields, {left} and {right} step through a choice.
+- {next} and {prev} move between the fields, {enter} opens the list of a choice.
 - {save} checks the entries and leads to the question with the commands. A wrong entry stays in the form with its reason. {back} discards the form.

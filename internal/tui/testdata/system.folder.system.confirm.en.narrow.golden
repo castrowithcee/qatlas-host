@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-╭─ /etc/demo ──────────────────────────────────────────────────────────────────╮
-│ Type: folder                                                                 │
-│ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
-│ Group ║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║       │
-│ Everyo║   read and write, the group read, everyone else nothing.     ║       │
-│ Mode: ║                                                              ║       │
-│ This i║ This is a system path: wrong owners or permissions here can  ║host.  │
-╰───────║ stop services and block logins on this host. Runs with sudo, ║───────╯
-        ║ goes into the journal and can be undone.                     ║        
-        ║ $ chown -- cleo:media /etc/demo                              ║        
+                                                                 actions • help 
+╭─ /etc/╔═ Change the host ════════════════════════════════════════ × ═╗───────╮
+│ Type: ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
+│ Owner ║   read and write, the group read, everyone else nothing.     ║       │
+│ Group ║                                                              ║       │
+│ Everyo║ This is a system path: wrong owners or permissions here can  ║       │
+│ Mode: ║ stop services and block logins on this host. Runs with sudo, ║       │
+│ This i║ goes into the journal and can be undone.                     ║host.  │
+╰───────║ $ chown -- cleo:media /etc/demo                              ║───────╯
         ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
         ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
         ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [!yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                        
+                                                                                
+                                                                                
+                                                                                

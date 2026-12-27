@@ -154,8 +154,8 @@ func TestKindSettingsApproveRefusesAChangedProposalOrChangedSettings(t *testing.
 			if len(b.proposalApproves) != 0 || len(b.settingsSets) != 0 || len(b.proposalResults) != 0 {
 				t.Fatalf("something was applied: %v %v", b.proposalActs, b.settingsSets)
 			}
-			if !strings.Contains(m.failure, "changed since it was shown; nothing was applied") {
-				t.Fatalf("failure = %q", m.failure)
+			if !strings.Contains(toldFailure(m), "changed since it was shown, so nothing was applied") {
+				t.Fatalf("failure = %q", toldFailure(m))
 			}
 			if !m.pv.open {
 				t.Fatal("the view was left")
@@ -190,8 +190,8 @@ func TestKindSettingsFailedWriteIsKeptAsFailedResult(t *testing.T) {
 	if len(b.proposalResults) != 1 || b.proposalResults[0].Applied || b.proposalResults[0].Message != "update.tags.X: does not fit" {
 		t.Fatalf("results = %+v", b.proposalResults)
 	}
-	if !strings.Contains(m.failure, "update.tags.X") {
-		t.Fatalf("failure = %q", m.failure)
+	if !strings.Contains(toldFailure(m), "update.tags.X") {
+		t.Fatalf("failure = %q", toldFailure(m))
 	}
 }
 
@@ -232,8 +232,8 @@ func TestKindWindowApproveRefusesChangedProposalOrWindowAndKeepsFailedResult(t *
 			if len(b.proposalApproves) != 0 || len(b.hostWindows) != 0 {
 				t.Fatalf("something was applied: %v", b.proposalActs)
 			}
-			if !strings.Contains(m.failure, "nothing was applied") {
-				t.Fatalf("failure = %q", m.failure)
+			if !strings.Contains(toldFailure(m), "nothing was applied") {
+				t.Fatalf("failure = %q", toldFailure(m))
 			}
 		})
 	}
@@ -250,7 +250,7 @@ func TestKindProposalRejectWorks(t *testing.T) {
 	for row, id := range map[int]string{kindSettingsRow: "p-0011", kindWindowRow: "p-0012"} {
 		b := kindsBackend()
 		m := proposalOpen(t, b, true, row)
-		send(m, "x", "f2", "y")
+		send(m, "x", "ctrl+s", "y")
 		if len(b.proposalRejects) != 1 || b.proposalRejects[0].ID != id || len(b.proposalApproves) != 0 {
 			t.Fatalf("rejects = %+v", b.proposalRejects)
 		}

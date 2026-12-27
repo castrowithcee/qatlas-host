@@ -1,7 +1,8 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • weiter                    Aktionen • Hilfe 
   ⚠ Ein Repository nach /srv/new-example klonen?        
                                                         
   Als Nächstes werden die SSH-Adresse abgefragt und der 
@@ -11,7 +12,7 @@
     Ordner: /srv/new-example                            
     Fall: clone (der Ordner fehlt oder ist leer und     
     bekommt einen Klon eines Repositorys)               
-    der Ordner fehlt; der nächste vorhandene Ordner ist 
+    der Ordner fehlt. Der nächste vorhandene Ordner ist 
     /srv                                                
     Eigentümer: root, Gruppe: root, Modus: 0755         
     der Dienst kann ihn schreiben: nein                 
@@ -19,6 +20,5 @@
                                                         
   Änderungen nach Ja                                    
     Der Ordner wird mit Eigentümer root:root und Modus  
-    0755 angelegt.                                      
-[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ]      
-[ k Aktionen ]                       ↑/↓ Scrollen  18/24
+────────────────────────────────────────────────────────
+                                                   17/24

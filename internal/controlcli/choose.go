@@ -107,5 +107,5 @@ func (e Env) ownAnswers(name string, exists bool) bool {
 	case err != nil:
 		return false
 	}
-	return exists || name == "redeem"
+	return exists || name == "redeem" || name == "device request"
 }

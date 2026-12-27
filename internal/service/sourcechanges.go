@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"unicode"
 
@@ -100,6 +101,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 		control.SourceResolveCommand:     resolveHandler(eng),
 		control.SourceCommitMergeCommand: commitMergeHandler(eng),
 
+		control.SourceRestoreFilesCommand: restoreFilesHandler(eng),
 		control.SourceFollowRemoteCommand: followHandler(eng),
 		control.SourceFollowUndoCommand:   followUndoHandler(eng),
 		control.SourceMergeRemoteCommand:  mergeHandler(eng),
@@ -149,7 +151,7 @@ func discardHandler(eng *sourceSet) control.Command {
 			return nil, err
 		}
 		if len(a.Files) == 0 || len(a.Files) > control.MaxDiscardPaths {
-			return nil, control.NewError(control.CodeInvalid, "name between one and 200 files to discard")
+			return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("name between one and %d files to discard", control.MaxDiscardPaths))
 		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {

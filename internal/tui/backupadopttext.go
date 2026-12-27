@@ -33,8 +33,8 @@ var backupAdoptTexts = map[kittui.TextID][2]string{
 	textKeyBkAdopt: {"take over", "übernehmen"},
 	textBkfNone:    {"No other backup was found to take over.", "Es wurde kein anderes Backup zum Übernehmen gefunden."},
 	textBkfIsOn: {
-		"The regular backup of qhost is on. Switch it off first; a backup is taken over only while it is off.",
-		"Das regelmäßige Backup von qhost ist an. Schalte es zuerst aus. Ein Backup wird nur übernommen, solange es aus ist.",
+		"The regular backup of Qatlas Host is on. Switch it off first. A backup is taken over only while it is off.",
+		"Das regelmäßige Backup von Qatlas Host ist an. Schalte es zuerst aus. Ein Backup wird nur übernommen, solange es aus ist.",
 	},
 	textBkfChoice:    {"%s: %s, started by %s %s", "%s: %s, gestartet über %s %s"},
 	textTitleBkAdopt: {"Take over a backup", "Backup übernehmen"},
@@ -53,9 +53,9 @@ var backupAdoptTexts = map[kittui.TextID][2]string{
 	},
 	textTitleBkAdoptKey: {"Key of the backup %s", "Schlüssel des Backups %s"},
 	textLeadBkAdoptKey: {
-		"Type the key (password, for borg the passphrase) the repository has used so far. qhost checks it against the repository, keeps it encrypted on this host and never shows it. " +
-			"A borg repository must keep its key inside (repokey); one with a key file or without encryption cannot be taken over.",
-		"Tippe den Schlüssel (das Passwort, bei borg die Passphrase), den das Repository bisher benutzt. qhost prüft ihn am Repository, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn nie an. " +
+		"Type the key (password, for borg the passphrase) the repository has used so far. Qatlas Host checks it against the repository, keeps it encrypted on this host and never shows it. " +
+			"A borg repository must keep its key inside (repokey). One with a key file or without encryption cannot be taken over.",
+		"Tippe den Schlüssel (das Passwort, bei borg die Passphrase), den das Repository bisher benutzt. Qatlas Host prüft ihn am Repository, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn nie an. " +
 			"Ein borg-Repository muss seinen Schlüssel in sich tragen (repokey). Eines mit Schlüsseldatei oder ohne Verschlüsselung lässt sich nicht übernehmen.",
 	},
 	textFieldBkfKey: {"Key", "Schlüssel"},
@@ -65,9 +65,9 @@ var backupAdoptTexts = map[kittui.TextID][2]string{
 		"Das Backup %s (%s, gestartet über %s %s) als Backup-Ziel %s unter %s übernehmen, ausgeführt zur Zeit %s?",
 	},
 	textNoteBkAdopt: {
-		"From then on qhost backs up its standard scope to this repository; the snapshots in it stay. What started the old backup is switched off, not deleted: " +
+		"From then on Qatlas Host backs up its standard scope to this repository. The snapshots in it stay. What started the old backup is switched off, not deleted: " +
 			"'sudo qhost host undo' starts it again.",
-		"Danach sichert qhost den Standardumfang in dieses Repository, die vorhandenen Stände bleiben. Was das alte Backup gestartet hat, wird abgeschaltet, nicht gelöscht. " +
+		"Danach sichert Qatlas Host den Standardumfang in dieses Repository, die vorhandenen Stände bleiben. Was das alte Backup gestartet hat, wird abgeschaltet, nicht gelöscht. " +
 			"'sudo qhost host undo' schaltet es wieder ein.",
 	},
 }

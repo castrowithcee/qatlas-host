@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring[Software]Network Deployment Settings
+  (Recipes)  Routes                                                             
+────────────────────────────────────────────────────────────────────────────────
+        ╔═ Change the host ════════════════════════════════════════ × ═╗ • help 
+  RECIPE║ ⚠ Apply the correction of Test tool?                         ║        
+  ──────║                                                              ║─────── 
+  Demo v║ Runs with sudo, goes into the journal and can be undone.     ║.       
+  Test s║ Qatlas Host brings the tool to what this release sets up.    ║tack. … 
+> Test t║ The stored settings stay as they are.                        ║y for … 
+        ║   The tool keeps its log for a week.                         ║        
+        ║   Restarts: demo-tool.service                                ║        
+        ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        
+        ║   <content>                                                  ║        
+        ║ $ systemctl try-restart -- demo-tool.service                 ║        
+        ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
+        ║   state>                                                     ║        
+        ║                                                              ║        
+        ║                               > cancel <  [ yes, with sudo ] ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+                                                                                
+                                                                                

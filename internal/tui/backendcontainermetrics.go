@@ -6,7 +6,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// ContainerMetricsBackend is what the retention field of the container metrics in Platform > General needs of a
+// ContainerMetricsBackend is what the retention field of the container metrics in Settings > General needs of a
 // Backend: the setting of one deploy service, the one WithEngine names.
 type ContainerMetricsBackend interface {
 	ContainerMetricsSettings(ctx context.Context) (control.ContainerMetricsSettings, error)

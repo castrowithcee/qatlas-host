@@ -47,7 +47,7 @@ func newRunCommand() *cobra.Command {
 			return hostservice.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
 				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StationEndpoints: stationChannels(), StateDir: hostStateDir(),
 					InstanceEvents: hostEventDrops(), RebootCheck: hostRebootCheck, FailedServices: hostservices.Reader{}.Failed, SecurityWatch: true, Schedule: schedulePaths(), CredentialsDir: os.Getenv("CREDENTIALS_DIRECTORY"),
-					HookSetUp: func() bool { return deploysetup.HookInstalled("") }, Hooks: hostHooks, Backup: hostBackupConfig()})
+					HookSetUp: func() bool { return deploysetup.HookInstalled("") }, DeploySetUp: deployInstalled, DeployPresent: deployPresent, Hooks: hostHooks, Backup: hostBackupConfig()})
 		},
 	}
 }

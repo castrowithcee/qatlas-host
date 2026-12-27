@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • update • Update to newest • back to before update • clear settings • check registries • back      actions • help 
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -27,7 +28,7 @@
 │   source example/app                                                                                                 │
 │   2.0.0  Big release                                                                                                 │
 │     more at https://example.invalid/app/releases/2.0.0                                                               │
-│     From the release notes, written by the project and not checked by qhost:                                         │
+│     From the release notes, written by the project and not checked by Qatlas Host:                                   │
 │       excerpt only, read the full notes                                                                              │
 │       Breaking: the old API is gone.                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -35,6 +36,5 @@
 │ API_SIGNING_KEY                                                                                                      │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ l log ] [ u update ] [ N Update to newest ] [ B back to before update ] [ s clear settings ] [ G check registries ]   
-[ e update rules ] [ b backup ] [ p compose ] [ n set secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   32/69

@@ -1,14 +1,14 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ öffnen • Menü • Neu laden • Beenden • Zurück                                                          Aktionen • Hilfe 
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Host-Dienst  unerreichbar                                                                                             
-  Vorschläge   -                                                                                                        
+> Host-Dienst    unerreichbar                                                                                           
   Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection refused                         
   Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   Hinweise                                                                                                              
-  photo-album  Rollback                                                                                                 
-  demo-stack   ⚠ Warnungen                                                                                              
-[ enter öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]        ↑/↓ Auswählen
+  photo-album    Rollback                                                                                               
+  demo-stack     ⚠ Warnungen                                                                                            
+  wiki           ⚠ Warnungen                                                                                            

@@ -1,24 +1,24 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+                                         actions • help 
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
-      ──────────────────────────────────────────────────
-  [ ] demo-stack   1.4.2    1.5.0      depl…  1 warning 
-  [ ] mail-relay   3.1      up to da…  pend…  none      
-  ╔═ Cancel run ═════════════════════════════════════╗  
+      ───────────────────────────────────────────────── 
+  ╔═ Cancel run ═════════════════════════════════ × ═╗g 
   ║ ⚠ Cancel the run of stack web-shop?              ║  
-> ║                                                  ║  
-  ║ The run ends as cancelled. The stack is rolled   ║gs
-  ║ back if the run already changed it, and its data ║  
-  ║ is restored from the backup of the run.          ║  
   ║                                                  ║  
-  ║ [ yes, do it ]  [ enter cancel ]                 ║  
-  ║ y yes, do it  n/esc/enter cancel                 ║  
+  ║ The run ends as cancelled. The stack is rolled   ║  
+> ║ back if the run already changed it, and its data ║  
+  ║ is restored from the backup of the run.          ║… 
+  ║                                                  ║  
+  ║                       > cancel <  [!yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
                                                         
                                                         
-[ ? help ] [ k actions ]                             5/6
+                                                        
+                                                        
+                                                        

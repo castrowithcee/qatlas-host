@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
-│ Art: Ordner                                                                  │
-│ Besitz╔═ Host ändern ════════════════════════════════════════════════╗       │
-│ Gruppe║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
-│ Alle a║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
-│ Modus:║   Gruppe lesen, alle anderen nichts.                         ║       │
-╰───────║                                                              ║───────╯
-        ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
-        ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
+                                                               Aktionen • Hilfe 
+╭─ /srv/╔═ Host ändern ════════════════════════════════════════════ × ═╗───────╮
+│ Art: O║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
+│ Besitz║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
+│ Gruppe║   Gruppe lesen, alle anderen nichts.                         ║       │
+│ Alle a║                                                              ║       │
+│ Modus:║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║       │
+╰───────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║───────╯
         ║ machen.                                                      ║        
         ║ $ chown -R -h -- cleo:media /srv/media                       ║        
         ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║        
         ║ $ [builtin] folder-acl-group /srv/media recursive            ║        
         ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ║                              > abbrechen <  [ ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                      
+                                                                                
+                                                                                
+                                                                                

@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                    
-                                                                                
-  Modus    automatisch                                                          
-  Zustan╔═ Freigabe entziehen ═════════════════════════════════════════╗        
-  Befund║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║        
-        ║   stack)?                                                    ║        
-╭─ Image║                                                              ║───────╮
-│ APP_VE║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║       │
-│   1.4.║ dafür wieder sudo.                                           ║       │
-╰───────║ $ sudo qhost grant remove --confirm --output json --         ║───────╯
-╭─ Conta║   g-0a1b2c3d                                                 ║───────╮
-│ Keine ║                                                              ║       │
-╰───────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╯
-╭─ Chang║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╮
-│ APP_VE╚══════════════════════════════════════════════════════════════╝       │
+                                                               Aktionen • Hilfe 
+  demo-s╔═ Freigabe entziehen ═════════════════════════════════════ × ═╗        
+        ║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║        
+  Modus ║   stack)?                                                    ║        
+  Zustan║                                                              ║        
+  Befund║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║        
+        ║ dafür wieder sudo.                                           ║        
+╭─ Image║ $ sudo qhost grant remove --confirm --output json --         ║───────╮
+│ APP_VE║   g-0a1b2c3d                                                 ║       │
+│   1.4.║                                                              ║       │
+╰───────║                              > abbrechen <  [!ja, mit sudo ] ║───────╯
+╭─ Conta╚══════════════════════════════════════════════════════════════╝───────╮
+│ Keine Container dieses Stacks. Sein Deploy legt sie an.                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   Quelle example/app                                                         │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-[ ? Hilfe ] [ k Aktionen ]                                                 18/70
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/70

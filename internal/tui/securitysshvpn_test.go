@@ -45,7 +45,8 @@ func hasRevertAfter(f *fakeRoot, action string) bool {
 func TestSSHVPNOpensAtAnyTimeWithoutADeadline(t *testing.T) {
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
 	m, f := sshPortModel(t, i18n.English, sshVPNJSON("vpn", revertID), orders)
-	s := flat(m.render())
+	tall(m)
+	s := shown(m)
 	lacks(t, "page", s, "closed, waits for confirmation", "Time left: 7 min left", "sudo qhost host confirm "+revertID, "open SSH to everyone")
 	send(m, "O", "y")
 	if got := applyActions(f); len(got) != 1 || got[0] != hostchange.ActionSSHOpenExternal+" 192.0.2.0/24" {
@@ -76,5 +77,16 @@ func TestSSHVPNIsNotOfferedWithoutAVPNOrWithUnknownState(t *testing.T) {
 		if m.modal != nil {
 			t.Errorf("%s: a question opened", name)
 		}
+	}
+}
+
+func TestSSHVPNClosingThatDoesNotStandIsNotConfirmed(t *testing.T) {
+	for _, external := range []string{"vpn", "everyone"} {
+		read := strings.TrimSuffix(sshVPNJSON(external, revertID), "}") + `,"ssh_close_unfinished":true}`
+		m, _ := sshPortModel(t, i18n.German, read, stuckOrder())
+		tall(m)
+		s := shown(m)
+		lacks(t, "page", s, "Änderung nicht abgeschlossen", "Der Host nimmt sie um", "Host > Änderungen")
+		fsHasNot(t, "page", s, "host confirm", "wartet auf Bestätigung", "Restzeit")
 	}
 }

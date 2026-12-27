@@ -72,7 +72,7 @@ func (m *Model) vpnFoundPanel(width int) []string {
 	if !m.ts.vpn.loaded || len(wgs)+len(hs) == 0 {
 		return nil
 	}
-	return m.framed(t.Lookup(textVPNFound), t.Lookup(textVPNFoundNote), width, 0, func(w int) []string {
+	return m.framed(t.Lookup(textVPNFound), "", width, 0, func(w int) []string {
 		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVPNFoundLead), w)
 		for _, wg := range wgs {
 			out = append(append(out, ""), m.vpnFoundWireGuard(wg, w)...)

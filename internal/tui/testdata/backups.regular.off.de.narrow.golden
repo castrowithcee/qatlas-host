@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele  (Regelmäßiges Backup)  Host wiederherstellen                          
 ────────────────────────────────────────────────────────────────────────────────
+ einschalten • Datei einspielen • Menü • Neu laden • Zurück    Aktionen • Hilfe 
 ╭─ Regelmäßiges Backup ──────────────────────────────────────── ausgeschaltet ─╮
 │ Ziel: noch keines gewählt                                                    │
 │ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
@@ -12,13 +13,12 @@
 │ control/.ssh/authorized_keys, /var/lib/qhost-control-                        │
 │ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts        │
 │ (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von     │
-│ qhost, nie ein Geheimnis) und die Liste der installierten Pakete. Von        │
-│ /usr/local fehlen die Dateien von qhost.                                     │
+│ Qatlas Host, nie ein Geheimnis) und die Liste der installierten Pakete. Von  │
+│ /usr/local fehlen die Dateien von Qatlas Host.                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
   Noch kein Stand gelistet. Die Liste füllt sich nach einem Lauf.               
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ E einschalten ] [ I Datei einspielen ] [ m Menü ] [ R Neu laden ]             
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen

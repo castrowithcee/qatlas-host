@@ -23,8 +23,11 @@ type readyCheck struct {
 	snap engine.Snapshot
 }
 
+// readyRequests is how many readiness checks run at once, so that those of a host with very many stacks are no burst.
+const readyRequests = 128
+
 // readiness checks the own stacks that have an HTTP check, once per reading after the repair attempts: one
-// request per stack, all at once, so a slow application holds the reading at most as long as one request of
+// request per stack, readyRequests at once, so a slow application holds the reading about as long as one request of
 // the check may take. Only the answer's status counts; nothing of the answer is kept. A change is stored and
 // reported, never answered with a restart; a stack still not ready at the end of the observation time of its
 // update is rolled back. A stack without an HTTP check has no readiness.
@@ -54,11 +57,16 @@ func (m *containerMonitor) readiness(ctx context.Context, dirs map[string]string
 	}
 	probe := m.Probe
 	if probe == nil {
-		probe = (&compose.Checker{Containers: m.Docker, Rootless: m.Rootless}).Ready
+		probe = (&compose.Checker{Containers: &sharedList{Docker: m.Docker}, Rootless: m.Rootless}).Ready
 	}
 	var wg sync.WaitGroup
+	slot := make(chan struct{}, readyRequests)
 	for i := range due {
-		wg.Go(func() { due[i].ready = probe(ctx, due[i].name, due[i].h) })
+		slot <- struct{}{}
+		wg.Go(func() {
+			defer func() { <-slot }()
+			due[i].ready = probe(ctx, due[i].name, due[i].h)
+		})
 	}
 	wg.Wait()
 	m.judgeAll(ctx, snap, due)
@@ -73,35 +81,60 @@ func (m *containerMonitor) judgeAll(ctx context.Context, before engine.Snapshot,
 		return
 	}
 	now := m.Clock.Now().UTC()
+	stored := map[string]bool{}
+	err = m.Engine.Together(func() {
+		for i, c := range due {
+			if after.Active[c.name] == "" && after.Claims[c.name] == before.Claims[c.name] {
+				due[i].snap = after
+				if !c.ready && m.stoppedInPart(due[i]) {
+					continue
+				}
+				r := readinessNow(now, c)
+				stored[c.name] = m.recordReadiness(c.name, c.st, &r)
+			}
+		}
+	})
+	if err != nil {
+		m.streak(err, "or store the engine state")
+		return
+	}
 	for _, c := range due {
-		if after.Active[c.name] == "" && after.Claims[c.name] == before.Claims[c.name] {
-			c.snap = after
+		if stored[c.name] {
 			m.judgeReadiness(ctx, now, c)
 		}
 	}
 }
 
 // readinessCheckable tells whether the readiness of a stack is checked: it was deployed and is not stopped
-// through qhost or paused. An open container failure goes first, its repair restarts the stack. A run or an
+// as a whole or paused. An open container failure goes first, its repair restarts the stack. A run or an
 // action through qhost holds the stack's slot and suspends the check as well.
 func readinessCheckable(st engine.StackState) bool {
-	return st.Deployed != "" && !st.Removed && st.Stopped == nil && st.Paused == nil && st.OperatorPause == nil &&
+	return st.Deployed != "" && !st.Removed && !st.Down() && st.Paused == nil && st.OperatorPause == nil &&
 		st.Failure == nil
 }
 
-// judgeReadiness stores the answer of one check and reports a change. A stack without a stored readiness
+// stoppedInPart tells whether containers of the stack are, or may be, stopped outside qhost. That the stack is not ready
+// is then no loss and no reason to roll an update back.
+func (m *containerMonitor) stoppedInPart(c readyCheck) bool {
+	return c.snap.State.Stacks[c.name].Outside != nil || len(m.missing[c.name]) > 0 ||
+		m.events.stopsOf(c.name, c.snap, m.Clock.Now()).open(m.Clock.Now())
+}
+
+// readinessNow is the answer of one check as it is stored.
+func readinessNow(now time.Time, c readyCheck) engine.Readiness {
+	next := engine.Readiness{Ready: c.ready, Checked: now, Since: now}
+	if prev := c.st.Readiness; prev != nil && prev.Ready == c.ready {
+		next.Since = prev.Since
+	}
+	return next
+}
+
+// judgeReadiness reports a change of the readiness that was stored. A stack without a stored readiness
 // counts as ready, as its last run left it. The engine refuses the answer when a run or action took the
 // stack meanwhile; then nothing is reported, and the next reading checks again.
 func (m *containerMonitor) judgeReadiness(ctx context.Context, now time.Time, c readyCheck) {
 	prev := c.st.Readiness
 	was := prev == nil || prev.Ready
-	next := engine.Readiness{Ready: c.ready, Checked: now, Since: now}
-	if prev != nil && prev.Ready == c.ready {
-		next.Since = prev.Since
-	}
-	if !m.recordReadiness(c.name, c.st, &next) {
-		return
-	}
 	switch {
 	case c.ready && !was:
 		m.emit(c.snap, MonitorEvent{Stack: c.name, Kind: engine.FailureNotReady, Recovered: true, Since: prev.Since, Time: now})

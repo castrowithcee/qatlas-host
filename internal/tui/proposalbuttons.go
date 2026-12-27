@@ -3,7 +3,7 @@ package tui
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // proposalButtons are the actions that decide the open proposal and can be done now, in the order of
-// their weight: approve first, then reject, then the expiry of a grant. They come from the same checks as the footer.
+// their weight: approve first, then reject, then the expiry of a grant. They come from the same checks as the key line.
 func (m *Model) proposalButtons() []kittui.Hint {
 	var out []kittui.Hint
 	if m.canApprove() {

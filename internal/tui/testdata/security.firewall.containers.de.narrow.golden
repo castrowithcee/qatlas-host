@@ -1,11 +1,12 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+ Port öffnen • Firewall für Container • Menü • Zurück          Aktionen • Hilfe 
+╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                │
-│ Wer sie führt: qhost kann sie führen                                         │
+│ Wer sie führt: Qatlas Host kann sie führen                                   │
 │ Regeln: gelesen                                                              │
 │ Docker nutzt: iptables                                                       │
 │ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durc │
@@ -18,7 +19,6 @@
   erlaubt. Ein Port, den ein Container später veröffentlicht, bleibt zu, bis du 
   ihn öffnest. Mit Rückgängig machst du das wieder rückgängig.                  
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────── 2 ─╮
-│ und 2 weitere, qhost host firewall listet alle auf                           │
+│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                   │
+│ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ n Port öffnen ] [ e Firewall für Container ] [ m Menü ] [ R Neu laden ]       
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen

@@ -36,6 +36,10 @@ type Shell interface {
 
 	// Deliver is a message that runs apply in the event loop.
 	Deliver(apply func()) tea.Msg
+	// Then is a message that runs apply in the event loop and then its command.
+	Then(apply func() tea.Cmd) tea.Msg
+	// After runs apply in the event loop once d has passed.
+	After(d time.Duration, apply func() tea.Cmd) tea.Cmd
 	// AreaOn takes whether the control station is on there and reports whether the view left the screen for that.
 	AreaOn(on bool) (left bool)
 
@@ -48,7 +52,9 @@ type Shell interface {
 	Leave()
 	Back(list *kittui.List, msg tea.KeyPressMsg)
 
-	// Fail, Warn and Note show a line below the view.
+	// Fail and Warn show a problem, Note an information. WarnAbout is Warn about the cause id, which Settle takes back.
+	WarnAbout(id, text string)
+	Settle(id string)
 	Fail(err error)
 	Warn(text string)
 	Note(text string)
@@ -61,9 +67,13 @@ type Shell interface {
 	Confirm(q Question, yes func() tea.Cmd)
 	// AskCommand shows q as the question of c and runs c on yes.
 	AskCommand(q Question, c Command)
+	// RunCommand runs c without a question, for one that only reads.
+	RunCommand(c Command) tea.Cmd
 	// Notice shows a message, Show one over the whole workspace that is the only holder of its lines.
 	Notice(title string, lines []kittui.DialogLine)
 	Show(title kittui.TextID, question string, lines []kittui.DialogLine)
+	// ShowText is Show for lines that hold text, with an answer that copies it and leaves the message open.
+	ShowText(title kittui.TextID, question string, lines []kittui.DialogLine, text string)
 	// CommandFailed says why a command that printed out and ended with err gave no answer, Problem says it in one sentence.
 	CommandFailed(title kittui.TextID, out []byte, err error)
 	Problem(out []byte, err error) string
@@ -87,6 +97,8 @@ type Command struct {
 	Secret []byte
 	// Live shows what the command says while it runs, for one that takes a while.
 	Live bool
+	// Start, where set, is called when the command starts, after the person confirmed it.
+	Start func()
 	// Done gets what it printed and the error it ended with.
 	Done func(out []byte, err error) tea.Cmd
 }
@@ -108,6 +120,12 @@ const (
 	formCtlGroup
 	formCtlGroupRename
 	formCtlRoute
+	formCtlDevice
+	formCtlDeviceName
+	formCtlDeviceText
+	formCtlDeviceRole
+	formCtlDeviceImport
+	formCtlProfile
 	formPair
 )
 
@@ -134,6 +152,10 @@ func (m *View) Submit(f *Form, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 		return m.submitGroupForm(f, v)
 	case formCtlRoute:
 		return m.submitRouteForm(v)
+	case formCtlDevice, formCtlDeviceName, formCtlDeviceText, formCtlDeviceRole, formCtlDeviceImport:
+		return m.submitDevice(f.kind, v)
+	case formCtlProfile:
+		return m.submitProfile(v)
 	case formPair:
 		return m.submitPair(v)
 	}

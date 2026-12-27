@@ -54,7 +54,7 @@ func init() {
 var rootlessMoveTexts = map[kittui.TextID][2]string{
 	textFieldBkrEngine: {"Engine", "Engine"},
 	textHintBkrEngine: {
-		"Automatic takes the only engine that has a stack of that name; choose one when several have it.",
+		"Automatic takes the only engine that has a stack of that name. Choose one when several have it.",
 		"Automatisch nimmt die einzige Engine, die einen Stack dieses Namens hat. Wähle eine, wenn mehrere ihn haben.",
 	},
 	textBkrEngineAuto: {"automatic (the engine that has the stack)", "automatisch (die Engine, die den Stack hat)"},
@@ -83,7 +83,7 @@ var rootlessMoveTexts = map[kittui.TextID][2]string{
 		"Dieser Host lässt Benutzer nur auf Ports ab %s lauschen, darum kann die rootless Engine womöglich nicht veröffentlichen: %s",
 	},
 	textAskImportRootless: {
-		"The stack goes into the rootless engine %s; the files get the owners of its range.",
+		"The stack goes into the rootless engine %s, and the files get the owners of its range.",
 		"Der Stack geht in die rootless Engine %s, und die Dateien bekommen die Besitzer ihres Bereichs.",
 	},
 }

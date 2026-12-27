@@ -1,7 +1,8 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   Übersicht Host[Sicherheit]Backups Überwachung +4›     
   ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
 ────────────────────────────────────────────────────────
+ Administrator anlegen • Zurück        Aktionen • Hilfe 
 ╭─ Ersteinrichtung ────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: offen               │
 │ Anmeldung mit dem Schlüssel getestet: offen          │
@@ -15,18 +16,17 @@
   Lege den Administrator an, als der du ab jetzt        
   arbeitest: ein Benutzer mit sudo, einem Passwort und  
   deinem SSH-Schlüssel. Lässt du das Passwort leer,     
-  erzeugt qhost ein zufälliges und zeigt es einmal an.  
+  erzeugt Qatlas Host ein zufälliges und zeigt es einmal
+  an.                                                   
                                                         
   Danach meldest du dich in einer neuen Sitzung mit     
   deinem Schlüssel als dieser Benutzer an, um es zu     
   testen.                                               
                                                         
   Oder drücke p und füge eine Einrichtungsdatei ein:    
-  qhost prüft sie, zeigt, was sie tut, und führt nach   
-  einer Bestätigung alles aus, soweit es in dieser      
+  Qatlas Host prüft sie, zeigt, was sie tut, und führt  
+  nach einer Bestätigung alles aus, soweit es in dieser 
   Anmeldung geht.                                       
                                                         
                                                         
                                                         
-[ enter Administrator anlegen ] [ p Einrichtungsdatei ] 
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

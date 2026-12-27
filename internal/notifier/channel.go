@@ -37,6 +37,10 @@ const (
 	EventContainerFailed = "container-failed"
 	EventRecovered       = "recovered"
 	EventRecoveryFailed  = "recovery-failed"
+	// EventStoppedOutside is a stack with containers that were stopped or removed outside qhost: a notice, no failure.
+	EventStoppedOutside = "stopped-outside"
+	// EventStacksHeld is new stacks of a source that a limit holds back, once for each incident.
+	EventStacksHeld      = "stacks-held"
 	EventUpdateAvailable = "update-available"
 	// EventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
 	EventPatchAvailable = "patch-available"
@@ -67,6 +71,17 @@ const (
 	EventAdminAdded     = "admin-added"
 	EventSSHKeyAdded    = "ssh-key-added"
 	EventPortOpened     = "port-opened"
+	// EventBreakInSuspicion is a successful login that followed many failed ones or a ban of its address. Detail
+	// says which. It goes out at once, see urgentEvents.
+	EventBreakInSuspicion = "break-in-suspicion"
+	// EventAutostartAdded is a new unit of a service or timer or cron job that neither a package nor qhost brought;
+	// collected unless a break-in is suspected. EventRootAccessAdded is a further account with UID 0 or an entry of
+	// /etc/ld.so.preload, sent at once. Detail is the file, Cause the kind of the trace.
+	EventAutostartAdded  = "autostart-added"
+	EventRootAccessAdded = "root-access-added"
+	// EventProgramChanged are program files that differ from their packages, sent at once: one event for all a daily
+	// comparison found new. Count is how many, Detail names the first of them with their packages.
+	EventProgramChanged = "program-changed"
 	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
 	// that did, collected with the other events. Both come from the host service, once for each result.
 	EventBackupFailed = "backup-failed"
@@ -114,12 +129,13 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure, EventProposalSubmitted}
+	EventRecoveryFailed, EventStoppedOutside, EventStacksHeld, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure, EventProposalSubmitted}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
 	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventBackupCheckFailed,
-	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding, EventStationAction)
+	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding, EventStationAction,
+	EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged)
 
 // The security of an SMTP channel.
 const (

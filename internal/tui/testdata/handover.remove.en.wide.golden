@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • continue                                                                                       actions • help 
   ⚠ Remove the stack shop from this host after its handover to host-b? Read the whole effect below.                     
                                                                                                                         
   The other host reported the first run of the stack. Look at it there before you go on. Removing cannot be undone. Next
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                                ↑/↓ scroll

@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups(Limits)      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
+  Limits for new stacks                                                                                                 
+                            ╔═ Change limits ══════════════════════════════════════════ × ═╗                            
+300 new stacks are held back║ ⚠ Change the limits for new stacks?                          ║                            
+                            ║                                                              ║                            
+                      ╭─────║ After this 300 stacks start.                                 ║──────────────────────────╮ 
+●  Stacks in total    │ 400 ║ Stacks in total: 256 -> 400                                  ║                 was: 256 │ 
+                      ╰─────║ New stacks at once: 10 -> 300                                ║──────────────────────────╯ 
+                      ╔═════║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║══════════════════════════╗ 
+●> New stacks at once ║ 300_║   --yes --output json                                        ║                  was: 10 ║ 
+                      ╚═════║                                                              ║══════════════════════════╝ 
+                      new st║                               > cancel <  [ yes, with sudo ] ║ault 10                     
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● 2 unsaved changes                                                                                [ discard ]  [ save ]

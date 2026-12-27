@@ -30,6 +30,9 @@ const LocalTLSAddr = "127.0.0.1:443"
 
 const probeTimeout = 5 * time.Second
 
+// dnsTimeout bounds the lookup of one name. It has room for a first name server that does not answer.
+const dnsTimeout = 10 * time.Second
+
 // TLSProbe connects to this host on port 443 with the name as server name. It reads the certificate and does not
 // trust it: the check is whether and until when one is served, so an expired or foreign certificate shows up instead
 // of failing the connection. No data is sent beyond the handshake.
@@ -52,7 +55,7 @@ func TLSProbe(ctx context.Context, name string) (CertInfo, error) {
 // DNSState is where the DNS records of a domain point.
 type DNSState string
 
-// The states of a DNS check.
+// The states of a DNS check; it is empty before the check.
 const (
 	DNSHere      DNSState = "here"      // an A or AAAA record holds an address of this host
 	DNSElsewhere DNSState = "elsewhere" // there are records, none of this host
@@ -63,7 +66,7 @@ const (
 // CertState is what the certificate of a domain is.
 type CertState string
 
-// The states of a certificate check.
+// The states of a certificate check; it is empty before the check.
 const (
 	CertOK        CertState = "ok"
 	CertExpired   CertState = "expired"
@@ -110,15 +113,27 @@ func (c Checker) Check(ctx context.Context, name string) Domain {
 }
 
 func (c Checker) dns(ctx context.Context, name string) ([]netip.Addr, DNSState) {
+	ctx, cancel := context.WithTimeout(ctx, dnsTimeout)
+	defer cancel()
+	type answer struct {
+		addrs []netip.Addr
+		err   error
+	}
+	// Side by side, so a name server that is silent holds a name only once.
+	four := make(chan answer, 1)
+	go func() {
+		a, err := c.Resolver.LookupNetIP(ctx, "ip4", name)
+		four <- answer{a, err}
+	}()
+	a, err := c.Resolver.LookupNetIP(ctx, "ip6", name)
 	var addrs []netip.Addr
 	var failed error
-	for _, network := range []string{"ip4", "ip6"} {
-		a, err := c.Resolver.LookupNetIP(ctx, network, name)
+	for _, got := range []answer{<-four, {a, err}} {
 		var dnsErr *net.DNSError
-		if err != nil && !(errors.As(err, &dnsErr) && dnsErr.IsNotFound) {
-			failed = err
+		if got.err != nil && !(errors.As(got.err, &dnsErr) && dnsErr.IsNotFound) {
+			failed = got.err
 		}
-		addrs = append(addrs, a...)
+		addrs = append(addrs, got.addrs...)
 	}
 	for i := range addrs {
 		addrs[i] = addrs[i].Unmap()

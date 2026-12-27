@@ -83,7 +83,7 @@ func onFolder(t *testing.T, m *Model, dir string) {
 	t.Fatalf("the folder %s cannot be marked", dir)
 }
 
-func addKeys(dir string) []string { return seq(toFolders, keys("n"), typed(dir), keys("f2")) }
+func addKeys(dir string) []string { return seq(toFolders, keys("n"), typed(dir), keys("ctrl+s")) }
 
 // noChange fails when the service or the host changed anything; the probe of a host key only reads.
 func noChange(t *testing.T, b *fakeBackend) {
@@ -154,7 +154,7 @@ func TestFolderAddChangesNothingWithoutYes(t *testing.T) {
 		{"adopt", seq(addKeys(adoptDir), keys("n"))},
 		{"adopt host key", seq(addKeys(adoptDir), keys("y", "n"))},
 		{"adopt last question", seq(addKeys(adoptDir), keys("y", "y", "n"))},
-		{"clone last question", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "y", "enter"))},
+		{"clone last question", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s", "y", "enter"))},
 		{"reject", seq(addKeys(rejectDir), keys("y", "enter"))},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -177,7 +177,7 @@ func TestFolderAddClonesAfterTheHostKeyAndTheLastQuestion(t *testing.T) {
 	send(m, addKeys(cloneDir)...)
 	send(m, "y")
 	send(m, typed(repoURL)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Trust this host key for", repoURL, "host: example.test", fingerprint)
 	send(m, "y")
 	contains(t, m, "Clone "+repoURL+" into "+cloneDir, "created with owner root:root")
@@ -308,7 +308,7 @@ func TestFolderFetchFetchesTheChosenFolder(t *testing.T) {
 	if !slices.Equal(b.fetchDirs, []string{stackDir}) {
 		t.Fatalf("fetched %v", b.fetchDirs)
 	}
-	contains(t, m, "Fetched "+stackDir+"; the remote has newer commits")
+	contains(t, m, "Fetched "+stackDir+". The remote has newer commits")
 	send(m, "enter")
 	onFolder(t, m, localDir)
 	send(m, "F")
@@ -362,7 +362,7 @@ func TestFolderDeployKeyOpensTheKeyViewOfThatFolder(t *testing.T) {
 	if _, ok := m.set.form.form.Values()["folder"]; ok {
 		t.Fatal("the form offers a folder choice")
 	}
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + stackDir}) {
 		t.Fatalf("calls = %v", got)
 	}

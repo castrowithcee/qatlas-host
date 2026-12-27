@@ -1,7 +1,8 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ cancel • yes, do it                     actions • help 
   ⚠ Take over the repository /srv/repo-example as a     
     local stack folder?                                 
                                                         
@@ -36,5 +37,4 @@
                                                         
                                                         
                                                         
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
-[ k actions ]                                 ↑/↓ scroll
+                                                        

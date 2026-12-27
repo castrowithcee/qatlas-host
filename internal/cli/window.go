@@ -283,9 +283,9 @@ func hostWindowNextStep(err error, then string) string {
 	var dir *window.HostDirError
 	switch {
 	case errors.As(err, &dir) && dir.Orphan:
-		return "Run 'sudo qhost update " + migrateCommand + "' or 'sudo qhost doctor --fix', then " + then + "."
+		return "Run 'sudo qhost update " + migrateCommand + "' or 'sudo qhost doctor', then " + then + "."
 	case errors.As(err, &dir):
-		return "Run 'sudo qhost doctor --fix' to set " + dir.Dir + " right, then " + then + "."
+		return "Run 'sudo qhost doctor' to set " + dir.Dir + " right, then " + then + "."
 	}
 	return "Fix or move aside " + windowHostFile() + " if it is damaged, then " + then + "."
 }
@@ -293,4 +293,4 @@ func hostWindowNextStep(err error, then string) string {
 // hostWindowFolderHelp ends the help of 'window set'.
 const hostWindowFolderHelp = " The host window is refused, with nothing written, when /etc/qhost-deploy is not owned by root\n" +
 	"and the group of root, for instance after the removed account qhost-deploy left its number there; the message\n" +
-	"then names 'sudo qhost update migrate' or 'sudo qhost doctor --fix'."
+	"then names 'sudo qhost update migrate' or 'sudo qhost doctor'."

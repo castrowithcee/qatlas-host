@@ -1,7 +1,8 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • setzen und pushen         Aktionen • Hilfe 
   ⚠ Den Stand des Hosts in /srv/local-example als einen 
     Commit auf Branch main von                          
     ssh://git.example.test/ops/local-example.git setzen 
@@ -9,7 +10,7 @@
                                                         
   Die Dateien unterscheiden sich. Ja fügt einen Commit  
   mit den Dateien des Hosts auf die Historie des Remotes
-  und pusht ihn; die Historie des Remotes bleibt        
+  und pusht ihn. Die Historie des Remotes bleibt        
   erhalten und wird nie überschrieben.                  
                                                         
     Ordner: /srv/local-example                          
@@ -19,6 +20,5 @@
     Commit: 111111111111                                
                                                         
   Abweichende Pfade (12)                                
-    demo/compose.yaml                                   
-[ y setzen und pushen ] [ n/esc/enter abbrechen ]       
-[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  18/34
+────────────────────────────────────────────────────────
+                                                   17/34

@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                     Aktionen • Hilfe 
   ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?       
                                                                                 
   Ja nimmt die unten aufgeführten Änderungen vor.                               
@@ -19,6 +20,5 @@
     Rechte werden gesetzt: nein                                                 
                                                                                 
   Stacks (1)                                                                    
-    legacy-blog (Ordner .)                                                      
-      funktioniert: deploy                                                      
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/26
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/26

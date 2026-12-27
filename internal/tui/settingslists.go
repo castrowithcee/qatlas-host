@@ -17,7 +17,7 @@ func (m *Model) setCredentials(list []control.CredentialInfo) {
 		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Modified.In(m.loc).Format(modifiedLayout)}}
 	}
 	if err := s.credList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

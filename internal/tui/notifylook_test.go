@@ -34,7 +34,7 @@ func toSMTPLook(m *Model, to ...string) {
 	send(m, to...)
 	send(m, "n")
 	send(m, typed("alerts")...)
-	send(m, "down", "right", "right", "right", "f2")
+	send(m, "down", "pick:next", "pick:next", "pick:next", "ctrl+s")
 	send(m, typed("mail.example.test")...)
 	send(m, "down", "down", "down", "down", "down") // port, security, user, password, from
 	send(m, typed("qhost@example.test")...)
@@ -58,7 +58,7 @@ func TestLookFieldsAreOnlyForSMTPChannels(t *testing.T) {
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("chat")...)
-	send(m, "down", "right", "f2") // slack
+	send(m, "down", "pick:next", "ctrl+s") // slack
 	for _, s := range []string{"Sender name", "Accent color", "Logo", "Footer"} {
 		if strings.Contains(m.render(), s) {
 			t.Fatalf("a slack channel shows %q:\n%s", s, m.render())
@@ -77,7 +77,7 @@ func TestSMTPChannelLookGoesToTheServiceOnBothPages(t *testing.T) {
 			m := newSettingsModel(t, b)
 			toSMTPLook(m, page...)
 			fillLook(m, "logo.png")
-			send(m, "f2", "y")
+			send(m, "ctrl+s", "y")
 			if len(b.adds) != 1 {
 				t.Fatalf("adds = %+v", b.adds)
 			}
@@ -100,7 +100,7 @@ func TestBrokenLogoShowsAnErrorAndAddsNothing(t *testing.T) {
 		toSMTPLook(m, toNotify...)
 		send(m, "down", "down")
 		send(m, typed(path)...)
-		send(m, "f2")
+		send(m, "ctrl+s")
 		if m.modal != nil || len(b.adds) != 0 {
 			t.Fatalf("%s: a channel with a broken logo went on", path)
 		}
@@ -117,7 +117,7 @@ func TestSMTPChannelLookWithoutRootPassesTheLogoAsAPath(t *testing.T) {
 	f.report = `{"name":"alerts","type":"smtp","events":""}`
 	toSMTPLook(m, toNotify...)
 	fillLook(m, "logo.png")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	showsCommand(t, m, []string{"notify", "add", "--type", "smtp", "--host", "mail.example.test", "--from", "qhost@example.test",
 		"--to", "ops@example.test", "--sender-name", "Example Ops", "--accent-color", "#336699", "--footer", "Example footer",
 		"--logo", "logo.png", "--output", "json", "--", "alerts"})
@@ -137,7 +137,7 @@ func TestEditShowsTheLookAndKeepsItWhenUntouched(t *testing.T) {
 	contains(t, m, "Sender name", "Example Ops")
 	send(m, slices.Repeat([]string{"down"}, 9)...) // to the logo
 	contains(t, m, "#336699", "Logo", "set", "Footer")
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.sets) != 1 {
 		t.Fatalf("sets = %+v", b.sets)
 	}
@@ -159,7 +159,7 @@ func TestEmptiedLookFieldsRemoveTheirValues(t *testing.T) {
 		}
 		send(m, "down")
 	}
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.sets) != 1 {
 		t.Fatalf("sets = %+v", b.sets)
 	}

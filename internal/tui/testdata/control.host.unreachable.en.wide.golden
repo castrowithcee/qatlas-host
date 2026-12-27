@@ -1,6 +1,7 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ group • way • show keys • menu • reload • quit • back                                                   actions • help 
   db.example.org:2222                                                                                                   
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -39,6 +40,5 @@
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The host has not answered, so its targets are not known here. What this station kept before stays: show keys lists   │
-│ it, also when the host is lost.                                                                                      │
-[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     40/46
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   38/46

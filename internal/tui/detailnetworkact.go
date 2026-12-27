@@ -82,7 +82,7 @@ func (m *Model) networkTarget(id kittui.ActionID) string {
 		return ""
 	}
 	if !m.detail.net.loaded {
-		m.warn(m.text.Lookup(textDetailLoading))
+		m.info(m.text.Lookup(textDetailLoading))
 		return ""
 	}
 	if !m.networkActs(id) {
@@ -98,7 +98,7 @@ func (m *Model) openNetworkJoin() tea.Cmd {
 	}
 	cands := m.detail.net.res.Candidates
 	if len(cands) == 0 {
-		m.warn(m.text.Lookup(textNetPickNone))
+		m.info(m.text.Lookup(textNetPickNone))
 		return nil
 	}
 	items := make([]kittui.ListItem, len(cands))
@@ -137,7 +137,7 @@ func (m *Model) openNetworkAdopt() tea.Cmd {
 func (m *Model) pickedNetworkJoin(stack, service string) {
 	for _, c := range m.detail.net.res.Candidates {
 		if c.Service == service && c.Reason != "" {
-			m.warn(m.text.Lookup(textNetNotSelect, service, c.Reason))
+			m.info(m.text.Lookup(textNetNotSelect, service, c.Reason))
 			return
 		}
 	}

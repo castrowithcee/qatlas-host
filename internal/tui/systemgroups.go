@@ -149,7 +149,7 @@ func (m *Model) openGroupMembers() tea.Cmd {
 	}
 	add, remove := m.memberChoices(g)
 	if len(add)+len(remove) == 0 {
-		m.warn(m.text.Lookup(textNoMemberChange, g.Name))
+		m.info(m.text.Lookup(textNoMemberChange, g.Name))
 		return nil
 	}
 	var fields []kittui.FormField
@@ -282,7 +282,7 @@ func (m *Model) keepProtected(g hostadmin.Group, why kittui.TextID) bool {
 	if !protectedGroup(g.Name) {
 		return false
 	}
-	m.warn(m.text.Lookup(why, g.Name))
+	m.info(m.text.Lookup(why, g.Name))
 	return true
 }
 
@@ -327,7 +327,7 @@ func (m *Model) askGroupDelete() tea.Cmd {
 		}
 	}
 	if len(primary) > 0 {
-		m.warn(m.text.Lookup(textGroupPrimary, g.Name, strings.Join(primary, ", ")))
+		m.info(m.text.Lookup(textGroupPrimary, g.Name, strings.Join(primary, ", ")))
 		return nil
 	}
 	m.askHost(hostAsk{id: hostchange.ActionGroupDelete, args: []string{g.Name}, question: m.text.Lookup(textAskDeleteGroup, g.Name),

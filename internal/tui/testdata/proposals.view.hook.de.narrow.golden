@@ -1,13 +1,14 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+ schließen • freigeben                                         Aktionen • Hilfe 
   ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                   
                                                                                 
   Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, 
   liest den Vorschlag und das, worauf er wirkt, noch einmal und führt dann      
-  denselben Befehl aus wie qhost von Hand. Weicht eines von beiden vom Gezeigten
-  ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                       
+  denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom    
+  Gezeigten ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.             
   Begründung: disk is filling up                                                
                                                                                 
   von          ana (1001)                                                       
@@ -19,6 +20,5 @@
     Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-Empfänger mit 
     der Unit dieses Programms neu zu starten.                                   
                                                                                 
-  Wirkung bei Anwendung jetzt                                                   
-    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet,
-[ y freigeben ] [ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]       19/23
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/23

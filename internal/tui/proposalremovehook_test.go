@@ -37,7 +37,7 @@ func removeHookBackend(more bool) *fakeBackend {
 func TestRemoveHookViewSaysWhichStackLosesWhichWebhook(t *testing.T) {
 	containsFlat(t, proposalOpen(t, removeHookBackend(false), true, removeHookRow), "webhook removal",
 		"webhook h-0a1b2c3d: stack demo, instance system", "The webhook h-0a1b2c3d of the stack demo is removed", "cannot be brought back",
-		"WARNING: The stack demo has no other webhook. Afterwards a call can no longer make qhost check it at once")
+		"WARNING: The stack demo has no other webhook. Afterwards a call can no longer make Qatlas Host check it at once")
 	containsFlat(t, proposalOpen(t, removeHookBackend(true), true, removeHookRow),
 		"WARNING: The secret address of this webhook stops working for the stack demo. Other webhooks of the stack that stay: 1.")
 	b := removeHookBackend(false)

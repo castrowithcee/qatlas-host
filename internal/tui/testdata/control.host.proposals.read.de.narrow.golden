@@ -1,7 +1,7 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
-╰──────────────────────────────────────────────────────╯
+ Gruppe • Weg • Zurück                 Aktionen • Hilfe 
 ╭─ Dateisysteme ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │
 ╰──────────────────────────────────────────────────────╯
@@ -11,7 +11,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ Dieser Host meldet seine Stacks nicht. Aktualisiere  │
-│ qhost dort, um sie zu sehen.                         │
+│ Qatlas Host dort, um sie zu sehen.                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
@@ -40,5 +40,5 @@
 │ ein, danach koppelst du unter Host > Leitstellen     │
 │ neu.                                                 │
 ╰──────────────────────────────────────────────────────╯
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+────────────────────────────────────────────────────────
+                                                   57/57

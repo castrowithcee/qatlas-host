@@ -21,7 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 )
 
-// HandoverStack is the one stack a HandoverHost knows.
+// HandoverStack is the stack a HandoverHost begins with.
 const HandoverStack = "shop"
 
 // HandoverHost is a fake coupled host of the role propose that keeps its handovers as the deploy service of its engine
@@ -43,21 +43,27 @@ type HandoverHost struct {
 	receipt string
 
 	mu        sync.Mutex
-	up        bool
-	starts    int
-	mark      time.Time
+	stacks    map[string]*handoverStack
 	proposals map[string]string
 	asked     []string
 	change    func(question string, answer []byte) []byte
 }
 
+// handoverStack is a stack of a HandoverHost. blocks are the codes of its move check.
+type handoverStack struct {
+	up     bool
+	starts int
+	mark   time.Time
+	blocks []string
+}
+
 // BrokenAnswer is no answer: whoever gets it knows as little as after a lost one.
 var BrokenAnswer = []byte("broken\n")
 
-// StartHandoverHost runs a host that accepts key until the test ends. Its stack runs.
+// StartHandoverHost runs a host that accepts key until the test ends. Its one stack, HandoverStack, runs.
 func StartHandoverHost(t testing.TB, key ssh.PublicKey, engine string) *HandoverHost {
 	t.Helper()
-	h := &HandoverHost{t: t, Engine: engine, key: key, receipt: handover.NewReceipt(), up: true, proposals: map[string]string{}}
+	h := &HandoverHost{t: t, Engine: engine, key: key, receipt: handover.NewReceipt(), stacks: map[string]*handoverStack{HandoverStack: {up: true}}, proposals: map[string]string{}}
 	h.Manager = handover.New(handover.Config{StateDir: t.TempDir(), Rootless: engine != control.EngineSystem, Stacks: handoverStacks{h}, Proposals: handoverProposals{h},
 		Free: func(string) (uint64, error) { return 1 << 50, nil }, Log: slog.New(slog.DiscardHandler)})
 	h.Host = Start(t, Options{Invite: key, Down: h.Down.Load, Role: control.StationRolePropose, MaxLines: 1 << 20, Answer: h.answer})
@@ -96,10 +102,35 @@ func (h *HandoverHost) Asked() []string {
 }
 
 // Stack reports whether the stack runs and how often the host started it.
-func (h *HandoverHost) Stack() (up bool, starts int) {
+func (h *HandoverHost) Stack() (up bool, starts int) { return h.StackOf(HandoverStack) }
+
+// StackOf is Stack for the stack name.
+func (h *HandoverHost) StackOf(name string) (up bool, starts int) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	return h.up, h.starts
+	return h.stacks[name].up, h.stacks[name].starts
+}
+
+// AddStack gives the host another stack that runs, with blocks as the codes of its move check.
+func (h *HandoverHost) AddStack(name string, blocks ...string) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.stacks[name] = &handoverStack{up: true, blocks: blocks}
+}
+
+// Handovers returns the ids of the handovers of stack, those that are over included.
+func (h *HandoverHost) Handovers(stack string) (ids []string) {
+	h.t.Helper()
+	res, err := h.Manager.List("")
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	for _, r := range res.Handovers {
+		if r.Stack == stack {
+			ids = append(ids, r.ID)
+		}
+	}
+	return ids
 }
 
 func (h *HandoverHost) answer(line string) []byte {
@@ -138,6 +169,12 @@ func (h *HandoverHost) answer(line string) []byte {
 }
 
 func (h *HandoverHost) ask(question string, args json.RawMessage) (any, error) {
+	switch question {
+	case control.StatusCommand:
+		return map[string]string{"version": control.StationMovePreviewSince}, nil
+	case control.StationMovePreviewCommand:
+		return h.preview(args)
+	}
 	call, ok := control.DecodeStationHandover(question, args)
 	if !ok {
 		return nil, control.NewError(control.CodeNotAllowed, "x")
@@ -171,6 +208,25 @@ func (h *HandoverHost) ask(question string, args json.RawMessage) (any, error) {
 	return h.Manager.Status(by, id)
 }
 
+// preview answers what a control station asks before a move.
+func (h *HandoverHost) preview(raw json.RawMessage) (any, error) {
+	var a control.StationMovePreviewArgs
+	if json.Unmarshal(raw, &a) != nil || a.Engine != h.Engine {
+		return nil, control.NewError(control.CodeNotFound, "x")
+	}
+	if a.Stack == "" {
+		return control.StationMovePreview{Engine: a.Engine, Host: &control.StationMoveHost{}}, nil
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	st := h.stacks[a.Stack]
+	if st == nil {
+		return nil, control.NewError(control.CodeNoSuchStack, "x")
+	}
+	return control.StationMovePreview{Engine: a.Engine, Stack: &control.StationMoveStack{Name: a.Stack, Blocks: st.blocks, PortsComplete: true,
+		Ports: []control.StationMovePort{{Protocol: "tcp", From: 443, To: 443}}}}, nil
+}
+
 // Decide sets the state of the proposal of the handover id, such as control.ProposalRejected.
 func (h *HandoverHost) Decide(id, state string) {
 	h.t.Helper()
@@ -193,7 +249,7 @@ func (h *HandoverHost) info(id string) control.HandoverInfo {
 func (h *HandoverHost) Begin(id string) control.HandoverWork {
 	h.t.Helper()
 	h.Decide(id, control.ProposalApproving)
-	work, err := h.Manager.Begin(context.Background(), control.HandoverArgs{ID: id, Stack: HandoverStack, Proposal: h.info(id).Proposal})
+	work, err := h.Manager.Begin(context.Background(), control.HandoverArgs{ID: id, Stack: h.info(id).Stack, Proposal: h.info(id).Proposal})
 	if err != nil {
 		h.t.Fatal(err)
 	}
@@ -204,7 +260,7 @@ func (h *HandoverHost) Begin(id string) control.HandoverWork {
 func (h *HandoverHost) Export(id string, archive []byte) {
 	h.t.Helper()
 	work := h.Begin(id)
-	if err := errors.Join(handoverStacks{h}.Stop(context.Background(), HandoverStack), os.WriteFile(work.File, archive, 0o600)); err != nil {
+	if err := errors.Join(handoverStacks{h}.Stop(context.Background(), h.info(id).Stack), os.WriteFile(work.File, archive, 0o600)); err != nil {
 		h.t.Fatal(err)
 	}
 	sum := sha256.Sum256(archive)
@@ -225,7 +281,7 @@ func (h *HandoverHost) Import(id, outcome string, source *HandoverHost) {
 // Done reports the end of the work on the handover id.
 func (h *HandoverHost) Done(id string, a control.HandoverDoneArgs) {
 	h.t.Helper()
-	a.ID, a.Stack = id, HandoverStack
+	a.ID, a.Stack = id, h.info(id).Stack
 	if _, err := h.Manager.Done(context.Background(), a); err != nil {
 		h.t.Fatal(err)
 	}
@@ -234,34 +290,41 @@ func (h *HandoverHost) Done(id string, a control.HandoverDoneArgs) {
 // Receipt is the secret of the archive of this host, which no station may show.
 func (h *HandoverHost) Receipt() string { return h.receipt }
 
-// handoverStacks is the one stack of the host.
+// handoverStacks are the stacks of the host.
 type handoverStacks struct{ h *HandoverHost }
 
-func (s handoverStacks) Known(stack string) bool { return stack == HandoverStack }
-
-func (s handoverStacks) Running(context.Context, string) (bool, error) {
-	up, _ := s.h.Stack()
-	return up, nil
-}
-
-func (s handoverStacks) StoppedAt(string) (time.Time, error) {
+func (s handoverStacks) Known(stack string) bool {
 	s.h.mu.Lock()
 	defer s.h.mu.Unlock()
-	return s.h.mark, nil
+	return s.h.stacks[stack] != nil
 }
 
-func (s handoverStacks) Stop(context.Context, string) error {
+func (s handoverStacks) Running(_ context.Context, stack string) (bool, error) {
 	s.h.mu.Lock()
 	defer s.h.mu.Unlock()
-	s.h.up, s.h.mark = false, time.Now().UTC().Truncate(time.Second)
+	return s.h.stacks[stack].up, nil
+}
+
+func (s handoverStacks) StoppedAt(stack string) (time.Time, error) {
+	s.h.mu.Lock()
+	defer s.h.mu.Unlock()
+	return s.h.stacks[stack].mark, nil
+}
+
+func (s handoverStacks) Stop(_ context.Context, stack string) error {
+	s.h.mu.Lock()
+	defer s.h.mu.Unlock()
+	st := s.h.stacks[stack]
+	st.up, st.mark = false, time.Now().UTC().Truncate(time.Second)
 	return nil
 }
 
-func (s handoverStacks) Start(context.Context, string) error {
+func (s handoverStacks) Start(_ context.Context, stack string) error {
 	s.h.mu.Lock()
 	defer s.h.mu.Unlock()
-	s.h.up, s.h.mark = true, time.Time{}
-	s.h.starts++
+	st := s.h.stacks[stack]
+	st.up, st.mark = true, time.Time{}
+	st.starts++
 	return nil
 }
 

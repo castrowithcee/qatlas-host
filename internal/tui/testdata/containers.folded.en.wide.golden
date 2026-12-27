@@ -1,9 +1,10 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
-      ─────────────────────────────────────────────────────────────────────────────────────────                         
+ adopt • details • search • log • start • stop • restart • adopt several • menu • reload • quit • back • actions • help 
+      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                   
+      ───────────────────────────────────────────────────────────────────────────────────────────────                   
 > ▸ ■ foreign project legacy-blog (2)                                                                                   
   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                                                
       wiki-app-1         restarting  example.invalid/wiki:1     -       14        -                                     
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n adopt ] [ enter details ] [ / search ] [ l log ] [ s start ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/6
+                                                                                                                        

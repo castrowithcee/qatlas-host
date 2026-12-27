@@ -86,7 +86,7 @@ func TestLogsStandUnderMonitoringAndReadNothingUnasked(t *testing.T) {
 		t.Fatalf("the page stands under %s as %s", m.tabArea(), m.page())
 	}
 	screen := flat(m.render())
-	if len(f.reqs) != 0 || !strings.Contains(screen, "sudo qhost logs") || !strings.Contains(screen, "after 5 min") {
+	if len(f.reqs) != 0 || !strings.Contains(screen, "reads it with sudo") {
 		t.Fatalf("the page read %v or does not show the way to read it:\n%s", f.reqs, screen)
 	}
 	if strings.Contains(screen, "demo-failing") {
@@ -162,12 +162,12 @@ func TestLogsFilterFormReadsWithTheFilter(t *testing.T) {
 		t.Fatalf("f opens no filter form:\n%s", m.render())
 	}
 	// Service, severity (warnings and errors), since with a value qhost does not take.
-	send(m, seq(typed("ssh"), keys("down", "right", "right", "down"), typed("yesterday"), keys("f2"))...)
+	send(m, seq(typed("ssh"), keys("down", "pick:next", "pick:next", "down"), typed("yesterday"), keys("ctrl+s"))...)
 	if len(logsArgs(f)) != 1 || !strings.Contains(flat(m.render()), `"yesterday" is neither a duration`) {
 		t.Fatalf("the form took a period qhost refuses:\n%s", m.render())
 	}
 	send(m, seq(keys("backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace"),
-		typed("2h"), keys("down", "down"), typed("refused"), keys("f2"))...)
+		typed("2h"), keys("down", "down"), typed("refused"), keys("ctrl+s"))...)
 	got := logsArgs(f)
 	want := []string{"logs", "--full", "--since=2h", "--service=ssh", "--level=warning", "--text=refused", "--page=1", "--page-size=100", "--output", "json"}
 	if len(got) != 2 || !slices.Equal(got[1], want) {
@@ -187,7 +187,7 @@ func TestLogsDropWhatWasReadWhenSudoForgets(t *testing.T) {
 	m.now = func() time.Time { return now }
 	drain(m, sudoIdleMsg{}.step(m))
 	screen := flat(m.render())
-	if forgot != 1 || strings.Contains(screen, "demo-failing.service") || !strings.Contains(screen, "sudo qhost logs") {
+	if forgot != 1 || strings.Contains(screen, "demo-failing.service") || !strings.Contains(screen, "reads it with sudo") {
 		t.Fatalf("the page still shows the journal after sudo forgot (%d):\n%s", forgot, screen)
 	}
 }
@@ -202,10 +202,10 @@ func TestLogsAsRootReadOnTheirOwn(t *testing.T) {
 	}
 }
 
-func TestMonitoringAsStartAreaOpensLogs(t *testing.T) {
+func TestMonitoringAsStartAreaOpensUsage(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	m.startArea(areaMonitoring)
-	if m.area != areaSystem || m.page() != "monitoring/logs" {
+	if m.area != areaSystem || m.page() != "monitoring/usage" {
 		t.Fatalf("the start in Monitoring shows %s as %s", m.area, m.page())
 	}
 }

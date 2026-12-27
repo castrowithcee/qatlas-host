@@ -123,7 +123,7 @@ func (h VPNHost) planImport(args []string, secret []byte) (Plan, error) {
 	}
 	config := h.configPart(argv(kind), s.Network)
 	config.Commands[0].Secret, config.Commands[0].SecretLabel = secret, label
-	state := h.stateStepPart(stepVPNMove, func(st vpnhub.State) bool {
+	state := h.stateStepPart(stepVPNMove, s.DNSName, func(st vpnhub.State) bool {
 		return st.Hub != nil && st.Hub.DNSName == s.DNSName && len(st.Members) == a.hosts+a.devices
 	}, argv("state")[1:]...)
 	state.Commands[0].Secret, state.Commands[0].SecretLabel = secret, label

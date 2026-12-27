@@ -232,7 +232,7 @@ scenario_crowdsec() {
 	if docker exec "$host" iptables-save 2>/dev/null | grep -qFw "$cs_ip"; then fail "an iptables rule names $cs_ip"; fi
 
 	step 'qhost software bans lists the decision without sudo, read with the key of the vault'
-	out=$(as_admin 'sudo qhost doctor --fix helper-unit.content --confirm --yes 2>&1') || true
+	out=$(as_admin 'sudo qhost doctor helper-unit.content --confirm 2>&1') || true
 	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail "the doctor did not set up the root helper: $out"
 	flat=$(cs_bans)
 	cs_lists "$flat" "$cs_ip" || fail "qhost software bans does not list $cs_ip as a decision of CrowdSec: $flat"

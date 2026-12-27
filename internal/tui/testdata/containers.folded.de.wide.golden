@@ -1,9 +1,10 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.                    
-      ──────────────────────────────────────────────────────────────────────────────────────────────                    
+ Details • Suchen • Log • start • stop • restart • Stack-Details • mehrere übernehmen • Zurück         Aktionen • Hilfe 
+      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.              
+      ────────────────────────────────────────────────────────────────────────────────────────────────────              
 > ▸ ■ eigener Stack demo-stack (2)                                                                                      
   ▾ ■ einzelne Container (1)                                                                                            
       example-cache      ok        example.invalid/cache:7    45s       0          -                                    
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter Details ] [ / Suchen ] [ l Log ] [ s start ] [ S stop ] [ ctrl+r restart ] [ a Stack-Details ]                  
-[ M mehrere übernehmen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          ↑/↓ Auswählen  1/6
+                                                                                                                        

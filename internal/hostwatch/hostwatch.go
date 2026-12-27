@@ -128,7 +128,7 @@ func (w *Watch) prepare() ([]pairings.Pairing, pairings.Keys, error) {
 		return nil, pairings.Keys{}, err
 	}
 	keys, err := pairings.LoadKeys(w.Files)
-	if err != nil || !slices.ContainsFunc(list, keys.SwapOpen) {
+	if err != nil || !slices.ContainsFunc(list, func(p pairings.Pairing) bool { return swapDue(keys, p) }) {
 		return list, keys, err
 	}
 	w.SwapOpen(keys, list)
@@ -168,6 +168,7 @@ func (w *Watch) round() {
 	if w.ctx.Err() != nil {
 		return
 	}
+	w.admit(list, next)
 	kept := w.keepBackupKeys(list, next)
 	w.mu.Lock()
 	for k, r := range next {
@@ -216,13 +217,19 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 
 func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.HostEntry {
 	e := control.HostEntry{Name: stationquery.Name(p), Address: p.Address, Port: p.Port, KeyType: p.HostKeyType,
-		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, Group: p.Group, Relay: (*control.Relay)(p.Relay), State: control.HostNotChecked}
+		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, Group: p.Group, Relay: (*control.Relay)(p.Relay), State: control.HostNotChecked, Admission: p.Admission}
+	if p.Waiting() {
+		e.State = control.HostWaiting
+	}
 	if !checked {
 		return e
 	}
 	at := r.CheckedAt
 	e.CheckedAt, e.State, e.Reason = &at, string(r.State), string(r.Reason)
 	e.ReasonDetail, e.Route = r.Detail, r.Route
+	if p.Waiting() && r.Reason == stationquery.ReasonRejected {
+		e.State, e.Reason = control.HostWaiting, ""
+	}
 	e.DisplayName = r.DisplayName
 	e.Version = control.HostReading[string]{Available: r.Version.Available, Value: r.Version.Value}
 	e.Usage = control.HostReading[control.HostUsageResult]{Available: r.Usage.Available, Value: r.Usage.Value}
@@ -236,9 +243,29 @@ func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.
 	return e
 }
 
+// swapDue says that the host of p may take the current key of keys now. One that has not admitted this instance holds no
+// key that could sign the swap; its pairing keeps the key the host was asked to admit, and the swap follows after the
+// first login.
+func swapDue(keys pairings.Keys, p pairings.Pairing) bool { return keys.SwapOpen(p) && !p.Waiting() }
+
+// admit records the hosts of list that accepted a login of this instance for the first time in this round.
+func (w *Watch) admit(list []pairings.Pairing, results map[string]stationquery.Result) {
+	list = slices.DeleteFunc(slices.Clone(list), func(p pairings.Pairing) bool { return !p.Waiting() || results[Key(p)].Route == "" })
+	if len(list) == 0 {
+		return
+	}
+	w.KeyMu.Lock()
+	defer w.KeyMu.Unlock()
+	for _, p := range list {
+		if err := pairings.Open(w.Files).Admit(p, results[Key(p)].CheckedAt); err != nil {
+			w.Log.Error("the admission by a coupled host cannot be kept", "host", stationquery.Name(p), "error", err.Error())
+		}
+	}
+}
+
 // SwapOpen moves each pairing of list that does not hold the current key of keys to it, at most hostsParallel at
 // once, keeps what it learned about the key each host holds and then drops the older keys no pairing names. It
-// returns the result of each moved pairing by Key. The caller holds KeyMu.
+// returns the result of each moved pairing by Key; one that waits for its admission is not asked. The caller holds KeyMu.
 func (w *Watch) SwapOpen(keys pairings.Keys, list []pairings.Pairing) map[string]stationquery.SwapResult {
 	out := map[string]stationquery.SwapResult{}
 	store := pairings.Open(w.Files)
@@ -256,7 +283,7 @@ func (w *Watch) SwapOpen(keys pairings.Keys, list []pairings.Pairing) map[string
 	var wg sync.WaitGroup
 	slots := make(chan struct{}, hostsParallel)
 	for _, p := range list {
-		if !keys.SwapOpen(p) {
+		if !swapDue(keys, p) {
 			continue
 		}
 		slots <- struct{}{}

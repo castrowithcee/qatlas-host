@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
-  Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
-  Automa╔═ Change the host ════════════════════════════════════════════╗05:00   
-  (UTC).║ ⚠ Install the security updates listed below?                 ║        
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
+  Users ╔═ Change the host ════════════════════════════════════════ × ═╗rvices  
+────────║ ⚠ Install the security updates listed below?                 ║────────
+        ║                                                              ║ • help 
+  Automa║ Only these packages are updated, nothing else. This can take ║.       
+  Packag║ several minutes, and the previous versions are not kept, so  ║        
+  Restar║ it cannot be undone. Programs that are updated may restart.  ║        
+        ║ Some updates only take effect after the host restarts, and   ║        
+  PACKAG║ this page says so afterwards. The output of the package      ║        
+  ──────║ manager shows here while it runs. If another update is       ║        
+> libdem║ running, it waits up to 10 minutes for it to finish.         ║        
+  demo-t║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
+  demo-s║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+        ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
+        ║   Dpkg::Options::=--force-confdef -o                         ║        
+        ║   Dpkg::Options::=--force-confold install --only-upgrade     ║        
+        ║   libdemo1                                                   ║        
         ║                                                              ║        
-  The li║ Only these packages are updated, nothing else. This can take ║ince are
-  not sh║ several minutes, and the previous versions are not kept, so  ║        
-  This h║ it cannot be undone. Programs that are updated may restart;  ║ntil    
-  then t║ some updates only take effect after the host restarts, and   ║hen the 
-  automa║ this page says so afterwards. The output of the package      ║        
-        ║ manager shows here while it runs. If another update is       ║        
-  PACKAG║ running, it waits up to 10 minutes for it to finish.         ║        
-  ──────║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
-> libdem║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-  demo-t║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
-  demo-s║   Dpkg::Options::=--force-confdef -o                         ║        
-        ║ lines 1-4 of 6                                               ║        
-        ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [!yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
-[ ? help ] [ k actions ]                                                     1/3
+                                                                                
+                                                                                
+                                                                                

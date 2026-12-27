@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups  (Folders)  Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                                                         │
 │ Owner cleo may: read and write                                                                                       │
@@ -10,10 +11,8 @@
 │ Mode: 0750                                                                                                           │
 │ This is a system path: a wrong owner or permission here can break the host.                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
-                            ║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║                            
+                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+                            ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
                             ║   read and write, the group read, everyone else nothing.     ║                            
                             ║                                                              ║                            
                             ║ This is a system path: wrong owners or permissions here can  ║                            
@@ -23,8 +22,7 @@
                             ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
                             ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

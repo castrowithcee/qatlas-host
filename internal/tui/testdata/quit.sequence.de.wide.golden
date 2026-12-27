@@ -1,24 +1,24 @@
-◆ qhost                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                   ⠋ Deploy 1/2: demo-stack 0:00 +1
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   erfolgreich 10-30 14:02              1 Warnung   
-> [x] mail-relay   3.1          aktuell        man · major   offen     erfolgreich 10-28 03:10              keine       
-  [ ] old-tool     -        ╔═ Beenden ════════════════════════════════════════════════════╗                keine       
-  [ ] photo-album  2.0.1    ║ ⚠ Trotzdem beenden?                                          ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
-  [ ] wiki         1.41.0   ║ Das Beenden verliert oder bricht ab, was hier steht.         ║10              2 Warnungen 
-                            ║ Stacks, die die Aktion deploy noch nicht gestartet hat: 1.   ║                            
-                            ║ Ohne die Oberfläche starten sie nicht.                       ║                            
+  [x] demo-stack   1.4.2    ╔═ Beenden ════════════════════════════════════════════════ × ═╗02              1 Warnung   
+> [x] mail-relay   3.1      ║ ⚠ Trotzdem beenden?                                          ║10              keine       
+  [ ] old-tool     -        ║                                                              ║                keine       
+  [ ] photo-album  2.0.1    ║ Das Beenden verliert oder bricht ab, was hier steht.         ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║ Stacks, die die Aktion deploy noch nicht gestartet hat: 1.   ║2:00            keine       
+  [ ] wiki         1.41.0   ║ Ohne die Oberfläche starten sie nicht.                       ║10              2 Warnungen 
                             ║                                                              ║                            
-                            ║ [ Beenden ]  [ enter Bleiben ]                               ║                            
-                            ║ y Beenden  n/esc/enter Bleiben                               ║                            
+                            ║                                     > Bleiben <  [!Beenden ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           2/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

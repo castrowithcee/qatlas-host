@@ -1,12 +1,13 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close                                                                                                   actions • help 
   Token for the control station office                                                                                  
                                                                                                                         
-  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9zdF9rZXlfdHlwZSI6InNzaC1lZDI1NTE5IiwiaG9zdF9rZXl
-  fZmluZ2VycHJpbnQiOiJTSEEyNTY6ZGVtb0RlbW9EZW1vIiwiaWQiOiJvZmZpY2UiLCJyb2xlIjoicmVhZCIsImV4cGlyZXMiOiIyMDI2LTEwLTMwVDE2O
-  jAwOjQyWiIsImtleSI6ImRlbW8tc2luZ2xlLXVzZS1rZXkifQ                                                                     
+  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9zdF9rZXlfdHlwZSI6InNzaC1lZDI1NTE5IiwiaG9zdF9rZX 
+  lfZmluZ2VycHJpbnQiOiJTSEEyNTY6ZGVtb0RlbW9EZW1vIiwiaWQiOiJvZmZpY2UiLCJyb2xlIjoicmVhZCIsImV4cGlyZXMiOiIyMDI2LTEwLTMwVDE 
+  2OjAwOjQyWiIsImtleSI6ImRlbW8tc2luZ2xlLXVzZS1rZXkifQ                                                                   
                                                                                                                         
   It is shown only now and does not appear again. Copy it before closing, then paste it on the other host under Pair    
   with a host or into 'sudo qhost control redeem'.                                                                      
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ k actions ]                                                                                     

@@ -115,7 +115,7 @@ func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracl
 	if len(res.Blocks) > 0 {
 		return moveBlocked(res)
 	}
-	return gate.Run(cobracli.Request{Question: moveQuestion(res)}, func() error {
+	return gate.Run(cobracli.Request{Question: questionWithOver(c, moveQuestion(res), 1)}, func() error {
 		return executeMove(c, program, state, res)
 	})
 }

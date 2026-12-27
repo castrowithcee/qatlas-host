@@ -136,7 +136,7 @@ func emptyHost() *fakeBackend {
 
 func TestWithoutFolderStacksLeadsToAdding(t *testing.T) {
 	m := folderModel(t, emptyHost())
-	contains(t, m, "No stack folders yet.", "n adds one", "sudo qhost source add <path>")
+	contains(t, m, "No stack folders yet.", "n adds one")
 	x, y := cellOf(t, m, "No stack folders yet.")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formFolder {
@@ -156,7 +156,7 @@ func TestAClickOnAFolderRowMarksItAndTheKeysOfTheLineAct(t *testing.T) {
 	clickAt(m, x, y)
 	contains(t, m, "Release the stack folder "+localDir)
 	send(m, "n")
-	x, y = cellOf(t, m, "n add")
+	x, y = cellOf(t, m, "add")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formFolder {
 		t.Fatal("a click on the key to add did not open the form")
@@ -236,7 +236,7 @@ func hintActions(hints []kittui.Hint) []kittui.ActionID {
 	return out
 }
 
-// On a folder row the footer, the help and the command line name what acts there: the tick always, update and
+// On a folder row the action bar, the help and the command line name what acts there: the tick always, update and
 // deploy with ticked stacks, and without them only the check of all among the stack actions.
 func TestFolderRowHintsNameWhatActs(t *testing.T) {
 	stackOnly := []kittui.ActionID{actPause, actUnpause, actPin, actUnpin, actCheck, actStackStart, actStackStop,
@@ -293,10 +293,10 @@ func folderKeyReaches(t *testing.T, st commandState, msg tea.KeyPressMsg) bool {
 	_, cmd := m.Update(msg)
 	started := ran(m, cmd)
 	none := m.text.Lookup(textActionNoStack)
-	if strings.Contains(m.notice, none) || strings.Contains(m.failure, none) {
+	if strings.Contains(toldNotice(m), none) || strings.Contains(toldFailure(m), none) {
 		return false
 	}
-	return started || m.notice != "" || rendered(m) != before
+	return started || toldNotice(m) != "" || rendered(m) != before
 }
 
 // namedActions are the actions of the hints.
@@ -318,7 +318,7 @@ var folderOwn = map[kittui.ActionID]bool{
 }
 
 // On a folder row every stack action the help or the command line names acts when its key is pressed, and every key
-// of the Stacks page that acts there is named by the footer or the help.
+// of the Stacks page that acts there is named by the action bar or the help.
 func TestFolderRowHintsMatchWhatActs(t *testing.T) {
 	saveInto(t)
 	saveDiagnoseTo(t, nil)

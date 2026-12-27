@@ -1,17 +1,18 @@
-◆ qhost                                                       v1.2.3  [esc] back
- [Overview]Host Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                                           
+ [Overview]Host Security Backups Monitoring Software Network Deployment Settings
    Overview  (Proposals (3))                                                    
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • filter • details • search • tick • back      actions • help 
   The deploy service rootless:alice does not answer, its proposals are missing: 
   no answer                                                                     
                                                                                 
-      AREA                 KIND         FROM  REASON        EXPIRES     STATE   
-      ──────────────────────────────────────────────────────────────────────────
-> [ ] Host                 host change  ada   -             11-13 09:…  open    
-  [ ] Deployment (system)  maintenanc…  ana   -             11-13 12:…  open    
-  [ ] Host                 host change  ben   Cleo needs …  11-13 16:…  open    
-  [ ] Host                 host change  ada   -             11-12 12:…  applied 
-  [ ] Host                 host change  ben   -             11-11 08:…  rejected
+      AREA                 KIND        FROM  REASON        EXPIRES     STATE    
+      ───────────────────────────────────────────────────────────────────────── 
+> [ ] Host                 host chan…  ada   -             11-13 09:…  open     
+  [ ] Deployment (system)  maintenan…  ana   -             11-13 12:…  open     
+  [ ] Host                 host chan…  ben   Cleo needs …  11-13 16:…  open     
+  [ ] Host                 host chan…  ada   -             11-12 12:…  applied  
+  [ ] Host                 host chan…  ben   -             11-11 08:…  rejected 
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ y approve ] [ x reject ] [ f filter ] [ enter details ] [ / search ]          
-[ m menu ] [ R reload ] [ q quit ] [ space tick ] [ ? help ] [ k actions ]   1/5
+                                                                                

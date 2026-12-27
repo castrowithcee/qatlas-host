@@ -1,24 +1,24 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-> ‹+7 Benachrichtigungen(Webhooks)Backups               
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+> ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
 ────────────────────────────────────────────────────────
-╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
+ Empfänger einrichten • Zurück         Aktionen • Hilfe 
+╭─ Webhooks ───────────────────────────────────────────╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
-│ lässt den Aufruf einer geheimen Adresse qhost sofort │
-│ einen Stack prüfen. Eine erste Einrichtung lauscht   │
-│ nur auf diesem Host, auf 127.0.0.1:8480, wenn unten  │
-│ keine andere Adresse steht.                          │
+│ lässt den Aufruf einer geheimen Adresse Qatlas Host  │
+│ sofort einen Stack prüfen. Eine erste Einrichtung    │
+│ lauscht nur auf diesem Host, auf 127.0.0.1:8480,     │
+│ wenn unten keine andere Adresse steht.               │
 ╰──────────────────────────────────────────────────────╯
                                                         
-          ╭────────────────────────────────────────────╮
-  Adresse │ leer                                       │
-          ╰────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────╮ 
+   Adresse │ leer                                     │ 
+           ╰──────────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ n Empfänger einrichten ] [ esc Zurück ]               
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

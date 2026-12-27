@@ -61,7 +61,7 @@ func TestACLFormAsksWithOldAndNewAndRunsTheAction(t *testing.T) {
 	toFolderPage(t, m)
 	showFolder(t, m, "/srv/media")
 	// The entry of ben is chosen first; its level goes from read and write to nothing.
-	send(m, "a", "down", "down", "left", "f2")
+	send(m, "a", "down", "down", "pick:prev", "ctrl+s")
 	if m.modal == nil {
 		t.Fatalf("no confirmation:\n%s", m.render())
 	}
@@ -86,7 +86,7 @@ func TestACLFormRefusesToRemoveAnEntryThatIsNotThere(t *testing.T) {
 	fakeHostFolders(m, 1)
 	toFolderPage(t, m)
 	showFolder(t, m, "/srv/media")
-	send(m, "a", "down", "down", "right", "right", "f2")
+	send(m, "a", "down", "down", "pick:next", "pick:next", "ctrl+s")
 	if m.modal != nil || m.set.form == nil || !strings.Contains(flat(m.render()), "has no entry to remove.") {
 		t.Fatalf("want the form with its problem:\n%s", m.render())
 	}
@@ -101,7 +101,7 @@ func TestACLChangeBelowCountsAndPassesRecursive(t *testing.T) {
 	fakeACLFolders(m)
 	toFolderPage(t, m)
 	showFolder(t, m, "/srv/media")
-	send(m, "a", "down", "down", "down", "right", "f2")
+	send(m, "a", "down", "down", "down", "pick:next", "ctrl+s")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "3 entries change: the folder and everything below it.") {
 		t.Fatalf("want the count in the confirmation:\n%s", m.render())
 	}

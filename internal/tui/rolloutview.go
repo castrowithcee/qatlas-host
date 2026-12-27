@@ -96,7 +96,7 @@ func (m *Model) fillRollout() {
 			return r.tones[cell]
 		}}, {Title: textColReason, Flex: true}}, Keys: keys, Search: kittui.SearchNone, Empty: textChangesNone}, m.keys.Page(onChanges), t)
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		r.list = l
@@ -114,7 +114,7 @@ func (m *Model) fillRollout() {
 		items = append(items, kittui.ListItem{ID: id, Cells: []string{row.name, word, reason}})
 	}
 	if err := r.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	if at != "" {
 		r.list.Select(at)
@@ -260,7 +260,7 @@ func (m *Model) tellRollout() {
 	ok, other := r.counts()
 	text := t.Lookup(textRollNotice, ok, other)
 	if m.modal != nil {
-		m.result = text
+		m.done(text)
 		return
 	}
 	var details []kittui.DialogLine
@@ -280,7 +280,7 @@ func (m *Model) tellRollout() {
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerResult}}, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleRolloutDone), dialog: dialog,

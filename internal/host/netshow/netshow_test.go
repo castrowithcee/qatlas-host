@@ -3,12 +3,14 @@ package netshow
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net"
 	"net/netip"
 	"os"
 	"strings"
 	"testing"
 	"testing/fstest"
+	"testing/synctest"
 	"time"
 )
 
@@ -266,4 +268,42 @@ func TestCheckNameUsesThePublicAddressOnlyWhenTurnedOn(t *testing.T) {
 	if n, _ := s.CheckName(context.Background(), "nat.example.org"); n.Verdict() != VerdictElsewhere || !strings.Contains(n.Hint(), "offline") {
 		t.Errorf("lookup failing: %+v", n)
 	}
+}
+
+// silentResolver never answers before its context ends.
+type silentResolver struct{}
+
+func (silentResolver) LookupNetIP(ctx context.Context, _, _ string) ([]netip.Addr, error) {
+	<-ctx.Done()
+	return nil, ctx.Err()
+}
+
+func TestAThousandDomainsAreAllCheckedWithASilentNameServer(t *testing.T) {
+	const size = 1000
+	s := fakeSources(t, "")
+	s.RouteDomains = func() (names []string, err error) {
+		for i := range size {
+			names = append(names, fmt.Sprintf("shop-%04d.example.org", i))
+		}
+		return names, nil
+	}
+	s.Probe = func(context.Context, string) (CertInfo, error) {
+		return CertInfo{NotAfter: now.Add(60 * 24 * time.Hour), ForName: true}, nil
+	}
+	synctest.Test(t, func(t *testing.T) {
+		s.Resolver = silentResolver{}
+		start := time.Now()
+		r, err := s.Collect(t.Context())
+		if err != nil || len(r.Domains) != size {
+			t.Fatalf("%d domains, %v", len(r.Domains), err)
+		}
+		for _, d := range r.Domains {
+			if d.DNS != DNSFailed || d.Cert != CertOK {
+				t.Fatalf("%+v", d)
+			}
+		}
+		if took, most := time.Since(start), (size/maxParallel+1)*dnsTimeout; took > most {
+			t.Errorf("took %s, want at most %s", took, most)
+		}
+	})
 }

@@ -46,6 +46,11 @@ type usageState struct {
 // usageShown tells whether the line is wanted and has a source.
 func (m *Model) usageShown() bool { return m.usage.sample != nil && m.prefs.UsageLine }
 
+// usageWanted tells whether the line or the page Usage needs measurements of the own source.
+func (m *Model) usageWanted() bool {
+	return m.usage.sample != nil && (m.prefs.UsageLine || m.usagePageShown())
+}
+
 // usageFed tells that the host service feeds the line: its stream is open and has given a measurement, so the
 // line measures nothing itself. Until then, and after the stream broke, the line measures with its own source.
 func (m *Model) usageFed() bool {
@@ -60,7 +65,7 @@ func (m *Model) usageCmd() tea.Cmd { return tea.Batch(m.syncUsage(), m.ownUsageC
 // Without a visible line, or while the service feeds it, nothing is measured and no timer runs. The measurement
 // runs in a command, never in Update, so a slow source cannot block the screen.
 func (m *Model) ownUsageCmd() tea.Cmd {
-	switch want := m.usageShown() && !m.usageFed(); {
+	switch want := m.usageWanted() && !m.usageFed(); {
 	case want && !m.usage.on:
 		m.usage.on = true
 		m.usage.gen++
@@ -96,7 +101,10 @@ func (s usageSampled) step(m *Model) tea.Cmd {
 		return nil
 	}
 	if s.err == nil {
-		m.setUsageValues(s.snap)
+		m.sys.use.record(readingOfSnapshot(s.snap))
+		if m.usageShown() {
+			m.setUsageValues(s.snap)
+		}
 	}
 	gen := s.gen
 	return m.after(liveLoadEvery, func(time.Time) tea.Msg { return usageTick{gen} })
@@ -108,12 +116,16 @@ func (m *Model) setUsageValues(snap hostmetrics.Snapshot) {
 		charset = kittui.CharsetASCII
 	}
 	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
+	for i := range m.usage.values {
+		m.usage.values[i].Label = m.usage.values[i].Short
+	}
 }
 
 // feedUsage shows a measurement of the host service in the line. The disk is the root file system, which is
 // what the own measurement reads. Network and GPU are absent from an older service or one without a source, and
 // then show no value.
 func (m *Model) feedUsage(r control.HostUsageResult) {
+	m.sys.use.record(readingOfResult(r))
 	if !m.usageShown() {
 		return
 	}
@@ -157,23 +169,25 @@ func usageOf(mem *usage.Memory) hostmetrics.Usage {
 func (m *Model) toggleUsage() tea.Cmd {
 	t := m.text
 	if m.savePrefs == nil {
-		m.notice = t.Lookup(textGeneralCannotSave)
+		m.fail(t.Lookup(textGeneralCannotSave))
 		return nil
 	}
 	next := m.prefs
 	next.UsageLine = !next.UsageLine
 	if err := m.savePrefs(next); err != nil {
-		m.notice = t.Lookup(textGeneralSaveFailed, err.Error())
+		m.failAs("usage.save", t.Lookup(textGeneralSaveFailed, err.Error()))
 		return nil
 	}
+	m.msgs.Settle("usage.save")
 	m.prefs = next
 	if f := m.set.form; f != nil && f.kind == formGeneral {
 		m.set.form = m.generalForm()
 	}
-	m.notice, m.result = "", t.Lookup(textUsageHidden)
+	word := textUsageHidden
 	if next.UsageLine {
-		m.result = t.Lookup(textUsageShown)
+		word = textUsageShown
 	}
+	m.done(t.Lookup(word))
 	return m.usageCmd()
 }
 

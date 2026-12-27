@@ -39,18 +39,18 @@ func TestDetailStackExportWalksFromTheFormToTheAction(t *testing.T) {
 	if screen := flat(m.render()); !strings.Contains(screen, "/home/ada/demo-stack.tar.age") || !strings.Contains(screen, "Stop the stack (recommended)") {
 		t.Fatalf("the form lacks its suggestion or choice:\n%s", screen)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if screen := m.render(); *made != 1 || !strings.Contains(screen, exportPassphrase) || !strings.Contains(flat(screen), "Save this passphrase now") {
 		t.Fatalf("the passphrase is not shown once:\n%s", screen)
 	}
-	send(m, seq(typed("zzzz"), keys("f2"))...)
+	send(m, seq(typed("zzzz"), keys("ctrl+s"))...)
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(flat(m.render()), "not the last group of the passphrase") {
 		t.Fatalf("a wrong group went on:\n%s", m.render())
 	}
 	for range 4 {
 		send(m, "backspace")
 	}
-	send(m, seq(typed(backuptarget.ConfirmPart(exportPassphrase)), keys("f2"))...)
+	send(m, seq(typed(backuptarget.ConfirmPart(exportPassphrase)), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal == nil || m.set.form != nil || strings.Contains(screen, exportPassphrase) || !strings.Contains(screen, "stays stopped afterwards") {
 		t.Fatalf("no question without the passphrase:\n%s", screen)
 	}
@@ -88,7 +88,7 @@ func checkStackExportRun(t *testing.T, m *Model, f *fakeRoot) {
 
 func TestDetailStackExportCanKeepTheStackRunning(t *testing.T) {
 	m, f, _ := stackExportModel(t, i18n.German, control.StackMoveCheckResult{})
-	send(m, seq(keys("tab", "right", "f2"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("f2"))...)
+	send(m, seq(keys("tab", "pick:next", "ctrl+s"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "läuft") && strings.Contains(screen, "weiter") {
 		t.Fatalf("the question does not say the stack keeps running:\n%s", screen)
 	}
@@ -104,7 +104,7 @@ func TestDetailStackExportCanKeepTheStackRunning(t *testing.T) {
 
 func TestDetailStackExportAnswersNoToTheQuestionWithoutRunning(t *testing.T) {
 	m, f, _ := stackExportModel(t, i18n.English, control.StackMoveCheckResult{})
-	send(m, seq(keys("f2"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("f2", "n"))...)
+	send(m, seq(keys("ctrl+s"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("ctrl+s", "n"))...)
 	if m.modal != nil || len(f.reqs) != 0 || strings.Contains(m.render(), exportPassphrase) {
 		t.Fatalf("a refused question ran something or kept the passphrase:\n%s", m.render())
 	}
@@ -113,7 +113,7 @@ func TestDetailStackExportAnswersNoToTheQuestionWithoutRunning(t *testing.T) {
 func TestDetailStackExportRefusesABlockBeforeAPassphraseExists(t *testing.T) {
 	block := control.StackMoveCheckResult{Blocks: []control.StackMoveIssue{{Code: control.StackMoveOutsideBind, Reason: "x", Fix: "y"}}}
 	m, f, made := stackExportModel(t, i18n.English, block)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	if *made != 0 || m.set.form == nil || m.set.form.kind != formStackExport || len(f.reqs) != 0 || !strings.Contains(screen, "The stack cannot be exported") ||
 		!strings.Contains(screen, "no passphrase was made") {
@@ -121,7 +121,7 @@ func TestDetailStackExportRefusesABlockBeforeAPassphraseExists(t *testing.T) {
 	}
 	unclear := control.StackMoveCheckResult{NotChecked: []control.StackMoveUnchecked{{What: "run-active", Blocker: true}}}
 	m, _, made = stackExportModel(t, i18n.English, unclear)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if screen := flat(m.render()); *made != 0 || !strings.Contains(screen, "not clear yet whether") {
 		t.Fatalf("an unchecked blocker is not refused:\n%s", screen)
 	}
@@ -129,7 +129,7 @@ func TestDetailStackExportRefusesABlockBeforeAPassphraseExists(t *testing.T) {
 
 func TestDetailStackExportShowsAFailedCheckAndABadFile(t *testing.T) {
 	m := newTestModel(t, i18n.English, moveCheckBackend(control.StackMoveCheckResult{}, errors.New("no answer"))(), wideWidth, 80)
-	send(m, "enter", "Q", "f2")
+	send(m, "enter", "Q", "ctrl+s")
 	if screen := flat(m.render()); !strings.Contains(screen, "could not be checked for the move: no answer") {
 		t.Fatalf("the failed check is not shown:\n%s", screen)
 	}
@@ -137,7 +137,7 @@ func TestDetailStackExportShowsAFailedCheckAndABadFile(t *testing.T) {
 	for range len("/home/ada/demo-stack.tar.age") {
 		send(m, "backspace")
 	}
-	send(m, seq(typed("/srv/archive.tar"), keys("f2"))...)
+	send(m, seq(typed("/srv/archive.tar"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); *made != 0 || !strings.Contains(screen, "name the file with the suffix .tar.age") {
 		t.Fatalf("a file without the suffix goes on:\n%s", screen)
 	}
@@ -155,14 +155,14 @@ func TestDetailStackExportOfARootlessStackOpensTheForm(t *testing.T) {
 
 func TestDetailStackExportDropsThePassphraseOnCancelAndFailure(t *testing.T) {
 	m, f, _ := stackExportModel(t, i18n.English, control.StackMoveCheckResult{})
-	send(m, "f2", "esc")
+	send(m, "ctrl+s", "esc")
 	if m.set.form != nil || m.modal != nil || strings.Contains(m.render(), exportPassphrase) || len(f.reqs) != 0 {
 		t.Fatalf("the passphrase outlives the form:\n%s", m.render())
 	}
 	m, f, _ = stackExportModel(t, i18n.English, control.StackMoveCheckResult{})
 	f.report = strings.Replace(appliedReport(hostchange.ActionStackExport), `"result":"applied"`, `"result":"failed"`, 1)
 	f.report = strings.Replace(f.report, `"error":""`, `"error":"the archive could not be read back"`, 1)
-	send(m, seq(keys("f2"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("f2", "y"))...)
+	send(m, seq(keys("ctrl+s"), typed(backuptarget.ConfirmPart(exportPassphrase)), keys("ctrl+s", "y"))...)
 	screen := flat(m.render())
 	if !strings.Contains(screen, "the archive could not be read back") || strings.Contains(screen, exportPassphrase) || strings.Contains(screen, "belongs") {
 		t.Fatalf("the failure is not shown plainly:\n%s", screen)

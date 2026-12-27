@@ -60,7 +60,7 @@ order_turn_off() {
 	tui_wait "Permissions of the control station $cp_prop" 15
 	tui_wait 'services' 15
 	tui_walk_down 'the group services' order_row 'services '
-	tui_wait_action 'd turn off' 10
+	tui_wait_action 'turn off' 10
 	tui_send d
 	tui_wait 'Turn off the group services' 10
 	tui_send y
@@ -93,7 +93,7 @@ scenario_control_own_server() {
 
 	step 'an invitation with --own-server lets the station restart the service at once'
 	order_pair --own-server
-	for co_group in services updates recipes stacks; do
+	for co_group in services updates recipes profiles stacks; do
 		order_permits "$co_group" || fail "the invitation with --own-server does not permit the group $co_group"
 	done
 	out=$(order_station "propose restart-service $co_unit --confirm" sudo) || fail "the direct restart failed: $out $(cat "$work/order.err")"
@@ -104,7 +104,7 @@ scenario_control_own_server() {
 	step 'turned off in the interface of the first host, the restart is a proposal again'
 	order_turn_off
 	if order_permits services; then fail 'the permission is still there after it was turned off'; fi
-	for co_group in updates recipes stacks; do
+	for co_group in updates recipes profiles stacks; do
 		order_permits "$co_group" || fail "turning services off also turned $co_group off"
 		out=$(as_admin "sudo qhost control permission remove $cp_prop $co_group --confirm 2>&1") || fail "permission remove $co_group failed: $out"
 	done

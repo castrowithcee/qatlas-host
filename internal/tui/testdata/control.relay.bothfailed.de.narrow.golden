@@ -1,6 +1,7 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Gruppe • Weg • Zurück                 Aktionen • Hilfe 
   db.example.org:2222                                   
                                                         
 ╭─ Zustand ────────────────────────────────────────────╮
@@ -39,6 +40,5 @@
 │ Port                                    2222         │
 │ Über qrelay                             bob/db/ssh   │
 │ Zuletzt genutzter Weg                   -            │
-│ Typ des Host-Keys                       ssh-ed25519  │
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+────────────────────────────────────────────────────────
+                                                   38/60

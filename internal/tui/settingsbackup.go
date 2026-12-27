@@ -48,14 +48,14 @@ func (m *Model) hostBackupLines(width int) []string {
 		return m.partLines(s.backups, width)
 	}
 	info := s.backupInfo
-	state, body, style := t.Lookup(textHostBackupsOn), t.Lookup(textHostBackupsOnBody), kittui.StyleText
+	body, style := t.Lookup(textHostBackupsOnBody), kittui.StyleText
 	switch {
 	case info.Problem != "":
-		state, body, style = t.Lookup(textHostBackupsUnusable), t.Lookup(textHostBackupsProblem, kittui.Escape(info.Problem)), kittui.StyleFail
+		body, style = t.Lookup(textHostBackupsProblem, kittui.Escape(info.Problem)), kittui.StyleFail
 	case info.Off:
-		state, body, style = t.Lookup(textHostBackupsOff), t.Lookup(textHostBackupsOffBody), kittui.StyleWarn
+		body, style = t.Lookup(textHostBackupsOffBody), kittui.StyleWarn
 	}
-	return m.framed(t.Lookup(textPageBackups), state, width, 0, func(width int) []string { return m.wrapped(detailIndent, style, body, width) })
+	return m.framed(t.Lookup(textPageBackups), "", width, 0, func(width int) []string { return m.wrapped(detailIndent, style, body, width) })
 }
 
 // hostBackupHints are the keys of the page: the switch once the file is read and can be used.
@@ -96,6 +96,8 @@ func (m *Model) pageHandler() func(kittui.ActionID) (tea.Cmd, bool) {
 		return m.notifyAction
 	case pageStorage:
 		return m.storageAction
+	case pageLimits:
+		return m.limitsAction
 	}
 	return nil
 }

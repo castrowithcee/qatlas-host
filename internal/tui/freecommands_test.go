@@ -170,7 +170,7 @@ func TestFreeRunWithoutReportExplainsTheFailure(t *testing.T) {
 func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toFreeProposal(t, m, demoFreeProposals(t, false))
-	for _, hint := range m.hostProposalFooter(nil, nil, nil) {
+	for _, hint := range m.hostProposalFooter(nil, nil) {
 		if hint.Action == actApprove {
 			t.Fatalf("the footer offers a run: %+v", hint)
 		}
@@ -184,7 +184,7 @@ func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 		t.Fatalf("the view of the proposal offers a yes while the switch is off:\n%s", m.render())
 	}
 	screen := flat(m.render())
-	if !strings.Contains(screen, "unchecked, no computed effect, no undo") || !strings.Contains(screen, "Platform > General") {
+	if !strings.Contains(screen, "unchecked, no computed effect, no undo") || !strings.Contains(screen, "Settings > General") {
 		t.Fatalf("the view lacks the notice or the name of the switch:\n%s", screen)
 	}
 	send(m, "y")
@@ -196,7 +196,7 @@ func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 func TestFreeProposalOffersRunWhileTheSwitchIsOn(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toFreeProposal(t, m, demoFreeProposals(t, true))
-	if !slices.ContainsFunc(m.hostProposalFooter(nil, nil, nil), func(h kittui.Hint) bool { return h.Action == actApprove }) {
+	if !slices.ContainsFunc(m.hostProposalFooter(nil, nil), func(h kittui.Hint) bool { return h.Action == actApprove }) {
 		t.Fatal("the footer offers no run while the switch is on")
 	}
 	send(m, "enter")
@@ -270,7 +270,7 @@ func TestFreeSwitchOnAsksWithTheConsequenceAndRunsEnableOverSudo(t *testing.T) {
 	toGeneralField(t, m, fieldFreeCmds)
 	contains(t, m, "Free proposals", "does not check and cannot undo")
 	f.report = `{"enabled":true}`
-	send(m, "left", "f2")
+	send(m, "pick:prev", "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Allow agents to propose free commands?", "$ sudo qhost proposal commands enable --output json", "cannot undo"} {
 		if !strings.Contains(screen, want) {
@@ -297,7 +297,7 @@ func TestFreeSwitchOffRunsDisableOverSudo(t *testing.T) {
 	send(m, "go:settings")
 	toGeneralField(t, m, fieldFreeCmds)
 	f.report = `{"enabled":false}`
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	want := []string{"sudo-fake", "qhost-fake", "proposal", "commands", "disable", "--output", "json"}
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
@@ -311,7 +311,7 @@ func TestFreeSwitchUnchangedAsksNothing(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, true))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "go:settings", "down", "f2")
+	send(m, "go:settings", "down", "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving without a change of the switch asked or ran something: %v", f.reqs)
 	}

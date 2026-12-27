@@ -20,11 +20,12 @@ const (
 )
 
 // coupledCommands are the commands that reach or concern another host, which the server does not offer, the read ones
-// included: those about the proposals on a coupled host and those about the handovers of stacks.
-var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand,
+// included: those about the proposals on a coupled host and those about the handovers and moves of stacks.
+var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand, control.ControlProfileProposeCommand, control.ControlProfileAssignCommand,
 	control.ControlPermissionsCommand, control.ControlStationKeyCommand, control.ControlOrderCommand, control.ControlOrderStatusCommand, control.ControlOrdersCommand,
 	control.ControlStackAllowedCommand, control.ControlStackOrderCommand, control.ControlStackOrderStatusCommand, control.ControlStackOrdersCommand,
-	control.ControlHandoverStartCommand, control.ControlHandoverContinueCommand, control.ControlHandoverShowCommand, control.ControlHandoverCancelCommand,
+	control.ControlMovePreviewCommand, control.ControlHandoverStartCommand, control.ControlHandoverContinueCommand, control.ControlHandoverShowCommand, control.ControlHandoverCancelCommand,
+	control.ControlMoveStartCommand, control.ControlMoveListCommand, control.ControlMoveShowCommand, control.ControlMoveContinueCommand, control.ControlMoveCancelCommand,
 	control.HandoverListCommand, control.HandoverOpenCommand, control.HandoverBeginCommand, control.HandoverDoneCommand}
 
 func isCoupled(e tools.Entry) bool {
@@ -37,8 +38,11 @@ func mcpWay(e tools.Entry) string {
 	if isCoupled(e) && e.Exec == tools.ExecDeployService {
 		return "It belongs to the move of a stack between two hosts, which only a person at a terminal decides and leads."
 	}
-	if strings.HasPrefix(e.Command, "control.handover.") {
-		return "It leads the move of a stack between two other hosts; run it on the command line with 'qhost control handover'."
+	if strings.HasPrefix(e.Command, "control.handover.") || strings.HasPrefix(e.Command, "control.move.") {
+		return "It leads the move of stacks between two other hosts; run it on the command line with 'qhost control handover' or 'qhost control move'."
+	}
+	if e.Command == control.ControlProfileProposeCommand || e.Command == control.ControlProfileAssignCommand {
+		return "It sends a profile to other hosts, which only a person does with 'qhost control propose profile'."
 	}
 	if isCoupled(e) {
 		return "It reaches another host; run it on the command line with 'qhost control propose', 'qhost control proposals', 'qhost control withdraw', 'qhost control allowed' or 'qhost control order'."

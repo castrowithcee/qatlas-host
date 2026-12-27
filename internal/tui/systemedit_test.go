@@ -104,8 +104,8 @@ func TestEditResolvesThePreferenceBeforeVisualAndRefusesAMissingOne(t *testing.T
 
 	m.prefs.Editor = "no-such-editor-demo"
 	drain(m, m.editFile(m.hostFiles(), "/etc/hosts", kittui.FileRegular))
-	if len(e.reqs) != 2 || !strings.Contains(m.notice, "No editor found") {
-		t.Fatalf("a missing editor of the preference must not fall back: %d requests, notice %q", len(e.reqs), m.notice)
+	if len(e.reqs) != 2 || !strings.Contains(toldNotice(m), "No editor found") {
+		t.Fatalf("a missing editor of the preference must not fall back: %d requests, notice %q", len(e.reqs), toldNotice(m))
 	}
 }
 
@@ -113,7 +113,7 @@ func TestEditHandsTheFileToTheEditorWithoutTarget(t *testing.T) {
 	m, _, e := editModel(t)
 	editEntry(t, m, "/srv/media/motd.txt")
 	if len(e.reqs) != 1 {
-		t.Fatalf("%d requests, notice %q, failure %q:\n%s", len(e.reqs), m.notice, m.failure, m.render())
+		t.Fatalf("%d requests, notice %q, failure %q:\n%s", len(e.reqs), toldNotice(m), toldFailure(m), m.render())
 	}
 	r := e.reqs[0]
 	if r.Target != nil || r.Dir != e.runtime || r.Name != "motd.txt" || string(e.texts[0]) != "Welcome.\n" || r.MaxSize != 1<<20 {
@@ -131,7 +131,7 @@ func TestEditUnderSudoRunsTheEditorAsTheUserBehindSudo(t *testing.T) {
 	}
 	drain(m, m.editFile(m.hostFiles(), "/etc/secret-demo", kittui.FileRegular))
 	if len(e.reqs) != 1 {
-		t.Fatalf("%d requests, notice %q", len(e.reqs), m.notice)
+		t.Fatalf("%d requests, notice %q", len(e.reqs), toldNotice(m))
 	}
 	want := exteditor.Target{UID: 1000, GID: 1000, Home: "/home/ada"}
 	if tg := e.reqs[0].Target; tg == nil || *tg != want || !slices.Equal(asked, []uint32{1000, 1000}) {
@@ -146,8 +146,8 @@ func TestEditAsRootWithoutSudoIsRefused(t *testing.T) {
 	m, _, e := editModel(t)
 	m.euid, m.human = func() int { return 0 }, func() int { return 0 }
 	drain(m, m.editFile(m.hostFiles(), "/etc/hosts", kittui.FileRegular))
-	if len(e.reqs) != 0 || m.sys.fold.files.edit != nil || !strings.Contains(m.notice, "never runs as root") {
-		t.Fatalf("%d requests, notice %q", len(e.reqs), m.notice)
+	if len(e.reqs) != 0 || m.sys.fold.files.edit != nil || !strings.Contains(toldNotice(m), "never runs as root") {
+		t.Fatalf("%d requests, notice %q", len(e.reqs), toldNotice(m))
 	}
 }
 
@@ -216,17 +216,17 @@ func TestFileOnlyRootReadsIsEditedOnlyWithACopyInMemory(t *testing.T) {
 	m, f, e := editModel(t)
 	e.ram[e.runtime] = false
 	drain(m, m.editFile(m.hostFiles(), "/etc/secret-demo", kittui.FileRegular))
-	if len(f.reqs) != 0 || len(e.reqs) != 0 || !strings.Contains(m.notice, "tmpfs") {
-		t.Fatalf("without memory: %d sudo requests, %d edits, notice %q", len(f.reqs), len(e.reqs), m.notice)
+	if len(f.reqs) != 0 || len(e.reqs) != 0 || !strings.Contains(toldNotice(m), "tmpfs") {
+		t.Fatalf("without memory: %d sudo requests, %d edits, notice %q", len(f.reqs), len(e.reqs), toldNotice(m))
 	}
 	drain(m, m.editFile(m.hostFiles(), "/etc/hosts", kittui.FileRegular))
 	if len(e.reqs) != 1 {
-		t.Fatalf("a file the administrator reads needs no memory: notice %q", m.notice)
+		t.Fatalf("a file the administrator reads needs no memory: notice %q", toldNotice(m))
 	}
 	edited(m, exteditor.UnchangedMsg{})
 
 	e.ram[e.runtime] = true
-	m.notice = ""
+	m.msgs.Drop()
 	drain(m, m.editFile(m.hostFiles(), "/etc/secret-demo", kittui.FileRegular))
 	if m.modal == nil || len(e.reqs) != 1 {
 		t.Fatalf("no question before the read through sudo:\n%s", m.render())
@@ -246,8 +246,8 @@ func TestEntriesThatAreNoTextFilesAreNotEdited(t *testing.T) {
 		t.Run(tc.path, func(t *testing.T) {
 			m, _, e := editModel(t)
 			editEntry(t, m, tc.path)
-			if len(e.reqs) != 0 || m.sys.fold.files.edit != nil || !strings.Contains(m.notice, tc.want) {
-				t.Fatalf("%d requests, notice %q, want %q", len(e.reqs), m.notice, tc.want)
+			if len(e.reqs) != 0 || m.sys.fold.files.edit != nil || !strings.Contains(toldNotice(m), tc.want) {
+				t.Fatalf("%d requests, notice %q, want %q", len(e.reqs), toldNotice(m), tc.want)
 			}
 		})
 	}
@@ -307,8 +307,8 @@ func TestUnchangedEditDoesNothing(t *testing.T) {
 		t.Fatalf("requests %+v", e.reqs)
 	}
 	edited(m, exteditor.UnchangedMsg{})
-	if m.modal != nil || m.sys.fold.files.edit != nil || len(f.reqs) != 0 || m.failure != "" {
-		t.Fatalf("unchanged: modal %v, %d requests, failure %q", m.modal != nil, len(f.reqs), m.failure)
+	if m.modal != nil || m.sys.fold.files.edit != nil || len(f.reqs) != 0 || toldFailure(m) != "" {
+		t.Fatalf("unchanged: modal %v, %d requests, failure %q", m.modal != nil, len(f.reqs), toldFailure(m))
 	}
 	if _, err := os.Stat(e.reqs[0].Dir); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("the folder made for the copy stays: %v", err)
@@ -319,8 +319,8 @@ func TestFailedEditorWritesNothing(t *testing.T) {
 	m, f, _ := editModel(t)
 	drain(m, m.editFile(m.hostFiles(), "/etc/hosts", kittui.FileRegular))
 	edited(m, exteditor.FailedMsg{Err: exteditor.ErrEditorFailed})
-	if m.sys.fold.files.edit != nil || len(f.reqs) != 0 || !strings.Contains(m.failure, "nothing was written") {
-		t.Fatalf("failure %q, %d requests", m.failure, len(f.reqs))
+	if m.sys.fold.files.edit != nil || len(f.reqs) != 0 || !strings.Contains(toldFailure(m), "nothing was written") {
+		t.Fatalf("failure %q, %d requests", toldFailure(m), len(f.reqs))
 	}
 }
 

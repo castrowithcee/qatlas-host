@@ -17,7 +17,7 @@ import (
 // word for word with their control characters escaped, never words them differently and never hands them to a
 // shell of its own: running one is `sudo qhost proposal run`, which takes the id and the fingerprint of the
 // proposal as it was shown and the argument list as it is. The switch that allows these proposals is turned
-// with `sudo qhost proposal commands enable|disable` from Platform > General.
+// with `sudo qhost proposal commands enable|disable` from Settings > General.
 
 // fieldFreeCmds is the field of the General form that holds the switch; it exists only once the switch was read.
 const fieldFreeCmds = "freecmds"
@@ -103,15 +103,16 @@ func (m *Model) askFreeSwitch(on bool, then func()) {
 				enabled, ok = v["enabled"].(bool)
 			}
 			if !ok {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("freeswitch", r.problem)
 				return nil
 			}
+			m.msgs.Settle("freeswitch")
 			m.free.known, m.free.enabled = true, enabled
 			m.refreshGeneral()
 			if enabled {
-				m.result = t.Lookup(textFreeSwitchedOn)
+				m.done(t.Lookup(textFreeSwitchedOn))
 			} else {
-				m.result = t.Lookup(textFreeSwitchedOff)
+				m.done(t.Lookup(textFreeSwitchedOff))
 			}
 			return nil
 		}})
@@ -134,9 +135,9 @@ func (m *Model) askFreeRun(d hostProposalDetail) tea.Cmd {
 	t := m.text
 	if !m.canRunFree(d) {
 		if d.err == nil && d.info.State == control.ProposalOpen {
-			m.warn(t.Lookup(textFreeSwitchOff))
+			m.info(t.Lookup(textFreeSwitchOff))
 		} else {
-			m.warn(t.Lookup(textPropNotOpen))
+			m.info(t.Lookup(textPropNotOpen))
 		}
 		return nil
 	}

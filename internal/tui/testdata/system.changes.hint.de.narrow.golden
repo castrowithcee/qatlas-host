@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge(Änderungen)Protokoll Updates Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
+ Menü • Neu laden • Beenden • Zurück                           Aktionen • Hilfe 
   Die letzten Änderungen am Host stehen in einem Journal, das nur root lesen    
   kann. Drücke R, um es über sudo zu lesen.                                     
                                                                                 
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             

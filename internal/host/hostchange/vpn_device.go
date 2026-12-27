@@ -115,7 +115,7 @@ func (h VPNHost) planDeviceAdd(args []string, _ []byte) (Plan, error) {
 		return hubRuns()
 	}
 	argv := append([]string{stepVPNDevice, "add", d.name, addr.Addr().String()}, d.args()...)
-	state := h.statePart(func(st vpnhub.State) bool {
+	state := h.statePart(d.name, func(st vpnhub.State) bool {
 		return slices.ContainsFunc(st.Members, func(m vpnhub.Member) bool { return m.Name == d.name && m.Device })
 	})
 	// The step of the device writes its configuration, which only the output of the change may show.
@@ -153,27 +153,20 @@ func deviceSentence(st vpnhub.State, d deviceArgs, addr netip.Prefix) string {
 // which syncs the running interface with the configuration. Its key is known only after the step that made it, so the
 // part records the peer after its commands (Seal).
 func (h VPNHost) devicePeerPart(name string) Plan {
-	device := func() (vpnhub.Member, bool) {
-		st, err := vpnhub.Read(h.statePath())
-		i := slices.IndexFunc(st.Members, func(m vpnhub.Member) bool { return m.Name == name && m.Device })
-		if err != nil || i < 0 {
-			return vpnhub.Member{}, false
-		}
-		return st.Members[i], true
-	}
 	return Plan{
 		Commands: []Command{{Argv: []string{stepVPNDevice, "peer", name}, Builtin: true}, {Argv: []string{"systemctl", "reload", "--", vpnhub.Unit}}},
+		Capture:  func(context.Context) (json.RawMessage, error) { return json.Marshal(vpnPeerState{Name: name}) },
 		Seal: func(context.Context) (json.RawMessage, error) {
-			m, ok := device()
-			if !ok {
+			p, ok, err := h.devicePeer(name)
+			if err != nil || !ok {
 				return json.RawMessage(noFileState), nil
 			}
-			return json.Marshal(vpnPeerState{Name: m.Name, Address: m.Address, Key: m.PublicKey, Add: true})
+			return json.Marshal(p)
 		},
 		Check: func(context.Context) error {
-			m, ok := device()
+			p, ok, _ := h.devicePeer(name)
 			cur, err := captureFile(vpnPath(vpnhub.ConfigPath))
-			if !ok || err != nil || !strings.Contains(string(cur.Content), "PublicKey = "+m.PublicKey+"\n") {
+			if !ok || err != nil || !strings.Contains(string(cur.Content), "PublicKey = "+p.Key+"\n") {
 				return fmt.Errorf("the device %s is not a peer in %s after the change", name, vpnhub.ConfigPath)
 			}
 			return nil
@@ -188,7 +181,11 @@ func inverseDevicePeer(ps recipePartState) (Plan, error) {
 		return Plan{}, nil
 	}
 	var p vpnPeerState
-	if err := decodeState(ps.State, &p); err != nil || p.check() != nil || !p.Add {
+	err := decodeState(ps.State, &p)
+	if err == nil && p == (vpnPeerState{Name: p.Name}) {
+		return Plan{}, nil // recorded before the step that made its key
+	}
+	if err != nil || p.check() != nil || !p.Add {
 		return Plan{}, errors.New("the recorded device is not usable")
 	}
 	p.Add = false

@@ -392,7 +392,7 @@ const codeOrderFailed = "action-failed"
 // orderRefusals are the codes of an action that a rule or the state of the stack stopped before it changed anything.
 var orderRefusals = map[string]bool{
 	control.CodeRunActive: true, control.CodeBusy: true, control.CodeLocalChanges: true, control.CodeNoSuchStack: true, control.CodeUnreadable: true,
-	control.CodeNoRepo: true, control.CodePaused: true, control.CodePinned: true, control.CodeStackStopped: true, control.CodeNameCollision: true,
+	control.CodeNoRepo: true, control.CodePaused: true, control.CodePinned: true, control.CodeStackStopped: true, control.CodeNameCollision: true, control.CodeStartNeedsDeploy: true,
 	control.CodeNotUpdatable: true, control.CodeNotRoot: true, control.CodeNotFound: true, control.CodeGitUnsafe: true, control.CodeNoDeployer: true, control.CodeOrderNotPermitted: true,
 }
 

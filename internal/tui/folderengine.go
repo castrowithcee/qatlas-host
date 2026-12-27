@@ -152,8 +152,7 @@ func (m *Model) submitFolderEngine(v map[kittui.FieldID]kittui.FormValue) tea.Cm
 	flow.engine, flow.engineSet = engine, true
 	if engine == control.EngineSystem {
 		m.dropForm()
-		m.showInspection(flow)
-		return nil
+		return m.showWithOver(flow)
 	}
 	return m.replan(flow, flow.include)
 }

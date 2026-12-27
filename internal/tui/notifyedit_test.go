@@ -25,10 +25,10 @@ func TestSlackChannelIsAddedWithoutImmediateEvents(t *testing.T) {
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("chat")...)
-	send(m, "down", "right", "f2") // slack
+	send(m, "down", "pick:next", "ctrl+s") // slack
 	contains(t, m, "Immediate events")
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.adds) != 1 {
 		t.Fatalf("adds = %+v", b.adds)
 	}
@@ -44,14 +44,14 @@ func TestWebhookChannelHasNoImmediateEvents(t *testing.T) {
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("hook")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if strings.Contains(m.render(), "Immediate events") || strings.Contains(m.render(), "Wait") {
 		t.Fatalf("a webhook has no immediate events:\n%s", m.render())
 	}
 	send(m, typed(hiddenA)...)
 	send(m, "down")
 	send(m, typed(hiddenB)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.adds) != 1 || len(b.adds[0].ImmediateEvents) != 0 {
 		t.Fatalf("adds = %+v", b.adds)
 	}
@@ -67,7 +67,7 @@ func TestChannelImmediateEventsAreChangedWithoutSecrets(t *testing.T) {
 		t.Fatalf("an edit form asks for a secret:\n%s", m.render())
 	}
 	send(m, "down", "space")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if len(b.sets) != 0 {
 		t.Fatal("changed before the confirmation")
 	}

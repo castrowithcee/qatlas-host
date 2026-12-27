@@ -85,7 +85,7 @@ func (msg batchStepMsg) step(m *Model) tea.Cmd { return m.applyBatchStep(msg) }
 // batchStart takes the key that decides the ticked proposals: rejecting asks for the reason first.
 func (m *Model) batchStart(id kittui.ActionID) tea.Cmd {
 	if m.batch != nil || m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.decision = nil
@@ -204,6 +204,8 @@ func (m *Model) batchApproval(it *batchItem, res control.ProposalShowResult) []s
 	switch {
 	case res.Kind == control.ProposalKindCommand:
 		it.why = t.Lookup(textBatchFree)
+	case aloneKinds[res.Kind].batch != "":
+		it.why = t.Lookup(aloneKinds[res.Kind].batch)
 	case res.Kind == control.ProposalKindHostChange:
 		d := m.hostProposalDetail(res)
 		switch {

@@ -7,8 +7,11 @@ import (
 	"strings"
 	"time"
 
+	kit "github.com/castrowithcee/qatlas-kit/auditlog"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
 )
@@ -98,14 +101,26 @@ func (o *stationOrders) settle(ctx context.Context, out stationrun.Outcome) bool
 	o.mu.Unlock()
 	// The action log holds changes, and an order that found nothing to do made none.
 	if !logged && out.Reason != control.OrderReasonNothing {
-		if err := o.s.audit.Append(o.entry(out)); err != nil {
+		for _, e := range o.entries(out) {
+			err := o.s.audit.Append(e)
+			if err == nil {
+				continue
+			}
 			o.s.log.Warn("cannot write the action log", "error", err.Error())
-			return false
+			// With this error the entry is in the log, so another try would write it twice.
+			if _, written := errors.AsType[*kit.RetentionError](err); !written {
+				return false
+			}
 		}
 		o.mu.Lock()
 		o.logged[out.Number] = true
 		o.mu.Unlock()
 		o.s.drift.changed()
+	}
+	// Before the runner is told anything, so that a service that stops in between leaves the rest on its next start.
+	if err := o.leaveRest(out); err != nil {
+		o.s.log.Warn("cannot store the waiting changes of a profile as a proposal", "error", err.Error())
+		return false
 	}
 	ok := true
 	if !out.Logged {
@@ -115,6 +130,27 @@ func (o *stationOrders) settle(ctx context.Context, out stationrun.Outcome) bool
 		o.tell(ctx, out)
 	}
 	return ok
+}
+
+// entries are the entries of the action log for out, one for each change of the host. An order that assigned a profile made
+// that change and those of the run after it.
+func (o *stationOrders) entries(out stationrun.Outcome) []auditlog.Fields {
+	if out.Profile == nil {
+		return []auditlog.Fields{o.entry(out)}
+	}
+	steps := out.Profile.Steps
+	out.State = control.StationOrderDone
+	all := []auditlog.Fields{o.entry(out)}
+	// The time of the whole run stands at its first entry.
+	out.Ended = out.Started
+	for _, s := range steps {
+		out.Action, out.JournalID, out.Result, out.State = s.Action, s.JournalID, s.Result, control.StationOrderFailed
+		if s.Result == control.HostResultApplied {
+			out.State = control.StationOrderDone
+		}
+		all = append(all, o.entry(out))
+	}
+	return all
 }
 
 // entry is the entry of the action log. Its client is the account of the control station, whose id it names.
@@ -142,10 +178,10 @@ func (o *stationOrders) entry(out stationrun.Outcome) auditlog.Fields {
 }
 
 // targetOf is what the action ran on, as the channels name it. The settings of a recipe, such as an e-mail address, stay
-// on the host.
+// on the host, and the checksum of a profile tells nobody anything.
 func targetOf(out stationrun.Outcome) string {
 	args := out.Args
-	if strings.HasPrefix(out.Action, "recipe.") {
+	if strings.HasPrefix(out.Action, "recipe.") || out.Action == hostproposal.ProfileAction {
 		args = args[:min(len(args), 1)]
 	}
 	return strings.Join(args, " ")

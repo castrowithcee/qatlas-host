@@ -64,6 +64,10 @@ type Config struct {
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool
+	// DeploySetUp says the deploy service of the system engine is set up; nil means it is not.
+	DeploySetUp func() bool
+	// DeployPresent says any deploy service is set up, also one of a rootless engine; nil means none is.
+	DeployPresent func() bool
 	// Hooks lists the webhooks the receiver has, as ID, stack and instance without any hash, from its configuration,
 	// which everybody may read; nil means it has none.
 	Hooks func() ([]control.ProposalHookRemove, error)
@@ -81,6 +85,8 @@ type Config struct {
 	// that ask the coupled hosts; nil means time.NewTicker. Tests set them.
 	areaFile    string
 	hostsTicker func(time.Duration) (<-chan time.Time, func())
+	// moveTimer makes the waits between two steps of the moves of stacks; nil means time.After. Tests set it.
+	moveTimer func(time.Duration) <-chan time.Time
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
 	// history replaces the clock-driven parts of the usage history. Tests set it.

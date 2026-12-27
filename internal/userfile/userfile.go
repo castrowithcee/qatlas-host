@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math/rand/v2"
 	"os"
 	"os/user"
 	"path/filepath"
@@ -185,6 +186,28 @@ func (p Person) SavePathWith(path string, write func(io.Writer) error) (string, 
 		return "", err
 	}
 	return path, nil
+}
+
+// WritePath writes data to a new file at path as SavePathWith does. With replace, a new file is written beside it and
+// moved over path, so that a link at path is replaced rather than written through.
+func (p Person) WritePath(path string, data []byte, replace bool) error {
+	write := func(w io.Writer) error {
+		_, err := w.Write(data)
+		return err
+	}
+	if !replace {
+		_, err := p.SavePathWith(path, write)
+		return err
+	}
+	tmp, err := p.SavePathWith(path+".new-"+strconv.FormatUint(rand.Uint64(), 36), write)
+	if err != nil {
+		return err
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	return nil
 }
 
 // finish writes to the new file, closes it and removes it again when that failed.

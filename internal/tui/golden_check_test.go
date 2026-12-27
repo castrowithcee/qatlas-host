@@ -18,7 +18,7 @@ func TestGoldenCheckFormDefaults(t *testing.T) {
 }
 
 func TestGoldenCheckFieldProblem(t *testing.T) {
-	goldenUpdate(t, "detail.check.problem", updateBackend, seq(toStatus, backspaces(3), keys("9", "9", "9", "f2"))...)
+	goldenUpdate(t, "detail.check.problem", updateBackend, seq(toStatus, backspaces(3), keys("9", "9", "9", "ctrl+s"))...)
 }
 
 func TestGoldenCheckServiceProblem(t *testing.T) {
@@ -26,11 +26,11 @@ func TestGoldenCheckServiceProblem(t *testing.T) {
 		b := updateBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: check.http.url: must be an absolute http or https URL (got \"x\")")
 		return b
-	}, seq(toCheckForm, keys("right", "f2", "y"))...)
+	}, seq(toCheckForm, keys("pick:next", "ctrl+s", "y"))...)
 }
 
 func TestGoldenCheckConfirm(t *testing.T) {
-	goldenUpdate(t, "detail.check.confirm", updateBackend, seq(toCheckForm, keys("right", "f2"))...)
+	goldenUpdate(t, "detail.check.confirm", updateBackend, seq(toCheckForm, keys("pick:next", "ctrl+s"))...)
 }
 
 func TestGoldenCheckConfirmLocal(t *testing.T) {
@@ -38,7 +38,7 @@ func TestGoldenCheckConfirmLocal(t *testing.T) {
 		b := updateBackend()
 		b.status.Engine.Sources[0].Kind = control.SourceKindLocal
 		return b
-	}, seq(toCheckForm, keys("right", "f2"))...)
+	}, seq(toCheckForm, keys("pick:next", "ctrl+s"))...)
 }
 
 func TestGoldenSettingsRemoveAsk(t *testing.T) {

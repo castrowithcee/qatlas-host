@@ -1,7 +1,8 @@
-◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                                                   
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ hinzufügen • entfernen • Instanz • Menü • Neu laden • Beenden • Zurück                                Aktionen • Hilfe 
   Instanz: system                                                                                                       
   NAME                GESPEICHERT                                                                                       
   ────────────────────────────────────                                                                                  
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n hinzufügen ] [ d entfernen ] [ I Instanz ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
-[ k Aktionen ]                                                                                        ↑/↓ Auswählen  1/1
+                                                                                                                        

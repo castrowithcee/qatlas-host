@@ -1,10 +1,10 @@
 ---
-title: "10. qhost with its vault"
+title: "10. Qatlas Host with its vault"
 order: 30
 keywords: [qhost, vault, passphrase, recovery key, host service]
 screens: [backups/whole/qhost, title:title.gdvault]
 ---
-# 10. qhost with its vault
+# 10. Qatlas Host with its vault
 
 Brings channels, credentials, schedule and settings of qhost back. With the vault ticked, a form asks for its old passphrase or its recovery key. A wrong one changes nothing: try again.
 

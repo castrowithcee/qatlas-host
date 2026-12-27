@@ -49,9 +49,9 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 	textTitleVPNDevice: {"Add a device", "Gerät hinzufügen"},
 	textLeadVPNDevice: {
 		"A device is your own phone, tablet or laptop. It joins the network with a configuration for its WireGuard app and reaches the hosts of the network through this host. " +
-			"By default qhost makes the key of the device, shows its configuration once as a QR code and forgets the private key. Or the app makes the key and you paste only its public key.",
+			"By default Qatlas Host makes the key of the device, shows its configuration once as a QR code and forgets the private key. Or the app makes the key and you paste only its public key.",
 		"Ein Gerät ist dein eigenes Handy, Tablet oder Notebook. Es tritt dem Netz mit einer Konfiguration für seine WireGuard-App bei und erreicht die Hosts des Netzes über diesen Host. " +
-			"Standardmäßig erzeugt qhost den Schlüssel des Geräts, zeigt seine Konfiguration einmal als QR-Code und vergisst den privaten Schlüssel. Oder die App erzeugt den Schlüssel und du fügst nur den öffentlichen Schlüssel ein.",
+			"Standardmäßig erzeugt Qatlas Host den Schlüssel des Geräts, zeigt seine Konfiguration einmal als QR-Code und vergisst den privaten Schlüssel. Oder die App erzeugt den Schlüssel und du fügst nur den öffentlichen Schlüssel ein.",
 	},
 	textFieldVPNDeviceName: {"Name of the device", "Name des Geräts"},
 	textHintVPNDeviceName: {
@@ -60,10 +60,10 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 	},
 	textFieldVPNDeviceKey: {"Key", "Schlüssel"},
 	textHintVPNDeviceKey: {
-		"qhost makes the key pair here, or the WireGuard app of the device made it and you paste its public key below.",
-		"qhost erzeugt das Schlüsselpaar hier, oder die WireGuard-App des Geräts hat es erzeugt und du fügst unten ihren öffentlichen Schlüssel ein.",
+		"Qatlas Host makes the key pair here, or the WireGuard app of the device made it and you paste its public key below.",
+		"Qatlas Host erzeugt das Schlüsselpaar hier, oder die WireGuard-App des Geräts hat es erzeugt und du fügst unten ihren öffentlichen Schlüssel ein.",
 	},
-	textVPNDeviceKeyMade:    {"qhost makes the key (shown once)", "qhost erzeugt den Schlüssel (einmal angezeigt)"},
+	textVPNDeviceKeyMade:    {"Qatlas Host makes the key (shown once)", "Qatlas Host erzeugt den Schlüssel (einmal angezeigt)"},
 	textVPNDeviceKeyOwn:     {"the app made the key (paste the public key)", "die App hat den Schlüssel erzeugt (öffentlichen Schlüssel einfügen)"},
 	textFieldVPNDeviceReach: {"Network of the device", "Netz des Geräts"},
 	textHintVPNDeviceReach: {
@@ -91,9 +91,9 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 	textProblemDeviceKeyOnly: {"A public key belongs to the choice that the app made the key.", "Ein öffentlicher Schlüssel gehört nur zur Wahl, dass die App den Schlüssel erzeugt hat."},
 	textAskVPNDevice: {
 		"Add the device %s to the VPN: give it the next free address, add it as a peer to the interface qhost0 and to the configuration and record it as a device. " +
-			"qhost makes its key pair here as root with wg genkey and shows the configuration once. It keeps no copy of the private key.",
+			"Qatlas Host makes its key pair here as root with wg genkey and shows the configuration once. It keeps no copy of the private key.",
 		"Das Gerät %s zum VPN hinzufügen: ihm die nächste freie Adresse geben, es als Gegenstelle zur Schnittstelle qhost0 und zur Konfiguration hinzufügen und als Gerät festhalten. " +
-			"qhost erzeugt sein Schlüsselpaar hier als root mit wg genkey und zeigt die Konfiguration einmal an. Es behält keine Kopie des privaten Schlüssels.",
+			"Qatlas Host erzeugt sein Schlüsselpaar hier als root mit wg genkey und zeigt die Konfiguration einmal an. Es behält keine Kopie des privaten Schlüssels.",
 	},
 	textAskVPNDeviceOwn: {
 		"Add the device %s to the VPN with the public key you pasted: give it the next free address, add it as a peer to the interface qhost0 and to the configuration and record it as a device. " +
@@ -120,8 +120,8 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 		"Scanne den Code mit der WireGuard-App des Geräts (Tunnel hinzufügen, QR-Code scannen) oder importiere den Text. Ist der Code abgeschnitten, vergrößere das Terminal oder speichere die Datei.",
 	},
 	textVPNDeviceOnce: {
-		"This is the only time qhost shows the private key of the device. qhost forgets it when you close this screen and keeps no copy in a file, the journal, the log or its state. If it is lost, remove the device and add it again.",
-		"Das ist das einzige Mal, dass qhost den privaten Schlüssel des Geräts zeigt. qhost vergisst ihn, wenn du diese Ansicht schließt, und behält keine Kopie in einer Datei, im Journal, im Log oder in seinem Zustand. Geht er verloren, entferne das Gerät und füge es neu hinzu.",
+		"This is the only time Qatlas Host shows the private key of the device. Qatlas Host forgets it when you close this screen and keeps no copy in a file, the journal, the log or its state. If it is lost, remove the device and add it again.",
+		"Das ist das einzige Mal, dass Qatlas Host den privaten Schlüssel des Geräts zeigt. Qatlas Host vergisst ihn, wenn du diese Ansicht schließt, und behält keine Kopie in einer Datei, im Journal, im Log oder in seinem Zustand. Geht er verloren, entferne das Gerät und füge es neu hinzu.",
 	},
 	textVPNDeviceOwnNote: {
 		"Fill these values into the tunnel that the WireGuard app of the device made. Its private key stays in the app.",
@@ -135,8 +135,8 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 	textTitleVPNDeviceFile:   {"Save the configuration", "Konfiguration speichern"},
 	textAnswerVPNDeviceWrite: {"save", "speichern"},
 	textVPNDeviceFileAsk: {
-		"Path of the new file. qhost never writes over an existing file or a link. The file is readable by you only.",
-		"Pfad der neuen Datei. qhost schreibt nie über eine bestehende Datei oder einen Link. Die Datei ist nur für dich lesbar.",
+		"Path of the new file. Qatlas Host never writes over an existing file or a link. The file is readable by you only.",
+		"Pfad der neuen Datei. Qatlas Host schreibt nie über eine bestehende Datei oder einen Link. Die Datei ist nur für dich lesbar.",
 	},
 	textVPNDeviceFileAgain: {"%s. Give another path.", "%s. Gib einen anderen Pfad an."},
 }

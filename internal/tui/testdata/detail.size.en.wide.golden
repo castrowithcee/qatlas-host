@@ -1,10 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│   10-30 14:01  12.0 MiB                                                                                              │
-│ 20261023T031000Z-4567cdef                                                                                            │
+ log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
 │   10-23 03:10  11.0 MiB                                                                                              │
 │ 20261016T031000Z-89abcdef                                                                                            │
 │   0 B  incomplete                                                                                                    │
@@ -20,5 +19,6 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Last runs ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ succeeded  10-30 14:02  update  48s                                                                                  │
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
-[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+│   20261030T140200Z-0000000c                                                                                          │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   56/75

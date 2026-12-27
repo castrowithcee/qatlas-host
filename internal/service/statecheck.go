@@ -51,6 +51,7 @@ func coreRefusals(stateDir string) []error {
 	add(formatnum.CheckFile(sources, "version", sourcesVersion))
 	add(formatnum.CheckFile(filepath.Join(stateDir, legacyFile), "version", legacyVersion))
 	errs = append(errs, notifier.CheckFormats(stateDir)...)
+	add(formatnum.CheckFile(filepath.Join(stateDir, stackLimitsFile), "version", stackLimitsVersion))
 	add(window.CheckFormat(stateDir))
 	add(containermetrics.CheckFormat(stateDir))
 	data, err := os.ReadFile(sources)

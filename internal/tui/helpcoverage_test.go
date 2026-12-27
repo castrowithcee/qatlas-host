@@ -14,11 +14,13 @@ import (
 
 // helpStateTable lists the states of helpState.
 var helpStateTable = []string{
+	"messages",
 	"deployment/stacks/setup", "detail/setup", "deployment/runs/setup", "deployment/containers/setup", "deployment/proposals/setup",
 	"detail/clog", "deployment/containers/clog", "deployment/runs/clog",
-	"deployment/stacks/key", "deployment/stacks/changes", "deployment/changes/setup", "deployment/changes/progress", "deployment/stacks/history", "deployment/stacks/progress",
+	"deployment/stacks/key", "deployment/stacks/changes", "deployment/changes/setup", "deployment/changes/progress", "deployment/stacks/history", "deployment/stacks/held", "deployment/stacks/progress",
 	"deployment/stacks/preview", "detail/pick", "deployment/containers/detail", "deployment/containers/adoptmulti", "deployment/proposals/preview", "deployment/proposals/handover", "overview/proposals/preview",
-	"deployment/runs/log", "host/stations/permissions", "host/users/pick", "host/folders/rights", "host/folders/preview", "security/firewall/bans",
+	"deployment/runs/log", "host/stations/permissions",
+	"control/control/moveselect", "control/control/movetarget", "control/control/movepreview", "control/control/moveprogress", "control/control/moves", "control/control/profilehosts", "control/control/profilepick", "control/control/profilepreview", "control/control/profileresult", "host/users/pick", "host/folders/rights", "host/folders/preview", "security/firewall/bans",
 }
 
 // helpOtherTitles are the titles of dialogs and forms whose text ID does not start with "title.".

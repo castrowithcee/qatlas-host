@@ -90,7 +90,7 @@ func (s Stack) DataDirs() []string {
 			cands = append(cands, m)
 		}
 	}
-	tracked := trackedMounts(s.Dir, cands)
+	tracked := s.trackedMounts(cands)
 	all := []string{dataRoot}
 	for _, c := range cands {
 		if !slices.Contains(tracked, c) {

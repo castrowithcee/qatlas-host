@@ -1,24 +1,24 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                ╔═ Zurück auf den Stand davor ═════════════════════════════════╗                            
-                            ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                            
-  Modus    automatisch      ║   20261030T140200Z-0000000c zurücksetzen?                    ║                            
-  Zustand  deployt          ║                                                              ║                            
-  Befunde  1 Warnung        ║ Danach ist der Stack festgehalten, kein Update und kein      ║                            
-                            ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                            
-╭─ Image-Versionen ─────────║ geschieht.                                                   ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           │
-│   1.4.2 -> 1.5.0  Update v║ DB_VERSION: 16.2 -> 16.1                                     ║                           │
-╰───────────────────────────║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║───────────────────────────╯
-╭─ Container ───────────────║ verloren.                                                    ║───────────────────────────╮
-│ Keine Container dieses Sta║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                           │
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
+   ▸Übersicht   Update-Regel╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗                            
+────────────────────────────║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║────────────────────────────
+                            ║   20261030T140200Z-0000000c zurücksetzen?                    ║           Aktionen • Hilfe 
+  demo-stack                ║                                                              ║                            
+                            ║ Danach ist der Stack festgehalten, kein Update und kein      ║                            
+  Modus    automatisch      ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                            
+  Zustand  deployt          ║ geschieht.                                                   ║                            
+  Befunde  1 Warnung        ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
+                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+╭─ Image-Versionen ─────────║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ verloren.                                                    ║                           │
+│   1.4.2 -> 1.5.0  Update v║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                           │
 ╰───────────────────────────║ migrierte Daten womöglich nicht.                             ║───────────────────────────╯
-╭─ Changelog ───────────────║ Zeilen 1-6 von 8                                             ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   Quelle example/app      ║ [ nur Version ]  [ enter abbrechen ]                         ║                           │
-│   1.5.0  Spring release  2║ v nur Version  n/esc/enter abbrechen                         ║                           │
-│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         18/66
+╭─ Container ───────────────║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║───────────────────────────╮
+│ Keine Container dieses Sta║ Version zurück.                                              ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Changelog ───────────────║                               > abbrechen <  [ nur Version ] ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
+│   Quelle example/app                                                                                                 │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/66

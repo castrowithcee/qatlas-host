@@ -23,7 +23,7 @@ func TestDetailWithoutRootShowsDataAndSaysTheChangelogNeedsRoot(t *testing.T) {
 	m := newTestModel(t, i18n.English, noRootBackend(), wideWidth, 47)
 	send(m, "enter")
 	screen := m.render()
-	for _, want := range []string{"this needs root; quit and run sudo qhost", "20261030T140100Z-0123abcd", "12.0 MiB",
+	for _, want := range []string{"this needs root: quit and run sudo qhost", "20261030T140100Z-0123abcd", "12.0 MiB",
 		"1.4.2 -> 1.5.0"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("%q missing:\n%s", want, screen)
@@ -41,7 +41,7 @@ func TestChangeWithoutRootIsHandedToSudo(t *testing.T) {
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
 	f.report = reportDeploy
 	send(m, "a", "y")
-	if screen := m.render(); strings.Contains(screen, "this needs root; quit and run sudo qhost") || len(b.actions()) != 0 {
+	if screen := m.render(); strings.Contains(screen, "this needs root: quit and run sudo qhost") || len(b.actions()) != 0 {
 		t.Fatalf("the change was refused instead of handed to sudo:\n%s", screen)
 	}
 	if len(f.execs) != 1 || !strings.Contains(strings.Join(f.execs[0].Args, " "), "sudo-fake qhost-fake stack deploy") {
@@ -74,7 +74,7 @@ func TestContainerActionWithoutRootIsHandedToSudo(t *testing.T) {
 	selectContainer(t, m, "demo-stack-app-1")
 	send(m, "ctrl+r", "y")
 	screen := m.render()
-	if strings.Contains(screen, "this needs root; quit and run sudo qhost") || len(b.actions()) != 0 {
+	if strings.Contains(screen, "this needs root: quit and run sudo qhost") || len(b.actions()) != 0 {
 		t.Fatalf("the action was refused instead of handed to sudo:\n%s", screen)
 	}
 	if len(f.execs) != 1 || !strings.Contains(strings.Join(f.execs[0].Args, " "), "sudo-fake qhost-fake container restart") {
@@ -90,7 +90,7 @@ func TestAccessErrorsAreSaidApart(t *testing.T) {
 	if got := m.serviceText(control.ErrNoAccess()); !strings.Contains(got, "reserved for administrators (sudo)") {
 		t.Errorf("no-access: %q", got)
 	}
-	if got := m.serviceText(control.ErrNotRoot()); got != "this needs root; quit and run sudo qhost" {
+	if got := m.serviceText(control.ErrNotRoot()); got != "this needs root: quit and run sudo qhost" {
 		t.Errorf("not-root: %q", got)
 	}
 }
@@ -119,7 +119,7 @@ func TestFolderAndSettingsChangesWithoutRootAreHandedToSudo(t *testing.T) {
 				tt.to(t)(m)
 			}
 			send(m, tt.keys...)
-			if strings.Contains(m.render(), "this needs root; quit and run sudo qhost") || len(b.actions()) != 0 {
+			if strings.Contains(m.render(), "this needs root: quit and run sudo qhost") || len(b.actions()) != 0 {
 				t.Fatalf("the change was refused instead of handed to sudo:\n%s", m.render())
 			}
 			if len(f.execs) != 1 || !strings.Contains(strings.Join(f.execs[0].Args, " "), tt.command) {

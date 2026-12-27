@@ -1,24 +1,24 @@
-◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
       STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
-      ─────────────────────────────────────────────────────────────             
-  [x] demo-stack   1.4.2        1.5.0          deployed  1 warning              
-> [x] ma╔═ pause ══════════════════════════════════════════════════════╗        
-  [ ] ol║ ⚠ Pause 2 stacks?                                            ║        
-  [ ] ph║                                                              ║        
-  [ ] we║ The maintenance window starts no run of the stack until you  ║        
-  [ ] wi║ unpause it. Manual runs are not affected.                    ║        
-        ║ demo-stack                                                   ║        
-        ║ mail-relay                                                   ║        
+      ──╔═ pause ══════════════════════════════════════════════════ × ═╗        
+  [x] de║ ⚠ Pause 2 stacks?                                            ║        
+> [x] ma║                                                              ║        
+  [ ] ol║ The maintenance window starts no run of the stack until you  ║        
+  [ ] ph║ unpause it. Manual runs are not affected.                    ║        
+  [ ] we║ demo-stack                                                   ║        
+  [ ] wi║ mail-relay                                                   ║        
         ║ $ sudo qhost stack pause --output json -- demo-stack         ║        
         ║ $ sudo qhost stack pause --output json -- mail-relay         ║        
         ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [ yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                     2/6
+                                                                                
+                                                                                
+                                                                                

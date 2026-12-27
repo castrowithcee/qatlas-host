@@ -18,7 +18,8 @@
 # Host > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
 # of the host at once and named on the Overview, and its recovery is reported too. A transient unit that ends with
 # exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
-# and enter on it shows only its entries. The recipe tailscale installs a stand-in
+# and enter on it shows only its entries. Monitoring > Usage draws the load and opens by a click on the usage line.
+# The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and no more after
 # the removal. The tab Addresses of Network shows a domain whose DNS record in the test network points to this host and
 # one whose record points to another host, from the list entered by hand, and the public address as not asked. The
@@ -105,7 +106,7 @@ scenario_tui_system() {
 	tui_send n
 	tui_wait 'The system gives the group a regular group number.' 10
 	tui_type "$ts_group"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the group $ts_group." 10
 	tui_has 'groupadd' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -126,7 +127,7 @@ scenario_tui_system() {
 	tui_wait "$ts_group" 10
 	tui_click "$ts_group"
 	sleep 0.3
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the user $ts_user" 10
 	tui_has "$ts_group" || fail "the commands of the question do not put the user in $ts_group: $(tui_screen)"
 	tui_send y
@@ -199,9 +200,9 @@ scenario_tui_changes() {
 	tui_wait 'Everyone else may' 10
 	tui_send Down Down Down Down
 	sleep 0.2
-	tui_send Left
+	tui_prev_choice
 	sleep 0.2
-	tui_send F2
+	tui_send C-s
 	tui_wait 'everyone else nothing.' 10
 	tui_has 'chmod' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -285,16 +286,16 @@ scenario_tui_acl() {
 	tui_wait "Owner $admin may: read and write" 10
 	tui_send a
 	tui_wait 'User or group' 10
-	# Down moves to the field of the user or group; Right steps through the accounts until the test user shows.
+	# Down moves to the field of the user or group; its list steps through the accounts until the test user shows.
 	tui_send Down
 	i=0
 	until tui_screen | grep -q "user $ta_user"; do
 		i=$((i + 1))
 		[ "$i" -lt 100 ] || fail "the form does not offer $ta_user: $(tui_screen)"
-		tui_send Right
+		tui_next_choice
 		sleep 0.1
 	done
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Now: no entry' 10
 	tui_has 'folder-acl-edit' || fail "the question does not show the command: $(tui_screen)"
 	tui_has "user $ta_user" || fail "the question does not name $ta_user: $(tui_screen)"
@@ -367,7 +368,7 @@ scenario_tui_end_processes() {
 	done
 	tui_send d
 	tui_wait 'Delete user' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Processes to end (1)' 10
 	tui_has 'sleep 600' || fail "the question does not show the process: $(tui_screen)"
 	tui_has 'usermod -L' || fail "the question does not show the lock: $(tui_screen)"
@@ -527,7 +528,7 @@ scenario_tui_services() {
 	step 'a service of qhost is refused with a note and no question'
 	tui_services_mark qhost.service
 	tui_send S
-	tui_wait 'qhost manages it itself' 10
+	tui_wait 'which manages it itself' 10
 	if tui_has "Stop qhost.service"; then fail "a service of qhost was offered a stop: $(tui_screen)"; fi
 
 	step 'Host > Changes undoes the last switch: the service does not start at boot any more'
@@ -694,11 +695,11 @@ scenario_tui_auto_updates() {
 	tui_wait 'Restart the host by itself' 10
 
 	step 'saving asks in plain words with the files and the time, and passes no install for the installed package'
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Set up automatic updates: security updates only,' 10
 	tui_has 'security updates only, no' && tui_has 'restart?' || fail "the question does not say that the host is not restarted: $(tui_screen)"
 	tui_has "$au_start" || fail "the question does not show the time $au_start of the place: $(tui_screen)"
-	tui_has 'qhost writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
+	tui_has 'Qatlas Host writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
 	if tui_has 'installed now'; then fail "the question offers an installation: $(tui_screen)"; fi
 	tui_send y
 	tui_wait 'Done: Set up automatic updates' 120
@@ -707,7 +708,7 @@ scenario_tui_auto_updates() {
 	docker exec "$host" test -f "$au_dropin" || fail "the setup wrote no $au_dropin"
 	docker exec "$host" test -f "$au_service_dropin" || fail "the setup wrote no $au_service_dropin"
 
-	step 'systemd reports the time of the place for the timer of the run, and the page says set up by qhost'
+	step 'systemd reports the time of the place for the timer of the run, and the page says set up by Qatlas Host'
 	au_cal=$(docker exec "$host" systemctl show -p TimersCalendar "$au_timer") || fail "systemctl show failed: $au_cal"
 	printf '%s' "$au_cal" | grep -qF "$au_start:00" || fail "the timer does not run at $au_start: $au_cal"
 	# days lists the weekdays Monday first (mon,tue,...); systemd leaves the weekday out for all seven and else
@@ -720,7 +721,7 @@ scenario_tui_auto_updates() {
 		printf '%s' "$au_cal" | grep -qF "OnCalendar=$au_day" || fail "the timer does not run on $au_day: $au_cal"
 	fi
 	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
-	tui_wait 'Set up by qhost' 30
+	tui_wait 'set up by Qatlas Host' 30
 
 	step 'Host > Changes undoes the setup: the files are gone and the timers are as before'
 	tui_page Changes
@@ -864,7 +865,7 @@ scenario_tui_file_edit() {
 	tui_wait 'Creates an empty file or a folder.' 10
 	tui_send Down
 	tui_type e2e-new.txt
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the empty file $fe_dir/e2e-new.txt" 10
 	tui_has 'file-write' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -879,7 +880,7 @@ scenario_tui_file_edit() {
 	tui_wait 'The entry stays in its folder.' 10
 	tui_clear
 	tui_type e2e-renamed.txt
-	tui_send F2
+	tui_send C-s
 	tui_wait "Rename $fe_dir/e2e-new.txt" 10
 	tui_has 'file-rename' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -1017,7 +1018,7 @@ scenario_tui_host_proposal() {
 	tui_type "$hp_start"
 	tui_send Down
 	tui_type "$hp_start"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Apply proposal $hp_id to the host" 10
 	tui_has 'useradd' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -1208,14 +1209,14 @@ scenario_tui_reboot_needed() {
 	: >"$tui_log"
 	case $host_os in
 	rocky*)
-		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='needs a restart'
+		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='Restart needed'
 		[ -z "$(package_version "$rn_pkg")" ] || fail "the simulated host has $rn_pkg already"
 		docker exec "$host" sh -ec 'd=$(mktemp -d); printf "Name: linux-firmware\nVersion: 1.0\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n" >"$d/p.spec"
 			rpmbuild -bb --quiet --define "_topdir $d" "$d/p.spec" >/dev/null 2>&1; rpm -i "$d"/RPMS/noarch/*.rpm; rm -rf "$d"' ||
 			fail 'cannot install the package that needs a restart'
 		;;
 	*)
-		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates="Asked for by: $rn_pkg"
+		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates='Restart needed for 1 package'
 		docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
 			fail 'cannot make the restart marker'
 		;;
@@ -1230,14 +1231,23 @@ scenario_tui_reboot_needed() {
 	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
 	tui_wait "$rn_updates" 15
-	tui_wait_action 'B restart host' 10
+	tui_wait_action 'restart host' 10
+	case $host_os in
+	rocky*) ;;
+	*)
+		tui_send p
+		tui_wait "- $rn_pkg" 10
+		tui_send Enter
+		tui_wait_action 'restart host' 10
+		;;
+	esac
 
 	step 'B asks with the command and n ends it without a restart'
 	tui_send B
 	tui_wait 'Restart the host?' 10
 	tui_has 'shutdown' || fail "the question does not show the command: $(tui_screen)"
 	tui_send n
-	tui_wait_action 'B restart host' 10
+	tui_wait_action 'restart host' 10
 	docker exec "$host" test ! -e /run/systemd/shutdown/scheduled || fail 'a restart was scheduled'
 
 	tui_send Escape
@@ -1343,7 +1353,7 @@ scenario_tui_logs() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area monitoring/logs
-	tui_wait 'sudo qhost logs' 10
+	tui_wait 'reads it with sudo' 10
 	tui_has "$tl_unit" && fail "the page shows the journal before R: $(tui_screen)"
 	tui_send R
 	tui_wait "$tl_unit" 60
@@ -1363,6 +1373,31 @@ scenario_tui_logs() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	docker exec "$host" systemctl reset-failed "$tl_unit" >/dev/null 2>&1 || true
 	log "scenario: the failure of $tl_unit showed on Monitoring > Logs with its explanation, and its filter showed only it"
+}
+
+# scenario_tui_usage proves the page Usage of Monitoring: it opens on the CPU chart, and a click on the memory
+# value of the usage line under the header opens it with the memory chart, also from another page.
+scenario_tui_usage() {
+	tui_log=$work/tui-usage-screens.log
+	: >"$tui_log"
+	step 'Monitoring > Usage draws the load, and a click on a value of the usage line opens it with that value'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area monitoring/usage
+	tui_wait '[CPU]' 10
+	tui_area monitoring/logs
+	tui_wait 'R ' 30
+	cell=$(tui_screen | LC_ALL=C awk 'NR == 2 { if (i = index($0, "R ")) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR } }')
+	[ -n "$cell" ] || fail "the usage line shows no memory value: $(tui_screen)"
+	set -- $cell
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+	tui_wait '[Memory]' 10
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	log 'scenario: Monitoring > Usage opened, and the memory value of the usage line led to its chart'
 }
 
 # tn_tab_has_network succeeds when the tab line of the interface offers the Network area.
@@ -1426,12 +1461,12 @@ scenario_tui_network() {
 	[ "$(docker exec "$host" systemctl is-active tailscaled.service)" = active ] || fail 'tailscaled.service is not active after software install'
 	docker exec "$host" test -e /etc/apt/sources.list.d/qhost-tailscale.sources || fail 'the package source of Tailscale was not written'
 
-	step 'the Network area says that the host is not signed in and names the command that signs it in'
+	step 'the Network area says that the host is not signed in and names where to sign it in'
 	tn_start
 	tui_area network
-	tui_wait 'not signed in' 15
-	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
-	tui_has '--secrets-stdin' || fail "the page does not name the sign-in command: $(tui_screen)"
+	tui_wait 'has not joined a network yet' 15
+	tui_screen | sed 's/│//g' | tr '\n' ' ' | tr -s ' ' | grep -qF 'Software > Recipes' ||
+		fail "the page does not name where to sign it in: $(tui_screen)"
 
 	step 'with the client signed in the same page shows its name, network and address'
 	docker exec "$host" sh -c "printf 'Running\n' >'$tn_state'" || fail 'cannot set the state of the stand-in client'
@@ -1504,7 +1539,7 @@ scenario_tui_addresses() {
 	tui_wait "the row of $ta_self with '$ta_want_text'" 20 ta_ready
 	ta_want_domain=$ta_other ta_want_text='points elsewhere'
 	tui_wait "the row of $ta_other with '$ta_want_text'" 20 ta_ready
-	tui_has 'not asked' || fail "the page does not say that the public address is not asked: $(tui_screen)"
+	tui_has 'does not ask for the public address' || fail "the page does not say that the public address is not asked: $(tui_screen)"
 	tui_area overview
 	ta_want_domain=$ta_other ta_want_text='DNS elsewhere'
 	tui_wait "the line of $ta_other with '$ta_want_text' on the Overview" 10 ta_ready
@@ -1524,9 +1559,16 @@ tsw_row_has() {
 	tui_screen | grep -F -- 'Test tool' | grep -qF -- "$1"
 }
 
+# tsw_offer_release puts an invented release $1 into the releases fake, enough to be listed and not to be installed.
+tsw_offer_release() {
+	docker exec "${prefix:-}-releases" sh -c "mkdir -p /srv/releases/$1 && cd /srv/releases/$1 &&
+		touch qhost_$1_linux_$(host_arch).tar.gz checksums.txt $signature_asset" || fail "cannot offer the release $1"
+}
+
 # scenario_tui_software proves the main point Software with the test recipe: the list shows it as missing, I opens
-# the form of its settings, F2 the question with the settings and the commands, y runs the install through the root
-# hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again. The token,
+# the form of its settings, ctrl+s the question with the settings and the commands, y runs the install through the root
+# hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again.
+# With a newer release both the command line and the interface name it before they install. The token,
 # a secret, stays empty, since it needs the vault.
 scenario_tui_software() {
 	tui_log=$work/tui-software-screens.log
@@ -1541,11 +1583,11 @@ scenario_tui_software() {
 	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
 	tui_wait missing 10 tsw_row_has
 
-	step 'I opens the settings, F2 asks with the settings and the commands, y installs the package'
+	step 'I opens the settings, ctrl+s asks with the settings and the commands, y installs the package'
 	tui_send I
 	tui_wait 'Settings of Test tool' 10
 	tui_has 'Greeting' || fail "the form lacks the greeting: $(tui_screen)"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Install Test tool?' 10
 	tui_has 'greeting=hello' || fail "the question does not show the greeting: $(tui_screen)"
 	tui_has 'mode=quiet' || fail "the question does not show the mode: $(tui_screen)"
@@ -1567,6 +1609,27 @@ scenario_tui_software() {
 	[ -z "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is still installed after the removal of the interface"
 	[ "$(software_status)" = missing ] || fail "software list shows $(software_status) after the removal of the interface, want missing"
 	tn_stop
+
+	step 'with a newer release the command line names it and the interface asks first; install anyway installs'
+	tsw_offer_release v9.0.0
+	out=$(as_admin 'sudo qhost software install test-tool 2>&1 || true')
+	printf '%s' "$out" | grep -q 'hint: qhost v9.0.0 is available' || fail "software install does not name the newer release: $out"
+	tn_start
+	tui_area software
+	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
+	tui_send I
+	tui_wait 'Settings of Test tool' 10
+	tui_send C-s
+	tui_wait 'Install Test tool?' 10
+	tui_send y
+	tui_wait 'Qatlas Host v9.0.0 is available' 15
+	tui_send i
+	tui_wait 'Done: Install Test tool?' 60
+	tui_send Enter
+	[ -n "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is not installed after install anyway"
+	tn_stop
+	docker exec "${prefix:-}-releases" rm -rf /srv/releases/v9.0.0 || fail 'cannot take the invented release back'
+	as_admin 'sudo qhost software remove test-tool --confirm 2>&1' >/dev/null || fail 'cannot remove the test recipe'
 
 	docker exec "$host" sh -c 'rm -f /etc/qhost/recipes.json /etc/default/qhost-test-tool'
 	packages_reset_updates || fail 'cannot reset the package source'
@@ -1610,11 +1673,12 @@ scenario_tui_netbird() {
 		docker exec "$host" test ! -e "$nb_module" || fail "the recipe wrote $nb_module on the host $host_os"
 	fi
 
-	step 'the Network area says that the host is not connected and names the command that gives the setup key'
+	step 'the Network area says that the host is not connected and names where to give the setup key'
 	tn_start
 	tui_area network
 	tui_wait 'not connected' 15
-	tui_wait 'sudo qhost software configure netbird --secrets-stdin' 5
+	tui_screen | sed 's/│//g' | tr '\n' ' ' | tr -s ' ' | grep -qF 'Software > Recipes' ||
+		fail "the page does not name where to give the key: $(tui_screen)"
 	tui_has 'https://api.netbird.io' || fail "the page does not name the management server: $(tui_screen)"
 	tn_stop
 

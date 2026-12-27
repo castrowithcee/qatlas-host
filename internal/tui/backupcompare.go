@@ -236,12 +236,12 @@ func (m *Model) missingText(english string) string {
 
 var (
 	otherFirewallTool   = regexp.MustCompile(`^the old server used (.+) and this one uses (.+), so its open ports come over with the firewall that is on here, the SSH port of this server stays open, and it comes last with a time limit$`)
-	fixedFirewallTool   = regexp.MustCompile(`^the old server used (.+) and this one uses (.+), which qhost does not change, so no port is opened$`)
+	fixedFirewallTool   = regexp.MustCompile(`^the old server used (.+) and this one uses (.+), which Qatlas Host does not change, so no port is opened$`)
 	packageOtherDistro  = regexp.MustCompile(`^the old server ran (.+) and this one runs (.+), so names, sources and files do not fit$`)
-	packageOtherVersion = regexp.MustCompile(`^the old server ran version (.+) and this one runs (.+), so packages may not fit; choose by hand$`)
+	packageOtherVersion = regexp.MustCompile(`^the old server ran version (.+) and this one runs (.+), so packages may not fit: choose by hand$`)
 )
 
-const noDescriptionSuffix = "; the snapshot has no description, so it is not known whether this fits"
+const noDescriptionSuffix = ". The snapshot has no description, so it is not known whether this fits"
 
 // planReason is the reason of a part in the language of the interface. German knows the reasons of the plan; one it
 // does not know, as after a newer comparison, stays English.
@@ -252,7 +252,7 @@ func (m *Model) planReason(english string) string {
 	base, hadSuffix := strings.CutSuffix(english, noDescriptionSuffix)
 	reason := m.reasonWords(base)
 	if hadSuffix {
-		reason += "; der Stand hat keine Beschreibung, daher ist nicht bekannt, ob das passt"
+		reason += ". Der Stand hat keine Beschreibung, daher ist nicht bekannt, ob das passt"
 	}
 	return reason
 }

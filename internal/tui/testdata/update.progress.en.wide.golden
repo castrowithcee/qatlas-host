@@ -1,7 +1,8 @@
-◆ qhost                                                             ⠋ Update 1/2: demo-stack 0:00 +1  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                   ⠋ Update 1/2: demo-stack 0:00 +1
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ search • log • follow • wrap lines • timestamps • menu • reload • quit • close                          actions • help 
   Update of 2 stacks                                                                                         running 1/2
                                                                                                                         
   demo-stack  running                                                                                                   
@@ -21,6 +22,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 1-6 of 6
-[ enter log ] [ / search ] [ L follow ] [ w wrap lines ] [ t timestamps ] [ esc close ] [ m menu ] [ R reload ]         
-[ q quit ] [ ? help ] [ k actions ]                                                                           ↑/↓ scroll
+                                                                                                                        
+[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]                                         lines 1-6 of 6

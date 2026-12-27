@@ -28,12 +28,12 @@ var notes = map[noteKey]Note{
 		DE: "SSH beim Hochfahren abzuschalten sperrt dich nach dem nächsten Neustart aus: Niemand kann sich per SSH verbinden, bis es an der Konsole wieder eingeschaltet wird.",
 	},
 	{"docker.service", VerbStop}: {
-		EN: "Stopping Docker stops all containers. docker.socket starts the Docker daemon again at the next access, and the deploy service of qhost fails until then.",
-		DE: "Stoppen von Docker stoppt alle Container. docker.socket startet den Docker-Dienst beim nächsten Zugriff wieder, und der Deploy-Dienst von qhost schlägt bis dahin fehl.",
+		EN: "Stopping Docker stops all containers. docker.socket starts the Docker daemon again at the next access, and the deploy service of Qatlas Host fails until then.",
+		DE: "Stoppen von Docker stoppt alle Container. docker.socket startet den Docker-Dienst beim nächsten Zugriff wieder, und der Deploy-Dienst von Qatlas Host schlägt bis dahin fehl.",
 	},
 	{"docker.service", VerbDisable}: {
-		EN: "Turning Docker off at boot leaves Docker and all containers off after the next restart, and the deploy service of qhost fails until Docker is turned on again.",
-		DE: "Docker beim Hochfahren abzuschalten lässt Docker und alle Container nach dem nächsten Neustart aus, und der Deploy-Dienst von qhost schlägt fehl, bis Docker wieder eingeschaltet wird.",
+		EN: "Turning Docker off at boot leaves Docker and all containers off after the next restart, and the deploy service of Qatlas Host fails until Docker is turned on again.",
+		DE: "Docker beim Hochfahren abzuschalten lässt Docker und alle Container nach dem nächsten Neustart aus, und der Deploy-Dienst von Qatlas Host schlägt fehl, bis Docker wieder eingeschaltet wird.",
 	},
 }
 

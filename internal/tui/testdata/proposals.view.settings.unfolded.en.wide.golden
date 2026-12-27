@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ approve • reject • hide content • menu • reload • quit • back                                           actions • help 
   stack settings                                                                                                  p-0011
                                                                                                                         
   from       ana (1001)                                                                                                 
@@ -35,6 +36,5 @@
     !! backup.command[0]: "sh"                                                                                          
     !! backup.command[1]: "-c"                                                                                          
     !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
-    https://backup.example.test/upload/end-of-the-command"                                                              
-[ y approve ] [ x reject ] [ esc back ] [ space hide content ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]            
-[ k actions ]                                                                                          ↑/↓ scroll  34/39
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   33/39

@@ -17,7 +17,7 @@ const (
 	wayUpdates    = "Host > Updates"
 	wayRecipes    = "Software > Recipes, recipe fail2ban"
 	wayAllRecipes = "Software > Recipes"
-	wayAreas      = "Platform > Areas, or sudo qhost area on|off <area>"
+	wayAreas      = "Settings > Areas, or sudo qhost area on|off <area>"
 )
 
 var stepWays = map[Step]string{StepPort: wayPort, StepFirewall: wayFirewall, StepContainers: wayFirewall,

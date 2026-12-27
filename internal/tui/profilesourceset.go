@@ -53,13 +53,14 @@ func (m *Model) askSourceProbe(flow *profileSourceFlow) {
 
 func (m *Model) sourceProbed(flow *profileSourceFlow, r sudoRun) tea.Cmd {
 	if !r.decode(&flow.probe) || flow.probe.Fingerprint == "" {
-		m.failure = m.text.Lookup(kittui.TextError, r.problem)
+		m.failAs("profile.source", r.problem)
 		return nil
 	}
 	if flow.probe.Changed {
 		m.sourceHostKeyChanged(flow)
 		return nil
 	}
+	m.msgs.Settle("profile.source")
 	m.askSourceSet(flow)
 	return nil
 }
@@ -128,13 +129,13 @@ func (m *Model) sourceSet(r sudoRun, remote bool) tea.Cmd {
 	t := m.text
 	var res profileSourceAnswer
 	if !r.decode(&res) || !res.Set {
-		m.failure = t.Lookup(kittui.TextError, r.problem)
+		m.failAs("profile.source", r.problem)
 		return nil
 	}
 	if remote {
 		m.tell(textTitleProfileSource, t.Lookup(textDoneSourceSet), []string{t.Lookup(textDoneSourceKey)})
 	} else {
-		m.result = t.Lookup(textDoneSourceSetFolder)
+		m.done(t.Lookup(textDoneSourceSetFolder))
 	}
 	return m.loadPage(true)
 }
@@ -146,10 +147,10 @@ func (m *Model) askSourceRemove() {
 		done: func(r sudoRun) tea.Cmd {
 			var res profileSourceAnswer
 			if !r.decode(&res) {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("profile.source", r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textDoneSourceRemoved)
+			m.done(t.Lookup(textDoneSourceRemoved))
 			return m.loadPage(true)
 		}})
 }
@@ -165,13 +166,13 @@ func (m *Model) askSourceFetch() {
 		var res profileSourceAnswer
 		// A source that cannot be read ends the command with a failure but still prints its state with the error.
 		if !r.decode(&res) {
-			m.failure = t.Lookup(kittui.TextError, r.problem)
+			m.failAs("profile.source", r.problem)
 			return nil
 		}
 		if res.Error != "" {
 			m.tell(textTitleProfileSource, t.Lookup(textSourceFetchFailed), []string{kittui.Escape(res.Error)})
 		} else {
-			m.result = t.Lookup(textDoneSourceFetched, short(res.Commit))
+			m.done(t.Lookup(textDoneSourceFetched, short(res.Commit)))
 		}
 		return m.loadPage(true)
 	}

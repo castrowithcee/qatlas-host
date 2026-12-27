@@ -8,7 +8,7 @@ screens: ["title:title.vpnmoveexport", "title:title.vpnmoveimport"]
 
 The hub moves to another host without touching a single member or device: they find it by its DNS name and keep their configuration. The moving package carries what makes the new hub the same hub: the private key, the network, the port, the DNS name and every host and device with its internet setting.
 
-**On the old hub**, {vpnmove} (move hub) opens the form. It asks for a new file, such as `/home/you/hub-move.pkg`, and a password of at least 12 characters, twice, without echo. Each wrong entry is refused at its field. The question shows the commands, and only `y` runs them with sudo. qhost reads the private key as root and encrypts the package with your password (PBKDF2 with SHA-256, then AES-256-GCM). The file is new, belongs to you and has mode 0600; qhost never writes over a file. Nothing changes on this host, and the hub keeps running.
+**On the old hub**, {vpnmove} (move hub) opens the form. It asks for a new file, such as `/home/you/hub-move.pkg`, and a password of at least 12 characters, twice, without echo. Each wrong entry is refused at its field. The question shows the commands, and only `y` runs them with sudo. qhost reads the private key as root and encrypts the package with your password (PBKDF2 with SHA-256, then AES-256-GCM). The file is new, belongs to you and has mode 0600; Qatlas Host never writes over a file. Nothing changes on this host, and the hub keeps running.
 
 The package holds the private key of the hub, so whoever has the file and the password can run the hub. Keep them apart and delete the file once the move is done. The password and the package appear in no text, log or journal. An agent cannot propose the move.
 

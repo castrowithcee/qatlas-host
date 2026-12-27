@@ -373,9 +373,7 @@ func (c *collector) stacks(st *control.StatusResult, statusErr error) Part {
 		if s.Paused != nil {
 			b.WriteString("  paused after a failed rollback\n")
 		}
-		if s.Stopped != nil {
-			b.WriteString("  stopped\n")
-		}
+		b.WriteString(stops(s))
 		if s.Failure != nil {
 			fmt.Fprintf(&b, "  container failure: %s %s\n", s.Failure.Kind, s.Failure.Container)
 		}

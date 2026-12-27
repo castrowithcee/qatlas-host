@@ -7,9 +7,9 @@
 # network, from the local package source (lib/packages.sh), and so do a package recipe and the container recipe Caddy,
 # whose answer names the ports. The firewall is the same before and after. A configure with a setting runs directly, and
 # one after a file of Caddy was changed by hand fails with changed-by-hand and leaves the file. It runs on Debian and on
-# the Rocky Linux hosts.
+# the Rocky Linux hosts. A profile sent directly follows in control-profile-orders.sh.
 # Needs install: the host and deploy service, the release with the recipes; the helpers of the sections control,
-# control-orders and software.
+# control-orders, profiles and software.
 # Leaves the host as before: no station, permission, proposal left open, recipe, stack or source of the section.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -128,6 +128,9 @@ scenario_control_software() {
 	docker exec "$host" mv /root/e2e-caddyfile "$sw_file" || fail 'cannot put the file back'
 	software_apply remove caddy >/dev/null
 	software_apply remove "$sw_tool" >/dev/null
+
+	scenario_control_profile_orders
+
 	docker exec "$host" docker compose -p caddy down --remove-orphans >/dev/null 2>&1 || true
 	docker exec "$host" docker network rm qhost-proxy-caddy >/dev/null 2>&1 || true
 	qd --output json source remove /srv/qhost/stacks --yes >/dev/null 2>&1 || true

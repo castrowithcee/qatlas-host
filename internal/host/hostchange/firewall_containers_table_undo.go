@@ -31,6 +31,9 @@ func (h FirewallHost) inverseTable(st containerState) (Plan, error) {
 		"firewalld is not reloaded. Ports that containers publish can then be reached past the zones of firewalld again, as before.",
 		hostfirewall.ContainerUnit, hostfirewall.ContainerTableName, hostfirewall.ContainerTableFile, hostfirewall.DockerPortReason,
 		hostfirewall.ReasonsFile)
+	if st.Table.Cut {
+		return Plan{Sentence: sentence, Commands: restore, Check: u.check}, nil
+	}
 	return Plan{
 		Sentence: sentence,
 		Commands: restore,

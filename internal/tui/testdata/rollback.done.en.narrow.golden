@@ -1,13 +1,12 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  Stacks Changes(Runs)Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+                                         actions • help 
   STACK        STARTED      RESULT           TRIGGER    
-  ──────────────────────────────────────────────────    
-  web-shop     10-30 15:00  running          manual     
-> ╔═ Done ═══════════════════════════════════════════╗  
+  ╔═ Done ═══════════════════════════════════════ × ═╗  
   ║ Stack demo-stack is back on the versions before  ║  
-  ║ the update run 20261030T140200Z-0000000c.        ║  
+> ║ the update run 20261030T140200Z-0000000c.        ║  
   ║                                                  ║  
   ║ Versions: APP_VERSION 2.0.0 -> 1.9.0             ║  
   ║ The stack is pinned on these versions: the       ║  
@@ -15,10 +14,11 @@
   ║ webhooks leave it alone. Release it with unpin   ║  
   ║ in Stacks.                                       ║  
   ║                                                  ║  
-  ║ [ enter close ]                                  ║  
-  ║ n/esc/enter close                                ║  
+  ║                                        > close < ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
-[ ? help ] [ k actions ]                             2/7
+                                                        
+                                                        
+                                                        

@@ -1,7 +1,8 @@
-◆ qhost                                                      ⠋ Run web-shop 0:42  ● Deploy demo-stack: succeeded  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                ⠋ Run web-shop 0:42  ● Deploy demo-stack: succeeded
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close • show log                                                                                        actions • help 
   deploy finished: 1 ok, 0 failed                                                                                       
                                                                                                                         
   demo-stack  ok                                                                                                        
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ l show log ] [ ? help ] [ k actions ]                                                 ↑/↓ scroll

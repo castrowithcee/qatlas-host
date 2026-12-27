@@ -1,24 +1,24 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
-  ▸Übersicht Update-Regeln Backup Compose Prüfung       
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (╔═ Versionen übernehmen ═══════════════════════ × ═╗  
+  ║ ⚠ Die Image-Versionen von demo-stack auf die     ║  
+──║   setzen, die mail-relay betreibt?               ║──
+  ║                                                  ║e 
+  ║ Der Stack wird gestoppt, gesichert, wenn er      ║  
+  ║ Backup-Regeln hat, seine .env bekommt die neuen  ║  
+  ║ Versionen in einem Commit, der gepusht wird, und ║  
+  ║ der Stack startet und wird geprüft. Ein          ║  
+  ║ fehlschlagender Lauf wird zurückgenommen.        ║  
+  ║ Gesetzt werden nur die Images, die beide Stacks  ║  
+╭─║ betreiben.                                       ║─╮
+│ ║ Quelle mail-relay bei Commit 89abcdef0123:       ║ │
+│ ║ letzter Lauf erfolgreich, gesund.                ║ │
+╰─║ Die Fingerabdrücke der Images werden nicht       ║─╯
+╭─║ verglichen (Einstellung promote.compare_images   ║─╮
+│ ║ ist aus).                                        ║ │
+│ ║ APP_VERSION: 1.4.2 -> 1.5.0                      ║ │
+╰─║                                                  ║─╯
+╭─║                 > abbrechen <  [ ja, ausführen ] ║─╮
+│ ╚══════════════════════════════════════════════════╝ │
 ────────────────────────────────────────────────────────
-  ⚠ Die Image-Versionen von demo-stack auf die setzen,  
-    die mail-relay betreibt?                            
-                                                        
-  Der Stack wird gestoppt, gesichert, wenn er Backup-   
-  Regeln hat, seine .env bekommt die neuen Versionen in 
-  einem Commit, der gepusht wird, und der Stack startet 
-  und wird geprüft. Ein fehlschlagender Lauf wird       
-  zurückgenommen. Gesetzt werden nur die Images, die    
-  beide Stacks betreiben.                               
-  Quelle mail-relay bei Commit 89abcdef0123: letzter    
-  Lauf erfolgreich, gesund.                             
-  Die Fingerabdrücke der Images werden nicht verglichen 
-  (Einstellung promote.compare_images ist aus).         
-  APP_VERSION: 1.4.2 -> 1.5.0                           
-                                                        
-                                                        
-                                                        
-[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ k Aktionen ]                                          
+                                                   16/74

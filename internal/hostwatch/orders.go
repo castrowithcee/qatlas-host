@@ -60,19 +60,42 @@ func (w *Watch) SendOrder(p pairings.Pairing, a control.ControlOrderArgs) (contr
 	if err != nil {
 		return none, err
 	}
-	keys, err := w.keys()
+	keys, signed, err := w.sign(p, a.Number, action, args)
 	if err != nil {
 		return none, err
 	}
+	res, err := stationquery.SendOrder(w.ctx, p, keys, a.Number, signed)
+	return res, orderError(p, err, "the order")
+}
+
+// SendProfileOrder signs the order that gives layer of the host of p the profile text, and sends both once.
+func (w *Watch) SendProfileOrder(p pairings.Pairing, number, layer, text string) (control.StationOrderResult, error) {
+	var none control.StationOrderResult
+	if !orderNumber.MatchString(number) {
+		return none, control.NewError(control.CodeInvalid, "this is not the number of an order")
+	}
+	keys, signed, err := w.sign(p, number, control.ActionStationProfile, control.StationProfileOrderArgs(layer, text))
+	if err != nil {
+		return none, err
+	}
+	res, err := stationquery.SendProfileOrder(w.ctx, p, keys, number, signed, text)
+	return res, orderError(p, err, "the order")
+}
+
+// sign makes the order number for the host of p and no other.
+func (w *Watch) sign(p pairings.Pairing, number, action string, args []string) (pairings.Keys, []byte, error) {
+	keys, err := w.keys()
+	if err != nil {
+		return keys, nil, err
+	}
 	order := stationorder.New(p.HostKeyFingerprint, p.ID, action, args, time.Now())
-	order.Number = a.Number
+	order.Number = number
 	signed, err := stationorder.Sign(keys.Find(p.KeyFingerprint), order)
 	if err != nil {
 		w.Log.Warn("an order cannot be signed", "error", err.Error())
-		return none, control.NewError(control.CodeInternal, "the order cannot be signed with the key this host holds of this station; nothing was sent")
+		return keys, nil, control.NewError(control.CodeInternal, "the order cannot be signed with the key this host holds of this station; nothing was sent")
 	}
-	res, err := stationquery.SendOrder(w.ctx, p, keys, order.Number, signed)
-	return res, orderError(p, err, "the order")
+	return keys, signed, nil
 }
 
 // OrderStatus asks the host of p how the order number of this station stands.

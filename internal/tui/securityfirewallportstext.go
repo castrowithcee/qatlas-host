@@ -33,7 +33,7 @@ const (
 func firewallPortsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFwWhy:          "why: %s",
-		textFwCannotChange: "qhost opens and closes ports only in ufw or firewalld, and only where it leads the firewall. Here it does not, so this page only reads.",
+		textFwCannotChange: "Qatlas Host opens and closes ports only in ufw or firewalld, and only where it leads the firewall. Here it does not, so this page only reads.",
 		textKeyFwOpen:      "open port",
 		textKeyFwClose:     "close port",
 		textTitleFwOpen:    "Open a port",
@@ -43,8 +43,8 @@ func firewallPortsEnglish() map[kittui.TextID]string {
 		textLeadFwClose: "This deletes the ufw rule that lets everyone reach the port. The port of the SSH server is never closed.",
 		textLeadFwOpenFirewalld: "This adds the port to the default zone of the firewall (firewalld), in the running firewall and in its permanent " +
 			"configuration, so that everyone on the internet can reach it, also after a restart. Whatever listens on it becomes reachable. " +
-			"firewalld keeps no comment per rule, so qhost saves the reason in /etc/qhost/port-reasons.json, where anyone who reads the firewall " +
-			"with qhost later sees why the port is open.",
+			"firewalld keeps no comment per rule, so Qatlas Host saves the reason in /etc/qhost/port-reasons.json, where anyone who reads the firewall " +
+			"with Qatlas Host later sees why the port is open.",
 		textLeadFwCloseFirewalld: "This removes the port from the default zone of firewalld, in the running firewall and in its permanent configuration, " +
 			"and its reason from /etc/qhost/port-reasons.json. A service of the zone such as ssh stays as it is. The port of the SSH server is never closed.",
 		textFieldFwPort:   "Port",
@@ -66,7 +66,7 @@ func firewallPortsEnglish() map[kittui.TextID]string {
 func firewallPortsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFwWhy:          "Grund: %s",
-		textFwCannotChange: "qhost öffnet und schließt Ports nur in ufw oder firewalld und nur, wo es die Firewall führt. Hier ist das nicht der Fall, darum liest diese Seite nur.",
+		textFwCannotChange: "Qatlas Host öffnet und schließt Ports nur in ufw oder firewalld und nur, wo es die Firewall führt. Hier ist das nicht der Fall, darum liest diese Seite nur.",
 		textKeyFwOpen:      "Port öffnen",
 		textKeyFwClose:     "Port schließen",
 		textTitleFwOpen:    "Port öffnen",
@@ -76,8 +76,8 @@ func firewallPortsGerman() map[kittui.TextID]string {
 		textLeadFwClose: "Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port des SSH-Servers wird nie geschlossen.",
 		textLeadFwOpenFirewalld: "Das fügt den Port der Standardzone der Firewall (firewalld) hinzu, in der laufenden Firewall und in ihrer dauerhaften " +
 			"Konfiguration, so dass jeder im Internet ihn erreicht, auch nach einem Neustart. Was dort lauscht, wird erreichbar. " +
-			"firewalld kennt keinen Kommentar je Regel, darum speichert qhost den Grund in /etc/qhost/port-reasons.json, wo jeder, der die Firewall " +
-			"später mit qhost liest, sieht, warum der Port offen ist.",
+			"firewalld kennt keinen Kommentar je Regel, darum speichert Qatlas Host den Grund in /etc/qhost/port-reasons.json, wo jeder, der die Firewall " +
+			"später mit Qatlas Host liest, sieht, warum der Port offen ist.",
 		textLeadFwCloseFirewalld: "Das entfernt den Port aus der Standardzone von firewalld, in der laufenden Firewall und in ihrer dauerhaften Konfiguration, " +
 			"und seinen Grund aus /etc/qhost/port-reasons.json. Ein Dienst der Zone wie ssh bleibt, wie er ist. Der Port des SSH-Servers wird nie geschlossen.",
 		textFieldFwPort:   "Port",

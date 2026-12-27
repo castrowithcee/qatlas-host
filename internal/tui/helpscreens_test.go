@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	tea "charm.land/bubbletea/v2"
+
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
@@ -103,6 +105,29 @@ func TestF9OpensTheHelpOverAFormAndKeepsTheInput(t *testing.T) {
 
 func headerLine(m *Model) string { return strings.SplitN(m.render(), "\n", 2)[0] }
 
+// shown is the text of the screen on one line and after it that of a standing toast, which wraps on the screen.
+func shown(m *Model) string { return flat(m.render()) + " " + m.msgs.Toast().Text }
+
+// tall gives the terminal room for a whole page.
+func tall(m *Model) { m.Update(tea.WindowSizeMsg{Width: m.width, Height: 90}) }
+
+// offers checks that the screen offers the actions of labels, in the action bar or, where that has no room, in the
+// action overview.
+func offers(t *testing.T, m *Model, labels ...string) {
+	t.Helper()
+	for _, want := range labels {
+		if !slices.ContainsFunc(m.footerHints(), func(h kittui.Hint) bool { return m.text.Lookup(h.Label) == want }) {
+			t.Errorf("the screen does not offer %q:\n%s", want, m.render())
+		}
+	}
+}
+
+// barText is the action bar at the top: the line above the content.
+func barText(m *Model) string {
+	room := m.frame().Workspace(m.frameSpec())
+	return strings.Split(m.render(), "\n")[room.Y-1]
+}
+
 // footerText are the lines of the footer, up to two.
 func footerText(m *Model) string {
 	spec := m.frameSpec()
@@ -117,25 +142,15 @@ func footerLine(m *Model) string {
 	return lines[len(lines)-1]
 }
 
-func TestFooterNamesF9InATextFieldAndQuestionMarkElsewhere(t *testing.T) {
-	m := newSettingsModel(t, settingsBackend())
-	send(m, toFolders...)
-	if f := footerLine(m); !strings.Contains(f, "? help") {
-		t.Errorf("footer outside a form: %q", f)
-	}
-	send(m, "n")
-	if f := footerLine(m); !strings.Contains(f, "F9 help") || strings.Contains(f, "? help") {
-		t.Errorf("footer in a text field: %q", f)
-	}
-	m = newSettingsModel(t, settingsBackend())
-	send(m, toUpdateForm...)
-	if f := footerLine(m); !strings.Contains(f, "? help") {
-		t.Errorf("footer on a choice field: %q", f)
-	}
-	m = newActionModel(t, demoBackend())
-	send(m, "a")
-	if f := footerLine(m); !strings.Contains(f, "? help") {
-		t.Errorf("footer in a dialog: %q", f)
+func TestTheActionBarOpensTheHelpFromEveryPart(t *testing.T) {
+	for name, keys := range map[string][]string{"list": toFolders, "text field": seq(toFolders, keys("n")), "choice field": toUpdateForm} {
+		m := newSettingsModel(t, settingsBackend())
+		m.mouseOn = true
+		send(m, keys...)
+		clickOn(t, m, " help ")
+		if !m.helpOpen {
+			t.Errorf("%s: a click on the help opened nothing: %q", name, barText(m))
+		}
 	}
 }
 
@@ -172,7 +187,7 @@ func TestQuestionMarkInADialogInputTypesAndFooterNamesF9(t *testing.T) {
 	if m.helpOpen || d.Value() != "?" {
 		t.Fatalf("help %v, input %q", m.helpOpen, d.Value())
 	}
-	if f := footerLine(m); !strings.Contains(f, "F9 help") {
-		t.Errorf("footer over a dialog input: %q", f)
+	if f := barText(m); !strings.Contains(f, "help") {
+		t.Errorf("bar over a dialog input: %q", f)
 	}
 }

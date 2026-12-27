@@ -1,15 +1,16 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-> Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+> Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ previous page • next page • address • menu • reload • quit • back                                       actions • help 
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────── running ─╮
 │ Hooks: 1                                                                                                             │
 │ The address is not local and the receiver speaks plain HTTP: a reverse proxy should provide HTTPS.                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
-          ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Address │ 0.0.0.0:8480                                                                                               │
-          ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+   Address │ 0.0.0.0:8480                                                                                             │ 
+           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -19,6 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ← previous page ] [ → next page ] [ e address ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]            
-[ k actions ]                                                                                                           
+                                                                                                                        
+                                                                                                  [ discard ]  [ save ] 

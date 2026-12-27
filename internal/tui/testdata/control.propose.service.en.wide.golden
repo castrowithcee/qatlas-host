@@ -1,17 +1,18 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ discard                                                                                                 actions • help 
   Propose to restart a service                                                                                          
                                                                                                                         
 Proposes to restart one service: it stops and starts again when an administrator of the host applies the proposal.      
                                                                                                                         
-                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Service           ║ _                                                                                                ║
-                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Service           ║ _                                                                                               ║ 
+                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                     The full name of the service, such as nginx.service. It does not restart the host.                  
-                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Reason (optional) │ empty                                                                                            │
-                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Reason (optional) │ empty                                                                                           │ 
+                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -26,5 +27,4 @@ Proposes to restart one service: it stops and starts again when an administrator
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]                            tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

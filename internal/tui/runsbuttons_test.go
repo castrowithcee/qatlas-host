@@ -27,7 +27,7 @@ func TestRunsActionsOfferOnlyWhatTheMarkedRowAllows(t *testing.T) {
 		t.Fatalf("actions on an update run: %q", got)
 	}
 	screen := m.render()
-	for _, want := range []string{"[ B back to before update ]", "[ l service log ]", "[ f "} {
+	for _, want := range []string{" back to before update ", " service log ", " this stack "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("missing %q\n%s", want, screen)
 		}
@@ -38,11 +38,11 @@ func TestRunsActionsClickRunsTheKeyAction(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
 	send(m, "go:runs", "down")
-	clickOn(t, m, "[ B back to before update ]")
+	clickOn(t, m, " back to before update ")
 	contains(t, m, "Back to the state before", updateRun)
 	send(m, "esc")
 	m.render()
-	clickOn(t, m, "[ l service log ]")
+	clickOn(t, m, " service log ")
 	if !m.clogShown() || !m.clog.service {
 		t.Fatal("a click on the service log did not open it")
 	}
@@ -58,7 +58,7 @@ func TestRunsActionsOfTheOpenLogIsSave(t *testing.T) {
 	if got := strings.Join(runsButtonIDs(m), " "); got != "savelog" {
 		t.Fatalf("actions in the log: %q", got)
 	}
-	contains(t, m, "[ A save log ]")
+	contains(t, m, " save log ")
 	send(m, "esc", "l")
 	if got := runsButtonIDs(m); len(got) != 0 {
 		t.Fatalf("actions over the service log: %v", got)
@@ -66,14 +66,14 @@ func TestRunsActionsOfTheOpenLogIsSave(t *testing.T) {
 }
 
 func TestRunsFooterGivesWayOnANarrowWidth(t *testing.T) {
-	m := newTestModel(t, i18n.English, returnBackend(), 40, 24)
+	m := newTestModel(t, i18n.English, returnBackend(), 48, 24)
 	send(m, "go:runs", "down")
 	screen := m.render()
-	if !strings.Contains(screen, "[ B back to before update ]") || strings.Contains(screen, "[ v ") {
+	if !strings.Contains(screen, " back to before update ") || strings.Contains(screen, " service log ") {
 		t.Fatalf("the narrow footer keeps the first action and cuts the rest\n%s", screen)
 	}
-	// The footer has no room for the cut action; the action overview lists it.
-	if f := footerText(m); !strings.Contains(f, "k actions") {
+	// The action bar has no room for the cut action; the action overview lists it.
+	if f := barText(m); !strings.Contains(f, "actions") {
 		t.Fatalf("the footer lost the keys hint\n%s", f)
 	}
 	send(m, "k", "/", "s", "e", "r", "v", "i", "c", "e")

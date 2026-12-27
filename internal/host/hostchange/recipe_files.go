@@ -153,8 +153,9 @@ func (f *recipeFiles) writePart(r recipe.RenderedFile, fresh bool) (recipePart, 
 		c.Secret = input
 		return []Command{c}, err
 	}
-	plan.Capture = func(context.Context) (json.RawMessage, error) {
+	plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
 		file.state.Wrote = sha256Hex(file.next)
+		file.state.writes(ctx, file.next)
 		return json.Marshal(file.state)
 	}
 	plan.Seal = func(context.Context) (json.RawMessage, error) {

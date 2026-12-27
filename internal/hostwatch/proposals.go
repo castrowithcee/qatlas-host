@@ -12,16 +12,25 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationquery"
 )
 
-// Coupled returns the pairing of the host called name, as control.HostEntry.Name, when this station may propose there.
-// With another role the pairing comes with the error, so the caller can still name it.
-func (w *Watch) Coupled(name string) (pairings.Pairing, error) {
+// Pairings returns every pairing, for a command that contacts the hosts: with the purpose area control off it is refused.
+func (w *Watch) Pairings() ([]pairings.Pairing, error) {
 	if !w.AreaOn() {
-		return pairings.Pairing{}, errAreaOff()
+		return nil, errAreaOff()
 	}
 	list, err := w.list()
 	if err != nil {
 		w.Log.Warn("the list of pairings cannot be read", "error", err.Error())
-		return pairings.Pairing{}, control.NewError(control.CodeInternal, "the list of pairings cannot be read")
+		return nil, control.NewError(control.CodeInternal, "the list of pairings cannot be read")
+	}
+	return list, nil
+}
+
+// Coupled returns the pairing of the host called name, as control.HostEntry.Name, when this station may propose there.
+// With another role the pairing comes with the error, so the caller can still name it.
+func (w *Watch) Coupled(name string) (pairings.Pairing, error) {
+	list, err := w.Pairings()
+	if err != nil {
+		return pairings.Pairing{}, err
 	}
 	i := slices.IndexFunc(list, func(p pairings.Pairing) bool { return stationquery.Name(p) == name })
 	if i < 0 {
@@ -154,6 +163,9 @@ func proposalError(p pairings.Pairing, err error, what string) error {
 		code, text = control.CodeHostKeyMismatch, "the host key of "+name+" is not the one of the pairing; nothing was sent"
 	case stationquery.ReasonRejected:
 		code, text = control.CodeCoupledRejected, name+" does not accept the key of this host any more; nothing was sent"
+		if p.Waiting() {
+			code, text = control.CodeCoupledWaiting, name+" has not admitted this control station yet; nothing was sent"
+		}
 	case stationquery.ReasonTimeout:
 		code, text = control.CodeCoupledTimeout, name+" did not answer in time"
 	case stationquery.ReasonInvalidAnswer:

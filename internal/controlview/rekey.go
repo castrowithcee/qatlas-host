@@ -73,8 +73,9 @@ func (m *View) rekeyReason(reason string) (cause, next string) {
 		"no-connection": {textRkWhyNoConn, textRkNextAgain}, "timeout": {textRkWhyTimeout, textRkNextAgain},
 		"invalid-answer": {textRkWhyInvalid, textRkNextAgain}, "host-key": {textRkWhyHostKey, textRkNextHostKey},
 		"rejected": {textRkWhyReject, textRkNextCouple}, "unclear": {textRkWhyUnclear, textRkNextAgain},
-		"not-saved": {textRkWhyNotSaved, textRkNextNotSaved},
-		"refused":   {textRkWhyRefused, textRkNextRefused},
+		control.HostWaiting: {textRkWhyWaiting, textRkNextWaiting},
+		"not-saved":         {textRkWhyNotSaved, textRkNextNotSaved},
+		"refused":           {textRkWhyRefused, textRkNextRefused},
 	}[word]
 	if id == ([2]kittui.TextID{}) {
 		return t.Lookup(textRkWhyOther, kittui.Escape(reason)), t.Lookup(textRkNextAgain)

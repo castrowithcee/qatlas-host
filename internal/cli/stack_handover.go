@@ -222,7 +222,7 @@ func checkResolved(ctx context.Context, h control.HandoverInfo, outcome string) 
 	switch {
 	case outcome == handoverRuns && i < 0:
 		return usageFailure("the stack "+h.Stack+" is not set up on this host; nothing was changed", "If nothing of it is left here, use --outcome "+handoverGone+".")
-	case outcome == handoverRuns && res.Stacks[i].Stopped != nil:
+	case outcome == handoverRuns && (res.Stacks[i].Stopped != nil || res.Stacks[i].StoppedOutside.AsAWhole()):
 		return usageFailure("the stack "+h.Stack+" is stopped on this host; nothing was changed", "Start it with 'sudo qhost stack start "+h.Stack+"' and check it first, or remove it and use --outcome "+handoverGone+".")
 	case outcome == handoverGone && i >= 0:
 		return usageFailure("the stack "+h.Stack+" is still set up on this host, so it could run on both hosts; nothing was changed", "Remove it first with 'sudo qhost stack remove "+h.Stack+"', or use --outcome "+handoverRuns+" when it runs rightly here.")

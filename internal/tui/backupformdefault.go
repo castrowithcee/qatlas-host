@@ -110,7 +110,7 @@ func (m *Model) backupOriginText(o *control.BackupOrigin) string {
 	if o.Keep > 0 {
 		parts = append(parts, t.Lookup(textDetailKeep, o.Keep))
 	}
-	return strings.Join(parts, "; ")
+	return strings.Join(parts, ", ")
 }
 
 // listText joins values with sep, or says there are none.

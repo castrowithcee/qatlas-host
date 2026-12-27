@@ -81,7 +81,7 @@ func runSourceMoveBatch(c *cobra.Command, program *cobracli.Program, gate *cobra
 		return usageFailure("the move is blocked for "+strings.Join(blocked, "; ")+"; nothing was changed",
 			"Fix each block as 'qhost source move <folder> --into "+into+"' names it, or leave the folder out, then run the command again.")
 	}
-	return gate.Run(cobracli.Request{Question: moveBatchQuestion(previews)}, func() error {
+	return gate.Run(cobracli.Request{Question: questionWithOver(c, moveBatchQuestion(previews), len(previews))}, func() error {
 		b := &moveBatch{c: c, state: state, into: into, entries: map[string]*moveBatchEntry{}}
 		results := movebatch.Run(c.Context(), paths, b.recheck, b.move)
 		return b.report(format, results)

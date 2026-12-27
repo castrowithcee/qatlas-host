@@ -6,7 +6,7 @@ keywords: [Logs, Journal, Systemprotokoll, journalctl, Fehler, Warnungen, Dienst
 
 Das Systemprotokoll (das Journal) hält die Meldungen des Hosts und seiner Dienste. Alles darin darf nur root lesen, darum liest die Seite nichts von selbst: {reload} startet `sudo qhost logs`, und sudo fragt im Terminal nach deinem Passwort. qhost liest das Journal mit `journalctl`, höchstens die neuesten 5000 Einträge, und nie über seinen Host-Dienst. Als root gestartet, liest die Oberfläche sofort.
 
-Die Oberfläche lässt sudo das Passwort nach der Zeit ohne Eingabe vergessen, die unter Plattform > Allgemein eingestellt ist. Dann verwirft die Seite, was sie gelesen hat, und zeigt nichts aus dem Journal, bis {reload} neu liest.
+Die Oberfläche lässt sudo das Passwort nach der Zeit ohne Eingabe vergessen, die unter Einstellungen > Allgemein eingestellt ist. Dann verwirft die Seite, was sie gelesen hat, und zeigt nichts aus dem Journal, bis {reload} neu liest.
 
 Die Zusammenfassung zeigt die Fehler und Warnungen der letzten 24 Stunden, eine Zeile je Dienst: wie viele, wann zuletzt und was es bedeutet. Unter der Liste zeigt der markierte Dienst seine erste und letzte Zeit, eine Beispielmeldung und die Erklärung jedes bekannten Musters, etwa voller Speicher, volle Platte, eine Platte mit Fehlern, ein fehlgeschlagener Dienst oder ein abgestürztes Programm.
 

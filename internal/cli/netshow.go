@@ -127,12 +127,7 @@ func newNetPublicCommand(program *cobracli.Program, secrets *redact.Redactor) *c
 	return cmd
 }
 
-// netShowTimeout bounds one read with all its checks.
-const netShowTimeout = 30 * time.Second
-
 func netShowResult(ctx context.Context, f output.Format) (output.Object, error) {
-	ctx, cancel := context.WithTimeout(ctx, netShowTimeout)
-	defer cancel()
 	now := time.Now()
 	r, err := netSources().Collect(ctx)
 	if err != nil {

@@ -74,8 +74,8 @@ func TestChangesListTheFilesOfTheService(t *testing.T) {
 	}
 	// A folder without changes has no view of them.
 	send(m, "home", "N")
-	if m.shownChanges() != nil || !strings.Contains(m.notice, "has no uncommitted changes") {
-		t.Fatalf("= on a folder without changes: %q\n%s", m.notice, m.render())
+	if m.shownChanges() != nil || !strings.Contains(toldNotice(m), "has no uncommitted changes") {
+		t.Fatalf("= on a folder without changes: %q\n%s", toldNotice(m), m.render())
 	}
 }
 
@@ -99,8 +99,8 @@ func TestChangesDiffAsksForSudoWithoutRoot(t *testing.T) {
 		t.Fatalf("commands %q, want %q", got, want)
 	}
 	contains(t, m, "-APP_VERSION=1.4.2", "+APP_VERSION=1.5.0", "@@ -1 +1 @@")
-	if b.calls["sourcediff"] != 0 || strings.Contains(m.failure+m.notice+m.result, "APP_VERSION") {
-		t.Fatalf("the service was called or a message quotes the diff: %v %q", b.calls, m.failure+m.notice+m.result)
+	if b.calls["sourcediff"] != 0 || strings.Contains(toldFailure(m)+toldNotice(m)+toldResult(m), "APP_VERSION") {
+		t.Fatalf("the service was called or a message quotes the diff: %v %q", b.calls, toldFailure(m)+toldNotice(m)+toldResult(m))
 	}
 	send(m, "esc")
 	if m.sf.changes.diff != nil || m.shownChanges() == nil {
@@ -217,8 +217,8 @@ func TestDiscardAsksForEachFile(t *testing.T) {
 	if got := commandsOf(f); len(got) != 1 || !slices.Equal(got[0], want) {
 		t.Fatalf("commands %q, want %q", got, want)
 	}
-	if !strings.Contains(m.result, "Deleted the new file "+added.Path) {
-		t.Fatalf("result %q", m.result)
+	if !strings.Contains(toldResult(m), "Deleted the new file "+added.Path) {
+		t.Fatalf("result %q", toldResult(m))
 	}
 
 	rb := changesBackend()
@@ -239,12 +239,12 @@ func TestChangesOpenFromTheBrowserAndByClick(t *testing.T) {
 	m.euid, m.mouseOn = func() int { return 1000 }, true
 	fakeStackFiles(m)
 	send(m, "up", "I")
-	contains(t, m, "N changes")
+	contains(t, m, "changes")
 	clickOn(t, m, "This folder has uncommitted changes")
 	if m.shownChanges() == nil {
 		t.Fatalf("a click on the note in the browser did not open the changes:\n%s", m.render())
 	}
-	clickOn(t, m, "commit ]")
+	clickOn(t, m, " commit ")
 	containsFlat(t, m, "Commit 2 files of "+stackDir+"?")
 	send(m, "n", "esc")
 	if m.shownChanges() != nil || m.shownStackFiles() == nil {

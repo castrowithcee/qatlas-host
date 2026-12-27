@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   New user                                                                      
                                                                                 
 The user must change the initial password at the first login.                   
                                                                                 
-                   ╔═══════════════════════════════════════════════════════════╗
-> Name             ║ cleo_                                                     ║
-                   ╚═══════════════════════════════════════════════════════════╝
-                   Lower-case letters, digits, _ and -, at most 32.             
-                   [!] This user exists already. Choose another name. - Correct 
-                   the field.                                                   
-                   ╭───────────────────────────────────────────────────────────╮
-  Initial password │ (entered, hidden)                                         │
-                   ╰───────────────────────────────────────────────────────────╯
-  …                                                                             
+                   ╔══════════════════════════════════════════════════════════╗▐
+> Name             ║ cleo_                                                    ║▐
+                   ╚══════════════════════════════════════════════════════════╝▐
+                   Lower-case letters, digits, _ and -, at most 32.            ▐
+                   [!] This user exists already. Choose another name. Correct  ▐
+                   the field.                                                  ▐
+                   ╭──────────────────────────────────────────────────────────╮▐
+  Initial password │ (entered, hidden)                                        │▕
+                   ╰──────────────────────────────────────────────────────────╯▕
+                   ╭──────────────────────────────────────────────────────────╮▕
+  Repeat           │ (entered, hidden)                                        │▕
+                   ╰──────────────────────────────────────────────────────────╯▕
+                   [!] The two passwords differ. Correct the field.            ▕
                                                                                 
-                                                                                
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+● not saved yet                                            [ discard ]  [ save ]

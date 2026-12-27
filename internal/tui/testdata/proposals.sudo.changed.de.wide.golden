@@ -1,7 +1,8 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Stack-Ordner                                                                                                    p-0005
                                                                                                                         
   Begründung: The demo stacks live in this folder and should be deployed from it.                                       
@@ -12,18 +13,15 @@
   Zustand      offen                                                                                                    
                                                                                                                         
   Vorgeschlagen                                                                                                         
-    Pfad: /srv/files-example                                                                                            
-    Adresse: keine vorgeschlagen                                                                                        
-                            ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
-  Wirkung bei Anwendung jetz║ Der Ordner /srv/files-example oder sein Remote hat sich seit ║                            
-    Die Wirkung dieses Vorsc║ der Prüfung des Vorschlags geändert. Es wurde nichts         ║nem Passwort, und bis zu    
-    deiner Bestätigung änder║ angewendet.                                                  ║                            
-                            ║                                                              ║                            
-                            ║ Gib den Vorschlag erneut frei, um ihn im aktuellen Stand zu  ║                            
+    Pfad: /srv/files-example╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗                            
+    Adresse: keine vorgeschl║ Der Ordner /srv/files-example oder sein Remote hat sich seit ║                            
+                            ║ der Prüfung des Vorschlags geändert. Es wurde nichts         ║                            
+  Wirkung bei Anwendung jetz║ angewendet.                                                  ║                            
+    Die Wirkung dieses Vorsc║                                                              ║nem Passwort, und bis zu    
+    deiner Bestätigung änder║ Gib den Vorschlag erneut frei, um ihn im aktuellen Stand zu  ║                            
                             ║ prüfen.                                                      ║                            
                             ║                                                              ║                            
-                            ║ [ enter schließen ]                                          ║                            
-                            ║ n/esc/enter schließen                                        ║                            
+                            ║                                                > schließen < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

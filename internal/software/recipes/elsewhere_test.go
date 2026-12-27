@@ -20,6 +20,7 @@ func TestSettingsForAnotherHost(t *testing.T) {
 		{"traefik", nil, false, ""},
 		{"traefik", []string{"acme-email="}, true, ""},
 		{"traefik", nil, true, "back to their defaults"},
+		{"traefik", []string{"acme-email=", "stack-labels=on"}, true, ""},
 		{"tmux", nil, true, ""},
 		{"netbird", []string{"setup-key=invented"}, false, "is secret"},
 		{"netbird", []string{"colour=blue"}, false, "has no setting"},
@@ -36,13 +37,16 @@ func TestSettingsForAnotherHost(t *testing.T) {
 			t.Errorf("%s %q %v: %v", c.name, c.settings, c.configure, err)
 		}
 	}
-	for _, s := range ElsewhereFields("netbird") {
+	for _, s := range ElsewhereFields("netbird", false) {
 		if s.Secret() {
 			t.Errorf("secret field %s", s.Key)
 		}
 	}
-	if len(ElsewhereFields("netbird")) == 0 || len(ElsewhereFields("demo-unknown")) != 0 {
+	if len(ElsewhereFields("netbird", true)) == 0 || len(ElsewhereFields("demo-unknown", false)) != 0 {
 		t.Error("fields")
+	}
+	if n := len(ElsewhereFields("traefik", false)); n != 2 || len(ElsewhereFields("traefik", true)) != 1 || KeptElsewhere("traefik")[0] != recipe.StackLabels {
+		t.Error("the setup of Traefik on another host names a setting whose value there is not known")
 	}
 }
 
@@ -53,7 +57,7 @@ func TestElsewhereSaysWhatIsAccepted(t *testing.T) {
 			t.Errorf("%s: install %v", name, install)
 		}
 		var all []string
-		for _, s := range ElsewhereFields(name) {
+		for _, s := range ElsewhereFields(name, true) {
 			all = append(all, s.Key+"="+s.Default)
 		}
 		if configure != (len(all) > 0) || configure && CheckElsewhereSettings(name, all, true) != nil {

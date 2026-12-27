@@ -1,24 +1,24 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                                                     
-  ───────────────────────────────────────────────────────────────────────────────────────                               
-  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b                               
-> demo-stack   10-30 14:02  ╔═ Back to the state before ═══════════════════════════════════╗                            
-  web-shop     10-30 12:00  ║ ⚠ Return demo-stack to the versions before the update run    ║                            
-  photo-album  10-29 03:10  ║   20261030T140200Z-0000000c?                                 ║                            
-  demo-stack   10-29 02:00  ║                                                              ║                            
-  mail-relay   10-28 03:10  ║ The stack is stopped, its current data is backed up if it    ║                            
-  wiki         10-27 03:10  ║ has backup rules, the backup of that update is restored and  ║                            
-                            ║ the stack starts on the old versions. The stack is pinned    ║                            
-                            ║ afterwards.                                                  ║                            
+  ──────────────────────────╔═ Back to the state before ═══════════════════════════════ × ═╗                            
+  web-shop     10-30 15:00  ║ ⚠ Return demo-stack to the versions before the update run    ║                            
+> demo-stack   10-30 14:02  ║   20261030T140200Z-0000000c?                                 ║                            
+  web-shop     10-30 12:00  ║                                                              ║                            
+  photo-album  10-29 03:10  ║ The stack is stopped, its current data is backed up if it    ║                            
+  demo-stack   10-29 02:00  ║ has backup rules, the backup of that update is restored and  ║                            
+  mail-relay   10-28 03:10  ║ the stack starts on the old versions. The stack is pinned    ║                            
+  wiki         10-27 03:10  ║ afterwards.                                                  ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [!yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             2/7
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

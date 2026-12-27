@@ -1,13 +1,14 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders(Proposals)Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      PROPOSAL  KIND         FROM  REASON                  SUBMITTED    STATE   
-      ──────────────────────────────────────────────────────────────────────────
-> [ ] h-0001    host change  ben   Cleo needs to build i…  10-30 16:00  open    
-  [ ] h-0002    host change  ada   -                       10-30 09:00  open    
-  [ ] h-0003    host change  ada   -                       10-29 12:00  applied 
-  [ ] h-0004    host change  ben   -                       10-28 08:00  rejected
+ approve • reject • details • search • tick • menu • back        actions • help 
+      PROPOSAL  KIND         FROM  REASON                 SUBMITTED    STATE    
+      ───────────────────────────────────────────────────────────────────────── 
+> [ ] h-0001    host change  ben   Cleo needs to build …  10-30 16:00  open     
+  [ ] h-0002    host change  ada   -                      10-30 09:00  open     
+  [ ] h-0003    host change  ada   -                      10-29 12:00  applied  
+  [ ] h-0004    host change  ben   -                      10-28 08:00  rejected 
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ y approve ] [ x reject ] [ enter details ] [ / search ] [ space tick ]        
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]      ↑/↓ choose  1/4
+                                                                                

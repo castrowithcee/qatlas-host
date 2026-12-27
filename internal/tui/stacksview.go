@@ -21,6 +21,9 @@ func (m *Model) stacksView(width, height int) string {
 	if h := m.shownHistory(); h != nil {
 		return m.stackHistoryView(h, width, height)
 	}
+	if v := m.shownHeld(); v != nil {
+		return m.heldPageView(v, width, height)
+	}
 	if c := m.shownChanges(); c != nil {
 		return m.stackChangesView(c, width, height)
 	}
@@ -30,6 +33,11 @@ func (m *Model) stacksView(width, height int) string {
 	if len(m.snap.status.Engine.Sources) == 0 && len(m.rows) == 0 {
 		return m.stacksEmpty(width, height)
 	}
+	return m.belowHeld(width, height)
+}
+
+// stackListView draws the list with the detail of the marked folder below it.
+func (m *Model) stackListView(width, height int) string {
 	var detail []string
 	if f, ok := m.selectedFolder(); ok {
 		// The list keeps at least its header, the marked row and a few more.
@@ -70,12 +78,15 @@ func (m *Model) keyView(width, height int) string {
 }
 
 // stacksFooter is the key line of the Stacks area: the keys of the marked row, and adding a folder in every case.
-func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) stacksFooter(common []kittui.Hint) []kittui.Hint {
 	if p := m.shownProgress(); p != nil {
 		return m.progressFooter(p, common)
 	}
 	if h := m.shownHistory(); h != nil {
 		return append(m.stackHistoryFooter(h), common...)
+	}
+	if v := m.shownHeld(); v != nil {
+		return append(m.heldFooter(v), common...)
 	}
 	if c := m.shownChanges(); c != nil {
 		return append(m.stackChangesFooter(c), common...)
@@ -116,10 +127,11 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 	default:
 		common = append([]kittui.Hint{add, imp}, common...)
 	}
+	common = append(m.heldListHint(), common...)
 	if m.setupOffered() {
 		common = append(common, m.setupHints()...)
 	}
-	return m.listFooter(m.list, len(m.rows)+len(m.set.folderData), textKeyDetails, common, nav)
+	return m.listFooter(m.list, len(m.rows)+len(m.set.folderData), textKeyDetails, common)
 }
 
 // note is a dimmed sentence wrapped into width cells and indented like the rows of a list.

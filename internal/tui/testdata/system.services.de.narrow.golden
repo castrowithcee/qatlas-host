@@ -1,13 +1,14 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+2 Ordner Vorschläge Änderungen Protokoll Updates Leitstellen(Dienste)       
 ────────────────────────────────────────────────────────────────────────────────
+ start • restart • öffnen • Suchen • Menü • Zurück             Aktionen • Hilfe 
   DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG             
-  ──────────────────────────────────────────────────────────────────────────────
+  ───────────────────────────────────────────────────────────────────────────── 
 > demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job   
   demo-web.service    läuft           ja               Demo web server          
-  qhost-hook.service  läuft           ja               von qhost verwaltet, Web…
-  ssh.service         läuft           ja               OpenBSD Secure Shell ser…
+  qhost-hook.service  läuft           ja               von Qatlas Host verwalt… 
+  ssh.service         läuft           ja               OpenBSD Secure Shell se… 
   demo-idle.service   gestoppt        nein             Demo idle service        
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ s start ] [ ctrl+r restart ] [ enter öffnen ] [ / Suchen ] [ m Menü ]         
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]      ↑/↓ Auswählen  1/5
+                                                                                

@@ -1,24 +1,24 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+                                         actions • help 
   Add a stack folder                                    
                                                         
-         ╔═════════════════════════════════════════════╗
-> Folder ║ /srv/stacks-example_                        ║
-         ╚═════════════════════════════════════════════╝
-  ╔═ Discard the changes ════════════════════════════╗  
-  ║ ⚠ Discard the changes to this form?              ║  
-  ║                                                  ║─╮
-  ║ The changes you made here are lost.              ║ │
-  ║                                                  ║─╯
-  ║ [ yes, do it ]  [ enter cancel ]                 ║  
-  ║ y yes, do it  n/esc/enter cancel                 ║  
-  ╚══════════════════════════════════════════════════╝  
+         ╔════════════════════════════════════════════╗ 
+> ╔═ Discard the changes ════════════════════════ × ═╗║ 
+  ║ ⚠ Discard the changes to this form?              ║╝ 
+  ║                                                  ║  
+  ║ The changes you made here are lost.              ║  
+  ║                                                  ║╮ 
+  ║                       > cancel <  [!yes, do it ] ║│ 
+  ╚══════════════════════════════════════════════════╝╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ ? help ] [ k actions ]                                
+                                                        
+                                                        
+                                                        
+● not saved yet                    [ discard ]  [ save ]

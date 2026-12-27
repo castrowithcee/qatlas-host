@@ -16,7 +16,7 @@ func TestMergeRemoteAsRootPreviewsThenMerges(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
-	contains(t, m, "merge remote")
+	offers(t, m, "merge remote")
 	send(m, "M", "y")
 	says(t, m, "Merge the remote into 1 local commit(s) of", "local tweak", "Deployed again: web")
 	if len(b.merges) != 1 || b.merges[0].Head != "" {

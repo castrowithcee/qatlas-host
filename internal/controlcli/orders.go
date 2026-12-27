@@ -156,8 +156,11 @@ func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control
 	return orderEnd(b, a.Host, res)
 }
 
-// writeOutcome names what is left to do on host after an order that is done.
+// writeOutcome names what is left to do on host after an order that is done, and what one for a profile did.
 func writeOutcome(w io.Writer, host string, res control.StationOrderResult) {
+	if res.Profile != nil {
+		writeProfileRun(w, host, *res.Profile)
+	}
 	if res.State != control.StationOrderDone {
 		return
 	}
@@ -216,10 +219,16 @@ func orderEnd(b Backend, host string, res control.StationOrderResult) error {
 }
 
 func orderObject(format output.Format, host string, res control.StationOrderResult) output.Object {
-	return output.Object{Fields: []output.Field{{Name: "host", Value: clitext.Text(format, host)},
+	res = res.Bounded()
+	out := output.Object{Fields: []output.Field{{Name: "host", Value: clitext.Text(format, host)},
 		{Name: "number", Value: clitext.Text(format, res.Number)}, {Name: "state", Value: clitext.Text(format, res.State)},
 		{Name: "reason", Value: clitext.Text(format, res.Reason)}, {Name: "ports", Value: clitext.ListValue(format, res.Ports, " ")},
 		{Name: "restart_needed", Value: res.RestartNeeded}}}
+	if p := res.Profile; p != nil {
+		out.Fields = append(out.Fields, output.Field{Name: "aligned", Value: p.Aligned}, output.Field{Name: "waiting", Value: p.Waiting},
+			output.Field{Name: "open", Value: p.Open}, output.Field{Name: "proposal", Value: p.Proposal})
+	}
+	return out
 }
 
 func newAllowedCommand(program *cobracli.Program, env Env) *cobra.Command {

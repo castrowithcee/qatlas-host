@@ -32,7 +32,7 @@ func Firewall(ctx context.Context, desc hostdescription.Description, old hostcha
 	case fw == nil || fw.Rules == nil && fw.Tool != string(firewall.KindNone):
 		return Checks(leftRule(nil, "", "the rules of the old firewall could not be read when the backup was made")), nil
 	case fw.Tool == string(firewall.KindNone):
-		return Checks(leftRule(nil, "", "the old server had no firewall that qhost knows")), nil
+		return Checks(leftRule(nil, "", "the old server had no firewall that Qatlas Host knows")), nil
 	}
 	list := *fw.Rules
 	if fw.Tool == string(firewall.KindUFW) && old.UFW {
@@ -228,7 +228,7 @@ func oldOpening(a hostfirewall.Allow, v4, v6 verdict) hostchange.OldOpening {
 func noOpening(r oldRule) string {
 	switch {
 	case r.Unclear:
-		return "qhost could not read this rule on the old server, and it does not guess"
+		return "Qatlas Host could not read this rule on the old server, and it does not guess"
 	case r.Action != firewall.ActionAllow:
 		return "it blocks, and this step only opens ports"
 	case r.Limited:

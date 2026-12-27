@@ -33,7 +33,12 @@ func (s *Station) ContinueHandover(a control.ControlHandoverArgs, named func(id 
 	if err != nil {
 		return control.ControlHandover{}, err
 	}
-	if t := s.transfers.get(h.key()); t != nil && !t.ended() {
+	return h.proceed()
+}
+
+// proceed is ContinueHandover for h.
+func (h *handover) proceed() (control.ControlHandover, error) {
+	if t := h.s.transfers.get(h.key()); t != nil && !t.ended() {
 		return t.stand(), nil
 	}
 	var failed error
@@ -123,7 +128,12 @@ func (s *Station) CancelHandover(a control.ControlHandoverArgs, named func(id st
 	if err != nil {
 		return control.ControlHandover{}, err
 	}
-	s.transfers.stop(h.key())
+	return h.cancel()
+}
+
+// cancel is CancelHandover for h.
+func (h *handover) cancel() (control.ControlHandover, error) {
+	h.s.transfers.stop(h.key())
 	v, err := h.look()
 	if err != nil {
 		return control.ControlHandover{}, err

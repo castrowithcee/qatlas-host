@@ -1,19 +1,18 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
-      ─────────────────────────────────────────────────────────────                                                     
+                                                                                                         actions • help 
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
+      ───────────────────────────────────────────────────────────────────                                               
   ▾ ■ Users (3)                                                                                                         
-      ada        1000   yes                 yes     unknown                                                             
-      ben        1001   yes, without qhost  no      unknown                                                             
->     cleo       1002   no                  no      unknown  media                                                      
+      ada        1000   yes                       yes     unknown                                                       
+      ben        1001   yes, without Qatlas Host  no      unknown                                                       
+>     cleo       1002   no                        no      unknown  media                                                
   ▾ ■ System accounts (3)                                                                                               
-      root       0      no                  no      unknown                                                             
-      daemon     1      no                  no      unknown                                                             
-      nobody     65534  no                  no      unknown                                                             
-                                                                                                                        
-                            ╔═ Host ═══════════════════════════════════════════════════════╗                            
+      root       0      no                        no      unknown                                                       
+      daemon     1      no                        no      unknown                                                       
+      nobody     65534  no  ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
                             ║ Done: Lock cleo: no login is possible any more, with a       ║                            
                             ║ password or an SSH key.                                      ║                            
                             ║                                                              ║                            
@@ -22,9 +21,11 @@
                             ║                                                              ║                            
                             ║ Check: passed.                                               ║                            
                             ║                                                              ║                            
-                            ║ [ enter close ]                                              ║                            
-                            ║ n/esc/enter close                                            ║                            
+                            ║                                                    > close < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                                                             3/6

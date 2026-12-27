@@ -1,20 +1,21 @@
-◆ qhost                                           v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                                   
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ deploy • update • pause                 actions • help 
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABL ║
-║           ────────────────────────────────────────── ║
-║   ▾ [ ] ■ /srv/stacks-example (2)  clone           … ║
-║ >     [ ] mail-relay               -        -      … ║
-║       [ ] wiki                     -        -      … ║
+║           ─────────────────────────────────────────  ║
+║   ▾ [ ] ■ /srv/stacks-example (2)  clone          …  ║
+║ >     [ ] mail-relay               -        -     …  ║
+║       [ ] wiki                     -        -     …  ║
 ╚══════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────╮
 │           STACK                           CURRENT  A │
-│           ────────────────────────────────────────── │
-│   ▾ [ ] ■ /home/alice/stacks-example (2)  local    … │
-│       [ ] photo-album                     -        … │
-│       [ ] wiki                            -        … │
+│           ─────────────────────────────────────────  │
+│   ▾ [ ] ■ /home/alice/stacks-example (2)  local   …  │
+│       [ ] photo-album                     -       …  │
+│       [ ] wiki                            -       …  │
 ╰──────────────────────────────────────────────────────╯
                                                         
                                                         
@@ -22,5 +23,4 @@
                                                         
                                                         
                                                         
-[ a deploy ] [ u update ] [ p pause ] [ enter details ] 
-[ ? help ] [ k actions ]                                
+                                                        

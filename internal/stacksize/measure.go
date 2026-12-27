@@ -156,7 +156,7 @@ func (m *Measurer) measureBackups(ctx context.Context, st stacks.Stack, abs stri
 	}
 	free := m.Free
 	if free == nil {
-		free = freeBytes
+		free = FreeBytes
 	}
 	if n, err := free(m.BackupDir); err == nil {
 		v := int64(min(n, 1<<62))
@@ -201,9 +201,9 @@ func (m *Measurer) fromSettings(ctx context.Context, b *stacks.Backup, abs strin
 	return e
 }
 
-// freeBytes is the space available to a process at path, read at the nearest folder above it that exists, since
+// FreeBytes is the space available to a process at path, read at the nearest folder above it that exists, since
 // the backup store is created with the first backup.
-func freeBytes(path string) (uint64, error) {
+func FreeBytes(path string) (uint64, error) {
 	for {
 		var st syscall.Statfs_t
 		err := syscall.Statfs(path, &st)

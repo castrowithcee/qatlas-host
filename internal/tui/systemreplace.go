@@ -27,7 +27,7 @@ func (m *Model) askReplacePick(e *fileEdit, size int64, question string) tea.Cmd
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerPickSource}, {Action: actNo, Label: textAnswerCancel}}},
 		func() tea.Cmd {
 			v.replace = &fileReplace{path: target, size: size}
-			m.warn(t.Lookup(textReplacePicking, target))
+			m.info(t.Lookup(textReplacePicking, target))
 			return nil
 		}, func() {})
 	return nil
@@ -40,7 +40,7 @@ func (m *Model) replaceKey(v *fileView, a kittui.FileAction) tea.Cmd {
 		return nil
 	}
 	if a.Entry.Kind != kittui.FileRegular {
-		m.warn(m.text.Lookup(textReplaceNotFile, v.path(append(a.Dir, a.Entry.Name)...)))
+		m.info(m.text.Lookup(textReplaceNotFile, v.path(append(a.Dir, a.Entry.Name)...)))
 		return nil
 	}
 	r := v.replace

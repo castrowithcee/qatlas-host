@@ -1,8 +1,9 @@
-◆ qhost          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:00
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+ log • clear settings • back             actions • help 
   mail-relay                                            
                                                         
   mode         manual                                   
@@ -11,7 +12,7 @@
   Observation  update bbbbbbbbbbbb until 12:00, 35 min …
   Update       APP_VERSION from 1.0.0 to 2.0.0          
     A failure until the end gets a restart. If it       
-    persists, qhost rolls the update back with the      
+    persists, Qatlas Host rolls the update back with the
     backup, and data written since the update is lost.  
     After the end the normal repair applies, with       
     restarts only.                                      
@@ -42,6 +43,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ No backups.                                          │
-╰──────────────────────────────────────────────────────╯
-[ l log ] [ s clear settings ] [ G check registries ]   
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────
+                                                   39/48

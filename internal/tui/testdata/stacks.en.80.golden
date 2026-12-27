@@ -1,7 +1,8 @@
-◆ qhost                                   ⠋ Run a-running-media-srv 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                             ⠋ Run a-running-media-srv 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ deploy • update • pause • cancel run • check registries         actions • help 
       STACK                 CURRENT         AVAILABLE      STATE     FINDINGS   
       ───────────────────────────────────────────────────────────────────────   
 > [ ] a-running-media-srv   1.4.2           1.5.0          running   none       
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ a deploy ] [ u update ] [ p pause ] [ x cancel run ] [ G check registries ]   
-[ K check all ] [ enter details ] [ / search ] [ ? help ] [ k actions ]         
+                                                                                

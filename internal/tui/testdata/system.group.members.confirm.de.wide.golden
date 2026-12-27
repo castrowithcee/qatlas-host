@@ -1,7 +1,8 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       NAME         GID    MITGLIEDER                                                                                    
       ──────────────────────────────                                                                                    
   ▾ ■ Gruppen (5)                                                                                                       
@@ -11,20 +12,17 @@
 >     media        1003   cleo                                                                                          
       backup-ops   1004                                                                                                 
   ▾ ■ Systemgruppen (8)                                                                                                 
-      root         0      root                                                                                          
-      daemon       1      daemon                                                                                        
-      adm          4        ╔═ Host ändern ════════════════════════════════════════════════╗                            
-      sudo         27     ad║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
-      users        100      ║   media entfernen.                                           ║                            
-      qhost        998    ad║                                                              ║                            
-      docker       999    ad║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-      nogroup      65534  no║ machen.                                                      ║                            
-                            ║ $ gpasswd -a ada media                                       ║                            
-                            ║ $ gpasswd -a ben media                                       ║                            
+      root         0      ro╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+      daemon       1      da║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
+      adm          4        ║   media entfernen.                                           ║                            
+      sudo         27     ad║                                                              ║                            
+      users        100      ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+      qhost        998    ad║ machen.                                                      ║                            
+      docker       999    ad║ $ gpasswd -a ada media                                       ║                            
+      nogroup      65534  no║ $ gpasswd -a ben media                                       ║                            
                             ║ $ gpasswd -d cleo media                                      ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                          4/13
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

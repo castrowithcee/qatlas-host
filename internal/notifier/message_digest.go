@@ -18,11 +18,14 @@ var states = map[string]string{
 	EventSucceeded: "deployed", EventFailed: "run failed", EventRolledBack: "rolled back",
 	EventRollbackFailed: "rollback failed", EventRecovered: "fine again", EventRecoveryFailed: "not repaired",
 	EventUpdateAvailable: "update available", EventPatchAvailable: "patch available", EventNotReady: "not ready",
-	EventReady: "ready", EventCheckFailed: "registry check failed", EventRebootRequired: "restart needed", EventChangeTakenBack: "change taken back",
+	EventReady: "ready", EventStoppedOutside: "stopped outside qhost", EventStacksHeld: "new stacks held back", EventCheckFailed: "registry check failed", EventRebootRequired: "restart needed", EventChangeTakenBack: "change taken back",
 	EventResourceWarning: "running low", EventResourceCritical: "critically low", EventResourceResolved: "fine again",
 	EventLoginNewOrigin: "login from a new address", EventLoginRoot: "root login", EventLoginFailures: "failed logins",
 	EventAdminAdded: "new administrator", EventSSHKeyAdded: "new SSH key", EventPortOpened: "new open port",
-	EventSecurityAlert: "critical security finding", EventSecurityFinding: "security finding",
+	EventBreakInSuspicion: "suspicion of a break-in",
+	EventAutostartAdded:   "new program that starts by itself", EventRootAccessAdded: "new way to root rights",
+	EventProgramChanged: "program files differ from their packages",
+	EventSecurityAlert:  "critical security finding", EventSecurityFinding: "security finding",
 	EventResourceLimitNear: "near a limit", EventRecurringFailure: "fails again and again", EventBackupFailed: "backup failed", EventBackupDone: "backup done", EventBackupCheckFailed: "backup check failed",
 }
 

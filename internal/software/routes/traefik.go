@@ -68,7 +68,9 @@ func upstream(t Target, gateway Gateway) (string, error) {
 
 // Render returns the file of Traefik for one route. The route must be valid; Render checks it again, because its
 // values are written into YAML.
-func Render(r Route, gateway Gateway) ([]byte, error) {
+func Render(r Route, gateway Gateway) ([]byte, error) { return renderTraefik(r, gateway, "") }
+
+func renderTraefik(r Route, gateway Gateway, priority string) ([]byte, error) {
 	r, err := r.Check()
 	if err != nil {
 		return nil, err
@@ -82,10 +84,12 @@ func Render(r Route, gateway Gateway) ([]byte, error) {
 	if r.Cert == CertACME {
 		tls = "\n        certResolver: letsencrypt"
 	}
-	return []byte(fmt.Sprintf("%s\nhttp:\n  routers:\n    %q:\n      rule: \"Host(`%s`)\"\n      entryPoints:\n        - websecure\n"+
+	return []byte(fmt.Sprintf("%s\nhttp:\n  routers:\n    %q:\n      rule: \"%s\"\n      entryPoints:\n        - websecure\n%s"+
 		"      service: %q\n      tls: %s\n  services:\n    %q:\n      loadBalancer:\n        servers:\n          - url: %q\n",
-		fileMarker, name, r.Domain, name, tls, name, url)), nil
+		fileMarker, name, hostRule(r.Domain), priority, name, tls, name, url)), nil
 }
+
+func hostRule(domain string) string { return "Host(`" + domain + "`)" }
 
 // Sync makes the folder hold exactly the files of the list: it writes the file of each route, and removes the
 // files this writer made for a route that is gone. A file without the marker is never touched, nor a link, nor

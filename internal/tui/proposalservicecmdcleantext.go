@@ -38,7 +38,7 @@ func proposalCleanEnglish() map[kittui.TextID]string {
 			"The usage history is compacted afterwards, which needs free space as large as its file. Backups, channels and settings are not touched.",
 		textPropActHook: "The webhook receiver (listens on %s, %d hooks) is restarted, so it is not reachable for a moment and a call in that moment is lost. " +
 			"If its unit file differs from the one of this program, the file is rewritten and systemd reloads its units first. Hooks, secrets and the address stay as they are.",
-		textPropActNoReceiver: "The webhook receiver is not set up any more, so there is nothing to refresh. The proposal cannot be approved; reject it.",
+		textPropActNoReceiver: "The webhook receiver is not set up any more, so there is nothing to refresh. The proposal cannot be approved. Reject it.",
 		textAskPropClean:      "Approve proposal %s and delete the expired data of the deploy service of this engine for good?",
 		textAskPropHostClean:  "Approve proposal %s and delete the expired data of the host service for good?",
 		textAskPropHook:       "Approve proposal %s and restart the webhook receiver?",

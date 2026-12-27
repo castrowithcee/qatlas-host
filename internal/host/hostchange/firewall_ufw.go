@@ -18,6 +18,11 @@ func (ufwPorts) openCommand(port int, proto, reason string) Command {
 	return Command{Argv: argv}
 }
 
+// reasonCommand changes the comment of a rule that is there; ufw removes it for an empty one.
+func (ufwPorts) reasonCommand(port int, proto, reason string) Command {
+	return Command{Argv: []string{"ufw", "allow", strconv.Itoa(port) + "/" + proto, "comment", reason}}
+}
+
 // closeCommand needs --force: without it ufw asks "Proceed with operation (y|n)?" and stops without a terminal.
 func (ufwPorts) closeCommand(port int, proto string) Command {
 	return Command{Argv: []string{"ufw", "--force", "delete", "allow", strconv.Itoa(port) + "/" + proto}}

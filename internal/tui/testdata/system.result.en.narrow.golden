@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
-  ▾ ■ Users (3)                                                                 
-      ad╔═ Host ═══════════════════════════════════════════════════════╗        
-      be║ Done: Lock cleo: no login is possible any more, with a       ║        
->     cl║ password or an SSH key.                                      ║        
-  ▾ ■ Sy║                                                              ║        
-      ro║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║        
-      da║ back.                                                        ║        
+                                                                 actions • help 
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ──╔═ Host ═══════════════════════════════════════════════════ × ═╗─       
+  ▾ ■ Us║ Done: Lock cleo: no login is possible any more, with a       ║        
+      ad║ password or an SSH key.                                      ║        
+      be║                                                              ║        
+>     cl║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║        
+  ▾ ■ Sy║ back.                                                        ║        
+      ro║                                                              ║        
+      da║ Check: passed.                                               ║        
       no║                                                              ║        
-        ║ Check: passed.                                               ║        
-╭─ cleo ║                                                              ║───────╮
-│ Home: ║ [ enter close ]                                              ║       │
-│ Primar║ n/esc/enter close                                            ║       │
-│ Furthe╚══════════════════════════════════════════════════════════════╝       │
+        ║                                                    > close < ║        
+╭─ cleo ╚══════════════════════════════════════════════════════════════╝───────╮
+│ Home: /home/cleo                                                             │
+│ Primary group: cleo                                                          │
+│ Further groups: media                                                        │
 │ Access: no administrator                                                     │
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                     3/6

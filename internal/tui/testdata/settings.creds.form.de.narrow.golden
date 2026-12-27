@@ -1,24 +1,24 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +3›     
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
 ────────────────────────────────────────────────────────
+ verwerfen                             Aktionen • Hilfe 
   Zugangsdaten setzen                                   
                                                         
-                    ╭──────────────────────────────────╮
-  Zugangsdaten      │ Registry-Login                 ▾ │
-                    ╰──────────────────────────────────╯
-                    ╭──────────────────────────────────╮
-  Registry-Host     │ Registry.Example.test:5000       │
-                    ╰──────────────────────────────────╯
-                    ╭──────────────────────────────────╮
-  Registry-Benutzer │ alice                            │
-                    ╰──────────────────────────────────╯
-                    ╔══════════════════════════════════╗
-> Token             ║ ••••••••••••••••••••••••_        ║
-                    ╚══════════════════════════════════╝
-                    verborgen; das Registry-Token oder  
+                    ╭─────────────────────────────────╮ 
+  Zugangsdaten      │ Registry-Login                ▾ │ 
+                    ╰─────────────────────────────────╯ 
+                    ╭─────────────────────────────────╮ 
+  Registry-Host     │ Registry.Example.test:5000      │ 
+                    ╰─────────────────────────────────╯ 
+                    ╭─────────────────────────────────╮ 
+  Registry-Benutzer │ alice                           │ 
+                    ╰─────────────────────────────────╯ 
+                    ╔═════════════════════════════════╗ 
+> Token             ║ ••••••••••••••••••••••••_       ║ 
+                    ╚═════════════════════════════════╝ 
+                    verborgen: das Registry-Token oder  
                     das GitHub-Token                    
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
-[ F4 Aktionen ]                        tab Nächstes Feld
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

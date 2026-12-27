@@ -274,6 +274,7 @@ var guidedCauses = map[guided.Cause]string{
 	guided.TakenBack:   "its change was taken back, run it again",
 	guided.Unknown:     "its change is no longer in the journal, run it again to see what is left",
 	guided.TargetGone:  "the target of this restore is not connected any more",
+	guided.Unfinished:  "its change did not finish and cannot be confirmed, the host takes it back",
 }
 
 // guidedNote says in a few words what to know about a step.
@@ -283,6 +284,9 @@ func guidedNote(s guided.StepView) string {
 		notes = append(notes, "confirm it from a new login until "+s.RevertAt.UTC().Format(time.RFC3339))
 	}
 	if text := guidedCauses[s.Cause]; text != "" {
+		if s.Cause == guided.Unfinished {
+			text += " at " + s.RevertAt.UTC().Format(time.RFC3339)
+		}
 		notes = append(notes, text)
 	}
 	if s.Error != "" {

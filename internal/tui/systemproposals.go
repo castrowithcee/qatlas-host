@@ -13,7 +13,6 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 )
@@ -153,7 +152,7 @@ func (m *Model) fillHostProposals() {
 		word, tone := m.proposalStateWord(it.State)
 		p.tones[word] = tone
 		kind := m.text.Lookup(textPropKindHostChange)
-		if isHostChannelKind(it.Kind) {
+		if isHostChannelKind(it.Kind) || it.Kind == control.ProposalKindStationDevice || it.Kind == control.ProposalKindStationProfile {
 			kind = m.proposalKindWord(it.Kind)
 		}
 		if it.Kind == control.ProposalKindCommand {
@@ -166,7 +165,7 @@ func (m *Model) fillHostProposals() {
 		p.byID[id] = it
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	m.applyTicks(tickPageHost)
 }
@@ -214,7 +213,7 @@ func (m *Model) hostProposalsView(width, height int) string {
 }
 
 // hostProposalFooter are the own keys of the proposals page.
-func (m *Model) hostProposalFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) hostProposalFooter(own, common []kittui.Hint) []kittui.Hint {
 	p := &m.sys.prop
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
@@ -232,7 +231,7 @@ func (m *Model) hostProposalFooter(own, common, nav []kittui.Hint) []kittui.Hint
 	if p.list.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // hostListDecisions are the keys that decide in the list: the ticked proposals, or else the one under the cursor.
@@ -262,7 +261,7 @@ func (m *Model) askHostProposal(approve bool) tea.Cmd {
 	info, ok := m.selectedHostProposal()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case approve:
 		return m.askHostApprove(info)
@@ -272,7 +271,7 @@ func (m *Model) askHostProposal(approve bool) tea.Cmd {
 
 func (m *Model) readHostProposal(id string, approve bool) tea.Cmd {
 	if m.hostProps == nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(errNoHostProposals, textHostPropFailed))
+		m.fail(m.hostProposalError(errNoHostProposals, textHostPropFailed))
 		return nil
 	}
 	p := &m.sys.prop
@@ -293,12 +292,14 @@ func (m *Model) applyHostProposal(msg hostProposalMsg) tea.Cmd {
 	if msg.channel != nil {
 		return m.applyHostChannel(msg)
 	}
-	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(msg.err, textHostPropFailed))
+	if m.proposalUnread(msg) {
 		return nil
 	}
 	if isHostChannelKind(msg.res.Kind) {
 		return m.readHostChannel(msg.id, msg.gen, msg.approve)
+	}
+	if msg.res.Kind == control.ProposalKindStationProfile {
+		return m.applyProfileOffer(msg.res, msg.approve)
 	}
 	d := m.hostProposalDetail(msg.res)
 	if msg.approve {
@@ -331,7 +332,7 @@ func (m *Model) hostProposalDetail(res control.ProposalShowResult) hostProposalD
 		}
 		return d
 	}
-	if res.Kind != control.ProposalKindHostChange {
+	if !isHostChangeKind(res.Kind) {
 		d.err = errors.New("this version cannot show a proposal of the kind " + res.Kind)
 		return d
 	}
@@ -340,7 +341,7 @@ func (m *Model) hostProposalDetail(res control.ProposalShowResult) hostProposalD
 		return d
 	}
 	check := hostproposal.New(m.hostRegistry())
-	keys, err := check.Check(d.change.Action, d.change.Args, d.change.Keys)
+	keys, err := checkHostContent(check, res, d.change)
 	if err == nil && !slices.Equal(keys, d.change.Keys) {
 		err = errors.New("its SSH keys are not in canonical form")
 	}
@@ -419,6 +420,7 @@ func (m *Model) hostProposalLines(d hostProposalDetail, width int) []string {
 		lines = append(lines, "")
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, m.styles.Glyph(kittui.GlyphWarning)+" "+risk, width)...)
 	}
+	lines = append(lines, m.deviceLines(d.change, width)...)
 	lines = append(lines, "", m.heading(textHostPropHeadCommands, width))
 	for _, c := range d.plan.Commands {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, "$ "+c.Display(), width)...)
@@ -439,78 +441,6 @@ func (m *Model) hostProposalLines(d hostProposalDetail, width int) []string {
 	return lines
 }
 
-// userNamed is the user of the last read with the name; one that is not there yet has an impossible UID, so it is
-// neither root nor a system account.
-func (m *Model) userNamed(name string) hostadmin.User {
-	if u, ok := m.findUser(name); ok {
-		return u
-	}
-	return hostadmin.User{Name: name, UID: -1}
-}
-
-// groupNamed is the group of the last read with the name, or one that is only a name.
-func (m *Model) groupNamed(name string) hostadmin.Group {
-	for _, g := range m.sys.groups {
-		if g.Name == name {
-			return g
-		}
-	}
-	return hostadmin.Group{Name: name}
-}
-
-// hostProposalRisk names why a proposed change is marked red: the Docker right and the access to qhost, which are
-// control over the host, and changes of root, system accounts, system groups and system paths, with the sources
-// the changes typed by hand use. It is empty for a change of regular accounts, groups and paths only.
-func (m *Model) hostProposalRisk(action string, args []string) string {
-	if len(args) == 0 {
-		return ""
-	}
-	t := m.text
-	var parts []string
-	add := func(s string) {
-		if s != "" {
-			parts = append(parts, s)
-		}
-	}
-	account := func(groups ...string) { add(m.riskOf(m.userNamed(args[0]), groups)) }
-	switch action {
-	case hostchange.ActionUserSetDocker:
-		add(t.Lookup(textRiskSetDocker))
-		account()
-	case hostchange.ActionUserEnable:
-		add(t.Lookup(textRiskEnable))
-		account()
-	case hostchange.ActionUserCreate:
-		var groups []string
-		for _, a := range args[1:] {
-			if g, ok := strings.CutPrefix(a, "group="); ok {
-				groups = append(groups, g)
-			}
-		}
-		if slices.Contains(args[1:], optionDocker) {
-			add(t.Lookup(textRiskSetDocker))
-		}
-		account(groups...)
-	case hostchange.ActionUserAddGroups, hostchange.ActionUserRemoveGroups:
-		account(args[1:]...)
-	case hostchange.ActionGroupCreate, hostchange.ActionGroupDelete, hostchange.ActionGroupRename:
-		add(m.groupRisk(m.groupNamed(args[0])))
-	case hostchange.ActionGroupSetMembers:
-		var names []string
-		for _, a := range args[1:] {
-			names = append(names, strings.TrimLeft(a, "+-"))
-		}
-		add(m.membersRisk(m.groupNamed(args[0]), names))
-	case hostchange.ActionFolderSetPermissions, hostchange.ActionFolderSetACL:
-		if hostchange.IsSystemPath(args[0]) {
-			add(t.Lookup(textRiskFolderSystem))
-		}
-	default:
-		account()
-	}
-	return strings.Join(parts, " ")
-}
-
 // approveHostProposal goes on to the approval of a proposal: the initial password of a new user is asked first,
 // then the confirmation of the change.
 func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
@@ -519,7 +449,7 @@ func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
 		return m.askFreeRun(d)
 	}
 	if !d.approvable() {
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 		return nil
 	}
 	if hostproposal.NeedsPassword(d.change.Action) {
@@ -534,19 +464,19 @@ func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
 		f.form.SetLead(textLeadNewUser)
 		return m.openForm(f)
 	}
-	if problem := m.confirmHostProposal(d, ""); problem != "" {
-		m.failure = m.text.Lookup(kittui.TextError, problem)
-	}
-	return nil
+	return m.askProposal(d)
 }
 
 // submitProposalPassword checks the two entries of the initial password and asks to apply the proposal.
 func (m *Model) submitProposalPassword(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formOfferPassword {
+		return m.submitOfferPassword(f, v)
+	}
 	if ps := m.secretProblems(v[fieldUserFirst].Text, v[fieldUserRepeat].Text); len(ps) > 0 {
 		f.problems(ps...)
 		return nil
 	}
-	if problem := m.confirmHostProposal(*f.hprop, v[fieldUserFirst].Text); problem != "" {
+	if problem := m.confirmHostProposal(*f.hprop, v[fieldUserFirst].Text, nil); problem != "" {
 		f.problem(problem, m.text.Lookup(textFormFix))
 		return nil
 	}
@@ -557,7 +487,7 @@ func (m *Model) submitProposalPassword(f *settingsForm, v map[kittui.FieldID]kit
 // confirmHostProposal plans the proposal again and shows the confirmation of applying it; the text of a refusal
 // is returned. The initial password goes only to the standard input of the root command as {"password": ...}: the
 // keys come from the proposal.
-func (m *Model) confirmHostProposal(d hostProposalDetail, password string) string {
+func (m *Model) confirmHostProposal(d hostProposalDetail, password string, lead []kittui.DialogLine) string {
 	check := hostproposal.New(m.hostRegistry())
 	plan, secret, err := check.Plan(d.change.Action, d.change.Args, d.change.Keys, password)
 	clear(secret)
@@ -579,7 +509,7 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string) strin
 		commands[i] = c.Display()
 	}
 	id := d.info.ID
-	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask,
+	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask, lead: append(lead, m.deviceLead(d.change)...),
 		question: m.text.Lookup(textAskHostProposal, proposalShort(id), plan.Sentence),
 		risk:     m.hostProposalRisk(d.change.Action, d.change.Args),
 		apply:    []string{"host", "apply", "--proposal", id, "--fingerprint", d.info.Fingerprint, "--confirm", "--output", "json"}}
@@ -591,7 +521,7 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string) strin
 func (m *Model) askHostProposalReject() tea.Cmd {
 	info, ok := m.selectedHostProposal()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	return m.askHostReject(info)
@@ -602,7 +532,7 @@ func (m *Model) runHostProposalReject(id string) tea.Cmd {
 		if err != nil {
 			m.hostFailed(out, err, true)
 		} else {
-			m.result = m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id)))
+			m.done(m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id))))
 		}
 		m.decided()
 		return m.rereadHostProposals()

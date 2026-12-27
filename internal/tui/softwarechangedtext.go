@@ -17,8 +17,8 @@ const (
 var changedTexts = map[kittui.TextID][2]string{
 	textTitleChangedByHand: {"Changed by hand", "Von Hand geändert"},
 	textAskReplaceChanged:  {"Replace the files that were changed by hand?", "Die von Hand geänderten Dateien ersetzen?"},
-	textWhatReplaceChanged: {"Nothing was changed yet. These files differ from what qhost wrote. Replacing gives up the lines marked with -, and an undo of the change brings them back.",
-		"Noch wurde nichts geändert. Diese Dateien weichen von dem ab, was qhost geschrieben hat. Ersetzen verwirft die mit - markierten Zeilen. Ein Rückgängigmachen der Änderung holt sie zurück."},
+	textWhatReplaceChanged: {"Nothing was changed yet. These files differ from what Qatlas Host wrote. Replacing gives up the lines marked with -, and an undo of the change brings them back.",
+		"Noch wurde nichts geändert. Diese Dateien weichen von dem ab, was Qatlas Host geschrieben hat. Ersetzen verwirft die mit - markierten Zeilen. Ein Rückgängigmachen der Änderung holt sie zurück."},
 	textChangedUncommitted: {"A file that would be removed has a change that is not committed.", "Eine Datei, die entfernt würde, hat eine nicht committete Änderung."},
 	textWhatChangedUncommitted: {"Nothing was changed. In the area %[1]s, %[2]s the change or %[3]s it, then try again.",
 		"Nichts wurde geändert. Im Bereich %[1]s die Änderung %[2]s oder %[3]s, dann erneut versuchen."},

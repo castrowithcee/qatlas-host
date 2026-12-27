@@ -36,7 +36,13 @@ type crowdsecUnbanState struct {
 func registerCrowdSecActions(r *Registry) error {
 	return r.Register(Definition{ID: ActionCrowdSecUnban,
 		Plan:    func(args []string, _ []byte) (Plan, error) { return planCrowdSecUnban(args) },
-		Inverse: crowdsecUnbanInverse})
+		Inverse: crowdsecUnbanInverse,
+		CutOff: cutOff(func(ctx context.Context, st *crowdsecUnbanState) error {
+			if _, still, err := crowdsecBanLeft(ctx, st.Address); err == nil && still {
+				return errNothingStands
+			}
+			return nil
+		})})
 }
 
 func crowdsecUnbanAddress(args []string) (string, error) {

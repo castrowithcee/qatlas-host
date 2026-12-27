@@ -1,7 +1,8 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ log • restart • stop • start • stack detail • period • back     actions • help 
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │
@@ -19,6 +20,5 @@
 │ 127.0.0.1:8080->8080/tcp                                                     │
 │ 9000/tcp                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
-[ a stack detail ] [ W period ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]
+────────────────────────────────────────────────────────────────────────────────
+                                                                           25/40

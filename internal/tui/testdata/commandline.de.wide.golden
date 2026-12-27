@@ -1,14 +1,14 @@
-◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicher║ : Befehl suchen oder ausführen…                              ║  Plattform                 
- (Stacks)Änderungen Läufe Co║                                                              ║ngen Webhooks Backups       
-────────────────────────────║ > go übersicht    Den Bereich Übersicht öffnen               ║────────────────────────────
-      STACK        VERSION  ║   go host         Den Bereich Host öffnen                    ║                BEFUNDE     
-      ──────────────────────║   go sicherheit   Den Bereich Sicherheit öffnen              ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║   go backups      Den Bereich Backups öffnen                 ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║   go überwachung  Den Bereich Überwachung öffnen             ║10              keine       
-  [ ] old-tool     -        ║   go software     Den Bereich Software öffnen                ║                keine       
-  [ ] photo-album  2.0.1    ║   go netzwerk     Den Bereich Netzwerk öffnen                ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ 1-7 von 143                                                  ║2:00            keine       
-  [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
-[ a deploy ] [ u update ] [ ║ enter Öffnen oder bestätigen  esc Zurück                     ║ils ] [ / Suchen ]          
-[ space markieren ] [ n hinz╚══════════════════════════════════════════════════════════════╝ ? Hilfe ] [ k Aktionen ]   
+◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicher║ : Befehl suchen oder ausführen…                              ║  Einstellungen             
+ (Stacks)Änderungen Läufe Co║                                                              ║ngen Webhooks Backups Limits
+────────────────────────────║ > go übersicht    Den Bereich Übersicht öffnen              ▐║────────────────────────────
+ deploy • update • pause • R║   go host         Den Bereich Host öffnen                   ▕║           Aktionen • Hilfe 
+      STACK        VERSION  ║   go sicherheit   Den Bereich Sicherheit öffnen             ▕║                BEFUNDE     
+      ──────────────────────║   go backups      Den Bereich Backups öffnen                ▕║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║   go überwachung  Den Bereich Überwachung öffnen            ▕║02              1 Warnung   
+  [ ] mail-relay   3.1      ║   go software     Den Bereich Software öffnen               ▕║10              keine       
+  [ ] old-tool     -        ║   go netzwerk     Den Bereich Netzwerk öffnen               ▕║                keine       
+  [ ] photo-album  2.0.1    ║   go deployment   Den Bereich Deployment öffnen             ▕║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
+  [ ] wiki         1.41.0   ║ enter Öffnen oder bestätigen  esc Zurück                     ║10              2 Warnungen 
+                            ╚══════════════════════════════════════════════════════════════╝                            

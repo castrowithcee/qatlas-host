@@ -60,7 +60,7 @@ func guideArgs(more ...string) []string {
 // has to. Where sudo keeps no password, the command runs on the terminal, which asks once more.
 func (m *Model) runGuide(args []string, done func(sudoRun) tea.Cmd) tea.Cmd {
 	if m.sys.busy {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	return m.runHost(HostRequest{Args: args, EmptyInput: true}, func(out []byte, err error) tea.Cmd {

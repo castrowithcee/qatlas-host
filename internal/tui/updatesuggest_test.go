@@ -24,7 +24,7 @@ func TestUnsavedProposalIsNeverStored(t *testing.T) {
 	send(m, seq(toTags, keys("enter"))...)
 	contains(t, m, "(suggestion)")
 	send(m, "esc") // leave the editor without taking the proposal over
-	send(m, "f2")
+	send(m, "ctrl+s")
 	// The proposal changed nothing, so the form has nothing to save.
 	contains(t, m, "Nothing differs from the saved settings")
 	if m.modal != nil || len(b.settingsSets) != 0 {
@@ -37,7 +37,7 @@ func TestProposalCountsAfterTakingItOverAndSaving(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, seq(toTags, keys("enter", "e"))...)
 	contains(t, m, `^[0-9]+\.[0-9]+\.[0-9]+$`)
-	send(m, "f2", "esc", "f2", "y")
+	send(m, "ctrl+s", "esc", "ctrl+s", "y")
 	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update.Tags["APP_VERSION"] != `^[0-9]+\.[0-9]+\.[0-9]+$` {
 		t.Fatalf("taken-over proposal not saved: %+v", b.settingsSets)
 	}
@@ -90,7 +90,7 @@ func TestPreviewWaitsForThePause(t *testing.T) {
 	if last.Variable != "APP_VERSION" || last.Filter != "^1" || last.Stack != "demo-stack" {
 		t.Fatalf("asked %+v", last)
 	}
-	contains(t, m, "Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more", "qhost would choose: 1.5.0")
+	contains(t, m, "Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more", "Qatlas Host would choose: 1.5.0")
 }
 
 func TestPreviewOfAClosedEntryIsDropped(t *testing.T) {

@@ -67,10 +67,8 @@ func (m *Model) vpnMovePanel(width int) []string {
 	switch {
 	case shown && d.busy:
 		note = t.Lookup(textVPNDNSBusy)
-	case shown && d.have:
-		note = t.Lookup(vpnDNSNotes[d.check.State])
-	case shown && d.err != nil:
-		note = t.Lookup(textNSDNSFailed)
+	case shown && (d.have || d.err != nil):
+		note = ""
 	}
 	return m.framed(t.Lookup(textVPNMove), note, width, 0, func(w int) []string {
 		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVPNMoveText), w)
@@ -85,10 +83,6 @@ func (m *Model) vpnMovePanel(width int) []string {
 		}
 		return out
 	})
-}
-
-var vpnDNSNotes = map[netshow.DNSState]kittui.TextID{
-	netshow.DNSHere: textNSDNSHere, netshow.DNSElsewhere: textNSDNSElsewhere, netshow.DNSNone: textNSDNSNone, netshow.DNSFailed: textNSDNSFailed,
 }
 
 // vpnDNSAnswer says what the check found and what it means for the moving, and what could make it better.

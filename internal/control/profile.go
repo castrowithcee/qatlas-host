@@ -16,6 +16,19 @@ type ProfileCompareArgs struct {
 type ProfileStep struct {
 	Action string   `json:"action"`
 	Args   []string `json:"args"`
+	// Keys and Password are the input of the action that a person confirms or enters, never a password itself.
+	Keys     []string `json:"keys,omitempty"`
+	Password bool     `json:"password,omitempty"`
+	// Port is what a person must know before the step closes a port.
+	Port *ProfilePort `json:"port,omitempty"`
+}
+
+// ProfilePort is what is known of an open port: its reason in the firewall, the programs that listen on it, and whether
+// Docker publishes it for a container.
+type ProfilePort struct {
+	Reason    string   `json:"reason,omitempty"`
+	Listening []string `json:"listening,omitempty"`
+	Docker    bool     `json:"docker,omitempty"`
 }
 
 // ProfileDrift is the comparison of one building block; Status is one of the statuses of package profile. Steps is

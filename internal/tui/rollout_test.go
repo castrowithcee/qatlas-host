@@ -154,8 +154,8 @@ func TestRolloutArgumentsAndChoice(t *testing.T) {
 	m, _ := pageModel(t, i18n.English, pageBackend(), false, wideWidth, 40)
 	markChange(t, m, "wiki")
 	send(m, "+")
-	if m.modal != nil || !strings.Contains(m.notice, "Tick at least one change") {
-		t.Fatalf("notice %q", m.notice)
+	if m.modal != nil || !strings.Contains(toldNotice(m), "Tick at least one change") {
+		t.Fatalf("notice %q", toldNotice(m))
 	}
 	markChange(t, m, "mail-relay")
 	send(m, "+")
@@ -193,7 +193,7 @@ func TestRolloutShowsItsProgressWhileItRuns(t *testing.T) {
 	}
 	// No other action on stacks begins meanwhile.
 	send(m, "go:stacks", "a")
-	if m.modal != nil || !strings.Contains(m.notice, "still running") && m.notice == "" {
+	if m.modal != nil || !strings.Contains(toldNotice(m), "still running") && toldNotice(m) == "" {
 		t.Fatalf("a deploy was asked for during the commit:\n%s", m.render())
 	}
 	h.say(t, `{"index":0,"state":"done","result":"succeeded"}`+"\n"+`{"index":1,"state":"checking","folder":"x"}`+"\n")
@@ -246,14 +246,14 @@ func TestRolloutThatNeverBegan(t *testing.T) {
 	m, f := pageModel(t, i18n.English, b, false, wideWidth, 40)
 	f.runErr, f.stderr = exitCode(t, "2"), "qhost: invalid-argument: invented reason\n"
 	send(m, "a", "+", "y")
-	if m.shownRollout() != nil || m.busy() || !strings.Contains(m.failure, "invented reason") {
-		t.Fatalf("failure %q:\n%s", m.failure, m.render())
+	if m.shownRollout() != nil || m.busy() || !strings.Contains(toldFailure(m), "invented reason") {
+		t.Fatalf("failure %q:\n%s", toldFailure(m), m.render())
 	}
 	wantTicked(t, m, "demo-stack", "mail-relay", "shop, shop-worker", "Other files")
 	f.stderr = "sudo: a password is required\n"
 	send(m, "+", "y")
-	if !strings.Contains(m.failure, m.text.Lookup(textHostErrNoCredential)) {
-		t.Fatalf("failure %q", m.failure)
+	if !strings.Contains(toldFailure(m), m.text.Lookup(textHostErrNoCredential)) {
+		t.Fatalf("failure %q", toldFailure(m))
 	}
 }
 

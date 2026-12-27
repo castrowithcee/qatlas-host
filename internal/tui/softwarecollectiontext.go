@@ -23,7 +23,7 @@ func collectionEnglish() map[kittui.TextID]string {
 		textColCollection: "collection",
 		textColDoInstall:  "will be installed",
 		textColDoTakeOver: "is there and will be taken over, nothing is replaced",
-		textColDoKeep:     "is led by qhost and stays as it is",
+		textColDoKeep:     "is led by Qatlas Host and stays as it is",
 		textColChoice:     "%s, your choice: %s",
 		textColNote: "A collection sets up several recipes with one confirmation, in this order. Each one is its own change with its own journal entry: " +
 			"if one stops, the ones before it stay and the report names the one that stopped.",
@@ -41,7 +41,7 @@ func collectionGerman() map[kittui.TextID]string {
 		textColCollection: "Sammlung",
 		textColDoInstall:  "wird installiert",
 		textColDoTakeOver: "ist da und wird übernommen, nichts wird ersetzt",
-		textColDoKeep:     "wird von qhost geführt und bleibt, wie es ist",
+		textColDoKeep:     "wird von Qatlas Host geführt und bleibt, wie es ist",
 		textColChoice:     "%s, nach deiner Wahl: %s",
 		textColNote: "Eine Sammlung richtet mehrere Rezepte mit einer Bestätigung ein, in dieser Reihenfolge. Jedes ist eine eigene Änderung mit eigenem Journaleintrag: " +
 			"Bricht eines ab, bleiben die davor bestehen, und der Bericht nennt das abgebrochene.",

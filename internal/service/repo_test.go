@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -40,6 +41,8 @@ type harness struct {
 	dir        string
 	logs       *lockedBuffer
 	call       func(command string, args, result any) error
+	// stop ends the service and waits until it has delivered what it queued.
+	stop func()
 }
 
 func start(t *testing.T) *harness { return startWith(t, nil) }
@@ -87,7 +90,8 @@ func (h *harness) run(dep engine.Deployer, opts ...func(*service.Config)) {
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(h.logs, nil)), cfg)
 	}()
-	t.Cleanup(func() { cancel(); <-done })
+	h.stop = sync.OnceFunc(func() { cancel(); <-done })
+	t.Cleanup(h.stop)
 	channeltest.WaitReady(t, ep)
 	h.call = func(command string, args, result any) error {
 		cl, err := client.Dial(context.Background(), ep)

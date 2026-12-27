@@ -1,24 +1,24 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                      ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Theme               ║ catppuccin mocha                                                                             ▾ ║
-                      ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
-                      Die Farben der Oberfläche; terminal übernimmt die Ihres Terminals.                                
-                      ╭─────╔═ Beenden ════════════════════════════════════════════════════╗───────────────────────────╮
-  Sprache             │ Engl║ ⚠ Trotzdem beenden?                                          ║                         ▾ │
-                      ╰─────║                                                              ║───────────────────────────╯
-                      ╭─────║ Das Beenden verliert oder bricht ab, was hier steht.         ║───────────────────────────╮
-  Startansicht        │ Depl║ Das offene Formular hat Änderungen, die nicht gespeichert    ║                         ▾ │
-                      ╰─────║ sind. Sie gehen verloren.                                    ║───────────────────────────╯
-                      ╭─────║                                                              ║───────────────────────────╮
-  Navigation          │ Reit║ [ Beenden ]  [ enter Bleiben ]                               ║                         ▾ │
-                      ╰─────║ y Beenden  n/esc/enter Bleiben                               ║───────────────────────────╯
-                      ╭─────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
-  Symbole             │ Unicode                                                                                      ▾ │
-                      ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-  …                                                                                                                     
+                                                                                                       Aktionen • Hilfe 
+                       ╔══════════════════════════════════════════════════════════════════════════════════════════════╗▐
+●> Theme               ║ catppuccin mocha                                                         ▾  vorher: terminal ║▐
+                       ╚════╔═ Beenden ════════════════════════════════════════════════ × ═╗══════════════════════════╝▐
+                       Farbe║ ⚠ Trotzdem beenden?                                          ║s.                         ▐
+                       ╭────║                                                              ║──────────────────────────╮▐
+   Sprache             │ Eng║ Das Beenden verliert oder bricht ab, was hier steht.         ║                        ▾ │▐
+                       ╰────║ Das offene Formular hat Änderungen, die nicht gespeichert    ║──────────────────────────╯▐
+                       ╭────║ sind. Sie gehen verloren.                                    ║──────────────────────────╮▐
+   Startansicht        │ Dep║                                                              ║                        ▾ │▕
+                       ╰────║                                     > Bleiben <  [!Beenden ] ║──────────────────────────╯▕
+                       ╭────╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▕
+   Navigation          │ Reiter                                                                                     ▾ │▕
+                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯▕
+                       ╭──────────────────────────────────────────────────────────────────────────────────────────────╮▕
+   Symbole             │ Unicode                                                                                    ▾ │▕
+                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯▕
+                                                                                                                       ▕
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+● 1 ungespeicherte Änderung                                                                 [ Verwerfen ]  [ speichern ]

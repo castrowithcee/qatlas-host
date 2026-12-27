@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    Rules and ports   ▸Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ lift ban • search • menu • reload • quit • back                                                         actions • help 
   fail2ban and CrowdSec both run on this host. Both read the same logins, so both can block the same address. Lifting a 
   ban in one tool leaves the ban of the other.                                                                          
   TOOL      JAIL OR SCENARIO      ADDRESS         SINCE             ENDS                                                
@@ -35,6 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-  Every row is an address that fail2ban or CrowdSec blocks on this host right now. Lifting a ban lets the address try   
-  again at once, and a later failed login can block it again.                                                           
-[ u lift ban ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                  ↑/↓ choose  1/4
+                                                                                                                        
+  These addresses are blocked by fail2ban or CrowdSec right now.                                                        

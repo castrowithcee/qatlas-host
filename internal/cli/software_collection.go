@@ -48,11 +48,19 @@ func installCollection(c *cobra.Command, program *cobracli.Program, col recipe.C
 		return usageFailure(err.Error(), "Run 'qhost help software-recipes' for the questions of "+col.Name+".")
 	}
 	steps := collectionSteps(reg, members, flags.enableDeploy)
+	if slices.ContainsFunc(members, func(m recipe.Member) bool { return m.Do != recipe.DoKeep }) {
+		hintNewerRelease(c.Context(), c.ErrOrStderr())
+	}
 	for i := range steps {
 		if steps[i].action == hostchange.ActionRecipeInstall {
 			steps[i].args = append(steps[i].args, flags.replace...)
 		}
 	}
+	changes := make([][]string, len(steps))
+	for i, s := range steps {
+		changes[i] = append([]string{s.action}, s.args...)
+	}
+	noteRecipesOver(c, changes...)
 	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	if unconfirmed != nil {
 		return previewCollection(c, program, col, steps, unconfirmed)

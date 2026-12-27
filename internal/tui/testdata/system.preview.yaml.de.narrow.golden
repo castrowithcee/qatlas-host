@@ -1,7 +1,8 @@
-[1;34m◆ qhost[m                               [1;7m⠋ Lauf web-shop 0:42[m  [90mv1.2.3[m  [90m[esc] Zurück[m
+[1;34m◆ Qatlas Host[m  [90mv1.2.3[m                                       [1;7m⠋ Lauf web-shop 0:42[m
   [90mÜbersicht[m [1;44mHost[m [90mSicherheit[m [90mBackups[m [90mÜberwachung[m [90mSoftware[m [90mNetzwerk[m [90mDeployment[m [90m+1›[m
   [90mBenutzer[m [90mGruppen[m [4;34;4mO[m[4;34;4mr[m[4;34;4md[m[4;34;4mn[m[4;34;4me[m[4;34;4mr[m [90mVorschläge[m [90mÄnderungen[m [90mProtokoll[m [90mUpdates[m [90m+2›[m           
 [90m────────────────────────────────────────────────────────────────────────────────[m
+[7m Suchen [m[7m•[m[7m Zeilen umbrechen [m[7m•[m[7m Zeilennummern [m[7m•[m[7m Zurück [m[7m          [m[7m Aktionen [m[7m•[m[7m Hilfe [m
   [1;34m/etc/demo-app/app.yaml[m                                                        
   [90m1[m [90m# invented stack[m                                                            
   [90m2[m [34mservices[m:                                                                   
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ / Suchen ]  [ w Zeilen umbrechen aus ]  [1;44m[ # an ][m              [90mZeilen 1-7 von 7[m
-[1;34m / [m[7m Suchen [m  [1;34m w [m[7m Zeilen umbrechen [m  [1;34m # [m[7m Zeilennummern [m  [1;34m e [m[7m bearbeiten [m         
-[1;34m esc [m[7m Zurück [m  [1;34m R [m[7m Neu laden [m  [1;34m q [m[7m Beenden [m  [1;34m ? [m[7m Hilfe [m  [1;34m k [m[7m Aktionen [m          
+                                                                                
+[7m  [m[7mSuchen  [m  [7m  [m[7mZeilen umbrechen aus  [m  [7m  [m[7mZeilennummern an  [m      [90mZeilen 1-7 von 7[m

@@ -16,6 +16,7 @@ import (
 	"io"
 	"regexp"
 	"time"
+	"unicode/utf8"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -175,7 +176,7 @@ func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Registe
 // it names, since the refusals of the deploy services would tell which engines there are.
 func known(question, role string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question) || control.StationOrderQuestion(question) || control.StationStackOrderQuestion(question)) ||
+		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question) || question == control.StationMovePreviewCommand || control.StationOrderQuestion(question) || control.StationStackOrderQuestion(question)) ||
 		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
@@ -185,10 +186,23 @@ func arguments(req Request) (args any, ok bool) {
 		return control.DecodeStationHandover(req.Question, req.Args)
 	}
 	switch req.Question {
+	case control.StationMovePreviewCommand:
+		var a control.StationMovePreviewArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
 	case control.StationProposeCommand:
 		var a control.StationProposeArgs
 		err := control.DecodeStrict(req.Args, &a)
 		return a, err == nil
+	case control.StationDeviceCommand:
+		var a control.StationDeviceArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	case control.StationProfileCommand:
+		var a control.StationProfileArgs
+		err := control.DecodeStrict(req.Args, &a)
+		// Invalid UTF-8 is refused before it is replaced on the way to the host service.
+		return a, err == nil && utf8.Valid(req.Args)
 	case control.StationWithdrawCommand:
 		var a control.ProposalIDArgs
 		err := control.DecodeStrict(req.Args, &a)
@@ -227,6 +241,9 @@ func refusal(question string, e *control.Error) control.Response {
 	code := codeOf(e.Code)
 	if control.StationHandoverQuestion(question) {
 		return handoverRefusal(question, code)
+	}
+	if question == control.StationMovePreviewCommand {
+		return movePreviewRefusal(code)
 	}
 	if e, ok := control.ErrOrder(code); ok && (control.StationOrderQuestion(question) || control.StationStackOrderQuestion(question)) {
 		return failure(e.Code, e.Message)

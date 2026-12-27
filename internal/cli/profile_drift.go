@@ -1,15 +1,20 @@
 package cli
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
+	"io"
+	"slices"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
@@ -33,10 +38,10 @@ func newProfileCompare(program *cobracli.Program) *cobra.Command {
 		Use:   "compare",
 		Short: "Show where this host differs from its assigned profiles",
 		Long: "compare reads the host and prints, for each building block of the wanted state, its layer and status: fits; differs, with\n" +
-			"what differs and the steps that would fix it; needs-root, when only root can read it; not-read, when reading failed; or\n" +
-			"not-supported-yet. A step is an action of the host with its arguments, as 'sudo qhost host apply' takes it and as a\n" +
-			"proposal can name it. A block that differs without a step is only shown: qhost has no action for it, or someone else\n" +
-			"leads that setup. The command changes nothing. Run it with sudo to compare the blocks that need root too. The host\n" +
+			"what differs and the steps that would fix it; needs-root, when only root can read it; or not-read, when reading failed. A\n" +
+			"step is an action of the host with its arguments, as 'sudo qhost host apply' takes it and as a proposal can name it. A\n" +
+			"block that differs without a step is only shown: qhost has no action for it, or someone else leads that setup. A block\n" +
+			"that fits can name what else is worth knowing, such as an open port that qhost never closes. The command changes nothing. Run it with sudo to compare the blocks that need root too. The host\n" +
 			"service makes the same comparison without root every 15 minutes for the Overview. A host without an assigned profile\n" +
 			"prints nothing.",
 		Args: cobra.NoArgs,
@@ -70,24 +75,46 @@ func stepValue(f output.Format, steps []profile.Step) any {
 		for n, a := range s.Args {
 			args[n] = a
 		}
-		out[i] = map[string]any{"action": s.Action, "args": args}
+		step := map[string]any{"action": s.Action, "args": args}
+		if len(s.Keys) > 0 {
+			keys := make([]any, len(s.Keys))
+			for n, k := range s.Keys {
+				keys[n] = k
+			}
+			step["keys"] = keys
+		}
+		if s.Password {
+			step["password"] = true
+		}
+		if s.Port != nil {
+			step["port"] = portValue(*s.Port)
+		}
+		out[i] = step
 	}
 	return out
 }
 
-func newProfileApply(program *cobracli.Program) *cobra.Command {
+func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
+	var revertAfter time.Duration
 	cmd := &cobra.Command{
-		Use:   "apply [block]",
+		Use:   "apply [block] [--revert-after <duration>]",
 		Short: "Bring this host to its assigned profiles (needs sudo)",
 		Long: "apply compares the host with its assigned profiles as 'qhost profile compare' does and runs the steps that fix the\n" +
 			"differences, all of them or only those of the named building block. Each step is its own change of the host with the same\n" +
 			"rules, journal entry and undo as with 'qhost host apply'. The command shows every sentence and the exact commands first;\n" +
-			"without --confirm it stops there and changes nothing (exit code 2). The first step that does not stand ends the run, and\n" +
-			"the ones before it stay. A difference without a step is named and left as it is.",
+			"without --confirm it stops there and changes nothing (exit code 2). A new administrator gets the initial password you\n" +
+			"enter before the first step runs, hidden at a terminal and twice, else one line of standard input each. The first step that does not stand ends the run, and\n" +
+			"the ones before it stay. A difference without a step is named and left as it is. Every port that is closed is a step of its\n" +
+			"own, shown with its reason and what listens on it. A new port of SSH and a firewall that is turned on are taken back after\n" +
+			"10 minutes (--revert-after sets another time from 1m to 24h) unless a new login confirms them, for the port on that port.\n" +
+			"The run ends at that step, and no other one runs while a change waits for its confirmation.",
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile apply"); err != nil {
+				return err
+			}
+			if err := checkDeadline(revertAfter); err != nil {
 				return err
 			}
 			drifts, err := profileDrifts(c)
@@ -98,26 +125,58 @@ func newProfileApply(program *cobracli.Program) *cobra.Command {
 			if errors.Is(err, profile.ErrNoBlock) {
 				return usageFailure(err.Error(), "Run 'qhost profile show' for the building blocks of this host.")
 			}
-			for _, d := range drifts {
-				if (d.Status == profile.StatusDiffers || d.Status == profile.StatusUnread) && len(d.Steps) == 0 && (len(args) == 0 || args[0] == d.Block) {
-					_, _ = fmt.Fprintf(c.ErrOrStderr(), "%s stays as it is: %s\n", d.Block, d.Message)
-				}
+			nameUnplanned(c.ErrOrStderr(), drifts, strings.Join(args, ""))
+			if slices.ContainsFunc(steps, installsARecipe) {
+				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
+			changes := make([][]string, len(steps))
+			for i, s := range steps {
+				changes[i] = append([]string{s.Action}, s.Args...)
+			}
+			noteRecipesOver(c, changes...)
 			if len(steps) > 0 {
+				if err := refuseBesideDeadline("sudo qhost profile apply"); err != nil {
+					return err
+				}
 				if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-					return previewProfileSteps(c, program, steps, unconfirmed)
+					return previewProfileSteps(c, program, steps, revertAfter, unconfirmed)
 				}
 			}
-			return runProfileSteps(c, program, steps)
+			return runProfileSteps(c, program, secrets, steps, revertAfter)
 		},
 	}
+	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take a new SSH port or a firewall that is turned on back after this time unless a new login confirms it (default 10m)")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
 
-func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step, unconfirmed error) error {
+func installsARecipe(s profile.Step) bool { return s.Action == hostchange.ActionRecipeInstall }
+
+// nameUnplanned names what stays as it is, of every building block or only of block when it is not empty.
+func nameUnplanned(w io.Writer, drifts []profile.Drift, block string) {
+	for _, d := range drifts {
+		if block != "" && d.Block != block {
+			continue
+		}
+		open, notes := d.Unplanned()
+		if len(d.Steps) == 0 {
+			for _, message := range open {
+				_, _ = fmt.Fprintf(w, "%s stays as it is: %s\n", d.Block, message)
+			}
+			continue
+		}
+		for _, part := range append(open, notes...) {
+			_, _ = fmt.Fprintln(w, part)
+		}
+	}
+}
+
+func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step, revertAfter time.Duration, unconfirmed error) error {
 	for i, s := range steps {
-		plan, err := changeEnv.registry().Preview(s.Action, s.Args)
+		plan, err := profilehost.Describe(changeEnv.registry(), s)
+		if err == nil {
+			plan.RevertAfter = cmp.Or(profilehost.StepDeadline(plan, revertAfter), plan.RevertAfter)
+		}
 		if err != nil {
 			if refused, ok := refusedChange(c, program, s.Action, err); ok {
 				return refused
@@ -126,35 +185,44 @@ func previewProfileSteps(c *cobra.Command, program *cobracli.Program, steps []pr
 		}
 		_, _ = fmt.Fprintf(c.ErrOrStderr(), "\nStep %d of %d, %s\n", i+1, len(steps), s.Action)
 		showChangePlan(c.ErrOrStderr(), plan, false)
+		showStepInput(c.ErrOrStderr(), s)
+		if plan.RevertAfter > 0 {
+			showStepsWait(c.ErrOrStderr(), len(steps)-i-1)
+			break
+		}
 	}
 	return unconfirmed
 }
 
-// runProfileSteps runs the changes in order and reports one row for each that ran, also when one stops the run.
-func runProfileSteps(c *cobra.Command, program *cobracli.Program, steps []profile.Step) error {
+// runProfileSteps runs the changes in order and reports one row for each that ran, also when one stops the run. It ends
+// at a change with a deadline.
+func runProfileSteps(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, steps []profile.Step, revertAfter time.Duration) error {
 	rows := []output.Row{}
 	var stop error
+	// Every input is asked before the first step runs, so that a mistyped password changes nothing.
+	inputs, err := stepInputs(c, secrets, steps)
+	if err != nil {
+		return err
+	}
 	if len(steps) > 0 {
 		journal, err := changeEnv.openJournal()
 		if err != nil {
 			return changeFailed(fmt.Errorf("profile apply: %w", err))
 		}
-		runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
-		for i, s := range steps {
-			result, id, problem := hostchange.ResultFailed, "", ""
-			if res, err := runner.Apply(c.Context(), s.Action, s.Args, nil); err != nil {
-				problem = err.Error()
-			} else {
-				result, id, problem = res.Entry.Result, res.Entry.ID, res.Entry.Error
-			}
-			rows = append(rows, output.Row{"action": s.Action, "result": result, "journal_id": id, "error": problem})
-			if result != hostchange.ResultApplied {
-				stop = fmt.Errorf("profile apply stopped at step %d of %d, %s: %s", i+1, len(steps), s.Action, problem)
-				break
+		w := c.ErrOrStderr()
+		results := profilehost.RunSteps(c.Context(), changeEnv.liveRunner(journal, w), steps, inputs, revertAfter, func(s profile.Step) { showStepPort(w, s) })
+		for i, r := range results {
+			rows = append(rows, output.Row{"action": r.Step.Action, "result": r.Result, "journal_id": r.Entry.ID, "error": r.Problem, "revert_at": timeField(r.Entry.RevertAt)})
+			switch {
+			case r.Result != hostchange.ResultApplied:
+				stop = fmt.Errorf("profile apply stopped at step %d of %d, %s: %s", i+1, len(steps), r.Step.Action, r.Problem)
+			case !r.Entry.RevertAt.IsZero():
+				showRevertAt(c, r.Entry)
+				showStepsWait(w, len(steps)-i-1)
 			}
 		}
 	}
-	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: []string{"action", "result", "journal_id", "error"}, Rows: rows}); err != nil {
+	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: []string{"action", "result", "journal_id", "error", "revert_at"}, Rows: rows}); err != nil {
 		return err
 	}
 	if stop != nil {

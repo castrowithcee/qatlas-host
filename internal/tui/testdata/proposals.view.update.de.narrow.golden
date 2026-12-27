@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
   Update auf eine Version                                                 p-0030
                                                                                 
   Begründung: The new major version fixes the export we need.                   
@@ -19,6 +20,5 @@
   Wirkung bei Anwendung jetzt                                                   
     !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln    
     würden sie von allein nicht nehmen.                                         
-    !! qhost erkennt keine Änderungen daran, wie die App aufgebaut oder         
-[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/25
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/25

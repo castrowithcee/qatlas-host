@@ -191,7 +191,7 @@ func TestFolderAddWithoutRootShowsThePlanAndTheMissingFolder(t *testing.T) {
 	send(m, addKeys(cloneDir)...)
 	send(m, "y")
 	send(m, typed(repoURL)...)
-	send(m, "f2", "y", "y")
+	send(m, "ctrl+s", "y", "y")
 	contains(t, m, "Clone "+repoURL+" into "+cloneDir, "created with owner root:root")
 }
 
@@ -204,7 +204,7 @@ func TestFolderAddWithoutRootClone(t *testing.T) {
 	send(m, addKeys(cloneDir)...)
 	send(m, "y")
 	send(m, typed(repoURL)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	says(t, m, "Read the host key of the server of "+repoURL+"?", "git server of the address", "leaves the host")
 	showsCommand(t, m, probeArgs(repoURL))
 	wantCommands(t, m, f, inspectArgs(cloneDir))
@@ -254,7 +254,7 @@ func TestFolderAddWithoutRootFilesWithRemote(t *testing.T) {
 	send(m, addKeys(filesDir)...)
 	send(m, "w")
 	send(m, typed(remoteURL)...)
-	send(m, "f2", "y", "y")
+	send(m, "ctrl+s", "y", "y")
 	compare := []string{"source", "compare", "--fingerprint", fingerprint, "--output", "json", "--", filesDir, remoteURL}
 	says(t, m, "Compare "+filesDir+" with the repository at "+remoteURL+"?", "git server of the address")
 	showsCommand(t, m, compare)
@@ -301,7 +301,7 @@ func TestRemoteWithoutRootRunsSourceRemote(t *testing.T) {
 
 // sudoRemoteKeys are remoteKeys without root: the probe is asked first, so it takes one more yes before the host key.
 func sudoRemoteKeys() []string {
-	return seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "y", "y"))
+	return seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("ctrl+s", "y", "y"))
 }
 
 // A foreign project is inspected through sudo and taken over with source add after the last question.
@@ -315,7 +315,7 @@ func TestAdoptWithoutRootRunsSourceAdd(t *testing.T) {
 	if !m.ctList.Select(kittui.ItemID("legacy-blog-db-1")) {
 		t.Fatal("the container of the foreign project is not in the list")
 	}
-	send(m, "n", "f2")
+	send(m, "n", "ctrl+s")
 	wantCommands(t, m, f, inspectArgs(foreignDir))
 	add := []string{"source", "add", "--expect-effect", effectExample, "--yes", "--output", "json", "--", foreignDir}
 	contains(t, m, "legacy-blog")
@@ -369,7 +369,7 @@ func TestFolderAddWithoutRootShowsOtherFailures(t *testing.T) {
 	f.stderr = "qhost: invalid-request: example refusal of the command\n"
 	f.runErr = exitCode(t, "1")
 	send(m, "y")
-	contains(t, m, "qhost reported: example refusal of the command")
+	contains(t, m, "Qatlas Host reported: example refusal of the command")
 }
 
 // An inspection that gives no answer, as when the password prompt was given up, stays in the form and changes
@@ -383,7 +383,7 @@ func TestFolderAddWithoutRootFailedInspection(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formFolder || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
 	}
-	contains(t, m, "qhost reported: the path must be absolute and clean")
+	contains(t, m, "Qatlas Host reported: the path must be absolute and clean")
 	untouched(t, b)
 }
 
@@ -397,12 +397,12 @@ func TestFolderAddWithoutRootCancelRunsNothing(t *testing.T) {
 		{"local", seq(addKeys(repoDir), keys("n")), 1},
 		{"local esc", seq(addKeys(repoDir), keys("esc")), 1},
 		{"files", seq(addKeys(filesDir), keys("n")), 1},
-		{"clone probe", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "n")), 1},
-		{"clone host key", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "y", "n")), 2},
-		{"clone last question", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "y", "y", "n")), 2},
+		{"clone probe", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s", "n")), 1},
+		{"clone host key", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s", "y", "n")), 2},
+		{"clone last question", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s", "y", "y", "n")), 2},
 		{"adopt last question", seq(addKeys(adoptDir), keys("y", "y", "y", "esc")), 2},
-		{"files compare", seq(addKeys(filesDir), keys("w"), typed(remoteURL), keys("f2", "y", "y", "n")), 2},
-		{"remote probe", seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "n")), 0},
+		{"files compare", seq(addKeys(filesDir), keys("w"), typed(remoteURL), keys("ctrl+s", "y", "y", "n")), 2},
+		{"remote probe", seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("ctrl+s", "n")), 0},
 		{"remote compare", seq(sudoRemoteKeys(), keys("n")), 1},
 		{"remote last question", seq(sudoRemoteKeys(), keys("y", "n")), 2},
 	} {

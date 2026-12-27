@@ -1,24 +1,24 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-  [ ] mail-relay   3.1          up to date     man · major   pending   succeeded 10-28 03:10        none                
-  [ ] old-tool     -        ╔═ Cancel run ═════════════════════════════════════════════════╗        none                
-  [ ] photo-album  2.0.1    ║ ⚠ Cancel the run of stack web-shop?                          ║ 03:10  1 error             
-> [ ] web-shop     5.2.0, 16║                                                              ║00      none                
-  [ ] wiki         1.41.0   ║ The run ends as cancelled. The stack is rolled back if the   ║        2 warnings          
-                            ║ run already changed it, and its data is restored from the    ║                            
-                            ║ backup of the run.                                           ║                            
+  [ ] demo-stack   1.4.2    ╔═ Cancel run ═════════════════════════════════════════════ × ═╗        1 warning           
+  [ ] mail-relay   3.1      ║ ⚠ Cancel the run of stack web-shop?                          ║        none                
+  [ ] old-tool     -        ║                                                              ║        none                
+  [ ] photo-album  2.0.1    ║ The run ends as cancelled. The stack is rolled back if the   ║ 03:10  1 error             
+> [ ] web-shop     5.2.0, 16║ run already changed it, and its data is restored from the    ║00      none                
+  [ ] wiki         1.41.0   ║ backup of the run.                                           ║        2 warnings          
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [!yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             5/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

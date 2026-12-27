@@ -26,7 +26,7 @@ func blockedPortEnglish() map[kittui.TextID]string {
 		textTitleStackPort: "Open a blocked port",
 		textLeadStackPort: "The firewall also covers the ports that containers publish, so this port is closed to the internet until it is opened. " +
 			"This adds a rule that lets everyone on the internet reach it, whatever the stack runs on it. The reason is stored with the rule, " +
-			"so anyone who reads the firewall later sees why the port is open. qhost asks once more before it changes anything.",
+			"so anyone who reads the firewall later sees why the port is open. Qatlas Host asks once more before it changes anything.",
 		textHintStackPort:       "A port this stack publishes that the firewall blocks.",
 		textAskStackPort:        "Open port %s (tcp) in the firewall for everyone? Reason: %s",
 		textOvReasonBlockedPort: "port %s blocked",
@@ -44,7 +44,7 @@ func blockedPortGerman() map[kittui.TextID]string {
 		textTitleStackPort: "Gesperrten Port freigeben",
 		textLeadStackPort: "Die Firewall gilt auch für die Ports, die Container veröffentlichen, darum ist dieser Port für das Internet zu, bis er freigegeben ist. " +
 			"Das fügt eine Regel hinzu, die jedem im Internet den Zugriff erlaubt, was auch immer der Stack dort betreibt. Der Grund wird mit der Regel gespeichert, " +
-			"so sieht jeder, der die Firewall später liest, warum der Port offen ist. qhost fragt noch einmal, bevor es etwas ändert.",
+			"so sieht jeder, der die Firewall später liest, warum der Port offen ist. Qatlas Host fragt noch einmal, bevor es etwas ändert.",
 		textHintStackPort:       "Ein Port, den dieser Stack veröffentlicht und den die Firewall sperrt.",
 		textAskStackPort:        "Port %s (tcp) in der Firewall für jeden freigeben? Grund: %s",
 		textOvReasonBlockedPort: "Port %s gesperrt",

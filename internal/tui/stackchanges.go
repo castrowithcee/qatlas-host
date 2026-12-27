@@ -124,7 +124,7 @@ func (m *Model) openFolderChanges(v *fileView, commit bool) (tea.Cmd, bool) {
 	case !ok:
 		return nil, false
 	case !m.folderChanged(f):
-		m.warn(m.text.Lookup(textChangesFolderClean, f.Path))
+		m.info(m.text.Lookup(textChangesFolderClean, f.Path))
 		return nil, true
 	case stack != "":
 		return m.openChangesPage(&changesWant{engine: f.Engine, folder: f.Path, stack: stack, commit: commit}), true
@@ -141,7 +141,7 @@ func (m *Model) openChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColFile}, {Title: textColKind},
 			{Title: textColStack, Flex: true}}, Keys: listKeys(), Search: kittui.SearchByKey, Empty: textChangesNone}, m.pageKeys(), m.text)
 		if err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 		l.SetFocused(true)
@@ -211,7 +211,7 @@ func (m *Model) fillChanges() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(ch.Path), Cells: []string{ch.Path, changeKind(t, ch.Kind), ch.Stack}}
 	}
 	if err := c.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -301,7 +301,7 @@ func (m *Model) stackChangesFooter(c *stackChanges) []kittui.Hint {
 	if c.diff != nil {
 		return c.hints()
 	}
-	return m.listFooter(c.list, len(c.res.Changes), textKeyDiff, []kittui.Hint{back}, nil)
+	return m.listFooter(c.list, len(c.res.Changes), textKeyDiff, []kittui.Hint{back})
 }
 
 // changesButtons are the actions of the list that work now, the most important first.
@@ -315,7 +315,7 @@ func (m *Model) changesButtons(c *stackChanges) []kittui.Hint {
 		out = append(out, pageButton(actCommit, textKeyCommit))
 	}
 	if _, ok := m.selectedChange(); ok && !merge {
-		out = append(out, dangerButton(actRemove, textKeyDiscard))
+		out = append(out, pageButton(actRemove, textKeyDiscard))
 	}
 	out = append(out, m.resolveButtons(c)...)
 	if c.hasConflict() {
@@ -362,7 +362,7 @@ func (m *Model) diffView(d *changeDiff, width, height int) string {
 	default:
 		y, rows := len(lines), max(height-len(lines), 1)
 		view, targets := d.text.View(m.styles, width, rows)
-		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: rows}, targets: targets,
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: rows}, text: d.text, targets: targets,
 			scroll: d.text.Wheel, click: func(res kittui.MouseResult) tea.Cmd { d.text.Click(res); return nil }})
 		lines = append(lines, view)
 	}

@@ -134,13 +134,20 @@ func (m *Model) previewMove(f *moveFlow) tea.Cmd {
 }
 
 // showMovePreview shows what the move would do. A block ends the flow: the question that moves is not asked.
-func (m *Model) showMovePreview(f *moveFlow) {
+func (m *Model) showMovePreview(f *moveFlow) tea.Cmd {
 	t, res := m.text, f.res
 	body := func(width int) []string { return m.moveLines(f, width) }
 	if len(res.Blocks) > 0 {
 		m.askSheet(textTitleMove, t.Lookup(textAskMoveBlocked, f.src.project, f.into), t.Lookup(textWhatNothing), body, nil, nil)
-		return
+		return nil
 	}
+	return m.withOver(m.folderEngineOf(f.into), 1, func(note string) tea.Cmd { m.askMove(f, note); return nil })
+}
+
+// askMove asks to move the project of the preview; note names the limits the move goes over.
+func (m *Model) askMove(f *moveFlow, note string) {
+	t := m.text
+	body := func(width int) []string { return append(m.moveLines(f, width), m.overLines(note, width)...) }
 	// The last question shows the command that yes runs without root.
 	final := func(width int) []string {
 		if m.euid() == 0 {
@@ -149,7 +156,7 @@ func (m *Model) showMovePreview(f *moveFlow) {
 		return append(body(width), m.commandLines(f.moveArgs(), width)...)
 	}
 	yes := []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
-	m.askSheet(textTitleMove, t.Lookup(textAskMove, f.src.project, f.into, res.Target), t.Lookup(textWhatMove), final, yes,
+	m.askSheet(textTitleMove, t.Lookup(textAskMove, f.src.project, f.into, f.res.Target), t.Lookup(textWhatMove), final, yes,
 		func() tea.Cmd { return m.runMove(f) })
 }
 
@@ -289,8 +296,7 @@ type moveResult interface {
 
 func (r movePreviewed) applyMove(m *Model, _ func(string, ...string)) ([]tea.Cmd, bool) {
 	m.set.form = nil
-	m.showMovePreview(r.flow)
-	return nil, true
+	return []tea.Cmd{m.showMovePreview(r.flow)}, true
 }
 
 func (r moveOutcome) applyMove(m *Model, done func(string, ...string)) ([]tea.Cmd, bool) {

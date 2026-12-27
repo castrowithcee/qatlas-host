@@ -1,24 +1,24 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                                                            
-                            ╔═ Back to the state before ═══════════════════════════════════╗                            
-  mode      automatic       ║ ⚠ Set demo-stack back to the state before the update run     ║                            
-  state     deployed        ║   20261030T140200Z-0000000c?                                 ║                            
-  findings  1 warning       ║                                                              ║                            
-                            ║ The stack is pinned afterwards, so no update or window moves ║                            
-╭─ Image versions ──────────║ it on. Choose what happens to its data.                      ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           │
-│   1.4.2 -> 1.5.0  update a║ DB_VERSION: 16.2 -> 16.1                                     ║                           │
-╰───────────────────────────║ With data: Everything written since this update is lost.     ║───────────────────────────╯
-╭─ Containers ──────────────║ Version only: The data stays, the old version may not        ║───────────────────────────╮
-│ No containers of this stac║ understand migrated data.                                    ║                           │
+────────────────────────────╔═ Back to the state before ═══════════════════════════════ × ═╗────────────────────────────
+                            ║ ⚠ Set demo-stack back to the state before the update run     ║             actions • help 
+  demo-stack                ║   20261030T140200Z-0000000c?                                 ║                            
+                            ║                                                              ║                            
+  mode      automatic       ║ The stack is pinned afterwards, so no update or window moves ║                            
+  state     deployed        ║ it on. Choose what happens to its data.                      ║                            
+  findings  1 warning       ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
+                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+╭─ Image versions ──────────║ With data: Everything written since this update is lost.     ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ Version only: The data stays, the old version may not        ║                           │
+│   1.4.2 -> 1.5.0  update a║ understand migrated data.                                    ║                           │
 ╰───────────────────────────║ This run made no backup, so only the version can go back.    ║───────────────────────────╯
-╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ [ version only ]  [ enter cancel ]                           ║                           │
-│   source example/app      ║ v version only  n/esc/enter cancel                           ║                           │
-│   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
-│     Adds a dark theme.                                                                                               │
-[ ? help ] [ k actions ]                                                                                           18/66
+╭─ Containers ──────────────║                                                              ║───────────────────────────╮
+│ No containers of this stac║                                 > cancel <  [ version only ] ║                           │
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
+│   source example/app                                                                                                 │
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/66

@@ -33,11 +33,11 @@ func TestGoldenMoveBlocked(t *testing.T) {
 		r.Blocks = []control.SourceMoveIssue{{Code: control.MoveOtherFilesystem,
 			Reason: "the folder and the source are on different file systems, so its data would have to be copied",
 			Fix:    "Choose a source on the same file system as the project folder."}}
-	}), "right", "f2")
+	}), "pick:next", "ctrl+s")
 }
 
 func TestGoldenMoveConfirm(t *testing.T) {
-	goldenMove(t, "containers.move.confirm", movePreview(nil), "right", "f2")
+	goldenMove(t, "containers.move.confirm", movePreview(nil), "pick:next", "ctrl+s")
 }
 
 func TestGoldenMoveStackCheck(t *testing.T) {
@@ -46,5 +46,5 @@ func TestGoldenMoveStackCheck(t *testing.T) {
 			Functions: []control.StackFunction{{Function: "deploy", Works: true}, {Function: "update", Works: true, Mode: "all"}, {Function: "backup", Works: false}},
 			Findings: []control.CheckFinding{{Stack: "legacy-blog", Rule: "open-secrets-env", Severity: "warning",
 				Cause: "secrets.env can be read or written by other users: its mode is 0644", Fix: "chmod o-rw secrets.env"}}}
-	}), "right", "f2")
+	}), "pick:next", "ctrl+s")
 }

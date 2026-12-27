@@ -1,7 +1,8 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  Stacks Changes(Runs)Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ cancel run • service log • back         actions • help 
   STACK        STARTED      RESULT           TRIGGER    
   ──────────────────────────────────────────────────    
 > web-shop     10-30 15:00  running          manual     
@@ -10,5 +11,4 @@
   photo-album  10-29 03:10  rollback failed  poll       
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
-[ x cancel run ] [ l service log ] [ f this stack ]     
-[ enter log ] [ / search ] [ ? help ] [ k actions ]     
+  wiki         10-27 03:10  succeeded        manual     

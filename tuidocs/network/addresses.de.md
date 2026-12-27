@@ -4,7 +4,7 @@ keywords: [Netzwerk, Adressen, Schnittstellen, IP, IPv4, IPv6, Routen, öffentli
 ---
 # Adressen
 
-Der Reiter Adressen zeigt, wie dieser Host im Netz aussieht und ob seine Domains dafür eingerichtet sind. Er liest und prüft nur. qhost ändert keine Netzwerkeinstellung und setzt keinen DNS-Eintrag. Lesen braucht kein root, und die Seite liest mit {reload} neu.
+Der Reiter Adressen zeigt, wie dieser Host im Netz aussieht und ob seine Domains dafür eingerichtet sind. Er liest und prüft nur. Qatlas Host ändert keine Netzwerkeinstellung und setzt keinen DNS-Eintrag. Lesen braucht kein root, und die Seite liest mit {reload} neu.
 
 ## Was sie zeigt
 

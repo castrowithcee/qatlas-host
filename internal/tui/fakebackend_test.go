@@ -95,6 +95,7 @@ type fakeBackend struct {
 	removes         []string
 	fakeChanges
 	fakeHistory
+	fakeRuns
 	// host is the host side the model gets; nil gives it none.
 	host *fakeFolders
 	// sent are the arguments of the credential and channel writes in order, kept to check what reached the
@@ -118,6 +119,7 @@ type fakeBackend struct {
 	returnHead string
 	noRestore  bool
 	promoteFake
+	fakeLimits
 	// stackSettings: settings by stack (none: only deployed); stackBackup: the effective backup the read reports (none: older
 	// service); settingsSets, settingsRemoves: the writes; errs "settings:<stack>", "settingsset:<stack>", "settingsremove:<stack>".
 	stackSettings   map[string]control.StackSettings
@@ -155,8 +157,7 @@ type fakeBackend struct {
 	svcLog  []control.ServiceLogEntry
 	svcPage int
 	svcArgs []control.ServiceLogArgs
-	// diagCalls counts the packages asked for; diagCall is what they are built from (nil: every part answers
-	// empty) and diagGate, when set, holds the build until it is closed.
+	// diagCalls counts the packages; diagCall is what they are built from (nil: empty), diagGate holds the build while open.
 	diagCalls int
 	diagCall  diagnose.Call
 	diagGate  chan struct{}
@@ -200,11 +201,6 @@ func (f *fakeBackend) Updates(ctx context.Context, args control.UpdatesArgs) (co
 		}
 	}
 	return f.updates, nil
-}
-
-func (f *fakeBackend) Runs(context.Context, string) (control.RunsResult, error) {
-	f.count("runs")
-	return f.runs, nil
 }
 
 // fail returns the error set for a call and key, "log:<run>", "changelog:<stack>" or "backups:<stack>".
@@ -314,7 +310,10 @@ func (f *fakeBackend) stackAction(call, stack string, stopped bool) (control.Sta
 	return control.StackActionResult{Stack: stack, Action: call, Stopped: stopped}, nil
 }
 
-func (f *fakeBackend) StackStart(_ context.Context, stack string) (control.StackActionResult, error) {
+func (f *fakeBackend) StackStart(_ context.Context, stack string, recreate bool) (control.StackActionResult, error) {
+	if recreate {
+		return f.stackAction("recreate", stack, false)
+	}
 	return f.stackAction("start", stack, false)
 }
 

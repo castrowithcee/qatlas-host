@@ -5,6 +5,7 @@ import (
 	"os"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -48,10 +49,10 @@ func generalModel(t *testing.T, s *savedPrefs) *Model {
 	return m
 }
 
-// The fields in focus order; right and left change a choice, f2 saves.
+// The fields in focus order; a choice changes through its list, ctrl+s saves.
 var (
 	toLanguage = keys("down")
-	save       = keys("f2")
+	save       = keys("ctrl+s")
 )
 
 func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
@@ -62,7 +63,7 @@ func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 		t.Fatalf("the first page is %q", m.set.page)
 	}
 	contains(t, m, "General", "theme", "start view", "language", "mouse", "terminal", "Host", "English", "off",
-		"The colors of the interface")
+		"Interface colors.")
 	toGeneralField(t, m, uiprefs.FieldMouse)
 	contains(t, m, "Clicks and the wheel in the program.")
 }
@@ -73,11 +74,11 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 	old := m.prefs
 	themes := m.themes.Names()
 	send(m, toGeneral...)
-	send(m, "right")       // theme
+	send(m, "pick:next")   // theme
 	send(m, toLanguage...) // language
-	send(m, "right")       // deutsch
+	send(m, "pick:next")   // deutsch
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	send(m, "right") // off
+	send(m, "pick:next") // off
 	send(m, save...)
 	if len(s.calls) != 1 {
 		t.Fatalf("%d saves", len(s.calls))
@@ -108,7 +109,7 @@ func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {
 	}
 	send(m, toGeneral...)
 	send(m, toLanguage...)
-	send(m, "right")
+	send(m, "pick:next")
 	send(m, save...)
 	send(m, "esc", "go:stacks")
 	if !slices.Equal(m.list.Ticked(), ticked) || mustSelected(t, m.list) != selected {
@@ -130,7 +131,7 @@ func TestGeneralMouseOffTakesEffect(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	send(m, toGeneral...)
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	send(m, "right")
+	send(m, "pick:next")
 	send(m, save...)
 	if m.mouseOn {
 		t.Fatal("the mouse is still on")
@@ -142,7 +143,7 @@ func TestGeneralWriteErrorChangesNothing(t *testing.T) {
 	m := generalModel(t, s)
 	old := m.prefs
 	send(m, toGeneral...)
-	send(m, "right", "down", "right", "down", "right", "down", "right")
+	send(m, "pick:next", "down", "pick:next", "down", "pick:next", "down", "pick:next")
 	send(m, save...)
 	contains(t, m, "could not be saved", "disk full in the example")
 	if m.lang != i18n.English || m.theme != kittui.ThemeTerminal || !m.mouseOn || m.prefs.Language != old.Language ||
@@ -155,7 +156,7 @@ func TestGeneralWithoutCallbackSaysItCannotSave(t *testing.T) {
 	m := generalModel(t, nil)
 	send(m, toGeneral...)
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	send(m, "right")
+	send(m, "pick:next")
 	send(m, save...)
 	contains(t, m, "cannot be saved here")
 	if !m.mouseOn {
@@ -169,7 +170,7 @@ func TestGeneralSavesDuringAServiceCall(t *testing.T) {
 	send(m, toGeneral...)
 	m.set.busy = true
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	send(m, "right")
+	send(m, "pick:next")
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].MouseEnabled || m.mouseOn {
 		t.Fatalf("saves %v, mouse %v", s.calls, m.mouseOn)
@@ -227,6 +228,40 @@ func TestGeneralSavesAnExistingFileUnchanged(t *testing.T) {
 	after, warnings := uiprefs.Load(path, schema)
 	if len(warnings) != 0 || !reflect.DeepEqual(after, before) {
 		t.Fatalf("after the save %+v with %v, want %+v", after, warnings, before)
+	}
+}
+
+// A file with bindings on keys the interface now keeps for its own actions, or with the setting of a context menu it
+// does not have, loads with a warning for each and every default.
+func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := t.TempDir() + "/tui.yaml"
+	const file = "keys:\n  update: ctrl+s\n  back: f2\n  help: delete\nright_click: true\nfooter: 1\n"
+	if err := os.WriteFile(path, []byte(file), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	prefs, warnings := uiprefs.Load(path, schema)
+	want := uiprefs.Default(schema)
+	want.FooterRows = 1
+	if len(warnings) != 2 || !reflect.DeepEqual(prefs, want) {
+		t.Fatalf("loaded %+v with %q, want %+v and two warnings", prefs, warnings, want)
+	}
+	c := testConfig(i18n.English, demoBackend(), kittui.CharsetUnicode)
+	c.prefs, c.warnings = prefs, warnings
+	m, err := newModel(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"keys", "right_click"} {
+		if !strings.Contains(toldNotice(m), key) {
+			t.Errorf("the start does not tell of %s: %q", key, toldNotice(m))
+		}
+	}
+	if k, ok := m.pageKeys().KeyLabel(actSave); !ok || k != "ctrl+s" {
+		t.Errorf("save is on %q", k)
 	}
 }
 

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -37,9 +38,13 @@ var recipeInstalledVersion = func(pkg string) string {
 type recipeStateInput struct {
 	Origin recipe.Origin `json:"origin,omitempty"`
 	// Packages are the packages this change installed; Journal is the ID of its journal entry.
-	Packages []string          `json:"packages,omitempty"`
-	Journal  string            `json:"journal"`
+	Packages []string `json:"packages,omitempty"`
+	Journal  string   `json:"journal"`
+	// Version is the installed version of a tool without a package.
+	Version  string            `json:"version,omitempty"`
 	Settings map[string]string `json:"settings,omitempty"`
+	// Revision is the revision of the recipe that the host has after this change.
+	Revision int `json:"revision,omitempty"`
 	// Files is what this change wrote.
 	Files map[string]recipe.Written `json:"files,omitempty"`
 }
@@ -50,6 +55,9 @@ var journalIDPattern = regexp.MustCompile(`^[0-9A-Za-z.-]{1,64}$`)
 func (in recipeStateInput) check() error {
 	if !journalIDPattern.MatchString(in.Journal) {
 		return errors.New("the recorded journal ID is not valid")
+	}
+	if in.Version != "" && !toolrelease.IsRelease(in.Version) && in.Version != toolrelease.CheckoutVersion {
+		return errors.New("the recorded version is not valid")
 	}
 	for _, p := range in.Packages {
 		if err := pkgmgr.ValidPackage(p); err != nil {
@@ -109,18 +117,19 @@ func applyRecipeState(st recipe.State, c Command) (recipe.State, error) {
 		if in.Origin != recipe.OriginInstalled && in.Origin != recipe.OriginTakenOver {
 			return st, errors.New("the recorded origin of the recipe is not valid")
 		}
-		version := ""
-		if c.Argv[3] != "" { // a container recipe has no package
+		version := in.Version
+		if c.Argv[3] != "" { // a container recipe and a release have no package
 			version = recipeInstalledVersion(c.Argv[3])
 		}
 		return st.With(name, &recipe.Entry{Origin: in.Origin, Version: version,
-			Packages: in.Packages, Settings: in.Settings, Journal: []string{in.Journal}}), nil
+			Packages: in.Packages, Settings: in.Settings, Revision: in.Revision, Journal: []string{in.Journal}}), nil
 	case c.Argv[1] == stateConfigure && len(c.Argv) == 3:
 		e, ok := st.Recipes[name]
 		if !ok {
 			return st, fmt.Errorf("the recipe %s is not in the state file", name)
 		}
-		e.Settings = in.Settings
+		e.Settings, e.Revision = in.Settings, in.Revision
+		e.Packages = append(e.Packages, in.Packages...)
 		e.Journal = append(e.Journal, in.Journal)
 		if n := len(e.Journal) - recipe.MaxJournalIDs; n > 0 {
 			e.Journal = e.Journal[n:]
@@ -166,8 +175,8 @@ func stateCommand(verb, name, pkg string, in *recipeStateInput) (Command, error)
 // statePlan is the part that changes the entry of a recipe in the state file. Its undo writes the previous file
 // back, or removes the file when this change created it. input builds what the entry gets, from the run: the
 // journal ID and the packages the change installed are known only then, so the command is resolved after the
-// capture; the preview shows it without them. input is nil for stateDelete.
-func statePlan(verb, name, pkg string, input func(ctx context.Context) recipeStateInput) (Plan, error) {
+// capture; the preview shows it without them. input is nil for stateDelete. then are further changes of the file.
+func statePlan(verb, name, pkg string, input func(ctx context.Context) recipeStateInput, then ...Command) (Plan, error) {
 	build := func(ctx context.Context) ([]Command, error) {
 		var in *recipeStateInput
 		if input != nil {
@@ -175,7 +184,7 @@ func statePlan(verb, name, pkg string, input func(ctx context.Context) recipeSta
 			in = &v
 		}
 		c, err := stateCommand(verb, name, pkg, in)
-		return []Command{c}, err
+		return append([]Command{c}, then...), err
 	}
 	preview, err := build(context.Background())
 	if err != nil {
@@ -186,9 +195,16 @@ func statePlan(verb, name, pkg string, input func(ctx context.Context) recipeSta
 		Commands:     preview,
 		Resolve:      build,
 		PartialSteps: true,
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			st, err := captureFile(recipeStatePath)
 			if err != nil {
+				return nil, err
+			}
+			cmds, err := build(ctx)
+			if err != nil {
+				return nil, err
+			}
+			if err := st.writesState(ctx, cmds); err != nil {
 				return nil, err
 			}
 			state = st
@@ -227,6 +243,8 @@ func checkRecipeState(verb, name string, in *recipeStateInput) error {
 		return fmt.Errorf("%s lists the recipe %s with the wrong origin", recipeStatePath, name)
 	case verb == stateConfigure && !maps.Equal(got.Settings, in.Settings):
 		return fmt.Errorf("%s holds other settings for %s than the ones set", recipeStatePath, name)
+	case verb != stateDelete && got.Revision != in.Revision:
+		return fmt.Errorf("%s holds another revision of %s than the one set", recipeStatePath, name)
 	}
 	return nil
 }

@@ -1,24 +1,24 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network Deployment[Platform]  
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network Deployment[Settings]  
  (General)Schedule Host channels Storage Areas Profiles 
 ────────────────────────────────────────────────────────
-                    ╔══════════════════════════════════╗
-> theme             ║ catppuccin mocha               ▾ ║
-                    ╚══════════════════════════════════╝
-                    The colors of the interface;        
-  ╔═ Quit ═══════════════════════════════════════════╗  
-  ║ ⚠ Quit anyway?                                   ║  
-  ║                                                  ║─╮
-  ║ Quitting now loses or breaks off what is listed. ║ │
-  ║ The open form has changes that are not saved.    ║─╯
-  ║ They are lost.                                   ║─╮
-  ║                                                  ║ │
-  ║ [ Quit ]  [ enter Stay ]                         ║─╯
-  ║ y Quit  n/esc/enter Stay                         ║─╮
-  ╚══════════════════════════════════════════════════╝ │
-                    ╰──────────────────────────────────╯
-  …                                                     
+                                         actions • help 
+                     ╔════════════════════════════════╗▐
+●> theme             ║ catppuccin mocha             ▾ ║▐
+  ╔═ Quit ═══════════════════════════════════════ × ═╗║▐
+  ║ ⚠ Quit anyway?                                   ║╝▐
+  ║                                                  ║ ▐
+  ║ Quitting now loses or breaks off what is listed. ║ ▐
+  ║ The open form has changes that are not saved.    ║ ▐
+  ║ They are lost.                                   ║╮▕
+  ║                                                  ║│▕
+  ║                               > Stay <  [!Quit ] ║╯▕
+  ╚══════════════════════════════════════════════════╝╮▕
+   start view        │ Deployment                   ▾ │▕
+                     ╰────────────────────────────────╯▕
+                     ╭────────────────────────────────╮▕
+   navigation        │ tabs                         ▾ │▕
+                     ╰────────────────────────────────╯▕
+                                                       ▕
                                                         
-                                                        
-[ F2 save ]  [ esc discard ]                            
-[ ? help ] [ k actions ]                                
+● 1 unsaved change                 [ discard ]  [ save ]

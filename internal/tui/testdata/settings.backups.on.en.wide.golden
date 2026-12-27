@@ -1,10 +1,10 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks(Backups)             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks(Backups)Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Backups ─────────────────────────────────────────────────────────────────────────────────────────────────────── on ─╮
-│ Backups on this host are on. Before a run that changes a stack, its data is saved. A stack can switch its own        │
-│ backups off in its Backup form.                                                                                      │
+ switch off • menu • reload • quit • back                                                                actions • help 
+╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Backups on this host are on, and a stack's data is saved before a run changes it.                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ e switch off ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                               
+                                                                                                                        

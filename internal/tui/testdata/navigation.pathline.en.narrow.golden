@@ -1,14 +1,14 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
 >  Host ▾ ›[Users ▾]                                    
 ────────────────────────────────────────────────────────
-      NAME       UID    ADMIN            DOCKER  LOGIN  
-      ──────────────────────────────────────────────────
-  ▾ ■ Users (3)                                         
-      ada        1000   yes              yes     unknown
-      ben        1001   yes, without q…  no      unknown
+ new user • change • delete • back       actions • help 
+      NAME       UID    ADMIN           DOCKER  LOGIN   
+      ───────────────────────────────────────────────── 
+  ▾ ■ Users (3)                                        ▐
+      ada        1000   yes             yes     unknown▕
+      ben        1001   yes, without …  no      unknown▕
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
 │ Primary group: ada                                   │
+│ Further groups: -                                    │
 ╰──────────────────────────────────────────────────────╯
-[ n new user ] [ e/enter change ] [ d delete ]          
-[ / search ] [ q quit ] [ ? help ] [ k actions ]        

@@ -1,20 +1,20 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-  [ ] mail-relay   3.1      ╔═ restart ════════════════════════════════════════════════════╗        none                
-  [ ] old-tool     -        ║ ⚠ Restart demo-stack?                                        ║        none                
-  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ Restarts the containers of the stack and checks the stack. A ║00      none                
-  [ ] wiki         1.41.0   ║ stack stopped through qhost is refused; start it instead.    ║        2 warnings          
-                            ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                                                                                                         actions • help 
+      STACK        CURRENT  ╔═ restart ════════════════════════════════════════════════ × ═╗        FINDINGS            
+      ──────────────────────║ ⚠ Restart demo-stack?                                        ║──────────────────          
+> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
+  [ ] mail-relay   3.1      ║ Restarts the containers of the stack and checks the stack. A ║        none                
+  [ ] old-tool     -        ║ stack stopped through Qatlas Host is refused. Start it       ║        none                
+  [ ] photo-album  2.0.1    ║ instead.                                                     ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║                                   > cancel <  [ yes, do it ] ║        2 warnings          
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

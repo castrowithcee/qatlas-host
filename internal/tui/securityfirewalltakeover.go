@@ -21,9 +21,6 @@ import (
 // takeoverRevertAfter is the time to log in anew and confirm a step of the takeover.
 const takeoverRevertAfter = "10m"
 
-// maxTakeoverRules is how many rules that need no attention the page lists; those that stop the takeover are all listed.
-const maxTakeoverRules = 8
-
 // readTakeoverSystem reads the takeover in this process, which has root, for the report read.
 func readTakeoverSystem(ctx context.Context, r firewall.Report) *hostfirewall.Takeover {
 	t, ok := firewall.TakeoverFor(ctx, firewall.SystemEnv(), r)
@@ -47,9 +44,10 @@ func (m *Model) takeoverLines(width int) []string {
 	if tk == nil {
 		return nil
 	}
-	state := t.Lookup(textFwTakeReady)
-	if !tk.Ready() {
-		state = t.Lookup(textFwTakeBlocked)
+	// A rule that stops the takeover says so itself.
+	state := ""
+	if tk.Ready() {
+		state = t.Lookup(textFwTakeReady)
 	}
 	// The rules that stop the takeover come first: they are why it does not go ahead.
 	var unclear, rest []hostfirewall.TakeoverRule
@@ -62,11 +60,8 @@ func (m *Model) takeoverLines(width int) []string {
 	}
 	lines := m.framed(t.Lookup(textFwTakeover), state, width, 0, func(w int) []string {
 		var out []string
-		for _, r := range append(unclear, rest[:min(len(rest), maxTakeoverRules)]...) {
+		for _, r := range append(unclear, rest...) {
 			out = append(out, m.takeoverRule(r, w)...)
-		}
-		if len(rest) > maxTakeoverRules {
-			out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textFwMore, len(rest)-maxTakeoverRules), w)...)
 		}
 		return out
 	})

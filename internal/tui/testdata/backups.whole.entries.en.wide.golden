@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ restore ticked • leave out • tick • menu • reload • quit • back                                         actions • help 
   Step 5 of 18: Package sources and packages                                                                            
   Installs the packages you had chosen on the old server, with their own sources.                                       
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
   repo.example.org                                                                                                      
-[ enter restore ticked ] [ s leave out ] [ space tick ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     

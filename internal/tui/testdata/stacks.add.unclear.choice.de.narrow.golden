@@ -1,15 +1,16 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Umschalten • verwerfen                Aktionen • Hilfe 
   Unklare Dateien wählen                                
                                                         
-                     ╔═════════════════════════════════╗
-> Dateien übernehmen ║ >[x] demo/acme.json (writable-f ║
-                     ║  [ ] demo/secrets/db.txt (secre ║
-                     ╚═════════════════════════════════╝
-                     Leertaste wählt eine Datei;        
-                     gewählte Dateien kommen in den     
+                     ╔════════════════════════════════╗ 
+> Dateien übernehmen ║ >[x] demo/acme.json (writable- ║ 
+                     ║  [ ] demo/secrets/db.txt (secr ║ 
+                     ╚════════════════════════════════╝ 
+                     Leertaste wählt eine Datei.        
+                     Gewählte Dateien kommen in den     
                      ersten Commit, die anderen bleiben 
                      draußen                            
                                                         
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] 
-[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

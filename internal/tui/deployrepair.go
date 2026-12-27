@@ -23,7 +23,7 @@ const (
 )
 
 // markUnreachable decides whether a failed refresh means that the service of the system engine is set up but does
-// not answer. Every other failure stays an error of the message line.
+// not answer. Every other failure stays a message.
 func (m *Model) markUnreachable(err error) bool {
 	down := downNone
 	if m.deploy != nil && m.deploy.Installed() {
@@ -59,7 +59,7 @@ func (m *Model) refreshed(msg refreshMsg) tea.Cmd {
 	before := m.hostItems()
 	m.apply(msg)
 	m.noteHostEnds(before)
-	after := tea.Batch(m.armWindowEdge(), m.changesRefreshed())
+	after := tea.Batch(m.armWindowEdge(), m.changesRefreshed(), m.heldRefreshed())
 	if m.stale {
 		m.stale = false
 		return tea.Batch(after, m.reload())
@@ -76,7 +76,7 @@ func (m *Model) downBody() string {
 	return m.text.Lookup(cause) + "\n" + m.text.Lookup(textDownDoctor)
 }
 
-// setupHints is the footer key of G: it sets the service up, or opens the findings of the doctor on one that is set
+// setupHints is the action of G: it sets the service up, or opens the findings of the doctor on one that is set
 // up and does not answer.
 func (m *Model) setupHints() []kittui.Hint {
 	label := textKeySetupDeploy

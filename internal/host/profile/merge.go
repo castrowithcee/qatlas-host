@@ -10,8 +10,7 @@ import (
 	"strings"
 )
 
-// ListMeaning is how a list in the wanted state is read when it is compared with the host. A block with a list
-// follows it once it implements Planner.
+// ListMeaning is how a list in the wanted state is read when it is compared with the host.
 type ListMeaning string
 
 const (
@@ -24,7 +23,7 @@ const (
 )
 
 // ListMeanings names, per building block, how its list is read. A block that is not listed has no list.
-var ListMeanings = map[string]ListMeaning{"firewall": ListExact, "recipes": ListAtLeast}
+var ListMeanings = map[string]ListMeaning{"admin": ListAtLeast, "firewall": ListExact, "recipes": ListAtLeast}
 
 // Source is the wanted state of one building block with the one layer it comes from.
 type Source struct {
@@ -110,6 +109,15 @@ func entriesOf(l Layer, data []byte) (map[string]any, error) {
 // Load reads the profiles assigned in dir and merges them. A missing folder or file is the normal state of a host
 // without assignment and gives no wanted state.
 func Load(dir string) (Effective, error) {
+	layers, err := ReadLayers(dir)
+	if err != nil {
+		return Effective{}, err
+	}
+	return Merge(layers)
+}
+
+// ReadLayers reads the text of the profiles assigned in dir, without the layers that have none. It checks none of them.
+func ReadLayers(dir string) (map[Layer][]byte, error) {
 	layers := map[Layer][]byte{}
 	for _, l := range Layers {
 		data, err := readLayer(filepath.Join(dir, l.File()))
@@ -117,11 +125,11 @@ func Load(dir string) (Effective, error) {
 			continue
 		}
 		if err != nil {
-			return Effective{}, fmt.Errorf("the %s profile cannot be read: %w", l, err)
+			return nil, fmt.Errorf("the %s profile cannot be read: %w", l, err)
 		}
 		layers[l] = data
 	}
-	return Merge(layers)
+	return layers, nil
 }
 
 // readLayer reads a regular file of at most MaxBytes; a larger one is refused by the check that follows.

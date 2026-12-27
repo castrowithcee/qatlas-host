@@ -96,9 +96,22 @@ func (m *Model) afterInspection(flow *addFlow) tea.Cmd {
 		return m.probeFolder()
 	}
 	if !m.askEngine(flow) {
-		m.showInspection(flow)
+		return m.showWithOver(flow)
 	}
 	return nil
+}
+
+// showWithOver shows the inspection once it is known which limits the stacks of the folder go over.
+func (m *Model) showWithOver(flow *addFlow) tea.Cmd {
+	stacks := len(flow.res.Stacks)
+	if flow.remote || flow.res.Case == control.SourceCaseReject {
+		stacks = 0
+	}
+	return m.withOver(flow.engine, stacks, func(note string) tea.Cmd {
+		flow.over = note
+		m.showInspection(flow)
+		return nil
+	})
 }
 
 // fresh adds what the host tells of a folder the service would create: the address of a clone, and whether it is missing.

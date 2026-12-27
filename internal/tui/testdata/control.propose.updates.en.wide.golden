@@ -1,18 +1,19 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Propose to install updates                                                                                            
                                                                                                                         
-Proposes to update the host when an administrator there applies it. Security updates alone are not offered, because they
-only run directly and the host does not permit that.                                                                    
+Proposes to update the host when an administrator there applies it. Security updates alone are not offered, because     
+they only run directly and the host does not permit that.                                                               
                                                                                                                         
-                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Updates           ║ all updates                                                                                    ▾ ║
-                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Updates           ║ all updates                                                                                   ▾ ║ 
+                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                     The host is never restarted.                                                                        
-                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Reason (optional) │ empty                                                                                            │
-                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Reason (optional) │ empty                                                                                           │ 
+                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -26,5 +27,4 @@ only run directly and the host does not permit that.
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

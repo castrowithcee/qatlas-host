@@ -1,9 +1,9 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
-  of the host on top of the remote history and pushes   
-  it; the remote history is kept and never overwritten. 
+ cancel • put and push                   actions • help 
+  it. The remote history is kept and never overwritten. 
                                                         
     folder: /srv/local-example                          
     address: ssh://git.example.test/ops/local-          
@@ -36,5 +36,5 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-[ y put and push ] [ n/esc/enter cancel ] [ ? help ]    
-[ k actions ]                          ↑/↓ scroll  40/40
+────────────────────────────────────────────────────────
+                                                   40/40

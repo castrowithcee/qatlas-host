@@ -1,24 +1,24 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Datenordner anlegen                                                                                                   
-                            ╔═ Datenordner anlegen ════════════════════════════════════════╗                            
-  Fehlend unter /srv/stacks/║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
-    data/db                 ║   und ihn ausrollen?                                         ║                            
-    data/files              ║                                                              ║                            
-                            ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
-           ╔════════════════║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║═══════════════════════════╗
-> Besitzer ║ 1000:1000_     ║ Danach wird ein Lauf des Stacks gestartet.                   ║                           ║
-           ╚════════════════║ Stack-Ordner: /srv/stacks/demo-stack                         ║═══════════════════════════╝
-           UID:GID des Benut║ Besitzer: 1000:1000                                          ║                            
-           ╭────────────────║ Modus: 0750                                                  ║───────────────────────────╮
-  Modus    │ 0750           ║   data/db                                                    ║                           │
-           ╰────────────────║   data/files                                                 ║───────────────────────────╯
+────────────────────────────╔═ Datenordner anlegen ════════════════════════════════════ × ═╗────────────────────────────
+                            ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║           Aktionen • Hilfe 
+  Datenordner anlegen       ║   und ihn ausrollen?                                         ║                            
                             ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+  Fehlend unter /srv/stacks/║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
+    data/db                 ║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                            
+    data/files              ║ Danach wird ein Lauf des Stacks gestartet.                   ║                            
+                            ║ Stack-Ordner: /srv/stacks/demo-stack                         ║                            
+           ╔════════════════║ Besitzer: 1000:1000                                          ║══════════════════════════╗ 
+> Besitzer ║ 1000:1000_     ║ Modus: 0750                                                  ║                          ║ 
+           ╚════════════════║   data/db                                                    ║══════════════════════════╝ 
+           UID:GID des Benut║   data/files                                                 ║                            
+           ╭────────────────║                                                              ║──────────────────────────╮ 
+  Modus    │ 0750           ║                             > abbrechen <  [ ja, ausführen ] ║                          │ 
+           ╰────────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]

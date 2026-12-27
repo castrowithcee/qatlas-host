@@ -91,7 +91,7 @@ func (e *Engine) RecordFailureCause(stack string, f Failure) (bool, error) {
 		return false, err
 	}
 	stored := false
-	_, err := e.store.Update(func(s State) (State, error) {
+	err := e.record(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok || cur.Failure == nil || cur.Failure.Kind != f.Kind || !cur.Failure.Since.Equal(f.Since) {

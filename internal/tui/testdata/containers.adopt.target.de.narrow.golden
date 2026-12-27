@@ -1,13 +1,14 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Fremdes Projekt übernehmen                                                    
                                                                                 
-                 ╔═════════════════════════════════════════════════════════════╗
-> Übernehmen als ║ eigene Quelle                                             ▾ ║
-                 ╚═════════════════════════════════════════════════════════════╝
-                 eigene Quelle; kein Stack-Ordner dieser Engine kann es         
+                 ╔════════════════════════════════════════════════════════════╗ 
+> Übernehmen als ║ eigene Quelle                                            ▾ ║ 
+                 ╚════════════════════════════════════════════════════════════╝ 
+                 eigene Quelle. Kein Stack-Ordner dieser Engine kann es         
                  aufnehmen, weil es keinen gibt oder jeder selbst ein Stack im  
                  Wurzelordner ist: lege unter Stacks > Stack-Ordner hinzufügen  
                  einen leeren an                                                
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                
+                                                   [ Verwerfen ]  [ speichern ] 

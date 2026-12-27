@@ -4,9 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"maps"
 	"regexp"
-	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -14,15 +12,15 @@ import (
 )
 
 const (
-	stateSchema = 5
+	stateSchema = 6
 	// keepRuns bounds the run history, and with it the run logs, per stack.
 	keepRuns = 50
 )
 
-// stateOlder are the older numbers of the state that are still read. Formats 2 to 5 only added optional
+// stateOlder are the older numbers of the state that are still read. Formats 2 to 6 only added optional
 // fields and a result word, so an older file is valid as it is; it is rewritten with stateSchema on the next
 // change.
-var stateOlder = []int{1, 2, 3, 4}
+var stateOlder = []int{1, 2, 3, 4, 5}
 
 // Results of a run.
 const (
@@ -60,7 +58,7 @@ const (
 	FindingDiff         = "diff-failed"   // the changes since the deployed commit cannot be determined
 	FindingRemoved      = "removed"       // the folder is gone or unreadable; nothing is stopped
 	FindingPaused       = "paused"        // a rollback failed; no run starts until the stack is resumed
-	FindingStopped      = "stopped"       // the operator stopped the stack; no run starts until it is started
+	FindingStopped      = "stopped"       // the stack was stopped, through qhost or outside; no run starts until it is started
 	// FindingDataDirMissing means bind-mount source directories are missing and the image runs as a non-root
 	// user, so Docker would create them owned by root; no run starts until they exist.
 	FindingDataDirMissing = "data-dir-missing"
@@ -82,7 +80,7 @@ const (
 	FailureExited      = "exited"       // a container exited or died without a stop through qhost
 	FailureUnhealthy   = "unhealthy"    // a container stayed unhealthy
 	FailureRestartLoop = "restart-loop" // a container's restart count keeps rising
-	FailureMissing     = "missing"      // a container of the deployed stack is gone
+	FailureMissing     = "missing"      // a deployed stack has no container and nothing tells why
 )
 
 var (
@@ -109,6 +107,10 @@ type State struct {
 	// GitUnsafe is the finding git-unsafe: why git is not run in the folder. The next poll that can run git clears it.
 	GitUnsafe string                `json:"git_unsafe,omitempty"`
 	Stacks    map[string]StackState `json:"stacks,omitempty"`
+	// Held are the new stacks held back by a limit; nil while none is. They are not in Stacks.
+	Held *Held `json:"held,omitempty"`
+	// Confirmed are the new stacks a person let in, name to folder, until the next poll takes them into Stacks.
+	Confirmed map[string]string `json:"confirmed,omitempty"`
 	// Runs is the history, oldest first.
 	Runs []RunRecord `json:"runs,omitempty"`
 }
@@ -140,6 +142,8 @@ type StackState struct {
 	// Stopped is set by a stop through qhost and cleared only by a start: polls, the window and manual
 	// restarts leave the stack as it is.
 	Stopped *Hold `json:"stopped,omitempty"`
+	// Outside is set while containers of the stack are stopped or removed outside qhost; a start clears it.
+	Outside *OutsideStop `json:"outside,omitempty"`
 	// DataDirs is set while the stack waits for missing data directories.
 	DataDirs *DataDirWait `json:"data_dirs,omitempty"`
 	// Updates is the result of the last update detection; nil for a stack that was never checked.
@@ -373,11 +377,11 @@ func validateState(s State) error {
 			return err
 		}
 		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions),
-			validateReadiness(st.Readiness), validateWindow(st.Window), validateFailureCause(st.Failure)); err != nil {
+			validateReadiness(st.Readiness), validateWindow(st.Window), validateFailureCause(st.Failure), validateOutside(st.Outside)); err != nil {
 			return err
 		}
 	}
-	return validateHistory(s)
+	return errors.Join(validateHistory(s), validateHeld(s.Held), validateConfirmed(s.Confirmed))
 }
 
 func validateMonitor(st StackState) error {
@@ -422,53 +426,6 @@ func decodeState(b []byte) (State, error) {
 }
 
 func encodeState(s State) ([]byte, error) { return json.MarshalIndent(s, "", "  ") }
-
-// clone copies the maps and slices, so a returned snapshot never shares memory with engine state.
-func (s State) clone() State {
-	out := s
-	out.Stacks = make(map[string]StackState, len(s.Stacks))
-	for k, v := range s.Stacks {
-		v.Findings = append([]Finding(nil), v.Findings...)
-		if v.LastRun != nil {
-			r := *v.LastRun
-			v.LastRun = &r
-		}
-		v.Dropped = clonePtr(v.Dropped)
-		v.Paused = clonePtr(v.Paused)
-		if v.DataDirs != nil {
-			w := *v.DataDirs
-			w.Dirs = append([]MissingDir(nil), w.Dirs...)
-			v.DataDirs = &w
-		}
-		v.OperatorPause = clonePtr(v.OperatorPause)
-		v.Pin = clonePtr(v.Pin)
-		v.Stopped = clonePtr(v.Stopped)
-		if v.Updates != nil {
-			u := *v.Updates
-			u.Items = append([]UpdateItem(nil), u.Items...)
-			u.Patches = slices.Clone(u.Patches)
-			v.Updates = &u
-		}
-		if v.Failure = clonePtr(v.Failure); v.Failure != nil {
-			v.Failure.Finding = v.Failure.Finding.clone()
-		}
-		v.Services, v.Images = append([]string(nil), v.Services...), slices.Clone(v.Images)
-		v.StoppedContainers = append([]string(nil), v.StoppedContainers...)
-		if v.Repair != nil {
-			r := *v.Repair
-			if r.Halted != nil {
-				h := *r.Halted
-				r.Halted = &h
-			}
-			v.Repair = &r
-		}
-		v.Observe, v.Readiness, v.Window = clonePtr(v.Observe), clonePtr(v.Readiness), clonePtr(v.Window)
-		v.FailedVersions = maps.Clone(v.FailedVersions)
-		out.Stacks[k] = v
-	}
-	out.Runs = append([]RunRecord(nil), s.Runs...)
-	return out
-}
 
 // addRun appends the record and trims the history of its stack; the records dropped are returned.
 func (s *State) addRun(r RunRecord) (dropped []RunRecord) {

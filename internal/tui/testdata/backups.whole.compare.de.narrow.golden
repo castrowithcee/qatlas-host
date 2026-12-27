@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
+ Teile wählen • schließen • Plan übernehmen                    Aktionen • Hilfe 
   ⚠ Der Stand 89abcdef des Ziels disk im Vergleich mit diesem Server            
                                                                                 
   Mögliche Konflikte: 1, Hinweise: 1. Kein Befund verhindert eine               
@@ -19,6 +20,5 @@
       von Hand, oder stelle sie in einen anderen Ordner wieder her.             
                                                                                 
   Was passt                                                                     
-    - disk /: up to 3.0 GiB saved, 80.0 GiB free                                
-[ y Plan übernehmen ] [ c Teile wählen ] [ n/esc/enter schließen ] [ ? Hilfe ]  
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/25
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/25

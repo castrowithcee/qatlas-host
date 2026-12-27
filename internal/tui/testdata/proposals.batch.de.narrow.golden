@@ -1,7 +1,8 @@
-◆ qhost                                                     v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                                           
  [Übersicht]Host Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
    Übersicht  (Vorschläge (4))                                                  
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                     Aktionen • Hilfe 
   ⚠ 2 Vorschläge nacheinander freigeben?                                        
                                                                                 
   Jeder wird als root in der gezeigten Reihenfolge angewendet. Der erste Fehler 
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]        

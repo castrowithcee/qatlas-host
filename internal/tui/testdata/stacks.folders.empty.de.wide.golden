@@ -1,13 +1,14 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ deploy • update • pause • Registries prüfen • Alle prüfen • Details • Suchen • markieren              Aktionen • Hilfe 
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
-          ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ───────────────────────────────────────────────────────────────────────────────────────────────────────────── 
   ▾ [ ] ■ /srv/empty-example (0)   lokal                                               abgerufen 2026-10-30 14:20       
   ▾ [ ] ■ /srv/local-example (1)   lokal                                               abgerufen 2026-10-30 14:25       
 >     [ ] local-app                -            -              keiner        deployt   keine                            
-  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                                Abruf fehlgeschlagen: cannot rea…
+  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                                Abruf fehlgeschlagen: cannot re… 
       [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployt   1 Warnung                        
       [ ] mail-relay               3.1          aktuell        man · major   offen     keine                            
       [ ] old-tool                 -            ungeprüft      -             entfernt  keine                            
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ] [ / Suchen ]          
-[ space markieren ] [ n hinzufügen ] [ Q Import ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   
+                                                                                                                        

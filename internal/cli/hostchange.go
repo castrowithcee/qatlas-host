@@ -127,8 +127,10 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"With --revert-after, for example 10m, a change that can be undone exactly is taken back after that time\n" +
 	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': before the first command its\n" +
 	"order goes to the root helper as a systemd timer that also fires after a restart, so a change that is cut off,\n" +
-	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n\n" +
-	"With --proposal it applies an open proposal of the host service instead (kind host-change): it reads the\n" +
+	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n" +
+	"If such a change fails and restoring the previous state fails too, the change is not taken back: the root helper\n" +
+	"tries it once more after the same time, and 'sudo qhost host undo <journal-id>' takes it back at any time.\n\n" +
+	"With --proposal it applies an open proposal of the host service instead (kind host-change, station-device or station-profile): it reads the\n" +
 	"proposal, checks it again with the rules of proposals, shows the sentence and the commands on standard\n" +
 	"error, reads the proposal once more right before the change and applies nothing if it differs from what\n" +
 	"was shown, then takes the approval at the host service, runs the change the same way and keeps its result\n" +
@@ -137,35 +139,24 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"with 'qhost proposal show'; without it you are asked at the terminal, which a user.create proposal does\n" +
 	"not allow because standard input holds the password. Without --confirm the command shows the proposal\n" +
 	"and stops with exit code 2, without a question and without taking the approval. Only a person at a\n" +
-	"terminal may apply a proposal: --agent and a process without a terminal are refused."
+	"terminal may apply a proposal: --agent and a process without a terminal are refused.\n\n" +
+	stationProfileApplyHelp
 
 func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
-	var proposal, fingerprint string
+	var proposal hostProposalApproval
 	var revertAfter time.Duration
 	var replace []string
 	cmd := &cobra.Command{
 		Use: "apply <action-id> [args...] [--revert-after <duration>] | apply --proposal <id> [--fingerprint <fingerprint>]" +
-			" [--replace-changed=<version>:<path>]",
+			" [--expect-effect <fingerprint>] [--without <number>...] [--replace-changed=<version>:<path>]",
 		Short: "Change the host with a registered action or an approved proposal (needs root)",
 		Long:  hostApplyLong,
 		Args: func(c *cobra.Command, args []string) error {
-			switch {
-			case proposal != "" && c.Flags().Changed("yes"):
-				return usageFailure("--proposal takes no --yes",
-					"Pass --fingerprint, or answer the question at the terminal: 'sudo qhost host apply --proposal <id> --confirm'.")
-			case proposal != "" && len(args) > 0:
-				return usageFailure("--proposal takes no action and no arguments; they come from the proposal",
-					"Run 'sudo qhost host apply --proposal <id> --confirm'.")
-			case proposal != "" && revertAfter != 0:
-				return usageFailure("--revert-after belongs to an action, not to --proposal",
-					"Run 'sudo qhost host apply --proposal <id> --confirm' without it.")
-			case proposal == "" && fingerprint != "":
-				return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint> --confirm'.")
-			case proposal == "" && len(args) == 0:
-				return errNoAction
+			if proposal.id == "" {
+				return checkApplyAction(args, proposal)
 			}
-			return nil
+			return checkApplyProposal(c, args, revertAfter)
 		},
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("host apply"); err != nil {
@@ -173,18 +164,53 @@ func newHostApplyCommand(program *cobracli.Program, state *notRunning, secrets *
 			}
 			// Without --confirm the plan is shown and this error then ends the command; with it the change runs.
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if proposal != "" {
-				return applyProposal(c, program, state, secrets, proposal, fingerprint, replaceArgs(replace), unconfirmed)
+			if proposal.id != "" {
+				proposal.replace, proposal.unconfirmed = replaceArgs(replace), unconfirmed
+				return applyHostProposal(c, program, state, secrets, proposal)
 			}
 			return applyChange(c, program, secrets, append(args, replaceArgs(replace)...), revertAfter, unconfirmed)
 		},
 	}
-	cmd.Flags().StringVar(&proposal, "proposal", "", "id of an open proposal of the host to apply")
-	cmd.Flags().StringVar(&fingerprint, "fingerprint", "", "fingerprint of the proposal as you reviewed it")
+	cmd.Flags().StringVar(&proposal.id, "proposal", "", "id of an open proposal of the host to apply")
+	cmd.Flags().StringVar(&proposal.reviewed, "fingerprint", "", "fingerprint of the proposal as you reviewed it")
+	cmd.Flags().StringVar(&proposal.effect, "expect-effect", "",
+		"proposal of a profile: effect fingerprint from the run without --confirm; refuses with state-changed when it differs now")
+	cmd.Flags().IntSliceVar(&proposal.without, "without", nil, "proposal of a profile: number of a change to leave out, as the run without --confirm shows it (repeatable)")
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a new login confirms it")
 	addReplaceChangedFlag(cmd, &replace)
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// checkApplyProposal refuses what does not go with --proposal.
+func checkApplyProposal(c *cobra.Command, args []string, revertAfter time.Duration) error {
+	switch {
+	case c.Flags().Changed("yes"):
+		return usageFailure("--proposal takes no --yes",
+			"Pass --fingerprint, or answer the question at the terminal: 'sudo qhost host apply --proposal <id> --confirm'.")
+	case len(args) > 0:
+		return usageFailure("--proposal takes no action and no arguments; they come from the proposal",
+			"Run 'sudo qhost host apply --proposal <id> --confirm'.")
+	case revertAfter != 0:
+		return usageFailure("--revert-after belongs to an action, not to --proposal",
+			"Run 'sudo qhost host apply --proposal <id> --confirm' without it.")
+	}
+	return nil
+}
+
+// checkApplyAction refuses a command line without --proposal that names no action, one of a proposal or a flag of it.
+func checkApplyAction(args []string, o hostProposalApproval) error {
+	switch {
+	case o.reviewed != "":
+		return usageFailure("--fingerprint belongs to --proposal", "Run 'sudo qhost host apply --proposal <id> --fingerprint <fingerprint> --confirm'.")
+	case o.effect != "" || len(o.without) > 0:
+		return usageFailure("--expect-effect and --without belong to --proposal", "Run 'sudo qhost host apply --proposal <id>' first.")
+	case len(args) == 0:
+		return errNoAction
+	case args[0] == hostchange.ActionControlAdmit:
+		return usageFailure(args[0]+" runs only for a proposal of a control station", "Couple a device by hand with 'sudo qhost control invite'.")
+	}
+	return nil
 }
 
 // showChangePlan prints what a change does: the sentence and the exact commands, on standard error. Where the
@@ -225,6 +251,7 @@ func previewChange(c *cobra.Command, program *cobracli.Program, def hostchange.D
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
 	showChangePlan(c.ErrOrStderr(), plan, def.WantsSecret)
+	showLabelNote(c, args)
 	return unconfirmed
 }
 
@@ -254,6 +281,7 @@ func applyChangeTo(c *cobra.Command, program *cobracli.Program, secrets *redact.
 	if !ok {
 		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
 	}
+	noteRecipesOver(c, args)
 	if unconfirmed != nil {
 		return previewChange(c, program, def, args, revertAfter, unconfirmed)
 	}
@@ -296,7 +324,8 @@ func newHostUndoCommand(program *cobracli.Program) *cobra.Command {
 		Long: "Runs the inverse of a reversible change as root, with the same protection rules, check and restore\n" +
 			"as 'host apply', records the undo as a new journal entry and reports it to the action log. It first\n" +
 			"shows the sentence and the commands of the undo on standard error; without --confirm it stops there\n" +
-			"with exit code 2 and changes nothing. With --confirm there is no question.",
+			"with exit code 2 and changes nothing. With --confirm there is no question.\n" +
+			"It also takes back what stands of a change with a deadline that did not finish or could not be restored.",
 		Args: exactlyOne("journal id"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("host undo"); err != nil {
@@ -342,63 +371,6 @@ func previewUndo(c *cobra.Command, program *cobracli.Program, id string, unconfi
 	}
 	showChangePlan(c.ErrOrStderr(), plan, false)
 	return unconfirmed
-}
-
-func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
-	return &cobra.Command{
-		Use:   "journal",
-		Short: "List the latest changes of the host (needs root)",
-		Long: fmt.Sprintf("Lists the latest %d changes, and beside them as many that control stations made without an approval,\n"+
-			"newest first, with what an undo of each would do. revert_at is the deadline\n"+
-			"after which the root helper takes a change back, confirmed_at when a new login confirmed it; both are empty\n"+
-			"when they do not apply. The journal is readable by root only.", hostchange.KeepEntries),
-		Args: cobra.NoArgs,
-		RunE: func(c *cobra.Command, _ []string) error {
-			if err := requireRoot("host journal"); err != nil {
-				return err
-			}
-			journal, err := changeEnv.openJournal()
-			if err != nil {
-				return hostError("host journal", err)
-			}
-			entries, err := journal.List()
-			if err != nil {
-				return hostError("host journal", err)
-			}
-			registry := changeEnv.registry()
-			result := output.Collection{Columns: []string{"id", "time", "action", "sentence", "result", "reversible",
-				"sudo_uid", "station", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
-			for _, e := range entries {
-				reversible := e.Reversible && e.Result == hostchange.ResultApplied && e.UndoneBy == ""
-				undoSentence, undoCommands := undoPlan(registry, e, reversible)
-				result.Rows = append(result.Rows, output.Row{
-					"id": e.ID, "time": e.Time.UTC().Format(time.RFC3339), "action": e.Action, "sentence": e.Sentence,
-					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID), "station": e.Station,
-					"undo_sentence": undoSentence, "undo_commands": listValueSep(program.Format(), undoCommands, "; "),
-					"revert_at": timeField(e.RevertAt), "confirmed_at": timeField(e.ConfirmedAt),
-				})
-			}
-			return output.Encode(c.OutOrStdout(), program.Format(), result)
-		},
-	}
-}
-
-// undoPlan is the text of the undo of a reversible entry: the sentence and the displayed commands of its
-// inverse, secrets as placeholders. An inverse that cannot be built leaves both empty, so no undo is offered.
-func undoPlan(registry *hostchange.Registry, e hostchange.Entry, reversible bool) (string, []string) {
-	def, ok := registry.Lookup(e.Action)
-	if !reversible || !ok || def.Inverse == nil {
-		return "", []string{}
-	}
-	plan, err := def.Inverse(e.Previous)
-	if err != nil {
-		return "", []string{}
-	}
-	commands := make([]string, len(plan.Commands))
-	for i, c := range plan.Commands {
-		commands[i] = c.Display()
-	}
-	return plan.Sentence, commands
 }
 
 // refusedChange reports a change that a rule refused before anything ran: the report object with the result
@@ -471,13 +443,20 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		{Name: "error", Value: e.Error},
 		{Name: "warning", Value: res.Warning},
 		{Name: "revert_at", Value: timeField(e.RevertAt)},
+		{Name: "not_restored", Value: res.NotRestored.ID},
+		{Name: "second_attempt_at", Value: timeField(res.NotRestored.SecondAttemptAt())},
 	}, extra...)}); err != nil {
 		return err
 	}
 	if res.Warning != "" {
 		fmt.Fprintf(c.ErrOrStderr(), "warning: %s\n", res.Warning)
 	}
-	showRevertAt(c, e)
+	if !e.NotRestored {
+		showRevertAt(c, e)
+	}
+	if res.NotRestored.ID != "" {
+		return notRestoredFailure(res.NotRestored, e.Error)
+	}
 	switch e.Result {
 	case hostchange.ResultApplied:
 		return nil
@@ -485,6 +464,14 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		return changeFailed(fmt.Errorf("the change did not succeed and the previous state is back: %s", e.Error))
 	}
 	return changeFailed(fmt.Errorf("the change did not succeed: %s", e.Error))
+}
+
+// notRestoredFailure is a change that did not succeed and was not taken back: it says so and what comes next.
+func notRestoredFailure(e hostchange.Entry, problem string) error {
+	return &cli.Failure{Code: output.CodeRuntime, Message: e.NotRestoredNote() + ": " + problem,
+		NextStep: "Fix the cause, then take the change back with 'sudo qhost host undo " + e.ID + "'. Check that you can still log in " +
+			"before you end your session.",
+		AgentNextStep: "The change is not taken back. Do not repeat it; tell the user what failed and that the host is partly changed."}
 }
 
 // timeField is a time of the journal as a field of a report: RFC 3339 in UTC, empty for none.

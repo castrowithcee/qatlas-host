@@ -22,9 +22,6 @@ func TestSystemPagesOfferOnlyTheActionsThatGoForTheRow(t *testing.T) {
 	if got, want := systemButtonIDs(m), []kittui.ActionID{actAdd, actEdit, actRemove}; !slices.Equal(got, want) {
 		t.Fatalf("users: %v, want %v", got, want)
 	}
-	if b := m.systemButtons(); b[2].Button != kittui.ButtonDanger {
-		t.Errorf("delete is not a danger button")
-	}
 	m.setZone(kittui.ZoneSubtabs)
 	send(m, "right", "down")
 	if got, want := systemButtonIDs(m), []kittui.ActionID{actAdd, actEdit, actRename, actRemove}; !slices.Equal(got, want) {
@@ -76,12 +73,12 @@ func TestSystemActionsShowKeysClicksRunThem(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{"[ n new user ]", "[ e/enter change ]", "[ d delete ]"} {
+	for _, want := range []string{" new user ", " change ", " delete "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer lacks %q\n%s", want, screen)
 		}
 	}
-	clickOn(t, m, "[ n new user ]")
+	clickOn(t, m, " new user ")
 	if !formOpen(m) {
 		t.Fatalf("a click on New did not open the form the key opens\n%s", m.render())
 	}
@@ -90,7 +87,7 @@ func TestSystemActionsShowKeysClicksRunThem(t *testing.T) {
 	m.mouseOn = true
 	toChangesPage(t, m)
 	readChanges(t, m, f)
-	clickOn(t, m, "undo ]")
+	clickOn(t, m, " undo ")
 	if m.modal == nil {
 		t.Fatalf("a click on Undo did not ask the question enter asks\n%s", m.render())
 	}
@@ -104,10 +101,10 @@ func TestSystemFooterGivesWayAtNarrowWidth(t *testing.T) {
 		t.Fatal("the group has no four actions")
 	}
 	screen := m.render()
-	if !strings.Contains(screen, "[ n new group ]") {
+	if !strings.Contains(screen, " new group ") {
 		t.Fatalf("the first action does not stay\n%s", screen)
 	}
-	if strings.Contains(screen, "[ d delete ]") {
+	if strings.Contains(screen, " delete ") {
 		t.Fatalf("the last action did not give way\n%s", screen)
 	}
 }

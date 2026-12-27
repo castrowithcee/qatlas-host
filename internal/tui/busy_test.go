@@ -70,7 +70,7 @@ func TestStackWithOnlyAWordIsRunningAndHasNoRunRow(t *testing.T) {
 	}
 	b := quietBackend()
 	setBusy(b, "mail-relay", "update")
-	rows := runRows(b.snapshot())
+	rows := runRows(b.snapshot(), nil)
 	if i := slices.IndexFunc(rows, func(r runRow) bool { return r.id == "update" || r.stack == "mail-relay" && r.active }); i >= 0 {
 		t.Fatalf("a run row for the work without a run: %+v", rows[i])
 	}

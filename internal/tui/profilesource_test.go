@@ -110,7 +110,7 @@ func TestProfilesSetAFolderAsksWithTheCommand(t *testing.T) {
 	m, f, _ := profileModelWith(t, i18n.English, nil, &fakeProfileSource{})
 	f.report = `{"set":true,"source":"/srv/profiles"}`
 	send(m, "b")
-	send(m, seq(typed("/srv/profiles"), keys("f2"))...)
+	send(m, seq(typed("/srv/profiles"), keys("ctrl+s"))...)
 	if m.modal == nil || !strings.Contains(flat(m.render()), "Take profiles from the folder /srv/profiles on this host?") {
 		t.Fatalf("no question:\n%s", flat(m.render()))
 	}
@@ -130,7 +130,7 @@ func TestProfilesSetAServerShowsTheHostKeyAndYesConfirmsExactlyThat(t *testing.T
 		return `{"set":true}`
 	}
 	send(m, "b")
-	send(m, seq(typed(sourceURL), keys("f2"))...)
+	send(m, seq(typed(sourceURL), keys("ctrl+s"))...)
 	contains(t, m, "Read the host key of the Git server")
 	send(m, "y")
 	contains(t, m, "Take profiles from the Git repository", "Host key of git.example.test", "SHA256:demo-new", "Compare the fingerprint with the Git platform",
@@ -151,17 +151,17 @@ func TestProfilesSetAServerWithAChangedHostKeyNeedsTheTypedFingerprint(t *testin
 		return `{"set":true}`
 	}
 	send(m, "b")
-	send(m, seq(typed(sourceURL), keys("f2"), keys("y"))...)
+	send(m, seq(typed(sourceURL), keys("ctrl+s"), keys("y"))...)
 	contains(t, m, "is not the one you confirmed before", "SHA256:demo-old", "SHA256:demo-new")
 	send(m, "y")
 	if m.set.form == nil || m.set.form.kind != formProfileHostKey {
 		t.Fatalf("no form for the fingerprint:\n%s", m.render())
 	}
-	send(m, seq(typed("SHA256:demo-other"), keys("f2"))...)
+	send(m, seq(typed("SHA256:demo-other"), keys("ctrl+s"))...)
 	if m.modal != nil || len(f.execs) != 1 {
 		t.Fatalf("a wrong fingerprint went on:\n%s", m.render())
 	}
-	send(m, seq(keys("ctrl+u"), typed("SHA256:demo-new"), keys("f2"))...)
+	send(m, seq(keys("ctrl+u"), typed("SHA256:demo-new"), keys("ctrl+s"))...)
 	contains(t, m, "profile source set", "--fingerprint")
 	if m.modal == nil {
 		t.Fatal("no question after the typed fingerprint")
@@ -200,7 +200,7 @@ func TestProfilesTakeShowsTheDifferenceWithTheCommitAndGivesExactlyThatFile(t *t
 	if strings.Contains(m.render(), "broken.yaml") {
 		t.Errorf("a file that does not fit is offered:\n%s", m.render())
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Give the layer Role the file role.yaml at commit "+short(sourceNewCommit), "+  - third-tool", "  - other-tool",
 		"The layer Role has a profile already", "file-write", "role.origin.json")
 	if len(f.execs)+len(f.bgs) != 0 {
@@ -223,7 +223,7 @@ func TestProfilesTakeRefusesAFileThatDoesNotFitAndSurvivesNoSource(t *testing.T)
 	src := demoSourceState()
 	src.files["role.yaml"] = control.ProfileSourceFileResult{Path: "role.yaml", Commit: sourceNewCommit, Problem: "no format version"}
 	m, f, _ := profileModelWith(t, i18n.German, nil, src)
-	send(m, "E", "f2")
+	send(m, "E", "ctrl+s")
 	contains(t, m, "passt nicht als gespeichertes Profil")
 	if len(f.reqs) != 0 {
 		t.Fatalf("a request was made: %v", f.reqs)

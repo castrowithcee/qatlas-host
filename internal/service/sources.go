@@ -2,7 +2,6 @@ package service
 
 import (
 	"bytes"
-	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -252,6 +251,9 @@ type sourceSet struct {
 	keys     *credentials.Store
 	git      Git
 	store    *configfile.Store[sourcesConfig]
+	// limits are the limits for the stacks Git brings in; limitsMu serializes setting them.
+	limits   *configfile.Store[stackLimitsConfig]
+	limitsMu sync.Mutex
 	// engine is what every source's engine starts from; StateDir, Source, Lock, Refs and Logger are its own.
 	engine engine.Config
 	log    *slog.Logger
@@ -259,6 +261,12 @@ type sourceSet struct {
 	history atomic.Pointer[failurehistory.Store]
 	// changes counts the changes of the engine state and of the containers, see changeSignal.
 	changes changeSignal
+	// onHeld is told of the new stacks a source holds back; set before the first poll.
+	onHeld func(dir string, h engine.Held, limits engine.Limits)
+
+	// owners are the sources by stack name while a Together goes on, see route; togetherMu keeps two of them apart.
+	togetherMu sync.Mutex
+	owners     atomic.Pointer[map[string]*source]
 
 	mu     sync.Mutex // guards list, ctx, closed and wg.Add
 	list   []*source
@@ -276,6 +284,9 @@ func openSources(stateDir string, keys *credentials.Store, git Git, tmpl engine.
 		git = realGit{}
 	}
 	s := &sourceSet{stateDir: stateDir, keys: keys, git: git, store: store, engine: tmpl, log: log}
+	if err := s.openLimits(); err != nil {
+		return nil, err
+	}
 	if err := migrateLegacy(stateDir, store, log); err != nil {
 		return nil, err
 	}
@@ -314,6 +325,7 @@ func (s *sourceSet) newSource(c sourceConfig) (*source, error) {
 	cfg.Source = func() (engine.Binding, error) { return s.binding(src) }
 	cfg.Lock, cfg.Refs = &src.mu, &src.refs
 	cfg.Logger = s.log.With("source", c.ID)
+	cfg.Held = func(h engine.Held) { s.tellHeld(c.Path, h) }
 	eng, err := engine.New(cfg)
 	if err != nil {
 		return nil, err
@@ -506,93 +518,6 @@ func (s *sourceSet) start(src *source) {
 	}()
 }
 
-// stackRef is a stack of the working copy of a source.
-type stackRef struct {
-	src *source
-	st  stacks.Stack
-}
-
-// resolution is who owns which stack name across the sources.
-type resolution struct {
-	// all are the stacks of every readable working copy in source order, owned or not; owned are those that
-	// own their name, by name.
-	all, owned []stackRef
-	// owner maps a name to its source, also a name only a source's state still deploys.
-	owner map[string]*source
-	// blocked maps a source to its stacks whose name another source owns, with the reason.
-	blocked map[*source]map[string]string
-	// readable counts the sources whose working copy could be read.
-	readable int
-}
-
-// resolve decides the owner of every stack name. Compose separates containers, networks and volumes by project
-// name only, so a name is deployed from one source alone. A source competes for a name it lists, and for one
-// its state still has deployed and not removed, so a working copy that cannot be read for a while loses
-// nothing. The deployed stack wins, then one that has run, and among equals the source bound first. The
-// decision rests on the persisted state and the source order alone, so it is the same after a restart.
-func (s *sourceSet) resolve() resolution {
-	r := resolution{owner: map[string]*source{}, blocked: map[*source]map[string]string{}}
-	type candidate struct {
-		src  *source
-		rank int
-		st   *stacks.Stack
-	}
-	cands := map[string][]candidate{}
-	for _, src := range s.sources() {
-		snap, _ := src.eng.Snapshot()
-		rank := func(name string) int {
-			st := snap.State.Stacks[name]
-			switch {
-			case st.Deployed != "":
-				return 2
-			case st.LastRun != nil || snap.Active[name] != "":
-				return 1
-			}
-			return 0
-		}
-		list, err := stacks.Load(src.conf.Path)
-		if err == nil {
-			r.readable++
-		}
-		listed := map[string]bool{}
-		for i := range list {
-			st := &list[i]
-			listed[st.Name] = true
-			r.all = append(r.all, stackRef{src, *st})
-			cands[st.Name] = append(cands[st.Name], candidate{src, rank(st.Name), st})
-		}
-		for name, st := range snap.State.Stacks {
-			if !listed[name] && st.Deployed != "" && !st.Removed {
-				cands[name] = append(cands[name], candidate{src, 2, nil})
-			}
-		}
-	}
-	for name, cs := range cands {
-		best := cs[0]
-		for _, c := range cs[1:] {
-			if c.rank > best.rank {
-				best = c
-			}
-		}
-		r.owner[name] = best.src
-		if best.st != nil {
-			r.owned = append(r.owned, stackRef{best.src, *best.st})
-		}
-		for _, c := range cs {
-			if c.src == best.src || c.st == nil {
-				continue
-			}
-			if r.blocked[c.src] == nil {
-				r.blocked[c.src] = map[string]string{}
-			}
-			r.blocked[c.src][name] = fmt.Sprintf("the stack folder %s already uses the name %s; this stack is not "+
-				"deployed while that name is taken: give one of them another Compose project name", best.src.conf.Path, name)
-		}
-	}
-	slices.SortStableFunc(r.owned, func(a, b stackRef) int { return cmp.Compare(a.st.Name, b.st.Name) })
-	return r
-}
-
 // ownedStacks returns the stacks that own their name, by name; CodeNoRepo without a source or when no working
 // copy can be read.
 func (s *sourceSet) ownedStacks() ([]stackRef, resolution, error) {
@@ -604,24 +529,6 @@ func (s *sourceSet) ownedStacks() ([]stackRef, resolution, error) {
 		return nil, r, control.NewError(control.CodeNoRepo, wayNoRepoCopy)
 	}
 	return r.owned, r, nil
-}
-
-// route returns the engine responsible for a stack: that of the source owning its name, else the first that
-// remembers it, else the first source, which refuses it as unknown.
-func (s *sourceSet) route(name string) (*engine.Engine, error) {
-	srcs := s.sources()
-	if len(srcs) == 0 {
-		return nil, engine.ErrNoRepo
-	}
-	if src := s.resolve().owner[name]; src != nil {
-		return src.eng, nil
-	}
-	for _, src := range srcs {
-		if _, ok, err := src.eng.Stack(name); err == nil && ok {
-			return src.eng, nil
-		}
-	}
-	return srcs[0].eng, nil
 }
 
 func routed[T any](s *sourceSet, name string, fn func(e *engine.Engine) (T, error)) (T, error) {
@@ -721,6 +628,11 @@ func (s *sourceSet) StackAction(ctx context.Context, name, action string) error 
 	return routedErr(s, name, func(e *engine.Engine) error { return e.StackAction(ctx, name, action) })
 }
 
+// StartRecreating is engine.Engine.StartRecreating of the engine that has the stack.
+func (s *sourceSet) StartRecreating(ctx context.Context, name string) error {
+	return routedErr(s, name, func(e *engine.Engine) error { return e.StartRecreating(ctx, name) })
+}
+
 func (s *sourceSet) StackSettings(ctx context.Context, name string) (*stacks.Rules, error) {
 	return routed(s, name, func(e *engine.Engine) (*stacks.Rules, error) { return e.StackSettings(ctx, name) })
 }
@@ -779,10 +691,6 @@ func (s *sourceSet) RollbackUpdate(ctx context.Context, name, commit string, f e
 
 func (s *sourceSet) WindowEligibility(name string) (engine.WindowVerdict, error) {
 	return routed(s, name, func(e *engine.Engine) (engine.WindowVerdict, error) { return e.WindowEligibility(name) })
-}
-
-func (s *sourceSet) CheckUpdate(ctx context.Context, name string) (stacks.Stack, error) {
-	return routed(s, name, func(e *engine.Engine) (stacks.Stack, error) { return e.CheckUpdate(ctx, name) })
 }
 
 func (s *sourceSet) CheckReturn(ctx context.Context, name, runID string, data engine.ReturnData) (engine.ReturnPlan, error) {

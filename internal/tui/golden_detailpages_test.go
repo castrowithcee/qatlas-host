@@ -24,5 +24,5 @@ func TestGoldenDetailPageCheck(t *testing.T) {
 
 // Leaving a page form with an unsaved change asks first.
 func TestGoldenDetailPageLeaveQuestion(t *testing.T) {
-	goldenUpdate(t, "detail.page.leave", updateBackend, "enter", "e", "right", "up")
+	goldenUpdate(t, "detail.page.leave", updateBackend, "enter", "e", "pick:next", "up")
 }

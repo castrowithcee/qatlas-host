@@ -100,6 +100,7 @@ func TestRecordUpdatesSurvivesRunsAndIsIndependent(t *testing.T) {
 
 func TestRecordUpdatesRedactsAndRejectsInvalid(t *testing.T) {
 	r := newRig(t, "web")
+	r.deployAll()
 	r.redac.Add("fake-secret-123")
 	c := UpdateCheck{Checked: sampleCheck.Checked, Items: []UpdateItem{{Variable: "V", Image: "i", Status: UpdateError, Error: "failed with fake-secret-123"}}}
 	if err := r.eng.RecordUpdates("web", c); err != nil {
@@ -119,6 +120,7 @@ func TestPatchNotesAreStoredKeptAndValidated(t *testing.T) {
 	withPatch := sampleCheck
 	withPatch.Patches = []PatchNote{note}
 	r := newRig(t, "web")
+	r.deployAll()
 	if err := r.eng.RecordUpdates("web", withPatch); err != nil {
 		t.Fatal(err)
 	}

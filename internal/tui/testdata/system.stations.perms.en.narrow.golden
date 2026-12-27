@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
+ turn on • menu • reload • quit • back                           actions • help 
   Permissions of the control station lab                                        
                                                                                 
   PERMISSION  STATE  UNTIL                                                      
   ────────────────────────                                                      
-> recipes     off    -                                                          
+> profiles    off    -                                                          
+  recipes     off    -                                                          
   services    off    -                                                          
   stacks      off    -                                                          
   updates     off    -                                                          
   Access      never  -                                                          
                                                                                 
-    Install and set up software from a fixed list, as root. Never with a secret,
-    and no port is opened.                                                      
+    Assign a profile and, as root, match updates, recipes and areas to it       
+    without an approval, also with recipes off. Never admins, SSH or the        
+    firewall.                                                                   
                                                                                 
   Run without an approval                                                       
     2026-10-27 08:15  service.restart  done                                     
     2026-10-26 08:15  service.restart  unclear                                  
                                                                                 
-                                                                                
-[ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                    ↑/↓ choose  1/5

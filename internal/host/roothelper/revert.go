@@ -54,8 +54,11 @@ RestrictAddressFamilies=AF_UNIX AF_NETLINK
 // revertTimer fires at the deadline as an absolute time. Persistent=true fires it at the next start when the host was down
 // at the deadline. OnUnitInactiveSec= fires it again after each run that left the order: one that met the change still
 // running or that was killed. It means nothing before the first run.
+//
+// The comment with the state of the change is for the interface, which runs without root and cannot read the journal.
 const revertTimer = `[Unit]
 Description=qhost: deadline of change %[1]s
+%[3]s
 
 [Timer]
 OnCalendar=%[2]s
@@ -118,10 +121,17 @@ func OrderID(name string) (string, bool) {
 	return id, id != rest && hostchange.ValidID(id)
 }
 
+// The states of a change in its timer file. An order of an earlier release has neither line.
+const (
+	stateStands     = "# qhost: the change stands"
+	stateUnfinished = "# qhost: the change does not stand"
+)
+
 // Add writes the order of the change with the journal id for the time at and starts its timer, or moves the order that is
-// there. On failure it takes back what it wrote, but never an order that was there: that one still fires, at the earlier
+// there. stands
+// says whether the change stands, so that it can be confirmed. On failure it takes back what it wrote, but never an order that was there: that one still fires, at the earlier
 // or the later time.
-func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
+func (o Orders) Add(ctx context.Context, id string, at time.Time, stands bool) error {
 	if !hostchange.ValidID(id) {
 		return fmt.Errorf("invalid journal id %q", id)
 	}
@@ -129,7 +139,7 @@ func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 	_, missing := os.Lstat(timer)
 	err := writeUnit(service, fmt.Sprintf(revertService, id))
 	if err == nil {
-		err = writeUnit(timer, fmt.Sprintf(revertTimer, id, at.UTC().Format(orderTimeLayout)))
+		err = writeUnit(timer, timerText(id, at, stands))
 	}
 	if err == nil {
 		err = os.MkdirAll(filepath.Dir(wants), 0o755)
@@ -149,7 +159,19 @@ func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 	if err != nil && missing != nil {
 		return errors.Join(err, o.Remove(ctx, id))
 	}
+	if err != nil && stands {
+		// The caller takes the change back now, so it must not read as one that stands.
+		return errors.Join(err, writeUnit(timer, timerText(id, at, false)))
+	}
 	return err
+}
+
+func timerText(id string, at time.Time, stands bool) string {
+	state := stateUnfinished
+	if stands {
+		state = stateStands
+	}
+	return fmt.Sprintf(revertTimer, id, at.UTC().Format(orderTimeLayout), state)
 }
 
 // rewind sets the last run of the timer back, so that Persistent=true fires it again at the next start of the host if this

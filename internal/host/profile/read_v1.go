@@ -39,9 +39,6 @@ func entryOf(b Block, n *yaml.Node, o Options) Entry {
 	if probs := b.Validate(n, o); len(probs) > 0 {
 		return Entry{b.Name(), StatusInvalid, join(probs)}
 	}
-	if !supported(b) {
-		return Entry{b.Name(), StatusUnsupported, "valid, but qhost cannot compare or apply it yet; it is ignored"}
-	}
 	return Entry{b.Name(), StatusFits, "fits"}
 }
 

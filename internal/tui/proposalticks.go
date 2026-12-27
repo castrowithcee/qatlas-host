@@ -97,6 +97,9 @@ func (m *Model) syncTicks() {
 		switch on := slices.Contains(ticked, id); {
 		case on && !had && r.info.State != control.ProposalOpen:
 			refused = true
+		case on && !had && aloneKinds[r.info.Kind].tick != "":
+			refused = true
+			m.info(m.text.Lookup(aloneKinds[r.info.Kind].tick))
 		case on && !had:
 			if m.ticks[page] == nil {
 				m.ticks[page] = map[propRef]string{}

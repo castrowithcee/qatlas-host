@@ -1,19 +1,18 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+5 Software Network Deployment[Control]Platform      
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
-  HOST                 STATE                    KEY SWAP
-  ──────────────────────────────────────────────────────
-> web.example.org      reachable                -       
-  db.example.org:2222  unreachable: qrelay de…  -       
-  new.example.org      not checked yet          -       
-  laptop (alice)       reachable                -       
+                                         actions • help 
+  HOST                 STATE                   KEY SWAP 
+  ───────────────────────────────────────────────────── 
+> web.example.org      reachable               -        
+  db.example.org:2222  unreachable: qrelay d…  -        
+  new.example.org      not checked yet         -        
+  laptop (alice)       reachable               -        
                                                         
                                                         
                                                         
                                                         
-                                                        
-                                                        
-  ╔═ Way to the host ════════════════════════════════╗  
+  ╔═ Way to the host ════════════════════════════ × ═╗  
   ║ ⚠ Take the way over qrelay away from the host    ║  
   ║   web.example.org?                               ║  
   ║                                                  ║  
@@ -26,19 +25,20 @@
   ║ $ sudo qhost control route clear --output json   ║  
   ║   --host=web.example.org                         ║  
   ║                                                  ║  
-  ║ [ yes, with sudo ]  [ enter cancel ]             ║  
-  ║ y yes, with sudo  n/esc/enter cancel             ║  
+  ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
                                                         
                                                         
-  This host logs in to each host in the list over SSH   
-  every 5 minutes with its own key and asks only fixed  
-  read questions: version, load, alerts, last backup,   
-  open updates, stacks and the encrypted backup keys    
-  this station may keep. It changes nothing on the hosts
-  by itself: a proposal is sent only when you send one  
-  from the view of a host. Press R to ask them now.     
-[ ? help ] [ k actions ]                             1/4
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+  This host asks every host in the list over SSH every 5
+  minutes only fixed read questions and changes nothing 
+  on its own.                                           

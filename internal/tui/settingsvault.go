@@ -163,7 +163,7 @@ func (m *Model) hostVaultAction() (tea.Cmd, bool) {
 	s := m.set
 	switch {
 	case !s.vault.loaded:
-		m.warn(m.text.Lookup(textVaultWaiting))
+		m.info(m.text.Lookup(textVaultWaiting))
 	case s.vaultInfo.State == control.VaultNone:
 		return m.openForm(m.vaultSetupForm()), true
 	case s.vaultInfo.State == control.VaultLocked:
@@ -287,7 +287,7 @@ type vaultRun struct {
 // askVault asks for the confirmation and runs the command as root, with or without sudo.
 func (m *Model) askVault(c vaultRun) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	var gen int

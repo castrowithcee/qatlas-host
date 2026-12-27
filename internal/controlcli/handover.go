@@ -32,12 +32,12 @@ func newHandoverCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"The target makes a key for this one move, the source encrypts the stack for it, and this host passes the archive on\n" +
 			"through its memory without being able to read it. Three steps are proposals that an administrator approves on the host:\n" +
 			"the export on the source, which stops the stack there, the import on the target and, once the stack runs on the target,\n" +
-			"its removal from the source. start begins, continue does the next step, show tells how it stands and cancel ends it. When\n" +
+			"its removal from the source. preview compares several stacks with the target first, start begins, continue does the next step, show tells how it stands and cancel ends it. When\n" +
 			"a step fails, is rejected or expires, the source starts the stack again, but never while it may run on the target.\n" +
 			"See 'qhost help stack-move'.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	group.AddCommand(newHandoverStartCommand(program, env), newHandoverContinueCommand(program, env),
+	group.AddCommand(newHandoverPreviewCommand(program, env), newHandoverStartCommand(program, env), newHandoverContinueCommand(program, env),
 		handoverCommand(program, env, control.ControlHandoverShowCommand, cobra.Command{Use: "show",
 			Short: "Show how a handover stands on both hosts and what it needs next",
 			Long: "show asks both hosts and changes nothing. source_state and target_state are the states of both sides; next is approve (an\n" +

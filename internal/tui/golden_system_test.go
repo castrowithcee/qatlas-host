@@ -31,7 +31,7 @@ func goldenSystem(t *testing.T, prefix string, steps func(t *testing.T, m *Model
 
 // fillCreate types a new user dora with an initial password, Admin on and a pasted key.
 func fillCreate(t *testing.T, m *Model) {
-	send(m, seq(keys("n"), typed("dora"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenA), keys("down", "right", "tab", "tab", "tab"))...)
+	send(m, seq(keys("n"), typed("dora"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenA), keys("down", "pick:next", "tab", "tab", "tab"))...)
 	m.Update(tea.PasteMsg{Content: demoKey(t, 7)})
 }
 
@@ -52,14 +52,14 @@ func TestGoldenSystemCreateForm(t *testing.T) {
 
 func TestGoldenSystemCreateProblem(t *testing.T) {
 	goldenSystem(t, "system.user.create.problem", func(_ *testing.T, m *Model) {
-		send(m, seq(keys("n"), typed("cleo"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenB), keys("f2"))...)
+		send(m, seq(keys("n"), typed("cleo"), keys("down"), typed(hiddenA), keys("down"), typed(hiddenB), keys("ctrl+s"))...)
 	})
 }
 
 func TestGoldenSystemCreateConfirm(t *testing.T) {
 	goldenSystem(t, "system.user.create.confirm", func(t *testing.T, m *Model) {
 		fillCreate(t, m)
-		send(m, "f2")
+		send(m, "ctrl+s")
 	})
 }
 
@@ -95,7 +95,7 @@ func TestGoldenSystemDeleteForm(t *testing.T) {
 func TestGoldenSystemDeleteHomeConfirm(t *testing.T) {
 	goldenSystem(t, "system.user.delete.confirm", func(t *testing.T, m *Model) {
 		toUser(t, m, "cleo")
-		send(m, "d", "right", "f2")
+		send(m, "d", "pick:next", "ctrl+s")
 	})
 }
 
@@ -131,14 +131,14 @@ func TestGoldenSystemGroupMembersForm(t *testing.T) {
 func TestGoldenSystemGroupMembersConfirm(t *testing.T) {
 	goldenSystem(t, "system.group.members.confirm", func(t *testing.T, m *Model) {
 		toGroup(t, m, "media")
-		send(m, "e", "space", "right", "space", "down", "space", "f2")
+		send(m, "e", "space", "right", "space", "down", "space", "ctrl+s")
 	})
 }
 
 func TestGoldenSystemGroupSystemConfirm(t *testing.T) {
 	goldenSystem(t, "system.group.system.confirm", func(t *testing.T, m *Model) {
 		toGroup(t, m, "docker")
-		send(m, "e", "space", "f2")
+		send(m, "e", "space", "ctrl+s")
 	})
 }
 
@@ -152,7 +152,7 @@ func TestGoldenSystemGroupRenameForm(t *testing.T) {
 func TestGoldenSystemGroupRenameConfirm(t *testing.T) {
 	goldenSystem(t, "system.group.rename.confirm", func(t *testing.T, m *Model) {
 		toGroup(t, m, "media")
-		send(m, seq(keys("r"), typed("studio"), keys("f2"))...)
+		send(m, seq(keys("r"), typed("studio"), keys("ctrl+s"))...)
 	})
 }
 
@@ -212,7 +212,7 @@ func TestGoldenSystemFolderForm(t *testing.T) {
 		fakeHostFolders(m, 42)
 		toFolderPage(t, m)
 		showFolder(t, m, "/srv/media")
-		send(m, "e", "down", "down", "left")
+		send(m, "e", "down", "down", "pick:prev")
 	})
 }
 
@@ -230,7 +230,7 @@ func TestGoldenSystemFolderSystemConfirm(t *testing.T) {
 		fakeHostFolders(m, 42)
 		toFolderPage(t, m)
 		showFolder(t, m, "/etc/demo")
-		send(m, "e", "f2")
+		send(m, "e", "ctrl+s")
 	})
 }
 
@@ -312,6 +312,6 @@ func TestGoldenSystemFolderACL(t *testing.T) {
 		fakeACLFolders(m)
 		toFolderPage(t, m)
 		showFolder(t, m, "/srv/media")
-		send(m, "a", "down", "down", "left", "f2")
+		send(m, "a", "down", "down", "pick:prev", "ctrl+s")
 	})
 }

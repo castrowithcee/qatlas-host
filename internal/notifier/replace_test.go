@@ -33,7 +33,7 @@ func TestReplaceChangesOneChannelOfAFormat4FileAndWritesFormat5(t *testing.T) {
 		}
 	}
 	raw, _ := os.ReadFile(path)
-	if !strings.Contains(string(raw), `"schema": 9`) {
+	if !strings.Contains(string(raw), `"schema": 10`) {
 		t.Fatalf("the file is not written in the newest format: %s", raw)
 	}
 }

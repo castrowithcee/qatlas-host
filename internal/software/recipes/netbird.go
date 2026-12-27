@@ -71,5 +71,10 @@ func netbirdRecipe() recipe.Recipe {
 			},
 		},
 		Templates: imageFS{sub},
+		Revision:  1,
+		Corrections: []recipe.Correction{{Revision: 1, Backend: "dnf", RHELMajors: []string{"9"}, What: recipe.Text{
+			EN: "The host loads the kernel module wireguard now and at every start, because SELinux does not let the container load it.",
+			DE: "Der Host lädt das Kernelmodul wireguard jetzt und bei jedem Start, weil SELinux es den Container nicht laden lässt.",
+		}}},
 	}
 }

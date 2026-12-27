@@ -7,6 +7,7 @@
 # cancel and ends rolled-back with the reason cancelled (scenario_cancel). The repair and the observation run in real time: in the full run their start units run early and their end
 # units late, so the delays overlap with other sections; in a run of this section the end units follow at once and
 # wait the time themselves, scenario_repair_end up to 7 minutes and scenario_observe_end up to 10 minutes.
+# scenario_outside_stop stops containers outside qhost and restarts the Docker service, so it runs last.
 # Needs deploy: the bound /opt/stacks, the admin clone and demo-stack running with its data folder.
 # scenario_repair_start sets repair_demo_broken and scenario_observe_start sets observe_from, observe_update and
 # observe_update_at for the end units of this section.
@@ -49,6 +50,124 @@ demo_leftovers_clean() {
 	stack_leftovers_clean ready-demo /opt/stacks/ready-demo
 	stack_leftovers_clean never-demo /opt/stacks/never-demo
 	stack_leftovers_clean cancel-demo /opt/stacks/cancel-demo
+}
+
+# od_compose runs Docker Compose in the folder of outside-demo, outside qhost.
+od_compose() {
+	docker exec "$host" sh -ec "cd /opt/stacks/outside-demo && docker compose $1" >/dev/null 2>&1 || fail "docker compose $1 of outside-demo failed"
+}
+
+od_containers() {
+	docker exec "$host" docker ps -q --filter label=com.docker.compose.project=outside-demo
+}
+
+od_marked() { [ -n "$(stack_field outside-demo stopped_outside)" ]; }
+od_unmarked() { ! od_marked; }
+# od_deployed succeeds when the run of the pending commit, the one after od_run, is over.
+od_deployed() { [ "$(newest_run outside-demo)" != "$od_run" ] && stack_settled outside-demo succeeded; }
+od_pending() { [ -n "$(stack_field outside-demo pending)" ]; }
+
+# od_notices prints how many stopped-outside notices of outside-demo the webhook receiver recorded.
+od_notices() {
+	docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -F '"path":"/notify"' | grep -F '"X-Qhost-Event":"stopped-outside"' |
+		grep -cF '\"stack\":\"outside-demo\"'
+}
+
+od_reported() { [ "$(od_notices)" = "$1" ]; }
+
+od_diagnose() {
+	log "scenario: status: $(qd --output json status | tr ',' '\n' | grep 'outside-demo')"
+	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Status}}' 2>&1)"
+	log "scenario: events: $(docker exec "$host" docker events --since 5m --until 0s --filter type=container --filter label=com.docker.compose.project=outside-demo --format '{{.TimeNano}} {{.Action}}' 2>&1 | tail -n 40)"
+	log "scenario: deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager -o cat 2>&1)"
+}
+
+# od_wait_mark waits for the mark and writes the diagnosis when it does not come.
+od_wait_mark() {
+	od_i=0
+	until od_marked; do
+		od_i=$((od_i + 1))
+		if [ "$od_i" -ge 240 ]; then
+			od_diagnose
+			fail 'outside-demo does not show as stopped outside qhost'
+		fi
+		sleep 0.5
+	done
+}
+
+# od_stays_off proves that outside-demo is marked as stopped as a whole and that nothing started or repaired it.
+od_stays_off() {
+	od_wait_mark
+	stack_field outside-demo stopped_outside | grep -q '^stopped outside qhost since ' || fail "status: $(stack_field outside-demo stopped_outside)"
+	[ -z "$(od_containers)" ] || fail 'a container of outside-demo runs after the stop outside qhost'
+	[ -z "$(repair_text outside-demo)" ] || fail "a repair of outside-demo: $(repair_text outside-demo)"
+	no_finding outside-demo container-failed || fail 'the stop outside qhost counts as a failure'
+}
+
+# scenario_outside_stop proves that a stop or removal of containers outside qhost counts as wanted: down and docker
+# stop stay, a new commit starts no run, a start outside qhost lifts the mark, each stop is reported once, and a
+# restart of the Docker service marks nothing. A crash is still repaired, see scenario_container_monitor. A stop
+# counts once the stack was left alone for 30 seconds, plus one reading of the monitor.
+scenario_outside_stop() {
+	step 'the stack outside-demo is deployed and a channel for stopped-outside is added'
+	as_admin 'cd ~/stacks && git pull -q --ff-only && mkdir outside-demo'
+	cat <<EOF | as_admin 'cat >"$HOME"/stacks/outside-demo/compose.yaml'
+services:
+  app:
+    image: registry.$domain/demo/app:1.0.0
+    restart: unless-stopped
+    environment:
+      DEMO_NAME: outside-demo
+EOF
+	as_admin 'cd ~/stacks && git add -A && git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Add the outside-demo stack" && git push -q origin main'
+	restart_service
+	wait_for 'the first run of outside-demo' 240 stack_settled outside-demo succeeded
+	wait_for 'outside-demo healthy' 60 stack_healthy outside-demo
+	own_channels
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add --engine system out --type webhook --events stopped-outside,container-failed) || fail "notify add out failed: $out"
+
+	step 'docker compose down outside qhost stays, is reported once and a new commit starts no run'
+	od_compose down
+	od_stays_off
+	wait_for 'the notice of the stop outside qhost' 60 od_reported 1
+	od_run=$(newest_run outside-demo)
+	as_admin 'cd ~/stacks && git pull -q --ff-only && echo "      DEMO_NOTE: changed" >>outside-demo/compose.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -am "Change outside-demo" && git push -q origin main'
+	restart_service
+	wait_for 'the pending commit of outside-demo' 120 od_pending
+	od_stays_off
+	[ "$(newest_run outside-demo)" = "$od_run" ] || fail 'a new commit started a run of the stack stopped outside qhost'
+	od_reported 1 || fail "the stop was reported $(od_notices) times"
+
+	step 'docker compose up -d lifts the mark, the pending commit is deployed and docker stop stays too'
+	od_compose 'up -d'
+	wait_for 'the mark of outside-demo to end' 60 od_unmarked
+	restart_service
+	wait_for 'the run of the pending commit of outside-demo' 180 od_deployed
+	wait_for 'outside-demo healthy' 90 stack_healthy outside-demo
+	docker exec "$host" docker stop "$(od_containers)" >/dev/null || fail 'cannot stop the container of outside-demo'
+	od_stays_off
+	wait_for 'the second notice' 60 od_reported 2
+	od_compose start
+	wait_for 'the mark of outside-demo to end' 60 od_unmarked
+
+	step 'a restart of the Docker service marks no stack as stopped outside qhost'
+	wait_for 'outside-demo healthy' 90 stack_healthy outside-demo
+	docker_restart || fail 'cannot restart Docker'
+	wait_for 'outside-demo healthy after the restart of Docker' 180 stack_healthy outside-demo
+	# Longer than the grace of 30 seconds and a reading: a mark would show by now.
+	sleep 45
+	if qd --output json status | grep -q '\.stopped_outside"'; then fail "a restart of Docker marked a stack: $(qd --output json status)"; fi
+	od_reported 2 || fail "the two stops were reported $(od_notices) times"
+
+	step 'outside-demo leaves the repository'
+	out=$(qd notify remove --engine system out --yes) || fail "notify remove out failed: $out"
+	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q outside-demo &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the outside-demo stack" && git push -q origin main'
+	restart_service
+	stack_leftovers_clean outside-demo /opt/stacks/outside-demo
 }
 
 # scenario_container_monitor proves that the failure monitor reports a container that dies outside qhost and then

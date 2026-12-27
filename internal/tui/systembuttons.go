@@ -6,6 +6,9 @@ import (
 
 // systemButtons are the actions of the System area that go for the marked row, the most important first.
 func (m *Model) systemButtons() []kittui.Hint {
+	if m.sys.page == pageUsage {
+		return m.usageButtons()
+	}
 	if !m.systemButtonsOpen() {
 		return nil
 	}
@@ -71,7 +74,7 @@ func (m *Model) logButtons() []kittui.Hint {
 func (m *Model) userButtons() []kittui.Hint {
 	out := []kittui.Hint{pageButton(actAdd, textKeyNewUser)}
 	if _, ok := m.selectedUser(); ok {
-		out = append(out, pageButton(actEdit, textKeyChange), dangerButton(actRemove, textKeyDelete))
+		out = append(out, pageButton(actEdit, textKeyChange), pageButton(actRemove, textKeyDelete))
 	}
 	return out
 }
@@ -79,7 +82,7 @@ func (m *Model) userButtons() []kittui.Hint {
 func (m *Model) groupButtons() []kittui.Hint {
 	out := []kittui.Hint{pageButton(actAdd, textKeyNewGroup)}
 	if _, ok := m.selectedGroup(); ok {
-		out = append(out, pageButton(actEdit, textKeyMembers), pageButton(actRename, textKeyRename), dangerButton(actRemove, textKeyDelete))
+		out = append(out, pageButton(actEdit, textKeyMembers), pageButton(actRename, textKeyRename), pageButton(actRemove, textKeyDelete))
 	}
 	return out
 }

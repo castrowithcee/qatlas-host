@@ -43,6 +43,9 @@ func (m *Model) stackFolderAction(id kittui.ActionID) (tea.Cmd, bool) {
 	if id == actCancelRun {
 		return m.cancelRunKey()
 	}
+	if id == actHeld {
+		return m.openNextHeld()
+	}
 	if id == actStackRemove {
 		return m.removeStackKey()
 	}
@@ -63,12 +66,12 @@ func (m *Model) askFolderSecure() tea.Cmd {
 	t := m.text
 	switch {
 	case f.GitUnsafe == "":
-		m.warn(t.Lookup(textFolderSecureNone))
+		m.info(t.Lookup(textFolderSecureNone))
 		return nil
 	}
 	host, ok := m.folders.(FolderSecurer)
 	if m.euid() == 0 && !ok {
-		m.warn(t.Lookup(textFoldersNone))
+		m.info(t.Lookup(textFoldersNone))
 		return nil
 	}
 	ctx, path := m.engineCtx(f.Engine), f.Path

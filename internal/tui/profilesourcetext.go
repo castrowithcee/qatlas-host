@@ -66,7 +66,7 @@ const (
 func profileSourceEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textSourceHeading:            "Profile source",
-		textSourceNone:               "No profile source is set. A source is one Git repository, on this host or on a Git server, that profiles are taken from. Without one, profiles come only from files you assign by hand.",
+		textSourceNone:               "No profile source is set, so profiles come only from files you assign by hand.",
 		textSourceUnreachable:        "The host service does not answer (%s), so the profile source cannot be shown. The rest of this page works as before.",
 		textSourceFolder:             "Source: %s (a folder on this host)",
 		textSourceServer:             "Source: %s (a Git server, reached over SSH)",
@@ -120,7 +120,7 @@ func profileSourceEnglish() map[kittui.TextID]string {
 func profileSourceGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textSourceHeading:            "Profilquelle",
-		textSourceNone:               "Keine Profilquelle eingerichtet. Eine Quelle ist ein Git-Repository auf diesem Host oder auf einem Git-Server, aus dem Profile übernommen werden. Ohne Quelle kommen Profile nur aus Dateien, die du von Hand zuweist.",
+		textSourceNone:               "Keine Profilquelle eingerichtet, Profile kommen darum nur aus Dateien, die du von Hand zuweist.",
 		textSourceUnreachable:        "Der Host-Dienst antwortet nicht (%s), deshalb lässt sich die Profilquelle nicht anzeigen. Der Rest der Seite funktioniert wie bisher.",
 		textSourceFolder:             "Quelle: %s (ein Ordner auf diesem Host)",
 		textSourceServer:             "Quelle: %s (ein Git-Server, erreicht über SSH)",
@@ -180,7 +180,7 @@ func profileTakeEnglish() map[kittui.TextID]string {
 		textTakeDiff:         "Difference of the layer %s: file %s at commit %s",
 		textTakeSame:         "The profile of the layer %s is this file already. Taking it only records where it came from.",
 		textAskProfileTake:   "Give the layer %s the file %s at commit %s?",
-		textWhatProfileTake:  "The file is copied to the profile folder of qhost and replaces the profile of the layer %s, and its file and commit are recorded next to it. Nothing else on the host changes, and the change can be undone from the journal on Host > Changes.",
+		textWhatProfileTake:  "The file is copied to the profile folder of Qatlas Host and replaces the profile of the layer %s, and its file and commit are recorded next to it. Nothing else on the host changes, and the change can be undone from the journal on Host > Changes.",
 	}
 }
 
@@ -193,6 +193,6 @@ func profileTakeGerman() map[kittui.TextID]string {
 		textTakeDiff:         "Unterschied der Ebene %s: Datei %s im Commit %s",
 		textTakeSame:         "Das Profil der Ebene %s ist schon diese Datei. Beim Übernehmen wird nur vermerkt, woher es kommt.",
 		textAskProfileTake:   "Der Ebene %s die Datei %s im Commit %s geben?",
-		textWhatProfileTake:  "Die Datei wird in den Profilordner von qhost kopiert und ersetzt das Profil der Ebene %s, und ihre Datei und ihr Commit werden daneben vermerkt. Sonst ändert sich nichts am Host, und die Änderung lässt sich im Journal unter Host > Änderungen zurücknehmen.",
+		textWhatProfileTake:  "Die Datei wird in den Profilordner von Qatlas Host kopiert und ersetzt das Profil der Ebene %s, und ihre Datei und ihr Commit werden daneben vermerkt. Sonst ändert sich nichts am Host, und die Änderung lässt sich im Journal unter Host > Änderungen zurücknehmen.",
 	}
 }

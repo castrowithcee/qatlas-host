@@ -1,7 +1,8 @@
-◆ qhost                                                        ⠋ Lauf web-shop 0:42  ● Pin 3 Stacks: gescheitert  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                  ⠋ Lauf web-shop 0:42  ● Pin 3 Stacks: gescheitert
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ schließen                                                                                             Aktionen • Hilfe 
   pin beendet: 2 ok, 1 fehlgeschlagen                                                                                   
                                                                                                                         
   demo-stack  ok                                                                                                        
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]                                                        ↑/↓ Scrollen

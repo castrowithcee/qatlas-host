@@ -216,15 +216,24 @@ func Change(path string, owner uint32, edit func([]Permission) []Permission) err
 	if slices.Equal(list, old) {
 		return nil
 	}
-	data, err := json.MarshalIndent(document{Schema: fileSchema, Permissions: append([]Permission{}, list...)}, "", "  ")
+	data, err := Content(path, list)
 	if err != nil {
 		return err
 	}
+	return replace(dir, filepath.Base(path), data)
+}
+
+// Content is what the file at path holds with the permissions of list.
+func Content(path string, list []Permission) ([]byte, error) {
+	data, err := json.MarshalIndent(document{Schema: fileSchema, Permissions: append([]Permission{}, list...)}, "", "  ")
+	if err != nil {
+		return nil, err
+	}
 	data = append(data, '\n')
 	if _, err := parse(path, data); err != nil {
-		return fmt.Errorf("the new permissions are not written: %w", err)
+		return nil, fmt.Errorf("the new permissions are not written: %w", err)
 	}
-	return replace(dir, filepath.Base(path), data)
+	return data, nil
 }
 
 func replace(dir *nofollow.Dir, name string, data []byte) error {

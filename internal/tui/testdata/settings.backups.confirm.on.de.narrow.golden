@@ -1,24 +1,24 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+7 Benachrichtigungen Webhooks(Backups)              
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
 ────────────────────────────────────────────────────────
-╭─ Backups ────────────────────────────────────── aus ─╮
-│ Backups auf diesem Host sind für alle Stacks aus.    │
-│ Kein Lauf sichert vorher die Daten eines Stacks, und │
-│ ein Rollback stellt nur den Commit wieder her. Ein   │
-│ ╔═ Backups auf diesem Host ════════════════════════╗ │
-│ ║ ⚠ Die Backups aller Stacks auf diesem Host       ║ │
-╰─║   wieder einschalten?                            ║─╯
+                                       Aktionen • Hilfe 
+╭─ Backups ────────────────────────────────────────────╮
+│ Backups auf diesem Host sind für alle Stacks aus,    │
+│ ╔═ Backups auf diesem Host ════════════════════ × ═╗ │
+╰─║ ⚠ Die Backups aller Stacks auf diesem Host       ║─╯
+  ║   wieder einschalten?                            ║  
   ║                                                  ║  
   ║ Ein Lauf, der einen Stack ändert, sichert seine  ║  
   ║ Daten wieder vorher, außer der Stack hat seine   ║  
   ║ Backups selbst ausgeschaltet.                    ║  
   ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ║                 > abbrechen <  [ ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        
+                                                        
+                                                        

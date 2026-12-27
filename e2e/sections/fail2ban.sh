@@ -192,7 +192,7 @@ scenario_fail2ban() {
 	f2b_client=$prefix-fail2ban-client
 	case $host_os in rocky*) f2b_sshd=sshd f2b_package=fail2ban-server ;; *) f2b_sshd=ssh f2b_package=fail2ban ;; esac
 	step 'the root helper is set up the way an update sets it up, and sshd runs'
-	out=$(as_admin 'sudo qhost doctor --fix helper-unit.content --confirm --yes 2>&1') || true
+	out=$(as_admin 'sudo qhost doctor helper-unit.content --confirm 2>&1') || true
 	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail "the doctor did not set up the root helper: $out"
 	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet "$f2b_sshd"
 	f2b_known >"$work/fail2ban-packages"

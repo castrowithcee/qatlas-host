@@ -1,24 +1,24 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-  demo-stack                                            
-                                                        
-  mode      automatic                                   
-  ╔═ End the join ═══════════════════════════════════╗  
+                                         actions • help 
+  ╔═ End the join ═══════════════════════════════ × ═╗  
   ║ ⚠ End the join of the stack demo-stack to its    ║  
   ║   proxy network?                                 ║  
-╭─║                                                  ║─╮
-│ ║ The running containers of the stack are          ║ │
-│ ║ disconnected from the network immediately, and   ║ │
-╰─║ the network is removed. The service keeps its    ║─╯
-╭─║ other networks.                                  ║─╮
+  ║                                                  ║  
+  ║ The running containers of the stack are          ║  
+  ║ disconnected from the network immediately, and   ║  
+╭─║ the network is removed. The service keeps its    ║─╮
+│ ║ other networks.                                  ║ │
 │ ║                                                  ║ │
-│ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
-╰─║ y yes, do it  n/esc/enter cancel                 ║─╯
+╰─║                       > cancel <  [!yes, do it ] ║─╯
 ╭─╚══════════════════════════════════════════════════╝─╮
-│ qhost-proxy-demo-stack  qhost file                   │
-│ Services: app                                        │
-│ File: /var/lib/qhost/join/demo-stack.yaml            │
-[ ? help ] [ k actions ]                           18/84
+│ No containers of this stack. Deploying it creates    │
+│ them.                                                │
+╰──────────────────────────────────────────────────────╯
+╭─ Network ────────────────────────────────────────────╮
+│ qhost-proxy-demo-stack  Qatlas Host file             │
+────────────────────────────────────────────────────────
+                                                   16/84

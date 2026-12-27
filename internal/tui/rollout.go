@@ -170,7 +170,7 @@ func rolloutArgs(groups []changeGroup) []string {
 // askRollout asks once for all groups: every stack with its files, what follows and the exact command.
 func (m *Model) askRollout(groups []changeGroup) {
 	if m.busy() || m.settingsBusy() || m.sys.busy {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	t, args := m.text, rolloutArgs(groups)
@@ -178,15 +178,22 @@ func (m *Model) askRollout(groups []changeGroup) {
 	if len(groups) == 1 {
 		question = t.Lookup(textAskRolloutOne, m.groupName(groups[0]))
 	}
+	// The groups are fixed while the question is open, and drawing a thousand of them takes too long for every key.
+	var lines []string
+	drawn := 0
 	body := func(width int) []string {
-		var lines []string
+		if width == drawn {
+			return lines
+		}
+		lines, drawn = nil, width
 		for _, g := range groups {
 			lines = append(lines, "", m.pair(detailMargin, m.groupName(g), g.folder, kittui.StyleHint, width))
 			for _, f := range g.Files {
 				lines = append(lines, m.pair(detailIndent, f.Path, changeKind(t, f.Kind), kittui.StyleHint, width))
 			}
 		}
-		return append(lines, m.commandLines(args, width)...)
+		lines = append(lines, m.commandLines(args, width)...)
+		return lines
 	}
 	m.askSheet(textTitleRollout, question, t.Lookup(textWhatRollout), body,
 		[]kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
@@ -197,7 +204,7 @@ func (m *Model) askRollout(groups []changeGroup) {
 func (m *Model) startRollout(groups []changeGroup, args []string) tea.Cmd {
 	tail, err := m.newLogTail()
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	items := make([]rolloutItem, len(groups))
@@ -327,9 +334,10 @@ func (m *Model) endRollout(gen int, out []byte, err error) tea.Cmd {
 	if !slices.ContainsFunc(r.items, func(it rolloutItem) bool { return it.state != "" }) {
 		// Nothing began, as without a password: the ticks stay and the line says why.
 		r.open = false
-		m.failure = m.text.Lookup(kittui.TextError, r.problem)
+		m.failAs("rollout", r.problem)
 		return m.readChangesPage()
 	}
+	m.msgs.Settle("rollout")
 	for i := range r.items {
 		it := &r.items[i]
 		if it.result == "" {

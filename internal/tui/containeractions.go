@@ -41,6 +41,7 @@ type ctReadMsg struct {
 	gen    int
 	kind   actionKind
 	engine string
+	name   string
 	res    control.ContainerDetail
 	err    error
 	// covered is set when a grant covers the action, so it runs without sudo.
@@ -82,7 +83,7 @@ func (m *Model) containerTarget() (name, engine string) {
 // beginContainerAction reads the container, then asks. Nothing reaches the service before the answer.
 func (m *Model) beginContainerAction(kind actionKind) tea.Cmd {
 	if m.busy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	name, engine := m.containerTarget()
@@ -99,7 +100,7 @@ func (m *Model) beginContainerAction(kind actionKind) tea.Cmd {
 		covered := err == nil && kind == kindRestart && res.Kind == control.ContainerKindOwn && res.Project != "" &&
 			uid != 0 && grantCovers(b, uid, func(b Backend) (control.GrantListResult, error) { return b.GrantList(ctx, res.Project) },
 			control.GrantActionContainerRestart, res.Project)
-		return ctReadMsg{gen: gen, kind: kind, engine: engine, res: res, err: err, covered: covered}
+		return ctReadMsg{gen: gen, kind: kind, engine: engine, name: name, res: res, err: err, covered: covered}
 	}
 }
 
@@ -108,16 +109,17 @@ func (m *Model) applyContainerRead(msg ctReadMsg) {
 		return
 	}
 	if msg.err != nil {
-		m.warn(m.containerActionError(msg.err))
+		m.warnAs("container.read:"+msg.engine+"/"+msg.name, m.containerActionError(msg.err))
 		return
 	}
+	m.msgs.Settle("container.read:" + msg.engine + "/" + msg.name)
 	if m.euid() != 0 && !msg.covered {
 		m.askSudo(m.containerSudo(msg.kind, msg.engine, msg.res))
 		return
 	}
 	dialog, err := m.containerDialog(msg.kind, msg.res)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: msg.kind.screen(), dialog: dialog, yes: func() tea.Cmd { return m.startContainerAction(msg.kind, msg.engine, msg.res) }}
@@ -243,7 +245,7 @@ func (m *Model) applyContainerDone(msg ctDoneMsg) tea.Cmd {
 		Consequence: t.Lookup(textSummaryNoteCt), Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}},
 		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	} else {
 		md.dialog, m.modal = dialog, md
 	}

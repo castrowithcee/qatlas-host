@@ -1,24 +1,24 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                                              
-  ─────────────────────────────────────────────────────────────────────────────────────────────                         
-  web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000000b                         
-> demo-stack   10-30 14:02  ╔═ Erledigt ═══════════════════════════════════════════════════╗00c                         
-  web-shop     10-30 12:00  ║ Stack demo-stack läuft wieder auf den Versionen vor dem      ║00d                         
-  photo-album  10-29 03:10  ║ Update-Lauf 20261030T140200Z-0000000c.                       ║00a                         
-  demo-stack   10-29 02:00  ║                                                              ║010                         
-  mail-relay   10-28 03:10  ║ Versionen: APP_VERSION 2.0.0 -> 1.9.0                        ║00e                         
-  wiki         10-27 03:10  ║ Der Stack ist auf diesen Versionen festgehalten:             ║00f                         
-                            ║ Wartungsfenster, Update-Prüfung und Webhooks lassen ihn in   ║                            
-                            ║ Ruhe. Gib ihn mit unpin in Stacks wieder frei.               ║                            
+  ──────────────────────────╔═ Erledigt ═══════════════════════════════════════════════ × ═╗───                         
+  web-shop     10-30 15:00  ║ Stack demo-stack läuft wieder auf den Versionen vor dem      ║00b                         
+> demo-stack   10-30 14:02  ║ Update-Lauf 20261030T140200Z-0000000c.                       ║00c                         
+  web-shop     10-30 12:00  ║                                                              ║00d                         
+  photo-album  10-29 03:10  ║ Versionen: APP_VERSION 2.0.0 -> 1.9.0                        ║00a                         
+  demo-stack   10-29 02:00  ║ Der Stack ist auf diesen Versionen festgehalten:             ║010                         
+  mail-relay   10-28 03:10  ║ Wartungsfenster, Update-Prüfung und Webhooks lassen ihn in   ║00e                         
+  wiki         10-27 03:10  ║ Ruhe. Gib ihn mit unpin in Stacks wieder frei.               ║00f                         
                             ║                                                              ║                            
-                            ║ [ enter schließen ]                                          ║                            
-                            ║ n/esc/enter schließen                                        ║                            
+                            ║                                                > schließen < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           2/7
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

@@ -7,6 +7,8 @@ import (
 	"testing/fstest"
 	"time"
 
+	tea "charm.land/bubbletea/v2"
+
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -18,7 +20,8 @@ func softwareOpen(steps func(*testing.T, *Model)) func(*testing.T, *Model) {
 	return func(t *testing.T, m *Model) {
 		personHost(m)
 		m.sw.src = demoSoftware(t)
-		m.sw.rt.src = func(context.Context) (routeRead, error) { return demoRoutes(), nil }
+		data := demoRoutes(t)
+		m.sw.rt.src = func(context.Context) (routeRead, error) { return data, nil }
 		r := hostchange.NewRegistry()
 		host := hostchange.RecipeHost{Env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\nVERSION_CODENAME=bookworm\n")}}},
 			Recipes: softwareRegistry(t)}
@@ -29,6 +32,22 @@ func softwareOpen(steps func(*testing.T, *Model)) func(*testing.T, *Model) {
 		send(m, "go:software")
 		steps(t, m)
 	}
+}
+
+// markedLabels opens the Routes page on the labels that offer a route.
+func markedLabels(t *testing.T, m *Model) {
+	send(m, "tab:software/routes")
+	markLabels(t, m, "legacy.example.org")
+}
+
+// withRoutePage gives the Routes page its routes from labels, with one that does not work marked.
+func withRoutePage(cases []screenCase) []screenCase {
+	for i, c := range cases {
+		if c.id == "software/routes" {
+			cases[i].open = softwareOpen(markedLabels)
+		}
+	}
+	return cases
 }
 
 // hostDialogCases are the dialogs and forms of the recipes and routes, the addresses, the SSH port and the anomalies.
@@ -44,7 +63,10 @@ func hostDialogCases() []screenCase {
 				hostReport{Result: hostchange.ResultRefused, ChangedFiles: []hostchange.FileChange{{Path: "/etc/demo/demo.conf",
 					Version: "0123456789abcdef0123456789abcdef", Diff: []string{"-mine = 1", "+theirs = 2"}}}})
 		})},
-		{id: "title:title.route", window: true, open: softwareOpen(func(_ *testing.T, m *Model) { send(m, "tab:software/routes", "n") })},
+		{id: "title:title.route", window: true, open: softwareOpen(func(t *testing.T, m *Model) {
+			markedLabels(t, m)
+			drain(m, m.addRouteInstead())
+		})},
 		{id: "title:title.netshowdomain", window: true, open: func(_ *testing.T, m *Model) {
 			personHost(m)
 			m.now = func() time.Time { return netNow }
@@ -83,12 +105,12 @@ func watchDialogCases() []screenCase {
 			toResources(m, demoResources(t))
 			send(m, "enter")
 			send(m, clearAndType(2, "90")...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 		})},
 		{id: "title:title.metrics", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toMetricsField(t, m, oneService(), "system")
 			send(m, "backspace", "backspace", "d")
-			send(m, "f2")
+			send(m, "ctrl+s")
 		})},
 		{id: "title:title.logsfilter", window: true, open: systemOpen(func(t *testing.T, m *Model) { logsGoldenSteps("R", "enter", "f")(t, m) })},
 		{id: "title:title.rekey", window: true, backend: foldersBackend, open: func(t *testing.T, m *Model) {
@@ -106,7 +128,16 @@ func watchDialogCases() []screenCase {
 			}
 			send(m, "U")
 		}},
-		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toGeneral, keys("right", "ctrl+c"))...)},
+		{id: "title:title.releasehint", window: true, open: func(_ *testing.T, m *Model) {
+			personHost(m)
+			m.rel = releaseState{version: "v1.2.3", latest: "v1.3.0", checked: true}
+			m.prefs.ReleaseCheck = true
+			m.selfCheck = func(context.Context) (SelfUpdateStatus, error) {
+				return SelfUpdateStatus{Installed: "v1.2.3", Latest: "v1.3.0", Available: true}, nil
+			}
+			m.beforeInstall(func() tea.Cmd { return nil }, nil)
+		}},
+		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toGeneral, keys("pick:next", "ctrl+c"))...)},
 	}
 }
 
@@ -116,7 +147,7 @@ func proposalDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "y")},
 		{id: "title:title.batchapprove", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "y")},
-		{id: "title:title.batchreject", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "x", "f2")},
+		{id: "title:title.batchreject", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "x", "ctrl+s")},
 		{id: "title:title.batchresult", window: true, backend: kindsBackend, open: func(_ *testing.T, m *Model) {
 			rootHost(m)
 			m.root = (&fakeRoot{root: true, report: `{"id":"p-0001"}`}).hook()

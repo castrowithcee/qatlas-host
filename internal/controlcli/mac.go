@@ -17,7 +17,7 @@ import (
 // HostCommands are the commands of the top level of qhost on a host. The program for macOS has none of them: it
 // administers no host, it only controls others. 'update' and 'uninstall' it has for its own installation of one user.
 var HostCommands = []string{"agent-guide", "area", "audit", "backup", "container", "credential", "deploy-service", "diagnose", "doctor", "grant",
-	"heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "mcp", "network", "notify", "profile", "proposal", "repo", "root-helper",
+	"heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "mcp", "network", "notify", "profile", "program-check", "proposal", "repo", "root-helper",
 	"route", "run", "schedule", "security", "service", "setup", "software", "source", "stack", "station-runner", "status", "storage", "uninstall", "update",
 	"vault", "vpn", "window"}
 
@@ -50,9 +50,10 @@ func Run(args []string, stdout, stderr io.Writer, version string, open func(in, 
 		Short: "Couple hosts to your own control station, ask them and propose changes",
 		Long: "The control station of your own keeps its keys, the hosts it is coupled to and the backup keys it keeps in a vault in\n" +
 			"your home folder, which a passphrase opens, and needs no root. redeem couples a host with a token from 'qhost control\n" +
-			"invite' on that host. hosts asks the coupled hosts, group orders them, route\n" +
+			"invite' on that host, device takes over the hosts of another control station. hosts asks the coupled hosts, group orders them, route\n" +
 			"sets how a host is reached, directly or over qrelay, propose, proposals and withdraw send and\n" +
-			"follow a proposal, allowed and order show what a host permits without an approval and how such an order stands, rekey swaps the key of the station on every host, backup-keys shows the kept backup keys and\n" +
+			"follow a proposal, allowed and order show what a host permits without an approval and how such an order stands, handover and move lead stacks from one host\n" +
+			"to another, rekey swaps the key of the station on every host, backup-keys shows the kept backup keys and\n" +
 			"passphrase changes the passphrase of the vault.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
@@ -78,7 +79,7 @@ func (e Env) newTUICommand(stdout io.Writer, open func(in, out *os.File) error) 
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface of your own control station",
-		Long: "tui opens the terminal interface of your own control station, with the main points Control and Platform. The first start sets\n" +
+		Long: "tui opens the terminal interface of your own control station, with the main points Control and Settings. The first start sets\n" +
 			"the station up with a passphrase you choose and shows its recovery key once. Every later start asks for the passphrase, and\n" +
 			"ctrl+l locks the station again. It asks the hosts only while it is open. ? opens the help, q quits.\n\n" +
 			"It needs a terminal on standard input and output, runs as your own user without sudo, and an agent cannot run it.",

@@ -1,6 +1,6 @@
 ---
 title: Change an alert
-order: 3
+order: 5
 keywords: [alerts, change, threshold, warning, critical, hold time, forecast, horizon, sudo]
 screens: ["title:title.resources", "title:title.resask"]
 ---

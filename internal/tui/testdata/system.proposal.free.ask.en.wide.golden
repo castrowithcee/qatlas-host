@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       PROPOSAL  KIND           FROM  REASON                                     SUBMITTED    EXPIRES      STATE         
       ────────────────────────────────────────────────────────────────────────────────────────────────────────────      
   [ ] h-0001    host change    ben   Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  open          
@@ -11,9 +12,7 @@
 > [ ] h-0005    free commands  ben   -                                          10-30 18:00  11-13 18:00  open          
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Run free commands ══════════════════════════════════════════╗                            
+                            ╔═ Run free commands ══════════════════════════════════════ × ═╗                            
                             ║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║                            
                             ║                                                              ║                            
                             ║ The submitter wrote them and nothing checks them. They run   ║                            
@@ -22,8 +21,7 @@
                             ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║                            
                             ║   --confirm --output json                                    ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             5/5
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

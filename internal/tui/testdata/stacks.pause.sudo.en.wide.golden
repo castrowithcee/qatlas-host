@@ -1,7 +1,8 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
   [x] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
@@ -11,9 +12,7 @@
   [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ pause ══════════════════════════════════════════════════════╗                            
+                            ╔═ pause ══════════════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Pause 2 stacks?                                            ║                            
                             ║                                                              ║                            
                             ║ The maintenance window starts no run of the stack until you  ║                            
@@ -23,8 +22,7 @@
                             ║ $ sudo qhost stack pause --output json -- demo-stack         ║                            
                             ║ $ sudo qhost stack pause --output json -- mail-relay         ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             2/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

@@ -1,7 +1,9 @@
 package cli
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -112,5 +114,48 @@ func TestHostConfirmRefusesAChangeThatDidNotFinish(t *testing.T) {
 	code, _, errOut := run(t, "host", "confirm", id)
 	if code == 0 || !strings.Contains(errOut, "did not finish") || !strings.Contains(errOut, "sudo qhost host undo "+id) || len(f.w.calls) != 0 {
 		t.Errorf("code %d, stderr %q, ran %v", code, errOut, f.w.calls)
+	}
+}
+
+// failTakeBack lets the move of the deadline after a change and then the command that restores alpha fail.
+type failTakeBack struct {
+	hostchange.Executor
+	restarts int
+}
+
+func (e *failTakeBack) Run(ctx context.Context, c hostchange.Command) ([]byte, error) {
+	if strings.HasPrefix(c.Display(), "systemctl restart") {
+		e.restarts++
+		if e.restarts == 2 {
+			return nil, errors.New("exit status 1")
+		}
+	}
+	if c.Display() == "demo-set alpha old" {
+		return nil, errors.New("exit status 1")
+	}
+	return e.Executor.Run(ctx, c)
+}
+
+func TestHostApplySaysThatAChangeIsNotTakenBack(t *testing.T) {
+	newChangeFixture(t, 0)
+	changeEnv.unitDir, changeEnv.stampDir = t.TempDir(), t.TempDir()
+	useControllingTerminal(t, true)
+	changeEnv.exec = &failTakeBack{Executor: changeEnv.exec}
+	code, out, errOut := run(t, "host", "apply", "demo.set", "alpha", "new", "--revert-after", "10m", "--confirm", "--output", "json")
+	m := decode(t, out)
+	id := m["journal_id"].(string)
+	if code == 0 || m["not_restored"] != id || m["second_attempt_at"] == "" || !strings.Contains(errOut, "not taken back") ||
+		!strings.Contains(errOut, "sudo qhost host undo "+id) || strings.Contains(errOut, "host confirm") {
+		t.Fatalf("code %d out %q err %q", code, out, errOut)
+	}
+	if _, err := os.Stat(orderTimer(id)); err != nil {
+		t.Errorf("the order of the second attempt is gone: %v", err)
+	}
+	row := journalRow(t)
+	if row["not_restored"] != true || row["reversible"] != true || !strings.Contains(row["next_step"].(string), "tried once more") {
+		t.Errorf("journal row %v", row)
+	}
+	if code, _, errOut := run(t, "host", "confirm", id); code == 0 || !strings.Contains(errOut, "cannot be confirmed") {
+		t.Errorf("confirm: code %d err %q", code, errOut)
 	}
 }

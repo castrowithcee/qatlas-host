@@ -234,8 +234,9 @@ func (r *removal) follow(ctx context.Context) {
 	r.note(control.StackPartWorkingCopy, r.p.follow, err, "")
 }
 
-// leaveProxy removes qhost's file of the join and the network. The proxy leaves the network at its own next rollout,
-// which the removal of its route starts, so the last call waits for that for a while.
+// leaveProxy removes qhost's files of the join and the network. A proxy that is in it for labels alone leaves at once;
+// one with a route leaves at its own next rollout, which the removal of the route starts, so the last call waits for
+// that for a while.
 func (r *removal) leaveProxy(ctx context.Context) error {
 	if r.p.ProxyNetwork == "" {
 		return nil
@@ -248,6 +249,10 @@ func (r *removal) leaveProxy(ctx context.Context) error {
 	// The folder is gone, so the calls to docker must not start in it.
 	st := r.p.t.st
 	st.Dir = "/"
+	out := &projectLog{}
+	if err := r.s.engine.ForgetLabels(ctx, st, out); err != nil {
+		return errors.New(out.reason(err))
+	}
 	for end := r.s.now().Add(r.s.networkWait); ; {
 		out := &projectLog{}
 		_, note, err := r.s.engine.RemoveProxyNetwork(ctx, st, out)

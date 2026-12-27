@@ -186,7 +186,7 @@ const MaxStationStackContainers = 32
 
 // StationStackAllowedResult answers StationStackAllowedCommand with the stacks the station may run something on, by name and
 // engine. It is for display and for the choice between an order and a proposal: the host decides again about each order.
-// Unanswered says that stacks or actions may be missing, More that there are more stacks than MaxStationStacks.
+// Unanswered says that stacks or actions may be missing, More that there are more stacks than one answer takes.
 type StationStackAllowedResult struct {
 	Stacks     []StationStackAllowed `json:"stacks"`
 	Unanswered bool                  `json:"unanswered,omitempty"`
@@ -251,7 +251,10 @@ func (r StationStackAllowedResult) bounded() StationStackAllowedResult {
 	slices.SortStableFunc(r.Stacks, func(a, b StationStackAllowed) int {
 		return cmp.Or(strings.Compare(a.Stack, b.Stack), strings.Compare(a.Engine, b.Engine))
 	})
-	kept, cut := shared(r.Stacks, MaxStationStacks, func(s StationStackAllowed) string { return s.Engine })
-	r.Stacks, r.More = kept, r.More || cut
+	kept := withinAnswer(func(n int) []StationStackAllowed {
+		part, _ := shared(r.Stacks, n, func(s StationStackAllowed) string { return s.Engine })
+		return part
+	})
+	r.Stacks, r.More = kept, r.More || len(kept) < len(r.Stacks)
 	return r
 }

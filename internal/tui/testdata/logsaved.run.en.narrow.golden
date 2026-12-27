@@ -1,14 +1,14 @@
-◆ qhost       ⠋ Run web-shop 3:00:00  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  Stacks Changes(Runs)Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3             ⠋ Run web-shop 3:00:00
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ save log • search • follow • back       actions • help 
   demo-stack        succeeded  20261030T140200Z-0000000c
-  info pull example/app:1.4.2                           
-  info up -d finished                                   
-  step verify                                           
-  info all services healthy                             
-[ L on ]  [ / ]  [ T all ]  [ w off ]     lines 6-9 of 9
-Log saved to /home/demo/qhost/qhost-run-                
-20261030T140200Z-0000000c-20261030-180000.log           
-[ A save log ] [ / search ] [ L follow ] [ T period ]   
-[ w wrap lines ] [ q quit ] [ ? help ] [ k actions ]    
+  step backup                                          ▕
+  info backup 20261030T140100Z-0123abcd, 12.0 MiB      ▕
+  step deploy╭────────────────────────────────────────╮▐
+  info pull e│ ✓ Log saved to /home/demo/qhost/qhost- │▐
+  info up -d │   run-20261030T140200Z-0000000c-       │▐
+  step verify│   20261030-180000.log                  │▐
+  info all se│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
+[ following ]╰────────────────────────────────────────╯9

@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   ▸Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                actions • help 
   Backup of a stack                                                             
                                                                                 
   Backup of the stack demo-stack. Update rules, check and compose files stay as 
   they are.                                                                     
                                                                                 
-                         ╔═════════════════════════════════════════════════════╗
-> Backups for this stack ║ off                                               ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         off stops the automatic backups of this stack before a 
-                         run; the lists below stay as they are                  
-                         ╭─────────────────────────────────────────────────────╮
-  Data directories       │ none                                                │
-                         ╰─────────────────────────────────────────────────────╯
-  …                                                                             
+                          ╔═══════════════════════════════════════════════════╗▐
+ > Backups for this stack ║ off                                             ▾ ║▐
+                          ╚═══════════════════════════════════════════════════╝▐
+                          off stops the automatic backups of this stack before ▐
+                          a run. The lists below stay as they are              ▐
+                          ╭───────────────────────────────────────────────────╮▕
+   Data directories       │ none                                              │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Volumes                │  [ ] app-data                                     │▕
+                          ╰───────────────────────────────────────────────────╯▕
                                                                                 
                                                                                 
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           

@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
-  ▾ ■ Users (3)                                                                 
-      ad╔═ Change the host ════════════════════════════════════════════╗        
-      be║ ⚠ Lock root: no login is possible any more, with a password  ║        
-      cl║   or an SSH key.                                             ║        
-  ▾ ■ Sy║                                                              ║        
->     ro║ root is the account with all rights on this host. Running    ║        
-      da║ sessions stay open until they end. Runs with sudo, goes into ║        
-      no║ the journal and can be undone.                               ║        
-        ║ $ usermod -L root                                            ║        
-╭─ root ║                                                              ║───────╮
-│ Home: ║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
-│ Primar║ y yes, with sudo  n/esc/enter cancel                         ║       │
-│ Furthe╚══════════════════════════════════════════════════════════════╝       │
+                                                                 actions • help 
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ──╔═ Change the host ════════════════════════════════════════ × ═╗─       
+  ▾ ■ Us║ ⚠ Lock root: no login is possible any more, with a password  ║        
+      ad║   or an SSH key.                                             ║        
+      be║                                                              ║        
+      cl║ root is the account with all rights on this host. Running    ║        
+  ▾ ■ Sy║ sessions stay open until they end. Runs with sudo, goes into ║        
+>     ro║ the journal and can be undone.                               ║        
+      da║ $ usermod -L root                                            ║        
+      no║                                                              ║        
+        ║                               > cancel <  [!yes, with sudo ] ║        
+╭─ root ╚══════════════════════════════════════════════════════════════╝───────╮
+│ Home: /root                                                                  │
+│ Primary group: root                                                          │
+│ Further groups: -                                                            │
 │ Access: no administrator                                                     │
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                     4/6

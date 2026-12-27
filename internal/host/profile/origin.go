@@ -13,10 +13,12 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 )
 
 const (
-	originSchema = 1
+	// Format 2 names the control station; a record of the profile source is still written as 1.
+	originSchema = 2
 	// maxOriginBytes bounds the record; a path and a commit stay far below it.
 	maxOriginBytes = 4 << 10
 	// maxRepoPath bounds the path of a file in the profile source.
@@ -24,16 +26,19 @@ const (
 )
 
 // Origin says which file of the profile source the profile of a layer was taken from, and at which commit. It lies
-// next to the profile of the layer. A profile assigned from a file or standard input has none.
+// next to the profile of the layer. A profile assigned from a file or standard input has none. A profile received from
+// a control station has Station alone.
 type Origin struct {
-	Path   string
-	Commit string
+	Path    string
+	Commit  string
+	Station string
 }
 
 type originDoc struct {
-	Schema int    `json:"schema"`
-	Path   string `json:"path"`
-	Commit string `json:"commit"`
+	Schema  int    `json:"schema"`
+	Path    string `json:"path,omitempty"`
+	Commit  string `json:"commit,omitempty"`
+	Station string `json:"station,omitempty"`
 }
 
 var (
@@ -48,6 +53,12 @@ func ValidRepoPath(path string) bool { return len(path) <= maxRepoPath && repoPa
 
 // Validate checks the path and the commit, which come from a foreign repository.
 func (o Origin) Validate() error {
+	if o.Station != "" {
+		if o.Path != "" || o.Commit != "" || !auditlog.ValidStation(o.Station) {
+			return errors.New("the control station must be an id of a station, without a file or commit")
+		}
+		return nil
+	}
 	if !ValidRepoPath(o.Path) {
 		return fmt.Errorf("the file must be a .yaml or .yml file of the profile source, with a path of letters, digits and ._+@- that has at most %d characters", maxRepoPath)
 	}
@@ -59,7 +70,11 @@ func (o Origin) Validate() error {
 
 // Encode is the content of the record.
 func (o Origin) Encode() []byte {
-	data, _ := json.Marshal(originDoc{Schema: originSchema, Path: o.Path, Commit: o.Commit})
+	schema := originSchema
+	if o.Station == "" {
+		schema = 1
+	}
+	data, _ := json.Marshal(originDoc{Schema: schema, Path: o.Path, Commit: o.Commit, Station: o.Station})
 	return append(data, '\n')
 }
 
@@ -81,16 +96,16 @@ func ReadOrigin(dir string, l Layer) (o Origin, ok bool, err error) {
 	if err != nil {
 		return Origin{}, false, err
 	}
-	if err := formatnum.CheckJSON(path, "schema", data, originSchema); err != nil {
+	if err := formatnum.CheckJSON(path, "schema", data, originSchema, 1); err != nil {
 		return Origin{}, false, err
 	}
 	var d originDoc
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
-	if dec.Decode(&d) != nil {
+	if dec.Decode(&d) != nil || (d.Schema == originSchema) != (d.Station != "") {
 		return Origin{}, false, &formatnum.DamagedError{File: path}
 	}
-	o = Origin{Path: d.Path, Commit: d.Commit}
+	o = Origin{Path: d.Path, Commit: d.Commit, Station: d.Station}
 	if o.Validate() != nil {
 		return Origin{}, false, &formatnum.DamagedError{File: path}
 	}

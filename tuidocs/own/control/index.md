@@ -12,7 +12,7 @@ A control station shows your hosts in one list and sends them proposals. There a
 
 **A control station of your own on this computer** suits you when you have no such server or use only this one computer. Know what follows from it:
 
-- It is separate from every other control station. A second device needs its own one, and each host is paired with each of them.
+- It is separate from every other control station. A second device needs its own one, and each host lets each of them in separately. {ctldevice} brings the hosts to it.
 - It asks your hosts only while qhost is open and unlocked. Nothing runs in the background, so nobody watches the hosts while it is closed.
 - It runs as your user, without root. It never changes this computer.
 - Its keys, its hosts and the backup keys it keeps lie in a vault in your home folder. Without the passphrase and without the recovery key nobody opens it, not even you.

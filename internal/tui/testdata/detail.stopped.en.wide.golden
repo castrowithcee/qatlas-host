@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • clear settings • check registries • update rules • backup • compose • set secret • back           actions • help 
   mail-relay                                                                                                            
                                                                                                                         
   mode      manual                                                                                                      
@@ -11,7 +12,8 @@
                                                                                                                         
 ╭─ Stopped ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Stopped since 10-29 16:40                                                                                            │
-│ The stack stays stopped: commits, the maintenance window and updates leave it out. s starts it and lifts the mark.   │
+│ The stack stays stopped: commits, the maintenance window and updates leave it out. s in Deployment > Stacks starts   │
+│ it and lifts the mark.                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Image versions ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ RELAY_VERSION  example/relay                                                                                         │
@@ -41,7 +43,5 @@
 │   20261028T031000Z-0000000e                                                                                          │
 │   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Functions ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Not checked.                                                                                                         │
-[ l log ] [ s clear settings ] [ G check registries ] [ e update rules ] [ b backup ] [ p compose ] [ H checks ]        
-[ n set secret ] [ d delete secret ] [ o restore backup ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   39/42

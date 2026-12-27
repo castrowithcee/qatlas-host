@@ -18,6 +18,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	kit "github.com/castrowithcee/qatlas-kit/auditlog"
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -241,7 +242,7 @@ func (m *memoryAudit) Append(f auditlog.Fields) error {
 
 func TestAnEntryThatCannotBeWrittenIsTriedAgainAndToldOnlyThen(t *testing.T) {
 	h := newOrderHost(t)
-	if _, err := (stationrun.Client{Socket: h.Socket}).Run(t.Context(), "office", order(t, "office", restartAction).Order); err != nil {
+	if _, err := (stationrun.Client{Socket: h.Socket}).Run(t.Context(), "office", order(t, "office", restartAction).Order, nil); err != nil {
 		t.Fatal(err)
 	}
 	audit := &memoryAudit{}
@@ -264,6 +265,25 @@ func TestAnEntryThatCannotBeWrittenIsTriedAgainAndToldOnlyThen(t *testing.T) {
 	round()
 	if open, err := h.Records.Open(); err != nil || len(open) != 0 || len(audit.entries) != 1 {
 		t.Fatalf("open %+v, %v, entries %v", open, err, audit.entries)
+	}
+}
+
+// retentionAudit writes every entry and cannot remove an expired day file.
+type retentionAudit struct{ entries int }
+
+func (r *retentionAudit) Append(auditlog.Fields) error {
+	r.entries++
+	return &kit.RetentionError{Err: errors.New("permission denied")}
+}
+
+func TestAnEntryIsWrittenOnceWhenOnlyOldDayFilesStay(t *testing.T) {
+	audit := &retentionAudit{}
+	o := newStationOrders(Config{}, &server{log: slog.New(slog.DiscardHandler), audit: audit, now: time.Now, drift: &profileWatch{}})
+	out := stationrun.Outcome{Number: "0123456789abcdef", Station: "office", State: control.StationOrderFailed}
+	o.settle(t.Context(), out)
+	o.settle(t.Context(), out)
+	if audit.entries != 1 {
+		t.Fatalf("%d entries for one outcome", audit.entries)
 	}
 }
 
@@ -316,6 +336,7 @@ func TestTheChannelsNameNoSettingOfARecipe(t *testing.T) {
 		"caddy":            {Action: "recipe.configure", Args: []string{"caddy", "acme-email=example"}},
 		"":                 {Action: "packages.upgrade", Args: []string{}},
 		"demo-web.service": {Action: restartAction, Args: []string{"demo-web.service"}},
+		"role":             {Action: "profile.receive", Args: control.StationProfileOrderArgs("role", "format: 1\n")},
 	} {
 		if got := targetOf(out); got != want {
 			t.Errorf("%s: %q, want %q", out.Action, got, want)
@@ -331,5 +352,37 @@ func TestAnOrderThatFoundNothingToDoIsNoChange(t *testing.T) {
 		Reason: control.OrderReasonNothing, Logged: true}
 	if !s.orders.settle(t.Context(), out) || audit.calls.Load() != 0 {
 		t.Errorf("%d entries", audit.calls.Load())
+	}
+}
+
+func TestAProfileIsLoggedWithEachChangeItMade(t *testing.T) {
+	orders := newStationOrders(Config{}, &server{now: time.Now})
+	const id = "20300102T030405.000000Z-abcde"
+	start := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	out := stationrun.Outcome{Number: orderNumber, Station: "office", Action: "profile.receive", Args: control.StationProfileOrderArgs("role", "x"),
+		State: control.StationOrderFailed, Started: start, Ended: start.Add(time.Minute), JournalID: id + "1", Result: control.HostResultApplied,
+		Profile: &stationrun.ProfileRun{Steps: []stationrun.ProfileStep{{Action: "recipe.install", JournalID: id + "2", Result: control.HostResultApplied},
+			{Action: "area.on", JournalID: id + "3", Result: control.HostResultRestored}}}}
+	var got []string
+	for _, e := range orders.entries(out) {
+		if e.Validate() != nil || e.Host == nil || e.Station != "office" {
+			t.Fatalf("entry %+v", e)
+		}
+		got = append(got, strings.TrimSpace(e.Host.ActionID+" "+strings.TrimPrefix(e.Host.JournalID, id)+" "+e.Duration.String()+" "+e.ErrorCode))
+	}
+	if want := []string{"profile.receive 1 1m0s", "recipe.install 2 0s", "area.on 3 0s " + codeChangeRestored}; !reflect.DeepEqual(got, want) {
+		t.Errorf("%q, want %q", got, want)
+	}
+}
+
+func TestTheTextOfAProfileReachesTheRunner(t *testing.T) {
+	h := newOrderHost(t)
+	e := h.serve(&fakeSender{}, nil)
+	args := order(t, "office", restartAction)
+	args.Profile = "format: 1\n"
+	var refused *control.Error
+	// Only the runner refuses a restart that comes with a profile.
+	if _, err := h.order(e, "office", args); !errors.As(err, &refused) || refused.Code != control.CodeOrderInvalid || h.Commands() != "" {
+		t.Errorf("%v, ran %q", err, h.Commands())
 	}
 }

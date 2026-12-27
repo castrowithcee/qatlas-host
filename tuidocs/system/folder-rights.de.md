@@ -13,7 +13,7 @@ Die Seite zeigt, was für den markierten Eintrag gelesen wurde: den echten Pfad 
 
 Im Änderungsformular:
 
-- {left} und {right} wechseln die Auswahl, {next} und {prev} wechseln zwischen Feldern.
+- {enter} öffnet die Liste einer Auswahl, {next} und {prev} wechseln zwischen Feldern.
 - {save} führt zur Frage mit den Befehlen, und {back} verwirft das Formular.
 
 Alles darunter auf ja ändert auch jede Datei und jeden Ordner darin, und die Frage zeigt zuerst deren Zahl.

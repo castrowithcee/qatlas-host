@@ -1,34 +1,32 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Rückweg                                                                                                         p-0030
                                                                                                                         
   Begründung: The update of the demo app broke the login.                                                               
                                                                                                                         
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00  ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
-  Zustand      offen        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
-                            ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
-  Vorgeschlagen             ║   zurücksetzen?                                              ║                            
-    Stack: demo             ║                                                              ║                            
-    Update-Lauf: r-0001     ║ Wähle, was mit den Daten geschieht. Abbrechen ändert nichts. ║                            
-                            ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
-  Wirkung bei Anwendung jetz║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-    Der Stack demo würde auf║ Daten behalten: Die Daten bleiben, wie sie sind. Die ältere  ║                            
-    Diese Versionen würden g║ Version versteht Daten, die eine neuere migriert hat,        ║                            
-       APP_VERSION: 2.0.0 ->║ womöglich nicht.                                             ║                            
-       DB_VERSION: 16.2 -> 1║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
-    Danach ist der Stack auf║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║ster bewegt ihn weiter, bis 
-    du ihn freigibst.       ║ und das Backup dieses Updates wird eingespielt.              ║                            
-    Du wählst bei der Freiga║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║l, und keine ist vorgewählt.
-                            ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
-                            ║ rückgängig machen.                                           ║                            
+  von          ana (1001)   ╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗                            
+  eingereicht  10-30 18:00  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
+  läuft ab     11-13 18:00  ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
+  Zustand      offen        ║   zurücksetzen?                                              ║                            
                             ║                                                              ║                            
-                            ║ [ Daten wiederherstellen ]  [ Daten behalten ]               ║                            
-                            ║ [ enter abbrechen ]                                          ║                            
-                            ║ d Daten wiederhers…  v Daten behalten  n/esc/enter abbrechen ║                            
+  Vorgeschlagen             ║ Wähle, was mit den Daten geschieht. Abbrechen ändert nichts. ║                            
+    Stack: demo             ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
+    Update-Lauf: r-0001     ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+                            ║ Daten behalten: Die Daten bleiben, wie sie sind. Die ältere  ║                            
+  Wirkung bei Anwendung jetz║ Version versteht Daten, die eine neuere migriert hat,        ║                            
+    Der Stack demo würde auf║ womöglich nicht.                                             ║                            
+    Diese Versionen würden g║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
+       APP_VERSION: 2.0.0 ->║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║                            
+       DB_VERSION: 16.2 -> 1║ und das Backup dieses Updates wird eingespielt.              ║                            
+    Danach ist der Stack auf║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║ster bewegt ihn weiter, bis 
+    du ihn freigibst.       ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
+    Du wählst bei der Freiga║ rückgängig machen.                                           ║l, und keine ist vorgewählt.
+                            ║                                                              ║                            
+                            ║                            [ Daten behalten ]  > abbrechen < ║                            
+                            ║                                   [!Daten wiederherstellen ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

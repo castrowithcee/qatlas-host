@@ -65,6 +65,8 @@ type alertState struct {
 	src func(context.Context) alertsRead
 	// compare compares the profiles with the host for the Profiles page; nil shows no comparison.
 	compare ProfileCompare
+	// compareRoot, set where the interface runs as root, compares directly in its place and reads every building block.
+	compareRoot ProfileCompare
 }
 
 type alertsMsg struct{ alertsRead }

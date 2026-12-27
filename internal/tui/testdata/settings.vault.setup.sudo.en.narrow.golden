@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+1 Host Security Backups Monitoring Software Network Deployment[Platform]    
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  ‹+1 Host Security Backups Monitoring Software Network Deployment[Settings]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Set up the vault                                                              
                                                                                 
-                        ╭──────────────────────────────────────────────────────╮
-  Passphrase            │ (entered, hidden)                                    │
-        ╔═ Change the vault ═══════════════════════════════════════════╗───────╯
-        ║ ⚠ Set up the vault with this passphrase?                     ║═══════╗
-> Repeat║                                                              ║       ║
-        ║ The credentials of the host move into the vault and are      ║═══════╝
-        ║ removed unencrypted. The recovery key is shown once; keep it ║covery  
-        ║ where the server does not hold it.                           ║        
-        ║ $ sudo qhost vault setup --stdin --output json               ║───────╮
-  Opens ║                                                              ║     ▾ │
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ╔═ Change the vault ═══════════════════════════════════════ × ═╗──────╮ 
+  Passph║ ⚠ Set up the vault with this passphrase?                     ║      │ 
+        ║                                                              ║──────╯ 
+        ║ The credentials of the host move into the vault and are      ║══════╗ 
+> Repeat║ removed unencrypted. The recovery key is shown once. Keep it ║      ║ 
+        ║ where the server does not hold it.                           ║══════╝ 
+        ║ $ sudo qhost vault setup --stdin --output json               ║covery  
+        ║                                                              ║        
+        ║                               > cancel <  [ yes, with sudo ] ║──────╮ 
+  Opens ╚══════════════════════════════════════════════════════════════╝    ▾ │ 
+                        ╰─────────────────────────────────────────────────────╯ 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+                                                                                
+                                                                                
+● not saved yet                                            [ discard ]  [ save ]

@@ -1,14 +1,14 @@
-◆ qhost                                                               ⠋ Lauf mail-relay 1:42 +2  v1.2.3  ● Wartung aktiv
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  3 laufend                                                                                                             
+◆ Qatlas Host  v1.2.3                                                         ⠋ Lauf mail-relay 1:42 +2  ● Wartung aktiv
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Co╔═ Laufende Arbeit ════════════════════════════════════════ × ═╗ngen Webhooks Backups Limits
+────────────────────────────║ 3 laufend                                                    ║────────────────────────────
+                            ║                                                              ║           Aktionen • Hilfe 
+      STACK        VERSION  ║ Lauf mail-relay 1:42                                         ║                BEFUNDE     
+      ──────────────────────║ Lauf web-shop 0:42                                           ║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║ Wartungsfenster 5:00                                         ║02              1 Warnung   
+  [ ] mail-relay   3.1      ║                                                              ║10              keine       
+  [ ] old-tool     -        ║                                                > schließen < ║                keine       
+  [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     zurückgerollt 10-30 12:00            keine       
+  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
                                                                                                                         
-  Lauf mail-relay 1:42                                                                                                  
-  Lauf web-shop 0:42                                                                                                    
-  Wartungsfenster 5:00                                                                                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ n/esc/enter schließen ] [ k Aktionen ]                                                                                

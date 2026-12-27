@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       NAME        GID    MEMBERS                                                                                        
       ──────────────────────────                                                                                        
   ▾ ■ Groups (5)                                                                                                        
@@ -11,19 +12,16 @@
 >     media       1003   cleo                                                                                           
       backup-ops  1004                                                                                                  
   ▾ ■ System groups (8)                                                                                                 
-      root        0      root                                                                                           
-      daemon      1      daemon                                                                                         
-      adm         4         ╔═ Change the host ════════════════════════════════════════════╗                            
-      sudo        27     ada║ ⚠ Rename the group media to studio.                          ║                            
-      users       100       ║                                                              ║                            
-      qhost       998    ada║ Configurations such as sudoers address a group by its name   ║                            
-      docker      999    ada║ and keep the old one; they stop working until they are       ║                            
-      nogroup     65534  nob║ changed too. Runs with sudo, goes into the journal and can   ║                            
-                            ║ be undone.                                                   ║                            
-                            ║ $ groupmod -n studio media                                   ║                            
+      root        0      roo╔═ Change the host ════════════════════════════════════════ × ═╗                            
+      daemon      1      dae║ ⚠ Rename the group media to studio.                          ║                            
+      adm         4         ║                                                              ║                            
+      sudo        27     ada║ Configurations such as sudoers address a group by its name   ║                            
+      users       100       ║ and keep the old one. They stop working until they are       ║                            
+      qhost       998    ada║ changed too. Runs with sudo, goes into the journal and can   ║                            
+      docker      999    ada║ be undone.                                                   ║                            
+      nogroup     65534  nob║ $ groupmod -n studio media                                   ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                            4/13
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

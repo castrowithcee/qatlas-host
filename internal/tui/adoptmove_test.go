@@ -127,7 +127,7 @@ func TestMoveOwnSourceGoesTheOldWay(t *testing.T) {
 	m, _ := moveModel(t, i18n.English, b, true, wideWidth, 40, "", "")
 	b.host = &fakeFolders{}
 	toMoveChoice(m)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Foreign project", "works: deploy")
 	if b.called("sourceinspect") != 1 {
 		t.Fatalf("inspections %d", b.called("sourceinspect"))
@@ -142,7 +142,7 @@ func TestMoveBlockedPreviewCannotBeRun(t *testing.T) {
 	}))
 	m, f := moveModel(t, i18n.English, b, false, wideWidth, 50, preview, "")
 	toMoveChoice(m)
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	contains(t, m, "cannot be moved into "+moveSource, "other-filesystem: the folder and the source are on different file systems",
 		"what to do: Choose a source on the same file system.", "Nothing was changed.")
 	send(m, "y")
@@ -160,7 +160,7 @@ func TestMovePreviewRunsWithoutATerminalAndTheMoveHasTheExactCommand(t *testing.
 			b := moveBackend()
 			m, f := moveModel(t, i18n.English, b, root, wideWidth, 50, jsonOf(t, movePreview(nil)), outcome)
 			toMoveChoice(m)
-			send(m, "right", "f2")
+			send(m, "pick:next", "ctrl+s")
 			contains(t, m, "Move the project legacy-blog into the source "+moveSource+" as the folder "+moveTarget,
 				"target folder: "+moveTarget, "Files of the first commit (2)", "compose.yaml", "Warning", "downtime:")
 			if got := shows(m.render(), "sudo qhost source move --into "+moveSource+" --yes --output json -- "+foreignDir); got == root {
@@ -188,7 +188,7 @@ func TestMoveCommandHasNoEngineFlagOnAHostWithSeveralEngines(t *testing.T) {
 	}
 	m, f := moveModel(t, i18n.English, b, false, wideWidth, 50, jsonOf(t, movePreview(nil)), outcome)
 	toMoveChoice(m)
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	if !shows(m.render(), "sudo qhost source move --into "+moveSource+" --yes --output json -- "+foreignDir) {
 		t.Fatalf("the command without --engine is not shown:\n%s", m.render())
 	}
@@ -215,7 +215,7 @@ func TestMoveShowsTheWayBackAndWhatRemains(t *testing.T) {
 			m, f := moveModel(t, i18n.English, b, false, wideWidth, 50, jsonOf(t, movePreview(nil)), jsonOf(t, c.outcome))
 			f.runErr = exitCode(t, "1")
 			toMoveChoice(m)
-			send(m, "right", "f2", "y")
+			send(m, "pick:next", "ctrl+s", "y")
 			says(t, m, c.want...)
 		})
 	}
@@ -239,7 +239,7 @@ func TestMovePreviewMarksTheLeftOutFilesThatCanBeChosen(t *testing.T) {
 	}))
 	m, _ := moveModel(t, i18n.English, b, true, wideWidth, 50, preview, "")
 	toMoveChoice(m)
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	contains(t, m, "README.md: not-referenced, can be chosen with qhost source move --include")
 	if shows(m.render(), "data: bind-mount, can be chosen") {
 		t.Fatalf("a data folder is offered:\n%s", m.render())
@@ -254,10 +254,10 @@ func TestAdoptAsksWhereEvenWithoutATargetAndSaysWhy(t *testing.T) {
 	if form == nil || form.kind != formAdoptTarget || string(form.form.Values()["target"].Choice) != moveOwn {
 		t.Fatalf("form %+v\n%s", form, m.render())
 	}
-	contains(t, m, "no stack folder of this engine can take it", "Stacks > Add a stack folder")
+	contains(t, m, "No stack folder of this engine can take it", "Stacks > Add a stack folder")
 	if b.called("sourceinspect") != 0 {
 		t.Fatalf("inspected before the choice: %d", b.called("sourceinspect"))
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Foreign project")
 }

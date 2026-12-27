@@ -151,7 +151,7 @@ func (m *Model) fillStations() {
 		p.byID[id] = s
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -229,10 +229,10 @@ func (m *Model) showStations() tea.Cmd {
 }
 
 // stationFooter are the own keys of the page.
-func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) stationFooter(own, common []kittui.Hint) []kittui.Hint {
 	p := &m.sys.stn
 	if p.open != nil {
-		return m.permissionsFooter(own, common, nav)
+		return m.permissionsFooter(own, common)
 	}
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
@@ -250,7 +250,7 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if p.list.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) stationButtons() []kittui.Hint {
@@ -262,7 +262,7 @@ func (m *Model) stationButtons() []kittui.Hint {
 		out = append(out, pageButton(actStationAccess, textKeyStationAccess))
 	}
 	if _, ok := m.selectedStation(); ok {
-		out = append(out, pageButton(actEnter, textKeyPermissions), dangerButton(actRemove, textKeyRemove))
+		out = append(out, pageButton(actEnter, textKeyPermissions), pageButton(actRemove, textKeyRemove))
 	}
 	return out
 }
@@ -272,7 +272,7 @@ func (m *Model) stationButtons() []kittui.Hint {
 func (m *Model) askStationRemove() tea.Cmd {
 	s, ok := m.selectedStation()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	m.askHost(hostAsk{id: hostchange.ActionControlRemove, args: []string{s.ID}, danger: true,

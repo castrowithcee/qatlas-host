@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
+ Angehaktes wiederherstellen • auslassen • Zurück              Aktionen • Hilfe 
   Schritt 12 von 18: Stacks mit ihren Daten                                     
   Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.       
                                                                                 
@@ -18,7 +19,6 @@
 >     [ ] blog     läuft hier schon: Die Wiederherstellung ERSETZT seine Daten  
                                                                                 
                                                                                 
+                                                                                
   ausgelassen, wenn du es nicht anhakst                                         
   läuft hier schon: Die Wiederherstellung ERSETZT seine Daten                   
-[ enter Angehaktes wiederherstellen ] [ s auslassen ] [ space markieren ]       
-[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             

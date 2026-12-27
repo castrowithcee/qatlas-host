@@ -62,8 +62,8 @@ func (m *View) proposer() Proposer {
 	return p
 }
 
-// canPropose says the pairing gives this station the role that may propose.
-func canPropose(h control.HostEntry) bool { return h.Role == pairtoken.RolePropose }
+// canPropose says the pairing gives this station the role that may propose, and the host let it in already.
+func canPropose(h control.HostEntry) bool { return h.Role == pairtoken.RolePropose && !waiting(h) }
 
 // openHostEntry is the host whose view is open.
 func (m *View) openHostEntry() (control.HostEntry, bool) {
@@ -124,6 +124,9 @@ func (m *View) takeList(msg ctlPropListMsg) {
 
 func (msg ctlSentMsg) applyTo(m *View) {
 	t, host := m.Text(), kittui.Escape(msg.host)
+	if msg.err == nil {
+		m.Settle("ctl.send:" + msg.host)
+	}
 	title, note := textCtlSentTitle, textCtlSentNote
 	if msg.withdrawn {
 		title, note = textCtlWithdrawnTitle, textCtlWithdrawnNote
@@ -135,7 +138,7 @@ func (msg ctlSentMsg) applyTo(m *View) {
 			return
 		}
 		why, _ := m.ctlFailure(msg.err)
-		m.Warn(t.Lookup(textCtlFailTitle, host) + " " + why)
+		m.WarnAbout("ctl.send:"+msg.host, t.Lookup(textCtlFailTitle, host)+" "+why)
 		return
 	}
 	m.props.sending = false
@@ -164,6 +167,7 @@ var ctlReasons = map[string]ctlReason{
 	control.CodeCoupledReadOnly:    {why: textCtlWhyReadOnly, next: textCtlNextRole},
 	control.CodeCoupledUnreachable: {why: textCtlWhyUnreachable, next: textCtlNextCheckHost},
 	control.CodeCoupledRejected:    {why: textCtlWhyRejected, next: textCtlNextCouple},
+	control.CodeCoupledWaiting:     {why: textCtlWhyWaiting, next: textCtlNextWaiting},
 	control.CodeCoupledTimeout:     {why: textCtlWhyTimedOut, next: textCtlNextAgain},
 	control.CodeCoupledInvalid:     {why: textCtlWhyBadAnswer, next: textCtlNextVersion},
 	control.CodeCoupledUnsupported: {why: textCtlWhyUnsupported, next: textCtlNextUpdate},
@@ -198,6 +202,9 @@ func (m *View) ctlKind(p control.CoupledProposal) string {
 	}
 	if id, ok := stackKinds[p.Action]; ok {
 		return t.Lookup(id, stackLabel(p.Stack, p.Engine))
+	}
+	if p.Profile != nil {
+		return m.profileKind(*p.Profile)
 	}
 	switch {
 	case p.Action == actionUpgrade:
@@ -281,11 +288,14 @@ func (m *View) ctlProposalRows(w int) []string {
 	var out []string
 	failed := false
 	for _, p := range pr.list {
-		state, tone := m.ctlState(p.State)
+		state, tone := m.profileState(p)
 		if len(out) == 0 {
 			out = append(out, "")
 		}
 		out = append(out, m.panelFields([]field{{m.proposalTime(p.Submitted), state + ": " + m.ctlKind(p), tone}}, w)...)
+		if p.Profile != nil && p.Profile.Rest {
+			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textProfRestNote), w)...)
+		}
 		if p.State == control.ProposalRejected && p.Message != "" {
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleText, t.Lookup(textCtlPropAdmin, kittui.Escape(p.Message)), w)...)
 		}

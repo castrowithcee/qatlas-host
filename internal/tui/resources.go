@@ -129,7 +129,7 @@ func (m *Model) fillResources() {
 		err = refill(&p.list, l, items)
 	}
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

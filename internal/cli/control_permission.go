@@ -51,7 +51,11 @@ func newControlPermissionCommand(program *cobracli.Program, secrets *redact.Reda
 			"or CrowdSec needs an approval all the same, and so does one whose restart reaches such a service. The services of\n" +
 			"qhost cannot be restarted this way. Updates never restart the host. A recipe runs without an approval only when it\n" +
 			"has no secret and changes neither the firewall, a VPN, bans nor who is worth root (tmux, mc, fzf, micro, restic, borg,\n" +
-			"traefik and caddy); it opens no port and never replaces a file that was changed by hand. Updates and recipes run as\n" +
+			"traefik and caddy); it opens no port and never replaces a file that was changed by hand. The group profiles lets the\n" +
+			"station assign a profile and match the host to its updates, recipes and areas, which sets up automatic security updates,\n" +
+			"installs recipes of this list also where the group recipes is not allowed, and shows the area deploy. What the\n" +
+			"profile wants of admin, ssh and firewall, of any other recipe or of the setup of the deploy service always needs an\n" +
+			"approval, and nothing of a profile runs while a change waits for its confirmation. Updates, recipes and profiles run as\n" +
 			"root with the network, so give them only to a station you trust with that. The group stacks holds for every stack of\n" +
 			"the system engine, also for later ones, and its deploy service runs these orders: a restart of a stack or of one of\n" +
 			"its containers, an update check, and an update within the update rule of the stack, never to a chosen version. A\n" +

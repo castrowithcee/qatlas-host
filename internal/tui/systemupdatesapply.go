@@ -32,6 +32,9 @@ func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
 	if a := m.rebootAction(id); a != nil {
 		return a
 	}
+	if a := m.restartListAction(id); a != nil {
+		return a
+	}
 	if a := m.autoAction(id); a != nil {
 		return a
 	}
@@ -67,13 +70,13 @@ func (m *Model) askUpdatesAction(id kittui.ActionID) tea.Cmd {
 		return nil
 	}
 	if p.noList != "" {
-		m.warn(t.Lookup(textUpdNoList, p.noList))
+		m.info(t.Lookup(textUpdNoList, p.noList))
 		return nil
 	}
 	security := id == actUpdatesSecurity
 	list := p.installable(security)
 	if len(list) == 0 {
-		m.warn(t.Lookup(textUpdNothing))
+		m.info(t.Lookup(textUpdNothing))
 		return nil
 	}
 	a := hostAsk{id: hostchange.ActionPackagesUpgrade, live: true, question: t.Lookup(textAskUpdAll),
@@ -111,6 +114,9 @@ func (m *Model) updatesButtons() []kittui.Hint {
 	var out []kittui.Hint
 	if m.sys.updatesList() != nil {
 		out = m.sys.upd.updatesHints()
+	}
+	if m.sys.updatesList() != nil && m.sys.upd.restartPackages() {
+		out = append(out, pageButton(actRebootList, textKeyRebootList))
 	}
 	return append(append(out, m.rebootButtons()...), m.autoButtons()...)
 }

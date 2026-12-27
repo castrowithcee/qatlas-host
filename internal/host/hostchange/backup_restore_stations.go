@@ -57,13 +57,13 @@ type stationsState struct {
 // parseStationLine reads a line of exactly the form pairing writes for role and returns its parts.
 func parseStationLine(line, role string) (id, blob, recipient string, problem string) {
 	if !strings.HasPrefix(line, "restrict,") {
-		return "", "", "", "it does not start with restrict, as every line of qhost does"
+		return "", "", "", "it does not start with restrict, as every line of Qatlas Host does"
 	}
 	// The prefix of an id ends with the id and the quote of the command.
 	rest, ok := strings.CutPrefix(line, strings.TrimSuffix(StationLinePrefix(""), `" `))
 	id, rest, found := strings.Cut(rest, `" ssh-ed25519 `)
 	if !ok || !found || !stationIDPattern.MatchString(id) {
-		return "", "", "", "it has another command, further options or another key type than qhost writes"
+		return "", "", "", "it has another command, further options or another key type than Qatlas Host writes"
 	}
 	blob, comment, _ := strings.Cut(rest, " ")
 	if !validEd25519(blob) {
@@ -80,7 +80,7 @@ func parseStationLine(line, role string) (id, blob, recipient string, problem st
 		recipient = ""
 	}
 	if !pairedComment(comment, role) || stationLineOf(id, blob, role, recipient) != line {
-		return "", "", "", "its comment is not the one qhost writes for the role " + role
+		return "", "", "", "its comment is not the one Qatlas Host writes for the role " + role
 	}
 	return id, blob, recipient, ""
 }

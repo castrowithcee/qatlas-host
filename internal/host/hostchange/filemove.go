@@ -33,8 +33,8 @@ const permanentRemoval = "removed with permanent: the journal keeps nothing of w
 
 func registerTreeActions(r *Registry) error {
 	for _, d := range []Definition{
-		{ID: ActionFileRename, Plan: planRename, Inverse: inverseRename},
-		{ID: ActionFileCopy, Plan: planCopy, Inverse: inverseCopy},
+		{ID: ActionFileRename, Plan: planRename, Inverse: inverseRename, CutOff: cutOff(cutOffRename)},
+		{ID: ActionFileCopy, Plan: planCopy, Inverse: inverseCopy, CutOff: cutOff(cutOffCopy)},
 		{ID: ActionFileRemove, Plan: planRemove, Inverse: inverseRemove},
 	} {
 		if err := r.Register(d); err != nil {

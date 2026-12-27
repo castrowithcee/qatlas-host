@@ -42,7 +42,7 @@ func TestControlSearchFindsTheGroupName(t *testing.T) {
 func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), wideWidth, 30)
 	send(m, "home")
-	if s := m.render(); strings.Contains(s, "[ g group ]") || !strings.Contains(s, "[ r rename group ]") {
+	if s := m.render(); strings.Contains(s, "• group ") || !strings.Contains(s, " rename group ") {
 		t.Fatalf("bar on a group row:\n%s", s)
 	}
 	send(m, "g")
@@ -55,7 +55,7 @@ func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 	}
 	// The group without a name cannot be renamed.
 	send(m, "esc", "end")
-	if s := m.render(); strings.Contains(s, "rename group") || !strings.Contains(s, "[ g group ]") {
+	if s := m.render(); strings.Contains(s, "rename group") || !strings.Contains(s, " group ") {
 		t.Fatalf("bar on a host without a group:\n%s", s)
 	}
 }
@@ -66,20 +66,20 @@ func TestControlGroupSetAsksWithTheExactCommand(t *testing.T) {
 	if m.set.form == nil || m.set.form.title != "title.ctlgroup" {
 		t.Fatal("the group form did not open")
 	}
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	containsDialog(t, m, "Put the host new.example.org into the group Customers?", "$ sudo qhost control group set --output json --host=new.example.org -- Customers")
 }
 
 func TestControlGroupNewNameStartingWithADashIsPassedAfterTheSeparator(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), 170, 40)
-	send(m, seq(keys("end", "g", "right", "right", "right", "down"), typed("-x"), keys("f2"))...)
+	send(m, seq(keys("end", "g", "pick:next", "pick:next", "pick:next", "down"), typed("-x"), keys("ctrl+s"))...)
 	containsDialog(t, m, "into the group -x?", "--host=new.example.org -- -x")
 }
 
 func TestControlGroupRenameRefusesATakenName(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), 170, 40)
 	send(m, "home", "r")
-	send(m, seq(slices.Repeat([]string{"backspace"}, 9), typed("Family"), keys("f2"))...)
+	send(m, seq(slices.Repeat([]string{"backspace"}, 9), typed("Family"), keys("ctrl+s"))...)
 	if m.set.form == nil {
 		t.Fatalf("the form closed on a taken name:\n%s", m.render())
 	}
@@ -89,7 +89,7 @@ func TestControlGroupRenameRefusesATakenName(t *testing.T) {
 func TestControlHostViewShowsTheGroup(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), wideWidth, 50)
 	send(m, "enter")
-	contains(t, m, "web.example.org", "Group", "Customers", "[ g group ]", "[ r rename group ]")
+	contains(t, m, "web.example.org", "Group", "Customers", " group ", " rename group ")
 }
 
 func TestGoldenControlGroups(t *testing.T) {
@@ -101,7 +101,7 @@ func TestGoldenControlGroupForm(t *testing.T) {
 }
 
 func TestGoldenControlGroupAsk(t *testing.T) {
-	goldenControl(t, "control.groups.ask", 44, demoGroupHosts, "end", "g", "right", "f2")
+	goldenControl(t, "control.groups.ask", 44, demoGroupHosts, "end", "g", "pick:next", "ctrl+s")
 }
 
 func TestGoldenControlGroupRenameForm(t *testing.T) {

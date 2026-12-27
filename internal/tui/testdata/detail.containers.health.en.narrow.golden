@@ -1,8 +1,9 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ log • update • back to before update • clear settings • back    actions • help 
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -19,6 +20,5 @@
 │   shell command: curl --fail --silent --show-error http://localhost:8080/re… │
 │   last result 2030-01-02 03:04:06, exit code 1: line 1                       │
 │ demo-stack-db-1  unhealthy                                                   │
-│   example.invalid/db:16  1m                                                  │
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
-[ G check registries ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/75

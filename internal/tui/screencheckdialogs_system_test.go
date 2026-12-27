@@ -97,6 +97,10 @@ func hostSettingDialogCases() []screenCase {
 			toUpdatesPage(t, m, demoUpdates(), nil)
 			send(m, "e")
 		})},
+		{id: "title:title.rebootpackages", window: true, open: systemOpen(func(t *testing.T, m *Model) {
+			toUpdatesPage(t, m, demoRebootMany(), nil)
+			send(m, "p")
+		})},
 		{id: "title:title.displayname", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			m.backend.(*fakeBackend).setDisplayName(DisplayNameInfo{})
 			readSwitch(m, demoFreeProposals(t, false))
@@ -109,11 +113,11 @@ func hostSettingDialogCases() []screenCase {
 				send(m, "down")
 			}
 			send(m, typed("Shop production")...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 		})},
 		{id: "title:title.history", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toHistoryField(t, m, demoHistory(t))
-			send(m, "right", "f2")
+			send(m, "pick:next", "ctrl+s")
 		})},
 		{id: "title:title.freeswitch", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			readSwitch(m, demoFreeProposals(t, false))
@@ -124,7 +128,7 @@ func hostSettingDialogCases() []screenCase {
 				}
 				send(m, "down")
 			}
-			send(m, "left", "f2")
+			send(m, "pick:prev", "ctrl+s")
 		})},
 		{id: "title:title.freerun", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toFreeProposal(t, m, demoFreeProposals(t, true))

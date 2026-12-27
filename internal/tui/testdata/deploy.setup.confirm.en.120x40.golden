@@ -1,17 +1,16 @@
-◆ qhost                                                                                                                 
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host                                                                                                           
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  The deploy service is not set up yet. It rolls out and updates your stacks and runs as its own system user, apart from
-  the host service, with access to Docker. O sets it up; on the command line: sudo qhost deploy-service setup           
+                                                                                                         actions • help 
+  The deploy service is not set up yet. O sets it up.                                                                   
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                            ╔═ Deploy service ═════════════════════════════════════════════╗                            
+                            ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Set up the deploy service now?                             ║                            
                             ║                                                              ║                            
                             ║ It creates its channel and its unit and starts the service   ║                            
@@ -24,8 +23,7 @@
                             ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║                            
                             ║ $ systemctl enable --now qhost-deploy                        ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [ yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

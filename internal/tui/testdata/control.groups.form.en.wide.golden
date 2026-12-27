@@ -1,18 +1,19 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Group of the host                                                                                                     
                                                                                                                         
 A group only orders the list of this control station. It is never sent to the host and gives nobody a right. A group    
 exists as long as a host belongs to it.                                                                                 
                                                                                                                         
-                        ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
-> Group                 ║ no group                                                                                   ▾ ║
-                        ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
+                        ╔═════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Group                 ║ no group                                                                                  ▾ ║ 
+                        ╚═════════════════════════════════════════════════════════════════════════════════════════════╝ 
                         Choose a group, no group, or a new group.                                                       
-                        ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
-  Name of the new group │ empty                                                                                        │
-                        ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+                        ╭─────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Name of the new group │ empty                                                                                       │ 
+                        ╰─────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -26,5 +27,4 @@ exists as long as a host belongs to it.
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]      tab next field  shift+tab previous field  3/3
+● not saved yet                                                                                    [ discard ]  [ save ]

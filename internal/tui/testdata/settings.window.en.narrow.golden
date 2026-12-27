@@ -1,7 +1,8 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-> ‹+5 Credentials(Maintenance window)Notifications +2›  
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+> ‹+5 Credentials(Maintenance window)Notifications +3›  
 ────────────────────────────────────────────────────────
+ own window • previous page • back       actions • help 
 ╭─ system ─────────────────────────────── host window ─╮
 │ days: sun                                            │
 │ start: 03:00, duration: 2h, time zone: UTC           │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ n own window ] [ ← previous page ] [ esc back ]       
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

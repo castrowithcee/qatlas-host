@@ -15,16 +15,25 @@ const (
 	ActionRestart = "restart"
 )
 
-// ErrStackStopped means a restart or a run was refused because the operator stopped the stack; only a start clears the
-// mark.
+// ErrStackStopped means a restart or a run was refused because the stack was stopped; only a start clears the mark. It
+// also matches ErrStoppedOutside.
 var ErrStackStopped = errors.New("the stack was stopped by the operator")
 
 // StackAction starts, stops or restarts the containers of a stack under its run slot, so it never overlaps a
 // run. A stop sets the Stopped mark after the containers are stopped; a start clears it as soon as Compose has
 // started the containers and then runs the check of the stack; a restart of a stopped stack is refused with
-// ErrStackStopped. ErrNoDeployer without a deployer, ErrRunActive while a run is active. The containers are
-// never created or removed: a start of a stack without containers fails.
+// ErrStackStopped. ErrNoDeployer without a deployer, ErrRunActive while a run is active. Containers are never
+// removed, and only a start creates missing ones, see StartHeld.
 func (e *Engine) StackAction(ctx context.Context, name, action string) error {
+	return e.stackAction(ctx, name, action, false)
+}
+
+// StartRecreating is the start of StackAction that may create the containers anew when a network of theirs is gone.
+func (e *Engine) StartRecreating(ctx context.Context, name string) error {
+	return e.stackAction(ctx, name, ActionStart, true)
+}
+
+func (e *Engine) stackAction(ctx context.Context, name, action string, recreate bool) error {
 	d := e.cfg.Deployer
 	if d == nil {
 		return ErrNoDeployer
@@ -37,14 +46,14 @@ func (e *Engine) StackAction(ctx context.Context, name, action string) error {
 		case ActionStop:
 			return e.StopHeld(ctx, st)
 		case ActionStart:
-			return e.StartHeld(ctx, st)
+			return e.StartHeld(ctx, st, recreate)
 		}
 		cur, _, err := e.Stack(name)
 		if err != nil {
 			return err
 		}
-		if cur.Stopped != nil {
-			return ErrStackStopped
+		if err := cur.downError(); err != nil {
+			return err
 		}
 		if err := d.Restart(ctx, st, noLog); err != nil {
 			return err
@@ -67,19 +76,4 @@ func (e *Engine) StopHeld(ctx context.Context, st stacks.Stack) error {
 	}
 	_, err := e.setHold(ctx, st.Name, true, func(s *StackState) **Hold { return &s.Stopped })
 	return err
-}
-
-// StartHeld starts the existing containers of the stack, clears its Stopped mark and checks it. The caller holds the run
-// slot of the stack, see WithStack.
-func (e *Engine) StartHeld(ctx context.Context, st stacks.Stack) error {
-	if e.cfg.Deployer == nil {
-		return ErrNoDeployer
-	}
-	if err := e.cfg.Deployer.Start(ctx, st, noLog); err != nil {
-		return err
-	}
-	if _, err := e.setHold(ctx, st.Name, false, func(s *StackState) **Hold { return &s.Stopped }); err != nil {
-		return err
-	}
-	return e.cfg.Deployer.Check(ctx, st, noLog)
 }

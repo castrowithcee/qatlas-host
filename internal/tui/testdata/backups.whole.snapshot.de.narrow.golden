@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
+ Stand nehmen • Menü • Neu laden • Beenden • Zurück            Aktionen • Hilfe 
   Schritt 2 von 18: Stand wählen                                                
   Wähle den Tag, auf den der Server zurückgeht. Meist ist der neueste Stand     
   richtig.                                                                      
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ enter Stand nehmen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]     
-[ k Aktionen ]                                                     ↑/↓ Auswählen
+                                                                                

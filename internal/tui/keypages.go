@@ -4,6 +4,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The pages of the key table, as page names them. An action with pages acts there only, and its key is free on
@@ -21,6 +22,7 @@ const (
 	onCreds         = onDeploy + string(pageCreds)
 	onWindow        = onDeploy + string(pageWindow)
 	onNotify        = onDeploy + string(pageNotify)
+	onLimits        = onDeploy + string(pageLimits)
 	onHostNotify    = onPlatform + string(pageHostNotify)
 	onStorage       = onPlatform + string(pageStorage)
 	onProfiles      = onPlatform + string(pageProfiles)
@@ -36,6 +38,7 @@ const (
 	onFolders       = onHost + string(pageFolders)
 	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
 	onSetup         = string(areaSecurity) + "/" + string(secSetup)
+	onUsage         = string(areaMonitoring) + "/" + string(pageUsage)
 	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
@@ -49,15 +52,16 @@ const (
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
 // question and the standard actions of the kit stay without pages.
 var actionPages = map[kittui.ActionID][]string{
-	actUpdate:   {onStacks, onDetail, onControl},
-	actCheck:    {onStacks, onDetail},
-	actDeploy:   {onStacks, onControl},
-	actPause:    {onStacks},
-	actUnpause:  {onStacks},
-	actPin:      {onStacks},
-	actUnpin:    {onStacks},
-	actResume:   {onStacks},
-	actCheckAll: {onStacks},
+	tuiparts.ActRemoveAll: {tuiparts.MessagesPage},
+	actUpdate:             {onStacks, onDetail, onControl},
+	actCheck:              {onStacks, onDetail},
+	actDeploy:             {onStacks, onControl},
+	actPause:              {onStacks},
+	actUnpause:            {onStacks},
+	actPin:                {onStacks},
+	actUnpin:              {onStacks},
+	actResume:             {onStacks},
+	actCheckAll:           {onStacks},
 	// Stacks starts, stops and restarts the containers of a stack, Containers those of the marked container.
 	actStackStart:   {onStacks, onContainers},
 	actStackStop:    {onStacks, onContainers},
@@ -77,6 +81,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actCommit:       {onStacks, onChanges},
 	actTickReady:    {onChanges},
 	actHistory:      {onStacks},
+	actHeld:         {onStacks},
+	actAdmit:        {onStacks},
+	actAdmitAll:     {onStacks},
 	actShowCommit:   {onStacks},
 	actAbort:        {onStacks},
 	actTakeMine:     {onStacks},
@@ -84,7 +91,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCommitMerge:  {onStacks},
 	// The container log opens from Containers and the stack detail, the service log from Runs.
 	actContainerLogs:  {onContainers, onDetail},
-	actStatsPeriod:    {onContainers, onDetail},
+	actStatsPeriod:    {onContainers, onDetail, onUsage},
 	actSaveLog:        {onRuns, onContainers, onDetail, onHostLog},
 	actServiceLog:     {onRuns},
 	actLogLevel:       {onRuns},
@@ -120,16 +127,18 @@ var actionPages = map[kittui.ActionID][]string{
 	actACL:            {onFolders},
 	actApprove:        {onProposals, onHostProposals, onInbox},
 	actHostReboot:     {onUpdates},
+	actRebootList:     {onUpdates},
 	actReject:         {onProposals, onHostProposals, onInbox},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations}, actStationAccess: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
-	actInstance: {onCreds, onWindow, onNotify, onHostLog},
+	actInstance: {onCreds, onWindow, onNotify, onLimits, onHostLog},
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
 	// The actions of the profile source act on the Profiles page only.
 	actProfileSource: {onProfiles}, actProfileSourceRemove: {onProfiles}, actProfileTake: {onProfiles},
+	actProfileCompare: {onProfiles}, actProfileExport: {onProfiles},
 	// The service actions act on Host > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
@@ -153,7 +162,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Going on and doing a step again act on the restore of a whole host only.
 	actGuideNext: {onWhole}, actGuideAgain: {onWhole},
 	// The recipe actions act on Software only.
-	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
+	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware}, actRecipeCorrect: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
 	// Joining a hub, taking an answer, adding a device, taking a WireGuard over and removing a member act on Network > VPN only.
@@ -203,7 +212,12 @@ func (m *Model) page() string {
 }
 
 // pageKeys is the view of the key table the screen reads its keys from.
-func (m *Model) pageKeys() *kittui.Keymap { return m.keys.Page(m.page()) }
+func (m *Model) pageKeys() *kittui.Keymap {
+	if m.msgs.window != nil {
+		return m.keys.Page(tuiparts.MessagesPage)
+	}
+	return m.keys.Page(m.page())
+}
 
 // frame draws the screen with the keys of its page.
 func (m *Model) frame() *kittui.Frame { return kittui.NewFrame(m.pageKeys(), m.text) }

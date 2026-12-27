@@ -1,18 +1,17 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Adresse des zu klonenden Repositorys                                                                                  
                                                                                                                         
-          ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> SSH-URL ║ ssh://git.example.test/ops/stacks.git_                                                                     ║
-          ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+          ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> SSH-URL ║ ssh://git.example.test/ops/stacks.git_                                                                    ║ 
+          ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
           user@host:pfad oder ssh://[user@]host[:port]/pfad                                                             
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Stack-Ordner hinzufügen ════════════════════════════════════╗                            
+                            ╔═ Stack-Ordner hinzufügen ════════════════════════════════ × ═╗                            
                             ║ ⚠ Den Hostschlüssel des Servers von                          ║                            
                             ║   ssh://git.example.test/ops/stacks.git lesen?               ║                            
                             ║                                                              ║                            
@@ -23,8 +22,7 @@
                             ║ $ sudo qhost repo probe --output json --                     ║                            
                             ║   ssh://git.example.test/ops/stacks.git                      ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -36,5 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                           [ Verwerfen ]  [ speichern ] 

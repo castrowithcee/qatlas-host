@@ -7,6 +7,8 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // allIcons are the glyphs of every set; none has none.
@@ -19,7 +21,7 @@ func TestIconSetsPassTheKitChecks(t *testing.T) {
 		if set.logo == "" || len(set.areas) != len(areas()) {
 			t.Fatalf("%s: logo %q and %d area icons, want a logo and %d", name, set.logo, len(set.areas), len(areas()))
 		}
-		spec := kittui.FrameSpec{Product: productName, Icon: set.logo, Areas: areasWith(set)}
+		spec := kittui.FrameSpec{Product: tuiparts.ProductName, Icon: set.logo, Areas: areasWith(set)}
 		if err := kittui.CheckFrame(spec); err != nil {
 			t.Errorf("%s: CheckFrame: %v", name, err)
 		}
@@ -66,8 +68,8 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 		m.prefs.Icons = name
 		screen := m.render()
-		for _, want := range []string{set.logo + " " + productName, set.areas[areaOverview] + " Overview", set.areas[areaHost] + " Host",
-			set.areas[areaDeployment] + " Deployment", set.areas[areaPlatform] + " Platform"} {
+		for _, want := range []string{set.logo + " " + tuiparts.ProductName, set.areas[areaOverview] + " Overview", set.areas[areaHost] + " Host",
+			set.areas[areaDeployment] + " Deployment", set.areas[areaPlatform] + " Settings"} {
 			if !strings.Contains(screen, want) {
 				t.Errorf("%s: the screen lacks %q:\n%s", name, want, screen)
 			}
@@ -101,7 +103,7 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 		t.Fatalf("the unicode icons are not shown before the change:\n%s", m.render())
 	}
 	toGeneralField(t, m, uiprefs.FieldIcons)
-	send(m, "right") // nerd font
+	send(m, "pick:next") // nerd font
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].Icons != uiprefs.IconsNerdFont {
 		t.Fatalf("saved %+v", s.calls)
@@ -109,7 +111,7 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	if m.prefs.Icons != uiprefs.IconsNerdFont || !strings.Contains(m.render(), nerdFontIcons.areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the nerd font icons are not shown at once:\n%s", m.render())
 	}
-	send(m, "down", "down", "down", "down", "right") // none
+	send(m, "down", "down", "down", "down", "pick:next") // none
 	send(m, save...)
 	if len(s.calls) != 2 || s.calls[1].Icons != uiprefs.IconsNone || iconsOn(m.render()) {
 		t.Fatalf("none is not saved or shown: %+v\n%s", s.calls, m.render())

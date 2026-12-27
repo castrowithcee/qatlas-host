@@ -8,26 +8,11 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/hostdescription"
+	"github.com/castrowithcee/qatlas-host/internal/loadrules"
 )
 
-// The thresholds of the resource rules, as a share of what this server has. Above tight the finding is a note, above
-// over a possible conflict: the system and the restore itself need room beside the load.
-const (
-	tight = 0.7
-	over  = 0.9
-	// diskTight is the share of the free space above which the data of the snapshot nearly fills it.
-	diskTight = 0.8
-	// maxStacksShown bounds the findings about single stacks.
-	maxStacksShown = 10
-)
-
-func gib(b float64) string {
-	const unit = 1 << 30
-	if b < unit {
-		return fmt.Sprintf("%.0f MiB", b/(1<<20))
-	}
-	return fmt.Sprintf("%.1f GiB", b/unit)
-}
+// maxStacksShown bounds the findings about single stacks.
+const maxStacksShown = 10
 
 func windowDays(l *hostdescription.Load) int {
 	return max(1, int(math.Ceil(l.Until.Sub(l.Since).Hours()/24)))
@@ -43,20 +28,20 @@ func memoryRule(c *collector, old, here hostdescription.Description) {
 		if old.Hardware.MemoryBytes != nil && *old.Hardware.MemoryBytes > *here.Hardware.MemoryBytes {
 			c.info("memory-unknown", "memory", "Check the real need of the stacks before you rely on the size.",
 				"The snapshot has no memory history and the old server had %s, this one has %s: the size alone says little about the need.",
-				gib(float64(*old.Hardware.MemoryBytes)), gib(have))
+				loadrules.Size(float64(*old.Hardware.MemoryBytes)), loadrules.Size(have))
 		}
 		return
 	}
 	peak, days := l.MemoryBytes.Peak, windowDays(l)
-	switch {
-	case peak > over*have:
+	switch loadrules.Memory(peak, have) {
+	case loadrules.Over:
 		c.conflict("memory", "memory", "Add memory or swap, or start fewer stacks at the same time.",
-			"Peak memory was %s in %d days, this server has %s: it may not be enough.", gib(peak), days, gib(have))
-	case peak > tight*have:
+			"Peak memory was %s in %d days, this server has %s: it may not be enough.", loadrules.Size(peak), days, loadrules.Size(have))
+	case loadrules.Tight:
 		c.info("memory-tight", "memory", "Watch the memory after the restore.",
-			"Peak memory was %s in %d days, this server has %s: it fits with little room.", gib(peak), days, gib(have))
+			"Peak memory was %s in %d days, this server has %s: it fits with little room.", loadrules.Size(peak), days, loadrules.Size(have))
 	default:
-		c.fit("memory: peak %s in %d days, this server has %s", gib(peak), days, gib(have))
+		c.fit("memory: peak %s in %d days, this server has %s", loadrules.Size(peak), days, loadrules.Size(have))
 	}
 }
 
@@ -66,7 +51,7 @@ func swapRule(c *collector, old, here hostdescription.Description) {
 		return
 	}
 	c.info("swap", "memory", "Add swap if the stacks run into the limit of memory.",
-		"Swap use peaked at %s, this server has %s of swap.", gib(l.SwapBytes.Peak), gib(float64(*here.Hardware.SwapBytes)))
+		"Swap use peaked at %s, this server has %s of swap.", loadrules.Size(l.SwapBytes.Peak), loadrules.Size(float64(*here.Hardware.SwapBytes)))
 }
 
 func cpuRule(c *collector, old, here hostdescription.Description) {
@@ -75,11 +60,11 @@ func cpuRule(c *collector, old, here hostdescription.Description) {
 		return
 	}
 	peak, cores := l.CPUCores.Peak, float64(here.Hardware.CPU.Cores)
-	switch {
-	case peak > cores:
+	switch loadrules.CPU(peak, cores) {
+	case loadrules.Over:
 		c.conflict("cpu", "cpu", "Expect slower work at peak, or choose a server with more cores.",
 			"Peak CPU load was %.1f cores in %d days, this server has %.0f: it may be too slow at peak.", peak, windowDays(l), cores)
-	case peak > over*cores:
+	case loadrules.Tight:
 		c.info("cpu-tight", "cpu", "", "Peak CPU load was %.1f cores in %d days, this server has %.0f: it fits with little room.", peak, windowDays(l), cores)
 	default:
 		c.fit("cpu: peak %.1f cores in %d days, this server has %.0f", peak, windowDays(l), cores)
@@ -93,7 +78,7 @@ func stackRule(c *collector, old, here hostdescription.Description) {
 		var why string
 		switch {
 		case s.MemoryBytes != nil && here.Hardware.MemoryBytes != nil && s.MemoryBytes.Peak > float64(*here.Hardware.MemoryBytes):
-			why = fmt.Sprintf("memory peaked at %s, this server has %s", gib(s.MemoryBytes.Peak), gib(float64(*here.Hardware.MemoryBytes)))
+			why = fmt.Sprintf("memory peaked at %s, this server has %s", loadrules.Size(s.MemoryBytes.Peak), loadrules.Size(float64(*here.Hardware.MemoryBytes)))
 		case s.CPUCores != nil && here.Hardware.CPU != nil && here.Hardware.CPU.Cores > 0 && s.CPUCores.Peak > float64(here.Hardware.CPU.Cores):
 			why = fmt.Sprintf("CPU load peaked at %.1f cores, this server has %d", s.CPUCores.Peak, here.Hardware.CPU.Cores)
 		}
@@ -134,16 +119,16 @@ func diskRule(c *collector, old, here hostdescription.Description) {
 	}
 	for _, m := range mounts {
 		n, free := float64(need[m.Mount]), float64(m.FreeBytes)
-		switch {
+		switch v := loadrules.Disk(n, free); {
 		case n == 0:
-		case n > free:
+		case v == loadrules.Over:
 			c.conflict("disk", "disk", "Free space on "+m.Mount+", add a disk or restore less.",
-				"The saved data for %s is up to %s, this server has %s free there: it may not fit.", m.Mount, gib(n), gib(free))
-		case n > diskTight*free:
+				"The saved data for %s is up to %s, this server has %s free there: it may not fit.", m.Mount, loadrules.Size(n), loadrules.Size(free))
+		case v == loadrules.Tight:
 			c.info("disk-tight", "disk", "Free some space before the restore.",
-				"The saved data for %s is up to %s, this server has %s free there: it nearly fills it.", m.Mount, gib(n), gib(free))
+				"The saved data for %s is up to %s, this server has %s free there: it nearly fills it.", m.Mount, loadrules.Size(n), loadrules.Size(free))
 		default:
-			c.fit("disk %s: up to %s saved, %s free", m.Mount, gib(n), gib(free))
+			c.fit("disk %s: up to %s saved, %s free", m.Mount, loadrules.Size(n), loadrules.Size(free))
 		}
 	}
 }

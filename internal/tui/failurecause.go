@@ -14,10 +14,8 @@ const shownFailureLines = 3
 
 // failureOf is the container failure the status reports for a stack, nil when it reports none.
 func (m *Model) failureOf(engine, stack string) *control.FailureInfo {
-	for i, st := range m.snap.status.Engine.Stacks {
-		if st.Name == stack && inEngine(st.Engine, engine) && primary(m.snap.status.Engine.Stacks, i) {
-			return st.Failure
-		}
+	if st := m.statusOf(engine, stack); st != nil {
+		return st.Failure
 	}
 	return nil
 }

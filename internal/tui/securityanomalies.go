@@ -119,7 +119,7 @@ func (m *Model) applyAnomalies(msg anomaliesMsg) {
 		items = append(items, kittui.ListItem{ID: id, Cells: m.anomalyCells(a)})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -195,10 +195,11 @@ func (m *Model) askKnown() tea.Cmd {
 		done: func(r sudoRun) tea.Cmd {
 			var res control.HostSecurityKnownResult
 			if !r.decode(&res) || res.Address == "" {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("known:"+a.Address, r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textAnoMarked, kittui.Escape(res.Address))
+			m.msgs.Settle("known:" + a.Address)
+			m.done(t.Lookup(textAnoMarked, kittui.Escape(res.Address)))
 			return m.readAnomalies()
 		}})
 	return nil
@@ -230,13 +231,13 @@ func (m *Model) anomaliesView(width, height int) string {
 }
 
 // anomaliesFooter is the key line of the page.
-func (m *Model) anomaliesFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) anomaliesFooter(common []kittui.Hint) []kittui.Hint {
 	p := &m.sec.an
 	if !p.read {
-		return append(common, nav...)
+		return common
 	}
 	if p.list.Searching() {
-		return m.listFooter(p.list, len(p.items), textKeyKnown, nil, nil)
+		return m.listFooter(p.list, len(p.items), textKeyKnown, nil)
 	}
 	var own []kittui.Hint
 	if m.knownOffered() {
@@ -245,7 +246,7 @@ func (m *Model) anomaliesFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if len(p.items) > 0 {
 		own = append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 // The System and Security areas share the keys of a list page; these route to the one that is shown.
@@ -285,14 +286,4 @@ func (m *Model) sectionBack(msg tea.KeyPressMsg) tea.Cmd {
 		m.setZone(m.above())
 	}
 	return nil
-}
-
-func (m *Model) sectionPosition() string {
-	if m.area != areaSecurity {
-		return m.systemPosition()
-	}
-	if l := m.securityList(); l != nil {
-		return l.Position()
-	}
-	return ""
 }

@@ -341,3 +341,28 @@ func TestTheUpdateAndRecipeProposalsAControlStationSends(t *testing.T) {
 		}
 	}
 }
+
+func TestOnlyTheAskingStationProposesAnotherDevice(t *testing.T) {
+	c := Default()
+	blob := strings.Fields(testKey(t, ""))[1]
+	args := hostchange.Admission{ID: "laptop", Role: hostchange.StationRoleRead, Key: blob, By: "office"}.Args()
+	if a, err := c.CheckDevice("office", hostchange.ActionControlAdmit, args, nil); err != nil || a.ID != "laptop" || a.Key != blob {
+		t.Fatalf("%+v, %v", a, err)
+	}
+	if _, err := c.Check(hostchange.ActionControlAdmit, args, nil); err == nil || !strings.Contains(err.Error(), "cannot be proposed") {
+		t.Errorf("as a change of the host: %v", err)
+	}
+	for name, err := range map[string]error{
+		"user of the host": second(c.CheckDevice("", hostchange.ActionControlAdmit, args, nil)),
+		"other station":    second(c.CheckDevice("desk", hostchange.ActionControlAdmit, args, nil)),
+		"other action":     second(c.CheckDevice("office", hostchange.ActionUserLock, []string{"demo-user"}, nil)),
+		"keys":             second(c.CheckDevice("office", hostchange.ActionControlAdmit, args, []string{"x"})),
+		"higher role":      second(c.CheckDevice("office", hostchange.ActionControlAdmit, []string{"laptop", "admin", blob, "office"}, nil)),
+	} {
+		if err == nil {
+			t.Errorf("%s passed", name)
+		}
+	}
+}
+
+func second(_ hostchange.Admission, err error) error { return err }

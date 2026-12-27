@@ -1,7 +1,8 @@
-◆ qhost                                          ⠋ Run web-shop 0:42  ● Deploy demo-stack: failed  v1.2.3  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                    ⠋ Run web-shop 0:42  ● Deploy demo-stack: failed  ● uncommitted
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close • show changes                                                                                    actions • help 
   deploy finished: 0 ok, 1 failed                                                                                       
                                                                                                                         
   demo-stack  failed                                                                                                    
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ e show changes ] [ ? help ] [ k actions ]                                             ↑/↓ scroll

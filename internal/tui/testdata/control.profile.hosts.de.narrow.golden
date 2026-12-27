@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
+────────────────────────────────────────────────────────────────────────────────
+ Profil wählen • anhaken • Suchen • Menü • Zurück              Aktionen • Hilfe 
+  Profil senden                                                                 
+                                                                                
+  Hake die Hosts an, die das Profil bekommen. Ein Host weist es direkt zu, wo er
+  das erlaubt, sonst bekommt er einen Vorschlag.                                
+  1 angehakt                                                                    
+                                                                                
+      HOST                 PROFIL                GRUPPE                         
+      ─────────────────────────────────────────────────                         
+  [-] Alle, die ein Profil annehmen (4)                                         
+  [ ] Gruppe Family (2)                                                         
+> [x] web.example.org      möglich               -                              
+  [ ] db.example.org:2222  nur Rolle lesen       -                              
+  [ ] new.example.org      nur Rolle lesen       -                              
+  [ ] spare.example.org    möglich               Family                         
+  [ ] far.example.org      möglich               Family                         
+  [ ] slow.example.org     möglich               -                              
+  [ ] old.example.org      braucht v0.13.0-rc.1  -                              
+                                                                                
+                                                                                
+                                                                                

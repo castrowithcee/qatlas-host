@@ -1,6 +1,7 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Gruppe • Weg • Zurück                 Aktionen • Hilfe 
   web.example.org                                       
                                                         
 ╭─ Zustand ────────────────────────────────────────────╮
@@ -29,10 +30,10 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  gestört                                        │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
 │   letzter Lauf: failed 10-28 03:05                   │
 │ web  läuft                                           │
-│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28    │
 │   03:05                                              │
 │ blog  rootless:alice  pausiert                       │
 │ mail  rootless:alice  gesperrt                       │
@@ -55,6 +56,5 @@
 │ Fingerabdruck des Host-Keys                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-╭─ Backup-Schlüssel ───────────────────────────────────╮
-[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+────────────────────────────────────────────────────────
+                                                   54/68

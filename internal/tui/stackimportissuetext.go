@@ -96,9 +96,9 @@ var importIssueTexts = map[string][4]string{
 		"Die Quelle kann jetzt keinen Commit aufnehmen, zum Beispiel weil sich ihr Remote nicht abrufen lässt oder in ihr ein Git-Vorgang offen ist.",
 		"Mache die Quelle zuerst bereit: Schließe den offenen Vorgang ab oder bringe sie auf den neuesten Stand, und lies die Vorschau dann erneut."},
 	stackimport.BlockUnreadable: {
-		"qhost cannot read the stack of the archive well enough to tell what it does.",
+		"Qatlas Host cannot read the stack of the archive well enough to tell what it does.",
 		"Repair the stack on the old host and export it again.",
-		"qhost kann den Stack des Archivs nicht gut genug lesen, um zu sagen, was er tut.",
+		"Qatlas Host kann den Stack des Archivs nicht gut genug lesen, um zu sagen, was er tut.",
 		"Repariere den Stack auf dem alten Host und exportiere ihn erneut."},
 	stackimport.BlockProjectName: {
 		"In this folder the stack would get another Compose project name, and it would not find its volumes.",

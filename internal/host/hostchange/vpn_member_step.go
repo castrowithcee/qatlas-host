@@ -19,7 +19,7 @@ import (
 //	                                 the public key of the hub, which it derives from the configuration
 //	accept <id> <key>                on the hub: turns the open invitation into a member with the key
 //	drop <name>                      on the hub: removes the invitation or the member
-//	peer-add <name> <address> <key>  on the hub: adds the member as a peer to the configuration of the interface
+//	peer-add <name> <address> <key> [device]  on the hub: adds the member as a peer to the configuration of the interface
 //	peer-remove <key>                on the hub: takes the peer out of it; a peer that is not there counts as removed
 //	join-config <invitation>         on a new host: makes its private key with "wg genkey" and creates the
 //	                                 configuration with the hub as its peer, root only (0600), never over a file
@@ -53,10 +53,11 @@ var vpnMemberSteps = map[string]func(a []string) error{
 		return changeVPNState(func(st *vpnhub.State) error { return dropMember(st, a[0]) })
 	},
 	"peer-add": func(a []string) error {
-		if len(a) != 3 {
+		device := len(a) == 4 && a[3] == "device"
+		if len(a) != 3 && !device {
 			return errStepArgs
 		}
-		p := vpnPeerState{Name: a[0], Address: a[1], Key: a[2]}
+		p := vpnPeerState{Name: a[0], Address: a[1], Key: a[2], Device: device}
 		if p.check() != nil {
 			return errStepArgs
 		}

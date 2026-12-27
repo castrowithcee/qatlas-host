@@ -129,6 +129,7 @@ func (c *containerSetup) capture(ctx context.Context) (json.RawMessage, error) {
 	if c.st.File, err = captureFile(c.h.listPath()); err != nil {
 		return nil, err
 	}
+	c.st.File.writes(ctx, c.want)
 	return json.Marshal(c.st)
 }
 

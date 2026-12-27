@@ -46,8 +46,8 @@ func suggestEnglish() map[kittui.TextID]string {
 		textPreviewNoTags:      "No tag matches this pattern.",
 		textPreviewTags:        "Matching tags, newest first: %s",
 		textPreviewMore:        ", and %d more",
-		textPreviewSelected:    "qhost would choose: %s",
-		textPreviewNoSelection: "qhost would not choose a version.",
+		textPreviewSelected:    "Qatlas Host would choose: %s",
+		textPreviewNoSelection: "Qatlas Host would not choose a version.",
 
 		textTemplateField:  "Template",
 		textTemplateHint:   "fills the pattern, which you can edit afterwards",
@@ -73,8 +73,8 @@ func suggestGerman() map[kittui.TextID]string {
 		textPreviewNoTags:      "Kein Tag passt zu diesem Muster.",
 		textPreviewTags:        "Passende Tags, neueste zuerst: %s",
 		textPreviewMore:        " und %d weitere",
-		textPreviewSelected:    "qhost würde wählen: %s",
-		textPreviewNoSelection: "qhost würde keine Version wählen.",
+		textPreviewSelected:    "Qatlas Host würde wählen: %s",
+		textPreviewNoSelection: "Qatlas Host würde keine Version wählen.",
 
 		textTemplateField:  "Vorlage",
 		textTemplateHint:   "füllt das Muster, das du danach ändern kannst",

@@ -91,10 +91,27 @@ func groupDialogCases() []screenCase {
 		{id: "title:title.stationinvite", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "n") })},
 		{id: "title:title.stationtoken", window: true, open: station(func(t *testing.T, m *Model) {
 			m.root = (&fakeRoot{report: inviteReport(demoPairToken(t, testNow.Add(time.Hour)))}).hook()
-			send(m, seq(keys("n"), typed("camp"), keys("f2", "y"))...)
+			send(m, seq(keys("n"), typed("camp"), keys("ctrl+s", "y"))...)
 		})},
 		{id: "title:title.stationpair", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "p") })},
 		{id: "title:title.hostproppassword", window: true, open: proposal(propCreate, "y")},
 		{id: "title:title.hostproposal", window: true, open: proposal(propDocker, "enter")},
+	}
+}
+
+// offerDialogCases are the view of a profile that a control station proposes, its approval and its result.
+func offerDialogCases() []screenCase {
+	offer := func(run string, keys ...string) func(*testing.T, *Model) {
+		return systemOpen(func(t *testing.T, m *Model) {
+			f, h := &fakeRoot{root: true}, offerProposals(t, offerText)
+			m.root = f.hook()
+			useOffer(t, m, f, h, demoOffer(t, h), run)
+			send(m, keys...)
+		})
+	}
+	return []screenCase{
+		{id: "title:title.profileoffer", window: true, open: offer("", "enter")},
+		{id: "title:title.profileofferapprove", window: true, open: offer("", "y")},
+		{id: "title:title.profileofferdone", window: true, open: offer(offerRows("applied", "left-out", "applied", "applied", "waits"), "y", "tab", "tab", "space", "y")},
 	}
 }

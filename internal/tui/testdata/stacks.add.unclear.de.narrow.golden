@@ -1,7 +1,8 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ mit R… • Datei… • abbrec… • ja, au… • Aktionen • Hilfe 
   ⚠ In /srv/files-example ein Git-Repository anlegen und
     übernehmen?                                         
                                                         
@@ -9,16 +10,15 @@
   aufgeführten Änderungen nur vor, wenn seine Liste     
   unverändert ist. Container dieser Stacks laufen       
   bereits, ein Deploy würde daher doppelte Container    
-  erzeugen und deren Ports doppelt belegen. qhost warnt 
-  nur.                                                  
+  erzeugen und deren Ports doppelt belegen. Qatlas Host 
+  warnt nur.                                            
                                                         
     Ordner: /srv/files-example                          
-    Fall: files (Dateien ohne Repository; ein erster    
+    Fall: files (Dateien ohne Repository: ein erster    
     Commit nimmt die aufgeführten Dateien)              
     Eigentümer: root, Gruppe: root, Modus: 0755         
     der Dienst kann ihn schreiben: nein                 
     Rechte werden gesetzt: ja                           
                                                         
-  Dateien des ersten Commits (2)                        
-[ y ja, ausführen ] [ w mit Remote ] [ c Dateien wähl… ]
-[ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]    
+────────────────────────────────────────────────────────
+                                                   17/57

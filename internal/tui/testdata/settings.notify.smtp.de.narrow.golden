@@ -1,32 +1,32 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
 ────────────────────────────────────────────────────────
+ verwerfen                             Aktionen • Hilfe 
   Einstellungen des Kanals                              
                                                         
-  …                                                     
-                     ╭─────────────────────────────────╮
-  Verschlüsselung    │ starttls                      ▾ │
-                     ╰─────────────────────────────────╯
-                     ╭─────────────────────────────────╮
-  Benutzer           │ leer                            │
-                     ╰─────────────────────────────────╯
-                     ╔═════════════════════════════════╗
-> Passwort           ║ ••••••••••••••••••••••••_       ║
-                     ╚═════════════════════════════════╝
-                     verborgen; nur mit Benutzer        
-                     ╭─────────────────────────────────╮
-  Absender           │ leer                            │
-                     ╰─────────────────────────────────╯
-                     ╭─────────────────────────────────╮
-  Empfänger          │ leer                            │
-                     ╰─────────────────────────────────╯
-                     ╭─────────────────────────────────╮
-  Absendername       │ leer                            │
-                     ╰─────────────────────────────────╯
-  …                                                     
+                     ╭────────────────────────────────╮▕
+  Port               │ leer                           │▐
+                     ╰────────────────────────────────╯▐
+                     ╭────────────────────────────────╮▐
+  Verschlüsselung    │ starttls                     ▾ │▐
+                     ╰────────────────────────────────╯▐
+                     ╭────────────────────────────────╮▐
+  Benutzer           │ leer                           │▐
+                     ╰────────────────────────────────╯▐
+                     ╔════════════════════════════════╗▐
+> Passwort           ║ ••••••••••••••••••••••••_      ║▕
+                     ╚════════════════════════════════╝▕
+                     verborgen, nur mit Benutzer       ▕
+                     ╭────────────────────────────────╮▕
+  Absender           │ leer                           │▕
+                     ╰────────────────────────────────╯▕
+                     ╭────────────────────────────────╮▕
+  Empfänger          │ leer                           │▕
+                     ╰────────────────────────────────╯▕
+                     ╭────────────────────────────────╮▕
+  Absendername       │ leer                           │▕
+                     ╰────────────────────────────────╯▕
+                                                       ▕
                                                         
-                                                        
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
-[ F4 Aktionen ]                        tab Nächstes Feld
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

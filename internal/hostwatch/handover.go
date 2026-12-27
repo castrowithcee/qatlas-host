@@ -36,6 +36,14 @@ func (w *Watch) TransferHandover(t stationquery.HandoverTransfer, done func(erro
 	return stop
 }
 
+// Allowed refuses a command while the purpose area control is off.
+func (w *Watch) Allowed() error {
+	if !w.AreaOn() {
+		return errAreaOff()
+	}
+	return nil
+}
+
 func errAreaOff() *control.Error {
 	return control.NewError(control.CodeControlAreaOff, "the purpose area control is off on this host")
 }

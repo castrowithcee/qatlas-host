@@ -22,7 +22,7 @@ import (
 const demoUnit = "demo-tool.service"
 
 // stackStepNames are the built-in steps of the Stack block, which the fake host runs as qhost does.
-var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackStart, stepStackSecrets, stepStackRelease}
+var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackStart, stepStackSecrets, stepStackRelease, stepStackHold, stepStackRestore}
 
 // recipeWorld is an invented host for the recipe actions: a dpkg database, a systemd and a file tree below a
 // temporary folder, which the executor changes as the commands say. The state file lives in the same tree.
@@ -44,6 +44,8 @@ func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	switch {
 	case c.Builtin && slicesContains(stackStepNames, c.Argv[0]):
 		return nil, runStackStep(c)
+	case c.Argv[0] == stepReleaseInstall, c.Argv[0] == stepReleaseRemove:
+		return nil, runReleaseStep(ctx, c)
 	case c.Argv[0] == qhostProgram:
 		return nil, w.qhostCall(c.Argv)
 	case c.Argv[0] == "modprobe":
@@ -98,7 +100,9 @@ func (w *recipeWorld) apt(argv []string) error {
 			}
 		case slicesContains(argv, "remove"):
 			delete(w.installed, p)
-			delete(w.sd.units, demoUnit)
+			if p == "demo-tool" { // the service goes with its own package only
+				delete(w.sd.units, demoUnit)
+			}
 		}
 	}
 	return nil
@@ -454,6 +458,11 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 					continue // a container recipe is not taken over, which its own test proves
 				}
 			}
+			if rec, ok := shipped.Get(name); ok && id == ActionRecipeConfigure {
+				if _, release := rec.Release(); release {
+					continue // a release has nothing to set up, which its own test proves
+				}
+			}
 			plan, err := reg.Describe(id, []string{name}, nil)
 			if err != nil {
 				t.Fatalf("%s %s: %v", id, name, err)
@@ -473,6 +482,9 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 
 // isBuiltinBlockCommand reports whether the built-in step c is one of a block.
 func isBuiltinBlockCommand(c Command) bool {
+	if c.Argv[0] == stepReleaseInstall || c.Argv[0] == stepReleaseRemove {
+		return true
+	}
 	if c.Argv[0] == stepRouteApply {
 		return isProxyVerb(c.Argv) // a reverse proxy stack goes and comes with the files of the routes
 	}

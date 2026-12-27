@@ -1,14 +1,14 @@
-◆ qhost                                           v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                                   
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
-  No stack folders yet. n adds one; on the command line:
-  sudo qhost source add <path>                          
+ add • import • menu • reload • quit     actions • help 
+  No stack folders yet. n adds one.                     
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ n add ] [ Q import ] [ m menu ] [ R reload ]          
-[ q quit ] [ ? help ] [ k actions ]                     
+                                                        
+                                                        

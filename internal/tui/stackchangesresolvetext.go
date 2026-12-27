@@ -43,18 +43,18 @@ func stackChangesResolveEnglish() map[kittui.TextID]string {
 		textAskResolveMine:    "Resolve %s with mine, the file of the checked-out branch?",
 		textAskResolveTheirs:  "Resolve %s with theirs, the file of the merged branch?",
 		textAskResolveWorking: "Resolve %s with the file as you edited it?",
-		textWhatResolveMine: "The file in the folder is replaced by the one of the checked-out branch; a branch without that file deletes it. " +
+		textWhatResolveMine: "The file in the folder is replaced by the one of the checked-out branch. A branch without that file deletes it. " +
 			"Edits in the file are lost. Abort conflict takes the whole merge back.",
-		textWhatResolveTheirs: "The file in the folder is replaced by the one of the merged branch; a branch without that file deletes it. " +
+		textWhatResolveTheirs: "The file in the folder is replaced by the one of the merged branch. A branch without that file deletes it. " +
 			"Edits in the file are lost. Abort conflict takes the whole merge back.",
 		textWhatResolveWorking: "The file is taken as it stands in the folder. It must have no conflict markers left. Nothing is committed yet.",
 		textDoneResolved:       "Resolved %s.",
 		textTitleCommitMerge:   "Commit the merge",
 		textAskCommitMerge:     "Commit the merge of %s into %s in %s?",
-		textWhatCommitMergeRemote: "qhost checks that every stack of the folder still loads and that no secret goes along, commits the merge " +
+		textWhatCommitMergeRemote: "Qatlas Host checks that every stack of the folder still loads and that no secret goes along, commits the merge " +
 			"with both parents and pushes it to the remote. The push cannot be undone, and there is no undo for the commit afterwards. " +
 			"The stacks run again at once.",
-		textWhatCommitMergeLocal: "qhost checks that every stack of the folder still loads and that no secret goes along, and commits the " +
+		textWhatCommitMergeLocal: "Qatlas Host checks that every stack of the folder still loads and that no secret goes along, and commits the " +
 			"merge with both parents. The folder has no remote, so nothing is pushed. The stacks run again at once.",
 		textDoneMergeCommitted: "Committed the merge in %s as %s.",
 		textRefusedMergeChanged: "Nothing was changed: the merge or the file is no longer the one that was shown. The list is read again: " +
@@ -89,10 +89,10 @@ func stackChangesResolveGerman() map[kittui.TextID]string {
 		textDoneResolved:     "%s gelöst.",
 		textTitleCommitMerge: "Den Merge committen",
 		textAskCommitMerge:   "Den Merge von %s in %s in %s committen?",
-		textWhatCommitMergeRemote: "qhost prüft, dass jeder Stack des Ordners noch lädt und kein Secret mitgeht, committet den Merge mit " +
+		textWhatCommitMergeRemote: "Qatlas Host prüft, dass jeder Stack des Ordners noch lädt und kein Secret mitgeht, committet den Merge mit " +
 			"beiden Eltern und pusht ihn ins Remote. Der Push lässt sich nicht rückgängig machen, und danach gibt es kein Undo für den " +
 			"Commit. Die Stacks laufen sofort wieder.",
-		textWhatCommitMergeLocal: "qhost prüft, dass jeder Stack des Ordners noch lädt und kein Secret mitgeht, und committet den Merge " +
+		textWhatCommitMergeLocal: "Qatlas Host prüft, dass jeder Stack des Ordners noch lädt und kein Secret mitgeht, und committet den Merge " +
 			"mit beiden Eltern. Der Ordner hat kein Remote, es wird nichts gepusht. Die Stacks laufen sofort wieder.",
 		textDoneMergeCommitted: "Merge in %s als %s committet.",
 		textRefusedMergeChanged: "Nichts wurde geändert: Der Merge oder die Datei ist nicht mehr der, der gezeigt wurde. Die Liste wird " +

@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer(Gruppen)Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+ Umschalten • verwerfen                                        Aktionen • Hilfe 
   Mitglieder von media                                                          
                                                                                 
 Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist, kann   
 weder hinzugefügt noch entfernt werden.                                         
                                                                                 
-             ╭─────────────────────────────────────────────────────────────────╮
-  Hinzufügen │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root             │
-             ╰─────────────────────────────────────────────────────────────────╯
-             ╔═════════════════════════════════════════════════════════════════╗
-> Entfernen  ║ >[x] cleo                                                       ║
-             ╚═════════════════════════════════════════════════════════════════╝
-             Leertaste wählt einen Benutzer, auch mehrere auf einmal.           
+              ╭───────────────────────────────────────────────────────────────╮ 
+●  Hinzufügen │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root           │ 
+              │ vorher: keine                                                 │ 
+              ╰───────────────────────────────────────────────────────────────╯ 
+              ╔═══════════════════════════════════════════════════════════════╗ 
+●> Entfernen  ║ >[x] cleo                                       vorher: keine ║ 
+              ╚═══════════════════════════════════════════════════════════════╝ 
+              Leertaste wählt einen Benutzer, auch mehrere auf einmal.          
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]             
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+● 2 ungespeicherte Änderungen                       [ Verwerfen ]  [ speichern ]

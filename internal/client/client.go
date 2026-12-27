@@ -116,7 +116,7 @@ func (c *Client) Call(ctx context.Context, command string, args, result any) err
 		limit = control.StationMaxQuestion(control.StationRolePropose, command)
 	}
 	writeErr := control.WriteFrame(c.conn, req, limit)
-	raw, err := control.ReadFrame(c.br, control.MaxResponseBytes)
+	raw, err := control.ReadFrame(c.br, control.MaxStacksResponseBytes)
 	if err != nil {
 		if writeErr != nil {
 			return fmt.Errorf("send the request: %w", writeErr)

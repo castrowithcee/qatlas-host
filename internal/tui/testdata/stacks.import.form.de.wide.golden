@@ -1,24 +1,24 @@
-◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                                                   
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                                                             Aktionen • Hilfe 
   Einen Stack importieren                                                                                               
                                                                                                                         
-Hier wird ein Stack aus dem Archiv eingerichtet, das 'Export' auf einem anderen Host geschrieben hat. qhost liest zuerst
-das ganze Archiv und zeigt dir, was der Import tun würde. Vor deiner Bestätigung ändert sich nichts.                    
+Hier wird ein Stack aus dem Archiv eingerichtet, das 'Export' auf einem anderen Host geschrieben hat. Qatlas Host liest 
+zuerst das ganze Archiv und zeigt dir, was der Import tun würde. Vor deiner Bestätigung ändert sich nichts.             
                                                                                                                         
-             ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Datei      ║ _                                                                                                       ║
-             ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+             ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Datei      ║ _                                                                                                      ║ 
+             ╚════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
              Absoluter Pfad des Archivs, einer Datei, die auf .tar.age endet.                                           
-             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Passphrase │ leer                                                                                                    │
-             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Ordner     │ leer                                                                                                    │
-             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Passphrase │ leer                                                                                                   │ 
+             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Ordner     │ leer                                                                                                   │ 
+             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                tab Nächstes Feld  shift+tab Voriges Feld
+● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]

@@ -17,11 +17,11 @@ func TestHostChannelsFileOfANewerFormatIsAFindingWithoutARepair(t *testing.T) {
 
 	f.write(channelsFile, []byte(`{"schema":99,"channels":[]}`), 0o600)
 	got := f.want("host-stored.var-lib-qhost-notify-channels-json", kit.SeverityError)
-	if got.Subject != channelsFile || !strings.Contains(got.Cause, "format number 99") || !strings.Contains(got.Cause, "reads 14") {
+	if got.Subject != channelsFile || !strings.Contains(got.Cause, "format number 99") || !strings.Contains(got.Cause, "reads 18") {
 		t.Errorf("finding %+v", got)
 	}
 	// The action that sets a state file aside does not reach the state directory of the host service.
-	if got.Repair != nil || strings.Contains(got.NextStep, "--fix") {
+	if got.Repair != nil || strings.Contains(got.NextStep, "qhost doctor host-stored") {
 		t.Errorf("finding offers a repair: %+v", got)
 	}
 }

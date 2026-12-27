@@ -16,7 +16,7 @@ import (
 )
 
 // The findings view of the doctor comes from the kit. It covers the area it was opened from, as a container log
-// does, and any change of the area closes it. A repair runs as the public command `qhost doctor --fix`, through
+// does, and any change of the area closes it. A repair runs as the public command `qhost doctor`, through
 // sudo without root; the view asks for the confirmation first.
 
 // DoctorRun runs the checks of the doctor: all of them, or only those named by ID.
@@ -69,19 +69,22 @@ func (m *Model) doctorShown() bool { return m.dv.open && m.area == m.dv.area }
 func (m *Model) doctorConfirming() bool { return m.doctorShown() && m.dv.view.Confirming() }
 
 // coverInput is the input focus of a view that covers the area: a container log, the findings or a form of the
-// Backups or the Security area, and of the pages with an input of their own.
+// Backups, the Security or the Control area, and of the pages with an input of their own.
 func (m *Model) coverInput() (kittui.InputFocus, bool) {
+	if m.msgs.window != nil {
+		return kittui.InputNavigation, true
+	}
 	switch {
 	case m.doctorShown():
 		return m.dv.view.Input(), true
 	case m.clogShown():
 		return m.clog.view.Input(), true
+	case (m.area == areaBackups || m.area == areaSecurity || m.area == areaControl) && m.set.form != nil:
+		return m.formInput(), true
 	case m.area == areaControl:
 		return m.ctl.Input(), true
 	case m.area == areaChanges:
 		return m.changesPageInput(), true
-	case (m.area == areaBackups || m.area == areaSecurity) && m.set.form != nil:
-		return m.formInput(), true
 	}
 	return kittui.InputNavigation, false
 }
@@ -101,7 +104,7 @@ func (m *Model) coverPane(width, height int) (string, bool) {
 // match it. An open form asks first whether to discard its changes, as leaving the area does.
 func (m *Model) openDoctor(filter string) tea.Cmd {
 	if m.dv.check == nil {
-		m.warn(m.text.Lookup(textDoctorNone))
+		m.info(m.text.Lookup(textDoctorNone))
 		return nil
 	}
 	if m.formShown() {
@@ -110,7 +113,7 @@ func (m *Model) openDoctor(filter string) tea.Cmd {
 	view, err := kitview.New(kitview.Spec{Keys: kitview.Keys{List: listKeys(), Recheck: actReload,
 		Repair: kitview.ActionRepair, Confirm: actYes, Cancel: actNo}, Check: m.dv.check, Repair: m.repairFinding}, m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.dv.view, m.dv.open, m.dv.area = view, true, m.area
@@ -168,7 +171,6 @@ func (m *Model) doctorKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	if !m.doctorShown() || m.modal != nil {
 		return nil, false
 	}
-	m.notice, m.result, m.keep = "", "", ""
 	if cmd, handled := m.helpKey(msg); handled {
 		return cmd, true
 	}
@@ -232,30 +234,7 @@ func (m *Model) doctorPane(width, height int) string {
 	return view
 }
 
-// doctorScreen draws the question of a repair over screen where it fits, else in the workspace with its keys in
-// the footer.
-func (m *Model) doctorScreen(screen string) (string, []kittui.Target) {
-	v := m.dv.view
-	spec := m.frameSpec()
-	room := m.frame().Workspace(spec)
-	if over, ts, ok := v.ModalOverlay(m.styles, screen, m.width, m.height, room); ok {
-		return over, ts
-	}
-	spec.Footer, spec.Input, spec.Position, spec.Back = v.Hints(), kittui.InputNavigation, "", nil
-	room = m.frame().Workspace(spec)
-	body, targets := v.ModalView(m.styles, room.Width, room.Height)
-	spec.Workspace = body
-	view, frame := m.frame().Render(m.styles, spec)
-	targets = kittui.OffsetTargets(targets, room.X, room.Y)
-	for _, t := range frame {
-		if t.Rect.Y >= room.Y+room.Height {
-			targets = append(targets, t)
-		}
-	}
-	return view, targets
-}
-
-// repairFinding is the executor of the view: it runs `qhost doctor --fix <finding>` as root, through sudo
+// repairFinding is the executor of the view: it runs `qhost doctor <finding> --confirm` as root, through sudo
 // without root. It is called off the event loop, after the person confirmed the plan. The exit code 3 only
 // says that findings of the severity error remain, which the view shows by checking again.
 func (m *Model) repairFinding(ctx context.Context, f kitdoctor.Finding) error {
@@ -269,7 +248,7 @@ func (m *Model) repairFinding(ctx context.Context, f kitdoctor.Finding) error {
 			return ctx.Err()
 		}
 	}
-	args := []string{"doctor", "--fix", f.ID, "--confirm", "--yes", "--output", "json"}
+	args := []string{"doctor", f.ID, "--confirm", "--output", "json"}
 	cmd, err := m.root.build(HostRequest{Args: args, EmptyInput: true})
 	if err == nil && cmd == nil {
 		err = errNoRunner

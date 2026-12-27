@@ -23,10 +23,8 @@ var keptKeysTexts = map[kittui.TextID][2]string{
 	textBkKeptSome: {"kept by %s, open for %s", "verwahrt von %s, offen für %s"},
 	textBkKeptNone: {"no station keeps it", "keine Leitstelle verwahrt ihn"},
 	textBkKeepKeysHint: {
-		"A control station that keeps the backup keys of this host has no copy of some keys yet. Keep them now to make the copies: " +
-			"each key is encrypted on this host so that only that station can read it.",
-		"Eine Leitstelle, die die Backup-Schlüssel dieses Hosts verwahrt, hat von manchen Schlüsseln noch keine Kopie. " +
-			"Verwahre sie jetzt, um die Kopien anzulegen: Jeder Schlüssel wird auf diesem Host so verschlüsselt, dass nur diese Leitstelle ihn lesen kann.",
+		"Some control stations have no copy of a backup key yet.",
+		"Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.",
 	},
 	textBkKeepKeysNothing: {"Every station that keeps the backup keys has a copy of each key.", "Jede Leitstelle, die die Backup-Schlüssel verwahrt, hat von jedem Schlüssel eine Kopie."},
 	textKeyBkKeepKeys:     {"keep keys", "Schlüssel verwahren"},

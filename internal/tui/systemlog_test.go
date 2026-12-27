@@ -118,7 +118,7 @@ func TestLogExplainsAHostServiceThatCannotBeReached(t *testing.T) {
 		want string
 	}{
 		"not running": {client.ErrNotRunning, "The host service is not running. Start it with sudo systemctl start qhost."},
-		"no access":   {control.ErrNotAdmin(), "qhost is reserved for administrators (sudo)."},
+		"no access":   {control.ErrNotAdmin(), "Qatlas Host is reserved for administrators (sudo)."},
 	} {
 		m, _ := systemModel(t, i18n.English, wideWidth, 40)
 		m.hostLog = &fakeHostLog{listErr: c.err, verErr: c.err}

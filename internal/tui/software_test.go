@@ -4,10 +4,13 @@ import (
 	"context"
 	"crypto/rand"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -174,7 +177,7 @@ func TestSoftwareInstallsThroughTheFormAndHostApply(t *testing.T) {
 	markRecipe(t, m, recipes.TestRecipeName)
 	send(m, "I")
 	contains(t, m, "Settings of Test tool", "Greeting", "Mode", "Token")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Install Test tool?", "greeting=hello", "mode=quiet", "/etc/default/qhost-test-tool"} {
 		if !strings.Contains(screen, want) {
@@ -190,7 +193,7 @@ func TestSoftwareHandsASecretToTheVaultOnStandardInputOnly(t *testing.T) {
 	m, f := softwareModel(t, i18n.English, wideWidth, 40)
 	m.sw.open = recipes.TestStackRecipeName
 	secret := rand.Text() // made at run time, so no test holds a value that looks like a real token
-	send(m, seq(keys("e", "tab", "tab"), typed(secret), keys("f2"))...)
+	send(m, seq(keys("e", "tab", "tab"), typed(secret), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Apply the new settings of Test stack?", "The secret settings token go to the vault"} {
 		if !strings.Contains(screen, want) {
@@ -217,13 +220,13 @@ func TestSoftwareTakesOverAndRemovesWithoutAForm(t *testing.T) {
 	m, f := softwareModel(t, i18n.German, wideWidth, 40)
 	markRecipe(t, m, "demo-editor")
 	send(m, "o")
-	contains(t, m, "Demo-Editor an qhost übergeben?")
+	contains(t, m, "Demo-Editor an Qatlas Host übergeben?")
 	send(m, "y")
 	requestWith(t, f, "host", "apply", "--confirm", "--output", "json", "--", hostchange.ActionRecipeTakeOver, "demo-editor")
 	send(m, "esc")
 	markRecipe(t, m, "demo-viewer")
 	send(m, "d")
-	contains(t, m, "Demo-Betrachter entfernen?", "Entfernt wird nur, was qhost installiert hat")
+	contains(t, m, "Demo-Betrachter entfernen?", "Entfernt wird nur, was Qatlas Host installiert hat")
 	send(m, "y")
 	requestWith(t, f, "host", "apply", "--confirm", "--output", "json", "--", hostchange.ActionRecipeRemove, "demo-viewer")
 }
@@ -231,7 +234,7 @@ func TestSoftwareTakesOverAndRemovesWithoutAForm(t *testing.T) {
 func TestSoftwareRefusesABadValueInTheForm(t *testing.T) {
 	m, f := softwareModel(t, i18n.English, wideWidth, 40)
 	m.sw.open = recipes.TestStackRecipeName
-	send(m, seq(keys("e", "tab"), typed(" words"), keys("f2"))...)
+	send(m, seq(keys("e", "tab"), typed(" words"), keys("ctrl+s"))...)
 	if m.modal != nil || m.set.form == nil {
 		t.Fatalf("the form did not stay open with its problem:\n%s", m.render())
 	}
@@ -268,5 +271,76 @@ func TestGoldenSoftware(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+// The view of a recipe or a collection that is longer than the terminal is reachable to its last line.
+func TestALongSoftwareViewScrollsToItsEnd(t *testing.T) {
+	open := func(t *testing.T, height int) *Model {
+		m, _ := softwareModel(t, i18n.English, 80, height)
+		row := slices.IndexFunc(m.sw.found.rows, func(r recipeRow) bool { return r.rec.Name == recipes.TestStackRecipeName })
+		rec := &m.sw.found.rows[row].rec
+		for i := range 12 {
+			rec.Settings = append(rec.Settings, recipe.Setting{Key: fmt.Sprintf("extra-%d", i),
+				Label: recipe.Text{EN: fmt.Sprintf("Extra setting %d", i), DE: "Weitere Einstellung"}})
+		}
+		markRecipe(t, m, recipes.TestStackRecipeName)
+		send(m, "enter")
+		return m
+	}
+	const last = "Extra setting 11"
+	top := func(m *Model) string { return strings.Split(m.softwareView(80, 10), "\n")[0] }
+
+	m := open(t, 24)
+	screen := m.render()
+	if strings.Contains(screen, last) || m.scrollNote == "" || !strings.Contains(screen, m.scrollNote) {
+		t.Fatalf("the screen does not say that more follows (note %q):\n%s", m.scrollNote, screen)
+	}
+	start := top(m)
+	send(m, "end")
+	contains(t, m, last)
+	send(m, "home")
+	for range m.sw.view.total {
+		send(m, "down")
+	}
+	contains(t, m, last)
+	if m.focus() != kittui.ZoneRows {
+		t.Fatalf("scrolling moved the focus to %v", m.focus())
+	}
+	send(m, "home", "up")
+	if m.focus() == kittui.ZoneRows || top(m) != start {
+		t.Errorf("up on the first line does not lead out of the view: focus %v", m.focus())
+	}
+
+	m = open(t, 24)
+	m.mouseOn = true
+	m.render()
+	for range m.sw.view.total {
+		wheelAt(m, 10, 10, tea.MouseWheelDown)
+	}
+	contains(t, m, last)
+	wheelAt(m, 10, 10, tea.MouseWheelUp)
+	if m.sw.view.top == m.sw.view.total-m.sw.view.rows {
+		t.Error("the wheel does not scroll up")
+	}
+
+	m = open(t, 60)
+	contains(t, m, last)
+	if m.scrollNote != "" {
+		t.Errorf("a view that fits shows the position %q", m.scrollNote)
+	}
+}
+
+func TestALongCollectionViewScrollsToItsEnd(t *testing.T) {
+	m, _ := collectionModel(t, i18n.German, 60, 14, fakePackages{}, recipe.NewState())
+	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
+	send(m, "enter")
+	before := m.render()
+	if m.scrollNote == "" {
+		t.Fatalf("the screen does not say that more follows:\n%s", before)
+	}
+	send(m, "end")
+	if after := m.render(); after == before || m.sw.view.top != m.sw.view.total-m.sw.view.rows {
+		t.Fatalf("the collection does not scroll: %+v\n%s", m.sw.view, after)
 	}
 }

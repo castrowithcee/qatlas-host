@@ -45,7 +45,7 @@ func addrModel(t *testing.T, lang i18n.Lang, r netshow.Report) (*Model, *fakeRoo
 func TestAddressesTabShowsInterfacesDomainsAndTheirChecks(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
 	s := flat(m.render())
-	for _, w := range []string{"eth0 (up): 192.0.2.10/24, 2001:db8::10/64", "everything else goes via 192.0.2.1 on eth0", "not asked",
+	for _, w := range []string{"eth0 (up): 192.0.2.10/24, 2001:db8::10/64", "everything else goes via 192.0.2.1 on eth0", "does not ask for the public address",
 		"app.example.org", "points here", "valid until 2030-03-02", "blog.example.org", "by hand", "points elsewhere", "none served", "add domain", "ask public address"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
@@ -73,7 +73,7 @@ func TestAddressesTabNamesTheServiceWhenTheLookupIsOn(t *testing.T) {
 
 func TestAddressesTabKeepsTheLastReportOnAFailedRead(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
-	netShowMsg{gen: m.ts.nw.gen, err: errors.New("boom")}.applyTo(m)
+	netShowMsg{gen: m.ts.nw.gen, err: errors.New("boom")}.step(m)
 	if s := flat(m.render()); !strings.Contains(s, "app.example.org") || !strings.Contains(s, "could not be read just now") {
 		t.Errorf("stale:\n%s", s)
 	}
@@ -86,7 +86,7 @@ func TestAddDomainAsksWithTheActionAndNothingElse(t *testing.T) {
 		t.Fatal(err)
 	}
 	m.hostReg = reg
-	send(m, seq(keys("n"), typed("Shop.Example.org"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("Shop.Example.org"), keys("ctrl+s"))...)
 	s := flat(m.render())
 	if m.modal == nil || !strings.Contains(s, "Add shop.example.org") || !strings.Contains(s, "file-write /etc/qhost/network.json") {
 		t.Fatalf("no question:\n%s", s)
@@ -99,7 +99,7 @@ func TestAddDomainAsksWithTheActionAndNothingElse(t *testing.T) {
 
 func TestAddDomainRefusesWhatIsNoDomainAtTheField(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
-	send(m, seq(keys("n"), typed("192.0.2.4"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("192.0.2.4"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "an IP address is not a domain") {
 		t.Fatalf("not refused:\n%s", s)
 	}
@@ -151,5 +151,33 @@ func TestOverviewNamesADomainThatIsNotAsItShouldBe(t *testing.T) {
 	}
 	if strings.Contains(s, "app.example.org") {
 		t.Errorf("the overview names a domain that is fine:\n%s", s)
+	}
+}
+
+func TestAddressesTabShowsTheDomainsBeforeTheirChecksEnd(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 45)
+	reads := 0
+	named := demoNetReport()
+	for i := range named.Domains {
+		named.Domains[i].DNS, named.Domains[i].Cert = "", ""
+	}
+	m.ts.nw.src = func(context.Context) (netshow.Report, error) { reads++; return named, nil }
+	m.ts.nw.check = func(context.Context, netshow.Report) netshow.Report { return demoNetReport() }
+	m.ts.nw.page = netAddresses
+	cmd := m.enter(areaNetwork)
+	_, checks := m.Update(cmd())
+	contains(t, m, "eth0 (up)", "app.example.org", "being checked")
+	if len(m.ts.nw.rep.Deviations(netNow)) != 0 {
+		t.Error("a domain counts as deviating before its check")
+	}
+	// Another visit waits for the checks under way, and a change in between is read after them.
+	if m.enter(areaNetwork) != nil {
+		t.Error("a second read began beside the first")
+	}
+	m.netShowDone(true)
+	drain(m, checks)
+	contains(t, m, "app.example.org", "points here")
+	if reads != 2 || m.ts.nw.reading {
+		t.Errorf("%d reads, reading %v", reads, m.ts.nw.reading)
 	}
 }

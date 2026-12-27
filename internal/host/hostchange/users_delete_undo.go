@@ -43,8 +43,10 @@ func (u userActions) inverseDelete(prev json.RawMessage) (Plan, error) {
 		sentence += ", in " + groupWords(st.Groups)
 	}
 	useradd = append(useradd, "-d", st.Home, "-M", "-s", st.Shell, "-c", st.GECOS, st.Name)
+	if !st.Created {
+		cmds = append(cmds, Command{Argv: useradd})
+	}
 	cmds = append(cmds,
-		Command{Argv: useradd},
 		Command{Argv: []string{"chpasswd", "-e"}, Secret: []byte(st.Name + ":" + st.Hash + "\n"), SecretLabel: previousHashLabel},
 		Command{Argv: []string{"chage", "-d", dayArg(st.Lastchg), "-m", dayArg(st.Min), "-M", dayArg(st.Max),
 			"-W", dayArg(st.Warn), "-I", dayArg(st.Inactive), "-E", dayArg(st.Expire), st.Name}},
@@ -55,41 +57,8 @@ func (u userActions) inverseDelete(prev json.RawMessage) (Plan, error) {
 		Commands: cmds,
 		Redact:   [][]byte{[]byte(st.Hash)},
 		Capture: func(context.Context) (json.RawMessage, error) {
-			if _, err := u.account(st.Name); err == nil {
-				return nil, Refusef("a user %s exists again; it is not created a second time", st.Name)
-			} else if !errors.Is(err, hostadmin.ErrNotFound) {
+			if err := u.refuseDeleteBack(st); err != nil {
 				return nil, err
-			}
-			users, err := accountRows(u.h.Accounts.PasswdPath)
-			if err != nil {
-				return nil, err
-			}
-			for _, f := range users {
-				if len(f) >= 3 && f[2] == strconv.Itoa(st.UID) {
-					return nil, Refusef("UID %d belongs to %s now; %s is not created again", st.UID, f[0], st.Name)
-				}
-			}
-			groups, err := u.groupRows()
-			if err != nil {
-				return nil, err
-			}
-			g, ok := findGroup(groups, st.Group)
-			switch {
-			case st.OwnGroup && ok:
-				return nil, Refusef("a group %s exists again; %s is not created again", st.Group, st.Name)
-			case st.OwnGroup:
-				if i := slices.IndexFunc(groups, func(g groupRow) bool { return g.gid == st.GID }); i >= 0 {
-					return nil, Refusef("GID %d belongs to the group %s now; %s is not created again", st.GID, groups[i].name, st.Name)
-				}
-			case !ok:
-				return nil, Refusef("there is no group %s any more; %s is not created again", st.Group, st.Name)
-			case g.gid != st.GID:
-				return nil, Refusef("the group %s now has GID %d instead of %d; %s is not created again", st.Group, g.gid, st.GID, st.Name)
-			}
-			for _, name := range st.Groups {
-				if _, ok := findGroup(groups, name); !ok {
-					return nil, Refusef("there is no group %s any more; %s is not created again", name, st.Name)
-				}
 			}
 			return json.Marshal(map[string]any{"name": st.Name, "uid": st.UID})
 		},
@@ -121,4 +90,52 @@ func (u userActions) inverseDelete(prev json.RawMessage) (Plan, error) {
 			return nil
 		},
 	}, nil
+}
+
+// refuseDeleteBack refuses to create the account of st again where its name, its UID or its groups are not free or not as
+// they were.
+func (u userActions) refuseDeleteBack(st deleteState) error {
+	if _, err := u.account(st.Name); err == nil && st.Created {
+		return nil
+	} else if err == nil {
+		return Refusef("a user %s exists again; it is not created a second time", st.Name)
+	} else if !errors.Is(err, hostadmin.ErrNotFound) {
+		return err
+	}
+	users, err := accountRows(u.h.Accounts.PasswdPath)
+	if err != nil {
+		return err
+	}
+	for _, f := range users {
+		if len(f) >= 3 && f[2] == strconv.Itoa(st.UID) {
+			return Refusef("UID %d belongs to %s now; %s is not created again", st.UID, f[0], st.Name)
+		}
+	}
+	return u.refuseGroupsBack(st)
+}
+
+func (u userActions) refuseGroupsBack(st deleteState) error {
+	groups, err := u.groupRows()
+	if err != nil {
+		return err
+	}
+	g, ok := findGroup(groups, st.Group)
+	switch {
+	case st.OwnGroup && ok:
+		return Refusef("a group %s exists again; %s is not created again", st.Group, st.Name)
+	case st.OwnGroup:
+		if i := slices.IndexFunc(groups, func(g groupRow) bool { return g.gid == st.GID }); i >= 0 {
+			return Refusef("GID %d belongs to the group %s now; %s is not created again", st.GID, groups[i].name, st.Name)
+		}
+	case !ok:
+		return Refusef("there is no group %s any more; %s is not created again", st.Group, st.Name)
+	case g.gid != st.GID:
+		return Refusef("the group %s now has GID %d instead of %d; %s is not created again", st.Group, g.gid, st.GID, st.Name)
+	}
+	for _, name := range st.Groups {
+		if _, ok := findGroup(groups, name); !ok {
+			return Refusef("there is no group %s any more; %s is not created again", name, st.Name)
+		}
+	}
+	return nil
 }

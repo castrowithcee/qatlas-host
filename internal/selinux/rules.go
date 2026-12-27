@@ -1,14 +1,18 @@
 package selinux
 
 import (
+	"bufio"
+	"bytes"
 	"errors"
 	"io/fs"
+	"os"
 	"path"
 	"path/filepath"
 	"regexp"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 )
 
 // Rule is a permanent file-context rule and the tree it labels.
@@ -33,10 +37,15 @@ func TreeRule(p, typ, need string) Rule {
 
 // PathRules are the rules for the paths of qhost itself. The services run unconfined (unconfined_service_t),
 // because systemd starts the program with its default type bin_t, and the administrator runs it unconfined too, so
-// the default types of every other path serve them. Only sshd is confined: it reads the key files of the accounts of
+// the default types of every other path serve them. The exceptions are confined readers: the reverse proxy
+// (ProxyRules) and sshd, which reads the key files of the accounts of
 // the control stations, whose homes lie in /var/lib, and the policy lets it read keys only under the type of an SSH
 // folder in a home, as the policy itself sets for other accounts with a home in /var/lib.
-var PathRules = stationRules()
+var PathRules = append(stationRules(), ProxyRules...)
+
+// ProxyRules are the rule for the folder of the socket through which the reverse proxy reads the labels of the
+// stacks: its container is confined and may use the folder and the socket made in it only under container_file_t.
+var ProxyRules = []Rule{TreeRule(traefikfilter.Dir, containerType, "the reverse proxy reads the containers over the socket there")}
 
 func stationRules() []Rule {
 	var out []Rule
@@ -88,6 +97,7 @@ func (h Host) Check(rules []Rule) (Mode, []Problem, error) {
 	}
 	var out []Problem
 	for _, r := range rules {
+		r = h.canonical(r)
 		wrong, err := h.wrongLabels(r)
 		if err != nil {
 			return mode, nil, err
@@ -97,6 +107,55 @@ func (h Host) Check(rules []Rule) (Mode, []Problem, error) {
 		}
 	}
 	return mode, out, nil
+}
+
+// canonical returns r with its pattern written as semanage takes it: where the policy treats a folder as another
+// one, as /run as /var/run on RHEL 9 and the other way round on RHEL 10, only the other one may stand in a rule.
+// The tree stays at Path, where restorecon and the labels are read the same way.
+func (h Host) canonical(r Rule) Rule {
+	policy, err := h.policy()
+	if err != nil {
+		return r
+	}
+	data, err := os.ReadFile(h.path("/etc/selinux/" + policy + "/contexts/files/file_contexts.subs_dist"))
+	if err != nil {
+		return r
+	}
+	sc := bufio.NewScanner(bytes.NewReader(data))
+	for sc.Scan() {
+		f := strings.Fields(sc.Text())
+		if len(f) != 2 || strings.HasPrefix(f[0], "#") {
+			continue
+		}
+		rest, ok := strings.CutPrefix(r.Path, f[0])
+		if !ok || rest != "" && rest[0] != '/' {
+			continue
+		}
+		if tail, ok := strings.CutPrefix(r.Pattern, regexp.QuoteMeta(r.Path)); ok {
+			r.Pattern = regexp.QuoteMeta(f[1]+rest) + tail
+		}
+		return r
+	}
+	return r
+}
+
+// PlanDrop returns the commands that take away those of the rules the host has, where SELinux is active.
+func (h Host) PlanDrop(rules []Rule) (Plan, error) {
+	mode, err := h.Mode()
+	if err != nil || !mode.Active() {
+		return Plan{}, err
+	}
+	local, err := h.localTypes()
+	if err != nil {
+		return Plan{}, err
+	}
+	var plan Plan
+	for _, r := range rules {
+		if local[h.canonical(r).Pattern] != "" {
+			plan = plan.Then(h.Drop(r))
+		}
+	}
+	return plan, nil
 }
 
 // wrongLabels walks the tree of the rule without following links; a tree that does not exist has none.

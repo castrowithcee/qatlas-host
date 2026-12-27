@@ -49,26 +49,35 @@ func useAutoRegistry(t *testing.T, m *Model) {
 	m.hostReg = r
 }
 
-func TestAutoUpdatesShowWhatWasFoundAndTheTimeOfThePlace(t *testing.T) {
+func TestAutoUpdatesSayInOneLineWhatWasFoundAndTheFormSaysItAll(t *testing.T) {
 	for name, tc := range map[string]struct {
-		auto pkgmgr.AutoUpdates
-		want []string
+		auto       pkgmgr.AutoUpdates
+		page, form []string
 	}{
-		"set up by qhost": {demoAutoOwn(true), []string{"Set up by qhost. They install all updates", "restarts by itself",
-			"start sun at 05:00 (UTC)", "\"Updates of the host\""}},
-		"there without qhost": {demoAutoForeign(), []string{"Already running here without qhost", "unattended-upgrades",
-			"Set before qhost: the daily run is switched on", "Once set up, they start sun at 05:00"}},
-		"not installed": {demoAutoMissing(), []string{"Not set up. The system's service for them, unattended-upgrades, is not installed"}},
+		"set up by Qatlas Host": {demoAutoOwn(true), []string{"set up by Qatlas Host: all updates, on Sunday at 05:00 (UTC), with restart."},
+			[]string{"restarts by itself", "They start on Sunday at 05:00 (UTC)", "\"Updates of the host\""}},
+		"there without Qatlas Host": {demoAutoForeign(), []string{"run without Qatlas Host, through unattended-upgrades."},
+			[]string{"Already running here without Qatlas Host", "Set before Qatlas Host: the daily run is switched on",
+				"Once set up, they start on Sunday at 05:00"}},
+		"not installed": {demoAutoMissing(), []string{"Automatic updates are not set up."},
+			[]string{"The system's service for them, unattended-upgrades, is not installed"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			m, _ := systemModel(t, i18n.English, wideWidth, 40)
 			m.autoSrc = autoSource(tc.auto, nil)
 			toUpdatesPage(t, m, demoUpdates(), nil)
-			screen := flat(m.render())
-			for _, want := range tc.want {
-				if !strings.Contains(screen, want) {
-					t.Errorf("the page lacks %q:\n%s", want, screen)
+			page := flat(m.render())
+			send(m, "e")
+			form := flat(m.render())
+			for i, screen := range []string{page, form} {
+				for _, want := range [][]string{tc.page, tc.form}[i] {
+					if !strings.Contains(screen, want) {
+						t.Errorf("screen %d lacks %q:\n%s", i, want, screen)
+					}
 				}
+			}
+			if strings.Contains(page, "Set before") || strings.Contains(page, "of the schedule") {
+				t.Errorf("the page says what belongs in the form:\n%s", page)
 			}
 		})
 	}
@@ -80,13 +89,14 @@ func TestAutoUpdatesAskInPlainWordsAndRunTheSetup(t *testing.T) {
 	m.autoSrc = autoSource(demoAutoMissing(), nil)
 	useAutoRegistry(t, m)
 	toUpdatesPage(t, m, demoUpdates(), nil)
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	if m.modal == nil {
 		t.Fatalf("no confirmation:\n%s", m.render())
 	}
-	screen := flat(m.render())
+	tall(m)
+	screen := shown(m)
 	for _, want := range []string{"Set up automatic updates: security updates only,",
-		"They start sun at 05:00 (UTC)", "qhost writes three files of its own", "52qhost-unattended-upgrades", "The package unattended-upgrades is not installed. It is installed now"} {
+		"They start on Sunday at 05:00 (UTC)", "Qatlas Host writes three files of its own", "52qhost-unattended-upgrades", "The package unattended-upgrades is not installed. It is installed now"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the confirmation lacks %q:\n%s", want, screen)
 		}
@@ -107,7 +117,7 @@ func TestAutoUpdatesPassInstallOnlyWhenThePackageIsMissing(t *testing.T) {
 	m.autoSrc = autoSource(demoAutoForeign(), nil)
 	useAutoRegistry(t, m)
 	toUpdatesPage(t, m, demoUpdates(), nil)
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	if screen := flat(m.render()); !strings.Contains(screen, "unattended-upgrades is already in use here. It stays in use") ||
 		strings.Contains(screen, "is installed now") {
 		t.Errorf("the takeover is not told apart from an installation:\n%s", screen)
@@ -124,7 +134,7 @@ func TestAutoUpdatesRestartIsOffByDefaultAndAsksWithItsConsequences(t *testing.T
 	m.autoSrc = autoSource(demoAutoForeign(), nil)
 	useAutoRegistry(t, m)
 	toUpdatesPage(t, m, demoUpdates(), nil)
-	send(m, "e", "down", "right", "f2")
+	send(m, "e", "down", "pick:next", "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"restart when an update needs one?", "stops all services and all stacks",
 		"window of the deployment"} {
@@ -179,7 +189,7 @@ func TestGoldenSystemAutoUpdatesConfirm(t *testing.T) {
 		m.autoSrc = autoSource(demoAutoMissing(), nil)
 		useAutoRegistry(t, m)
 		toUpdatesPage(t, m, demoUpdates(), nil)
-		send(m, "e", "down", "right", "f2")
+		send(m, "e", "down", "pick:next", "ctrl+s")
 	})
 }
 

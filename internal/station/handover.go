@@ -183,6 +183,33 @@ func peerName(p pairings.Pairing) string {
 	return "another host of this control station"
 }
 
+// What a question that begins a handover is called in an error.
+const (
+	openingWhat = "the question for a new handover"
+	exportWhat  = "the proposal of the export"
+)
+
+// open has the target begin a handover of stack, whose id h names from then on. Nothing happens on the source.
+func (h *handover) open(stack string) (control.StationHandover, error) {
+	got, err := h.ask(control.HandoverTarget, control.StationHandoverOpenCommand,
+		control.StationHandoverOpenArgs{Stack: stack, Engine: h.args.TargetEngine, SourceName: peerName(h.source)})
+	if err == nil {
+		h.args.ID = got.ID
+	}
+	return got, err
+}
+
+// export proposes the export of stack to the source, for the key recipient of the target. It can be repeated: for the id
+// of h the source never has more than one proposal.
+func (h *handover) export(stack, recipient string) error {
+	call := control.StationHandoverExportArgs{ID: h.args.ID, Stack: stack, Engine: h.args.SourceEngine, Recipient: recipient, TargetName: peerName(h.target)}
+	_, err := h.ask(control.HandoverSource, control.StationHandoverExportCommand, call)
+	if unclear(err) { // the same question again answers how it stands
+		_, err = h.ask(control.HandoverSource, control.StationHandoverExportCommand, call)
+	}
+	return err
+}
+
 // StartHandover begins the handover of a stack and proposes the export to its host. Nothing changes on either host until an
 // administrator of the source approves. An answer that names the id comes even when it is not clear whether the source
 // took the proposal.
@@ -195,28 +222,22 @@ func (s *Station) StartHandover(a control.ControlHandoverStartArgs, named func(i
 	if err != nil {
 		return none, err
 	}
-	open, err := h.ask(control.HandoverTarget, control.StationHandoverOpenCommand,
-		control.StationHandoverOpenArgs{Stack: a.Stack, Engine: h.args.TargetEngine, SourceName: peerName(h.source)})
+	open, err := h.open(a.Stack)
 	if err != nil {
-		return none, h.wording(control.HandoverTarget, err, "the question for a new handover")
+		return none, h.wording(control.HandoverTarget, err, openingWhat)
 	}
-	h.args.ID = open.ID
-	export := control.StationHandoverExportArgs{ID: open.ID, Stack: a.Stack, Engine: h.args.SourceEngine, Recipient: open.Recipient, TargetName: peerName(h.target)}
-	_, err = h.ask(control.HandoverSource, control.StationHandoverExportCommand, export)
-	if unclear(err) { // the same question again answers how it stands
-		_, err = h.ask(control.HandoverSource, control.StationHandoverExportCommand, export)
-	}
+	err = h.export(a.Stack, open.Recipient)
 	if err != nil && !unclear(err) {
 		// The source has nothing, so the target forgets its part. Else it expires there without an effect.
 		_, _ = h.ask(control.HandoverTarget, control.StationHandoverEndCommand, h.call(control.HandoverTarget))
-		return none, h.wording(control.HandoverSource, err, "the proposal of the export")
+		return none, h.wording(control.HandoverSource, err, exportWhat)
 	}
 	v, lookErr := h.look()
 	if lookErr != nil {
 		v.ControlHandover = control.ControlHandover{ID: open.ID, Next: control.HandoverNextRetry, Source: h.side(control.HandoverSource, control.StationHandover{}, err),
 			Target: h.side(control.HandoverTarget, open, nil)}
 	}
-	v.fail(h.wording(control.HandoverSource, err, "the proposal of the export"))
+	v.fail(h.wording(control.HandoverSource, err, exportWhat))
 	h.log("start", err)
 	return v.ControlHandover, nil
 }

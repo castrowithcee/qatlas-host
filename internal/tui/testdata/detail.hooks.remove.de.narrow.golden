@@ -1,8 +1,9 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -24,19 +25,19 @@
 │     Adds a dark theme.                               │
 │                                                      │
 │     - faster start                                   │
-│     - fixes the upload limit                         │
-│   1.4.3  2026-10-20                                  │
-│ ╔═ Webhook entfernen ══════════════════════════════╗ │
+│ ╔═ Webhook entfernen ══════════════════════════ × ═╗ │
 │ ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack   ║ │
-╰─║   entfernen?                                     ║─╯
-╭─║                                                  ║─╮
-│ ║ Seine Adresse wirkt nach spätestens zehn         ║ │
-│ ║ Sekunden nicht mehr. Das lässt sich nicht        ║ │
-╰─║ rückgängig machen.                               ║─╯
-╭─║                                                  ║─╮
-│ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
-│ ║ y ja, ausführen  n/esc/enter abbrechen           ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ║   entfernen?                                     ║ │
+│ ║                                                  ║ │
+╰─║ Seine Adresse wirkt nach spätestens zehn         ║─╯
+╭─║ Sekunden nicht mehr. Das lässt sich nicht        ║─╮
+│ ║ rückgängig machen.                               ║ │
+│ ║                                                  ║ │
+╰─║                 > abbrechen <  [!ja, ausführen ] ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ h-a1b2c3d0  2026-01-02 03:04                         │
+│ h-a1b2c3d1  -                                        │
+╰──────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
@@ -59,6 +60,5 @@
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────╮
-│ Deploy  geht                                         │
-│   Compose starts the stack from compose.yaml         │
-[ ? Hilfe ] [ k Aktionen ]                         58/74
+────────────────────────────────────────────────────────
+                                                   56/74

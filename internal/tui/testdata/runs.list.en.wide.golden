@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel run • service log • this stack • log • search • stack detail • menu • reload • quit • back       actions • help 
   STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                                                     
   ───────────────────────────────────────────────────────────────────────────────────────                               
 > web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b                               
@@ -10,5 +11,4 @@
   photo-album  10-29 03:10  rollback failed  poll     9s        20261029T031000Z-0000000a                               
   demo-stack   10-29 02:00  failed           poll     850ms     20261029T020000Z-00000010                               
   mail-relay   10-28 03:10  succeeded        poll     31s       20261028T031000Z-0000000e                               
-[ x cancel run ] [ l service log ] [ f this stack ] [ enter log ] [ / search ] [ a stack detail ] [ m menu ]            
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                         ↑/↓ choose  1/7
+  wiki         10-27 03:10  succeeded        manual   12s       20261027T031000Z-0000000f                               

@@ -146,7 +146,7 @@ func (m *Model) uptimeText(s int64) string {
 	return fmt.Sprintf("%dd%dh", s/86400, s%86400/3600)
 }
 
-// containerErrorText says in the message line why the container engine could not be read.
+// containerErrorText says in a message why the container engine could not be read.
 func (m *Model) containerErrorText(err error) string {
 	t := m.text
 	var remote *control.Error
@@ -206,9 +206,12 @@ func (m *Model) applyContainers(msg containersMsg) {
 	}
 	m.ct.loading, m.ct.inflight = false, nil
 	if msg.err != nil {
-		m.ct.err = msg.err
+		if m.ct.err = msg.err; m.ct.loaded {
+			m.hold(holdContainers, kittui.MessageError, m.containerErrorText(msg.err))
+		}
 		return
 	}
+	m.msgs.Settle(holdContainers)
 	if msg.health != nil {
 		m.ct.health = msg.health
 	}

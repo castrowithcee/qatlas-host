@@ -75,7 +75,7 @@ RUN apt-get update \
 # like the Debian archive so that apt and unattended-upgrades treat bookworm-security as security updates. e2e/lib
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
-# the regular suite only. So are the real packages restic and borgbackup of Debian, downloaded here with what borg needs
+# the regular suite only, as does a dummy make for the recipe make in the section argus. So are the real packages restic and borgbackup of Debian, downloaded here with what borg needs
 # beyond the image, for the recipes of restic and borg and the backup targets, which run them, and so are
 # wireguard-tools for the recipe wireguard and cron for the section restore-state. For restic and wireguard-tools the
 # build checks that their dependencies are in the image
@@ -105,7 +105,7 @@ RUN set -eu; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
-		"fzf 1.0 $repo/pool/updates" "micro 1.0 $repo/pool/updates"; do \
+		"fzf 1.0 $repo/pool/updates" "micro 1.0 $repo/pool/updates" "make 1.0 $repo/pool/updates"; do \
 		set -- $spec; \
 		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
 		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
@@ -122,6 +122,18 @@ RUN set -eu; \
 	printf '[Unit]\nDescription=e2e stand-in for tailscaled\n[Service]\nExecStart=/bin/sleep infinity\n[Install]\nWantedBy=multi-user.target\n' >"$pkg/lib/systemd/system/tailscaled.service"; \
 	dpkg-deb --build "$pkg" "$repo/pool/updates/tailscale_1.0_all.deb" >/dev/null; rm -rf "$pkg"; \
 	dpkg -i "$old"/*.deb >/dev/null; \
+	pkg=$(mktemp -d); mkdir -p "$pkg/DEBIAN" "$pkg/lib/systemd/system" "$pkg/etc/cron.d" /var/lib/qhost-e2e/traces; \
+	printf 'Package: e2e-packaged\nVersion: 1.0\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e package with a unit and a cron job\n' >"$pkg/DEBIAN/control"; \
+	printf '[Unit]\nDescription=e2e packaged\n[Service]\nType=oneshot\nExecStart=/bin/true\n' >"$pkg/lib/systemd/system/e2e-packaged.service"; \
+	printf '17 4 * * * root /bin/true\n' >"$pkg/etc/cron.d/e2e-packaged"; \
+	dpkg-deb --build "$pkg" /var/lib/qhost-e2e/traces/e2e-packaged.deb >/dev/null; rm -rf "$pkg"; \
+	for v in 1.0 2.0; do \
+		pkg=$(mktemp -d); mkdir -p "$pkg/DEBIAN" "$pkg/usr/bin"; \
+		printf 'Package: e2e-program\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e package with a program\n' "$v" >"$pkg/DEBIAN/control"; \
+		printf '#!/bin/sh\necho %s\n' "$v" >"$pkg/usr/bin/e2e-program"; chmod 0755 "$pkg/usr/bin/e2e-program"; \
+		(cd "$pkg" && md5sum usr/bin/e2e-program >DEBIAN/md5sums); \
+		dpkg-deb --build "$pkg" "/var/lib/qhost-e2e/traces/e2e-program_$v.deb" >/dev/null; rm -rf "$pkg"; \
+	done; \
 	cd "$repo"; \
 	for suite in security updates; do \
 		dist=dists/bookworm-$suite; \
@@ -204,7 +216,7 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
 # package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
-# package of the distribution, nor wireguard-tools, the real one; systemd-resolved, which it needs, is in the image. restic,
+# package of the distribution, nor make, another stand-in, for the section argus, nor wireguard-tools, the real one; systemd-resolved, which it needs, is in the image. restic,
 # borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see
 # below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
@@ -235,12 +247,29 @@ RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo" "mc 1.0 $repo"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo" "mc 1.0 $repo" "make 1.0 $repo"; do \
 		set -- $spec; \
 		printf 'Name: %s\nVersion: %s\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n' \
 			"$1" "$2" >"$top/p.spec"; \
 		rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
 		mv "$top/out/noarch/$1-$2-1.noarch.rpm" "$3/"; \
+	done; \
+	mkdir -p /var/lib/qhost-e2e/traces; \
+	printf '%s\n' 'Name: e2e-packaged' 'Version: 1.0' 'Release: 1' 'Summary: e2e package with a unit and a cron job' 'License: MIT' 'BuildArch: noarch' \
+		'%description' 'e2e package with a unit and a cron job' '%install' \
+		'mkdir -p %{buildroot}/usr/lib/systemd/system %{buildroot}/etc/cron.d' \
+		'printf "[Unit]\nDescription=e2e packaged\n[Service]\nType=oneshot\nExecStart=/bin/true\n" >%{buildroot}/usr/lib/systemd/system/e2e-packaged.service' \
+		'echo "17 4 * * * root /bin/true" >%{buildroot}/etc/cron.d/e2e-packaged' \
+		'%files' '/usr/lib/systemd/system/e2e-packaged.service' '/etc/cron.d/e2e-packaged' >"$top/p.spec"; \
+	rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
+	mv "$top"/out/noarch/e2e-packaged-*.rpm /var/lib/qhost-e2e/traces/e2e-packaged.rpm; \
+	for v in 1.0 2.0; do \
+		printf '%s\n' 'Name: e2e-program' "Version: $v" 'Release: 1' 'Summary: e2e package with a program' 'License: MIT' 'BuildArch: noarch' \
+			'%description' 'e2e package with a program' '%install' 'mkdir -p %{buildroot}/usr/bin' \
+			"printf '#!/bin/sh\\necho $v\\n' >%{buildroot}/usr/bin/e2e-program" \
+			'%files' '%attr(0755,root,root) /usr/bin/e2e-program' >"$top/p.spec"; \
+		rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
+		mv "$top/out/noarch/e2e-program-$v-1.noarch.rpm" "/var/lib/qhost-e2e/traces/e2e-program_$v.rpm"; \
 	done; \
 	rm -rf "$top"; \
 	rpm -i "$old"/*.rpm; \

@@ -23,15 +23,15 @@ type Client struct {
 	Socket, NetSocket string
 }
 
-// Run hands over the signed order of station as it is. An *Error or ErrNotSent means that nothing was run; with any
+// Run hands over the signed order of station as it is, with the text of the profile for an order about one. An *Error or ErrNotSent means that nothing was run; with any
 // other error it is unclear. The order goes to the runner its action belongs to, which checks that again.
-func (c Client) Run(ctx context.Context, station string, order []byte) (State, error) {
+func (c Client) Run(ctx context.Context, station string, order, profile []byte) (State, error) {
 	socket := cmp.Or(c.Socket, DefaultSocket)
 	if stationperms.NeedsNetwork(stationorder.ActionOf(order)) {
 		socket = cmp.Or(c.NetSocket, DefaultNetSocket)
 	}
 	var res State
-	err := call(ctx, socket, request{Task: TaskRun, Station: station, Order: order}, &res)
+	err := call(ctx, socket, request{Task: TaskRun, Station: station, Order: order, Profile: profile}, &res)
 	return res, err
 }
 
@@ -71,7 +71,7 @@ func (c Client) call(ctx context.Context, req request, result any) error {
 
 func call(ctx context.Context, socket string, req request, result any) error {
 	data, err := json.Marshal(req)
-	if err == nil && len(data) > maxRequest {
+	if err == nil && len(data) > req.limit() {
 		err = errors.New("the request is too large")
 	}
 	if err != nil {

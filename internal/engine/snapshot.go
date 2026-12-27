@@ -1,6 +1,9 @@
 package engine
 
-import "maps"
+import (
+	"maps"
+	"slices"
+)
 
 // Snapshot is the state plus what holds the run slot of each stack right now.
 type Snapshot struct {
@@ -13,6 +16,8 @@ type Snapshot struct {
 	// Claims counts, per stack, the starts and ends of work under the run slot that is no run (an action, a
 	// backup). A change between two snapshots tells that such work overlapped the time between them.
 	Claims map[string]uint64
+	// Work are the times qhost held the slot of each stack since the service started, latest last, see WorkedAt.
+	Work map[string][]Span
 }
 
 // Snapshot returns a copy of the engine's state.
@@ -24,7 +29,11 @@ func (e *Engine) Snapshot() (Snapshot, error) {
 	}
 	runs := maps.Clone(e.runs)
 	claims := maps.Clone(e.claims)
+	work := make(map[string][]Span, len(e.work))
+	for k, v := range e.work {
+		work[k] = slices.Clone(v)
+	}
 	e.mu.Unlock()
 	s, err := e.snapshot()
-	return Snapshot{State: s, Active: active, Runs: runs, Claims: claims}, err
+	return Snapshot{State: s, Active: active, Runs: runs, Claims: claims, Work: work}, err
 }

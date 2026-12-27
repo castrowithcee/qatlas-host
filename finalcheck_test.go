@@ -112,7 +112,7 @@ func needsGaps(workflow []byte) []string {
 }
 
 // rockyOnly are the sections whose units do nothing on the Debian host.
-var rockyOnly = []string{"firewalld", "firewalld-containers"}
+var rockyOnly = []string{"firewalld", "firewalld-containers", "recipe-corrections"}
 
 // sectionGaps checks that the parts of the Debian host together run every registered section, with the sections
 // they need; those of rockyOnly are left to rhelGaps.

@@ -28,6 +28,8 @@ type fakeHostProposals struct {
 	// free is what the proposals of free commands hold; freeOn is the switch.
 	free   map[string]control.ProposalCommand
 	freeOn bool
+	// raw is the content of a proposal of any other kind.
+	raw map[string]json.RawMessage
 	// err fails both calls; lists and shows count them.
 	err          error
 	lists, shows int
@@ -52,6 +54,9 @@ func (f *fakeHostProposals) ProposalShow(_ context.Context, id string) (control.
 			raw, _ := json.Marshal(f.content[id])
 			if p.Kind == control.ProposalKindCommand {
 				raw, _ = json.Marshal(f.free[id])
+			}
+			if other, ok := f.raw[id]; ok {
+				raw = other
 			}
 			return control.ProposalShowResult{ProposalInfo: p, Content: raw}, nil
 		}
@@ -265,7 +270,7 @@ func TestApprovingAnythingElseThanAnOpenProposalIsRefused(t *testing.T) {
 	toProposalsPage(t, m, h)
 	markProposal(t, m, propFolder)
 	send(m, "y")
-	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.render(), "no longer open") {
+	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(shown(m), "no longer open") {
 		t.Fatalf("a proposal that is not open was offered:\n%s", m.render())
 	}
 	send(m, "x")
@@ -285,7 +290,7 @@ func TestApprovingANewUserAsksForThePasswordAndKeepsItOnStandardInput(t *testing
 	contains(t, m, "Initial password")
 	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA))...)
 	noLeak(t, m.render(), hidden...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Apply proposal h-0002 to the host:", "chpasswd < <password>"} {
 		if !strings.Contains(screen, want) {
@@ -328,7 +333,7 @@ func TestCancelledApprovalRunsNothingAndDropsItsSecret(t *testing.T) {
 	toProposalsPage(t, m, demoHostProposals(t))
 	markProposal(t, m, propCreate)
 	send(m, "y")
-	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("f2"))...)
+	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("ctrl+s"))...)
 	if m.modal == nil || m.modal.drop == nil {
 		t.Fatalf("no question that drops its secret:\n%s", m.render())
 	}
@@ -402,8 +407,8 @@ func noticeModel(t *testing.T, deploy *fakeBackend, host HostProposals, hostFirs
 	fixTimers(t, m)
 	if hostFirst {
 		drain(m, m.readHostProposals())
-		if m.notice != "" {
-			t.Fatalf("the notice came before the deploy service answered: %q", m.notice)
+		if toldNotice(m) != "" {
+			t.Fatalf("the notice came before the deploy service answered: %q", toldNotice(m))
 		}
 	}
 	load(t, m)
@@ -425,22 +430,22 @@ func TestStartNoticeCountsTheOpenProposalsOfBothServices(t *testing.T) {
 func TestStartNoticeCountsTheOtherServiceWhenOneIsUnreachable(t *testing.T) {
 	down := demoHostProposals(t)
 	down.err = client.ErrNotRunning
-	if m := noticeModel(t, proposalBackend(), down, false); !strings.Contains(m.render(), "3 open proposals wait for you") {
+	if m := noticeModel(t, proposalBackend(), down, false); !strings.Contains(shown(m), "3 open proposals wait for you") {
 		t.Fatalf("no notice of the deploy proposals with the host service down:\n%s", m.render())
 	}
 	b := proposalBackend()
 	b.statusErr = fmt.Errorf("dial: %w", client.ErrNotRunning)
-	if m := noticeModel(t, b, demoHostProposals(t), true); !strings.Contains(m.render(), "2 open proposals wait for you") {
+	if m := noticeModel(t, b, demoHostProposals(t), true); !strings.Contains(shown(m), "2 open proposals wait for you") {
 		t.Fatalf("no notice of the host proposals with the deploy service down:\n%s", m.render())
 	}
 	b.statusErr = errors.New("the deploy service is down")
-	if m := noticeModel(t, b, demoHostProposals(t), false); !strings.Contains(m.notice, "2 open proposals wait for you") {
-		t.Fatalf("no notice of the host proposals with the deploy service failing: %q", m.notice)
+	if m := noticeModel(t, b, demoHostProposals(t), false); !strings.Contains(toldFailure(m), "2 open proposals wait for you") {
+		t.Fatalf("no notice of the host proposals with the deploy service failing: %q", toldFailure(m))
 	}
 	both := proposalBackend()
 	both.statusErr = errors.New("down")
-	if m := noticeModel(t, both, down, false); m.notice != "" {
-		t.Fatalf("a notice with both services down: %q", m.notice)
+	if m := noticeModel(t, both, down, false); toldNotice(m) != "" {
+		t.Fatalf("a notice with both services down: %q", toldNotice(m))
 	}
 }
 
@@ -470,8 +475,8 @@ func TestStartNoticeNamesTheAreaOfEachKind(t *testing.T) {
 	for _, c := range cases {
 		for lang, want := range map[i18n.Lang]string{i18n.English: c.en, i18n.German: c.de} {
 			m := noticeModel(t, c.deploy, c.host, false, lang)
-			if !strings.Contains(m.notice, want) {
-				t.Errorf("%s (%v): notice %q lacks %q", c.name, lang, m.notice, want)
+			if !strings.Contains(toldNotice(m), want) {
+				t.Errorf("%s (%v): notice %q lacks %q", c.name, lang, toldNotice(m), want)
 			}
 		}
 	}

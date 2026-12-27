@@ -33,7 +33,7 @@ func proposalRollbackEnglish() map[kittui.TextID]string {
 		textPropRollbackPinned:     "Afterwards the stack is pinned on these versions: no update and no maintenance window moves it on until you release it.",
 		textPropRollbackChoose:     "You choose what happens to the data when you approve. The proposal holds no choice, and none is preselected.",
 		textPropRollbackNoRestore:  "The data cannot be restored: there is no backup of that update to put back. Only Keep data is possible.",
-		textPropRollbackMoved:      "The stack or the way back changed since the proposal was submitted. The proposal cannot be approved; reject it and ask for a new one.",
+		textPropRollbackMoved:      "The stack or the way back changed since the proposal was submitted. The proposal cannot be approved. Reject it and ask for a new one.",
 		textPropRollbackKeep:       "Keep data: the data stays as it is. The older version may not understand data that a newer one migrated.",
 		textPropRollbackRestore:    "Restore data: the stack is stopped, its current data is backed up if it has backup rules, and the backup of that update is put back.",
 		textPropRollbackLoses:      "!! Restoring discards everything written to the data since that update. This cannot be undone.",

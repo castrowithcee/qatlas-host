@@ -48,7 +48,13 @@ type fail2banState struct {
 func registerFail2banActions(r *Registry) error {
 	return r.Register(Definition{ID: ActionFail2banUnban,
 		Plan:    func(args []string, _ []byte) (Plan, error) { return planUnban(args) },
-		Inverse: unbanInverse})
+		Inverse: unbanInverse,
+		CutOff: cutOff(func(ctx context.Context, st *fail2banState) error {
+			if still, err := banned(ctx, st.Jail, st.Address); err == nil && still {
+				return errNothingStands
+			}
+			return nil
+		})})
 }
 
 func unbanArgs(args []string) (fail2banState, error) {

@@ -31,11 +31,11 @@ func goldenSecretSudo(t *testing.T, prefix string, setup func() *fakeBackend, st
 }
 
 func TestGoldenSudoSecretQuestion(t *testing.T) {
-	goldenSecretSudo(t, "detail.secret.sudo", settingsBackend, func(m *Model, _ string) { send(m, seq(secretFormKeys(), keys("f2"))...) })
+	goldenSecretSudo(t, "detail.secret.sudo", settingsBackend, func(m *Model, _ string) { send(m, seq(secretFormKeys(), keys("ctrl+s"))...) })
 }
 
 func TestGoldenSudoCredentialQuestion(t *testing.T) {
-	goldenSecretSudo(t, "settings.creds.sudo", settingsBackend, func(m *Model, _ string) { send(m, seq(registryFormKeys(), keys("f2"))...) })
+	goldenSecretSudo(t, "settings.creds.sudo", settingsBackend, func(m *Model, _ string) { send(m, seq(registryFormKeys(), keys("ctrl+s"))...) })
 }
 
 func TestGoldenSudoNotifyAddQuestion(t *testing.T) {
@@ -43,11 +43,11 @@ func TestGoldenSudoNotifyAddQuestion(t *testing.T) {
 		send(m, toNotify...)
 		send(m, "n")
 		send(m, typed("deploy-hook")...)
-		send(m, "down", "down", "space", "f2")
+		send(m, "down", "down", "space", "ctrl+s")
 		send(m, typed(hiddenA)...)
 		send(m, "down")
 		send(m, typed(hiddenB)...)
-		send(m, "f2")
+		send(m, "ctrl+s")
 	})
 }
 
@@ -55,7 +55,7 @@ func TestGoldenSudoKeySetQuestion(t *testing.T) {
 	goldenSecretSudo(t, "stacks.key.sudo", oneFolderBackend, func(m *Model, key string) {
 		send(m, seq(toKey, keys("e", "down"))...)
 		paste(m, key)
-		send(m, "f2")
+		send(m, "ctrl+s")
 	})
 }
 
@@ -67,6 +67,6 @@ func TestGoldenSudoKeyReplaceQuestion(t *testing.T) {
 	}, func(m *Model, key string) {
 		send(m, seq(toKey, keys("e", "down"))...)
 		paste(m, key)
-		send(m, "f2")
+		send(m, "ctrl+s")
 	})
 }

@@ -37,7 +37,14 @@ func stackOpen(keys ...string) func(*testing.T, *Model) {
 
 // controlDialogCases are the forms and questions of the Control area, over invented hosts that nothing is sent to.
 func controlDialogCases() []screenCase {
-	return []screenCase{
+	return append(append(deviceDialogCases(), profileSendCases()...), []screenCase{
+		{id: "control/control/moveselect", open: controlOpen(demoMoveHosts, "enter", "v")},
+		{id: "control/control/movetarget", open: controlOpen(demoMoveHosts, moveToPreview[:6]...)},
+		{id: "control/control/movepreview", open: controlOpen(demoMoveHosts, moveToPreview...)},
+		{id: "control/control/moveprogress", open: controlOpen(demoMoveHosts, "V", "enter")},
+		{id: "control/control/moves", open: controlOpen(demoMoveHosts, "V")},
+		{id: "title:title.ctlmovestart", window: true, open: controlOpen(demoMoveHosts, seq(moveToPreview, keys("enter"))...)},
+		{id: "title:title.ctlmovecancel", window: true, open: controlOpen(demoMoveHosts, "V", "enter", "X")},
 		{id: "title:title.ctlgroup", window: true, open: controlOpen(demoGroupHosts, "end", "g")},
 		{id: "title:title.ctlgrouprename", window: true, open: controlOpen(demoGroupHosts, "home", "r")},
 		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
@@ -45,7 +52,7 @@ func controlDialogCases() []screenCase {
 		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "S")},
 		{id: "title:title.ctldirectservice", window: true, open: directOpen("S")},
 		{id: "title:title.ctldirectupdates", window: true, open: directOpen("I")},
-		{id: "title:title.ctlrecipeset", window: true, open: directOpen(seq(chooseRecipe("caddy", true), keys("f2"))...)},
+		{id: "title:title.ctlrecipeset", window: true, open: directOpen(seq(chooseRecipe("caddy", true), keys("ctrl+s"))...)},
 		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "I")},
 		{id: "title:title.ctlstrestart", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
 		{id: "title:title.ctlstupdate", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},
@@ -62,5 +69,5 @@ func controlDialogCases() []screenCase {
 				`","kept_at":"2026-11-20T08:00:00Z","coupled":true,"host_key_fingerprint":"SHA256:demo"}]`}).hook()
 			send(m, "s", "y")
 		}},
-	}
+	}...)
 }

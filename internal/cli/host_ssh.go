@@ -44,7 +44,8 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 			"port 22, which firewall qhost leads (firewall_leads: ufw or firewalld, empty\n" +
 			"for none or another one), the port this SSH login came in on (0 when unknown), and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
 			"A change of ssh.port that waits for its confirmation shows with its journal id and new port (port_trial_id,\n" +
-			"port_trial; empty and 0 when none waits). ssh_external says who can reach SSH from the network: everyone, vpn (qhost closed it to\n" +
+			"port_trial; empty and 0 when none waits). port_trial_unfinished and ssh_close_unfinished say that such a change did\n" +
+			"not finish or is not taken back, so that it cannot be confirmed. ssh_external says who can reach SSH from the network: everyone, vpn (qhost closed it to\n" +
 			"the network of the VPN, named in vpn_network) or empty when unknown or the host has no VPN; ssh_close_id is the change of\n" +
 			"ssh.close-external that waits for its confirmation.\n" +
 			"Reading them needs root. It changes nothing; the actions ssh.harden, ssh.port and ssh.port-finish of\n" +
@@ -65,7 +66,8 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 			suggested, _ := suggestSSHPort()
 			led := sshLedFirewall(c.Context())
 			loginPort, _ := callerLoginPort()
-			trialID, trial := sshPortTrial()
+			trialID, trial, trialUnfinished := sshPortTrial()
+			closeID, closeUnfinished := sshCloseTrial()
 			external, network := sshExternalState(c.Context())
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "password_authentication", Value: e.PasswordAuthentication},
@@ -81,9 +83,11 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				{Name: "login_port", Value: loginPort},
 				{Name: "port_trial_id", Value: trialID},
 				{Name: "port_trial", Value: trial},
+				{Name: "port_trial_unfinished", Value: trialUnfinished},
 				{Name: "ssh_external", Value: string(external)},
 				{Name: "vpn_network", Value: network},
-				{Name: "ssh_close_id", Value: sshCloseTrialID()},
+				{Name: "ssh_close_id", Value: closeID},
+				{Name: "ssh_close_unfinished", Value: closeUnfinished},
 			}})
 		},
 	}
@@ -94,38 +98,39 @@ var sshExternalState = func(ctx context.Context) (hostchange.SSHExternal, string
 	return hostchange.DefaultVPNHost().SSHExternalState(ctx)
 }
 
-// sshCloseTrialID is the journal id of the closing of SSH that waits for its confirmation, empty when none waits.
-func sshCloseTrialID() string {
+// sshCloseTrial is the journal id of the closing of SSH whose deadline is open, empty when there is none, and whether
+// the closing does not stand, so that it cannot be confirmed.
+func sshCloseTrial() (string, bool) {
 	j, err := changeEnv.openJournal()
 	if err != nil {
-		return ""
+		return "", false
 	}
 	entries, err := j.List()
 	if err != nil {
-		return ""
+		return "", false
 	}
 	e, _ := hostchange.SSHCloseTrial(entries)
-	return e.ID
+	return e.ID, e.OpenHalfMade()
 }
 
-// sshPortTrial is the change of ssh.port in the journal that waits for its confirmation: its journal id and new port,
-// empty and 0 when none waits or the journal cannot be read.
-func sshPortTrial() (string, int) {
+// sshPortTrial is the change of ssh.port in the journal whose deadline is open: its journal id, new port and whether it
+// does not stand, so that it cannot be confirmed; empty, 0 and false when there is none or the journal cannot be read.
+func sshPortTrial() (string, int, bool) {
 	j, err := changeEnv.openJournal()
 	if err != nil {
-		return "", 0
+		return "", 0, false
 	}
 	entries, err := j.List()
 	if err != nil {
-		return "", 0
+		return "", 0, false
 	}
 	e, ok := hostchange.PortTrial(entries)
 	if !ok || len(e.Args) != 1 {
-		return "", 0
+		return "", 0, false
 	}
 	port, err := strconv.Atoi(e.Args[0])
 	if err != nil {
-		return "", 0
+		return "", 0, false
 	}
-	return e.ID, port
+	return e.ID, port, e.OpenHalfMade()
 }

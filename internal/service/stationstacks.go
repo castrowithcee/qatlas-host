@@ -69,7 +69,7 @@ func stationStackState(st control.StackStatus) string {
 		return control.StationStackBlocked
 	case st.Removed:
 		return control.StationStackRemoved
-	case st.Stopped != nil:
+	case st.Stopped != nil, st.StoppedOutside.AsAWhole():
 		return control.StationStackStopped
 	case stackFails(st):
 		return control.StationStackFailing

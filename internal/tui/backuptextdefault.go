@@ -25,7 +25,7 @@ func merged(a, b map[kittui.TextID]string) map[kittui.TextID]string {
 func backupDefaultEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldBackupEnabled:  "Backups for this stack",
-		textHintBackupEnabled:   "off stops the automatic backups of this stack before a run; the lists below stay as they are",
+		textHintBackupEnabled:   "off stops the automatic backups of this stack before a run. The lists below stay as they are",
 		textBackupDefaultNote:   "Default backup: %s. Saving stores it as the stack's own setting.",
 		textOriginConfigured:    "Set for this stack: %s",
 		textOriginDefault:       "Default: %s",
@@ -41,7 +41,7 @@ func backupDefaultEnglish() map[kittui.TextID]string {
 func backupDefaultGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldBackupEnabled:  "Backups für diesen Stack",
-		textHintBackupEnabled:   "aus stoppt die automatischen Backups dieses Stacks vor einem Lauf; die Listen unten bleiben erhalten",
+		textHintBackupEnabled:   "aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Die Listen unten bleiben erhalten",
 		textBackupDefaultNote:   "Standard-Backup: %s. Beim Speichern wird es zur eigenen Einstellung des Stacks.",
 		textOriginConfigured:    "Für diesen Stack eingestellt: %s",
 		textOriginDefault:       "Standard: %s",

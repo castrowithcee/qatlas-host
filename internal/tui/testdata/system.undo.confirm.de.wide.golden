@@ -1,18 +1,17 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge  (Änderungen)  Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ZEIT              VON   ÄNDERUNG                                                        ERGEBNIS            RÜCKGÄNGIG
-  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the owner gets re…  erledigt            möglich   
-  2026-11-01 17:00  ada   Delete the user ben together with its home and mail spool.      erledigt            -         
-  2026-11-01 08:00  root  Lock cleo: no login is possible any more, with a password or …  rückgängig gemacht  -         
+                                                                                                       Aktionen • Hilfe 
+  ZEIT              VON   ÄNDERUNG                                                       ERGEBNIS            RÜCKGÄNGIG 
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the owner gets r…  erledigt            möglich    
+  2026-11-01 17:00  ada   Delete the user ben together with its home and mail spool.     erledigt            -          
+  2026-11-01 08:00  root  Lock cleo: no login is possible any more, with a password or…  rückgängig gemacht  -          
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Host ändern ════════════════════════════════════════════════╗                            
+                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║                            
                             ║   group media; the owner gets read and write, the group      ║                            
                             ║   read, everyone else nothing.                               ║                            
@@ -24,9 +23,11 @@
                             ║ $ chown -h -- 1000:1000 /srv/media                           ║                            
                             ║ $ chmod -- 0755 /srv/media                                   ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
 │ $ chown -h -- 1000:1000 /srv/media                                                                                   │
 │ $ chmod -- 0755 /srv/media                                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/3

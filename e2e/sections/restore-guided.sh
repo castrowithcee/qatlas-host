@@ -62,11 +62,9 @@ rg_until() {
 	done
 }
 
-# rg_shows succeeds when the page of the step $1 is shown and enter does one of $2, labels of the footer as a pattern.
+# rg_shows succeeds when the page of the step $1 is shown and offers one of $2, names of actions as a pattern.
 rg_shows() {
-	rg_now=$(rg_ui tui_screen)
-	printf '%s\n' "$rg_now" | grep -qF "Step $1 of 18: " &&
-		printf '%s\n' "$rg_now" | grep -qE "(^|[^[:alnum:]])enter +($2)( |\$)"
+	rg_ui tui_has "Step $1 of 18: " && rg_ui tui_has_action "$2"
 }
 
 # rg_yes answers the question that is about to show with yes. A sheet has a shorter word for it than a dialog.
@@ -280,9 +278,10 @@ rg_attach() {
 	rg_until 'the form of the target' 15 rg_has 'New backup target'
 	rg_ui tui_type "$rs_target"
 	# The second kind is SFTP with a key; the form is set to a repository that exists.
-	rg_keys Down Right
+	rg_keys Down
+	rg_ui tui_next_choice
 	rg_has 'use an existing one' || fail 'the form of the target is not set to an existing repository'
-	rg_keys F2
+	rg_keys C-s
 	rg_until 'the access of the target' 15 rg_has "Backup target $rs_target"
 	rg_ui tui_type "git.$domain"
 	rg_keys Down Down
@@ -293,10 +292,10 @@ rg_attach() {
 	docker exec "$rs_first" cat "$bt_ssh_key" | docker exec -i -u "$admin" "$sh_station" tmux -L qdtui load-buffer - || fail 'cannot load the SSH key into tmux'
 	rg_ui tui_tmux paste-buffer -p -d -t qdtui || fail 'cannot paste the SSH key'
 	sleep 0.5
-	rg_keys F2
+	rg_keys C-s
 	rg_until 'the key of the repository' 15 rg_has "Key of the repository of $rs_target"
 	rg_ui tui_type "$rs_repo_key"
-	rg_keys F2
+	rg_keys C-s
 	rg_yes 'the target'
 	rg_until 'the target to be set up' 180 rg_has 'Done: '
 	rg_keys Enter
@@ -325,7 +324,7 @@ rg_plan() {
 	done
 	rg_keys Space
 	rg_until 'the time zone to be left out' 10 rg_match '>\[ \] Time zone'
-	rg_keys F2
+	rg_keys C-s
 	rg_until 'the comparison with the choice' 15 rg_has 'take this plan'
 	rg_keys y
 	rg_until 'the step of the old server' 60 rg_shows 4 'it is off'
@@ -427,7 +426,7 @@ rg_vault() {
 	rg_until 'the form of the vault' 15 rg_has 'Open the vault of the old server'
 	rg_keys Down
 	rg_ui tui_type "$1"
-	rg_keys F2
+	rg_keys C-s
 	rg_yes 'the step 10'
 }
 
@@ -521,7 +520,7 @@ rg_finish() {
 	rg_until 'the step of the regular backup' 30 rg_shows 16 'switch on'
 	rg_keys Enter
 	rg_until 'the choice of the target' 15 rg_has 'Choose the target the backups go to'
-	rg_keys F2
+	rg_keys C-s
 	rg_yes 'the regular backup'
 	rg_until 'the regular backup to be on' 90 rg_has 'Done: '
 	rg_keys Enter

@@ -34,7 +34,7 @@ func restoreFirewallFixture(t *testing.T, kind, old string) (*fwWorld, *Runner, 
 	if err := RegisterFirewallRestoreAction(r.Registry, w.host()); err != nil {
 		t.Fatal(err)
 	}
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	if old == fwUFW {
 		snap.snapshot["/etc/ufw/ufw.conf"] = "ENABLED=yes\n"
 		snap.snapshot["/etc/ufw/user.rules"] = ufwLine("allow", "tcp", "443", "web of the demo shop") +
@@ -159,7 +159,7 @@ func TestRestoreFirewallWritesTheRulesForContainers(t *testing.T) {
 	if err := RegisterFirewallRestoreAction(r.Registry, w.host()); err != nil {
 		t.Fatal(err)
 	}
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	if res, err := r.Apply(t.Context(), ActionFirewallContainers, nil, nil); err != nil || res.Entry.Result != ResultApplied {
 		t.Fatalf("%+v %v", res.Entry, err)
 	}

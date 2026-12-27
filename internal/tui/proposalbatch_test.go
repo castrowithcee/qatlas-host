@@ -159,7 +159,7 @@ func TestBatchRejectsAllWithOneReason(t *testing.T) {
 	tickRows(m, 0, 1, 2)
 	send(m, "x")
 	send(m, "l", "a", "t", "e", "r")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Reject 3 proposals?")
 	send(m, "y")
 	want := refs("proposal reject h-0005 --reason later --output json", "proposal reject h-0006 --reason later --output json",
@@ -194,7 +194,7 @@ func TestBatchOnDeploymentAndHostPages(t *testing.T) {
 	m, root = batchModel(t, newInboxBackend(), demoHostProposals(t), nil)
 	send(m, "go:system")
 	toProposalsPage(t, m, demoHostProposals(t))
-	send(m, "space", "x", "f2", "y")
+	send(m, "space", "x", "ctrl+s", "y")
 	if got := commandsRun(root); len(got) != 1 || !strings.HasPrefix(got[0], "proposal reject h-0001") {
 		t.Fatalf("ran %v", got)
 	}
@@ -211,7 +211,7 @@ func TestGoldenBatch(t *testing.T) {
 				}
 				t.Run(prefix+"."+name+"."+size, func(t *testing.T) {
 					m := inboxModelIn(t, lang, newInboxBackend(), demoHostProposals(t), dim[0], dim[1])
-					m.notice = ""
+					m.msgs.Drop()
 					tickRows(m, 0, 1, 2)
 					if asked {
 						send(m, "y")

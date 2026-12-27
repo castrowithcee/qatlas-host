@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   Backup   Compose   ▸Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Check of a stack                                                              
                                                                                 
   Check of the stack demo-stack. Update rules, backup and compose files stay as 
   they are.                                                                     
                                                                                 
-  …                                                                             
-                             ╔═════════════════════════════════════════════════╗
-> Address (URL)              ║ http://localhost:8080/health_                   ║
-                             ╚═════════════════════════════════════════════════╝
-                             An absolute http or https URL, for example         
-                             http://localhost:8080/health. Empty when a service 
-                             is given below.                                    
-                             [!] the service refused the request: stack         
-                             settings: check.http.url: must be an absolute http 
-                             or https URL (got "x") - Correct the field.        
-  …                                                                             
+                              ╔═══════════════════════════════════════════════╗▕
+ > Address (URL)              ║ http://localhost:8080/health_                 ║▕
+                              ╚═══════════════════════════════════════════════╝▐
+                              An absolute http or https URL, for example       ▐
+                              http://localhost:8080/health. Empty when a       ▕
+                              service is given below.                          ▕
+                              [!] the service refused the request: stack       ▕
+                              settings: check.http.url: must be an absolute    ▕
+                              http or https URL (got "x"): Correct the field.  ▕
+                                                                               ▕
+                                                                               ▕
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+● 1 unsaved change                                         [ discard ]  [ save ]

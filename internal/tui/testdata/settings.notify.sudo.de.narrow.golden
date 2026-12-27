@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+5 Zugangsdaten Wartungsfenster(Benachrichtigungen)Webhooks Backups          
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  ‹+5 Zugangsdaten Wartungsfenster(Benachrichtigungen)Webhooks Backups Limits   
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   Einstellungen des Kanals                                                      
                                                                                 
-                    ╭──────────────────────────────────────────────────────────╮
-  Webhook-URL       │ (eingegeben, verborgen)                                  │
-        ╔═ Benachrichtigungskanal anlegen ═════════════════════════════╗───────╯
-        ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║═══════╗
-> Signat║                                                              ║       ║
-        ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║═══════╝
-        ║ wieder.                                                      ║        
-        ║ $ sudo qhost notify add --type webhook --events succeeded    ║───────╮
-  Logs m║   --output json -- deploy-hook                               ║     ▾ │
-        ║                                                              ║───────╯
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗──────╮ 
+  Webhoo║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║      │ 
+        ║                                                              ║──────╯ 
+        ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║══════╗ 
+> Signat║ wieder.                                                      ║      ║ 
+        ║ $ sudo qhost notify add --type webhook --events succeeded    ║══════╝ 
+        ║   --output json -- deploy-hook                               ║        
+        ║                                                              ║──────╮ 
+  Logs m║                              > abbrechen <  [ ja, mit sudo ] ║    ▾ │ 
+        ╚══════════════════════════════════════════════════════════════╝──────╯ 
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ ? Hilfe ] [ k Aktionen ]                                                      
+                                                                                
+                                                                                
+                                                                                
+● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]

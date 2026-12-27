@@ -106,7 +106,7 @@ func TestMigrateEndsWithTheRevertCodeAfterARunThatWasTakenBackAndNamesTheDoctor(
 	useTestTransition(t, errors.New("invented failure"))
 	code, _, stderr := run(t, "update", "migrate")
 	if code != selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "transition invented-marker failed: apply: invented failure") ||
-		!strings.Contains(stderr, "the run was taken back") || !strings.Contains(stderr, "sudo qhost doctor") {
+		!strings.Contains(stderr, "The run was taken back") || !strings.Contains(stderr, "sudo qhost doctor") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 }
@@ -168,7 +168,7 @@ func TestMigrateNamesWhatARollbackLeftAndKeepsTheNewProgram(t *testing.T) {
 	})
 	useInventedTransitions(t, first, invented("second-step", failing))
 	code, _, stderr := run(t, "update", "migrate")
-	if code == 0 || code == selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "not taken back: first-step") ||
+	if code == 0 || code == selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "Not taken back: first-step") ||
 		!strings.Contains(stderr, "invented undo failure") || !strings.Contains(stderr, "sudo qhost doctor") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
@@ -229,6 +229,7 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	// The first reload is that of the unit of the heavy turn, which the transitions install.
 	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-stations.conf", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-traefik.conf",
 		"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
 	// The setup of the root helper follows the transitions.
 	if len(*commands) < len(want) || !slices.Equal((*commands)[:len(want)], want) {

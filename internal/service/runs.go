@@ -46,8 +46,8 @@ func runsAnswer(err error) error {
 	return err
 }
 
-// deployStack starts a manual run. A stopped stack is refused, but with a.First one that was never deployed starts its
-// first run.
+// deployStack starts a manual run. A stopped stack is refused, but with a.First one that a start cannot bring up starts
+// its run, see engine.FirstRun.
 func deployStack(ctx context.Context, eng *sourceSet, a control.DeployArgs) (engine.RunInfo, error) {
 	info, err := eng.Trigger(ctx, a.Stack)
 	if !a.First || !errors.Is(err, engine.ErrStackStopped) {
@@ -63,7 +63,7 @@ func deployStack(ctx context.Context, eng *sourceSet, a control.DeployArgs) (eng
 func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult, hostBackupOff func() bool) error {
 	commands := map[string]control.Command{
 		control.StatusCommand: reading(func(ctx context.Context, _ json.RawMessage) (any, error) {
-			return control.StatusResult{Version: version, StartedAt: started, Engine: withRecurring(ctx, eng.history.Load(), time.Now(), engineStatus(eng.snapshotsEach())), Backups: backupSwitch(hostBackupOff), Window: window()}, nil
+			return control.StatusResult{Version: version, StartedAt: started, Engine: withRecurring(ctx, eng.history.Load(), time.Now(), eng.withLimits(engineStatus(eng.snapshotsEach()))), Backups: backupSwitch(hostBackupOff), Window: window()}, nil
 		}),
 		control.DeployCommand: inStack(changing(noticed(eng, control.ObserveActionDeploy, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.DeployArgs
@@ -76,29 +76,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 			}
 			return control.DeployResult{ID: printable(info.ID), Stack: printable(info.Stack), Commit: printable(info.Commit)}, nil
 		})), stackField),
-		control.RunsCommand: inStack(reading(func(_ context.Context, raw json.RawMessage) (any, error) {
-			var a control.RunsArgs
-			if err := decodeArgs(raw, &a); err != nil {
-				return nil, err
-			}
-			runs, err := eng.Runs(a.Stack)
-			if err != nil {
-				return nil, errors.New("the engine state cannot be read")
-			}
-			res := control.RunsResult{Runs: make([]control.RunInfo, 0, len(runs))}
-			for _, rec := range runs {
-				var unreadable string
-				if err := eng.LogFormat(rec.ID); err != nil {
-					unreadable = printable(err.Error())
-				}
-				res.Runs = append(res.Runs, control.RunInfo{
-					ID: printable(rec.ID), Stack: printable(rec.Stack), Commit: printable(rec.Commit),
-					Trigger: printable(rec.Trigger), Started: rec.Started, DurationMS: rec.Duration.Milliseconds(),
-					Result: printable(rec.Result), Error: printable(rec.Error), Tag: printable(rec.Tag), Backup: printable(rec.Backup), LogUnreadable: unreadable, Images: fingerprintInfos(rec.Images),
-				})
-			}
-			return res, nil
-		}), stackField),
+		control.RunsCommand: inStack(reading(runsHandler(eng, runsBudget)), stackField),
 		control.ResumeCommand: inStack(changing(func(_ context.Context, raw json.RawMessage) (any, error) {
 			var a control.ResumeArgs
 			if err := decodeArgs(raw, &a); err != nil {
@@ -186,7 +164,7 @@ func holdHandler(set func(context.Context, string, bool) (bool, error), on bool)
 		switch {
 		case err == nil:
 			return control.HoldResult{Stack: printable(a.Stack), Active: on, Changed: changed}, nil
-		case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrBusy):
+		case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrBusy), errors.Is(err, engine.ErrHeld):
 			return nil, runsAnswer(err)
 		}
 		return nil, errors.New("the engine state cannot be written")
@@ -207,7 +185,7 @@ func engineStatus(snaps []sourceSnapshot) control.EngineStatus {
 		st := ss.snap.State
 		res.Sources = append(res.Sources, control.SourceStatus{
 			ID: ss.conf.ID, Path: ss.conf.Path, Kind: ss.conf.Kind, URL: ss.conf.URL, LastPoll: st.LastPoll, PollError: printable(st.PollError),
-			Note: printable(st.Note), GitUnsafe: printable(st.GitUnsafe), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead),
+			Note: printable(st.Note), GitUnsafe: printable(st.GitUnsafe), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead), Held: heldInfo(st.Held),
 		})
 		for _, item := range stackStatuses(ss.snap) {
 			if item.Observe != nil && ss.log != nil {
@@ -246,7 +224,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			ActiveRun: printable(snap.Runs[n]), Busy: busyWord(snap, n), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
 		}
 		if s.LastRun != nil {
-			item.LastRun = printable(s.LastRun.Result)
+			item.LastRun, item.LastRunAt = printable(s.LastRun.Result), s.LastRun.Started
 		}
 		if s.Paused != nil {
 			p := pauseInfo(*s.Paused)
@@ -282,7 +260,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		item.Observe = runningObserve(s, time.Now())
-		item.Window = windowInfo(s.Window)
+		item.Window, item.StoppedOutside = windowInfo(s.Window), outsideInfo(s.Outside)
 		res = append(res, item)
 	}
 	return res

@@ -1,6 +1,7 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ group • way • show keys • move stacks • menu • reload • quit • back                                     actions • help 
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -29,9 +30,9 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  failing                                                                                                        │
-│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2; last run: failed 10-28 03:05                                       │
+│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05                                       │
 │ web  running                                                                                                         │
-│   1.2.3, update to 1.3.0; last run: ok 10-28 03:05                                                                   │
+│   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                                                   │
 │ blog  rootless:alice  paused                                                                                         │
 │ mail  rootless:alice  blocked                                                                                        │
 │   4.1                                                                                                                │
@@ -55,6 +56,5 @@
 ╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
 │ on that host and invite it again.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     56/60
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   54/60

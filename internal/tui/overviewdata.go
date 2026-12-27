@@ -12,11 +12,13 @@ import (
 // overviewRuns is the most runs the overview lists.
 const overviewRuns = 5
 
-// ovCard is a count of the overview and the area it opens.
+// ovCard is a value of the overview and the area it opens.
 type ovCard struct {
 	key   string
-	title kittui.TextID
+	title string
 	value string
+	note  string
+	tone  kittui.TextStyle // of the value; StyleText draws it highlighted, as any card
 	area  kittui.AreaID
 }
 
@@ -75,7 +77,7 @@ func stackWarning(r stackRow) (kittui.TextID, bool) {
 func stackCounts(rows []stackRow) (running, stopped, paused, updates int) {
 	for _, r := range rows {
 		switch r.state {
-		case stateStopped:
+		case stateStopped, stateStoppedOutside:
 			stopped++
 		case statePaused, stateRollbackPause:
 			paused++
@@ -152,6 +154,9 @@ func (m *Model) hostSection(_ []stackRow, _ bool) (ovSection, bool) {
 	if r := m.revertLines(); len(r) > 0 {
 		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovRevert, title: textRevertTitle, lines: r})
 	}
+	if r := m.unfinishedLines(); len(r) > 0 {
+		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovRevert, title: textUnfinishedTitle, lines: r})
+	}
 	if r := m.restoreLines(); len(r) > 0 {
 		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovLines, lines: r})
 	}
@@ -196,14 +201,17 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 	if m.prop.loaded && m.prop.err == nil {
 		proposals = openProposals(m.prop.list)
 	}
+	card := func(key string, title kittui.TextID, value string, area kittui.AreaID) ovCard {
+		return ovCard{key: key, title: m.text.Lookup(title), value: value, area: area}
+	}
 	return []ovCard{
-		{"running", textOvCardRunning, count(read, running), areaStacks},
-		{"stopped", textOvCardStopped, count(read, stopped), areaStacks},
-		{"paused", textOvCardPaused, count(read, paused), areaStacks},
-		{"findings", textOvCardFindings, count(read, issues), areaStacks},
-		{"updates", textOvCardUpdates, count(read, updates), areaStacks},
-		{"unhealthy", textOvCardUnhealthy, count(m.ct.loaded, m.unhealthyContainers()), areaContainers},
-		{"proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaInbox},
+		card("running", textOvCardRunning, count(read, running), areaStacks),
+		card("stopped", textOvCardStopped, count(read, stopped), areaStacks),
+		card("paused", textOvCardPaused, count(read, paused), areaStacks),
+		card("findings", textOvCardFindings, count(read, issues), areaStacks),
+		card("updates", textOvCardUpdates, count(read, updates), areaStacks),
+		card("unhealthy", textOvCardUnhealthy, count(m.ct.loaded, m.unhealthyContainers()), areaContainers),
+		card("proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaInbox),
 	}
 }
 
@@ -268,7 +276,8 @@ func (m *Model) hostHints() []ovLine {
 	return append(append(out, m.alertHints()...), m.profileHint()...)
 }
 
-// deployHints lists what needs attention in Deployment: a missing or silent deploy service and the stacks that need it.
+// deployHints lists what needs attention in Deployment: a missing or silent deploy service, the new stacks that wait for
+// a decision and the stacks that need it.
 func (m *Model) deployHints(rows []stackRow) []ovLine {
 	t := m.text
 	var out []ovLine
@@ -280,9 +289,11 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 		out = append(out, ovLine{key: "hint:deploy", label: t.Lookup(textOvServiceDeploy), word: t.Lookup(word),
 			tone: kittui.StyleFail, area: areaStacks})
 	}
+	out = append(out, m.heldHints()...)
+	multi := m.multiEngine()
 	for _, r := range rows {
 		if reason, ok := stackAttention(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.attentionWord(r, reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: stackLabel(multi, r.engine, r.name), word: m.attentionWord(r, reason),
 				tone: kittui.StyleFail, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}
@@ -292,16 +303,16 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 			continue
 		}
 		if reason, ok := stackWarning(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + m.warningWord(r, reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: stackLabel(multi, r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + m.warningWord(r, reason),
 				tone: kittui.StyleWarn, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}
-	return out
+	return append(out, m.outsideHints(rows)...)
 }
 
 // stackLabel is the name of a stack, with its engine where the host has several.
-func (m *Model) stackLabel(engine, name string) string {
-	if m.multiEngine() && engine != "" {
+func stackLabel(multi bool, engine, name string) string {
+	if multi && engine != "" {
 		return kittui.Escape(name) + " (" + kittui.Escape(engine) + ")"
 	}
 	return kittui.Escape(name)
@@ -320,37 +331,39 @@ func (m *Model) overviewRunLines() []ovLine {
 		return 0
 	})
 	var out []ovLine
+	multi := m.multiEngine()
 	for _, r := range runs[:min(len(runs), overviewRuns)] {
 		word, tone := m.runResult(r)
 		started := m.text.Lookup(textNoValue)
 		if !r.started.IsZero() {
 			started = r.started.In(m.loc).Format(lastRunLayout)
 		}
-		out = append(out, ovLine{key: "run:" + r.engine + "/" + r.id, label: m.stackLabel(r.engine, r.stack), mid: started, word: word,
+		out = append(out, ovLine{key: "run:" + r.engine + "/" + r.id, label: stackLabel(multi, r.engine, r.stack), mid: started, word: word,
 			tone: tone, stack: stackRef{r.engine, r.stack}, area: areaRuns})
 	}
 	return out
 }
 
-// securitySection is the number of open findings of the assessment by urgency, with a line that says so while the checks
-// that need root did not run. It is left out until the assessment was read. A line opens the Assessment page.
+// securitySection is a card per urgency with the number of open findings of the assessment, with a line that says so
+// while the checks that need root did not run. It is left out until the assessment was read. Both open the Assessment page.
 func (m *Model) securitySection(_ []stackRow, _ bool) (ovSection, bool) {
 	a := &m.sec.as
 	if !a.read {
 		return ovSection{}, false
 	}
 	t, o := m.text, a.rep.Open
-	line := func(key string, label kittui.TextID, n int, tone kittui.TextStyle) ovLine {
+	card := func(key string, title kittui.TextID, n int, tone kittui.TextStyle) ovCard {
 		if n == 0 {
 			tone = kittui.StyleText
 		}
-		return ovLine{key: key, label: t.Lookup(label), word: strconv.Itoa(n), tone: tone, area: areaSecurity}
+		return ovCard{key: key, title: t.Lookup(title), value: strconv.Itoa(n), tone: tone, area: areaSecurity}
 	}
-	lines := []ovLine{line("sec:critical", textOvAsCritical, o.Critical, kittui.StyleFail), line("sec:important", textOvAsImportant, o.Important, kittui.StyleWarn),
-		line("sec:note", textOvAsNote, o.Note, kittui.StyleHint)}
+	s := ovSection{area: areaSecurity, title: textAreaSecurity, groups: []ovGroup{{rank: rankCards, kind: ovCards, cards: []ovCard{
+		card("sec:critical", textOvAsCritical, o.Critical, kittui.StyleFail), card("sec:important", textOvAsImportant, o.Important, kittui.StyleWarn),
+		card("sec:note", textOvAsNote, o.Note, kittui.StyleText)}}}}
 	if !a.rep.CheckedWithRoot {
-		lines = append(lines, ovLine{key: "sec:root", label: t.Lookup(textOvAsNotChecked), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(textOvAsRootHint),
-			tone: kittui.StyleWarn, area: areaSecurity})
+		s.groups = append(s.groups, ovGroup{rank: rankCards, kind: ovLines, lines: []ovLine{{key: "sec:root", label: t.Lookup(textOvAsNotChecked),
+			word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(textOvAsRootHint), tone: kittui.StyleWarn, area: areaSecurity}}})
 	}
-	return ovSection{area: areaSecurity, title: textAreaSecurity, groups: []ovGroup{{rank: rankCards, kind: ovLines, lines: lines}}}, true
+	return s, true
 }

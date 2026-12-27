@@ -63,14 +63,15 @@ func (m *Model) netbirdShown() bool {
 // netbirdPanel draws the panel of NetBird: the state, what it means and what qhost sees.
 func (m *Model) netbirdPanel(width int) []string {
 	t, s := m.text, m.nb.st
-	status, body := textNbStWaiting, textNbWaiting
+	// The body says connected itself, so the note stands only where it adds that.
+	note, body := t.Lookup(textNbStWaiting), textNbWaiting
 	switch {
 	case s.State == recipe.NetbirdConnected && s.Led:
-		status, body = textNetStConnected, textNbConnected
+		note, body = "", textNbConnected
 	case s.State == recipe.NetbirdConnected:
-		status, body = textNetStConnected, textNbForeign
+		note, body = t.Lookup(textNetStConnected), textNbForeign
 	}
-	return m.framed(t.Lookup(textNetNetbird), t.Lookup(status), width, 0, func(w int) []string {
+	return m.framed(t.Lookup(textNetNetbird), note, width, 0, func(w int) []string {
 		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(body), w)
 		var rows []string
 		if s.Led && s.Server != "" {

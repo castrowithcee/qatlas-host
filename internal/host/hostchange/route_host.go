@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
@@ -32,6 +33,8 @@ type routeRule struct {
 	// Zone and Layers are the zone and the configurations of firewalld that the action changed, empty for ufw.
 	Zone   string   `json:"zone,omitempty"`
 	Layers []string `json:"layers,omitempty"`
+	// OnlyReason says of an action that did not finish that every configuration is as before, see cutOffRoute.
+	OnlyReason bool `json:"only_reason,omitempty"`
 }
 
 func routeRuleOf(port int, reason string) fromRule {
@@ -204,6 +207,30 @@ func (c *routeHost) decideClose(ctx context.Context) (*routeRule, error) {
 		return nil, err
 	}
 	return &routeRule{Rule: cur, Op: "close"}, nil
+}
+
+// cutOffRoute leaves of the rule what the action still changes; the list goes back whatever was done.
+func cutOffRoute(ctx context.Context, st *routeState) error {
+	r := st.Firewall
+	if r == nil {
+		return nil
+	}
+	h := routeFirewall()
+	if r.Zone == "" {
+		if err := h.cutOffFrom(r.Op == "open")(ctx, &r.Rule); err != nil {
+			st.Firewall = nil
+		}
+		return nil
+	}
+	there, err := h.richRuleLayers(ctx, r.Zone, r.Rule, r.Op == "open")
+	if err != nil {
+		return Refusef("the rules of the firewall cannot be read: %v", err)
+	}
+	left := slices.DeleteFunc(slices.Clone(r.Layers), func(l string) bool { return !slices.Contains(there, l) })
+	if r.OnlyReason = len(left) == 0; !r.OnlyReason {
+		r.Layers = left
+	}
+	return nil
 }
 
 // undoRule gives the commands that take back what the rule of a route did.

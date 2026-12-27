@@ -1,24 +1,24 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
    General  (Schedule)  Host channels   Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
     Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                                           
       Backup: 01:00, sun, not set up yet                                                                                
-      Deployment: 03:00, sun, duration: 2h                                                                              
-      Updates of the host: 05:00, sun, not set up yet                                                                   
-                            ╔═ Change the schedule ════════════════════════════════════════╗                            
-            ╔═══════════════║ ⚠ Change the schedule of the host?                           ║═══════════════════════════╗
-> Anchor    ║ 02:30_        ║                                                              ║                           ║
-            ╚═══════════════║ The maintenance window follows the deployment place within   ║═══════════════════════════╝
-            HH:MM, the start║ seconds.                                                     ║                            
-            ╭───────────────║ Anchor: 01:00 -> 02:30                                       ║───────────────────────────╮
-  Gap       │ 2h            ║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                           │
-            ╰───────────────║                                                              ║───────────────────────────╯
-            ╭───────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╮
-  Days      │ sun           ║ y yes, with sudo  n/esc/enter cancel                         ║                           │
-            ╰───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
-  …                                                                                                                     
+      Deployment: 03:00, sun╔═ Change the schedule ════════════════════════════════════ × ═╗                            
+      Updates of the host: 0║ ⚠ Change the schedule of the host?                           ║                            
+                            ║                                                              ║                            
+             ╔══════════════║ The maintenance window follows the deployment place within   ║══════════════════════════╗▐
+●> Anchor    ║ 02:30_       ║ seconds.                                                     ║               was: 01:00 ║▐
+             ╚══════════════║ Anchor: 01:00 -> 02:30                                       ║══════════════════════════╝▐
+             HH:MM, the star║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                           ▐
+             ╭──────────────║                                                              ║──────────────────────────╮▐
+   Gap       │ 2h           ║                               > cancel <  [ yes, with sudo ] ║                          │▐
+             ╰──────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▐
+             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
+   Days      │ sun                                                                                                    │▕
+             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+                                                                                                                       ▕
+                                                                                                                       ▕
                                                                                                                         
-                                                                                                                        
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+● 1 unsaved change                                                                                 [ discard ]  [ save ]

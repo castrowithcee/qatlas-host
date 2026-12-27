@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Handover: remove the stack                                                    
                                                                                 
 The stack goes for good, with its data. Type its name and decide for each open  
 port whether it is closed.                                                      
                                                                                 
-                    ╔══════════════════════════════════════════════════════════╗
-> Name of the stack ║ _                                                        ║
-                    ╚══════════════════════════════════════════════════════════╝
+                    ╔═════════════════════════════════════════════════════════╗ 
+> Name of the stack ║ _                                                       ║ 
+                    ╚═════════════════════════════════════════════════════════╝ 
                     type the name in full                                       
-                    ╭──────────────────────────────────────────────────────────╮
-  8080/tcp          │ no                                                     ▾ │
-                    ╰──────────────────────────────────────────────────────────╯
+                    ╭─────────────────────────────────────────────────────────╮ 
+  8080/tcp          │ no                                                    ▾ │ 
+                    ╰─────────────────────────────────────────────────────────╯ 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+● not saved yet                                            [ discard ]  [ save ]

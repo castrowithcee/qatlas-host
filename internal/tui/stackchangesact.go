@@ -225,7 +225,7 @@ func (c committed) finish(m *Model, _ func(string, ...string)) tea.Cmd {
 		Consequence: t.Lookup(textCommitRuns), Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter},
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerRuns}}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	} else {
 		m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleCommit), dialog: dialog, on: map[kittui.ActionID]func() tea.Cmd{actShowLog: func() tea.Cmd { return m.showRuns(nil) }}}
 	}

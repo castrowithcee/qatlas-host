@@ -1,16 +1,17 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-> Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen(Webhooks)Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+> Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen(Webhooks)Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────── nicht eingerichtet ─╮
-│ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse qhost sofort einen Stack    │
-│ prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse      │
-│ steht.                                                                                                               │
+ Empfänger einrichten • vorherige Seite • nächste Seite • Adresse • Menü • Neu laden • Zurück          Aktionen • Hilfe 
+╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse Qatlas Host sofort einen    │
+│ Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf 127.0.0.1:8480, wenn unten keine andere        │
+│ Adresse steht.                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
-          ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Adresse │ leer                                                                                                       │
-          ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+   Adresse │ leer                                                                                                     │ 
+           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -19,6 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ n Empfänger einrichten ] [ ← vorherige Seite ] [ → nächste Seite ] [ e Adresse ] [ esc Zurück ] [ m Menü ]            
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                
+                                                                                                                        
+                                                                                           [ Verwerfen ]  [ speichern ] 

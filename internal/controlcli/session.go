@@ -52,6 +52,15 @@ func (s *Session) ControlPropose(ctx context.Context, a control.ControlProposeAr
 	return res, err
 }
 
+func (s *Session) ControlProposeProfile(ctx context.Context, a control.ProfileProposeArgs) (res control.ProfileProposeResult, err error) {
+	command := control.ControlProfileProposeCommand
+	if len(a.Direct) > 0 {
+		command = control.ControlProfileAssignCommand
+	}
+	err = s.Run(ctx, control.ControlProfileTimeout, command, a, &res)
+	return res, err
+}
+
 func (s *Session) ControlWithdraw(ctx context.Context, a control.ControlWithdrawArgs) (res control.StationProposal, err error) {
 	err = s.Run(ctx, control.CoupledTimeout, control.ControlWithdrawCommand, a, &res)
 	return res, err
@@ -79,6 +88,38 @@ func (s *Session) ControlStackAllowed(ctx context.Context, host string) (res con
 
 func (s *Session) ControlStackOrders(ctx context.Context, host string) (res control.StationStackOrdersResult, err error) {
 	err = s.Run(ctx, control.CoupledTimeout, control.ControlStackOrdersCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (s *Session) ControlMovePreview(ctx context.Context, a control.ControlMovePreviewArgs) (res control.ControlMovePreview, err error) {
+	err = s.Run(ctx, control.ControlMovePreviewTimeout, control.ControlMovePreviewCommand, a, &res)
+	return res, err
+}
+
+func (s *Session) ControlMoveStart(ctx context.Context, a control.ControlMovePreviewArgs) (res control.ControlMove, err error) {
+	err = s.Run(ctx, control.ControlMoveTimeout, control.ControlMoveStartCommand, a, &res)
+	return res, err
+}
+
+func (s *Session) ControlMoveList(ctx context.Context) (res control.ControlMoveList, err error) {
+	err = s.Run(ctx, control.ControlMoveTimeout, control.ControlMoveListCommand, struct{}{}, &res)
+	return res, err
+}
+
+func (s *Session) ControlMoveShow(ctx context.Context, id string) (control.ControlMove, error) {
+	return s.moveCommand(ctx, control.ControlMoveShowCommand, id)
+}
+
+func (s *Session) ControlMoveContinue(ctx context.Context, id string) (control.ControlMove, error) {
+	return s.moveCommand(ctx, control.ControlMoveContinueCommand, id)
+}
+
+func (s *Session) ControlMoveCancel(ctx context.Context, id string) (control.ControlMove, error) {
+	return s.moveCommand(ctx, control.ControlMoveCancelCommand, id)
+}
+
+func (s *Session) moveCommand(ctx context.Context, command, id string) (res control.ControlMove, err error) {
+	err = s.Run(ctx, control.ControlMoveTimeout, command, control.ControlMoveArgs{ID: id}, &res)
 	return res, err
 }
 

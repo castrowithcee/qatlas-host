@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   demo-stack                                                                    
-                                                                                
-  Modus    automatisch                                                          
-  Zustan╔═ Einstellungen eines Stacks entfernen ═══════════════════════╗        
-  Befund║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║        
-        ║                                                              ║        
-╭─ Image║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║───────╮
-│ APP_VE║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║       │
-│   1.4.║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║       │
-╰───────║ und nie aktualisiert.                                        ║───────╯
-╭─ Conta║                                                              ║───────╮
-│ Keine ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║       │
-╰───────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╯
-╭─ Chang╚══════════════════════════════════════════════════════════════╝───────╮
+        ╔═ Einstellungen eines Stacks entfernen ═══════════════════ × ═╗        
+  Modus ║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║        
+  Zustan║                                                              ║        
+  Befund║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║        
+        ║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║        
+╭─ Image║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║───────╮
+│ APP_VE║ und nie aktualisiert.                                        ║       │
+│   1.4.║                                                              ║       │
+╰───────║                             > abbrechen <  [!ja, ausführen ] ║───────╯
+╭─ Conta╚══════════════════════════════════════════════════════════════╝───────╮
+│ Keine Container dieses Stacks. Sein Deploy legt sie an.                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   Quelle example/app                                                         │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-[ ? Hilfe ] [ k Aktionen ]                                                 18/69
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/69

@@ -123,7 +123,7 @@ func (m *Model) keptKeysHints() []kittui.Hint {
 // askBackupKeepKeys asks to encrypt the keys for the stations that miss them, as root through sudo.
 func (m *Model) askBackupKeepKeys() {
 	if !m.keptKeysOpen() {
-		m.warn(m.text.Lookup(textBkKeepKeysNothing))
+		m.info(m.text.Lookup(textBkKeepKeysNothing))
 		return
 	}
 	m.askHost(hostAsk{id: hostchange.ActionBackupKeepKeys, question: m.text.Lookup(textAskBkKeepKeys), final: m.text.Lookup(textWhatBkKeepKeys),

@@ -126,7 +126,7 @@ func (m *Model) startProgress() tea.Cmd {
 	}
 	tail, err := m.newLogTail()
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.sf.progress = updateProgress{open: true, gen: r.gen, plan: r.plan, runs: make([][]progressRun, len(r.plan.stacks)), logTail: tail}

@@ -13,6 +13,9 @@ const (
 	textStorageDeploy     kittui.TextID = "storage.deploy"
 	textStorageNone       kittui.TextID = "storage.none"
 	textStorageEntries    kittui.TextID = "storage.entries"
+	textStorageRule       kittui.TextID = "storage.rule"
+	textStorageEntry      kittui.TextID = "storage.entry"
+	textTitleStorageEntry kittui.TextID = "title.storageentry"
 	textStorageUnread     kittui.TextID = "storage.unread"
 	textStorageWho        kittui.TextID = "storage.who"
 	textStorageFreed      kittui.TextID = "storage.freed"
@@ -36,6 +39,9 @@ func storageEnglish() map[kittui.TextID]string {
 		textStorageDeploy:     "Deploy %s",
 		textStorageNone:       "none",
 		textStorageEntries:    "%d entries",
+		textStorageRule:       "own rule",
+		textStorageEntry:      "What this store holds and how long it keeps it.",
+		textTitleStorageEntry: "Stored data",
 		textStorageUnread:     "%s could not be read: %s. Its stores are not shown.",
 		textStorageWho:        "%s, %s",
 		textStorageFreed:      "%s: freed %s",
@@ -60,6 +66,9 @@ func storageGerman() map[kittui.TextID]string {
 		textStorageDeploy:     "Deploy %s",
 		textStorageNone:       "keine",
 		textStorageEntries:    "%d Einträge",
+		textStorageRule:       "eigene Regel",
+		textStorageEntry:      "Was dieser Speicher enthält und wie lange er es aufbewahrt.",
+		textTitleStorageEntry: "Gespeicherte Daten",
 		textStorageUnread:     "%s konnte nicht gelesen werden: %s. Seine Speicher werden nicht gezeigt.",
 		textStorageWho:        "%s, %s",
 		textStorageFreed:      "%s: %s freigegeben",

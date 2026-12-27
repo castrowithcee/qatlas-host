@@ -492,7 +492,7 @@ func TestNewStateShowsAsDeviationOfTheLayer(t *testing.T) {
 	o.commit(map[string]string{"web.yaml": ""})
 	e.fetchSource(t)
 	want(control.ProfileLayerGone)
-	if err := os.WriteFile(filepath.Join(layers, profile.LayerBase.OriginFile()), []byte(`{"schema":2}`), 0o640); err != nil {
+	if err := os.WriteFile(filepath.Join(layers, profile.LayerBase.OriginFile()), []byte(`{"schema":3}`), 0o640); err != nil {
 		t.Fatal(err)
 	}
 	if res := e.source(t); len(res.Layers) != 2 || res.Layers[0].State != control.ProfileLayerUnknown || !strings.Contains(res.Layers[0].Problem, "newer") {

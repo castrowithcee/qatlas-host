@@ -87,7 +87,7 @@ func (m *Model) openStationPerms() tea.Cmd {
 	}
 	list, err := newStationPermList(m.keys.Page(onStations), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.sys.stn.open = &stationView{id: s.ID, role: s.Role, list: list}
@@ -148,7 +148,7 @@ func (m *Model) fillStationView(v *stationView, held []stationgate.Held) {
 	items = append(items, kittui.ListItem{ID: accessRow, Cells: []string{t.Lookup(textPermAccess), t.Lookup(textPermNever), t.Lookup(textNoValue)}})
 	items = append(items, m.stationGrantRows(v)...)
 	if err := v.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -195,7 +195,7 @@ func (m *Model) canWithdraw() bool {
 }
 
 // permissionsFooter is the key line of the view.
-func (m *Model) permissionsFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) permissionsFooter(own, common []kittui.Hint) []kittui.Hint {
 	if m.canAllow() {
 		own = append(own, kittui.Hint{Action: actEnter, Label: textKeyPermOn, Priority: 3})
 	}
@@ -203,7 +203,7 @@ func (m *Model) permissionsFooter(own, common, nav []kittui.Hint) []kittui.Hint 
 		own = append(own, kittui.Hint{Action: actRemove, Label: textKeyPermOff, Priority: 3})
 	}
 	own = append(own, kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1})
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) permissionsButtons() []kittui.Hint {
@@ -212,7 +212,7 @@ func (m *Model) permissionsButtons() []kittui.Hint {
 		out = append(out, pageButton(actEnter, textKeyPermOn))
 	}
 	if m.canWithdraw() {
-		out = append(out, dangerButton(actRemove, textKeyPermOff))
+		out = append(out, pageButton(actRemove, textKeyPermOff))
 	}
 	return out
 }

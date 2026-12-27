@@ -1,8 +1,9 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
-  error: the container engine is not reachable; start it, then press R          
+ menu • reload • quit • back                                     actions • help 
+  error: the container engine is not reachable. Start it, then press R          
                                                                                 
                                                                                 
                                                                                 
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                     

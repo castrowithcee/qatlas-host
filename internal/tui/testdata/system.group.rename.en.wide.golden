@@ -1,14 +1,15 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ discard                                                                                                 actions • help 
   Rename media                                                                                                          
                                                                                                                         
-Configurations such as sudoers address a group by its name; they keep the old name.                                     
+Configurations such as sudoers address a group by its name. They keep the old name.                                     
                                                                                                                         
-           ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> New name ║ studio_                                                                                                   ║
-           ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> New name ║ studio_                                                                                                  ║ 
+           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
            Lower-case letters, digits, _ and -, at most 32.                                                             
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@ Configurations such as sudoers address a group by its name; they keep the old na
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field
+                                                                                                  [ discard ]  [ save ] 

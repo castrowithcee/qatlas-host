@@ -22,7 +22,7 @@ func (e *Engine) ResolveConflict(ctx context.Context, head, mergeHead, path stri
 		return err
 	}
 	defer e.lock.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return err
 	}
@@ -58,7 +58,7 @@ func (e *Engine) CommitMerge(ctx context.Context, head, mergeHead, who string) (
 	defer e.lock.Unlock()
 	e.refs.Lock()
 	defer e.refs.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return "", err
 	}

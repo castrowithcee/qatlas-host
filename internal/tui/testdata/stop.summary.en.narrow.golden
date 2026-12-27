@@ -1,7 +1,8 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ close                                   actions • help 
   stop finished: 1 ok, 1 failed                         
                                                         
   demo-stack  ok                                        
@@ -21,4 +22,3 @@
                                                         
                                                         
                                                         
-[ n/esc/enter close ] [ ? help ] [ k actions ]          

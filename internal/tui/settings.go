@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
-
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -76,6 +75,10 @@ type settingsState struct {
 	// profiles is the read of the Profiles page, profilePage what it answered.
 	profiles    part
 	profilePage profilePage
+
+	// limits is the read of the Limits page, limitList what the services answered.
+	limits    part
+	limitList limitsList
 
 	// vault is the read of the vault of the host service for the Host channels page, vaultInfo what it answered.
 	vault     part
@@ -257,33 +260,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
 		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
-	case pageStorage:
-		return read(&s.storage, m.storageReader())
-	case pageProfiles:
-		return read(&s.profiles, m.profileReader())
-	}
-	return nil
-}
-
-// pagePart is the read state of a page, nil for a page that reads nothing of its own.
-func (s *settingsState) pagePart(p settingsPage) *part {
-	switch p {
-	case pageCreds:
-		return &s.creds
-	case pageSchedule:
-		return &s.schedPart
-	case pageWindow:
-		return &s.window
-	case pageNotify, pageHostNotify:
-		return &s.notify
-	case pageHooks:
-		return &s.hooks
-	case pageBackups:
-		return &s.backups
-	case pageStorage:
-		return &s.storage
-	case pageProfiles:
-		return &s.profiles
+	case pageStorage, pageProfiles, pageLimits:
+		return read(s.pagePart(page), m.pageReader(page))
 	}
 	return nil
 }
@@ -295,13 +273,13 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		// The answer of an instance the page no longer shows; the read of the one shown is its own.
 		return
 	}
-	if p == nil || msg.page != s.page {
-		if p != nil {
-			p.loading = false
-		}
+	if p == nil {
 		return
 	}
 	p.loading = false
+	if msg.page != s.page {
+		return
+	}
 	p.err = msg.err
 	p.loaded = msg.err == nil
 	if msg.err != nil {
@@ -327,6 +305,8 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		m.setStores(res)
 	case profilePage:
 		s.profilePage = res
+	case limitsList:
+		s.limitList = res
 	}
 }
 
@@ -370,13 +350,13 @@ func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, er
 }
 
 // applySetting takes the answer of a write. A failure goes under the field of an open form, else to the
-// message line; a success closes the form and says what was done.
+// toast; a success closes the form and says what was done.
 func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	s := m.set
 	if msg.gen != s.gen || !s.busy {
 		return nil
 	}
-	s.finish()
+	m.finishSetting(msg)
 	defer m.noteLabelWarning(s.add)
 	var decided *proposalDone
 	if d, ok := msg.res.(proposalDone); ok {
@@ -402,8 +382,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		if s.form != nil && s.form.kind == formProposalSecrets {
 			s.form = nil
 		}
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPropChanged))
-		m.keep = m.failure
+		m.failAs(msg.cause(), t.Lookup(textPropChanged))
 		m.applyProposal(res.msg)
 		return nil
 	case kindApplied:
@@ -414,7 +393,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	case moveResult:
 		more, stop := res.applyMove(m, done)
 		if stop {
-			return nil
+			return tea.Batch(more...)
 		}
 		cmds = append(cmds, more...)
 	case inspected:
@@ -451,7 +430,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.reloadNow())
 	case listChanged:
 		s.add = nil
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textFolderListChanged, res.path))
+		m.failAs(msg.cause(), t.Lookup(textFolderListChanged, res.path))
 		return nil
 	case stateChanged:
 		s.add = nil
@@ -578,7 +557,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 	if msg.op == opStackSettingsRemove {
 		var remote *control.Error
 		if errors.As(msg.err, &remote) && remote.Code == control.CodeNoSettings {
-			m.warn(m.text.Lookup(textSettingsNone, msg.name))
+			m.info(m.text.Lookup(textSettingsNone, msg.name))
 			return nil
 		}
 	}
@@ -596,7 +575,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 		s.form.problem(text, m.text.Lookup(textFormRetry))
 		return nil
 	}
-	m.failure = m.text.Lookup(kittui.TextError, text)
+	m.failAs(msg.cause(), text)
 	return nil
 }
 
@@ -619,7 +598,7 @@ func (m *Model) ask(title kittui.TextID, question, consequence string, details [
 // gives its lines for a width. Without yes it only tells, and its one answer closes it.
 func (m *Model) askSheet(title kittui.TextID, question, consequence string, body func(int) []string, answers []kittui.Answer, yes func() tea.Cmd) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Answers: answers, Default: actNo,
@@ -630,16 +609,16 @@ func (m *Model) askSheet(title kittui.TextID, question, consequence string, body
 	}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalSheet, screen: titleScreen(title), dialog: dialog, yes: yes, question: question, consequence: consequence, body: body}
 }
 
-// tell reports the result of a change: a calm notice dialog when there are details, else the message line.
+// tell reports the result of a change: a calm notice dialog when there are details, else a message.
 func (m *Model) tell(title kittui.TextID, text string, details []string) {
 	if len(details) == 0 {
-		m.result = text
+		m.done(text)
 		return
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true,
@@ -647,7 +626,7 @@ func (m *Model) tell(title kittui.TextID, text string, details []string) {
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog}
@@ -656,7 +635,7 @@ func (m *Model) tell(title kittui.TextID, text string, details []string) {
 func (m *Model) askCredentialDelete() tea.Cmd {
 	c, ok := m.selectedCredential()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.settingsCtx()
@@ -671,7 +650,7 @@ func (m *Model) askCredentialDelete() tea.Cmd {
 func (m *Model) askNotifyRemove() tea.Cmd {
 	c, ok := m.selectedChannel()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.settingsCtx()
@@ -686,7 +665,7 @@ func (m *Model) askNotifyRemove() tea.Cmd {
 func (m *Model) askNotifyTest() tea.Cmd {
 	c, ok := m.selectedChannel()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.settingsCtx()
@@ -699,7 +678,7 @@ func (m *Model) askNotifyTest() tea.Cmd {
 }
 
 // settingsFooter is the key line of the Settings area.
-func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.set
 	if s.form != nil && m.formFocused() {
 		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
@@ -731,17 +710,15 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
 	case pageStorage:
-		own = append(own, m.storageHints()...)
+		own = append(own, m.storageFooter()...)
+	case pageLimits:
+		own = append(own, m.limitsFooter()...)
 	case pageAreas:
 		own = append(own, m.areaHints()...)
 	case pageProfiles:
 		own = append(own, m.profileHints()...)
 	}
-	hints := append(own, back)
-	if s.activeList() != nil {
-		hints = append(hints, nav...)
-	}
-	return append(hints, common...)
+	return append(append(own, back), common...)
 }
 
 // settingsView draws the Settings area in width by height cells.
@@ -785,8 +762,8 @@ func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 		return cmd, true
 	}
 	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		// The lists of the pages open nothing.
-		_, handled := l.Update(msg)
+		open, handled := l.Update(msg)
+		m.openStore(open)
 		return nil, handled
 	}
 	return nil, false
@@ -804,14 +781,6 @@ func (m *Model) settingsInput() kittui.InputFocus {
 		return l.Input()
 	}
 	return kittui.InputNavigation
-}
-
-// settingsPosition is the position text of the header.
-func (m *Model) settingsPosition() string {
-	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		return l.Position()
-	}
-	return ""
 }
 
 // secretDetails are the lines under a secret change: when it applies and, for a key that also stands in .env, the warning.

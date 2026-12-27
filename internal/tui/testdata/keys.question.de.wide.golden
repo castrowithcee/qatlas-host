@@ -1,36 +1,34 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
   ⚠ Update von demo-stack ausführen?                                                                                    
                                                                                                                         
-  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein Stack nach dem anderen; ein   
+  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein Stack nach dem anderen. Ein   
   fehlgeschlagener Schritt wird zurückgerollt. Die gezeigten Versionen stammen aus der letzten Prüfung, der Dienst fragt
   die Registries erneut ab.                                                                                             
                                                                                                                         
   demo-stack                                                                                                            
     APP_VERSION  example/app                                                                                            
       1.4.2 -> 1.5.0  Update verfügbar                                                                                  
-                                                                                                                        
-  Changelog                                                                                                             
-    APP_VERSION  1.4.2 -> 1.5.0                                                                                         
-      Quelle example╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
-      1.5.0  Spring ║ / suchen…                                                                    ║                    
-        Adds a dark ║                                                                              ║                    
-                    ║ Dieser Bildschirm                                                            ║                    
-        - faster sta║ > y       ja, ausführen       Bestätigt die Frage.                           ║                    
-        - fixes the ║   n/esc   abbrechen           Lehnt die Frage ab.                            ║                    
-      1.4.3  2026-10║   enter   Öffnen oder bestä…  Gibt die vorgewählte Antwort auf die Frage.    ║                    
-        Fixes a cras║                                                                              ║                    
-      mehr unter htt║ Überall                                                                      ║                    
-                    ║   ?/F9    Hilfe               Öffnet die Hilfe mit Themen und den Tasten     ║                    
-                    ║                               dieses Bildschirms.                            ║                    
-                    ║   ctrl+c  Beenden             Beendet das Programm sofort, ohne Rückfrage.   ║                    
+                    ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
+  Changelog         ║ / suchen…                                                                    ║                    
+    APP_VERSION  1.4║                                                                              ║                    
+      Quelle example║ Dieser Bildschirm                                                            ║                    
+      1.5.0  Spring ║ > n/esc   abbrechen           Lehnt die Frage ab.                            ║                    
+        Adds a dark ║   enter   Öffnen oder bestä…  Gibt die vorgewählte Antwort auf die Frage.    ║                    
+                    ║   y       ja, ausführen       Bestätigt die Frage.                           ║                    
+        - faster sta║                                                                              ║                    
+        - fixes the ║ Überall                                                                      ║                    
+      1.4.3  2026-10║   ?/F9    Hilfe               Öffnet die Hilfe mit Themen und den Tasten     ║                    
+        Fixes a cras║                               dieses Bildschirms.                            ║                    
+      mehr unter htt║   ctrl+c  Beenden             Beendet das Programm sofort, ohne Rückfrage.   ║                    
                     ║   k/F4    Aktionen            Listet die Aktionen dieses Bildschirms und die ║                    
                     ║                               überall gültigen auf, jede mit Taste und einem ║                    
                     ║                               Satz.                                          ║                    
                     ║                                                                              ║                    
-                    ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
+                    ║ enter ausführen  / Suchen  esc/k Schließen                                   ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                                                                                                                         
                                                                                                                         
@@ -44,4 +42,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Scrollen
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

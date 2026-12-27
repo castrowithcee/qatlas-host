@@ -108,7 +108,7 @@ func DefaultAutoHost() AutoHost { return AutoHost{Env: pkgmgr.SystemEnv()} }
 
 // RegisterAutoUpdateActions adds the action of the automatic updates, reading the host through h.
 func RegisterAutoUpdateActions(r *Registry, h AutoHost) error {
-	return r.Register(Definition{ID: ActionUpdatesAutoSetup, Plan: h.planSetup, Inverse: h.inverseSetup})
+	return r.Register(Definition{ID: ActionUpdatesAutoSetup, Plan: h.planSetup, Inverse: h.inverseSetup, CutOff: cutOff(h.cutOff)})
 }
 
 // autoState is the journaled state of the setup: what an undo puts back.
@@ -177,6 +177,9 @@ func (h AutoHost) planSetup(args []string, _ []byte) (Plan, error) {
 			state = st
 			if err != nil {
 				return nil, err
+			}
+			for i := range st.Files {
+				st.Files[i].writes(ctx, []byte(files[i].Content))
 			}
 			return json.Marshal(st)
 		},
@@ -371,7 +374,7 @@ func (h AutoHost) undoCommands(spec pkgmgr.AutoSpec, st autoState) ([]Command, e
 		if !slices.ContainsFunc(known, func(k pkgmgr.AutoFile) bool { return k.Path == f.Path }) || checkFileState(f) != nil {
 			return nil, bad
 		}
-		if !f.Existed && f.After != nil && !f.After.Exists {
+		if !f.Existed && f.After != nil && !f.After.Exists && !leftUnfinished(f.Path) {
 			continue // the change never wrote it
 		}
 		input, err := json.Marshal(f)

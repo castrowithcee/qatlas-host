@@ -1,11 +1,11 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ hinzufügen • ändern • entfernen • nach oben • nach unten • fertig                                     Aktionen • Hilfe 
   Compose-Dateien                                                                                                       
-  Compose führt die Dateien in dieser Reihenfolge zusammen; eine spätere überschreibt eine frühere. K und J verschieben 
-  den Eintrag.                                                                                                          
+  Eine spätere Datei überschreibt eine frühere, und K und J ändern die Reihenfolge.                                     
                                                                                                                         
   DATEI                                                                                                                 
   ─────────────────                                                                                                     
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n hinzufügen ] [ e ändern ] [ d entfernen ] [ K nach oben ] [ J nach unten ] [ esc fertig ] [ ? Hilfe ] [ k Aktionen ]
+                                                                                                                        

@@ -42,7 +42,7 @@ func TestFirewallPageShowsTheReasonOfAPort(t *testing.T) {
 }
 
 func TestFirewallOpenFormAsksWithTheReasonAndTheCommand(t *testing.T) {
-	m, f := fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("f2"))...)
+	m, f := fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("ctrl+s"))...)
 	s := flat(m.render())
 	for _, w := range []string{"Open port 8080 (tcp) in the firewall (ufw) for everyone?", "Reason: demo blog", "ufw allow 8080/tcp", "demo blog"} {
 		if m.modal == nil || !strings.Contains(s, w) {
@@ -59,11 +59,11 @@ func TestFirewallOpenFormAsksWithTheReasonAndTheCommand(t *testing.T) {
 }
 
 func TestFirewallOpenFormRefusesAMissingReasonAndABadPortAtTheField(t *testing.T) {
-	m, _ := fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("8080"), keys("f2"))...)
+	m, _ := fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("8080"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "a reason is required") {
 		t.Fatalf("a missing reason was not refused:\n%s", s)
 	}
-	m, _ = fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("99999"), keys("f2"))...)
+	m, _ = fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("99999"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "port number from 1 to 65535") {
 		t.Fatalf("a bad port was not refused:\n%s", s)
 	}
@@ -75,7 +75,7 @@ func TestFirewallCloseFormOffersTheOpenPortsWithoutSSH(t *testing.T) {
 	if !strings.Contains(s, "8443/tcp: web server of the demo shop") || strings.Contains(s, "22/tcp: ") || strings.Contains(s, "5432/tcp: ") {
 		t.Fatalf("wrong ports offered:\n%s", s)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Close port 8443 (tcp)") || !strings.Contains(s, "delete allow 8443/tcp") {
 		t.Fatalf("no question:\n%s", s)
 	}
@@ -86,7 +86,7 @@ func TestFirewallCloseFormOffersTheOpenPortsWithoutSSH(t *testing.T) {
 }
 
 func TestFirewallCloseFormOffersAPortNothingListensOn(t *testing.T) {
-	m, f := fwOpenForm(t, i18n.English, fwReasonJSON, "d", "right", "f2")
+	m, f := fwOpenForm(t, i18n.English, fwReasonJSON, "d", "pick:next", "ctrl+s")
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Close port 9090 (tcp)") {
 		t.Fatalf("the open-only port is not offered:\n%s", s)
 	}
@@ -110,16 +110,16 @@ func TestFirewallPageOffersNoButtonsWhenQhostDoesNotLeadAndSaysWhy(t *testing.T)
 
 func TestFirewallPageOffersTheReasonFormWhereQhostDoesNotLead(t *testing.T) {
 	m, f := fwOpenForm(t, i18n.English, fwForeignJSON)
-	s := flat(m.render())
-	if !strings.Contains(s, "port reason") || !strings.Contains(s, "qhost does not lead this firewall") || strings.Contains(s, "open port") {
+	s := shown(m)
+	if !strings.Contains(s, "port reason") || !strings.Contains(s, "Qatlas Host does not lead this firewall") || strings.Contains(s, "open port") {
 		t.Fatalf("wrong buttons or text:\n%s", s)
 	}
 	send(m, "n", "d")
 	if m.set.form != nil {
 		t.Fatal("a form of ufw opened")
 	}
-	send(m, seq(keys("e"), keys("tab"), typed("panel of the demo host"), keys("f2"))...)
-	s = flat(m.render())
+	send(m, seq(keys("e"), keys("tab"), typed("panel of the demo host"), keys("ctrl+s"))...)
+	s = shown(m)
 	for _, w := range []string{"Save the reason for port 8443 (tcp)? Reason: panel of the demo host", "file-write /etc/qhost/port-reasons.json"} {
 		if m.modal == nil || !strings.Contains(s, w) {
 			t.Fatalf("question lacks %q:\n%s", w, s)
@@ -132,7 +132,7 @@ func TestFirewallPageOffersTheReasonFormWhereQhostDoesNotLead(t *testing.T) {
 }
 
 func TestFirewallReasonFormRefusesAMissingReasonAtTheField(t *testing.T) {
-	m, _ := fwOpenForm(t, i18n.English, fwForeignJSON, "e", "f2")
+	m, _ := fwOpenForm(t, i18n.English, fwForeignJSON, "e", "ctrl+s")
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "a reason is required") {
 		t.Fatalf("a missing reason was not refused:\n%s", s)
 	}
@@ -151,7 +151,7 @@ func TestGoldenSecurityFirewallForms(t *testing.T) {
 		steps []string
 	}{
 		{"security.firewall.open", seq(keys("n"), typed("8080"), keys("tab", "tab"), typed("demo blog"))},
-		{"security.firewall.open.confirm", seq(keys("n"), typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("f2"))},
+		{"security.firewall.open.confirm", seq(keys("n"), typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("ctrl+s"))},
 		{"security.firewall.close", keys("d")},
 	} {
 		for lname, lang := range goldenLangs {
@@ -178,7 +178,7 @@ func TestFirewallPageLeadsFirewalldLikeUfw(t *testing.T) {
 	if s := flat(m.render()); !strings.Contains(s, "default zone of the firewall (firewalld)") || !strings.Contains(s, "/etc/qhost/port-reasons.json") {
 		t.Fatalf("no lead for firewalld:\n%s", s)
 	}
-	send(m, seq(typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("f2"))...)
+	send(m, seq(typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Open port 8080 (tcp) in the firewall (firewalld)") {
 		t.Fatalf("no question:\n%s", s)
 	}

@@ -36,31 +36,26 @@ func TestNetworkAreaIsAlwaysShownAndTheTailscalePanelOnlyWithTheClient(t *testin
 
 func TestNetworkAreaSaysEachStateInBothLanguages(t *testing.T) {
 	cases := []struct {
-		st      recipe.TailscaleState
-		en, de  string
-		enState string
+		st     recipe.TailscaleState
+		en, de string
 	}{
-		{recipe.TailscaleNotRunning, "systemctl start tailscaled", "systemctl start tailscaled", "not running"},
-		{recipe.TailscaleNeedsLogin, "sudo qhost software configure tailscale --secrets-stdin", "sudo qhost software configure tailscale --secrets-stdin", "not signed in"},
-		{recipe.TailscaleNeedsApproval, "admin of the network has to approve", "Admin des Netzes muss ihn freigeben", "waiting for approval"},
-		{recipe.TailscaleStopped, "tailscale up", "tailscale up", "switched off"},
-		{recipe.TailscaleStarting, "is starting", "startet", "starting"},
-		{recipe.TailscaleConnected, "is connected to its private network", "mit seinem privaten Netz verbunden", "connected"},
-		{recipe.TailscaleUnknown, "tailscale status", "tailscale status", "unknown state"},
+		{recipe.TailscaleNotRunning, "under Host > Services", "unter Host > Dienste"},
+		{recipe.TailscaleNeedsLogin, "under Software > Recipes", "unter Software > Rezepte"},
+		{recipe.TailscaleNeedsApproval, "admin of the network has to approve", "Admin des Netzes muss ihn freigeben"},
+		{recipe.TailscaleStopped, "tailscale up", "tailscale up"},
+		{recipe.TailscaleStarting, "is starting", "startet"},
+		{recipe.TailscaleConnected, "is connected to its private network", "mit seinem privaten Netz verbunden"},
+		{recipe.TailscaleUnknown, "tailscale status", "tailscale status"},
 	}
 	for _, c := range cases {
 		for lang, want := range map[i18n.Lang]string{i18n.English: c.en, i18n.German: c.de} {
 			m := newTestModel(t, lang, demoBackend(), 140, 40)
 			tailscaleMsg{st: recipe.TailscaleStatus{State: c.st}}.applyTo(m)
 			m.enter(areaNetwork)
-			if !strings.Contains(m.render(), want) {
+			if !strings.Contains(flat(m.render()), want) {
 				t.Errorf("%s %s: the screen lacks %q:\n%s", c.st, lang, want, m.render())
 			}
 		}
-		m := newTestModel(t, i18n.English, demoBackend(), 140, 40)
-		tailscaleMsg{st: recipe.TailscaleStatus{State: c.st}}.applyTo(m)
-		m.enter(areaNetwork)
-		contains(t, m, c.enState)
 	}
 }
 

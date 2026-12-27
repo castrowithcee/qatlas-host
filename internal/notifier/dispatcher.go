@@ -20,7 +20,8 @@ type Sender interface {
 
 // Defaults of a Dispatcher.
 const (
-	DefaultQueue   = 64
+	// DefaultQueue has room for one event of each stack of a host with thousands, when all of them fail at once.
+	DefaultQueue   = 4096
 	DefaultTimeout = 3 * time.Minute
 	DefaultGrace   = 30 * time.Second
 )
@@ -166,7 +167,7 @@ func route(list []Channel, ev Event) (now, later []Channel) {
 				now = append(now, c)
 			}
 		case !c.Subscribes(ev.Type):
-		case waits(c, ev.Type):
+		case !ev.Urgent && waits(c, ev.Type):
 			later = append(later, c)
 		default:
 			now = append(now, c)

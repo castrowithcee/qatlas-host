@@ -1,5 +1,5 @@
 // Package stationtui is the terminal interface of the own control station of a person, for a computer that qhost does
-// not administer: the main points Control and Platform > General, without root and without a service. The keys and the
+// not administer: the main points Control and Settings > General, without root and without a service. The keys and the
 // data of the station lie in a vault that a passphrase opens, see internal/ownstation. It builds for every system.
 package stationtui
 
@@ -19,6 +19,14 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/ownstation"
 )
 
+// SelfUpdate is the way to a newer release. The interface starts no program itself, so the command comes from outside.
+type SelfUpdate struct {
+	// Newer looks for the newest stable release and names it where it is newer than this one, empty otherwise.
+	Newer func(context.Context) string
+	// Command is what installs it on the terminal, and the line that shows it.
+	Command func() (cmd tea.ExecCommand, line string, err error)
+}
+
 // Options is what Run needs.
 type Options struct {
 	In, Out *os.File
@@ -31,6 +39,8 @@ type Options struct {
 	PrefsWarnings []string
 	// SavePrefs writes the preferences; nil when this device has no place for them.
 	SavePrefs func(uiprefs.Prefs) error
+	// SelfUpdate installs a newer release; nil where qhost cannot update itself or must not look for one.
+	SelfUpdate *SelfUpdate
 	// OffersHost offers to administer this computer instead, for a Linux host that is not set up yet.
 	OffersHost bool
 }

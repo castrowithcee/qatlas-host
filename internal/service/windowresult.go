@@ -67,10 +67,18 @@ func (w *windowService) setResult(name string, r engine.WindowResult) {
 func (w *windowService) storeResults() {
 	results := w.results
 	w.results = nil
-	for _, name := range slices.Sorted(maps.Keys(results)) {
-		if err := w.upd.eng.RecordWindow(name, results[name]); err != nil {
-			w.log.Warn("maintenance window: the result cannot be stored", "stack", name, "error", err)
+	if len(results) == 0 {
+		return
+	}
+	err := w.upd.eng.Together(func() {
+		for _, name := range slices.Sorted(maps.Keys(results)) {
+			if err := w.upd.eng.RecordWindow(name, results[name]); err != nil {
+				w.log.Warn("maintenance window: the result cannot be stored", "stack", name, "error", err)
+			}
 		}
+	})
+	if err != nil {
+		w.log.Warn("maintenance window: the results cannot be stored", "error", err)
 	}
 }
 

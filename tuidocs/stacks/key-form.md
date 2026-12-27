@@ -9,7 +9,7 @@ screens: [title:title.key]
 The form stores an existing deploy key or lets the service generate a new one. Its fields are visible at once, and the focus starts on the tab line.
 
 - {down} or a click moves into the form, {edit} too. {up} on the first field leads back to the tab line, after a question if there are unsaved changes.
-- {left} and {right} step through the choices, {enter} opens the list. In the key field {enter} starts a new line.
+- {enter} opens the list of the choices. In the key field {enter} starts a new line.
 - {next} and {prev} move between the fields.
 - {save} takes the form. {back} discards it, after a question.
 - {yes} does it. Without root it asks for the sudo password first. {no} cancels, and {enter} takes the marked answer, which is cancel.

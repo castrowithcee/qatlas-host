@@ -1,12 +1,12 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen(Läufe)Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-  ╔═ Zurück auf den Stand davor ═════════════════════╗  
+  ╔═ Zurück auf den Stand davor ═════════════════ × ═╗e 
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║  
   ║   20261030T140200Z-0000000c zurücksetzen?        ║  
-> ║                                                  ║  
-  ║ Danach ist der Stack festgehalten, kein Update   ║  
+  ║                                                  ║  
+> ║ Danach ist der Stack festgehalten, kein Update   ║  
   ║ und kein Fenster bewegt ihn weiter. Wähle, was   ║  
   ║ mit seinen Daten geschieht.                      ║  
   ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║  
@@ -16,9 +16,9 @@
   ║ Nur Version: Die Daten bleiben, die alte Version ║  
   ║ versteht migrierte Daten womöglich nicht.        ║  
   ║                                                  ║  
-  ║ [ mit Daten ]  [ nur Version ]                   ║  
-  ║ [ enter abbrechen ]                              ║  
-  ║ d mit Daten  v nur Versi…  n/esc/enter abbrechen ║  
+  ║    [ nur Version ]  > abbrechen <  [!mit Daten ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
-[ ? Hilfe ] [ k Aktionen ]                           2/7
+                                                        
+                                                        
+                                                        

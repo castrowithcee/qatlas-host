@@ -9,6 +9,7 @@ const sourcesShort = `A host can deploy from several stack folders, each a sourc
 - qhost source move <folder>... --into <source> shows what moving projects into a source would do, including the check of their stacks, and does it after you confirm, several folders one after the other. If a step fails, everything is taken back and the next project follows.
 - qhost source changes, diff, discard, commit and rollout show, take back or commit uncommitted changes of a stack folder; abort ends a merge or rebase left open in it, and resolve and commit-merge settle a merge file by file and commit it; log and show read its history.
 - Every remote source has its own deploy key, and stack names are unique across all sources.
+- New stacks over max-stacks or max-new do not start until a person decides: qhost stack held, admit and limits set.
 
 Examples:
 - sudo qhost source inspect /opt/stacks/shop

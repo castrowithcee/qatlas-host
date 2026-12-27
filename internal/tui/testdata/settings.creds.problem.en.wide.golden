@@ -1,30 +1,30 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ discard                                                                                                 actions • help 
   Set a credential                                                                                                      
                                                                                                                         
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Credential    │ registry login                                                                                     ▾ │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                ╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Registry host ║ _                                                                                                    ║
-                ╚══════════════════════════════════════════════════════════════════════════════════════════════════════╝
-                registry login only; with port as host:port, Docker Hub as docker.io                                    
-                [!] This is no registry host. - Correct the field.                                                      
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Registry user │ empty                                                                                                │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                [!] The user is required and holds no colon. - Correct the field.                                       
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Token         │ empty                                                                                                │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                [!] A value of 4 to 8192 characters without control characters is required. - Correct the field.        
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Credential    │ registry login                                                                                    ▾ │ 
+                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                ╔═════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Registry host ║ _                                                                                                   ║ 
+                ╚═════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+                registry login only. With port as host:port, Docker Hub as docker.io                                    
+                [!] This is no registry host. Correct the field.                                                        
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Registry user │ empty                                                                                               │ 
+                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                [!] The user is required and holds no colon. Correct the field.                                         
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Token         │ empty                                                                                               │ 
+                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                [!] A value of 4 to 8192 characters without control characters is required. Correct the field.          
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

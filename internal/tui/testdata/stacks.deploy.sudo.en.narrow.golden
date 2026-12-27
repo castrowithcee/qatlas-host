@@ -1,24 +1,24 @@
-◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
-      ─────────────────────────────────────────────────────────────             
-> [ ] de╔═ deploy ═════════════════════════════════════════════════════╗        
-  [ ] ma║ ⚠ Deploy demo-stack?                                         ║        
-  [ ] ol║                                                              ║        
-  [ ] ph║ Starts a run at once: it pulls the images first while the    ║        
-  [ ] we║ stack keeps running, then a stack with backup rules is       ║        
-  [ ] wi║ stopped and backed up, and the run starts and checks the     ║        
-        ║ stack and rolls back if a later step fails. Without backup   ║        
-        ║ rules the stack keeps running and only changed containers    ║        
+                                                                 actions • help 
+      ST╔═ deploy ═════════════════════════════════════════════════ × ═╗        
+      ──║ ⚠ Deploy demo-stack?                                         ║        
+> [ ] de║                                                              ║        
+  [ ] ma║ Starts a run at once: it pulls the images first while the    ║        
+  [ ] ol║ stack keeps running, then a stack with backup rules is       ║        
+  [ ] ph║ stopped and backed up, and the run starts and checks the     ║        
+  [ ] we║ stack and rolls back if a later step fails. Without backup   ║        
+  [ ] wi║ rules the stack keeps running and only changed containers    ║        
         ║ are recreated.                                               ║        
         ║ $ sudo qhost stack deploy --output json -- demo-stack        ║        
         ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [ yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                     1/6
+                                                                                
+                                                                                
+                                                                                

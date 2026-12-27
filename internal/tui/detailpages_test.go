@@ -89,7 +89,7 @@ func TestDetailPageTakesKeysOnlyAfterDown(t *testing.T) {
 	send(m, "enter", "up", "right")
 	wantPage(t, m, tabRules, formUpdate, false)
 	// Outside the form a letter is a key of the screen, not text, and save does nothing.
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || m.set.form.form.Changed() {
 		t.Fatal("the form took a key before the focus was in it")
 	}
@@ -128,6 +128,7 @@ func TestDetailPageClickOnASectionAndIntoTheForm(t *testing.T) {
 	wantPage(t, m, tabBackup, formBackup, false)
 	clickOn(t, m, "Backups for this stack")
 	wantPage(t, m, tabBackup, formBackup, true)
+	clickSection(t, m, "Overview") // the list of values the click opened closes first
 	clickSection(t, m, "Overview")
 	if m.detailTab() != tabOverview || m.set.form != nil {
 		t.Fatalf("a click on Overview shows %q", m.detailTab())
@@ -138,7 +139,7 @@ func TestDetailPageClickOnASectionAndIntoTheForm(t *testing.T) {
 func TestDetailPageAsksBeforeLeavingUnsavedChanges(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
 	m.mouseOn = true
-	send(m, "enter", "e", "right")
+	send(m, "enter", "e", "pick:next")
 	form := m.set.form
 	if !form.form.Changed() {
 		t.Fatal("right did not change the mode")
@@ -166,7 +167,7 @@ func TestDetailPageAsksBeforeLeavingUnsavedChanges(t *testing.T) {
 		t.Fatal("the page kept the discarded change")
 	}
 	// The key of another page asks as well; esc on an unchanged form only leaves it.
-	send(m, "down", "right", "esc")
+	send(m, "down", "pick:next", "esc")
 	if m.modal == nil {
 		t.Fatal("esc after a change did not ask")
 	}
@@ -180,12 +181,12 @@ func TestDetailPageAsksBeforeLeavingUnsavedChanges(t *testing.T) {
 
 func TestDetailPageSaveAsksWithOldAndNewAndRefusesWithoutAChange(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
-	send(m, "enter", "e", "f2")
+	send(m, "enter", "e", "ctrl+s")
 	if m.modal != nil {
 		t.Fatal("a save without a change asked")
 	}
 	contains(t, m, "Nothing differs from the saved settings.")
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	if m.modal == nil {
 		t.Fatal("a save with a change did not ask")
 	}

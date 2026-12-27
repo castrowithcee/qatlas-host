@@ -1,12 +1,12 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  Stacks Changes(Runs)Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
-  ╔═ Back to the state before ═══════════════════════╗  
+  ╔═ Back to the state before ═══════════════════ × ═╗p 
   ║ ⚠ Set demo-stack back to the state before the    ║  
   ║   update run 20261030T140200Z-0000000c?          ║  
-> ║                                                  ║  
-  ║ The stack is pinned afterwards, so no update or  ║  
+  ║                                                  ║  
+> ║ The stack is pinned afterwards, so no update or  ║  
   ║ window moves it on. Choose what happens to its   ║  
   ║ data.                                            ║  
   ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║  
@@ -16,9 +16,9 @@
   ║ Version only: The data stays, the old version    ║  
   ║ may not understand migrated data.                ║  
   ║                                                  ║  
-  ║ [ with data ]  [ version only ]                  ║  
-  ║ [ enter cancel ]                                 ║  
-  ║ d with data  v version only  n/esc/enter cancel  ║  
+  ║      [ version only ]  > cancel <  [!with data ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
-[ ? help ] [ k actions ]                             2/7
+                                                        
+                                                        
+                                                        

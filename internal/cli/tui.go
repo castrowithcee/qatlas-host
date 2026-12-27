@@ -50,17 +50,19 @@ func prefsPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return uiprefs.Path(filepath.Join(home, ".qatlas", "qhost")), nil
+	return prefsPathIn(home), nil
 }
+
+func prefsPathIn(home string) string { return uiprefs.Path(filepath.Join(home, ".qatlas", "qhost")) }
 
 func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
 		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Monitoring, Network (only\n" +
-			"where a Tailscale or NetBird client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
+			"where a Tailscale or NetBird client is found), Deployment and Settings, switched with the left and right keys on the tab line,\n" +
 			"where the interface starts, or with the menu (m) or the command line (:). It starts by default in\n" +
-			"Overview (Platform > General changes the start point). Down or enter lead into the content; up in the first\n" +
+			"Overview (Settings > General changes the start point). Down or enter lead into the content; up in the first\n" +
 			"row or at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +
 			"Deployment (shown only where a deploy service is wanted) holds the stacks and what belongs to them, on\n" +
 			"sub-tabs below the tab line: Stacks lists every stack with its current and available version, update\n" +
@@ -70,7 +72,7 @@ func newTUICommand() *cobra.Command {
 			"where it opened; Runs lists the runs, and enter opens the log of a run, which follows a run in progress;\n" +
 			"Containers lists every container of the host; Proposals lists the proposals of agents; behind them stand\n" +
 			"the settings of the deploy service instances: Credentials, Maintenance window, Notifications, Webhooks\n" +
-			"and Backups. Platform holds what applies to the whole host or this device: General (the preferences of\n" +
+			"and Backups. Settings holds what applies to the whole host or this device: General (the preferences of\n" +
 			"this device and the display name of the host), Schedule, Host channels, Storage and Areas. Host lists the users and groups of the host,\n" +
 			"its latest changes and the action log of the host service and of each deploy service (I chooses the\n" +
 			"service, A saves its entries).\n" +
@@ -126,13 +128,15 @@ func newTUICommand() *cobra.Command {
 			"accounts, groups and paths in red, and y approves through sudo qhost host apply --proposal, x rejects.\n" +
 			"Log shows the action log of the host service with the result of\n" +
 			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on R.\n\n" +
+			"Monitoring > Usage draws the load of the host in large charts, live and from the stored history. A click on the\n" +
+			"usage line opens it.\n" +
 			"Monitoring > Logs shows the system log of the host: a summary of the errors and warnings per service with\n" +
 			"explanations of known patterns, and all entries with filters (see qhost help host-tui). Only root may read it,\n" +
 			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +
-			"The mouse works too: click a tab, a key in the header or footer, or a row, and turn the wheel to scroll.\n" +
-			"A click does what the key does, so every action still asks first. The mouse is on by default; with it\n" +
-			"on, hold Shift to select text. Platform > General switches it off.\n\n" +
-			"A small icon stands before the product name and before each area on the tab line. Platform > General\n" +
+			"The actions of a page stand in the action bar at the top; its buttons name no key, and k opens the overview of\n" +
+			"actions with their keys. The mouse works too: click a tab, an action or a button, or a row, and turn the wheel\n" +
+			"to scroll. A click does what the key does, so every action still asks first. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
+			"A small icon stands before the product name and before each area on the tab line. Settings > General\n" +
 			"chooses them under Icons: unicode (the default), nerdfont (needs a Nerd Font patched terminal font) or\n" +
 			"none. A terminal without Unicode shows no icons.\n\n" +
 			"It needs a terminal on both standard input and output. Root and administrators in\n" +
@@ -143,11 +147,11 @@ func newTUICommand() *cobra.Command {
 			"that cannot be asked is named, and the others are still shown. A host with only instances of rootless engines\n" +
 			"counts as set up. The interface always starts. A deploy service that does not exist, is set up but not\n" +
 			"running, or refuses the channel is no failure: the Deployment pages say\n" +
-			"which of the three it is, and Host and Platform stay usable. With y after a question the interface can set it up\n" +
+			"which of the three it is, and Host and Settings stay usable. With y after a question the interface can set it up\n" +
 			"(O; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, O opens the findings of the doctor on the deploy service instead.\n" +
-			"The command :doctor opens the findings of every check of qhost doctor on every page; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log in Host names why the service does not answer.\n" +
+			"The command :doctor opens the findings of every check of qhost doctor on every page; the repair action in the bar at the top repairs the marked finding after a question with its plan, through sudo qhost doctor without root, and R checks again. The service log in Host names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
-			"the defaults. Change them in Platform > General (theme, start area, language, icons and mouse)\n" +
+			"the defaults. Change them in Settings > General (theme, start area, language, icons and mouse)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error { return openInterface(c) },
@@ -187,7 +191,10 @@ func openInterface(c *cobra.Command) error {
 func interfaceOptions(backend tui.Backend, in, out *os.File) (tui.Options, error) {
 	hostChannel := tui.NewHostChannel(hostEndpoint())
 	opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-		HostLog: hostChannel, HostStations: hostChannel, StationGrants: stationgate.System(), HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostProfiles: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1", RestorePending: restorePending}
+		HostLog: hostChannel, HostStations: hostChannel, StationGrants: stationgate.System(), HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostProfiles: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: noReleaseCheck(), RestorePending: restorePending}
+	if hostEnv.euid() == 0 {
+		opts.ProfileRoot = profileAsRoot{}
+	}
 	schema, err := tui.PrefsSchema()
 	if err != nil {
 		return opts, &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),

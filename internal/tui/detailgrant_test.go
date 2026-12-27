@@ -56,7 +56,7 @@ func containsFlat(t *testing.T, m *Model, want ...string) {
 	t.Helper()
 	screen := flat(m.render())
 	for _, w := range want {
-		if !strings.Contains(screen, w) {
+		if !strings.Contains(screen, w) && !strings.Contains(m.msgs.Toast().Text, w) {
 			t.Fatalf("the screen lacks %q:\n%s", w, m.render())
 		}
 	}
@@ -75,7 +75,7 @@ func TestGoldenGrantForm(t *testing.T) {
 }
 
 func TestGoldenGrantConfirm(t *testing.T) {
-	goldenDetailGrant(t, "detail.grants.confirm", 24, detailGrantBackend, seq(toGrantForm, keys("f2"))...)
+	goldenDetailGrant(t, "detail.grants.confirm", 24, detailGrantBackend, seq(toGrantForm, keys("ctrl+s"))...)
 }
 
 func TestGoldenGrantRemoveQuestion(t *testing.T) {
@@ -114,7 +114,7 @@ func TestGrantAddRunsTheCommandThroughSudoAndReadsTheListAgain(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, b, grantWidth, grantRows)
 	f.report = reportGrantAd
 	send(m, toGrantForm...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Allow ada to restart the stack (demo-stack) without sudo?", "neither a backup nor a check", "does not expire")
 	if !shows(m.render(), sudoCommand(grantAddSudo)) {
 		t.Fatalf("the question lacks the command:\n%s", m.render())
@@ -142,7 +142,7 @@ func TestGrantAddWithExpiryAndNothingRunsOnCancel(t *testing.T) {
 	send(m, toGrantForm...)
 	send(m, "tab", "tab")
 	send(m, typed("2027-03-31")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	want := []string{"grant", "add", "--expires", "2027-03-31", "--confirm", "--output", "json", "--", "ada", "stack.restart", "demo-stack"}
 	if !shows(m.render(), sudoCommand(want)) {
 		t.Fatalf("the question lacks the command:\n%s", m.render())
@@ -159,7 +159,7 @@ func TestGrantAddRefusesABadDay(t *testing.T) {
 	send(m, toGrantForm...)
 	send(m, "tab", "tab")
 	send(m, typed("31.03.2027")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Give the day as YYYY-MM-DD")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatal("a bad day reached the question")
@@ -170,8 +170,8 @@ func TestGrantAddNeedsAUserWithAccess(t *testing.T) {
 	m, _ := sudoDetailModel(t, i18n.English, detailGrantBackend(), grantWidth, grantRows)
 	m.sys.loaded, m.sys.users = true, nil
 	send(m, toGrantForm...)
-	if m.set.form != nil || m.notice == "" {
-		t.Fatalf("form %v notice %q", m.set.form != nil, m.notice)
+	if m.set.form != nil || toldNotice(m) == "" {
+		t.Fatalf("form %v notice %q", m.set.form != nil, toldNotice(m))
 	}
 }
 
@@ -179,8 +179,8 @@ func TestGrantAddAnswerWithoutAnIDFails(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, detailGrantBackend(), grantWidth, grantRows)
 	f.report = `{"removed":true}`
 	send(m, toGrantForm...)
-	send(m, "f2", "y")
-	contains(t, m, "The answer of qhost could not be read.")
+	send(m, "ctrl+s", "y")
+	contains(t, m, "The answer of Qatlas Host could not be read.")
 }
 
 func TestGrantConfirmationSaysWhatTheStackHasSetUp(t *testing.T) {
@@ -207,7 +207,7 @@ func TestGrantFormReadsTheSetupFromTheStackSettings(t *testing.T) {
 	b.stackSettings = map[string]control.StackSettings{"demo-stack": {Version: 1, Backup: &control.StackBackupSettings{}, Check: &control.StackCheckSettings{}}}
 	m, _ := sudoDetailModel(t, i18n.English, b, grantWidth, grantRows)
 	send(m, toGrantForm...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "The stack has a backup and a check set up.")
 }
 
@@ -239,7 +239,7 @@ func TestGrantRemoveWithoutGrantOnlyWarns(t *testing.T) {
 	m, _ := sudoDetailModel(t, i18n.English, emptyGrantBackend(), grantWidth, grantRows)
 	send(m, toDetail...)
 	send(m, "g")
-	if m.pick != nil || m.notice == "" {
-		t.Fatalf("pick %v notice %q", m.pick != nil, m.notice)
+	if m.pick != nil || toldNotice(m) == "" {
+		t.Fatalf("pick %v notice %q", m.pick != nil, toldNotice(m))
 	}
 }

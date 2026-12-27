@@ -54,7 +54,7 @@ func (e Env) stationCouplings(context.Context) ([]kit.Finding, error) {
 	if _, err := stationperms.Coupling(filepath.Join(e.Root, stationperms.CouplingsPath), owner, ""); err != nil {
 		return []kit.Finding{{ID: "station-couplings.file", Severity: kit.SeverityError, Subject: stationperms.CouplingsPath,
 			Cause: "no grant of a control station counts and none can be invited: " + e.strip(err),
-			NextStep: "Set the file aside with 'sudo qhost doctor --fix', which keeps it, then grant again with 'qhost grant add'. If the " +
+			NextStep: "Set the file aside with 'sudo qhost doctor station-couplings.file', which keeps it, then grant again with 'qhost grant add'. If the " +
 				"folder is the cause, give it to root and take the right to write from everybody else.",
 			Repair: e.couplingsRepair(owner)}}, nil
 	}
@@ -99,7 +99,7 @@ func (e Env) stationPermissions(context.Context) ([]kit.Finding, error) {
 	_ = folder.Close()
 	if _, err := stationperms.Read(filepath.Join(e.Root, stationperms.FilePath), owner); err != nil {
 		f := finding("file", stationperms.FilePath, err)
-		f.NextStep = "Set the file aside with 'sudo qhost doctor --fix', which keeps it, then permit again with 'qhost control permission add'."
+		f.NextStep = "Set the file aside with 'sudo qhost doctor station-permissions.file', which keeps it, then permit again with 'qhost control permission add'."
 		f.Repair = e.asideRepair(stationperms.FilePath, "")
 		return []kit.Finding{f}, nil
 	}

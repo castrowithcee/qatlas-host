@@ -25,7 +25,7 @@ func (m *Model) endProgress(r *running) {
 	ok, failed := countOutcomes(r.outcomes)
 	title := t.Lookup(textProgressNotice, m.subject(r.plan), ok, failed)
 	if m.modal != nil {
-		m.result = title
+		m.done(title)
 		return
 	}
 	md := &modal{kind: modalAsk, screen: titleScreen(textTitleUpdateDone), plan: r.plan, outcomes: r.outcomes}
@@ -54,7 +54,7 @@ func (m *Model) endProgress(r *running) {
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleUpdateDone, Question: title, Consequence: note, Notice: true,
 		Details: details, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	md.dialog = dialog

@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -59,6 +60,5 @@
 │ Deploy  works                                                                                                        │
 │   Compose starts the stack from compose.yaml                                                                         │
 │ Update  works, automatic                                                                                             │
-│   the maintenance window updates APP_VERSION by itself                                                               │
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
-[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   56/67

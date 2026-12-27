@@ -16,10 +16,14 @@ install        scenario_host_service
 install        scenario_host_changes
 profiles       scenario_profiles
 profiles       scenario_profile_source
+profiles       scenario_profile_ssh
+profiles       scenario_profile_firewall
+profiles       scenario_profile_export
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
 firewalld      scenario_firewalld_ssh
+firewalld      scenario_firewalld_profile
 firewalld-containers scenario_firewalld_containers
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
@@ -35,6 +39,7 @@ host-tui       scenario_free_command_proposal
 host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_logs
+host-tui       scenario_tui_usage
 host-tui       scenario_tui_network
 host-tui       scenario_tui_addresses
 host-tui       scenario_tui_software
@@ -47,7 +52,9 @@ host-setup     scenario_host_setup_file
 host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
+argus          scenario_argus
 control-software scenario_control_software
+control-device scenario_control_device
 epel           scenario_epel
 tailscale      scenario_tailscale
 docker         scenario_docker
@@ -55,6 +62,8 @@ docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
 traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
+traefik-labels scenario_label_routes
+traefik-labels scenario_label_state
 fail2ban       scenario_fail2ban
 web-host       scenario_web_host
 crowdsec       scenario_crowdsec
@@ -81,6 +90,7 @@ proxy-network  scenario_proxy_leave
 stack-remove   scenario_stack_remove
 stack-move     scenario_stack_move
 stack-handover scenario_stack_handover
+stack-moves    scenario_stack_moves
 rootless-move  scenario_rootless_move
 rootless-handover scenario_rootless_handover
 heal           scenario_repair_start
@@ -110,6 +120,7 @@ backups        scenario_backup_adopt
 backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
+backups        scenario_backup_stopped
 backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
 restore-host   scenario_restore_host
@@ -145,6 +156,7 @@ heal           scenario_ready_end
 heal           scenario_repair_end
 heal           scenario_cancel
 heal           demo_leftovers_clean
+heal           scenario_outside_stop
 source-local   scenario_source_local
 source-local   scenario_private_registry
 source-local   scenario_source_files
@@ -157,6 +169,7 @@ source-git     scenario_source_merge
 source-git     scenario_tui_move
 source-git     scenario_tui_remote
 source-git     scenario_source_resolve
+source-git     scenario_source_limits
 tui-proposals  scenario_adopt
 tui-proposals  scenario_tui_proposals
 tui-proposals  scenario_tui_proposal_kinds
@@ -170,6 +183,7 @@ uninstall      scenario_uninstall
 old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
+recipe-corrections scenario_recipe_corrections
 '
 
 # Each section, followed by the sections it needs, in the order of their first unit.
@@ -184,12 +198,15 @@ host-tui       install
 host-setup     install
 host-resources install
 software       install
+argus          install
 control-software install
+control-device install
 epel           install
 tailscale      install
 docker         install
 docker-stack   install
 traefik-routes install
+traefik-labels install
 fail2ban       install
 web-host       install
 crowdsec       install
@@ -200,6 +217,7 @@ proxy-network  deploy
 stack-remove   deploy
 stack-move     install
 stack-handover install
+stack-moves    install
 rootless-move  install
 rootless-handover install
 access         deploy
@@ -224,6 +242,7 @@ selfupdate     deploy
 control        selfupdate
 uninstall      selfupdate rootless backups
 old-release
+recipe-corrections
 '
 
 # The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). The final check
@@ -237,7 +256,9 @@ firewalld
 firewalld-containers
 host-setup
 software
+argus
 control-software
+control-device
 epel
 tailscale
 docker
@@ -274,6 +295,7 @@ selfupdate
 control
 access
 uninstall
+recipe-corrections
 '
 
 # scenario_sections prints the names of all sections.

@@ -45,8 +45,8 @@ func DockerRecipe() recipe.Recipe {
 		Clashes: []recipe.Clash{{
 			Packages: []string{"podman", "podman-docker"},
 			Notice: recipe.Text{
-				EN: "Podman is installed on this host. qhost does not support Podman as the engine and does not remove it; podman-docker also provides a docker command that can clash with Docker CE.",
-				DE: "Podman ist auf diesem Host installiert. qhost unterstützt Podman nicht als Engine und entfernt es nicht. podman-docker liefert außerdem einen Befehl docker, der sich mit Docker CE überschneiden kann.",
+				EN: "Podman is installed on this host. Qatlas Host does not support Podman as the engine and does not remove it. The package podman-docker also provides a docker command that can clash with Docker CE.",
+				DE: "Podman ist auf diesem Host installiert. Qatlas Host unterstützt Podman nicht als Engine und entfernt es nicht. podman-docker liefert außerdem einen Befehl docker, der sich mit Docker CE überschneiden kann.",
 			},
 		}},
 		Steps: []recipe.Step{

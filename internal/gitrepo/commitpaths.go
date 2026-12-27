@@ -123,6 +123,13 @@ func (r *Repo) CommitPaths(ctx context.Context, expectHead string, paths []strin
 	if err != nil {
 		return "", err
 	}
+	return r.publishPaths(ctx, branch, commit, head, paths)
+}
+
+// publishPaths puts commit, whose parent is head and which differs from it at paths, on the remote if there is one and
+// moves the branch to it. It returns commit.
+func (r *Repo) publishPaths(ctx context.Context, branch, commit, head string, paths []string) (string, error) {
+	var err error
 	if r.cfg.Local {
 		err = r.moveBranch(ctx, branch, commit, head, paths)
 	} else if err = r.scanUnpublished(ctx, branch, commit); err == nil {
@@ -153,37 +160,25 @@ func (r *Repo) landed(ctx context.Context, commit string) bool {
 
 // buildPathsCommit makes the commit on top of head with the working-copy state of paths, in a temporary index.
 func (r *Repo) buildPathsCommit(ctx context.Context, head string, paths []string, message string) (string, error) {
+	return r.buildCommit(ctx, head, message, func(git gitFunc, env []string) error { return r.stagePaths(ctx, git, env, head, paths) })
+}
+
+// buildCommit makes a commit on top of head with what stage changes in a temporary index that starts as head; env names
+// that index to git.
+// ErrUnchanged means stage left it as it was.
+func (r *Repo) buildCommit(ctx context.Context, head, message string, stage func(git gitFunc, env []string) error) (string, error) {
 	dir, err := os.MkdirTemp("", "qhost-commit-*")
 	if err != nil {
 		return "", fmt.Errorf("create temporary directory: %w", err)
 	}
 	defer os.RemoveAll(dir)
-	git := r.gitIn(ctx, append([]string{"GIT_INDEX_FILE=" + filepath.Join(dir, "index")}, identityEnv()...))
+	index := []string{"GIT_INDEX_FILE=" + filepath.Join(dir, "index")}
+	git := r.gitIn(ctx, slices.Concat(index, identityEnv()))
 	if _, err := git("read-tree", head); err != nil {
 		return "", err
 	}
-	for _, p := range paths {
-		info, err := os.Lstat(filepath.Join(r.dir, filepath.FromSlash(p)))
-		switch {
-		case errors.Is(err, os.ErrNotExist):
-			_, err = git("update-index", "--force-remove", "--", p)
-		case err != nil:
-		case !info.Mode().IsRegular():
-			return "", fmt.Errorf("%w: %s", ErrNotRegular, p)
-		default:
-			mode := "100644"
-			if info.Mode()&0o111 != 0 {
-				mode = "100755"
-			}
-			// --no-filters: the bytes are stored as the file has them, whatever the attributes say.
-			var id string
-			if id, err = git("hash-object", "-w", "--no-filters", "--", p); err == nil {
-				_, err = git("update-index", "--add", "--cacheinfo", mode+","+id+","+p)
-			}
-		}
-		if err != nil {
-			return "", err
-		}
+	if err := stage(git, index); err != nil {
+		return "", err
 	}
 	tree, err := git("write-tree")
 	if err != nil {

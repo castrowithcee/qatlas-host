@@ -1,7 +1,8 @@
-◆ qhost                                                                                               v1.2.3  [esc] back
-  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                                   
+  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Overview  (Proposals (4))                                                                                            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Approve 2 proposals, one after another?                                                                             
                                                                                                                         
   Each one is applied as root in the order shown. The first failure stops the rest, which stays open.                   
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                              ↑/↓ scroll

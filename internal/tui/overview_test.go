@@ -49,6 +49,7 @@ func TestDetailShowsLoadingThenEachSectionOnItsOwn(t *testing.T) {
 		t.Fatalf("all sections should load:\n%s", screen)
 	}
 	drain(m, cmd)
+	tall(m)
 	screen := m.render()
 	for _, want := range []string{"the service is busy", "20261030T140100Z-0123abcd", "12.0 MiB", "incomplete",
 		"1.4.2 -> 1.5.0", "update available", "compose pull failed: registry unreachable", "poll", "850ms"} {
@@ -185,7 +186,7 @@ func TestRunsListsActiveAndRecordedRunsNewestFirst(t *testing.T) {
 	b := demoBackend()
 	// An active run is in the status only; it is recorded when it ends.
 	b.runs.Runs = b.runs.Runs[1:]
-	rows := runRows(b.snapshot())
+	rows := runRows(b.snapshot(), nil)
 	if len(rows) != 7 || rows[0].id != activeRun || !rows[0].active || rows[0].stack != "web-shop" ||
 		rows[0].started != at(30, 15, 0) {
 		t.Fatalf("rows = %+v", rows[0])
@@ -200,10 +201,10 @@ func TestRunsListsActiveAndRecordedRunsNewestFirst(t *testing.T) {
 func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows+1)
 	send(m, "go:runs", "f")
-	if m.runsOnly || !strings.Contains(m.render(), "mail-relay") {
+	if m.runsOnly || !strings.Contains(shown(m), "mail-relay") {
 		t.Fatal("the limit was set without a chosen stack")
 	}
-	if !strings.Contains(m.render(), "Choose a stack in Stacks first.") {
+	if !strings.Contains(shown(m), "Choose a stack in Stacks first.") {
 		t.Fatalf("no notice:\n%s", m.render())
 	}
 	send(m, "go:stacks", "enter", "go:runs", "f")
@@ -212,7 +213,7 @@ func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
 		t.Fatalf("limited:\n%s", screen)
 	}
 	send(m, "f")
-	if m.runsOnly || !strings.Contains(m.render(), "mail-relay") {
+	if m.runsOnly || !strings.Contains(shown(m), "mail-relay") {
 		t.Fatal("the limit stayed")
 	}
 }
@@ -505,12 +506,12 @@ func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testi
 	m.mouseOn = true
 	send(m, "enter")
 	m.render()
-	total, shown := m.detail.total, m.detail.rows
-	for top := 0; top <= total-shown; top++ {
+	total, rowsShown := m.detail.total, m.detail.rows
+	for top := 0; top <= total-rowsShown; top++ {
 		if m.detail.top != top {
 			t.Fatalf("top %d, want %d", m.detail.top, top)
 		}
-		if want := fmt.Sprintf("%d/%d", top+shown, total); !strings.Contains(m.render(), want) || m.scrollNote != want {
+		if want := fmt.Sprintf("%d/%d", top+rowsShown, total); !strings.Contains(shown(m), want) || m.scrollNote != want {
 			t.Fatalf("at %d: note %q, want %q", top, m.scrollNote, want)
 		}
 		send(m, "down")

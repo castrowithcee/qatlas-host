@@ -1,8 +1,10 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+ log • update • back                     actions • help 
+│ APP_VERSION  example/app                             │
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
@@ -10,7 +12,5 @@
 │ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                          │
-│   source example/app                                 │
-[ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+────────────────────────────────────────────────────────
+                                                   15/73

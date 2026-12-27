@@ -62,6 +62,12 @@ func (s shell) Deliver(apply func()) tea.Msg {
 	return stationMsg{gen: s.gen, apply: func() tea.Cmd { apply(); return nil }}
 }
 
+func (s shell) Then(apply func() tea.Cmd) tea.Msg { return stationMsg{gen: s.gen, apply: apply} }
+
+func (s shell) After(d time.Duration, apply func() tea.Cmd) tea.Cmd {
+	return s.m.after(d, func(time.Time) tea.Msg { return stationMsg{gen: s.gen, apply: apply} })
+}
+
 func (s shell) AreaOn(bool) (left bool) { return false }
 
 func (s shell) ListView(list *kittui.List, width, height, y int) string {
@@ -88,11 +94,17 @@ func (s shell) Back(list *kittui.List, msg tea.KeyPressMsg) {
 func (s shell) Fail(err error) { s.m.failed(err) }
 
 func (s shell) Warn(text string) {
-	s.m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: s.m.text.Lookup(kittui.TextWarning, text)}
+	s.m.say(kittui.MessageWarning, s.m.text.Lookup(kittui.TextWarning, text))
 }
 
+func (s shell) WarnAbout(id, text string) {
+	s.m.msgs.Report(s.m.now(), id, kittui.MessageWarning, s.m.text.Lookup(kittui.TextWarning, text))
+}
+
+func (s shell) Settle(id string) { s.m.msgs.Settle(id) }
+
 func (s shell) Note(text string) {
-	s.m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: text}
+	s.m.say(kittui.MessageStatus, text)
 }
 
 func (s shell) OpenForm(f *controlview.Form) {
@@ -135,22 +147,30 @@ func (s shell) AskCommand(q controlview.Question, c controlview.Command) {
 	s.m.secret = c.Secret
 	drop := func() { clear(c.Secret) }
 	s.confirm(q, func() tea.Cmd {
-		if s.m.busy != "" {
-			drop()
-			s.m.warn(tuiparts.TextActionBusy)
-			return nil
-		}
-		s.m.busy, s.m.secret = textBusyCommand, nil // the command owns it now and wipes it at its end
-		session := s.m.session
-		return func() tea.Msg {
-			out, err := session.Command(c.Args, c.Secret)
-			drop()
-			return stationMsg{gen: s.gen, out: out, apply: func() tea.Cmd {
-				s.m.busy = ""
-				return c.Done(out, err)
-			}}
-		}
+		s.m.secret = nil // the command owns it now
+		return s.RunCommand(c)
 	}, drop)
+}
+
+func (s shell) RunCommand(c controlview.Command) tea.Cmd {
+	if s.m.busy != "" {
+		clear(c.Secret)
+		s.m.warn(tuiparts.TextActionBusy)
+		return nil
+	}
+	s.m.busy = textBusyCommand
+	if c.Start != nil {
+		c.Start()
+	}
+	session := s.m.session
+	return func() tea.Msg {
+		out, err := session.Command(c.Args, c.Secret)
+		clear(c.Secret)
+		return stationMsg{gen: s.gen, out: out, apply: func() tea.Cmd {
+			s.m.busy = ""
+			return c.Done(out, err)
+		}}
+	}
 }
 
 func (s shell) notice(title kittui.TextID, question string, lines []kittui.DialogLine) {
@@ -164,6 +184,17 @@ func (s shell) Notice(title string, lines []kittui.DialogLine) {
 
 func (s shell) Show(title kittui.TextID, question string, lines []kittui.DialogLine) {
 	s.notice(title, question, lines)
+}
+
+func (s shell) ShowText(title kittui.TextID, question string, lines []kittui.DialogLine, text string) {
+	s.m.openWholeDialog(kittui.DialogSpec{Title: title, Question: question, Notice: true, Details: lines, Default: tuiparts.ActNo, Answers: []kittui.Answer{
+		{Action: kittui.ActionCopy, Label: kittui.TextKeyCopy}, {Action: tuiparts.ActNo, Label: tuiparts.TextAnswerClose}}}, func(act kittui.ActionID) (tea.Cmd, bool) {
+		if act != kittui.ActionCopy {
+			return nil, true
+		}
+		s.m.say(kittui.MessageResult, s.m.text.Lookup(kittui.TextCopyHandedOver))
+		return tea.SetClipboard(text), false
+	})
 }
 
 func (s shell) CommandFailed(title kittui.TextID, out []byte, err error) {

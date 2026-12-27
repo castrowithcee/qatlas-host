@@ -46,7 +46,7 @@ func (m *Model) commands() []kittui.Command {
 var goActions = map[kittui.ActionID]bool{
 	actMenu: true, actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
 	actChanges: true, actHistory: true, actShowCommit: true, actRights: true, actBackup: true, actCompose: true,
-	actCheckForm: true, actMoveCheck: true, actAdoptMulti: true, actStackExport: true, actStackImport: true, actShowBans: true,
+	actCheckForm: true, actMoveCheck: true, actAdoptMulti: true, actStackExport: true, actStackImport: true, actShowBans: true, actHeld: true,
 }
 
 func commandKind(id kittui.ActionID) kittui.CommandKind {
@@ -60,7 +60,7 @@ func commandKind(id kittui.ActionID) kittui.CommandKind {
 // it. Elsewhere the reason names the area it belongs to, when there is one.
 func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(kittui.Context) (bool, string) {
 	return func(kittui.Context) (bool, string) {
-		if id == actDoctor || id == actSelfUpdate {
+		if id == actDoctor || id == actSelfUpdate || id == kittui.ActionInbox {
 			return true, ""
 		}
 		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) {
@@ -98,7 +98,7 @@ func (m *Model) commandHints() []kittui.Hint {
 	if _, ok := m.detailStack(); ok && m.area == areaDetail && m.pick == nil && m.set.form == nil && m.modal == nil {
 		hints = append(hints, kittui.Hint{Action: actPromote, Label: textKeyPromote})
 	}
-	hints = append(hints, m.removeHints()...)
+	hints = append(append(hints, m.removeHints()...), m.formKeyHints(hints)...)
 	if l := m.set.activeList(); l != nil && m.area == areaSettings && m.focus() == kittui.ZoneRows {
 		if _, ok := l.Selected(); ok {
 			hints = append(hints, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch})
@@ -107,12 +107,25 @@ func (m *Model) commandHints() []kittui.Hint {
 	return hints
 }
 
+// formKeyHints are the keys of the open form its own hints leave out: save while nothing has changed, and space on a
+// choice, which opens the list as enter does.
+func (m *Model) formKeyHints(shown []kittui.Hint) []kittui.Hint {
+	if !m.formFocused() || m.modal != nil || m.set.form.editor != nil || m.set.form.form.Unfolded() || m.input() == kittui.InputKeyCapture {
+		return nil
+	}
+	var hints []kittui.Hint
+	if !slices.ContainsFunc(shown, func(h kittui.Hint) bool { return h.Action == actSave }) {
+		hints = append(hints, kittui.Hint{Action: actSave, Label: textKeySave})
+	}
+	if slices.ContainsFunc(shown, func(h kittui.Hint) bool { return h.Action == actEnter && h.Label == kittui.TextKeyChoose }) {
+		hints = append(hints, kittui.Hint{Action: actToggle, Label: kittui.TextKeyChoose})
+	}
+	return hints
+}
+
 // commandKey gives a key to the open command line, or opens it on its key; taken is false for any other key.
 func (m *Model) commandKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	if m.cmdline != nil {
-		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-			return m.quit(), true
-		}
 		line, done := m.cmdline.Update(msg)
 		return m.commandDone(line, done), true
 	}
@@ -122,7 +135,7 @@ func (m *Model) commandKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	line, err := kittui.NewCommandLine(kittui.CommandLineSpec{Commands: m.commands(), Keys: kittui.CommandLineKeys{
 		Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, Enter: actEnter, Back: actBack}}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil, true
 	}
 	line.SetContext(kittui.Context{Area: m.tabArea(), Tab: m.activeTab(), Zone: m.focus(), Focus: m.input()})
@@ -142,6 +155,10 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	if c.Area != "" {
 		return m.areaClick(c.Area)
 	}
+	if c.Action == kittui.ActionInbox {
+		m.openMessages()
+		return nil
+	}
 	if c.Action == actDoctor {
 		return m.openDoctor("")
 	}
@@ -154,47 +171,22 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	return nil
 }
 
-// pointer gives a mouse event to the open command line, or to the selection and the screen when it is closed.
+// pointer gives a mouse event to the toast, the open command line, or the selection and the screen when it is closed.
 func (m *Model) pointer(msg tea.MouseMsg) tea.Cmd {
+	at := msg.Mouse()
+	if _, click := msg.(tea.MouseClickMsg); click && at.Button == tea.MouseLeft && m.msgs.Click(m.mouseMap.Hit(at.X, at.Y)) {
+		return nil
+	}
 	if m.cmdline == nil {
 		return m.selectMouse(msg)
 	}
-	if _, ok := msg.(tea.MouseClickMsg); !ok {
+	res := m.mouseMap.Handle(msg)
+	if res.WheelSteps != 0 {
+		m.cmdline.Wheel(res.WheelSteps)
 		return nil
 	}
-	return m.commandDone(m.cmdline.Click(m.mouseMap.Handle(msg)))
-}
-
-// paint draws the open command line over the screen and sets what takes clicks.
-func (m *Model) paint(view string, targets []kittui.Target) string {
-	if m.doctorConfirming() {
-		view, targets = m.doctorScreen(view)
+	if !res.Handled {
+		return nil
 	}
-	if m.cmdline == nil {
-		m.setMouse(targets)
-	} else {
-		view, targets = m.commandScreen(view)
-		m.mouseMap = kittui.NewMouseMap(targets, m.mouseOn)
-	}
-	return m.styles.Paint(view, m.width, m.height)
-}
-
-// commandScreen draws the line over screen where it fits, else in the workspace with its keys in the footer.
-func (m *Model) commandScreen(screen string) (string, []kittui.Target) {
-	if over, ts, ok := m.cmdline.Overlay(m.styles, screen, m.width, m.height, kittui.Rect{Width: m.width, Height: m.height}); ok {
-		return over, ts
-	}
-	spec := m.frameSpec()
-	spec.Footer, spec.Input, spec.Position, spec.Back = m.cmdline.Hints(), kittui.InputText, "", nil
-	room := m.frame().Workspace(spec)
-	body, targets := m.cmdline.View(m.styles, room.Width, room.Height)
-	spec.Workspace = body
-	view, frame := m.frame().Render(m.styles, spec)
-	targets = kittui.OffsetTargets(targets, room.X, room.Y)
-	for _, t := range frame {
-		if t.Rect.Y >= room.Y+room.Height {
-			targets = append(targets, t)
-		}
-	}
-	return view, targets
+	return m.commandDone(m.cmdline.Click(res))
 }

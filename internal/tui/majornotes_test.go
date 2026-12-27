@@ -59,7 +59,7 @@ func TestTheMajorPreviewSaysWhatTheCheckProves(t *testing.T) {
 		check *control.StackCheckSettings
 		want  string
 	}{
-		{"none", nil, "The check of this stack only proves that the containers run; a success does not prove a working migration."},
+		{"none", nil, "The check of this stack only proves that the containers run. A success does not prove a working migration."},
 		{"http", &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "https://shop.example.invalid/health"}},
 			"The HTTP check of this stack only proves that https://shop.example.invalid/health answers."},
 		{"contains", &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{Service: "web", Port: 8080, Path: "/status", Contains: "ready"}},
@@ -71,7 +71,7 @@ func TestTheMajorPreviewSaysWhatTheCheckProves(t *testing.T) {
 			checkWith(b, c.check)
 			m := newTestModel(t, i18n.English, b, wideWidth, 80)
 			send(m, "enter", "N")
-			if screen := flat(m.render()); !strings.Contains(screen, c.want) || !strings.Contains(screen, "y yes") {
+			if screen := shown(m); !strings.Contains(screen, c.want) || !strings.Contains(screen, "yes") {
 				t.Errorf("the question lacks %q or its yes answer:\n%s", c.want, m.render())
 			}
 		})
@@ -96,8 +96,8 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 	it.Releases, it.Reason, it.Link = nil, "release notes not found", "https://example.invalid/app/releases"
 	m := newTestModel(t, i18n.English, b, wideWidth, 80)
 	send(m, "enter", "N")
-	screen := flat(m.render())
-	for _, want := range []string{"Release notes not read.", "release notes not found", "more at https://example.invalid/app/releases", "y yes"} {
+	screen := shown(m)
+	for _, want := range []string{"Release notes not read.", "release notes not found", "more at https://example.invalid/app/releases", "yes"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the unread notes lack %q:\n%s", want, m.render())
 		}
@@ -108,8 +108,8 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 	b.errs["changelog:demo-stack"] = errServiceBusy()
 	m = newTestModel(t, i18n.English, b, wideWidth, 80)
 	send(m, "enter", "N")
-	screen = flat(m.render())
-	for _, want := range []string{"the service is busy", "Release notes not read.", "y yes"} {
+	screen = shown(m)
+	for _, want := range []string{"the service is busy", "Release notes not read.", "yes"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the failed read lacks %q:\n%s", want, m.render())
 		}

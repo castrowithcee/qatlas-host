@@ -16,7 +16,7 @@ Without a hub the panel says **not set up** and explains what setting up does. {
 
 Behind the question, qhost makes the private key of the hub on this host and keeps it only in `/etc/wireguard/qhost0.conf`, readable by root only. It is never shown or logged and is not part of a proposal. qhost turns on forwarding of IPv4, adds one ufw rule or the firewalld policy `qhost-vpn` that forwards traffic only inside the VPN network, opens the port with the reason WireGuard, starts the interface `qhost0` now and at every boot, and writes `/etc/qhost/vpn.json` without any key. It changes the firewall only where ufw or firewalld leads it and refuses otherwise. firewalld reloads for the policy: open connections stay, and Docker writes its rules again. The journal can undo the setup.
 
-With a hub the panel shows **running** or **not running**, the DNS name, network, the address of the hub, the port and whether the interface `qhost0` exists. **not running** means the interface is not up: look at `sudo systemctl status wg-quick@qhost0`. {delete} removes the hub after a question: it stops the interface, deletes the firewall rule, closes the port and deletes the configuration with the private key. That cannot be undone, and a new hub makes a new key that every member has to learn. Forwarding stays on and WireGuard stays installed.
+With a hub the panel shows the DNS name, network, the address of the hub, the port and whether the interface `qhost0` exists. If the interface is not up, the panel says so: Host > Services shows the log of the service `wg-quick@qhost0` and restarts it. {delete} removes the hub after a question: it stops the interface, deletes the firewall rule, closes the port and deletes the configuration with the private key. That cannot be undone, and a new hub makes a new key that every member has to learn. Forwarding stays on and WireGuard stays installed.
 
 To move the hub to another host without touching a single member or device, see the help page Moving the hub to another host: {vpnmove} (move hub) makes a package that a password opens, and {vpnimport} (import hub package) sets up the new hub from it. The same on the command line: `qhost vpn hub setup|show|remove|export|import|dns`; see `qhost help vpn-hub`.
 
@@ -38,10 +38,10 @@ The same on the command line: `qhost vpn members invite|accept|list|remove`, `qh
 
 ## Tailscale
 
-The panel names the state and says in a sentence what it means and what to do:
+The panel says in a sentence what the state means and what to do:
 
 - **connected**: the host is part of its network. Name, network and addresses are shown.
-- **not signed in**: the client runs, but the host has not joined a network. Sign it in with `sudo qhost software configure tailscale --secrets-stdin` and an auth key from the admin of the network. For your own control server, such as Headscale, set its address as the setting `login-server` first.
+- **not signed in**: the client runs, but the host has not joined a network. Set it up under Software > Recipes with an auth key from the admin of the network, or with `sudo qhost software configure tailscale --secrets-stdin`. The key is never shown or logged. For your own control server, such as Headscale, set its address as the setting `login-server` first.
 - **waiting for approval**: the host has signed in, but the admin of the network has to approve it.
 - **not running**: the background service `tailscaled` is not running.
 - **switched off**: the client was switched off with `tailscale down`.
@@ -55,7 +55,7 @@ The auth key is never shown here.
 The recipe `netbird` (`sudo qhost software install netbird`) runs the NetBird client as a container, a stack of the deployment, on the network of the host, so that other hosts and devices can reach it directly. The setting `management-url` is the address of the management server: NetBird Cloud by default, or your own, https only. The client image is pinned to one version and its digest. NetBird needs no root to read: the panel looks at the network interface `wt0` that the client creates and at the state of qhost. It shows:
 
 - **connected**: the host has addresses in the NetBird network. They are shown with the management server.
-- **not connected**: qhost set the client up, but the host has no address yet. From the host qhost cannot see why. Usually the setup key is missing or was refused, the management server cannot be reached, or the container does not run. Give the key with `sudo qhost software configure netbird --secrets-stdin` and `{"setup-key":"..."}` on standard input, and read the client's log with `sudo docker logs netbird-netbird-1`.
+- **not connected**: qhost set the client up, but the host has no address yet. From the host qhost cannot see why. Usually the setup key is missing or was refused, the management server cannot be reached, or the container does not run. Give the key under Software > Recipes, or with `sudo qhost software configure netbird --secrets-stdin` and `{"setup-key":"..."}` on standard input. Deployment > Containers shows the log of the client.
 
 The setup key is kept in the vault and in `secrets.env` of the stack, which Git never holds. It is never shown, logged or part of a proposal.
 

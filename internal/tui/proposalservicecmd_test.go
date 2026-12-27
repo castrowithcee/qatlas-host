@@ -144,7 +144,7 @@ func TestServiceCmdApproveCancelRunsNothingAndAFailureIsShown(t *testing.T) {
 	f.stderr = "qhost: backup-failed: the helper failed\n"
 	f.runErr = exitCode(t, "1")
 	send(m, "y", "y")
-	contains(t, m, "qhost reported: the helper failed")
+	contains(t, m, "Qatlas Host reported: the helper failed")
 }
 
 func TestHostChannelTestProposalAsksForTheCommand(t *testing.T) {

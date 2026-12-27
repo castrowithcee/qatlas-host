@@ -70,7 +70,7 @@ func TestSecretSetWithoutRootHandsTheValueOnStandardInput(t *testing.T) {
 	b := settingsBackend()
 	m, f := sudoDetailModel(t, i18n.English, b, wideWidth, 40)
 	f.report = `{"stack":"demo-stack","key":"SERVICE_TOKEN","stored":true,"replaced":false}`
-	send(m, seq(secretFormKeys(), keys("f2"))...)
+	send(m, seq(secretFormKeys(), keys("ctrl+s"))...)
 	args := []string{"stack", "secret", "set", "--output", "json", "--", "demo-stack", "SERVICE_TOKEN"}
 	command := "sudo qhost " + strings.Join(args, " ")
 	if !shows(m.render(), command) {
@@ -96,8 +96,8 @@ func TestSecretFailureTextHoldsNoValue(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, settingsBackend(), wideWidth, 40)
 	f.stderr = "qhost: invalid: the value " + hiddenA + " is refused\n"
 	f.runErr = exitCode(t, "1")
-	send(m, seq(secretFormKeys(), keys("f2", "y"))...)
-	contains(t, m, "qhost reported: the value <hidden> is refused")
+	send(m, seq(secretFormKeys(), keys("ctrl+s", "y"))...)
+	contains(t, m, "Qatlas Host reported: the value <hidden> is refused")
 	noLeak(t, m.render(), hiddenA)
 	if m.set.form == nil || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
@@ -106,7 +106,7 @@ func TestSecretFailureTextHoldsNoValue(t *testing.T) {
 
 func TestSecretCancelledRunsNothing(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, settingsBackend(), wideWidth, 40)
-	send(m, seq(secretFormKeys(), keys("f2", "n"))...)
+	send(m, seq(secretFormKeys(), keys("ctrl+s", "n"))...)
 	if len(f.reqs) != 0 || m.set.busy {
 		t.Fatalf("cancelling ran something: %+v", f.reqs)
 	}
@@ -124,7 +124,7 @@ func TestCredentialSetWithoutRootHandsTheLoginOnStandardInput(t *testing.T) {
 	sendHidden(t, m, hidden, typed("alice")...)
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	args := []string{"credential", "set", "--output", "json", "--", "registry.registry.example.test-5000"}
 	if command := "sudo qhost " + strings.Join(args, " "); !shows(m.render(), command) {
 		t.Fatalf("the question lacks %q:\n%s", command, m.render())
@@ -148,11 +148,11 @@ func TestWebhookChannelWithoutRootHandsBothSecretsOnStandardInput(t *testing.T) 
 	send(m, toNotify...)
 	send(m, "n")
 	sendHidden(t, m, hidden, typed("deploy-hook")...)
-	sendHidden(t, m, hidden, "down", "down", "space", "f2")
+	sendHidden(t, m, hidden, "down", "down", "space", "ctrl+s")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenB)...)
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	args := []string{"notify", "add", "--type", "webhook", "--events", "succeeded", "--output", "json", "--", "deploy-hook"}
 	if command := "sudo qhost " + strings.Join(args, " "); !shows(m.render(), command) {
 		t.Fatalf("the question lacks %q:\n%s", command, m.render())
@@ -177,12 +177,12 @@ func TestChannelFailureTextHoldsNoPartOfTheSecrets(t *testing.T) {
 	send(m, toNotify...)
 	send(m, "n")
 	sendHidden(t, m, hidden, typed("deploy-hook")...)
-	sendHidden(t, m, hidden, "down", "down", "space", "f2")
+	sendHidden(t, m, hidden, "down", "down", "space", "ctrl+s")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenB)...)
-	sendHidden(t, m, hidden, "f2", "y")
-	contains(t, m, "qhost reported: the key <hidden> is refused")
+	sendHidden(t, m, hidden, "ctrl+s", "y")
+	contains(t, m, "Qatlas Host reported: the key <hidden> is refused")
 	noLeak(t, m.render(), hiddenA, hiddenB)
 }
 
@@ -194,11 +194,11 @@ func TestSMTPChannelWithoutRootHandsOnlyThePasswordOnStandardInput(t *testing.T)
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("alerts")...)
-	send(m, "down", "right", "right", "right", "f2")
+	send(m, "down", "pick:next", "pick:next", "pick:next", "ctrl+s")
 	send(m, typed("mail.example.test")...)
 	send(m, "down")
 	send(m, typed("2525")...)
-	send(m, "down", "right", "down")
+	send(m, "down", "pick:next", "down")
 	send(m, typed("qd")...)
 	send(m, "down")
 	send(m, typed(hiddenA)...)
@@ -206,7 +206,7 @@ func TestSMTPChannelWithoutRootHandsOnlyThePasswordOnStandardInput(t *testing.T)
 	send(m, typed("qhost@example.test")...)
 	send(m, "down")
 	send(m, typed("ops@example.test, dev@example.test")...)
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	args := []string{"notify", "add", "--type", "smtp", "--host", "mail.example.test", "--security", "tls", "--user", "qd",
 		"--from", "qhost@example.test", "--to", "ops@example.test,dev@example.test", "--port", "2525", "--output", "json", "--", "alerts"}
 	if command := "sudo qhost " + strings.Join(args, " "); !shows(m.render(), command) {
@@ -228,13 +228,13 @@ func TestSMTPChannelWithoutUserNeedsNoStandardInput(t *testing.T) {
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("alerts")...)
-	send(m, "down", "right", "right", "right", "f2")
+	send(m, "down", "pick:next", "pick:next", "pick:next", "ctrl+s")
 	send(m, typed("mail.example.test")...)
 	send(m, "down", "down", "down", "down", "down")
 	send(m, typed("qhost@example.test")...)
 	send(m, "down")
 	send(m, typed("ops@example.test")...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(f.reqs) != 1 || len(f.reqs[0].Secret) != 0 || len(f.execs) != 1 || len(f.bgs) != 0 {
 		t.Fatalf("requests %+v, execs %v, background %v", f.reqs, f.execs, f.bgs)
 	}
@@ -249,7 +249,7 @@ func TestKeySetWithoutRootHandsTheWholeKeyOnStandardInput(t *testing.T) {
 	sendKeyChecked(t, m, key, toKey...)
 	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
-	sendKeyChecked(t, m, key, "f2")
+	sendKeyChecked(t, m, key, "ctrl+s")
 	if m.modal == nil || len(f.reqs) != 0 {
 		t.Fatalf("no question before the run:\n%s", m.render())
 	}
@@ -287,13 +287,13 @@ func TestKeySetWithoutRootReplacesOnlyAfterTheQuestionAndScrubsMessages(t *testi
 	sendKeyChecked(t, m, key, toKey...)
 	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
-	sendKeyChecked(t, m, key, "f2")
+	sendKeyChecked(t, m, key, "ctrl+s")
 	contains(t, m, "Replace the existing deploy key?", "--replace")
 	send(m, "y")
 	if len(f.reqs) != 2 || !slices.Contains(f.reqs[1].Args, "--replace") {
 		t.Fatalf("requests %+v", f.reqs)
 	}
-	contains(t, m, "qhost reported: no key like <hidden>")
+	contains(t, m, "Qatlas Host reported: no key like <hidden>")
 	noKeyText(t, m.render(), key)
 }
 

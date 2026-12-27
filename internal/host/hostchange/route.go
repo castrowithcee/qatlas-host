@@ -49,7 +49,7 @@ func RegisterRouteActions(r *Registry) error {
 	} {
 		if err := r.Register(Definition{ID: d.id,
 			Plan:    func(args []string, _ []byte) (Plan, error) { return d.plan(args) },
-			Inverse: inverseRoute}); err != nil {
+			Inverse: inverseRoute, CutOff: cutOff(cutOffRoute)}); err != nil {
 			return err
 		}
 	}

@@ -1,20 +1,18 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Compose-Dateien eines Stacks                                                                                          
                                                                                                                         
   Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben unverändert.                         
                                                                                                                         
-          ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Dateien ║ compose.prod.yaml, compose.yaml                                                                            ║
-          ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-          in Merge-Reihenfolge, relativ zum Stack-Ordner; leer nutzt die Dateien, die Compose selbst findet             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Compose-Dateien eines Stacks ═══════════════════════════════╗                            
+           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+●> Dateien ║ compose.prod.yaml, compose.yaml                                  vorher: compose.yaml, compose.prod.yaml ║ 
+           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+           in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien, die Compose selbst findet            
+                            ╔═ Compose-Dateien eines Stacks ═══════════════════════════ × ═╗                            
                             ║ ⚠ Die Compose-Dateien des Stacks demo-stack speichern?       ║                            
                             ║                                                              ║                            
                             ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                            
@@ -23,8 +21,7 @@
                             ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║                            
                             ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║                            
                             ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
+                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -36,5 +33,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                           [ Verwerfen ]  [ speichern ] 

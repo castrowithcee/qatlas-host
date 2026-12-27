@@ -79,7 +79,7 @@ func (r Report) Conflicts() int {
 	return n
 }
 
-const missingText = "This snapshot has no description of its server, so the needs, hardware, versions, accounts and ports cannot be compared; only what the snapshot itself shows is."
+const missingText = "This snapshot has no description of its server, so the needs, hardware, versions, accounts and ports cannot be compared. Only what the snapshot itself shows is."
 
 // Compare compares the snapshot with this server and plans each part. It reads nothing and changes nothing.
 func Compare(in Input) Report {
@@ -92,7 +92,7 @@ func Compare(in Input) Report {
 		case errors.Is(in.Problem, ErrTooLarge):
 			r.Missing = "The description in this snapshot is larger than the limit and is not used. " + missingText
 		case errors.Is(in.Problem, ErrNewer):
-			r.Missing = "The description in this snapshot comes from a newer release of qhost than this one and is not used. " + missingText
+			r.Missing = "The description in this snapshot comes from a newer release of Qatlas Host than this one and is not used. " + missingText
 		case in.Problem != nil:
 			r.Missing = "The description in this snapshot is damaged and is not used. " + missingText
 		}

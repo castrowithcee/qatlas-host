@@ -48,7 +48,7 @@ scenario_tui_sudo() {
 	tui_wait "[sudo] password for $admin" 30
 	tui_send C-c
 	tui_wait 'deploy finished: 0 ok, 1 failed' 30
-	tui_screen | tr -s ' \n' '  ' | grep -qiE 'interrupted|did not run it' ||
+	{ tui_screen | tr -s ' \n' '  '; tui_toast; } | grep -qiE 'interrupted|did not run it' ||
 		fail "the interface does not say that sudo was interrupted: $(tui_screen)"
 	tui_has 'qhost-exit' && fail "the interface ended with the Ctrl-C at the password prompt: $(tui_screen)"
 	sleep 2
@@ -104,7 +104,7 @@ scenario_tui_sudo() {
 	docker exec "$host" docker rm -f "$sa_single" >/dev/null 2>&1
 	log "scenario: the interface restarted $sa_single through sudo"
 
-	step 'Platform > Schedule changes the maintenance window after the password is typed in the terminal'
+	step 'Settings > Schedule changes the maintenance window after the password is typed in the terminal'
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
 	tui_area platform/schedule
@@ -127,7 +127,7 @@ scenario_tui_sudo() {
 	tui_send Tab
 	tui_clear
 	tui_type UTC
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Change the schedule of the host?' 10
 	tui_has 'sudo qhost schedule set' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -150,13 +150,13 @@ scenario_tui_sudo() {
 	tui_send n
 	tui_wait 'The system gives the group a regular group number.' 10
 	tui_type "$sa_group"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create the group $sa_group." 10
 	tui_send y
 	tui_wait "[sudo] password for $admin" 30
 	tui_send C-c
 	tui_wait 'interrupted' 30
-	tui_screen | tr -s ' \n' '  ' | grep -q 'Nothing was changed' || fail "the interface does not say that nothing was changed: $(tui_screen)"
+	tui_has 'Nothing was changed' || fail "the interface does not say that nothing was changed: $(tui_screen)"
 	tui_has 'no longer holds' && fail "the interface takes the Ctrl-C for a password sudo no longer holds: $(tui_screen)"
 	tui_has 'qhost-exit' && fail "the interface ended with the Ctrl-C at the password prompt: $(tui_screen)"
 	[ "$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal 2>/dev/null | wc -l')" = "$sa_entries" ] ||
@@ -297,7 +297,7 @@ EOF2
 	tui_send x
 	tui_wait 'Reject a proposal' 10
 	tui_type 'not this host'
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Reject proposal' 10
 	tui_has 'sudo qhost proposal reject' || fail "the question does not show the command: $(tui_screen)"
 	tui_has 'not this host' || fail "the question does not show the reason: $(tui_screen)"
@@ -334,7 +334,7 @@ EOF2
 	tui_send Tab
 	tui_clear
 	tui_type 0700
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Create the missing data directories of the' 10
 	tui_has 'sudo qhost stack datadir' || fail "the question does not show the command: $(tui_screen)"
 	tui_has '--owner 1000:1000' || fail "the question does not show the owner: $(tui_screen)"
@@ -674,7 +674,7 @@ scenario_tui_secrets() {
 	tui_send Tab
 	ts_paste "$ts_secret"
 	sleep 0.5
-	tui_send F2
+	tui_send C-s
 	tui_wait "Set the secret $ts_key of the stack demo-stack?" 10
 	tui_has 'sudo qhost stack secret set' || fail "the question does not show the command: $(tui_screen)"
 	tui_has "$ts_secret" && fail "the question shows the value: $(tui_screen)"
@@ -696,7 +696,7 @@ scenario_tui_secrets() {
 	tui_send Escape
 	tui_wait 'CURRENT' 10
 	tui_area deployment/creds
-	tui_wait_action 'd remove' 10
+	tui_wait_action remove 10
 	tui_send n
 	tui_wait 'Set a credential' 10
 	tui_send Tab
@@ -706,7 +706,7 @@ scenario_tui_secrets() {
 	tui_send Tab
 	ts_paste "$ts_reg_token"
 	sleep 0.5
-	tui_send F2
+	tui_send C-s
 	tui_wait "Store the credential registry.$ts_reg_host?" 10
 	tui_has 'sudo qhost credential set' || fail "the question does not show the command: $(tui_screen)"
 	tui_has "$ts_reg_token" && fail "the question shows the token: $(tui_screen)"
@@ -763,7 +763,7 @@ scenario_tui_secrets() {
 # demo-stack, whose container reads DEMO_SECRET, secrets.env is only root's: the preview asks to read it with sudo and
 # shows the value masked; the edit writes a new value through sudo, the question after it offers to deploy now, and
 # the deploy through sudo gives the container the new value. Then .env is edited: owner, group and mode stay, the
-# message line says it is not committed yet, the browser shows the line about uncommitted changes and the row of
+# toast says it is not committed yet, the browser shows the line about uncommitted changes and the row of
 # the folder in Stacks shows the note. The change is discarded again, secrets.env and the container get their old value back, the rule and the locked password are put
 # back, and neither password nor a secret shows on a captured screen.
 scenario_tui_stack_files() {
@@ -1143,7 +1143,7 @@ scenario_tui_stack_network() {
 	tui_send y
 	tui_wait 'deploy now' 60
 	tui_send n
-	tui_wait 'qhost file' 15
+	tui_wait 'Qatlas Host file' 15
 	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
 	printf '%s' "$out" | jq -e '.state == "file" and .services == ["app"]' >/dev/null || fail "show does not say file for app: $out"
 	sn_file=$(printf '%s' "$out" | jq -r '.file // empty')
@@ -1226,14 +1226,14 @@ scenario_tui_folder_sudo() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type "$fs_clone"
-	tui_send F2
+	tui_send C-s
 	fs_password
 	tui_keep_engine 60
 	tui_wait "Create $fs_clone as an empty" 60
 	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "$fs_url"
-	tui_send F2
+	tui_send C-s
 	fs_password
 	tui_wait 'Read the host key of the server' 15
 	tui_has 'sudo qhost repo probe' || fail "the question does not show the probe command: $(tui_screen)"

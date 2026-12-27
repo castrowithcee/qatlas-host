@@ -1,9 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│     - faster start                                                                                                   │
+ log • update • back to before update • clear settings • check registries • period • back                actions • help 
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
@@ -46,5 +46,5 @@
 │   Processes  peak 30, usually at most 22, limit 100, 30% used                                                        │
 │                                                                                                                      │
 │ demo-stack-db-1                                                                                                      │
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ W period ]             
-[ e update rules ] [ b backup ] [ p compose ] [ n set secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   68/96

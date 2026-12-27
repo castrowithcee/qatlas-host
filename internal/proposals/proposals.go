@@ -36,8 +36,9 @@ const (
 	maxTextChars = 300
 	// recordSchema is the format number of a proposal file. Format 2 adds the reason of a proposal and lets a
 	// stack-settings proposal name only the sections it changes, format 3 adds the control station that submitted a
-	// proposal; formats 1 and 2 are read as before.
-	recordSchema = 3
+	// proposal, format 4 adds the outcome of the run of a profile, format 5 the rest of a profile that an order assigned.
+	// Only a record with one is written as 4 or 5, so every other one stays readable for a program of format 3.
+	recordSchema = 5
 )
 
 // prefixRe is the form of an id prefix: lower-case letters and a dash.
@@ -67,6 +68,8 @@ type record struct {
 	// Decided is when the approval was accepted or the proposal was rejected; Message is the reason or failure.
 	Decided time.Time `json:"decided,omitzero"`
 	Message string    `json:"message,omitempty"`
+	// Outcome is what the run of an applied ProposalKindStationProfile reported.
+	Outcome *control.ProposalProfileOutcome `json:"outcome,omitempty"`
 }
 
 // Store keeps the proposals of one service. It never touches what a proposal names.
@@ -227,17 +230,29 @@ func (s *Store) newRecord(ctx context.Context, by Submitter, a control.ProposalS
 	if err != nil {
 		return record{}, err
 	}
-	fp, err := approval.Fingerprint(fingerprintLabel, struct {
-		Kind    string          `json:"kind"`
-		Content json.RawMessage `json:"content"`
-		Reason  string          `json:"reason,omitempty"`
-		Station string          `json:"station,omitempty"`
-	}{a.Kind, data, reason, by.Station})
+	fp, err := fingerprint(a.Kind, data, reason, by.Station)
 	if err != nil {
 		return record{}, err
 	}
 	return record{Kind: a.Kind, Content: data, Reason: reason, Fingerprint: fp, SubmitterUID: by.UID,
 		SubmitterName: s.userName(by.UID), Station: by.Station, Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}, nil
+}
+
+// fingerprint covers what a person decides about.
+func fingerprint(kind string, content json.RawMessage, reason, station string) (string, error) {
+	return approval.Fingerprint(fingerprintLabel, struct {
+		Kind    string          `json:"kind"`
+		Content json.RawMessage `json:"content"`
+		Reason  string          `json:"reason,omitempty"`
+		Station string          `json:"station,omitempty"`
+	}{kind, content, reason, station})
+}
+
+// Bound reports whether the fingerprint of p is that of the very content, reason and control station p shows. A reader
+// that checks it need not trust the service that a later read of the same fingerprint holds the same change.
+func Bound(p control.ProposalShowResult) bool {
+	fp, err := fingerprint(p.Kind, p.Content, p.Reason, p.Station)
+	return err == nil && fp == p.Fingerprint
 }
 
 // List answers every proposal, the newest first.
@@ -362,15 +377,15 @@ func (s *Store) Result(_ context.Context, raw json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	if rec.State != control.ProposalApproving {
-		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("the proposal is %s, not being approved", rec.State))
+	if err := takesResult(rec, a); err != nil {
+		return nil, err
 	}
 	if a.Fingerprint != rec.Fingerprint {
 		return nil, control.NewError(control.CodeProposalChanged, "the proposal is not the one that was approved")
 	}
 	switch {
 	case a.Applied:
-		rec.State, rec.Message = control.ProposalApplied, ""
+		rec.State, rec.Message, rec.Outcome = control.ProposalApplied, "", a.Profile
 	case a.Retry:
 		// A refusal that may pass later: the proposal is open again, with the reason as its note.
 		rec.State, rec.Decided, rec.Message = control.ProposalOpen, time.Time{}, Printable(a.Message)
@@ -384,6 +399,19 @@ func (s *Store) Result(_ context.Context, raw json.RawMessage) (any, error) {
 		return nil, s.internal("store the proposal", err)
 	}
 	return s.info(rec), nil
+}
+
+// takesResult refuses a report that rec does not take in its state.
+func takesResult(rec record, a control.ProposalResultArgs) error {
+	if a.Profile != nil && (rec.Kind != control.ProposalKindStationProfile || !a.Applied || !a.Profile.Plausible()) {
+		return Invalid("the outcome of the run is not plausible")
+	}
+	// The numbers of a run may follow the report that the profile was applied.
+	late := a.Profile != nil && rec.State == control.ProposalApplied && rec.Outcome == nil
+	if rec.State != control.ProposalApproving && !late {
+		return control.NewError(control.CodeInvalid, fmt.Sprintf("the proposal is %s, not being approved", rec.State))
+	}
+	return nil
 }
 
 func (s *Store) transition(rec record, to string) error {

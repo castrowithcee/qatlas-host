@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ foreign project legacy-blog (2)                                           
-      le╔═ stop ═══════════════════════════════════════════════════════╗0       
-      le║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║0       
-  ▾ ■ fo║                                                              ║        
-      wi║ Signals the container to end and kills it after 10 seconds.  ║14      
-  ▾ ■ ow║ Whatever it serves is unavailable until it is started again. ║        
->     de║ The stack is not marked as stopped: a run of the stack       ║0       
-      de║ (deploy, update or the maintenance window) can start the     ║2       
-  ▾ ■ si║ container again.                                             ║        
-      ex║ State: ok (running)                                          ║0       
-        ║                                                              ║        
-        ║ [ yes, do it ]  [ enter cancel ]                             ║        
-        ║ y yes, do it  n/esc/enter cancel                             ║        
+                                                                 actions • help 
+      NAME               STATE       IMAGE                     UPTIME  RESTARTS 
+      ──╔═ stop ═══════════════════════════════════════════════════ × ═╗─────── 
+  ▾ ■ fo║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║        
+      le║                                                              ║        
+      le║ Signals the container to end and kills it after 10 seconds.  ║        
+  ▾ ■ fo║ Whatever it serves is unavailable until it is started again. ║        
+      wi║ The stack is not marked as stopped: a run of the stack       ║4       
+  ▾ ■ ow║ (deploy, update or the maintenance window) can start the     ║        
+>     de║ container again.                                             ║        
+      de║ State: ok (running)                                          ║        
+  ▾ ■ si║                                                              ║        
+      ex║                                   > cancel <  [ yes, do it ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                     4/6
+                                                                                
+                                                                                
+                                                                                

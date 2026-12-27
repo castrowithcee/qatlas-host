@@ -24,7 +24,7 @@ const (
 	deploySources  = "/var/lib/qhost-deploy/sources.json"
 	reasonAdmin    = "it is the home of the administrator of the first setup, which stays as it is"
 	reasonSSHKeys  = "old SSH keys come only with 'qhost backup restore-accounts --add keys:<name>', those of root never"
-	reasonQhost    = "it belongs to qhost, which its installation brings"
+	reasonQhost    = "it belongs to Qatlas Host, which its installation brings"
 	reasonRootless = "it is the data of a rootless engine, which builds its own; restore its stacks with restore-stack"
 )
 

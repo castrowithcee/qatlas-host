@@ -4,7 +4,7 @@ keywords: [Übergabe, Umzug, Stack, Leitstelle, start, continue, show, cancel, Q
 ---
 # Übergabe auf der Befehlszeile
 
-Diese Station führt den Umzug eines Stacks von einem gekoppelten Host auf einen anderen vorerst nur auf der Befehlszeile. Dieser Bildschirm bietet dafür keine Tasten. Beide Hosts brauchen für diese Station die Rolle propose.
+Die Übergabe eines einzelnen Stacks führt diese Station nur auf der Befehlszeile. Mehrere Stacks ziehen über die Oberfläche um, siehe Stacks umziehen. Beide Hosts brauchen für diese Station die Rolle propose.
 
 - `qhost control handover start <Stack> --from <Host> --to <Host>` lässt das Ziel einen Schlüssel für diesen Umzug machen und schlägt den Export auf der Quelle vor.
 - `qhost control handover continue` macht den nächsten Schritt, den die Zustände beider Hosts erlauben: Es reicht das Archiv weiter, schlägt den Import vor und, sobald der Stack auf dem Ziel läuft, das Entfernen auf der Quelle. `--wait` macht weiter, bis eine Freigabe fehlt.

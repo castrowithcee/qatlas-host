@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ new group • members • rename • delete • search • menu • reload • quit • back                            actions • help 
       NAME        GID    MEMBERS                                                                                        
       ──────────────────────────                                                                                        
   ▾ ■ Groups (5)                                                                                                        
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n new group ] [ e/enter members ] [ r rename ] [ d delete ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
-[ k actions ]                                                                                           ↑/↓ choose  1/13
+                                                                                                                        

@@ -18,10 +18,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -48,7 +50,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/etc/systemd/system/qhost-backup.timer",
 		"/etc/systemd/system/qhost-backup.service",
 		"/etc/systemd/system/qhost-backup-check.timer",
-		"/etc/systemd/system/qhost-backup-check.service",
+		"/etc/systemd/system/qhost-backup-check.service", programcheck.TimerPath, programcheck.ServicePath,
 		"/etc/tmpfiles.d/qhost-deploy.conf",
 		"/run/qhost-deploy",
 		"/usr/local/lib/systemd/system/qhost-hook.service",
@@ -62,7 +64,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/etc/tmpfiles.d/qhost-events.conf",
 		"/var/spool/qhost-events/system",
 		"/etc/tmpfiles.d/qhost-stations.conf",
-		"/run/qhost-stations",
+		"/run/qhost-stations", "/etc/tmpfiles.d/qhost-traefik.conf", "/run/qhost-traefik",
 		"/usr/local/bin/qhost-control-shell",
 		"/etc/tmpfiles.d/qhost-control.conf",
 		"/run/qhost-control",
@@ -82,7 +84,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
 	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events", "/etc/qhost/areas.json", "/var/lib/qhost-restore-pending",
-		"/var/cache/qhost-backup", "/var/lib/qhost-backup", "/var/cache/qhost-backup-check", "/var/lib/qhost-backup-check")
+		"/var/cache/qhost-backup", "/var/lib/qhost-backup", "/var/cache/qhost-backup-check", "/var/lib/qhost-backup-check", programcheck.StateDir)
 	if got := Targets(true, testPages); !slices.Equal(got, purge) {
 		t.Errorf("purge targets = %q, want %q", got, purge)
 	}
@@ -90,7 +92,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 49 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 53 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -265,7 +267,7 @@ func TestUninstallLeavesALinkForSudoThatIsNotItsOwn(t *testing.T) {
 
 // isDirectoryTarget reports whether the target is a directory or a socket path that newHost fills by hand.
 func isDirectoryTarget(p string) bool {
-	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.StationsDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
+	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.StationsDir || p == traefikfilter.Dir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
 }
 
 func tree(t *testing.T, root string) []string {
@@ -306,7 +308,7 @@ func apply(t *testing.T, f *fakeHost, purge bool, keep ...string) Plan {
 func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool) {
 	t.Helper()
 	targets := Targets(purge, testPages)
-	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir}
+	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir, traefikfilter.Dir}
 	for _, a := range control.StationAccounts() {
 		dirs = append(dirs, stationDirs(a)...)
 	}
@@ -362,6 +364,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 		}
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
+		"systemctl disable --now -- qhost-program-check.timer", "systemctl stop -- qhost-program-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-control-propose", "groupdel qhost-deploy"}
@@ -403,6 +406,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 		}
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
+		"systemctl disable --now -- qhost-program-check.timer", "systemctl stop -- qhost-program-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
@@ -456,6 +460,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 		t.Errorf("the sentence names an account that is not there: %q", plan.Sentence())
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
+		"systemctl disable --now -- qhost-program-check.timer", "systemctl stop -- qhost-program-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "groupdel qhost-control", "groupdel qhost-control-propose"}
 	if !slices.Equal(f.ran, want) {
@@ -940,5 +945,27 @@ func TestPurgeDeletesTheFoldersOfTheBackupAndRemovalWithoutPurgeKeepsThem(t *tes
 				t.Errorf("purge=%v: %s exists = %v", purge, d, !purge)
 			}
 		}
+	}
+}
+
+func TestUnderSELinuxTheRemovalTakesTheRuleOfTheSocket(t *testing.T) {
+	root := t.TempDir()
+	for path, content := range map[string]string{
+		"sys/fs/selinux/enforce":                                  "1",
+		"etc/selinux/targeted/contexts/files/file_contexts.local": "/run/qhost-traefik(/.*)?    system_u:object_r:container_file_t:s0\n",
+	} {
+		full := filepath.Join(root, path)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var plan Plan
+	Host{Root: root}.planSELinux(&plan)
+	want := []string{"semanage fcontext --delete '/run/qhost-traefik(/.*)?'"}
+	if got := plan.Commands(); !slices.Equal(got, want) || plan.seLinuxSentence() == "" {
+		t.Fatalf("plan %q", got)
 	}
 }

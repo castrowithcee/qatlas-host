@@ -55,7 +55,7 @@ func mergePart(path string, patch []byte) ([]recipePart, error) {
 			"settings are added, and \"iptables\" is never turned off.", path),
 		Commands:     preview.Commands,
 		PartialSteps: true,
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			var err error
 			skip = false
 			if _, err = os.Lstat(filepath.Dir(path)); errors.Is(err, fs.ErrNotExist) {
@@ -68,6 +68,7 @@ func mergePart(path string, patch []byte) ([]recipePart, error) {
 			if merged, err = recipe.MergeJSON(state.Content, patch); err != nil {
 				return nil, Refusef("%s %v", path, err)
 			}
+			state.writes(ctx, merged)
 			return json.Marshal(state)
 		},
 		Resolve: func(context.Context) ([]Command, error) {

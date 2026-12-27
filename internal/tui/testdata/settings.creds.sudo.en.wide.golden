@@ -1,29 +1,27 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Set a credential                                                                                                      
                                                                                                                         
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Credential    │ registry login                                                                                     ▾ │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Registry host │ Registry.Example.test:5000                                                                           │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                ╭──────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Registry user │ alice                                                                                                │
-                ╰──────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                ╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Token         ║ ••••••••••╔═ Set a credential ═══════════════════════════════════════════╗                           ║
-                ╚═══════════║ ⚠ Store the credential registry.registry.example.test-5000?  ║═══════════════════════════╝
-                hidden; the ║                                                              ║                            
-                            ║ The service stores the value and never shows it again. A     ║                            
-                            ║ credential of that name is replaced.                         ║                            
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Credential    │ registry login                                                                                    ▾ │ 
+                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Registry host │ Registry.Example.test:5000                                                                          │ 
+                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Registry user │ alice                                                                                               │ 
+                ╰───────────╔═ Set a credential ═══════════════════════════════════════ × ═╗──────────────────────────╯ 
+                ╔═══════════║ ⚠ Store the credential registry.registry.example.test-5000?  ║══════════════════════════╗ 
+> Token         ║ ••••••••••║                                                              ║                          ║ 
+                ╚═══════════║ The service stores the value and never shows it again. A     ║══════════════════════════╝ 
+                hidden: the ║ credential of that name is replaced.                         ║                            
                             ║ $ sudo qhost credential set --output json --                 ║                            
                             ║   registry.registry.example.test-5000                        ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -36,5 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● not saved yet                                                                                    [ discard ]  [ save ]

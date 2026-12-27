@@ -87,9 +87,14 @@ type Executor struct {
 	// Joins, when set, adds the file that joins a stack to its proxy network as the last compose file of every
 	// call of a stack that has one. A nil Joins leaves every call as it is.
 	Joins *appnet.Store
+	// ProxyDir is the folder of the Traefik stack that qhost leads on this engine, empty for an engine without one.
+	// While that proxy reads labels, Up joins it to the network of each stack with active ones; see withLabels.
+	ProxyDir string
 	// SysRoot is the root of the file system below which proc and sys are read, "/" when empty.
 	SysRoot string
 	statfs  func(path string) (fsUse, error)
+	// healthPoll is the pause between two looks at the health of a started container; zero means DefaultPollInterval.
+	healthPoll time.Duration
 }
 
 func orDefault(d, def time.Duration) time.Duration {
@@ -106,10 +111,23 @@ func (x *Executor) Pull(ctx context.Context, st stacks.Stack, log Logger) error 
 
 // Up starts the stack detached and removes containers of services that are gone.
 func (x *Executor) Up(ctx context.Context, st stacks.Stack, log Logger) error {
+	return x.upWith(ctx, st, log, "--remove-orphans")
+}
+
+// upWith creates and starts containers with the networks that the stack shares with the proxy.
+func (x *Executor) upWith(ctx context.Context, st stacks.Stack, log Logger, flags ...string) error {
+	st, settle, err := x.withLabels(ctx, st, log)
+	if err != nil {
+		return err
+	}
 	if err := x.EnsureProxyNetwork(ctx, st, log); err != nil {
 		return err
 	}
-	return x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--remove-orphans")
+	if err := x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", append([]string{"up", "-d"}, flags...)...); err != nil {
+		return err
+	}
+	settle()
+	return nil
 }
 
 // Stop stops the containers of the stack without removing them.
@@ -123,7 +141,7 @@ func (x *Executor) Down(ctx context.Context, st stacks.Stack, log Logger) error 
 	return x.step(ctx, st, log, orDefault(x.StopTimeout, DefaultStopTimeout), "down", "down", "--remove-orphans")
 }
 
-// Start starts the existing, stopped containers of the stack; it creates none.
+// Start starts the existing, stopped containers of the stack; it creates none, see Create.
 func (x *Executor) Start(ctx context.Context, st stacks.Stack, log Logger) error {
 	return x.step(ctx, st, log, orDefault(x.StartTimeout, DefaultStartTimeout), "start", "start")
 }
@@ -143,7 +161,7 @@ func (x *Executor) step(ctx context.Context, st stacks.Stack, log Logger, timeou
 }
 
 // pulling is step for a call that may pull images: a refusal by the registry gets a cause that names the
-// login to store.
+// login to store, and so does a host whose networks used up the addresses of Docker.
 func (x *Executor) pulling(ctx context.Context, st stacks.Stack, log Logger, timeout time.Duration, label string, words ...string) error {
 	c, err := x.command(st, st.Name, 0, words...)
 	if err != nil {
@@ -156,7 +174,7 @@ func (x *Executor) pulling(ctx context.Context, st stacks.Stack, log Logger, tim
 func (x *Executor) pullingCommand(ctx context.Context, st stacks.Stack, log Logger, c Command, timeout time.Duration, label string) error {
 	res, err := x.runLive(ctx, log, c, timeout, label)
 	if err != nil {
-		err = explainDenied(st, string(res.Output), err)
+		err = explainAddressPools(string(res.Output), explainDenied(st, string(res.Output), err))
 	}
 	return err
 }

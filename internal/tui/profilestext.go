@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the Profiles page of the Platform area.
+// The texts of the Profiles page of the Settings area.
 const (
 	textPageProfiles          kittui.TextID = "page.profiles"
 	textLayerBase             kittui.TextID = "profile.layer.base"
@@ -54,9 +54,7 @@ func profilesEnglish() map[kittui.TextID]string {
 		textProfileProblem:        "The profiles cannot be merged: %s Replace or remove the profile that is named.",
 		textProfileEmpty:          "No profile is assigned, so the host has no wanted state.",
 		textProfileBlock:          "%s, from the layer %s: %s",
-		textProfileNote: "A higher layer that holds a building block replaces it as a whole, so each block comes from exactly one layer. " +
-			"The ports of the firewall mean exactly these ports: everything else is closed. A list of recipes means at least these recipes: " +
-			"qhost never removes a recipe because a profile does not name it. An assigned profile changes nothing on the host by itself: qhost compares it with the host and changes something only after your confirmation.",
+		textProfileNote:           "A higher layer replaces a building block as a whole, and an assigned profile changes nothing on the host until you confirm.",
 		textKeyProfileAssign:      "assign",
 		textKeyProfileRemove:      "remove",
 		textTitleProfileAssign:    "Assign a profile",
@@ -66,11 +64,11 @@ func profilesEnglish() map[kittui.TextID]string {
 		textHintProfileLayer:      "base is for every host, role for its purpose, deviation for what only this host has",
 		textFieldProfilePath:      "Profile file",
 		textHintProfilePath:       "the path of the file that holds the profile",
-		textProblemProfileFile:    "The file cannot be read; check the path and the permissions.",
+		textProblemProfileFile:    "The file cannot be read. Check the path and the permissions.",
 		textProblemProfileLayer:   "Choose one of the layers.",
 		textProblemProfileInvalid: "The file does not fit the profile format: %s",
 		textAskProfileAssign:      "Assign the profile %s to the layer %s?",
-		textWhatProfileAssign:     "The file is copied to the profile folder of qhost, which only changes what the Profiles page shows. Nothing else on the host changes.",
+		textWhatProfileAssign:     "The file is copied to the profile folder of Qatlas Host, which only changes what the Profiles page shows. Nothing else on the host changes.",
 		textWhatProfileReplace:    "The layer %s has a profile already, and this one replaces it.",
 		textAskProfileRemove:      "Remove the profile of the layer %s?",
 		textWhatProfileRemove:     "Only the assignment goes. Nothing else on the host changes, and the change can be undone from the journal on Host > Changes.",
@@ -93,9 +91,7 @@ func profilesGerman() map[kittui.TextID]string {
 		textProfileProblem:        "Die Profile lassen sich nicht zusammenführen: %s Ersetze oder entferne das genannte Profil.",
 		textProfileEmpty:          "Kein Profil zugewiesen, der Host hat also kein Soll.",
 		textProfileBlock:          "%s, aus der Ebene %s: %s",
-		textProfileNote: "Eine höhere Ebene, die einen Baustein enthält, ersetzt ihn ganz, also kommt jeder Baustein aus genau einer Ebene. " +
-			"Die Ports der Firewall gelten genau so: alles andere ist geschlossen. Eine Liste von Rezepten heißt mindestens diese Rezepte: " +
-			"qhost entfernt nie ein Rezept, weil es im Profil fehlt. Ein zugewiesenes Profil ändert allein nichts am Host: qhost vergleicht es mit dem Host und ändert erst nach deiner Bestätigung etwas.",
+		textProfileNote:           "Eine höhere Ebene ersetzt einen Baustein ganz, und ein zugewiesenes Profil ändert am Host nichts, bis du bestätigst.",
 		textKeyProfileAssign:      "zuweisen",
 		textKeyProfileRemove:      "entfernen",
 		textTitleProfileAssign:    "Profil zuweisen",
@@ -105,11 +101,11 @@ func profilesGerman() map[kittui.TextID]string {
 		textHintProfileLayer:      "Grundlage gilt für jeden Host, Rolle für seinen Zweck, Abweichung für das, was nur dieser Host hat",
 		textFieldProfilePath:      "Profildatei",
 		textHintProfilePath:       "der Pfad der Datei, die das Profil enthält",
-		textProblemProfileFile:    "Die Datei lässt sich nicht lesen; prüfe Pfad und Rechte.",
+		textProblemProfileFile:    "Die Datei lässt sich nicht lesen. Prüfe Pfad und Rechte.",
 		textProblemProfileLayer:   "Wähle eine der Ebenen.",
 		textProblemProfileInvalid: "Die Datei passt nicht zum Profilformat: %s",
 		textAskProfileAssign:      "Das Profil %s der Ebene %s zuweisen?",
-		textWhatProfileAssign:     "Die Datei wird in den Profilordner von qhost kopiert, das ändert nur, was die Seite Profile zeigt. Sonst ändert sich nichts am Host.",
+		textWhatProfileAssign:     "Die Datei wird in den Profilordner von Qatlas Host kopiert, das ändert nur, was die Seite Profile zeigt. Sonst ändert sich nichts am Host.",
 		textWhatProfileReplace:    "Die Ebene %s hat schon ein Profil, dieses ersetzt es.",
 		textAskProfileRemove:      "Das Profil der Ebene %s entfernen?",
 		textWhatProfileRemove:     "Nur die Zuweisung geht. Sonst ändert sich nichts am Host, und die Änderung lässt sich im Journal unter Host > Änderungen zurücknehmen.",

@@ -83,5 +83,5 @@ func TestEveryCodeOfTheSetupHasTexts(t *testing.T) {
 }
 
 func TestGoldenStackImportSetup(t *testing.T) {
-	goldenScreens(t, "stacks.import.setup", 60, importBackend(setupPreview(), nil), seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("f2"), keys("pgdown"))...)
+	goldenScreens(t, "stacks.import.setup", 60, importBackend(setupPreview(), nil), seq(keys("Q"), typed(importFile), keys("tab"), typed(importPassphrase), keys("ctrl+s"), keys("pgdown"))...)
 }

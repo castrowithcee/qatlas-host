@@ -363,16 +363,3 @@ func TestMonitorRepairWorksAgainAfterResume(t *testing.T) {
 		t.Fatalf("after resume: repairs %+v, containers %v", r.eng.repairs, r.dock.restarted)
 	}
 }
-
-func TestMonitorRepairOfAMissingServiceRestartsTheStack(t *testing.T) {
-	r := newMonRig(t)
-	r.dock.list = []docker.Container{ctr("1", "app"), ctr("2", "db")}
-	r.poll(30 * time.Second)
-	r.dock.list = []docker.Container{ctr("1", "app")}
-	r.poll(30 * time.Second)
-	r.wantEvents(1, 0)
-	r.poll(time.Minute)
-	if len(r.eng.repairs) != 1 || r.eng.stackRestarts != 1 || len(r.dock.restarted) != 0 {
-		t.Fatalf("repairs %+v, stack %d, containers %v", r.eng.repairs, r.eng.stackRestarts, r.dock.restarted)
-	}
-}

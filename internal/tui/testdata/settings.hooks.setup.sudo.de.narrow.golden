@@ -1,24 +1,24 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-> ‹+7 Benachrichtigungen(Webhooks)Backups               
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+> ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
 ────────────────────────────────────────────────────────
-╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
-│ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
-│ ╔═ Webhook-Empfänger ══════════════════════════════╗ │
+                                       Aktionen • Hilfe 
+╭─╔═ Webhook-Empfänger ══════════════════════════ × ═╗─╮
 │ ║ ⚠ Den Webhook-Empfänger auf 127.0.0.1:8480       ║ │
 │ ║   einrichten?                                    ║ │
 │ ║                                                  ║ │
-╰─║ Das legt den Systembenutzer qhost-hook, seine    ║─╯
-  ║ Konfiguration und die Unit qhost-hook.service an ║  
-  ║ und startet sie. An den Stacks ändert sich       ║─╮
-  ║ nichts.                                          ║ │
-  ║ $ sudo qhost hook-service setup --confirm --yes  ║─╯
-  ║   --output json                                  ║  
-  ║                                                  ║  
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
+│ ║ Das legt den Systembenutzer qhost-hook, seine    ║ │
+│ ║ Konfiguration und die Unit qhost-hook.service an ║ │
+╰─║ und startet sie. An den Stacks ändert sich       ║─╯
+  ║ nichts.                                          ║  
+  ║ $ sudo qhost hook-service setup --confirm --yes  ║╮ 
+  ║   --output json                                  ║│ 
+  ║                                                  ║╯ 
+  ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        
+                                                        
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

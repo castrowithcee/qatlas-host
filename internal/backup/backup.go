@@ -70,6 +70,8 @@ type Manager struct {
 	CallTimeout time.Duration
 	// Clock is replaced by tests.
 	Clock func() time.Time
+	// skipMissing leaves out a volume the engine does not have; see ForRuns.
+	skipMissing bool
 }
 
 // NewManager returns the production manager: docker through os/exec with the Docker configuration of
@@ -113,8 +115,8 @@ type Result struct {
 }
 
 // Create backs up the stack: stop it if it runs, archive each data directory and volume, run the backup
-// command, write the metadata, prune old backups and start the stack again if it was running. commit is the
-// commit last deployed. On any failure the stack is started again, if it was running, and the partial backup
+// command, write the metadata, prune old backups and start again the containers that ran. commit is the
+// commit last deployed. On any failure those are started again, too, and the partial backup
 // is removed. When only the start after a successful backup fails, the backup stays and is returned with the
 // error.
 func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, log Logger) (res Result, err error) {
@@ -137,7 +139,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		return Result{}, fmt.Errorf("the user namespace of the engine cannot be read: %w", err)
 	}
 
-	running, err := m.Exec.Running(ctx, st, log)
+	running, err := m.Exec.RunningContainers(ctx, st, log)
 	if err != nil {
 		return Result{}, err
 	}
@@ -154,8 +156,8 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 			}
 			res = Result{}
 		}
-		if running {
-			if uerr := m.start(ctx, st, log); uerr != nil {
+		if len(running) > 0 {
+			if uerr := m.resume(ctx, st, running, log); uerr != nil {
 				if err == nil {
 					err = fmt.Errorf("backup %s is complete but the stack could not be started: %w", id, uerr)
 					res = Result{Meta: meta, Removed: res.Removed}
@@ -166,7 +168,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		}
 	}()
 
-	if running {
+	if len(running) > 0 {
 		log.Step("stop")
 		if err = m.Exec.Stop(ctx, st, log); err != nil {
 			return Result{}, err
@@ -243,7 +245,7 @@ func (m *Manager) Restore(ctx context.Context, st stacks.Stack, id string, log L
 		}
 	}
 	if len(wants) == 0 {
-		return Meta{}, errors.New("the backup holds no data directory or volume to restore")
+		return Meta{}, errNoData
 	}
 	log.Step("plan")
 	targets, err := m.resolve(ctx, st, stackAbs, wants, false, log)
@@ -402,7 +404,8 @@ type target struct {
 }
 
 // resolve checks every item against the rules' boundaries and resolves it. For a backup (strict) the target
-// must exist; for a restore a missing data directory is allowed and a missing volume is not.
+// must exist, except a volume when skipMissing is set; for a restore a missing data directory is allowed and a
+// missing volume is not.
 func (m *Manager) resolve(ctx context.Context, st stacks.Stack, stackAbs string, wants []Item, strict bool, log Logger) ([]target, error) {
 	if !mountPath.MatchString(stackAbs) {
 		return nil, fmt.Errorf("stack directory %q cannot be mounted", stackAbs)
@@ -433,15 +436,13 @@ func (m *Manager) resolve(ctx context.Context, st stacks.Stack, stackAbs string,
 					return nil, err
 				}
 			}
-			name, ok := vols[w.Name]
-			if !ok {
-				return nil, fmt.Errorf("backup volume %q is not a volume of the Compose configuration", w.Name)
+			name, err := m.resolveVolume(ctx, log, stackAbs, w.Name, vols)
+			if strict && m.skipMissing && errors.Is(err, errVolumeMissing) {
+				log.Printf("volume %q does not exist yet, so the backup leaves it out", w.Name)
+				continue
 			}
-			if !volumeShape.MatchString(name) {
-				return nil, fmt.Errorf("volume %q resolves to an unusable name", w.Name)
-			}
-			if err := m.volumeExists(ctx, log, stackAbs, name); err != nil {
-				return nil, fmt.Errorf("backup volume %q: %w", w.Name, err)
+			if err != nil {
+				return nil, err
 			}
 			t.Volume = name
 		default:
@@ -469,14 +470,6 @@ func resolvePath(st stacks.Stack, stackAbs, name string, strict bool) (abs strin
 		return "", false, fmt.Errorf("backup path %q does not exist", name)
 	}
 	return abs, exists, nil
-}
-
-func (m *Manager) volumeExists(ctx context.Context, log Logger, stackAbs, name string) error {
-	c := compose.Command{Name: "docker", Args: []string{"volume", "inspect", name}, Dir: stackAbs, Env: m.Exec.Env, Stdout: io.Discard}
-	if _, err := m.Exec.Do(ctx, log, c, compose.DefaultPSTimeout, "docker volume inspect"); err != nil {
-		return fmt.Errorf("the Docker volume %s does not exist or cannot be inspected; deploy the stack first", name)
-	}
-	return nil
 }
 
 // helper builds one `docker run` of the helper image: no network, read-only root filesystem, no privilege
@@ -609,21 +602,3 @@ func (m *Manager) start(ctx context.Context, st stacks.Stack, log Logger) error 
 	log.Step("up")
 	return m.Exec.Up(ctx, st, log)
 }
-
-// ForRuns returns the manager as the backups of deployment runs. A run calls it for a stack it stopped
-// itself, so Create and Restore leave the stack stopped.
-func (m *Manager) ForRuns() compose.Backups { return runBackups{m} }
-
-type runBackups struct{ m *Manager }
-
-func (b runBackups) Create(ctx context.Context, st stacks.Stack, commit string, log compose.Logger) (string, error) {
-	res, err := b.m.Create(ctx, st, commit, log)
-	return res.Meta.ID, err
-}
-
-func (b runBackups) Restore(ctx context.Context, st stacks.Stack, id string, log compose.Logger) error {
-	_, err := b.m.Restore(ctx, st, id, log)
-	return err
-}
-
-func (b runBackups) Exists(st stacks.Stack, id string) (bool, error) { return b.m.Exists(st.Name, id) }

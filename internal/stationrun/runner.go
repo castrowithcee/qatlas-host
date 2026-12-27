@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/profileoffer"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
@@ -34,6 +35,9 @@ type Runner struct {
 	// Services reads the services of the host and Packages its packages.
 	Services hostservices.Reader
 	Packages pkgmgr.Env
+	// Profile is how the runner with network compares a profile with the host. Its registry only plans: what runs is in
+	// that of Changes.
+	Profile profileoffer.Host
 	// Journal opens the journal of the host changes and Changes the runner on it for an order of station.
 	Journal func() (*hostchange.Journal, error)
 	Changes func(j *hostchange.Journal, station string) *hostchange.Runner
@@ -51,7 +55,7 @@ func (r *Runner) ServeConn(ctx context.Context, conn *net.UnixConn) error {
 	if uid, err := localipc.PeerUID(conn); err != nil || uid != 0 && !slices.Contains(r.Allowed, uid) {
 		r.logf("refused a connection of a user who may not connect")
 		// The request is read and dropped, so that closing with it unread does not reset the connection.
-		_, _ = io.Copy(io.Discard, io.LimitReader(conn, maxRequest+1))
+		_, _ = io.Copy(io.Discard, io.LimitReader(conn, maxProfileRequest+1))
 		return answer(conn, response{Error: control.CodeOrderUnavailable})
 	}
 	resp, run := r.serve(ctx, conn)
@@ -75,17 +79,27 @@ func answer(conn *net.UnixConn, resp response) error {
 	return errors.Join(err, conn.CloseWrite())
 }
 
+// read decodes the request in; ok is false for one that this runner does not take.
+func (r *Runner) read(in io.Reader) (req request, ok bool) {
+	most := maxRequest
+	if r.Network {
+		most = maxProfileRequest
+	}
+	raw, err := io.ReadAll(io.LimitReader(in, int64(most)+1))
+	if err != nil || len(raw) > most || control.DecodeStrict(raw, &req) != nil || len(raw) > req.limit() {
+		return req, false
+	}
+	return req, req.Task == TaskRun || !r.Network && len(req.Profile) == 0
+}
+
 // serve answers the request in. run is set once an order is claimed: it runs its action and must be called.
 func (r *Runner) serve(ctx context.Context, in io.Reader) (resp response, run func()) {
-	raw, err := io.ReadAll(io.LimitReader(in, maxRequest+1))
-	var req request
-	if err != nil || len(raw) > maxRequest || control.DecodeStrict(raw, &req) != nil {
-		return response{Error: control.CodeOrderInvalid}, nil
-	}
-	if r.Network && req.Task != TaskRun {
+	req, ok := r.read(in)
+	if !ok {
 		return response{Error: control.CodeOrderInvalid}, nil
 	}
 	var result any = struct{}{}
+	var err error
 	switch req.Task {
 	case TaskRun:
 		result, run, err = r.order(ctx, req)
@@ -129,7 +143,7 @@ func (r *Runner) open() (outcomes, error) {
 	out := outcomes{Outcomes: []Outcome{}}
 	for _, rec := range recs[:min(len(recs), maxOpen)] {
 		out.Outcomes = append(out.Outcomes, Outcome{Number: rec.Number, Station: rec.Station, Action: rec.Action, Args: rec.Args,
-			State: rec.State, Started: rec.Started, Ended: rec.Ended, JournalID: rec.JournalID, Result: rec.Result, Reason: rec.Reason, Logged: rec.Logged})
+			State: rec.State, Started: rec.Started, Ended: rec.Ended, JournalID: rec.JournalID, Result: rec.Result, Reason: rec.Reason, Profile: rec.Profile, Logged: rec.Logged})
 	}
 	return out, err
 }
@@ -138,7 +152,11 @@ func (r *Runner) open() (outcomes, error) {
 // which every change of the host holds, the removal of a permission or a station included: once such a change is done, no
 // order runs on what was before. The lock ends with the returned run.
 func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), err error) {
-	if err := r.permitted(ctx, req, nil); err != nil {
+	o, err := r.permitted(ctx, req)
+	if err == nil {
+		err = checkProfile(o, req.Profile)
+	}
+	if err != nil {
 		return State{}, nil, err
 	}
 	journal, err := r.Journal()
@@ -158,8 +176,7 @@ func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), e
 			unlock()
 		}
 	}()
-	var o stationorder.Order
-	if err := r.permitted(ctx, req, &o); err != nil {
+	if o, err = r.permitted(ctx, req); err != nil {
 		return State{}, nil, err
 	}
 	ready, ok := direct[o.Action]
@@ -171,40 +188,49 @@ func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), e
 		return State{}, nil, err
 	}
 	changes := r.Changes(journal, o.Station)
-	if !allSecurity(o.Action, args) {
-		if _, err := changes.Registry.Preview(o.Action, args); err != nil {
-			return State{}, nil, err
-		}
+	if err := plannable(changes.Registry, o, args, req.Profile); err != nil {
+		return State{}, nil, err
 	}
 	c, err := r.Records.Claim(o, args, gap)
 	if err != nil {
 		return State{}, nil, err
 	}
-	return stateOf(c.Rec), func() { defer unlock(); r.carryOut(ctx, changes, c) }, nil
+	return stateOf(c.Rec), func() { defer unlock(); r.carryOut(ctx, changes, c, req.Profile) }, nil
 }
 
-// permitted checks the order of req, which must be of the station the request names and for this runner, and stores it
-// in o.
-func (r *Runner) permitted(ctx context.Context, req request, o *stationorder.Order) error {
-	got, err := r.Check(ctx, req.Order)
-	if err != nil {
-		return err
+// permitted checks the order of req, which must be of the station the request names and for this runner.
+func (r *Runner) permitted(ctx context.Context, req request) (stationorder.Order, error) {
+	o, err := r.Check(ctx, req.Order)
+	switch {
+	case err != nil:
+		return stationorder.Order{}, err
+	case o.Station != req.Station:
+		return stationorder.Order{}, stationorder.ErrStation
+	case stationperms.NeedsNetwork(o.Action) != r.Network:
+		return stationorder.Order{}, fmt.Errorf("%w: %s belongs to the other runner", &Error{control.CodeOrderUnavailable}, o.Action)
 	}
-	if got.Station != req.Station {
-		return stationorder.ErrStation
+	return o, nil
+}
+
+// plannable returns why the action of an order cannot be planned with args. The security updates without a name are known
+// only once they are read.
+func plannable(reg *hostchange.Registry, o stationorder.Order, args []string, text []byte) (err error) {
+	switch {
+	case o.Action == hostchange.ActionProfileReceive:
+		_, err = reg.Describe(o.Action, []string{args[0], o.Station}, text)
+	case !allSecurity(o.Action, args):
+		_, err = reg.Preview(o.Action, args)
 	}
-	if stationperms.NeedsNetwork(got.Action) != r.Network {
-		return fmt.Errorf("%w: %s belongs to the other runner", &Error{control.CodeOrderUnavailable}, got.Action)
-	}
-	if o != nil {
-		*o = got
-	}
-	return nil
+	return err
 }
 
 // carryOut runs the action of a claimed order and stores how it went. A run that was broken off is unclear: its command
-// may have reached systemd.
-func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *stationrecords.Claimed) {
+// may have reached systemd. text is the profile of an order for one.
+func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *stationrecords.Claimed, text []byte) {
+	if c.Rec.Action == hostchange.ActionProfileReceive {
+		r.carryOutProfile(ctx, changes, c, text)
+		return
+	}
 	res, nothing, err := r.apply(ctx, changes, c.Rec)
 	state := stateFailed
 	switch {
@@ -222,7 +248,11 @@ func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *st
 	if err != nil || res.Entry.Error != "" || res.Warning != "" {
 		r.logf("order of the control station %s: error %v, %s, warning %s", c.Rec.Station, err, res.Entry.Error, res.Warning)
 	}
-	if err := r.Records.Finish(c, state, res.Entry.ID, res.Entry.Result); err != nil {
+	r.finish(c, state, res.Entry)
+}
+
+func (r *Runner) finish(c *stationrecords.Claimed, state string, e hostchange.Entry) {
+	if err := r.Records.Finish(c, state, e.ID, e.Result); err != nil {
 		r.logf("order of the control station %s: the outcome cannot be stored and reads as unclear: %v", c.Rec.Station, err)
 	}
 }
@@ -235,7 +265,7 @@ func (r *Runner) apply(ctx context.Context, changes *hostchange.Runner, rec stat
 			return res, err == nil, err
 		}
 	}
-	res, err = changes.ApplyHeld(ctx, rec.Action, args)
+	res, err = changes.ApplyHeld(ctx, rec.Action, args, nil)
 	return res, false, err
 }
 

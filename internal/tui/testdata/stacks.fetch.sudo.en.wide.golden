@@ -1,24 +1,24 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ────────────────────────────────────────────────────────────────────────────────────────────────────          
-> ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
-      [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
-      [ ] mail-relay        ╔═ Stack folders ══════════════════════════════════════════════╗                            
-      [ ] old-tool          ║ ⚠ Fetch the stack folder /srv/stacks-example now?            ║                            
-      [ ] photo-album       ║                                                              ║or                          
-      [ ] web-shop          ║ Updates the remote-tracking branch; the working copy stays   ║                            
-      [ ] wiki              ║ as it is.                                                    ║nings                       
-                            ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
-                            ║   json                                                       ║                            
+> ▾ [ ] ■ /srv/stacks-exampl╔═ Stack folders ══════════════════════════════════════════ × ═╗d 2026-10-30 14:30          
+      [ ] demo-stack        ║ ⚠ Fetch the stack folder /srv/stacks-example now?            ║ning                        
+      [ ] mail-relay        ║                                                              ║                            
+      [ ] old-tool          ║ Updates the remote-tracking branch. The working copy stays   ║                            
+      [ ] photo-album       ║ as it is.                                                    ║or                          
+      [ ] web-shop          ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
+      [ ] wiki              ║   json                                                       ║nings                       
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ address: ssh://git.example.test/ops/stacks.git                                                                       │
 │ last poll: Fri 2026-10-30 14:30                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                                                             1/6

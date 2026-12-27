@@ -17,11 +17,13 @@ func TestTheQuestionsAboutProposalsReachTheHostServiceInEitherRole(t *testing.T)
 	for _, role := range []string{control.StationRoleRead, control.StationRolePropose} {
 		h := &fakeHost{}
 		answers := serveRole(t, h, role, asked(control.StationProposeCommand, `{"action":"user.lock","args":["anna"],"reason":"left"}`)+
-			asked(control.StationWithdrawCommand, `{"id":"h-0123456789abcdef"}`)+question(control.StationProposalsCommand))
-		if len(answers) != 3 || strings.Join(h.asked, ",") != strings.Join(control.StationProposalQuestions(), ",") {
+			asked(control.StationWithdrawCommand, `{"id":"h-0123456789abcdef"}`)+question(control.StationProposalsCommand)+
+			asked(control.StationDeviceCommand, `{"name":"laptop","key":"AAAA","role":"read"}`)+
+			asked(control.StationProfileCommand, `{"layer":"role","profile":"format: 1\\n"}`))
+		if len(answers) != 5 || strings.Join(h.asked, ",") != strings.Join(control.StationProposalQuestions(), ",") {
 			t.Fatalf("%s: answers %+v, asked %v", role, answers, h.asked)
 		}
-		if got := strings.Join(h.args, " "); got != `{"action":"user.lock","args":["anna"],"reason":"left"} {"id":"h-0123456789abcdef"} null` {
+		if got := strings.Join(h.args, " "); got != `{"action":"user.lock","args":["anna"],"reason":"left"} {"id":"h-0123456789abcdef"} null {"name":"laptop","key":"AAAA","role":"read"} {"layer":"role","profile":"format: 1\\n"}` {
 			t.Fatalf("%s: args %s", role, got)
 		}
 	}
@@ -37,6 +39,10 @@ func TestTheArgumentsOfAQuestionAboutProposalsAreDecodedStrictly(t *testing.T) {
 		"args no list":      asked(control.StationProposeCommand, `{"action":"user.lock","args":"anna"}`),
 		"withdraw without":  question(control.StationWithdrawCommand),
 		"withdraw with uid": asked(control.StationWithdrawCommand, `{"id":"h-0123456789abcdef","uid":0}`),
+		"device without":    question(control.StationDeviceCommand),
+		"device with by":    asked(control.StationDeviceCommand, `{"name":"laptop","key":"AAAA","role":"read","by":"other"}`),
+		"profile with key":  asked(control.StationProfileCommand, `{"layer":"role","profile":"","password":""}`),
+		"profile no UTF-8":  asked(control.StationProfileCommand, "{\"layer\":\"role\",\"profile\":\"\xff\"}"),
 		"list with":         asked(control.StationProposalsCommand, `{}`),
 	} {
 		h := &fakeHost{}

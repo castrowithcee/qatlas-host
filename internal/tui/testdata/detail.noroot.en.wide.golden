@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -17,7 +18,7 @@
 │ No containers of this stack. Deploying it creates them.                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ error: this needs root; quit and run sudo qhost                                                                      │
+│ error: this needs root: quit and run sudo qhost                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                                                                                      │
@@ -42,6 +43,5 @@
 │ succeeded  10-30 14:02  update  48s                                                                                  │
 │   20261030T140200Z-0000000c                                                                                          │
 │ failed  10-29 02:00  poll  850ms                                                                                     │
-│   20261029T020000Z-00000010                                                                                          │
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
-[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   39/57

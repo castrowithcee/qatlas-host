@@ -1,7 +1,8 @@
-◆ qhost                                                                                              ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host                                                                                        ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
 > [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
@@ -12,17 +13,14 @@
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Deploy service ═════════════════════════════════════════════╗                            
+                            ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Which deploy service do you want to set up?                ║                            
                             ║                                                              ║                            
                             ║ The system engine gets a service with its own system user. A ║                            
                             ║ rootless engine gets a service that runs as the user who     ║                            
                             ║ owns that engine.                                            ║                            
                             ║                                                              ║                            
-                            ║ [ system engine ]  [ rootless engine ]  [ enter cancel ]     ║                            
-                            ║ y system engine  r rootless engine  n/esc/enter cancel       ║                            
+                            ║           [ rootless engine ]  > cancel <  [ system engine ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

@@ -241,6 +241,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return fmt.Errorf("prepare the stack folders: %w", err)
 	}
 	notifier.bindRunLog(eng.AppendLog)
+	eng.onHeld = notifier.stacksHeld
 	if err := registerCredentialCommands(registry, store, eng); err != nil {
 		return err
 	}
@@ -276,7 +277,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
-	if err := errors.Join(registerCancelCommand(registry, eng), registerChangeCommands(registry, eng),
+	if err := errors.Join(registerCancelCommand(registry, eng), registerStackLimitCommands(registry, eng), registerChangeCommands(registry, eng),
 		registerNetworkCommands(registry, eng, cfg.StateDir, networkRemoverOf(cfg.Deployer), log)); err != nil {
 		return err
 	}
@@ -304,7 +305,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
-	stations := newStationService(cfg, db, eng, props, grantSvc, log)
+	stations := newStationService(cfg, db, eng, props, grantSvc, moves, log)
 	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves), stations.register(registry, cfg.StateDir)); err != nil {
 		return err
 	}
@@ -314,12 +315,6 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeRuntime()
 	repo.limits = metrics.limits
-	repo.stopped = func(name string) *control.HoldInfo {
-		if st, ok, err := eng.Stack(name); err == nil && ok && st.Stopped != nil {
-			return &control.HoldInfo{Since: st.Stopped.Since}
-		}
-		return nil
-	}
 	if err := registerSecretCommands(registry, eng, secrets, book, log); err != nil {
 		return err
 	}
@@ -333,7 +328,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers, stations.orders.own = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers, containers.ownContainers
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers, stations.orders.own, stations.preview.history = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers, containers.ownContainers, metrics.store
 	eng.history.Store(metrics.history)
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {

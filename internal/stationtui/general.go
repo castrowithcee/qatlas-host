@@ -14,7 +14,7 @@ import (
 // deviceFields are the preferences this interface has. The others of the file belong to the interface of a host and stay.
 var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldNavigation, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldFooter}
 
-// buildGeneral makes the form of Platform > General with the preferences in force.
+// buildGeneral makes the form of Settings > General with the preferences in force.
 func (m *model) buildGeneral() error {
 	schema, err := PrefsSchema()
 	if err != nil {
@@ -24,7 +24,9 @@ func (m *model) buildGeneral() error {
 	if err != nil {
 		return err
 	}
-	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool { return !slices.Contains(deviceFields, f.ID) })
+	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool {
+		return !slices.Contains(deviceFields, f.ID) && (f.ID != uiprefs.FieldReleaseCheck || m.SelfUpdate == nil)
+	})
 	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: tuiparts.FormKeys(), Buttons: []kittui.FormButton{
 		{Action: kittui.ActionSave, Label: tuiparts.TextKeySave, Primary: true}, {Action: kittui.ActionBack, Label: kittui.TextKeyDiscard}}}, m.keys.Page(onGeneral), m.text)
 	if err == nil {
@@ -84,7 +86,7 @@ func (m *model) saveGeneral() tea.Cmd {
 		return nil
 	}
 	m.general.Focus(focused)
-	m.message = &kittui.Message{Kind: kittui.MessageResult, Text: m.text.Lookup(textGeneralSaved)}
+	m.say(kittui.MessageResult, m.text.Lookup(textGeneralSaved))
 	m.restyle()
 	return m.askColors()
 }

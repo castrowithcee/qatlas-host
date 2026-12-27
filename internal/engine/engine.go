@@ -22,6 +22,7 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -141,7 +142,7 @@ type Deployer interface {
 	Pull(ctx context.Context, stack stacks.Stack, set map[string]string, log *Log) error
 	// Up starts the stack.
 	Up(ctx context.Context, stack stacks.Stack, log *Log) error
-	// Start starts the existing, stopped containers of the stack without recreating them.
+	// Start starts the existing, stopped containers of the stack; it creates none, see ContainerCreator.
 	Start(ctx context.Context, stack stacks.Stack, log *Log) error
 	// Restart restarts the containers of the stack without recreating them.
 	Restart(ctx context.Context, stack stacks.Stack, log *Log) error
@@ -213,6 +214,10 @@ type Config struct {
 	Interval time.Duration
 	// RunTimeout bounds the run of a stack without settings and every rollback, DefaultRunTimeout when zero.
 	RunTimeout time.Duration
+	// Admission holds new stacks back that would go over the limits of the service; nil limits nothing.
+	Admission *Admission
+	// Held, when set, is told once when a poll begins to hold new stacks back, after that is stored. It must return quickly.
+	Held func(Held)
 	// Queue lets the runs of the engines that share it run one after another; nil lets them run side by side.
 	Queue *Queue
 	// Clock and Jitter are replaced by tests. Jitter returns a delay in [0, max).
@@ -228,6 +233,8 @@ type Engine struct {
 	refs  sync.Locker
 	store *stateStore
 	logs  logStore
+	// stacks remembers the stacks of the working copy between the readings.
+	stacks stacks.Cache
 
 	base   context.Context
 	cancel context.CancelFunc
@@ -238,6 +245,7 @@ type Engine struct {
 	looping bool
 
 	stateMu sync.Mutex // one state write of this engine at a time, see update
+	batch   recordBatch
 
 	// afterResult is a test seam called right after a run's result is stored; nil in production.
 	afterResult func(stack string)
@@ -247,6 +255,7 @@ type Engine struct {
 	runs   map[string]string   // stack to the id of its run in progress, a subset of active
 	stops  map[string]*stopper // stack to what Cancel ends, see Cancel
 	claims map[string]uint64   // takes and frees of claim per stack, see Snapshot.Claims
+	work   map[string][]Span   // when the slot of a stack was taken, latest last, see occupy
 	closed bool
 	wg     sync.WaitGroup
 	// holds counts the runs and claims that rely on the working copy staying where it is; idle is closed and
@@ -292,7 +301,7 @@ func New(cfg Config) (*Engine, error) {
 	}
 	e := &Engine{
 		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, stops: map[string]*stopper{}, claims: map[string]uint64{}, idle: make(chan struct{}),
+		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, stops: map[string]*stopper{}, claims: map[string]uint64{}, work: map[string][]Span{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {
 		e.lock = &sync.Mutex{}
@@ -315,16 +324,21 @@ func openState(dir string) (*stateStore, error) {
 	store, err := configfile.NewStore(statePath, configfile.Codec[State]{
 		Validate: validateState, Encode: encodeState,
 		Decode: func(b []byte) (State, error) {
-			if err := formatnum.CheckJSON(statePath, "schema", b, stateSchema, stateOlder...); err != nil {
-				return State{}, err
+			s, err := decodeState(b)
+			if err == nil {
+				return s, formatnum.Check(statePath, "schema", s.Schema, stateSchema, stateOlder...)
 			}
-			return decodeState(b)
+			// A newer state has fields this version does not know: its number says more than they do.
+			if ferr := formatnum.CheckJSON(statePath, "schema", b, stateSchema, stateOlder...); ferr != nil {
+				err = ferr
+			}
+			return State{}, err
 		},
 	})
 	if err != nil {
 		return nil, err
 	}
-	return &stateStore{Store: store}, nil
+	return &stateStore{Store: store, path: statePath}, nil
 }
 
 func randomDelay(max time.Duration) time.Duration {
@@ -429,7 +443,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 
 	// The status is read after the list: a stack whose files are just being written, not committed yet, must show
 	// its local changes, or it would start from a folder no commit holds.
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return res, fmt.Errorf("read stacks: %w", err)
 	}
@@ -443,7 +457,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		return res, err
 	}
 	blocked := b.blockedNames()
-	folders := &diffCache{ctx: ctx, copy: b.Copy, memo: map[[2]string][]string{}}
+	folders := newDiffCache(ctx, b.Copy).ask(snap, list, head, remote)
 
 	type verdict struct {
 		findings []Finding
@@ -468,12 +482,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		}
 	}
 	// gone maps a folder to the deployed stacks no longer listed, whose Compose projects are still there.
-	gone := map[string][]string{}
-	for name, s := range snap.Stacks {
-		if !present[name] && s.Deployed != "" {
-			gone[s.folder(name)] = append(gone[s.folder(name)], name)
-		}
-	}
+	gone := goneStacks(snap, present, wasDeployed)
 	for _, st := range list {
 		old := snap.Stacks[st.Name]
 		v := verdict{folder: folderField(st)}
@@ -526,7 +535,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 			v.start = false
 			v.findings = append([]Finding{{Kind: FindingPaused, Detail: e.pauseDetail(old.Paused)}}, v.findings...)
 		}
-		if old.Stopped != nil {
+		if old.Down() {
 			v.start = false
 			v.findings = append([]Finding{stoppedFinding(old)}, v.findings...)
 		}
@@ -535,6 +544,8 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 
 	// The state is written before runs start, so a run that ends at once never races a stale write.
 	now := e.cfg.Clock.Now().UTC()
+	in, stored := e.takeIn(snap, list, now)
+	maps.DeleteFunc(verdicts, func(name string, _ verdict) bool { return in.names[name] })
 	err = e.update(func(s State) (State, error) {
 		s = normalize(s)
 		for name, v := range verdicts {
@@ -555,19 +566,22 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 				delete(s.Stacks, name)
 				continue
 			}
-			cur.Removed, cur.Pending, cur.Stopped = true, "", stopAfterRemoval(cur.Stopped, cur.folder(name), unreadable, renamed)
+			cur.leave(name, unreadable, renamed)
 			cur.Findings = []Finding{e.removedFinding(cur, name, unreadable, renamed)}
 			s.Stacks[name] = cur
 		}
 		s.LastPoll, s.Head, s.RemoteHead, s.Note, s.PollError, s.GitUnsafe = now, head, remote, note, "", ""
+		s.settle(in)
 		if ffErr != nil {
 			s.PollError = e.text(ffErr.Error())
 		}
 		return s, nil
 	})
+	stored()
 	if err != nil {
 		return res, fmt.Errorf("write state: %w", err)
 	}
+	e.tell(in)
 
 	if e.cfg.Deployer != nil {
 		names := make([]string, 0, len(verdicts))
@@ -733,34 +747,6 @@ func folderOf(list []stacks.Stack, name string) string {
 	return name
 }
 
-// diffCache asks git once per pair of commits.
-type diffCache struct {
-	ctx  context.Context
-	copy WorkingCopy
-	memo map[[2]string][]string
-}
-
-// changed reports whether the stack differs between its deployed commit and to; a stack without a deployed
-// commit always does.
-func (d *diffCache) changed(deployed, to, name string) (bool, error) {
-	if deployed == "" {
-		return true, nil
-	}
-	if deployed == to {
-		return false, nil
-	}
-	key := [2]string{deployed, to}
-	list, ok := d.memo[key]
-	if !ok {
-		var err error
-		if list, err = d.copy.ChangedFolders(d.ctx, deployed, to); err != nil {
-			return false, err
-		}
-		d.memo[key] = list
-	}
-	return slices.Contains(list, name), nil
-}
-
 func (e *Engine) activeCount() int {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -775,7 +761,7 @@ type RunInfo struct {
 // Trigger starts a manual run of the stack at the commit the working copy has; it does not fetch. It returns
 // as soon as the run is started. A second trigger while a run of the stack is active is dropped with
 // ErrRunActive and noted in the state. A stack with local changes is refused with ErrLocalChanges, a paused
-// stack with ErrPaused, a stack stopped through qhost with ErrStackStopped.
+// stack with ErrPaused, a stack stopped as a whole with ErrStackStopped, also when that was outside qhost.
 func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 	if e.cfg.Deployer == nil {
 		return RunInfo{}, ErrNoDeployer
@@ -789,6 +775,9 @@ func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 	}
 	defer e.lock.Unlock()
 	st, head, err := e.runnable(ctx, b, name)
+	if err == nil {
+		err = e.Confirm(st)
+	}
 	if err != nil {
 		return RunInfo{}, err
 	}
@@ -798,7 +787,7 @@ func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 // runnable reads the stack from the working copy and refuses it as Trigger does. It returns the stack and the
 // working copy's HEAD. The caller holds the working-copy lock.
 func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.Stack, string, error) {
-	list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
+	list, loadErr := e.LoadStacks(b.Dir) // before the status, as in poll
 	changes, err := b.Copy.Status(ctx)
 	if err != nil {
 		return stacks.Stack{}, "", err
@@ -855,10 +844,10 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 		e.mu.Unlock()
 		return RunInfo{}, ErrPaused
 	}
-	// Every run ends in up, which would start a stack the operator stopped; only a start clears the mark.
-	if cur.Stopped != nil {
+	// Every run ends in up, which would start a stack that was stopped on purpose; only a start clears the mark.
+	if err := cur.downError(); err != nil {
 		e.mu.Unlock()
-		return RunInfo{}, ErrStackStopped
+		return RunInfo{}, err
 	}
 	deployed := cur.Deployed
 	if u != nil {
@@ -874,7 +863,7 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 		e.mu.Unlock()
 		return RunInfo{}, fmt.Errorf("create the run log: %w", err)
 	}
-	e.active[st.Name], e.runs[st.Name] = id, id
+	e.occupyRun(st.Name, id)
 	e.holds++
 	e.wg.Add(1)
 	stop := e.arm(st.Name, u != nil)
@@ -892,13 +881,16 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 	return RunInfo{ID: id, Stack: st.Name, Commit: commit}, nil
 }
 
+// newID returns an id that begins with the time and that runIDRe matches.
+func newID(now time.Time) string {
+	var r [4]byte
+	_, _ = rand.Read(r[:]) // never fails
+	return now.UTC().Format("20060102T150405Z") + "-" + hex.EncodeToString(r[:])
+}
+
 func (e *Engine) newLog(now time.Time) (string, io.WriteCloser, error) {
 	for range 8 {
-		var r [4]byte
-		if _, err := rand.Read(r[:]); err != nil {
-			return "", nil, err
-		}
-		id := now.Format("20060102T150405Z") + "-" + hex.EncodeToString(r[:])
+		id := newID(now)
 		w, err := e.logs.create(id)
 		if err == nil {
 			return id, w, nil
@@ -927,7 +919,8 @@ func (e *Engine) recordDropped(name, trigger string) {
 
 // RecordUpdates stores the result of an update detection for a stack, replacing the earlier one. It touches
 // nothing else of the stack's state, so it never overwrites a run's result and a run never drops it. The
-// result is clipped to the stored limits.
+// result is clipped to the stored limits. A stack the engine does not know is ignored, so a check of the
+// registries never makes a new stack a known one.
 func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	check.Checked = check.Checked.UTC()
 	if len(check.Items) > MaxUpdateItems {
@@ -943,8 +936,11 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	if err := validateUpdates(check); err != nil {
 		return err
 	}
-	err := e.update(func(s State) (State, error) {
+	return e.record(func(s State) (State, error) {
 		s = normalize(s)
+		if !s.knows(stack) {
+			return s, nil
+		}
 		cur := s.Stacks[stack]
 		c := check
 		if c.Patches == nil && cur.Updates != nil {
@@ -954,7 +950,6 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 		s.Stacks[stack] = cur
 		return s, nil
 	})
-	return err
 }
 
 // RecordMonitor stores what the container monitor knows about a stack: its open failure (nil for none) and the
@@ -971,7 +966,7 @@ func (e *Engine) RecordMonitor(stack string, failure *Failure, services []string
 	if err := validateMonitor(StackState{Failure: f, Services: services}); err != nil {
 		return err
 	}
-	_, err := e.store.Update(func(s State) (State, error) {
+	return e.record(func(s State) (State, error) {
 		s = normalize(s)
 		cur, ok := s.Stacks[stack]
 		if !ok {
@@ -981,43 +976,10 @@ func (e *Engine) RecordMonitor(stack string, failure *Failure, services []string
 		s.Stacks[stack] = cur
 		return s, nil
 	})
-	return err
-}
-
-// UpdateStoppedContainers adds and removes container IDs of the stack's stop marker in one step, so a stop
-// through qhost and the monitor's cleanup never overwrite each other. A stack the engine has no state for is
-// ignored.
-func (e *Engine) UpdateStoppedContainers(stack string, add, remove []string) error {
-	_, err := e.store.Update(func(s State) (State, error) {
-		s = normalize(s)
-		cur, ok := s.Stacks[stack]
-		if !ok {
-			return s, nil
-		}
-		ids := slices.DeleteFunc(slices.Clone(cur.StoppedContainers), func(id string) bool {
-			return slices.Contains(remove, id) || slices.Contains(add, id)
-		})
-		ids = append(ids, add...)
-		if err := validateMonitor(StackState{StoppedContainers: ids}); err != nil {
-			return s, err
-		}
-		cur.StoppedContainers = ids
-		s.Stacks[stack] = cur
-		return s, nil
-	})
-	return err
-}
-
-// update changes the state, one write of this engine at a time.
-func (e *Engine) update(change func(State) (State, error)) error {
-	e.stateMu.Lock()
-	defer e.stateMu.Unlock()
-	_, err := e.store.Update(change)
-	return err
 }
 
 func (e *Engine) snapshot() (State, error) {
-	s, _, err := e.store.LoadVersioned()
+	s, err := e.store.load()
 	if err != nil && !errors.Is(err, errNotExist) {
 		return State{}, err
 	}
@@ -1026,12 +988,12 @@ func (e *Engine) snapshot() (State, error) {
 
 // Stack returns the state of one stack.
 func (e *Engine) Stack(name string) (StackState, bool, error) {
-	s, err := e.snapshot()
-	if err != nil {
+	s, err := e.store.load()
+	if err != nil && !errors.Is(err, errNotExist) {
 		return StackState{}, false, err
 	}
 	st, ok := s.Stacks[name]
-	return st, ok, nil
+	return st.clone(), ok, nil
 }
 
 // Runs lists the recorded runs, newest first; an empty stack means all stacks.
@@ -1097,7 +1059,7 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 			return err
 		}
 		defer e.lock.Unlock()
-		list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
+		list, loadErr := e.LoadStacks(b.Dir) // before the status, as in poll
 		changes, err := b.Copy.Status(ctx)
 		if err != nil {
 			return err

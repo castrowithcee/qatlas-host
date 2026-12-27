@@ -79,7 +79,7 @@ func (m *View) stackVersions(s control.StationStack) string {
 			parts[i] = v.Variable + " " + parts[i]
 		}
 	}
-	return strings.Join(parts, "; ")
+	return strings.Join(parts, ", ")
 }
 
 // controlStackPanel is the panel Stacks; a station that may only read is told how to get the role to propose.
@@ -164,7 +164,7 @@ func (m *View) controlStackBlock(st control.StationStack, w int) []string {
 		detail = append(detail, t.Lookup(textCtlStLast, last))
 	}
 	if len(detail) > 0 {
-		out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, strings.Join(detail, "; "), w)...)
+		out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, strings.Join(detail, ", "), w)...)
 	}
 	return out
 }

@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   /srv/media ändern                                                             
                                                                                 
 Besitzer, Gruppe und was jeder darf. Lesen erlaubt Öffnen und Auflisten, lesen  
 und schreiben auch das Ändern des Inhalts.                                      
                                                                                 
-  …                                                                             
-                      ╔════════════════════════════════════════════════════════╗
-> Besitzer darf       ║ lesen                                                ▾ ║
-                      ╚════════════════════════════════════════════════════════╝
-                      nichts, lesen oder lesen und schreiben.                   
-                      ╭────────────────────────────────────────────────────────╮
-  Gruppe darf         │ lesen                                                ▾ │
-                      ╰────────────────────────────────────────────────────────╯
-  …                                                                             
+                       ╭──────────────────────────────────────────────────────╮▕
+   Gruppe              │ media                                              ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▐
+                       ╔══════════════════════════════════════════════════════╗▐
+●> Besitzer darf       ║ lesen                 ▾  vorher: lesen und schreiben ║▐
+                       ╚══════════════════════════════════════════════════════╝▐
+                       nichts, lesen oder lesen und schreiben.                 ▐
+                       ╭──────────────────────────────────────────────────────╮▐
+   Gruppe darf         │ lesen                                              ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▕
+                                                                               ▕
+                                                                               ▕
                                                                                 
-                                                                                
-                                                                                
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]

@@ -103,7 +103,7 @@ func (m *Model) planHost(a hostAsk) (hostPlanned, string) {
 }
 
 // askHost plans the change and shows its confirmation; a refused plan goes to the form that asked, or to the
-// message line. It reports whether the confirmation is open.
+// toast. It reports whether the confirmation is open.
 func (m *Model) askHost(a hostAsk, f *settingsForm) bool {
 	p, refusal := m.planHost(a)
 	if refusal != "" {
@@ -111,7 +111,7 @@ func (m *Model) askHost(a hostAsk, f *settingsForm) bool {
 		if f != nil {
 			f.problem(refusal, m.text.Lookup(textFormFix))
 		} else {
-			m.failure = m.text.Lookup(kittui.TextError, refusal)
+			m.fail(refusal)
 		}
 		return false
 	}
@@ -137,7 +137,12 @@ func (m *Model) confirmHost(p hostPlanned) {
 	if a.risk != "" {
 		consequence, irreversible, danger = a.risk+" "+consequence, true, true
 	}
-	m.askChange(a.question, consequence, irreversible, danger, a.lead, p.commands, func() tea.Cmd { return m.runHostChange(a) }, a.wipe)
+	yes := func() tea.Cmd { return m.runHostChange(a) }
+	if installsRecipe(a) {
+		run := yes
+		yes = func() tea.Cmd { return m.beforeInstall(run, a.wipe) }
+	}
+	m.askChange(a.question, consequence, irreversible, danger, a.lead, p.commands, yes, a.wipe)
 }
 
 // askChange shows the question of a change of the host: the sentence, the consequence, the lead lines and the exact
@@ -157,7 +162,7 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 	}
 	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: details,
 		Irreversible: irreversible, Answers: []kittui.Answer{{Action: actYes, Label: textAnswerRunChange}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
+		Default: actNo, Keys: dialogScrollKeys()}
 	if danger {
 		spec.Danger = actYes
 	}
@@ -166,7 +171,7 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 		if drop != nil {
 			drop()
 		}
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes, drop: drop}
@@ -273,6 +278,10 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 	default:
 		title, note = t.Lookup(textHostFailed, a.question), kittui.DialogLine{Text: t.Lookup(textHostFailedNote), Style: kittui.StyleWarn}
 	}
+	if r.NotRestored != "" {
+		title = t.Lookup(textHostNotRestored, a.question)
+		note = kittui.DialogLine{Text: m.notRestoredNext(r.NotRestored, r.SecondAttemptAt), Style: kittui.StyleWarn}
+	}
 	details := []kittui.DialogLine{note}
 	if more := m.resultMore(r, a); len(more) > 0 {
 		details = append(append(details, kittui.DialogLine{}), more...)
@@ -322,10 +331,9 @@ func outputLines(out string) []kittui.DialogLine {
 // hostNotice shows a calm message about a run through sudo.
 func (m *Model) hostNotice(title string, details []kittui.DialogLine) {
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleHostResult, Question: title, Notice: true, Details: details,
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}})
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleHostResult), dialog: dialog}

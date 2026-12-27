@@ -1,16 +1,17 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ log • start • adopt • stop • restart • menu • reload • back     actions • help 
   legacy-blog-db-1                                                              
                                                                                 
-  group                       foreign project legacy-blog                       
-  state                       stopped (exited)                                  
-  image                       example.invalid/db:15                             
-  uptime                      -                                                 
-  restarts                    0                                                 
-  restarts by qhost (7 days)  -                                                 
-  folder                      /srv/demo-foreign                                 
+  group                             foreign project legacy-blog                 
+  state                             stopped (exited)                            
+  image                             example.invalid/db:15                       
+  uptime                            -                                           
+  restarts                          0                                           
+  restarts by Qatlas Host (7 days)  -                                           
+  folder                            /srv/demo-foreign                           
                                                                                 
 ╭─ Compose files ──────────────────────────────────────────────────────────────╮
 │ /srv/demo-foreign/compose.yaml                                               │
@@ -19,6 +20,5 @@
 │ /srv/demo-foreign/.env                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
-│ no health check                                                              │
-[ l log ] [ s start ] [ n adopt ] [ esc back ] [ S stop ] [ ctrl+r restart ]    
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  18/34
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/34

@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -29,12 +30,11 @@
 │   more at https://example.invalid/app/releases                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ API_SIGNING_KEY                                                                                                      │
-│ DB_PASSWORD                                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No webhook receiver is set up. Set it up under Deployment > Webhooks.                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-warning: The stack demo-stack has no settings. It is already deploy only; nothing was removed.                          
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
-[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+│ API_SIGNING_KEY                                                          ╭──────────────────────────────────────────╮│
+│ DB_PASSWORD                                                              │ ● The stack demo-stack has no settings.  ││
+╰──────────────────────────────────────────────────────────────────────────│   It is already deploy only. Nothing was │╯
+╭─ Webhooks ───────────────────────────────────────────────────────────────│   removed.                               │╮
+│ No webhook receiver is set up. Set it up under Deployment > Webhooks.    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
+╰──────────────────────────────────────────────────────────────────────────╰──────────────────────────────────────────╯╯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   32/66

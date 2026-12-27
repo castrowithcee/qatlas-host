@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   ▸Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Backup of a stack                                                             
                                                                                 
   Backup of the stack demo-stack. Update rules, check and compose files stay as 
   they are.                                                                     
                                                                                 
-  …                                                                             
-                         ╔═════════════════════════════════════════════════════╗
-> Keep (number)          ║ 0_                                                  ║
-                         ╚═════════════════════════════════════════════════════╝
-                         the newest backups kept, at least 1; empty keeps 7     
-                         unless an age is set                                   
-                         [!] Keep is a whole number of at least 1, or empty. -  
-                         Correct the field.                                     
-                         ╭─────────────────────────────────────────────────────╮
-  Maximum age (days)     │ 30                                                  │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔═══════════════════════════════════════════════════╗▕
+●> Keep (number)          ║ 0_                                         was: 3 ║▕
+                          ╚═══════════════════════════════════════════════════╝▕
+                          the newest backups kept, at least 1. Empty keeps 7   ▕
+                          unless an age is set                                 ▕
+                          [!] Keep is a whole number of at least 1, or empty.  ▕
+                          Correct the field.                                   ▕
+                          ╭───────────────────────────────────────────────────╮▐
+   Maximum age (days)     │ 30                                                │▐
+                          ╰───────────────────────────────────────────────────╯▐
+                                                                               ▐
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+● 1 unsaved change                                         [ discard ]  [ save ]

@@ -1,5 +1,5 @@
 // Package recipe is the framework of the software recipes: a recipe is fixed data in the binary that installs
-// and sets up one tool from a closed set of building blocks (Package, Source, File, Service, Verify). It has no
+// and sets up one tool from a closed set of building blocks (Package, Source, Release, File, Service, Verify). It has no
 // block that runs a script or a free command, so everything a recipe can do to the host is visible in the
 // blocks. The package holds only definitions, the check of settings, the rendering of templates, the stored
 // state and the live detection. Turning blocks into root actions is the job of the host changes.
@@ -67,6 +67,11 @@ type Recipe struct {
 	MinVersions map[string]string
 	// Templates holds the files the File steps name, as text/template files.
 	Templates fs.FS
+	// Revision counts the changes of Steps and Templates since the state file records it. It is 0 at first and goes up by
+	// one with every change, which a test of the recipes holds; the version of an image is no such change.
+	Revision int
+	// Corrections are those of the changes that a host needs too where the tool is installed already.
+	Corrections []Correction
 }
 
 // InstallableOn says whether the recipe can install its packages with the package manager backend.
@@ -139,13 +144,15 @@ func (r Recipe) Validate() error {
 			paths[f] = true
 		}
 	}
-	return r.checkTemplates()
+	return errors.Join(r.checkCorrections(), r.checkTemplates())
 }
 
-// checkDetectable refuses a recipe that installs no package and is no container recipe: nothing would show that
-// it is there.
+// checkDetectable refuses a recipe that installs no package and no release and is no container recipe: nothing would
+// show that it is there.
 func (r Recipe) checkDetectable() error {
-	if _, container := r.Stack(); len(r.Packages()) == 0 && !container {
+	_, container := r.Stack()
+	_, release := r.Release()
+	if len(r.Packages()) == 0 && !container && !release {
 		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
 	}
 	return r.validateOthers()

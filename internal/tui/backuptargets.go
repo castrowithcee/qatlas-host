@@ -108,7 +108,7 @@ func (m *Model) backupList() *kittui.List {
 		{Title: textColBkTool}, {Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}, {Title: textColBkKept, Optional: true}}, Keys: listKeys(), Search: kittui.SearchNone,
 		Empty: textBkEmpty}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	b.list, b.lang = l, m.lang
@@ -148,7 +148,7 @@ func (m *Model) fillBackupTargets() {
 			string(target.Program()), kittui.Escape(target.Repository()), t.Lookup(backupLoginText(target)), m.keptKeysCell(name)}}
 	}
 	if err := l.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -163,10 +163,10 @@ func (m *Model) selectedBackupTarget() (string, backuptarget.Target, bool) {
 	return string(id), t, ok && found
 }
 
-// backupTargetsView draws the area: what the targets are, the state of the read and the list.
+// backupTargetsView draws the area: the state of the read and the list.
 func (m *Model) backupTargetsView(width, height int) string {
 	b, t := &m.bk, m.text
-	head := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBkExplain), width)
+	var head []string
 	switch {
 	case b.err != nil:
 		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textBkUnread, kittui.Escape(b.err.Error())), width)...)
@@ -198,7 +198,7 @@ func (m *Model) backupTargetsKey(id kittui.ActionID) (tea.Cmd, bool) {
 	return m.tabKey(id)
 }
 
-func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) backupTargetsFooter(common []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actAdd, Label: textKeyBkAdd, Priority: 3}}
 	own = append(own, m.keptKeysHints()...)
 	if _, _, ok := m.selectedBackupTarget(); ok {
@@ -207,7 +207,7 @@ func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actBackupShowKey, Label: textKeyBkShowKey, Priority: 2},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 2})
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) backupTargetsButtons() []kittui.Hint {
@@ -217,7 +217,7 @@ func (m *Model) backupTargetsButtons() []kittui.Hint {
 	}
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		out = append(out, pageButton(actBackupCheck, textKeyBkCheck), pageButton(actBackupSnapshots, textKeyBkSnapshots), pageButton(actBackupShowKey, textKeyBkShowKey),
-			dangerButton(actRemove, textKeyRemove))
+			pageButton(actRemove, textKeyRemove))
 	}
 	return out
 }
@@ -237,7 +237,7 @@ func (m *Model) backupTargetsAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 	name, target, ok := m.selectedBackupTarget()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 	case id == actBackupCheck:
 		m.askBackupCheck(name, target)
 	case id == actBackupSnapshots:
@@ -298,7 +298,7 @@ func (m *Model) showBackupKey(name string) func(sudoRun) tea.Cmd {
 			Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 			Keys: kittui.DialogKeys{Enter: actEnter}})
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 		m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleBkKeyShown), dialog: dialog}

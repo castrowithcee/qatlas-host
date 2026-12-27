@@ -1,18 +1,19 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
   Gruppe des Hosts                                                                                                      
                                                                                                                         
 Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt niemandem ein Recht. Eine Gruppe  
 besteht, solange ihr ein Host zugeordnet ist.                                                                           
                                                                                                                         
-                        ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
-> Gruppe                ║ keine Gruppe                                                                               ▾ ║
-                        ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
+                        ╔═════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Gruppe                ║ keine Gruppe                                                                              ▾ ║ 
+                        ╚═════════════════════════════════════════════════════════════════════════════════════════════╝ 
                         Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                          
-                        ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
-  Name der neuen Gruppe │ leer                                                                                         │
-                        ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+                        ╭─────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Name der neuen Gruppe │ leer                                                                                        │ 
+                        ╰─────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -26,5 +27,4 @@ besteht, solange ihr ein Host zugeordnet ist.
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                 tab Nächstes Feld  3/3
+● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]

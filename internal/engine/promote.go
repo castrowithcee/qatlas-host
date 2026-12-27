@@ -81,7 +81,7 @@ func (e *Engine) ReadPromoteSource(ctx context.Context, name string) (PromoteSou
 		return PromoteSource{}, err
 	}
 	defer e.lock.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return PromoteSource{}, fmt.Errorf("read stacks: %w", err)
 	}
@@ -114,7 +114,7 @@ func checkSource(s StackState) error {
 		return ErrSourceRun
 	case s.FailedCommit != "":
 		return ErrSourceFailed
-	case s.Failure != nil, s.Repair != nil && s.Repair.Halted != nil, s.Paused != nil, s.Stopped != nil:
+	case s.Failure != nil, s.Repair != nil && s.Repair.Halted != nil, s.Paused != nil, s.Down():
 		return ErrSourceUnhealthy
 	}
 	return nil

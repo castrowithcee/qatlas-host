@@ -152,7 +152,7 @@ func count[T any](list []T, is func(T) bool) int {
 func problem(called string, n, names, ids int) string {
 	switch {
 	case !name.MatchString(called):
-		return "its name is not one qhost takes (lower-case letters, digits, _ and -, at most 32)"
+		return "its name is not one Qatlas Host takes (lower-case letters, digits, _ and -, at most 32)"
 	case n < 0:
 		return "its number cannot be read"
 	case n == 0 && called != "root" || n != 0 && called == "root":

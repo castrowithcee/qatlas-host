@@ -67,21 +67,29 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		spec := strings.Split(c.Argv[2], "/")
 		line := fmt.Sprintf("### tuple ### allow %s %s 0.0.0.0/0 any 0.0.0.0/0 in", spec[1], spec[0])
 		if len(c.Argv) == 5 {
-			line += " comment=" + hex.EncodeToString([]byte(c.Argv[4]))
+			// ufw gives a rule that is there the new comment, or none for an empty one.
+			data = dropUFWLine(data, line)
+			if c.Argv[4] != "" {
+				line += " comment=" + hex.EncodeToString([]byte(c.Argv[4]))
+			}
 		}
 		data = addUFWLine(data, line)
 	case c.Argv[1] == "--force" && c.Argv[2] == "delete":
 		spec := strings.Split(c.Argv[4], "/")
-		prefix := fmt.Sprintf("### tuple ### allow %s %s 0.0.0.0/0 any 0.0.0.0/0 in", spec[1], spec[0]) // ufw deletes the rule for everyone only
-		var keep []string
-		for _, l := range strings.Split(string(data), "\n") {
-			if l != "" && !strings.HasPrefix(l, prefix) {
-				keep = append(keep, l)
-			}
-		}
-		data = []byte(strings.Join(keep, "\n") + "\n")
+		data = dropUFWLine(data, fmt.Sprintf("### tuple ### allow %s %s 0.0.0.0/0 any 0.0.0.0/0 in", spec[1], spec[0])) // ufw deletes the rule for everyone only
 	}
 	return nil, os.WriteFile(rules, data, 0o600)
+}
+
+// dropUFWLine removes the rule, whatever its comment.
+func dropUFWLine(rules []byte, prefix string) []byte {
+	var keep []string
+	for _, l := range strings.Split(string(rules), "\n") {
+		if l != "" && !strings.HasPrefix(l, prefix) {
+			keep = append(keep, l)
+		}
+	}
+	return []byte(strings.Join(keep, "\n") + "\n")
 }
 
 // addUFWLine adds a rule at the end; ufw skips one that is there.

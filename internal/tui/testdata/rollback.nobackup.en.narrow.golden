@@ -1,24 +1,24 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
-   ▸Overview   Update rules   Backup   Compose   Check  
-────────────────────────────────────────────────────────
-  ╔═ Back to the state before ═══════════════════════╗  
-  ║ ⚠ Set demo-stack back to the state before the    ║  
-  ║   update run 20261030T140200Z-0000000c?          ║  
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
+  ╔═ Back to the state before ═══════════════════ × ═╗  
+──║ ⚠ Set demo-stack back to the state before the    ║──
+  ║   update run 20261030T140200Z-0000000c?          ║p 
   ║                                                  ║  
   ║ The stack is pinned afterwards, so no update or  ║  
   ║ window moves it on. Choose what happens to its   ║  
-╭─║ data.                                            ║─╮
-│ ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║ │
-│ ║ DB_VERSION: 16.2 -> 16.1                         ║ │
-╰─║ With data: Everything written since this update  ║─╯
-╭─║ is lost.                                         ║─╮
+  ║ data.                                            ║  
+  ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║  
+  ║ DB_VERSION: 16.2 -> 16.1                         ║  
+╭─║ With data: Everything written since this update  ║─╮
+│ ║ is lost.                                         ║ │
 │ ║ Version only: The data stays, the old version    ║ │
-│ ║ may not understand migrated data.                ║ │
-╰─║ lines 1-6 of 8                                   ║─╯
-╭─║                                                  ║─╮
-│ ║ [ version only ]  [ enter cancel ]               ║ │
-│ ║ v version only  n/esc/enter cancel               ║ │
-│ ╚══════════════════════════════════════════════════╝ │
-[ ? help ] [ k actions ]                           18/73
+╰─║ may not understand migrated data.                ║─╯
+╭─║ This run made no backup, so only the version can ║─╮
+│ ║ go back.                                         ║ │
+│ ║                                                  ║ │
+╰─║                     > cancel <  [ version only ] ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ APP_VERSION  1.4.2 -> 1.5.0                          │
+────────────────────────────────────────────────────────
+                                                   16/73

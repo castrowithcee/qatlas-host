@@ -1,14 +1,15 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
-  (Logs)  Alerts                                                                                                        
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
+   Usage  (Logs)  Alerts                                                                                                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ filter • next page • search • menu • reload • quit • summary                                            actions • help 
   Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h, until: now, text: -.          
   Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 --output json               
                                                                                                                         
   TIME                 LEVEL  SERVICE               MESSAGE                                                             
-  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 > 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with result 'exit-code'.               
-  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exited, code=exited, status=1/FA…
+  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exited, code=exited, status=1/F… 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
 │ failed repeatedly and systemd stopped retrying). Read the log of the service for the cause with `journalctl -u       │
 │ <service>`, and see `systemctl status <service>`.                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ f filter ] [ N next page ] [ esc summary ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   

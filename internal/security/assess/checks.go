@@ -135,7 +135,7 @@ func checkPortReasons(e Env, fw firewall.Report) result {
 		seen[portKey(p)] = true
 		fd := Finding{ID: "port-reason:" + p.Protocol + "/" + fmt.Sprint(p.Port), Subject: "port " + portKey(p), Urgency: Note,
 			Why: "Nobody wrote down why this port is open. A port nobody can explain is one nobody will notice when it should be closed."}
-		// Where qhost leads ufw the reason is the comment of the rule, which only firewall.open sets.
+		// Where qhost leads ufw the reason is the comment of the rule, which only a rule of its own for the port has.
 		if fw.Kind != firewall.KindUFW {
 			fd.Fix = &Fix{Action: hostchange.ActionFirewallReasonSet, Args: []string{fmt.Sprint(p.Port), p.Protocol}, Input: "reason"}
 		}

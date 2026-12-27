@@ -1,34 +1,32 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   rollback                                                                                                        p-0030
                                                                                                                         
   why proposed: The update of the demo app broke the login.                                                             
                                                                                                                         
   from       ana (1001)                                                                                                 
-  submitted  10-30 18:00                                                                                                
-  expires    11-13 18:00                                                                                                
-  state      open           ╔═ Approve a proposal ═════════════════════════════════════════╗                            
-                            ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
-  Proposed                  ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
-    stack: demo             ║   back? It is pinned afterwards.                             ║                            
-    update run: r-0001      ║                                                              ║                            
-                            ║ Yes runs the command shown. It marks the proposal as         ║                            
-  Effect if applied now     ║ approved and then sets the stack back with the data handling ║                            
-    The stack demo would go ║ you chose, the way qhost stack rollback does. It refuses and ║                            
-    These versions would be ║ applies nothing if the proposal or the way back is not the   ║                            
-       APP_VERSION: 2.0.0 ->║ one you see. The result is kept on the proposal.             ║                            
-       DB_VERSION: 16.2 -> 1║ Restore data: the stack is stopped, its current data is      ║                            
-    Afterwards the stack is ║ backed up if it has backup rules, and the backup of that     ║ves it on until you release 
-    it.                     ║ update is put back.                                          ║                            
-    You choose what happens ║ !! Restoring discards everything written to the data since   ║none is preselected.        
-                            ║ that update. This cannot be undone.                          ║                            
-                            ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
+  submitted  10-30 18:00    ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
+  expires    11-13 18:00    ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+  state      open           ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+                            ║   back? It is pinned afterwards.                             ║                            
+  Proposed                  ║                                                              ║                            
+    stack: demo             ║ Yes runs the command shown. It marks the proposal as         ║                            
+    update run: r-0001      ║ approved and then sets the stack back with the data handling ║                            
+                            ║ you chose, the way qhost stack rollback does. It refuses and ║                            
+  Effect if applied now     ║ applies nothing if the proposal or the way back is not the   ║                            
+    The stack demo would go ║ one you see. The result is kept on the proposal.             ║                            
+    These versions would be ║ Restore data: the stack is stopped, its current data is      ║                            
+       APP_VERSION: 2.0.0 ->║ backed up if it has backup rules, and the backup of that     ║                            
+       DB_VERSION: 16.2 -> 1║ update is put back.                                          ║                            
+    Afterwards the stack is ║ !! Restoring discards everything written to the data since   ║ves it on until you release 
+    it.                     ║ that update. This cannot be undone.                          ║                            
+    You choose what happens ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║none is preselected.        
                             ║   --restore-data --confirm --output json                     ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

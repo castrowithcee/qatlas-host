@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                     Aktionen • Hilfe 
   Mit einem Host koppeln                                                        
                                                                                 
 Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt, wird   
 nie gespeichert und steht nie in einer Befehlszeile. Erst nach deiner           
 Bestätigung mit sudo wird etwas gesendet.                                       
                                                                                 
-                    ╔══════════════════════════════════════════════════════════╗
-> Token             ║ _                                                        ║
-                    ╚══════════════════════════════════════════════════════════╝
-                    Die ganze Zeile, die mit qhost-pair- beginnt.               
-                    ╭──────────────────────────────────────────────────────────╮
-  Person in qrelay  │ leer                                                     │
-                    ╰──────────────────────────────────────────────────────────╯
-                    ╭──────────────────────────────────────────────────────────╮
-  Rechner in qrelay │ leer                                                     │
-                    ╰──────────────────────────────────────────────────────────╯
-  …                                                                             
+                    ╔═════════════════════════════════════════════════════════╗▐
+> Token             ║ _                                                       ║▐
+                    ╚═════════════════════════════════════════════════════════╝▐
+                    Die ganze Zeile, die mit qhost-pair- beginnt.              ▐
+                    ╭─────────────────────────────────────────────────────────╮▐
+  Person in qrelay  │ leer                                                    │▐
+                    ╰─────────────────────────────────────────────────────────╯▐
+                    ╭─────────────────────────────────────────────────────────╮▕
+  Rechner in qrelay │ leer                                                    │▕
+                    ╰─────────────────────────────────────────────────────────╯▕
+                                                                               ▕
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                 
+● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]

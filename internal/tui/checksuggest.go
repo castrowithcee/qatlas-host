@@ -233,7 +233,7 @@ func (m *Model) probeText(p control.CheckProbe) string {
 	return strings.Join(parts, ", ")
 }
 
-// checkExtraHints are the footer keys the check form adds to those of its fields.
+// checkExtraHints are the actions the check form adds to those of its fields.
 func (f *settingsForm) checkExtraHints() []kittui.Hint {
 	if f.csug == nil {
 		return nil

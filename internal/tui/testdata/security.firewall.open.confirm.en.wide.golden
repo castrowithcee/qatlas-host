@@ -1,30 +1,27 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
+                                                                                                         actions • help 
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                                                        │
-│ Who leads it: qhost can lead it                                                                                      │
+│ Who leads it: Qatlas Host can lead it                                                                                │
 │ Rules: read                                                                                                          │
 │ Docker uses: Docker is not installed                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
 │ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
-│ 8443/tcp  0.0.0.0         host: demo-web (www)  let through  why: web server of the demo shop                        │
-│ 5432/tcp  192.0.2.10      host: postgres (postgres)  blocked                                                         │
-│ 9090/tcp  any             open in the firewall, nothing listens  let through  why: demo cache, not running yet       │
-╰───────────────────────────╔═ Change the host ════════════════════════════════════════════╗───────────────────────────╯
-                            ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                            
-                            ║   Reason: demo blog                                          ║                            
-                            ║                                                              ║                            
+│ 8443/tcp  0.0.0.0         ╔═ Change the host ════════════════════════════════════════ × ═╗hop                        │
+│ 5432/tcp  192.0.2.10      ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                           │
+│ 9090/tcp  any             ║   Reason: demo blog                                          ║che, not running yet       │
+╰───────────────────────────║                                                              ║───────────────────────────╯
                             ║ Runs with sudo, goes into the journal and can be undone.     ║                            
                             ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            
                             ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
                             ║   < <content>                                                ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

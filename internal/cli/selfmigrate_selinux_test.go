@@ -41,11 +41,12 @@ func TestMigrateLabelsTheKeyFolderOfTheControlAccountUnderSELinux(t *testing.T) 
 	commands := useSELinux(t, h.dir, "1\n", "var_lib_t")
 	code, _, stderr := run(t, "update", "migrate")
 	want := []string{`semanage fcontext --add --type ssh_home_t /var/lib/qhost-control/\.ssh(/.*)?`,
-		`semanage fcontext --add --type ssh_home_t /var/lib/qhost-control-propose/\.ssh(/.*)?`, "restorecon -R /var/lib/qhost-control/.ssh", "restorecon -R /var/lib/qhost-control-propose/.ssh"}
-	if code != 0 || len(*commands) != 5 || !strings.HasPrefix((*commands)[0], "semodule --install ") ||
+		`semanage fcontext --add --type ssh_home_t /var/lib/qhost-control-propose/\.ssh(/.*)?`,
+		"semanage fcontext --add --type container_file_t /run/qhost-traefik(/.*)?", "restorecon -R /var/lib/qhost-control/.ssh", "restorecon -R /var/lib/qhost-control-propose/.ssh"}
+	if code != 0 || len(*commands) != 6 || !strings.HasPrefix((*commands)[0], "semodule --install ") ||
 		!strings.HasSuffix((*commands)[0], "/qhost.cil") || !slices.Equal((*commands)[1:], want) ||
 		!strings.Contains(stderr, "selinux: semodule --install qhost.cil (") ||
-		!strings.Contains(stderr, `selinux: semanage fcontext --add --type ssh_home_t '/var/lib/qhost-control/\.ssh(/.*)?'; semanage fcontext --add --type ssh_home_t '/var/lib/qhost-control-propose/\.ssh(/.*)?'; restorecon -R /var/lib/qhost-control/.ssh; restorecon -R /var/lib/qhost-control-propose/.ssh`+"\n") {
+		!strings.Contains(stderr, `selinux: semanage fcontext --add --type ssh_home_t '/var/lib/qhost-control/\.ssh(/.*)?'; semanage fcontext --add --type ssh_home_t '/var/lib/qhost-control-propose/\.ssh(/.*)?'; semanage fcontext --add --type container_file_t '/run/qhost-traefik(/.*)?'; restorecon -R /var/lib/qhost-control/.ssh; restorecon -R /var/lib/qhost-control-propose/.ssh`+"\n") {
 		t.Fatalf("code %d, commands %q, stderr %q", code, *commands, stderr)
 	}
 }

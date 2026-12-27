@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • clear settings • check registries • update rules • backup • compose • set secret • back           actions • help 
   mail-relay                                                                                                            
                                                                                                                         
   mode         manual                                                                                                   
@@ -10,7 +11,7 @@
   findings     none                                                                                                     
   Observation  update bbbbbbbbbbbb until 12:00, 35 min left                                                             
   Update       APP_VERSION from 1.0.0 to 2.0.0                                                                          
-    A failure until the end gets a restart. If it persists, qhost rolls the update back with the backup, and data       
+    A failure until the end gets a restart. If it persists, Qatlas Host rolls the update back with the backup, and data 
     written since the update is lost. After the end the normal repair applies, with restarts only.                      
                                                                                                                         
 ╭─ Image versions ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -43,5 +44,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Not checked.                                                                                                         │
-[ l log ] [ s clear settings ] [ G check registries ] [ e update rules ] [ b backup ] [ p compose ] [ H checks ]        
-[ n set secret ] [ d delete secret ] [ o restore backup ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

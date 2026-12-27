@@ -53,6 +53,8 @@ func (s *testShell) Deliver(apply func()) tea.Msg       { return applied{apply} 
 func (s *testShell) AreaOn(bool) bool                   { return false }
 func (s *testShell) Note(text string)                   { s.note = text }
 func (s *testShell) Warn(text string)                   { s.note = text }
+func (s *testShell) WarnAbout(_, text string)           { s.note = text }
+func (s *testShell) Settle(string)                      {}
 func (s *testShell) Notice(string, []kittui.DialogLine) { s.notice++ }
 func (s *testShell) ScrollNote(string)                  {}
 
@@ -145,7 +147,7 @@ func TestControlOlderHostShowsBackupAndUpdatesNotAvailable(t *testing.T) {
 
 // ctlCodes are every code of the commands about the proposals on a coupled host.
 var ctlCodes = []string{control.CodeControlAreaOff, control.CodeNotCoupled, control.CodeCoupledReadOnly, control.CodeCoupledUnreachable,
-	control.CodeCoupledRejected, control.CodeCoupledTimeout, control.CodeCoupledInvalid, control.CodeCoupledUnsupported,
+	control.CodeCoupledRejected, control.CodeCoupledWaiting, control.CodeCoupledTimeout, control.CodeCoupledInvalid, control.CodeCoupledUnsupported,
 	control.CodeCoupledRefused, control.CodeCoupledUnclear, control.CodeHostKeyMismatch}
 
 func TestControlEveryCodeHasATextAndANextStepInBothLanguages(t *testing.T) {

@@ -3,16 +3,22 @@ package hostservice
 import (
 	"cmp"
 	"context"
+	"errors"
 	"net/netip"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
@@ -33,7 +39,7 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		s.log.Error("the security store cannot be opened, the service goes on without the security watch", "error", err)
 		return func() {}
 	}
-	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Admins: adminNames, Ports: listeningPorts,
+	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Persistence: s.helper.Persistence, Programs: readProgramCheck, Admins: adminNames, Ports: listeningPorts,
 		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{}}
 	if cfg.security != nil {
 		hooks = *cfg.security
@@ -50,6 +56,10 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		wg.Go(func() { a.run(ctx) })
 	}
 	return func() { wg.Wait(); _ = store.Close() }
+}
+
+func readProgramCheck(now time.Time) (programcheck.Report, bool, error) {
+	return programcheck.Read(programcheck.ResultPath, now)
 }
 
 // readSchedule returns the read of the schedule of the host from its files.
@@ -87,7 +97,9 @@ func listeningPorts() []securityPort {
 func (s *server) securityCommands(add func(name, action string, class control.Class, h control.Handler) error) error {
 	return cmp.Or(
 		add(control.HostSecurityCommand, auditlog.OperationSecurityRead, control.ClassRead, handler(s.securityRead)),
-		add(control.HostSecurityKnownCommand, auditlog.OperationSecurityChange, control.ClassChange, handler(s.securityKnown)))
+		add(control.HostSecurityKnownCommand, auditlog.OperationSecurityChange, control.ClassChange, handler(s.securityKnown)),
+		add(control.HostSecurityClearCommand, auditlog.OperationSecurityChange, control.ClassChange, handler(s.securityClear)),
+		add(control.HostSecurityAcceptCommand, auditlog.OperationSecurityChange, control.ClassChange, handler(s.securityAccept)))
 }
 
 // securityRead answers with the anomalies of the watch, newest first. It never asks the root helper.
@@ -110,7 +122,34 @@ func (s *server) securityRead(c *call) (any, error) {
 		s.log.Error("the anomalies cannot be read", "error", err)
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
-	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list))}
+	open, err := s.security.store.OpenSuspicions(context.Background())
+	if err != nil {
+		s.log.Error("the suspicions cannot be read", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	found, err := s.security.store.OpenTraceFindings(context.Background())
+	if err != nil {
+		s.log.Error("the findings cannot be read", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	programs, err := s.security.store.OpenProgramFindings(context.Background())
+	if err != nil {
+		s.log.Error("the findings cannot be read", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list)), ProgramCheck: s.security.programCheck()}
+	for _, x := range programs {
+		res.Programs = append(res.Programs, control.HostProgramFinding{ID: x.ID, Time: x.Time, Path: maskText(x.Path),
+			Package: maskText(x.Target), Gone: x.Gone})
+	}
+	for _, x := range open {
+		res.Suspicions = append(res.Suspicions, control.HostSuspicion{ID: x.ID, Time: x.Time, User: maskText(x.User),
+			Address: maskText(x.Address), Failures: x.Failures, BannedBy: maskText(x.BannedBy), Reason: maskText(x.Reason())})
+	}
+	for _, x := range found {
+		res.Findings = append(res.Findings, control.HostTraceFinding{ID: x.ID, Time: x.Time, Kind: x.Kind, Path: maskText(x.Path),
+			User: maskText(x.User), Target: maskText(x.Target), Gone: x.Gone})
+	}
 	for _, x := range list {
 		res.Anomalies = append(res.Anomalies, control.HostAnomaly{ID: x.ID, Time: x.Time, Kind: x.Kind, User: maskText(x.User),
 			Address: maskText(x.Address), Detail: maskText(x.Detail), Count: x.Count, Known: x.Known})
@@ -140,6 +179,49 @@ func (s *server) securityKnown(c *call) (any, error) {
 	return control.HostSecurityKnownResult{Address: key, Changed: changed}, nil
 }
 
+// securityClear closes an open suspicion with the reason of the administrator, root only as securityKnown.
+func (s *server) securityClear(c *call) (any, error) {
+	var a control.HostSecurityClearArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	reason := strings.TrimSpace(a.Reason)
+	if reason == "" || utf8.RuneCountInString(reason) > control.HostSecurityMaxReasonChars || strings.IndexFunc(reason, unicode.IsControl) >= 0 {
+		return nil, control.NewError(control.CodeInvalid, "the reason is one line of 1 to "+
+			strconv.Itoa(control.HostSecurityMaxReasonChars)+" printable characters")
+	}
+	if s.security == nil {
+		return nil, errSecurityOff
+	}
+	switch err := s.security.store.ClearSuspicion(context.Background(), a.ID, reason, s.now()); {
+	case errors.Is(err, securitystore.ErrNoSuspicion):
+		return nil, control.NewError(control.CodeInvalid, err.Error())
+	case err != nil:
+		s.log.Error("the suspicion cannot be cleared", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	return control.HostSecurityClearResult{ID: a.ID}, nil
+}
+
+// securityAccept marks an open finding as known, root only as securityKnown.
+func (s *server) securityAccept(c *call) (any, error) {
+	var a control.HostSecurityAcceptArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	if s.security == nil {
+		return nil, errSecurityOff
+	}
+	switch err := s.security.store.AcceptTrace(context.Background(), a.ID, s.now()); {
+	case errors.Is(err, securitystore.ErrNoTraceFinding):
+		return nil, control.NewError(control.CodeInvalid, err.Error())
+	case err != nil:
+		s.log.Error("the finding cannot be marked as known", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	return control.HostSecurityAcceptResult{ID: a.ID}, nil
+}
+
 // originKey is the form an address is stored in, so that the spellings of one IPv6 address are one origin. An
 // address that is no IP address, which sshd does not print, is not an origin.
 func originKey(from string) (string, bool) {
@@ -158,7 +240,7 @@ func (w *securityWatch) storageInfo(ctx context.Context) (control.StorageInfo, e
 	}
 	info := control.StorageInfo{Key: storeSecurity, Name: "Security anomalies, findings and known origins", SizeBytes: size,
 		Retention: control.StorageRetention{Seconds: int64(securitystore.Retention / time.Second),
-			Detail: "anomalies, fixed findings and the score history; known origins, administrators, keys, ports and open findings are kept"}}
+			Detail: "anomalies, cleared suspicions, fixed findings and the score history; failed logins for 25 hours; open suspicions, known origins, administrators, keys, ports, programs that run by themselves and open findings, also of changed program files, are kept"}}
 	if t, ok, err := w.store.Oldest(ctx); err != nil {
 		return info, err
 	} else if ok {

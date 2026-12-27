@@ -69,9 +69,9 @@ func stackChangesEnglish() map[kittui.TextID]string {
 		textWhatDiff:       "The diff can hold values only root may read, so it is read through sudo. Nothing changes.",
 		textTitleCommit:    "Commit",
 		textAskCommit:      "Commit %d files of %s?",
-		textWhatCommitRemote: "qhost checks that every stack of the files still loads and that no secret goes along, commits " +
+		textWhatCommitRemote: "Qatlas Host checks that every stack of the files still loads and that no secret goes along, commits " +
 			"them as they are now and pushes the commit. The normal run then deploys their stacks.",
-		textWhatCommitLocal: "qhost checks that every stack of the files still loads and commits them as they are now. The " +
+		textWhatCommitLocal: "Qatlas Host checks that every stack of the files still loads and commits them as they are now. The " +
 			"normal run then deploys their stacks.",
 		textDoneCommitted:      "Committed %d files as %s.",
 		textCommitRuns:         "The run of their stacks starts now. Show runs opens Deployment > Runs.",
@@ -121,9 +121,9 @@ func stackChangesGerman() map[kittui.TextID]string {
 		textWhatDiff:       "Der Unterschied kann Werte enthalten, die nur root lesen darf, daher wird er über sudo gelesen. Nichts ändert sich.",
 		textTitleCommit:    "Committen",
 		textAskCommit:      "%d Dateien von %s committen?",
-		textWhatCommitRemote: "qhost prüft, dass jeder Stack der Dateien noch lädt und kein Secret mitgeht, committet sie, " +
+		textWhatCommitRemote: "Qatlas Host prüft, dass jeder Stack der Dateien noch lädt und kein Secret mitgeht, committet sie, " +
 			"wie sie jetzt sind, und pusht den Commit. Danach rollt der normale Lauf ihre Stacks aus.",
-		textWhatCommitLocal: "qhost prüft, dass jeder Stack der Dateien noch lädt, und committet sie, wie sie jetzt sind. " +
+		textWhatCommitLocal: "Qatlas Host prüft, dass jeder Stack der Dateien noch lädt, und committet sie, wie sie jetzt sind. " +
 			"Danach rollt der normale Lauf ihre Stacks aus.",
 		textDoneCommitted:      "%d Dateien als %s committet.",
 		textCommitRuns:         "Der Lauf ihrer Stacks beginnt jetzt. Läufe zeigen öffnet Deployment > Läufe.",

@@ -17,6 +17,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 )
 
 // Options is what Run needs to start the interface on a terminal.
@@ -27,8 +28,8 @@ type Options struct {
 	// Deploy sets up the deploy service on the host; nil means the interface cannot offer it.
 	Deploy  DeploySetup
 	In, Out *os.File
-	// Prefs are the device-local preferences; PrefsWarnings the problems found while loading them, of which the
-	// first is shown at start.
+	// Prefs are the device-local preferences; PrefsWarnings the problems found while loading them, which the
+	// interface shows at start.
 	Prefs         uiprefs.Prefs
 	PrefsWarnings []string
 	// SavePrefs writes the preferences to the device; nil when this device has no place for them.
@@ -64,6 +65,8 @@ type Options struct {
 	HostProfiles HostProfileSource
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
+	// ProfileRoot compares the profiles with the host as root for the Profiles page; nil where the interface has no root.
+	ProfileRoot ProfileCompare
 	// HostsReader reads the coupled hosts for the Control area; nil shows that they cannot be read.
 	HostsReader HostsReader
 	// ControlArea reads whether the purpose area control is on; nil keeps the area hidden.
@@ -149,6 +152,7 @@ func Run(opts Options) error {
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.alerts.compare, _ = opts.HostAlerts.(ProfileCompare)
+	m.alerts.compareRoot = opts.ProfileRoot
 	m.set.profilePage.host = opts.HostProfiles
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.bk.reg.foreignSrc = readForeignBackupsSystem
@@ -163,7 +167,7 @@ func Run(opts Options) error {
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
 	m.ts.vpn.dnsSrc = checkNameSystem
-	m.ts.nw.src = readNetShowSystem
+	m.ts.nw.src, m.ts.nw.check = netshow.System().Read, netshow.System().Check
 	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem
 	m.offerRestore(opts.RestorePending)

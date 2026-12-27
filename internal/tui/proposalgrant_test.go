@@ -96,7 +96,7 @@ func TestGrantApproveRunsTheCommandWithFingerprintAndExpiry(t *testing.T) {
 	send(m, "e")
 	clearField(m)
 	send(m, typed("2030-01-15")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.set.form != nil {
 		t.Fatalf("the form stays open:\n%s", m.render())
 	}
@@ -133,7 +133,7 @@ func TestGrantExpiryRefusesWhatTheCommandWouldRefuse(t *testing.T) {
 			send(m, "e")
 			clearField(m)
 			send(m, typed(v)...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 			if m.set.form == nil {
 				t.Fatalf("requested %q: %q is taken", requested, v)
 			}
@@ -155,7 +155,7 @@ func TestGrantExpiryStaysWhenTheProposalIsReadAgain(t *testing.T) {
 	send(m, "e")
 	clearField(m)
 	send(m, typed("2031-05-06")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	send(m, "R")
 	if got := m.pv.kind.expires; got != "2031-05-06" {
 		t.Fatalf("expiry %q after reading again", got)
@@ -165,7 +165,7 @@ func TestGrantExpiryStaysWhenTheProposalIsReadAgain(t *testing.T) {
 func TestGrantCanBeRejected(t *testing.T) {
 	b := grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason))
 	m := grantOpen(t, b, true)
-	send(m, "x", "f2", "y")
+	send(m, "x", "ctrl+s", "y")
 	if len(b.proposalRejects) != 1 || b.proposalRejects[0].ID != "p-0020" || len(b.proposalApproves) != 0 {
 		t.Fatalf("rejects = %+v", b.proposalRejects)
 	}
@@ -210,7 +210,7 @@ func goldenGrant(t *testing.T, prefix string, setDate bool, keys ...string) {
 					send(m, "e")
 					clearField(m)
 					send(m, typed("2030-01-15")...)
-					send(m, "f2")
+					send(m, "ctrl+s")
 					if len(keys) > 0 && keys[0] == "e" {
 						keys = nil
 					}

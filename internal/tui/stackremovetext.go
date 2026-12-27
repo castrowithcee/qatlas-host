@@ -79,7 +79,7 @@ var stackRemoveTexts = map[kittui.TextID][2]string{
 		"This cannot be undone: the data, the volumes and the backups before updates of the stack are deleted. Its runs and the Git history stay.",
 		"Das lässt sich nicht rückgängig machen: Die Daten, die Volumes und die Backups vor Updates des Stacks werden gelöscht. Seine Läufe und die Git-Historie bleiben."},
 	textLeadStackRemove: {
-		"Remove the stack %s. Type its name to confirm. Choose below which of its open ports the firewall closes; each is closed only when you choose it.",
+		"Remove the stack %s. Type its name to confirm. Choose below which of its open ports the firewall closes. Each is closed only when you choose it.",
 		"Den Stack %s entfernen. Tippe zur Bestätigung seinen Namen. Wähle unten, welche seiner offenen Ports die Firewall schließt. Jeder wird nur geschlossen, wenn du ihn wählst."},
 	textFieldStackRemove:    {"Name of the stack", "Name des Stacks"},
 	textHintStackRemove:     {"type the name in full", "den Namen vollständig tippen"},
@@ -87,7 +87,7 @@ var stackRemoveTexts = map[kittui.TextID][2]string{
 	textProblemStackRemove:  {"This is not the name of the stack.", "Das ist nicht der Name des Stacks."},
 	textAskStackRemove:      {"Remove the stack %s for good, with its data?", "Den Stack %s endgültig mit seinen Daten entfernen?"},
 	textWhatStackRemove: {
-		"This cannot be undone. The plan you read is carried out; if something of the stack changed since, it is refused and nothing is removed.",
+		"This cannot be undone. The plan you read is carried out. If something of the stack changed since, it is refused and nothing is removed.",
 		"Das lässt sich nicht rückgängig machen. Der gelesene Plan wird ausgeführt. Hat sich seither etwas am Stack geändert, wird er abgelehnt und nichts entfernt."},
 	textDetailRmClose:   {"Closes port %s in the firewall", "Schließt Port %s in der Firewall"},
 	textDoneStackRemove: {"The stack %s is removed.", "Der Stack %s ist entfernt."},
@@ -111,7 +111,7 @@ var stackRemoveTexts = map[kittui.TextID][2]string{
 	textRmNetworks:         {"networks: %s", "Netzwerke: %s"},
 	textRmProxy:            {"network with the reverse proxy: %s", "Netzwerk mit dem Reverse-Proxy: %s"},
 	textRmFolder:           {"folder with its data and secrets.env: %s (%d entries)", "Ordner mit Daten und secrets.env: %s (%d Einträge)"},
-	textRmFolderRoot:       {"the content of the folder %s; .git, .qatlas and the binding of the source stay", "der Inhalt des Ordners %s. .git, .qatlas und die Bindung der Quelle bleiben"},
+	textRmFolderRoot:       {"the content of the folder %s. But .git, .qatlas and the binding of the source stay", "der Inhalt des Ordners %s. .git, .qatlas und die Bindung der Quelle bleiben"},
 	textRmSettings:         {"settings file: %s", "Einstellungsdatei: %s"},
 	textRmCommit:           {"one commit deletes %s and is pushed to %s", "ein Commit löscht %s und wird nach %s gepusht"},
 	textRmRoutes:           {"routes: %s", "Routen: %s"},

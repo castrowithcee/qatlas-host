@@ -108,6 +108,7 @@ func fixTimers(t *testing.T, m *Model) {
 // of tests that run at the same time can use it.
 func useTimers(m *Model, r *timers) {
 	m.after, m.pulse, m.edge.after = r.start, r.startPulse, r.startEdge
+	m.msgs.After = func(time.Duration, func(time.Time) tea.Msg) tea.Cmd { return nil }
 	m.now = func() time.Time { return testNow }
 }
 
@@ -187,6 +188,7 @@ func press(m *Model, keys ...string) tea.Cmd {
 // pressKey presses one key. "go:<area>" stands for the choice of that area from the menu: it shows the area as
 // the menu does, without the keys that lead there.
 func pressKey(m *Model, k string) tea.Cmd {
+	m.msgs.Drop() // the clock stands still, so a toast would stand over every later screen
 	if area, ok := strings.CutPrefix(k, "go:"); ok {
 		cmd := m.enter(kittui.AreaID(area))
 		_, after := m.Update(nil) // what every key press does after it: the syncs of the screen
@@ -198,6 +200,13 @@ func pressKey(m *Model, k string) tea.Cmd {
 		cmd := m.openTab(kittui.AreaID(area), kittui.TabID(tab))
 		_, after := m.Update(nil)
 		return tea.Batch(cmd, after)
+	}
+	// "pick:next" and "pick:prev" take the next or the previous value from the list of a choice field.
+	if step, ok := strings.CutPrefix(k, "pick:"); ok {
+		m.Update(keyMsg("space"))
+		m.Update(keyMsg(map[string]string{"next": "down", "prev": "up"}[step]))
+		_, cmd := m.Update(keyMsg("enter"))
+		return cmd
 	}
 	// A question that comes after the key of yes takes that key only after a pause. Every test that answers one this way
 	// also proves that the press before the pause answers nothing.
@@ -246,7 +255,7 @@ var testKeyNames = map[string]tea.KeyPressMsg{
 	"pgup": {Code: tea.KeyPgUp}, "pgdown": {Code: tea.KeyPgDown}, "home": {Code: tea.KeyHome}, "end": {Code: tea.KeyEnd},
 	"ctrl+c": {Code: 'c', Mod: tea.ModCtrl}, "left": {Code: tea.KeyLeft}, "right": {Code: tea.KeyRight},
 	"tab": {Code: tea.KeyTab}, "shift+tab": {Code: tea.KeyTab, Mod: tea.ModShift}, "backspace": {Code: tea.KeyBackspace},
-	"f2": {Code: tea.KeyF2}, "f3": {Code: tea.KeyF3}, "f9": {Code: tea.KeyF9},
+	"ctrl+s": {Code: 's', Mod: tea.ModCtrl}, "ctrl+a": {Code: 'a', Mod: tea.ModCtrl}, "f3": {Code: tea.KeyF3}, "f9": {Code: tea.KeyF9},
 }
 
 func keyMsg(k string) tea.KeyPressMsg {

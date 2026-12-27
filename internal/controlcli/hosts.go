@@ -36,7 +36,7 @@ func newHostsCommand(program *cobracli.Program, env Env) *cobra.Command {
 		Use:   "hosts",
 		Short: "Show the hosts this host is coupled to as a control station, with their state and load",
 		Long: "Lists each host this host is coupled to (see 'qhost control redeem') with the result of the latest query of the host\n" +
-			"service: reachable or not and why, the version, the load (CPU, memory, disk of /) and the time of the query.\n" +
+			"service: reachable or not and why, waiting for a host of 'qhost control device import' that has not admitted this one, the version, the load (CPU, memory, disk of /) and the time of the query.\n" +
 			"Alerts lists the processes the host ended for lack of memory in the last 24 hours, each with time, program and service\n" +
 			"('none' when there were no such processes), or '" + notAvailable + "' when the host does not answer the question, for instance\n" +
 			"an older version. last_backup is 'off' when the regular backup is switched off, 'none yet' when it has not run, or the end of\n" +
@@ -154,6 +154,8 @@ func hostsCollection(hosts []control.HostEntry) output.Collection {
 		switch h.State {
 		case control.HostNotChecked:
 			row["state"] = "not checked yet"
+		case control.HostWaiting:
+			row["reason"] = waitingReason(h.Admission)
 		case control.HostUnreachable:
 			row["reason"] = cmp.Or(unreachableReasons[h.Reason], control.RelayText(h.Reason, h.ReasonDetail, h.Address != ""))
 		}

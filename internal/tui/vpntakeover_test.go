@@ -32,7 +32,7 @@ func TestVPNTabShowsFoundWireGuardAndHeadscale(t *testing.T) {
 		Others: []vpndetect.Other{{Kind: "headscale", State: "running"}, {Kind: "tailscale", State: "connected"}}}}
 	m, _ := vpnModel(t, i18n.English, r)
 	s := flat(m.render())
-	for _, w := range []string{"Found on this host", "wg0", "hub", "10.8.0.1/24", demoPeerKey, "10.8.0.2/32", "never", "qhost can take it over", "Headscale (running)", "take over WireGuard"} {
+	for _, w := range []string{"Found on this host", "wg0", "hub", "10.8.0.1/24", demoPeerKey, "10.8.0.2/32", "never", "Qatlas Host can take it over", "Headscale (running)", "take over WireGuard"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the tab lacks %q:\n%s", w, s)
 		}
@@ -53,15 +53,15 @@ func TestVPNTabShowsFoundWireGuardAndHeadscale(t *testing.T) {
 func TestVPNTakeOverHubAsksForTheDNSNameAndChecksIt(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, vpnRead{detected: vpndetect.Report{Root: true, WireGuard: []vpndetect.WireGuard{demoFoundHub()}}})
 	send(m, "W")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.modal != nil || !strings.Contains(flat(m.render()), "DNS") {
 		t.Fatalf("an empty DNS name was not refused:\n%s", flat(m.render()))
 	}
-	send(m, seq(typed("10.8.0.1"), keys("f2"))...)
+	send(m, seq(typed("10.8.0.1"), keys("ctrl+s"))...)
 	if m.modal != nil {
 		t.Fatal("an IP address was accepted as the DNS name")
 	}
-	send(m, seq(keys("ctrl+a"), typed("vpn.example.org"), keys("f2"))...)
+	send(m, seq(keys("ctrl+a"), typed("vpn.example.org"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "vpn.example.org") || !strings.Contains(s, "wg0") {
 		t.Fatalf("no question:\n%s", s)
 	}

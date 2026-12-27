@@ -1,10 +1,9 @@
-◆ qhost                                                                         
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
-────────────────────────────────────────────────────────────────────────────────
-  The de╔═ Deploy service ═════════════════════════════════════════════╗acks and
-  runs a║ ⚠ Set up the deploy service now?                             ║to      
-  Docker║                                                              ║etup    
+◆ Qatlas Host                                                                   
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
+────────╔═ Deploy service ═════════════════════════════════════════ × ═╗────────
+        ║ ⚠ Set up the deploy service now?                             ║ • help 
+  The de║                                                              ║        
         ║ It creates its channel and its unit and starts the service   ║        
         ║ as root, locked down by systemd to the stack folders and its ║        
         ║ own state. The host service gets no access to Docker. These  ║        
@@ -17,8 +16,9 @@
         ║ $ sudo qhost deploy-service setup --confirm --yes --output   ║        
         ║   json                                                       ║        
         ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [ yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
-[ ? help ] [ k actions ]                                                        
+                                                                                
+                                                                                
+                                                                                

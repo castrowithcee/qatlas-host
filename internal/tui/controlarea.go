@@ -14,7 +14,7 @@ import (
 )
 
 // areaControl lists the hosts this host is coupled to as a control station, see internal/controlview. It appears only
-// while the purpose area control is on, between Deployment and Platform. The host service asks the hosts.
+// while the purpose area control is on, between Deployment and Settings. The host service asks the hosts.
 const areaControl kittui.AreaID = "control"
 
 // HostsReader reads the coupled hosts from the host service. Where it also is a controlview.Proposer, the view of a host
@@ -112,8 +112,10 @@ func (s controlShell) Deliver(apply func()) tea.Msg      { return controlMsg{app
 func (s controlShell) ScrollNote(note string)            { s.m.scrollNote = note }
 func (s controlShell) Leave()                            { s.m.setZone(s.m.above()) }
 func (s controlShell) Warn(text string)                  { s.m.warn(text) }
-func (s controlShell) Note(text string)                  { s.m.notice = text }
-func (s controlShell) Fail(err error)                    { s.m.failure = s.m.text.Lookup(kittui.TextError, err.Error()) }
+func (s controlShell) Note(text string)                  { s.m.info(text) }
+func (s controlShell) WarnAbout(id, text string)         { s.m.warnAs(id, text) }
+func (s controlShell) Settle(id string)                  { s.m.msgs.Settle(id) }
+func (s controlShell) Fail(err error)                    { s.m.fail(err.Error()) }
 func (s controlShell) DropForm()                         { s.m.dropForm() }
 func (s controlShell) Problems(ps ...kittui.FormProblem) { s.m.set.form.problems(ps...) }
 
@@ -162,20 +164,44 @@ func (s controlShell) Confirm(q controlview.Question, yes func() tea.Cmd) {
 func (s controlShell) AskCommand(q controlview.Question, c controlview.Command) {
 	s.m.askSudo(sudoAsk{title: q.Title, question: q.Text, consequence: q.Consequence, lead: q.Lead, args: c.Args,
 		drop: func() { zeroAll(c.Secret) },
-		run:  func() tea.Cmd { return s.m.runHost(HostRequest{Args: c.Args, Secret: c.Secret, Live: c.Live}, c.Done) }})
+		run:  func() tea.Cmd { return s.RunCommand(c) }})
+}
+
+func (s controlShell) RunCommand(c controlview.Command) tea.Cmd {
+	if c.Start != nil {
+		c.Start()
+	}
+	return s.m.runHost(HostRequest{Args: c.Args, Secret: c.Secret, Live: c.Live}, c.Done)
 }
 
 func (s controlShell) Notice(title string, lines []kittui.DialogLine) { s.m.hostNotice(title, lines) }
 
 func (s controlShell) Show(title kittui.TextID, question string, lines []kittui.DialogLine) {
-	dialog, err := s.m.newDialog(kittui.DialogSpec{Title: title, Question: question, Notice: true,
-		Details: lines, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}})
-	if err != nil {
-		s.Fail(err)
+	s.show(title, question, lines)
+}
+
+func (s controlShell) ShowText(title kittui.TextID, question string, lines []kittui.DialogLine, text string) {
+	md := s.show(title, question, lines, kittui.Answer{Action: actCopy, Label: kittui.TextKeyCopy})
+	if md == nil {
 		return
 	}
+	md.on = map[kittui.ActionID]func() tea.Cmd{actCopy: func() tea.Cmd {
+		s.m.modal = md // the text stays open
+		return s.m.copied(text)
+	}}
+}
+
+// show opens a message over the whole workspace; nil when it cannot be shown.
+func (s controlShell) show(title kittui.TextID, question string, lines []kittui.DialogLine, more ...kittui.Answer) *modal {
+	dialog, err := s.m.newDialog(kittui.DialogSpec{Title: title, Question: question, Notice: true,
+		Details: lines, Answers: append(more, kittui.Answer{Action: actNo, Label: textAnswerClose}), Default: actNo,
+		Keys: dialogScrollKeys()})
+	if err != nil {
+		s.Fail(err)
+		return nil
+	}
 	s.m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, full: true}
+	return s.m.modal
 }
 
 func (s controlShell) CommandFailed(title kittui.TextID, out []byte, err error) {

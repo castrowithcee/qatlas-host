@@ -18,7 +18,7 @@ func overviewStates() []commandState {
 }
 
 // The action overview lists exactly what acts, apart from the moves: the key of
-// every listed action answers on the screen, and the key of any other action changes nothing but the message line,
+// every listed action answers on the screen, and the key of any other action changes nothing but the toast,
 // where a key the screen refuses says why.
 func TestTheActionOverviewListsWhatActs(t *testing.T) {
 	saveInto(t)
@@ -66,7 +66,7 @@ func listedActions(t *testing.T, state string, keys *kittui.Keymap, m *Model) ma
 }
 
 // actedActions presses every key of the table that match resolves, apart from the moves, in the state st. A listed
-// action acts where its key answers at all, any other where it changes more than the message line.
+// action acts where its key answers at all, any other where it changes more than the toast.
 func actedActions(t *testing.T, st commandState, keys *kittui.Keymap, listed map[kittui.ActionID]bool,
 	match func(tea.KeyPressMsg) (kittui.ActionID, bool)) (acted, tried map[kittui.ActionID]bool) {
 	t.Helper()
@@ -102,13 +102,13 @@ func actedActions(t *testing.T, st commandState, keys *kittui.Keymap, listed map
 	return acted, tried
 }
 
-// keyActs presses msg and reports whether it changed the screen apart from the message line or started work, and
+// keyActs presses msg and reports whether it changed the screen apart from the toast or started work, and
 // whether it changed anything at all.
 func keyActs(m *Model, msg tea.KeyPressMsg) (changed, answered bool) {
-	before, failure := rendered(m), m.failure
+	before, failure := rendered(m), toldFailure(m)
 	_, cmd := m.Update(msg)
 	started := ran(m, cmd)
-	message := m.notice != "" || m.result != "" || m.failure != failure
+	message := toldNotice(m) != "" || toldResult(m) != "" || toldFailure(m) != failure
 	changed = started || rendered(m) != before
 	return changed, changed || message
 }

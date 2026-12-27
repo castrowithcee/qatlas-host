@@ -1,5 +1,5 @@
 [Unit]
-Description=qhost station runner socket for updates and recipes
+Description=qhost station runner socket for updates, recipes and profiles
 
 [Socket]
 ListenStream=/run/qhost-station-runner-net.sock

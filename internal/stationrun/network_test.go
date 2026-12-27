@@ -147,14 +147,14 @@ func TestAnOrderGoesToTheRunnerOfItsAction(t *testing.T) {
 	for _, o := range [][]string{{hostchange.ActionServiceRestart, web}, {hostchange.ActionPackagesRefresh}, {hostchange.ActionRecipeInstall, "tmux"}} {
 		data, number := w.order("desk", o[0], o[1:]...)
 		// The other runner would refuse the action.
-		if s, err := client.Run(t.Context(), "desk", data); err != nil || s.Number != number {
+		if s, err := client.Run(t.Context(), "desk", data, nil); err != nil || s.Number != number {
 			t.Errorf("%s: %+v, %v", o[0], s, err)
 		}
 		testwait.Until(t, 5*time.Second, "the end of the order", func() bool { return w.outcome(number).State == stateDone })
 	}
 	client.NetSocket += "-none"
 	data, _ := w.order("desk", hostchange.ActionPackagesRefresh)
-	if _, err := client.Run(t.Context(), "desk", data); !errors.Is(err, ErrNotSent) {
+	if _, err := client.Run(t.Context(), "desk", data, nil); !errors.Is(err, ErrNotSent) {
 		t.Errorf("a host without the runner with network: %v", err)
 	}
 }

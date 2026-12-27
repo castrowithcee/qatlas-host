@@ -22,6 +22,7 @@ Example:
 - A change that would lose a change made by hand to a file of a recipe refuses and shows the difference; --replace-changed=<version>:<path> gives up exactly that content.
 - A secret input (a password, an SSH key) is read from standard input only, never from an argument; file.write takes its content, up to 1 MiB, the same way.
 - With --proposal it applies an open host-change proposal: it checks it again, applies nothing if it differs from what was shown, and keeps the result on the proposal. --fingerprint binds the run to the proposal as you reviewed it.
+- A proposal of the kind station-profile assigns a profile and runs the changes that follow. --without <number> leaves a change out; without a terminal to ask at, --expect-effect repeats the effect fingerprint of the preview.
 - Only a person at a terminal may apply a proposal; --agent and a process without a terminal are refused.
 
 Example:
@@ -147,10 +148,21 @@ Example:
 
 - The first look on a host only learns what is there and raises no alarm.
 - show lists what was found, newest first, with time, kind, user, address, detail and whether the origin of a login from a new address is known now; --limit takes 1 to 1000.
+- Once a day the programs are compared with their packages: program-changed names a file that differs, program-check the last comparison. It finds the usual changes, not every attack, since root can change the checksums too. accept <id> marks a finding as known and needs sudo.
 - known <address> marks a client address as a known origin, so that a later login from it is no longer a new origin. It needs sudo; show needs no sudo for an administrator in the group qhost.
 
 Example:
   qhost host security show --limit 20`,
+
+	"host security check": `check compares the programs, libraries and kernel modules of the host with the checksums of their packages now. It needs sudo.
+
+- The same comparison runs by itself once a day, a while after the updates of the schedule. It changes nothing on the host.
+- It finds the usual changes, not every attack: who has the rights of root can change the checksums of the packages too.
+- It never runs beside a backup, a deployment in the maintenance window or the updates of the host, and it waits while packages are being installed.
+- check does not wait for the end. state is started, waiting when an earlier start still waits for its turn, or running when a run is under way; then no second one starts.
+
+Example:
+  sudo qhost host security check`,
 
 	"host usage": `usage asks the host service for the current load and changes nothing.
 

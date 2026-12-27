@@ -16,7 +16,7 @@ import (
 
 // The settings of the usage history (on or off, and how long each resolution is kept) are read from the host
 // service and changed with `sudo qhost host usage-history-settings set`, as the switch for free proposals is. They
-// sit in Platform > General after that switch and are read together with it.
+// sit in Settings > General after that switch and are read together with it.
 
 // The fields of the General form for the usage history.
 const (
@@ -133,10 +133,11 @@ func (m *Model) askHistory(args []string, then func()) {
 			defer then()
 			var v map[string]any
 			if !r.decode(&v) {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("history", r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textHistSaved)
+			m.msgs.Settle("history")
+			m.done(t.Lookup(textHistSaved))
 			return m.readFreeSwitch()
 		}})
 }

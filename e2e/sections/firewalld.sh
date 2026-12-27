@@ -5,7 +5,8 @@
 # reason; closing it and the undo of the closing bring it back with its reason; the SSH port is not closed; a port
 # opened with a deadline is taken back in both configurations by the revert service of the root helper. The image has firewalld installed and stopped: the section starts it and, before it checks
 # anything, puts back what it found: the service, the folder /etc/firewalld, both files of qhost and the revert units.
-# It runs on the Rocky Linux hosts only; on Debian the unit does nothing.
+# It runs on the Rocky Linux hosts only; on Debian the unit does nothing. scenario_firewalld_profile is in
+# profiles-firewall.sh.
 # Needs install: the host service and the release.
 # Sourced by run.sh; defines only functions and constants.
 

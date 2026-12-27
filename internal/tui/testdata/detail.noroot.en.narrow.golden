@@ -1,8 +1,9 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+ log • update • back                     actions • help 
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -18,7 +19,7 @@
 │ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
-│ error: this needs root; quit and run sudo qhost      │
+│ error: this needs root: quit and run sudo qhost      │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                      │
@@ -42,6 +43,5 @@
 │   0 B  incomplete                                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Last runs ──────────────────────────────────────────╮
-│ succeeded  10-30 14:02  update  48s                  │
-[ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+────────────────────────────────────────────────────────
+                                                   39/64

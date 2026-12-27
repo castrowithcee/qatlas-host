@@ -60,7 +60,7 @@ func menuChoice(m *Model) string {
 	for _, line := range strings.Split(m.render(), "\n") {
 		if _, row, ok := strings.Cut(line, "║ >"); ok {
 			title, _, _ := strings.Cut(row, "║")
-			return strings.TrimLeft(strings.TrimSpace(title), "▾▸ ")
+			return strings.Trim(title, "▾▸▐▕ ")
 		}
 	}
 	return ""

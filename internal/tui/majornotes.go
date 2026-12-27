@@ -163,9 +163,10 @@ func (msg majorCheckMsg) step(m *Model) tea.Cmd {
 		return nil
 	}
 	if msg.err != nil {
-		m.warn(m.serviceText(msg.err))
+		m.warnAs("major.read:"+msg.p.stacks[0], m.serviceText(msg.err))
 		return nil
 	}
+	m.msgs.Settle("major.read:" + msg.p.stacks[0])
 	if c := settingsOf(msg.res).Check; c != nil && c.HTTP != nil {
 		h := *c.HTTP
 		msg.p.to.http = &h

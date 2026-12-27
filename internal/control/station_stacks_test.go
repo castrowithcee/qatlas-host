@@ -3,6 +3,7 @@ package control
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"slices"
 	"strings"
 	"testing"
@@ -86,6 +87,42 @@ func TestAnAnswerKeepsItsLimitAndSaysSo(t *testing.T) {
 	got = got.Join(b.Checked("rootless:alice"))
 	if len(got.Stacks) != MaxStationStacks || !got.More || got.Stacks[0].Engine != "rootless:alice" || got.Stacks[1].Engine != EngineSystem {
 		t.Fatalf("%d stacks, more %v, first %+v", len(got.Stacks), got.More, got.Stacks[:2])
+	}
+}
+
+func TestAThousandStacksOfTheUsualSizeFitTheAnswerOfAHost(t *testing.T) {
+	list := func(versions int) StationStacksResult {
+		var r StationStacksResult
+		for i := range MaxStationStacks {
+			s := StationStack{Name: fmt.Sprintf("%s-%04d", strings.Repeat("a", 50), i), State: StationStackRunning}
+			for v := range versions {
+				s.Versions = append(s.Versions, StationStackVersion{Variable: fmt.Sprintf("%s_%d", strings.Repeat("V", 60), v), Version: "1.2.3", Update: "1.3.0"})
+			}
+			r.Stacks = append(r.Stacks, s)
+		}
+		return r.Checked(EngineSystem)
+	}
+	if got := list(2); len(got.Stacks) < 1000 {
+		t.Errorf("%d stacks with two versions each", len(got.Stacks))
+	}
+	got := list(MaxStationStackVersions)
+	b, err := json.Marshal(got)
+	if err != nil || len(b) > MaxResponseBytes || !got.More || len(got.Stacks) == 0 {
+		t.Errorf("%d stacks in %d bytes, more %v, %v", len(got.Stacks), len(b), got.More, err)
+	}
+}
+
+func TestARequestHasRoomForTheNamesOfAThousandStacks(t *testing.T) {
+	a := UpdateRunArgs{}
+	for i := range 1000 {
+		a.Stacks = append(a.Stacks, fmt.Sprintf("%s-%04d", strings.Repeat("s", 58), i))
+	}
+	b, err := json.Marshal(a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := WriteFrame(io.Discard, Request{V: Version, Command: UpdateRunCommand, Args: b}, MaxRequestBytes); err != nil {
+		t.Error(err)
 	}
 }
 

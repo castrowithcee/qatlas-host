@@ -263,7 +263,7 @@ func (m *mover) checkSecretKeys(keys []string) {
 // checkNameTaken blocks a stack name that a stack of any source of this service has already.
 func (m *mover) checkNameTaken(name string) {
 	for _, other := range m.s.repo.set.sources() {
-		list, err := stacks.Load(other.conf.Path)
+		list, err := other.load()
 		if err != nil {
 			continue
 		}

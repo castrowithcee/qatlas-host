@@ -27,7 +27,7 @@ func inboxEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textTabProposalsCount: "Proposals (%d)",
 		textColArea:           "area",
-		textInboxEmpty:        "No proposals: people and agents without root submit them with 'qhost proposal submit', and control stations send them.",
+		textInboxEmpty:        "No proposals yet. Proposals from agents, users and control stations appear here.",
 		textInboxNoMatch:      "No proposal matches the filter.",
 		textInboxFiltered:     "Filter: %s",
 		textInboxHostDown:     "Host service: %s",
@@ -49,7 +49,7 @@ func inboxGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textTabProposalsCount: "Vorschläge (%d)",
 		textColArea:           "Bereich",
-		textInboxEmpty:        "Keine Vorschläge: Menschen und Agenten ohne Root reichen sie mit „qhost proposal submit“ ein, und Leitstellen senden sie.",
+		textInboxEmpty:        "Noch keine Vorschläge. Hier erscheinen die Vorschläge von Agenten, Benutzern und Leitstellen.",
 		textInboxNoMatch:      "Kein Vorschlag passt zum Filter.",
 		textInboxFiltered:     "Filter: %s",
 		textInboxHostDown:     "Host-Dienst: %s",

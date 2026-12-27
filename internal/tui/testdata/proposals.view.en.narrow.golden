@@ -1,7 +1,8 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • menu • reload • quit • back                  actions • help 
   stack folder                                                            p-0005
                                                                                 
   why proposed: The demo stacks live in this folder and should be deployed from 
@@ -19,6 +20,5 @@
   Effect if applied now                                                         
                                                                                 
     folder: /srv/files-example                                                  
-    case: files (files without a repository; a first commit takes the listed    
-[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
-[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/51
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/51

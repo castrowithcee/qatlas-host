@@ -124,7 +124,7 @@ func (m *Model) runGuideStep(id guided.ID, args []string, secret []byte) tea.Cmd
 	g := &m.bk.guide
 	if m.sys.busy {
 		clear(secret)
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	g.running, g.step.problem = id, ""

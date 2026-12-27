@@ -27,4 +27,6 @@ type SourceStatus struct {
 	// GitUnsafe is why the service does not run git in the folder: its .git could be changed by someone other
 	// than root. Nothing is fetched or run until it is made safe.
 	GitUnsafe string `json:"git_unsafe,omitempty"`
+	// Held are the new stacks of the folder that wait for a decision; they are in no list of stacks. Nil when none do.
+	Held *HeldInfo `json:"held,omitempty"`
 }

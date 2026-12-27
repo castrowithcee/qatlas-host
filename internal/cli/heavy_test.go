@@ -80,8 +80,26 @@ func TestHoldWithoutAKnownSlotDoesNotWait(t *testing.T) {
 	}
 }
 
+// The comparison of the installed programs is left out for a day rather than run beside a backup, but a process that only
+// holds the line does not keep it from running.
+func TestTheProgramCheckNeverRunsBesideAKnownTask(t *testing.T) {
+	h := testHolder(t, func() error { t.Error("ready while a backup runs"); return nil })
+	other, _ := h.line.Take(context.Background(), heavy.Backup, time.Now(), nil)
+	if err := h.hold(context.Background(), heavy.ProgramCheck, time.Now()); err == nil {
+		t.Error("the turn was taken beside a backup")
+	}
+	other.Release()
+	other, _ = h.line.Take(context.Background(), "", time.Now(), nil)
+	defer other.Release()
+	ctx, cancel := context.WithCancel(context.Background())
+	h.ready = func() error { cancel(); return nil }
+	if err := h.hold(ctx, heavy.ProgramCheck, time.Now()); err != nil || ctx.Err() == nil {
+		t.Errorf("a holder that names no task stops the run: %v", err)
+	}
+}
+
 func TestHoldCommandRefusesAnUnknownKindAndABadTime(t *testing.T) {
-	for _, args := range [][]string{{"heavy", "hold", "nap"}, {"heavy", "hold", "backup", "--until", "tomorrow"}} {
+	for _, args := range [][]string{{"heavy", "hold", "nap"}, {"heavy", "hold", "program-check"}, {"heavy", "hold", "backup", "--until", "tomorrow"}} {
 		if code, _, _ := run(t, args...); code == 0 {
 			t.Errorf("%v succeeded", args)
 		}

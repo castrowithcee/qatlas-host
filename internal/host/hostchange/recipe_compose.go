@@ -115,6 +115,7 @@ func (a recipeActions) inverseParts(prev json.RawMessage) (Plan, error) {
 		}
 	}
 	plan.Sentence = "Take the recipe change back: restore the previous state of what it changed, in reverse order."
+	noteUncommitted(&plan, js.Parts)
 	plan.Check = func(ctx context.Context) error {
 		for _, c := range checks {
 			if err := c(ctx); err != nil {

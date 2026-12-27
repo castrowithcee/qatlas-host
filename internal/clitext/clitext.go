@@ -3,6 +3,8 @@
 package clitext
 
 import (
+	"fmt"
+	"io"
 	"strings"
 	"time"
 	"unicode"
@@ -84,4 +86,11 @@ func ListValue(f output.Format, list []string, sep string) any {
 		return list
 	}
 	return strings.Join(list, sep)
+}
+
+// QuoteLines prints untrusted lines behind a bar, so that none passes for a line of qhost.
+func QuoteLines(w io.Writer, lines []string) {
+	for _, line := range lines {
+		_, _ = fmt.Fprintln(w, strings.TrimRight("  | "+Plain(strings.ReplaceAll(strings.TrimSuffix(line, "\r"), "\t", "    ")), " "))
+	}
 }

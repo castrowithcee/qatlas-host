@@ -2,20 +2,19 @@ package tui
 
 import (
 	"context"
-	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/releasehint"
 )
 
 const (
 	// releaseEvery is the least time between two checks of a session; releaseTimeout bounds one check.
 	releaseEvery   = 24 * time.Hour
 	releaseTimeout = 5 * time.Second
-	// developmentVersion is what a build without a release version reports; it is never checked.
-	developmentVersion = "dev"
 )
 
 // releaseState is what the header knows about releases. last lives in memory only, so every session checks once.
@@ -27,6 +26,8 @@ type releaseState struct {
 	latest  string
 	last    time.Time
 	running bool
+	// checked says the release server has answered once; asking is the lookup before an installation.
+	checked, asking bool
 }
 
 // releaseMsg is the answer of a background check; releaseTickMsg wakes the session for the next one.
@@ -42,7 +43,7 @@ type (
 // switch of the environment.
 func (m *Model) releaseWanted() bool {
 	r := &m.rel
-	return m.selfCheck != nil && r.version != "" && r.version != developmentVersion && !r.off && m.prefs.ReleaseCheck
+	return m.selfCheck != nil && releasehint.Wanted(r.version, r.off, m.prefs.ReleaseCheck)
 }
 
 // releaseCmd starts a check in the background when one is wanted and the last is 24 hours old or there was none.
@@ -70,8 +71,12 @@ func (m *Model) releaseTick() tea.Cmd {
 // step keeps a newer release; an error leaves everything as it was, and the interface says nothing.
 func (r releaseMsg) step(m *Model) tea.Cmd {
 	m.rel.running = false
-	if r.err == nil && r.status.Available {
-		m.rel.latest = r.status.Latest
+	if r.err != nil {
+		return nil
+	}
+	m.rel.checked = true
+	if latest := releasehint.Newer(r.status.Latest, r.status.Available); latest != "" {
+		m.rel.latest = latest
 	}
 	return nil
 }
@@ -79,16 +84,11 @@ func (r releaseMsg) step(m *Model) tea.Cmd {
 // step checks again if a day has passed and arms the next tick.
 func (releaseTickMsg) step(m *Model) tea.Cmd { return tea.Batch(m.releaseCmd(), m.releaseTick()) }
 
-// releaseMarks are the running version, always, and the newer release beside it once one was found.
-func (m *Model) releaseMarks() []kittui.StatusMark {
-	r := m.rel
-	if r.version == "" {
-		return nil
+// headerVersion is the running version beside the product name, and the step to the newer release once one was found.
+func (m *Model) headerVersion() kittui.HeaderVersion {
+	v := kittui.HeaderVersion{Running: m.rel.version}
+	if m.releaseWanted() {
+		v.Newer, v.Action = m.rel.latest, actSelfUpdate
 	}
-	marks := []kittui.StatusMark{{Text: r.version, Short: []string{strings.TrimPrefix(r.version, "v")}, Rank: kittui.MarkAlways}}
-	if r.latest != "" && m.releaseWanted() {
-		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: m.text.Lookup(textReleaseAvailable, r.latest),
-			Short: []string{r.latest}, Rank: kittui.MarkBeforeBack, Action: actSelfUpdate})
-	}
-	return marks
+	return v
 }

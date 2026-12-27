@@ -54,9 +54,9 @@ var moveIssueTexts = map[string][4]string{
 		"Der Stack ist der ganze Ordner seiner Quelle und passt deshalb nicht in eine Quelle, die auf dem anderen Host schon besteht. Als eigene Quelle lässt er sich trotzdem importieren.",
 		"Importiere ihn auf dem anderen Host als neue Quelle."},
 	control.StackMoveRecipe: {
-		"The stack belongs to a recipe of qhost, which sets it up on every host by itself.",
+		"The stack belongs to a recipe of Qatlas Host, which sets it up on every host by itself.",
 		"Install the recipe on the other host instead of moving the stack.",
-		"Der Stack gehört zu einem Rezept von qhost, das ihn auf jedem Host selbst einrichtet.",
+		"Der Stack gehört zu einem Rezept von Qatlas Host, das ihn auf jedem Host selbst einrichtet.",
 		"Installiere das Rezept auf dem anderen Host, statt den Stack zu verschieben."},
 	control.StackMoveUncommitted: {
 		"The stack folder has changes that are not committed, and the move takes only the committed state.",

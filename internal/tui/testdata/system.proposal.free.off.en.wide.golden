@@ -1,10 +1,11 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close                                                                                                   actions • help 
   Proposal h-0005 from ben                                                                                              
                                                                                                                         
-  Running is off: turn on Free proposals under Platform > General.                                                      
+  Running is off: turn on Free proposals under Settings > General.                                                      
   ⚠ unchecked, no computed effect, no undo                                                                              
                                                                                                                         
   from       ben (1001)                                                                                                 
@@ -20,7 +21,7 @@
      2. echo cleanup done                                                                                               
      3. rm -f /var/tmp/demo-cache.tmp                                                                                   
                                                                                                                         
-  Running is off: turn on Free proposals under Platform > General.                                                      
+  Running is off: turn on Free proposals under Settings > General.                                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ ? help ] [ k actions ]                                                                ↑/↓ scroll

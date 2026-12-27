@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ add • edit • send test • remove • vault • menu • reload • quit • back                                   actions • help 
     Vault: LOCKED, only a person opens it. The credentials of the host cannot be used, so its channels cannot send. $   
     opens it with the passphrase or the recovery key.                                                                   
   NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add ] [ e edit ] [ t send test ] [ d remove ] [ $ vault ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
-[ k actions ]                                                                                            ↑/↓ choose  1/1
+                                                                                                                        

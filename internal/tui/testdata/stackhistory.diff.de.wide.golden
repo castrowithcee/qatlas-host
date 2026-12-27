@@ -1,7 +1,8 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Suchen • Zeilen umbrechen • Zeilennummern • Menü • Neu laden • Beenden • Zurück                       Aktionen • Hilfe 
   222222222222 Update the app image                                                                                     
   diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                                                        
   index 1111111..2222222 100644                                                                                         
@@ -19,6 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ / Suchen ]  [ w Zeilen umbrechen aus ]  [ # Zeilennummern aus ]                                       Zeilen 1-7 von 7
-[ / Suchen ] [ w Zeilen umbrechen ] [ # Zeilennummern ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]         
-[ ? Hilfe ] [ k Aktionen ]                                                                                  ↑/↓ Scrollen
+                                                                                                                        
+[ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeilennummern aus ]                                             Zeilen 1-7 von 7

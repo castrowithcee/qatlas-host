@@ -133,6 +133,7 @@ func RegisterServiceActions(r *Registry, rd hostservices.Reader) error {
 		def := Definition{ID: st.id, Plan: func(args []string, _ []byte) (Plan, error) { return a.plan(st, args) }}
 		if st.back != nil {
 			def.Inverse = func(prev json.RawMessage) (Plan, error) { return a.inverse(st, prev) }
+			def.CutOff = cutOff(func(ctx context.Context, was *serviceState) error { return a.cutOff(ctx, st, *was) })
 		}
 		if err := r.Register(def); err != nil {
 			return err
@@ -186,6 +187,15 @@ func (a serviceActions) plan(st *serviceStep, args []string) (Plan, error) {
 		plan.NotReversible = notReversibleRestart
 	}
 	return plan, nil
+}
+
+// cutOff: the service is as before the change, or already as the opposite step leaves it.
+func (a serviceActions) cutOff(ctx context.Context, st *serviceStep, was serviceState) error {
+	s, err := a.rd.Show(ctx, was.Unit)
+	if err == nil && (s.Active == was.Active && s.Boot == was.Boot || st.back.done(was.Unit, s) == nil) {
+		return errNothingStands
+	}
+	return nil // a service that cannot be read is refused by the undo
 }
 
 // inverse is the plan of the opposite step for the unit the journal recorded.

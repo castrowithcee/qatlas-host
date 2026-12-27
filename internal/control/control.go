@@ -12,7 +12,6 @@ import (
 	"fmt"
 	"io"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
@@ -47,8 +46,12 @@ func HostEndpoint() localipc.ServiceEndpoint {
 
 // The size and time limits of a connection.
 const (
-	MaxRequestBytes  = 64 << 10
+	// MaxRequestBytes has room for the names of as many stacks as the limits allow, see UpdateRunArgs.
+	MaxRequestBytes  = 256 << 10
 	MaxResponseBytes = 1 << 20
+	// MaxStacksResponseBytes is what a client accepts and the deploy service sends: an answer with every stack or
+	// container of as many stacks as the limits allow needs more than MaxResponseBytes, the budget of every other answer.
+	MaxStacksResponseBytes = 4 << 20
 
 	// ReadTimeout bounds how long one request may take from its first byte to its end of line.
 	ReadTimeout = 10 * time.Second
@@ -91,8 +94,11 @@ const (
 	CodePinned           = "pinned"
 	CodeStackStopped     = "stack-stopped"
 	CodeStackAction      = "stack-action-failed"
-	CodeNameCollision    = "name-collision"
-	CodeNoSettings       = "no-settings"
+	CodeStartNeedsDeploy = "start-needs-deploy"
+	// CodeStartRecreates answers a start that needs StackActionArgs.Recreate; nothing was changed.
+	CodeStartRecreates = "start-recreates"
+	CodeNameCollision  = "name-collision"
+	CodeNoSettings     = "no-settings"
 	// CodeGitUnsafe answers a command on a folder whose .git root does not trust; the message gives the reason.
 	CodeGitUnsafe = "git-unsafe"
 	// CodeNotChanged answers a path that is none of the local changes of the stack.
@@ -276,31 +282,8 @@ type EngineStatus struct {
 	RemoteHead string         `json:"remote_head,omitempty"`
 	Sources    []SourceStatus `json:"sources"`
 	Stacks     []StackStatus  `json:"stacks"`
-}
-
-// FindingNameCollision is the finding of a stack whose name a stack of another source already uses; it is
-// never deployed.
-const FindingNameCollision = "name-collision"
-
-// Primary reports whether stacks[i] stands for its name: when several sources list a name, the entry that is
-// neither blocked by FindingNameCollision nor removed, else the first one not blocked, else the first.
-func Primary(stacks []StackStatus, i int) bool {
-	rank := func(s StackStatus) int {
-		switch {
-		case slices.ContainsFunc(s.Findings, func(f FindingInfo) bool { return f.Kind == FindingNameCollision }):
-			return 0
-		case s.Removed:
-			return 1
-		}
-		return 2
-	}
-	best := i
-	for j, s := range stacks {
-		if s.Name == stacks[i].Name && (rank(s) > rank(stacks[best]) || rank(s) == rank(stacks[best]) && j < best) {
-			best = j
-		}
-	}
-	return best == i
+	// Limits are the limits for the stacks Git brings in; nil from a service that has none.
+	Limits *StackLimits `json:"limits,omitempty"`
 }
 
 // StackStatus is the engine's view of one stack. Source is the id of the stack folder it comes from.
@@ -314,12 +297,14 @@ type StackStatus struct {
 	Source string `json:"source"`
 	// Engine is the engine of the deploy service the stack comes from. A deploy service leaves it empty; a
 	// client that merges several deploy services sets it, as EngineSystem or "rootless:<user>".
-	Engine    string        `json:"engine,omitempty"`
-	Deployed  string        `json:"deployed,omitempty"`
-	Pending   string        `json:"pending,omitempty"`
-	ActiveRun string        `json:"active_run,omitempty"`
-	Busy      string        `json:"busy,omitempty"`
-	LastRun   string        `json:"last_run,omitempty"`
+	Engine    string `json:"engine,omitempty"`
+	Deployed  string `json:"deployed,omitempty"`
+	Pending   string `json:"pending,omitempty"`
+	ActiveRun string `json:"active_run,omitempty"`
+	Busy      string `json:"busy,omitempty"`
+	LastRun   string `json:"last_run,omitempty"`
+	// LastRunAt is when the run of LastRun started; zero from a service that does not name it.
+	LastRunAt time.Time     `json:"last_run_at,omitzero"`
 	Findings  []FindingInfo `json:"findings"`
 	Removed   bool          `json:"removed,omitempty"`
 	Paused    *PauseInfo    `json:"paused,omitempty"`
@@ -328,6 +313,8 @@ type StackStatus struct {
 	Pinned        *HoldInfo `json:"pinned,omitempty"`
 	// Stopped is set while the stack was stopped through qhost and gets no runs until it is started.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
+	// StoppedOutside is set while containers of the stack are stopped or removed outside qhost.
+	StoppedOutside *OutsideStopInfo `json:"stopped_outside,omitempty"`
 	// Failure is the container failure the monitoring found; it is cleared when the monitoring finds it recovered.
 	Failure *FailureInfo `json:"failure,omitempty"`
 	// Recurring are the containers that fail again and again at the same time of day.
@@ -409,9 +396,12 @@ const (
 // StackActionTimeout is how long a client should wait for a stack action: the Compose call and the check.
 const StackActionTimeout = 10 * time.Minute
 
-// StackActionArgs are the arguments of the stack actions.
+// StackActionArgs are the arguments of the stack actions. Recreate is for a start only: it lets the start create the
+// existing containers anew when a network of theirs is gone, which else answers CodeStartRecreates. In every other case
+// it changes nothing.
 type StackActionArgs struct {
-	Stack string `json:"stack"`
+	Stack    string `json:"stack"`
+	Recreate bool   `json:"recreate,omitempty"`
 }
 
 // StackActionResult answers them. Stopped is whether the stack carries the stopped mark afterwards.
@@ -486,8 +476,8 @@ type ResumeResult struct {
 // DeployArgs are the arguments of DeployCommand.
 type DeployArgs struct {
 	Stack string `json:"stack"`
-	// First also starts the first run of a stack that is stopped and was never deployed. Only the explicit deploy of a
-	// person sets it, never a proposal, a grant or an agent.
+	// First also starts the run of a stopped stack that a start cannot bring up, see engine.FirstRun. Only the explicit
+	// deploy of a person sets it, never a proposal, a grant or an agent.
 	First bool `json:"first,omitempty"`
 }
 
@@ -499,9 +489,11 @@ type DeployResult struct {
 	Notice string `json:"notice,omitempty"`
 }
 
-// RunsArgs are the arguments of RunsCommand; an empty Stack means all stacks.
+// RunsArgs are the arguments of RunsCommand; an empty Stack means all stacks. Before asks for the runs older than the
+// one it names, see RunsResult.More.
 type RunsArgs struct {
-	Stack string `json:"stack,omitempty"`
+	Stack  string `json:"stack,omitempty"`
+	Before string `json:"before,omitempty"`
 }
 
 // RunInfo describes one recorded run. DurationMS is in milliseconds.
@@ -526,9 +518,11 @@ type RunInfo struct {
 	Images []FingerprintInfo `json:"images,omitempty"`
 }
 
-// RunsResult answers RunsCommand, newest run first. NotChecked is set as in StatusResult.
+// RunsResult answers RunsCommand, newest run first. More says that older runs did not fit into the answer: the next
+// part comes with RunsArgs.Before set to the last run of this one. NotChecked is set as in StatusResult.
 type RunsResult struct {
 	Runs       []RunInfo          `json:"runs"`
+	More       bool               `json:"more,omitempty"`
 	NotChecked []EngineNotChecked `json:"engines_not_checked,omitempty"`
 }
 
@@ -1104,8 +1098,9 @@ type SourceDiffResult struct {
 	Truncated bool   `json:"truncated,omitempty"`
 }
 
-// MaxDiscardPaths bounds the files of one SourceDiscardCommand.
-const MaxDiscardPaths = 200
+// MaxDiscardPaths bounds the files of one SourceDiscardCommand or SourceCommitCommand. Moving the routes of as many
+// stacks as the limits allow to another proxy changes two files for each.
+const MaxDiscardPaths = 4000
 
 // SourceDiscardCommand takes local changes back, only for the files named: a modified or deleted versioned file
 // is restored from the head, a new file is removed because its path is named. Every file must be one
@@ -1149,6 +1144,10 @@ type SourceCommitArgs struct {
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 	Force   bool     `json:"force,omitempty"`
+	// ConfirmStacks says a person confirmed the stacks the files lie in, as with the install of a container recipe: no
+	// limit on new stacks holds them back. It is for root alone and never through a grant; without it a new stack
+	// counts as one that Git brings.
+	ConfirmStacks bool `json:"confirm_stacks,omitempty"`
 	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
 	Binding *SourceBinding `json:"binding,omitempty"`
 }
@@ -1421,9 +1420,6 @@ const UpdatesRefreshTimeout = 5 * time.Minute
 // is done.
 const UpdateRunCommand = "update.run"
 
-// MaxUpdateStacks bounds the stacks of one UpdateRunCommand.
-const MaxUpdateStacks = 256
-
 // UpdateRunArgs are the arguments of UpdateRunCommand. Without Version each stack moves to what its rules
 // allow; with it, the named Variable (or the stack's only one) moves to Version, also above the ceiling.
 // Version needs exactly one stack.
@@ -1505,7 +1501,7 @@ type WindowResult struct {
 	LastRun     time.Time `json:"last_run,omitzero"`
 	Running     bool      `json:"running,omitempty"`
 	// WaitingFor is set while the run of the window waits for its turn among the heavy tasks of the host: the kind
-	// of the task that holds it, window, backup, host-update, report or other.
+	// of the task that holds it, window, backup, host-update, report, program-check or other.
 	WaitingFor string `json:"waiting_for,omitempty"`
 }
 
@@ -1538,6 +1534,10 @@ const (
 	NotifyEventContainerFailed = "container-failed"
 	NotifyEventRecovered       = "recovered"
 	NotifyEventRecoveryFailed  = "recovery-failed"
+	// NotifyEventStoppedOutside is a notice that containers were stopped or removed outside qhost, no failure.
+	NotifyEventStoppedOutside = "stopped-outside"
+	// NotifyEventStacksHeld is new stacks that a limit holds back.
+	NotifyEventStacksHeld      = "stacks-held"
 	NotifyEventUpdateAvailable = "update-available"
 )
 
@@ -1729,7 +1729,7 @@ const (
 // person with root applies later; submitting stores it and has no other effect. ProposalSubmitCommand and
 // ProposalWithdrawCommand are open to root and the administrators of the service group, and touch the user's own
 // proposals only; withdrawing another user's proposal is root's. Both services serve these commands, each for
-// its own kinds: the host service for ProposalKindHostChange, the deploy service for every other kind.
+// its own kinds: the host service for ProposalKindHostChange and the other kinds of the host, the deploy service for the rest.
 //
 // ProposalApproveCommand, ProposalRejectCommand and ProposalResultCommand are root's. An approval is accepted
 // before anything is applied and closes the proposal against withdrawing and a second approval; the person
@@ -1964,6 +1964,9 @@ type ProposalResultArgs struct {
 	Applied     bool   `json:"applied"`
 	Retry       bool   `json:"retry,omitempty"`
 	Message     string `json:"message,omitempty"`
+	// Profile is the outcome of the run of a ProposalKindStationProfile, only with Applied. It may also follow a report
+	// of Applied alone, once.
+	Profile *ProposalProfileOutcome `json:"profile,omitempty"`
 }
 
 // TurnedAwayForNow says err is the refusal of a change that may pass later: the working copy is busy, a run is

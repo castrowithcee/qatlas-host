@@ -3,6 +3,7 @@ package hostchange
 import (
 	"errors"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -67,15 +68,64 @@ func TestFirewallReasonSetWritesTheFileWithFormatNumber(t *testing.T) {
 	}
 }
 
-func TestFirewallReasonRefusesWhereQhostLeadsUfw(t *testing.T) {
+// newUFWReasonFixture is a host with ufw that opens 8443/tcp and a range without a comment.
+func newUFWReasonFixture(t *testing.T) (*fwWorld, *Runner) {
+	t.Helper()
 	w, r := newReasonFixture(t, "ufw")
-	var ref *RefusedError
-	_, err := r.Apply(t.Context(), ActionFirewallReasonSet, []string{"8443", "tcp", "demo"}, nil)
-	if !errors.As(err, &ref) || !strings.Contains(ref.Msg, ActionFirewallOpen) {
-		t.Fatalf("got %v, want a refusal that names %s", err, ActionFirewallOpen)
+	if err := os.MkdirAll(w.path("etc/default"), 0o755); err != nil {
+		t.Fatal(err)
 	}
-	if _, err := os.Stat(w.path(hostfirewall.ReasonsFile)); err == nil || len(w.calls) != 0 {
-		t.Errorf("nothing may be written: %v", w.calls)
+	w.write("etc/default/ufw", "IPV6=yes\nDEFAULT_INPUT_POLICY=\"DROP\"\n")
+	data, _ := os.ReadFile(w.path("etc/ufw/user.rules"))
+	w.write("etc/ufw/user.rules", string(data)+"### tuple ### allow tcp 8443 0.0.0.0/0 any 0.0.0.0/0 in\n### tuple ### allow tcp 9000:9010 0.0.0.0/0 any 0.0.0.0/0 in\n")
+	return w, r
+}
+
+func TestFirewallReasonUnderUfwChangesTheCommentOfAnOpenPort(t *testing.T) {
+	w, r := newUFWReasonFixture(t)
+	for name, args := range map[string][]string{"closed": {"8080", "tcp", "demo"}, "other protocol": {"8443", "udp", "demo"}, "range": {"9001", "tcp", "demo"}} {
+		var ref *RefusedError
+		if _, err := r.Apply(t.Context(), ActionFirewallReasonSet, args, nil); !errors.As(err, &ref) || len(w.calls) != 0 {
+			t.Errorf("%s: %v, calls %q", name, err, w.calls)
+		}
+	}
+	res, err := r.Apply(t.Context(), ActionFirewallReasonSet, []string{"8443", "tcp", "demo panel"}, nil)
+	if err != nil || res.Entry.Result != ResultApplied || w.calls[0] != "ufw allow 8443/tcp comment 'demo panel'" {
+		t.Fatalf("%v %+v, calls %q", err, res.Entry, w.calls)
+	}
+	want := hostfirewall.OpenPort{Port: 8443, Protocol: "tcp", Reason: "demo panel"}
+	if got := w.list(t); !slices.Contains(got, want) || len(got) != 2 {
+		t.Errorf("list %+v", got)
+	}
+	if _, err := r.Undo(t.Context(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	want.Reason = ""
+	if got := w.list(t); !slices.Contains(got, want) || len(got) != 2 {
+		t.Errorf("list after the undo %+v", got)
+	}
+}
+
+func TestFirewallReasonUnderUfwNeverOpensAPort(t *testing.T) {
+	w, r := newUFWReasonFixture(t)
+	// The rule holds for IPv4 only, and ufw would open the port for IPv6 with the new comment. The undo of a reason does not
+	// open a port that was closed since.
+	w.write("etc/ufw/user6.rules", "")
+	if err := w.host().Refusal(t.Context(), ActionFirewallReasonSet, "8443", "tcp", "demo"); err == nil || !strings.Contains(err.Error(), "IPv6") {
+		t.Errorf("a rule for IPv4 only: %v", err)
+	}
+	if err := os.Remove(w.path("etc/ufw/user6.rules")); err != nil {
+		t.Fatal(err)
+	}
+	res, err := r.Apply(t.Context(), ActionFirewallReasonSet, []string{"8443", "tcp", "demo panel"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Apply(t.Context(), ActionFirewallClose, []string{"8443", "tcp"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.Undo(t.Context(), res.Entry.ID); err == nil || len(w.list(t)) != 1 {
+		t.Errorf("the undo: %v, list %+v", err, w.list(t))
 	}
 }
 

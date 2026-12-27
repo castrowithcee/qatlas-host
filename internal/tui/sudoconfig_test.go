@@ -22,7 +22,7 @@ const (
 func keyHost() *fakeBackend { return keyBackend() }
 
 // toFolderKeyForm opens the form of the deploy key of the folder and chooses to generate one.
-var toFolderKeyForm = seq(toKey, keys("e", "right", "f2"))
+var toFolderKeyForm = seq(toKey, keys("e", "pick:next", "ctrl+s"))
 
 // onStackFolder puts the mark on the stack folder row of the Stacks area.
 func onStackFolder(t *testing.T) func(*Model) {
@@ -46,12 +46,12 @@ func TestFolderAndSettingsActionsWithoutRootRunTheirCommand(t *testing.T) {
 		done    string
 	}{
 		{"repo fetch", foldersBackend, onStackFolder, keys("F"), reportFetch,
-			[]string{"repo", "fetch", "--dir", stackDir, "--output", "json"}, "Fetched " + stackDir + "; the remote has newer commits"},
+			[]string{"repo", "fetch", "--dir", stackDir, "--output", "json"}, "Fetched " + stackDir + ". The remote has newer commits"},
 		{"source remove", foldersBackend, onStackFolder, keys("d"), reportRemove,
 			[]string{"source", "remove", "--yes", "--output", "json", "--", stackDir}, "The stack folder " + stackDir + " is released"},
 		{"key generate", keyHost, nil, toFolderKeyForm, reportKey,
 			[]string{"key", "generate", "--dir", stackDir, "--output", "json"}, "The deploy key is generated."},
-		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("f2")), reportSchedule,
+		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("ctrl+s")), reportSchedule,
 			[]string{"schedule", "set", "--anchor", "02:30", "--output", "json"}, "The maintenance window is changed."},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d")), `{"name":"registry.docker.io","deleted":true}`,
 			[]string{"credential", "delete", "--yes", "--output", "json", "--", "registry.docker.io"}, "The credential registry.docker.io is deleted."},
@@ -136,7 +136,7 @@ func TestFolderAndSettingsActionsWithoutRootShowTheMessageOfTheCommand(t *testin
 		{"repo fetch", foldersBackend, onStackFolder, keys("F", "y")},
 		{"source remove", foldersBackend, onStackFolder, keys("d", "y")},
 		{"key generate", keyHost, nil, seq(toFolderKeyForm, keys("y"))},
-		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("f2", "y"))},
+		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("ctrl+s", "y"))},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d", "y"))},
 		{"notify remove", settingsBackend, nil, seq(toNotify, keys("down", "d", "y"))},
 		{"notify test", settingsBackend, nil, seq(toNotify, keys("t", "y"))},
@@ -149,7 +149,7 @@ func TestFolderAndSettingsActionsWithoutRootShowTheMessageOfTheCommand(t *testin
 				tt.to(t)(m)
 			}
 			send(m, tt.keys...)
-			contains(t, m, "qhost reported: example refusal of the command")
+			contains(t, m, "Qatlas Host reported: example refusal of the command")
 		})
 	}
 }
@@ -212,7 +212,7 @@ func TestGoldenSudoKeyGenerateQuestion(t *testing.T) {
 }
 
 func TestGoldenSudoScheduleQuestion(t *testing.T) {
-	goldenSudoSettings(t, "settings.schedule.sudo", settingsBackend, seq(toSchedule, retype("02:30"), keys("f2"))...)
+	goldenSudoSettings(t, "settings.schedule.sudo", settingsBackend, seq(toSchedule, retype("02:30"), keys("ctrl+s"))...)
 }
 
 func TestGoldenSudoNotifyTestQuestion(t *testing.T) {

@@ -1,7 +1,8 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ commit • discard • diff • back          actions • help 
   Uncommitted changes of /srv/stacks-example            
                                                         
   FILE                     KIND      STACK              
@@ -15,10 +16,9 @@
                                                         
                                                         
                                                         
+                                                        
   A commit takes all files of the list. secrets.env,    
   data folders and new files below a bind mount that    
   holds data belong to the host and are never part of   
   it. New files in a read-only mounted configuration    
   folder are part of it.                                
-[ + commit ] [ d discard ] [ enter diff ] [ / search ]  
-[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

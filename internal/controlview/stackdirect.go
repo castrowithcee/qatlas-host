@@ -87,9 +87,9 @@ func (m *View) openStackDirect(id kittui.ActionID) tea.Cmd {
 	}
 	switch {
 	case !m.props.direct.read:
-		m.Warn(m.Text().Lookup(textCtlPermReading))
+		m.Note(m.Text().Lookup(textCtlPermReading))
 	case len(choices) == 0:
-		m.Warn(m.Text().Lookup(none))
+		m.Note(m.Text().Lookup(none))
 	default:
 		m.OpenForm(&Form{kind: kind, Title: title, Lead: lead,
 			Fields: []kittui.FormField{choiceField(field, label, textHintCtlStackChoice, choices, string(choices[0].ID))}})

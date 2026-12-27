@@ -242,7 +242,7 @@ func (m *Model) takeChangesWant() tea.Cmd {
 	g := c.groups[i]
 	c.list.Select(groupRowID(g))
 	if !g.Ready {
-		m.warn(m.text.Lookup(textChgNotReady, m.groupName(g), m.changeState(g)))
+		m.info(m.text.Lookup(textChgNotReady, m.groupName(g), m.changeState(g)))
 		return nil
 	}
 	c.ticked[g.key()] = g
@@ -301,7 +301,7 @@ func (m *Model) fillChangesPage() {
 		}
 		l, err := m.newChangesList()
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		c.list = l
@@ -337,7 +337,7 @@ func (m *Model) fillChangesPage() {
 		}
 	}
 	if err := c.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	if marked != "" {
 		c.list.Select(marked)
@@ -355,7 +355,7 @@ func (m *Model) setChangeTicks() {
 		}
 	}
 	if err := c.list.SetTicked(ids); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -378,7 +378,7 @@ func (m *Model) takeChangeTicks() {
 		case g.Ready:
 			c.ticked[g.key()] = g
 		default:
-			m.warn(m.text.Lookup(textChgNotReady, m.groupName(g), m.changeState(g)))
+			m.info(m.text.Lookup(textChgNotReady, m.groupName(g), m.changeState(g)))
 		}
 		m.setChangeTicks()
 		return
@@ -394,7 +394,7 @@ func (m *Model) tickReadyChanges() {
 		}
 	}
 	if len(c.ticked) == 0 {
-		m.warn(m.text.Lookup(textChgNoneReady))
+		m.info(m.text.Lookup(textChgNoneReady))
 	}
 	m.setChangeTicks()
 }

@@ -186,7 +186,7 @@ func TestStackActionFailureOfTheCommandIsShownAndEndsTheSequence(t *testing.T) {
 	f.reports = func([]string) string { return "" }
 	send(m, "home", "space", "down", "space", "S", "y")
 	screen := flat(m.render())
-	for _, want := range []string{"qhost reported: a run of stack demo-stack is active", "0 ok, 1 failed", "not run"} {
+	for _, want := range []string{"Qatlas Host reported: a run of stack demo-stack is active", "0 ok, 1 failed", "not run"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the result lacks %q:\n%s", want, m.render())
 		}
@@ -310,7 +310,7 @@ func TestSettingsSaveWithoutRootHandsTheSettingsOnStandardInput(t *testing.T) {
 	b := updateBackend()
 	m, f := sudoDetailModel(t, i18n.English, b, wideWidth, 40)
 	f.report = `{"stack":"demo-stack","changed":true,"commit":"0123456789abcdef","settings":{"version":1}}`
-	send(m, seq(toUpdateForm, keys("right", "f2"))...)
+	send(m, seq(toUpdateForm, keys("pick:next", "ctrl+s"))...)
 	command := "sudo qhost stack settings set --file - --output json -- demo-stack"
 	if !shows(m.render(), command) {
 		t.Fatalf("the question lacks %q:\n%s", command, m.render())
@@ -345,7 +345,7 @@ func TestSettingsSaveWithoutRootHandsTheSettingsOnStandardInput(t *testing.T) {
 func TestSettingsSaveWithoutRootShowsTheWarningsOfTheCommand(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
 	f.report = `{"stack":"demo-stack","changed":true,"commit":"0123456789abcdef","settings":{"version":1},"warnings":["check.http.service: no service \"web\"; every run ends as not ready"]}`
-	send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
+	send(m, seq(toUpdateForm, keys("pick:next", "ctrl+s", "y"))...)
 	contains(t, m, "Update rules of the stack demo-stack saved.", `no service "web"`)
 }
 
@@ -354,8 +354,8 @@ func TestSettingsSaveWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
 	f.stderr = "qhost: invalid: stack settings: update.observe: too large\n"
 	f.runErr = exitCode(t, "1")
-	send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
-	contains(t, m, "qhost reported: stack settings: update.observe: too large", "Correct the form")
+	send(m, seq(toUpdateForm, keys("pick:next", "ctrl+s", "y"))...)
+	contains(t, m, "Qatlas Host reported: stack settings: update.observe: too large", "Correct the form")
 	if m.set.form == nil || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
 	}
@@ -372,12 +372,12 @@ func TestOtherSettingsFormsWithoutRootUseTheSameCommand(t *testing.T) {
 	}{
 		{"backup", toKeep, keys("backspace", "4"), "Backup of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Backup != nil && s.Update != nil }},
 		{"compose", toComposeForm, keys("enter", "J", "esc"), "Compose files of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Compose != nil && s.Backup != nil }},
-		{"check", keys("enter", "H"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
+		{"check", keys("enter", "H"), keys("pick:next"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
 			f.report = `{"stack":"demo-stack","changed":true,"commit":"0123456789abcdef","settings":{"version":1}}`
-			send(m, seq(tt.keys, tt.edit, keys("f2", "y"))...)
+			send(m, seq(tt.keys, tt.edit, keys("ctrl+s", "y"))...)
 			if len(f.reqs) != 2 || !slices.Equal(f.reqs[1].Args, []string{"stack", "settings", "set", "--file", "-", "--output", "json", "--", "demo-stack"}) {
 				t.Fatalf("requests %+v", f.reqs)
 			}
@@ -436,7 +436,7 @@ func TestDetailChangeWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 	f.stderr = "qhost: not-found: no such backup\n"
 	f.runErr = exitCode(t, "1")
 	send(m, seq(toRestore, keys("enter", "y"))...)
-	contains(t, m, "qhost reported: no such backup")
+	contains(t, m, "Qatlas Host reported: no such backup")
 }
 
 // Cancelling a change of the detail runs nothing.
@@ -489,7 +489,7 @@ func TestGoldenSudoDeploySummary(t *testing.T) {
 }
 
 func TestGoldenSudoUpdateSettingsQuestion(t *testing.T) {
-	goldenSudo(t, "detail.update.sudo", updateBackend, seq(toUpdateForm, keys("right", "f2"))...)
+	goldenSudo(t, "detail.update.sudo", updateBackend, seq(toUpdateForm, keys("pick:next", "ctrl+s"))...)
 }
 
 func TestGoldenSudoRestoreQuestion(t *testing.T) {

@@ -20,7 +20,7 @@ import (
 const (
 	sourceChangesSubmitHelp = "The kind source-changes proposes to commit or discard local changes of a stack folder without sudo:\n" +
 		"{\"source\": \"/absolute/stack/folder\", \"action\": \"commit\", \"files\": [\"web/compose.yaml\"]}, action commit or\n" +
-		"discard, one to 200 files as 'qhost source changes' lists them. It names paths only, never file contents, and\n" +
+		"discard, one to 4000 files as 'qhost source changes' lists them. It names paths only, never file contents, and\n" +
 		"the service checks the files as 'qhost source commit' or 'qhost source discard' would and binds the proposal to the\n" +
 		"head and to a hash of each file as it is now; the reason goes in --reason. "
 	sourceChangesApproveHelp = "\nA proposal of the kind source-changes shows the folder, the action and the files, and for discard marks that\n" +

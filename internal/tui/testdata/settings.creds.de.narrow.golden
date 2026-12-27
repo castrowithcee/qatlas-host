@@ -1,7 +1,8 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +3›     
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
 ────────────────────────────────────────────────────────
+ hinzufügen • entfernen • Zurück       Aktionen • Hilfe 
   NAME                GESPEICHERT                       
   ────────────────────────────────────                  
 > registry.docker.io  2026-10-30 09:00                  
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ n hinzufügen ] [ d entfernen ] [ esc Zurück ]         
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

@@ -119,12 +119,12 @@ func TestStationAllStacksAreAllowedForRootlessOnlyWithATypedFingerprint(t *testi
 	if m.set.form == nil || m.set.form.form.Values()["key"].Text != "" {
 		t.Fatalf("the form is missing or prefilled:\n%s", m.render())
 	}
-	send(m, seq(typed("nonsense"), keys("f2"))...)
+	send(m, seq(typed("nonsense"), keys("ctrl+s"))...)
 	contains(t, m, "as the control station shows it")
 	for range "nonsense" {
 		send(m, "backspace")
 	}
-	send(m, seq(typed(stationKeyLike), keys("f2"))...)
+	send(m, seq(typed(stationKeyLike), keys("ctrl+s"))...)
 	contains(t, m, "Allow the control station lab every action", "of rootless:demo?")
 	f.report = `{"id":"g-00000009","replaced":false}`
 	send(m, "y")
@@ -148,6 +148,7 @@ func TestStackDetailGrantsAControlStationWithItsFingerprint(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, b, grantWidth, grantRows)
 	m.hostStations = demoStations()
 	send(m, toDetail...)
+	tall(m)
 	containsFlat(t, m, "control station lab", "invalid: not coupled", "ada")
 	send(m, "z")
 	if m.set.form == nil {
@@ -164,9 +165,9 @@ func TestStackDetailGrantsAControlStationWithItsFingerprint(t *testing.T) {
 	if values := form.Values(); values["key"].Text != "" {
 		t.Fatalf("the fingerprint is prefilled %q:\n%s", values["key"].Text, m.render())
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	containsFlat(t, m, "as the control station shows it")
-	send(m, seq(keys("down", "down", "down"), typed(stationKeyLike), keys("f2"))...)
+	send(m, seq(keys("down", "down", "down"), typed(stationKeyLike), keys("ctrl+s"))...)
 	containsFlat(t, m, "Allow the control station lab to restart the stack", "without an approval?", "For the key")
 	f.report = reportGrantAd
 	send(m, "y")
@@ -180,7 +181,7 @@ func TestStackDetailGrantsAControlStationWithItsFingerprint(t *testing.T) {
 func TestStackDetailRefusesAFingerprintForAUser(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, detailGrantBackend(), grantWidth, grantRows)
 	m.hostStations = demoStations()
-	send(m, seq(toDetail, keys("z", "down", "down", "down"), typed(stationKeyLike), keys("f2"))...)
+	send(m, seq(toDetail, keys("z", "down", "down", "down"), typed(stationKeyLike), keys("ctrl+s"))...)
 	containsFlat(t, m, "A fingerprint belongs to a control station only")
 	if len(f.reqs) != 0 {
 		t.Fatalf("something ran: %v", f.reqs)

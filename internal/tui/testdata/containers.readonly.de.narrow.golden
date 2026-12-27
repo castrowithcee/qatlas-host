@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ Log • restart • stop • Details • Suchen • start • Zurück      Aktionen • Hilfe 
 ╔═ Engine system ══════════════════════════════════════════════════════════════╗
-║       NAME               ZUSTAND   IMAGE                 LAUFZEIT  NEUSTARTS ║
-║       ────────────────────────────────────────────────────────────────────── ║
-║   ▾ ■ eigener Stack demo-stack (2)                                           ║
-║ >     demo-stack-app-1   ok        example.invalid/app…  3h2m      0         ║
+║       NAME               ZUSTAND   IMAGE                LAUFZEIT  NEUSTARTS  ║
+║       ─────────────────────────────────────────────────────────────────────  ║
+║   ▾ ■ eigener Stack demo-stack (2)                                         ▐ ║
+║ >     demo-stack-app-1   ok        example.invalid/ap…  3h2m      0        ▕ ║
+║       demo-stack-db-1    ungesund  example.invalid/db…  1m        2        ▕ ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────╮
-│       NAME               ZUSTAND  IMAGE                  LAUFZEIT  NEUSTARTS │
-│       ────────────────────────────────────────────────────────────────────── │
-│       photo-album-web-1  ok       example.invalid/phot…  10m       0         │
+│       NAME               ZUSTAND  IMAGE                 LAUFZEIT  NEUSTARTS  │
+│       ─────────────────────────────────────────────────────────────────────  │
+│       photo-album-web-1  ok       example.invalid/pho…  10m       0        ▐ │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Engine rootless:carol, nur lesen ───────────────────────────────────────────╮
 │ Diese Engine hat keinen Deploy-Dienst: Ihre Container werden nur gezeigt,    │
 │ keine Taste wirkt auf sie.                                                   │
-│       NAME            ZUSTAND   IMAGE                    LAUFZEIT  NEUSTARTS │
-│       ────────────────────────────────────────────────────────────────────── │
-│       ghost           ok        example.invalid/ghost:1  20s       0         │
+│       NAME            ZUSTAND   IMAGE                   LAUFZEIT  NEUSTARTS  │
+│       ─────────────────────────────────────────────────────────────────────  │
+│       ghost           ok        example.invalid/ghost…  20s       0        ▐ │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ l Log ] [ ctrl+r restart ] [ S stop ] [ enter Details ] [ / Suchen ]          
-[ s start ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]            

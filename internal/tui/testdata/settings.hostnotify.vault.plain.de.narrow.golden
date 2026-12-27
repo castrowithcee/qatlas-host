@@ -1,7 +1,8 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+5 Software Netzwerk Deployment[Plattform]           
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk Deployment[Einstellungen]       
   Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
+ hinzufügen • ändern • Zurück          Aktionen • Hilfe 
     Zugangsdaten ohne Tresor: 2 Zugangsdaten des Hosts  
     liegen unverschlüsselt. $ richtet einen Tresor ein, 
     der sie verschlüsselt.                              
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ n hinzufügen ] [ e ändern ] [ t Test senden ]         
-[ d entfernen ] [ $ Tresor ] [ ? Hilfe ] [ k Aktionen ] 
+                                                        

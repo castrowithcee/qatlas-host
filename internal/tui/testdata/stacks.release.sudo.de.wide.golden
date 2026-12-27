@@ -1,24 +1,24 @@
-◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
-          ───────────────────────────────────────────────────────────────────────────────────────────────────────       
-> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                                abgerufen 2026-10-30 14:30       
-      [ ] demo-stack        ╔═ Stack-Ordner ═══════════════════════════════════════════════╗nung                        
-      [ ] mail-relay        ║ ⚠ Den Stack-Ordner /srv/stacks-example lösen?                ║                            
-      [ ] old-tool          ║                                                              ║                            
-      [ ] photo-album       ║ qhost rollt nicht mehr daraus aus. Nichts wird gelöscht und  ║ler                         
-      [ ] web-shop          ║ kein Container gestoppt; die Rechte, der Eintrag im systemd- ║                            
-      [ ] wiki              ║ Drop-in und der Deploy-Schlüssel bleiben.                    ║nungen                      
-                            ║ $ sudo qhost source remove --yes --output json --            ║                            
-                            ║   /srv/stacks-example                                        ║                            
+          ──────────────────╔═ Stack-Ordner ═══════════════════════════════════════════ × ═╗─────────────────────       
+> ▾ [ ] ■ /srv/stacks-exampl║ ⚠ Den Stack-Ordner /srv/stacks-example lösen?                ║ufen 2026-10-30 14:30       
+      [ ] demo-stack        ║                                                              ║nung                        
+      [ ] mail-relay        ║ Qatlas Host rollt nicht mehr daraus aus. Nichts wird         ║                            
+      [ ] old-tool          ║ gelöscht und kein Container gestoppt. Die Rechte, der        ║                            
+      [ ] photo-album       ║ Eintrag im systemd-Drop-in und der Deploy-Schlüssel bleiben. ║ler                         
+      [ ] web-shop          ║ $ sudo qhost source remove --yes --output json --            ║                            
+      [ ] wiki              ║   /srv/stacks-example                                        ║nungen                      
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git                                                                       │
 │ letzter Abruf: Fr 2026-10-30 14:30                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/6

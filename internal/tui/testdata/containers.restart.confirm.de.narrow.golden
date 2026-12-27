@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-      NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ eigener Stack demo-stack (2)                                              
-      de╔═ restart ════════════════════════════════════════════════════╗        
-      de║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
-  ▾ ■ ei║   (restart)?                                                 ║        
->     ex║                                                              ║        
-  ▾ ■ fr║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
-      le║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
-      le║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
-  ▾ ■ fr║ nicht erreichbar.                                            ║ (1)    
-      wi║ Zustand: ok (running)                                        ║4       
-        ║                                                              ║        
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
+                                                               Aktionen • Hilfe 
+      NAME               ZUSTAND   IMAGE                    LAUFZEIT  NEUSTARTS 
+      ──╔═ restart ════════════════════════════════════════════════ × ═╗─────── 
+  ▾ ■ ei║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
+      de║   (restart)?                                                 ║        
+      de║                                                              ║        
+  ▾ ■ ei║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+>     ex║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+  ▾ ■ fr║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
+      le║ nicht erreichbar.                                            ║        
+      le║ Zustand: ok (running)                                        ║        
+  ▾ ■ fr║                                                              ║ (1)    
+      wi║                             > abbrechen <  [ ja, ausführen ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   3/6
+                                                                                
+                                                                                
+                                                                                

@@ -28,21 +28,20 @@ func ParseCaddy(labels map[string]string) []Found {
 	return out
 }
 
-// isCaddyImage says the image reference is the official image or one of the same name from another registry. The
-// image of caddy-docker-proxy has another name and is found by its labels.
-func isCaddyImage(ref string) bool {
+// imageName is the last part of an image reference without its tag, so an image of the same name from another registry
+// counts, too. The image of caddy-docker-proxy has another name and is found by its labels.
+func imageName(ref string) string {
 	ref, _, _ = strings.Cut(ref, "@")
-	if i := strings.LastIndex(ref, ":"); i > strings.LastIndex(ref, "/") {
-		ref = ref[:i]
-	}
-	return ref == "caddy" || strings.HasSuffix(ref, "/caddy")
+	ref = ref[strings.LastIndex(ref, "/")+1:]
+	name, _, _ := strings.Cut(ref, ":")
+	return name
 }
 
 // CaddyContainer describes a running Caddy that qhost did not set up: where it reads its Caddyfile from, as far as
 // the container shows it, and the ports it publishes. It is nil for another container and for the Caddy stack of
 // qhost, which is a container of the deploy service named after the recipe.
 func CaddyContainer(d control.ContainerDetail) *Found {
-	if !isCaddyImage(d.Image) || (d.Kind == control.ContainerKindOwn && d.Project == recipe.CaddyRecipeName) {
+	if imageName(d.Image) != "caddy" || (d.Kind == control.ContainerKindOwn && d.Project == recipe.CaddyRecipeName) {
 		return nil
 	}
 	var parts []string

@@ -26,6 +26,8 @@ type tableState struct {
 	Reasons *fileState  `json:"reasons,omitempty"`
 	Table   fileState   `json:"table"`
 	Unit    fileState   `json:"unit"`
+	// Cut says that the setup did not finish, so that the undo goes by this state alone (firewall_cutoff_ports.go).
+	Cut bool `json:"cut,omitempty"`
 }
 
 // addedPort is a port that the setup opened in the configurations Layers.
@@ -139,6 +141,10 @@ func (s *tableSetup) capture(ctx context.Context) (json.RawMessage, error) {
 	}
 	if err := s.makeFiles(running); err != nil {
 		return nil, err
+	}
+	s.st.File.writes(ctx, s.wantList)
+	if t.Reasons != nil {
+		t.Reasons.writes(ctx, s.wantReasons)
 	}
 	return json.Marshal(s.st)
 }

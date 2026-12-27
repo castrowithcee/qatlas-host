@@ -11,7 +11,7 @@ import (
 )
 
 // The display name of the host is a setting of the whole host, not a preference of this device: it sits in
-// Platform > General after the switch for free proposals and is read together with it. It is the file only root
+// Settings > General after the switch for free proposals and is read together with it. It is the file only root
 // writes, so a change runs like the others there: `sudo qhost host display-name set|clear` after a question.
 
 // fieldDisplayName is the field of the General form that holds the name; it exists once the file was read.
@@ -90,12 +90,13 @@ func (m *Model) askDisplayName(args []string, then func()) {
 				Name *string `json:"display_name"`
 			}
 			if !r.decode(&v) || v.Name == nil {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("displayname", r.problem)
 				return nil
 			}
+			m.msgs.Settle("displayname")
 			m.free.display = displayRead{known: true, info: DisplayNameInfo{Name: *v.Name}}
 			m.refreshGeneral()
-			m.result = t.Lookup(textDisplaySaved)
+			m.done(t.Lookup(textDisplaySaved))
 			return nil
 		}})
 }

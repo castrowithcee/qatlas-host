@@ -46,7 +46,7 @@ func TestControlStacksShowTheCountAndTheStacks(t *testing.T) {
 		t.Fatalf("no 'not available' for hosts that give no stacks:\n%s", m.render())
 	}
 	m = proposeModel(t, i18n.English, demoProposeHosts(), wideWidth, 80)
-	contains(t, m, "Stacks", "shop", "failing", "APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2", "web", "1.2.3, update to 1.3.0",
+	contains(t, m, "Stacks", "shop", "failing", "APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2", "web", "1.2.3, update to 1.3.0",
 		"rootless:alice", "blocked", "last run: ok 10-28 03:05")
 }
 
@@ -69,15 +69,15 @@ func TestControlStacksNoteWhatIsMissing(t *testing.T) {
 func TestControlStackProposalsKeepTheKeysOfTheStacksArea(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, "ctrl+r", "f2", "y")
+	send(m, "ctrl+r", "ctrl+s", "y")
 	if len(h.proposed) != 1 || h.proposed[0].Stack != "shop" || h.proposed[0].Engine != control.EngineSystem || h.proposed[0].StackAction != control.StackActionRestart {
 		t.Fatalf("restart proposal %+v", h.proposed)
 	}
-	send(m, "enter", "u", "f2", "y")
+	send(m, "enter", "u", "ctrl+s", "y")
 	if len(h.proposed) != 2 || h.proposed[1].Stack != "shop" || h.proposed[1].StackAction != control.StackActionUpdate {
 		t.Fatalf("update proposal %+v", h.proposed)
 	}
-	send(m, "enter", "a", "f2", "y")
+	send(m, "enter", "a", "ctrl+s", "y")
 	if len(h.proposed) != 3 || h.proposed[2].StackAction != control.StackActionDeploy {
 		t.Fatalf("deploy proposal %+v", h.proposed)
 	}
@@ -110,7 +110,7 @@ func TestControlMixedProposalsWithdrawBothKinds(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
 	contains(t, m, "open: Update the stack web", "applied: Restart the stack blog (rootless:alice)", "open: Restart the service demo-app.service")
-	send(m, "x", "f2", "y")
+	send(m, "x", "ctrl+s", "y")
 	if len(h.withdrawn) != 1 || h.withdrawn[0].ID != "p-0123456789abcdef" || h.withdrawn[0].Engine != control.EngineSystem {
 		t.Fatalf("withdrawal %+v, want the newest open one with its engine", h.withdrawn)
 	}

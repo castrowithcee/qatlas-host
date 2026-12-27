@@ -17,7 +17,7 @@ const ActionFileReplace = "file.replace"
 
 func registerReplaceAction(r *Registry) error {
 	// The undo is the one of file.write: the previous content goes back in place while the file is unchanged.
-	return r.Register(Definition{ID: ActionFileReplace, Plan: planReplace, Inverse: inverseFileWrite})
+	return r.Register(markedFile(Definition{ID: ActionFileReplace, Plan: planReplace}))
 }
 
 const permanentReplace = "replaced with permanent: the journal keeps nothing of the previous content"
@@ -62,13 +62,18 @@ func planReplace(args []string, _ []byte) (Plan, error) {
 	var srcSum string
 	plan := Plan{
 		Commands: []Command{{Argv: []string{stepFileReplace, dst, src}, Builtin: true}},
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			st, sum, err := captureReplace(dst, src, a.permanent)
 			if err != nil {
 				return nil, err
 			}
 			state, srcSum = st, sum
-			return json.Marshal(st)
+			if !a.permanent {
+				if err := state.markFile(ctx, src); err != nil {
+					return nil, err
+				}
+			}
+			return state.journaled()
 		},
 		Check: func(context.Context) error { return checkReplaced(state, srcSum) },
 	}
@@ -80,14 +85,7 @@ func planReplace(args []string, _ []byte) (Plan, error) {
 			"since; this is possible up to 10 MiB, beyond that the replace needs %s and is final.", optionPermanent)
 		// A write in place can stop halfway; the inverse writes the previous content over any such state.
 		plan.PartialSteps = true
-		plan.Seal = func(context.Context) (json.RawMessage, error) {
-			after, err := resultOf(dst)
-			if err != nil {
-				return nil, err
-			}
-			state.After = &after
-			return json.Marshal(state)
-		}
+		plan.Seal = func(ctx context.Context) (json.RawMessage, error) { return state.sealMarked(ctx) }
 	}
 	plan.Sentence = sentence
 	return plan, nil

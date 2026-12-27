@@ -47,15 +47,19 @@ func validateWindow(w *WindowResult) error {
 }
 
 // RecordWindow stores the result a stack got in the window that just ended. The counter is computed here from
-// the stored result, so a caller cannot set it. It touches nothing else of the stack's state.
+// the stored result, so a caller cannot set it. It touches nothing else of the stack's state and
+// ignores a stack the engine does not know.
 func (e *Engine) RecordWindow(stack string, r WindowResult) error {
 	r.At = r.At.UTC()
 	r.Reason = e.text(r.Reason)
 	if err := validateWindow(&r); err != nil {
 		return err
 	}
-	return e.update(func(s State) (State, error) {
+	return e.record(func(s State) (State, error) {
 		s = normalize(s)
+		if !s.knows(stack) {
+			return s, nil
+		}
 		cur := s.Stacks[stack]
 		r.SkippedInRow = SkippedInRowAfter(cur.Window, r.Result)
 		cur.Window = &r

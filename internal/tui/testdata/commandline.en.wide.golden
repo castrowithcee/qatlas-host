@@ -1,14 +1,14 @@
-◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ S║ : search or run a command…                                   ║Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Contai║                                                              ║bhooks Backups              
-────────────────────────────║ > go overview    Open the area Overview                      ║────────────────────────────
-      STACK        CURRENT  ║   go host        Open the area Host                          ║        FINDINGS            
-      ──────────────────────║   go security    Open the area Security                      ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   go backups     Open the area Backups                       ║        1 warning           
-  [ ] mail-relay   3.1      ║   go monitoring  Open the area Monitoring                    ║        none                
-  [ ] old-tool     -        ║   go software    Open the area Software                      ║        none                
-  [ ] photo-album  2.0.1    ║   go network     Open the area Network                       ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ 1-7 of 143                                                   ║00      none                
-  [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
-[ a deploy ] [ u update ] [ ║ enter open or confirm  esc back                              ║ ] [ / search ]             
-[ space tick ] [ n add ] [ Q╚══════════════════════════════════════════════════════════════╝ons ]        ↑/↓ choose  1/6
+◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗         ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ S║ : search or run a command…                                   ║Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Contai║                                                              ║bhooks Backups Limits       
+────────────────────────────║ > go overview    Open the area Overview                     ▐║────────────────────────────
+ deploy • update • pause • c║   go host        Open the area Host                         ▕║port         actions • help 
+      STACK        CURRENT  ║   go security    Open the area Security                     ▕║        FINDINGS            
+      ──────────────────────║   go backups     Open the area Backups                      ▕║──────────────────          
+> [ ] demo-stack   1.4.2    ║   go monitoring  Open the area Monitoring                   ▕║        1 warning           
+  [ ] mail-relay   3.1      ║   go software    Open the area Software                     ▕║        none                
+  [ ] old-tool     -        ║   go network     Open the area Network                      ▕║        none                
+  [ ] photo-album  2.0.1    ║   go deployment  Open the area Deployment                   ▕║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║ enter open or confirm  esc back                              ║        2 warnings          
+                            ╚══════════════════════════════════════════════════════════════╝                            

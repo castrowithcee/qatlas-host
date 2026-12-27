@@ -1,7 +1,8 @@
-◆ qhost                                                                                              ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host                                                                                        ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
 > [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
@@ -12,17 +13,15 @@
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Deploy service ═════════════════════════════════════════════╗                            
+                            ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
                             ║ User of the rootless engine (with an engine: demo_ops, bob)  ║                            
                             ║                                                              ║                            
                             ║ _                                                            ║                            
                             ║   demo_ops                                                   ║                            
                             ║   bob                                                        ║                            
                             ║                                                              ║                            
-                            ║ [ enter show steps ]  [ cancel ]                             ║                            
-                            ║ tab complete  ↑/↓ mark  enter show steps  esc cancel         ║                            
+                            ║                                   [ cancel ]  > show steps < ║                            
+                            ║ tab complete                                                 ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F9 help ] [ k actions ]                                                                                            1/6
+                                                                                                                        
+                                                                                                                        

@@ -43,7 +43,10 @@ func (m *Model) fsRows(width int) []string {
 		ports[i] = strconv.Itoa(p)
 	}
 	port := strings.Join(ports, ", ")
-	if st.Port == firstsetup.PortTrial {
+	switch {
+	case !st.PortUnfinished.IsZero():
+		port += " (" + t.Lookup(textSecUnfinished) + ")"
+	case st.Port == firstsetup.PortTrial:
 		port += " (" + t.Lookup(textSecPortTrial) + ")"
 	}
 	admin := t.Lookup(textFsOpen)
@@ -113,6 +116,8 @@ func (m *Model) fsTexts(phase setupPhase, acts []firstsetup.Action) []string {
 		return []string{t.Lookup(textFsFwConfirm, m.fsSSHPorts()), t.Lookup(textFsFwConfirmThen)}
 	case setupOffer:
 		return m.fsOfferTexts(acts)
+	case setupUnfinished:
+		return []string{m.unfinishedText(m.fsTakenBackAt())}
 	}
 	return m.fsSummary()
 }

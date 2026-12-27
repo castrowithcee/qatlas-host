@@ -107,10 +107,10 @@ func (m *Model) beginSetup() tea.Cmd {
 	spec := kittui.DialogSpec{Title: textSetupTitle, Question: m.text.Lookup(textAskSetupWhich), Consequence: m.text.Lookup(textWhatSetupWhich),
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerSetupSystem}, {Action: actRootless, Label: textAnswerSetupRootless},
 			{Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: fsScrollKeys()}
+		Default: actNo, Keys: dialogScrollKeys()}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textSetupTitle), dialog: dialog,
@@ -143,7 +143,7 @@ func (m *Model) askRootlessUser() tea.Cmd {
 		Default: actEnter,
 		Keys:    kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, Complete: actNext}})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textSetupTitle), dialog: dialog, input: func(typed string) tea.Cmd {
@@ -160,11 +160,11 @@ func (m *Model) askRootlessUser() tea.Cmd {
 func (m *Model) askSetup(user string) tea.Cmd {
 	plan, err := m.deploy.Plan(m.ctx, user)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textErrHost, err.Error()))
+		m.failAs("setup.plan:"+user, m.text.Lookup(textErrHost, err.Error()))
 		return nil
 	}
 	if len(plan.Commands) == 0 && (user != "" || m.deploy.Installed()) {
-		m.warn(m.text.Lookup(textSetupNothing))
+		m.info(m.text.Lookup(textSetupNothing))
 		return nil
 	}
 	var details []kittui.DialogLine
@@ -187,10 +187,10 @@ func (m *Model) askSetup(user string) tea.Cmd {
 	}
 	spec := kittui.DialogSpec{Title: textSetupTitle, Question: question, Consequence: consequence, Details: details,
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: fsScrollKeys()}
+		Default: actNo, Keys: dialogScrollKeys()}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textSetupTitle), dialog: dialog, yes: func() tea.Cmd {
@@ -208,7 +208,7 @@ func (m *Model) askSetup(user string) tea.Cmd {
 // command runs them as root itself.
 func (m *Model) askSetupSudo(user, question, consequence string, lead []kittui.DialogLine) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	args := []string{"deploy-service", "setup"}

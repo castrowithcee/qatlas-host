@@ -41,13 +41,24 @@ func TestANewerReleaseShowsAvailableAndAClickStartsTheSelfUpdate(t *testing.T) {
 	if *calls != 1 || *limit <= 0 || *limit > releaseTimeout {
 		t.Fatalf("calls %d, limit %v", *calls, *limit)
 	}
-	if h := header(m); !strings.Contains(h, "v1.3.0 available") {
+	if h := header(m); !strings.Contains(h, "v1.3.0") {
 		t.Fatalf("header %q", h)
 	}
 	m.mouseOn = true
 	m.render()
-	clickOn(t, m, "v1.3.0 available")
-	if !strings.Contains(flat(m.render()), "Update qhost from v1.2.3 to v1.3.0?") {
+	clickOn(t, m, "v1.3.0")
+	if !strings.Contains(flat(m.render()), "Update Qatlas Host from v1.2.3 to v1.3.0?") {
+		t.Fatalf("the click did not ask to update qhost:\n%s", m.render())
+	}
+}
+
+func TestTheVersionStepActsWhileAFieldTakesText(t *testing.T) {
+	m, _, _ := releaseModel(t, SelfUpdateStatus{Installed: "v1.2.3", Latest: "v1.3.0", Available: true}, nil)
+	drain(m, m.releaseCmd())
+	m.mouseOn = true
+	send(m, "/", "d")
+	clickOn(t, m, "v1.3.0")
+	if m.modal == nil || !strings.Contains(shown(m), "Update Qatlas Host from v1.2.3 to v1.3.0?") {
 		t.Fatalf("the click did not ask to update qhost:\n%s", m.render())
 	}
 }
@@ -56,7 +67,7 @@ func TestAReleaseMarkIsGermanToo(t *testing.T) {
 	m, _, _ := releaseModel(t, SelfUpdateStatus{Latest: "v1.3.0", Available: true}, nil)
 	drain(m, m.releaseCmd())
 	m.relocalize(i18n.German)
-	if h := header(m); !strings.Contains(h, "v1.3.0 verfügbar") {
+	if h := header(m); !strings.Contains(h, "v1.3.0") {
 		t.Fatalf("header %q", h)
 	}
 }
@@ -80,8 +91,8 @@ func TestTheCheckStaysSilent(t *testing.T) {
 				tc.edit(m)
 			}
 			drain(m, m.releaseCmd())
-			if *calls != tc.runs || m.message() != nil || strings.Contains(header(m), "available") {
-				t.Fatalf("calls %d, message %v, header %q", *calls, m.message(), header(m))
+			if *calls != tc.runs || m.msgs.Toast().Text != "" || strings.Contains(header(m), "v9.9.9") {
+				t.Fatalf("calls %d, message %v, header %q", *calls, m.msgs.Toast(), header(m))
 			}
 		})
 	}
@@ -131,7 +142,7 @@ func TestTheSwitchInGeneralIsSavedAndAMissingKeyMeansOn(t *testing.T) {
 	m.prefs.ReleaseCheck = true
 	send(m, toGeneral...)
 	toGeneralField(t, m, uiprefs.FieldReleaseCheck)
-	send(m, "right")
+	send(m, "pick:next")
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].ReleaseCheck || m.prefs.ReleaseCheck {
 		t.Fatalf("saved %+v", s.calls)

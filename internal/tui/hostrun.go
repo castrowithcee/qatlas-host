@@ -304,6 +304,9 @@ type hostReport struct {
 	Reversible bool     `json:"reversible"`
 	Error      string   `json:"error"`
 	Warning    string   `json:"warning"`
+	// NotRestored is the id of the change that is not taken back, SecondAttemptAt when it is tried once more.
+	NotRestored     string `json:"not_restored"`
+	SecondAttemptAt string `json:"second_attempt_at"`
 	// Override names the option that lifts a refusal.
 	Override string `json:"override"`
 	// ChangedFiles are the files changed by hand that a refusal names.

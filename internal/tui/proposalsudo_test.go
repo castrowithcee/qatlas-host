@@ -107,7 +107,7 @@ func TestKindApproveWithoutRootShowsAFailureAndReadsTheProposalAgain(t *testing.
 	f.runErr = exitCode(t, "1")
 	before := b.called("proposal")
 	send(m, "y", "y")
-	contains(t, m, "qhost reported: the proposal is not the one that was shown")
+	contains(t, m, "Qatlas Host reported: the proposal is not the one that was shown")
 	if b.called("proposal") <= before {
 		t.Fatal("the proposal was not read again")
 	}
@@ -150,7 +150,7 @@ func TestChannelApproveWithoutRootFailureHoldsNoSecret(t *testing.T) {
 	hidden := []string{hiddenA, hiddenB}
 	approveChannelSteps(t, m)
 	sendHidden(t, m, hidden, "y")
-	contains(t, m, "qhost reported: the url <hidden> is refused")
+	contains(t, m, "Qatlas Host reported: the url <hidden> is refused")
 	noLeak(t, m.render(), hidden...)
 }
 
@@ -179,7 +179,7 @@ func TestProposalRejectWithoutRoot(t *testing.T) {
 				"proposal reject": `{"id":"p-0005","kind":"source-add","state":"rejected","submitter":"ana","submitter_uid":1001}`})
 			send(m, "x")
 			send(m, typed(tt.reason)...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 			says(t, m, "Reject proposal p-0005?")
 			showsCommand(t, m, tt.args)
 			if len(f.reqs) != 0 {
@@ -198,7 +198,7 @@ func TestProposalRejectWithoutRoot(t *testing.T) {
 func TestProposalRejectWithoutRootCancelRunsNothing(t *testing.T) {
 	b := approveBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, nil)
-	send(m, "x", "f2", "n")
+	send(m, "x", "ctrl+s", "n")
 	if len(f.reqs) != 0 || m.set.busy || len(b.proposalRejects) != 0 {
 		t.Fatalf("requests %+v, busy %v", f.reqs, m.set.busy)
 	}
@@ -228,7 +228,7 @@ func TestSourceAddApproveWithoutRootCloneBindsAddressHostKeyAndEffect(t *testing
 		"proposal approve": cloneJSON})
 	send(m, "y", "y")
 	contains(t, m, proposalURL)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	contains(t, m, "Trust this host key for", fingerprint)
 	send(m, "y")
 	args := approveArgsOf("p-0004", "--url", proposalURL, "--host-key-fingerprint", fingerprint, "--expect-effect", effectExample)
@@ -280,7 +280,7 @@ func TestSourceAddApproveWithoutRootShowsOtherFailures(t *testing.T) {
 	f.stderr = "qhost: config-missing: the folder has no deploy key; nothing was applied\n"
 	f.runErr = exitCode(t, "1")
 	send(m, "y")
-	contains(t, m, "qhost reported: the folder has no deploy key")
+	contains(t, m, "Qatlas Host reported: the folder has no deploy key")
 }
 
 func TestProposalKeysWithoutRootGermanText(t *testing.T) {
@@ -324,7 +324,7 @@ func TestGoldenSudoProposalChannel(t *testing.T) {
 			sendHidden(t, m, hidden, typed(hiddenA)...)
 			sendHidden(t, m, hidden, "down")
 			sendHidden(t, m, hidden, typed(hiddenB)...)
-			sendHidden(t, m, hidden, "f2")
+			sendHidden(t, m, hidden, "ctrl+s")
 			noLeak(t, m.render(), hidden...)
 		})
 }
@@ -332,7 +332,7 @@ func TestGoldenSudoProposalChannel(t *testing.T) {
 func TestGoldenSudoProposalReject(t *testing.T) {
 	goldenSudoProposal(t, "proposals.sudo.reject", approveBackend, 0, nil,
 		func(_ *testing.T, m *Model, _ *fakeRoot) {
-			send(m, seq(keys("x"), typed("not this host"), keys("f2"))...)
+			send(m, seq(keys("x"), typed("not this host"), keys("ctrl+s"))...)
 		})
 }
 
@@ -371,7 +371,7 @@ func TestSourceAddApproveWithoutRootFilesWithAddressOffersOnlyTheRemote(t *testi
 		"source compare": compareJSON(t, cmp), "proposal approve": filesJSON})
 	send(m, "y")
 	screen := m.render()
-	if !strings.Contains(screen, "y with a remote") {
+	if !strings.Contains(screen, "with a remote") {
 		t.Fatalf("the remote is not offered:\n%s", screen)
 	}
 	send(m, "w")
@@ -383,7 +383,7 @@ func TestSourceAddApproveWithoutRootFilesWithAddressOffersOnlyTheRemote(t *testi
 		t.Fatal("no address step")
 	}
 	contains(t, m, remoteURL)
-	send(m, "f2", "y", "y", "y")
+	send(m, "ctrl+s", "y", "y", "y")
 	args := approveArgsOf("p-0005", "--url", remoteURL, "--host-key-fingerprint", fingerprint, "--expect-effect", effectExample,
 		"--expect-state", control.SourceRemoteDifferent, "--expect-commit", commitA)
 	showsCommand(t, m, args)
@@ -399,5 +399,5 @@ func TestSourceAddApproveWithoutRootFilesWithoutAddressOffersBoth(t *testing.T) 
 	m, _ := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)})
 	send(m, "y")
-	contains(t, m, "y yes", "w with a remote")
+	contains(t, m, "yes", "with a remote")
 }

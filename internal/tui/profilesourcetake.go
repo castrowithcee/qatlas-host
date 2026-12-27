@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -68,7 +67,7 @@ func (m *Model) submitTake(f *settingsForm, v map[kittui.FieldID]kittui.FormValu
 func (m *Model) applyProfileFile(layer profile.Layer, res control.ProfileSourceFileResult, err error) tea.Cmd {
 	t := m.text
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, m.serviceText(err))
+		m.failAs("profile.take:"+string(layer), m.serviceText(err))
 		return nil
 	}
 	if !res.Fits {
@@ -77,7 +76,7 @@ func (m *Model) applyProfileFile(layer profile.Layer, res control.ProfileSourceF
 	}
 	now, err := os.ReadFile(filepath.Join(profilesDir(), layer.File()))
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textProblemProfileFile))
+		m.failAs("profile.take:"+string(layer), t.Lookup(textProblemProfileFile))
 		return nil
 	}
 	label := m.layerLabel(layer)
@@ -87,9 +86,10 @@ func (m *Model) applyProfileFile(layer profile.Layer, res control.ProfileSourceF
 	p, refusal := m.planHost(a)
 	if refusal != "" {
 		a.wipe()
-		m.failure = t.Lookup(kittui.TextError, refusal)
+		m.failAs("profile.take:"+string(layer), refusal)
 		return nil
 	}
+	m.msgs.Settle("profile.take:" + string(layer))
 	consequence := t.Lookup(textWhatProfileTake, label)
 	if slices.Contains(m.set.profilePage.assigned, layer) {
 		consequence += " " + t.Lookup(textWhatProfileReplace, label)
@@ -113,17 +113,7 @@ func (m *Model) takeBody(res control.ProfileSourceFileResult, label string, diff
 	if len(diff) == 0 {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textTakeSame, label), width)...)
 	}
-	for _, l := range diff {
-		style := kittui.StyleHint
-		switch {
-		case strings.HasPrefix(l, "+"):
-			style = kittui.StyleOK
-		case strings.HasPrefix(l, "-"):
-			style = kittui.StyleFail
-		}
-		out = append(out, m.wrapped(detailIndent, style, l, width)...)
-	}
-	out = append(out, "")
+	out = append(append(out, m.diffLines(diff, width)...), "")
 	for _, c := range commands {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, "$ "+c, width)...)
 	}

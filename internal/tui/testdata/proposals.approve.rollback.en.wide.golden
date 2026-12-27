@@ -1,33 +1,31 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   rollback                                                                                                        p-0030
                                                                                                                         
   why proposed: The update of the demo app broke the login.                                                             
                                                                                                                         
   from       ana (1001)                                                                                                 
   submitted  10-30 18:00                                                                                                
-  expires    11-13 18:00                                                                                                
-  state      open                                                                                                       
-                            ╔═ Approve a proposal ═════════════════════════════════════════╗                            
-  Proposed                  ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
-    stack: demo             ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
-    update run: r-0001      ║   back?                                                      ║                            
+  expires    11-13 18:00    ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
+  state      open           ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+                            ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+  Proposed                  ║   back?                                                      ║                            
+    stack: demo             ║                                                              ║                            
+    update run: r-0001      ║ Choose what happens to the data. Cancel changes nothing.     ║                            
+                            ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
+  Effect if applied now     ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+    The stack demo would go ║ Keep data: the data stays as it is. The older version may    ║                            
+    These versions would be ║ not understand data that a newer one migrated.               ║                            
+       APP_VERSION: 2.0.0 ->║ Restore data: the stack is stopped, its current data is      ║                            
+       DB_VERSION: 16.2 -> 1║ backed up if it has backup rules, and the backup of that     ║                            
+    Afterwards the stack is ║ update is put back.                                          ║ves it on until you release 
+    it.                     ║ !! Restoring discards everything written to the data since   ║                            
+    You choose what happens ║ that update. This cannot be undone.                          ║none is preselected.        
                             ║                                                              ║                            
-  Effect if applied now     ║ Choose what happens to the data. Cancel changes nothing.     ║                            
-    The stack demo would go ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
-    These versions would be ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-       APP_VERSION: 2.0.0 ->║ Keep data: the data stays as it is. The older version may    ║                            
-       DB_VERSION: 16.2 -> 1║ not understand data that a newer one migrated.               ║                            
-    Afterwards the stack is ║ Restore data: the stack is stopped, its current data is      ║ves it on until you release 
-    it.                     ║ backed up if it has backup rules, and the backup of that     ║                            
-    You choose what happens ║ update is put back.                                          ║none is preselected.        
-                            ║ !! Restoring discards everything written to the data since   ║                            
-                            ║ that update. This cannot be undone.                          ║                            
-                            ║                                                              ║                            
-                            ║ [ Restore data ]  [ Keep data ]  [ enter cancel ]            ║                            
-                            ║ d Restore data  v Keep data  n/esc/enter cancel              ║                            
+                            ║                  [ Keep data ]  > cancel <  [!Restore data ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

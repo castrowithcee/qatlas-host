@@ -1,7 +1,8 @@
-◆ qhost                                                           ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ commit • discard • diff • search • menu • reload • quit • back                                          actions • help 
   Uncommitted changes of /srv/stacks-example                                                                            
                                                                                                                         
   FILE                     KIND      STACK                                                                              
@@ -18,7 +19,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   A commit takes all files of the list. secrets.env, data folders and new files below a bind mount that holds data      
   belong to the host and are never part of it. New files in a read-only mounted configuration folder are part of it.    
-[ + commit ] [ d discard ] [ enter diff ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]       
-[ k actions ]                                                                                                           

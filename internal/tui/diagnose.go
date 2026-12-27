@@ -3,8 +3,6 @@ package tui
 import (
 	tea "charm.land/bubbletea/v2"
 
-	kittui "github.com/castrowithcee/qatlas-kit/tui"
-
 	"github.com/castrowithcee/qatlas-host/internal/diagnose"
 	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
@@ -24,7 +22,7 @@ type diagnoseMsg struct {
 // startDiagnose collects the package off the event loop. A second press while it runs only says so.
 func (m *Model) startDiagnose() tea.Cmd {
 	if m.diagnosing {
-		m.result = m.text.Lookup(textDiagBusy)
+		m.info(m.text.Lookup(textDiagBusy))
 		return nil
 	}
 	m.diagnosing = true
@@ -46,10 +44,11 @@ func (m *Model) applyDiagnose(msg diagnoseMsg) {
 	m.diagnosing = false
 	switch {
 	case msg.err != nil:
-		m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(textDiagFailed, msg.err.Error()))
+		m.warnAs("diagnose", m.text.Lookup(textDiagFailed, msg.err.Error()))
 	case msg.problems > 0:
-		m.result = m.text.Lookup(textDiagPartial, msg.path, msg.problems)
+		m.warnAs("diagnose", m.text.Lookup(textDiagPartial, msg.path, msg.problems))
 	default:
-		m.result = m.text.Lookup(textDiagSaved, msg.path)
+		m.msgs.Settle("diagnose")
+		m.done(m.text.Lookup(textDiagSaved, msg.path))
 	}
 }

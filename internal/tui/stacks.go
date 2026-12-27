@@ -23,6 +23,8 @@ type snapshot struct {
 	// changes counts the uncommitted changes of each stack folder by engine and path; a folder whose changes
 	// could not be read is missing.
 	changes map[stackRef]int
+	// limits are the limits for new stacks by engine, of the services that hold some back.
+	limits map[string]control.StackLimits
 	// noRepo is set when no stacks repository is bound; check and updates are not asked then.
 	noRepo  bool
 	check   control.StacksCheckResult
@@ -59,6 +61,7 @@ func fetch(ctx context.Context, b Backend) refreshMsg {
 	// The list of engines only widens what the interface shows; the lists name their engines themselves.
 	msg.snap.engines, _ = b.Engines(ctx)
 	msg.snap.changes = readFolderChanges(ctx, b, msg.snap.status.Engine.Sources)
+	msg.snap.limits = readHeldLimits(ctx, b, msg.snap)
 	var remote *control.Error
 	msg.snap.stacks, err = b.Stacks(ctx)
 	if errors.As(err, &remote) && remote.Code == control.CodeNoRepo {
@@ -98,6 +101,7 @@ const (
 	stateRepairHalted
 	statePaused
 	stateStopped
+	stateStoppedOutside
 	stateRemoved
 	stateUnreadable
 	stateRollbackPause
@@ -140,7 +144,9 @@ type stackRow struct {
 	state         stackState
 	// observeUntil is the end of the running observation; set with stateObserving only.
 	observeUntil time.Time
-	// lastResult is the result of the last finished run, lastAt its start; zero when only the status knew it.
+	// outside is set while containers of the stack are stopped or removed outside qhost.
+	outside *control.OutsideStopInfo
+	// lastResult is the result of the last finished run, lastAt its start; zero when nothing names it.
 	lastResult string
 	lastAt     time.Time
 	errors     int
@@ -191,14 +197,15 @@ func buildRows(s snapshot) []stackRow {
 			paths[stackRef{si.Engine, si.Source}] = si.SourceDir
 		}
 	}
+	stands := primaries(s.status.Engine.Stacks)
 	for i, st := range s.status.Engine.Stacks {
 		r := row(st.Engine, st.Name)
 		k := stackRef{st.Engine, st.Name}
 		// Another source's entry of the name, such as one blocked by name-collision, adds only its findings.
-		if primary(s.status.Engine.Stacks, i) {
+		if stands[i] {
 			source[k] = st.Source
 			r.setState(st)
-			r.lastResult = st.LastRun
+			r.lastResult, r.lastAt = st.LastRun, st.LastRunAt
 		}
 		r.addStatusFindings(st.Findings)
 	}
@@ -238,17 +245,7 @@ func buildRows(s snapshot) []stackRow {
 		}
 		applyUpdates(r, su)
 	}
-	seen := map[stackRef]bool{}
-	for _, run := range s.runs.Runs {
-		k := stackRef{run.Engine, run.Stack}
-		if run.Result == "" || seen[k] {
-			continue
-		}
-		seen[k] = true
-		if r, ok := byName[k]; ok {
-			r.lastResult, r.lastAt = run.Result, run.Started
-		}
-	}
+	takeLastRuns(byName, s.runs.Runs)
 	rows := make([]stackRow, 0, len(byName))
 	for k, r := range byName {
 		src := source[k]
@@ -264,6 +261,21 @@ func buildRows(s snapshot) []stackRow {
 	return rows
 }
 
+// takeLastRuns gives each row the result and the start of its last finished run; runs has the newest first.
+func takeLastRuns(rows map[stackRef]*stackRow, runs []control.RunInfo) {
+	seen := map[stackRef]bool{}
+	for _, run := range runs {
+		k := stackRef{run.Engine, run.Stack}
+		if run.Result == "" || seen[k] {
+			continue
+		}
+		seen[k] = true
+		if r, ok := rows[k]; ok {
+			r.lastResult, r.lastAt = run.Result, run.Started
+		}
+	}
+}
+
 func stateOf(st control.StackStatus) stackState {
 	switch {
 	case st.ActiveRun != "" || st.Busy != "":
@@ -274,6 +286,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateRemoved
 	case st.Stopped != nil:
 		return stateStopped
+	case st.StoppedOutside.AsAWhole():
+		return stateStoppedOutside
 	case st.OperatorPause != nil:
 		return statePaused
 	case st.Pinned != nil:

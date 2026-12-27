@@ -48,7 +48,7 @@ func zeroed(b []byte) bool { return len(b) > 0 && bytes.Count(b, []byte{0}) == l
 // fsFileLeaks fails where the password shows on the screen, in a message or on a command line.
 func fsFileLeaks(t *testing.T, m *Model, f *fakeRoot, password string) {
 	t.Helper()
-	noLeak(t, m.render()+m.failure+m.result, password)
+	noLeak(t, m.render()+toldFailure(m)+toldResult(m), password)
 	for _, r := range f.reqs {
 		noLeak(t, strings.Join(r.Args, " "), password)
 	}
@@ -124,10 +124,22 @@ func TestSetupFileEachPasteNeedsItsOwnConfirmationAndListsWhatStaysOpen(t *testi
 		t.Fatalf("ran %q", got)
 	}
 	send(m, "esc")
-	lacks(t, "page", flat(m.render()), "Not done by the setup file", "Entry updates2 (unknown entry", "Parts of qhost: Platform > Areas")
+	lacks(t, "page", flat(m.render()), "Not done by the setup file", "Entry updates2 (unknown entry", "Parts of Qatlas Host: Settings > Areas")
 	pasteFile(t, m, data)
 	if m.modal == nil || len(applyActions(f)) != 2 {
 		t.Fatalf("a third file ran without a question: %q", applyActions(f))
+	}
+}
+
+func TestSetupFileReadTakesBackTheMessageOfTheFailedOne(t *testing.T) {
+	m, _ := setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: withAdmin(freshHost()), login: 22})
+	pasteFile(t, m, []byte("admin: ["))
+	if len(m.msgs.Inbox.Entries()) != 1 {
+		t.Fatalf("the failed reading left %v", m.msgs.Inbox.Entries())
+	}
+	pasteFile(t, m, setupFile(t, fileAdminNo, fileSSH))
+	if left := m.msgs.Inbox.Entries(); len(left) != 0 || m.modal == nil {
+		t.Fatalf("the read file left %v:\n%s", left, m.render())
 	}
 }
 
@@ -199,7 +211,7 @@ func TestSetupFileRunsItsRecipesInOrderBeforeThePorts(t *testing.T) {
 	st.Recipes = map[string]recipe.Detection{"tmux": {Status: recipe.Foreign}}
 	m, f := setupModel(t, i18n.English, wideWidth, 120, 1001, &fakeSetup{st: st, login: 24680})
 	pasteFile(t, m, setupFile(t, "firewall:\n  ports: [{port: 443, reason: web}]", "recipes: [traefik, tmux, docker]"))
-	lacks(t, "overview", flat(m.render()), "- recipes: runs", "1. Install docker?", "2. Hand tmux to qhost?", "3. Install traefik?",
+	lacks(t, "overview", flat(m.render()), "- recipes: runs", "1. Install docker?", "2. Hand tmux to Qatlas Host?", "3. Install traefik?",
 		"This host has no deploy service yet", "4. Open port 443")
 	send(m, "y")
 	want := []string{"recipe.install docker", "recipe.take-over tmux", "recipe.install traefik --enable-deploy", "firewall.open 443 tcp web"}
@@ -255,7 +267,7 @@ func TestSetupFromAShippedProfileIsOfferedOnlyOnceAnAdministratorExists(t *testi
 		t.Fatalf("a profile is offered without an administrator:\n%s", m.render())
 	}
 	m, _ = setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: openBasics(securedHost(22))})
-	lacks(t, "page", flat(m.render()), "P shipped profile")
+	lacks(t, "page", shown(m), "shipped profile")
 }
 
 func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(t *testing.T) {
@@ -265,15 +277,15 @@ func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(
 	if m.set.form == nil || m.set.form.kind != formFsProfile {
 		t.Fatalf("no form for the profiles:\n%s", m.render())
 	}
-	lacks(t, "form", flat(m.render()), "Setup from a profile of qhost", "Base", "Role")
+	lacks(t, "form", flat(m.render()), "Setup from a profile of Qatlas Host", "Base", "Role")
 	// The base is preselected, and the first step of the role is Traefik.
-	send(m, "tab", "right")
+	send(m, "tab", "pick:next")
 	if form := flat(m.render()); !strings.Contains(form, "Role Web host with Docker and Traefik") {
 		t.Fatalf("the first step of the role is not Traefik:\n%s", form)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	screen := flat(m.render())
-	lacks(t, "overview", screen, "Setup from a profile of qhost", "Set up the host from the profiles?", "What the profiles ask for:",
+	lacks(t, "overview", screen, "Setup from a profile of Qatlas Host", "Set up the host from the profiles?", "What the profiles ask for:",
 		"- firewall: runs", "- recipes: runs", "Turn on the firewall")
 	fsHasNot(t, "overview", screen, "the setup file", "the file", "Setup from a file", "Give the file")
 	// The firewall waits for a confirmation from a new login: the page says to choose the profiles again.

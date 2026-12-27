@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ back to before update • service log • all stacks • log • search • stack detail • menu • reload • back • actions • help 
   Runs of demo-stack only. f shows all stacks.                                                                          
   STACK       STARTED      RESULT     TRIGGER  DURATION  RUN                        TAG                                 
   ─────────────────────────────────────────────────────────────────────────────────────                                 
@@ -10,5 +11,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ B back to before update ] [ l service log ] [ f all stacks ] [ enter log ] [ / search ] [ a stack detail ] [ m menu ] 
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                         ↑/↓ choose  1/2
+                                                                                                                        

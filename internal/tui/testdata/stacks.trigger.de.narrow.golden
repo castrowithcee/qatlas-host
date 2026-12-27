@@ -1,7 +1,8 @@
-◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ deploy • update • pause • Registries prüfen • Alle prüfen     Aktionen • Hilfe 
           STACK            VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE        
           ──────────────────────────────────────────────────────────────────    
   ▾ [ ] ■ /srv/stacks (0)  Klon                                  -              
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] 
-[ enter Details ] [ / Suchen ] [ space markieren ] [ ? Hilfe ] [ k Aktionen ]   
+                                                                                

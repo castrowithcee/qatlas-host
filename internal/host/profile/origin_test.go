@@ -35,7 +35,7 @@ func TestOriginRefusesAnUnknownFormatAndDamage(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, LayerBase.OriginFile())
 	for doc, format := range map[string]bool{
-		`{"schema":2,"path":"a.yaml","more":1}`:                  true,
+		`{"schema":3,"path":"a.yaml","more":1}`:                  true,
 		`{"path":"a.yaml"}`:                                      true,
 		`not json`:                                               false,
 		`{"schema":1,"path":"../a.yaml","commit":"x"}`:           false,

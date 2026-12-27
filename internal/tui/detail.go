@@ -175,6 +175,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	lines = append(lines, m.summaryLines(r, width)...)
 	lines = append(lines, "")
 	lines = append(lines, m.stoppedSection(r, width)...)
+	lines = append(lines, m.stoppedOutsideSection(r, width)...)
 	lines = append(lines, m.findingSections(r, width)...)
 	section := func(key kittui.TextID, build func(width int) []string) {
 		lines = append(lines, m.framed(m.text.Lookup(key), "", width, 0, build)...)
@@ -314,7 +315,9 @@ type versionItem struct {
 // versionItems reads the variables from the stored update detection, and from the working copy when the stack
 // was never checked.
 func (m *Model) versionItems(engine, stack string) (items []versionItem, checkErr string) {
-	for _, su := range m.snap.updates.Stacks {
+	// By index: the preview of an update asks for every stack it names, and there may be a thousand.
+	for i := range m.snap.updates.Stacks {
+		su := &m.snap.updates.Stacks[i]
 		if su.Name != stack || !inEngine(su.Engine, engine) {
 			continue
 		}
@@ -329,7 +332,8 @@ func (m *Model) versionItems(engine, stack string) (items []versionItem, checkEr
 			return items, checkErr
 		}
 	}
-	for _, si := range m.snap.stacks.Stacks {
+	for i := range m.snap.stacks.Stacks {
+		si := &m.snap.stacks.Stacks[i]
 		if si.Name != stack || si.Collision != "" || !inEngine(si.Engine, engine) {
 			continue
 		}
@@ -501,6 +505,9 @@ func (m *Model) runLines(engine, stack string, width int) []string {
 		if r.stack == stack && inEngine(r.engine, engine) {
 			mine = append(mine, r)
 		}
+	}
+	if len(mine) == 0 && m.runsPending(engine, stack) {
+		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textDetailLoading), width)}
 	}
 	if len(mine) == 0 {
 		return m.wrapped(detailIndent, kittui.StyleHint, m.text.Lookup(textRunsEmpty), width)

@@ -25,7 +25,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"variable shows once, as VAR=a (web) / b (worker) when services give it different values. A\n" +
 			"stack that cannot be read shows its problem and does not hide the others. The column findings counts the\n" +
 			"errors and warnings of 'qhost stack check' for the stack, as the TUI counts them, without the findings of the engine; the column not_updated counts the images an update leaves alone ('qhost stack check <stack>' lists them), and the column patches the ones with a fixed tag that have a patch of the same release line available, or a newer image under their floating or incomplete tag, which qhost only reports. Run it\n" +
-			"after 'qhost repo set'; it reads the working copy as it is and does not fetch. It runs without sudo for an administrator in the group qhost.\n\n" + wrapHelp(overviewEngineNote),
+			"after 'qhost repo set'; it reads the working copy as it is and does not fetch. New stacks that a limit holds back are not listed; a note on standard error names them per source (see 'qhost stack held'). It runs without sudo for an administrator in the group qhost.\n\n" + wrapHelp(overviewEngineNote),
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			replies, err := askOverview[control.StacksResult](c, state, control.StacksListCommand)
@@ -40,6 +40,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if rows == nil {
 				rows = []output.Row{}
 			}
+			noteHeld(c)
 			return output.Encode(c.OutOrStdout(), program.Format(),
 				output.Collection{Columns: []string{"stack", "engine", "source", "state", "update", "ceiling", "trigger", "interval", "versions", "promote_source", "promote_versions", "findings", "not_updated", "patches", "error"}, Rows: rows})
 		},
@@ -58,6 +59,8 @@ func stackRows(engine string, stacks []control.StackInfo, promoted map[engineSta
 		state := ""
 		if s.Stopped != nil {
 			state = "stopped since " + s.Stopped.Since.UTC().Format(time.RFC3339)
+		} else if o := s.StoppedOutside; o != nil {
+			state = outsideState(s.Name, o)
 		}
 		errText := s.Error
 		if s.Collision != "" {

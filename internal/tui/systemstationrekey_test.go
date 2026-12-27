@@ -66,14 +66,15 @@ func TestStationRekeyShowsTheReasonAndNextStepOfAFailure(t *testing.T) {
 func TestControlMarksAnOpenKeySwapInListAndView(t *testing.T) {
 	h := openSwapHosts()
 	m := controlModel(t, i18n.English, h, wideWidth, 48)
-	screen := flat(m.render())
+	screen := shown(m)
 	for _, want := range []string{"Key swap", "open", "Key swap open: a host still accepts only an older key"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the list lacks %q:\n%s", want, screen)
 		}
 	}
 	send(m, "enter")
-	screen = flat(m.render())
+	tall(m)
+	screen = shown(m)
 	if !strings.Contains(screen, "It is moved at its next contact while the purpose") {
 		t.Fatalf("the view lacks the note:\n%s", screen)
 	}

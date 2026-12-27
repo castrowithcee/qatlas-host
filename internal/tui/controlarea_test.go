@@ -30,6 +30,8 @@ type fakeHosts struct {
 	lists      int
 	proposed   []control.ControlProposeArgs
 	withdrawn  []control.ControlWithdrawArgs
+	moves      fakeMoves
+	profiles   fakeProfiles
 }
 
 func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.HostsResult, error) {
@@ -108,7 +110,7 @@ func TestControlAreaAppearsOnlyWithTheAreaOn(t *testing.T) {
 	got := areaIDs(m)
 	i := slices.Index(got, areaControl)
 	if i < 0 || got[i-1] != areaDeployment || got[i+1] != areaPlatform {
-		t.Fatalf("areas %v: Control belongs between Deployment and Platform", got)
+		t.Fatalf("areas %v: Control belongs between Deployment and Settings", got)
 	}
 	contains(t, m, "Control")
 	m.ctl.areaSrc = func() bool { return false }
@@ -176,7 +178,7 @@ func TestControlEmptyListSaysHowToPair(t *testing.T) {
 	m := controlModel(t, i18n.English, h, wideWidth, 20)
 	contains(t, m, "No host is coupled", "Host > Control stations")
 	m = controlModel(t, i18n.German, h, wideWidth, 20)
-	contains(t, m, "Keine Hosts", "Host > Leitstellen")
+	contains(t, m, "kein Host gekoppelt", "Host > Leitstellen")
 }
 
 func TestControlHostServiceNotReachable(t *testing.T) {
@@ -230,7 +232,7 @@ func TestControlHostViewNamesCauseAndNextStep(t *testing.T) {
 		"host-key":       "Nothing was sent",
 		"rejected":       "removed the access of this control station",
 		"no-connection":  "firewall",
-		"invalid-answer": "another version of qhost",
+		"invalid-answer": "another version of Qatlas Host",
 		"timeout":        "did not answer in time",
 		"strange":        "does not know: strange",
 	}

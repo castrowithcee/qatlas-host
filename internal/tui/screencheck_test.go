@@ -9,13 +9,14 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-
 	"github.com/castrowithcee/qatlas-kit/exteditor"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/tuitest"
 
 	"github.com/castrowithcee/qatlas-host/internal/datadir"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
 
 // screenCase opens one screen of the interface on invented data. The screens of tuitest.Check run at the same time
@@ -45,6 +46,7 @@ func screenCases() []screenCase {
 	cases = append(cases, actionDialogCases()...)
 	cases = append(cases, changeDialogCases()...)
 	cases = append(cases, stackDialogCases()...)
+	cases = append(cases, heldCases()...)
 	cases = append(cases, systemDialogCases()...)
 	cases = append(cases, hostSettingDialogCases()...)
 	cases = append(cases, backupDialogCases()...)
@@ -58,13 +60,14 @@ func screenCases() []screenCase {
 	cases = append(cases, settingsDialogCases()...)
 	cases = append(cases, userDialogCases()...)
 	cases = append(cases, groupDialogCases()...)
+	cases = append(cases, offerDialogCases()...)
 	cases = append(cases, hostDialogCases()...)
 	cases = append(cases, watchDialogCases()...)
 	cases = append(cases, proposalDialogCases()...)
 	cases = append(cases, handoverDialogCases()...)
 	cases = append(cases, vpnDialogCases()...)
 	cases = append(cases, rolloutDialogCases()...)
-	return withRestoreOffer(cases)
+	return withRoutePage(withRestoreOffer(append(cases, screenCase{id: tuiparts.MessagesScreen, window: true, open: pressKeys("!")})))
 }
 
 // openPlace leads the model to the area or the sub-tab the screen ID of a page names.
@@ -196,6 +199,8 @@ func (m *Model) shownHints() []kittui.Hint {
 		return m.cmdline.Hints()
 	case m.helpOpen:
 		return m.helpPart().Hints()
+	case m.msgs.window != nil:
+		return m.msgs.window.Hints()
 	case m.modal != nil && !m.modal.sheet():
 		return m.modal.dialog.Hints()
 	}
@@ -214,6 +219,8 @@ func screenRunSetup(t *testing.T) {
 	profiles := profilesDir
 	noProfiles := t.TempDir()
 	profilesDir = func() string { return noProfiles }
+	operator := profileOperator
+	profileOperator = func() (userfile.Person, error) { return userfile.Person{Home: "/home/demo"}, nil }
 	newKey := newBackupKey
 	newBackupKey = func() (string, error) { return placeholderBackupKey, nil }
 	screenArchive = testArchive(t, "etc/hosts", "srv/app/a")
@@ -224,6 +231,7 @@ func screenRunSetup(t *testing.T) {
 	newFilePassword = func() (string, error) { return fsFilePassword, nil }
 	t.Cleanup(func() {
 		saveLogFile, profilesDir, newBackupKey, newFilePassword, newStackPassphrase = saveLog, profiles, newKey, password, passphrase
+		profileOperator = operator
 	})
 }
 

@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ change port • skip • setup file • shipped profile • menu • reload • quit • back                         actions • help 
 ╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator with SSH key: demo-admin                                                                               │
 │ Login with the key tested: done                                                                                      │
@@ -11,7 +12,7 @@
 │ Firewall: not offered on this system                                                                                 │
 │ Automatic security updates: not offered on this system                                                               │
 │ Blocking of failed logins: not offered on this system                                                                │
-│ Parts of qhost: chosen                                                                                               │
+│ Parts of Qatlas Host: chosen                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Next step                                                                                                             
@@ -20,13 +21,12 @@
                                                                                                                         
   Optional: move SSH from port 22 to another port, which keeps away bots that try port 22 only.                         
                                                                                                                         
-  A firewall of your provider, for example in its web panel, is outside this host, and qhost can neither see nor change 
-  it: open the new port there too before you log in on it, or the login fails and the change is taken back at its       
+  A firewall of your provider, for example in its web panel, is outside this host, and Qatlas Host can neither see nor  
+  change it: open the new port there too before you log in on it, or the login fails and the change is taken back at its
   deadline.                                                                                                             
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter change port ] [ s skip ] [ p setup file ] [ P shipped profile ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]   
-[ k actions ]                                                                                                 ↑/↓ choose
+                                                                                                                        

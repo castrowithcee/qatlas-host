@@ -22,14 +22,14 @@ func listClickModel(t *testing.T, b *fakeBackend, to ...string) *Model {
 // addTagFilterByClick adds one entry to the open editor: the add hint opens the entry form, save takes it.
 func addTagFilterByClick(t *testing.T, m *Model, pattern string) {
 	t.Helper()
-	clickOn(t, m, "[ n add ]")
+	clickOn(t, m, " add ")
 	if m.set.form.editor.entry == nil {
 		t.Fatal("a click on add did not open the entry")
 	}
 	send(m, "down")
 	send(m, typed(pattern)...)
 	n := len(m.set.form.editor.entries)
-	clickOn(t, m, "F2 save")
+	clickOn(t, m, "[ apply ]")
 	if m.set.form.editor.entry != nil || len(m.set.form.editor.entries) != n+1 {
 		t.Fatal("a click on save did not add the entry")
 	}
@@ -55,26 +55,26 @@ func TestAClickOnTheTagFiltersOpensTheEditorAndSavesAfterConfirmation(t *testing
 		t.Fatal("clicks on the entry did not open it")
 	}
 	send(m, "down", "backspace", "3")
-	clickOn(t, m, "F2 save")
-	contains(t, m, "APP_VERSION  ^3", "e edit")
+	clickOn(t, m, "[ apply ]")
+	contains(t, m, "APP_VERSION  ^3", "edit")
 	// Change by the edit hint.
-	clickOn(t, m, "e edit")
+	clickOn(t, m, "edit")
 	if m.set.form.editor.entry == nil {
 		t.Fatal("a click on edit did not open the entry")
 	}
 	send(m, "down", "backspace", "4")
-	clickOn(t, m, "F2 save")
-	contains(t, m, "APP_VERSION  ^4", "e edit")
+	clickOn(t, m, "[ apply ]")
+	contains(t, m, "APP_VERSION  ^4", "edit")
 	// Discarding an entry form by click keeps the entry as it was.
-	clickOn(t, m, "e edit")
+	clickOn(t, m, "edit")
 	send(m, "down", "backspace")
-	clickOn(t, m, "esc discard")
-	contains(t, m, "APP_VERSION  ^4", "e edit")
+	clickOn(t, m, "[ discard ]")
+	contains(t, m, "APP_VERSION  ^4", "edit")
 	// Remove.
-	clickOn(t, m, "d remove")
+	clickOn(t, m, "remove")
 	contains(t, m, "No tag filters")
 	addTagFilterByClick(t, m, "^5")
-	clickOn(t, m, "esc done")
+	clickOn(t, m, " done ")
 	contains(t, m, "APP_VERSION → ^5")
 	clickOn(t, m, saveButton)
 	if m.modal == nil {

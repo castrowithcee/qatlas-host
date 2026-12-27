@@ -1,8 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -14,11 +15,10 @@
 │   1.4.2 -> 1.5.0  update available                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No containers of this stack. Deploying it creates them.                                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
-│   source example/app                                                                                                 │
-Backup 20261023T031000Z-4567cdef restored for the stack demo-stack.                                                     
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
-[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+│ No containers of this stack. Deploying it creates them.                      ╭──────────────────────────────────────╮│
+╰──────────────────────────────────────────────────────────────────────────────│ ✓ Backup 20261023T031000Z-4567cdef   │╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────│   restored for the stack demo-stack. │╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
+│   source example/app                                                         ╰──────────────────────────────────────╯│
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/66

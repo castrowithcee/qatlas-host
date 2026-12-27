@@ -71,7 +71,7 @@ func RegisterBackupRunActions(r *Registry, h BackupHost) error {
 			}
 			return h.planBackupRemove(args[0])
 		}},
-		{ID: ActionBackupAdopt, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: h.planAdopt, Inverse: h.inverseAdopt},
+		{ID: ActionBackupAdopt, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: h.planAdopt, Inverse: h.inverseAdopt, CutOff: cutOff(h.cutOffAdopt)},
 	} {
 		if err := r.Register(d); err != nil {
 			return err

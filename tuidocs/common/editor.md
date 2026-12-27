@@ -14,4 +14,4 @@ Editing a file in the file browser hands the terminal to an external editor on a
 
 After a passing check the change goes on as a question with the exact sudo command.
 
-A save in the file browser of a stack folder commits nothing: the message line says it is not committed yet and names {commit}, which commits the folder after a question.
+A save in the file browser of a stack folder commits nothing: a notice says it is not committed yet and names {commit}, which commits the folder after a question.

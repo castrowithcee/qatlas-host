@@ -1,19 +1,20 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Tag filters                                                                                                           
                                                                                                                         
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Variable │ APP_VERSION                                                                                             ▾ │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Pattern  │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                                                  │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-           ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Template ║ choose to fill the pattern                                                                              ▾ ║
-           ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Variable │ APP_VERSION                                                                                            ▾ │ 
+           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Pattern  │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                                                 │ 
+           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Template ║ choose to fill the pattern                                                                             ▾ ║ 
+           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
            fills the pattern, which you can edit afterwards                                                             
                                                                                                                         
                                                                                                                         
@@ -33,8 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 apply ]  [ esc discard ]                                                                                           
+                                                                                                 [ discard ]  [ apply ] 
                                                                                                                         
   Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more                                                          
-  qhost would choose: 1.5.0                                                                                             
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+  Qatlas Host would choose: 1.5.0                                                                                       

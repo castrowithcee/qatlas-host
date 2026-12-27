@@ -53,7 +53,7 @@ func (m *Model) fsRun() tea.Cmd {
 	ask, refusal := m.fsAsk(acts)
 	if refusal != "" {
 		ask.wipe()
-		m.failure = m.text.Lookup(kittui.TextError, refusal)
+		m.fail(refusal)
 		return nil
 	}
 	m.askHost(ask, nil)
@@ -129,7 +129,7 @@ func (m *Model) fsAdminForm() tea.Cmd {
 	if s.src.RootKeys != nil {
 		keys, err := s.src.RootKeys()
 		if err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 		}
 		s.keys = keys
 	}
@@ -289,7 +289,7 @@ func (m *Model) askFsConfirm(id, question, then string) tea.Cmd {
 				if err != nil {
 					m.hostFailed(out, err, true)
 				} else {
-					m.result = t.Lookup(textRevertDone)
+					m.done(t.Lookup(textRevertDone))
 				}
 				return tea.Batch(m.readRevert(), m.readFirstSetup())
 			})

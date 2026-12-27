@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                   
   SEVERITY  SUBJECT                     AREA            REPAIR                  
-  ────────────────────────────────────────────────────────────────              
-> ✗ error   unit of the deploy service  deploy service  needs root              
-  ✓ ok  ╔═ Repair ═════════════════════════════════════════════════════╗        
-        ║ ⚠ Repair unit of the deploy service?                         ║        
-╭─ unit ║                                                              ║error ─╮
-│ ID: de║ These changes are made with root rights, then the check runs ║       │
-│ Area: ║ again.                                                       ║       │
-│ Cause:║ Write the unit of this release.                              ║       │
-│ Next s║ - write /etc/systemd/system/qhost-deploy.service             ║       │
-│ Repair║                                                              ║       │
-│   - wr║ [ Repair ]  [ Cancel ]                                       ║       │
-│ The re║ y Repair  n/esc Cancel                                       ║       │
-│       ╚══════════════════════════════════════════════════════════════╝       │
+  ──────╔═ Repair ═════════════════════════════════════════════════ × ═╗        
+> ✗ erro║ ⚠ Repair unit of the deploy service?                         ║        
+  ✓ ok  ║                                                              ║        
+        ║ These changes are made with root rights, then the check runs ║        
+╭─ unit ║ again.                                                       ║error ─╮
+│ ID: de║ Write the unit of this release.                              ║       │
+│ Area: ║ - write /etc/systemd/system/qhost-deploy.service             ║       │
+│ Cause:║                                                              ║       │
+│ Next s║                                       [ Cancel ]  [!Repair ] ║       │
+│ Repair╚══════════════════════════════════════════════════════════════╝       │
+│   - write /etc/systemd/system/qhost-deploy.service                           │
+│ The repair needs root.                                                       │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ y Repair ] [ n/esc Cancel ] [ ? help ] [ k actions ]                          

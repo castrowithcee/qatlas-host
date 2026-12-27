@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Bearbeiten • verwerfen                                        Aktionen • Hilfe 
   Compose-Dateien eines Stacks                                                  
                                                                                 
   Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung      
   bleiben unverändert.                                                          
                                                                                 
-          ╔════════════════════════════════════════════════════════════════════╗
-> Dateien ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, c… ║
-          ╚════════════════════════════════════════════════════════════════════╝
-          in Merge-Reihenfolge, relativ zum Stack-Ordner; leer nutzt die        
-          Dateien, die Compose selbst findet                                    
-          [!] Ein Stack hat höchstens 16 Compose-Dateien. - Korrigiere das Feld.
+           ╔══════════════════════════════════════════════════════════════════╗ 
+ > Dateien ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml,… ║ 
+           ╚══════════════════════════════════════════════════════════════════╝ 
+           in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die       
+           Dateien, die Compose selbst findet                                   
+           [!] Ein Stack hat höchstens 16 Compose-Dateien. Korrigiere das Feld. 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Bearbeiten ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]             
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                
+                                                   [ Verwerfen ]  [ speichern ] 

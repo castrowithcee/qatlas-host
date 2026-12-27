@@ -90,10 +90,10 @@ func folderEnglish() map[kittui.TextID]string {
 		textHintFolderOwner:   "The user the folder belongs to.",
 		textHintFolderGroup:   "The group whose members get the rights of the group.",
 		textHintFolderLevel:   "nothing, read, or read and write.",
-		textHintFolderBelow:   "Yes changes every file and folder inside it too; their number is shown before anything runs.",
+		textHintFolderBelow:   "Yes changes every file and folder inside it too. Their number is shown before anything runs.",
 
-		textAskFolder:         "Change %s: owner %s, group %s; the owner may %s, the group %s, everyone else %s.",
-		textAskFolderBelow:    "Change %s and everything below it: owner %s, group %s; the owner may %s, the group %s, everyone else %s.",
+		textAskFolder:         "Change %s: owner %s, group %s. The owner may %s, the group %s, everyone else %s.",
+		textAskFolderBelow:    "Change %s and everything below it: owner %s, group %s. The owner may %s, the group %s, everyone else %s.",
 		textFolderCount:       "%d entries change: the folder and everything below it.",
 		textFolderCountOne:    "1 entry changes: the folder itself, nothing lies below it.",
 		textRiskFolderSystem:  "This is a system path: wrong owners or permissions here can stop services and block logins on this host.",

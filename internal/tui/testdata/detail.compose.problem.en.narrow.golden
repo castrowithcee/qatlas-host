@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   Backup   ▸Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ edit • discard                                                  actions • help 
   Compose files of a stack                                                      
                                                                                 
   Compose files of the stack demo-stack. Update rules, backup and check stay as 
   they are.                                                                     
                                                                                 
-        ╔══════════════════════════════════════════════════════════════════════╗
-> Files ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, com… ║
-        ╚══════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder; empty uses the files      
-        Compose finds itself                                                    
-        [!] A stack has at most 16 compose files. - Correct the field.          
+         ╔════════════════════════════════════════════════════════════════════╗ 
+ > Files ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, c… ║ 
+         ╚════════════════════════════════════════════════════════════════════╝ 
+         in merge order, relative to the stack folder. Empty uses the files     
+         Compose finds itself                                                   
+         [!] A stack has at most 16 compose files. Correct the field.           
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ enter edit ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]             
+                                                          [ discard ]  [ save ] 

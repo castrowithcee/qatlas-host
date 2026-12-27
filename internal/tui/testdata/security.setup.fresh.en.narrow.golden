@@ -1,7 +1,8 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   Overview Host[Security]Backups Monitoring Software +3›
   Assessment SSH Firewall Unusual activity(First setup) 
 ────────────────────────────────────────────────────────
+ create administrator • back             actions • help 
 ╭─ First setup ────────────────────────────────────────╮
 │ Administrator with SSH key: open                     │
 │ Login with the key tested: open                      │
@@ -14,19 +15,18 @@
                                                         
   Create the administrator you work as from now on: a   
   user with sudo, a password and your SSH key. Leave the
-  password empty and qhost makes a random one, which it 
-  shows once.                                           
+  password empty and Qatlas Host makes a random one,    
+  which it shows once.                                  
                                                         
   Afterwards you log in as this user with your key in a 
   new session to test it.                               
                                                         
-  Or press p and paste a setup file: qhost checks it,   
-  shows what it does and runs all of it after one       
+  Or press p and paste a setup file: Qatlas Host checks 
+  it, shows what it does and runs all of it after one   
   confirmation, as far as this login can.               
                                                         
                                                         
                                                         
                                                         
                                                         
-[ enter create administrator ] [ p setup file ]         
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

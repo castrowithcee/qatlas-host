@@ -36,17 +36,17 @@ func lastTail(t *testing.T, f *fakeRoot, n int) []string {
 func TestGroupCreateChecksTheNameAndRunsTheAction(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toGroup(t, m, "media")
-	send(m, seq(keys("n"), typed("media"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("media"), keys("ctrl+s"))...)
 	if m.modal != nil || !strings.Contains(m.render(), "This group exists already.") {
 		t.Fatalf("a taken name was not refused:\n%s", m.render())
 	}
 	send(m, "esc", "y")
-	send(m, seq(keys("n"), typed("Crew"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("Crew"), keys("ctrl+s"))...)
 	if m.modal != nil || !strings.Contains(m.render(), "Enter a name of lower-case letters") {
 		t.Fatalf("a bad name was not refused:\n%s", m.render())
 	}
 	send(m, "esc", "y")
-	send(m, seq(keys("n"), typed("crew"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("crew"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); !strings.Contains(screen, "Create the group crew.") || !strings.Contains(screen, "groupadd") {
 		t.Fatalf("the question:\n%s", screen)
 	}
@@ -65,7 +65,7 @@ func TestGroupMembersAddsAndRemovesSeveralAtOnce(t *testing.T) {
 		t.Fatalf("no members form:\n%s", m.render())
 	}
 	// Add offers ada, ben, daemon, nobody and root; Remove offers cleo.
-	send(m, "space", "right", "space", "down", "space", "f2")
+	send(m, "space", "right", "space", "down", "space", "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Add ada, ben to the group media.", "Remove cleo from the", "gpasswd -a ada media", "gpasswd -d cleo media"} {
 		if !strings.Contains(screen, want) {
@@ -84,7 +84,7 @@ func TestGroupMembersAddsAndRemovesSeveralAtOnce(t *testing.T) {
 func TestGroupMembersNeedsATick(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toGroup(t, m, "media")
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	if m.modal != nil || !strings.Contains(m.render(), "Tick at least one user.") || len(f.reqs) != 0 {
 		t.Fatalf("an empty change was not refused:\n%s", m.render())
 	}
@@ -96,9 +96,9 @@ func TestSudoMembersFollowTheAdminRules(t *testing.T) {
 	toGroup(t, m, "sudo")
 	send(m, "e")
 	// Add offers cleo, daemon, nobody and root; Remove offers ada and ben.
-	send(m, "down", "right", "space", "f2")
+	send(m, "down", "right", "space", "ctrl+s")
 	screen := flat(m.render())
-	if !strings.Contains(screen, "Administrators gain or lose access to qhost") || !strings.Contains(screen, "gpasswd -d ben sudo") ||
+	if !strings.Contains(screen, "Administrators gain or lose access to Qatlas Host") || !strings.Contains(screen, "gpasswd -d ben sudo") ||
 		strings.Contains(screen, "gpasswd -d ben qhost") {
 		t.Fatalf("the question:\n%s", screen)
 	}
@@ -108,7 +108,7 @@ func TestSudoMembersFollowTheAdminRules(t *testing.T) {
 	}
 	send(m, "esc")
 	toGroup(t, m, "sudo")
-	send(m, "e", "down", "space", "f2")
+	send(m, "e", "down", "space", "ctrl+s")
 	if m.modal != nil || !strings.Contains(m.render(), "You cannot take administrator rights from yourself.") {
 		t.Fatalf("taking sudo from oneself was offered:\n%s", m.render())
 	}
@@ -117,7 +117,7 @@ func TestSudoMembersFollowTheAdminRules(t *testing.T) {
 func TestSystemGroupMembersAskInRed(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toGroup(t, m, "docker")
-	send(m, "e", "space", "f2")
+	send(m, "e", "space", "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"Members of the group docker use Docker", "Packages or services may depend on a system group"} {
 		if !strings.Contains(screen, want) {
@@ -133,9 +133,9 @@ func TestGroupRenameAsksInRedAndNamesTheConsequence(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formGroupRename || !strings.Contains(m.render(), "Rename media") {
 		t.Fatalf("no rename form:\n%s", m.render())
 	}
-	send(m, seq(typed("studio"), keys("f2"))...)
+	send(m, seq(typed("studio"), keys("ctrl+s"))...)
 	screen := flat(m.render())
-	for _, want := range []string{"Rename the group media to studio.", "groupmod -n studio media", "they stop working until they are"} {
+	for _, want := range []string{"Rename the group media to studio.", "groupmod -n studio media", "They stop working until they are"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the question lacks %q:\n%s", want, screen)
 		}
@@ -155,7 +155,7 @@ func TestProtectedAndPrimaryGroupsAreLeftAlone(t *testing.T) {
 	} {
 		toGroup(t, m, tt.group)
 		send(m, tt.key)
-		if m.modal != nil || m.set.form != nil || !strings.Contains(m.render(), tt.want) {
+		if m.modal != nil || m.set.form != nil || !strings.Contains(shown(m), tt.want) {
 			t.Errorf("%s on %s: want %q:\n%s", tt.key, tt.group, tt.want, m.render())
 		}
 	}
@@ -193,7 +193,7 @@ func TestUserLeavesSeveralGroupsAtOnce(t *testing.T) {
 	m.fillSystem()
 	toUser(t, m, "ben")
 	pickChangeRow(t, m, chgRemoveGroups)
-	send(m, "space", "right", "space", "f2", "y")
+	send(m, "space", "right", "space", "ctrl+s", "y")
 	if got := lastTail(t, f, 4); !slices.Equal(got, []string{hostchange.ActionUserRemoveGroups, "ben", "backup-ops", "media"}) {
 		t.Fatalf("arguments %q", got)
 	}

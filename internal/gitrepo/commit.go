@@ -146,22 +146,31 @@ func (r *Repo) FileAt(ctx context.Context, commit, path string) ([]byte, error) 
 	if checkRepoPath(path) != nil || strings.Contains("/"+path+"/", "/.git/") {
 		return nil, errors.New("the path must be a clean path of a file in the working copy")
 	}
-	out, err := r.run(ctx, true, maxErrorText, "--literal-pathspecs", "ls-tree", "-z", commit, "--", path)
-	if err != nil {
-		return nil, fmt.Errorf("ls-tree failed: %w", err)
-	}
-	if out == "" {
-		return nil, nil
-	}
-	entry, name, _ := strings.Cut(strings.TrimSuffix(out, "\x00"), "\t")
-	mode, rest, _ := strings.Cut(entry, " ")
-	kind, blob, _ := strings.Cut(rest, " ")
-	if name != path || kind != "blob" || (mode != "100644" && mode != "100755") || !hexRe.MatchString(blob) {
-		return nil, fmt.Errorf("%s is not a regular file in the commit", path)
+	_, blob, err := r.entryAt(ctx, commit, path)
+	if err != nil || blob == "" {
+		return nil, err
 	}
 	text, err := r.run(ctx, true, maxStdout, "cat-file", "blob", blob)
 	if err != nil {
 		return nil, fmt.Errorf("cat-file failed: %w", err)
 	}
 	return []byte(text), nil
+}
+
+// entryAt returns the mode and the blob id of the regular file path in the commit, both empty when it has no such file.
+func (r *Repo) entryAt(ctx context.Context, commit, path string) (mode, blob string, err error) {
+	out, err := r.run(ctx, true, maxErrorText, "--literal-pathspecs", "ls-tree", "-z", commit, "--", path)
+	if err != nil {
+		return "", "", fmt.Errorf("ls-tree failed: %w", err)
+	}
+	if out == "" {
+		return "", "", nil
+	}
+	entry, name, _ := strings.Cut(strings.TrimSuffix(out, "\x00"), "\t")
+	mode, rest, _ := strings.Cut(entry, " ")
+	kind, blob, _ := strings.Cut(rest, " ")
+	if name != path || kind != "blob" || (mode != "100644" && mode != "100755") || !hexRe.MatchString(blob) {
+		return "", "", fmt.Errorf("%s is not a regular file in the commit", path)
+	}
+	return mode, blob, nil
 }

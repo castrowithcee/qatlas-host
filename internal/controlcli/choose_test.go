@@ -87,6 +87,7 @@ func TestTheChoiceBetweenTheHostServiceAndTheOwnStation(t *testing.T) {
 		{name: "another error reading the areas file", euid: 1000, service: true, onErr: errors.New("malformed"), dir: existing, command: "hosts", own: false},
 		{name: "the area is off, no own station", euid: 1000, service: true, dir: absent, command: "hosts", own: false},
 		{name: "the area is off, the first coupling", euid: 1000, service: true, dir: absent, command: "redeem", own: true},
+		{name: "the area is off, the text of a new device", euid: 1000, service: true, dir: absent, command: "device request", own: true},
 		{name: "the area is off, an own station exists", euid: 1000, service: true, dir: existing, command: "hosts", own: true},
 	} {
 		env := Env{Service: service, Dir: c.dir, Facts: Facts{Euid: func() int { return c.euid }, HasService: func() bool { return c.service },

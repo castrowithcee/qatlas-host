@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • weiter                                            Aktionen • Hilfe 
   ⚠ Den Stack shop für den Host host-b exportieren? Lies unten die ganze        
     Wirkung.                                                                    
                                                                                 
@@ -19,6 +20,5 @@
     handover: m-00000000000000000000000000000001                                
     stack:    shop                                                              
     station:  office leads the handover and carries the archive, which it cannot
-  read                                                                          
-    target:   host-b (the name the control station gives it; nothing proves it) 
-[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]          19/24
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/24

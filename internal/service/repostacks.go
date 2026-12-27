@@ -65,8 +65,8 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 		switch {
 		case st.Err != nil:
 			info.Error = printable(st.Err.Error())
-		case !blocked && s.stopped != nil:
-			info.Stopped = s.stopped(st.Name)
+		case !blocked:
+			info.Stopped, info.StoppedOutside = ref.src.stopMarks(st.Name)
 		}
 		res.Stacks = append(res.Stacks, info)
 	}
@@ -94,7 +94,12 @@ func (s *repoService) checkReports(ctx context.Context, name string) ([]sourcedR
 	}
 	bySource := map[*source][]stacks.Stack{}
 	var order []*source
-	for _, ref := range r.all {
+	refs := r.all
+	if name != "" {
+		// A stack held back can be checked before it is let in.
+		refs = slices.Concat(r.all, r.held)
+	}
+	for _, ref := range refs {
 		if name != "" && ref.st.Name != name {
 			continue
 		}
@@ -113,8 +118,12 @@ func (s *repoService) checkReports(ctx context.Context, name string) ([]sourcedR
 		if err != nil {
 			return nil, gitFailure(err)
 		}
+		git, err := checkGitOf(ctx, wc, bySource[src])
+		if err != nil {
+			return nil, gitFailure(err)
+		}
 		// Only the local mode has no remote a versioned secret could reach.
-		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.checkOptions(ctx, bySource[src])...)
+		reps, err := stackcheck.Check(ctx, bySource[src], git, !cfg.Local, s.checkOptions(ctx, bySource[src])...)
 		if err != nil {
 			return nil, gitFailure(err)
 		}

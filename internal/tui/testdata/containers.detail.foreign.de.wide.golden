@@ -1,16 +1,17 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Log • start • übernehmen • stop • restart • Menü • Neu laden • Beenden • Zurück                       Aktionen • Hilfe 
   legacy-blog-db-1                                                                                                      
                                                                                                                         
-  Gruppe                          fremdes Projekt legacy-blog                                                           
-  Zustand                         gestoppt (exited)                                                                     
-  Image                           example.invalid/db:15                                                                 
-  Laufzeit                        -                                                                                     
-  Neustarts                       0                                                                                     
-  Neustarts durch qhost (7 Tage)  -                                                                                     
-  Ordner                          /srv/demo-foreign                                                                     
+  Gruppe                                fremdes Projekt legacy-blog                                                     
+  Zustand                               gestoppt (exited)                                                               
+  Image                                 example.invalid/db:15                                                           
+  Laufzeit                              -                                                                               
+  Neustarts                             0                                                                               
+  Neustarts durch Qatlas Host (7 Tage)  -                                                                               
+  Ordner                                /srv/demo-foreign                                                               
                                                                                                                         
 ╭─ Compose-Dateien ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /srv/demo-foreign/compose.yaml                                                                                       │
@@ -36,5 +37,4 @@
 ╭─ Umgebungsvariablen (nur Namen) ─────────────────────────────────────────────────────────────────────────────────────╮
 │ keine                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ l Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ] [ ctrl+r restart ] [ m Menü ] [ R Neu laden ]          
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                    ↑/↓ Scrollen
+                                                                                                                        

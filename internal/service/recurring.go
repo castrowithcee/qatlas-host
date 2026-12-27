@@ -140,7 +140,7 @@ func (b *failureBundler) detect(now time.Time, c failurehistory.Container) bool 
 // event passes an event of the monitor to the notifications or keeps it back.
 func (b *failureBundler) event(ev MonitorEvent) {
 	switch {
-	case b.history == nil:
+	case b.history == nil, ev.Outside != nil:
 		b.send(ev)
 	case ev.Halted:
 		delete(b.calm, ev.Stack)

@@ -4,36 +4,28 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of the Backups page of the Settings area.
 const (
-	textPageBackups         kittui.TextID = "page.backups"
-	textKeyHostBackupsOff   kittui.TextID = "key.hostbackupsoff"
-	textKeyHostBackupsOn    kittui.TextID = "key.hostbackupson"
-	textHostBackupsOn       kittui.TextID = "hostbackups.on"
-	textHostBackupsOff      kittui.TextID = "hostbackups.off"
-	textHostBackupsUnusable kittui.TextID = "hostbackups.unusable"
-	textHostBackupsOnBody   kittui.TextID = "hostbackups.onbody"
-	textHostBackupsOffBody  kittui.TextID = "hostbackups.offbody"
-	textHostBackupsProblem  kittui.TextID = "hostbackups.problem"
-	textTitleHostBackups    kittui.TextID = "title.hostbackups"
-	textAskHostBackupsOff   kittui.TextID = "ask.hostbackupsoff"
-	textWhatHostBackupsOff  kittui.TextID = "what.hostbackupsoff"
-	textAskHostBackupsOn    kittui.TextID = "ask.hostbackupson"
-	textWhatHostBackupsOn   kittui.TextID = "what.hostbackupson"
-	textDoneHostBackupsOff  kittui.TextID = "done.hostbackupsoff"
-	textDoneHostBackupsOn   kittui.TextID = "done.hostbackupson"
+	textPageBackups        kittui.TextID = "page.backups"
+	textKeyHostBackupsOff  kittui.TextID = "key.hostbackupsoff"
+	textKeyHostBackupsOn   kittui.TextID = "key.hostbackupson"
+	textHostBackupsOnBody  kittui.TextID = "hostbackups.onbody"
+	textHostBackupsOffBody kittui.TextID = "hostbackups.offbody"
+	textHostBackupsProblem kittui.TextID = "hostbackups.problem"
+	textTitleHostBackups   kittui.TextID = "title.hostbackups"
+	textAskHostBackupsOff  kittui.TextID = "ask.hostbackupsoff"
+	textWhatHostBackupsOff kittui.TextID = "what.hostbackupsoff"
+	textAskHostBackupsOn   kittui.TextID = "ask.hostbackupson"
+	textWhatHostBackupsOn  kittui.TextID = "what.hostbackupson"
+	textDoneHostBackupsOff kittui.TextID = "done.hostbackupsoff"
+	textDoneHostBackupsOn  kittui.TextID = "done.hostbackupson"
 )
 
 func hostBackupsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textPageBackups:         "Backups",
-		textKeyHostBackupsOff:   "switch off",
-		textKeyHostBackupsOn:    "switch on",
-		textHostBackupsOn:       "on",
-		textHostBackupsOff:      "off",
-		textHostBackupsUnusable: "file not usable",
-		textHostBackupsOnBody: "Backups on this host are on. Before a run that changes a stack, its data is saved. A stack can switch its " +
-			"own backups off in its Backup form.",
-		textHostBackupsOffBody: "Backups on this host are off for all stacks. No run saves a stack's data first, and a rollback restores " +
-			"only the commit. A backup you create yourself and a restore still work.",
+		textPageBackups:        "Backups",
+		textKeyHostBackupsOff:  "switch off",
+		textKeyHostBackupsOn:   "switch on",
+		textHostBackupsOnBody:  "Backups on this host are on, and a stack's data is saved before a run changes it.",
+		textHostBackupsOffBody: "Backups on this host are off for all stacks, so a rollback restores only the commit.",
 		textHostBackupsProblem: "The backup switch of this host cannot be used: %s. The file is left as it is. Fix it or move it aside.",
 		textTitleHostBackups:   "Backups on this host",
 		textAskHostBackupsOff:  "Switch the backups of all stacks on this host off?",
@@ -48,16 +40,11 @@ func hostBackupsEnglish() map[kittui.TextID]string {
 
 func hostBackupsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textPageBackups:         "Backups",
-		textKeyHostBackupsOff:   "ausschalten",
-		textKeyHostBackupsOn:    "einschalten",
-		textHostBackupsOn:       "an",
-		textHostBackupsOff:      "aus",
-		textHostBackupsUnusable: "Datei nicht nutzbar",
-		textHostBackupsOnBody: "Backups auf diesem Host sind an. Vor einem Lauf, der einen Stack ändert, werden seine Daten gesichert. " +
-			"Ein Stack kann seine Backups im Formular Backup selbst ausschalten.",
-		textHostBackupsOffBody: "Backups auf diesem Host sind für alle Stacks aus. Kein Lauf sichert vorher die Daten eines Stacks, und " +
-			"ein Rollback stellt nur den Commit wieder her. Ein selbst erstelltes Backup und eine Wiederherstellung gehen weiter.",
+		textPageBackups:        "Backups",
+		textKeyHostBackupsOff:  "ausschalten",
+		textKeyHostBackupsOn:   "einschalten",
+		textHostBackupsOnBody:  "Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein Lauf ihn ändert.",
+		textHostBackupsOffBody: "Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den Commit wieder her.",
 		textHostBackupsProblem: "Der Backup-Schalter dieses Hosts ist nicht nutzbar: %s. Die Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.",
 		textTitleHostBackups:   "Backups auf diesem Host",
 		textAskHostBackupsOff:  "Die Backups aller Stacks auf diesem Host ausschalten?",

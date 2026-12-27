@@ -54,7 +54,7 @@ func TestTheSameOrderAtTheSameTimeRunsOnce(t *testing.T) {
 	codes := map[string]int{}
 	for range 8 {
 		wg.Go(func() {
-			state, err := client.Run(t.Context(), "desk", data)
+			state, err := client.Run(t.Context(), "desk", data, nil)
 			var refused *Error
 			mu.Lock()
 			defer mu.Unlock()
@@ -110,7 +110,7 @@ func TestTheRunGoesOnWithoutTheConnection(t *testing.T) {
 	w.onRun = func(context.Context) error { <-release; return nil }
 	client := w.socket()
 	data, number := w.restart(web)
-	if s, err := client.Run(t.Context(), "desk", data); err != nil || s.State != control.StationOrderRunning {
+	if s, err := client.Run(t.Context(), "desk", data, nil); err != nil || s.State != control.StationOrderRunning {
 		t.Fatalf("%+v, %v", s, err)
 	}
 	if s, err := client.State(t.Context(), "desk", number); err != nil || s.State != control.StationOrderRunning {
@@ -119,7 +119,7 @@ func TestTheRunGoesOnWithoutTheConnection(t *testing.T) {
 	w.runner.LockWait = time.Millisecond
 	other, _ := w.restart(web)
 	var refused *Error
-	if _, err := client.Run(t.Context(), "desk", other); !errors.As(err, &refused) || refused.Code != control.CodeOrderBusy {
+	if _, err := client.Run(t.Context(), "desk", other, nil); !errors.As(err, &refused) || refused.Code != control.CodeOrderBusy {
 		t.Errorf("a second order during the first: %v", err)
 	}
 	close(release)
@@ -212,7 +212,7 @@ func TestAnOrderThatWaitsForTheRemovalOfItsPermissionDoesNotRun(t *testing.T) {
 	}
 	data, _ := w.restart(web)
 	done := make(chan error, 1)
-	go func() { _, err := client.Run(t.Context(), "desk", data); done <- err }()
+	go func() { _, err := client.Run(t.Context(), "desk", data, nil); done <- err }()
 	<-checked
 	w.permit()
 	unlock()
@@ -273,7 +273,7 @@ func TestACallerWhoMayNotConnectGetsNothing(t *testing.T) {
 	w.runner.Allowed = nil
 	data, _ := w.restart(web)
 	var refused *Error
-	if _, err := w.socket().Run(t.Context(), "desk", data); !errors.As(err, &refused) || refused.Code != control.CodeOrderUnavailable || w.commands() != "" {
+	if _, err := w.socket().Run(t.Context(), "desk", data, nil); !errors.As(err, &refused) || refused.Code != control.CodeOrderUnavailable || w.commands() != "" {
 		t.Errorf("error %v, ran %q", err, w.commands())
 	}
 }
@@ -317,7 +317,7 @@ func TestARequestThatIsTooLargeOrHasMoreIsRefused(t *testing.T) {
 func TestClientTellsWhetherAnOrderWasSent(t *testing.T) {
 	w := newWorld(t)
 	data, _ := w.restart(web)
-	if _, err := (Client{Socket: filepath.Join(t.TempDir(), "none")}).Run(t.Context(), "desk", data); !errors.Is(err, ErrNotSent) {
+	if _, err := (Client{Socket: filepath.Join(t.TempDir(), "none")}).Run(t.Context(), "desk", data, nil); !errors.Is(err, ErrNotSent) {
 		t.Errorf("no socket: %v", err)
 	}
 }

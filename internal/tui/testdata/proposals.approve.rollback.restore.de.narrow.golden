@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
-────────────────────────────────────────────────────────────────────────────────
-  Rückwe╔═ Vorschlag freigeben ════════════════════════════════════════╗  p-0030
-        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║        
-  Begrün║   Vorschlag p-0030 freigeben und den Stack demo              ║        
-        ║   zurücksetzen? Danach ist er festgehalten.                  ║        
-  von   ║                                                              ║        
-  einger║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║        
-  läuft ║ als freigegeben und setzt dann den Stack mit der gewählten   ║        
-  Zustan║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║        
-        ║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║        
-  Vorges║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║        
-    Stac║ Vorschlag.                                                   ║        
-    Upda║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║        
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Si╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗llungen 
+  ‹+1 Än║ ⚠ Begründung: „The update of the demo app broke the login.“  ║er +4›  
+────────║   Vorschlag p-0030 freigeben und den Stack demo              ║────────
+        ║   zurücksetzen? Danach ist er festgehalten.                  ║• Hilfe 
+  Rückwe║                                                              ║  p-0030
+        ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║        
+  Begrün║ als freigegeben und setzt dann den Stack mit der gewählten   ║        
+        ║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║        
+  von   ║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║        
+  einger║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║        
+  läuft ║ Vorschlag.                                                   ║        
+  Zustan║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║        
         ║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║        
-  Wirkun║ und das Backup dieses Updates wird eingespielt.              ║        
-    Der ║ Zeilen 1-3 von 8                                             ║gehen.  
+  Vorges║ und das Backup dieses Updates wird eingespielt.              ║        
+    Stac║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║        
+    Upda║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║        
+        ║ rückgängig machen.                                           ║        
+  Wirkun║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║        
+    Der ║   --restore-data --confirm --output json                     ║gehen.  
     Dies║                                                              ║        
-       A║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-       D║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-    Dana╚══════════════════════════════════════════════════════════════╝und kein
-[ ? Hilfe ] [ k Aktionen ]                                                 19/22
+       A║                              > abbrechen <  [!ja, mit sudo ] ║        
+────────╚══════════════════════════════════════════════════════════════╝────────
+                                                                           17/22

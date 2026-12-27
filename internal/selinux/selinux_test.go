@@ -75,7 +75,7 @@ func TestTheKeyFoldersOfTheControlAccountsGetTheTypeOfAnSSHFolder(t *testing.T) 
 	if sshRule.Pattern != `/var/lib/qhost-control/\.ssh(/.*)?` || sshRule.Path != "/var/lib/qhost-control/.ssh" || sshRule.Type != "ssh_home_t" {
 		t.Fatalf("rule %+v", sshRule)
 	}
-	if r := PathRules[1]; len(PathRules) != 2 || r.Pattern != `/var/lib/qhost-control-propose/\.ssh(/.*)?` || r.Path != "/var/lib/qhost-control-propose/.ssh" || r.Type != "ssh_home_t" {
+	if r := PathRules[1]; len(PathRules) != 3 || r.Pattern != `/var/lib/qhost-control-propose/\.ssh(/.*)?` || r.Path != "/var/lib/qhost-control-propose/.ssh" || r.Type != "ssh_home_t" {
 		t.Fatalf("rule %+v", r)
 	}
 }

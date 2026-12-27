@@ -46,8 +46,12 @@ func CheckDirect(args []string, configure bool) error {
 	}
 	if rec, ok := Default().Get(args[0]); configure && ok {
 		for _, s := range rec.Settings {
-			// The action takes the default for a setting it is not given, which would undo what is set now.
-			if !slices.Contains(given, s.Key) {
+			named := slices.Contains(given, s.Key)
+			switch {
+			case s.Older != "" && named:
+				return fmt.Errorf("the setting %s is changed by an administrator of the host", s.Key)
+			case s.Older == "" && !named:
+				// The action takes the default for a setting it is not given, which would undo what is set now.
 				return fmt.Errorf("the setting %s is not named and would go back to its default", s.Key)
 			}
 		}

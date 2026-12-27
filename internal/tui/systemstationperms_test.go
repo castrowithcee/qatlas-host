@@ -120,12 +120,12 @@ func TestStationPermissionIsTurnedOnOnlyWithATypedFingerprint(t *testing.T) {
 	if strings.Contains(m.render(), "SHA256:ZyXwVu") {
 		t.Fatal("the form offers the key this host holds")
 	}
-	send(m, seq(typed("nonsense"), keys("f2"))...)
+	send(m, seq(typed("nonsense"), keys("ctrl+s"))...)
 	contains(t, m, "as the control station shows it")
 	for range "nonsense" {
 		send(m, "backspace")
 	}
-	send(m, seq(typed(stationKeyLike), keys("down"), typed("2027-02-01"), keys("f2"))...)
+	send(m, seq(typed(stationKeyLike), keys("down"), typed("2027-02-01"), keys("ctrl+s"))...)
 	contains(t, m, "without an approval?", "station-permission-add lab")
 	send(m, "y")
 	want := []string{hostchange.ActionPermissionAdd, "lab", stationperms.Groups()[0], stationKeyLike, "2027-02-01"}
@@ -170,7 +170,7 @@ func TestStationInviteWithOwnServerNamesEveryGroupAndTheConsequence(t *testing.T
 	f.report = inviteReport(demoPairToken(t, testNow.Add(time.Hour)))
 	toStationsPage(t, m, demoStations())
 	// The role, then the choice of the approval.
-	send(m, seq(keys("n"), typed("camp"), keys("down", "right", "down", "right", "f2"))...)
+	send(m, seq(keys("n"), typed("camp"), keys("down", "pick:next", "down", "pick:next", "ctrl+s"))...)
 	screen := flat(m.render())
 	want := "--own-server=" + strings.Join(stationperms.Groups(), ",")
 	for _, w := range []string{want, "Whoever takes over this control station", "Restart services, except", "Install updates as root", "software from a fixed list"} {
@@ -192,19 +192,19 @@ func TestStationInviteNeverPreselectsOwnServerAndDropsItOnARoleChange(t *testing
 	if approve() != approveEvery {
 		t.Fatalf("the form starts with %q", approve())
 	}
-	send(m, seq(keys("down", "right", "down", "right"))...)
+	send(m, seq(keys("down", "pick:next", "down", "pick:next"))...)
 	if approve() != approveOwn {
 		t.Fatalf("Own server was not chosen: %q", approve())
 	}
-	send(m, "up", "left")
-	send(m, "right")
+	send(m, "up", "pick:prev")
+	send(m, "pick:next")
 	if approve() != approveEvery {
 		t.Fatal("Own server stays after the role changed")
 	}
 	// Chosen with the role read it is refused, not dropped silently.
-	send(m, "left", "down", "right", "f2")
+	send(m, "pick:prev", "down", "pick:next", "ctrl+s")
 	contains(t, m, "Own server needs the role propose.")
-	send(m, "up", "right", "f2")
+	send(m, "up", "pick:next", "ctrl+s")
 	contains(t, m, "Invite a control station")
 	if strings.Contains(flat(m.render()), "--own-server") || len(f.reqs) != 0 {
 		t.Fatalf("an invitation without Own server named it:\n%s", m.render())
@@ -225,6 +225,6 @@ func TestGoldenSystemStationPermissionForm(t *testing.T) {
 func TestGoldenSystemStationOwnServer(t *testing.T) {
 	goldenSystem(t, "system.stations.ownserver", func(t *testing.T, m *Model) {
 		toStationsPage(t, m, demoStations())
-		send(m, seq(keys("n"), typed("camp"), keys("down", "right", "down", "right", "f2"))...)
+		send(m, seq(keys("n"), typed("camp"), keys("down", "pick:next", "down", "pick:next", "ctrl+s"))...)
 	})
 }

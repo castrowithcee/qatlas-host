@@ -223,8 +223,8 @@ func TestContainersErrorKeepsTheRowsRead(t *testing.T) {
 	b.errs["containers:"] = control.NewError(control.CodeDockerUnreachable, "gone")
 	timersOf[m].fire(t, m)
 	contains(t, m, "demo-stack-app-1", "container engine is not reachable")
-	if msg := m.message(); msg == nil || msg.Kind != kittui.MessageError {
-		t.Fatalf("message = %+v", msg)
+	if toldFailure(m) == "" {
+		t.Fatalf("toast = %+v", m.msgs.Toast())
 	}
 }
 

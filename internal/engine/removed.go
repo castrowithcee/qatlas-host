@@ -2,14 +2,14 @@ package engine
 
 import "fmt"
 
-// stopAfterRemoval returns the stop mark of a stack that is no longer listed. The mark ends with the stack when its
-// folder is really gone, so that the stack runs again when it reappears; a stack whose folder is still there, unreadable
-// or under a new name, keeps it. A stack that is only stopped is listed and never gets here.
-func stopAfterRemoval(stopped *Hold, folder string, unreadable map[string]bool, renamed map[string]string) *Hold {
-	if unreadable[folder] || renamed[folder] != "" {
-		return stopped
+// leave marks a stack that is no longer listed as removed. The marks of a stop end with the stack when its folder is
+// really gone, so that the stack runs again when it reappears; a stack whose folder is still there, unreadable or under a
+// new name, keeps them. A stack that is only stopped is listed and never gets here.
+func (s *StackState) leave(name string, unreadable map[string]bool, renamed map[string]string) {
+	s.Removed, s.Pending = true, ""
+	if folder := s.folder(name); !unreadable[folder] && renamed[folder] == "" {
+		s.Stopped, s.Outside = nil, nil
 	}
-	return nil
 }
 
 // removedFinding is the finding of a stack that is no longer listed. A stack without a deployed commit has nothing

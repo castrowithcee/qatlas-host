@@ -42,7 +42,7 @@ func readRecord(path string) (record, error) {
 	if err != nil {
 		return record{}, err
 	}
-	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema, 1, 2); err != nil {
+	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema, 1, 2, 3, 4); err != nil {
 		return record{}, err
 	}
 	var r record
@@ -115,11 +115,11 @@ func (s *Store) save(r record) error {
 		return err
 	}
 	if old, err := os.ReadFile(s.path(r.ID)); err == nil {
-		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema, 1, 2); err != nil {
+		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema, 1, 2, 3, 4); err != nil {
 			return err
 		}
 	}
-	r.Schema = recordSchema
+	r.Schema = schemaOf(r)
 	data, err := json.Marshal(r)
 	if err != nil {
 		return err
@@ -134,6 +134,18 @@ func (s *Store) save(r record) error {
 		return err
 	}
 	return nil
+}
+
+// schemaOf is the oldest format that holds r.
+func schemaOf(r record) int {
+	var c control.ProposalStationProfile
+	switch {
+	case r.Kind == control.ProposalKindStationProfile && json.Unmarshal(r.Content, &c) == nil && c.Order != "":
+		return recordSchema
+	case r.Outcome != nil:
+		return 4
+	}
+	return 3
 }
 
 func (s *Store) newID() (string, error) {

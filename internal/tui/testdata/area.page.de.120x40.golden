@@ -1,11 +1,11 @@
-◆ qhost                                                                                                     [esc] Zurück
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software   ◌ Netzwerk  [⚙ Plattform]             
+◆ Qatlas Host                                                                                                           
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software   ◌ Netzwerk  [⚙ Einstellungen]         
 >  Allgemein   Zeitplan   Host-Kanäle   Speicher  (Bereiche)  Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Deployment ────────────────────────────────────────────────────────────────────────────────────────── ausgeblendet ─╮
-│ Deployment ist ausgeblendet: keine Stacks, Änderungen, Läufe, Container, Vorschläge und keine Einstellungen der      │
-│ Instanzen des Deploy-Dienstes. Ein eingerichteter Deploy-Dienst läuft weiter und deployt im Zeitplan, und nichts     │
-│ wird entfernt.                                                                                                       │
+ vorherige Seite • nächste Seite • einblenden • Menü • Neu laden • Beenden • Zurück                    Aktionen • Hilfe 
+╭─ Deployment ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst deployt weiter im Zeitplan, und nichts wird       │
+│ entfernt.                                                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ← vorherige Seite ] [ → nächste Seite ] [ e einblenden ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        

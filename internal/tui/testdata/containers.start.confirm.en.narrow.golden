@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ foreign project legacy-blog (2)                                           
->     le╔═ start ══════════════════════════════════════════════════════╗0       
-      le║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║0       
-  ▾ ■ fo║   blog)?                                                     ║        
-      wi║                                                              ║14      
-  ▾ ■ ow║ Starts the container and waits up to a minute until it runs  ║        
-      de║ and, if it has a health check, is healthy. A container that  ║0       
-      de║ already runs is left as it is.                               ║2       
-  ▾ ■ si║ State: stopped (exited)                                      ║        
-      ex║                                                              ║0       
-        ║ [ yes, do it ]  [ enter cancel ]                             ║        
-        ║ y yes, do it  n/esc/enter cancel                             ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+                                                                 actions • help 
+      NAME               STATE       IMAGE                     UPTIME  RESTARTS 
+      ──╔═ start ══════════════════════════════════════════════════ × ═╗─────── 
+  ▾ ■ fo║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║        
+>     le║   blog)?                                                     ║        
+      le║                                                              ║        
+  ▾ ■ fo║ Starts the container and waits up to a minute until it runs  ║        
+      wi║ and, if it has a health check, is healthy. A container that  ║4       
+  ▾ ■ ow║ already runs is left as it is.                               ║        
+      de║ State: stopped (exited)                                      ║        
+      de║                                                              ║        
+  ▾ ■ si║                                   > cancel <  [ yes, do it ] ║        
+      ex╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                     1/6
+                                                                                
+                                                                                
+                                                                                

@@ -73,14 +73,14 @@ func (m *Model) backupsKey(id kittui.ActionID) (tea.Cmd, bool) {
 	return m.backupTargetsKey(id)
 }
 
-func (m *Model) backupsFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) backupsFooter(common []kittui.Hint) []kittui.Hint {
 	if m.bk.page == bkWhole {
-		return m.guideFooter(common, nav)
+		return m.guideFooter(common)
 	}
 	if m.bk.page == bkRegular {
-		return m.backupRegularFooter(common, nav)
+		return m.backupRegularFooter(common)
 	}
-	return m.backupTargetsFooter(common, nav)
+	return m.backupTargetsFooter(common)
 }
 
 func (m *Model) backupsButtons() []kittui.Hint {

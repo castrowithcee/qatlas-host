@@ -40,6 +40,8 @@ type vpnPeerState struct {
 	Address string `json:"address"`
 	Key     string `json:"key"`
 	Add     bool   `json:"add"`
+	// Device says that the peer is a device, which its comment in the configuration names.
+	Device bool `json:"device,omitempty"`
 }
 
 func (p vpnPeerState) check() error {
@@ -51,7 +53,7 @@ func (p vpnPeerState) check() error {
 }
 
 func (p vpnPeerState) member() vpnhub.Member {
-	return vpnhub.Member{Name: p.Name, Address: p.Address, PublicKey: p.Key}
+	return vpnhub.Member{Name: p.Name, Address: p.Address, PublicKey: p.Key, Device: p.Device}
 }
 
 // peerPart adds or removes the peer in the configuration (kind vpnPartPeerConfig) or on the running interface.
@@ -60,6 +62,9 @@ func peerPart(kind string, p vpnPeerState) Plan {
 	switch {
 	case kind == vpnPartPeerConfig && p.Add:
 		argv = []string{stepVPNMember, "peer-add", p.Name, p.Address, p.Key}
+		if p.Device {
+			argv = append(argv, "device")
+		}
 	case kind == vpnPartPeerConfig:
 		argv = []string{stepVPNMember, "peer-remove", p.Key}
 	case p.Add:
@@ -82,13 +87,14 @@ func inversePeer(ps recipePartState) (Plan, error) {
 }
 
 // statePart changes the state file with the built-in step of the members and its arguments argv.
-func (h VPNHost) statePart(want func(vpnhub.State) bool, argv ...string) Plan {
-	return h.stateStepPart(stepVPNMember, want, argv...)
+func (h VPNHost) statePart(entry string, want func(vpnhub.State) bool, argv ...string) Plan {
+	return h.stateStepPart(stepVPNMember, entry, want, argv...)
 }
 
 // stateStepPart changes the state file with the built-in step and its arguments argv; the journal keeps the file
-// before, which holds no private key, and want checks the file after.
-func (h VPNHost) stateStepPart(step string, want func(vpnhub.State) bool, argv ...string) Plan {
+// before, which holds no private key, and want checks the file after. entry is the name of the member, the invitation or
+// the hub that the step changes, see vpnStateMade.
+func (h VPNHost) stateStepPart(step, entry string, want func(vpnhub.State) bool, argv ...string) Plan {
 	path := h.statePath()
 	var state fileState
 	return Plan{
@@ -98,6 +104,7 @@ func (h VPNHost) stateStepPart(step string, want func(vpnhub.State) bool, argv .
 			if err != nil {
 				return nil, err
 			}
+			st.Entry = entry
 			state = st
 			return json.Marshal(st)
 		},
@@ -158,7 +165,7 @@ func (h VPNHost) planInvite(args []string, _ []byte) (Plan, error) {
 		}
 		return err
 	}
-	part := h.statePart(func(st vpnhub.State) bool {
+	part := h.statePart(name, func(st vpnhub.State) bool {
 		return slices.ContainsFunc(st.Invites, func(i vpnhub.Invite) bool { return i.Name == name })
 	}, "invite", name)
 	sentence := fmt.Sprintf("Invite a host named %s into your WireGuard network: qhost adds a single-use invitation for the next free address "+
@@ -198,7 +205,7 @@ func (h VPNHost) planMemberAdd(args []string, _ []byte) (Plan, error) {
 	}
 	parts := []recipePart{
 		{vpnPartPeerConfig, peerPart(vpnPartPeerConfig, peer)}, {vpnPartPeerLive, peerPart(vpnPartPeerLive, peer)},
-		{vpnPartState, h.statePart(func(st vpnhub.State) bool {
+		{vpnPartState, h.statePart(inv.Name, func(st vpnhub.State) bool {
 			return slices.ContainsFunc(st.Members, func(m vpnhub.Member) bool { return m.Name == peer.Name && m.PublicKey == peer.Key })
 		}, "accept", ans.ID, ans.Key)},
 	}
@@ -220,7 +227,7 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 	}
 	// Every invitation counts at the zero time, expired or not.
 	gone := func(st vpnhub.State) bool { return !st.Used(name, netip.Addr{}, time.Time{}) }
-	drop := recipePart{vpnPartState, h.statePart(gone, "drop", name)}
+	drop := recipePart{vpnPartState, h.statePart(name, gone, "drop", name)}
 	if hasInvite(st, name) {
 		return composePlan(fmt.Sprintf("Take back the invitation for %s: qhost removes it from %s, so its answer is refused. Undo puts it back.",
 			name, vpnhub.StatePath), nil, []recipePart{drop}), nil
@@ -230,7 +237,7 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 		return Plan{}, Refusef("%s is neither a member nor an open invitation of this hub", name)
 	}
 	m := st.Members[i]
-	peer := vpnPeerState{Name: m.Name, Address: m.Address, Key: m.PublicKey}
+	peer := vpnPeerState{Name: m.Name, Address: m.Address, Key: m.PublicKey, Device: m.Device}
 	guard := func(context.Context) error {
 		now, err := h.hubState()
 		if err != nil {
@@ -289,7 +296,7 @@ func (h VPNHost) planJoin(args []string, _ []byte) (Plan, error) {
 	parts := []recipePart{
 		{vpnPartConfig, h.configPart([]string{stepVPNMember, "join-config", text}, inv.Address.Masked())},
 		{vpnPartService, svc},
-		{vpnPartState, h.statePart(func(st vpnhub.State) bool { return st.Membership != nil && st.Membership.Invite == inv.ID }, "join-state", text)},
+		{vpnPartState, h.statePart(inv.ID, func(st vpnhub.State) bool { return st.Membership != nil && st.Membership.Invite == inv.ID }, "join-state", text)},
 	}
 	sentence := fmt.Sprintf("Join the WireGuard network of the hub %s with this invitation: qhost makes the private key of this host here with "+
 		"wg genkey and keeps it only in %s (root only); it never leaves this host and is never shown, journaled or logged. The configuration "+

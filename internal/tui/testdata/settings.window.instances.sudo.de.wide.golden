@@ -1,24 +1,24 @@
-◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten(Wartungsfenster)Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                                                   
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten(Wartungsfenster)Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Eigenes Fenster von rootless:alice                                                                                    
+                            ╔═ Eigenes Fenster setzen ═════════════════════════════════ × ═╗                            
+           ╭────────────────║ ⚠ Das eigene Fenster von rootless:alice setzen?              ║──────────────────────────╮ 
+  Tage     │ mon,thu        ║                                                              ║                          │ 
+           ╰────────────────║ Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster    ║──────────────────────────╯ 
+           ╔════════════════║ erst nach dem Zurücksetzen wieder.                           ║══════════════════════════╗ 
+> Beginn   ║ 04:45_         ║ Beginn: 04:30 -> 04:45                                       ║                          ║ 
+           ╚════════════════║ $ sudo qhost window set --start 04:45 --output json --engine ║══════════════════════════╝ 
+           HH:MM im 24-Stund║   rootless:alice                                             ║                            
+           ╭────────────────║                                                              ║──────────────────────────╮ 
+  Dauer    │ 1h             ║                              > abbrechen <  [ ja, mit sudo ] ║                          │ 
+           ╰────────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
+           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Zeitzone │ UTC                                                                                                      │ 
+           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Tage     │ mon,thu        ╔═ Eigenes Fenster setzen ═════════════════════════════════════╗                           │
-           ╰────────────────║ ⚠ Das eigene Fenster von rootless:alice setzen?              ║───────────────────────────╯
-           ╔════════════════║                                                              ║═══════════════════════════╗
-> Beginn   ║ 04:45_         ║ Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster    ║                           ║
-           ╚════════════════║ erst nach dem Zurücksetzen wieder.                           ║═══════════════════════════╝
-           HH:MM im 24-Stund║ Beginn: 04:30 -> 04:45                                       ║                            
-           ╭────────────────║ $ sudo qhost window set --start 04:45 --output json --engine ║───────────────────────────╮
-  Dauer    │ 1h             ║   rootless:alice                                             ║                           │
-           ╰────────────────║                                                              ║───────────────────────────╯
-           ╭────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╮
-  Zeitzone │ UTC            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
-           ╰────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]

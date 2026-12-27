@@ -15,13 +15,16 @@ import (
 	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/nofollow"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 const (
-	recordSchema = 1
+	// recordSchema is the format number of a record. Format 2 adds the run of a profile. Only a record with one is written
+	// as 2, so every other one stays readable for a program of format 1.
+	recordSchema = 2
 	markSchema   = 1
 	// MarkFile holds the latest end of an order whose record was removed.
 	MarkFile = "removed-until.json"
@@ -90,14 +93,38 @@ type Record struct {
 	// Reason and RestartNeeded are what the control station gets to know beside State.
 	Reason        string `json:"reason,omitempty"`
 	RestartNeeded bool   `json:"restart_needed,omitempty"`
+	// Profile is what the order for a profile did, nil for every other order and while the profile is not assigned.
+	Profile *ProfileRun `json:"profile,omitempty"`
 	// Logged and Reported say that the host service has the outcome in its action log and told the channels.
 	Logged   bool `json:"logged,omitempty"`
 	Reported bool `json:"reported,omitempty"`
 }
 
+// ProfileRun is the run of a profile after it was assigned: the numbers the control station gets to know, and the changes
+// that ran, in their order.
+type ProfileRun struct {
+	control.StationProfileRun
+	Steps []ProfileStep `json:"steps,omitempty"`
+}
+
+// ProfileStep is one change of a profile with its result and, unless it was refused, its entry in the journal of the host
+// changes.
+type ProfileStep struct {
+	Action    string `json:"action"`
+	JournalID string `json:"journal_id,omitempty"`
+	Result    string `json:"result"`
+}
+
+func (p *ProfileRun) answer() *control.StationProfileRun {
+	if p == nil {
+		return nil
+	}
+	return &p.StationProfileRun
+}
+
 // Answer is what a control station gets to know about the order.
 func (rec Record) Answer() control.StationOrderResult {
-	return control.StationOrderResult{Number: rec.Number, State: rec.State, Reason: rec.Reason, RestartNeeded: rec.RestartNeeded}
+	return control.StationOrderResult{Number: rec.Number, State: rec.State, Reason: rec.Reason, RestartNeeded: rec.RestartNeeded, Profile: rec.Profile.answer()}
 }
 
 // last is the latest known time at which the run did something.
@@ -112,6 +139,14 @@ type mark struct {
 	Schema int `json:"schema"`
 	// Until is a time in seconds of Unix time that never goes back: every order that ends by then is refused.
 	Until int64 `json:"until"`
+}
+
+func checkRecord(file string, data []byte) error {
+	return formatnum.CheckJSON(file, "schema", data, recordSchema, 1)
+}
+
+func checkMark(file string, data []byte) error {
+	return formatnum.CheckJSON(file, "schema", data, markSchema)
 }
 
 var numberPattern = regexp.MustCompile(`^[0-9a-f]{32}$`)
@@ -188,7 +223,7 @@ func (r Records) Claim(o stationorder.Order, args []string, gap time.Duration) (
 	if err := r.makeRoom(dir, recs, unreadable, o.Station, until); err != nil {
 		return nil, err
 	}
-	rec := Record{Schema: recordSchema, Number: o.Number, Station: o.Station, Action: o.Action, Args: args, Expires: o.Expires,
+	rec := Record{Schema: recordSchema - 1, Number: o.Number, Station: o.Station, Action: o.Action, Args: args, Expires: o.Expires,
 		Started: r.Now().UTC(), State: control.StationOrderRunning}
 	return create(dir, rec)
 }
@@ -261,6 +296,9 @@ func (r Records) Finish(c *Claimed, state, journalID, result string) error {
 	}
 	defer done()
 	c.Rec.State, c.Rec.Ended, c.Rec.JournalID, c.Rec.Result = state, r.Now().UTC(), journalID, result
+	if c.Rec.Profile != nil {
+		c.Rec.Schema = recordSchema
+	}
 	return replace(dir, c.Rec.Number+".json", c.Rec)
 }
 
@@ -304,7 +342,7 @@ func (r Records) List(station string) ([]control.StationOrder, error) {
 			break
 		}
 		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started,
-			Reason: rec.Reason, RestartNeeded: rec.RestartNeeded})
+			Reason: rec.Reason, RestartNeeded: rec.RestartNeeded, Profile: rec.Profile.answer()})
 	}
 	return orders, err
 }

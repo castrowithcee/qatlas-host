@@ -59,7 +59,7 @@ func (e *Engine) ImportStack(ctx context.Context, x StackImport) (string, error)
 	if err != nil {
 		return "", err
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return "", fmt.Errorf("read stacks: %w", err)
 	}
@@ -131,7 +131,7 @@ func (e *Engine) commitImport(ctx context.Context, b Binding, x StackImport) (st
 // importPaths are the files of the commit that the source does not ignore, and the stacks to judge them by: a file below
 // a writable mount is committed when it is chosen, as it was versioned on the old host.
 func (e *Engine) importPaths(ctx context.Context, b Binding, x StackImport) (paths []string, list []stacks.Stack, err error) {
-	if list, err = stacks.Load(b.Dir); err != nil {
+	if list, err = e.LoadStacks(b.Dir); err != nil {
 		return nil, nil, fmt.Errorf("read stacks: %w", err)
 	}
 	i := slices.IndexFunc(list, func(st stacks.Stack) bool { return st.Folder == x.Folder })

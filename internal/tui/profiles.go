@@ -16,7 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
-// The Profiles page of Platform shows the profile assigned to each layer and, per building block, the wanted state
+// The Profiles page of Settings shows the profile assigned to each layer and, per building block, the wanted state
 // that follows from merging them with the layer it comes from. Assigning and removing are changes of the host: they
 // go through the register of host changes with the sentence, the exact commands and y, like every change as root.
 
@@ -37,6 +37,8 @@ var profilesDir = func() string { return profile.Dir }
 // profiles could not be merged, empty when they could.
 type profilePage struct {
 	assigned []profile.Layer
+	// stations are the control stations that proposed the profile of a layer.
+	stations map[profile.Layer]string
 	eff      profile.Effective
 	problem  string
 	// host reads the profile source, nil where the interface cannot reach the host service; src is what it answered
@@ -47,6 +49,11 @@ type profilePage struct {
 	// drift is the comparison of each building block with the host by its name; driftErr says why there is none.
 	drift    map[string]control.ProfileDrift
 	driftErr string
+	// byRoot says that the comparison was read through sudo.
+	byRoot bool
+	// pending is the step whose password the open form asks for, of the building block from.
+	pending control.ProfileStep
+	from    profile.Source
 }
 
 // profileReader reads the assigned profiles, where one is assigned their comparison with the host, and the profile
@@ -54,9 +61,18 @@ type profilePage struct {
 // a host service that does not answer leaves the rest of the page as it is.
 func (m *Model) profileReader() func() (any, error) {
 	ctx, host, compare := m.ctx, m.set.profilePage.host, m.alerts.compare
+	if m.alerts.compareRoot != nil {
+		compare = m.alerts.compareRoot
+	}
 	return func() (any, error) {
 		dir := profilesDir()
-		p := profilePage{assigned: profile.Assigned(dir), host: host}
+		p := profilePage{assigned: profile.Assigned(dir), stations: map[profile.Layer]string{}, host: host}
+		for _, l := range p.assigned {
+			// The profile source says on its own that a record cannot be read.
+			if from, _, err := profile.ReadOrigin(dir, l); err == nil {
+				p.stations[l] = from.Station
+			}
+		}
 		var err error
 		if p.eff, err = profile.Load(dir); err != nil {
 			p.problem = err.Error()
@@ -129,11 +145,15 @@ func (m *Model) profileHints() []kittui.Hint {
 	}
 	hints := []kittui.Hint{{Action: actAdd, Label: textKeyProfileAssign, Priority: 3}}
 	if len(m.set.profilePage.assigned) > 0 {
-		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3, Button: kittui.ButtonDanger})
+		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3})
 	}
 	if _, _, ok := m.driftStep(); ok {
 		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyProfileApply, Priority: 3})
 	}
+	if m.rootCompareOffered() {
+		hints = append(hints, kittui.Hint{Action: actProfileCompare, Label: textKeyProfileCompare, Priority: 3})
+	}
+	hints = append(hints, kittui.Hint{Action: actProfileExport, Label: textKeyProfileExport, Priority: 3})
 	return append(hints, m.sourceHints()...)
 }
 
@@ -147,9 +167,12 @@ func (m *Model) profileAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch id {
 	case actProfileSource, actProfileSourceRemove, actFetch, actProfileTake:
 		return m.sourceAction(id), true
+	case actProfileCompare:
+		return m.compareAsRoot(), true
+	case actProfileExport:
+		return m.exportAsRoot(""), true
 	case actEdit:
-		m.askDrift()
-		return nil, true
+		return m.askDrift(), true
 	case actRemove:
 		return m.openForm(m.profileForm(formProfileRemove, textTitleProfileRemove, m.set.profilePage.assigned)), true
 	}
@@ -192,6 +215,15 @@ func readProfileFile(path string) ([]byte, kittui.TextID) {
 
 // submitProfileForm asks for the assignment or the removal chosen in the form.
 func (m *Model) submitProfileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formProfilePassword {
+		return m.submitDriftPassword(f, v)
+	}
+	switch f.kind {
+	case formProfileExportAdmin:
+		return m.submitExportAdmin(v)
+	case formProfileExportSave:
+		return m.submitExportSave(f, v)
+	}
 	if f.kind >= formProfileSource {
 		return m.submitSourceForm(f, v)
 	}

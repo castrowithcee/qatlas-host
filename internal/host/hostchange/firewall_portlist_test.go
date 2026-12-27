@@ -101,7 +101,7 @@ func TestPortListFieldFollowsTheTableUnderFirewalld(t *testing.T) {
 func TestPortListFieldIsOffAfterTheTableIsTakenBackAtItsDeadline(t *testing.T) {
 	w, r := newTableFixture(t)
 	r.RevertAfter = 10 * time.Minute
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	res, err := r.Apply(t.Context(), ActionFirewallContainers, nil, nil)
 	if err != nil {
 		t.Fatal(err)

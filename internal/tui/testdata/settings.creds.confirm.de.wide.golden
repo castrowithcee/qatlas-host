@@ -1,24 +1,24 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Zugangsdaten setzen                                                                                                   
                                                                                                                         
-                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Zugangsdaten      │ Registry-Login                                                                                 ▾ │
-                    ╰───────╔═ Zugangsdaten setzen ════════════════════════════════════════╗───────────────────────────╯
-                    ╭───────║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║───────────────────────────╮
-  Registry-Host     │ Regist║   speichern?                                                 ║                           │
-                    ╰───────║                                                              ║───────────────────────────╯
-                    ╭───────║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║───────────────────────────╮
-  Registry-Benutzer │ alice ║ Zugangsdaten gleichen Namens werden ersetzt.                 ║                           │
-                    ╰───────║                                                              ║───────────────────────────╯
-                    ╔═══════║ [ ja, ausführen ]  [ enter abbrechen ]                       ║═══════════════════════════╗
-> Token             ║ ••••••║ y ja, ausführen  n/esc/enter abbrechen                       ║                           ║
-                    ╚═══════╚══════════════════════════════════════════════════════════════╝═══════════════════════════╝
-                    verborgen; das Registry-Token oder das GitHub-Token                                                 
+                    ╭───────╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗──────────────────────────╮ 
+  Zugangsdaten      │ Regist║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║                        ▾ │ 
+                    ╰───────║   speichern?                                                 ║──────────────────────────╯ 
+                    ╭───────║                                                              ║──────────────────────────╮ 
+  Registry-Host     │ Regist║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║                          │ 
+                    ╰───────║ Zugangsdaten gleichen Namens werden ersetzt.                 ║──────────────────────────╯ 
+                    ╭───────║                                                              ║──────────────────────────╮ 
+  Registry-Benutzer │ alice ║                             > abbrechen <  [ ja, ausführen ] ║                          │ 
+                    ╰───────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
+                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Token             ║ ••••••••••••••••••••••••_                                                                       ║ 
+                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+                    verborgen: das Registry-Token oder das GitHub-Token                                                 
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]

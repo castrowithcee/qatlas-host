@@ -6,7 +6,7 @@ screens: [monitoring]
 ---
 # Monitoring
 
-Monitoring watches the host. Its page Logs shows the system log of the host, the journal, in plain words: the errors and warnings of a period grouped by service, with explanations of known patterns, and all entries with filters. Its page Alerts sets when the host service warns that disk space, inodes, memory or CPU load run short.
+Monitoring watches the host. Its page Usage draws the load of the host in large charts, live and from the stored history. Its page Logs shows the system log of the host, the journal, in plain words: the errors and warnings of a period grouped by service, with explanations of known patterns, and all entries with filters. Its page Alerts sets when the host service warns that disk space, inodes, memory or CPU load run short.
 
 - {left} and {right} step through the main points on the tab line, and {down} enters the page.
 - {reload} reads the page again.

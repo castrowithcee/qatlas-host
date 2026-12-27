@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks╔═ Approve a proposal ═════════════════════════════════════ × ═╗dow +4› 
+────────║ ⚠ Why proposed: “The update of the demo app broke the        ║────────
+        ║   login.” Approve proposal p-0030 and set the stack demo     ║ • help 
+  rollba║   back? It is pinned afterwards.                             ║  p-0030
+        ║                                                              ║        
+  why pr║ Yes runs the command shown. It marks the proposal as         ║        
+        ║ approved and then sets the stack back with the data handling ║        
+  from  ║ you chose, the way qhost stack rollback does. It refuses and ║        
+  submit║ applies nothing if the proposal or the way back is not the   ║        
+  expire║ one you see. The result is kept on the proposal.             ║        
+  state ║ Restore data: the stack is stopped, its current data is      ║        
+        ║ backed up if it has backup rules, and the backup of that     ║        
+  Propos║ update is put back.                                          ║        
+    stac║ !! Restoring discards everything written to the data since   ║        
+    upda║ that update. This cannot be undone.                          ║        
+        ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║        
+  Effect║   --restore-data --confirm --output json                     ║        
+    The ║                                                              ║01.     
+    Thes║                               > cancel <  [!yes, with sudo ] ║        
+       A╚══════════════════════════════════════════════════════════════╝        
 ────────────────────────────────────────────────────────────────────────────────
-  rollba╔═ Approve a proposal ═════════════════════════════════════════╗  p-0030
-        ║ ⚠ Why proposed: “The update of the demo app broke the        ║        
-  why pr║   login.” Approve proposal p-0030 and set the stack demo     ║        
-        ║   back? It is pinned afterwards.                             ║        
-  from  ║                                                              ║        
-  submit║ Yes runs the command shown. It marks the proposal as         ║        
-  expire║ approved and then sets the stack back with the data handling ║        
-  state ║ you chose, the way qhost stack rollback does. It refuses and ║        
-        ║ applies nothing if the proposal or the way back is not the   ║        
-  Propos║ one you see. The result is kept on the proposal.             ║        
-    stac║ Restore data: the stack is stopped, its current data is      ║        
-    upda║ backed up if it has backup rules, and the backup of that     ║        
-        ║ update is put back.                                          ║        
-  Effect║ !! Restoring discards everything written to the data since   ║        
-    The ║ lines 1-4 of 7                                               ║01.     
-    Thes║                                                              ║        
-       A║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-       D║ y yes, with sudo  n/esc/enter cancel                         ║        
-    Afte╚══════════════════════════════════════════════════════════════╝        
-[ ? help ] [ k actions ]                                                   19/22
+                                                                           17/22

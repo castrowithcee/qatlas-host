@@ -33,7 +33,7 @@ func TestObservationShowsInTableAndDetail(t *testing.T) {
 		sentence    string
 	}{
 		{i18n.English, "observed until 12:00", "until 12:00, 35 min left", "APP_VERSION from 1.0.0 to 2.0.0", "rolls the update back with the backup"},
-		{i18n.German, "beobachtet bis 12:00", "bis 12:00, noch 35 Min.", "APP_VERSION von 1.0.0 auf 2.0.0", "rollt qhost das Update mit dem Backup zurück"},
+		{i18n.German, "beobachtet bis 12:00", "bis 12:00, noch 35 Min.", "APP_VERSION von 1.0.0 auf 2.0.0", "rollt Qatlas Host das Update mit dem Backup zurück"},
 	} {
 		m := observeModel(t, tt.lang, observeBackend(), wideWidth, detailRows)
 		contains(t, m, tt.table)

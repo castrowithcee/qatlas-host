@@ -27,15 +27,15 @@ func proposalUpdateEnglish() map[kittui.TextID]string {
 		textPropUpdateVariable:  "variable: %s",
 		textPropUpdateMove:      "move: %s -> %s",
 		textPropUpdateAbove:     "!! This version is above the ceiling of the stack. The update rules would not take it on their own.",
-		textPropUpdateStructure: "!! qhost does not detect changes in how the app is built or configured, such as new settings, renamed volumes or a changed database. Read the release notes before you approve.",
+		textPropUpdateStructure: "!! Qatlas Host does not detect changes in how the app is built or configured, such as new settings, renamed volumes or a changed database. Read the release notes before you approve.",
 		textPropUpdateWithin:    "This version is within the ceiling of the stack.",
 		textPropUpdateSteps: "Steps: the new version is pulled, the stack is stopped and backed up if it has backup rules, the change of the .env file is committed and pushed, " +
 			"then the stack is started and checked. A step that fails is rolled back.",
 		textPropUpdateNotes:          "release notes: %s",
 		textPropUpdateNotesSource:    "release notes: none found, the source is %s",
 		textPropUpdateNoNotes:        "release notes: none found",
-		textPropUpdateChangedVersion: "The variable no longer has the version this proposal was made for. The proposal cannot be approved; reject it and ask for a new one.",
-		textPropUpdateChangedHead:    "The repository is no longer at the commit this proposal was made for. The proposal cannot be approved; reject it and ask for a new one.",
+		textPropUpdateChangedVersion: "The variable no longer has the version this proposal was made for. The proposal cannot be approved. Reject it and ask for a new one.",
+		textPropUpdateChangedHead:    "The repository is no longer at the commit this proposal was made for. The proposal cannot be approved. Reject it and ask for a new one.",
 		textAskProposalUpdate:        "Approve proposal %s and update the stack %s to this version?",
 		textWhatProposalUpdateSudo: "Yes runs the command shown. It checks the version and the commit again, marks the proposal as approved and then runs the update, the way qhost stack update --version does. " +
 			"It refuses and applies nothing if the proposal is not the one you see. The result is kept on the proposal.",
@@ -49,7 +49,7 @@ func proposalUpdateGerman() map[kittui.TextID]string {
 		textPropUpdateVariable:  "Variable: %s",
 		textPropUpdateMove:      "Wechsel: %s -> %s",
 		textPropUpdateAbove:     "!! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von allein nicht nehmen.",
-		textPropUpdateStructure: "!! qhost erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die Release Notes, bevor du freigibst.",
+		textPropUpdateStructure: "!! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die Release Notes, bevor du freigibst.",
 		textPropUpdateWithin:    "Diese Version liegt innerhalb der Obergrenze des Stacks.",
 		textPropUpdateSteps: "Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er Backup-Regeln hat, die Änderung der .env-Datei wird committet und gepusht, " +
 			"dann wird der Stack gestartet und geprüft. Ein Schritt, der fehlschlägt, wird zurückgesetzt.",

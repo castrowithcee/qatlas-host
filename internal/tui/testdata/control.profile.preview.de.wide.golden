@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Profil senden • Menü • Neu laden • Beenden • Zurück                                                   Aktionen • Hilfe 
+  web-host-traefik senden                                                                                               
+                                                                                                                        
+    Ebene  Rolle                                                                                                        
+                                                                                                                        
+  Hosts                                                                                                                 
+    web.example.org: nimmt das Profil als Vorschlag an                                                                  
+    spare.example.org: nimmt das Profil als Vorschlag an                                                                
+    far.example.org: nimmt das Profil als Vorschlag an                                                                  
+                                                                                                                        
+  Inhalt des Profils                                                                                                    
+    format: 1                                                                                                           
+                                                                                                                        
+    recipes:                                                                                                            
+      - docker                                                                                                          
+      - traefik                                                                                                         
+      - fail2ban                                                                                                        
+                                                                                                                        
+    firewall:                                                                                                           
+      ports:                                                                                                            
+        - port: 22                                                                                                      
+          proto: tcp                                                                                                    
+          reason: "SSH"                                                                                                 
+        - port: 80                                                                                                      
+          proto: tcp                                                                                                    
+          reason: "Webzugriff, unverschlüsselt"                                                                         
+        - port: 443                                                                                                     
+          proto: tcp                                                                                                    
+          reason: "Webzugriff, verschlüsselt"                                                                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

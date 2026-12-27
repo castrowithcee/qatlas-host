@@ -123,11 +123,19 @@ func (l *undoList) run(ctx context.Context, _ kittransition.Host) error {
 	return errors.Join(errs...)
 }
 
+// migrateProxySocketHelp is what the help of migrate says about the folder of the socket for the proxy.
+const migrateProxySocketHelp = "The same holds for the folder /run/qhost-traefik of the socket for the proxy and its\n" +
+	"rule /etc/tmpfiles.d/qhost-traefik.conf, where the deploy service of the system engine is set up. "
+
 // migrateStationRunnerHelp is what the help of migrate says about the station runner.
 var migrateStationRunnerHelp = "It does the same for the units of the station runner, qhost-station-runner.socket\n" +
-	"and " + ownunits.Template(ownunits.StationRunner) + ", and of the one with network for updates and recipes,\n" +
+	"and " + ownunits.Template(ownunits.StationRunner) + ", and of the one with network for updates, recipes and profiles,\n" +
 	"qhost-station-runner-net.socket and " + ownunits.Template(ownunits.StationRunnerNet) + ". They run the orders that\n" +
 	"'qhost control permission' allows; that permits nothing by itself. "
+
+// migrateProgramCheckHelp is what the help of migrate says about the comparison of the installed programs.
+const migrateProgramCheckHelp = "It then does the same for the service and the timer of the daily comparison of the installed\n" +
+	"programs with their packages, qhost-program-check, whose time follows the schedule. "
 
 func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
@@ -151,9 +159,9 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"Where the move of the deploy service to root is made and its old user and group qhost-deploy still exist, it\n" +
 			"then reloads systemd, restarts the deploy service if it runs and removes them only if the service is active\n" +
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
-			"services that are set up, which the update does before they restart; a failure there is a warning. It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
+			"services that are set up, which the update does before they restart; a failure there is a warning. " + migrateProxySocketHelp + "It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
 			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
-			"failure there is a warning too. " + migrateStationRunnerHelp + "On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
+			"failure there is a warning too. " + migrateStationRunnerHelp + migrateProgramCheckHelp + "On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
 			"/usr/bin/qhost to /usr/local/bin/qhost if nothing is there; something else there stays and is a warning. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
 			"module qhost where it is missing or differs (semodule --install), which lets the deploy services start the docker\n" +
 			"client under NoNewPrivileges, and sets the permanent rule\n" +
@@ -215,6 +223,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 	}
 	// Before the restart of the account removal, so the service starts with its drop folder in place.
 	reportEvents(ctx, root, stderr)
+	reportProxySocket(ctx, root, stderr)
 	if err := deployHost(root).RemoveOldAccount(ctx, stderr); err != nil {
 		return nil, &cli.Failure{Code: output.CodeRuntime, Cause: err,
 			Message: "update " + migrateCommand + ": the transitions are made, but the old account of the deploy service stays: " +
@@ -223,6 +232,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 	}
 	reportHelper(ctx, root, stderr)
 	reportStationRunner(ctx, root, stderr)
+	reportProgramCheck(ctx, root, stderr)
 	reportSudoLink(root, stderr)
 	reportSELinux(ctx, root, stderr)
 	reportManpages(program, root, stderr)

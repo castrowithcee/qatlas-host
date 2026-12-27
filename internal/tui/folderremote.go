@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -22,13 +23,13 @@ func (m *Model) askFolderRemote() tea.Cmd {
 	f, ok := m.selectedFolder()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case f.Kind == control.SourceKindRemote:
-		m.warn(m.text.Lookup(textFolderHasRemote))
+		m.info(m.text.Lookup(textFolderHasRemote))
 		return nil
 	case m.settingsBusy():
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.set.add = &addFlow{res: control.SourceInspectResult{Path: f.Path, Case: control.SourceCaseLocal}, remote: true}
@@ -84,7 +85,9 @@ func (m *Model) showComparison(cmp control.SourceCompareResult) {
 	dir, url, title := flow.res.Path, flow.url, flow.title()
 	body := func(width int) []string { return m.comparisonLines(flow, width) }
 	// A question that applies the comparison shows the command that yes runs without root.
-	final := func(width int) []string { return append(m.comparisonLines(flow, width), m.sudoLines(flow, width)...) }
+	final := func(width int) []string {
+		return slices.Concat(m.comparisonLines(flow, width), m.overLines(flow.over, width), m.sudoLines(flow, width))
+	}
 	yes := []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
 	if cmp.Secrets != nil && cmp.Secrets.Total > 0 {
 		m.set.add = nil
@@ -112,7 +115,7 @@ func (m *Model) showComparison(cmp control.SourceCompareResult) {
 		m.askSheet(title, t.Lookup(textAskRemoteDifferent, dir, cmp.Branch, url), t.Lookup(textWhatRemoteDifferent), final, answers, apply)
 	default:
 		m.set.add = nil
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textErrService, "unknown state "+cmp.State))
+		m.fail(t.Lookup(textErrService, "unknown state "+cmp.State))
 	}
 }
 

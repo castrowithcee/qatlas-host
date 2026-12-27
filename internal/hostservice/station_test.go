@@ -168,13 +168,13 @@ func TestTheChannelOfTheControlStationsServesTheirAccountOnly(t *testing.T) {
 	var peer, handled atomic.Uint32
 	peer.Store(stationUID)
 	stations := channeltest.Endpoint(t)
-	e := startWith(t, func(net.Conn) (uint32, error) { handled.Add(1); return peer.Load(), nil }, func(c *Config) {
+	e := startWith(t, func(net.Conn) (uint32, error) { defer handled.Add(1); return peer.Load(), nil }, func(c *Config) {
 		c.StationEndpoints = map[string]localipc.ServiceEndpoint{control.StationRoleRead: stations}
 	})
 	channeltest.WaitReady(t, stations)
 	// The channel closes a connection unanswered while two others are still counted, and the handler of the
-	// probe reads the peer only when it runs. So retry such a close, and move the peer on only after both
-	// the probe and the first question were handled.
+	// probe reads the peer only when it runs. So retry such a close, and move the peer on only after the probes
+	// of both channels and the first question have read it.
 	askAgain := func() (err error) {
 		testwait.Until(t, 5*time.Second, "an answer from the channel", func() bool {
 			err = ask(context.Background(), stations, testStation, control.StatusCommand, nil, nil)
@@ -186,7 +186,7 @@ func TestTheChannelOfTheControlStationsServesTheirAccountOnly(t *testing.T) {
 	if err := askAgain(); err != nil {
 		t.Fatal(err)
 	}
-	testwait.Until(t, 5*time.Second, "the probe to be handled", func() bool { return handled.Load() >= 2 })
+	testwait.Until(t, 5*time.Second, "both probes to be handled", func() bool { return handled.Load() >= 3 })
 	for _, uid := range []uint32{0, 4100, 4999} {
 		peer.Store(uid)
 		wantCode(t, askAgain(), control.CodeNoAccess)

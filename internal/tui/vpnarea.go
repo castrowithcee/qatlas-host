@@ -142,16 +142,19 @@ func (m *Model) vpnPanel(width int) []string {
 // vpnHubPanel is the panel of the hub: its state, what it means and what qhost sees.
 func (m *Model) vpnHubPanel(width int) []string {
 	t, s := m.text, m.ts.vpn.st
-	state, body := textVPNStOff, textVPNOff
+	// Once there is a hub, the interface below says whether it runs.
+	note, body := "", textVPNOff
 	switch {
 	case !m.ts.vpn.loaded:
-		state, body = textVPNReading, textVPNReading
+		body = textVPNReading
 	case s.hub != nil && s.unitActive && s.ifaceUp:
-		state, body = textVPNStRunning, textVPNRunning
+		body = textVPNRunning
 	case s.hub != nil:
-		state, body = textVPNStDown, textVPNDown
+		body = textVPNDown
+	default:
+		note = t.Lookup(textVPNStOff)
 	}
-	return m.framed(t.Lookup(textVPNHub), t.Lookup(state), width, 0, func(w int) []string {
+	return m.framed(t.Lookup(textVPNHub), note, width, 0, func(w int) []string {
 		out := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(body), w)
 		if h := s.hub; m.ts.vpn.loaded && h != nil {
 			iface := t.Lookup(textVPNIfaceMissing)
@@ -193,8 +196,8 @@ func (m *Model) vpnHints() []kittui.Hint {
 	return m.vpnHubHints()
 }
 
-func (m *Model) vpnFooter(common, nav []kittui.Hint) []kittui.Hint {
-	return append(append(m.vpnHints(), common...), nav...)
+func (m *Model) vpnFooter(common []kittui.Hint) []kittui.Hint {
+	return append(m.vpnHints(), common...)
 }
 
 // vpnAction runs a key of the tab; handled is false for a key it has no action for.

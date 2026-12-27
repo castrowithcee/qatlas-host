@@ -76,7 +76,7 @@ func newSSHExtFixture(t *testing.T) *sshExtFixture {
 	clock := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
 	f.r = &Runner{Registry: reg, Journal: fr.Journal, Exec: sshExtExec{w, &routeUfw{root: w.root}}, SudoUID: 1000,
 		Now: func() time.Time { clock = clock.Add(time.Second); return clock },
-		OrderRevert: func(_ context.Context, _ string, at time.Time) error {
+		OrderRevert: func(_ context.Context, _ string, at time.Time, _ bool) error {
 			f.orders = append(f.orders, at)
 			return nil
 		},

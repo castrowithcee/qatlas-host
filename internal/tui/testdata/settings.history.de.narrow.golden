@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Plattform]    
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
 ────────────────────────────────────────────────────────────────────────────────
-  …                                                                             
-                         ╭─────────────────────────────────────────────────────╮
-  Freie Vorschläge       │ aus                                               ▾ │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╔═════════════════════════════════════════════════════╗
-> Verlauf der Auslastung ║ an                                                ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         zeichnet die Last des Hosts auf; aus beendet das       
-                         Aufzeichnen, vorhandene Daten altern aus               
-                         ╭─────────────────────────────────────────────────────╮
-  Rohwerte behalten      │ 1d                                                  │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────╮
-  Minuten behalten       │ 7d                                                  │
-                         ╰─────────────────────────────────────────────────────╯
-  …                                                                             
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
+                          ╭───────────────────────────────────────────────────╮▕
+   Auf Updates prüfen     │ aus                                             ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Freie Vorschläge       │ aus                                             ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                          ╔═══════════════════════════════════════════════════╗▕
+ > Verlauf der Auslastung ║ an                                              ▾ ║▕
+                          ╚═══════════════════════════════════════════════════╝▕
+                          zeichnet die Last des Hosts auf. Mit aus endet das   ▐
+                          Aufzeichnen, vorhandene Daten altern aus             ▐
+                          ╭───────────────────────────────────────────────────╮▐
+   Rohwerte behalten      │ 1d                                                │▐
+                          ╰───────────────────────────────────────────────────╯▐
+                          ╭───────────────────────────────────────────────────╮▕
+   Minuten behalten       │ 7d                                                │▕
+                          ╰───────────────────────────────────────────────────╯▕
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                

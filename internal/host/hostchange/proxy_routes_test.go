@@ -139,7 +139,7 @@ func TestRemovedProxyKeepsTheFilesOfTheUserAndThePreviewNamesChangedOnes(t *test
 	write("dynamic/own.yml", "mine\n")
 	write("secrets.env", "TOKEN=x\n")
 	write("dynamic/qhost-app.example.org.yml", w.file(traefikDir+"dynamic/qhost-app.example.org.yml")+"# by hand\n")
-	if err := f.Commit(context.Background(), "", []string{"traefik/dynamic/own.yml", "traefik/secrets.env", "traefik/dynamic/qhost-app.example.org.yml"}); err != nil {
+	if err := f.Commit(context.Background(), "", []string{"traefik/dynamic/own.yml", "traefik/secrets.env", "traefik/dynamic/qhost-app.example.org.yml"}, false); err != nil {
 		t.Fatal(err)
 	}
 	if s := preview(); !strings.Contains(s, "and that difference is lost: dynamic/qhost-app.example.org.yml.") {

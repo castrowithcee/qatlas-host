@@ -48,21 +48,21 @@ var backupArchiveTexts = map[kittui.TextID][2]string{
 	textTitleBkImport:     {"Restore from an archive file", "Aus einer Archivdatei wiederherstellen"},
 	textTitleBkImportPick: {"Restore from %s", "Wiederherstellen aus %s"},
 	textLeadBkExport: {
-		"Writes the snapshot, or one path of it, as a tar or zip file on this host; the suffix of the file chooses the format. The file is new, owned by you with the mode 0600, " +
+		"Writes the snapshot, or one path of it, as a tar or zip file on this host. The suffix of the file chooses the format. The file is new, owned by you with the mode 0600, " +
 			"and never replaces a file. It holds the files of the snapshot in plain, with the secrets of the host in them (keys, passwords, tokens): keep it private and delete it when it is no longer needed. " +
-			"You fetch the file yourself, for example with scp. With borg, qhost makes the zip file from its tar stream; hard links become symbolic links and zip keeps no owners.",
+			"You fetch the file yourself, for example with scp. With borg, Qatlas Host makes the zip file from its tar stream. Hard links become symbolic links and zip keeps no owners.",
 		"Schreibt den Stand oder einen Pfad daraus als tar- oder zip-Datei auf diesen Host, die Endung der Datei wählt das Format. Die Datei ist neu, gehört dir mit den Rechten 0600 " +
 			"und ersetzt nie eine Datei. Sie enthält die Dateien des Stands im Klartext, auch die Geheimnisse des Hosts (Schlüssel, Passwörter, Tokens): Halte sie privat und lösche sie, wenn du sie nicht mehr brauchst. " +
-			"Die Datei holst du selbst ab, etwa mit scp. Bei borg macht qhost die zip-Datei aus dem tar-Strom: Hardlinks werden zu symbolischen Links, und zip kennt keine Besitzer.",
+			"Die Datei holst du selbst ab, etwa mit scp. Bei borg macht Qatlas Host die zip-Datei aus dem tar-Strom: Hardlinks werden zu symbolischen Links, und zip kennt keine Besitzer.",
 	},
 	textFieldBkxFile: {"File to write", "Zu schreibende Datei"},
 	textHintBkxFile:  {"absolute path ending in .tar or .zip, not there yet", "absoluter Pfad mit Endung .tar oder .zip, noch nicht vorhanden"},
 	textFieldBkxPath: {"Path in the snapshot", "Pfad im Stand"},
-	textHintBkxPath:  {"a folder; empty exports all of the snapshot", "ein Ordner; leer exportiert den ganzen Stand"},
+	textHintBkxPath:  {"a folder. Empty exports all of the snapshot", "ein Ordner. Leer exportiert den ganzen Stand"},
 	textLeadBkImport: {
-		"Name a tar or zip file on this host. You bring the file yourself, for example with scp. qhost checks all of it and shows what it holds before anything is restored; " +
-			"a name that leads out of its folder, a device, a compressed archive or more data than the disk takes is refused.",
-		"Nenne eine tar- oder zip-Datei auf diesem Host. Die Datei bringst du selbst mit, etwa mit scp. qhost prüft sie ganz und zeigt, was sie enthält, bevor etwas wiederhergestellt wird. " +
+		"Name a tar or zip file on this host. You bring the file yourself, for example with scp. Qatlas Host checks all of it and shows what it holds before anything is restored. " +
+			"A name that leads out of its folder, a device, a compressed archive or more data than the disk takes is refused.",
+		"Nenne eine tar- oder zip-Datei auf diesem Host. Die Datei bringst du selbst mit, etwa mit scp. Qatlas Host prüft sie ganz und zeigt, was sie enthält, bevor etwas wiederhergestellt wird. " +
 			"Ein Name, der aus seinem Ordner hinausführt, ein Gerät, ein komprimiertes Archiv oder mehr Daten, als auf die Platte passen, wird abgelehnt.",
 	},
 	textFieldBkiFile: {"Archive file", "Archivdatei"},
@@ -93,7 +93,7 @@ var backupArchiveTexts = map[kittui.TextID][2]string{
 		"%s des Stands %s des Ziels %s in die neue Datei %s exportieren?",
 	},
 	textWhatBkExport: {
-		"The file is written as root under a temporary name and put under its name only when complete, owned by you with the mode 0600; an existing file is never replaced. " +
+		"The file is written as root under a temporary name and put under its name only when complete, owned by you with the mode 0600. An existing file is never replaced. " +
 			"It holds the secrets of the host in plain and stays until you delete it. Fetch it yourself, for example with scp.",
 		"Die Datei wird als root unter einem vorläufigen Namen geschrieben und erst fertig unter ihren Namen gelegt, mit dir als Besitzer und den Rechten 0600. Eine vorhandene Datei wird nie ersetzt. " +
 			"Sie enthält die Geheimnisse des Hosts im Klartext und bleibt, bis du sie löschst. Hole sie selbst ab, etwa mit scp.",
@@ -103,7 +103,7 @@ var backupArchiveTexts = map[kittui.TextID][2]string{
 		"%s aus der Archivdatei %s %s wiederherstellen? Was dort liegt, wird überschrieben.",
 	},
 	textWhatBkImport: {
-		"The archive is not trusted: it is checked again and unpacked into a private folder, where no entry may lie outside it and setuid bits are dropped; only when it is all there is it copied over what exists. " +
+		"The archive is not trusted: it is checked again and unpacked into a private folder, where no entry may lie outside it and setuid bits are dropped. Only when it is all there is it copied over what exists. " +
 			"Files that are not in the archive stay. The overwritten files are not kept: this cannot be undone.",
 		"Dem Archiv wird nicht vertraut: Es wird erneut geprüft und in einen privaten Ordner entpackt, in dem kein Eintrag außerhalb liegen darf und setuid-Bits entfallen. Nur wenn alles da ist, wird es über das Vorhandene kopiert. " +
 			"Dateien, die nicht im Archiv sind, bleiben. Die überschriebenen Dateien werden nicht aufbewahrt: Das lässt sich nicht rückgängig machen.",
@@ -113,11 +113,11 @@ var backupArchiveTexts = map[kittui.TextID][2]string{
 		"Den Stack %s aus der Archivdatei %s wiederherstellen? Der Stack wird gestoppt, und diese Ordner und Volumes werden geleert und aus dem Archiv gefüllt: %s.",
 	},
 	textAskBkImportStackDumps: {
-		"Restore the stack %s from the archive file %s? The stack is stopped; it has no data folder and no volume of its own.",
+		"Restore the stack %s from the archive file %s? The stack is stopped. It has no data folder and no volume of its own.",
 		"Den Stack %s aus der Archivdatei %s wiederherstellen? Der Stack wird gestoppt. Er hat keinen Datenordner und kein eigenes Volume.",
 	},
 	textWhatBkImportStack: {
-		"The archive is checked and unpacked into a private folder first; only then does the stack stop. Its data now is not kept: this cannot be undone. " +
+		"The archive is checked and unpacked into a private folder first. Only then does the stack stop. Its data now is not kept: this cannot be undone. " +
 			"If a step after the stop fails, the stack stays stopped.",
 		"Das Archiv wird zuerst geprüft und in einen privaten Ordner entpackt, erst dann stoppt der Stack. Seine jetzigen Daten werden nicht aufbewahrt: Das lässt sich nicht rückgängig machen. " +
 			"Schlägt ein Schritt nach dem Stopp fehl, bleibt der Stack gestoppt.",

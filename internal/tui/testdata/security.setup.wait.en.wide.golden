@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ menu • reload • quit • back                                                                             actions • help 
 ╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator with SSH key: demo-admin                                                                               │
 │ Login with the key tested: open                                                                                      │
@@ -13,11 +14,9 @@
   Next step                                                                                                             
                                                                                                                         
   Test the login now: open a new terminal on your computer and log in as demo-admin with your key, for example ssh demo-
-  admin@<this host>. qhost waits here and goes on as soon as that login works.                                          
+  admin@<this host>. Qatlas Host waits here and goes on as soon as that login works.                                    
                                                                                                                         
-  At the first login demo-admin must choose a new password; SSH may then close the connection, so log in once more.     
-                                                                                                                        
-                                                                                                                        
+  At the first login demo-admin must choose a new password. SSH may then close the connection, so log in once more.     
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -29,4 +28,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                   ↑/↓ choose
+                                                                                                                        
+                                                                                                                        

@@ -67,9 +67,9 @@ func TestLockedVaultIsOpenedByPastingTheRecoveryKeyThroughSudoOnStandardInput(t 
 	m, f := sudoDetailModel(t, i18n.English, vaultBackend(lockedStrict)(), wideWidth, 40)
 	f.report = `{"state":"open","strict":true}`
 	send(m, toHostNotify...)
-	send(m, "$", "right", "down")
+	send(m, "$", "pick:next", "down")
 	sendHidden(t, m, []string{hiddenA}, typed(hiddenA)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	args := []string{"vault", "unlock", "--recovery-key", "--stdin", "--output", "json"}
 	if command := "sudo qhost " + strings.Join(args, " "); !shows(m.render(), command) {
 		t.Fatalf("the question lacks %q:\n%s", command, m.render())
@@ -91,7 +91,7 @@ func TestWrongPassphraseKeepsTheFormAndShowsNoValue(t *testing.T) {
 	send(m, toHostNotify...)
 	send(m, "$", "down")
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	contains(t, m, "does not open the vault")
 	noLeak(t, m.render(), hiddenA)
 	if m.set.form == nil || m.set.busy {
@@ -108,7 +108,7 @@ func TestVaultSetupShowsTheRecoveryKeyOnceAndNotAgain(t *testing.T) {
 	sendHidden(t, m, []string{hiddenA}, typed(hiddenA)...)
 	send(m, "down")
 	sendHidden(t, m, []string{hiddenA}, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	args := []string{"vault", "setup", "--stdin", "--output", "json"}
 	if got := string(secretRun(t, f, args)); got != hiddenA {
 		t.Fatalf("standard input %q", got)
@@ -131,7 +131,7 @@ func TestVaultSetupAsksForTheSamePassphraseTwiceAndTheStrictWay(t *testing.T) {
 	send(m, typed(hiddenA)...)
 	send(m, "down")
 	send(m, typed(hiddenB)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "The two entries differ.")
 	if len(f.reqs) != 0 {
 		t.Fatalf("a command ran: %+v", f.reqs)
@@ -143,7 +143,7 @@ func TestVaultSetupAsksForTheSamePassphraseTwiceAndTheStrictWay(t *testing.T) {
 	send(m, typed(hiddenA)...)
 	send(m, "down")
 	send(m, typed(hiddenA)...)
-	send(m, "down", "right", "f2")
+	send(m, "down", "pick:next", "ctrl+s")
 	if command := "sudo qhost vault setup --strict --stdin --output json"; !shows(m.render(), command) {
 		t.Fatalf("the question lacks %q:\n%s", command, m.render())
 	}
@@ -156,8 +156,8 @@ func TestVaultChangeOffersTheFourChanges(t *testing.T) {
 		secrets string
 	}{
 		"strict on":  {nil, []string{"vault", "strict", "--stdin", "--output", "json", "--", "on"}, hiddenA},
-		"strict off": {[]string{"right"}, []string{"vault", "strict", "--stdin", "--output", "json", "--", "off"}, hiddenA},
-		"recovery":   {[]string{"right", "right", "right"}, []string{"vault", "recovery", "--stdin", "--output", "json"}, hiddenA},
+		"strict off": {[]string{"pick:next"}, []string{"vault", "strict", "--stdin", "--output", "json", "--", "off"}, hiddenA},
+		"recovery":   {[]string{"pick:next", "pick:next", "pick:next"}, []string{"vault", "recovery", "--stdin", "--output", "json"}, hiddenA},
 	} {
 		t.Run(name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, vaultBackend(control.VaultStatusResult{State: control.VaultOpen})(), wideWidth, 40)
@@ -166,7 +166,7 @@ func TestVaultChangeOffersTheFourChanges(t *testing.T) {
 			send(m, tc.keys...)
 			send(m, "down")
 			send(m, typed(hiddenA)...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 			if command := "sudo qhost " + strings.Join(tc.args, " "); !shows(m.render(), command) {
 				t.Fatalf("the question lacks %q:\n%s", command, m.render())
 			}
@@ -182,13 +182,13 @@ func TestVaultChangePassphraseHandsBothOnStandardInput(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, vaultBackend(control.VaultStatusResult{State: control.VaultOpen})(), wideWidth, 40)
 	f.report = `{"changed":true}`
 	send(m, toHostNotify...)
-	send(m, "$", "right", "right", "down")
+	send(m, "$", "pick:next", "pick:next", "down")
 	send(m, typed(hiddenA)...)
 	send(m, "down")
 	send(m, typed(hiddenB)...)
 	send(m, "down")
 	send(m, typed(hiddenB)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	args := []string{"vault", "passphrase", "--stdin", "--output", "json"}
 	if got := string(secretRun(t, f, args)); got != hiddenA+"\n"+hiddenB {
 		t.Fatalf("standard input %q", got)
@@ -218,7 +218,7 @@ func TestGoldenSettingsHostChannelsVaultPlain(t *testing.T) {
 }
 
 func TestGoldenSettingsVaultUnlockForm(t *testing.T) {
-	goldenScreens(t, "settings.vault.unlock", settingsRows, vaultBackend(lockedStrict), seq(toHostNotify, keys("$", "right", "down"), typed(hiddenA))...)
+	goldenScreens(t, "settings.vault.unlock", settingsRows, vaultBackend(lockedStrict), seq(toHostNotify, keys("$", "pick:next", "down"), typed(hiddenA))...)
 }
 
 func TestGoldenSettingsVaultChangeForm(t *testing.T) {
@@ -232,7 +232,7 @@ func TestGoldenSudoVaultSetupQuestion(t *testing.T) {
 		send(m, typed(hiddenA)...)
 		send(m, "down")
 		send(m, typed(hiddenA)...)
-		send(m, "f2")
+		send(m, "ctrl+s")
 	})
 }
 
@@ -244,7 +244,7 @@ func TestGoldenVaultRecoveryKeyShownOnce(t *testing.T) {
 	send(m, typed(hiddenA)...)
 	send(m, "down")
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	screen := m.render()
 	checkScreen(t, screen, wideWidth, 40)
 	noLeak(t, screen, hiddenA)
@@ -265,9 +265,9 @@ func TestVaultRenewKeysRunsTheCommandAndShowsTheNewRecoveryKeyOnce(t *testing.T)
 	recovery := "recovery-" + strings.Repeat("n", 8)
 	f.report = `{"recovery_key":"` + recovery + `","machine_key_file":"/x/machine-key"}`
 	send(m, toHostNotify...)
-	send(m, "$", "right", "right", "right", "right", "down")
+	send(m, "$", "pick:next", "pick:next", "pick:next", "pick:next", "down")
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	args := []string{"vault", "renew-keys", "--stdin", "--output", "json"}
 	if got := string(secretRun(t, f, args)); got != hiddenA {
 		t.Fatalf("standard input %q", got)

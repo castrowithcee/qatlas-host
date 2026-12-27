@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Tag-Filter                                                                    
                                                                                 
-           ╔═══════════════════════════════════════════════════════════════════╗
-> Variable ║ APP_VERSION                                                     ▾ ║
-           ╚═══════════════════════════════════════════════════════════════════╝
-           eine Image-Versionsvariable des Stacks                               
-           ╭───────────────────────────────────────────────────────────────────╮
-  Muster   │ ^1\.[0-9.]+$                                                      │
-           ╰───────────────────────────────────────────────────────────────────╯
-           ╭───────────────────────────────────────────────────────────────────╮
-  Vorlage  │ wählen, um das Muster zu füllen                                 ▾ │
-           ╰───────────────────────────────────────────────────────────────────╯
+            ╔═════════════════════════════════════════════════════════════════╗ 
+ > Variable ║ APP_VERSION                                                   ▾ ║ 
+            ╚═════════════════════════════════════════════════════════════════╝ 
+            eine Image-Versionsvariable des Stacks                              
+            ╭─────────────────────────────────────────────────────────────────╮ 
+   Muster   │ ^1\.[0-9.]+$                                                    │ 
+            ╰─────────────────────────────────────────────────────────────────╯ 
+            ╭─────────────────────────────────────────────────────────────────╮ 
+   Vorlage  │ wählen, um das Muster zu füllen                               ▾ │ 
+            ╰─────────────────────────────────────────────────────────────────╯ 
                                                                                 
                                                                                 
-[ F2 übernehmen ]  [ esc Verwerfen ]                                            
+                                                                                
+                                                  [ Verwerfen ]  [ übernehmen ] 
                                                                                 
   Die Tags werden abgefragt…                                                    
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

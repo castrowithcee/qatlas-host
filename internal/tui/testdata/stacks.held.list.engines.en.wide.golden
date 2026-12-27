@@ -1,0 +1,26 @@
+◆ Qatlas Host  v1.2.3                                                                                                   
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ held back stacks • deploy • update • pause • check registries • check all • details • search • tick     actions • help 
+  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision. Over the limit: 256 stacks in 
+  total.                                                                                                                
+  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for your decision. Over the     
+  limit: 256 stacks in total, 10 new stacks at once.                                                                    
+╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║           STACK                    CURRENT  AVAILABLE  MODE    STATE     LAST RUN               FINDINGS             ║
+║           ─────────────────────────────────────────────────────────────────────────────────────────────────────────  ║
+║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                                        polled 2026-10-30 …  ║
+║ >     [ ] mail-relay               -        -          manual  deployed  succeeded              none                 ║
+║       [ ] wiki                     -        -          none    deployed  succeeded 10-30 14:02  none                 ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
+│           STACK                           CURRENT  AVAILABLE  MODE       STATE     FINDINGS                          │
+│           ────────────────────────────────────────────────────────────────────────────────────────────────           │
+│   ▾ [ ] ■ /home/alice/stacks-example (2)  local                                    polled 2026-10-30 14:25           │
+│       [ ] photo-album                     -        -          automatic  pending   none                              │
+│       [ ] wiki                            -        -          none       deployed  none                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

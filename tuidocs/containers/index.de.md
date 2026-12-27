@@ -6,7 +6,7 @@ keywords: [Container, Docker, Start, Stopp, Neustart, Engine, fremdes Projekt]
 
 Die Liste zeigt jeden Container des Hosts, gruppiert als eigener Stack, fremdes Projekt oder einzelne Container, mit Name, Zustand, Image, Laufzeit und Neustarts. Sie liest die Container-Engine alle paar Sekunden neu.
 
-Die Neustarts sind die, die die Container-Engine selbst gemacht hat. Die Spalte „durch qhost, 7 T.“ zählt, wie oft qhost den Container in den letzten 7 Tagen neu gestartet hat, weil er oder sein Stack ausgefallen war. Eine Zahl, die weiter steigt, heißt, dass der Container immer wieder ausfällt: Sehen Sie in sein Log.
+Die Neustarts sind die, die die Container-Engine selbst gemacht hat. Die Spalte „durch Qatlas Host, 7 T.“ zählt, wie oft qhost den Container in den letzten 7 Tagen neu gestartet hat, weil er oder sein Stack ausgefallen war. Eine Zahl, die weiter steigt, heißt, dass der Container immer wieder ausfällt: Sehen Sie in sein Log.
 
 - {enter} öffnet die Details des markierten Containers oder klappt die markierte Gruppe ein.
 - {left} und {right} klappen Gruppen ein und aus, {search} filtert die Liste.

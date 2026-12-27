@@ -1,14 +1,14 @@
-◆ qhost                                                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                            ⠋ Lauf web-shop 0:42  ● nicht committet
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Nicht committete Änderungen in /srv/stacks-example                                                                    
-                            ╔═ Committen ══════════════════════════════════════════════════╗                            
-  DATEI                    A║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
-  ──────────────────────────║                                                              ║                            
-> demo-stack/.env          g║ qhost prüft, dass jeder Stack der Dateien noch lädt und kein ║                            
-  demo-stack/compose.yaml  g║ Secret mitgeht, committet sie, wie sie jetzt sind, und pusht ║                            
-                            ║ den Commit. Danach rollt der normale Lauf ihre Stacks aus.   ║                            
+                            ╔═ Committen ══════════════════════════════════════════════ × ═╗           Aktionen • Hilfe 
+  Nicht committete Änderunge║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
+                            ║                                                              ║                            
+  DATEI                    A║ Qatlas Host prüft, dass jeder Stack der Dateien noch lädt    ║                            
+  ──────────────────────────║ und kein Secret mitgeht, committet sie, wie sie jetzt sind,  ║                            
+> demo-stack/.env          g║ und pusht den Commit. Danach rollt der normale Lauf ihre     ║                            
+  demo-stack/compose.yaml  g║ Stacks aus.                                                  ║                            
                             ║ demo-stack/.env                                              ║                            
                             ║ demo-stack/compose.yaml                                      ║                            
                             ║ $ sudo qhost source commit --head                            ║                            
@@ -16,9 +16,9 @@
                             ║   /srv/stacks-example demo-stack/.env                        ║                            
                             ║   demo-stack/compose.yaml                                    ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
-  Ein Commit nimmt alle Date╚══════════════════════════════════════════════════════════════╝inem Bind-Mount, der Daten  
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+  Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter einem Bind-Mount, der Daten  
   enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen               
   Konfigurationsordner gehören dazu.                                                                                    
-[ ? Hilfe ] [ k Aktionen ]                                                                                              

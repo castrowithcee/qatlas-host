@@ -1,15 +1,16 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • restart • stop • start • stack detail • menu • reload • quit • back                               actions • help 
   demo-stack-app-1                                                                                                      
                                                                                                                         
-  group                       own stack demo-stack                                                                      
-  state                       ok (running)                                                                              
-  image                       example.invalid/app:1.4.2                                                                 
-  uptime                      3h2m                                                                                      
-  restarts                    0                                                                                         
-  restarts by qhost (7 days)  0                                                                                         
+  group                             own stack demo-stack                                                                
+  state                             ok (running)                                                                        
+  image                             example.invalid/app:1.4.2                                                           
+  uptime                            3h2m                                                                                
+  restarts                          0                                                                                   
+  restarts by Qatlas Host (7 days)  0                                                                                   
                                                                                                                         
 ╭─ Health check ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shell command: curl --fail --silent --show-error http://localhost:8080/ready --max-time 4 || exit 1                  │
@@ -35,6 +36,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Labels ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ com.docker.compose.project=demo-stack                                                                                │
-│ com.docker.compose.service=app                                                                                       │
-[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ m menu ] [ R reload ] [ q quit ]  
-[ ? help ] [ k actions ]                                                                               ↑/↓ scroll  34/39
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   33/39

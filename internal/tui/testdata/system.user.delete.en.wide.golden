@@ -1,14 +1,15 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Delete user                                                                                                           
                                                                                                                         
 Locking is the usual way when someone leaves. Keeping the home keeps the delete undoable.                               
                                                                                                                         
-       ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Home ║ keep the home and its files                                                                                 ▾ ║
-       ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+       ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Home ║ keep the home and its files                                                                                ▾ ║ 
+       ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
        Deleting the home cannot be undone.                                                                              
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@ Locking is the usual way when someone leaves. Keeping the home keeps the delete 
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+                                                                                                  [ discard ]  [ save ] 

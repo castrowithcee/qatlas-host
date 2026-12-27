@@ -39,7 +39,7 @@ func (e *Engine) LoadStack(ctx context.Context, name string) (stacks.Stack, erro
 		return stacks.Stack{}, err
 	}
 	defer e.lock.Unlock()
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return stacks.Stack{}, fmt.Errorf("read stacks: %w", err)
 	}
@@ -189,7 +189,7 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	if err != nil {
 		return fmt.Errorf("status: %w", err)
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return fmt.Errorf("read stacks: %w", err)
 	}
@@ -212,7 +212,7 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 		if err := wc.FastForward(ctx, remote); err != nil {
 			return fmt.Errorf("fast-forward: %w", err)
 		}
-		if list, err = stacks.Load(b.Dir); err != nil {
+		if list, err = e.LoadStacks(b.Dir); err != nil {
 			return fmt.Errorf("read stacks: %w", err)
 		}
 	}

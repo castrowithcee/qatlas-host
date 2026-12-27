@@ -1,18 +1,19 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Propose to restart a stack                                                                                            
                                                                                                                         
 Proposes to restart all containers of a stack. Nothing happens on the host until an administrator there approves the    
 proposal.                                                                                                               
                                                                                                                         
-                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Stack             ║ shop, failing                                                                                  ▾ ║
-                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Stack             ║ shop, failing                                                                                 ▾ ║ 
+                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                     Stacks the host reported, with their engine when it is not the system one.                          
-                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Reason (optional) │ empty                                                                                            │
-                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Reason (optional) │ empty                                                                                           │ 
+                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -26,5 +27,4 @@ proposal.
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

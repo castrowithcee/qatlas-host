@@ -1,7 +1,8 @@
-◆ qhost       ⠋ Run web-shop 3:00:00  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  Stacks Changes(Runs)Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3             ⠋ Run web-shop 3:00:00
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  Stacks Changes(Runs)Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ save log • search • follow • back       actions • help 
   demo-stack        succeeded  20261030T140200Z-0000000c
   info middle line                                      
   info late line                                        
@@ -9,6 +10,5 @@
                                                         
                                                         
                                                         
-[ L on ]  [ / ]  [ T last 2 h ]           lines 1-2 of 2
-[ A save log ] [ / search ] [ L follow ] [ T period ]   
-[ w wrap lines ] [ q quit ] [ ? help ] [ k actions ]    
+                                                        
+[ following ]  [ search ]                 lines 1-2 of 2

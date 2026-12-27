@@ -1,6 +1,7 @@
 package profile
 
 import (
+	"bytes"
 	"embed"
 	"fmt"
 
@@ -28,6 +29,9 @@ var shipped = []Shipped{
 	{"web-host-caddy", LayerRole, map[string]string{
 		"en": "Web host with Docker and Caddy: ports 22, 80 and 443",
 		"de": "Web-Host mit Docker und Caddy: Ports 22, 80 und 443"}},
+	{"test-server", LayerRole, map[string]string{
+		"en": "Test server: runs the tests of your projects with Qatlas Argus, Git and Make",
+		"de": "Testserver: führt die Tests deiner Projekte mit Qatlas Argus, Git und Make aus"}},
 }
 
 // ShippedProfiles lists the profiles of the binary: the base first, then the roles.
@@ -51,6 +55,20 @@ func ShippedText(name, lang string) ([]byte, error) {
 		return nil, fmt.Errorf("unknown language %q: use en or de", lang)
 	}
 	return shippedFiles.ReadFile("shipped/" + name + "_" + lang + ".yaml")
+}
+
+// ShippedOffer is ShippedText for another host: without the comment at its top, which names the profile and where it is
+// from.
+func ShippedOffer(name, lang string) ([]byte, error) {
+	data, err := ShippedText(name, lang)
+	if err != nil {
+		return nil, err
+	}
+	i := bytes.Index(data, []byte("\n"+FormatField+":"))
+	if i < 0 {
+		return nil, fmt.Errorf("the shipped profile %q has no format version after its comment", name)
+	}
+	return data[i+1:], nil
 }
 
 // ShippedSetup merges the shipped base with an optional shipped role, as Merge does (the role replaces a block as a

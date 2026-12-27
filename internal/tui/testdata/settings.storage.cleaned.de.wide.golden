@@ -1,10 +1,11 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
    Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                                           
-  ──────────────────────────────────────────────────────────────────────────────────────────────                        
-> Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minutes 7d, hours 365d                        
+  ───────────────────────────────────────────────────────────────────────────                                           
+> Host           Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel                                           
   Host           Host change records  4.0 KiB  -                 keine                                                  
   Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                                                    
   Deploy system  Run history             10 B  -                 50 Einträge                                            
@@ -12,9 +13,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Erledigt ═══════════════════════════════════════════════════╗                            
+                            ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                            
                             ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║                            
                             ║                                                              ║                            
                             ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║                            
@@ -22,8 +21,7 @@
                             ║ 1.0M free, the file needs 3.0M)                              ║                            
                             ║ Deploy system, Action log: 1.0 KiB freigegeben               ║                            
                             ║                                                              ║                            
-                            ║ [ enter schließen ]                                          ║                            
-                            ║ n/esc/enter schließen                                        ║                            
+                            ║                                                > schließen < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/4
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

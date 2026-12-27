@@ -53,7 +53,9 @@ type Event struct {
 	// User, Address, Detail and Count describe a security event: the account and the client address of a login, the
 	// key fingerprint or the protocol and port, and the failed attempts of EventLoginFailures.
 	User, Address, Detail string
-	Count                 int
+	// Urgent sends the event at once, also to a channel that would collect its type.
+	Urgent bool
+	Count  int
 	// Limit describes the container of EventResourceLimitNear, whose name is Container and whose resource is Resource.
 	Limit *LimitInfo
 	// Recurring describes the failures of the container of EventRecurringFailure, whose name is Container.
@@ -67,6 +69,12 @@ type Event struct {
 	// found.
 	Kind, Container string
 	Since, Time     time.Time
+	// Held describes the stacks of EventStacksHeld; it has no stack of its own.
+	Held *HeldNotice
+	// Stopped are the containers of EventStoppedOutside, or the services of unknown ones; WholeStack says nothing of the
+	// stack is left running.
+	Stopped    []string
+	WholeStack bool
 	// Restarted is set on a recovery that followed a restart by the repair.
 	Restarted bool
 	// Attempts is how many restarts did not help, for EventRecoveryFailed.
@@ -167,6 +175,11 @@ type body struct {
 	// Issue is set on security-alert and security-finding, Report on security-report.
 	Issue  *SecurityFinding `json:"issue,omitempty"`
 	Report *SecurityReport  `json:"report,omitempty"`
+	// Stopped and WholeStack are set on stopped-outside.
+	Stopped    []string `json:"stopped,omitempty"`
+	WholeStack bool     `json:"whole_stack,omitempty"`
+	// Held is set on stacks-held.
+	Held *HeldNotice `json:"held,omitempty"`
 	// The containers that were not ready before a rollback, and how many more were left out.
 	Findings     []Finding `json:"findings,omitempty"`
 	FindingsMore int       `json:"findings_more,omitempty"`
@@ -362,7 +375,7 @@ func TestMessage() kitnotify.Message {
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
-		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, Proposal: ev.Proposal, DisplayName: ev.DisplayName}
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, Proposal: ev.Proposal, Held: ev.Held, DisplayName: ev.DisplayName}
 	switch ev.Type {
 	case EventChangeTakenBack, EventStationAction:
 		b.Station, b.Action, b.Unit, b.Sentence, b.JournalID, b.At = ev.Station, ev.Action, ev.Unit, ev.Sentence, ev.JournalID, utc(ev.Time)
@@ -378,7 +391,7 @@ func webhookBody(ev Event) body {
 		resourceBody(&b, ev)
 	case EventResourceLimitNear, EventRecurringFailure:
 		b.Container, b.Resource, b.At = ev.Container, ev.Resource, utc(ev.Time)
-	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
+	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged:
 		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
 	case EventSecurityAlert, EventSecurityFinding:
 		b.Issue, b.At = safeIssue(ev.Issue), utc(ev.Time)
@@ -396,6 +409,8 @@ func webhookBody(ev Event) body {
 		case EventRecoveryFailed:
 			b.At, b.Attempts = utc(ev.Time), ev.Attempts
 		}
+	default:
+		stoppedOutsideBody(&b, ev)
 	}
 	return b
 }

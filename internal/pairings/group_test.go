@@ -47,7 +47,7 @@ func TestPairingsOfFormat2AreReadAndTakeAGroupInTheCurrentFormat(t *testing.T) {
 		t.Fatal("a file of format 2 was written by a read")
 	}
 	ok(t, s.SetGroup("Family", []string{"a"}, nameOf))
-	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 4`) || !strings.Contains(got, `"group": "Family"`) || !strings.Contains(got, "SHA256:k") {
+	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 5`) || !strings.Contains(got, `"group": "Family"`) || !strings.Contains(got, "SHA256:k") {
 		t.Fatalf("file = %s", got)
 	}
 }

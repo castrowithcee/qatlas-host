@@ -23,6 +23,9 @@ const (
 	formFsFilePassword formKind = 924
 
 	fieldFsFile = "setupfile"
+
+	// fsReadCause names the message about a setup file that cannot be read.
+	fsReadCause = "setupfile.read"
 )
 
 // dropFile overwrites the setup file that waits.
@@ -77,11 +80,11 @@ func (m *Model) fsTakeFile() tea.Cmd {
 		data := s.file
 		s.file, s.profile = nil, false
 		return m.fsPlanFile(data)
-	case setupPortConfirm, setupFirewallConfirm:
+	case setupPortConfirm, setupFirewallConfirm, setupUnfinished:
 		return nil
 	}
 	s.dropFile()
-	m.result = m.text.Lookup(textFsFileUnused)
+	m.done(m.text.Lookup(textFsFileUnused))
 	return nil
 }
 
@@ -109,14 +112,16 @@ func (m *Model) fsPlanFile(data []byte) tea.Cmd {
 	plan, err := s.st.FromFile(data, m.fsFileInput(nil))
 	switch {
 	case err != nil:
-		m.failure = m.text.Lookup(textFsFileBad, err.Error())
+		m.failAs(fsReadCause, m.text.Lookup(textFsFileBad, err.Error()))
 	case plan.NeedPassword:
+		m.msgs.Settle(fsReadCause)
 		s.dropFile()
 		s.file = data
 		return m.fsFilePasswordForm()
 	}
 	zeroAll(data)
 	if err == nil {
+		m.msgs.Settle(fsReadCause)
 		m.fsOverview(plan, nil, false)
 	}
 	return nil
@@ -159,9 +164,10 @@ func (m *Model) submitFsFilePassword(f *settingsForm, v map[kittui.FieldID]kittu
 	zeroAll(data)
 	if err != nil {
 		zeroAll(pw)
-		m.failure = m.text.Lookup(textFsFileBad, err.Error())
+		m.failAs(fsReadCause, m.text.Lookup(textFsFileBad, err.Error()))
 		return nil
 	}
+	m.msgs.Settle(fsReadCause)
 	m.fsOverview(plan, pw, random)
 	return nil
 }
@@ -267,7 +273,7 @@ func (m *Model) fsOverview(plan firstsetup.FilePlan, password []byte, random boo
 	}
 	defer zeroAll(password)
 	if refusal != "" {
-		m.failure = t.Lookup(kittui.TextError, refusal)
+		m.fail(refusal)
 		return
 	}
 	run.areas = m.fsFileAreas(plan, len(acts) == len(plan.Actions))
@@ -295,6 +301,10 @@ func (m *Model) fsOverview(plan firstsetup.FilePlan, password []byte, random boo
 		}
 		return m.runHostChange(run.asks[0])
 	}
+	if slices.ContainsFunc(run.asks, installsRecipe) {
+		apply := yes
+		yes = func() tea.Cmd { return m.beforeInstall(apply, run.wipe) }
+	}
 	m.fsAskFile(m.fsWording(textAskFsFile, textAskFsProfile), t.Lookup(textFsFileWhat, len(run.asks)+len(run.areas)), run, lead, yes)
 }
 
@@ -312,14 +322,14 @@ func fsAreaLabel(area string) kittui.TextID {
 func (m *Model) fsAskFile(question, consequence string, run fsFileRun, lead []kittui.DialogLine, yes func() tea.Cmd) {
 	spec := kittui.DialogSpec{Title: m.fsTitle(), Question: question, Consequence: consequence, Details: lead,
 		Irreversible: run.irreversible, Answers: []kittui.Answer{{Action: actYes, Label: textAnswerRunChange}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: fsScrollKeys()}
+		Default: actNo, Keys: dialogScrollKeys()}
 	if run.danger {
 		spec.Danger = actYes
 	}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
 		run.wipe()
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(m.fsTitle()), dialog: dialog, yes: yes, drop: run.wipe}
@@ -331,16 +341,12 @@ func (m *Model) fsFileNotice(title string, lines []kittui.DialogLine) {
 		lines = []kittui.DialogLine{{Text: m.text.Lookup(textFsNothing)}}
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: m.fsTitle(), Question: title, Notice: true, Details: lines,
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: fsScrollKeys()})
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(m.fsTitle()), dialog: dialog}
-}
-
-func fsScrollKeys() kittui.DialogKeys {
-	return kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown}
 }
 
 // fsFileTexts are the sentences about the setup file below those of the phase.

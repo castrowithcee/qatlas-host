@@ -97,7 +97,7 @@ func TestCollectionAsksTheProxyThenEveryStepAndHandsOverToSudo(t *testing.T) {
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
 	send(m, "I")
 	contains(t, m, "Set up Web host", "Reverse proxy", "E-mail for Let's Encrypt")
-	send(m, seq(keys("right"), keys("f2"))...)
+	send(m, seq(keys("pick:next"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Set up Web host?", "1. Docker: will be installed", "2. Caddy: will be installed", "3. fail2ban: will be installed",
 		"qhost-docker.sources", "Each step is its own change"} {
@@ -123,7 +123,7 @@ func TestCollectionWithALedProxyAsksNothingAndKeepsIt(t *testing.T) {
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
 	send(m, "I")
 	screen := strings.Join(strings.Fields(flat(m.render())), " ")
-	for _, want := range []string{"Set up Web host?", "2. Traefik: is led by qhost and stays as it is"} {
+	for _, want := range []string{"Set up Web host?", "2. Traefik: is led by Qatlas Host and stays as it is"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the question lacks %q:\n%s", want, screen)
 		}
@@ -154,7 +154,7 @@ func TestCollectionRefusesABadSettingInTheForm(t *testing.T) {
 	m, f := collectionModel(t, i18n.English, wideWidth, 50, fakePackages{}, recipe.NewState())
 	markRecipe(t, m, collectionPrefix+recipes.WebHostName)
 	send(m, "I")
-	send(m, seq(keys("tab"), typed("not-an-address"), keys("f2"))...)
+	send(m, seq(keys("tab"), typed("not-an-address"), keys("ctrl+s"))...)
 	if m.modal != nil || m.set.form == nil || len(f.reqs) != 0 {
 		t.Fatalf("the form must stay open with its problem:\n%s", m.render())
 	}

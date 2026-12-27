@@ -149,7 +149,7 @@ func (e Env) checkGrants(sc folderScope) ([]kit.Finding, error) {
 			Cause:    "the deploy service has no write grant for the folder, so a sandboxed service cannot change it",
 			NextStep: "Run 'sudo qhost source add " + dir + "' again to grant it."}
 		if sc.user == "" && e.Folders.Grant != nil {
-			f.NextStep = "Run 'sudo qhost doctor --fix', or any command as root, which grants the bound folders."
+			f.NextStep = "Run 'sudo qhost doctor " + f.ID + "', or any command as root, which grants the bound folders."
 			f.Repair = &kit.Repair{
 				Summary:   "Grant the deploy service write access to the bound stack folders, as every command as root does before it runs",
 				Display:   []string{"add ReadWritePaths=-" + dir + " to the stack folder drop-in of qhost-deploy", "systemctl daemon-reload", "systemctl try-restart qhost-deploy"},
@@ -176,7 +176,7 @@ func (e Env) checkGit(ctx context.Context, sc folderScope) ([]kit.Finding, error
 		case len(lines) > 0:
 			out = append(out, kit.Finding{ID: id, Severity: kit.SeverityError, Subject: dir + "/.git",
 				Cause:    ".git is not root-only, so the deploy service of the system engine, which runs as root, does not run git in the folder",
-				NextStep: "Run 'sudo qhost doctor --fix' or 'sudo qhost source secure " + dir + "'.",
+				NextStep: "Run 'sudo qhost doctor " + id + "' or 'sudo qhost source secure " + dir + "'.",
 				Repair: &kit.Repair{Summary: "Make .git of " + dir + " root-only: " + lines[0], Display: []string{"qhost source secure " + dir},
 					NeedsRoot: true, Run: run}})
 		}
@@ -214,7 +214,7 @@ func (e Env) checkData(ctx context.Context, sc folderScope) ([]kit.Finding, erro
 			Cause:    "data directories are missing: " + strings.Join(paths, ", "),
 			NextStep: "Run 'sudo " + cmd + "', which creates them and deploys the stack."}
 		if len(owners) == 1 && !owners[""] && e.Folders.CreateData != nil {
-			f.NextStep = "Run 'sudo qhost doctor --fix' or 'sudo " + cmd + "', which creates them and deploys the stack."
+			f.NextStep = "Run 'sudo qhost doctor " + f.ID + "' or 'sudo " + cmd + "', which creates them and deploys the stack."
 			f.Repair = &kit.Repair{Summary: "Create the missing data directories of " + st.Stack + " with the owner the finding proposes, then deploy the stack",
 				Display: []string{cmd + " --yes"}, NeedsRoot: true,
 				Run: func(ctx context.Context) error { return e.Folders.CreateData(ctx, sc.user, st.Stack) }}

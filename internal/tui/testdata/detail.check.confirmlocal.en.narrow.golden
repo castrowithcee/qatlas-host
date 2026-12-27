@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   Backup   Compose   ▸Check                          
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Check of a stack                                                              
+        ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
+  Check ║ ⚠ Save the check of the stack demo-stack?                    ║stay as 
+  they a║                                                              ║        
+        ║ A commit with the new settings is created in the local stack ║        
+        ║ folder. The check acts on the next deployment, the           ║══════╗▐
+●> Conta║ comparison on the next promotion.                            ║s: on ║▐
+        ║ check.containers: true -> false                              ║══════╝▐
+        ║                                                              ║ all   ▕
+        ║                                   > cancel <  [ yes, do it ] ║       ▕
+        ╚══════════════════════════════════════════════════════════════╝──────╮▕
+   HTTP check                 │ on                                          ▾ │▕
+                              ╰───────────────────────────────────────────────╯▕
+                              ╭───────────────────────────────────────────────╮▕
+   Address (URL)              │ http://localhost:8080/health                  │▕
+                              ╰───────────────────────────────────────────────╯▕
                                                                                 
-  Check of the stack demo-stack. Update rules, backup and compose files stay as 
-  they a╔═ Check of a stack ═══════════════════════════════════════════╗        
-        ║ ⚠ Save the check of the stack demo-stack?                    ║        
-        ║                                                              ║═══════╗
-> Contai║ A commit with the new settings is created in the local stack ║     ▾ ║
-        ║ folder. The check acts on the next deployment, the           ║═══════╝
-        ║ comparison on the next promotion.                            ║all its 
-        ║ check.containers: true -> false                              ║        
-        ║                                                              ║───────╮
-  HTTP c║ [ yes, do it ]  [ enter cancel ]                             ║     ▾ │
-        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
-  …     ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● 1 unsaved change                                         [ discard ]  [ save ]

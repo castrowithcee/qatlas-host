@@ -1,9 +1,10 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ search • follow • period • wrap lines • timestamps • save log • menu • reload • quit • back             actions • help 
   demo-stack-app-1                                                                                                      
-  error: the container engine is not reachable; start it, then press R                                                  
+  error: the container engine is not reachable. Start it, then press R                                                  
 No lines yet.                                                                                                           
                                                                                                                         
                                                                                                                         
@@ -35,6 +36,5 @@ No lines yet.
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]                            
-[ / search ] [ L follow ] [ T period ] [ w wrap lines ] [ t timestamps ] [ A save log ] [ m menu ] [ R reload ]         
-[ q quit ] [ ? help ] [ k actions ]                                                                           ↑/↓ scroll
+                                                                                                                        
+[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                                      

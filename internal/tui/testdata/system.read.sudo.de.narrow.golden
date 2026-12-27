@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   /etc/secret-demo                                                              
   /etc/secret-demo wird gelesen...                                              
                                                                                 
-                                                                                
-                                                                                
-        ╔═ Als root lesen ═════════════════════════════════════════════╗        
+        ╔═ Als root lesen ═════════════════════════════════════════ × ═╗        
         ║ ⚠ Nur root darf /etc/secret-demo lesen. Mit sudo lesen?      ║        
         ║                                                              ║        
         ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║        
         ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║        
         ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ║                              > abbrechen <  [ ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                      
+                                                                                
+                                                                                
+                                                                                

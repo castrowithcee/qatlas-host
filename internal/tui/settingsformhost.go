@@ -23,11 +23,11 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitFileForm(f, v)
 	case formAutoUpdates:
 		return m.submitAutoUpdates(f, v)
-	case formProposalPassword:
+	case formProposalPassword, formOfferPassword:
 		return m.submitProposalPassword(f, v)
 	case formStationInvite, formControl, formStationAccess, formStationPerm:
 		return m.submitStationForm(f, v)
-	case formProfileAssign, formProfileRemove, formProfileSource, formProfileHostKey, formProfileTake:
+	case formProfileAssign, formProfileRemove, formProfileSource, formProfileHostKey, formProfileTake, formProfilePassword, formProfileExportAdmin, formProfileExportSave:
 		return m.submitProfileForm(f, v)
 	case formRecipe, formRoute, formVPNSetup, formNSDomain, formVPNInvite, formVPNAccept, formVPNRemove, formVPNJoin, formVPNCopy, formVPNDevice, formVPNTakeOver, formVPNMoveExport, formVPNMoveImport:
 		return m.submitSoftwareForm(f, v)
@@ -35,7 +35,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitMonitoringForm(f, v)
 	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey, formBackupAttachKey, formBackupRestore, formBackupCompare, formBackupRestoreStack, formBackupExport, formBackupImport, formBackupImportPick, formGuideVault:
 		return m.submitBackupForm(f, v)
-	case formRekey, formStackRemove, formHandoverImport, formHandoverRemove, formHandoverResolve:
+	case formRekey, formStackLimits, formStackRemove, formHandoverImport, formHandoverRemove, formHandoverResolve:
 		return m.submitStackForm(f, v)
 	}
 	return m.submitVault(f, v)

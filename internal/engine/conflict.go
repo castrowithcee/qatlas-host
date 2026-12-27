@@ -48,7 +48,7 @@ func (e *Engine) AbortConflict(ctx context.Context, expect gitrepo.Conflict) err
 	if !c.Open() {
 		return ErrNoConflict
 	}
-	list, err := stacks.Load(b.Dir)
+	list, err := e.LoadStacks(b.Dir)
 	if err != nil {
 		return err
 	}

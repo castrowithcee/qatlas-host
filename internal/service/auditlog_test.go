@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
@@ -19,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 const exampleSecret = "example-secret-value-1234"
@@ -34,9 +36,13 @@ func startAudited(t *testing.T) auditEnv {
 	t.Helper()
 	group, passwd := writeDatabase(t, inventedGroups, inventedUsers)
 	uid := &atomic.Uint32{}
+	var checked atomic.Int32
 	state := filepath.Join(t.TempDir(), "state")
 	ep := runService(t, Config{Version: "x", StateDir: state, GroupFile: group, PasswdFile: passwd,
-		PeerCheck: func(net.Conn) (uint32, error) { return uid.Load(), nil }})
+		PeerCheck: func(net.Conn) (uint32, error) { defer checked.Add(1); return uid.Load(), nil }})
+	// runService connects twice, and the service may check the bare probe after it answered the status request. A
+	// test that changes uid before that would have the probe refused and logged.
+	testwait.Until(t, 5*time.Second, "the check of both startup connections", func() bool { return checked.Load() >= 2 })
 	return auditEnv{ep: ep, stateDir: state, uid: uid}
 }
 

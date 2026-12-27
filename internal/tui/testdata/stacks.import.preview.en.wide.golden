@@ -1,7 +1,8 @@
-◆ qhost                                                                                                           v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                                   
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Does the stack demo-stack go on, into the folder /srv/demo-stack, once you have read what it may do on this host?   
                                                                                                                         
   Nothing was changed so far. Anyone can make an archive, and its stack runs with the rights its files ask for. Read    
@@ -9,7 +10,7 @@
                                                                                                                         
     Stack demo-stack, folder /srv/demo-stack                                                                            
     The folder becomes a local source of its own without a remote.                                                      
-    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by qhost v1.2.3 on amd64.               
+    Archive /home/ada/demo-stack.tar.age, 5.0 MiB, written 2026-11-02T09:00:00Z by Qatlas Host v1.2.3 on amd64.         
     The stack stood still while it was exported.                                                                        
     SHA-256 of the file: abababababababababababababababababababababababababababababababab                               
                                                                                                                         
@@ -35,6 +36,5 @@
     postgres db: loaded into the database                                                                               
     mysql: not loaded, qhost cannot load it into a database                                                             
                                                                                                                         
-  Notes of the export (1)                                                                                               
-    a webhook calls this stack: hook-1                                                                                  
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                       ↑/↓ scroll  35/45
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   33/45

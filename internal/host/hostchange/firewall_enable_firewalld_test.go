@@ -131,7 +131,7 @@ func newRHELFixture(t *testing.T, installed bool, ssh ...int) (*rhelWorld, *Runn
 		t.Fatal(err)
 	}
 	r.Registry, r.Exec = reg, w
-	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error { return nil }
 	return w, r
 }
 

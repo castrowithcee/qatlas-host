@@ -160,7 +160,7 @@ func TestAChangeFromTheInterfaceMarksTheJournalOlderThanTheHost(t *testing.T) {
 	send(m, "left", "left", "down")
 	showFolder(t, m, "/srv/media")
 	// The keys of the scenario: everyone else may nothing.
-	send(m, "e", "down", "down", "down", "down", "left", "f2", "y")
+	send(m, "e", "down", "down", "down", "down", "pick:prev", "ctrl+s", "y")
 	want := []string{"apply", "--confirm", "--output", "json", "--", hostchange.ActionFolderSetPermissions, "/srv/media", "cleo", "media",
 		"read-write", "read", "nothing"}
 	if got := f.lastArgs(t); !slices.Equal(got, want) {
@@ -185,5 +185,28 @@ func TestAChangeOfAControlStationNamesTheStation(t *testing.T) {
 	send(m, "R")
 	if screen := m.render(); !strings.Contains(screen, "control station desk") {
 		t.Fatalf("the station is not named:\n%s", screen)
+	}
+}
+
+func TestAChangeThatIsNotRevertedSaysSoAndOffersItsUndo(t *testing.T) {
+	m, f := systemModel(t, i18n.English, wideWidth, 40)
+	toChangesPage(t, m)
+	f.report = `[{"id":"` + demoChangeID + `","time":"2026-11-02T09:00:00Z","action":"ssh.harden","sentence":"Harden SSH.",` +
+		`"result":"failed","reversible":true,"sudo_uid":1000,"undo_sentence":"Restore SSH.","undo_commands":["true"],` +
+		`"not_restored":true,"second_attempt_at":""}]`
+	send(m, "R")
+	screen := flat(m.render())
+	for _, want := range []string{"failed, not reverted", "no further attempt follows", "sudo qhost host undo " + demoChangeID, "Restore SSH."} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("the changes page lacks %q:\n%s", want, screen)
+		}
+	}
+	m.hostResult(hostReport{Result: hostchange.ResultFailed, NotRestored: demoChangeID, SecondAttemptAt: "2026-11-02T09:10:00Z"},
+		hostAsk{question: "Harden SSH?"})
+	screen = flat(m.render())
+	for _, want := range []string{"the change is not reverted", "tried once more at 2026-11-02 09:10"} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("the result lacks %q:\n%s", want, screen)
+		}
 	}
 }

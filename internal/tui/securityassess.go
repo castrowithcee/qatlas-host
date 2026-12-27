@@ -128,10 +128,11 @@ func (m *Model) reloadAssess() tea.Cmd {
 		done: func(r sudoRun) tea.Cmd {
 			var rep assess.Report
 			if r.decode(&rep) && !rep.CheckedAt.IsZero() {
+				m.msgs.Settle("read.assess")
 				m.sec.as.rep, m.sec.as.read = rep, true
 				m.fillAssess()
 			} else {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.failAs("read.assess", r.problem)
 			}
 			return nil
 		}})
@@ -188,7 +189,7 @@ func (m *Model) fillAssess() {
 	if s.list == nil || s.lang != m.lang {
 		l, err := m.newAssessList()
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		s.list, s.lang = l, m.lang
@@ -213,7 +214,7 @@ func (m *Model) fillAssess() {
 	}
 	for _, step := range []func() error{func() error { return s.list.SetItems(items) }, func() error { return s.list.SetGroups(groups) }} {
 		if err := step(); err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 	}
@@ -273,7 +274,7 @@ func (m *Model) findingWhy(f assess.Finding) string {
 	return f.Why
 }
 
-// listKey is a key of the list of Software, of the Changes or of the Assessment page.
+// listKey is a key of the content of Software, of the Changes, or of the Firewall or Assessment page.
 func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	if cmd, handled := m.changesPageKey(id, msg); handled {
 		return cmd, true
@@ -283,6 +284,9 @@ func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool)
 	}
 	if cmd, handled := m.netShowKey(id, msg); handled {
 		return cmd, true
+	}
+	if m.firewallKey(id) {
+		return nil, true
 	}
 	return m.assessKey(id, msg)
 }
@@ -316,7 +320,7 @@ func (m *Model) assessView(width, height int) string {
 		m.fillAssess()
 	}
 	if !s.read {
-		state := t.Lookup(textSecNotRead)
+		state := ""
 		if s.reading {
 			state = t.Lookup(textSecReading)
 		}
@@ -387,8 +391,8 @@ func (m *Model) assessDetail(width int) []string {
 		return nil
 	}
 	t := m.text
-	note := t.Lookup(textAsAccepted)
-	if f.Urgency != "" {
+	note := ""
+	if f.Urgency != "" && f.Accepted == nil {
 		note = t.Lookup(textAsUrgency + kittui.TextID(f.Urgency))
 	}
 	return m.framed(m.findingSubject(f), note, width, 0, func(w int) []string {

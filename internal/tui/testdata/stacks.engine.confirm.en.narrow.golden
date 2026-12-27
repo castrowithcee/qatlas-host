@@ -1,16 +1,17 @@
-◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ with a remote • cancel • yes, do it                             actions • help 
   ⚠ Start a git repository in /srv/files-example and take it over?              
                                                                                 
   Yes looks at the folder once more and makes the changes listed below only if  
   its list is unchanged. The folder belongs to the engine rootless:alice.       
   Containers of these stacks already run, so deploying would create duplicate   
-  containers and take their ports twice. qhost only warns.                      
+  containers and take their ports twice. Qatlas Host only warns.                
                                                                                 
     folder: /srv/files-example                                                  
-    case: files (files without a repository; a first commit takes the listed    
+    case: files (files without a repository: a first commit takes the listed    
     files)                                                                      
     engine: rootless:alice                                                      
     owner: root, group: root, mode: 0755                                        
@@ -19,6 +20,5 @@
                                                                                 
   Files of the first commit (2)                                                 
     demo/.env                                                                   
-    demo/compose.yaml                                                           
-[ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ]          
-[ k actions ]                                                  ↑/↓ scroll  18/43
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/43

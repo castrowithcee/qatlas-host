@@ -87,12 +87,12 @@ func (m *Model) editFile(v *fileView, path string, kind kittui.FileKind) tea.Cmd
 		refusal = t.Lookup(textEditLink, path)
 	}
 	if refusal != "" {
-		m.warn(refusal)
+		m.info(refusal)
 		return nil
 	}
 	e, refusal := m.prepareEdit(v, path)
 	if refusal != "" {
-		m.warn(refusal)
+		m.info(refusal)
 		return nil
 	}
 	v.edit = e
@@ -148,7 +148,7 @@ func (m *Model) applyEdit(msg tea.Msg) tea.Cmd {
 		}
 	case exteditor.FailedMsg:
 		m.endEdit()
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textEditFailed, e.path, msg.Err.Error()))
+		m.fail(t.Lookup(textEditFailed, e.path, msg.Err.Error()))
 	case exteditor.ChangedMsg:
 		zeroAll(e.text)
 		e.text = msg.Text
@@ -168,12 +168,13 @@ func (m *Model) applyEditRead(e *fileEdit, msg editReadMsg) tea.Cmd {
 	switch {
 	case msg.err == nil && m.euid() == 0 && !e.dir.ram && !readableWithoutSudo(msg.read.Entry.Mode, msg.read.Entry.UID, int(e.target.UID)):
 		m.endEdit()
-		m.warn(t.Lookup(textEditNoRAM, e.path))
+		m.info(t.Lookup(textEditNoRAM, e.path))
 	case msg.err == nil:
+		m.msgs.Settle("edit.read:" + e.path)
 		return m.openFileEditor(e, m.directRead(msg.read))
 	case errors.Is(msg.err, fs.ErrPermission) && m.euid() != 0 && !e.dir.ram:
 		m.endEdit()
-		m.warn(t.Lookup(textEditNoRAM, e.path))
+		m.info(t.Lookup(textEditNoRAM, e.path))
 	case errors.Is(msg.err, fs.ErrPermission) && m.euid() != 0:
 		m.askSudo(sudoAsk{title: textTitleReadRoot, question: t.Lookup(textAskReadRoot, e.path), consequence: t.Lookup(textWhatReadRoot),
 			args: []string{"host", "file", "--output", "json", "--", e.path},
@@ -181,16 +182,17 @@ func (m *Model) applyEditRead(e *fileEdit, msg editReadMsg) tea.Cmd {
 				read, ok := decodeHostFile(r.out)
 				if !ok || e.view.edit != e {
 					m.endEdit()
-					m.failure = t.Lookup(kittui.TextError, t.Lookup(textFolderFailed, e.path, r.problem))
+					m.failAs("edit.read:"+e.path, t.Lookup(textFolderFailed, e.path, r.problem))
 					return nil
 				}
+				m.msgs.Settle("edit.read:" + e.path)
 				e.viaSudo = true
 				return m.openFileEditor(e, read)
 			},
 			drop: m.endEdit})
 	default:
 		m.endEdit()
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textFolderFailed, e.path, msg.err.Error()))
+		m.failAs("edit.read:"+e.path, t.Lookup(textFolderFailed, e.path, msg.err.Error()))
 	}
 	return nil
 }
@@ -213,7 +215,7 @@ func (m *Model) openFileEditor(e *fileEdit, r hostRead) tea.Cmd {
 	}
 	if refusal != "" {
 		m.endEdit()
-		m.warn(refusal)
+		m.info(refusal)
 		return nil
 	}
 	e.text = []byte(r.Content)
@@ -232,7 +234,7 @@ func (m *Model) launchEditor(e *fileEdit) tea.Cmd {
 		Text: e.text, MaxSize: hostchange.MaxFileContent, Target: e.target})
 	if err != nil {
 		m.endEdit()
-		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textEditFailed, e.path, err.Error()))
+		m.fail(m.text.Lookup(textEditFailed, e.path, err.Error()))
 		return nil
 	}
 	return cmd
@@ -256,7 +258,7 @@ func (m *Model) askQuestion(spec kittui.DialogSpec, yes func() tea.Cmd, drop fun
 	dialog, err := m.newDialog(spec)
 	if err != nil {
 		drop()
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(spec.Title), dialog: dialog, yes: yes, drop: drop}

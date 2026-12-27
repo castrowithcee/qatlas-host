@@ -47,6 +47,8 @@ type stationService struct {
 	// handovers keeps the handovers of stacks they lead, and stacks is what it knows of the stacks.
 	handovers *handover.Manager
 	stacks    *handoverStacks
+	// preview answers what a control station asks before a move of stacks.
+	preview *movePreview
 	// orders runs what a control station may do without an approval.
 	orders *stationOrders
 	check  PeerCheck
@@ -55,7 +57,7 @@ type stationService struct {
 	audit auditSink
 }
 
-func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.Store, g *grantService, log *slog.Logger) *stationService {
+func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.Store, g *grantService, moves *moveCheck, log *slog.Logger) *stationService {
 	s := &stationService{
 		engine: cfg.Engine, endpoints: cfg.StationEndpoints, check: peerCheck(cfg), log: log,
 		db: db.database(), accounts: stationkeys.NewAccounts(db.database(), cfg.stationHomes, cfg.stationOwner),
@@ -71,6 +73,7 @@ func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.
 	maps.Copy(s.commands, s.orders.commands())
 	maps.Copy(s.commands, stationProposalCommands(props))
 	maps.Copy(s.commands, s.handoverCommands())
+	s.addMovePreview(newMovePreview(moves, cfg.Sizes, now))
 	return s
 }
 

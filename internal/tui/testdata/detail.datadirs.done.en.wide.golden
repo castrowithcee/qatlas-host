@@ -1,24 +1,24 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                                                            
-                                                                                                                        
-  mode      automatic                                                                                                   
-  state     needs data dirs ╔═ Done ═══════════════════════════════════════════════════════╗                            
-  findings  1 warning       ║ Data directories created for the stack demo-stack.           ║                            
-                            ║                                                              ║                            
-╭─ Missing data directories ║ created: data/db                                             ║───────────────────────────╮
-│ data/db  owner 1000:1000  ║ parent directories: data                                     ║                           │
-│ data/files  owner 1000:100║ already existing: data/files                                 ║                           │
-│ The stack waits until thes║ run 20261031T100000Z-demo-stack started at commit            ║onfirm, then deploys the   │
-│ stack.                    ║ 222222222222                                                 ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Image versions ──────────║ [ enter close ]                                              ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ n/esc/enter close                                            ║                           │
-│   1.4.2 -> 1.5.0  update a╚══════════════════════════════════════════════════════════════╝                           │
+                                                                                                         actions • help 
+  demo-stack                ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
+                            ║ Data directories created for the stack demo-stack.           ║                            
+  mode      automatic       ║                                                              ║                            
+  state     needs data dirs ║ created: data/db                                             ║                            
+  findings  1 warning       ║ parent directories: data                                     ║                            
+                            ║ already existing: data/files                                 ║                            
+╭─ Missing data directories ║ run 20261031T100000Z-demo-stack started at commit            ║───────────────────────────╮
+│ data/db  owner 1000:1000  ║ 222222222222                                                 ║                           │
+│ data/files  owner 1000:100║                                                              ║                           │
+│ The stack waits until thes║                                                    > close < ║onfirm, then deploys the   │
+│ stack.                    ╚══════════════════════════════════════════════════════════════╝                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No containers of this stack. Deploying it creates them.                                                              │
-[ ? help ] [ k actions ]                                                                                           18/72
+╭─ Image versions ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                                                             │
+│   1.4.2 -> 1.5.0  update available                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/72

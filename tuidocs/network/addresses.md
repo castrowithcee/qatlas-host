@@ -6,7 +6,7 @@ screens: ["network/addresses", "title:title.netshowdomain"]
 ---
 # Addresses
 
-The tab Addresses shows what this host looks like on the network and whether its domains are set up for it. It only reads and checks. qhost changes no network setting and sets no DNS record. Reading needs no root, and the page reads again with {reload}.
+The tab Addresses shows what this host looks like on the network and whether its domains are set up for it. It only reads and checks. Qatlas Host changes no network setting and sets no DNS record. Reading needs no root, and the page reads again with {reload}.
 
 ## What it shows
 

@@ -46,7 +46,7 @@ var entries = []Entry{
 	deployCmd("status", ClassRead, ScopeDeploy, "Show the state of the deploy service, its sources and stacks.", none, "status"),
 	deployCmd("deploy", ClassChange, ScopeStack, "Start a manual run of a stack.", stackArg, "stack deploy", "stack datadir"),
 	deployCmd("runs", ClassRead, ScopeStack, "List the recorded runs, newest first.",
-		object(nil, props{"stack": str()}), "stack runs"),
+		object(nil, props{"stack": str(), "before": str()}), "stack runs"),
 	deployCmd("changes.wait", ClassRead, ScopeDeploy, "Wait until the state of the stacks or containers changes, at most a few seconds, and answer a version number only.",
 		object(nil, props{"since": integer()})),
 	deployCmd("log", ClassRead, ScopeDeploy, "Show the protocol of one run.", object([]string{"id"}, props{"id": str()}), "stack log"),
@@ -125,6 +125,8 @@ var entries = []Entry{
 		object([]string{"path"}, props{"path": str(), "operation": str(), "files": strList()}), "source abort"),
 	deployCmd("source.commit", ClassChange, ScopeDeploy, "Commit the named local changes of a stack folder, with a push when the source has a remote.",
 		object([]string{"path", "files", "head"}, props{"path": str(), "files": strList(), "head": str()}), "source commit", "source rollout"),
+	deployCmd("source.restore-files", ClassChange, ScopeDeploy, "Commit files of a stack folder as an earlier commit has them, without touching the folder, with a push when the source has a remote; only root runs it, during the undo of a change.",
+		object([]string{"path", "files", "commit"}, props{"path": str(), "files": strList(), "commit": str(), "sudo_uid": integer()})),
 	deployCmd("source.resolve", ClassChange, ScopeDeploy, "Resolve one unmerged file of a merge left open in a stack folder, taking mine, theirs or the file as it is.",
 		object([]string{"path", "file", "take", "head", "merge_head"}, props{"path": str(), "file": str(), "take": str(), "head": str(), "merge_head": str()}), "source resolve"),
 	deployCmd("source.commit-merge", ClassChange, ScopeDeploy, "Commit a merge whose files are all resolved, with a push when the source has a remote.",
@@ -316,11 +318,13 @@ var entries = []Entry{
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("security.read", ClassRead, "Read the anomalies the security watch of the host service found, newest first (limit 1 to 1000, default 200): "+
 		"login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened, each with time, account, address, detail "+
-		"(key fingerprint, or protocol and port) and count. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
+		"(key fingerprint, or protocol and port) and count. Also lists the open suspicions of a break-in (a successful login after many failed ones or a ban), each with its ID and reason, and the open findings of new services, cron jobs, accounts with UID 0 and preloaded libraries that neither a package nor qhost brought, each with its ID and path. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
 		object(nil, props{"limit": integer()}), "host security show"),
 	hostCmd("security.known", ClassChange, "Mark a client address as a known origin of SSH logins, so that a login from it is no longer a new origin. "+
 		"Only the host service writes the list of known origins.",
 		object([]string{"address"}, props{"address": str()}), "host security known"),
+	hostCmd("security.clear", ClassChange, "Clear an open suspicion of a break-in, named by its ID from security.read, with the reason why it is resolved.",
+		object([]string{"id", "reason"}, props{"id": integer(), "reason": str()}), "host security clear"),
 	hostCmd("backup.read", ClassRead, "Read the regular backup of the host: whether it is switched on, its target, the result of its last run (time, duration, "+
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
@@ -329,7 +333,7 @@ var entries = []Entry{
 		"them are security updates, whether a restart is needed and when the package list was refreshed. Counts only, never a package name. "+
 		"The host service keeps a reading for 5 minutes; while a slow reading is in progress it answers updates-busy and the next question has the result.", none),
 	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
-		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
+		"not-read), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
 		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
 		object(nil, props{"refresh": boolean()}), "profile compare"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
@@ -397,8 +401,8 @@ var entries = []Entry{
 	local("vpn.detect", ClassRead, ScopeHost, "Show the VPNs of this host: every WireGuard interface and configuration with its role, address, port, public key and peers (allowed addresses, endpoint, last contact) and whether qhost can take it over or why not, and NetBird, Tailscale and Headscale when they are there. Configurations and peers need root; without root only the interfaces with their addresses are shown. No private key is shown.", none, "vpn detect"),
 	local("vpn.answer.show", ClassRead, ScopeHost, "Show the answer of this host to its invitation into the own WireGuard network, with the hub, the address and the public key of this host. No private key is shown.", none, "vpn answer"),
 	local("network.show", ClassRead, ScopeHost, "Show the interfaces with their IPv4 and IPv6 addresses, the routes, the public address (only when the lookup was turned on by an admin) and, for each domain of the routes and those entered by hand, whether its A and AAAA records point to this host and until when its certificate is valid, with the deviations as notes. Nothing is changed and no DNS record is set.", none, "network show"),
-	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
-	local("route.list", ClassRead, ScopeHost, "List the routes from a domain to an app: domain, certificate (acme or internal) and target, a service of a stack with its port or a port on the host. Reads the list of routes in the stacks repository; adding or removing a route is a change as root that a person gives with sudo.", none, "route list"),
+	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, the installed versions, and whether this release of qhost corrects a tool that is there (correction: available, or needs-root when only root can tell), what that changes and what restarts.", none, "software list"),
+	local("route.list", ClassRead, ScopeHost, "List the routes from a domain to an app: domain, certificate (acme or internal) and target, a service of a stack with its port or a port on the host. It also has a row of kind label for each domain of a rule in Traefik or Caddy labels of stacks and running containers. There state is active, inactive or unknown (whether Traefik serves it), reason is a fixed word and note says why; labels that could not be read are missing. A route has state replaced when labels serve its domain, or blocked when labels that do not work take it. Reads only; adding or removing a route is a change as root that a person gives with sudo.", none, "route list"),
 	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
@@ -418,6 +422,8 @@ var entries = []Entry{
 		recipeArg, "software install"),
 	local("software.configure", ClassRoot, ScopeHost, "Write the files of a recipe again with new settings, as the action recipe.configure of host.apply.",
 		recipeArg, "software configure"),
+	local("software.correct", ClassRoot, ScopeHost, "Bring the tool of a recipe to what this release of qhost sets up, with its stored settings, as the action recipe.correct of host.apply. software.list and software.show name the correction, and what restarts.",
+		object([]string{"recipe"}, props{"recipe": str()}), "software correct"),
 	local("software.remove", ClassRoot, ScopeHost, "Remove the packages qhost installed for a recipe, as the action recipe.remove of host.apply.",
 		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
 	local("software.switch", ClassRoot, ScopeHost, "Replace the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe and keep all routes, as the action proxy.switch of host.apply. The old proxy is stopped and removed first, so no domain is served for some seconds; a person gives it with sudo.",

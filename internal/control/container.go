@@ -1,7 +1,9 @@
 package control
 
 import (
+	"slices"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -132,6 +134,27 @@ type ContainerDetail struct {
 	WorkingDir  string   `json:"working_dir,omitempty"`
 	ConfigFiles []string `json:"config_files,omitempty"`
 	EnvFiles    []string `json:"env_files,omitempty"`
+
+	// Traefik is set for a running container of a Traefik image whose command the service could read.
+	Traefik *TraefikCommand `json:"traefik,omitempty"`
+}
+
+// TraefikCommand is how a container starts Traefik. Args are its arguments as name=value, or only the name where the
+// value may hold a secret or says nothing about routes. Other says that it does not start Traefik in a way the service
+// knows.
+type TraefikCommand struct {
+	Args  []string `json:"args,omitempty"`
+	Other bool     `json:"other,omitempty"`
+}
+
+// IsTraefikImage says the image reference is the official image of Traefik.
+func IsTraefikImage(ref string) bool {
+	ref, _, _ = strings.Cut(ref, "@")
+	if i := strings.LastIndex(ref, ":"); i > strings.LastIndex(ref, "/") {
+		ref = ref[:i]
+	}
+	return slices.Contains([]string{"traefik", "library/traefik", "docker.io/traefik", "docker.io/library/traefik",
+		"traefik/traefik", "docker.io/traefik/traefik", "ghcr.io/traefik/traefik"}, ref)
 }
 
 // ContainerPort is a port of a container; PublicPort and HostIP are zero or empty if it is not published.

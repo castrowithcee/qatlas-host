@@ -16,6 +16,6 @@ Bei SSH und Docker nennt die Frage zusätzlich, was folgt, etwa dass du vom Host
 
 Das Log stammt aus dem Journal. Ohne root oder die Gruppe adm oder systemd-journal fragt die Oberfläche, ob sie es mit `sudo qhost host service` lesen darf. Sagst du nein, bleibt das Log ungelesen, und die Seite sagt es.
 
-Die Dienste von qhost selbst stehen in der Liste und sind als von qhost verwaltet markiert. Sie haben hier keine Aktionen, denn qhost verwaltet sie über `qhost doctor` und `qhost update`.
+Die Dienste von qhost selbst stehen in der Liste und sind als von Qatlas Host verwaltet markiert. Sie haben hier keine Aktionen, denn qhost verwaltet sie über `qhost doctor` und `qhost update`.
 
 Details: `qhost help host-admin`, `qhost host services --help`.

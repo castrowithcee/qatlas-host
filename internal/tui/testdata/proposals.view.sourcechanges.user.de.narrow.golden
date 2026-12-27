@@ -1,7 +1,8 @@
-◆ qhost            ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+◆ Qatlas Host  v1.2.3                    ⠋ Lauf web-shop 0:42  ● nicht committet
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
   lokale Änderungen                                                       p-0030
                                                                                 
   Begründung: Our bot changed the version of the demo stack.                    
@@ -19,6 +20,5 @@
       demo-stack/compose.yaml                                                   
                                                                                 
   Wirkung bei Anwendung jetzt                                                   
-    betroffene Stacks: demo-stack                                               
-[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/24
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/24

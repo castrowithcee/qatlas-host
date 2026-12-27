@@ -17,6 +17,6 @@ Mehrere Seiten öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten s
 - qhost aktualisieren: die Prüfung, die Frage und der Neustart nach dem Installieren eines neueren Releases.
 - Laufende Arbeit: die Liste dessen, was auf dem Host läuft, und wie es endete.
 
-Die Auslastungszeile unter dem Kopf zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Plattform > Allgemein.
+Die Auslastungszeile unter dem Kopf zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Einstellungen > Allgemein.
 
 Nichts läuft, bevor du antwortest. {no} bricht jede Frage ab, und {enter} nimmt die als Vorgabe markierte Antwort, die immer die harmlose ist.

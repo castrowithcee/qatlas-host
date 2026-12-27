@@ -3,6 +3,8 @@ package tui
 import (
 	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The help screen IDs name a screen for the pages of tuidocs, the most specific first: a dialog or form
@@ -23,9 +25,12 @@ func (k actionKind) screen() string {
 }
 
 // helpScreens are the screen IDs of what the interface shows, the most specific first. It mirrors the branches
-// of footer, so the help opened from a screen shows the page of the keys the footer names.
+// of footer, so the help opened from a screen shows the page of the keys the screen offers.
 func (m *Model) helpScreens() []string {
 	var ids []string
+	if m.msgs.window != nil {
+		ids = append(ids, tuiparts.MessagesScreen)
+	}
 	if m.doctorShown() {
 		ids = append(ids, kitview.ScreenID)
 	}
@@ -62,8 +67,8 @@ func (m *Model) helpState() string {
 		return "clog"
 	}
 	switch {
-	case m.area == areaStacks, m.area == areaChanges:
-		return m.stacksState()
+	case m.area == areaStacks, m.area == areaChanges, m.area == areaControl:
+		return m.listState()
 	case m.area == areaSystem:
 		return m.systemState()
 	case m.area == areaDetail && m.pick != nil:
@@ -91,10 +96,20 @@ func (m *Model) stacksState() string {
 		return "changes"
 	case m.shownHistory() != nil:
 		return "history"
+	case m.shownHeld() != nil:
+		return "held"
 	case m.shownStackFiles() != nil:
 		return filesState(m.shownStackFiles())
 	}
 	return ""
+}
+
+// listState is the state of the areas whose list other pages cover.
+func (m *Model) listState() string {
+	if m.area == areaControl {
+		return m.ctl.HelpState()
+	}
+	return m.stacksState()
 }
 
 // filesState is "preview" while a file is open and empty while the browser lists a folder.

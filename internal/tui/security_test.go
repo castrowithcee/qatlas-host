@@ -36,7 +36,7 @@ func TestSecurityReadsOnReloadAndShowsTheEffectiveValues(t *testing.T) {
 	}
 	send(m, "R")
 	screen := flat(m.render())
-	for _, want := range []string{"Login with a password: yes", "Login as root: prohibit-password", "passwords or root login allowed", "harden SSH"} {
+	for _, want := range []string{"Login with a password: yes", "Login as root: prohibit-password", "harden SSH"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}
@@ -66,7 +66,7 @@ func TestSecurityOffersNothingOnceHardened(t *testing.T) {
 	m, _ := securityModel(t, i18n.German, sshHardJSON)
 	send(m, "R")
 	screen := flat(m.render())
-	if !strings.Contains(screen, "nur Schlüssel, keine Anmeldung als root") || strings.Contains(screen, "SSH härten") {
+	if !strings.Contains(screen, "Anmeldung mit Passwort: no") || strings.Contains(screen, "SSH härten") {
 		t.Errorf("the page offers the hardening again or lacks the state:\n%s", screen)
 	}
 }

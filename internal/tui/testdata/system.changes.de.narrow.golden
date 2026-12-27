@@ -1,12 +1,14 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge(Änderungen)Protokoll Updates Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-  ZEIT              VON   ÄNDERUNG                ERGEBNIS            RÜCKGÄNGIG
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-11-02 09:00  ada   Change /srv/media: ow…  erledigt            möglich   
-  2026-11-01 17:00  ada   Delete the user ben t…  erledigt            -         
-  2026-11-01 08:00  root  Lock cleo: no login i…  rückgängig gemacht  -         
+ rückgängig • Suchen • Menü • Neu laden • Beenden • Zurück     Aktionen • Hilfe 
+  ZEIT              VON   ÄNDERUNG               ERGEBNIS            RÜCKGÄNGIG 
+  ───────────────────────────────────────────────────────────────────────────── 
+> 2026-11-02 09:00  ada   Change /srv/media: o…  erledigt            möglich    
+  2026-11-01 17:00  ada   Delete the user ben …  erledigt            -          
+  2026-11-01 08:00  root  Lock cleo: no login …  rückgängig gemacht  -          
+                                                                                
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +22,3 @@
 │ $ chown -h -- 1000:1000 /srv/media                                           │
 │ $ chmod -- 0755 /srv/media                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ enter rückgängig ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
-[ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Auswählen  1/3

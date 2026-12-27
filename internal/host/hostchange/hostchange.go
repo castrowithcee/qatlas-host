@@ -5,7 +5,7 @@
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
 // action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
-// backup target actions of backup_targets.go, the profile actions of profile_assign.go and the actions of the WireGuard hub,
+// backup target actions of backup_targets.go, the profile actions of profile_assign.go, the area action of area.go and the actions of the WireGuard hub,
 // its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
 // export and the import of a stack in stack_export.go and stack_import.go.
 package hostchange
@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -119,6 +120,9 @@ type Plan struct {
 	// NeedsRevertAfter refuses the change without a deadline: it is safe only when the root helper takes it back
 	// unless a new login confirms it.
 	NeedsRevertAfter bool
+	// NoRevertAfter is the reason the root helper cannot take the change back, so that it gets no deadline; empty means it
+	// can.
+	NoRevertAfter string
 	// Redact lists further values that must never appear in an error text, beyond the command secrets: a
 	// password inside a larger standard input, for example.
 	Redact [][]byte
@@ -139,9 +143,13 @@ type Definition struct {
 	// Inverse builds the plan that returns to the captured state; nil means the action is never reversible.
 	Inverse func(previous json.RawMessage) (Plan, error)
 	// CutOff completes the captured state of a change whose process ended before Seal, so that Inverse takes back what
-	// stands of it: it reads the host and changes nothing. It must also hold after a take-back that stopped halfway. nil
-	// hands Inverse the state as it is.
+	// stands of it: it reads the host and changes nothing. It must also hold after a take-back that stopped halfway. A nil
+	// state says that nothing of the change stands, so that there is nothing to take back. Without CutOff Inverse gets the
+	// state as it is.
 	CutOff func(ctx context.Context, previous json.RawMessage) (json.RawMessage, error)
+	// Reveal completes the state of a change that did end, before Inverse, with what the journal must not hold, such as the
+	// checksum of a content that can be a secret. It reads the host and changes nothing.
+	Reveal func(ctx context.Context, previous json.RawMessage) (json.RawMessage, error)
 }
 
 // ArgumentError marks arguments an action refuses.
@@ -300,6 +308,7 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		},
 		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		func(r *Registry) error { return RegisterProfileActions(r, DefaultProfileHost()) },
+		func(r *Registry) error { return RegisterAreaActions(r, AreaHost{File: areas.FilePath}) },
 		registerBackupActions,
 		registerStackExportAction,
 		registerStackImportAction,

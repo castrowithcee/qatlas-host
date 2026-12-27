@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
+  Grenzen für neue Stacks                                                                                               
+                            ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
+300 neue Stacks sind angehal║ ⚠ Die Grenzen für neue Stacks ändern?                        ║.                           
+                            ║                                                              ║                            
+                          ╭─║ Danach starten 300 Stacks.                                   ║──────────────────────────╮ 
+●  Stacks insgesamt       │ ║ Stacks insgesamt: 256 -> 400                                 ║              vorher: 256 │ 
+                          ╰─║ Neue Stacks auf einmal: 10 -> 300                            ║──────────────────────────╯ 
+                          ╔═║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║══════════════════════════╗ 
+●> Neue Stacks auf einmal ║ ║   --yes --output json                                        ║               vorher: 10 ║ 
+                          ╚═║                                                              ║══════════════════════════╝ 
+                          ne║                              > abbrechen <  [ ja, mit sudo ] ║oreinstellung 10            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● 2 ungespeicherte Änderungen                                                               [ Verwerfen ]  [ speichern ]

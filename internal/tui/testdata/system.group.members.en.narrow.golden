@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ toggle • discard                                                actions • help 
   Members of media                                                              
                                                                                 
 One confirmation covers all changes. A user whose primary group this is cannot  
 be added or removed.                                                            
                                                                                 
-         ╭─────────────────────────────────────────────────────────────────────╮
-  Add    │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                 │
-         ╰─────────────────────────────────────────────────────────────────────╯
-         ╔═════════════════════════════════════════════════════════════════════╗
-> Remove ║ >[x] cleo                                                           ║
-         ╚═════════════════════════════════════════════════════════════════════╝
-         Space ticks a user; several at once are fine.                          
+          ╭───────────────────────────────────────────────────────────────────╮ 
+●  Add    │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root     was: none │ 
+          ╰───────────────────────────────────────────────────────────────────╯ 
+          ╔═══════════════════════════════════════════════════════════════════╗ 
+●> Remove ║ >[x] cleo                                               was: none ║ 
+          ╚═══════════════════════════════════════════════════════════════════╝ 
+          Space ticks a user. Several at once are fine.                         
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ space toggle ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           
+● 2 unsaved changes                                        [ discard ]  [ save ]

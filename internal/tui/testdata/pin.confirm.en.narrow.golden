@@ -1,20 +1,20 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
-      STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
-      ──────────────────────────────────────────────────
-> ╔═ pin ════════════════════════════════════════════╗g 
-  ║ ⚠ Pin demo-stack?                                ║  
-  ║                                                  ║  
+                                         actions • help 
+  ╔═ pin ════════════════════════════════════════ × ═╗  
+  ║ ⚠ Pin demo-stack?                                ║─ 
+> ║                                                  ║g 
   ║ The maintenance window and update leave the      ║  
   ║ image versions of the stack as they are until    ║  
-  ║ you unpin it.                                    ║gs
+  ║ you unpin it.                                    ║  
   ║                                                  ║  
-  ║ [ yes, do it ]  [ enter cancel ]                 ║  
-  ║ y yes, do it  n/esc/enter cancel                 ║  
+  ║                       > cancel <  [ yes, do it ] ║… 
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
-[ ? help ] [ k actions ]                             1/6
+                                                        
+                                                        
+                                                        

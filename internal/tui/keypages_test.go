@@ -12,7 +12,7 @@ import (
 
 // A key acts on a screen only through the page of the screen: where the page sees a key, it triggers an action of
 // that page or an action without a page, and the key of an action of another page changes nothing on the screen,
-// not even the message line.
+// not even the toast.
 func TestKeysActOnlyThroughTheirPage(t *testing.T) {
 	saveInto(t)
 	saveDiagnoseTo(t, nil)
@@ -58,6 +58,7 @@ func TestEveryOwnActionHasItsPages(t *testing.T) {
 			kit[a.ID] = true
 		}
 	}
+	kit[kittui.ActionInbox] = true
 	table := map[kittui.ActionID]bool{}
 	for _, a := range keyTable() {
 		table[a.ID] = true

@@ -56,7 +56,7 @@ func (m *Model) newListEditor(spec listEditorSpec, entries []listEntry) *listEdi
 	}
 	list, err := kittui.NewList(kittui.ListSpec{Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: spec.empty}, m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	list.SetFocused(true)
@@ -105,8 +105,9 @@ func (e *listEditor) input() kittui.InputFocus {
 	return e.list.Input()
 }
 
-// entryForm builds the form of one entry, with the values of the entry it changes.
-func (m *Model) entryForm(e *listEditor, en listEntry) *kittui.Form {
+// entryForm builds the form of one entry with the values of en, which is a new entry unless index says which one it
+// changes.
+func (m *Model) entryForm(e *listEditor, en listEntry, index int) *kittui.Form {
 	s := e.spec
 	var fields []kittui.FormField
 	switch {
@@ -132,10 +133,10 @@ func (m *Model) entryForm(e *listEditor, en listEntry) *kittui.Form {
 			fields = append(fields, templateField())
 		}
 	}
-	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Buttons: []kittui.FormButton{
+	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Creates: index < 0, ButtonsBelow: true, Buttons: []kittui.FormButton{
 		{Action: actSave, Label: textKeyApply, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	return form
@@ -147,7 +148,7 @@ func (m *Model) openEntry(e *listEditor, index int) {
 	if index >= 0 {
 		en = e.entries[index]
 	}
-	if form := m.entryForm(e, en); form != nil {
+	if form := m.entryForm(e, en, index); form != nil {
 		e.entry, e.editing = form, index
 	}
 }
@@ -246,7 +247,7 @@ func (m *Model) entryClick(e *listEditor, res kittui.MouseResult) tea.Cmd {
 	return nil
 }
 
-// editorRowClick marks the clicked entry; a second click on it opens it, as the key that opens a row does.
+// editorRowClick marks the clicked entry; a double click opens it, as the key that opens a row does.
 func (m *Model) editorRowClick(e *listEditor, res kittui.MouseResult) tea.Cmd {
 	if open, _ := e.list.Click(res); open != "" {
 		if key, ok := m.keyOf(res.Action); ok {

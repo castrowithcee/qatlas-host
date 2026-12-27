@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                     Aktionen • Hilfe 
   Backup eines Stacks                                                           
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-  …                                                                             
-                           ╔═══════════════════════════════════════════════════╗
-> Aufbewahren (Anzahl)     ║ 0_                                                ║
-                           ╚═══════════════════════════════════════════════════╝
-                           so viele neueste Backups bleiben, mindestens 1; leer 
-                           behält 7, wenn kein Alter gesetzt ist                
-                           [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. - 
-                           Korrigiere das Feld.                                 
-                           ╭───────────────────────────────────────────────────╮
-  Höchstalter (Tage)       │ 30                                                │
-                           ╰───────────────────────────────────────────────────╯
+                            ╔═════════════════════════════════════════════════╗▕
+●> Aufbewahren (Anzahl)     ║ 0_                                    vorher: 3 ║▕
+                            ╚═════════════════════════════════════════════════╝▕
+                            so viele neueste Backups bleiben, mindestens 1.    ▕
+                            Leer behält 7, wenn kein Alter gesetzt ist         ▕
+                            [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. ▕
+                            Korrigiere das Feld.                               ▕
+                            ╭─────────────────────────────────────────────────╮▐
+   Höchstalter (Tage)       │ 30                                              │▐
+                            ╰─────────────────────────────────────────────────╯▐
+                                                                               ▐
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                 
+● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]

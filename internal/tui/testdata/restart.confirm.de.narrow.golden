@@ -1,20 +1,20 @@
-◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-      ──────────────────────────────────────────────────
-> ╔═ restart ════════════════════════════════════════╗u…
-  ║ ⚠ demo-stack neu starten (restart)?              ║  
+                                       Aktionen • Hilfe 
+  ╔═ restart ════════════════════════════════════ × ═╗E 
+  ║ ⚠ demo-stack neu starten (restart)?              ║─ 
+> ║                                                  ║… 
+  ║ Startet die Container des Stacks neu und prüft   ║  
+  ║ den Stack. Ein über Qatlas Host gestoppter Stack ║  
+  ║ wird abgelehnt. Starte ihn stattdessen.          ║… 
   ║                                                  ║  
-  ║ Startet die Container des Stacks neu und prüft   ║er
-  ║ den Stack. Ein über qhost gestoppter Stack wird  ║  
-  ║ abgelehnt; starte ihn stattdessen.               ║u…
-  ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ║                 > abbrechen <  [ ja, ausführen ] ║… 
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                           1/6
+                                                        
+                                                        
+                                                        

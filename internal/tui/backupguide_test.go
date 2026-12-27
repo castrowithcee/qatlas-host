@@ -116,7 +116,7 @@ func TestTheGuideLeadsThroughEveryStep(t *testing.T) {
 	send(m, "y")
 	has(t, m, "Step 4 of 18", "disturb each other")
 	send(m, "enter")
-	has(t, m, "Is the old server switched off for good?", "qhost cannot check it")
+	has(t, m, "Is the old server switched off for good?", "Qatlas Host cannot check it")
 	send(m, "y")
 	for _, id := range []guided.ID{guided.StepPackages, guided.StepRecipes, guided.StepAccounts, guided.StepData, guided.StepServices} {
 		if m.bk.guide.open != id {
@@ -285,7 +285,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 		send(m, "down")
 		send(m, typed(secret)...)
 		noLeak(t, m.render(), secret)
-		send(m, "f2")
+		send(m, "ctrl+s")
 		noLeak(t, m.render(), secret)
 	}
 	send(m, "enter")
@@ -299,7 +299,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 	has(t, m, "The step failed: the passphrase is wrong", "try again")
 	delete(h.fails, guided.StepQhost)
 	send(m, "enter")
-	enter([]string{"right"}, right)
+	enter([]string{"pick:next"}, right)
 	send(m, "y")
 	has(t, m, "This step is done.")
 	if !slices.Equal(h.secrets, []string{wrong, right}) {
@@ -313,7 +313,7 @@ func TestTheVaultOpensWithItsSecretOnStandardInputOnly(t *testing.T) {
 		noLeak(t, strings.Join(r.Args, " "), wrong)
 		noLeak(t, strings.Join(r.Args, " "), right)
 	}
-	noLeak(t, m.failure+m.notice+m.result+m.render(), right)
+	noLeak(t, toldFailure(m)+toldNotice(m)+toldResult(m)+m.render(), right)
 }
 
 func TestTheGuideOutlivesTheRestartOfTheHostService(t *testing.T) {
@@ -329,7 +329,7 @@ func TestTheGuideOutlivesTheRestartOfTheHostService(t *testing.T) {
 		return control.HostBackupResult{Target: "disk"}, nil
 	}
 	send(m, "enter", "down", "down", "down", "space", "enter", "y") // without the vault
-	has(t, m, "Step 10 of 18", "This step is done.", "qhost connects again on its own")
+	has(t, m, "Step 10 of 18", "This step is done.", "Qatlas Host connects again on its own")
 	if m.guideMain().label != "" {
 		t.Error("the page goes on before the host service answers")
 	}
@@ -408,7 +408,7 @@ func TestTheChoiceInThePlanPresetsTheStepsAlsoInANewLogin(t *testing.T) {
 	m := h.login(i18n.English, wideWidth, 50)
 	send(m, "enter", "enter", "c")
 	// Cron jobs off, host name on: only what differs from the preset is noted.
-	send(m, "space", "right", "space", "f2")
+	send(m, "space", "right", "space", "ctrl+s")
 	has(t, m, "[ ] Cron jobs", "[x] Host name", "take this plan")
 	send(m, "y")
 	if s := h.state(guided.StepCompare); s.State != guided.Done || !slices.Equal(s.Choice.Skip, []string{"cron"}) || !slices.Equal(s.Choice.Add, []string{"hostname"}) {
@@ -462,7 +462,7 @@ func TestOnlyACleanRunOfTheDoctorEndsItsStep(t *testing.T) {
 	send(m, "enter")
 	has(t, m, "Step 18 of 18", "log in again and open this page")
 	send(m, "enter")
-	has(t, m, "Afterwards log in again, start qhost and open Backups > Restore a host")
+	has(t, m, "Afterwards log in again, start Qatlas Host and open Backups > Restore a host")
 }
 
 func TestATargetConnectedOnThePageLeadsToItsSnapshots(t *testing.T) {
@@ -473,9 +473,9 @@ func TestATargetConnectedOnThePageLeadsToItsSnapshots(t *testing.T) {
 	if m.set.form == nil || m.set.form.kind != formBackupTarget || m.set.form.form.Values()["repository"].Choice != bkRepoExisting {
 		t.Fatalf("no form set to a repository that exists:\n%s", m.render())
 	}
-	send(m, seq(typed("old"), keys("f2"), typed("/mnt/old"), keys("f2"), typed(placeholderBackupKey))...)
+	send(m, seq(typed("old"), keys("ctrl+s"), typed("/mnt/old"), keys("ctrl+s"), typed(placeholderBackupKey))...)
 	h.targets = []string{"old"}
-	send(m, "f2", "y", "esc")
+	send(m, "ctrl+s", "y", "esc")
 	has(t, m, "Step 2 of 18", "89abcdef db", "use snapshot")
 	if m.bk.page != bkWhole {
 		t.Errorf("the page is %s", m.bk.page)
@@ -552,5 +552,19 @@ func TestTheGuideNamesRulesOfTheComparison(t *testing.T) {
 		if guideStepTexts[guideTitle(s.ID)] == [2]string{} || guideStepTexts[guideWhy(s.ID)] == [2]string{} || guideStepTexts[guideTitle(s.ID)][0] != s.Title {
 			t.Errorf("the step %s lacks its words or has another title than the command", s.ID)
 		}
+	}
+}
+
+func TestTheGuideDoesNotOfferToConfirmAChangeThatDoesNotStand(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
+	s := guided.StepView{ID: guided.StepFirewall, State: guided.Open, Cause: guided.Unfinished, Entry: "demo", RevertAt: testNow.Add(4 * time.Minute)}
+	got := m.guideStatus(s)
+	if len(got) == 0 || !strings.Contains(got[0].text, "The host takes it back at") || !strings.Contains(got[0].text, "Host > Changes") {
+		t.Errorf("status %+v", got)
+	}
+	m.bk.guide.open = s.ID
+	m.bk.guide.view.Steps = []guided.StepView{s}
+	if note := m.guideNote(s); note != "change did not finish" || m.guideMain().label == textKeyGdConfirm {
+		t.Errorf("note %q, key %q", note, m.guideMain().label)
 	}
 }

@@ -54,13 +54,13 @@ var vpnMoveTexts = map[kittui.TextID][2]string{
 			"1. Here, \"move hub\" writes a moving package: one file that a password of your choice encrypts. It holds the private key of this hub, " +
 			"its network, port and DNS name and every host and device with its internet setting. Nothing changes on this host, and the hub keeps running.\n" +
 			"2. On the new host, which has no hub, \"import hub package\" opens the file with the password and sets that host up as the hub with the same key and members.\n" +
-			"3. At your DNS provider, point the DNS name to the new host. qhost sets no DNS record. \"check DNS name\" shows where the name points, compared with the host it runs on.\n" +
+			"3. At your DNS provider, point the DNS name to the new host. Qatlas Host sets no DNS record. \"check DNS name\" shows where the name points, compared with the host it runs on.\n" +
 			"4. Once the name points to the new host, remove the old hub here. Remove it earlier and hosts and devices lose their hub, because its key goes with it.",
 		"Die Zentrale kann auf einen anderen Host umziehen, ohne dass sich ein einziger Teilnehmer oder ein einziges Gerät ändert, denn alle finden sie über ihren DNS-Namen. Die Schritte:\n" +
 			"1. Hier schreibt \"Zentrale umziehen\" ein Umzugspaket: eine Datei, die ein Passwort deiner Wahl verschlüsselt. Sie enthält den privaten Schlüssel dieser Zentrale, " +
 			"ihr Netz, ihren Port und ihren DNS-Namen und jeden Host und jedes Gerät mit seiner Internet-Einstellung. Auf diesem Host ändert sich nichts, und die Zentrale läuft weiter.\n" +
 			"2. Auf dem neuen Host, der keine Zentrale hat, öffnet \"Umzugspaket einspielen\" die Datei mit dem Passwort und richtet diesen Host als Zentrale mit demselben Schlüssel und denselben Teilnehmern ein.\n" +
-			"3. Lass bei deinem DNS-Anbieter den DNS-Namen auf den neuen Host zeigen. qhost setzt keinen DNS-Eintrag. \"DNS-Namen prüfen\" zeigt, wohin der Name zeigt, verglichen mit dem Host, auf dem es läuft.\n" +
+			"3. Lass bei deinem DNS-Anbieter den DNS-Namen auf den neuen Host zeigen. Qatlas Host setzt keinen DNS-Eintrag. \"DNS-Namen prüfen\" zeigt, wohin der Name zeigt, verglichen mit dem Host, auf dem es läuft.\n" +
 			"4. Sobald der Name auf den neuen Host zeigt, entferne hier die alte Zentrale. Entfernst du sie früher, verlieren Hosts und Geräte ihre Zentrale, denn ihr Schlüssel geht mit.",
 	},
 	textTitleVPNMoveExport: {"Move the hub: make the package", "Zentrale umziehen: Paket erzeugen"},
@@ -83,8 +83,8 @@ var vpnMoveTexts = map[kittui.TextID][2]string{
 	},
 	textFieldVPNMoveFile: {"File of the package", "Datei des Pakets"},
 	textHintVPNMoveExportFile: {
-		"A new file in a folder that exists, for example /home/you/hub-move.pkg. qhost never writes over a file. It belongs to you and only you can read it (mode 0600).",
-		"Eine neue Datei in einem Ordner, der existiert, zum Beispiel /home/du/hub-move.pkg. qhost schreibt nie über eine Datei. Sie gehört dir, und nur du kannst sie lesen (Modus 0600).",
+		"A new file in a folder that exists, for example /home/you/hub-move.pkg. Qatlas Host never writes over a file. It belongs to you and only you can read it (mode 0600).",
+		"Eine neue Datei in einem Ordner, der existiert, zum Beispiel /home/du/hub-move.pkg. Qatlas Host schreibt nie über eine Datei. Sie gehört dir, und nur du kannst sie lesen (Modus 0600).",
 	},
 	textHintVPNMoveImportFile: {
 		"The file that the old hub wrote, unchanged. Copy it to this host first, for example with scp.",
@@ -108,29 +108,29 @@ var vpnMoveTexts = map[kittui.TextID][2]string{
 	},
 	textProblemVPNMoveNoFile: {"Name the file of the package.", "Nenne die Datei des Pakets."},
 	textAskVPNMoveExport: {
-		"Make the moving package of this hub and write it to the new file %s. qhost reads the private key of the hub from /etc/wireguard/qhost0.conf as root, " +
+		"Make the moving package of this hub and write it to the new file %s. Qatlas Host reads the private key of the hub from /etc/wireguard/qhost0.conf as root, " +
 			"puts it with the DNS name, the network, the port and every host and device into a package that your password encrypts, and writes it to the file with mode 0600. " +
 			"The key is not shown, journaled or logged. Nothing changes on this host.",
-		"Das Umzugspaket dieser Zentrale erzeugen und in die neue Datei %s schreiben. qhost liest den privaten Schlüssel der Zentrale als root aus /etc/wireguard/qhost0.conf, " +
+		"Das Umzugspaket dieser Zentrale erzeugen und in die neue Datei %s schreiben. Qatlas Host liest den privaten Schlüssel der Zentrale als root aus /etc/wireguard/qhost0.conf, " +
 			"legt ihn mit DNS-Namen, Netz, Port und jedem Host und Gerät in ein Paket, das dein Passwort verschlüsselt, und schreibt es mit Modus 0600 in die Datei. " +
 			"Der Schlüssel wird nicht angezeigt, nicht ins Journal und nicht ins Protokoll geschrieben. Auf diesem Host ändert sich nichts.",
 	},
 	textAskVPNMoveImport: {
 		"Move the hub %s to this host from the package: network %s, port %s (UDP), %d hosts and %d devices, %d of them with internet. " +
-			"qhost puts the private key of the old hub into /etc/wireguard/qhost0.conf (root only, never shown) with these members as peers, turns on forwarding, " +
+			"Qatlas Host puts the private key of the old hub into /etc/wireguard/qhost0.conf (root only, never shown) with these members as peers, turns on forwarding, " +
 			"adds a firewall rule inside the network, opens the port and starts the interface qhost0 now and at every boot. For devices with internet it also adds the forwarding to the outside and the NAT. " +
 			"No host and no device changes. The old hub keeps running until you remove it.",
 		"Die Zentrale %s aus dem Paket auf diesen Host umziehen: Netz %s, Port %s (UDP), %d Hosts und %d Geräte, davon %d mit Internet. " +
-			"qhost legt den privaten Schlüssel der alten Zentrale mit diesen Teilnehmern als Gegenstellen in /etc/wireguard/qhost0.conf ab (nur für root, nie angezeigt), schaltet die Weiterleitung ein, " +
+			"Qatlas Host legt den privaten Schlüssel der alten Zentrale mit diesen Teilnehmern als Gegenstellen in /etc/wireguard/qhost0.conf ab (nur für root, nie angezeigt), schaltet die Weiterleitung ein, " +
 			"fügt eine Firewall-Regel im Netz hinzu, öffnet den Port und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Für Geräte mit Internet kommen die Weiterleitung nach außen und die NAT dazu. " +
 			"Kein Host und kein Gerät ändert sich. Die alte Zentrale läuft weiter, bis du sie entfernst.",
 	},
 	textAskVPNMoveImportWG: {
 		"WireGuard is not installed. Install it (the package wireguard-tools), then move the hub %s to this host from the package: network %s, port %s (UDP), %d hosts and %d devices, %d of them with internet. " +
-			"qhost puts the private key of the old hub into /etc/wireguard/qhost0.conf (root only, never shown) with these members as peers, turns on forwarding, " +
+			"Qatlas Host puts the private key of the old hub into /etc/wireguard/qhost0.conf (root only, never shown) with these members as peers, turns on forwarding, " +
 			"adds a firewall rule inside the network, opens the port and starts the interface qhost0. No host and no device changes. The old hub keeps running until you remove it.",
 		"WireGuard ist nicht installiert. Es wird installiert (das Paket wireguard-tools), dann wird die Zentrale %s aus dem Paket auf diesen Host umgezogen: Netz %s, Port %s (UDP), %d Hosts und %d Geräte, davon %d mit Internet. " +
-			"qhost legt den privaten Schlüssel der alten Zentrale mit diesen Teilnehmern als Gegenstellen in /etc/wireguard/qhost0.conf ab (nur für root, nie angezeigt), schaltet die Weiterleitung ein, " +
+			"Qatlas Host legt den privaten Schlüssel der alten Zentrale mit diesen Teilnehmern als Gegenstellen in /etc/wireguard/qhost0.conf ab (nur für root, nie angezeigt), schaltet die Weiterleitung ein, " +
 			"fügt eine Firewall-Regel im Netz hinzu, öffnet den Port und startet die Schnittstelle qhost0. Kein Host und kein Gerät ändert sich. Die alte Zentrale läuft weiter, bis du sie entfernst.",
 	},
 	textVPNMoveWritten: {"The moving package is written to %s", "Das Umzugspaket ist nach %s geschrieben"},

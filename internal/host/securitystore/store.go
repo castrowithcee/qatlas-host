@@ -1,7 +1,8 @@
 // Package securitystore keeps what the security watch of the host service needs between two looks, in its own
 // SQLite database: the origins of logins, the last seen administrators, SSH keys and open ports, the history of the
-// anomalies and of the bans of the blocking tools, and the findings and the daily score of the security assessment,
-// the history with a retention. The host service is its only writer.
+// anomalies and of the bans of the blocking tools, the failed logins of the last day, the suspicions of a break-in,
+// the traces of programs that run again by themselves, the programs that differ from their packages, and the findings
+// and the daily score of the security assessment, the history with a retention. The host service is its only writer.
 package securitystore
 
 import (
@@ -24,14 +25,16 @@ import (
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 3
+const schemaVersion = 5
 
 // File is the database inside the state directory of the host service.
 const File = "security.db"
 
 // Retention is how long the history of the anomalies, the bans that ended, the findings that went away and the score
 // are kept. Origins, the last seen state, the open bans and the open findings are kept as long as they hold, since one
-// that aged out would be reported as new again.
+// that aged out would be reported as new again. Open suspicions stay until they are cleared, cleared ones as long as
+// the history; failed logins are kept for FailureRetention. Traces
+// that are gone are kept as long as the history, open findings until they are accepted.
 const Retention = 90 * 24 * time.Hour
 
 // The kinds of an anomaly.
@@ -113,15 +116,16 @@ func (s *Store) Oldest(ctx context.Context) (t time.Time, ok bool, err error) {
 	return time.Unix(ts.Int64, 0).UTC(), true, nil
 }
 
-// Prune deletes the anomalies, the bans and findings that went away and the scores older than Retention at now.
+// Prune deletes what the retention at now no longer keeps.
 func (s *Store) Prune(ctx context.Context, now time.Time) error {
 	cut := now.Add(-Retention).Unix()
-	for _, q := range []string{"DELETE FROM anomaly WHERE ts < ?", "DELETE FROM finding WHERE gone_at < ?", "DELETE FROM score WHERE ts < ?", "DELETE FROM ban WHERE gone_at < ?"} {
+	for _, q := range []string{"DELETE FROM anomaly WHERE ts < ?", "DELETE FROM finding WHERE gone_at < ?", "DELETE FROM score WHERE ts < ?", "DELETE FROM ban WHERE gone_at < ?", "DELETE FROM suspicion WHERE cleared_at < ?",
+		"DELETE FROM trace WHERE gone_at < ? AND (finding = 0 OR known_at IS NOT NULL)"} {
 		if _, err := s.db.ExecContext(ctx, q, cut); err != nil {
 			return err
 		}
 	}
-	return nil
+	return s.pruneFailures(ctx, now)
 }
 
 // Compact applies the retention at once, folds the log into the file and returns the bytes freed.

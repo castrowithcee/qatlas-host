@@ -168,6 +168,66 @@ func (d redactingDeployer) Start(ctx context.Context, st stacks.Stack, log *engi
 	return d.next.Start(ctx, st, log)
 }
 
+// MissingContainers implements engine.ContainerCreator; a deployer without it misses none.
+func (d redactingDeployer) MissingContainers(ctx context.Context, st stacks.Stack, log *engine.Log) (bool, error) {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return false, nil
+	}
+	d.r.register(st)
+	return c.MissingContainers(ctx, st, log)
+}
+
+// Create implements engine.ContainerCreator; it is only called after MissingContainers found some.
+func (d redactingDeployer) Create(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return d.Start(ctx, st, log)
+	}
+	d.r.register(st)
+	return c.Create(ctx, st, log)
+}
+
+// NetworkGone implements engine.ContainerCreator; a deployer without it knows of none.
+func (d redactingDeployer) NetworkGone(ctx context.Context, st stacks.Stack, log *engine.Log) (bool, error) {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return false, nil
+	}
+	d.r.register(st)
+	return c.NetworkGone(ctx, st, log)
+}
+
+// Recreate implements engine.ContainerCreator; it is only called after NetworkGone found one.
+func (d redactingDeployer) Recreate(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+	c, ok := d.next.(engine.ContainerCreator)
+	if !ok {
+		return d.Start(ctx, st, log)
+	}
+	d.r.register(st)
+	return c.Recreate(ctx, st, log)
+}
+
+// StartExcept implements engine.ContainerKeeper; a deployer without it starts the whole stack.
+func (d redactingDeployer) StartExcept(ctx context.Context, st stacks.Stack, off []string, log *engine.Log) error {
+	k, ok := d.next.(engine.ContainerKeeper)
+	if !ok {
+		return d.Up(ctx, st, log)
+	}
+	d.r.register(st)
+	return k.StartExcept(ctx, st, off, log)
+}
+
+// CheckExcept implements engine.ContainerKeeper.
+func (d redactingDeployer) CheckExcept(ctx context.Context, st stacks.Stack, off []string, log *engine.Log) error {
+	k, ok := d.next.(engine.ContainerKeeper)
+	if !ok {
+		return d.Check(ctx, st, log)
+	}
+	d.r.register(st)
+	return k.CheckExcept(ctx, st, off, log)
+}
+
 func (d redactingDeployer) Restart(ctx context.Context, st stacks.Stack, log *engine.Log) error {
 	d.r.register(st)
 	return d.next.Restart(ctx, st, log)

@@ -1,8 +1,9 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+ log • clear settings • back             actions • help 
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -42,6 +43,5 @@
 │   20261028T031000Z-0000000e                          │
 │   qhost/example-host/mail-relay/20261028T031000Z-00… │
 ╰──────────────────────────────────────────────────────╯
-╭─ Functions ──────────────────────────────────────────╮
-[ l log ] [ s clear settings ] [ G check registries ]   
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────
+                                                   39/42

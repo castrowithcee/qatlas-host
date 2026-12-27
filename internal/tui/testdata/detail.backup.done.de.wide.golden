@@ -1,34 +1,35 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Backup eines Stacks                                                                                                   
                                                                                                                         
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
                                                                                                                         
-                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  Backups für diesen Stack │ an                                                                                      ▾ │
-                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
-                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  Datenordner              │ data/db                                                                                   │
-                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
-                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data                                            │
-                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
-                           ╭╔═ Erledigt ═══════════════════════════════════════════════════╗───────────────────────────╮
-  Befehl                   │║ Backup des Stacks demo-stack gespeichert.                    ║                           │
-                           ╰║                                                              ║───────────────────────────╯
-                           ╭║ Commit: 222222222222                                         ║───────────────────────────╮
-  Andere Datenbank         │║                                                              ║                         ▾ │
-                           ╰║ [ enter schließen ]                                          ║───────────────────────────╯
-                           ╔║ n/esc/enter schließen                                        ║═══════════════════════════╗
-> Aufbewahren (Anzahl)     ║╚══════════════════════════════════════════════════════════════╝                           ║
-                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-                           so viele neueste Backups bleiben, mindestens 1; leer behält 7, wenn kein Alter gesetzt ist   
-                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  Höchstalter (Tage)       │ 30                                                                                        │
-                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
+   Backups für diesen Stack │ an                                                                                    ▾ │ 
+                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
+                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
+   Datenordner              │ data/db                                                                                 │ 
+                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
+                            ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗──────────────────────────╮ 
+   Volumes                  ║ Backup des Stacks demo-stack gespeichert.                    ║                          │ 
+                            ║                                                              ║──────────────────────────╯ 
+                            ║ Commit: 222222222222                                         ║──────────────────────────╮ 
+   Befehl                   ║                                                              ║                          │ 
+                            ║                                                > schließen < ║──────────────────────────╯ 
+                            ╚══════════════════════════════════════════════════════════════╝──────────────────────────╮ 
+   Andere Datenbank         │ keine: Dateien wie sie sind                                                           ▾ │ 
+                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
+                            ╔═════════════════════════════════════════════════════════════════════════════════════════╗ 
+●> Aufbewahren (Anzahl)     ║ 5_                                                                            vorher: 3 ║ 
+                            ╚═════════════════════════════════════════════════════════════════════════════════════════╝ 
+                            so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
+                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
+   Höchstalter (Tage)       │ 30                                                                                      │ 
+                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+● 1 ungespeicherte Änderung                                                                 [ Verwerfen ]  [ speichern ]

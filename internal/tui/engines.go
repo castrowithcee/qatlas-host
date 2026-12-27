@@ -20,16 +20,41 @@ type stackRef struct{ engine, name string }
 func primary(stacks []control.StackStatus, i int) bool {
 	var same []control.StackStatus
 	at := 0
-	for j, s := range stacks {
-		if s.Engine != stacks[i].Engine {
+	for j := range stacks {
+		if stacks[j].Name != stacks[i].Name || stacks[j].Engine != stacks[i].Engine {
 			continue
 		}
 		if j == i {
 			at = len(same)
 		}
-		same = append(same, s)
+		same = append(same, stacks[j])
 	}
 	return control.Primary(same, at)
+}
+
+// primaries is primary for every entry. Only a name that several folders list needs a look at the others.
+func primaries(stacks []control.StackStatus) []bool {
+	listed := map[stackRef]int{}
+	for i := range stacks {
+		listed[stackRef{stacks[i].Engine, stacks[i].Name}]++
+	}
+	out := make([]bool, len(stacks))
+	for i := range stacks {
+		out[i] = listed[stackRef{stacks[i].Engine, stacks[i].Name}] == 1 || primary(stacks, i)
+	}
+	return out
+}
+
+// statusOf is the status that stands for the stack, nil when the status does not list it. Questions and the overview ask
+// it for every stack they name, so it copies no entry.
+func (m *Model) statusOf(engine, stack string) *control.StackStatus {
+	list := m.snap.status.Engine.Stacks
+	for i := range list {
+		if list[i].Name == stack && inEngine(list[i].Engine, engine) && primary(list, i) {
+			return &list[i]
+		}
+	}
+	return nil
 }
 
 // inEngine reports whether an entry of engine is the one of want; an empty want, as a backend over one service
@@ -48,14 +73,15 @@ func (m *Model) engines() []string {
 	for _, e := range m.snap.engines {
 		add(e)
 	}
-	for _, s := range m.snap.stacks.Stacks {
-		add(s.Engine)
+	// By index: this runs for every drawing, and copying the entries of a thousand stacks takes most of it.
+	for i := range m.snap.stacks.Stacks {
+		add(m.snap.stacks.Stacks[i].Engine)
 	}
 	for _, src := range m.snap.status.Engine.Sources {
 		add(src.Engine)
 	}
-	for _, s := range m.snap.status.Engine.Stacks {
-		add(s.Engine)
+	for i := range m.snap.status.Engine.Stacks {
+		add(m.snap.status.Engine.Stacks[i].Engine)
 	}
 	for _, n := range m.notChecked() {
 		add(n.Engine)

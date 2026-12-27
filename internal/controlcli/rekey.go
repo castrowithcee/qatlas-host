@@ -25,6 +25,8 @@ var rekeyNextSteps = map[string]string{
 	"rejected": "The host accepts no key of this host any more: its access was removed there. Couple again with a new token from it.",
 	"unclear": "The new key was sent without a clear answer, so the host holds the old or the new one. This host keeps both " +
 		"and finds out at the next contact. " + rekeyAgain,
+	control.HostWaiting: "The host has not admitted this control station yet and was not asked. This host keeps the older key, which the proposal there names; " +
+		"it is moved after an administrator there admitted this one.",
 	"not-saved": "This host could not keep its state, so nothing was sent. Read the cause with 'journalctl -u qhost', then run 'sudo qhost control rekey' again.",
 }
 

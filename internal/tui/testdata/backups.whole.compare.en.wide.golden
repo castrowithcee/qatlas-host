@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Targets   Regular backup  (Restore a host)                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose parts • close • take this plan                                                                   actions • help 
   ⚠ The snapshot 89abcdef of the target disk compared with this server                                                  
                                                                                                                         
   Possible conflicts: 1, notes: 1. No finding stops a restore.                                                          
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y take this plan ] [ c choose parts ] [ n/esc/enter close ] [ ? help ] [ k actions ]                        ↑/↓ scroll

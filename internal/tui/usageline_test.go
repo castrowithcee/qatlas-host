@@ -53,7 +53,7 @@ func TestUsageLineShowsInEveryArea(t *testing.T) {
 	for _, key := range []string{"go:overview", "go:stacks", "go:runs", "go:settings", "go:containers", "go:proposals", "go:system"} {
 		send(m, "esc", "esc", key)
 		seen[m.area] = true
-		if lines := strings.SplitN(m.render(), "\n", 3); !strings.Contains(lines[1], "CPU") {
+		if lines := strings.SplitN(m.render(), "\n", 3); !strings.Contains(lines[1], "C  12%") {
 			t.Errorf("area %s has no usage line under the header:\n%s", key, strings.Join(lines[:2], "\n"))
 		}
 	}
@@ -71,8 +71,20 @@ func TestUsageLineMarksWarningAndFailure(t *testing.T) {
 	if byID["cpu"] != kittui.UsageNormal || byID["memory"] != kittui.UsageWarn || byID["disk"] != kittui.UsageFail {
 		t.Fatalf("levels %v, want cpu normal, memory warn at 83, disk fail at 96", byID)
 	}
-	if !strings.Contains(m.render(), "RAM") {
+	if !strings.Contains(m.render(), "R  83%") {
 		t.Fatal("the line is not on the screen")
+	}
+}
+
+func TestUsageLineShowsInitialsAtEveryWidth(t *testing.T) {
+	for _, width := range []int{narrowWidth, wideWidth, 200} {
+		m := usageModel(t, i18n.English, width, goldenRows)
+		line := strings.Split(m.render(), "\n")[1]
+		for _, want := range []string{"C  12%", "R  83%", "D  96%", "N ↓"} {
+			if !strings.Contains(line, want) {
+				t.Errorf("width %d: the usage line lacks %q: %q", width, want, line)
+			}
+		}
 	}
 }
 
@@ -117,7 +129,7 @@ func TestUsageLineOffMeasuresNothingAndStaleTickStartsNoChain(t *testing.T) {
 	if calls != 0 || len(r.waits) != 0 {
 		t.Fatalf("%d measurements and %d timers after the line went off", calls, len(r.waits))
 	}
-	if strings.Contains(m.render(), "RAM") {
+	if strings.Contains(m.render(), "R  83%") {
 		t.Fatal("the line is still drawn")
 	}
 	// Off and on again within one tick: the old tick must not run next to the new chain.
@@ -175,30 +187,14 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	send(m, toGeneral...)
 	contains(t, m, "usage line", "footer", "up to two lines")
 	toGeneralField(t, m, uiprefs.FieldUsageLine)
-	send(m, "right")         // off
-	send(m, "down", "right") // footer: one line
+	send(m, "pick:next")         // off
+	send(m, "down", "pick:prev") // footer: one line
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].UsageLine || s.calls[0].FooterRows != 1 {
 		t.Fatalf("saved %+v, want the line off and one footer row", s.calls)
 	}
 	if m.usage.on || m.prefs.FooterRows != 1 {
 		t.Fatalf("not applied at once: chain %v, footer rows %d", m.usage.on, m.prefs.FooterRows)
-	}
-}
-
-func TestFooterWithTwoRowsKeepsHintsTheOneRowDrops(t *testing.T) {
-	// The second line opens only while the workspace keeps kittui.FooterMinWorkspace rows.
-	one := newTestModel(t, i18n.English, demoBackend(), narrowWidth, 30)
-	two := newTestModel(t, i18n.English, demoBackend(), narrowWidth, 30)
-	one.prefs.FooterRows, two.prefs.FooterRows = 1, 2
-	lines := func(m *Model) []string { return strings.Split(strings.TrimRight(m.render(), "\n"), "\n") }
-	a, b := lines(one), lines(two)
-	if len(a) != len(b) {
-		t.Fatalf("the screen height changed: %d and %d", len(a), len(b))
-	}
-	words := func(ls []string) int { return len(strings.Fields(strings.Join(ls[len(ls)-2:], " "))) }
-	if words(b) <= words(a) {
-		t.Fatalf("two footer rows show no more hints:\n%s\n\n%s", strings.Join(a[len(a)-2:], "\n"), strings.Join(b[len(b)-2:], "\n"))
 	}
 }
 

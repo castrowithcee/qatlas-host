@@ -1,14 +1,15 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ bewegliche markieren • Vorschau • Suchen • Zurück             Aktionen • Hilfe 
   Zielquelle: /srv/stacks-example                                               
       ORDNER                 ENGINE  LAUFEND  ZUSTAND                           
-      ──────────────────────────────────────────────────────────────────────────
+      ───────────────────────────────────────────────────────────────────────── 
 > [ ] /srv/demo-foreign      system        1  beweglich                         
-  [ ] -                      system        1  nicht möglich: die Container trag…
+  [ ] -                      system        1  nicht möglich: die Container tra… 
   [ ] /srv/old-shop-example  system        1  beweglich, Ausfallzeit            
-  [ ] /srv/tidy-app-example  system        0  other-filesystem: different file …
+  [ ] /srv/tidy-app-example  system        0  other-filesystem: different file… 
                                                                                 
                                                                                 
                                                                                 
@@ -36,5 +37,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ x bewegliche markieren ] [ enter Vorschau ] [ / Suchen ] [ esc Zurück ]       
-[ space markieren ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    
+                                                                                

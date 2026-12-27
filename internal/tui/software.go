@@ -11,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -31,6 +32,8 @@ const softwareReadTimeout = 30 * time.Second
 type recipeRow struct {
 	rec recipe.Recipe
 	det recipe.Detection
+	// pending is what this release corrects on the host.
+	pending recipe.Pending
 }
 
 // softwareRead is what one read finds: the recipes in the order of their names and the package manager of the host.
@@ -55,6 +58,8 @@ type softwareState struct {
 	list    *kittui.List
 	lang    i18n.Lang
 	open    string
+	// view is the scroll position of the open recipe or collection.
+	view textScroll
 	// page is the sub-tab shown; the zero value is the recipes.
 	page softwarePage
 	// rt is the Routes page.
@@ -91,6 +96,9 @@ func readSoftwareSystem(ctx context.Context) (softwareRead, error) {
 	env := pkgmgr.SystemEnv()
 	found, err := detectRecipes(ctx, recipes.Default(), pkgReader{env}, st, pkgmgr.BackendName(env))
 	found.cols = recipes.Collections()
+	for i, r := range found.rows {
+		found.rows[i].pending = r.rec.Pending(r.det, st, env)
+	}
 	return found, err
 }
 
@@ -101,6 +109,10 @@ type pkgReader struct{ env pkgmgr.Env }
 
 func (r pkgReader) Installed(ctx context.Context, names []string) (map[string]string, error) {
 	return pkgmgr.Installed(ctx, r.env, names)
+}
+
+func (r pkgReader) Release(ctx context.Context, rel recipe.Release, user string) (recipe.ReleaseFound, error) {
+	return toolrelease.Find(ctx, r.env.FS, rel, user), nil
 }
 
 // detectRecipes finds every recipe of reg on the host.
@@ -144,7 +156,7 @@ func (m *Model) showSoftware() tea.Cmd {
 // fillSoftware sets the rows of the list from what was read last, in the language of the interface. A list of
 // another language is built again on the marked recipe.
 func (m *Model) fillSoftware() {
-	p, t := &m.sw, m.text
+	p := &m.sw
 	marked := kittui.ItemID("")
 	if p.list != nil {
 		marked, _ = p.list.Selected()
@@ -152,7 +164,7 @@ func (m *Model) fillSoftware() {
 	if p.list == nil || p.lang != m.lang {
 		l, err := m.newSoftwareList()
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		p.list, p.lang = l, m.lang
@@ -160,10 +172,10 @@ func (m *Model) fillSoftware() {
 	items := m.collectionItems()
 	for _, r := range p.found.rows {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(r.rec.Name),
-			Cells: []string{r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), recipeVersion(r), r.rec.Summary.In(string(m.lang))}})
+			Cells: []string{r.rec.Title.In(string(m.lang)), m.recipeWord(r), recipeVersion(r), r.rec.Summary.In(string(m.lang))}})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if marked != "" {
@@ -177,7 +189,7 @@ func (m *Model) newSoftwareList() (*kittui.List, error) {
 		switch cell {
 		case t.Lookup(textRcpInstalled), t.Lookup(textRcpTakenOver):
 			return kittui.StyleOK
-		case t.Lookup(textRcpPartial), t.Lookup(textRcpStale):
+		case t.Lookup(textRcpPartial), t.Lookup(textRcpStale), t.Lookup(textRcpCorrection):
 			return kittui.StyleWarn
 		}
 		return kittui.StyleText
@@ -207,8 +219,11 @@ func (m *Model) recipeStatus(d recipe.Detection) string {
 	return m.text.Lookup(id)
 }
 
-// recipeVersion is the installed version of the first package, else the one qhost recorded.
+// recipeVersion is the installed version of the first package or of the release, else the one qhost recorded.
 func recipeVersion(r recipeRow) string {
+	if rel, ok := r.rec.Release(); ok && r.det.Versions[rel.Program] != "" {
+		return r.det.Versions[rel.Program]
+	}
 	if p := r.rec.Packages(); len(p) > 0 && r.det.Versions[p[0]] != "" {
 		return r.det.Versions[p[0]]
 	}
@@ -251,18 +266,17 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 		return m.routesKey(id, msg)
 	}
 	switch {
-	case p.open != "" && id == actBack:
-		p.open = ""
-		return nil, true
-	case p.open != "" && id == actUp, id == actBack:
+	case p.open != "":
+		return nil, m.recipeViewKey(id)
+	case id == actBack:
 		m.setZone(m.above())
 		return nil, true
-	case p.open != "" || !p.read || p.list == nil:
+	case !p.read || p.list == nil:
 		return nil, false
 	}
 	open, handled := p.list.Update(msg)
 	if open != "" {
-		p.open = string(open)
+		p.open, p.view = string(open), textScroll{}
 		return nil, true
 	}
 	if !handled && id == actUp {
@@ -272,10 +286,32 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 	return nil, handled
 }
 
+// recipeViewShown reports whether the view of a recipe or a collection covers the page.
+func (m *Model) recipeViewShown() bool {
+	return m.area == areaSoftware && m.sw.page != swRoutes && m.sw.open != "" && !m.formShown()
+}
+
+// recipeViewKey is a key of the open view of a recipe or a collection: it scrolls, leads up from the first line, and esc
+// closes it.
+func (m *Model) recipeViewKey(id kittui.ActionID) (handled bool) {
+	p := &m.sw
+	switch {
+	case id == actBack:
+		p.open = ""
+	case id == actUp && p.view.top == 0:
+		m.setZone(m.above())
+	case scrollKey(id):
+		p.view.top = scrolled(p.view.top, p.view.total, p.view.rows, id)
+	default:
+		return false
+	}
+	return true
+}
+
 // softwareFooter is the key line of the area.
-func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) softwareFooter(common []kittui.Hint) []kittui.Hint {
 	if m.sw.page == swRoutes {
-		return append(append(m.routeHints(), common...), nav...)
+		return append(m.routeHints(), common...)
 	}
 	own := m.recipeHints()
 	switch {
@@ -284,7 +320,7 @@ func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case len(m.sw.found.rows) > 0:
 		own = append([]kittui.Hint{{Action: actEnter, Label: textKeyDetails}}, own...)
 	}
-	return append(append(own, common...), nav...)
+	return append(own, common...)
 }
 
 func (m *Model) softwareButtons() []kittui.Hint {
@@ -296,6 +332,7 @@ func (m *Model) softwareButtons() []kittui.Hint {
 
 // softwareView draws the list, or the view of one recipe.
 func (m *Model) softwareView(width, height int) string {
+	m.scrollNote = ""
 	if m.sw.page == swRoutes {
 		return m.routesView(width, height)
 	}
@@ -318,13 +355,13 @@ func (m *Model) softwareView(width, height int) string {
 		lines := append(warn, m.framed(c.Title.In(string(m.lang)), m.collectionState(c), width, 0, func(w int) []string {
 			return m.collectionLines(c, w)
 		})...)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+		return m.scrollText(&p.view, lines, width, height)
 	}
 	if r, ok := m.selectedRecipe(); ok && p.open != "" {
-		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), width, 0, func(w int) []string {
+		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), "", width, 0, func(w int) []string {
 			return m.recipeLines(r, w)
 		})...)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+		return m.scrollText(&p.view, lines, width, height)
 	}
 	p.open = ""
 	p.list.SetFocused(m.focus() == kittui.ZoneRows)

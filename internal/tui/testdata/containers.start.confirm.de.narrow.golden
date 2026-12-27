@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-      NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ eigener Stack demo-stack (2)                                              
-      de╔═ start ══════════════════════════════════════════════════════╗        
-      de║ ⚠ Container legacy-blog-db-1 (fremdes Projekt legacy-blog)   ║        
-  ▾ ■ ei║   starten (start)?                                           ║        
-      ex║                                                              ║        
-  ▾ ■ fr║ Startet den Container und wartet bis zu eine Minute, bis er  ║        
->     le║ läuft und, falls er einen Health-Check hat, gesund ist. Ein  ║        
-      le║ Container, der schon läuft, bleibt unverändert.              ║        
-  ▾ ■ fr║ Zustand: gestoppt (exited)                                   ║ (1)    
-      wi║                                                              ║4       
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+                                                               Aktionen • Hilfe 
+      NAME               ZUSTAND   IMAGE                    LAUFZEIT  NEUSTARTS 
+      ──╔═ start ══════════════════════════════════════════════════ × ═╗─────── 
+  ▾ ■ ei║ ⚠ Container legacy-blog-db-1 (fremdes Projekt legacy-blog)   ║        
+      de║   starten (start)?                                           ║        
+      de║                                                              ║        
+  ▾ ■ ei║ Startet den Container und wartet bis zu eine Minute, bis er  ║        
+      ex║ läuft und, falls er einen Health-Check hat, gesund ist. Ein  ║        
+  ▾ ■ fr║ Container, der schon läuft, bleibt unverändert.              ║        
+>     le║ Zustand: gestoppt (exited)                                   ║        
+      le║                                                              ║        
+  ▾ ■ fr║                             > abbrechen <  [ ja, ausführen ] ║ (1)    
+      wi╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   4/6
+                                                                                
+                                                                                
+                                                                                

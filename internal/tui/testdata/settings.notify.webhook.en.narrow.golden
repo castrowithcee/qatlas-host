@@ -1,24 +1,24 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  ‹+6 Maintenance window(Notifications)Webhooks Backups 
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  ‹+6 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
+ discard                                 actions • help 
   Settings of the channel                               
                                                         
-              ╭────────────────────────────────────────╮
-  Webhook URL │ (entered, hidden)                      │
-              ╰────────────────────────────────────────╯
-              ╔════════════════════════════════════════╗
-> Signing key ║ ••••••••••••••••••••••••_              ║
-              ╚════════════════════════════════════════╝
-              hidden; signs every message               
-              ╭────────────────────────────────────────╮
-  Send logs   │ off                                  ▾ │
-              ╰────────────────────────────────────────╯
+              ╭───────────────────────────────────────╮ 
+  Webhook URL │ (entered, hidden)                     │ 
+              ╰───────────────────────────────────────╯ 
+              ╔═══════════════════════════════════════╗ 
+> Signing key ║ ••••••••••••••••••••••••_             ║ 
+              ╚═══════════════════════════════════════╝ 
+              hidden, signs every message               
+              ╭───────────────────────────────────────╮ 
+  Send logs   │ off                                 ▾ │ 
+              ╰───────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]  
+● not saved yet                    [ discard ]  [ save ]

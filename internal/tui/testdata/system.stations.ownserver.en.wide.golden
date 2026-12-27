@@ -1,14 +1,12 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
-  ──────────────────────────╔═ Change the host ════════════════════════════════════════════╗──────────                  
-> office   read     SHA256:A║ ⚠ Invite a control station (id: camp, role: propose, valid   ║8 09:30:00                  
-  lab      propose  SHA256:Z║   for 1h)?                                                   ║                            
-                            ║                                                              ║                            
-                            ║ Whoever takes over this control station can do everything    ║                            
-                            ║ listed below on this host. This host makes a single-use key  ║                            
+────────────────────────────╔═ Change the host ════════════════════════════════════════ × ═╗────────────────────────────
+                            ║ ⚠ Invite a control station (id: camp, role: propose, valid   ║             actions • help 
+  STATION  ROLE     KEY FING║   for 1h)?                                                   ║SS                          
+  ──────────────────────────║                                                              ║──────────                  
+> office   read     SHA256:A║ Whoever takes over this control station can do everything    ║8 09:30:00                  
+  lab      propose  SHA256:Z║ listed below on this host. This host makes a single-use key  ║                            
                             ║ and adds its public half to /var/lib/qhost-control-          ║                            
                             ║ propose/.ssh/authorized_keys, with an end time that SSH      ║                            
                             ║ enforces and a command that can only register the permanent  ║                            
@@ -18,6 +16,9 @@
                             ║ keys of the backups of this host, each encrypted so that     ║                            
                             ║ only the station reads it. A station that pairs without this ║                            
                             ║ stays without them.                                          ║                            
+                            ║ profiles: Assign a profile and, as root, match updates,      ║                            
+                            ║ recipes and areas to it without an approval, also with       ║                            
+                            ║ recipes off. Never admins, SSH or the firewall.              ║                            
                             ║ recipes: Install and set up software from a fixed list, as   ║                            
                             ║ root. Never with a secret, and no port is opened.            ║                            
                             ║ services: Restart services, except those for access and      ║                            
@@ -29,12 +30,11 @@
                             ║ host. Automatic updates stay a proposal.                     ║                            
                             ║ $ sudo qhost control invite --confirm --output json          ║                            
                             ║   --expires=1h --id=camp --role=propose                      ║                            
-                            ║   --own-server=recipes,services,stacks,updates               ║                            
+                            ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                             ║   --keep-backup-keys=true                                    ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/2
+                                                                                                                        

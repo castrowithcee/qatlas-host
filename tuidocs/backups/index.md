@@ -12,6 +12,6 @@ The main point for the backups of the host. It has three pages, as tabs under th
 - **Regular backup** switches the backup of the host on to one target and shows its last run and its snapshots. See "Regular backup".
 - **Restore a host** brings everything that fits from an old server back onto this one, step by step. See "Restore a host".
 
-The tool of each target must be installed: `sudo qhost software install restic --confirm`, or `borg` instead of `restic`. Backups of a stack before an update are a setting of Deployment and not part of these pages.
+The tool of each target must be installed: Software > Recipes installs `restic` or `borg`. Backups of a stack before an update are a setting of Deployment and not part of these pages.
 
 Details: `qhost help host-admin`, `qhost backup --help`.

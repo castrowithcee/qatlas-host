@@ -34,11 +34,11 @@ func TestCopyStoppedStopsOnlyForTheCopyAndStartsAgain(t *testing.T) {
 	var verbs []string
 	for _, s := range e.docker.summaries() {
 		switch {
-		case strings.HasPrefix(s, "compose stop"), strings.HasPrefix(s, "compose up"), strings.HasPrefix(s, "docker run"):
+		case strings.HasPrefix(s, "compose stop"), strings.HasPrefix(s, "docker start"), strings.HasPrefix(s, "docker run"):
 			verbs = append(verbs, strings.Fields(s)[1])
 		}
 	}
-	if want := []string{"stop", "run", "run", "up"}; !slices.Equal(verbs, want) {
+	if want := []string{"stop", "run", "run", "start"}; !slices.Equal(verbs, want) {
 		t.Fatalf("calls %v, want %v", verbs, want)
 	}
 	if len(got) != 2 || !strings.Contains(got["path-0.tar"], "archive of") || got["volume-0.tar"] == "" {
@@ -52,7 +52,7 @@ func TestCopyStoppedStartsTheStackAgainWhenTheCopyFailsOrTheContextEnds(t *testi
 	if err == nil || !strings.Contains(err.Error(), "disk full") {
 		t.Fatalf("err = %v", err)
 	}
-	if last := e.docker.summaries()[len(e.docker.summaries())-1]; !strings.HasPrefix(last, "compose up") {
+	if last := e.docker.summaries()[len(e.docker.summaries())-1]; !strings.HasPrefix(last, "docker start") {
 		t.Fatalf("the stack is not started again, last call %q", last)
 	}
 
@@ -62,7 +62,7 @@ func TestCopyStoppedStartsTheStackAgainWhenTheCopyFailsOrTheContextEnds(t *testi
 	if err == nil {
 		t.Fatal("no error after the context ended")
 	}
-	if last := e.docker.summaries()[len(e.docker.summaries())-1]; !strings.HasPrefix(last, "compose up") {
+	if last := e.docker.summaries()[len(e.docker.summaries())-1]; !strings.HasPrefix(last, "docker start") {
 		t.Fatalf("the stack is not started again after cancel, last call %q", last)
 	}
 }
@@ -75,7 +75,7 @@ func TestCopyStoppedOfAStoppedStackHasNoDowntime(t *testing.T) {
 		t.Fatalf("down %v, %v", down, err)
 	}
 	for _, s := range e.docker.summaries() {
-		if strings.HasPrefix(s, "compose stop") || strings.HasPrefix(s, "compose up") {
+		if strings.HasPrefix(s, "compose stop") || strings.HasPrefix(s, "docker start") {
 			t.Fatalf("a stopped stack got %q", s)
 		}
 	}

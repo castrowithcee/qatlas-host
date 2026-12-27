@@ -1,13 +1,12 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
-────────────────────────────────────────────────────────────────────────────────
-  STATIO╔═ Change the host ════════════════════════════════════════════╗        
-  ──────║ ⚠ Invite a control station (id: camp, role: read, valid for  ║────────
-> office║   1h)?                                                       ║09:30:00
-  lab   ║                                                              ║        
-        ║ This host makes a single-use key and adds its public half to ║        
-        ║ /var/lib/qhost-control/.ssh/authorized_keys, with an end     ║        
+────────╔═ Change the host ════════════════════════════════════════ × ═╗────────
+        ║ ⚠ Invite a control station (id: camp, role: read, valid for  ║ • help 
+  STATIO║   1h)?                                                       ║        
+  ──────║                                                              ║─────── 
+> office║ This host makes a single-use key and adds its public half to ║9:30:00 
+  lab   ║ /var/lib/qhost-control/.ssh/authorized_keys, with an end     ║        
         ║ time that SSH enforces and a command that can only register  ║        
         ║ the permanent key of the station. The token with the private ║        
         ║ half is shown once on the next screen and kept nowhere. The  ║        
@@ -18,7 +17,8 @@
         ║ $ sudo qhost control invite --confirm --output json          ║        
         ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
         ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [ yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
-[ ? help ] [ k actions ]                                                     1/2
+                                                                                
+                                                                                
+                                                                                

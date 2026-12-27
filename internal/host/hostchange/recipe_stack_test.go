@@ -17,10 +17,12 @@ import (
 // fakeStacks stands in for the deploy service: a repository of the files below the stack root, whose committed
 // content is what the commits recorded.
 type fakeStacks struct {
-	root       string
-	bound      bool
-	committed  map[string]string // path below root to content; a path that is not there is not committed
-	commits    [][]string
+	root      string
+	bound     bool
+	committed map[string]string // path below root to content; a path that is not there is not committed
+	commits   [][]string
+	// confirmed are the stacks whose commit said that a person confirmed them.
+	confirmed  []string
 	stopped    []string
 	failCommit bool
 	boundErr   error
@@ -30,6 +32,11 @@ type fakeStacks struct {
 	joins     []string
 	joinState string
 	joinErr   error
+	// history holds what was committed at each commit that Committed named.
+	history []map[string]string
+	// noCommitted, noRestore and noIdle are the errors of Committed, Restore and Idle; idle counts the calls of Idle.
+	noCommitted, noRestore, noIdle error
+	idle                           int
 }
 
 var currentFake *fakeStacks
@@ -81,7 +88,7 @@ func (f *fakeStacks) Changed(_ context.Context, _ string, files []string) ([]str
 	return out, nil
 }
 
-func (f *fakeStacks) Commit(ctx context.Context, root string, files []string) error {
+func (f *fakeStacks) Commit(ctx context.Context, root string, files []string, confirmed bool) error {
 	changed, _ := f.Changed(ctx, root, files)
 	if len(changed) == 0 {
 		return nil
@@ -97,11 +104,14 @@ func (f *fakeStacks) Commit(ctx context.Context, root string, files []string) er
 		}
 	}
 	f.commits = append(f.commits, changed)
+	if stack, _, _ := strings.Cut(changed[0], "/"); confirmed {
+		f.confirmed = append(f.confirmed, stack)
+	}
 	return nil
 }
 
-// Stop refuses a stack with uncommitted changes, as the deploy service does: it skips such a stack.
-func (f *fakeStacks) Stop(ctx context.Context, name string) error {
+// dirty lists the changes of the stack that are not committed, which keep it out of every run.
+func (f *fakeStacks) dirty(name string) []string {
 	var files []string
 	entries, _ := os.ReadDir(filepath.Join(f.root, name))
 	for _, e := range entries {
@@ -110,9 +120,17 @@ func (f *fakeStacks) Stop(ctx context.Context, name string) error {
 		}
 	}
 	for p := range f.committed {
-		files = append(files, p)
+		if strings.HasPrefix(p, name+"/") {
+			files = append(files, p)
+		}
 	}
-	if changed, _ := f.Changed(ctx, f.root, files); len(changed) > 0 {
+	changed, _ := f.Changed(context.Background(), f.root, files)
+	return changed
+}
+
+// Stop refuses a stack with uncommitted changes, as the deploy service does: it skips such a stack.
+func (f *fakeStacks) Stop(_ context.Context, name string) error {
+	if len(f.dirty(name)) > 0 {
 		return errors.New("the stack has local changes in the working copy and is skipped")
 	}
 	f.stopped = append(f.stopped, name)
@@ -193,8 +211,8 @@ func TestStackInstallCreatesTheSourceWritesTheFilesAndCommits(t *testing.T) {
 	if !res.Entry.Reversible || len(w.aptCalls()) != 0 {
 		t.Fatalf("entry %+v apt %v", res.Entry, w.aptCalls())
 	}
-	if len(f.stopped) != 0 {
-		t.Fatalf("an install stopped %v", f.stopped)
+	if len(f.stopped) != 0 || strings.Join(f.confirmed, " ") != demoStack {
+		t.Fatalf("an install stopped %v and confirmed %v", f.stopped, f.confirmed)
 	}
 }
 
@@ -389,12 +407,13 @@ func TestStackUndoOfRemoveRestoresAndCommitsTheFiles(t *testing.T) {
 	w, f := newStackWorld(t)
 	w.mustApply(ActionRecipeInstall, demoStack)
 	res := w.mustApply(ActionRecipeRemove, demoStack)
+	f.confirmed = nil
 	undo, err := w.runner.Undo(context.Background(), res.Entry.ID)
 	if err != nil || undo.Entry.Result != ResultApplied {
 		t.Fatalf("undo: %v %+v", err, undo.Entry)
 	}
-	if w.stackFile("compose.yaml") != "name: demo-box\n" || len(f.committed) != 2 {
-		t.Fatalf("after undo: %q committed %v", w.stackFile("compose.yaml"), f.committed)
+	if w.stackFile("compose.yaml") != "name: demo-box\n" || len(f.committed) != 2 || strings.Join(f.confirmed, " ") != demoStack {
+		t.Fatalf("after undo: %q committed %v confirmed %v", w.stackFile("compose.yaml"), f.committed, f.confirmed)
 	}
 }
 
@@ -423,7 +442,8 @@ func TestEveryStackCommandBelongsToABlock(t *testing.T) {
 func TestStackStepsRefuseWrongArguments(t *testing.T) {
 	for _, argv := range [][]string{
 		{stepStackCommit}, {stepStackCommit, "demo-box"}, {stepStackCommit, "demo-box", "../x"}, {stepStackCommit, "Bad Name", "a"},
-		{stepStackStop, "demo-box", "a"}, {stepStackStop}, {stepStackStart, "demo-box", "a"}, {stepStackStart},
+		{stepStackHold}, {stepStackHold, "demo-box", "a"}, {stepStackHold, "../x"}, {stepStackRestore, "demo-box", strings.Repeat("a", 40)},
+		{stepStackRestore, "demo-box", "main", "a"}, {stepStackRestore, "demo-box", strings.Repeat("a", 40), "../x"}, {stepStackStop, "demo-box", "a"}, {stepStackStop}, {stepStackStart, "demo-box", "a"}, {stepStackStart},
 	} {
 		if err := runStackStep(Command{Argv: argv, Builtin: true}); err == nil || errors.Is(err, errNoStackService) {
 			t.Errorf("%v: %v", argv, err)

@@ -48,10 +48,10 @@ type Detection struct {
 // Detect reads the host and the state: all packages there and an entry means qhost leads the tool, all there
 // without an entry is a foreign tool, only some of them is partial, none is missing.
 func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, error) {
-	if _, container := r.Stack(); container {
-		return detectContainer(r, st), nil
-	}
 	names := r.Packages()
+	if len(names) == 0 {
+		return detectWithoutPackages(ctx, rd, r, st)
+	}
 	sets := append([][]string{names}, r.Others...)
 	for _, c := range r.Clashes {
 		sets = append(sets, c.Packages)
@@ -124,6 +124,13 @@ func (r Recipe) takeClashes(versions map[string]string) []Text {
 		}
 	}
 	return notices
+}
+
+func detectWithoutPackages(ctx context.Context, rd Reader, r Recipe, st State) (Detection, error) {
+	if _, release := r.Release(); release {
+		return DetectFor(ctx, rd, r, st, "")
+	}
+	return detectContainer(r, st), nil
 }
 
 // detectContainer is the finding for a container recipe: it has no package, so only the state file tells that

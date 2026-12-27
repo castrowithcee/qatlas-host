@@ -1,8 +1,9 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ add • edit • remove • done                                      actions • help 
   Tag filters                                                                   
   Only tags that match the pattern are offered as updates of the variable.      
                                                                                 
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ n add ] [ e edit ] [ d remove ] [ esc done ] [ ? help ] [ k actions ]         

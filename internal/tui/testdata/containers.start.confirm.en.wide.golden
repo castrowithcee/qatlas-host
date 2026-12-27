@@ -1,9 +1,10 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
-      ─────────────────────────────────────────────────────────────────────────────────────────                         
+                                                                                                         actions • help 
+      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                   
+      ───────────────────────────────────────────────────────────────────────────────────────────────                   
   ▾ ■ foreign project legacy-blog (2)                                                                                   
 >     legacy-blog-db-1   stopped     example.invalid/db:15      -       0         -                                     
       legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0         -                                     
@@ -11,19 +12,16 @@
       wiki-app-1         restarting  example.invalid/wiki:1     -       14        -                                     
   ▾ ■ own stack demo-stack (2)                                                                                          
       demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0         0                                     
-      demo-stack-db-1    unhealthy   example.invalid/db:16      1m      2         2                                     
-  ▾ ■ single containers (1)                                                                                             
-      example-cache      ok ╔═ start ══════════════════════════════════════════════════════╗                            
-                            ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║                            
-                            ║   blog)?                                                     ║                            
+      demo-stack-db-1    unh╔═ start ══════════════════════════════════════════════════ × ═╗                            
+  ▾ ■ single containers (1) ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║                            
+      example-cache      ok ║   blog)?                                                     ║                            
                             ║                                                              ║                            
                             ║ Starts the container and waits up to a minute until it runs  ║                            
                             ║ and, if it has a health check, is healthy. A container that  ║                            
                             ║ already runs is left as it is.                               ║                            
                             ║ State: stopped (exited)                                      ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [ yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

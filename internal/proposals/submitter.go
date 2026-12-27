@@ -47,10 +47,11 @@ func (by Submitter) owns(r record) bool {
 type Owned struct {
 	control.ProposalShowResult
 	Decided time.Time
+	Outcome *control.ProposalProfileOutcome
 }
 
 func (s *Store) owned(r record) Owned {
-	return Owned{control.ProposalShowResult{ProposalInfo: s.info(r), Content: r.Content}, r.Decided}
+	return Owned{control.ProposalShowResult{ProposalInfo: s.info(r), Content: r.Content}, r.Decided, r.Outcome}
 }
 
 // room refuses another proposal of by when all holds as many of by as one submitter may have.
@@ -208,6 +209,23 @@ func (s *Store) ListOwn(by Submitter) ([]Owned, error) {
 	var out []Owned
 	for _, r := range all {
 		if by.owns(r) {
+			out = append(out, s.owned(r))
+		}
+	}
+	return out, nil
+}
+
+// OfKind returns every proposal of kind, whoever submitted it, the ones of an ended coupling included.
+func (s *Store) OfKind(kind string) ([]Owned, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	all, _, err := s.load()
+	if err != nil {
+		return nil, s.internal("read the proposals", err)
+	}
+	var out []Owned
+	for _, r := range all {
+		if r.Kind == kind {
 			out = append(out, s.owned(r))
 		}
 	}

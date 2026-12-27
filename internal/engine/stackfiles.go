@@ -38,27 +38,29 @@ func (e *Engine) StackFiles(ctx context.Context, st stacks.Stack) (commit string
 // copy is at now.
 func (e *Engine) StackMoved(ctx context.Context, st stacks.Stack, commit string) (moved bool, err error) {
 	err = e.withCopy(ctx, func(c WorkingCopy) error {
-		head, err := c.Head(ctx)
-		if err != nil || head == commit {
-			return err
-		}
-		folders, err := c.ChangedFolders(ctx, commit, head)
-		if err != nil {
-			return err
-		}
-		if moved = slices.Contains(folders, st.Folder); moved {
-			return nil
-		}
-		settings := stacks.SettingsPath(st.Name)
-		before, err := c.FileAt(ctx, commit, settings)
-		if err != nil {
-			return err
-		}
-		now, err := c.FileAt(ctx, head, settings)
-		moved = !bytes.Equal(before, now)
+		moved, err = stackMoved(ctx, c, st, commit)
 		return err
 	})
 	return moved, err
+}
+
+// stackMoved is StackMoved on a working copy that the caller keeps from moving.
+func stackMoved(ctx context.Context, c WorkingCopy, st stacks.Stack, commit string) (bool, error) {
+	head, err := c.Head(ctx)
+	if err != nil || head == commit {
+		return false, err
+	}
+	folders, err := c.ChangedFolders(ctx, commit, head)
+	if err != nil || slices.Contains(folders, st.Folder) {
+		return err == nil, err
+	}
+	settings := stacks.SettingsPath(st.Name)
+	before, err := c.FileAt(ctx, commit, settings)
+	if err != nil {
+		return false, err
+	}
+	now, err := c.FileAt(ctx, head, settings)
+	return !bytes.Equal(before, now), err
 }
 
 // withCopy calls fn with the working copy while nothing moves it.

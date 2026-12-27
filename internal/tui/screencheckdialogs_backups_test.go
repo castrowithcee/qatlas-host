@@ -54,7 +54,7 @@ func backupDialogCases() []screenCase {
 	}
 	return []screenCase{
 		{id: "title:title.bktarget", window: true, open: backupsOpen(testBackupTargets, nil, tap("n"))},
-		{id: "title:title.bkkey", window: true, open: backupsOpen(noTargets, nil, tap(seq(keys("n"), typed("usb"), keys("f2"), typed("/mnt/usb/restic"), keys("f2"))...))},
+		{id: "title:title.bkkey", window: true, open: backupsOpen(noTargets, nil, tap(seq(keys("n"), typed("usb"), keys("ctrl+s"), typed("/mnt/usb/restic"), keys("ctrl+s"))...))},
 		{id: "title:title.bkshowkey", window: true, open: backupsOpen(testBackupTargets, nil, tap("s"))},
 		{id: "title:title.bkkeyshown", window: true, open: func(t *testing.T, m *Model) {
 			backupsOpen(testBackupTargets, nil, tap())(t, m)
@@ -65,9 +65,9 @@ func backupDialogCases() []screenCase {
 		{id: "title:title.bksnapshots", window: true, open: backupsOpen(testBackupTargets, nil, tap("b"))},
 		{id: "title:title.bkadopt", window: true, open: backupsOpen(testBackupTargets, &off, adoptSteps("W"))},
 		{id: "title:title.bkaccess", window: true, open: backupsOpen(testBackupTargets, &off,
-			adoptSteps(seq(keys("W", "down"), typed("old"), keys("f2"))...))},
+			adoptSteps(seq(keys("W", "down"), typed("old"), keys("ctrl+s"))...))},
 		{id: "title:title.bkadoptkey", window: true, open: backupsOpen(testBackupTargets, &off,
-			adoptSteps(seq(keys("W", "down"), typed("old"), keys("f2"), typed("/srv/repo"), keys("f2"))...))},
+			adoptSteps(seq(keys("W", "down"), typed("old"), keys("ctrl+s"), typed("/srv/repo"), keys("ctrl+s"))...))},
 		{id: "title:title.bkenable", window: true, open: backupsOpen(testBackupTargets, &off, tap("E"))},
 		{id: "title:title.bkexport", window: true, open: backupsOpen(testBackupTargets, &on, func(t *testing.T, m *Model) {
 			standInArchive(t, m, nil)
@@ -81,7 +81,7 @@ func backupDialogCases() []screenCase {
 			standInArchive(t, m, nil)
 			send(m, "I")
 			send(m, typed(screenArchive)...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 		})},
 		{id: "title:title.bkrestack", window: true, open: backupsOpen(testBackupTargets, &on, func(t *testing.T, m *Model) {
 			standInRestoreStack(t, m, []string{"way=dump", "folder=/srv/stacks/shop/data", "volume=shop_db", "dump=postgresql/db/db.sql"}, nil)

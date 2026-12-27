@@ -1,24 +1,24 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ [ ] ■ /srv/local-example╔═ Add a stack folder ═════════════════════════════════════════╗failed: the working copy ha…
-  ▾ [ ] ■ /srv/stacks-exampl║ ⚠ Trust this host key for                                    ║d 2026-10-30 14:30          
->     [ ] demo-stack        ║   ssh://git.example.test/ops/stacks.git?                     ║ning                        
-      [ ] mail-relay        ║                                                              ║                            
-      [ ] old-tool          ║ Compare the fingerprint with the git platform first. Nothing ║                            
-      [ ] photo-album       ║ is stored yet; the key is passed on only after the last      ║or                          
-      [ ] web-shop          ║ question.                                                    ║                            
-      [ ] wiki              ║ host: example.test                                           ║nings                       
-                            ║ key type: ssh-ed25519                                        ║                            
-                            ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║                            
+                                                                                                         actions • help 
+          STACK             ╔═ Add a stack folder ═════════════════════════════════════ × ═╗NGS                         
+          ──────────────────║ ⚠ Trust this host key for                                    ║─────────────────────────── 
+  ▾ [ ] ■ /srv/local-example║   ssh://git.example.test/ops/stacks.git?                     ║failed: the working copy h… 
+  ▾ [ ] ■ /srv/stacks-exampl║                                                              ║d 2026-10-30 14:30          
+>     [ ] demo-stack        ║ Compare the fingerprint with the git platform first. Nothing ║ning                        
+      [ ] mail-relay        ║ is stored yet. The key is passed on only after the last      ║                            
+      [ ] old-tool          ║ question.                                                    ║                            
+      [ ] photo-album       ║ host: example.test                                           ║or                          
+      [ ] web-shop          ║ key type: ssh-ed25519                                        ║                            
+      [ ] wiki              ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║nings                       
                             ║ folder: /srv/clone-example                                   ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [ yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/6
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

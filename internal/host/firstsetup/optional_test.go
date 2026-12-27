@@ -122,3 +122,28 @@ func TestDetectReadsTheFactsAndTheWaitingFirewall(t *testing.T) {
 		t.Fatalf("%+v %v", s, err)
 	}
 }
+
+func TestDetectSaysWhenAChangeThatDoesNotStandIsTakenBack(t *testing.T) {
+	at := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	for _, action := range []string{hostchange.ActionSSHPort, hostchange.ActionFirewallEnable} {
+		stands := hostchange.Entry{ID: "demo", Action: action, Result: hostchange.ResultApplied, RevertAt: at}
+		cut, notRestored := stands, stands
+		cut.Result = hostchange.ResultPending
+		notRestored.Result, notRestored.NotRestored = hostchange.ResultFailed, true
+		for name, c := range map[string]struct {
+			e    hostchange.Entry
+			want time.Time
+		}{"stands": {stands, time.Time{}}, "cut off": {cut, at}, "not restored": {notRestored, at}} {
+			w := newWorld(t)
+			w.entries = []hostchange.Entry{c.e}
+			s, err := w.host().Detect(context.Background())
+			got := s.PortUnfinished
+			if action == hostchange.ActionFirewallEnable {
+				got = s.FirewallUnfinished
+			}
+			if err != nil || !got.Equal(c.want) {
+				t.Errorf("%s %s: %v %v", action, name, got, err)
+			}
+		}
+	}
+}

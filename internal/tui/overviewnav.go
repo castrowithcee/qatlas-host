@@ -109,6 +109,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	if id, ok := strings.CutPrefix(it.key, "revert:"); ok {
 		return m.revertOpen(id)
 	}
+	if strings.HasPrefix(it.key, heldPrefix) {
+		return m.openHeldKey(it.key)
+	}
 	if it.key == restoreKey {
 		return m.resumeRestore()
 	}
@@ -118,10 +121,15 @@ func (m *Model) overviewOpen() tea.Cmd {
 		}
 	}
 	switch {
+	case strings.HasPrefix(it.key, unfinishedKey):
+		m.sys.page = pageChanges
 	case it.key == rebootKey:
 		m.sys.page = pageUpdates
 	case strings.HasPrefix(it.key, resourcesKey):
 		m.sys.page = pageResources
+	case strings.HasPrefix(it.key, "card:"+usageKey):
+		m.sys.page = pageUsage
+		m.showUsageMetric(cardMetric(strings.TrimPrefix(it.key, "card:"+usageKey)))
 	case it.key == profileKey:
 		m.set.page, m.set.form = pageProfiles, nil
 	}
@@ -168,10 +176,10 @@ func (m *Model) keyFromOverview(msg tea.KeyPressMsg) tea.Cmd {
 }
 
 // overviewFooter is the key line of the overview, and of every area without one of its own.
-func (m *Model) overviewFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) overviewFooter(common []kittui.Hint) []kittui.Hint {
 	if m.area != areaOverview || m.focus() != kittui.ZoneRows || len(m.ov.items) == 0 {
 		return common
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
-	return append(append([]kittui.Hint{{Action: actEnter, Label: textOvKeyOpen}, back}, common...), nav...)
+	return append([]kittui.Hint{{Action: actEnter, Label: textOvKeyOpen}, back}, common...)
 }

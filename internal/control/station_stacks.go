@@ -95,13 +95,13 @@ var stationStackStates = []string{StationStackRunning, StationStackPending, Stat
 
 // The limits of one answer, which keep it well below MaxResponseBytes.
 const (
-	MaxStationStacks        = 200
+	MaxStationStacks        = 2000
 	MaxStationStackVersions = 8
 )
 
 // StationStacksResult answers StationStacksCommand, by name and engine. Unanswered says that stacks are missing because
 // a deploy service did not answer or could not read all of them, More that some are left out because there are more
-// than MaxStationStacks.
+// than one answer takes.
 type StationStacksResult struct {
 	Stacks     []StationStack `json:"stacks"`
 	Unanswered bool           `json:"unanswered,omitempty"`
@@ -218,15 +218,28 @@ func (r StationStacksResult) Join(other StationStacksResult) StationStacksResult
 		More: r.More || other.More}.bounded()
 }
 
-// bounded orders the stacks and leaves those beyond MaxStationStacks out.
+// bounded orders the stacks and leaves those out that one answer does not take.
 func (r StationStacksResult) bounded() StationStacksResult {
 	slices.SortStableFunc(r.Stacks, func(a, b StationStack) int {
 		return cmp.Or(cmp.Compare(a.Name, b.Name), cmp.Compare(a.Engine, b.Engine))
 	})
-	if len(r.Stacks) > MaxStationStacks {
-		r.Stacks, r.More = r.Stacks[:MaxStationStacks], true
-	}
+	kept := withinAnswer(func(n int) []StationStack { return r.Stacks[:min(n, len(r.Stacks))] })
+	r.Stacks, r.More = kept, r.More || len(kept) < len(r.Stacks)
 	return r
+}
+
+// withinAnswer returns the entries that keep picks out of a list of stacks for as many as one answer takes: at most
+// MaxStationStacks, and fewer when their text would not fit.
+func withinAnswer[T any](keep func(n int) []T) []T {
+	const budget = MaxResponseBytes - 64<<10
+	for n := MaxStationStacks; ; {
+		kept := keep(n)
+		b, err := json.Marshal(kept)
+		if err != nil || len(b) <= budget {
+			return kept
+		}
+		n = min(len(kept)-1, len(kept)*budget/len(b))
+	}
 }
 
 // StationAccessShowCommand and StationAccessSetCommand read and switch, on the channel for administrators, whether a

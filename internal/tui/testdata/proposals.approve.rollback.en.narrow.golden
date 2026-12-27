@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
-────────────────────────────────────────────────────────────────────────────────
-  rollba╔═ Approve a proposal ═════════════════════════════════════════╗  p-0030
-        ║ ⚠ Why proposed: “The update of the demo app broke the        ║        
-  why pr║   login.” Approve proposal p-0030 and set the stack demo     ║        
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
+────────╔═ Approve a proposal ═════════════════════════════════════ × ═╗────────
+        ║ ⚠ Why proposed: “The update of the demo app broke the        ║ • help 
+  rollba║   login.” Approve proposal p-0030 and set the stack demo     ║  p-0030
         ║   back?                                                      ║        
-  from  ║                                                              ║        
-  submit║ Choose what happens to the data. Cancel changes nothing.     ║        
-  expire║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║        
-  state ║ DB_VERSION: 16.2 -> 16.1                                     ║        
-        ║ Keep data: the data stays as it is. The older version may    ║        
-  Propos║ not understand data that a newer one migrated.               ║        
-    stac║ Restore data: the stack is stopped, its current data is      ║        
-    upda║ backed up if it has backup rules, and the backup of that     ║        
-        ║ update is put back.                                          ║        
-  Effect║ !! Restoring discards everything written to the data since   ║        
-    The ║ that update. This cannot be undone.                          ║01.     
-    Thes║                                                              ║        
-       A║ [ Restore data ]  [ Keep data ]  [ enter cancel ]            ║        
-       D║ d Restore data  v Keep data  n/esc/enter cancel              ║        
-    Afte╚══════════════════════════════════════════════════════════════╝        
-[ ? help ] [ k actions ]                                                   19/22
+  why pr║                                                              ║        
+        ║ Choose what happens to the data. Cancel changes nothing.     ║        
+  from  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║        
+  submit║ DB_VERSION: 16.2 -> 16.1                                     ║        
+  expire║ Keep data: the data stays as it is. The older version may    ║        
+  state ║ not understand data that a newer one migrated.               ║        
+        ║ Restore data: the stack is stopped, its current data is      ║        
+  Propos║ backed up if it has backup rules, and the backup of that     ║        
+    stac║ update is put back.                                          ║        
+    upda║ !! Restoring discards everything written to the data since   ║        
+        ║ that update. This cannot be undone.                          ║        
+  Effect║                                                              ║        
+    The ║                  [ Keep data ]  > cancel <  [!Restore data ] ║01.     
+    Thes╚══════════════════════════════════════════════════════════════╝        
+       APP_VERSION: 2.0.0 -> 1.9.0                                              
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/22

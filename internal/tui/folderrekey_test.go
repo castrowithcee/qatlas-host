@@ -39,7 +39,7 @@ func TestRekeyAsRootShowsBothFingerprintsAndNeedsTheTypedOne(t *testing.T) {
 		t.Fatalf("no form for the new fingerprint:\n%s", m.render())
 	}
 	send(m, typed(rekeyOld)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "This is not the presented fingerprint.")
 	if len(b.rekeys) != 0 {
 		t.Fatalf("a wrong fingerprint replaced a key: %v", b.rekeys)
@@ -47,7 +47,7 @@ func TestRekeyAsRootShowsBothFingerprintsAndNeedsTheTypedOne(t *testing.T) {
 	m.set.form = nil
 	send(m, "H", "y", "y")
 	send(m, typed(rekeyNew)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Replace the pinned host key of")
 	contains(t, m, repoURL)
 	if len(b.rekeys) != 0 {
@@ -97,7 +97,7 @@ func TestRekeyWithoutRootRunsBothCommandsThroughSudo(t *testing.T) {
 	f.report = `{"host":"example.test","port":"22","from":"` + rekeyOld + `","to":"` + rekeyNew + `","backup":"known_hosts.bak-1"}`
 	send(m, "y")
 	send(m, typed(rekeyNew)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	rekey := []string{"repo", "rekey", "--from", rekeyOld, "--to", rekeyNew, "--output", "json", "--", repoURL}
 	says(t, m, "sudo qhost "+"repo rekey --from "+rekeyOld+" --to "+rekeyNew)
 	send(m, "y")

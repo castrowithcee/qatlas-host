@@ -1,24 +1,24 @@
-◆ qhost                                                      ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host                                                ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
       STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
       ─────────────────────────────────────────────────────────────             
-> [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning              
-  [ ] mail-relay   3.1          up to date     pending   none                   
-  [ ] ol╔═ Deploy service ═════════════════════════════════════════════╗        
-  [ ] ph║ ⚠ Which deploy service do you want to set up?                ║        
-  [ ] we║                                                              ║        
-  [ ] wi║ The system engine gets a service with its own system user. A ║        
-        ║ rootless engine gets a service that runs as the user who     ║        
-        ║ owns that engine.                                            ║        
+> [ ] de╔═ Deploy service ═════════════════════════════════════════ × ═╗        
+  [ ] ma║ ⚠ Which deploy service do you want to set up?                ║        
+  [ ] ol║                                                              ║        
+  [ ] ph║ The system engine gets a service with its own system user. A ║        
+  [ ] we║ rootless engine gets a service that runs as the user who     ║        
+  [ ] wi║ owns that engine.                                            ║        
         ║                                                              ║        
-        ║ [ system engine ]  [ rootless engine ]  [ enter cancel ]     ║        
-        ║ y system engine  r rootless engine  n/esc/enter cancel       ║        
+        ║           [ rootless engine ]  > cancel <  [ system engine ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                     1/6
+                                                                                
+                                                                                
+                                                                                

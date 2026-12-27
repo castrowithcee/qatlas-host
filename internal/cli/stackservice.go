@@ -36,7 +36,7 @@ func stackCall(ctx context.Context, limit time.Duration, command string, args, r
 		return fmt.Errorf("the deploy service for the rootless engine of %s is not running; start it with 'sudo systemctl start %s'", t.inst.User(), t.inst.Unit())
 	}
 	if errors.Is(err, client.ErrNotRunning) {
-		return errors.New("the deploy service is not running; set it up with 'sudo qhost deploy-service setup' and turn the area on with 'sudo qhost area enable deploy'")
+		return notRunningError("the deploy service is not running; set it up with 'sudo qhost deploy-service setup' and turn the area on with 'sudo qhost area enable deploy'")
 	}
 	return err
 }
@@ -74,11 +74,11 @@ func (stackService) Changed(ctx context.Context, root string, files []string) ([
 	return out, nil
 }
 
-// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. The
-// head it commits at is the one the working copy has now, read through repo.fetch: the head of the source list is
-// the one of the last poll, which a commit made with git outside the service leaves behind for a whole interval.
-// It asks again when the head moved meanwhile.
-func (s stackService) Commit(ctx context.Context, root string, files []string) error {
+// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. With
+// confirmed no limit on new stacks holds back the stacks they lie in. The head it commits at is the one the working
+// copy has now, read through repo.fetch: the head of the source list is the one of the last poll, which a commit made
+// with git outside the service leaves behind for a whole interval. It asks again when the head moved meanwhile.
+func (s stackService) Commit(ctx context.Context, root string, files []string, confirmed bool) error {
 	return whenReady(ctx, func() error {
 		src, err := s.source(ctx, root)
 		if err != nil {
@@ -95,8 +95,15 @@ func (s stackService) Commit(ctx context.Context, root string, files []string) e
 		if err != nil || len(want) == 0 {
 			return err
 		}
-		a := control.SourceCommitArgs{Path: root, Files: want, Head: head.Head, SudoUID: uint32(changeEnv.sudoUID())}
-		return stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
+		a := control.SourceCommitArgs{Path: root, Files: want, Head: head.Head, SudoUID: uint32(changeEnv.sudoUID()), ConfirmStacks: confirmed}
+		err = stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
+		var remote *control.Error
+		if confirmed && errors.As(err, &remote) && remote.Code == control.CodeBadRequest {
+			// An older service refuses an argument it does not know, and holds no stack back.
+			a.ConfirmStacks = false
+			err = stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
+		}
+		return err
 	})
 }
 
@@ -127,7 +134,11 @@ var (
 
 // whenReady repeats call while the service says the stack is unknown, busy or running.
 func whenReady(ctx context.Context, call func() error) error {
-	deadline := time.Now().Add(stackRetryFor)
+	return whenReadyWithin(ctx, stackRetryFor, call)
+}
+
+func whenReadyWithin(ctx context.Context, limit time.Duration, call func() error) error {
+	deadline := time.Now().Add(limit)
 	for {
 		err := call()
 		var remote *control.Error

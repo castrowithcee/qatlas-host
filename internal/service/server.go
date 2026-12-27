@@ -363,7 +363,7 @@ func errorResponse(e *control.Error) control.Response {
 
 func (s *server) respond(conn net.Conn, resp control.Response) bool {
 	_ = conn.SetWriteDeadline(time.Now().Add(control.WriteTimeout))
-	if err := control.WriteFrame(conn, resp, control.MaxResponseBytes); err != nil {
+	if err := control.WriteFrame(conn, resp, control.MaxStacksResponseBytes); err != nil {
 		if errors.Is(err, control.ErrTooLarge) {
 			err = control.WriteFrame(conn, errorResponse(control.NewError(control.CodeTooLarge, "answer is too large")),
 				control.MaxResponseBytes)

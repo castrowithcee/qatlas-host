@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ edit • new • rename • copy • delete • open • search • history • menu • reload • quit • back             actions • help 
   /srv/stacks-example                                                                                                   
   NAME         SIZE  MODIFIED          RIGHTS     OWNER                                                                 
   ─────────────────────────────────────────────────────                                                                 
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ e edit ] [ n new ] [ r rename ] [ c copy ] [ d delete ] [ enter choose ] [ / search ] [ esc back ] [ h history ]      
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                 ↑ up  ↓ down
+                                                                                                                        

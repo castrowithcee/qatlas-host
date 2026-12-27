@@ -1,6 +1,7 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+5 Software Network Deployment[Control]Platform      
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ group • way • show keys • menu • back • actions • help 
   db.example.org:2222                                   
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -39,6 +40,5 @@
 │ Over qrelay                     bob/db/ssh           │
 │ Way used last                   -                    │
 │ Host key type                   ssh-ed25519          │
-│ ID of this station on the host  office               │
-[ g group ] [ o way ] [ s show keys ] [ esc back ]      
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────
+                                                   38/58

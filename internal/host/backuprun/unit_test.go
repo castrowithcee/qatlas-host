@@ -85,7 +85,7 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 		" include /etc /home /root /srv /opt /var/lib/docker/volumes /var/lib/qhost '/var/lib/qhost-deploy*' /var/lib/qhost-host/journal /usr/local /var/spool/cron " +
 			"/var/lib/qhost-control/.ssh/authorized_keys /var/lib/qhost-control-propose/.ssh/authorized_keys '/data/*' /var/cache/qhost-backup/host\n",
 		" backup --json --tag qhost --exclude-caches --files-from-verbatim /var/cache/qhost-backup/run/include ",
-		" --exclude=/var/lib/qhost-host/vault/machine-key '--exclude=/var/lib/qhost-deploy*/backups' --exclude=/var/lib/qhost/metrics.db ",
+		" --exclude=/var/lib/qhost-host/vault/machine-key '--exclude=/var/lib/qhost-host/*content-key*' '--exclude=/var/lib/qhost-deploy*/backups' --exclude=/var/lib/qhost/metrics.db ",
 		" '--exclude=/var/lib/qhost-deploy*/runtime.db' '--exclude=/var/lib/qhost-deploy*/runtime.db-wal' '--exclude=/var/lib/qhost-deploy*/runtime.db-shm' ",
 		" --exclude=/usr/local/bin/qhost --exclude=/usr/local/bin/qhost-control-shell --exclude=/usr/local/lib/systemd/system/qhost.service " +
 			"'--exclude=/usr/local/lib/systemd/system/qhost-*' --exclude=/usr/local/share/man/man1/qhost.1 '--exclude=/usr/local/share/man/man1/qhost-*.1' " +
@@ -248,10 +248,10 @@ func TestTimerStartsAtThePlaceAndCatchesUpAMissedRun(t *testing.T) {
 // A change of a step before the backup or of the scope changes all four service hashes, not the check hashes. Both
 // are of units that keep to the snapshots of their own host and read the credentials in one command.
 var resticUnitHashes = map[string][2]string{
-	"local": {"4789b4c1220081dbd7dd46c1fbfeec38f9e7ca7a7e4e7ede11e94441be06dc3f", "ceef1f2e9569ea29470fdfa9321d005a6d8b09933e115c7f4637ec50771271cc"},
-	"sftp":  {"3a9a4477ba6b2d660c2e0ba1feba2c46b8f4b7e1720eb6c790b37b17dc221bbf", "46d2cd13cf629753fb0a7941ca1ded6ac6e4a85bd9ea0f0397d7a5009eb95364"},
-	"s3":    {"33d6aab0c4219d25643371258850f7b3b7dd90dfae8dc2837a148784c60be274", "ce4f19c14fe7c6888ac7e1bd75be86f1f0e8ba4ea1761da1c0f1fa5fd5b2f2e4"},
-	"rest":  {"74c083f345df3cf78d180c15154c572527c61b96c02d10b6e5620503d648ca16", "db015f5f76bfd25db6d39325b5da1a1f3fbb73d34e5ae5e2a80a3fa65315f007"},
+	"local": {"0781f764b689f638a4264d2a87a59a4a13399bf0ab37b36cc01968fc14b5b86a", "ceef1f2e9569ea29470fdfa9321d005a6d8b09933e115c7f4637ec50771271cc"},
+	"sftp":  {"804d8e3e71d32a75307dc1b488144aaeb5b18aafdf885f3861ee27ebcf7e65b5", "46d2cd13cf629753fb0a7941ca1ded6ac6e4a85bd9ea0f0397d7a5009eb95364"},
+	"s3":    {"d11ed479727cc8589b2b9e92ef1f3d4ad02db497b163983d7ad69b27723bd8b2", "ce4f19c14fe7c6888ac7e1bd75be86f1f0e8ba4ea1761da1c0f1fa5fd5b2f2e4"},
+	"rest":  {"63af342e077828ce32874122fa862969ba18fc1adcbe986ffc87e7e3f5335b2b", "db015f5f76bfd25db6d39325b5da1a1f3fbb73d34e5ae5e2a80a3fa65315f007"},
 }
 
 func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {

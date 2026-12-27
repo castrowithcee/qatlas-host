@@ -23,8 +23,9 @@ type Module struct {
 	CIL  []byte
 }
 
-// QhostModule is the policy module of qhost: the standard types do not let a service that runs with NoNewPrivileges
-// start the docker client, so it grants that move alone (qhost.cil).
+// QhostModule is the policy module of qhost: it grants what the standard types do not allow, the move of a service
+// with NoNewPrivileges into the docker client and the connection of the reverse proxy to the deploy service
+// (qhost.cil).
 var QhostModule = Module{Name: "qhost", CIL: qhostCIL}
 
 // modulePriority is the priority semodule gives a module it installs without --priority.
@@ -102,6 +103,19 @@ func (h Host) ModulePlan(m Module) Plan {
 			return h.command("semodule", "--install", file).run(ctx)
 		},
 	}}}
+}
+
+// PlanRemoveModule returns the plan that removes m where SELinux is active and m is installed; else nothing.
+func (h Host) PlanRemoveModule(m Module) (Plan, error) {
+	mode, err := h.Mode()
+	if err != nil || !mode.Active() {
+		return Plan{}, err
+	}
+	stored, err := h.storedModule(m)
+	if err != nil || stored == nil {
+		return Plan{}, err
+	}
+	return Plan{steps: []step{h.command("semodule", "--remove", m.Name)}}, nil
 }
 
 // PlanModule returns the plan that installs m where SELinux is active and m is not installed as it is; else nothing.

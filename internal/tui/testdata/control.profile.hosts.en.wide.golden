@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose profile • tick • search • menu • reload • quit • back                                            actions • help 
+  Send a profile                                                                                                        
+                                                                                                                        
+  Tick the hosts that get the profile. A host assigns it directly where it permits that, else it gets a proposal.       
+  1 ticked                                                                                                              
+                                                                                                                        
+      HOST                 PROFILE             GROUP   STATE                          VERSION                           
+      ────────────────────────────────────────────────────────────────────────────────────────────                      
+  [-] All that take a profile (4)                                                                                       
+  [ ] Group Family (2)                                                                                                  
+> [x] web.example.org      possible            -       reachable                      v0.13.0-rc.1                      
+  [ ] db.example.org:2222  role read only      -       unreachable: host key changed  -                                 
+  [ ] new.example.org      role read only      -       not checked yet                -                                 
+  [ ] spare.example.org    possible            Family  reachable                      v0.13.0-rc.1                      
+  [ ] far.example.org      possible            Family  reachable                      v0.13.0-rc.1                      
+  [ ] slow.example.org     possible            -       reachable                      v0.13.0-rc.1                      
+  [ ] old.example.org      needs v0.13.0-rc.1  -       reachable                      v0.11.0                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

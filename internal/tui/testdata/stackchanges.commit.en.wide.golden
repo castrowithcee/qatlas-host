@@ -1,14 +1,14 @@
-◆ qhost                                                           ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Uncommitted changes of /srv/stacks-example                                                                            
-                            ╔═ Commit ═════════════════════════════════════════════════════╗                            
-  FILE                     K║ ⚠ Commit 2 files of /srv/stacks-example?                     ║                            
-  ──────────────────────────║                                                              ║                            
-> demo-stack/.env          m║ qhost checks that every stack of the files still loads and   ║                            
-  demo-stack/compose.yaml  m║ that no secret goes along, commits them as they are now and  ║                            
-                            ║ pushes the commit. The normal run then deploys their stacks. ║                            
+                            ╔═ Commit ═════════════════════════════════════════════════ × ═╗             actions • help 
+  Uncommitted changes of /sr║ ⚠ Commit 2 files of /srv/stacks-example?                     ║                            
+                            ║                                                              ║                            
+  FILE                     K║ Qatlas Host checks that every stack of the files still loads ║                            
+  ──────────────────────────║ and that no secret goes along, commits them as they are now  ║                            
+> demo-stack/.env          m║ and pushes the commit. The normal run then deploys their     ║                            
+  demo-stack/compose.yaml  m║ stacks.                                                      ║                            
                             ║ demo-stack/.env                                              ║                            
                             ║ demo-stack/compose.yaml                                      ║                            
                             ║ $ sudo qhost source commit --head                            ║                            
@@ -16,9 +16,9 @@
                             ║   /srv/stacks-example demo-stack/.env                        ║                            
                             ║   demo-stack/compose.yaml                                    ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
   A commit takes all files of the list. secrets.env, data folders and new files below a bind mount that holds data      
   belong to the host and are never part of it. New files in a read-only mounted configuration folder are part of it.    
-[ ? help ] [ k actions ]                                                                                                

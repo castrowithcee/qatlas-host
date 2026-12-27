@@ -1,8 +1,9 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ hinzufügen • ändern • entfernen • fertig                                                              Aktionen • Hilfe 
   Tag-Filter                                                                                                            
   Nur Tags, die zum Muster passen, werden als Update der Variable angeboten.                                            
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
   Allows tags like 1.4.2: three numbers and nothing else. e übernimmt ihn als Eintrag. Er gilt erst, wenn das Formular  
   gespeichert ist.                                                                                                      
-[ n hinzufügen ] [ e ändern ] [ d entfernen ] [ esc fertig ] [ ? Hilfe ] [ k Aktionen ]                                 

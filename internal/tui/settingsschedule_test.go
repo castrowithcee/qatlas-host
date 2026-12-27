@@ -49,7 +49,7 @@ func TestChangingTheScheduleGoesThroughTheBackendWithTheChangedPartsOnly(t *test
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	m.euid = func() int { return 0 }
 	send(m, seq(toSchedule, retype("02:30"), keys("tab"), retype("90m"), keys("tab"), retype("mon, thu"), keys("tab"), retype("1h"),
-		keys("tab"), retype("local"), keys("f2"))...)
+		keys("tab"), retype("local"), keys("ctrl+s"))...)
 	contains(t, m, "Anchor: 01:00 -> 02:30", "Gap: 2h -> 90m", "Days: sun -> mon,thu", "Duration: 2h -> 1h", "Time zone: UTC -> local")
 	send(m, "y")
 	want := ScheduleSetArgs{Anchor: "02:30", Gap: "90m", Days: []string{"mon", "thu"}, Duration: "1h", Zone: "local"}
@@ -65,7 +65,7 @@ func TestScheduleFormWithoutAChangeIsRefused(t *testing.T) {
 	b := settingsBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	m.euid = func() int { return 0 }
-	send(m, seq(toSchedule, keys("f2"))...)
+	send(m, seq(toSchedule, keys("ctrl+s"))...)
 	contains(t, m, "Nothing differs")
 	if m.modal != nil || len(scheduleCalls[b]) != 0 {
 		t.Fatal("an unchanged schedule was asked")
@@ -75,7 +75,7 @@ func TestScheduleFormWithoutAChangeIsRefused(t *testing.T) {
 func TestScheduleFormSavesWithOldAndNewValue(t *testing.T) {
 	m := newTestModel(t, i18n.German, settingsBackend(), wideWidth, settingsRows)
 	m.euid = func() int { return 0 }
-	send(m, seq(toSchedule, retype("04:30"), keys("f2"))...)
+	send(m, seq(toSchedule, retype("04:30"), keys("ctrl+s"))...)
 	contains(t, m, "Anker: 01:00 -> 04:30")
 }
 
@@ -111,7 +111,7 @@ func TestScheduleChangeWithoutRootRunsTheCommand(t *testing.T) {
 	f.report = scheduleRowsJSON(ScheduleInfo{Gap: "2h", Zone: "UTC", Places: []SchedulePlace{
 		{Name: placeBackup, Start: "02:30", Days: []string{"daily"}}, {Name: placeDeployment, Start: "04:30", Days: []string{"daily"}, Duration: "2h", Set: true},
 		{Name: placeHostUpdates, Start: "06:30", Days: []string{"daily"}}}})
-	send(m, seq(toSchedule, retype("02:30"), keys("f2"))...)
+	send(m, seq(toSchedule, retype("02:30"), keys("ctrl+s"))...)
 	want := []string{"schedule", "set", "--anchor", "02:30", "--output", "json"}
 	if !shows(m.render(), "sudo qhost "+strings.Join(want, " ")) {
 		t.Fatalf("the question lacks the command:\n%s", m.render())

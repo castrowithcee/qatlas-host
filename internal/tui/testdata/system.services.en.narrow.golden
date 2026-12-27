@@ -1,12 +1,13 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log Updates Control stations(Services) 
 ────────────────────────────────────────────────────────────────────────────────
+ start • restart • open • search • menu • reload • quit • back • actions • help 
   SERVICE             STATE    AT BOOT      DESCRIPTION                         
-  ──────────────────────────────────────────────────────────────────────────────
+  ───────────────────────────────────────────────────────────────────────────── 
 > demo-batch.service  failed   when needed  Demo nightly batch job              
   demo-web.service    running  yes          Demo web server                     
-  qhost-hook.service  running  yes          managed by qhost, Webhook receiver …
+  qhost-hook.service  running  yes          managed by Qatlas Host, Webhook re… 
   ssh.service         running  yes          OpenBSD Secure Shell server         
   demo-idle.service   stopped  no           Demo idle service                   
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ s start ] [ ctrl+r restart ] [ enter open ] [ / search ] [ m menu ]           
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                 ↑/↓ choose  1/5
+                                                                                

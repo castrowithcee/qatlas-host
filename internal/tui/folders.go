@@ -49,9 +49,9 @@ type addFlow struct {
 	plan PermPlan
 	// effect is the fingerprint of what adding changes, as the inspection through sudo showed it; the last command
 	// takes it along so that it changes nothing when the folder differs by then.
-	effect string
-	url    string
-	probe  control.RepoProbeResult
+	effect    string
+	url, over string // over is the sentence of withOver
+	probe     control.RepoProbeResult
 	// foreign is set when the folder is that of a foreign Compose project the person chose in the Containers
 	// area; the flow is the same, with the labels shown and compared.
 	foreign *foreignSource
@@ -142,10 +142,10 @@ func (m *Model) askFolderFetch() tea.Cmd {
 	f, ok := m.selectedFolder()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case f.Kind != control.SourceKindRemote:
-		m.warn(m.text.Lookup(textFolderLocalFetch))
+		m.info(m.text.Lookup(textFolderLocalFetch))
 		return nil
 	}
 	ctx := m.engineCtx(f.Engine)
@@ -157,29 +157,10 @@ func (m *Model) askFolderFetch() tea.Cmd {
 	return nil
 }
 
-// fetchDone reports the fetch of one folder: its own entry of the answer, else the answer itself.
-func (m *Model) fetchDone(res control.RepoFetchResult, dir string, done func(string, ...string)) {
-	t := m.text
-	head, remote, newer := res.Head, res.RemoteHead, res.UpdatesAvailable
-	if i := slices.IndexFunc(res.Sources, func(s control.RepoFetchSource) bool { return s.Dir == dir }); i >= 0 {
-		e := res.Sources[i]
-		if e.Error != "" {
-			m.failure = t.Lookup(kittui.TextError, t.Lookup(textFetchFailed, dir, e.Error))
-			return
-		}
-		head, remote, newer = e.Head, e.RemoteHead, e.UpdatesAvailable
-	}
-	text := t.Lookup(textDoneFetchedCurrent, dir)
-	if newer {
-		text = t.Lookup(textDoneFetchedNew, dir)
-	}
-	done(text, t.Lookup(textDetailHead, short(head)), t.Lookup(textDetailRemote, short(remote)))
-}
-
 func (m *Model) askFolderRemove() tea.Cmd {
 	f, ok := m.selectedFolder()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.engineCtx(f.Engine)
@@ -196,10 +177,10 @@ func (m *Model) openFolderKey() tea.Cmd {
 	f, ok := m.selectedFolder()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case f.Kind != control.SourceKindRemote:
-		m.warn(m.text.Lookup(textFolderLocalKey))
+		m.info(m.text.Lookup(textFolderLocalKey))
 		return nil
 	}
 	return m.openKeyPage(f.Path)

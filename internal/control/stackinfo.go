@@ -28,6 +28,8 @@ type StackInfo struct {
 	Error   string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
+	// StoppedOutside is set while containers of the stack are stopped or removed outside qhost.
+	StoppedOutside *OutsideStopInfo `json:"stopped_outside,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
 	// of its deploy service, empty as in StackStatus.Engine.
 	Source    string `json:"source"`

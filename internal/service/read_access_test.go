@@ -285,6 +285,7 @@ var refusingReads = []string{control.ReturnCheckCommand, control.PromoteCheckCom
 // otherReads are the reads of the features that keep their own cases.
 func otherReads(depID, dir string) map[string][]any {
 	reads := promoteReads(depID)
+	reads[control.StackLimitsShowCommand], reads[control.HeldStacksCommand] = []any{nil}, []any{nil}
 	maps.Copy(reads, folderReads(dir))
 	maps.Copy(reads, sizeReads())
 	maps.Copy(reads, networkReads())

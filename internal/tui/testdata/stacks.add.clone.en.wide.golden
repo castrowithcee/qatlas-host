@@ -1,14 +1,15 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • continue                                                                                       actions • help 
   ⚠ Clone a repository into /srv/new-example?                                                                           
                                                                                                                         
   Next the SSH address is asked and the host key shown. Nothing changes before the last question.                       
                                                                                                                         
     folder: /srv/new-example                                                                                            
     case: clone (the folder is missing or empty and gets a clone of a repository)                                       
-    the folder is missing; the nearest existing folder is /srv                                                          
+    the folder is missing. The nearest existing folder is /srv                                                          
     owner: root, group: root, mode: 0755                                                                                
     the service can write it: no                                                                                        
     permissions are set: no                                                                                             
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                                ↑/↓ scroll

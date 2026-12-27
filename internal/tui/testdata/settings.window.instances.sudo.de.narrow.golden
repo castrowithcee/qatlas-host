@@ -1,24 +1,24 @@
-◆ qhost                             v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+3›     
+◆ Qatlas Host  v1.2.3                                   
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+  ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+4›     
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   Eigenes Fenster von rootless:alice                    
+  ╔═ Eigenes Fenster setzen ═════════════════════ × ═╗  
+  ║ ⚠ Das eigene Fenster von rootless:alice setzen?  ║╮ 
+  ║                                                  ║│ 
+  ║ Nur diese Instanz ändert sich. Sie folgt dem     ║╯ 
+  ║ Host-Fenster erst nach dem Zurücksetzen wieder.  ║╗ 
+> ║ Beginn: 04:30 -> 04:45                           ║║ 
+  ║ $ sudo qhost window set --start 04:45 --output   ║╝ 
+  ║   json --engine rootless:alice                   ║  
+  ║                                                  ║╮ 
+  ║                  > abbrechen <  [ ja, mit sudo ] ║│ 
+  ╚══════════════════════════════════════════════════╝╯ 
+           ╭──────────────────────────────────────────╮ 
+  Zeitzone │ UTC                                      │ 
+           ╰──────────────────────────────────────────╯ 
                                                         
-           ╭───────────────────────────────────────────╮
-  ╔═ Eigenes Fenster setzen ═════════════════════════╗ │
-  ║ ⚠ Das eigene Fenster von rootless:alice setzen?  ║─╯
-  ║                                                  ║═╗
-> ║ Nur diese Instanz ändert sich. Sie folgt dem     ║ ║
-  ║ Host-Fenster erst nach dem Zurücksetzen wieder.  ║═╝
-  ║ Beginn: 04:30 -> 04:45                           ║  
-  ║ $ sudo qhost window set --start 04:45 --output   ║─╮
-  ║   json --engine rootless:alice                   ║ │
-  ║                                                  ║─╯
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
-  ╚══════════════════════════════════════════════════╝─╯
                                                         
                                                         
-                                                        
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ ? Hilfe ] [ k Aktionen ]                              
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

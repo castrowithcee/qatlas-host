@@ -37,13 +37,13 @@ const (
 	// Suffix ends the name of every event file.
 	Suffix = ".json"
 
-	fileSchema = 5
+	fileSchema = 6
 	fileMode   = 0o640
 )
 
 // schemaOlder are the older numbers that are still read: format 2 only added the healthcheck results of a
-// finding, format 3 the resource-limit-near event with its resource and limit, format 4 the recurring-failure event, format 5 the proposal-submitted event.
-var schemaOlder = []int{1, 2, 3, 4}
+// finding, format 3 the resource-limit-near event with its resource and limit, format 4 the recurring-failure event, format 5 the proposal-submitted event, format 6 the stopped-outside and stacks-held events.
+var schemaOlder = []int{1, 2, 3, 4, 5}
 
 var (
 	// ErrTooLarge is an event above MaxFileBytes.
@@ -86,6 +86,9 @@ type record struct {
 	Limit        *notifier.LimitInfo     `json:"limit,omitempty"`
 	Recurring    *notifier.RecurringInfo `json:"recurring,omitempty"`
 	Proposal     *notifier.ProposalInfo  `json:"proposal,omitempty"`
+	Stopped      []string                `json:"stopped,omitempty"`
+	Held         *notifier.HeldNotice    `json:"held,omitempty"`
+	WholeStack   bool                    `json:"whole_stack,omitempty"`
 }
 
 // Write drops ev into dir, the drop folder of the instance. The file is written under a temporary name, synced
@@ -141,6 +144,15 @@ func newRecord(ev notifier.Event, secrets *redact.Redactor) record {
 	}
 	r.Recurring = ev.Recurring // times only, no text of the container
 	r.Proposal = ev.Proposal   // forms the notifier checks again when it reads them
+	r.WholeStack = ev.WholeStack
+	if h := ev.Held; h != nil {
+		c := *h
+		c.Source = red(c.Source)
+		r.Held = &c
+	}
+	for _, n := range ev.Stopped {
+		r.Stopped = append(r.Stopped, red(n))
+	}
 	for _, it := range ev.Items {
 		r.Items = append(r.Items, notifier.Item{Variable: red(it.Variable), Current: red(it.Current),
 			Available: red(it.Available), Next: red(it.Next)})
@@ -191,6 +203,7 @@ func Decode(name string, data []byte) (notifier.Event, error) {
 		Items: r.Items, Patches: r.Patches, Kind: r.Kind, Container: r.Container, Since: r.Since, Time: r.Time,
 		Restarted: r.Restarted, Attempts: r.Attempts, Cause: r.Cause, Findings: r.Findings,
 		FindingsMore: r.FindingsMore, DuringStack: r.DuringStack, DuringRun: r.DuringRun, DuringAction: r.DuringAction,
-		Resource: r.Resource, Limit: r.Limit, Recurring: r.Recurring, Proposal: r.Proposal,
+		Resource: r.Resource, Limit: r.Limit, Recurring: r.Recurring, Proposal: r.Proposal, Held: r.Held,
+		Stopped: r.Stopped, WholeStack: r.WholeStack,
 	}, nil
 }

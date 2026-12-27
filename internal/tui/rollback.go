@@ -55,7 +55,7 @@ func (m *Model) rollbackFromRuns() tea.Cmd {
 		return nil
 	}
 	if !returnable(r) {
-		m.warn(m.text.Lookup(textRollbackNotRun))
+		m.info(m.text.Lookup(textRollbackNotRun))
 		return nil
 	}
 	return m.askRollback(r)
@@ -68,7 +68,7 @@ func (m *Model) rollbackFromDetail() tea.Cmd {
 	}
 	r, found := m.lastUpdateRun(stack, m.stackEngineOf(stack))
 	if !found {
-		m.warn(m.text.Lookup(textRollbackNoRun))
+		m.info(m.text.Lookup(textRollbackNoRun))
 		return nil
 	}
 	return m.askRollback(r)
@@ -105,9 +105,10 @@ func (m *Model) applyRollbackCheck(msg rollbackCheckMsg) {
 		return
 	}
 	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.serviceText(msg.err))
+		m.failAs("rollback.read:"+msg.row.stack, m.serviceText(msg.err))
 		return
 	}
+	m.msgs.Settle("rollback.read:" + msg.row.stack)
 	m.openRollbackDialog(msg.row, msg.res.Steps)
 }
 
@@ -131,7 +132,7 @@ func (m *Model) openRollbackDialog(r runRow, steps []control.ReturnStepInfo) {
 	spec.Details, spec.Answers = details, answers
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(spec.Title), dialog: dialog, on: map[kittui.ActionID]func() tea.Cmd{
@@ -196,15 +197,15 @@ func returnVersions(steps []control.ReturnStepInfo) string {
 func (m *Model) returnDone(res control.ReturnRunResult, done func(string, ...string)) tea.Cmd {
 	t := m.text
 	if res.Result == "not-ready" {
-		m.warn(t.Lookup(textRollbackNotReady, res.Stack, res.ReturnRun))
+		m.warnAs("rollback:"+res.Stack, t.Lookup(textRollbackNotReady, res.Stack, res.ReturnRun))
 		return m.reloadNow()
 	}
 	if res.Result != "succeeded" {
 		// The refresh that follows would wipe the failure, so it is kept.
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textRollbackFailed, res.Stack, res.Result, res.ReturnRun))
-		m.keep = m.failure
+		m.failAs("rollback:"+res.Stack, t.Lookup(textRollbackFailed, res.Stack, res.Result, res.ReturnRun))
 		return m.reloadNow()
 	}
+	m.msgs.Settle("rollback:" + res.Stack)
 	details := []string{t.Lookup(textRollbackPinned)}
 	if v := returnVersions(res.Steps); v != "" {
 		details = append([]string{t.Lookup(textRollbackVersions, v)}, details...)

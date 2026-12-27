@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   Backup   Compose   ▸Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Check of a stack                                                              
                                                                                 
   Check of the stack demo-stack. Update rules, backup and compose files stay as 
   they are.                                                                     
                                                                                 
-  …                                                                             
-                             ╔═════════════════════════════════════════════════╗
-> Expected status            ║ 999_                                            ║
-                             ╚═════════════════════════════════════════════════╝
-                             The HTTP status the address must answer, 100 to    
-                             599; 200 by default.                               
-                             [!] The status is a whole number from 100 to 599. -
-                             Correct the field.                                 
-  …                                                                             
+                              ╔═══════════════════════════════════════════════╗▕
+●> Expected status            ║ 999_                                 was: 200 ║▕
+                              ╚═══════════════════════════════════════════════╝▕
+                              The HTTP status the address must answer, 100 to  ▕
+                              599. The default is 200.                         ▕
+                              [!] The status is a whole number from 100 to 599.▐
+                              Correct the field.                               ▐
+                              ╭───────────────────────────────────────────────╮▐
+   Ready within               │ 5m                                            │▕
+                              ╰───────────────────────────────────────────────╯▕
+                                                                               ▕
                                                                                 
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+● 1 unsaved change                                         [ discard ]  [ save ]

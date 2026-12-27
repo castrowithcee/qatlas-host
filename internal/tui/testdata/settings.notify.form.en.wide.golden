@@ -1,24 +1,24 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ toggle • discard                                                                                        actions • help 
   Add a notification channel                                                                                            
                                                                                                                         
-         ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Name   │ deploy-hook                                                                                                 │
-         ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-         ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Type   │ webhook                                                                                                   ▾ │
-         ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-         ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered       ║
-         ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready  [ ] check-failed ║
-         ║  [ ] resource-limit-near  [ ] recurring-failure  [ ] proposal-submitted                                     ║
-         ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-         space ticks; none ticked means all but proposal-submitted                                                      
+         ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Name   │ deploy-hook                                                                                                │ 
+         ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+         ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Type   │ webhook                                                                                                  ▾ │ 
+         ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered      ║ 
+         ║  [ ] recovery-failed  [ ] stopped-outside  [ ] stacks-held  [ ] update-available  [ ] patch-available      ║ 
+         ║  [ ] not-ready  [ ] ready  [ ] check-failed  [ ] resource-limit-near  [ ] recurring-failure                ║ 
+         ║  [ ] proposal-submitted                                                                                    ║ 
+         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+         space ticks. None ticked means all but proposal-submitted                                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ F2 save ]  [ esc discard ]                                                                                            
-[ space toggle ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

@@ -1,13 +1,14 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Add a stack folder                                                                                                    
                                                                                                                         
-         ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Engine ║ rootless:alice (2 containers of the folder run here)                                                      ▾ ║
-         ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-         preselected is the engine where containers of the folder run; the folder is inspected again for another one    
+         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Engine ║ rootless:alice (2 containers of the folder run here)                                                     ▾ ║ 
+         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+         preselected is the engine where containers of the folder run. The folder is inspected again for another one    
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+                                                                                                  [ discard ]  [ save ] 

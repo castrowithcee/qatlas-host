@@ -5,6 +5,7 @@ package hostadmin
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"sort"
 	"strconv"
@@ -71,6 +72,8 @@ type SSHKey struct {
 	Type        string `json:"type"`
 	Comment     string `json:"comment"`
 	Fingerprint string `json:"fingerprint"`
+	// Line is the key as an authorized_keys line, empty for a key with options. It never appears in a report.
+	Line string `json:"-"`
 }
 
 // User is one local account. Locked, Expired and SSHKeys come from files only root can read; a nil value
@@ -108,6 +111,8 @@ type Group struct {
 type Host struct {
 	// PasswdPath, GroupPath and ShadowPath are the paths of the account databases.
 	PasswdPath, GroupPath, ShadowPath string
+	// FS, when set, is the root file system that holds these files; nil means the real one.
+	FS fs.FS
 	// Privileged says the process may read the shadow file and the users' authorized_keys files. Without
 	// it those fields stay unknown.
 	Privileged bool
@@ -143,8 +148,12 @@ type groupEntry struct {
 	members []string
 }
 
-func readLines(path string) ([][]string, error) {
-	data, err := os.ReadFile(path)
+func (h *Host) readLines(path string) ([][]string, error) {
+	read := os.ReadFile
+	if h.FS != nil {
+		read = func(p string) ([]byte, error) { return fs.ReadFile(h.FS, strings.TrimPrefix(p, "/")) }
+	}
+	data, err := read(path)
 	if err != nil {
 		return nil, err
 	}
@@ -160,7 +169,7 @@ func readLines(path string) ([][]string, error) {
 }
 
 func (h *Host) passwd() ([]passwdEntry, error) {
-	rows, err := readLines(h.PasswdPath)
+	rows, err := h.readLines(h.PasswdPath)
 	if err != nil {
 		return nil, err
 	}
@@ -180,7 +189,7 @@ func (h *Host) passwd() ([]passwdEntry, error) {
 }
 
 func (h *Host) groups() ([]groupEntry, error) {
-	rows, err := readLines(h.GroupPath)
+	rows, err := h.readLines(h.GroupPath)
 	if err != nil {
 		return nil, err
 	}

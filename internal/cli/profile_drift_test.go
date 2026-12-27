@@ -21,7 +21,7 @@ func useDrift(t *testing.T, uid int) (root string, steps *[]profile.Step) {
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		t.Fatal(err)
 	}
-	for layer, text := range map[profile.Layer]string{profile.LayerBase: "format: 1\nupdates: {automatic: true}\n", profile.LayerRole: "format: 1\nareas: [deploy]\n"} {
+	for layer, text := range map[profile.Layer]string{profile.LayerBase: "format: 1\nupdates: {automatic: true}\n", profile.LayerRole: "format: 1\nfirewall: {ports: []}\n"} {
 		if err := os.WriteFile(filepath.Join(dir, layer.File()), []byte(text), 0o640); err != nil {
 			t.Fatal(err)
 		}
@@ -49,7 +49,7 @@ func TestProfileCompareListsDifferencesWithTheirSteps(t *testing.T) {
 	code, out, errOut := run(t, "profile", "compare", "--output", "json")
 	out = strings.ReplaceAll(strings.ReplaceAll(out, " ", ""), "\n", "")
 	if code != 0 || !strings.Contains(out, `"status":"differs"`) || !strings.Contains(out, `"steps":[{"action":"profile.unassign","args":["role"]}]`) ||
-		!strings.Contains(out, `"status":"not-supported-yet"`) {
+		!strings.Contains(out, `"status":"needs-root"`) {
 		t.Fatalf("code %d, out %q, err %q", code, out, errOut)
 	}
 	if _, table, _ := run(t, "profile", "compare", "--output", "table"); !strings.Contains(table, "profile.unassign role") {

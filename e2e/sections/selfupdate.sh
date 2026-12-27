@@ -651,6 +651,12 @@ sw_event_listed() {
 			'[.[] | select(.kind == "login-new-origin" and .user == $u and .address == $a and .known == $k)] | length == 1' >/dev/null
 }
 
+# bi_suspected succeeds when host security show lists an open suspicion of a break-in of the user $1 from the address $2.
+bi_suspected() {
+	as_admin 'qhost --output json host security show' |
+		jq -e --arg u "$1" --arg a "$2" '[.[] | select(.kind == "break-in-suspicion" and .user == $u and .address == $a)] | length == 1' >/dev/null
+}
+
 # scenario_security_watch proves the security watch of the host service after the update. The watch looks once a
 # minute, and its first look only learns the logins there are, so a login that falls into that look raises nothing:
 # each try logs in from another address of the loopback range, bound with -b since the kernel would pick 127.0.0.1 as
@@ -701,7 +707,7 @@ scenario_security_watch() {
 	tui_send /
 	tui_type "$sw_addr"
 	tui_send Enter
-	tui_wait_action 'M mark known' 10
+	tui_wait_action 'mark known' 10
 	tui_send M
 	tui_wait 'Mark as known' 10
 	tui_has "sudo qhost host security known $sw_addr --output json" || fail "the question does not show the command: $(tui_screen)"
@@ -714,8 +720,149 @@ scenario_security_watch() {
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true
+
+	step 'failed logins and then a successful one from the same address are exactly one suspicion of a break-in'
+	bi_addr=127.0.0.20
+	bi_ssh="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -b $bi_addr -i /home/$admin/.ssh/id_ed25519"
+	# Only a refused password is a failed login to sshd; a refused key of an unknown account leaves no such line. Two
+	# connections with five tries each stay below the penalty with which a newer sshd refuses an address.
+	docker exec "$host" sh -ec "printf '#!/bin/sh\necho wrong\n' >/usr/local/bin/e2e-askpass; chmod 755 /usr/local/bin/e2e-askpass"
+	for _ in 1 2; do
+		if as_admin "SSH_ASKPASS=/usr/local/bin/e2e-askpass SSH_ASKPASS_REQUIRE=force ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o PubkeyAuthentication=no -o PreferredAuthentications=password -o NumberOfPasswordPrompts=5 -b $bi_addr $sw_user@$bi_addr true 2>/dev/null"; then
+			fail 'a login with a wrong password succeeded'
+		fi
+	done
+	docker exec "$host" rm -f /usr/local/bin/e2e-askpass
+	as_admin "$bi_ssh $sw_user@$bi_addr true" || fail "the SSH login of $sw_user from $bi_addr failed"
+	wait_for "the suspicion of a break-in from $bi_addr" 150 bi_suspected "$sw_user" "$bi_addr"
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e --arg a "$bi_addr" '[.[] | select(.kind == "break-in-suspicion" and .address == $a)] | length == 1' >/dev/null ||
+		fail "the login from $bi_addr is not one suspicion: $out"
+	bi_id=$(printf '%s' "$out" | jq -r --arg a "$bi_addr" '.[] | select(.kind == "break-in-suspicion" and .address == $a) | .id')
+	if as_admin "qhost host security clear $bi_id 'e2e test' 2>&1"; then fail 'host security clear worked without sudo'; fi
+	as_admin "sudo qhost host security clear $bi_id 'e2e test'" || fail 'host security clear failed'
+	if bi_suspected "$sw_user" "$bi_addr"; then fail 'the suspicion is still listed after it was cleared'; fi
 	docker exec "$host" userdel -r "$sw_user" >/dev/null 2>&1 || true
+	scenario_security_traces
+	scenario_program_check
 	log "scenario: the watch reported the login of $sw_user from $sw_addr (try $sw_try), the page listed it and marked its origin as known through sudo"
+}
+
+# pt_found prints how many open findings host security show lists for the file $1.
+pt_found() {
+	as_admin 'qhost --output json host security show' |
+		jq -r --arg p "$1" '[.[] | select(.kind == "autostart-added" and .detail == $p)] | length'
+}
+
+pt_reported() { [ "$(pt_found "$1")" = 1 ]; }
+
+# scenario_security_traces proves that the watch reports a service somebody set up by hand, once, and nothing that a
+# package or qhost brought. A look at the traces runs when the host service starts and every few minutes, so a restart
+# saves the wait.
+scenario_security_traces() {
+	pt_unit=/etc/systemd/system/e2e-by-hand.service
+	case $host_os in rocky*) pt_install='rpm -i /var/lib/qhost-e2e/traces/e2e-packaged.rpm' pt_remove='rpm -e e2e-packaged' ;;
+	*) pt_install='dpkg -i /var/lib/qhost-e2e/traces/e2e-packaged.deb' pt_remove='dpkg -P e2e-packaged' ;;
+	esac
+
+	step 'a service set up by hand is exactly one finding; a package and an action of qhost are none'
+	docker exec "$host" sh -ec "$pt_install >/dev/null" || fail 'cannot install the package with a unit and a cron job'
+	out=$(as_admin "sudo qhost --output json host apply updates.auto-setup security no-reboot mon 03:00 local --confirm 2>&1") ||
+		fail "updates.auto-setup failed: $out"
+	pt_change=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	docker exec "$host" sh -ec "printf '[Unit]\nDescription=e2e by hand\n[Service]\nExecStart=/bin/true\n' >$pt_unit" || fail "cannot write $pt_unit"
+	docker exec "$host" systemctl restart qhost || fail 'cannot restart the host service'
+	wait_for "the finding of $pt_unit" 90 pt_reported "$pt_unit"
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e '[.[] | select((.kind == "autostart-added" or .kind == "root-access-added") and
+		(.detail | test("e2e-packaged|apt-daily|dnf-automatic|unattended")))] | length == 0' >/dev/null ||
+		fail "a package or an action of qhost is a finding: $out"
+	pt_id=$(printf '%s' "$out" | jq -r --arg p "$pt_unit" '.[] | select(.kind == "autostart-added" and .detail == $p) | .id')
+
+	step 'after a restart the finding is still one, and only sudo marks it as known'
+	docker exec "$host" systemctl restart qhost || fail 'cannot restart the host service'
+	wait_for 'host security show to answer' 60 as_admin 'qhost host security show'
+	pt_reported "$pt_unit" || fail "the finding of $pt_unit is not listed exactly once after a restart"
+	if as_admin "qhost host security accept $pt_id 2>&1"; then fail 'host security accept worked without sudo'; fi
+	as_admin "sudo qhost host security accept $pt_id" || fail 'host security accept failed'
+	[ "$(pt_found "$pt_unit")" = 0 ] || fail 'the finding is still listed after it was accepted'
+
+	out=$(as_admin "sudo qhost --output json host undo $pt_change --confirm 2>&1") || fail "host undo of updates.auto-setup failed: $out"
+	docker exec "$host" sh -ec "$pt_remove >/dev/null; rm -f $pt_unit /etc/cron.d/e2e-packaged; systemctl daemon-reload" || fail 'cannot remove the unit and the package'
+}
+
+pc_result=/var/lib/qhost-program-check/result.json
+
+# pc_idle succeeds when no comparison of the installed programs runs or waits for its turn.
+pc_idle() {
+	! docker exec "$host" systemctl show -p ActiveState -p Job qhost-program-check.service |
+		grep -qE '^(ActiveState=(activating|deactivating)|Job=[1-9])'
+}
+
+# pc_started prints when the last comparison that is over started, nothing without one.
+pc_started() {
+	docker exec "$host" cat "$pc_result" 2>/dev/null | jq -r 'select(.outcome != "started") | .started'
+}
+
+pc_newer() {
+	pc_now=$(pc_started)
+	[ -n "$pc_now" ] && [ "$pc_now" != "$1" ]
+}
+
+# pc_run compares the installed programs now and restarts the host service, which evaluates the result when it starts.
+pc_run() {
+	wait_for 'no comparison to be under way' 600 pc_idle
+	pc_before=$(pc_started)
+	sleep 1
+	as_admin 'sudo qhost host security check >/dev/null' || fail 'host security check failed'
+	wait_for 'the comparison of the installed programs' 900 pc_newer "$pc_before"
+	docker exec "$host" cat "$pc_result" | jq -e '.outcome == "complete" or .outcome == "incomplete"' >/dev/null ||
+		fail "the comparison did not get through: $(docker exec "$host" cat "$pc_result")"
+	docker exec "$host" systemctl restart qhost || fail 'cannot restart the host service'
+	wait_for 'host security show to answer' 60 as_admin 'qhost host security show'
+}
+
+# pc_ids prints the IDs of the open findings of the program of the test package.
+pc_ids() {
+	as_admin 'qhost --output json host security show' |
+		jq -r '.[] | select(.kind == "program-changed" and (.detail | startswith("/usr/bin/e2e-program "))) | .id'
+}
+
+pc_found() { [ "$(pc_ids | grep -c .)" = "$1" ]; }
+
+# scenario_program_check proves that the daily comparison finds a changed program of a package once, that a package
+# update is no finding and that only sudo marks a finding as known. The host of the test may hold other programs that
+# differ from their packages already; only the own test package counts here.
+scenario_program_check() {
+	case $host_os in rocky*) pc_v1='rpm -i /var/lib/qhost-e2e/traces/e2e-program_1.0.rpm' pc_v2='rpm -U /var/lib/qhost-e2e/traces/e2e-program_2.0.rpm' pc_remove='rpm -e e2e-program' ;;
+	*) pc_v1='dpkg -i /var/lib/qhost-e2e/traces/e2e-program_1.0.deb' pc_v2='dpkg -i /var/lib/qhost-e2e/traces/e2e-program_2.0.deb' pc_remove='dpkg -P e2e-program' ;;
+	esac
+	pc_tamper="printf '#!/bin/sh\necho tampered\n' >/usr/bin/e2e-program"
+
+	step 'the first comparison learns, and an update of a package is no finding'
+	docker exec "$host" sh -ec "$pc_v1 >/dev/null" || fail 'cannot install the package with a program'
+	pc_run
+	docker exec "$host" sh -ec "$pc_v2 >/dev/null" || fail 'cannot update the package with a program'
+	pc_run
+	pc_found 0 || fail 'an installed or updated package is a finding'
+
+	step 'a changed program is one finding with its package, also after another comparison, and only sudo marks it as known'
+	docker exec "$host" sh -ec "$pc_tamper" || fail 'cannot change the program'
+	pc_run
+	wait_for 'the finding of the changed program' 90 pc_found 1
+	pc_run
+	pc_found 1 || fail 'the changed program is not listed exactly once after another comparison'
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e '([.[] | select(.kind == "program-changed" and .detail == "/usr/bin/e2e-program (package e2e-program)")] | length == 1)
+		and ([.[] | select(.kind == "program-check")] | length == 1)' >/dev/null ||
+		fail "show does not list the program with its package and the last comparison: $out"
+	pc_id=$(pc_ids)
+	if as_admin "qhost host security accept $pc_id 2>&1"; then fail 'host security accept worked without sudo'; fi
+	as_admin "sudo qhost host security accept $pc_id" || fail 'host security accept failed'
+	pc_run
+	pc_found 0 || fail 'the accepted program is listed again'
+
+	docker exec "$host" sh -ec "$pc_remove >/dev/null" || fail 'cannot remove the package with a program'
 }
 
 # probe_unit is the temporary probe instance of the helper unit.
@@ -737,6 +884,8 @@ scenario_root_helper() {
 	step 'the update set up the root helper: its socket listens and only root and the user qhost may connect'
 	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail 'the socket of the root helper is not active after the update'
 	[ "$(docker exec "$host" systemctl is-enabled qhost-helper.socket)" = enabled ] || fail 'the socket of the root helper is not enabled'
+	[ "$(docker exec "$host" systemctl is-active qhost-program-check.timer)" = active ] || fail 'the timer of the comparison of the installed programs is not active after the update'
+	[ "$(docker exec "$host" systemctl is-enabled qhost-program-check.timer)" = enabled ] || fail 'the timer of the comparison of the installed programs is not enabled'
 	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock)" = qhost:qhost:600 ] ||
 		fail "the helper socket is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock), want qhost:qhost:600"
 	[ "$(docker exec "$host" systemctl is-active qhost-station-runner.socket)" = active ] || fail 'the socket of the station runner is not active after the update'

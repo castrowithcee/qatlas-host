@@ -36,7 +36,7 @@ func StreamUsage(ctx context.Context, ep localipc.ServiceEndpoint, seconds int, 
 	// A measurement may take a moment on top of the interval.
 	wait := time.Duration(cmp.Or(seconds, control.HostUsageStreamDefaultSeconds))*time.Second + CallTimeout
 	for {
-		raw, err := control.ReadFrame(c.br, control.MaxResponseBytes)
+		raw, err := control.ReadFrame(c.br, control.MaxStacksResponseBytes)
 		switch {
 		case ctx.Err() != nil:
 			return ctx.Err()

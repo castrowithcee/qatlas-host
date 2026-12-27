@@ -15,6 +15,6 @@ A control station is another machine that asks this host questions over SSH. Wit
 - {stationaccess} appears only when this host has a rootless instance of a user who is no administrator. Such an instance answers control stations about its stacks only after you switch it on, because it does not belong to the administrators of the host. The page then lists each such instance, with yes when it answers. {stationaccess} asks to switch one, after the exact command `sudo qhost control stacks-access` with `--engine rootless:<user>`. Until it is on, no control station learns that the instance exists. The deploy service of the system engine and the instances of administrators always answer.
 - {reload} reads the list again.
 
-Removing deletes the line of the station from the key file of its account, qhost-control for the role read or qhost-control-propose for the role propose. Its key is not accepted any more and a session that is open ends. The Changes tab lists the change and takes it back.
+Removing deletes the line of the station from the key file of its account, qhost-control for the role read or qhost-control-propose for the role propose. These files are the `authorized_keys` below `/var/lib/qhost-control/.ssh/` and `/var/lib/qhost-control-propose/.ssh/`, which only root can write. Its key is not accepted any more and a session that is open ends. The Changes tab lists the change and takes it back.
 
 Details: `qhost help host-tui`, `qhost control --help`.

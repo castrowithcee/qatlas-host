@@ -76,13 +76,13 @@ func (e Env) sudoLink(context.Context) ([]kit.Finding, error) {
 	switch state {
 	case sudolink.Missing:
 		f.Cause = "the link to " + sudolink.Target + " is missing, so 'sudo qhost' may not find the program"
-		f.NextStep = "Run 'sudo " + sudolink.Target + " doctor --fix'."
+		f.NextStep = "Run 'sudo " + sudolink.Target + " doctor " + f.ID + "'."
 		f.Repair = &kit.Repair{Summary: "Make the link " + sudolink.Path + " to " + sudolink.Target, NeedsRoot: true,
 			Display: []string{"ln -s " + sudolink.Target + " " + sudolink.Path},
 			Run:     func(context.Context) error { _, err := sudolink.Ensure(e.Root); return err }}
 	case sudolink.Foreign:
 		f.Cause = "this is not the link to " + sudolink.Target + ", so 'sudo qhost' may run another program or none"
-		f.NextStep = "Find out where it comes from and move it away, then run 'sudo " + sudolink.Target + " doctor --fix'."
+		f.NextStep = "Find out where it comes from and move it away, then run 'sudo " + sudolink.Target + " doctor " + f.ID + "'."
 	default:
 		return nil, nil
 	}

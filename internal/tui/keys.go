@@ -96,6 +96,8 @@ const (
 	actDiagnose kittui.ActionID = "diagnose"
 	// actHostReboot restarts the host from Host > Updates.
 	actHostReboot kittui.ActionID = "hostreboot"
+	// actRebootList lists the packages that ask for the restart on Host > Updates.
+	actRebootList kittui.ActionID = "rebootlist"
 	// actSaveLog saves the lines a log view holds as a file.
 	actSaveLog kittui.ActionID = "savelog"
 	// actBackup and actCompose open the backup and the compose file forms in the stack detail.
@@ -114,6 +116,8 @@ const (
 	actSetupDeploy kittui.ActionID = "setupdeploy"
 	// actRootless is the answer that sets up the service of a rootless engine.
 	actRootless kittui.ActionID = "rootless"
+	// actInstallAnyway is the answer that installs although a newer release is out.
+	actInstallAnyway kittui.ActionID = "installanyway"
 	// actMajor starts the one-time update to the newest major version from the stack detail.
 	actMajor kittui.ActionID = "updatemajor"
 	// actStackDetail opens the detail of the stack of the container or run marked in Containers or Runs.
@@ -136,7 +140,7 @@ const (
 	actWork kittui.ActionID = "work"
 	// actCancelRun ends the run of a stack that is going.
 	actCancelRun kittui.ActionID = "cancelrun"
-	// actStorageClean applies the retention of every store on Platform > Storage.
+	// actStorageClean applies the retention of every store on Settings > Storage.
 	actStorageClean kittui.ActionID = "storageclean"
 	// The actions on the service marked in Host > Services.
 	actServiceStart   kittui.ActionID = "servicestart"
@@ -239,7 +243,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(append(cancelKeys(), stackRemoveKeys()...), append(vaultKeys(), append(append(storageKeys(), profileSourceKeys()...), append(append(networkKeys(), append(append(moveCheckKeys(), adoptMultiKeys()...), append(append(stackExportKeys(), stackImportKeys()...), statsKeys()...)...)...), append(vpnKeys(), append(vpnTakeOverKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(assessKeys(), append(backupKeys(), append(controlview.OwnKeys(), append(keptKeysKeys(), append(logsKeys(), append(append(knownKeys(), banKeys()...), append(backupRegularKeys(), nil...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), append(historyKeys(), heldKeys()...)...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(append(cancelKeys(), stackRemoveKeys()...), append(vaultKeys(), append(append(storageKeys(), append(append(profileSourceKeys(), profileCompareKeys()...), profileExportKeys()...)...), append(append(networkKeys(), append(append(moveCheckKeys(), adoptMultiKeys()...), append(append(stackExportKeys(), stackImportKeys()...), statsKeys()...)...)...), append(vpnKeys(), append(vpnTakeOverKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(assessKeys(), append(backupKeys(), append(controlview.OwnKeys(), append(keptKeysKeys(), append(logsKeys(), append(append(knownKeys(), banKeys()...), append(backupRegularKeys(), nil...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
@@ -312,5 +316,6 @@ func updatesKeys() []kittui.Action {
 	return []kittui.Action{act(actUpdatesRefresh, kittui.LevelLetter, textKeyUpdRefresh, "l"),
 		act(actUpdatesInstall, kittui.LevelLetter, textKeyUpdInstall, "I"),
 		act(actUpdatesSecurity, kittui.LevelLetter, textKeyUpdSecurity, "s"),
-		act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B")}
+		act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B"),
+		act(actRebootList, kittui.LevelLetter, textKeyRebootList, "p")}
 }

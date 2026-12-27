@@ -1,8 +1,9 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+ log • update • back                     actions • help 
   demo-stack                                            
                                                         
   mode      automatic, webhook                          
@@ -59,6 +60,5 @@
 ╭─ Functions ──────────────────────────────────────────╮
 │ Deploy  works                                        │
 │   Compose starts the stack from compose.yaml         │
-│ Update  works, automatic                             │
-[ l log ] [ u update ] [ B back to before update ]      
-[ s clear settings ] [ ? help ] [ k actions ]           
+────────────────────────────────────────────────────────
+                                                   56/72

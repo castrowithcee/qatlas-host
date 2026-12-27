@@ -1,7 +1,8 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close                                                                                                   actions • help 
   The project legacy-blog cannot be taken over.                                                                         
                                                                                                                         
   Nothing was changed.                                                                                                  
@@ -12,7 +13,7 @@
     project: legacy-blog                                                                                                
     compose files (labels): /srv/demo-foreign/compose.yaml                                                              
     env files (labels): /srv/elsewhere/blog.env                                                                         
-    reason: /srv/elsewhere/blog.env lies outside the working directory /srv/demo-foreign; a stack folder holds all files
+    reason: /srv/elsewhere/blog.env lies outside the working directory /srv/demo-foreign. A stack folder holds all files
     of its stack                                                                                                        
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ ? help ] [ k actions ]                                                                ↑/↓ scroll

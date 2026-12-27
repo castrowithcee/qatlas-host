@@ -31,12 +31,12 @@ func downModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows in
 func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 	want := map[string]map[i18n.Lang][]string{
 		"notrunning": {
-			i18n.English: {"is set up, but it is not running", "O opens the findings", "journalctl -u qhost-deploy"},
-			i18n.German:  {"ist eingerichtet, läuft aber nicht", "O öffnet die Befunde", "journalctl -u qhost-deploy"},
+			i18n.English: {"is set up, but it is not running", "O opens the findings"},
+			i18n.German:  {"ist eingerichtet, läuft aber nicht", "O öffnet die Befunde"},
 		},
 		"refused": {
-			i18n.English: {"refused this connection", "O opens the findings", "Host > Log"},
-			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde", "Host > Protokoll"},
+			i18n.English: {"refused this connection", "O opens the findings"},
+			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde"},
 		},
 	}
 	for name, cause := range downCauses {
@@ -65,7 +65,7 @@ func TestUnreachableServiceKeepsSettingsAndSystemUsable(t *testing.T) {
 	}
 }
 
-// Failures that say nothing about the service not answering stay errors of the message line.
+// Failures that say nothing about the service not answering stay errors of the toast.
 func TestOtherFailuresAreNoUnreachableService(t *testing.T) {
 	m, _ := downModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows, errors.New("boom"))
 	if m.down != downNone || strings.Contains(m.render(), "O opens the findings") {

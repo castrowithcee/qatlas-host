@@ -1,13 +1,14 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen(Protokoll)Updates Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
+ Log speichern • Dienst • Suchen • Menü • Neu laden • Zurück • Aktionen • Hilfe 
   Dienst: Host                                                                  
   Kette der Hashes intakt: 2 Tage mit 42 Einträgen geprüft.                     
                                                                                 
-  ZEIT                 BENUTZER  AKTION          ERGEBNIS           ÄNDERUNG    
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-11-02 09:05:00  ada       host.change     Erfolg             folder.set-…
+  ZEIT                 BENUTZER  AKTION          ERGEBNIS                       
+  ────────────────────────────────────────────────────────────────              
+> 2026-11-02 09:05:00  ada       host.change     Erfolg                         
   2026-11-02 09:04:00  root      control.refuse  Fehler: not-admin              
   2026-11-02 09:03:00  ada       log.list        Erfolg                         
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ A Log speichern ] [ I Dienst ] [ / Suchen ] [ m Menü ] [ R Neu laden ]        
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                      ↑/↓ Auswählen  1/3
+                                                                                

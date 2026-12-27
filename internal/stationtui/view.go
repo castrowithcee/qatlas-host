@@ -125,26 +125,43 @@ func (m *model) navHints() []kittui.Hint {
 	return append(hints, nav(tuiparts.ActDown, kittui.TextKeyDown), nav(tuiparts.ActEnter, kittui.TextKeyEnter))
 }
 
-// everywhere are the hints of every page.
+// everywhere are the hints of every page, with the way back off the navigation.
 func (m *model) everywhere() []kittui.Hint {
 	var hints []kittui.Hint
+	if !m.onNav() {
+		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack})
+	}
 	if m.phase != phaseAbsent {
-		hints = append(hints, kittui.Hint{Action: kittui.ActionLock, Label: kittui.TextKeyLock, Priority: 1})
+		hints = append(hints, kittui.Hint{Action: kittui.ActionLock, Label: kittui.TextKeyLock, Priority: 4})
+	}
+	if m.updateOffered() {
+		hints = append(hints, kittui.Hint{Action: kittui.ActionUpdate, Label: textKeyUpdate, Priority: 4})
 	}
 	if m.OffersHost {
-		hints = append(hints, kittui.Hint{Action: actHost, Label: textKeyHost})
+		hints = append(hints, kittui.Hint{Action: actHost, Label: textKeyHost, Priority: 4})
 	}
-	return append(hints, kittui.Hint{Action: kittui.ActionMenu, Label: kittui.TextKeyMenu},
-		kittui.Hint{Action: kittui.ActionCommand, Label: kittui.TextKeyCommands},
+	return append(hints, kittui.Hint{Action: kittui.ActionMenu, Label: kittui.TextKeyMenu, Priority: 4},
+		kittui.Hint{Action: kittui.ActionCommand, Label: kittui.TextKeyCommands, Priority: 4},
 		kittui.Hint{Action: kittui.ActionHelp, Label: kittui.TextKeyHelp, Kind: kittui.HintAlways},
 		kittui.Hint{Action: kittui.ActionQuit, Label: kittui.TextKeyQuit, Kind: kittui.HintAlways})
 }
 
 // stationHints are what can be done with the open station itself.
 func stationHints() []kittui.Hint {
-	return []kittui.Hint{{Action: kittui.ActionNew, Label: controlview.TextKeyPair, Priority: 1, Button: kittui.ButtonPrimary},
-		{Action: kittui.ActionReload, Label: kittui.TextKeyReload},
-		{Action: actRekey, Label: controlview.TextKeyRekey}, {Action: actPassphrase, Label: textKeyPassphrase}}
+	return []kittui.Hint{{Action: kittui.ActionNew, Label: controlview.TextKeyPair, Priority: 1},
+		{Action: kittui.ActionReload, Label: kittui.TextKeyReload, Priority: 2}, controlview.DeviceHint(),
+		{Action: actRekey, Label: controlview.TextKeyRekey, Priority: 3}, {Action: actPassphrase, Label: textKeyPassphrase, Priority: 3}}
+}
+
+// mainActions are the actions of the shown page that stand first in the action bar.
+func (m *model) mainActions() []kittui.Hint {
+	switch {
+	case m.area != areaControl || m.phase != phaseOpen || m.ctl.Input() == kittui.InputText:
+		return nil
+	case m.ctl.Covered():
+		return m.ctl.Hints()
+	}
+	return stationHints()[:1]
 }
 
 func (m *model) footerHints() []kittui.Hint {
@@ -160,32 +177,30 @@ func (m *model) footerHints() []kittui.Hint {
 	case m.onNav():
 		return slices.Concat(stationHints(), m.navHints(), m.everywhere())
 	case m.ctl.Open():
-		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}, nil), m.navHints()[:1], m.everywhere())
+		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}), m.ctl.Hints(), m.navHints()[:1], m.everywhere())
 	case m.ctl.Input() == kittui.InputText:
-		return m.ctl.Footer(nil, nil)
+		return m.ctl.Footer(nil)
 	}
-	return slices.Concat(m.ctl.Hints(), m.ctl.Footer(stationHints(), m.navHints()), m.everywhere())
+	return slices.Concat(m.ctl.Hints(), m.ctl.Footer(stationHints()), m.navHints(), m.everywhere())
 }
 
 func (m *model) frameSpec() kittui.FrameSpec {
 	icons := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
-	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: productName, Icon: icons[m.prefs.Icons],
-		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(), Message: m.message,
-		Footer: unique(m.footerHints()), Position: m.position}
-	if m.Version != "" {
-		spec.Status = []kittui.StatusMark{{Text: m.Version}}
+	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
+		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(),
+		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
+		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.footerHints()), Position: m.position}
+	if mark, ok := m.msgs.Inbox.Mark(m.text); ok {
+		spec.Status = append(spec.Status, mark)
 	}
 	if m.busy != "" {
 		word := m.text.Lookup(m.busy)
 		spec.Status = append(spec.Status, kittui.StatusMark{Kind: kittui.StatusBusy, Text: word, Short: []string{word}})
 	}
-	if !m.onNav() {
-		spec.Back = &kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack}
-	}
 	return spec
 }
 
-// unique keeps the first hint of every action.
+// unique keeps the first hint of every action, and the way back at every width.
 func unique(hints []kittui.Hint) []kittui.Hint {
 	var out []kittui.Hint
 	for _, h := range hints {
@@ -193,6 +208,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 			out = append(out, h)
 		}
 	}
+	tuiparts.KeepBack(out)
 	return out
 }
 
@@ -209,11 +225,7 @@ func (m *model) workspace(room kittui.Rect) string {
 		m.body, m.wheel = targets, m.general.Wheel
 		return view
 	case m.phase == phaseOpen:
-		view := m.ctl.Draw(room.Width, room.Height)
-		if m.position == "" {
-			m.position = m.ctl.Position()
-		}
-		return view
+		return m.ctl.Draw(room.Width, room.Height)
 	}
 	return m.drawStart(room.Width, room.Height)
 }
@@ -230,18 +242,22 @@ func (m *model) refresh() {
 		return
 	}
 	frame := kittui.NewFrame(m.pageKeys(), m.text)
+	m.position = ""
 	spec := m.frameSpec()
-	room := frame.Workspace(spec)
-	m.workspace(room) // for the position, which the footer needs before the page is drawn
-	spec = m.frameSpec()
-	room = frame.Workspace(spec)
-	spec.Workspace = m.workspace(room)
+	room := tuiparts.RoomWithPosition(frame, spec, func(r kittui.Rect) string {
+		m.workspace(r)
+		return m.position
+	})
+	spec.Workspace, spec.Position = m.workspace(room), m.position
 	view, targets := m.windows.Draw(m.styles, frame, spec)
-	if !m.windows.Active() {
+	if m.windows.Active() {
+		// A dialog in the workspace names its scroll keys in the footer only once it was drawn.
+		view, targets = m.windows.Draw(m.styles, frame, spec)
+	} else {
 		targets = append(targets, kittui.OffsetTargets(m.body, room.X, room.Y)...)
 	}
 	m.screen = m.styles.Paint(view, m.width, m.height)
-	m.mouse = kittui.NewMouseMap(targets, m.prefs.MouseEnabled && m.input() != kittui.InputKeyCapture)
+	m.mouse = kittui.NewMouseMap(targets, m.prefs.MouseEnabled && m.input() != kittui.InputKeyCapture, &m.clicks)
 }
 
 func (m *model) View() tea.View {

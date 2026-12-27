@@ -1,24 +1,24 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
-  ▸Übersicht Update-Regeln Backup Compose Prüfung       
-────────────────────────────────────────────────────────
-  ╔═ Zurück auf den Stand davor ═════════════════════╗  
-  ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║  
-  ║   20261030T140200Z-0000000c zurücksetzen?        ║  
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
+  ╔═ Zurück auf den Stand davor ═════════════════ × ═╗  
+──║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║──
+  ║   20261030T140200Z-0000000c zurücksetzen?        ║e 
   ║                                                  ║  
   ║ Danach ist der Stack festgehalten, kein Update   ║  
   ║ und kein Fenster bewegt ihn weiter. Wähle, was   ║  
-╭─║ mit seinen Daten geschieht.                      ║─╮
-│ ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║ │
-│ ║ DB_VERSION: 16.2 -> 16.1                         ║ │
-╰─║ Mit Daten: Alles seit diesem Update Geschriebene ║─╯
-╭─║ geht verloren.                                   ║─╮
+  ║ mit seinen Daten geschieht.                      ║  
+  ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║  
+  ║ DB_VERSION: 16.2 -> 16.1                         ║  
+╭─║ Mit Daten: Alles seit diesem Update Geschriebene ║─╮
+│ ║ geht verloren.                                   ║ │
 │ ║ Nur Version: Die Daten bleiben, die alte Version ║ │
-│ ║ versteht migrierte Daten womöglich nicht.        ║ │
-╰─║ Zeilen 1-6 von 8                                 ║─╯
-╭─║                                                  ║─╮
-│ ║ [ nur Version ]  [ enter abbrechen ]             ║ │
-│ ║ v nur Version  n/esc/enter abbrechen             ║ │
-│ ╚══════════════════════════════════════════════════╝ │
-[ ? Hilfe ] [ k Aktionen ]                         18/74
+╰─║ versteht migrierte Daten womöglich nicht.        ║─╯
+╭─║ Dieser Lauf hat kein Backup gemacht, daher kann  ║─╮
+│ ║ nur die Version zurück.                          ║ │
+│ ║                                                  ║ │
+╰─║                   > abbrechen <  [ nur Version ] ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ APP_VERSION  1.4.2 -> 1.5.0                          │
+────────────────────────────────────────────────────────
+                                                   16/74

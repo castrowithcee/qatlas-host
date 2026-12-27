@@ -37,7 +37,7 @@ func recurringGerman() map[kittui.TextID]string {
 		textRecurringLine:     "%s fällt immer wieder gegen %s Uhr aus",
 		textRecurringLatest:   "%d Ausfälle in 7 Tagen, zuletzt %s",
 		textRecurringCause:    "Oft ist ein zeitgesteuerter Job im Container die Ursache.",
-		textRecurringMessages: "Einzelne Ausfälle meldet qhost alle 7 Tage gesammelt.",
+		textRecurringMessages: "Einzelne Ausfälle meldet Qatlas Host alle 7 Tage gesammelt.",
 	}
 }
 

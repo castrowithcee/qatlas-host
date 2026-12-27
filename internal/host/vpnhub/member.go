@@ -206,7 +206,7 @@ func MemberConfig(inv Invitation, privateKey string) []byte {
 
 // AddPeer appends the member as a peer to the configuration of the hub. A key that is a peer already is refused.
 func AddPeer(conf []byte, m Member) ([]byte, error) {
-	if hasPeer(conf, m.PublicKey) {
+	if HasPeer(conf, m.PublicKey) {
 		return nil, fmt.Errorf("the key of %s is a peer of the hub already", m.Name)
 	}
 	out := strings.TrimRight(string(conf), "\n") + "\n"
@@ -236,7 +236,8 @@ func RemovePeer(conf []byte, key string) []byte {
 	return []byte(strings.TrimRight(strings.Join(kept, "\n"), "\n") + "\n")
 }
 
-func hasPeer(conf []byte, key string) bool {
+// HasPeer says that the key is a peer in the configuration.
+func HasPeer(conf []byte, key string) bool {
 	return string(RemovePeer(conf, key)) != strings.TrimRight(string(conf), "\n")+"\n"
 }
 

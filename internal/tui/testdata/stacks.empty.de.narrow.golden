@@ -1,9 +1,9 @@
-◆ qhost                                           v1.2.3
-  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge +5›      
+◆ Qatlas Host  v1.2.3                                   
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-  Noch keine Stack-Ordner. n fügt einen hinzu; auf der  
-  Kommandozeile: sudo qhost source add <path>           
+ hinzufügen • Import • Menü            Aktionen • Hilfe 
+  Noch keine Stack-Ordner. n fügt einen hinzu.          
                                                         
                                                         
                                                         
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-[ n hinzufügen ] [ Q Import ] [ m Menü ] [ R Neu laden ]
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                
+                                                        
+                                                        

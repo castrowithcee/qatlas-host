@@ -25,3 +25,8 @@ func (m *Model) newDialog(spec kittui.DialogSpec) (*kittui.Dialog, error) {
 	}
 	return kittui.NewDialog(spec, m.pageKeys(), m.text)
 }
+
+// dialogScrollKeys are the keys of a dialog whose details may not fit.
+func dialogScrollKeys() kittui.DialogKeys {
+	return kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown}
+}

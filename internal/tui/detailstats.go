@@ -214,7 +214,7 @@ func (m *Model) containerStatsLines(c control.ContainerStats, width int) []strin
 		parts = append(parts, m.text.Lookup(textStatsThrottled, *c.ThrottledPercent))
 	}
 	if len(parts) > 0 {
-		out = append(out, m.wrapped(detailIndent+2, kittui.StyleWarn, m.text.Lookup(textStatsReached, strings.Join(parts, "; ")), width)...)
+		out = append(out, m.wrapped(detailIndent+2, kittui.StyleWarn, m.text.Lookup(textStatsReached, strings.Join(parts, ", ")), width)...)
 	}
 	return out
 }

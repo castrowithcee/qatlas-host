@@ -42,7 +42,7 @@ func (m *Model) refillLists() {
 	}
 	m.fillInbox()
 	if err := m.buildControl(m.text); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -81,6 +81,6 @@ func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 
 // scrolls reports whether the screen shows a text that scrolls, which gets a position counter.
 func (m *Model) scrolls() bool {
-	return m.area == areaDetail || m.area == areaContainers && m.ctv.open || (m.area == areaProposals || m.area == areaInbox) && m.pv.open ||
-		m.area == areaControl && m.ctl.Open() || m.modal != nil && m.modal.sheet()
+	return m.firewallShown() || m.area == areaDetail || m.area == areaContainers && m.ctv.open || (m.area == areaProposals || m.area == areaInbox) && m.pv.open ||
+		m.area == areaControl && m.ctl.Open() || m.recipeViewShown() || m.usagePageShown() || m.modal != nil && m.modal.sheet()
 }

@@ -173,7 +173,7 @@ func TestOrdersForOneServiceAtTheSameTimeRestartItOnce(t *testing.T) {
 	for range 8 {
 		data, _ := w.restart(web)
 		wg.Go(func() {
-			_, err := client.Run(t.Context(), "desk", data)
+			_, err := client.Run(t.Context(), "desk", data, nil)
 			var refused *Error
 			switch {
 			case err == nil:

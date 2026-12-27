@@ -159,7 +159,7 @@ func newTakeoverFixture(t *testing.T, tk hostfirewall.Takeover) (*tkWorld, *Runn
 	}
 	clock := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
 	return w, &Runner{Registry: reg, Journal: j, Exec: w, SudoUID: 1000, Now: func() time.Time { clock = clock.Add(time.Second); return clock },
-		OrderRevert: func(context.Context, string, time.Time) error { return nil }}
+		OrderRevert: func(context.Context, string, time.Time, bool) error { return nil }}
 }
 
 var takeoverArgs = []string{"nftables", "22/tcp", "6000:6010/tcp"}

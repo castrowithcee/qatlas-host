@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/tui"
+
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -140,4 +142,19 @@ func TestFileLeavesARecipeOpenWhosePlanTheHostRefuses(t *testing.T) {
 func TestFileSetsUpTheDeployServiceWithTheFirstContainerOnly(t *testing.T) {
 	p := plan(t, readyState(), noListInput(), "recipes: [docker, traefik, netbird]")
 	wantLines(t, p, "recipe.install docker", "recipe.install traefik --enable-deploy", "recipe.install netbird")
+}
+
+func TestARecipeThatNeedsASecretIsPlannedWithoutAnAction(t *testing.T) {
+	reg, err := recipe.NewRegistry(recipe.Recipe{Name: "demo-secret", Title: recipe.Text{EN: "Demo", DE: "Demo"},
+		Summary: recipe.Text{EN: "Demo.", DE: "Demo."}, Steps: []recipe.Step{recipe.Package{Names: []string{"demo"}}},
+		Settings: []recipe.Setting{{Key: "token", Kind: tui.FieldMasked, Required: true,
+			Label: recipe.Text{EN: "Token", DE: "Token"}, Help: recipe.Text{EN: "The token.", DE: "Das Token."}}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := &fileBuilder{s: State{Facts: Facts{Bans: true, Backend: "apt"}}}
+	changes, err := b.planRecipes(reg, []string{"demo-secret"})
+	if err != nil || len(changes) != 1 || changes[0].Open == "" || changes[0].Action.ID != "" || len(b.acts) != 0 {
+		t.Fatalf("%+v, %v", changes, err)
+	}
 }

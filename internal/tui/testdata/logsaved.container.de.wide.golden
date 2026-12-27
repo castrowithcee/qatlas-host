@@ -1,14 +1,14 @@
-◆ qhost                                                                    ⠋ Lauf web-shop 3:00:00  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+◆ Qatlas Host  v1.2.3                                                                            ⠋ Lauf web-shop 3:00:00
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Log speichern • Menü • Zurück        Aktionen • Hilfe 
   legacy-blog-db-1                                                                                                      
 Noch keine Zeilen.                                                                                                      
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t Zeitstempel aus ]                 
-Log gespeichert unter /home/demo/qhost/qhost-container-legacy-blog-db-1-20261030-180000.log                             
-[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ A Log speichern ] [ m Menü ]     
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen
+                                                                             ╭────────────────────────────────────────╮ 
+                                                                             │ ✓ Log gespeichert unter                │ 
+                                                                             │   /home/demo/qhost/qhost-container-    │ 
+                                                                             │   legacy-blog-db-1-20261030-180000.log │ 
+                                                                             │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  [ Z╰────────────────────────────────────────╯ 

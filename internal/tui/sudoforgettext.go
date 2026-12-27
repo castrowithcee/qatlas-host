@@ -12,15 +12,15 @@ const (
 func sudoForgetEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldSudo:    "Forget sudo after",
-		textHintSudo:     "Idle time after which qhost runs sudo -k so sudo asks for the password again; it also does so when qhost ends",
-		textHintSudoRoot: "Does not apply: qhost runs as root, so sudo remembers no password here",
+		textHintSudo:     "Idle time after which Qatlas Host runs sudo -k so sudo asks for the password again. It also does so when Qatlas Host ends",
+		textHintSudoRoot: "Does not apply: Qatlas Host runs as root, so sudo remembers no password here",
 	}
 }
 
 func sudoForgetGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldSudo:    "sudo vergessen nach",
-		textHintSudo:     "Zeit ohne Eingabe, nach der qhost sudo -k aufruft und sudo wieder nach dem Passwort fragt; das geschieht auch beim Beenden von qhost",
-		textHintSudoRoot: "Gilt nicht: qhost läuft mit root, sudo merkt sich hier kein Passwort",
+		textHintSudo:     "Zeit ohne Eingabe, nach der Qatlas Host sudo -k aufruft und sudo wieder nach dem Passwort fragt. Das geschieht auch beim Beenden von Qatlas Host",
+		textHintSudoRoot: "Gilt nicht: Qatlas Host läuft mit root, sudo merkt sich hier kein Passwort",
 	}
 }

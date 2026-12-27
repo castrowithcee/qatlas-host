@@ -16,7 +16,8 @@ import (
 const (
 	// StatePath is the state file of the recipes: root:qhost, 0640. It does not exist before the first recipe.
 	StatePath = "/etc/qhost/recipes.json"
-	// StateFormat is the format number of the state file. Format 1 has no Files and is read as it is.
+	// StateFormat is the format number of the state file. Format 1 has neither Files nor a revision in its entries and is
+	// read as it is.
 	StateFormat = 2
 )
 
@@ -38,6 +39,8 @@ type Entry struct {
 	// A taken-over recipe has none, so removing it only ends qhost's lead.
 	Packages []string          `json:"packages,omitempty"`
 	Settings map[string]string `json:"settings,omitempty"`
+	// Revision is the Recipe.Revision that the host has; 0 in an entry of a release that did not record it.
+	Revision int `json:"revision,omitempty"`
 	// Journal holds the IDs of the journal entries of the changes that wrote this entry, the newest last.
 	Journal []string `json:"journal,omitempty"`
 }
@@ -88,7 +91,7 @@ func ParseState(data []byte) (State, error) {
 		s.Recipes = map[string]Entry{}
 	}
 	for name, e := range s.Recipes {
-		if !NamePattern.MatchString(name) || (e.Origin != OriginInstalled && e.Origin != OriginTakenOver) {
+		if !NamePattern.MatchString(name) || (e.Origin != OriginInstalled && e.Origin != OriginTakenOver) || e.Revision < 0 {
 			return State{}, fmt.Errorf("%s holds an entry that is not valid", StatePath)
 		}
 	}

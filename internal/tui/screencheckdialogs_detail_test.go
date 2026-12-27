@@ -41,7 +41,7 @@ func detailDialogCases() []screenCase {
 func folderDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.include", window: true, backend: unclearBackend, open: dialogAsRoot(seq(addKeys(filesDir), keys("c", "space"))...)},
-		{id: "title:title.key", window: true, backend: oneFolderBackend, open: dialog(seq(toKey, keys("e", "down"), typed(hiddenA), keys("f2"))...)},
+		{id: "title:title.key", window: true, backend: oneFolderBackend, open: dialog(seq(toKey, keys("e", "down"), typed(hiddenA), keys("ctrl+s"))...)},
 		{id: "title:title.localchanges", window: true, backend: uncommittedBackend, open: func(t *testing.T, m *Model) {
 			rootHost(m)
 			selectStack(t, m, "demo-stack")

@@ -1,47 +1,47 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
-   Overview   Update rules   ▸Backup   Compose   Check  
-────────────────────────────────────────────────────────
-  ╔═ Actions ════════════════════════════════════════╗  
-  ║ / search…                                        ║  
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ╔═ Actions ════════════════════════════════════ × ═╗  
+ (║ / search…                                        ║  
   ║                                                  ║  
-  ║ This screen                                      ║  
-  ║ > enter      open or confirm                     ║  
-  ║ >            Opens the choices of the field, or  ║═╗
-> ║ >            takes the marked entry.             ║ ║
-  ║   F2         save                                ║ ║
-  ║              Saves your changes.                 ║═╝
-  ║   tab        next field                          ║f 
-  ║              Moves to the next field of the      ║s 
+──║ This screen                                      ║──
+ c║ > enter      open or confirm                     ║p 
+  ║ >            Opens the choices of the field, or  ║  
+  ║ >            takes the marked entry.             ║  
+  ║   tab        next field                          ║  
+  ║              Moves to the next field of the      ║  
   ║              form.                               ║  
-  ║   shift+tab  previous field                      ║─╮
-  ║              Moves to the previous field of the  ║ │
-  ║              form.                               ║─╯
-  ║                                                  ║─╮
-  ║ Everywhere                                       ║ │
-  ║   ?/F9       help                                ║ │
-  ║              Opens the help with topics and the  ║ │
-  ║              keys of this screen.                ║─╯
-  ║   :          commands                            ║─╮
-  ║              Goes to a page or runs an action by ║ │
-  ║              its name.                           ║─╯
-  ║   F3         running work                        ║─╮
-  ║              Lists the work under way and how    ║ │
-  ║              the last work ended.                ║─╯
-  ║   ctrl+c     quit                                ║─╮
-  ║              Ends the program at once, without   ║ │
-  ║              asking.                             ║─╯
-  ║   esc        back                                ║─╮
-  ║              Goes back one step or closes what   ║ │
-  ║              is open.                            ║─╯
+  ║   shift+tab  previous field                      ║╗ 
+ >║              Moves to the previous field of the  ║║ 
+  ║              form.                               ║║ 
+  ║   ctrl+s     save                                ║╝ 
+  ║              Saves your changes.                 ║  
+  ║   space      tick                                ║  
+  ║              Opens the choices of the field.     ║  
+  ║                                                  ║╮ 
+  ║ Everywhere                                       ║│ 
+  ║   ?/F9       help                                ║╯ 
+  ║              Opens the help with topics and the  ║╮ 
+  ║              keys of this screen.                ║│ 
+  ║   :          commands                            ║│ 
+  ║              Goes to a page or runs an action by ║│ 
+  ║              its name.                           ║╯ 
+  ║   F3         running work                        ║╮ 
+  ║              Lists the work under way and how    ║│ 
+  ║              the last work ended.                ║╯ 
+  ║   !          messages                            ║╮ 
+  ║              Shows the messages with their       ║│ 
+  ║              details.                            ║╯ 
+  ║   ctrl+c     quit                                ║╮ 
+  ║              Ends the program at once, without   ║│ 
+  ║              asking.                             ║╯ 
+  ║   esc        back                                ║╮ 
+  ║              Goes back one step or closes what   ║│ 
+  ║              is open.                            ║╯ 
   ║   k/F4       actions                             ║  
   ║              Lists the actions of this screen    ║  
   ║              and those that work everywhere,     ║  
   ║              each with its key and a sentence.   ║  
   ║                                                  ║  
-  ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
+  ║ enter run  / search  esc/k close                 ║  
   ╚══════════════════════════════════════════════════╝  
-[ F2 save ]  [ esc discard ]                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] 
-[ k actions ]   tab next field  shift+tab previous field
+                                                        
+                                                        

@@ -1,0 +1,31 @@
+S.5....T.    /usr/lib/os-release
+.......T.  c /etc/yum.repos.d/rocky.repo
+S.5....T.  c /etc/bashrc
+missing   c /etc/profile
+.M.......    /
+.....UG..  g /proc
+.....UG..  g /sys
+missing     /usr/share/locale/aa
+missing     /usr/share/locale/aa/LC_MESSAGES
+missing   d /usr/share/man/man1/ls.1.gz
+....L....    /usr/lib64/libform.so.6
+SM5....T.    /usr/bin/awk
+missing     /usr/bin/df
+.M.D.UG..    /usr/bin/du
+.......T.    /usr/bin/head
+....L....    /usr/bin/id
+S.5....T.    /usr/bin/ls
+.M.D.UG..    /usr/bin/nl
+....L....    /usr/bin/sum
+.M.......    /usr/bin/tail
+.M.......    /usr/bin/tr
+.M.......    /usr/bin/who
+....L....    /usr/bin/find
+S.5....T.  c /etc/login.defs
+.M......P    /usr/bin/newgidmap
+S.5....T.  c /etc/dnf/dnf.conf
+........P    /usr/bin/arping
+S.5....T.    /usr/bin/ps
+.M.......    /usr/bin/uptime
+..?......    /usr/bin/sudo
+missing     /var/lib/selinux/targeted/active/commit_num (Permission denied)

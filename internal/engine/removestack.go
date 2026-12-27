@@ -73,7 +73,7 @@ func (e *Engine) RemovalFacts(ctx context.Context, t RemovalTarget) (RemovalFact
 	if err != nil {
 		return out, err
 	}
-	list, _ := stacks.Load(b.Dir)
+	list, _ := e.LoadStacks(b.Dir)
 	for _, c := range status {
 		if _, _, own := gitrepo.ChangeOwner(c, list); own || gitrepo.IsDeleted(c.Code) || !t.holds(c.Path) {
 			continue

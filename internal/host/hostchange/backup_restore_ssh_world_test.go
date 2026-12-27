@@ -122,7 +122,7 @@ func newRestoreSSHWorld(t *testing.T) *restoreSSHWorld {
 	clock := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
 	w.r = &Runner{Registry: reg, Journal: j, Exec: w, SudoUID: 1000,
 		Now:         func() time.Time { clock = clock.Add(time.Second); return clock },
-		OrderRevert: func(context.Context, string, time.Time) error { return nil }}
+		OrderRevert: func(context.Context, string, time.Time, bool) error { return nil }}
 	return w
 }
 

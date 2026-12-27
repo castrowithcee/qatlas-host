@@ -79,7 +79,7 @@ func TestTheSubtabIsKeptWhileTheAreaIsLeft(t *testing.T) {
 func TestUnsavedGeneralChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
-	send(m, "right") // a new theme
+	send(m, "pick:next") // a new theme
 	if !m.set.form.form.Changed() {
 		t.Fatal("the form is unchanged")
 	}
@@ -104,7 +104,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testin
 func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
-	send(m, "right")
+	send(m, "pick:next")
 	x, y := cellOf(t, m, "Schedule")
 	clickAt(m, x, y)
 	if m.modal == nil || m.set.page != pageGeneral {
@@ -125,7 +125,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 	// The arrows ask the same where the sub-tab line holds the focus over a changed form.
 	m = newSubtabModel(t)
 	send(m, toGeneral...)
-	send(m, "right")
+	send(m, "pick:next")
 	m.setZone(kittui.ZoneSubtabs)
 	send(m, "right")
 	if m.modal == nil || m.set.page != pageGeneral {
@@ -144,8 +144,8 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
-	send(m, "right")
-	x, y := cellOf(t, m, "Host")
+	send(m, "pick:next")
+	x, y := cellOf(t, m, "◎ Host")
 	clickAt(m, x, y)
 	if m.modal == nil || m.area != areaSettings {
 		t.Fatalf("a click left the area without a question: area %s", m.area)
@@ -168,7 +168,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 func TestAnUnchangedGeneralFormIsLeftWithoutAQuestion(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
-	x, y := cellOf(t, m, "Host")
+	x, y := cellOf(t, m, "◎ Host")
 	clickAt(m, x, y)
 	if m.modal != nil || m.area != areaSystem || m.set.form != nil {
 		t.Fatalf("area %s, modal %v", m.area, m.modal)

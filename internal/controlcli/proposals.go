@@ -33,7 +33,8 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "propose",
 		Short: "Change a host this host is coupled to: as a proposal, or directly where that host permits it",
-		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are six: updates\n" +
+		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are seven: profile proposes\n" +
+			"a profile to one or more hosts, updates\n" +
 			"installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack,\n" +
 			"update-stack and deploy-stack restart, update within its update rule or deploy one stack. Restarting the host itself cannot be\n" +
 			"proposed. Where a coupled host permits this station the change, restart-service, updates, recipe, restart-stack and\n" +
@@ -53,7 +54,8 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 		directOnlyStackCommand(program, env, cobra.Command{Use: "restart-container <stack> [container]", Args: cobra.RangeArgs(1, 2),
 			Short: "Restart a container of a stack on a coupled host that permits it", Long: restartContainerLong}, control.GrantActionContainerRestart),
 		directOnlyStackCommand(program, env, cobra.Command{Use: "check-stack <stack>", Args: cobra.ExactArgs(1),
-			Short: "Check a stack of a coupled host for updates, where it permits that", Long: checkStackLong}, control.GrantActionUpdateCheck))
+			Short: "Check a stack of a coupled host for updates, where it permits that", Long: checkStackLong}, control.GrantActionUpdateCheck),
+		proposeProfileCommand(program, env))
 	return group
 }
 
@@ -67,7 +69,10 @@ func newProposalsCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"state is open until an\n" +
 			"administrator there decides, then rejected (message is the reason given), approving, applied or failed; withdrawn and\n" +
 			"expired are proposals nobody decides any more, and unknown is a state this version does not know. Why a change failed is\n" +
-			"shown on that host only." + coupledHelp,
+			"shown on that host only. For a profile, action is profile.receive with the layer in args, and once it is approved outcome is\n" +
+			"aligned, partly-aligned with the number of differences that stay open in open_differences, or no-result while that host told no\n" +
+			"numbers. rest marks the proposal of the changes that waited after a profile was assigned directly: it holds only those and\n" +
+			"assigns nothing." + coupledHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			b, err := env.openCoupled(c, "proposals", host, nil)
@@ -198,7 +203,9 @@ var coupledRefusals = map[string]refusal{
 	control.CodeCoupledTimeout:     {code: output.CodeUnreachable, next: "Nothing was proposed or withdrawn. Run the command again in a moment."},
 	control.CodeHostKeyMismatch: {code: output.CodeAuth, next: "Check that host before you trust it; something else may answer there. " +
 		"If its key changed on purpose, couple again. " + coupleAgain},
-	control.CodeCoupledRejected:    {code: output.CodeAuth, next: "The access of this host was removed there. " + coupleAgain},
+	control.CodeCoupledRejected: {code: output.CodeAuth, next: "The access of this host was removed there. " + coupleAgain},
+	control.CodeCoupledWaiting: {code: output.CodePermission, next: "An administrator of that host has to apply the proposal for this control station first. " +
+		"'qhost control hosts' shows how it stood."},
 	control.CodeCoupledInvalid:     {code: output.CodeRuntime, next: "Check the version and the state of qhost on that host with 'qhost doctor' there, then run the command again."},
 	control.CodeCoupledUnsupported: {code: output.CodeRuntime, next: "Update qhost on that host, then run the command again."},
 	control.CodeOrderInvalid:       {code: output.CodeRuntime, next: "Nothing ran. Check both versions of qhost and the key of this station ('qhost control rekey')."},
@@ -230,17 +237,26 @@ func coupledFailure(b Backend, err error, host string) error {
 	return &cli.Failure{Code: r.code, Message: remote.Message, NextStep: onThisHost(b, r.next), Usage: r.usage, Cause: err}
 }
 
-var coupledColumns = []string{"id", "state", "action", "args", "reason", "submitted", "expires", "decided", "message"}
+var coupledColumns = []string{"id", "state", "action", "args", "reason", "submitted", "expires", "decided", "message", "outcome", "open_differences", "rest"}
 
 // listColumns are those of the list, which has proposals for stacks as well.
-var listColumns = []string{"id", "state", "action", "args", "engine", "stack", "reason", "submitted", "expires", "decided", "message"}
+var listColumns = []string{"id", "state", "action", "args", "engine", "stack", "reason", "submitted", "expires", "decided", "message", "outcome", "open_differences", "rest"}
 
 func coupledRow(format output.Format, p control.CoupledProposal, reason string) output.Row {
 	args := make([]string, len(p.Args))
 	for i, a := range p.Args {
 		args[i] = clitext.Text(format, a)
 	}
-	return output.Row{"id": clitext.Text(format, p.ID), "state": clitext.Text(format, p.State), "action": clitext.Text(format, p.Action), "args": clitext.ListValue(format, args, " "),
+	outcome, open := control.ProfileOutcome(p.State, p.Profile)
+	var differences any
+	if outcome == control.ProfileOutcomeAligned || outcome == control.ProfileOutcomePartly {
+		differences = open
+	}
+	var rest any
+	if p.Profile != nil && p.Profile.Rest {
+		rest = true
+	}
+	return output.Row{"rest": rest, "outcome": outcome, "open_differences": differences, "id": clitext.Text(format, p.ID), "state": clitext.Text(format, p.State), "action": clitext.Text(format, p.Action), "args": clitext.ListValue(format, args, " "),
 		"engine": clitext.Text(format, p.Engine), "stack": clitext.Text(format, p.Stack),
 		"reason": reason, "submitted": clitext.Time(p.Submitted), "expires": clitext.Time(p.Expires), "decided": clitext.Time(p.Decided), "message": clitext.Text(format, p.Message)}
 }

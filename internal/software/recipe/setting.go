@@ -24,6 +24,10 @@ type Setting struct {
 	Label   Text
 	Help    Text
 	Default string
+	// Older is what an installation has that stored no value, because it is older than the setting. An empty one
+	// means Default. A configure that does not name a setting with an Older keeps what the installation has, so
+	// that nobody changes it unseen.
+	Older string
 	// Choices are the allowed values of a FieldChoice.
 	Choices  []string
 	Required bool
@@ -53,15 +57,31 @@ func (s Setting) validate() error {
 	default:
 		return fmt.Errorf("the field kind %q is not offered to recipes", s.Kind)
 	}
-	if s.Secret() && s.Default != "" {
+	if s.Secret() && s.Default+s.Older != "" {
 		return fmt.Errorf("a secret has no default")
 	}
-	if s.Default != "" {
-		if err := s.check(s.Default); err != nil {
+	for _, v := range []string{s.Default, s.Older} {
+		if v == "" {
+			continue
+		}
+		if err := s.check(v); err != nil {
 			return fmt.Errorf("the default: %w", err)
 		}
 	}
 	return nil
+}
+
+// Stored returns the settings stored for an installation of the recipe with the Older of each setting it has no value
+// for.
+func (r Recipe) Stored(settings map[string]string) map[string]string {
+	out := map[string]string{}
+	maps.Copy(out, settings)
+	for _, s := range r.Settings {
+		if out[s.Key] == "" && s.Older != "" {
+			out[s.Key] = s.Older
+		}
+	}
+	return out
 }
 
 // check validates one value of the setting. The error text never holds the value.

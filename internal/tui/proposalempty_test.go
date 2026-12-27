@@ -53,7 +53,7 @@ func TestProposalApproveEmptyFolderWithAddressClonesWithoutRoot(t *testing.T) {
 	send(m, "y")
 	// The address is known, so the clone is not asked again: the host key is.
 	contains(t, m, "Read the host key of the server of", proposalURL)
-	send(m, "f2", "y", "y")
+	send(m, "ctrl+s", "y", "y")
 	args := approveArgsOf("p-0004", "--url", proposalURL, "--host-key-fingerprint", fingerprint, "--expect-effect", "effect-of-the-clone")
 	showsCommand(t, m, args)
 	send(m, "y")

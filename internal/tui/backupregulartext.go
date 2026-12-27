@@ -9,8 +9,6 @@ const (
 	textBkrTitle         kittui.TextID = "bkr.title"
 	textBkrOn            kittui.TextID = "bkr.on"
 	textBkrOff           kittui.TextID = "bkr.off"
-	textBkrUnreadState   kittui.TextID = "bkr.unreadstate"
-	textBkrReadingState  kittui.TextID = "bkr.readingstate"
 	textBkrReading       kittui.TextID = "bkr.reading"
 	textBkrUnread        kittui.TextID = "bkr.unread"
 	textBkrTarget        kittui.TextID = "bkr.target"
@@ -77,12 +75,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 	textBkrTitle:      {"Regular backup", "Regelmäßiges Backup"},
 	textBkrOn:         {"switched on", "eingeschaltet"},
 	textBkrOff:        {"switched off", "ausgeschaltet"},
-	textBkrUnreadState: {
-		"not read",
-		"nicht gelesen",
-	},
-	textBkrReadingState: {"reading…", "wird gelesen…"},
-	textBkrReading:      {"Reading the regular backup…", "Das regelmäßige Backup wird gelesen…"},
+	textBkrReading:    {"Reading the regular backup…", "Das regelmäßige Backup wird gelesen…"},
 	textBkrUnread: {
 		"The regular backup cannot be read from the host service: %s. Only root and the administrators in the group qhost may read it.",
 		"Das regelmäßige Backup lässt sich nicht vom Host-Dienst lesen: %s. Nur root und die Administratoren der Gruppe qhost dürfen es lesen.",
@@ -107,7 +100,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 	textBkrLastError: {"Error: %s", "Fehler: %s"},
 	textBkrDumpsFailed: {
 		"No dump of: %s. The backup saved the files of these databases as they are, which may not restore cleanly.",
-		"Kein Dump von: %s. Das Backup hat die Dateien dieser Datenbanken gesichert, wie sie sind; sie lassen sich womöglich nicht sauber wiederherstellen.",
+		"Kein Dump von: %s. Das Backup hat die Dateien dieser Datenbanken gesichert, wie sie sind. Sie lassen sich womöglich nicht sauber wiederherstellen.",
 	},
 	textBkrResultError: {
 		"The result of the last run cannot be read: %s",
@@ -126,7 +119,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Wöchentliche Prüfung: gut beendet um %s, Dauer %s. Sie las %d%% der Daten. Es gab noch keinen Stand, aus dem sich Dateien wiederherstellen ließen.",
 	},
 	textBkrCheckFailed: {
-		"Weekly check: FAILED at %s after %s in the step %s. It was set to read %d%% of the data; %d of %d chosen files were restored intact. The backups may not be restorable, look at the repository soon.",
+		"Weekly check: FAILED at %s after %s in the step %s. It was set to read %d%% of the data. %d of %d chosen files were restored intact. The backups may not be restorable, look at the repository soon.",
 		"Wöchentliche Prüfung: FEHLGESCHLAGEN um %s nach %s im Schritt %s. Sie sollte %d%% der Daten lesen, %d von %d gewählten Dateien wurden unversehrt wiederhergestellt. Die Backups lassen sich womöglich nicht wiederherstellen, sieh bald im Repository nach.",
 	},
 	textBkrCheckError:  {"Check error: %s", "Fehler der Prüfung: %s"},
@@ -135,7 +128,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 	textBkrStepSelect:  {"choosing the files (select)", "Dateien wählen (select)"},
 	textBkrStepRestore: {"restoring the files (restore)", "Dateien wiederherstellen (restore)"},
 	textBkrNoticeMissing: {
-		"No result of a run yet. The Overview warns until the first run has ended; start one with the key below.",
+		"No result of a run yet. The Overview warns until the first run has ended. Start one with the key below.",
 		"Noch kein Ergebnis eines Laufs. Die Übersicht warnt, bis der erste Lauf beendet ist. Starte einen mit der Taste unten.",
 	},
 	textBkrNoticeFailed: {
@@ -164,8 +157,8 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12 monatliche Stände) ändern sich mit: sudo qhost backup settings --help.",
 	},
 	textBkrScope: {
-		"Every backup saves: %s. It also saves a description of the host (host.json: system, hardware, software, accounts, network and the setup of qhost, never a secret) and the list of installed packages. Of /usr/local it leaves out the files of qhost.",
-		"Jedes Backup sichert: %s. Dazu kommen eine Beschreibung des Hosts (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von qhost, nie ein Geheimnis) und die Liste der installierten Pakete. Von /usr/local fehlen die Dateien von qhost.",
+		"Every backup saves: %s. It also saves a description of the host (host.json: system, hardware, software, accounts, network and the setup of Qatlas Host, never a secret) and the list of installed packages. Of /usr/local it leaves out the files of Qatlas Host.",
+		"Jedes Backup sichert: %s. Dazu kommen eine Beschreibung des Hosts (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von Qatlas Host, nie ein Geheimnis) und die Liste der installierten Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.",
 	},
 	textBkrNotOn: {
 		"The regular backup is not switched on.",
@@ -184,7 +177,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 	textKeyBkNow:       {"run now", "jetzt sichern"},
 	textTitleBkEnable:  {"Switch on the regular backup", "Regelmäßiges Backup einschalten"},
 	textLeadBkEnable: {
-		"Choose the target the backups go to. They run at the time of the backup place of the schedule. Choosing another target later moves the backups there; the snapshots at the old target stay.",
+		"Choose the target the backups go to. They run at the time of the backup place of the schedule. Choosing another target later moves the backups there. The snapshots at the old target stay.",
 		"Wähle das Ziel, an das die Backups gehen. Sie laufen zur Zeit des Platzes „Backup“ im Zeitplan. Ein anderes Ziel später verlegt die Backups dorthin, die Stände am alten Ziel bleiben.",
 	},
 	textFieldBkTarget: {"Target", "Ziel"},
@@ -194,15 +187,15 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Das regelmäßige Backup an das Ziel %s (%s) einschalten, zur Zeit %s?",
 	},
 	textWhatBkEnable: {
-		"qhost writes a service and a timer of systemd. From then on the system runs the tool of the target (restic or borg) as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup itself. Before each backup two steps run qhost as root outside the sandbox: one asks every deploy service to dump the databases of its stacks while they run, inside each database container with the credentials from that container's own environment, and keeps the last dump of each in its state folder, which the backup saves, the other writes host.json, a description of the host without a secret. A stack set to a short stop is stopped for a moment to copy its data. A failed step does not stop the backup. Switch it off again with the key on this page.",
-		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System das Werkzeug des Ziels (restic oder borg) als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. qhost führt das Backup nicht selbst aus. Vor jedem Backup führen zwei Schritte qhost aus, als root außerhalb der Sandbox: Einer lässt jeden Deploy-Dienst die Datenbanken seiner Stacks sichern, während sie laufen, im jeweiligen Datenbank-Container mit den Zugangsdaten aus dessen eigener Umgebung, und legt den letzten Dump je Datenbank im Zustandsordner des Dienstes ab, den das Backup sichert, der andere schreibt host.json, eine Beschreibung des Hosts ohne Geheimnis. Ein Stack mit kurzem Stopp wird für einen Moment angehalten, um seine Daten zu kopieren. Ein gescheiterter Schritt hält das Backup nicht auf. Mit der Taste dieser Seite schaltest du es wieder aus.",
+		"Qatlas Host writes a service and a timer of systemd. From then on the system runs the tool of the target (restic or borg) as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target. Qatlas Host does not run the backup itself. Before each backup two steps run Qatlas Host as root outside the sandbox: one asks every deploy service to dump the databases of its stacks while they run, inside each database container with the credentials from that container's own environment, and keeps the last dump of each in its state folder, which the backup saves, the other writes host.json, a description of the host without a secret. A stack set to a short stop is stopped for a moment to copy its data. A failed step does not stop the backup. Switch it off again with the key on this page.",
+		"Qatlas Host schreibt einen Dienst und einen Timer von systemd. Danach führt das System das Werkzeug des Ziels (restic oder borg) als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. Qatlas Host führt das Backup nicht selbst aus. Vor jedem Backup führen zwei Schritte Qatlas Host aus, als root außerhalb der Sandbox: Einer lässt jeden Deploy-Dienst die Datenbanken seiner Stacks sichern, während sie laufen, im jeweiligen Datenbank-Container mit den Zugangsdaten aus dessen eigener Umgebung, und legt den letzten Dump je Datenbank im Zustandsordner des Dienstes ab, den das Backup sichert, der andere schreibt host.json, eine Beschreibung des Hosts ohne Geheimnis. Ein Stack mit kurzem Stopp wird für einen Moment angehalten, um seine Daten zu kopieren. Ein gescheiterter Schritt hält das Backup nicht auf. Mit der Taste dieser Seite schaltest du es wieder aus.",
 	},
 	textAskBkOff: {
 		"Switch off the regular backup (target %s)?",
 		"Das regelmäßige Backup (Ziel %s) ausschalten?",
 	},
 	textWhatBkOff: {
-		"The timer and the service are removed. A backup that is running still ends. The target, its repository and its snapshots stay, and so do the settings; switch it on again at any time.",
+		"The timer and the service are removed. A backup that is running still ends. The target, its repository and its snapshots stay, and so do the settings. Switch it on again at any time.",
 		"Timer und Dienst werden entfernt. Ein laufendes Backup endet noch. Ziel, Repository und Stände bleiben, ebenso die Einstellungen. Du kannst es jederzeit wieder einschalten.",
 	},
 	textAskBkNow: {
@@ -210,7 +203,7 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Jetzt ein Backup an das Ziel %s starten, außer der Reihe?",
 	},
 	textWhatBkNow: {
-		"The system starts the backup unit in the background. It waits for its turn among the heavy tasks of the host, so it may begin later. It adds a snapshot and removes the snapshots beyond the retention. Its result shows on this page once it has ended; reload the page to read it again.",
+		"The system starts the backup unit in the background. It waits for its turn among the heavy tasks of the host, so it may begin later. It adds a snapshot and removes the snapshots beyond the retention. Its result shows on this page once it has ended. Reload the page to read it again.",
 		"Das System startet die Backup-Unit im Hintergrund. Sie wartet auf ihren Platz unter den schweren Aufgaben des Hosts und beginnt womöglich später. Sie legt einen Stand an und entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis erscheint hier nach dem Ende, lade die Seite neu, um es zu lesen.",
 	},
 }

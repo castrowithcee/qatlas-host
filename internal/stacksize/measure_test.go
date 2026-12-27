@@ -202,9 +202,9 @@ func TestSwitchedOffBackupsExpectNone(t *testing.T) {
 }
 
 func TestFreeBytesUsesTheNearestExistingFolder(t *testing.T) {
-	n, err := freeBytes(filepath.Join(t.TempDir(), "not", "yet", "there"))
+	n, err := FreeBytes(filepath.Join(t.TempDir(), "not", "yet", "there"))
 	if err != nil || n == 0 {
-		t.Fatalf("freeBytes = %d, %v", n, err)
+		t.Fatalf("FreeBytes = %d, %v", n, err)
 	}
 }
 

@@ -85,7 +85,7 @@ func (m *Model) openChanges() tea.Cmd {
 	list, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColChange}}, Keys: listKeys(),
 		Search: kittui.SearchByKey, Wrap: true, Empty: textUsersEmpty}, m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	var items []kittui.ListItem
@@ -93,7 +93,7 @@ func (m *Model) openChanges() tea.Cmd {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(id), Cells: []string{m.text.Lookup(changeTexts[id])}})
 	}
 	if err := list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	list.SetFocused(true)
@@ -149,7 +149,7 @@ func (m *Model) pickChange(id string) tea.Cmd {
 		a.self = u.UID == m.humanUID()
 	case chgAdminOff:
 		if msg := m.selfGuard(u, textSelfAdmin, true); msg != "" {
-			m.warn(msg)
+			m.info(msg)
 			return nil
 		}
 		a.id, a.args, a.question = hostchange.ActionUserSetAdmin, append(a.args, "off"), t.Lookup(textAskAdminOff, u.Name)
@@ -209,7 +209,7 @@ func (m *Model) userGroupsForm(u hostadmin.User, add bool) *settingsForm {
 
 func (m *Model) userKeyRemoveForm(u hostadmin.User) *settingsForm {
 	if len(u.SSHKeys) == 0 {
-		m.warn(m.text.Lookup(textNoKeys, u.Name))
+		m.info(m.text.Lookup(textNoKeys, u.Name))
 		return nil
 	}
 	var choices []kittui.Choice

@@ -32,7 +32,7 @@ func (m *Model) askMergeRemote() tea.Cmd {
 		return nil
 	}
 	if !folderDiverged(f) {
-		m.warn(m.text.Lookup(textFollowNone, f.Path))
+		m.info(m.text.Lookup(textFollowNone, f.Path))
 		return nil
 	}
 	t, ctx := m.text, m.engineCtx(f.Engine)

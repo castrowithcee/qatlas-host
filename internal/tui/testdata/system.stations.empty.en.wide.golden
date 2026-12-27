@@ -1,11 +1,9 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  No control station is set up. A control station asks this host questions over SSH, either only to read or also to     
-  propose changes. Press n to invite one: this host makes a token that the other machine pastes to pair, or press p to  
-  pair this host with another one. The lines of stations are in /var/lib/qhost-control/.ssh/authorized_keys and         
-  /var/lib/qhost-control-propose/.ssh/authorized_keys, which only root can write.                                       
+ invite station • pair with a host • replace key • menu • reload • quit • back                           actions • help 
+  No control station is set up. n invites one, and p pairs this host with another one.                                  
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n invite station ] [ p pair with a host ] [ u replace key ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]             
-[ k actions ]                                                                                                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

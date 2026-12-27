@@ -10,8 +10,8 @@ import (
 )
 
 const (
-	saveButton    = "[ F2 save ]"
-	discardButton = "[ esc discard ]"
+	saveButton    = "[ save ]"
+	discardButton = "[ discard ]"
 )
 
 func newFormMouseModel(t *testing.T, to ...string) *Model {
@@ -41,7 +41,7 @@ func TestAClickOnSaveActsLikeEnterOnSave(t *testing.T) {
 	m = newFormMouseModel(t, secretFormKeysFromStart()...)
 	clickOn(t, m, saveButton)
 	if m.modal == nil {
-		t.Fatal("a click on save did not ask for the confirmation F2 asks for")
+		t.Fatal("a click on save did not ask for the confirmation ctrl+s asks for")
 	}
 }
 
@@ -130,7 +130,7 @@ func TestNoClickActsWhileAKeyIsCaptured(t *testing.T) {
 		t.Fatalf("input = %v", key.Input())
 	}
 	m.render()
-	clickOn(t, m, discardButton)
+	clickOn(t, m, "discard")
 	if !formOpen(m) {
 		t.Fatal("a click acted while a key was captured")
 	}
@@ -157,13 +157,13 @@ func TestAClickInTheValueListOfTheModeShowsInTheConfirmation(t *testing.T) {
 	clickOn(t, m, "manual")
 	m.render()
 	clickOn(t, m, "automatic")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	wantRiskyModeChange(t, m)
 }
 
 // areaEntries are the three ways to show another area that are not a key press.
 var areaEntries = map[string]func(t *testing.T, m *Model){
-	"click":   func(t *testing.T, m *Model) { clickOn(t, m, "Host") },
+	"click":   func(t *testing.T, m *Model) { clickOn(t, m, "◎ Host") },
 	"overlay": func(_ *testing.T, m *Model) { drain(m, m.choose(kittui.PathChoice{Area: areaHost})) },
 	"command": func(_ *testing.T, m *Model) { drain(m, m.commandDone(kittui.Command{Area: areaHost}, true)) },
 }
@@ -231,7 +231,7 @@ func TestATabClickFromAFocusedTextFieldOfTheUpdateRulesKeepsItsValue(t *testing.
 	m := newFormMouseModel(t, toObserve...)
 	form := m.set.form
 	values := form.form.Values()
-	clickOn(t, m, "Host")
+	clickOn(t, m, "◎ Host")
 	if m.modal != nil || m.area != areaSystem || formOpen(m) || !equalValues(values, form.form.Values()) {
 		t.Fatalf("modal %v, area = %s, form open %v, observe = %q", m.modal != nil, m.area, formOpen(m), form.form.Values()["observe"].Text)
 	}
@@ -239,7 +239,7 @@ func TestATabClickFromAFocusedTextFieldOfTheUpdateRulesKeepsItsValue(t *testing.
 	m = newFormMouseModel(t, seq(toObserve, keys("backspace"))...)
 	form = m.set.form
 	values = form.form.Values()
-	clickOn(t, m, "Host")
+	clickOn(t, m, "◎ Host")
 	m.render()
 	if m.modal == nil || m.area != areaDetail || !equalValues(values, form.form.Values()) {
 		t.Fatalf("a changed form was not asked about, or the click reached the field: observe = %q", form.form.Values()["observe"].Text)

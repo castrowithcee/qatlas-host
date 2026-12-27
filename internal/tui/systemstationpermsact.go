@@ -45,9 +45,9 @@ func (m *Model) warnNotAllowable() {
 	}
 	switch id, _ := v.list.Selected(); {
 	case id == accessRow:
-		m.warn(m.text.Lookup(textPermAccessWhy))
+		m.info(m.text.Lookup(textPermAccessWhy))
 	case v.role != control.StationRolePropose:
-		m.warn(m.text.Lookup(textPermRoleRead))
+		m.info(m.text.Lookup(textPermRoleRead))
 	}
 }
 

@@ -4,10 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"time"
-
-	"github.com/spf13/cobra"
 
 	"github.com/castrowithcee/qatlas-kit/output"
 
@@ -113,10 +110,7 @@ func importDNS(ctx context.Context, p stackimport.Preview) []netshow.NameCheck {
 type foundOnHost struct{ serviceFoundSource }
 
 func importFoundSource(ctx context.Context) routefound.Source {
-	c := &cobra.Command{}
-	c.SetContext(ctx)
-	c.SetErr(io.Discard)
-	return foundOnHost{serviceFoundSource{c, &notRunning{}}}
+	return foundOnHost{serviceFoundSource{quietCommand(ctx), &notRunning{}}}
 }
 
 func (foundOnHost) Stacks(ctx context.Context) ([]control.StacksResult, error) {

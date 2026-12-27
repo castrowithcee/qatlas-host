@@ -1,7 +1,8 @@
-◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
-  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
+  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets  (Regular backup)  Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
+ switch on • import file • menu • reload • quit • back           actions • help 
 ╭─ Regular backup ────────────────────────────────────────────── switched off ─╮
 │ Target: none chosen yet                                                      │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                       │
@@ -11,14 +12,13 @@
 │ /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,    │
 │ /var/lib/qhost-control-propose/.ssh/authorized_keys. It also saves a         │
 │ description of the host (host.json: system, hardware, software, accounts,    │
-│ network and the setup of qhost, never a secret) and the list of installed    │
-│ packages. Of /usr/local it leaves out the files of qhost.                    │
+│ network and the setup of Qatlas Host, never a secret) and the list of        │
+│ installed packages. Of /usr/local it leaves out the files of Qatlas Host.    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
+  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at
   No snapshot listed yet. The list fills after a run.                           
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ E switch on ] [ I import file ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] 
-[ k actions ]                                                         ↑/↓ choose

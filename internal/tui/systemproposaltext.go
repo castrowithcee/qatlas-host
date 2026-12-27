@@ -41,7 +41,7 @@ func proposalHostEnglish() map[kittui.TextID]string {
 		textColProposal:   "proposal",
 
 		textHostPropReading:   "Reading the proposals of the host service...",
-		textHostPropEmpty:     "No proposals for the host. Administrators and agents submit them with 'qhost proposal submit', and control stations send them.",
+		textHostPropEmpty:     "No proposals for the host yet. Proposals from agents, users and control stations appear here.",
 		textHostPropNoChannel: "The proposals cannot be read here: the interface does not reach the host service.",
 		textHostPropFailed:    "The proposals cannot be read: %s",
 		textHostPropStale:     "The host or a proposal changed since the list was read. Press {reload} to read it again.",
@@ -56,7 +56,7 @@ func proposalHostEnglish() map[kittui.TextID]string {
 		textHostPropPassword:     "The initial password is never part of the proposal: you enter it when you approve.",
 
 		textRiskSetDocker: "The Docker right means full control over this host.",
-		textRiskEnable:    "Enabling gives this administrator access to qhost, which controls the host.",
+		textRiskEnable:    "Enabling gives this administrator access to Qatlas Host, which controls the host.",
 
 		textTitleHostPropPassword: "Initial password",
 		textAskHostProposal:       "Apply proposal %s to the host: %s",
@@ -74,7 +74,7 @@ func proposalHostGerman() map[kittui.TextID]string {
 		textColProposal:   "Vorschlag",
 
 		textHostPropReading:   "Die Vorschläge des Host-Dienstes werden gelesen...",
-		textHostPropEmpty:     "Keine Vorschläge für den Host. Administratoren und Agenten reichen sie mit „qhost proposal submit“ ein, und Leitstellen senden sie.",
+		textHostPropEmpty:     "Noch keine Vorschläge für den Host. Hier erscheinen die Vorschläge von Agenten, Benutzern und Leitstellen.",
 		textHostPropNoChannel: "Die Vorschläge lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
 		textHostPropFailed:    "Die Vorschläge lassen sich nicht lesen: %s",
 		textHostPropStale:     "Der Host oder ein Vorschlag hat sich geändert, seit die Liste gelesen wurde. Drücke {reload}, um sie neu zu lesen.",
@@ -89,7 +89,7 @@ func proposalHostGerman() map[kittui.TextID]string {
 		textHostPropPassword:     "Das Startpasswort ist nie Teil des Vorschlags: Du gibst es bei der Freigabe ein.",
 
 		textRiskSetDocker: "Das Docker-Recht bedeutet volle Kontrolle über diesen Host.",
-		textRiskEnable:    "Das Freischalten gibt diesem Administrator Zugang zu qhost, das den Host steuert.",
+		textRiskEnable:    "Das Freischalten gibt diesem Administrator Zugang zu Qatlas Host, das den Host steuert.",
 
 		textTitleHostPropPassword: "Startpasswort",
 		textAskHostProposal:       "Vorschlag %s auf den Host anwenden: %s",

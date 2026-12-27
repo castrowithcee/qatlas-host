@@ -47,10 +47,10 @@ const PermissionKeySource = "Take the fingerprint from the control station itsel
 	"'qhost control allowed' there. Do not take it from 'qhost control list' on this host, which shows only the key this host holds now."
 
 func registerPermissionActions(r *Registry) error {
-	if err := r.Register(Definition{ID: ActionPermissionAdd, Plan: planPermissionAdd, Inverse: inverseFileWrite}); err != nil {
+	if err := r.Register(Definition{ID: ActionPermissionAdd, Plan: planPermissionAdd, Inverse: inverseFileWrite, CutOff: cutOff(cutOffFile)}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionPermissionRemove, Plan: planPermissionRemove, Inverse: inverseFileWrite})
+	return r.Register(Definition{ID: ActionPermissionRemove, Plan: planPermissionRemove, Inverse: inverseFileWrite, CutOff: cutOff(cutOffFile)})
 }
 
 // readPermissions returns the permissions of the file, or refuses the change when the file cannot be used.
@@ -64,19 +64,36 @@ func readPermissions() ([]stationperms.Permission, error) {
 
 // editPermissions changes the file and drops what is left of invitations that ended unused along with it, unless the key
 // file cannot be read: that must keep nobody from taking a permission away.
-func editPermissions(edit func([]stationperms.Permission) []stationperms.Permission) error {
+func editPermissions(edit permissionEdit) error {
+	return stationperms.Change(permissionsFile, uint32(stationKeysOwner), edit.andDropEnded())
+}
+
+type permissionEdit func([]stationperms.Permission) []stationperms.Permission
+
+func (edit permissionEdit) andDropEnded() permissionEdit {
 	keys, err := captureFileOrMissingFolder(stationKeysFiles[StationRolePropose])
-	return stationperms.Change(permissionsFile, uint32(stationKeysOwner), func(list []stationperms.Permission) []stationperms.Permission {
+	return func(list []stationperms.Permission) []stationperms.Permission {
 		if list = edit(list); err == nil {
 			list = dropEnded(list, keys.Content)
 		}
 		return list
-	})
+	}
+}
+
+// withPermission adds p in the place of one for the same group, withoutPermission takes that one away.
+func withPermission(p stationperms.Permission) permissionEdit {
+	return func(list []stationperms.Permission) []stationperms.Permission {
+		return append(slices.DeleteFunc(list, p.Same), p)
+	}
+}
+
+func withoutPermission(p stationperms.Permission) permissionEdit {
+	return func(list []stationperms.Permission) []stationperms.Permission { return slices.DeleteFunc(list, p.Same) }
 }
 
 // editUsablePermissions is editPermissions for a step that must not fail over a file that cannot be used: such a file
 // allows nothing and stays as it is.
-func editUsablePermissions(edit func([]stationperms.Permission) []stationperms.Permission) error {
+func editUsablePermissions(edit permissionEdit) error {
 	list, err := stationperms.Read(permissionsFile, uint32(stationKeysOwner))
 	if err != nil || len(list) == 0 {
 		return nil
@@ -199,7 +216,7 @@ func planPermissionAdd(args []string, _ []byte) (Plan, error) {
 			}
 			return nil
 		},
-		func(list []stationperms.Permission) bool { return slices.Contains(list, want) }), nil
+		withPermission(want), func(list []stationperms.Permission) bool { return slices.Contains(list, want) }), nil
 }
 
 func planPermissionRemove(args []string, _ []byte) (Plan, error) {
@@ -216,17 +233,17 @@ func planPermissionRemove(args []string, _ []byte) (Plan, error) {
 			}
 			return nil
 		},
-		func(list []stationperms.Permission) bool { return !slices.ContainsFunc(list, gone.Same) }), nil
+		withoutPermission(gone), func(list []stationperms.Permission) bool { return !slices.ContainsFunc(list, gone.Same) }), nil
 }
 
-// permissionPlan is the plan of one step on the file of the permissions: refuse sees the permissions before it, stands
-// tells whether those after it are the wanted ones. The undo is the one of file.write, as for the key files.
-func permissionPlan(id string, step Command, sentence string, refuse func([]stationperms.Permission) error, stands func([]stationperms.Permission) bool) Plan {
+// permissionPlan is the plan of one step on the file of the permissions: refuse sees the permissions before it, edit
+// is what the step does to them and stands tells whether those after it are the wanted ones. The undo is the one of file.write, as for the key files.
+func permissionPlan(id string, step Command, sentence string, refuse func([]stationperms.Permission) error, edit permissionEdit, stands func([]stationperms.Permission) bool) Plan {
 	var state fileState
 	return Plan{
 		Sentence: sentence + " Undo takes the change back while the file " + permissionsFile + " is unchanged since.",
 		Commands: []Command{step},
-		Capture: func(context.Context) (json.RawMessage, error) {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			list, err := readPermissions()
 			if err != nil {
 				return nil, err
@@ -237,6 +254,11 @@ func permissionPlan(id string, step Command, sentence string, refuse func([]stat
 			if state, err = captureFile(permissionsFile); err != nil {
 				return nil, err
 			}
+			content, err := stationperms.Content(permissionsFile, edit.andDropEnded()(slices.Clone(list)))
+			if err != nil {
+				return nil, err
+			}
+			state.writes(ctx, content)
 			return json.Marshal(state)
 		},
 		Seal: func(context.Context) (json.RawMessage, error) {
@@ -283,19 +305,14 @@ func runPermissionAdd(args []string) error {
 	if err := checkPermissionKey(p); err != nil {
 		return err
 	}
-	return editPermissions(func(list []stationperms.Permission) []stationperms.Permission {
-		return append(slices.DeleteFunc(list, p.Same), p)
-	})
+	return editPermissions(withPermission(p))
 }
 
 func runPermissionRemove(args []string) error {
 	if len(args) != 2 {
 		return fmt.Errorf("built-in step %s has the wrong arguments", stepPermissionRemove)
 	}
-	gone := stationperms.Permission{Station: args[0], Group: args[1]}
-	return editPermissions(func(list []stationperms.Permission) []stationperms.Permission {
-		return slices.DeleteFunc(list, gone.Same)
-	})
+	return editPermissions(withoutPermission(stationperms.Permission{Station: args[0], Group: args[1]}))
 }
 
 // runPermissionsClear must not keep a station from being removed.

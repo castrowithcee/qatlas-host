@@ -116,7 +116,7 @@ func TestInboxMergesEveryServiceAndGoesOnAfterADecision(t *testing.T) {
 	}
 	contains(t, m, "Proposals (4)", "Deployment (rootless:alice)", "Deployment (system)", "Host")
 
-	send(m, "enter", "x", "f2", "y")
+	send(m, "enter", "x", "ctrl+s", "y")
 	if want := []string{"reject p-0001 @" + inboxAlice}; !slices.Equal(b.decisions, want) {
 		t.Fatalf("decisions %v, want %v", b.decisions, want)
 	}
@@ -129,13 +129,13 @@ func TestInboxMergesEveryServiceAndGoesOnAfterADecision(t *testing.T) {
 func TestInboxRefusesAProposalThatChangedAfterTheJump(t *testing.T) {
 	b := newInboxBackend()
 	m := inboxModel(t, b, &fakeHostProposals{})
-	send(m, "enter", "x", "f2", "y")
+	send(m, "enter", "x", "ctrl+s", "y")
 	if !m.pv.open || m.pv.src != control.EngineSystem || m.pv.info.Fingerprint != "fp-systemp-0001" {
 		t.Fatalf("the next proposal did not open: %+v", m.pv.info)
 	}
 	b.changed = true
 	send(m, "y", "y")
-	contains(t, m, "changed since it was shown; nothing was applied")
+	contains(t, m, "changed since it was shown, so nothing was applied")
 	if len(b.proposalApproves) != 0 || len(b.hostWindows)+len(b.windows) != 0 {
 		t.Fatalf("approved %v although it changed", b.proposalApproves)
 	}
@@ -145,7 +145,7 @@ func TestInboxClosesAfterTheLastProposal(t *testing.T) {
 	b := newInboxBackend()
 	b.list = b.list[:1]
 	m := inboxModel(t, b, &fakeHostProposals{})
-	send(m, "enter", "x", "f2", "y")
+	send(m, "enter", "x", "ctrl+s", "y")
 	if m.pv.open || m.modal != nil {
 		t.Fatalf("something is still open:\n%s", m.render())
 	}
@@ -195,11 +195,11 @@ func TestProposalsOfAnAreaGoOnAfterADecision(t *testing.T) {
 	t.Run("deployment", func(t *testing.T) {
 		b := newInboxBackend()
 		m := inboxModel(t, b, &fakeHostProposals{})
-		send(m, "go:proposals", "enter", "x", "f2", "y")
+		send(m, "go:proposals", "enter", "x", "ctrl+s", "y")
 		if len(b.decisions) != 1 || !m.pv.open || "reject p-0001 @"+m.pv.src == b.decisions[0] || m.pv.info.State != control.ProposalOpen {
 			t.Fatalf("the next proposal did not open:\n%s", m.render())
 		}
-		send(m, "x", "f2", "y")
+		send(m, "x", "ctrl+s", "y")
 		if m.pv.open {
 			t.Fatalf("the view stays after the last one:\n%s", m.render())
 		}
@@ -282,16 +282,17 @@ func TestInboxKeepsTheProposalsOfAHiddenDeployment(t *testing.T) {
 	b := newInboxBackend()
 	m := inboxModel(t, b, &fakeHostProposals{})
 	m.deploy, m.choice = &fakeDeploy{hidden: true}, AreaInfo{On: false, Chosen: true}
-	m.prop.noted, m.notice = false, ""
+	m.prop.noted = false
+	m.msgs.Drop()
 	m.noteProposals()
-	if !strings.Contains(m.notice, "2 open proposals") {
-		t.Fatalf("notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "2 open proposals") {
+		t.Fatalf("notice %q", toldNotice(m))
 	}
 	send(m, "go:overview", "go:inbox")
 	contains(t, m, "Proposals (2)")
 	send(m, "f", "enter")
 	contains(t, m, "Deployment")
-	send(m, "esc", "esc", "enter", "x", "f2", "y")
+	send(m, "esc", "esc", "enter", "x", "ctrl+s", "y")
 	if want := []string{"reject p-0001 @" + inboxAlice}; !slices.Equal(b.decisions, want) {
 		t.Fatalf("decisions %v, want %v\n%s", b.decisions, want, m.render())
 	}
@@ -316,7 +317,7 @@ func TestGoldenInbox(t *testing.T) {
 					}
 					m := inboxModelIn(t, lang, b, demoHostProposals(t), dim[0], dim[1])
 					// The start notice was made before the host service was wired in; it has its own goldens.
-					m.notice = ""
+					m.msgs.Drop()
 					screen := m.render()
 					checkScreen(t, screen, dim[0], dim[1])
 					checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")

@@ -62,7 +62,7 @@ func stacksOf(a engineAnswer) []hostrestore.StackHere {
 		if s.Removed || !control.Primary(a.status.Engine.Stacks, i) {
 			continue
 		}
-		out = append(out, hostrestore.StackHere{Engine: a.engine(), Name: s.Name, Waits: s.Stopped != nil || s.Deployed == ""})
+		out = append(out, hostrestore.StackHere{Engine: a.engine(), Name: s.Name, Waits: s.Stopped != nil || s.StoppedOutside.AsAWhole() || s.Deployed == ""})
 	}
 	return out
 }

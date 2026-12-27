@@ -29,6 +29,7 @@ type projectRemover interface {
 	networkRemover
 	ProjectParts(ctx context.Context, project, dir string, log compose.Logger) (compose.ProjectParts, error)
 	ExternalNames(ctx context.Context, st stacks.Stack, log compose.Logger) (volumes, networks []string, err error)
+	ForgetLabels(ctx context.Context, st stacks.Stack, log compose.Logger) error
 	HasProxyNetwork(ctx context.Context, stack string, log compose.Logger) (bool, error)
 	RemoveContainers(ctx context.Context, ids []string, log compose.Logger) error
 	RemoveVolumes(ctx context.Context, names []string, log compose.Logger) error
@@ -105,7 +106,7 @@ func (s *removeService) handlePlan(ctx context.Context, raw json.RawMessage) (an
 		return nil, s.answer(a.Stack, err)
 	}
 	if snap, err := p.t.src.eng.Snapshot(); err == nil && snap.Active[a.Stack] != "" {
-		p.Blocked = append(p.Blocked, "a run or other work on the stack is under way; remove it when that has ended")
+		p.Blocked = append(p.Blocked, "a run or other work on the stack is under way. Remove it when that has ended")
 	}
 	out := p.StackRemovePlan
 	out.Entries, out.EntriesMore = capList(out.Entries)
@@ -252,7 +253,7 @@ func listedTarget(ref stackRef) (removeTarget, error) {
 // goneTarget takes a stack the engine only remembers. Its folder goes too unless another stack has it now or it
 // was the root of the source, where nobody can tell any more what was the stack's.
 func goneTarget(src *source, name string, state engine.StackState) (removeTarget, error) {
-	list, err := stacks.Load(src.conf.Path)
+	list, err := src.load()
 	if err != nil {
 		return removeTarget{}, control.NewError(control.CodeUnreadable, "the stack folder cannot be read, so it is not certain whether the stack is gone; nothing was removed")
 	}

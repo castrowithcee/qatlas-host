@@ -14,7 +14,9 @@ var notifyEvents = []struct {
 	{control.NotifyEventSucceeded, textEventSucceeded}, {control.NotifyEventFailed, textEventFailed},
 	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
 	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
-	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
+	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventStoppedOutside, textEventStoppedOutside},
+	{control.NotifyEventStacksHeld, textEventStacksHeld},
+	{control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
 	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
 	{control.NotifyEventCheckFailed, textEventCheckFailed}, {control.NotifyEventResourceLimitNear, textEventLimitNear},
@@ -32,4 +34,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventResourceResolved, textEventResourceResolved},
 	{control.NotifyEventSecurityAlert, textEventSecurityAlert}, {control.NotifyEventSecurityFinding, textEventSecurityFinding},
 	{control.NotifyEventStationAction, textEventStationAction},
+	{control.NotifyEventBreakInSuspicion, textEventBreakInSuspicion},
+	{control.NotifyEventAutostartAdded, textEventAutostartAdded}, {control.NotifyEventRootAccessAdded, textEventRootAccessAdded},
+	{control.NotifyEventProgramChanged, textEventProgramChanged},
 }

@@ -1,14 +1,14 @@
-◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT  ╔═ pin ════════════════════════════════════════════════════════╗        FINDINGS            
-      ──────────────────────║ ⚠ Pin demo-stack?                                            ║──────────────────          
-> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
-  [ ] mail-relay   3.1      ║ The maintenance window and update leave the image versions   ║        none                
-  [ ] old-tool     -        ║ of the stack as they are until you unpin it.                 ║        none                
-  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ [ yes, do it ]  [ enter cancel ]                             ║00      none                
-  [ ] wiki         1.41.0   ║ y yes, do it  n/esc/enter cancel                             ║        2 warnings          
-                            ╚══════════════════════════════════════════════════════════════╝                            
-[ ? help ] [ k actions ]                                                                                             1/6
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────╔═ pin ════════════════════════════════════════════════════ × ═╗────────────────────────────
+                            ║ ⚠ Pin demo-stack?                                            ║             actions • help 
+      STACK        CURRENT  ║                                                              ║        FINDINGS            
+      ──────────────────────║ The maintenance window and update leave the image versions   ║──────────────────          
+> [ ] demo-stack   1.4.2    ║ of the stack as they are until you unpin it.                 ║        1 warning           
+  [ ] mail-relay   3.1      ║                                                              ║        none                
+  [ ] old-tool     -        ║                                   > cancel <  [ yes, do it ] ║        none                
+  [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
+  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
+                                                                                                                        

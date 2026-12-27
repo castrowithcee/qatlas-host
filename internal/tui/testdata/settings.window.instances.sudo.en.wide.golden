@@ -1,24 +1,24 @@
-◆ qhost                                                                                               v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers Proposals | Credentials(Maintenance window)Notifications Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                                   
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals | Credentials(Maintenance window)Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Own window of rootless:alice                                                                                          
+                            ╔═ Set the own window ═════════════════════════════════════ × ═╗                            
+            ╭───────────────║ ⚠ Set the own window of rootless:alice?                      ║──────────────────────────╮ 
+  Days      │ mon,thu       ║                                                              ║                          │ 
+            ╰───────────────║ Only this instance changes. It follows the host window again ║──────────────────────────╯ 
+            ╔═══════════════║ only after it is reset.                                      ║══════════════════════════╗ 
+> Start     ║ 04:45_        ║ Start: 04:30 -> 04:45                                        ║                          ║ 
+            ╚═══════════════║ $ sudo qhost window set --start 04:45 --output json --engine ║══════════════════════════╝ 
+            HH:MM on the 24-║   rootless:alice                                             ║                            
+            ╭───────────────║                                                              ║──────────────────────────╮ 
+  Duration  │ 1h            ║                               > cancel <  [ yes, with sudo ] ║                          │ 
+            ╰───────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
+            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Time zone │ UTC                                                                                                     │ 
+            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
-            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Days      │ mon,thu       ╔═ Set the own window ═════════════════════════════════════════╗                           │
-            ╰───────────────║ ⚠ Set the own window of rootless:alice?                      ║───────────────────────────╯
-            ╔═══════════════║                                                              ║═══════════════════════════╗
-> Start     ║ 04:45_        ║ Only this instance changes. It follows the host window again ║                           ║
-            ╚═══════════════║ only after it is reset.                                      ║═══════════════════════════╝
-            HH:MM on the 24-║ Start: 04:30 -> 04:45                                        ║                            
-            ╭───────────────║ $ sudo qhost window set --start 04:45 --output json --engine ║───────────────────────────╮
-  Duration  │ 1h            ║   rootless:alice                                             ║                           │
-            ╰───────────────║                                                              ║───────────────────────────╯
-            ╭───────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╮
-  Time zone │ UTC           ║ y yes, with sudo  n/esc/enter cancel                         ║                           │
-            ╰───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+● not saved yet                                                                                    [ discard ]  [ save ]

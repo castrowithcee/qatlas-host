@@ -100,8 +100,8 @@ func TestFirewallPageGuidesTheFirewallForContainersUnderFirewalld(t *testing.T) 
 			[]string{"an: ein Container-Port ist nur erreichbar, wenn firewalld ihn öffnet"}, false},
 		{"inactive", `{"code":"containers-inactive"}`, []string{"set up, but not loaded since the start", "was not loaded at the start"},
 			[]string{"eingerichtet, aber seit dem Start nicht geladen", "beim Start nicht geladen"}, false},
-		{"foreign", "", []string{"a unit of that name is not from qhost", "that qhost did not write"},
-			[]string{"eine Unit dieses Namens stammt nicht von qhost", "nicht von qhost stammt"}, false},
+		{"foreign", "", []string{"a unit of that name is not from Qatlas Host", "that Qatlas Host did not write"},
+			[]string{"eine Unit dieses Namens stammt nicht von Qatlas Host", "nicht von Qatlas Host stammt"}, false},
 	} {
 		for lang, want := range map[i18n.Lang][]string{i18n.English: tc.en, i18n.German: tc.de} {
 			m, f, _ := firewallModel(t, lang, 0, firewalldContainersJSON(tc.state, "iptables", tc.items), "")

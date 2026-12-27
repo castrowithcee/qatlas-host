@@ -1,7 +1,8 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                             actions • help 
   ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy  
     them.” Approve proposal p-0004 and apply these changes to /srv/new-example? 
                                                                                 
@@ -21,4 +22,3 @@
     The folder is added to the systemd drop-in of the service, which restarts   
     once.                                                                       
                                                                                 
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]      ↑/↓ scroll

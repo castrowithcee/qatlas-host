@@ -1,24 +1,24 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                    
-        ╔═ Backup einspielen ══════════════════════════════════════════╗        
-  Modus ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║        
-  Zustan║   einspielen?                                                ║        
-  Befund║                                                              ║        
-        ║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║        
-╭─ Image║ dem Backup überschrieben. Danach wird der Stack wieder       ║───────╮
-│ APP_VE║ gestartet. Das lässt sich nicht rückgängig machen.           ║       │
-│   1.4.║ 10-23 03:10                                                  ║       │
-╰───────║ 11.0 MiB                                                     ║───────╯
-╭─ Conta║ $ sudo qhost stack backup restore --yes --output json --     ║───────╮
-│ Keine ║   demo-stack 20261023T031000Z-4567cdef                       ║       │
-╰───────║                                                              ║───────╯
-╭─ Chang║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╮
-│ APP_VE║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
-│   Quel╚══════════════════════════════════════════════════════════════╝       │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-[ ? Hilfe ] [ k Aktionen ]                                                 18/69
+        ╔═ Backup einspielen ══════════════════════════════════════ × ═╗• Hilfe 
+  demo-s║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║        
+        ║   einspielen?                                                ║        
+  Modus ║                                                              ║        
+  Zustan║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║        
+  Befund║ dem Backup überschrieben. Danach wird der Stack wieder       ║        
+        ║ gestartet. Das lässt sich nicht rückgängig machen.           ║        
+╭─ Image║ 10-23 03:10                                                  ║───────╮
+│ APP_VE║ 11.0 MiB                                                     ║       │
+│   1.4.║ $ sudo qhost stack backup restore --yes --output json --     ║       │
+╰───────║   demo-stack 20261023T031000Z-4567cdef                       ║───────╯
+╭─ Conta║                                                              ║───────╮
+│ Keine ║                              > abbrechen <  [!ja, mit sudo ] ║       │
+╰───────╚══════════════════════════════════════════════════════════════╝───────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
+│   Quelle example/app                                                         │
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/69

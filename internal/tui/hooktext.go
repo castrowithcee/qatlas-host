@@ -35,7 +35,7 @@ func hookEnglish() map[kittui.TextID]string {
 		textHookNotSetUp:  "not set up",
 		textHookRunning:   "running",
 		textHookStopped:   "not running",
-		textHookBody: "The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. " +
+		textHookBody: "The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host check a stack at once. " +
 			"A first setup listens only on this host, on %s, unless the address below says otherwise.",
 		textHookProblem:       "The configuration of the receiver cannot be read: %s",
 		textHookCount:         "Hooks: %d",
@@ -63,7 +63,7 @@ func hookGerman() map[kittui.TextID]string {
 		textHookNotSetUp:  "nicht eingerichtet",
 		textHookRunning:   "läuft",
 		textHookStopped:   "läuft nicht",
-		textHookBody: "Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse qhost sofort einen Stack " +
+		textHookBody: "Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse Qatlas Host sofort einen Stack " +
 			"prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf %s, wenn unten keine andere Adresse steht.",
 		textHookProblem:       "Die Konfiguration des Empfängers ist nicht lesbar: %s",
 		textHookCount:         "Hooks: %d",

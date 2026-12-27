@@ -41,6 +41,8 @@ type vaultState struct {
 	enter func(*kittui.Form) tea.Cmd
 	// keyShown says the recovery key is on the screen, which nothing shows again.
 	keyShown bool
+	// before are the messages that stood when the station was opened, which the lock keeps.
+	before map[string]bool
 }
 
 // The fields of the forms about the passphrase.
@@ -253,16 +255,17 @@ func (m *model) takeVault(msg vaultMsg) tea.Cmd {
 	}
 	m.form.Close()
 	if msg.station == nil {
-		m.message = &kittui.Message{Kind: kittui.MessageResult, Text: m.text.Lookup(textPassphraseChanged)}
+		m.say(kittui.MessageResult, m.text.Lookup(textPassphraseChanged))
 		return nil
 	}
 	m.phase, m.station, m.session, m.live, m.stop = phaseOpen, msg.station, msg.session, msg.live, msg.stop
 	m.area, m.zone = areaControl, kittui.ZoneRows
+	m.before = m.msgs.Known()
 	msg.station.Poll()
 	if msg.key != "" {
 		m.showRecoveryKey(msg.key)
 	}
-	return m.ctl.Read(false)
+	return tea.Batch(m.ctl.Read(false), m.ctl.ResumeMoves())
 }
 
 // vaultFailed names the reason of a failure at the form. A station that was made without its recovery key is there from
@@ -281,7 +284,7 @@ func (m *model) vaultFailed(msg vaultMsg) tea.Cmd {
 		m.phase = phaseLocked
 		m.form.Close()
 		m.failed(m.buildStart())
-		m.message = &kittui.Message{Kind: kittui.MessageError, Text: cause}
+		m.say(kittui.MessageError, cause)
 		return nil
 	}
 	msg.form.SetProblems([]kittui.FormProblem{{Field: field, Cause: cause, NextStep: m.text.Lookup(tuiparts.TextFormFix)}})
@@ -312,6 +315,8 @@ func (m *model) canLock() bool { return m.phase == phaseOpen && !m.keyShown }
 func (m *model) lock() tea.Cmd {
 	cmd := closing(m.station, m.stop)
 	clear(m.secret)
+	// Messages of the open station may name what its vault holds.
+	m.msgs.Forget(m.before)
 	m.vaultState = vaultState{phase: phaseLocked, gen: m.gen + 1}
 	m.ctl = controlview.New(shell{m, m.gen})
 	m.form, m.formOpen = nil, nil
@@ -320,7 +325,7 @@ func (m *model) lock() tea.Cmd {
 		return cmd
 	}
 	m.area, m.zone = areaControl, kittui.ZoneRows
-	m.message = &kittui.Message{Kind: kittui.MessageResult, Text: m.text.Lookup(textLocked)}
+	m.say(kittui.MessageResult, m.text.Lookup(textLocked))
 	return cmd
 }
 

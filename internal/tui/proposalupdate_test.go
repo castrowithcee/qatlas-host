@@ -38,7 +38,7 @@ func updVersionBackend(content string) *fakeBackend {
 func TestUpdateViewShowsMoveMajorWarningStepsAndNotes(t *testing.T) {
 	m := proposalOpen(t, updVersionBackend(updVersionContent("2.1.0", commitA)), false, updVersionRow)
 	contains(t, m, "update to a version", "stack: demo-stack", "variable: APP_VERSION", "move: 1.4.0 -> 2.1.0")
-	containsFlat(t, m, "above the ceiling of the stack", "qhost does not detect changes in how the app is built or configured",
+	containsFlat(t, m, "above the ceiling of the stack", "Qatlas Host does not detect changes in how the app is built or configured",
 		"Steps: the new version is pulled", "release notes: https://example.invalid/app/releases",
 		"why proposed: The new major version fixes the export we need.")
 }

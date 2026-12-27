@@ -1,24 +1,24 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ discard                                 actions • help 
   Add a stack folder                                    
                                                         
-         ╔═════════════════════════════════════════════╗
-> Folder ║ /srv/ex_                                    ║
-         ╚═════════════════════════════════════════════╝
+         ╔════════════════════════════════════════════╗ 
+> Folder ║ /srv/ex_                                   ║ 
+         ╚════════════════════════════════════════════╝ 
          > ● /srv/example/blog/                         
            ● /srv/example/wiki/                         
-         absolute path; it is only inspected, nothing   
+         absolute path. It is only inspected, nothing   
          changes before the questions                   
-         ╭─────────────────────────────────────────────╮
-  Stacks │ start                                     ▾ │
-         ╰─────────────────────────────────────────────╯
+         ╭────────────────────────────────────────────╮ 
+  Stacks │ start                                    ▾ │ 
+         ╰────────────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]  
+● not saved yet                    [ discard ]  [ save ]

@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
+  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ─────────────────────────────────────────────────────────────             
-  ▾ ■ Users (3)                                                                 
-      ada        1000   yes                 yes     unknown                     
-      be╔═ Change the host ════════════════════════════════════════════╗        
->     cl║ ⚠ Make cleo an administrator with access to qhost.           ║        
-  ▾ ■ Sy║                                                              ║        
-      ro║ Admin and Docker rights allow practically everything on this ║        
-      da║ host. Runs with sudo, goes into the journal and can be       ║        
-      no║ undone.                                                      ║        
-        ║ $ usermod -aG sudo,qhost cleo                                ║        
-╭─ cleo ║                                                              ║───────╮
-│ Home: ║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
-│ Primar║ y yes, with sudo  n/esc/enter cancel                         ║       │
-│ Furthe╚══════════════════════════════════════════════════════════════╝       │
+                                                                 actions • help 
+      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
+      ───────────────────────────────────────────────────────────────────       
+  ▾ ■ Us╔═ Change the host ════════════════════════════════════════ × ═╗        
+      ad║ ⚠ Make cleo an administrator with access to Qatlas Host.     ║        
+      be║                                                              ║        
+>     cl║ Admin and Docker rights allow practically everything on this ║        
+  ▾ ■ Sy║ host. Runs with sudo, goes into the journal and can be       ║        
+      ro║ undone.                                                      ║        
+      da║ $ usermod -aG sudo,qhost cleo                                ║        
+      no║                                                              ║        
+        ║                               > cancel <  [ yes, with sudo ] ║        
+╭─ cleo ╚══════════════════════════════════════════════════════════════╝───────╮
+│ Home: /home/cleo                                                             │
+│ Primary group: cleo                                                          │
+│ Further groups: media                                                        │
 │ Access: no administrator                                                     │
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                     3/6

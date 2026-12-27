@@ -1,7 +1,8 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ cancel • continue                       actions • help 
   ⚠ Clone a repository into /srv/new-example?           
                                                         
   Next the SSH address is asked and the host key shown. 
@@ -10,7 +11,7 @@
     folder: /srv/new-example                            
     case: clone (the folder is missing or empty and gets
     a clone of a repository)                            
-    the folder is missing; the nearest existing folder  
+    the folder is missing. The nearest existing folder  
     is /srv                                             
     owner: root, group: root, mode: 0755                
     the service can write it: no                        
@@ -19,6 +20,5 @@
   Changes after yes                                     
     The folder is created with owner root:root and mode 
     0755.                                               
-    The host key is stored and the repository is cloned 
-[ y continue ] [ n/esc/enter cancel ] [ ? help ]        
-[ k actions ]                          ↑/↓ scroll  18/23
+────────────────────────────────────────────────────────
+                                                   17/23

@@ -284,7 +284,7 @@ func TestProxyStackMakesTheNetworkOfEachStackItsComposeFilesJoin(t *testing.T) {
 		switch {
 		case slices.Equal(c.Args[:2], []string{"network", "ls"}):
 			for n := range have {
-				if slices.Contains(c.Args, "name=^"+n+"$") {
+				if slices.Contains(c.Args, "name=^"+n+"$") || slices.Contains(c.Args, "name=^qhost-proxy-") {
 					return Result{Output: []byte(n + "\n")}, nil
 				}
 			}

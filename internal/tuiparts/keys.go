@@ -2,6 +2,7 @@ package tuiparts
 
 import (
 	"fmt"
+	"slices"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
@@ -26,6 +27,13 @@ const (
 	ActStackUpdate  kittui.ActionID = "stackupdate"
 	ActDeploy       kittui.ActionID = "deploy"
 	ActStackRestart kittui.ActionID = "stackrestart"
+	ActRemoveAll    kittui.ActionID = "messages.removeall"
+)
+
+// MessagesPage is the page of the key table of the window of the messages, and MessagesScreen its screen in the help.
+const (
+	MessagesPage   = "window/messages"
+	MessagesScreen = "messages"
 )
 
 // Act is an own action of the key table.
@@ -52,6 +60,7 @@ func CommonActions() []kittui.Action {
 		Std(kittui.ActionForceQuit, kittui.TextKeyQuit),
 		Std(kittui.ActionQuit, kittui.TextKeyQuit),
 		Std(kittui.ActionReload, kittui.TextKeyReload),
+		kittui.InboxAction(kittui.LevelLetter, "!"),
 		Act(ActUp, kittui.LevelMove, kittui.TextKeyUp, "up"),
 		Act(ActDown, kittui.LevelMove, kittui.TextKeyDown, "down"),
 		Act(ActLeft, kittui.LevelMove, kittui.TextKeyLeft, "left"),
@@ -71,11 +80,37 @@ func ListKeys() kittui.ListKeys {
 		Last: ActLast, Left: ActLeft, Right: ActRight, Enter: ActEnter, Search: kittui.ActionSearch, Back: kittui.ActionBack}
 }
 
+// InboxKeys are the keys of the window of the messages.
+func InboxKeys() kittui.InboxKeys {
+	return kittui.InboxKeys{Back: kittui.ActionBack, Up: ActUp, Down: ActDown, Enter: ActEnter, Remove: kittui.ActionDelete,
+		RemoveAll: ActRemoveAll, PageUp: ActPageUp, PageDown: ActPageDown, First: ActFirst, Last: ActLast}
+}
+
+// RemoveAllAction is the key of the window of the messages that takes every one out; it acts on MessagesPage only.
+func RemoveAllAction() kittui.Action {
+	return Act(ActRemoveAll, kittui.LevelLetter, kittui.TextInboxRemoveAll, "A")
+}
+
 // HelpKeys are the keys of the help.
 func HelpKeys() kittui.HelpKeys {
 	return kittui.HelpKeys{Left: ActLeft, Right: ActRight, Up: ActUp, Down: ActDown, PageUp: ActPageUp,
 		PageDown: ActPageDown, First: ActFirst, Last: ActLast, Back: kittui.ActionBack, Help: kittui.ActionHelp,
 		Outline: ActOutline, Enter: ActEnter, Search: kittui.ActionSearch}
+}
+
+// Bar are the main actions of a page as FrameSpec.Bar takes them, the most important first.
+func Bar(hints []kittui.Hint) []kittui.BarAction {
+	out := make([]kittui.BarAction, len(hints))
+	for i, h := range hints {
+		out[i] = kittui.BarAction{Action: h.Action, Label: h.Label}
+	}
+	return out
+}
+
+// OverviewKeys are the keys of the action overview.
+func OverviewKeys() kittui.ActionOverviewKeys {
+	return kittui.ActionOverviewKeys{Up: ActUp, Down: ActDown, PageUp: ActPageUp, PageDown: ActPageDown, First: ActFirst,
+		Last: ActLast, Enter: ActEnter, Search: kittui.ActionSearch, Back: kittui.ActionBack, Overview: kittui.ActionActions}
 }
 
 // FormKeys are the keys of a form.
@@ -93,8 +128,17 @@ func ScrollHints() []kittui.Hint {
 	}
 }
 
+// KeepBack makes the way back stay in an action bar that runs short and reports whether hints name it.
+func KeepBack(hints []kittui.Hint) bool {
+	i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == kittui.ActionBack })
+	if i >= 0 && hints[i].Kind == kittui.HintNormal {
+		hints[i].Kind, hints[i].Priority = kittui.HintAlways, 0
+	}
+	return i >= 0
+}
+
 // ListHints is the key line of a screen that is a list of rows rows: enter opens the marked one.
-func ListHints(list *kittui.List, rows int, enter kittui.TextID, common, nav []kittui.Hint) []kittui.Hint {
+func ListHints(list *kittui.List, rows int, enter kittui.TextID, common []kittui.Hint) []kittui.Hint {
 	if rows == 0 {
 		return common
 	}
@@ -111,7 +155,7 @@ func ListHints(list *kittui.List, rows int, enter kittui.TextID, common, nav []k
 	if list.Query() != "" {
 		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: TextFilterClear})
 	}
-	return append(append(hints, common...), nav...)
+	return append(hints, common...)
 }
 
 // ExplainID is the text of the sentence of an action.

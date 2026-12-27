@@ -33,7 +33,7 @@ func TestRevertUnitTransitionRenewsServicesOfOpenOrdersOnce(t *testing.T) {
 	const id = "20300102T030405.000000Z-abcdef"
 	o := revertOrders(root)
 	o.Exec = nopSystemctl{}
-	if err := o.Add(context.Background(), id, time.Date(2030, 1, 2, 4, 0, 0, 0, time.UTC)); err != nil {
+	if err := o.Add(context.Background(), id, time.Date(2030, 1, 2, 4, 0, 0, 0, time.UTC), true); err != nil {
 		t.Fatal(err)
 	}
 	service := filepath.Join(dir, "qhost-revert-"+id+".service")

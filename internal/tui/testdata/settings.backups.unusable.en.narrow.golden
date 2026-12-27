@@ -1,8 +1,9 @@
-◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+4 Monitoring Software Network[Deployment]Platform   
-  ‹+6 Maintenance window Notifications Webhooks(Backups)
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+  ‹+7 Notifications Webhooks(Backups)Limits             
 ────────────────────────────────────────────────────────
-╭─ Backups ────────────────────────── file not usable ─╮
+ menu • reload • quit • back             actions • help 
+╭─ Backups ────────────────────────────────────────────╮
 │ The backup switch of this host cannot be used: the   │
 │ host backup file cannot be used: /etc/qhost-         │
 │ deploy/backup.json is malformed. The file is left as │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ esc back ] [ m menu ] [ R reload ] [ q quit ]         
-[ ? help ] [ k actions ]                                
+                                                        

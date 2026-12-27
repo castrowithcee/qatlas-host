@@ -1,7 +1,8 @@
-◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
   Rückweg                                                                 p-0030
                                                                                 
   Begründung: The update of the demo app broke the login.                       
@@ -19,6 +20,5 @@
     Der Stack demo würde auf den Stand vor dem Update-Lauf r-0001 zurückgehen.  
     Diese Versionen würden gesetzt:                                             
        APP_VERSION: 2.0.0 -> 1.9.0                                              
-       DB_VERSION: 16.2 -> 16.1                                                 
-[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/22
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/22

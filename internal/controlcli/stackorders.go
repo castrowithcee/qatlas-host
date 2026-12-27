@@ -395,9 +395,21 @@ func listOrders(c *cobra.Command, program *cobracli.Program, b Backend, host str
 		if !o.Started.IsZero() {
 			started = clitext.Time(o.Started.In(time.UTC))
 		}
-		out.Rows = append(out.Rows, output.Row{"number": clitext.Text(format, o.Number), "engine": clitext.Text(format, engine),
+		// The arguments of an order for a profile end with the checksum of its text, which tells a person nothing.
+		if o.Action == control.ActionStationProfile && len(args) > 1 {
+			args = args[:1]
+		}
+		end := control.StationOrderResult{Reason: o.Reason, Profile: o.Profile}.Bounded()
+		row := output.Row{"number": clitext.Text(format, o.Number), "engine": clitext.Text(format, engine),
 			"action": clitext.Text(format, o.Action), "args": clitext.ListValue(format, clitextAll(format, args), " "),
-			"state": clitext.Text(format, o.State), "reason": clitext.Text(format, o.Reason), "started": started})
+			"state": clitext.Text(format, o.State), "reason": end.Reason, "started": started}
+		if p := end.Profile; p != nil {
+			row["aligned"], row["waiting"], row["open"], row["proposal"] = p.Aligned, p.Waiting, p.Open, p.Proposal
+			if len(out.Columns) == len(orderListColumns) {
+				out.Columns = append(slices.Clone(out.Columns), "aligned", "waiting", "open", "proposal")
+			}
+		}
+		out.Rows = append(out.Rows, row)
 	}
 	return output.Encode(c.OutOrStdout(), format, out)
 }

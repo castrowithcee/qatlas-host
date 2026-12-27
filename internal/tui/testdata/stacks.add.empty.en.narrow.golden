@@ -1,24 +1,24 @@
-◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Changes Runs Containers Proposals +5›          
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ clone a repo… • cancel • create empty • actions • help 
   ⚠ Create /srv/empty-example as an empty stack folder, 
     or clone a repository into it?                      
                                                         
-  Yes makes the changes listed below and sets no remote;
-  add one later on its row. The other answer asks for   
+  Yes makes the changes listed below and sets no remote.
+  Add one later on its row. The other answer asks for   
   the SSH address and shows the host key first. Nothing 
   changes before the last question.                     
                                                         
     folder: /srv/empty-example                          
-    case: empty (the folder is missing or empty; it     
+    case: empty (the folder is missing or empty, and it 
     becomes an empty stack folder without a remote or   
     gets a clone)                                       
-    the folder is missing; the nearest existing folder  
+    the folder is missing. The nearest existing folder  
     is /srv                                             
     owner: root, group: root, mode: 0755                
     the service can write it: no                        
     permissions are set: no                             
-                                                        
-[ y create empty ] [ w clone a repository ]             
-[ n/esc/enter cancel ] [ ? help ] [ k actions ]    18/29
+────────────────────────────────────────────────────────
+                                                   17/29

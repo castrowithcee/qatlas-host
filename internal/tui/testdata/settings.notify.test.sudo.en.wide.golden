@@ -1,24 +1,24 @@
-◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups              
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+  Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   This instance sends through its own channels below, not through those of the host.                                    
   NAME      TYPE     EVENTS              REPORT  TARGET                                                                 
   ────────────────────────────────────────────────────────────────────────────────────────                              
-> ops-hook  webhook  failed,rolled-back          -                                                                      
-  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test                              
-                            ╔═ Notifications ══════════════════════════════════════════════╗                            
-                            ║ ⚠ Send a test message through ops-hook?                      ║                            
+> ops-hook  webhook  failed,╔═ Notifications ══════════════════════════════════════════ × ═╗                            
+  ops-mail  smtp     all    ║ ⚠ Send a test message through ops-hook?                      ║                            
                             ║                                                              ║                            
                             ║ One short message is sent to the channel, without retries.   ║                            
                             ║ $ sudo qhost notify test --output json -- ops-hook           ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/2
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

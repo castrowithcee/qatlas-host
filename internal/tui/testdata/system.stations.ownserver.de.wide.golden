@@ -1,15 +1,12 @@
-◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  KENNUNG  ROLLE     FINGERA╔═ Host ändern ════════════════════════════════════════════════╗ LETZTER ZUGRIFF            
-  ──────────────────────────║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║────────────────────        
-> office   lesen     SHA256:║   gültig für 1h)?                                            ║ 2026-10-28 09:30:00        
-  lab      anfragen  SHA256:║                                                              ║ nie                        
-                            ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║                            
-                            ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║                            
-                            ║ Schlüssel und trägt dessen öffentlichen Teil in              ║                            
-                            ║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║                            
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht  [Host]  Sicher╔═ Host ändern ════════════════════════════════════════════ × ═╗  Einstellungen             
+   Benutzer   Gruppen   Ordn║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║)  Dienste                  
+────────────────────────────║   gültig für 1h)?                                            ║────────────────────────────
+                            ║                                                              ║           Aktionen • Hilfe 
+  KENNUNG  ROLLE     FINGERA║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║ LETZTER ZUGRIFF            
+  ──────────────────────────║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║────────────────────        
+> office   lesen     SHA256:║ Schlüssel und trägt dessen öffentlichen Teil in              ║ 2026-10-28 09:30:00        
+  lab      anfragen  SHA256:║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║ nie                        
                             ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║                            
                             ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║                            
                             ║ Token mit dem privaten Teil erscheint einmal auf dem         ║                            
@@ -18,6 +15,9 @@
                             ║ kann außerdem die Schlüssel der Backups dieses Hosts         ║                            
                             ║ verwahren, jeden so verschlüsselt, dass nur sie ihn liest.   ║                            
                             ║ Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.        ║                            
+                            ║ profiles: Ein Profil zuweisen und Updates, Rezepte und       ║                            
+                            ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,    ║                            
+                            ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.    ║                            
                             ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
                             ║ installieren und einstellen. Nie mit einem Geheimnis, kein   ║                            
                             ║ Port wird geöffnet.                                          ║                            
@@ -31,10 +31,10 @@
                             ║ Vorschlag.                                                   ║                            
                             ║ $ sudo qhost control invite --confirm --output json          ║                            
                             ║   --expires=1h --id=camp --role=propose                      ║                            
-                            ║   --own-server=recipes,services,stacks,updates               ║                            
+                            ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                             ║   --keep-backup-keys=true                                    ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/2
+                                                                                                                        
+                                                                                                                        

@@ -72,6 +72,8 @@ type plan struct {
 	engines []string
 	// to is the one-time target of an update of a single stack; nil for the version the rules allow.
 	to *updateTarget
+	// recreate lets a start create the containers anew when a network of theirs is gone.
+	recreate bool
 }
 
 // engineAt is the engine of the stack at index i.
@@ -109,8 +111,10 @@ type outcome struct {
 	notRun, notReady bool
 	// local marks a refusal for uncommitted changes of the folder of the stack.
 	local bool
-	lines []string
-	runs  []runRef
+	// recreates marks a start that needs plan.recreate.
+	recreates bool
+	lines     []string
+	runs      []runRef
 }
 
 // running is the sequence of calls under way; only one exists at a time.
@@ -164,14 +168,10 @@ func (m *Model) targets() (names, engines []string) {
 	return nil, nil
 }
 
-func (m *Model) warn(text string) {
-	m.notice = m.text.Lookup(kittui.TextWarning, text)
-}
-
 // beginAction asks for the confirmation of an action. Nothing reaches the service before the answer.
 func (m *Model) beginAction(kind actionKind) tea.Cmd {
 	if m.busy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	if !m.loaded {
@@ -182,7 +182,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		p.engines = m.engines()
 	} else {
 		if p.stacks, p.engines = m.targets(); len(p.stacks) == 0 {
-			m.warn(m.text.Lookup(textActionNoStack))
+			m.info(m.text.Lookup(textActionNoStack))
 			return nil
 		}
 	}
@@ -191,16 +191,20 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		// refuses the whole action rather than leaving a ticked stack out unseen.
 		for i, name := range p.stacks {
 			if !m.resumable(p.engineAt(i), name) {
-				m.warn(m.text.Lookup(textActionNotResumable, name))
+				m.info(m.text.Lookup(textActionNotResumable, name))
 				return nil
 			}
 		}
 	}
 	if kind == kindRestart {
 		// A stopped stack is started, not restarted; the whole action is refused like resume.
+		stopped := map[stackRef]bool{}
+		for _, r := range m.rows {
+			stopped[stackRef{r.engine, r.name}] = r.state == stateStopped || r.state == stateStoppedOutside
+		}
 		for i, name := range p.stacks {
-			if m.rowOf(p.engineAt(i), name).state == stateStopped {
-				m.warn(m.text.Lookup(textActionStopped, name))
+			if stopped[stackRef{p.engineAt(i), name}] {
+				m.info(m.text.Lookup(textActionStopped, name))
 				return nil
 			}
 		}
@@ -213,12 +217,8 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 
 // resumable reports whether the status shows a pause after a rollback or a halted repair for the stack.
 func (m *Model) resumable(engine, name string) bool {
-	for i, st := range m.snap.status.Engine.Stacks {
-		if st.Name == name && inEngine(st.Engine, engine) && primary(m.snap.status.Engine.Stacks, i) {
-			return st.Paused != nil || st.Repair != nil && st.Repair.Halted != nil
-		}
-	}
-	return false
+	st := m.statusOf(engine, name)
+	return st != nil && (st.Paused != nil || st.Repair != nil && st.Repair.Halted != nil)
 }
 
 func (m *Model) rowOf(engine, name string) stackRow {
@@ -269,100 +269,6 @@ func (m *Model) targetDetails(stacks []string) []string {
 	return details
 }
 
-// openPreview shows what an update would change and reads the changelog of the stacks that have an update.
-// The yes answer exists once every changelog is read or has failed.
-// A covered update reads no changelog, since the service asks GitHub for root only, and calls the service on yes.
-func (m *Model) openPreview(p plan, covered bool) tea.Cmd {
-	md := &modal{kind: modalPreview, screen: p.kind.screen(), plan: p, changelogs: map[string]*changelogEntry{}}
-	if covered {
-		md.yes = func() tea.Cmd { return m.start(p) }
-	}
-	m.modalGen++
-	md.gen = m.modalGen
-	var wanted []string
-	for i, name := range p.stacks {
-		if !covered && (p.to != nil || m.hasUpdate(p.engineAt(i), name)) {
-			md.changelogs[name] = &changelogEntry{}
-			wanted = append(wanted, name)
-		}
-	}
-	if !m.setPreviewDialog(md) {
-		return nil
-	}
-	m.modal = md
-	return m.readChangelog(md, wanted)
-}
-
-// hasUpdate reports whether the stored detection knows an update for the stack.
-func (m *Model) hasUpdate(engine, stack string) bool {
-	items, _ := m.versionItems(engine, stack)
-	return slices.ContainsFunc(items, func(it versionItem) bool { return it.status == "update" })
-}
-
-// setPreviewDialog builds the dialog of a preview: with the yes answer once the changelogs are in.
-func (m *Model) setPreviewDialog(md *modal) bool {
-	answers := []kittui.Answer{{Action: actNo, Label: textAnswerCancel}}
-	if md.changelogsRead() {
-		answers = []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
-	}
-	dialog, err := m.confirmDialog(md.plan, answers)
-	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-		return false
-	}
-	md.dialog = dialog
-	return true
-}
-
-func (md *modal) changelogsRead() bool {
-	for _, e := range md.changelogs {
-		if !e.done {
-			return false
-		}
-	}
-	return true
-}
-
-// readChangelog reads the changelog of the first of stacks; the next is read when it answers, so the service
-// is never asked for several at once.
-func (m *Model) readChangelog(md *modal, stacks []string) tea.Cmd {
-	if len(stacks) == 0 {
-		return nil
-	}
-	b, stack, gen := m.backend, stacks[0], md.gen
-	ctx := m.engineCtx(md.plan.engineOf(stack))
-	return func() tea.Msg {
-		res, err := b.Changelog(ctx, md.plan.changelogArgs(stack))
-		return previewMsg{gen: gen, stack: stack, res: res, err: err}
-	}
-}
-
-func (m *Model) applyPreview(msg previewMsg) tea.Cmd {
-	md := m.modal
-	if md == nil || md.kind != modalPreview || md.gen != msg.gen {
-		return nil
-	}
-	e, ok := md.changelogs[msg.stack]
-	if !ok || e.done {
-		return nil
-	}
-	if needsRoot(msg.err) {
-		// An older service reads the changelog for root only, and so does the update behind it: say so at once.
-		m.modal = nil
-		m.warn(m.serviceText(msg.err))
-		return nil
-	}
-	e.res, e.err, e.done = msg.res, msg.err, true
-	m.setPreviewDialog(md)
-	var rest []string
-	for _, name := range md.plan.stacks {
-		if c, ok := md.changelogs[name]; ok && !c.done {
-			rest = append(rest, name)
-		}
-	}
-	return m.readChangelog(md, rest)
-}
-
 // modalKey takes every key while a question or result is open. Only its answers act; ctrl+c still quits.
 func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 	md := m.modal
@@ -373,11 +279,11 @@ func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		return m.answer(answer)
 	}
-	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok {
+	if id, ok := m.pageKeys().Match(msg, md.dialog.Input()); ok {
 		if id == actForceQuit {
 			return m.quit()
 		}
-		if md.sheet() {
+		if md.sheet() && !md.pick(id) {
 			md.scroll(id)
 		}
 	}
@@ -502,7 +408,7 @@ func callService(ctx context.Context, b Backend, kind actionKind, stack string, 
 	case kindResume:
 		return b.Resume(ctx, stack)
 	case kindStart:
-		return b.StackStart(ctx, stack)
+		return b.StackStart(ctx, stack, p.recreate)
 	case kindStop:
 		return b.StackStop(ctx, stack)
 	case kindRestart:
@@ -554,7 +460,7 @@ func (m *Model) finish() tea.Cmd {
 	m.run = nil
 	m.ownEnded(r)
 	failed, notRun := 0, 0
-	var again []kittui.ItemID
+	left := map[string][]string{} // the engines of each stack that is not done, by name
 	for _, o := range r.outcomes {
 		if !o.failed && !o.notRun && !o.notReady {
 			continue
@@ -564,10 +470,12 @@ func (m *Model) finish() tea.Cmd {
 		} else {
 			failed++
 		}
-		for id, row := range m.rows {
-			if row.name == o.stack && inEngine(row.engine, o.engine) {
-				again = append(again, id)
-			}
+		left[o.stack] = append(left[o.stack], o.engine)
+	}
+	var again []kittui.ItemID
+	for id, row := range m.rows {
+		if slices.ContainsFunc(left[row.name], func(e string) bool { return inEngine(row.engine, e) }) {
+			again = append(again, id)
 		}
 	}
 	if r.plan.kind != kindCheckAll {
@@ -585,12 +493,12 @@ func (m *Model) finish() tea.Cmd {
 	if len(md.runs()) > 0 {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 	}
-	answers = m.offerChanges(md, answers)
+	answers = m.offerRecreate(md, m.offerChanges(md, answers))
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return m.reloadNow()
 	}
 	md.dialog = dialog
@@ -618,6 +526,7 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	if msg.err != nil {
 		o.failed = true
 		o.local = errorCode(msg.err) == control.CodeLocalChanges
+		o.recreates = errorCode(msg.err) == control.CodeStartRecreates
 		o.lines = []string{m.stackActionError(kind, msg.err)}
 		return o
 	}
@@ -658,14 +567,36 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	return o
 }
 
+// offerRecreate gives the summary of a start that a gone network refused the answer that creates the containers anew.
+func (m *Model) offerRecreate(md *modal, answers []kittui.Answer) []kittui.Answer {
+	i := slices.IndexFunc(md.outcomes, func(o outcome) bool { return o.recreates })
+	if i < 0 {
+		return answers
+	}
+	p := plan{kind: kindStart, stacks: []string{md.outcomes[i].stack}, engines: []string{md.outcomes[i].engine}, recreate: true}
+	md.yes = func() tea.Cmd {
+		if m.euid() != 0 {
+			m.askSudoPlan(p)
+			return nil
+		}
+		return m.start(p)
+	}
+	return append(answers, kittui.Answer{Action: actYes, Label: textAnswerRecreate})
+}
+
 // stackActionError names what went wrong with a start, stop or restart in plain words; other failures keep the
 // text of the service.
 func (m *Model) stackActionError(kind actionKind, err error) string {
+	if errorCode(err) == control.CodeStartRecreates {
+		return m.text.Lookup(textErrStartRecreates)
+	}
 	var remote *control.Error
 	if kind.stopsAtFailure() && errors.As(err, &remote) {
 		switch remote.Code {
 		case control.CodeStackStopped:
 			return m.text.Lookup(textErrStackStopped)
+		case control.CodeStartNeedsDeploy:
+			return m.text.Lookup(textErrStartNeedsDeploy)
 		case control.CodeRunActive:
 			return m.text.Lookup(textErrRunActive)
 		case control.CodeStackAction:
@@ -727,7 +658,7 @@ func (m *Model) moreActionHints() []kittui.Hint {
 
 // modalFooter is the key line of a result or a question that fills the workspace.
 func (m *Model) modalFooter() []kittui.Hint {
-	return append(m.modal.dialog.Hints(),
+	return append(m.modal.hints(),
 		kittui.Hint{Action: actUp, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation},
 		kittui.Hint{Action: actDown, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation})
 }
@@ -740,7 +671,7 @@ func (m *Model) modalView(width, height int) string {
 	case modalPreview:
 		lines = m.previewLines(width)
 	case modalSheet:
-		lines = append(m.questionLines(md.question, md.consequence, width, md.yes != nil), md.body(width)...)
+		lines = m.sheetLines(width)
 	default:
 		lines = m.summaryLinesOf(width)
 	}
@@ -772,45 +703,6 @@ func (m *Model) questionLines(question, consequence string, width int, warning b
 		out = append(out, m.wrapped(detailMargin, kittui.StyleHint, consequence, width)...)
 	}
 	return out
-}
-
-// previewLines is the update question, then per stack the versions that change and the changelog.
-func (m *Model) previewLines(width int) []string {
-	md, t := m.modal, m.text
-	info := kindTexts[kindUpdate]
-	ask, what := t.Lookup(info.ask, m.subject(md.plan)), t.Lookup(info.consequence)
-	if md.plan.to != nil {
-		ask, what = m.majorQuestion(md.plan)
-	}
-	lines := m.questionLines(ask, what, width, true)
-	for i, name := range md.plan.stacks {
-		engine := md.plan.engineAt(i)
-		lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, name, width))
-		lines = append(lines, m.versionLines(engine, name, width)...)
-		items, _ := m.versionItems(engine, name)
-		if md.plan.to != nil {
-			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, t.Lookup(textMajorTarget, md.plan.to.variable, md.plan.to.version), width))
-		} else if !m.hasUpdate(engine, name) {
-			lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPreviewNoUpdate), width)...)
-		}
-		if md.plan.to == nil && slices.ContainsFunc(items, func(it versionItem) bool { return it.major != "" }) {
-			lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPreviewMajor), width)...)
-		}
-		e, ok := md.changelogs[name]
-		if !ok {
-			continue
-		}
-		lines = append(lines, "", m.heading(textDetailChangelog, width))
-		switch {
-		case !e.done:
-			lines = append(lines, m.line(detailIndent, kittui.StyleHint, t.Lookup(textDetailLoading), width))
-		case e.err != nil:
-			lines = append(lines, m.previewFailLines(md.plan, e.err, width)...)
-		default:
-			lines = append(lines, m.previewNoteLines(md.plan, e, width)...)
-		}
-	}
-	return lines
 }
 
 // summaryLinesOf is the result of an action: one entry per stack.
