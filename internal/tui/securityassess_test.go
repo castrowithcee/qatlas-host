@@ -184,6 +184,26 @@ func TestAssessPageAnswersGermanAndShowsTheOverview(t *testing.T) {
 	}
 }
 
+func TestAssessHintsNameTheKeyThatReadsAgain(t *testing.T) {
+	const withoutRoot = `{"checked_at":"2026-01-02T10:00:00Z","checked_with_root":false,"score":100,"checks":[{"id":"firewall","state":"ok"}]}`
+	for _, tc := range []struct {
+		lang             i18n.Lang
+		notRead, asAdmin string
+	}{
+		{i18n.English, "Press R to check the host.", "Press R to run them with sudo"},
+		{i18n.German, "Drücke R, um den Host zu prüfen.", "R führt sie nach deiner Bestätigung mit sudo aus"},
+	} {
+		m, _, _ := assessModel(t, tc.lang, 1000, withoutRoot, asRootJSON)
+		if screen := flat(m.render()); !strings.Contains(screen, tc.asAdmin) {
+			t.Errorf("the page lacks %q:\n%s", tc.asAdmin, screen)
+		}
+		m.sec.as.read = false
+		if screen := flat(m.render()); !strings.Contains(screen, tc.notRead) {
+			t.Errorf("the page lacks %q:\n%s", tc.notRead, screen)
+		}
+	}
+}
+
 func TestGoldenSecurityAssess(t *testing.T) {
 	for name, lang := range goldenLangs {
 		for size, dim := range goldenFormSizes {
