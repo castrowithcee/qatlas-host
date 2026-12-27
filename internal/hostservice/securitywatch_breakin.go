@@ -24,7 +24,8 @@ func (w *securityWatch) suspect(ctx context.Context, e roothelper.AuthEvent) (*s
 	if failures < failThreshold && banned == "" {
 		return nil, false
 	}
-	x := securitystore.Suspicion{Time: e.Time, User: e.User, Address: e.From, Failures: failures, BannedBy: banned}
+	x := securitystore.Suspicion{Time: e.Time, User: e.User, Address: e.From, Failures: failures, BannedBy: banned,
+		Session: e.Session, SessionStart: e.SessionStart}
 	added, err := w.store.AddSuspicion(ctx, x)
 	w.warn("store", "the security store cannot be written", err)
 	if !added && err == nil {

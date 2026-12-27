@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -22,7 +23,7 @@ const maxJournalLine = 64 << 10
 
 // journalArgs are the fixed arguments; only the time comes from the request, as a number.
 func journalArgs(since time.Time) []string {
-	return append(baseJournalArgs(since),
+	return append(baseJournalArgs(since, "_PID"),
 		// journald sets _UID itself, so a local user who logs under the name sshd is not read.
 		"_UID=0", "SYSLOG_IDENTIFIER=sshd", "SYSLOG_IDENTIFIER=sshd-session", "SYSLOG_IDENTIFIER=sshd-auth")
 }
@@ -32,8 +33,9 @@ func kernelJournalArgs(since time.Time) []string {
 	return append(baseJournalArgs(since), "_TRANSPORT=kernel")
 }
 
-func baseJournalArgs(since time.Time) []string {
-	return []string{"--no-pager", "--quiet", "--output=json", "--output-fields=MESSAGE",
+// baseJournalArgs read the message and the fields more.
+func baseJournalArgs(since time.Time, more ...string) []string {
+	return []string{"--no-pager", "--quiet", "--output=json", "--output-fields=" + strings.Join(append([]string{"MESSAGE"}, more...), ","),
 		"--since=@" + strconv.FormatInt(since.Unix(), 10)}
 }
 

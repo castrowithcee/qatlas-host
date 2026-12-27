@@ -15,6 +15,10 @@ type AuthEvent struct {
 	Success     bool   `json:"success"`
 	// Root says the login was for root or another account with UID 0.
 	Root bool `json:"root"`
+	// Session is the ID of the session of systemd-logind that a successful login opened and SessionStart its beginning.
+	// Both are empty when the session is over or cannot be told for certain.
+	Session      string    `json:"session,omitempty"`
+	SessionStart time.Time `json:"session_start,omitzero"`
 }
 
 // AuthEvents is the result of auth-events, oldest first.

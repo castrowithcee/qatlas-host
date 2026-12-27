@@ -25,7 +25,7 @@ import (
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 5
+const schemaVersion = 6
 
 // File is the database inside the state directory of the host service.
 const File = "security.db"

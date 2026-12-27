@@ -79,14 +79,7 @@ func sshConnection(proc string, pid int) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("process %d: %w", below, err)
 	}
-	for _, v := range strings.Split(string(env), "\x00") {
-		if conn, ok := strings.CutPrefix(v, "SSH_CONNECTION="); ok {
-			if f := strings.Fields(conn); len(f) == 4 {
-				return f, nil
-			}
-		}
-	}
-	return nil, errors.New("the SSH login does not say where it came from")
+	return connectionOf(env)
 }
 
 // sshLogin walks up from pid to the nearest sshd process and returns the process just below it, which sshd
