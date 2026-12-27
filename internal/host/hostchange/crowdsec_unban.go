@@ -132,7 +132,8 @@ func planCrowdSecUnban(args []string) (Plan, error) {
 		Sentence: fmt.Sprintf("Lift the ban of %s in CrowdSec: cscli deletes every ban decision for exactly this address, also one from the "+
 			"shared block list of CrowdSec. A ban of a range that holds the address stays. The address may log in again; if it attacks "+
 			"again, CrowdSec blocks it again.", address),
-		Commands: []Command{{Argv: []string{"cscli", "decisions", "delete", "--ip", address, "--contained", "--type", "ban"}}},
+		Commands:      []Command{{Argv: []string{"cscli", "decisions", "delete", "--ip", address, "--contained", "--type", "ban"}}},
+		NoRevertAfter: "the service that takes changes back opens no connection to CrowdSec; leave --revert-after out",
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			left, found, err := crowdsecBanLeft(ctx, address)
 			if err != nil {
