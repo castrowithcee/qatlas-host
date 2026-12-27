@@ -30,19 +30,29 @@ const (
 	HostUpdate Kind = "host-update"
 	// Report is the security report of the host service. It is short, but it must not run during a backup.
 	Report Kind = "report"
+	// ProgramCheck compares the installed programs with their packages, see Strict.
+	ProgramCheck Kind = "program-check"
 )
 
-var kinds = []Kind{Window, Backup, HostUpdate, Report}
+var kinds = []Kind{Window, Backup, HostUpdate, Report, ProgramCheck}
 
 // BackupCheckWait is how long the turn of the weekly check of the backups (ownunits.BackupCheckTurn) waits for the
 // line: the check has no slot in the schedule. The turn announces the kind Backup.
 const BackupCheckWait = 12 * time.Hour
 
+// ProgramCheckWait is how long the comparison of the installed programs waits for the line: its start lies beside the
+// places of the schedule, and it runs again the next day.
+const ProgramCheckWait = 12 * time.Hour
+
+// Strict reports whether a task of the kind must not run beside another heavy task. When the wait ends while a known
+// kind holds the line, it leaves the run out. A holder that names no kind may be any process, so it stops nothing.
+func (k Kind) Strict() bool { return k == ProgramCheck }
+
 // ParseKind returns the kind of a unit of the system named s, or false when s is none of them. Report is no such
-// kind: only the host service takes it.
+// kind: only the host service takes it, and ProgramCheck belongs to one unit, which names itself.
 func ParseKind(s string) (Kind, bool) {
 	k := Kind(s)
-	return k, k != Unknown && k != Report && slices.Contains(kinds, k)
+	return k, k != Unknown && k != Report && k != ProgramCheck && slices.Contains(kinds, k)
 }
 
 // DefaultName is the abstract socket name of the line of a host, without the leading '@'.
@@ -138,6 +148,8 @@ func (k Kind) Text() string {
 		return "a host update"
 	case Report:
 		return "the security report"
+	case ProgramCheck:
+		return "the comparison of the installed programs with their packages"
 	}
 	return "another heavy task"
 }

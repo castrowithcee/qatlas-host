@@ -38,6 +38,7 @@ func useHostWindow(t *testing.T) string {
 	t.Cleanup(func() { windowHostFile, scheduleFile, windowEuid = oldFile, oldSched, oldEuid })
 	useUpdatesHost(t, false)
 	useBackupHost(t, false)
+	useProgramCheckHost(t, "")
 	return file
 }
 

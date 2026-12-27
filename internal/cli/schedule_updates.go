@@ -22,10 +22,18 @@ func schedulePlaces(s schedule.Schedule) []schedule.Place {
 	return s.PlacesWith(backupHost().TimerExists(), updatesHost().TimerDropInExists())
 }
 
-// moveTimers moves the timers qhost set up, of the regular backup and of the automatic updates, to the time of
-// their place in s. record is called for each timer that was touched, for the action log.
+// moveTimers moves the timers qhost set up, of the regular backup, of the automatic updates and of the comparison of the
+// installed programs, to their time in s. record is called for each timer that was touched, for the action log.
 func moveTimers(ctx context.Context, s schedule.Schedule, record func(action string, err error)) error {
 	var errs []error
+	moved := func(attempted bool, err error, action, what string) {
+		if attempted {
+			record(action, err)
+		}
+		if err != nil {
+			errs = append(errs, fmt.Errorf("the schedule was changed, but the time of %s was not moved: %w", what, err))
+		}
+	}
 	for _, p := range s.Places() {
 		var attempted bool
 		var err error
@@ -38,12 +46,9 @@ func moveTimers(ctx context.Context, s schedule.Schedule, record func(action str
 			action, what = control.LocalScheduleUpdates, "the automatic updates"
 			attempted, err = updatesHost().Reschedule(ctx, p.Days.Names(), p.Start, s.Zone)
 		}
-		if attempted {
-			record(action, err)
-		}
-		if err != nil {
-			errs = append(errs, fmt.Errorf("the schedule was changed, but the time of %s was not moved: %w", what, err))
-		}
+		moved(attempted, err, action, what)
 	}
+	attempted, err := rescheduleProgramCheck(ctx, s)
+	moved(attempted, err, control.LocalScheduleProgramCheck, "the comparison of the installed programs")
 	return errors.Join(errs...)
 }

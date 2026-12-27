@@ -107,6 +107,7 @@ var stores = []store{
 	{"service", "service/stackremove_record.go", "removals/<stack>.json", "format", true, number{Const: "removalFormat", Current: 1}},
 	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},
 	{"backuprun", "host/backuprun/engines.go", "engines.json of the last backup and of the running one", "format", true, number{Const: "EnginesFormat", Current: 1}},
+	{"programcheck", "host/programcheck/result.go", "/var/lib/qhost-program-check/result.json (host service)", "format", true, number{Const: "resultFormat", Current: 1}},
 	{"stackarchive", "stackarchive/read.go", "<file>.tar.age (manifest.json, its first entry)", "format", true, number{Const: "manifestFormat", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 6, Older: []int{1, 2, 3, 4, 5}, Tests: map[int]string{5: "TestAStoppedOutsideEventKeepsItsContainersAndAFileOfFormat5IsRead", 1: "TestAnEventOfFormat1IsRead", 2: "TestAnEventOfFormat2IsRead", 3: "TestAnEventOfFormat3IsRead", 4: "TestAProposalEventKeepsItsFormsAndAFileOfFormat4IsRead"}}},
 }

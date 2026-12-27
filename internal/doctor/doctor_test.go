@@ -13,6 +13,8 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
@@ -41,6 +43,13 @@ func newFixture(t *testing.T) *fixture {
 		f.write(r.SocketPath, r.SocketUnit, 0o644)
 		f.write(r.TemplatePath, r.TemplateUnit, 0o644)
 	}
+	timer, _, err := deploysetup.ProgramCheckTimer(schedule.Default())
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.write(deploysetup.HeavyTurnUnitPath(), packaging.HeavyTurnUnit, 0o644)
+	f.write(programcheck.ServicePath, packaging.ProgramCheckUnit, 0o644)
+	f.write(programcheck.TimerPath, []byte(timer), 0o644)
 	f.write(ProgramPath, []byte("program"), 0o755)
 	f.write("/etc/group", []byte("root:x:0:\nsudo:x:27:\nqhost:x:990:\n"), 0o644)
 	f.dir(HostRunDir, 0o750)
@@ -149,7 +158,7 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 28 || r.HasError() {
+	if len(r.Findings) != 29 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

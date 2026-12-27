@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 	"github.com/castrowithcee/qatlas-host/internal/traefikfilter"
@@ -134,15 +135,15 @@ func (p Plan) Commands() []string {
 // Sentence says in plain words what the removal does and what stays.
 func (p Plan) Sentence() string {
 	s := "Remove qhost and the deploy service from this host: both services are stopped and disabled, and the program, " +
-		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates and the timer and service of the regular backup where set up, the rule of its channel, its drop folder for events, the channels in /run/qhost-stations with their rule and the manpages are deleted."
+		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates the timer and service of the regular backup where set up and those of the daily comparison of the installed programs, the rule of its channel, its drop folder for events, the channels in /run/qhost-stations with their rule and the manpages are deleted."
 	deploy := p.removesDeployAccount()
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
 	}
-	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the user qhost and the group qhost stay."
+	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the last result of the comparison of the installed programs in /var/lib/qhost-program-check, the user qhost and the group qhost stay."
 	if p.Purge {
 		s += " The state and the log of both services, including credentials, backups and the backup keys kept of coupled hosts, the configuration of the deploy " +
-			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
+			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the last result of the comparison of the installed programs in /var/lib/qhost-program-check, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}
 	if len(p.Instances) > 0 {
@@ -194,6 +195,7 @@ func (p Plan) Apply(ctx context.Context) error {
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := append(append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...), backupUnits()...)
+	out = append(out, programcheck.TimerPath, programcheck.ServicePath)
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir)
 	out = append(append(out, stationRunnerUnits()...), stationPermissions, deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
@@ -214,7 +216,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out = append(append(out, containerTableFiles()...), sudolink.Path, binaryPath)
 	if purge {
 		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath, guided.DefaultMarker)
-		out = append(out, backupDirs()...)
+		out = append(out, stateDirs()...)
 		for _, i := range instances {
 			out = append(out, i.StateDir(), i.ConfigDir())
 		}
@@ -247,7 +249,7 @@ func guardKept(instances, purged []deploysetup.Instance, purge bool, keep []stri
 	if purge {
 		recursive = append(recursive, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir,
 			deploysetup.EventsDir)
-		recursive = append(recursive, backupDirs()...)
+		recursive = append(recursive, stateDirs()...)
 		for _, i := range purged {
 			recursive = append(recursive, i.StateDir(), i.ConfigDir())
 		}
@@ -410,7 +412,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 				return Plan{}, err
 			}
 		}
-		for _, d := range append([]string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir}, backupDirs()...) {
+		for _, d := range append([]string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir}, stateDirs()...) {
 			if err := h.dir(&plan, d, "rm -r "+d, exists); err != nil {
 				return Plan{}, err
 			}

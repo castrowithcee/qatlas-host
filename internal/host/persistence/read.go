@@ -199,13 +199,13 @@ func (f *found) sums(data []byte) {
 // masked is the trace with its names fit to leave the helper.
 func (f found) masked() Trace {
 	t := f.Trace
-	t.Path, t.User, t.Target = mask(t.Path), mask(t.User), mask(t.Target)
+	t.Path, t.User, t.Target = Mask(t.Path), Mask(t.User), Mask(t.Target)
 	return t
 }
 
-// mask replaces every character a terminal would act on, and every byte that is no text, by its number, and cuts what is
+// Mask replaces every character a terminal would act on, and every byte that is no text, by its number, and cuts what is
 // too long; the checksum behind a cut keeps two long names apart.
-func mask(s string) string {
+func Mask(s string) string {
 	var b strings.Builder
 	for i := 0; i < len(s); {
 		r, size := utf8.DecodeRuneInString(s[i:])

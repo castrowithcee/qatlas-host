@@ -26,7 +26,8 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			"Every few minutes it also looks for new or changed services, timers and cron jobs that neither a package nor\n" +
 			"qhost brought, further accounts with UID 0 and entries in /etc/ld.so.preload. show lists the open findings after\n" +
 			"the suspicions, and accept marks one as known for this content of the file.\n" +
-			"show needs no sudo for an administrator in the group qhost; known, clear and accept need sudo.",
+			"check starts the daily comparison of the installed programs with their packages now.\n" +
+			"show needs no sudo for an administrator in the group qhost; known, clear, accept and check need sudo.",
 	}
 	var limit int
 	show := &cobra.Command{
@@ -68,7 +69,7 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 				{Name: "address", Value: res.Address}, {Name: "changed", Value: res.Changed}}})
 		},
 	}
-	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state))
+	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state), newHostSecurityCheckCommand(program))
 	return group
 }
 

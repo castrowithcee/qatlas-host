@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 )
 
 func TestOwnUnitFilesAreToldByContent(t *testing.T) {
@@ -21,6 +22,7 @@ func TestOwnUnitFilesAreToldByContent(t *testing.T) {
 	calendar := "Mon,Sun *-*-* 03:30:00 Europe/Berlin"
 	files := fixedUnitFiles()
 	files[backuprun.TimerPath] = backuprun.Timer(calendar)
+	files[programcheck.TimerPath] = programcheck.Timer(calendar)
 	for _, f := range pkgmgr.Detect(env).AutoSpec().Files(pkgmgr.AutoSettings{Select: pkgmgr.SelectAll}, calendar) {
 		if len(f.Path) > len(system) && f.Path[:len(system)] == system {
 			files[f.Path] = f.Content

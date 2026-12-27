@@ -61,7 +61,10 @@ func (h Host) planDropIns(plan *Plan, reload *bool, exists func(string) (bool, e
 	if err := h.planAutoUpdates(plan, reload, exists, file); err != nil {
 		return err
 	}
-	return h.planBackups(plan, reload, exists, file)
+	if err := h.planBackups(plan, reload, exists, file); err != nil {
+		return err
+	}
+	return h.planProgramCheck(plan, reload, exists, file)
 }
 
 // planStations adds the removal of the files of the control stations: for each account the rule of its channel goes

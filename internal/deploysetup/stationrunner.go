@@ -29,7 +29,7 @@ func stationRunner(name string, socket, template []byte) StationRunner {
 		TemplatePath: path.Join(dir, ownunits.Template(name)), SocketUnit: socket, TemplateUnit: template}
 }
 
-// PlanStationRunner returns the steps that bring the units of the station runners to this program, see planSocket. They
+// PlanStationRunner returns the steps that bring the units of the station runners to this program, see planUnits. They
 // permit nothing: without a permission an administrator gave, the runners refuse every order.
 func (h Host) PlanStationRunner(ctx context.Context) (Plan, error) {
 	plan := Plan{sentence: "Set up the station runner: two sockets that only root and the user qhost may connect to, which start " +
@@ -37,7 +37,7 @@ func (h Host) PlanStationRunner(ctx context.Context) (Plan, error) {
 		"network and runs only updates, recipes and profiles. They run only what a control station signed and 'qhost control permission' " +
 		"allows it; nothing is allowed by this step."}
 	for _, r := range StationRunners() {
-		plan.Steps = append(plan.Steps, h.planSocket(ctx, "", unitFile{r.TemplatePath, r.TemplateUnit}, unitFile{r.SocketPath, r.SocketUnit}).Steps...)
+		plan.Steps = append(plan.Steps, h.planUnits(ctx, "", unitFile{r.TemplatePath, r.TemplateUnit}, unitFile{r.SocketPath, r.SocketUnit}).Steps...)
 	}
 	return plan, nil
 }

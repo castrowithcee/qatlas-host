@@ -19,6 +19,9 @@ const (
 	StationRunner = "qhost-station-runner"
 	// StationRunnerNet is the same with network, for the orders that install packages or a recipe.
 	StationRunnerNet = "qhost-station-runner-net"
+	// ProgramCheck compares the installed programs with their packages; its timer has the same name, and so has its
+	// instance of HeavyTurn.
+	ProgramCheck = "qhost-program-check"
 )
 
 // BackupCheckTurn is the instance of HeavyTurn for the weekly check of the backups: a turn of its own in the line, so

@@ -236,3 +236,13 @@ func TestSlotEnd(t *testing.T) {
 		t.Error("an unknown place gave no error")
 	}
 }
+
+// The comparison follows the updates every day and never lies on the backup of the next day.
+func TestTheProgramCheckFollowsTheUpdates(t *testing.T) {
+	for gap, want := range map[time.Duration]int{15 * time.Minute: 2*60 + 45, 2 * time.Hour: 8 * 60, MaxGap: 20 * 60} {
+		s := Schedule{Days: window.EveryDay, Anchor: 2 * 60, Gap: gap, Duration: time.Hour, Zone: "UTC"}
+		if got := s.ProgramCheck(); got != want || got == s.Anchor {
+			t.Errorf("gap %s: %d, want %d", gap, got, want)
+		}
+	}
+}

@@ -153,6 +153,15 @@ Example:
 Example:
   qhost host security show --limit 20`,
 
+	"host security check": `check compares the programs, libraries and kernel modules of the host with the checksums of their packages now. It needs sudo.
+
+- The same comparison runs by itself once a day, a while after the updates of the schedule. It changes nothing on the host.
+- It never runs beside a backup, a deployment in the maintenance window or the updates of the host, and it waits while packages are being installed.
+- check does not wait for the end. state is started, waiting when an earlier start still waits for its turn, or running when a run is under way; then no second one starts.
+
+Example:
+  sudo qhost host security check`,
+
 	"host usage": `usage asks the host service for the current load and changes nothing.
 
 - It shows cpu_percent, load_* (average of 1, 5 and 15 minutes), memory_* and swap_* in bytes, and each real file system once as filesystem.<n>.

@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/selinux"
@@ -53,6 +54,7 @@ func fixedUnitFiles() map[string]string {
 		deploysetup.HeavyTurnUnitPath():  string(packaging.HeavyTurnUnit),
 		deploysetup.HelperTemplatePath(): string(packaging.HelperServiceUnit),
 		hostfirewall.ContainerUnitPath:   hostfirewall.ContainerUnitContent,
+		programcheck.ServicePath:         string(packaging.ProgramCheckUnit),
 		hostvault.DropInPath:             hostvault.DropInContent,
 		backuprun.CheckTimerPath:         backuprun.CheckTimer(),
 	}
@@ -89,8 +91,11 @@ func (o ownUnitFiles) timed(file, text string) string {
 			calendar = strings.TrimSuffix(v, "\n")
 		}
 	}
-	if file == backuprun.TimerPath {
+	switch file {
+	case backuprun.TimerPath:
 		return backuprun.Timer(calendar)
+	case programcheck.TimerPath:
+		return programcheck.Timer(calendar)
 	}
 	be := pkgmgr.Detect(o.env)
 	if be == nil || be.AutoSpec().Files == nil {
