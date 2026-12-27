@@ -937,7 +937,7 @@ scenario_tui_stack_changes() {
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
-	tui_wait 'The folder has uncommitted changes' 30
+	tui_wait 'This folder has uncommitted changes' 30
 	tui_send N
 	tui_wait 'Uncommitted changes of /opt/stacks' 15
 	tui_wait 'demo-stack/compose.yaml' 15
