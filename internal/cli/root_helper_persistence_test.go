@@ -9,6 +9,7 @@ import (
 	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -23,6 +24,7 @@ func TestOwnUnitFilesAreToldByContent(t *testing.T) {
 	files := fixedUnitFiles()
 	files[backuprun.TimerPath] = backuprun.Timer(calendar)
 	files[programcheck.TimerPath] = programcheck.Timer(calendar)
+	files[filecheck.TimerPath] = filecheck.Timer(calendar)
 	for _, f := range pkgmgr.Detect(env).AutoSpec().Files(pkgmgr.AutoSettings{Select: pkgmgr.SelectAll}, calendar) {
 		if len(f.Path) > len(system) && f.Path[:len(system)] == system {
 			files[f.Path] = f.Content

@@ -87,6 +87,7 @@ var notFunctions = map[string]string{
 	"control pair":            "is the forced command of an invitation, which registers the key of a control station read on standard input",
 	"root-helper":             "runs one task of the root helper on the connection its socket unit hands over",
 	"program-check":           "is what the unit of the daily comparison of the installed programs starts; a person starts the unit with host security check",
+	"file-check":              "is what the unit of the daily look for changed system files starts; a person starts the unit with host security check-files",
 	"station-runner":          "runs an order a control station signed, on the connection its socket unit hands over",
 	"root-helper revert":      "is what the order of a change with a deadline starts when the deadline has passed",
 

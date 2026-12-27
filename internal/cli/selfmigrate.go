@@ -133,9 +133,10 @@ var migrateStationRunnerHelp = "It does the same for the units of the station ru
 	"qhost-station-runner-net.socket and " + ownunits.Template(ownunits.StationRunnerNet) + ". They run the orders that\n" +
 	"'qhost control permission' allows; that permits nothing by itself. "
 
-// migrateProgramCheckHelp is what the help of migrate says about the comparison of the installed programs.
+// migrateProgramCheckHelp is what the help of migrate says about the daily checks of the files.
 const migrateProgramCheckHelp = "It then does the same for the service and the timer of the daily comparison of the installed\n" +
-	"programs with their packages, qhost-program-check, whose time follows the schedule. "
+	"programs with their packages, qhost-program-check, and of the daily look for changed system files, qhost-file-check,\n" +
+	"whose times follow the schedule. "
 
 func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
@@ -233,6 +234,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 	reportHelper(ctx, root, stderr)
 	reportStationRunner(ctx, root, stderr)
 	reportProgramCheck(ctx, root, stderr)
+	reportFileCheck(ctx, root, stderr)
 	reportSudoLink(root, stderr)
 	reportSELinux(ctx, root, stderr)
 	reportManpages(program, root, stderr)

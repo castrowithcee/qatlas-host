@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
@@ -50,7 +51,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/etc/systemd/system/qhost-backup.timer",
 		"/etc/systemd/system/qhost-backup.service",
 		"/etc/systemd/system/qhost-backup-check.timer",
-		"/etc/systemd/system/qhost-backup-check.service", programcheck.TimerPath, programcheck.ServicePath,
+		"/etc/systemd/system/qhost-backup-check.service", programcheck.TimerPath, programcheck.ServicePath, filecheck.TimerPath, filecheck.ServicePath,
 		"/etc/tmpfiles.d/qhost-deploy.conf",
 		"/run/qhost-deploy",
 		"/usr/local/lib/systemd/system/qhost-hook.service",
@@ -84,7 +85,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
 	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events", "/etc/qhost/areas.json", "/var/lib/qhost-restore-pending",
-		"/var/cache/qhost-backup", "/var/lib/qhost-backup", "/var/cache/qhost-backup-check", "/var/lib/qhost-backup-check", programcheck.StateDir)
+		"/var/cache/qhost-backup", "/var/lib/qhost-backup", "/var/cache/qhost-backup-check", "/var/lib/qhost-backup-check", programcheck.StateDir, filecheck.StateDir)
 	if got := Targets(true, testPages); !slices.Equal(got, purge) {
 		t.Errorf("purge targets = %q, want %q", got, purge)
 	}
@@ -92,7 +93,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 53 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 55 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -365,6 +366,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now -- qhost-program-check.timer", "systemctl stop -- qhost-program-check.service",
+		"systemctl disable --now -- qhost-file-check.timer", "systemctl stop -- qhost-file-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-control-propose", "groupdel qhost-deploy"}
@@ -407,6 +409,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now -- qhost-program-check.timer", "systemctl stop -- qhost-program-check.service",
+		"systemctl disable --now -- qhost-file-check.timer", "systemctl stop -- qhost-file-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
@@ -461,6 +464,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-station-runner.socket", "systemctl disable --now qhost-station-runner-net.socket", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now -- qhost-program-check.timer", "systemctl stop -- qhost-program-check.service",
+		"systemctl disable --now -- qhost-file-check.timer", "systemctl stop -- qhost-file-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "groupdel qhost-control", "groupdel qhost-control-propose"}
 	if !slices.Equal(f.ran, want) {

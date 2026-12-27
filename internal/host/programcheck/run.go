@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/quiet"
 )
 
 const (
@@ -44,11 +45,6 @@ func NewCheck(env pkgmgr.Env, tool pkgmgr.VerifyTool, group int, log io.Writer) 
 		database: func() (bool, time.Time, error) { return pkgmgr.FileDatabase(env) }}
 }
 
-var (
-	errPackages = errors.New("packages are being installed")
-	errLimit    = errors.New("the time of the run is over")
-)
-
 // Run compares the programs once and writes the result. The result says from the start that the run is not over, so a run
 // that is cut off never leaves the look of a good one.
 func (c Check) Run(ctx context.Context) error {
@@ -56,7 +52,7 @@ func (c Check) Run(ctx context.Context) error {
 	if err := write(c.Result, c.Group, r); err != nil {
 		return err
 	}
-	ctx, cancel := context.WithTimeoutCause(ctx, c.limit, errLimit)
+	ctx, cancel := context.WithTimeoutCause(ctx, c.limit, quiet.ErrLimit)
 	defer cancel()
 	v, err := c.compare(ctx)
 	r.Finished = c.Env.Now().UTC().Truncate(time.Second)
@@ -76,11 +72,11 @@ func (c Check) Run(ctx context.Context) error {
 
 func judge(ctx context.Context, v pkgmgr.Verification, err error) (Outcome, Reason) {
 	switch {
-	case ctx.Err() != nil && !errors.Is(context.Cause(ctx), errLimit):
+	case ctx.Err() != nil && !errors.Is(context.Cause(ctx), quiet.ErrLimit):
 		return Failed, ReasonStopped
-	case errors.Is(err, errPackages):
+	case errors.Is(err, quiet.ErrChanging):
 		return Failed, ReasonPackages
-	case ctx.Err() != nil || errors.Is(err, errLimit):
+	case ctx.Err() != nil || errors.Is(err, quiet.ErrLimit):
 		return Failed, ReasonTime
 	case errors.Is(err, pkgmgr.ErrUnsupported):
 		return Failed, ReasonUnsupported
@@ -96,78 +92,7 @@ func judge(ctx context.Context, v pkgmgr.Verification, err error) (Outcome, Reas
 	return Complete, ""
 }
 
-// compare repeats the comparison until no package changed meanwhile. While packages change, files are new before the
-// database knows them.
+// compare repeats the comparison until no package changed meanwhile.
 func (c Check) compare(ctx context.Context) (pkgmgr.Verification, error) {
-	for {
-		since, err := c.quiet(ctx)
-		if err != nil {
-			return pkgmgr.Verification{}, err
-		}
-		v, err := c.once(ctx, since)
-		if !errors.Is(err, errPackages) {
-			return v, err
-		}
-	}
-}
-
-// quiet waits until no package changes and returns when the database changed last.
-func (c Check) quiet(ctx context.Context) (time.Time, error) {
-	for {
-		busy, changed, err := c.database()
-		if err != nil || !busy {
-			return changed, err
-		}
-		select {
-		case <-ctx.Done():
-			return time.Time{}, errPackages
-		case <-time.After(c.poll):
-		}
-	}
-}
-
-// once compares once and ends early with errPackages when packages change. A tool that does not end, such as one that reads
-// a broken disk, is left behind.
-func (c Check) once(ctx context.Context, since time.Time) (pkgmgr.Verification, error) {
-	type outcome struct {
-		v   pkgmgr.Verification
-		err error
-	}
-	ctx, cancel := context.WithCancelCause(ctx)
-	defer cancel(nil)
-	done := make(chan outcome, 1)
-	go func() {
-		v, err := c.Verify(ctx)
-		done <- outcome{v, err}
-	}()
-	moved := func() bool {
-		busy, changed, err := c.database()
-		return err != nil || busy || !changed.Equal(since)
-	}
-	tick := time.NewTicker(c.poll)
-	defer tick.Stop()
-	for {
-		select {
-		case o := <-done:
-			if ctx.Err() == nil && moved() {
-				return pkgmgr.Verification{}, errPackages
-			}
-			return o.v, o.err
-		case <-tick.C:
-			if moved() {
-				cancel(errPackages)
-			}
-		case <-ctx.Done():
-			tick.Stop()
-			select {
-			case o := <-done:
-				if errors.Is(context.Cause(ctx), errPackages) {
-					return pkgmgr.Verification{}, errPackages
-				}
-				return o.v, errors.Join(ctx.Err(), o.err)
-			case <-time.After(c.giveUp):
-				return pkgmgr.Verification{}, fmt.Errorf("the comparison does not end: %w", errLimit)
-			}
-		}
-	}
+	return quiet.Run(ctx, quiet.Watch{State: c.database, Poll: c.poll, GiveUp: c.giveUp}, c.Verify)
 }

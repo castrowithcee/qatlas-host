@@ -53,7 +53,7 @@ func (a recipeActions) cutOffPart(kind string) completeState {
 			_, st.Names, err = a.installedAmong(ctx, st.Names)
 			return err
 		})
-	case partStackFiles, partModuleRemove:
+	case partStackFiles, partModuleRemove, partOwnRemove:
 		return cutOff(func(_ context.Context, st *[]removeState) (err error) {
 			*st, err = sealRemoved(*st)
 			return err

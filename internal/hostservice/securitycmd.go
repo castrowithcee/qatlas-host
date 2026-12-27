@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
 	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
@@ -40,7 +41,7 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		s.log.Error("the security store cannot be opened, the service goes on without the security watch", "error", err)
 		return func() {}
 	}
-	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Persistence: s.helper.Persistence, Programs: readProgramCheck, Admins: adminNames, Ports: listeningPorts,
+	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Persistence: s.helper.Persistence, Programs: readProgramCheck, Files: readFileCheck, FilesOn: fileCheckOn, Admins: adminNames, Ports: listeningPorts,
 		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{},
 		WaysIn: s.helper.Admins, Sessions: func(ctx context.Context) ([]loginsession.Session, error) {
 			return loginsession.List(ctx, loginsession.System)
@@ -67,6 +68,12 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 func readProgramCheck(now time.Time) (programcheck.Report, bool, error) {
 	return programcheck.Read(programcheck.ResultPath, now)
 }
+
+func readFileCheck(now time.Time) (filecheck.Report, bool, error) {
+	return filecheck.Read(filecheck.ResultPath, now)
+}
+
+func fileCheckOn() bool { _, err := os.Stat(filecheck.ConfigPath); return err == nil }
 
 // readSchedule returns the read of the schedule of the host from its files.
 func readSchedule(p schedule.Paths) func() (schedule.Schedule, error) {
@@ -144,6 +151,7 @@ func (s *server) securityRead(c *call) (any, error) {
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
 	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list)), ProgramCheck: s.security.programCheck()}
+	res.FileCheck, res.FileGroups = s.security.fileCheck()
 	for _, x := range programs {
 		res.Programs = append(res.Programs, control.HostProgramFinding{ID: x.ID, Time: x.Time, Path: maskText(x.Path),
 			Package: maskText(x.Target), Gone: x.Gone})

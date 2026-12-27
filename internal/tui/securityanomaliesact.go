@@ -44,12 +44,15 @@ func (m *Model) anomalyHints() []kittui.Hint {
 		switch {
 		case r.suspicion != nil, r.of != nil:
 			out = append(out, kittui.Hint{Action: actClear, Label: textKeyClear, Priority: 3})
-		case r.finding != nil, r.program != nil, r.anomaly != nil && r.anomaly.Address != "" && !r.anomaly.Known:
+		case r.finding != nil, r.program != nil, r.files != nil, r.file != nil, r.anomaly != nil && r.anomaly.Address != "" && !r.anomaly.Known:
 			out = append(out, kittui.Hint{Action: actKnown, Label: textKeyKnown, Priority: 3})
 		}
 	}
 	if p.res.ProgramCheck != nil {
 		out = append(out, kittui.Hint{Action: actProgramCheck, Label: textKeyProgramCheck, Priority: 2})
+	}
+	if p.res.FileCheck != nil {
+		out = append(out, kittui.Hint{Action: actFileCheck, Label: textKeyFileCheck, Priority: 2})
 	}
 	return out
 }
@@ -70,6 +73,9 @@ func (m *Model) anomalyAction(id kittui.ActionID) func() tea.Cmd {
 		case actRecipeInstall:
 			return m.askBanTool
 		}
+		if id == actFileCheck {
+			return m.askFileCheck
+		}
 		return m.askProgramCheck
 	}
 	return nil
@@ -86,6 +92,12 @@ func (m *Model) askKnown() tea.Cmd {
 		return nil
 	case r.program != nil:
 		m.askAccept(r.program.ID, m.programFindingDetail(*r.program))
+		return nil
+	case r.files != nil:
+		m.askAcceptFiles(r.files.ID, m.fileGroupSubject(*r.files))
+		return nil
+	case r.file != nil:
+		m.askAcceptFiles(r.file.ID, r.file.Path)
 		return nil
 	case r.anomaly == nil || r.anomaly.Address == "" || r.anomaly.Known:
 		return nil
@@ -186,24 +198,31 @@ func (m *Model) submitSecurityClear(f *settingsForm, v map[kittui.FieldID]kittui
 
 // askProgramCheck asks to start the comparison of the program files now.
 func (m *Model) askProgramCheck() tea.Cmd {
+	m.askCheck("programcheck", "check", textTitleProgramCheck, textAskProgramCheck, textWhatProgramCheck,
+		[3]kittui.TextID{textAnoCheckStarted, textAnoCheckWaiting, textAnoCheckRunning})
+	return nil
+}
+
+// askCheck asks to start the check that "host security <verb>" runs; said are the messages for a check that was started,
+// waits or runs already.
+func (m *Model) askCheck(key, verb string, title, question, what kittui.TextID, said [3]kittui.TextID) {
 	t := m.text
-	m.askSudo(sudoAsk{title: textTitleProgramCheck, question: t.Lookup(textAskProgramCheck), consequence: t.Lookup(textWhatProgramCheck),
-		args: []string{"host", "security", "check", "--output", "json"},
+	m.askSudo(sudoAsk{title: title, question: t.Lookup(question), consequence: t.Lookup(what),
+		args: []string{"host", "security", verb, "--output", "json"},
 		done: func(r sudoRun) tea.Cmd {
 			var res struct {
 				State string `json:"state"`
 			}
-			const key = "programcheck"
 			switch {
 			case !r.decode(&res):
 				m.failAs(key, r.problem)
 				return nil
 			case res.State == "started":
-				m.done(t.Lookup(textAnoCheckStarted))
+				m.done(t.Lookup(said[0]))
 			case res.State == "waiting":
-				m.info(t.Lookup(textAnoCheckWaiting))
+				m.info(t.Lookup(said[1]))
 			case res.State == "running":
-				m.info(t.Lookup(textAnoCheckRunning))
+				m.info(t.Lookup(said[2]))
 			default:
 				m.failAs(key, t.Lookup(textSudoErrOutput))
 				return nil
@@ -211,5 +230,4 @@ func (m *Model) askProgramCheck() tea.Cmd {
 			m.msgs.Settle(key)
 			return m.readAnomalies()
 		}})
-	return nil
 }

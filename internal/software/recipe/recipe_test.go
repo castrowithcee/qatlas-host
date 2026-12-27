@@ -205,7 +205,8 @@ func TestStateRoundTripAndRefusals(t *testing.T) {
 		t.Fatalf("empty file: %v %v", s, err)
 	}
 	for name, doc := range map[string]string{
-		"newer format":  `{"format": 3, "recipes": {}}`,
+		"newer format":  `{"format": 4, "recipes": {}}`,
+		"bad schedule":  `{"format": 3, "recipes": {"demo-tool": {"origin": "installed", "unscheduled": [{"timer": "x.service"}]}}}`,
 		"unknown field": `{"format": 1, "recipes": {}, "extra": 1}`,
 		"bad origin":    `{"format": 1, "recipes": {"demo-tool": {"origin": "root"}}}`,
 		"bad name":      `{"format": 1, "recipes": {"../x": {"origin": "installed"}}}`,

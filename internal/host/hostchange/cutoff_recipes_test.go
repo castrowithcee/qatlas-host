@@ -37,6 +37,34 @@ func recipeCut(w *recipeWorld, f *fakeStacks, action string, args ...string) cut
 	return h
 }
 
+// ownCut is recipeCut that also sees the schedules.
+func ownCut(w *recipeWorld, action string) cutHost {
+	h := recipeCut(w, nil, action, "demo-tool")
+	files := h.state
+	h.state = func(t *testing.T) string { return files(t) + fmt.Sprintln(w.timers.units) }
+	return h
+}
+
+// ownCutHosts are the hosts for a tool with a schedule of its package and files of qhost.
+func ownCutHosts() map[string]func(t *testing.T) cutHost {
+	return map[string]func(t *testing.T) cutHost{
+		"recipe.install, a schedule": func(t *testing.T) cutHost {
+			return ownCut(ownWorld(t), ActionRecipeInstall)
+		},
+		"recipe.take-over, a schedule": func(t *testing.T) cutHost {
+			w := ownWorld(t)
+			w.installed["demo-tool"], w.installed["demo-lib"] = "1.0-1", "1.0-1"
+			w.timers.units[demoTimer] = [2]string{"active", "enabled"}
+			return ownCut(w, ActionRecipeTakeOver)
+		},
+		"recipe.remove, a schedule": func(t *testing.T) cutHost {
+			w := ownWorld(t)
+			w.mustApply(ActionRecipeInstall, "demo-tool")
+			return ownCut(w, ActionRecipeRemove)
+		},
+	}
+}
+
 func recipeCutHosts() map[string]func(t *testing.T) cutHost {
 	return map[string]func(t *testing.T) cutHost{
 		"recipe.install": func(t *testing.T) cutHost {

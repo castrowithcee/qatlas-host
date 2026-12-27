@@ -51,6 +51,12 @@ var HeavyTurnUnit []byte
 //go:embed qhost-program-check.service
 var ProgramCheckUnit []byte
 
+// FileCheckUnit is the unit that looks for changed system files with AIDE once a day, where the recipe is installed. The
+// program writes it with its timer, as ProgramCheckUnit.
+//
+//go:embed qhost-file-check.service
+var FileCheckUnit []byte
+
 // StationRunnerSocketUnit is the socket unit of the runner of the orders of control stations, StationRunnerServiceUnit
 // the template unit it starts for each connection. The program writes both, as those of the root helper.
 //

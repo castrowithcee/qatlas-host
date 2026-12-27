@@ -84,7 +84,7 @@ RUN apt-get update \
 # Another, tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that
 # answers 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit
 # that only sleeps. It is not installed either; the recipe tailscale installs it.
-# The packages of the recipe fail2ban and those of Debian that the firewall bouncer of CrowdSec depends on sit there
+# The packages of the recipes fail2ban and aide and those of Debian that the firewall bouncer of CrowdSec depends on sit there
 # too, not installed: only those the image lacks are downloaded, so no installed package gets an update, and with
 # the recommendations, as apt installs them.
 RUN set -eu; \
@@ -94,6 +94,8 @@ RUN set -eu; \
 	cache=/tmp/qhost-e2e-debs; mkdir -p "$cache/partial"; chown _apt "$cache/partial"; \
 	apt-get update -qq; \
 	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
+	mv "$cache"/*.deb "$repo/pool/updates/"; \
+	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" aide >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" borgbackup cron >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
@@ -216,7 +218,8 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
 # package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
-# package of the distribution, nor make, another stand-in, for the section argus, nor wireguard-tools, the real one; systemd-resolved, which it needs, is in the image. restic,
+# package of the distribution, nor make, another stand-in, for the section argus, nor wireguard-tools and aide with what it
+# lacks of the image, the real ones; systemd-resolved, which it needs, is in the image. restic,
 # borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see
 # below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
@@ -275,6 +278,8 @@ RUN set -eu; \
 	rpm -i "$old"/*.rpm; \
 	dnf download --destdir "$repo" wireguard-tools; \
 	rpm -i --test "$repo"/wireguard-tools-*.rpm; \
+	aide=$(mktemp -d); dnf download --resolve --destdir "$aide" aide; \
+	rpm -i --test "$aide"/*.rpm; mv "$aide"/*.rpm "$repo"/; rmdir "$aide"; \
 	createrepo_c -q "$repo"; \
 	printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<updates>' \
 		'<update from="qhost-e2e" status="stable" type="security" version="1">' \
