@@ -129,7 +129,7 @@ func TestRegistryCheckWithGrant(t *testing.T) {
 	}
 }
 
-// The footer offers both checks, and the open stack offers its own.
+// The page offers both checks, and the open stack offers its own.
 func TestRegistryCheckIsInTheFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
 	m.mouseOn = true

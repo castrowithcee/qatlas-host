@@ -325,7 +325,7 @@ scenario_tui_proposal_kinds() {
 	tui_type "$pk_hook_key"
 	tui_has "$pk_hook_url" && fail "the address shows on the screen: $(tui_screen)"
 	tui_has "$pk_hook_key" && fail "the signing key shows on the screen: $(tui_screen)"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'and add the channel prop-hook (webhook)?' 30
 	[ "$(prop_state "$id")" = open ] || fail 'the channel proposal left the state open before yes'
 	if qd --output json notify list --engine system | grep -q '"prop-hook"'; then fail 'the channel exists before yes'; fi
@@ -363,7 +363,7 @@ scenario_tui_proposal_kinds() {
 	tui_wait '2 selected' 10
 	tui_send x
 	tui_wait 'Reject proposals' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Reject 2 proposals?' 30
 	tui_send y
 	tui_wait 'The sequence has ended.' 60

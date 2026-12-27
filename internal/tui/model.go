@@ -1017,7 +1017,7 @@ func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.Inp
 	return m.zoneKey(id)
 }
 
-// footer is the key line of the screen without the weight of the main actions, see footerHints.
+// footer are the hints of the screen without the weight of the main actions, see footerHints.
 func (m *Model) footer() []kittui.Hint {
 	if m.modal != nil {
 		if m.modal.sheet() {

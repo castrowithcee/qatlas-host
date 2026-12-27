@@ -236,7 +236,7 @@ func hintActions(hints []kittui.Hint) []kittui.ActionID {
 	return out
 }
 
-// On a folder row the footer, the help and the command line name what acts there: the tick always, update and
+// On a folder row the action bar, the help and the command line name what acts there: the tick always, update and
 // deploy with ticked stacks, and without them only the check of all among the stack actions.
 func TestFolderRowHintsNameWhatActs(t *testing.T) {
 	stackOnly := []kittui.ActionID{actPause, actUnpause, actPin, actUnpin, actCheck, actStackStart, actStackStop,
@@ -318,7 +318,7 @@ var folderOwn = map[kittui.ActionID]bool{
 }
 
 // On a folder row every stack action the help or the command line names acts when its key is pressed, and every key
-// of the Stacks page that acts there is named by the footer or the help.
+// of the Stacks page that acts there is named by the action bar or the help.
 func TestFolderRowHintsMatchWhatActs(t *testing.T) {
 	saveInto(t)
 	saveDiagnoseTo(t, nil)

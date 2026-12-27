@@ -12,5 +12,5 @@ Das Formular legt ein lokales Konto an. Der Benutzer muss das Startpasswort beim
 - Docker: Zugang zu Docker, praktisch gleichbedeutend mit root.
 - Weitere Gruppen: {toggle} hakt eine Gruppe an, mehrere zugleich sind möglich.
 - SSH-Schlüssel: optional, ein öffentlicher Schlüssel je Zeile im Format von authorized_keys, danach nicht mehr angezeigt.
-- {next} und {prev} wechseln zwischen den Feldern, {left} und {right} wechseln die Auswahl.
+- {next} und {prev} wechseln zwischen den Feldern, {enter} öffnet die Liste einer Auswahl.
 - {save} prüft die Eingaben und führt zur Frage mit den Befehlen. Eine falsche Eingabe bleibt mit ihrem Grund im Formular. {back} verwirft das Formular.

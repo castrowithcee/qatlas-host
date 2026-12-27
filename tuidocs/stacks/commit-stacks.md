@@ -14,7 +14,7 @@ Deployment > Changes lists what is not committed yet in every stack folder of ev
 - {changes} opens the changes of the folder, where a change is discarded, a conflict settled and a stack that does not load committed anyway. {back} leads back here.
 - {search} filters the list, {reload} reads it again.
 
-The state is ready or the reason why not: a conflict is open, a run is under way, the stack does not load, a path is no regular file, a file looks like a secret in a folder with a remote, or there are too many files. The panel below explains it for the marked row. A tick stays while the files of the row are the same. When they change, the tick goes and the message line says so.
+The state is ready or the reason why not: a conflict is open, a run is under way, the stack does not load, a path is no regular file, a file looks like a secret in a folder with a remote, or there are too many files. The panel below explains it for the marked row. A tick stays while the files of the row are the same. When they change, the tick goes and a notice says so.
 
 The question names every row with its files and the one command that does all of it through sudo, also when the interface runs as root. {yes} starts it, {no} cancels.
 

@@ -65,7 +65,7 @@ func TestUnreachableServiceKeepsSettingsAndSystemUsable(t *testing.T) {
 	}
 }
 
-// Failures that say nothing about the service not answering stay errors of the message line.
+// Failures that say nothing about the service not answering stay errors of the toast.
 func TestOtherFailuresAreNoUnreachableService(t *testing.T) {
 	m, _ := downModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows, errors.New("boom"))
 	if m.down != downNone || strings.Contains(m.render(), "O opens the findings") {

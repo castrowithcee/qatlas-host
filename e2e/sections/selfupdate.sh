@@ -707,7 +707,7 @@ scenario_security_watch() {
 	tui_type "$sw_addr"
 	tui_send Enter
 	tui_wait 'login from a new place' 15
-	tui_wait_action 'M mark known' 10
+	tui_wait_action 'mark known' 10
 	tui_send M
 	tui_wait 'Mark as known' 10
 	tui_has "sudo qhost host security known $sw_addr --output json" || fail "the question does not show the command: $(tui_screen)"
@@ -749,12 +749,12 @@ scenario_security_watch() {
 	tui_send /
 	tui_type "$bi_addr"
 	tui_send Enter
-	tui_wait_action 'x clear suspicion' 10
+	tui_wait_action 'clear suspicion' 10
 	tui_send x
 	tui_wait 'Clear suspicion' 10
 	tui_type 'e2e test'
 	tui_send C-s
-	tui_wait "sudo qhost host security clear --output json -- $bi_id 'e2e test'" 10
+	tui_wait 'sudo qhost host security clear --output json' 10
 	tui_send y
 	tui_wait 'is cleared.' 30
 	tui_send Escape

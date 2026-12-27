@@ -49,7 +49,7 @@ func generalModel(t *testing.T, s *savedPrefs) *Model {
 	return m
 }
 
-// The fields in focus order; right and left change a choice, f2 saves.
+// The fields in focus order; a choice changes through its list, ctrl+s saves.
 var (
 	toLanguage = keys("down")
 	save       = keys("ctrl+s")

@@ -8,7 +8,7 @@ Das Formular fragt, was mit dem Home des markierten Benutzers geschieht.
 
 - Home und Dateien behalten: die Vorgabe.
 - Home und Mail-Spool löschen: entfernt das Home und alle seine Dateien. Die Frage nennt, was das Home sonst berührt, etwa einen Systempfad oder das Home eines anderen Benutzers.
-- {left} und {right} wechseln die Auswahl.
+- {enter} öffnet die Liste der Auswahl.
 - {save} führt zur roten Frage mit den Befehlen. {yes} führt sie mit sudo aus, {no} verwirft sie.
 - {back} verwirft das Formular.
 

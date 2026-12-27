@@ -23,6 +23,9 @@ const (
 	formFsFilePassword formKind = 924
 
 	fieldFsFile = "setupfile"
+
+	// fsReadCause names the message about a setup file that cannot be read.
+	fsReadCause = "setupfile.read"
 )
 
 // dropFile overwrites the setup file that waits.
@@ -109,14 +112,16 @@ func (m *Model) fsPlanFile(data []byte) tea.Cmd {
 	plan, err := s.st.FromFile(data, m.fsFileInput(nil))
 	switch {
 	case err != nil:
-		m.fail(m.text.Lookup(textFsFileBad, err.Error()))
+		m.failAs(fsReadCause, m.text.Lookup(textFsFileBad, err.Error()))
 	case plan.NeedPassword:
+		m.msgs.Settle(fsReadCause)
 		s.dropFile()
 		s.file = data
 		return m.fsFilePasswordForm()
 	}
 	zeroAll(data)
 	if err == nil {
+		m.msgs.Settle(fsReadCause)
 		m.fsOverview(plan, nil, false)
 	}
 	return nil
@@ -159,9 +164,10 @@ func (m *Model) submitFsFilePassword(f *settingsForm, v map[kittui.FieldID]kittu
 	zeroAll(data)
 	if err != nil {
 		zeroAll(pw)
-		m.fail(m.text.Lookup(textFsFileBad, err.Error()))
+		m.failAs(fsReadCause, m.text.Lookup(textFsFileBad, err.Error()))
 		return nil
 	}
+	m.msgs.Settle(fsReadCause)
 	m.fsOverview(plan, pw, random)
 	return nil
 }

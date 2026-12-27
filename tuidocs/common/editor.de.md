@@ -12,4 +12,4 @@ Eine Datei im Dateibrowser zu bearbeiten übergibt das Terminal an einen externe
 
 Besteht die Prüfung, geht die Änderung als Frage mit dem genauen sudo-Befehl weiter.
 
-Ein Speichern im Dateibrowser eines Stack-Ordners committet nichts: Die Meldungszeile sagt, dass es noch nicht committet ist, und nennt {commit}, das den Ordner nach einer Frage committet.
+Ein Speichern im Dateibrowser eines Stack-Ordners committet nichts: Ein Hinweis sagt, dass es noch nicht committet ist, und nennt {commit}, das den Ordner nach einer Frage committet.

@@ -22,7 +22,10 @@ Die Oberfläche hat einen Hauptpunkt für jede Aufgabe am Host. Deployment und L
 - {help} oder {help.f9} öffnet die Hilfe des Bildschirms. Zurück schließt sie und führt zum Bildschirm, den du verlassen hast.
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet in jeder Navigationsform das Menü mit allen Hauptpunkten und ihren Seiten.
+- Die Aktionen einer Seite stehen in der Leiste oben, ein Klick führt eine aus. Was dort nicht passt, bleibt in der Aktionsübersicht ({keys}).
+- In Listen und Tabellen markiert ein Klick eine Zeile, ein Doppelklick öffnet sie.
+- Ein kurzer Hinweis unten rechts sagt, was passiert ist. Warnungen und Fehler bleiben außerdem in den Meldungen ({messages}), deren Anzahl im Kopf steht.
 
-Der Kopf zeigt oben rechts die laufende Version von qhost. Ein Zustand daneben verlangt eine Reaktion, und ein Klick darauf öffnet die Seite, auf der du dich darum kümmerst. Gibt es ein neueres stabiles Release, steht „<Version> verfügbar“ daneben, und ein Klick darauf startet das Selbst-Update wie {update}. Die Oberfläche sucht beim Start und danach höchstens einmal am Tag nach einem neueren Release, im Hintergrund und ohne Meldung bei Fehler, ohne Netz oder in einem Entwicklungs-Build. Schalte die Prüfung in Einstellungen > Allgemein oder mit der Umgebungsvariable `QHOST_NO_UPDATE_CHECK=1` ab, die Vorrang hat.
+Der Kopf zeigt neben dem Produktnamen die laufende Version von qhost. Ein Zustand oben rechts verlangt eine Reaktion, und ein Klick darauf öffnet die Seite, auf der du dich darum kümmerst. Gibt es ein neueres stabiles Release, wird aus der Version „Update <laufend> → <neu>“, und ein Klick darauf startet das Selbst-Update wie {update}. Die Oberfläche sucht beim Start und danach höchstens einmal am Tag nach einem neueren Release, im Hintergrund und ohne Meldung bei Fehler, ohne Netz oder in einem Entwicklungs-Build. Schalte die Prüfung in Einstellungen > Allgemein oder mit der Umgebungsvariable `QHOST_NO_UPDATE_CHECK=1` ab, die Vorrang hat.
 
 {keys} oder {keys.f4} öffnet die Aktionsübersicht. Unter Dieser Bildschirm erklärt sie die Tasten des Bildschirms mit je einem Satz, unter Überall die Tasten, die auf jedem Bildschirm wirken. {help.f9} und {keys.f4} wirken auch in einem Textfeld, wo das Fragezeichen und der Buchstabe als Zeichen getippt werden.

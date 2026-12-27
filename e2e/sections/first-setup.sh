@@ -138,13 +138,13 @@ scenario_tui_setup() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type /opt/stacks
-	tui_send F2
+	tui_send C-s
 	tui_keep_engine 30
 	tui_wait 'Create /opt/stacks as an empty' 10
 	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'ssh-ed25519' 60
 	tui_send y
 	tui_wait '/opt/stacks has no deploy key yet.' 30
@@ -165,7 +165,7 @@ scenario_tui_setup() {
 
 	step 'Deployment > Credentials: a registry credential is set after a question'
 	tui_area deployment/creds
-	tui_wait_action 'd remove' 10
+	tui_wait_action remove 10
 	tui_send n
 	tui_wait 'Set a credential' 10
 	tui_send Tab
@@ -176,14 +176,14 @@ scenario_tui_setup() {
 	tui_send Enter
 	tui_wait "$tui_registry_host" 10
 	tui_has 'Set a credential' || fail "cancelling the discard question closed the form: $(tui_screen)"
-	# A click takes the focus of a field without typing, and a click on the Save button saves like F2.
+	# A click takes the focus of a field without typing, and a click on the Save button saves like ctrl+s.
 	tui_click 'Registry user'
 	sleep 0.3
 	tui_type "$tui_login_user"
 	tui_send Tab
 	tui_type "$tui_login_value"
 	sleep 0.5
-	tui_click '[ F2 save ]'
+	tui_click_last save
 	tui_wait 'Store the credential' 10
 	tui_send y
 	tui_wait 'is stored' 20
@@ -213,7 +213,7 @@ scenario_tui_setup() {
 	tui_send Tab
 	tui_clear
 	tui_type UTC
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Change the schedule of the host?' 10
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
@@ -224,16 +224,16 @@ scenario_tui_setup() {
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels
 	tui_area deployment/notify
-	tui_wait_action 't send test' 10
+	tui_wait_action 'send test' 10
 	tui_send n
 	tui_wait 'Add a notification channel' 10
 	tui_type tui-hook
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Settings of the channel' 10
 	tui_type "$tui_hook_url_value"
 	tui_send Tab
 	tui_type "$tui_hook_signing_value"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Add the channel tui-hook' 10
 	tui_send y
 	tui_wait 'The channel tui-hook is added' 20
@@ -261,7 +261,7 @@ scenario_tui_setup() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type "$local_dir"
-	tui_send F2
+	tui_send C-s
 	tui_keep_engine 30
 	tui_wait "Take over the repository $local_dir as a local stack folder?" 10
 	tui_send n
@@ -279,13 +279,13 @@ scenario_tui_setup() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type /opt/stacks
-	tui_send F2
+	tui_send C-s
 	tui_keep_engine 30
 	tui_wait 'Create /opt/stacks as an empty' 10
 	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
-	tui_send F2
+	tui_send C-s
 	expected=$(git_ed25519_fingerprint)
 	tui_wait "$(printf '%s' "$expected" | cut -c 1-30)" 60
 	tui_wait 'ssh-ed25519' 10
@@ -311,7 +311,7 @@ scenario_tui_setup() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type "$local_dir"
-	tui_send F2
+	tui_send C-s
 	tui_keep_engine 30
 	tui_wait "Take over the repository $local_dir as a local stack folder?" 10
 	tui_send y
@@ -345,7 +345,7 @@ scenario_tui_setup() {
 	tui_send Tab
 	tui_type "$tui_stack_value"
 	sleep 0.5
-	tui_send F2
+	tui_send C-s
 	tui_wait 'the secret DEMO_ECHO_TAG' 10
 	if docker exec "$host" test -e /opt/stacks/demo-echo/secrets.env; then fail 'the secret was stored before the answer'; fi
 	tui_send y
@@ -430,7 +430,7 @@ scenario_tui_setup() {
 	tui_send Escape
 	tui_area deployment/stacks
 	tui_folder_to "$local_dir"
-	tui_wait_action 'd release' 10
+	tui_wait_action release 10
 	tui_send d
 	tui_wait "Release the stack folder $local_dir" 10
 	list_has_path "$local_dir" || fail "the question already released $local_dir"
@@ -525,13 +525,13 @@ EOF2
 	tui_wait 'Image versions' 15
 	tui_send e
 	tui_wait 'Update rules of a stack' 10
-	# A stack without settings starts on the defaults: manual, ceiling minor. Right steps through the choices.
+	# A stack without settings starts on the defaults: manual, ceiling minor. ctrl+s saves what its list sets; the mode automatic stands above manual.
 	tui_screen | grep -q 'Mode .*manual' || fail "the form of an unconfigured stack does not start on manual: $(tui_screen)"
 	i=0
 	until tui_screen | grep -q 'Mode .*automatic'; do
 		i=$((i + 1))
 		[ "$i" -lt 4 ] || fail "the mode does not reach automatic: $(tui_screen)"
-		tui_send Right
+		tui_prev_choice
 		sleep 0.3
 	done
 	tui_screen | grep -q 'Ceiling .*minor' || fail "the ceiling of the form is not minor: $(tui_screen)"
@@ -539,7 +539,7 @@ EOF2
 	tui_clear
 	tui_type 0
 	sleep 0.5
-	tui_send F2
+	tui_send C-s
 	tui_wait "Save the update rules of the stack $rules_stack?" 10
 	tui_has 'update.observe: 60 -> 0' || fail "the question does not show the observation: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$rules_before" ] || fail 'the question already made a commit'
@@ -687,7 +687,7 @@ EOF2
 	tui_wait '[x] state' 5
 	tui_send Down
 	sleep 0.3
-	tui_send F2
+	tui_send C-s
 	tui_wait "Save the backup of the stack $vol_stack?" 10
 	tui_has 'backup.volumes[0]: none -> "state"' || fail "the question does not show the volume: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$vol_before" ] || fail 'the question already made a commit'
@@ -772,14 +772,14 @@ scenario_tui_check() {
 	tui_send H
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
-	# check; Right steps through its choices; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
+	# check; its list offers on above off; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
 	tui_screen | grep -q 'HTTP check .*off' || fail "the HTTP check of an unconfigured stack does not start off: $(tui_screen)"
 	tui_send Tab
 	i=0
 	until tui_screen | grep -Eq 'HTTP check .*[│║] on'; do
 		i=$((i + 1))
 		[ "$i" -lt 4 ] || fail "the HTTP check does not reach on: $(tui_screen)"
-		tui_send Right
+		tui_prev_choice
 		sleep 0.3
 	done
 	tui_send Tab
@@ -789,7 +789,7 @@ scenario_tui_check() {
 	tui_clear
 	tui_type 5s
 	sleep 0.5
-	tui_send F2
+	tui_send C-s
 	tui_wait "Save the check of the stack $check_stack?" 10
 	tui_has 'check.http.url: none' || fail "the question does not show the HTTP check: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$check_before" ] || fail 'the question already made a commit'

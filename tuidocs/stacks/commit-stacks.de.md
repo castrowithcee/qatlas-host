@@ -12,7 +12,7 @@ Deployment > Änderungen listet, was in jedem Stack-Ordner jeder Engine noch nic
 - {changes} öffnet die Änderungen des Ordners. Dort lässt sich eine Änderung verwerfen, ein Konflikt lösen und ein Stack, der nicht lädt, trotzdem committen. {back} führt hierher zurück.
 - {search} filtert die Liste, {reload} liest sie neu.
 
-Der Zustand ist bereit oder der Grund dagegen: Ein Konflikt ist offen, ein Lauf ist im Gang, der Stack lädt nicht, ein Pfad ist keine normale Datei, eine Datei sieht in einem Ordner mit Remote nach einem Secret aus oder es sind zu viele Dateien. Das Feld darunter erklärt ihn für die markierte Zeile. Ein Häkchen bleibt, solange die Dateien der Zeile gleich sind. Ändern sie sich, geht es verloren, und die Meldungszeile sagt es.
+Der Zustand ist bereit oder der Grund dagegen: Ein Konflikt ist offen, ein Lauf ist im Gang, der Stack lädt nicht, ein Pfad ist keine normale Datei, eine Datei sieht in einem Ordner mit Remote nach einem Secret aus oder es sind zu viele Dateien. Das Feld darunter erklärt ihn für die markierte Zeile. Ein Häkchen bleibt, solange die Dateien der Zeile gleich sind. Ändern sie sich, geht es verloren, und ein Hinweis sagt es.
 
 Die Frage nennt jede Zeile mit ihren Dateien und den einen Befehl, der alles über sudo erledigt, auch wenn die Oberfläche als root läuft. {yes} startet ihn, {no} bricht ab.
 

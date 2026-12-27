@@ -15,7 +15,7 @@ The page shows what was read for the marked entry: the real path behind a link, 
 
 In the change form:
 
-- {left} and {right} step through a choice, {next} and {prev} move between fields.
+- {enter} opens the list of a choice, {next} and {prev} move between fields.
 - {save} leads to the question with the commands and {back} discards the form.
 
 Everything below it set to yes changes every file and folder inside too, and the question shows their number first.

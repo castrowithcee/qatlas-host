@@ -72,7 +72,7 @@ func TestRunsFooterGivesWayOnANarrowWidth(t *testing.T) {
 	if !strings.Contains(screen, " back to before update ") || strings.Contains(screen, " service log ") {
 		t.Fatalf("the narrow footer keeps the first action and cuts the rest\n%s", screen)
 	}
-	// The footer has no room for the cut action; the action overview lists it.
+	// The action bar has no room for the cut action; the action overview lists it.
 	if f := barText(m); !strings.Contains(f, "actions") {
 		t.Fatalf("the footer lost the keys hint\n%s", f)
 	}

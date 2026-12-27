@@ -140,7 +140,7 @@ acc_tui_secret() {
 	tui_send Tab
 	tui_type "$3"
 	sleep 0.5
-	tui_send F2
+	tui_send C-s
 	tui_wait "the secret $2" 10
 	tui_send y
 	tui_wait "set for the stack $1" 20
@@ -180,12 +180,12 @@ acc_first_setup() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type "$acc_stacks"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create $acc_stacks as an empty" 10
 	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'ssh-ed25519' 60
 	tui_send y
 	tui_wait "$acc_stacks has no deploy key yet." 30
@@ -222,7 +222,7 @@ acc_first_setup() {
 	tui_send Tab
 	tui_clear
 	tui_type UTC
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Change the schedule of the host?' 10
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
@@ -234,16 +234,16 @@ acc_first_setup() {
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels
 	tui_area deployment/notify
-	tui_wait_action 't send test' 10
+	tui_wait_action 'send test' 10
 	tui_send n
 	tui_wait 'Add a notification channel' 10
 	tui_type acceptance-hook
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Settings of the channel' 10
 	tui_type "https://hooks.$domain$acc_hook_path"
 	tui_send Tab
 	tui_type "$acc_hook_signing"
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Add the channel acceptance-hook' 10
 	tui_send y
 	tui_wait 'The channel acceptance-hook is added' 20
@@ -263,12 +263,12 @@ acc_first_setup() {
 	tui_send n
 	tui_wait 'Add a stack folder' 10
 	tui_type "$acc_stacks"
-	tui_send F2
+	tui_send C-s
 	tui_wait "Create $acc_stacks as an empty" 10
 	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
-	tui_send F2
+	tui_send C-s
 	expected=$(git_ed25519_fingerprint)
 	tui_wait "$(printf '%s' "$expected" | cut -c 1-30)" 60
 	tui_wait 'ssh-ed25519' 10
@@ -353,7 +353,7 @@ VALUES_END
 	tui_wait 'Create data directories' 10
 	tui_wait '1000:1000' 10
 	tui_wait '0750' 10
-	tui_send F2
+	tui_send C-s
 	tui_wait 'Create the missing data directories of the stack' 10
 	tui_send y
 	tui_wait 'Data directories created for the stack n8n' 60

@@ -369,7 +369,7 @@ func TestChangeInAFolderReadThroughSudoDoesNotAskAgain(t *testing.T) {
 	containsFlat(t, m, "is not read yet or must be read again")
 }
 
-// The command line offers the commands where the keys act, and the footer names the keys of the browser.
+// The command line offers the commands where the keys act, and the action bar names the actions of the browser.
 func TestBrowserFooterOffersTheChangeKeys(t *testing.T) {
 	m, _ := changeModel(t, "/srv/media", 1, 0)
 	mark(t, m, "motd.txt")

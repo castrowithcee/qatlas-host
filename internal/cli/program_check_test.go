@@ -72,7 +72,7 @@ func TestHostSecurityCheckStartsTheUnitOnce(t *testing.T) {
 		}
 	}
 	useProgramCheckHost(t, "", "LoadState=not-found")
-	if code, _, stderr := run(t, "host", "security", "check"); code == 0 || !strings.Contains(stderr, "doctor --fix") {
+	if code, _, stderr := run(t, "host", "security", "check"); code == 0 || !strings.Contains(stderr, "sudo qhost doctor") {
 		t.Errorf("without the unit: %d %s", code, stderr)
 	}
 	hostEnv.euid = func() int { return 1000 }

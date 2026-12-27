@@ -12,7 +12,7 @@ Keys of the form:
 
 - {save} inspects the folder. {back} discards the form, after a question.
 - {next} and {prev} move between the fields.
-- With a second engine the form Engine comes first. {left} and {right} step through the engines, {enter} opens the list, and {save} takes the choice.
+- With a second engine the form Engine comes first. {enter} opens the list of the engines, and {save} takes the choice.
 
 Keys of a question:
 
