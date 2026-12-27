@@ -53,7 +53,9 @@ type Event struct {
 	// User, Address, Detail and Count describe a security event: the account and the client address of a login, the
 	// key fingerprint or the protocol and port, and the failed attempts of EventLoginFailures.
 	User, Address, Detail string
-	Count                 int
+	// Urgent sends the event at once, also to a channel that would collect its type.
+	Urgent bool
+	Count  int
 	// Limit describes the container of EventResourceLimitNear, whose name is Container and whose resource is Resource.
 	Limit *LimitInfo
 	// Recurring describes the failures of the container of EventRecurringFailure, whose name is Container.
@@ -389,7 +391,7 @@ func webhookBody(ev Event) body {
 		resourceBody(&b, ev)
 	case EventResourceLimitNear, EventRecurringFailure:
 		b.Container, b.Resource, b.At = ev.Container, ev.Resource, utc(ev.Time)
-	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion:
+	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded:
 		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
 	case EventSecurityAlert, EventSecurityFinding:
 		b.Issue, b.At = safeIssue(ev.Issue), utc(ev.Time)

@@ -122,6 +122,11 @@ RUN set -eu; \
 	printf '[Unit]\nDescription=e2e stand-in for tailscaled\n[Service]\nExecStart=/bin/sleep infinity\n[Install]\nWantedBy=multi-user.target\n' >"$pkg/lib/systemd/system/tailscaled.service"; \
 	dpkg-deb --build "$pkg" "$repo/pool/updates/tailscale_1.0_all.deb" >/dev/null; rm -rf "$pkg"; \
 	dpkg -i "$old"/*.deb >/dev/null; \
+	pkg=$(mktemp -d); mkdir -p "$pkg/DEBIAN" "$pkg/lib/systemd/system" "$pkg/etc/cron.d" /var/lib/qhost-e2e/traces; \
+	printf 'Package: e2e-packaged\nVersion: 1.0\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e package with a unit and a cron job\n' >"$pkg/DEBIAN/control"; \
+	printf '[Unit]\nDescription=e2e packaged\n[Service]\nType=oneshot\nExecStart=/bin/true\n' >"$pkg/lib/systemd/system/e2e-packaged.service"; \
+	printf '17 4 * * * root /bin/true\n' >"$pkg/etc/cron.d/e2e-packaged"; \
+	dpkg-deb --build "$pkg" /var/lib/qhost-e2e/traces/e2e-packaged.deb >/dev/null; rm -rf "$pkg"; \
 	cd "$repo"; \
 	for suite in security updates; do \
 		dist=dists/bookworm-$suite; \
@@ -242,6 +247,15 @@ RUN set -eu; \
 		rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
 		mv "$top/out/noarch/$1-$2-1.noarch.rpm" "$3/"; \
 	done; \
+	mkdir -p /var/lib/qhost-e2e/traces; \
+	printf '%s\n' 'Name: e2e-packaged' 'Version: 1.0' 'Release: 1' 'Summary: e2e package with a unit and a cron job' 'License: MIT' 'BuildArch: noarch' \
+		'%description' 'e2e package with a unit and a cron job' '%install' \
+		'mkdir -p %{buildroot}/usr/lib/systemd/system %{buildroot}/etc/cron.d' \
+		'printf "[Unit]\nDescription=e2e packaged\n[Service]\nType=oneshot\nExecStart=/bin/true\n" >%{buildroot}/usr/lib/systemd/system/e2e-packaged.service' \
+		'echo "17 4 * * * root /bin/true" >%{buildroot}/etc/cron.d/e2e-packaged' \
+		'%files' '/usr/lib/systemd/system/e2e-packaged.service' '/etc/cron.d/e2e-packaged' >"$top/p.spec"; \
+	rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
+	mv "$top"/out/noarch/e2e-packaged-*.rpm /var/lib/qhost-e2e/traces/e2e-packaged.rpm; \
 	rm -rf "$top"; \
 	rpm -i "$old"/*.rpm; \
 	dnf download --destdir "$repo" wireguard-tools; \

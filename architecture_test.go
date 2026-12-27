@@ -11,7 +11,7 @@ import (
 )
 
 func TestArchitecture(t *testing.T) {
-	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), restoreRules(), commandRules(), interfaceRules(), stationRules()), []archtest.Rule{
+	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), helperRules(), restoreRules(), commandRules(), interfaceRules(), stationRules()), []archtest.Rule{
 		{
 			Name:  "service-stays-below-the-command-surface",
 			Files: archtest.Files{Under: []string{"internal/service"}, Tests: archtest.WithTests},
@@ -173,7 +173,7 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "root-helper-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange", "internal/host/rootresult"),
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange", "internal/host/persistence", "internal/host/rootresult"),
 			Hint: "the root helper runs as root and reaches the host only through the read model and, for its task revert, the undo " +
 				"of a journaled change, so its reach stays the fixed task list",
 		},
@@ -342,6 +342,18 @@ func restoreRules() []archtest.Rule {
 	}
 }
 
+// helperRules are the rules for what the root helper runs in a package of its own.
+func helperRules() []archtest.Rule {
+	return []archtest.Rule{
+		{
+			Name:  "persistence-reads-the-package-files-only",
+			Files: archtest.Files{Under: []string{"internal/host/persistence"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/host/pkgmgr", "internal/nofollow"),
+			Hint:  "the scan runs as root in the root helper; what qhost wrote and when it changed the host comes in as functions",
+		},
+	}
+}
+
 // hostRules keep the host part and the host service, with what it may read, apart from the deploy part.
 func hostRules() []archtest.Rule {
 	return []archtest.Rule{
@@ -361,8 +373,8 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/stationperms", "internal/areas", "internal/idmap", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station and the ID mapping of a user namespace know no package at all, the permissions of the control stations are a file only root writes, and the choice of the purpose areas is one the host changes write and the profiles read",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/stationperms", "internal/areas", "internal/idmap", "internal/nofollow", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station and the ID mapping of a user namespace know no package at all, as does the walk through folders without following a link, the permissions of the control stations are a file only root writes, and the choice of the purpose areas is one the host changes write and the profiles read",
 		},
 		{
 			Name:  "software-recipes-sit-below-the-host-changes",
@@ -381,7 +393,7 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
 				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/host/resourcealert", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/backuptarget", "internal/host/hostadmin", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/backuptarget", "internal/host/hostadmin", "internal/host/persistence", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
 				"internal/security/assess", "internal/host/pkgmgr", "internal/host/profile", "internal/host/profilehost", "internal/schedule", "internal/window", "internal/heavy",
 				"internal/software/recipe", "internal/software/recipes",
 				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/keyescrow", "internal/pairtoken", "internal/station", "internal/stationquery", "internal/hostwatch", "internal/areas", "internal/displayname",

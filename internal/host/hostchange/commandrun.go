@@ -67,7 +67,7 @@ func (r *Runner) RunCommands(ctx context.Context, sh ShellExecutor, run CommandR
 			failed = i
 		}
 	}
-	e.Result = ResultApplied
+	e.Result, e.EndedAt = ResultApplied, r.Now().UTC()
 	if failed >= 0 {
 		e.Result = ResultFailed
 		e.Error = fmt.Sprintf("command %d ended with exit code %d", failed+1, results[failed].ExitCode)

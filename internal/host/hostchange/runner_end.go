@@ -7,6 +7,7 @@ import (
 
 // finish writes the entry of a run that ended and reports it.
 func (r *Runner) finish(ctx context.Context, j job, e Entry, scrub func(string) string) Result {
+	e.EndedAt = r.Now().UTC()
 	res := Result{Entry: e, Warning: scrub(j.plan.notice(e))}
 	if e.NotRestored {
 		res.NotRestored = e

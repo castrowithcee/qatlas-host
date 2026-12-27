@@ -16,14 +16,17 @@ import (
 func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "security",
-		Short: "Show what the security watch of the host service found, mark an origin as known or clear a suspicion",
+		Short: "Show what the security watch of the host service found, mark an origin or a finding as known or clear a suspicion",
 		Long: "The host service looks every minute for logins from an address it does not know, bursts of failed logins,\n" +
 			"logins as root, new administrators, new SSH keys and newly opened ports. The first look on a host only learns\n" +
 			"what is there and raises no alarm. show lists what it found, newest first, and whether the origin of a login\n" +
 			"from a new address is known now. known marks an address as a known origin, so that a later login from it is\n" +
 			"no longer a new origin. A successful login from an address that failed at least 10 times or was banned in the\n" +
 			"24 hours before is a suspicion of a break-in: show lists the open ones first, and clear closes one with a reason.\n" +
-			"show needs no sudo for an administrator in the group qhost; known and clear need sudo.",
+			"Every few minutes it also looks for new or changed services, timers and cron jobs that neither a package nor\n" +
+			"qhost brought, further accounts with UID 0 and entries in /etc/ld.so.preload. show lists the open findings after\n" +
+			"the suspicions, and accept marks one as known for this content of the file.\n" +
+			"show needs no sudo for an administrator in the group qhost; known, clear and accept need sudo.",
 	}
 	var limit int
 	show := &cobra.Command{
@@ -39,6 +42,9 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			for _, x := range res.Suspicions {
 				rows = append(rows, output.Row{"id": x.ID, "time": x.Time.UTC().Format(time.RFC3339), "kind": "break-in-suspicion",
 					"user": x.User, "address": x.Address, "detail": x.Reason, "count": x.Failures, "known": false})
+			}
+			for _, x := range res.Findings {
+				rows = append(rows, findingRow(x))
 			}
 			for _, a := range res.Anomalies {
 				rows = append(rows, output.Row{"id": a.ID, "time": a.Time.UTC().Format(time.RFC3339), "kind": a.Kind, "user": a.User,
@@ -62,7 +68,7 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 				{Name: "address", Value: res.Address}, {Name: "changed", Value: res.Changed}}})
 		},
 	}
-	group.AddCommand(show, known, newHostSecurityClearCommand(program, state))
+	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state))
 	return group
 }
 
@@ -81,6 +87,41 @@ func newHostSecurityClearCommand(program *cobracli.Program, state *notRunning) *
 				return err
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "cleared", Value: res.ID}}})
+		},
+	}
+}
+
+// findingRow is the row of an open finding of host security show, its kind named as the event it was reported as.
+func findingRow(x control.HostTraceFinding) output.Row {
+	kind, detail := "autostart-added", x.Path
+	if x.Kind == "root-account" || x.Kind == "preload" {
+		kind = "root-access-added"
+	}
+	if x.Target != "" {
+		detail += " -> " + x.Target
+	}
+	if x.Gone {
+		detail += " (no longer there)"
+	}
+	return output.Row{"id": x.ID, "time": x.Time.UTC().Format(time.RFC3339), "kind": kind, "user": x.User, "address": "",
+		"detail": detail, "count": 0, "known": false}
+}
+
+func newHostSecurityAcceptCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+	return &cobra.Command{
+		Use:   "accept <id>",
+		Short: "Mark a finding of a program that runs by itself or with the rights of root as known (needs root)",
+		Args:  exactlyOne("id"),
+		RunE: func(c *cobra.Command, args []string) error {
+			id, err := strconv.ParseInt(args[0], 10, 64)
+			if err != nil {
+				return fmt.Errorf("the ID is the number that 'qhost host security show' lists")
+			}
+			var res control.HostSecurityAcceptResult
+			if err := hostCall(c, state, control.HostSecurityAcceptCommand, control.HostSecurityAcceptArgs{ID: id}, &res); err != nil {
+				return err
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "accepted", Value: res.ID}}})
 		},
 	}
 }
