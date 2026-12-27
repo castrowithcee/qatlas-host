@@ -1,8 +1,11 @@
 package packaging
 
 import (
+	"bytes"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -241,11 +244,20 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 
 func TestReleaseConfigSelectsTheSystemVariant(t *testing.T) {
 	c := loadConfig(t)
-	if got, want := strings.Join(c.Targets, " "), "linux/amd64 linux/arm64"; got != want {
+	if got, want := strings.Join(c.Targets, " "), "linux/amd64 linux/arm64 darwin/amd64 darwin/arm64"; got != want {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
-	if c.VersionVariable != "github.com/castrowithcee/qatlas-host/internal/cli.version" {
+	if c.VersionVariable != "github.com/castrowithcee/qatlas-host/internal/buildinfo.Version" {
 		t.Errorf("version variable = %q", c.VersionVariable)
+	}
+	if c.UserInstall == nil {
+		t.Fatal("release.json has no userInstall section")
+	}
+	if !c.Files[0].ServiceOnly || !c.Files[1].ServiceOnly {
+		t.Errorf("release files = %+v, want both to belong to the system service", c.Files)
+	}
+	if _, err := c.Groups(); err != nil {
+		t.Errorf("targets: %v", err)
 	}
 	if len(c.Service.Groups) != 0 {
 		t.Errorf("service groups = %v, want none", c.Service.Groups)
@@ -259,6 +271,32 @@ func TestReleaseConfigSelectsTheSystemVariant(t *testing.T) {
 	}
 	if c.Service.WritableConfig {
 		t.Error("the configuration stays read-only")
+	}
+}
+
+func TestVersionReachesBothPrograms(t *testing.T) {
+	const version = "v9.9.9-marker.1"
+	variable := loadConfig(t).VersionVariable
+	build := func(goos string) string {
+		out := filepath.Join(t.TempDir(), "qhost")
+		cmd := exec.Command("go", "build", "-ldflags", "-X "+variable+"="+version, "-o", out, ".")
+		cmd.Dir = repoRoot
+		cmd.Env = append(os.Environ(), "GOOS="+goos, "GOARCH="+runtime.GOARCH, "CGO_ENABLED=0")
+		if msg, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("build for %s: %v\n%s", goos, err, msg)
+		}
+		return out
+	}
+	if got, err := exec.Command(build("linux"), "version", "--output", "json").Output(); err != nil || !strings.Contains(string(got), version) {
+		t.Errorf("version of the linux program = %q, %v, want %s", got, err, version)
+	}
+	// The program for macOS cannot run here; the linker keeps the string only where the program uses the variable.
+	darwin, err := os.ReadFile(build("darwin"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(darwin, []byte(version)) {
+		t.Errorf("the program for macOS does not hold the version %s", version)
 	}
 }
 
@@ -286,8 +324,9 @@ func TestInstallerRendersTheSystemVariant(t *testing.T) {
 		Namespace:      namespace,
 		SignatureAsset: release.SignatureAsset,
 		TrustedKeys:    keys,
-		Targets:        c.Targets,
-		NextStep:       c.Installer.NextStep,
+		// releasebuild offers the system service on linux only.
+		Targets:  slices.DeleteFunc(slices.Clone(c.Targets), func(t string) bool { return !strings.HasPrefix(t, "linux/") }),
+		NextStep: c.Installer.NextStep,
 		Service: &installer.Service{
 			Groups:            c.Service.Groups,
 			AddInstallingUser: c.Service.AddInstallingUser,

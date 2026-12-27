@@ -91,8 +91,8 @@ recipe_stack_down() {
 recipe_stack_drop_networks() {
 	nets=$(docker exec "$host" docker network ls -q --filter label=com.docker.compose.project=test-stack)
 	[ -n "$nets" ] || fail 'the test stack has no network of its own'
-	for net in $nets; do
-		docker exec "$host" docker network rm "$net" >/dev/null || fail 'cannot remove the network of the test stack'
+	for stack_net in $nets; do
+		docker exec "$host" docker network rm "$stack_net" >/dev/null || fail 'cannot remove the network of the test stack'
 	done
 }
 

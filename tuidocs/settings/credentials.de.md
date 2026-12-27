@@ -13,6 +13,6 @@ Dieser Reiter listet die gespeicherten Zugangsdaten mit Name und Speicherzeit: R
 - {reload} liest die Liste neu.
 
 {instance} erscheint nur, wo mehrere Dienste existieren. Gibt es keinen Standard, wähle zuerst, denn die Tasten wirken auf die gezeigte Instanz.
-Gelöschte Zugangsdaten sind nicht wiederherstellbar, und qhost arbeitet für diesen Dienst danach anonym.
+Gelöschte Zugangsdaten sind nicht wiederherstellbar, und Qatlas Host arbeitet für diesen Dienst danach anonym.
 
 Details: `qhost help credentials`, `man qhost-credential`.

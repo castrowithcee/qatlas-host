@@ -267,10 +267,11 @@ func (m *Model) securityButtons() []kittui.Hint {
 	case secAssess:
 		return m.assessHints()
 	case secAnomalies:
-		if m.knownOffered() {
-			return []kittui.Hint{pageButton(actKnown, textKeyKnown)}
+		var out []kittui.Hint
+		for _, h := range m.anomalyHints() {
+			out = append(out, pageButton(h.Action, h.Label))
 		}
-		return nil
+		return out
 	case secFirewall:
 		return m.firewallHints()
 	case secSetup:
@@ -295,9 +296,7 @@ func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
 	case secAssess:
 		return m.assessAction(id)
 	case secAnomalies:
-		if id == actKnown {
-			return m.askKnown
-		}
+		return m.anomalyAction(id)
 	case secFirewall:
 		return m.firewallAction(id)
 	case secSetup:

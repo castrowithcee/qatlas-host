@@ -15,7 +15,7 @@ func (m *Model) syncOverview() tea.Cmd {
 	var cmds []tea.Cmd
 	if show := m.area == areaOverview; show && !m.ov.visible {
 		m.readRestorePending()
-		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert(), m.showAssess())
+		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert(), m.showAssess(), m.readSecurityWatch())
 		m.ov.visible = true
 	} else if !show {
 		m.ov.visible = false
@@ -42,9 +42,9 @@ func (m *Model) overviewTick() tea.Cmd {
 	}
 	m.readRestorePending()
 	if m.pushing() {
-		return tea.Batch(m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
+		return tea.Batch(m.readHostProposalsOnce(), m.readAlerts(), m.readRevert(), m.readSecurityWatch())
 	}
-	return tea.Batch(m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
+	return tea.Batch(m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert(), m.readSecurityWatch())
 }
 
 // neighbour is the item next to the selected one in the direction (dx, dy), or -1: the nearest row for a vertical
@@ -135,6 +135,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	}
 	if it.area == areaSecurity {
 		m.sec.page = secAssess
+		if strings.HasPrefix(it.key, ovSuspicionKey) || it.key == ovFindingsKey {
+			m.sec.page = secAnomalies
+		}
 	}
 	if it.key == backupKey {
 		m.bk.page = bkRegular

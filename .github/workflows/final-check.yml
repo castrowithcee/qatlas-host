@@ -301,9 +301,46 @@ jobs:
           go mod download
           just test-restore-vm "$OS"
 
+  # A control station for one user is installed, updated and removed from a test release, without root. It covers WSL
+  # through Linux, which shares the installer.
+  user-install:
+    name: user-install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "8G"
+      TEST_TIMEOUT_E2E: "15m"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Installation for one user on Linux
+        if: runner.os == 'Linux'
+        run: |
+          scripts/install-just
+          go mod download
+          just test-user-install
+      # scripts/test-run does not run on macOS; /bin/bash is its bash 3.2.
+      - name: Installation for one user on macOS
+        if: runner.os == 'macOS'
+        run: |
+          go mod download
+          /bin/bash e2e/user-install.sh
+
   final-check:
     name: final-check
-    needs: [part, selinux-vm, restore-vm]
+    needs: [part, selinux-vm, restore-vm, user-install]
     if: always()
     runs-on: ubuntu-latest
     steps:
