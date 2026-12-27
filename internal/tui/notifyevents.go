@@ -38,4 +38,5 @@ var notifyEvents = []struct {
 	{control.NotifyEventAutostartAdded, textEventAutostartAdded}, {control.NotifyEventRootAccessAdded, textEventRootAccessAdded},
 	{control.NotifyEventProgramChanged, textEventProgramChanged},
 	{control.NotifyEventSystemFilesChanged, textEventSystemFiles},
+	{control.NotifyEventBreakInReaction, textEventBreakInReaction},
 }

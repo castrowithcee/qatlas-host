@@ -25,7 +25,8 @@ var states = map[string]string{
 	EventBreakInSuspicion: "suspicion of a break-in",
 	EventAutostartAdded:   "new program that starts by itself", EventRootAccessAdded: "new way to root rights",
 	EventProgramChanged: "program files differ from their packages", EventSystemFilesChanged: "system files changed",
-	EventSecurityAlert: "critical security finding", EventSecurityFinding: "security finding",
+	EventBreakInReaction: "automatic reaction to a suspicion of a break-in",
+	EventSecurityAlert:   "critical security finding", EventSecurityFinding: "security finding",
 	EventResourceLimitNear: "near a limit", EventRecurringFailure: "fails again and again", EventBackupFailed: "backup failed", EventBackupDone: "backup done", EventBackupCheckFailed: "backup check failed",
 }
 

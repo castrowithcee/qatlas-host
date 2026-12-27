@@ -38,6 +38,8 @@ const (
 	NotifyEventProgramChanged = "program-changed"
 	// NotifyEventSystemFilesChanged are system files that neither an update nor qhost changed, sent at once.
 	NotifyEventSystemFilesChanged = "system-files-changed"
+	// NotifyEventBreakInReaction is what qhost did by itself about a suspicion of a break-in, sent at once.
+	NotifyEventBreakInReaction = "break-in-reaction"
 	// The events of a run of the regular backup that did not end well, sent at once, and of one that did, collected.
 	NotifyEventBackupFailed = "backup-failed"
 	NotifyEventBackupDone   = "backup-done"

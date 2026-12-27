@@ -156,6 +156,7 @@ const (
 	textEventRootAccessAdded   kittui.TextID = "event.rootaccessadded"
 	textEventProgramChanged    kittui.TextID = "event.programchanged"
 	textEventSystemFiles       kittui.TextID = "event.systemfileschanged"
+	textEventBreakInReaction   kittui.TextID = "event.breakinreaction"
 	textEventBackupFailed      kittui.TextID = "event.backupfailed"
 	textEventBackupDone        kittui.TextID = "event.backupdone"
 	textEventBackupCheckFailed kittui.TextID = "event.backupcheckfailed"
@@ -459,6 +460,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventRootAccessAdded:   "root-access-added",
 		textEventProgramChanged:    "program-changed",
 		textEventSystemFiles:       "system-files-changed",
+		textEventBreakInReaction:   "break-in-reaction",
 		textEventBackupFailed:      "backup-failed",
 		textEventBackupDone:        "backup-done",
 		textEventBackupCheckFailed: "backup-check-failed",
@@ -765,6 +767,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventRootAccessAdded:   "root-access-added (neuer Zugang mit Root-Rechten)",
 		textEventProgramChanged:    "program-changed (Programmdateien verändert)",
 		textEventSystemFiles:       "system-files-changed (Systemdateien verändert)",
+		textEventBreakInReaction:   "break-in-reaction (automatische Reaktion auf einen Verdacht)",
 		textEventBackupFailed:      "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:        "backup-done (Backup erledigt)",
 		textEventBackupCheckFailed: "backup-check-failed (Prüfung der Backups fehlgeschlagen, sofort)",
