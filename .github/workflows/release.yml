@@ -111,7 +111,7 @@ jobs:
     name: release
     needs: [verify, tag]
     if: ${{ !cancelled() && needs.verify.result == 'success' && (inputs.dry_run || needs.tag.result == 'success') }}
-    uses: castrowithcee/qatlas-kit/.github/workflows/release.yml@23713703d7b7a53c7f956164c383b1937bd77862 # v0.32.0
+    uses: castrowithcee/qatlas-kit/.github/workflows/release.yml@7c0c06969a12e400d79cbd859c55203988773790 # v0.65.0
     permissions:
       contents: write
     with:
@@ -122,5 +122,7 @@ jobs:
       dry-run: ${{ inputs.dry_run }}
       version: ${{ needs.verify.outputs.version }}
       commit: ${{ inputs.dry_run == false && needs.verify.outputs.commit || '' }}
+      # The verify job has proved the final-check of this commit, so go test does not run again for it.
+      verified-commit: ${{ needs.verify.outputs.commit }}
     secrets:
       RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}

@@ -91,7 +91,8 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"withdraw takes one back; they need no sudo, and nothing changes there until an administrator of that host applies\n" +
 			"a proposal. Where this host service is not a control station of this computer, or there is none, a user without root\n" +
 			"has a control station of their own, which keeps its state in a vault in ~/.qatlas/qhost/control that a passphrase opens\n" +
-			"('qhost control passphrase' changes it); 'qhost control redeem' makes it. See 'qhost help host-admin'.",
+			"('qhost control passphrase' changes it); 'qhost control redeem' makes it. See 'qhost help host-admin', and 'qhost help qhost'\n" +
+			"for the installation of a control station without root and without the service.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
