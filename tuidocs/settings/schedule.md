@@ -6,7 +6,7 @@ screens: ["platform/schedule", "title:title.schedule"]
 ---
 # Schedule
 
-This tab is the schedule of the host, with or without Deployment. It has three places one gap apart: Backup at the anchor, Deployment and Updates of the host. A place without a task says not set up yet. If the schedule cannot be read, for example without the group qhost, the tab says why and offers no form.
+This tab is the schedule of the host, with or without Deployment. It has three places one gap apart: Backup at the anchor, Deployment and Updates of the host. A place without a task says not set up yet. If the schedule cannot be read, for example without the group `qhost`, the tab says why and offers no form.
 
 The page is the form of the schedule. Typing starts after down or a click into the form, or on {edit}. The fields are:
 

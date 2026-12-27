@@ -147,7 +147,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
-	actKnown: {onAnomalies},
+	actKnown: {onAnomalies}, actClear: {onAnomalies}, actProgramCheck: {onAnomalies},
 	// Lifting a ban acts on Security > Firewall only, and the way from the number of bans on Security > Assessment.
 	actUnban: {onFirewall}, actShowBans: {onAssess},
 	// Closing SSH to the VPN and opening it again act on Security > SSH only.

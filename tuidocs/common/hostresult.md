@@ -6,7 +6,7 @@ screens: [title:title.hostresult]
 ---
 # Result of a sudo run
 
-This dialog reports what a command run with sudo did: Done, Not changed, Failed with the previous state restored, or Failed. Further lines give the reason, the check, an audit warning or the note that this session needs a restart of the interface to get the group qhost.
+This dialog reports what a command run with sudo did: Done, Not changed, Failed with the previous state restored, or Failed. Further lines give the reason, the check, an audit warning or the note that this session needs a restart of the interface to get the group `qhost`.
 
 - {no} and {enter} close the dialog. The lists behind it are read again.
 
