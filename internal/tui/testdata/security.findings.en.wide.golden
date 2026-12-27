@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
+   Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ clear suspicion • compare programs • search • menu • reload • quit • back                               actions • help 
+  TIME              WHAT HAPPENED                 USER    FROM OR DETAIL                                    KNOWN PLACE 
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> 2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 failed logins before, banned by…              
+  2026-10-30 09:40  new service or timer          root    /etc/systemd/system/demo-helper.service                       
+  2026-10-30 03:00  program changed                       /usr/bin/demo (package demo-tools)                            
+  2026-10-29 11:00  new cron job                  ben     /etc/cron.d/demo (no longer there)                            
+  2026-10-29 10:00  new account with root rights  demo0   /etc/passwd                                                   
+  2026-10-29 09:00  new preloaded library         root    /etc/ld.so.preload -> /usr/local/lib/demo.so                  
+  2026-10-30 09:05  many failed logins                    203.0.113.9 12 attempts                           no          
+  2026-10-30 08:40  login from a new place        ben     198.51.100.7                                      no          
+  2026-10-29 17:02  new open port                         tcp/8443                                                      
+  2026-10-28 07:30  login from a new place        alice   192.0.2.44                                        yes         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)                                  
+                                                                                                                        
+  Last comparison of the program files: 2026-10-27 03:10, incomplete: some programs could not be read.                  
+  That is 84 hours ago, so the daily comparison seems to be missing.                                                    
+                                                                                                                        
+  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and cron jobs every few minutes   
+  and compares the program files once a day.                                                                            

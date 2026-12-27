@@ -67,7 +67,7 @@ func screenCases() []screenCase {
 	cases = append(cases, handoverDialogCases()...)
 	cases = append(cases, vpnDialogCases()...)
 	cases = append(cases, rolloutDialogCases()...)
-	return withRoutePage(withRestoreOffer(append(cases, screenCase{id: tuiparts.MessagesScreen, window: true, open: pressKeys("!")})))
+	return withWatch(withRoutePage(withRestoreOffer(append(cases, screenCase{id: tuiparts.MessagesScreen, window: true, open: pressKeys("!")}))))
 }
 
 // openPlace leads the model to the area or the sub-tab the screen ID of a page names.

@@ -6,7 +6,7 @@ screens: [monitoring/logs]
 ---
 # Logs
 
-The system log (the journal) holds the messages of the host and its services. Only root may read all of it, so the page reads nothing on its own: {reload} runs `sudo qhost logs`, and sudo asks for your password on the terminal. qhost reads the journal with `journalctl`, at most the newest 5000 entries, and never through its host service. Started as root, the interface reads at once.
+The system log (the journal) holds the messages of the host and its services. Only root may read all of it, so the page reads nothing on its own: {reload} runs `sudo qhost logs`, and sudo asks for your password on the terminal. Qatlas Host reads the journal with `journalctl`, at most the newest 5000 entries, and never through its host service. Started as root, the interface reads at once.
 
 The interface makes sudo forget the password after the idle time set in Settings > General. The page then drops what it read and shows nothing of the journal until {reload} reads again.
 

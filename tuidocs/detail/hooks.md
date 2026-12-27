@@ -6,7 +6,7 @@ screens: ["title:title.hookadd", "title:title.hookremove", "title:title.hooksecr
 ---
 # Webhooks of a stack
 
-A webhook is a secret address. A POST call of it, without content, makes qhost check the stack.
+A webhook is a secret address. A POST call of it, without content, makes Qatlas Host check the stack.
 
 - {hookadd} asks whether to give the stack a webhook. {yes} creates it, {no} or {enter} cancels. A dialog then shows the new address, {no} or {enter} closes it.
 - {hookremove} opens the list of the hooks of the stack, and choosing one opens its question. {yes} removes it, {no} or {enter} cancels.
