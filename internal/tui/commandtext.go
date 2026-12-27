@@ -132,6 +132,8 @@ var commandRows = []commandRow{
 	{actClear, areaSecurity, "clear suspicion", "Clear the marked suspicion of a break-in", "verdacht klären|clear suspicion", "Den markierten Einbruchsverdacht klären"},
 	{actProgramCheck, areaSecurity, "compare programs", "Compare the program files with their packages now", "programme vergleichen|compare programs",
 		"Die Programmdateien jetzt mit ihren Paketen vergleichen"},
+	{actFileCheck, areaSecurity, "check system files", "Look for changed system files with AIDE now", "systemdateien prüfen|check system files",
+		"Jetzt mit AIDE nach geänderten Systemdateien sehen"},
 	{actUnban, areaSecurity, "lift ban", "Lift the ban of the marked blocked address", "sperre aufheben|lift ban", "Die Sperre der markierten gesperrten Adresse aufheben"},
 	{actShowBans, areaSecurity, "show bans", "Show the addresses that fail2ban and CrowdSec block", "sperren zeigen|show bans", "Die Adressen zeigen, die fail2ban und CrowdSec sperren"},
 	{actRights, areaSystem, "permissions", "Show the permissions of the marked entry", "rechte|permissions", "Die Rechte des markierten Eintrags zeigen"},

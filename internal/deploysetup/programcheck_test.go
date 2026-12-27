@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/packaging"
@@ -40,5 +41,24 @@ func TestRefreshProgramCheckFollowsTheSchedule(t *testing.T) {
 	f.put(schedule.FilePath, "damaged")
 	if err := f.host.RefreshProgramCheck(context.Background()); err != nil || len(*calls) != 0 {
 		t.Fatalf("a damaged schedule changed the units: %v %v", err, *calls)
+	}
+}
+
+func TestRefreshFileCheckFollowsTheSchedule(t *testing.T) {
+	f, calls := helperHost(t, false)
+	if err := f.host.RefreshFileCheck(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if f.read(filecheck.ServicePath) != string(packaging.FileCheckUnit) || !strings.Contains(f.read(filecheck.TimerPath), "\nOnCalendar=*-*-* 07:30:00\n") {
+		t.Fatalf("units not written as shipped, timer:\n%s", f.read(filecheck.TimerPath))
+	}
+	if got, want := strings.Join(*calls, "|"), "systemctl daemon-reload|systemctl enable --now qhost-file-check.timer"; got != want {
+		t.Fatalf("commands %q, want %q", got, want)
+	}
+	// The unit names the paths of the package as text.
+	for _, want := range []string{"\nConditionPathExists=" + filecheck.ConfigPath + "\n", "\nStateDirectory=" + strings.TrimPrefix(filecheck.StateDir, "/var/lib/") + "\n"} {
+		if !strings.Contains(string(packaging.FileCheckUnit), want) {
+			t.Errorf("the unit lacks %q", want)
+		}
 	}
 }

@@ -18,7 +18,8 @@ const (
 // dpkgFiles reads the files of dpkg itself: "dpkg-query -S" takes a path as a pattern and fails as soon as one path has
 // no package.
 type dpkgFiles struct {
-	fsys  fs.FS
+	fsys fs.FS
+	// want are the paths that are asked for; nil means every one.
 	want  map[string]bool
 	canon func(string) string
 	// diverted maps a path of a package to where a diversion puts it; the package that asked for it, by, keeps the path.
@@ -33,28 +34,10 @@ type dpkgDiversion struct{ to, by string }
 type dpkgSource struct{ info, path string }
 
 func dpkgOwners(ctx context.Context, env Env, want map[string]bool, canon func(string) string) (map[string]FileOwner, error) {
-	d := dpkgFiles{fsys: env.FS, want: want, canon: canon, diverted: map[string]dpkgDiversion{},
-		owners: map[string]FileOwner{}, from: map[string]dpkgSource{}}
-	entries, err := fs.ReadDir(env.FS, dpkgInfo)
+	d, entries, _, err := readDpkgFiles(ctx, env, want, canon)
 	if err != nil {
 		return nil, err
 	}
-	if err := d.readDiversions(); err != nil {
-		return nil, err
-	}
-	for _, step := range []struct {
-		suffix string
-		read   func(info string, data []byte)
-	}{{".list", d.readList}, {".md5sums", d.readSums}} {
-		if err := d.each(ctx, entries, step.suffix, step.read); err != nil {
-			return nil, err
-		}
-	}
-	status, err := fs.ReadFile(env.FS, dpkgStatus)
-	if err != nil {
-		return nil, err
-	}
-	d.readConffiles(status)
 	// Last, because a script names files of its package as well.
 	for _, suffix := range []string{".postinst", ".preinst"} {
 		if err := d.each(ctx, entries, suffix, d.readScript); err != nil {
@@ -63,6 +46,34 @@ func dpkgOwners(ctx context.Context, env Env, want map[string]bool, canon func(s
 	}
 	return d.owners, nil
 }
+
+// readDpkgFiles reads the owners from the lists, the checksums and the configuration files of the packages. It also returns
+// the info files and the status of dpkg.
+func readDpkgFiles(ctx context.Context, env Env, want map[string]bool, canon func(string) string) (d dpkgFiles, entries []fs.DirEntry, status []byte, err error) {
+	d = dpkgFiles{fsys: env.FS, want: want, canon: canon, diverted: map[string]dpkgDiversion{},
+		owners: map[string]FileOwner{}, from: map[string]dpkgSource{}}
+	if entries, err = fs.ReadDir(env.FS, dpkgInfo); err != nil {
+		return d, nil, nil, err
+	}
+	if err := d.readDiversions(); err != nil {
+		return d, nil, nil, err
+	}
+	for _, step := range []struct {
+		suffix string
+		read   func(info string, data []byte)
+	}{{".list", d.readList}, {".md5sums", d.readSums}} {
+		if err := d.each(ctx, entries, step.suffix, step.read); err != nil {
+			return d, nil, nil, err
+		}
+	}
+	if status, err = fs.ReadFile(env.FS, dpkgStatus); err != nil {
+		return d, nil, nil, err
+	}
+	d.readConffiles(status)
+	return d, entries, status, nil
+}
+
+func (d dpkgFiles) asks(at string) bool { return d.want == nil || d.want[at] }
 
 // each hands the files of the packages with a suffix to read, with the name of the package as the file has it.
 func (d dpkgFiles) each(ctx context.Context, entries []fs.DirEntry, suffix string, read func(info string, data []byte)) error {
@@ -117,7 +128,7 @@ func (d dpkgFiles) place(info, path string) string {
 func (d dpkgFiles) readList(info string, data []byte) {
 	eachLine(data, func(line []byte) {
 		path := string(line)
-		if at := d.place(info, path); d.want[at] {
+		if at := d.place(info, path); d.asks(at) {
 			d.owners[at], d.from[at] = FileOwner{Package: debName(info)}, dpkgSource{info, path}
 		}
 	})
@@ -159,7 +170,7 @@ func (d dpkgFiles) readConffiles(status []byte) {
 			return
 		}
 		at := d.place(pkg, text[:i])
-		if have, ok := d.owners[at]; !d.want[at] || dropped && ok && have.Package != pkg {
+		if have, ok := d.owners[at]; !d.asks(at) || dropped && ok && have.Package != pkg {
 			return
 		}
 		o := FileOwner{Package: pkg}

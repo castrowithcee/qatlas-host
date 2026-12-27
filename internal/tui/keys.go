@@ -154,9 +154,11 @@ const (
 	actUpdatesSecurity kittui.ActionID = "updatessecurity"
 	// actKnown marks the origin of the entry marked on Security > Unusual activity as known.
 	actKnown kittui.ActionID = "known"
-	// actClear clears a suspicion of a break-in there, and actProgramCheck compares the program files now.
+	// actClear clears a suspicion of a break-in there, actProgramCheck compares the program files now and
+	// actFileCheck looks for changed system files now.
 	actClear        kittui.ActionID = "anoclear"
 	actProgramCheck kittui.ActionID = "programcheck"
+	actFileCheck    kittui.ActionID = "filecheck"
 	// actSkip leaves an optional step of the first setup, or a step of the restore of a host, for later.
 	actSkip kittui.ActionID = "skip"
 	// actFsFile asks for a setup file on the page of the first setup.
@@ -308,7 +310,8 @@ func serviceKeys() []kittui.Action {
 // knownKeys is the action of the unusual activity page: m is the menu and k the action overview, so mark known takes M.
 func knownKeys() []kittui.Action {
 	return append([]kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M"), act(actClear, kittui.LevelLetter, textKeyClear, "x"),
-		act(actProgramCheck, kittui.LevelLetter, textKeyProgramCheck, "G"), act(actSkip, kittui.LevelLetter, textKeySkip, "s"),
+		act(actProgramCheck, kittui.LevelLetter, textKeyProgramCheck, "G"),
+		act(actFileCheck, kittui.LevelLetter, textKeyFileCheck, "F"), act(actSkip, kittui.LevelLetter, textKeySkip, "s"),
 		act(actFsFile, kittui.LevelLetter, textKeyFsFile, "p"),
 		act(actFsProfile, kittui.LevelLetter, textKeyFsProfile, "P")}, sshVPNKeys()...)
 }

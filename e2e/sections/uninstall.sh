@@ -101,7 +101,8 @@ scenario_uninstall() {
 		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock \
 		/usr/local/lib/systemd/system/qhost-station-runner.socket /run/qhost-station-runner.sock \
 		/usr/local/lib/systemd/system/qhost-station-runner-net.socket /run/qhost-station-runner-net.sock \
-		/usr/local/lib/systemd/system/qhost-program-check.service /usr/local/lib/systemd/system/qhost-program-check.timer; do
+		/usr/local/lib/systemd/system/qhost-program-check.service /usr/local/lib/systemd/system/qhost-program-check.timer \
+		/usr/local/lib/systemd/system/qhost-file-check.service /usr/local/lib/systemd/system/qhost-file-check.timer; do
 		docker exec "$host" test -e "$p" || fail "$p is missing before the uninstall"
 	done
 	control_station_files present
@@ -166,11 +167,12 @@ scenario_uninstall() {
 		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock \
 		/usr/local/lib/systemd/system/qhost-station-runner.socket /run/qhost-station-runner.sock \
 		/usr/local/lib/systemd/system/qhost-station-runner-net.socket /run/qhost-station-runner-net.sock \
-		/usr/local/lib/systemd/system/qhost-program-check.service /usr/local/lib/systemd/system/qhost-program-check.timer; do
+		/usr/local/lib/systemd/system/qhost-program-check.service /usr/local/lib/systemd/system/qhost-program-check.timer \
+		/usr/local/lib/systemd/system/qhost-file-check.service /usr/local/lib/systemd/system/qhost-file-check.timer; do
 		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then fail "uninstall left $p: $out"; fi
 	done
 	docker exec "$host" test -f /etc/systemd/system/qhost-deploy.service.d/e2e.conf || fail 'uninstall removed a drop-in it does not own'
-	for u in qhost qhost-deploy qhost-hook qhost-helper.socket qhost-station-runner.socket qhost-station-runner-net.socket qhost-program-check.timer; do
+	for u in qhost qhost-deploy qhost-hook qhost-helper.socket qhost-station-runner.socket qhost-station-runner-net.socket qhost-program-check.timer qhost-file-check.timer; do
 		[ "$(docker exec "$host" systemctl is-active "$u" || true)" != active ] || fail "$u still runs after the uninstall"
 		if docker exec "$host" systemctl is-enabled --quiet "$u"; then fail "$u is still enabled after the uninstall"; fi
 		if docker exec "$host" systemctl cat "$u" >/dev/null 2>&1; then fail "systemd still knows the unit $u after the uninstall"; fi

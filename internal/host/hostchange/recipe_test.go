@@ -37,6 +37,8 @@ type recipeWorld struct {
 	runner    *Runner
 	recipe    recipe.Recipe
 	env       pkgmgr.Env
+	// timers are the timers of packages and the dpkg overrides of their cron scripts.
+	timers schedules
 }
 
 func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
@@ -48,8 +50,8 @@ func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 		return nil, runReleaseStep(ctx, c)
 	case c.Argv[0] == qhostProgram:
 		return nil, w.qhostCall(c.Argv)
-	case c.Argv[0] == "modprobe":
-		return nil, nil
+	case w.timers.handles(c):
+		return nil, w.scheduleCall(ctx, c)
 	case c.Builtin && c.Argv[0] == stepRecipeState:
 		return nil, runRecipeState(c, fileOps{chown: func(int, int, int) error { return nil }})
 	case c.Builtin:
@@ -154,7 +156,6 @@ func newRecipeWorld(t *testing.T, edit ...func(*recipe.Recipe)) *recipeWorld {
 	oldVer := recipeInstalledVersion
 	recipeInstalledVersion = func(string) string { return "1.0-1" }
 	t.Cleanup(func() { recipe.WriteRoot, recipeStatePath, recipeInstalledVersion = oldRoot, oldState, oldVer })
-
 	w := &recipeWorld{t: t, root: dir, installed: map[string]string{}, sd: &systemd{units: map[string][2]string{}}}
 	w.recipe = demoRecipe(dir)
 	for _, e := range edit {
@@ -173,6 +174,9 @@ func newRecipeWorld(t *testing.T, edit ...func(*recipe.Recipe)) *recipeWorld {
 					out += p + " " + v + "\n"
 				}
 				return []byte(out), nil
+			}
+			if name == "systemctl" {
+				return w.showTimer(args[len(args)-1]), nil
 			}
 			pkg := args[len(args)-1]
 			if v, ok := w.installed[pkg]; ok {
@@ -512,10 +516,25 @@ func isBlockCommand(c Command) bool {
 	case c.Argv[0] == "tailscale":
 		// the TailscaleUp block: the key comes on standard input, never as an argument
 		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0
-	case c.Argv[0] == "systemctl":
-		return slicesContains([]string{"enable", "disable", "try-restart", "try-reload-or-restart"}, c.Argv[1])
+	case c.Argv[0] == "systemctl", c.Argv[0] == "find", c.Argv[0] == "rm", c.Argv[0] == "rmdir":
+		return isHostBlockCommand(c)
 	}
 	return len(c.Argv) > 4 && strings.Join(c.Argv[:4], " ") == aptHead
+}
+
+// isHostBlockCommand reports whether c is the command of a Service, Unschedule or OwnData block.
+func isHostBlockCommand(c Command) bool {
+	switch {
+	case c.Argv[0] == "find":
+		return strings.HasPrefix(c.Display(), "find /etc/cron.daily -maxdepth 1 -name aide -exec chmod 0644 ")
+	case c.Argv[0] == "rm", c.Argv[0] == "rmdir":
+		return !slices.ContainsFunc(c.Argv[1:], func(a string) bool {
+			return !strings.HasPrefix(a, "-") && !strings.HasPrefix(a, recipe.DataRoot+"qhost-")
+		})
+	case strings.HasSuffix(c.Argv[len(c.Argv)-1], ".timer"):
+		return slicesContains([]string{"mask", "stop"}, c.Argv[1])
+	}
+	return slicesContains([]string{"enable", "disable", "try-restart", "try-reload-or-restart"}, c.Argv[1])
 }
 
 // isCrowdSecBlockCommand reports whether c is a reader step with its fixed cscli command or cscli with collections

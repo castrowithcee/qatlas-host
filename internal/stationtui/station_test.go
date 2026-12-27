@@ -273,7 +273,7 @@ func TestEveryProposalReachesTheStation(t *testing.T) {
 			paste(u.p, c.text)
 		}
 		if c.want.Recipe != "" {
-			u.p.Press("enter", "down", "enter")
+			u.p.Press("enter", "down", "down", "enter")
 		}
 		u.p.Press("ctrl+s", "y")
 		if len(st.proposed) != i+1 {

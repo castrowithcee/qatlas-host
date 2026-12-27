@@ -11,7 +11,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// anomalyRow is one row of the page; exactly one of suspicion, finding, program, anomaly and measure is set.
+// anomalyRow is one row of the page; exactly one of suspicion, finding, program, anomaly, measure, files, file and more is
+// set.
 type anomalyRow struct {
 	suspicion *control.HostSuspicion
 	// measure is a proposal for the suspicion of.
@@ -19,6 +20,10 @@ type anomalyRow struct {
 	of      *control.HostSuspicion
 	finding *control.HostTraceFinding
 	program *control.HostProgramFinding
+	// files is a group of changed system files, file one of them, more the number that are not named.
+	files   *control.HostFileGroup
+	file    *control.HostFileChange
+	more    int
 	anomaly *control.HostAnomaly
 }
 
@@ -58,9 +63,16 @@ func (m *Model) setAnomalyRows() {
 		f := &p.res.Programs[i]
 		findings = append(findings, open{f.Time, rowID("p", f.ID), anomalyRow{program: f}})
 	}
+	for i := range p.res.FileGroups {
+		g := &p.res.FileGroups[i]
+		findings = append(findings, open{g.Since, kittui.ItemID("g:" + g.ID), anomalyRow{files: g}})
+	}
 	slices.SortStableFunc(findings, func(a, b open) int { return b.at.Compare(a.at) })
 	for _, f := range findings {
 		add(f.id, f.r)
+		if f.r.files != nil {
+			m.fileRows(f.r.files, add)
+		}
 	}
 	for i := range p.res.Anomalies {
 		add(rowID("a", p.res.Anomalies[i].ID), anomalyRow{anomaly: &p.res.Anomalies[i]})
@@ -83,6 +95,12 @@ func (m *Model) anomalyCells(r anomalyRow) []string {
 	case r.finding != nil:
 		f := r.finding
 		return []string{stamp(f.Time), m.anomalyKindText(textAnoFinding, f.Kind), f.User, m.findingDetail(*f), ""}
+	case r.files != nil:
+		return m.fileGroupCells(*r.files)
+	case r.file != nil:
+		return []string{"", t.Lookup(textAnoFileRow), "", r.file.Path, ""}
+	case r.more > 0:
+		return []string{"", "", "", t.Lookup(textAnoFilesMore, r.more), ""}
 	case r.program != nil:
 		f := r.program
 		return []string{stamp(f.Time), t.Lookup(textAnoProgram), "", m.programFindingDetail(*f), ""}
