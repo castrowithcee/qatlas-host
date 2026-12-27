@@ -229,7 +229,7 @@ func TestServiceLogNotReadSaysSoInsteadOfShowingNothing(t *testing.T) {
 	toServicesPage(t, m, &fakeServices{noAccess: true})
 	selectService(t, m, "demo-web.service")
 	send(m, "enter", "n")
-	if screen := flat(m.render()); !strings.Contains(screen, "The log was not read") || len(f.reqs) != 0 {
+	if screen := flat(m.render()); !strings.Contains(screen, "The log of the service was not read.") || len(f.reqs) != 0 {
 		t.Fatalf("a refused log read is silent:\n%s", screen)
 	}
 }

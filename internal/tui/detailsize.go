@@ -94,9 +94,6 @@ func (m *Model) sizeLines(s control.StackSize, width int) []string {
 	if s.Free != nil {
 		add(kittui.StyleText, t.Lookup(textSizeFree, humanSize(*s.Free)))
 	}
-	if s.Low {
-		add(kittui.StyleWarn, t.Lookup(textSizeLow))
-	}
 	if len(s.Missing) > 0 {
 		add(kittui.StyleHint, t.Lookup(textSizeMissing, strings.Join(s.Missing, ", ")))
 	}

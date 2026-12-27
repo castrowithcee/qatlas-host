@@ -189,12 +189,12 @@ func (m *View) moveHead(width int) []string {
 	case movePageSelect:
 		out := m.moveTitle(t.Lookup(textMoveSelectTitle, kittui.Escape(u.source)), width)
 		if h, ok := m.hostNamed(u.source); ok && m.hostRefusal(h) != "" {
-			return append(m.say(out, detailMargin, kittui.StyleWarn, m.hostRefusal(h), width), "")
+			return out
 		}
 		n := len(u.tickedStacks())
 		out = m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textMoveSelectNote), width)
 		if n > 0 {
-			out = m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textMoveTicked, n), width)
+			out = m.say(out, detailMargin, kittui.StyleText, t.Lookup(textMoveTicked, n), width)
 		}
 		return append(out, "")
 	case movePageTarget:

@@ -23,7 +23,7 @@ func demoRebootMany() pkgmgr.Overview {
 func TestRebootListHasAPackagePerLineAndGroupsTheKernels(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toUpdatesPage(t, m, demoRebootMany(), nil)
-	if screen := m.render(); !strings.Contains(screen, "Restart needed for 13 packages.") || strings.Contains(screen, "gnome-shell") {
+	if screen := m.render(); !strings.Contains(screen, "13 packages take effect only after a restart.") || strings.Contains(screen, "gnome-shell") {
 		t.Fatalf("the page does not only count the packages:\n%s", screen)
 	}
 	send(m, "p")
@@ -56,13 +56,19 @@ func TestRebootListReachesEveryPackageOnALowScreen(t *testing.T) {
 	}
 }
 
-func TestRebootLineOpensTheListOnAClick(t *testing.T) {
+func TestTheButtonOfTheRestartAsksAsItsKeyDoes(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toUpdatesPage(t, m, demoRebootMany(), nil)
 	m.mouseOn = true
-	clickOn(t, m, "Restart needed")
+	send(m, "B")
+	want := m.render()
 	if m.modal == nil {
-		t.Fatalf("the click opened nothing:\n%s", m.render())
+		t.Fatalf("the key asks nothing:\n%s", want)
+	}
+	send(m, "n")
+	clickOn(t, m, "restart host (B)")
+	if got := m.render(); m.modal == nil || got != want {
+		t.Fatalf("the button asks:\n%s\nwant what the key asks:\n%s", got, want)
 	}
 }
 
@@ -78,8 +84,7 @@ func TestUpdatesHintsAreOneLineAndTheTableKeepsItsRows(t *testing.T) {
 				p.ov, p.read = demoRebootMany(), true
 				p.auto = autoPage{auto: auto, sched: ScheduleInfo{Zone: "Europe/Berlin",
 					Places: []SchedulePlace{{Name: placeHostUpdates, Start: "05:00", Days: days}}}}
-				head, _ := m.updatesHead(100)
-				for _, line := range append(m.autoLines(100), head...) {
+				for _, line := range m.updatesHead(100) {
 					if strings.Contains(line, "\n") || lipgloss.Width(line) > 100 || strings.Contains(line, "…") {
 						t.Errorf("%s %s: cut or too long: %q", lang, name, line)
 					}

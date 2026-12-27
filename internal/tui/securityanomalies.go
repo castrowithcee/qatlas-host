@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The Unusual activity page lists what the security watch of the host service found: the open suspicions of a
@@ -97,7 +98,7 @@ func (m *Model) readAnomalies() tea.Cmd {
 	if p.list == nil {
 		l, err := newAnomalyList(m.keys.Page(onAnomalies), m.text)
 		if err != nil {
-			p.problem = m.anomalyProblem(err)
+			p.problem = m.hostCause(err)
 			return nil
 		}
 		p.list, p.byID = l, map[kittui.ItemID]anomalyRow{}
@@ -118,15 +119,12 @@ func (m *Model) applyAnomalies(msg anomaliesMsg) {
 	}
 	p.reading = false
 	if msg.err != nil {
-		p.problem = m.anomalyProblem(msg.err)
+		p.problem = m.hostCause(msg.err)
 		return
 	}
 	p.problem, p.read, p.res = "", true, msg.res
 	m.setAnomalyRows()
 }
-
-// anomalyProblem is why the read failed, in words a person without admin training understands.
-func (m *Model) anomalyProblem(err error) string { return m.serviceProblem(err, textAnoFailed) }
 
 // securityList is the list of the page shown, nil where the page has none.
 func (m *Model) securityList() *kittui.List {
@@ -150,7 +148,7 @@ func (m *Model) anomaliesView(width, height int) string {
 		var lines []string
 		switch {
 		case p.problem != "":
-			lines = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, p.problem), width)
+			lines = m.cardsAbove(nil, []tuiparts.Card{m.failedCard("anomalies.failed", t.Lookup(textCardAnoFailed), p.problem, false)}, nil, width, height)
 		case p.reading:
 			lines = []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textSecReading), width)}
 		default:
@@ -158,9 +156,11 @@ func (m *Model) anomaliesView(width, height int) string {
 		}
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
-	note := m.anomalyNotes(width, height-minListRows)
-	view := m.listView(p.list, width, height-len(note), 0)
-	return strings.Join(append([]string{view}, note...), "\n")
+	return m.cardsOver(p.list, m.checkCards(), width, height, func(height int) string {
+		note := m.anomalyNotes(width, height-minListRows)
+		view := m.listView(p.list, width, height-len(note), 0)
+		return strings.Join(append([]string{view}, note...), "\n")
+	})
 }
 
 // anomalyNotes are the lines under the list in at most room lines: the comparison of the program files stays longest,

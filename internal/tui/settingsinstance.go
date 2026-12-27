@@ -94,16 +94,13 @@ func (m *Model) nextInstance() tea.Cmd {
 
 // instanceLines are the lines above a page with the settings of one instance: which one it shows.
 func (m *Model) instanceLines(width int) []string {
-	if m.set.page == pageStorage {
-		return m.storageHead(width)
-	}
 	if m.instances() == nil || !chooses(m.set.page) {
 		return nil
 	}
 	t := m.text
 	shown := m.settingsEngine()
 	if shown == "" {
-		return m.wrapped(2, kittui.StyleWarn, t.Lookup(textInstanceChooseIn), width)
+		return m.wrapped(2, kittui.StyleText, t.Lookup(textInstanceChooseIn), width)
 	}
 	return []string{m.line(2, kittui.StyleActive, t.Lookup(textInstanceLine, shown), width)}
 }

@@ -73,7 +73,7 @@ func TestDetailNetworkShowsEachState(t *testing.T) {
 		"none":    {"No join", "no service of this stack"},
 		"file":    {demoNetwork, "Qatlas Host file", "Services: app", "File: /var/lib/qhost/join/demo-stack.yaml", "merge these lines"},
 		"compose": {demoNetwork, "in the compose file", "Qatlas Host passes no file", "Services: app"},
-		"problem": {"Qatlas Host file", "Problem: service app uses network_mode host. That join does nothing."},
+		"problem": {"Qatlas Host file", "The network join of the stack does nothing.", "service app uses network_mode host"},
 	}
 	for name, want := range cases {
 		t.Run(name, func(t *testing.T) {

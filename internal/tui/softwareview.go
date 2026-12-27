@@ -14,10 +14,10 @@ import (
 func (m *Model) recipeLines(r recipeRow, width int) []string {
 	t, lang := m.text, string(m.lang)
 	out := append(m.wrapped(detailIndent, kittui.StyleText, r.rec.Summary.In(lang), width), "")
-	state, style := m.recipeState(r)
-	out = append(out, m.wrapped(detailIndent, style, state, width)...)
-	for _, pkg := range slices.Sorted(maps.Keys(r.det.TooOld)) {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textRcpTooOld, pkg, r.det.TooOld[pkg]), width)...)
+	// A recipe that is partly or no longer there says so on a card.
+	if !r.det.Stale && r.det.Status != recipe.Partial {
+		state, style := m.recipeState(r)
+		out = append(out, m.wrapped(detailIndent, style, state, width)...)
 	}
 	out = append(append(out, m.correctionView(r.pending, width)...), "")
 	field := func(label kittui.TextID, values []string) {
@@ -54,15 +54,15 @@ func (m *Model) recipeState(r recipeRow) (string, kittui.TextStyle) {
 	_, container := r.rec.Stack()
 	switch {
 	case d.Stale:
-		return t.Lookup(recipeText(r.rec, textRcpSayStale)), kittui.StyleWarn
+		return t.Lookup(recipeText(r.rec, textRcpSayStale)), kittui.StyleText
 	case d.Status == recipe.Missing && !m.installable(r):
-		return t.Lookup(textRcpSayNoSource), kittui.StyleWarn
+		return t.Lookup(textRcpSayNoSource), kittui.StyleText
 	case d.Status == recipe.Missing && container:
 		return t.Lookup(textRcpSayStack, recipe.StackDir(r.rec.Name)), kittui.StyleText
 	case d.Status == recipe.Missing:
 		return t.Lookup(recipeText(r.rec, textRcpSayMissing)), kittui.StyleText
 	case d.Status == recipe.Partial:
-		return t.Lookup(textRcpSayPartial), kittui.StyleWarn
+		return t.Lookup(textRcpSayPartial), kittui.StyleText
 	case d.Status == recipe.Foreign:
 		return t.Lookup(recipeText(r.rec, textRcpSayForeign)), kittui.StyleText
 	case d.Status == recipe.TakenOver:

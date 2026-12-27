@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Rights on Host > Folders shows owner, group and the three levels of the entry marked in the browser; e changes
@@ -208,8 +209,8 @@ func (m *Model) foldersView(width, height int) string {
 	case p.asked == "":
 		return m.filesView(m.hostFiles(), width, height)
 	case p.err != "":
-		lines = append([]string{m.line(detailMargin, kittui.StyleActive, p.asked, width), ""},
-			m.wrapped(detailMargin, kittui.StyleFail, p.err, width)...)
+		card := m.failedCard("folder.failed", m.text.Lookup(textCardFolderFailed, p.asked), p.err, false)
+		lines = m.cardsAbove(nil, []tuiparts.Card{card}, nil, width, height)
 	case p.folder == nil:
 		lines = []string{m.line(detailMargin, kittui.StyleHint, m.text.Lookup(textFolderReading, p.asked), width)}
 	default:

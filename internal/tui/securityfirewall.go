@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // firewallArgs are the arguments of the public command that reads the rules with sudo.
@@ -150,19 +151,57 @@ func (m *Model) firewallView(width, height int) string {
 	if m.bansShown() {
 		return m.bansView(width, height)
 	}
+	return m.cardsText(&m.sec.fw.scroll, m.firewallCards(), width, height, m.firewallLines)
+}
+
+// firewallCards are what the page lacks or what waits for the person.
+func (m *Model) firewallCards() []tuiparts.Card {
+	t, r := m.text, m.sec.fw.rep
+	if !m.sec.fw.read {
+		return nil
+	}
+	var cards []tuiparts.Card
+	if r.Rules == firewall.RulesNeedRoot {
+		cards = append(cards, tuiparts.Card{ID: "fw.rules", Kind: kittui.NoticeWarning, Title: t.Lookup(textCardFwRules), Text: t.Lookup(textCardFwRulesDo), Button: reloadButton()})
+	}
+	var missing []string
+	for _, n := range r.Items {
+		switch n.Code {
+		case firewall.NoteRulesFailed:
+			cards = append(cards, m.failedCard("fw.failed", t.Lookup(textCardFwFailed), t.Lookup(textCardFwFailedDo), false))
+		case firewall.NoteContainersInactive:
+			cards = append(cards, tuiparts.Card{ID: "fw.inactive", Kind: kittui.NoticeError, Title: t.Lookup(textCardFwInactive), Text: t.Lookup(textCardFwInactiveDo, hostfirewall.ContainerUnit)})
+		case firewall.NoteNoServices, firewall.NoteEngineFailed, firewall.NotePortsFailed:
+			missing = append(missing, m.noteText(n))
+		}
+	}
+	if card, ok := m.missingCard("fw.missing", textCardFwMissing, missing); ok {
+		cards = append(cards, card)
+	}
+	return append(cards, m.takeoverCards()...)
+}
+
+// calmNote says that a note of the report is only good to know; the others stand on a card.
+func calmNote(code string) bool {
+	switch code {
+	case firewall.NoteNeedsRoot, firewall.NoteRulesFailed, firewall.NoteContainersInactive, firewall.NoteNoServices,
+		firewall.NoteEngineFailed, firewall.NotePortsFailed:
+		return false
+	}
+	return true
+}
+
+// firewallLines are the panel of the firewall, what is good to know about it, the rules a takeover maps and the ports.
+func (m *Model) firewallLines(width int) []string {
 	t, s := m.text, m.sec.fw
-	full := width
-	width = m.scrollArea(&m.sec.fw.scroll).ContentWidth(full)
 	state := ""
 	if s.reading {
 		state = t.Lookup(textSecReading)
 	}
-	var lines []string
 	if !s.read {
-		lines = m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
+		return m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
 			return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textFwNotRead), width)
 		})
-		return m.firewallScrolled(lines, full, height)
 	}
 	r := s.rep
 	rows := [][2]string{
@@ -172,7 +211,7 @@ func (m *Model) firewallView(width, height int) string {
 		{t.Lookup(textFwDocker), dockerBackend(t, r.DockerBackend)},
 	}
 	rows = append(rows, m.containersRow()...)
-	lines = m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
+	lines := m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
 		var out []string
 		for _, row := range rows {
 			out = append(out, strings.Repeat(" ", detailIndent)+kittui.Escape(row[0])+": "+m.styles.Render(kittui.StyleText, kittui.Escape(row[1])))
@@ -180,7 +219,7 @@ func (m *Model) firewallView(width, height int) string {
 		return out
 	})
 	for _, n := range r.Items {
-		if n.Code != firewall.NoteNeedsRoot {
+		if calmNote(n.Code) {
 			lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, m.noteText(n), width)...)
 		}
 	}
@@ -194,35 +233,9 @@ func (m *Model) firewallView(width, height int) string {
 	case !m.firewallLed():
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwCannotChange), width)...)
 	}
-	if r.Rules == firewall.RulesNeedRoot {
-		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textFwNeedRoot), width)...)
-	}
-	lines = append(lines, m.framed(t.Lookup(textFwPorts), fmt.Sprint(len(r.Ports)), width, 0, func(w int) []string {
+	return append(lines, m.framed(t.Lookup(textFwPorts), fmt.Sprint(len(r.Ports)), width, 0, func(w int) []string {
 		return m.portLines(r.Ports, w)
 	})...)
-	return m.firewallScrolled(lines, full, height)
-}
-
-// firewallScrolled draws the page as a text that scrolls.
-func (m *Model) firewallScrolled(lines []string, width, height int) string {
-	return m.scrollPart(m.scrollArea(&m.sec.fw.scroll), lines, nil, width, height, 0)
-}
-
-// firewallShown says the page with the rules and ports is on the screen, a text that scrolls.
-func (m *Model) firewallShown() bool {
-	return m.area == areaSecurity && m.sec.page == secFirewall && !m.bansShown() && !m.formShown()
-}
-
-// firewallKey scrolls the page from its content; up at its first line leads to the line above.
-func (m *Model) firewallKey(id kittui.ActionID) bool {
-	if !m.firewallShown() || m.focus() != kittui.ZoneRows {
-		return false
-	}
-	if !scrollKey(id) {
-		return false
-	}
-	m.scrollText(&m.sec.fw.scroll, id)
-	return true
 }
 
 // noteText is a note in the language of the interface; a code this version does not know shows its English text.

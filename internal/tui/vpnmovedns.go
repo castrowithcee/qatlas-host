@@ -76,9 +76,7 @@ func (m *Model) vpnMovePanel(width int) []string {
 			return out
 		}
 		switch {
-		case d.err != nil:
-			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textVPNDNSErr, kittui.Escape(d.err.Error())), w)...)
-		case d.have:
+		case d.err == nil && d.have:
 			out = append(append(out, ""), m.vpnDNSAnswer(d.check, w)...)
 		}
 		return out

@@ -166,9 +166,6 @@ func (m *Model) vpnHubPanel(width int) []string {
 				t.Lookup(textVPNInterface) + ": " + h.Interface + " (" + iface + ")"}
 			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, strings.Join(rows, "\n"), w)...)
 		}
-		if m.ts.vpn.err != nil {
-			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textVPNReadFailed), w)...)
-		}
 		return out
 	})
 }

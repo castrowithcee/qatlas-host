@@ -105,9 +105,9 @@ func (m *Model) areaLines(width int) []string {
 	body, style := t.Lookup(textAreaOnBody), kittui.StyleText
 	switch {
 	case m.choice.Problem != "":
-		body, style = t.Lookup(textAreaProblem, kittui.Escape(m.choice.Problem)), kittui.StyleFail
+		body, style = t.Lookup(textCardNotUsable), kittui.StyleHint
 	case !m.deployShown():
-		body, style = t.Lookup(textAreaOffBody), kittui.StyleWarn
+		body, style = t.Lookup(textAreaOffBody), kittui.StyleText
 	case m.deploy != nil && !m.deploy.Installed():
 		body += " " + t.Lookup(textAreaOnNoService)
 	}

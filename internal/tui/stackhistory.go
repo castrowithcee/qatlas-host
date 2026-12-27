@@ -277,19 +277,18 @@ func (m *Model) stackHistoryView(h *stackHistory, width, height int) string {
 		return m.diffView(h.diff, width, height)
 	}
 	t := m.text
-	list, cut, cutText := h.list, h.res.Truncated, textHistoryCut
-	head := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textHistoryOf, h.folder.Path), width)}
-	if h.files != nil {
-		list, cut, cutText = h.files, h.commit.PathsTruncated, textHistoryFilesCut
-		head = []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textHistoryFilesOf, short(h.commit.ID), h.commit.Subject), width)}
-	} else if !h.read.loaded {
-		head = append(head, m.partLines(h.read, width)...)
-	}
-	if cut {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(cutText), width)...)
-	}
-	head = append(head, "")
-	view := m.listView(list, width, max(height-len(head), 1), len(head))
-	out := strings.Split(strings.Join(append(head, view), "\n"), "\n")
-	return strings.Join(out[:min(len(out), height)], "\n")
+	list := h.list
+	return m.cardsOver(list, m.historyCards(h), width, height, func(height int) string {
+		head := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textHistoryOf, h.folder.Path), width)}
+		if h.files != nil {
+			list = h.files
+			head = []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textHistoryFilesOf, short(h.commit.ID), h.commit.Subject), width)}
+		} else if !h.read.loaded {
+			head = append(head, m.partLines(h.read, width)...)
+		}
+		head = append(head, "")
+		view := m.listView(list, width, max(height-len(head), 1), len(head))
+		out := strings.Split(strings.Join(append(head, view), "\n"), "\n")
+		return strings.Join(out[:min(len(out), height)], "\n")
+	})
 }

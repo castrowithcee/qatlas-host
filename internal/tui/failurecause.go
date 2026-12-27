@@ -98,3 +98,25 @@ func (m *Model) attentionWord(r stackRow, reason kittui.TextID) string {
 	}
 	return word
 }
+
+// repairOf is the automatic repair the status reports for a stack, nil when it reports none.
+func (m *Model) repairOf(engine, stack string) *control.RepairInfo {
+	for i, st := range m.snap.status.Engine.Stacks {
+		if st.Name == stack && inEngine(st.Engine, engine) && primary(m.snap.status.Engine.Stacks, i) {
+			return st.Repair
+		}
+	}
+	return nil
+}
+
+// repairText is the repair state as one line: halted, or the attempts made and the next one due.
+func (m *Model) repairText(r control.RepairInfo) (kittui.TextStyle, string) {
+	t := m.text
+	switch {
+	case r.Halted != nil:
+		return kittui.StyleFail, t.Lookup(textRepairHalted, r.Halted.Since.In(m.loc).Format(lastRunLayout), r.Attempts, r.Max)
+	case !r.Next.IsZero():
+		return kittui.StyleWarn, t.Lookup(textRepairNext, r.Attempts, r.Max, r.Next.In(m.loc).Format(lastRunLayout))
+	}
+	return kittui.StyleWarn, t.Lookup(textRepairAttempts, r.Attempts, r.Max)
+}

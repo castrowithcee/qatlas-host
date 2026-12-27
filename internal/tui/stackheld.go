@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -165,6 +166,17 @@ func (m *Model) heldWaits(src control.SourceStatus) string {
 
 // belowHeld draws the list of the Stacks area below the entries about stacks held back.
 func (m *Model) belowHeld(width, height int) string {
+	var cards []tuiparts.Card
+	for _, sec := range m.secs {
+		if sec.reason != "" {
+			cards = append(cards, m.engineCard(sec.engine, sec.reason))
+		}
+	}
+	return m.cardsOver(m.list, cards, width, height, func(height int) string { return m.heldAndList(width, height) })
+}
+
+// heldAndList draws the list below the entries about stacks held back.
+func (m *Model) heldAndList(width, height int) string {
 	head := m.heldLines(width, height)
 	from := len(m.parts)
 	view := m.stackListView(width, height-len(head))

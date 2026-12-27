@@ -74,7 +74,7 @@ func TestAddressesTabNamesTheServiceWhenTheLookupIsOn(t *testing.T) {
 func TestAddressesTabKeepsTheLastReportOnAFailedRead(t *testing.T) {
 	m, _ := addrModel(t, i18n.English, demoNetReport())
 	netShowMsg{gen: m.ts.nw.gen, err: errors.New("boom")}.step(m)
-	if s := flat(m.render()); !strings.Contains(s, "app.example.org") || !strings.Contains(s, "could not be read just now") {
+	if s := flat(m.render()); !strings.Contains(s, "app.example.org") || !strings.Contains(s, "What is shown is from the last time it worked.") {
 		t.Errorf("stale:\n%s", s)
 	}
 }

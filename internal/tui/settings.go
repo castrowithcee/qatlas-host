@@ -724,32 +724,27 @@ func (m *Model) settingsView(width, height int) string {
 	if s.form != nil {
 		return m.formView(width, height)
 	}
-	if list := s.activeList(); list != nil {
-		head := append(append(m.instanceLines(width), m.followLines(width)...), m.vaultLines(width)...)
-		height -= len(head)
-		if perInstance(s.page) && !m.instanceChosen() {
-			return strings.Join(head[:min(len(head), height+len(head))], "\n")
+	list := s.activeList()
+	return m.cardsOver(list, m.settingsCards(), width, height, func(height int) string {
+		if list != nil {
+			head := append(append(m.instanceLines(width), m.followLines(width)...), m.vaultLines(width)...)
+			height -= len(head)
+			if perInstance(s.page) && !m.instanceChosen() {
+				return strings.Join(head[:min(len(head), height+len(head))], "\n")
+			}
+			if p := s.pagePart(s.page); p != nil && (!p.loaded || p.err != nil) {
+				lines := append(head, m.partLines(*p, width)...)
+				return strings.Join(lines[:min(len(lines), height+len(head))], "\n")
+			}
+			if m.markedCard() {
+				list.SetFocused(false)
+			}
+			view := m.listView(list, width, height, len(head))
+			return strings.Join(append(head, view), "\n")
 		}
-		if p := s.pagePart(s.page); p != nil && (!p.loaded || p.err != nil) {
-			lines := append(head, m.partLines(*p, width)...)
-			return strings.Join(lines[:min(len(lines), height+len(head))], "\n")
-		}
-		view := m.listView(list, width, height, len(head))
-		return strings.Join(append(head, view), "\n")
-	}
-	lines := m.pageLines(width, height)
-	return strings.Join(lines[:min(len(lines), height)], "\n")
-}
-
-// partLines say why a page shows nothing yet.
-func (m *Model) partLines(p part, width int) []string {
-	switch {
-	case p.err != nil:
-		return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(p.err), width)
-	case p.loading:
-		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textDetailLoading), width)}
-	}
-	return nil
+		lines := m.pageLines(width, height)
+		return strings.Join(lines[:min(len(lines), height)], "\n")
+	})
 }
 
 // settingsTyped gives a key to the list of the page that has the text focus.

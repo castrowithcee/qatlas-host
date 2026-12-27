@@ -76,6 +76,10 @@ func (s shell) ListView(list *kittui.List, width, height, y int) string {
 	return view
 }
 
+func (s shell) CardsOver(list *kittui.List, cards []tuiparts.Card, width, height int, draw func(height int) string) string {
+	return s.m.cardsOver(list, cards, width, height, draw)
+}
+
 func (s shell) ScrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string {
 	view, shown := area.View(s.m.styles, lines, targets, width, height)
 	// The page takes no click on its text, so the zone of every target is the one of the text.
@@ -91,7 +95,7 @@ func (s shell) Leave() { s.m.move(tuiparts.ActUp) }
 
 func (s shell) Back(list *kittui.List, msg tea.KeyPressMsg) {
 	if _, handled := list.Update(msg); !handled {
-		s.m.move(tuiparts.ActUp)
+		s.m.move(kittui.ActionBack)
 	}
 }
 

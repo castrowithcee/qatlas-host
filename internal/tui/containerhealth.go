@@ -81,7 +81,7 @@ func (m *Model) stackContainerLines(engine, stack string, width int) []string {
 	t := m.text
 	var out []string
 	if m.ct.err != nil {
-		out = m.wrapped(detailIndent, kittui.StyleFail, m.containerErrorText(m.ct.err), width)
+		out = []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textCardNotRead), width)}
 		if !m.ct.loaded {
 			return out
 		}

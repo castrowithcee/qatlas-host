@@ -39,9 +39,11 @@ const (
 	TextRolePropose kittui.TextID = "stations.rolepropose"
 
 	TextServiceDown     kittui.TextID = "hostlog.notrunning"
+	TextCardServiceDown kittui.TextID = "card.servicedown"
 	TextServiceNoAccess kittui.TextID = "hostlog.noaccess"
 
 	TextAreaPlatform kittui.TextID = "area.platform"
+	TextCardsHidden  kittui.TextID = "cards.hidden"
 
 	TextFieldTooltips kittui.TextID = "field.tooltips"
 	TextHintTooltips  kittui.TextID = "hint.tooltips"
@@ -85,10 +87,13 @@ var texts = map[kittui.TextID]Pair{
 	TextRoleRead:    {"read", "lesen"},
 	TextRolePropose: {"propose", "anfragen"},
 
+	TextCardServiceDown: {"The host service is not running, and this interface cannot start it. Host > Services shows its state and its last log lines.",
+		"Der Host-Dienst läuft nicht, und diese Oberfläche kann ihn nicht starten. Host > Dienste zeigt seinen Zustand und seine letzten Logzeilen."},
 	TextServiceDown:     {"The host service is not running. Start it with sudo systemctl start qhost.", "Der Host-Dienst läuft nicht. Starte ihn mit sudo systemctl start qhost."},
 	TextServiceNoAccess: {"Qatlas Host is reserved for administrators (sudo).", "Qatlas Host ist Administratoren vorbehalten (sudo)."},
 
 	TextAreaPlatform: {"Settings", "Einstellungen"},
+	TextCardsHidden:  {"More notices need a taller window: %d.", "Weitere Hinweise brauchen ein höheres Fenster: %d."},
 }
 
 // Texts are the shared texts in lang.

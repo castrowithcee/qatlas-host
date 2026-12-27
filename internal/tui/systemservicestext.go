@@ -12,7 +12,6 @@ const (
 
 	textSvcReading  kittui.TextID = "svc.reading"
 	textSvcEmpty    kittui.TextID = "svc.empty"
-	textSvcFailed   kittui.TextID = "svc.failed"
 	textSvcRunning  kittui.TextID = "svc.state.running"
 	textSvcStopped  kittui.TextID = "svc.state.stopped"
 	textSvcFailedSt kittui.TextID = "svc.state.failed"
@@ -30,8 +29,6 @@ const (
 	textSvcUnknown   kittui.TextID = "svc.unknown"
 	textSvcLogRead   kittui.TextID = "svc.log.reading"
 	textSvcLogEmpty  kittui.TextID = "svc.log.empty"
-	textSvcLogDenied kittui.TextID = "svc.log.denied"
-	textSvcLogFailed kittui.TextID = "svc.log.failed"
 	textSvcGone      kittui.TextID = "svc.gone"
 
 	textKeySvcView    kittui.TextID = "key.svcview"
@@ -51,19 +48,16 @@ func servicesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageServices: "Services", textColService: "service", textColBoot: "at boot", textColDesc: "description",
 		textSvcReading: "Reading the services of the host...", textSvcEmpty: "No services found.",
-		textSvcFailed:  "The services could not be read: %s",
 		textSvcRunning: "running", textSvcStopped: "stopped", textSvcFailedSt: "failed",
 		textSvcBootNeed: "when needed", textSvcBootMask: "blocked",
 		textSvcOwnTag:   "managed by Qatlas Host",
 		textSvcOwnNote:  "%s is a service of Qatlas Host, which manages it itself, so this page offers no action for it.",
 		textSvcHeadDesc: "Description", textSvcHeadState: "State", textSvcHeadSince: "Since", textSvcHeadBoot: "Starts at boot",
 		textSvcHeadLog: "Last log lines", textSvcStateLine: "%s (systemd: %s, %s)", textSvcUnknown: "unknown",
-		textSvcLogRead:   "Reading the log...",
-		textSvcLogEmpty:  "The service has not logged anything yet.",
-		textSvcLogDenied: "The log was not read: it needs root or the group adm or systemd-journal. Reload asks to read it with sudo.",
-		textSvcLogFailed: "The log could not be read: %s",
-		textSvcGone:      "%s is no longer known to the system.",
-		textKeySvcView:   "open", textKeyBootOn: "boot on", textKeyBootOff: "boot off",
+		textSvcLogRead:  "Reading the log...",
+		textSvcLogEmpty: "The service has not logged anything yet.",
+		textSvcGone:     "%s is no longer known to the system.",
+		textKeySvcView:  "open", textKeyBootOn: "boot on", textKeyBootOff: "boot off",
 		textSvcNotNow:     "That does not apply to %s as it is now.",
 		textAskSvcStart:   "Start %s now?",
 		textAskSvcStop:    "Stop %s now?",
@@ -79,19 +73,16 @@ func servicesGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageServices: "Dienste", textColService: "Dienst", textColBoot: "beim Hochfahren", textColDesc: "Beschreibung",
 		textSvcReading: "Die Dienste des Hosts werden gelesen...", textSvcEmpty: "Keine Dienste gefunden.",
-		textSvcFailed:  "Die Dienste ließen sich nicht lesen: %s",
 		textSvcRunning: "läuft", textSvcStopped: "gestoppt", textSvcFailedSt: "fehlgeschlagen",
 		textSvcBootNeed: "bei Bedarf", textSvcBootMask: "gesperrt",
 		textSvcOwnTag:   "von Qatlas Host verwaltet",
 		textSvcOwnNote:  "%s ist ein Dienst von Qatlas Host, den es selbst verwaltet, deshalb bietet diese Seite dafür keine Aktion.",
 		textSvcHeadDesc: "Beschreibung", textSvcHeadState: "Zustand", textSvcHeadSince: "Seit", textSvcHeadBoot: "Startet beim Hochfahren",
 		textSvcHeadLog: "Letzte Logzeilen", textSvcStateLine: "%s (systemd: %s, %s)", textSvcUnknown: "unbekannt",
-		textSvcLogRead:   "Das Log wird gelesen...",
-		textSvcLogEmpty:  "Der Dienst hat noch nichts protokolliert.",
-		textSvcLogDenied: "Das Log wurde nicht gelesen: Es braucht root oder die Gruppe adm oder systemd-journal. Neu laden fragt, ob es mit sudo gelesen wird.",
-		textSvcLogFailed: "Das Log ließ sich nicht lesen: %s",
-		textSvcGone:      "%s ist dem System nicht mehr bekannt.",
-		textKeySvcView:   "öffnen", textKeyBootOn: "autostart an", textKeyBootOff: "autostart aus",
+		textSvcLogRead:  "Das Log wird gelesen...",
+		textSvcLogEmpty: "Der Dienst hat noch nichts protokolliert.",
+		textSvcGone:     "%s ist dem System nicht mehr bekannt.",
+		textKeySvcView:  "öffnen", textKeyBootOn: "autostart an", textKeyBootOff: "autostart aus",
 		textSvcNotNow:     "Das trifft auf %s in seinem jetzigen Zustand nicht zu.",
 		textAskSvcStart:   "%s jetzt starten?",
 		textAskSvcStop:    "%s jetzt stoppen?",

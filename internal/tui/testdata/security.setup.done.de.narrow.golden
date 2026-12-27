@@ -3,17 +3,17 @@
   ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
 ────────────────────────────────────────────────────────
  Port ändern • überspringen • Zurück • Aktionen • Hilfe 
-╭─ Ersteinrichtung ────────────────────────────────────╮
-│ Administrator mit SSH-Schlüssel: demo-admin          │
-│ Anmeldung mit dem Schlüssel getestet: erledigt       │
-│ SSH: nur Schlüssel, keine Anmeldung als root: erledi │
-│ Passwort von root gesperrt: erledigt                 │
-│ SSH-Port (optional): 22                              │
-│ Firewall: auf diesem System nicht angeboten          │
-│ Automatische Sicherheitsupdates: auf diesem System n │
-│ Sperre bei Fehlanmeldungen: auf diesem System nicht  │
-│ Bereiche von Qatlas Host: gewählt                    │
-╰──────────────────────────────────────────────────────╯
+╭─ Ersteinrichtung ───────────────────────────────────╮ 
+│ Administrator mit SSH-Schlüssel: demo-admin         │ 
+│ Anmeldung mit dem Schlüssel getestet: erledigt      │ 
+│ SSH: nur Schlüssel, keine Anmeldung als root: erled │ 
+│ Passwort von root gesperrt: erledigt                │ 
+│ SSH-Port (optional): 22                             │ 
+│ Firewall: auf diesem System nicht angeboten         │ 
+│ Automatische Sicherheitsupdates: auf diesem System  │ 
+│ Sperre bei Fehlanmeldungen: auf diesem System nicht │ 
+│ Bereiche von Qatlas Host: gewählt                   │ 
+╰─────────────────────────────────────────────────────╯ 
                                                         
   Nächster Schritt                                      
                                                         

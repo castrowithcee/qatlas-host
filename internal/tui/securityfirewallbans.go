@@ -2,7 +2,6 @@ package tui
 
 import (
 	"context"
-	"errors"
 	"net/netip"
 	"strconv"
 	"strings"
@@ -15,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The section of the blocked addresses lists what fail2ban and CrowdSec block now, as `qhost software bans` does: the
@@ -96,7 +96,7 @@ func (m *Model) readBans() tea.Cmd {
 	if p.list == nil {
 		l, err := m.newBanList()
 		if err != nil {
-			p.problem = m.serviceProblem(err, textBanFailed)
+			p.problem = m.hostCause(err)
 			return nil
 		}
 		p.list, p.byID = l, map[kittui.ItemID]control.SoftwareBan{}
@@ -117,7 +117,7 @@ func (m *Model) applyBans(msg bansMsg) {
 	}
 	p.reading = false
 	if msg.err != nil {
-		p.problem = m.serviceProblem(msg.err, textBanFailed)
+		p.problem = m.hostCause(msg.err)
 		return
 	}
 	// The ID of a row is its place in the list: the names of the tools are untrusted and may hold characters no ID can.
@@ -231,23 +231,8 @@ func (m *Model) askBanLift() tea.Cmd {
 	return nil
 }
 
-// serviceProblem is why a read of the host service failed, in words a person without admin training understands;
-// failed is the text for any other reason.
-func (m *Model) serviceProblem(err error, failed kittui.TextID) string {
-	t := m.text
-	var remote *control.Error
-	switch {
-	case errors.Is(err, client.ErrNotRunning):
-		return t.Lookup(textLogNotRunning)
-	case errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
-		return t.Lookup(textAnoNotAdmin)
-	case errors.As(err, &remote):
-		return t.Lookup(failed, kittui.Escape(remote.Message))
-	}
-	return t.Lookup(failed, kittui.Escape(err.Error()))
-}
-
-// banNotes are the sentences above the list for the states of the tools, as the warnings of `qhost software bans`.
+// banNotes are the sentences on the states of the tools, as the warnings of `qhost software bans`: what makes the list
+// incomplete, and what is only good to know.
 func (m *Model) banNotes() (warn, hint []string) {
 	t, res := m.text, m.sec.bn.res
 	installed := 0
@@ -290,7 +275,7 @@ func (m *Model) banNotes() (warn, hint []string) {
 	return warn, hint
 }
 
-// bansView draws the section: the notes on the tools, the list, and under it why the marked row cannot be lifted, or
+// bansView draws the section: the cards and notes on the tools, the list, and under it why the marked row cannot be lifted, or
 // what the list is while there is room.
 func (m *Model) bansView(width, height int) string {
 	p, t := &m.sec.bn, m.text
@@ -298,7 +283,7 @@ func (m *Model) bansView(width, height int) string {
 		var lines []string
 		switch {
 		case p.problem != "":
-			lines = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, p.problem), width)
+			lines = m.cardsAbove(nil, []tuiparts.Card{m.failedCard("bans.failed", t.Lookup(textCardBanFailed), p.problem, false)}, nil, width, height)
 		case p.reading:
 			lines = []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textSecReading), width)}
 		default:
@@ -307,16 +292,18 @@ func (m *Model) bansView(width, height int) string {
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
 	warn, hint := m.banNotes()
-	var top, bottom []string
-	for _, w := range warn {
-		top = append(top, m.wrapped(detailMargin, kittui.StyleWarn, w, width)...)
-	}
-	for _, h := range hint {
-		top = append(top, m.wrapped(detailMargin, kittui.StyleHint, h, width)...)
-	}
+	var cards []tuiparts.Card
 	if p.problem != "" {
-		top = append(top, m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(kittui.TextError, p.problem), width)...)
+		cards = append(cards, m.failedCard("bans.failed", t.Lookup(textCardBanFailed), p.problem, true))
 	}
+	if card, ok := m.missingCard("bans.missing", textCardBanMissing, warn); ok {
+		cards = append(cards, card)
+	}
+	var calm, bottom []string
+	for _, h := range hint {
+		calm = append(calm, m.wrapped(detailMargin, kittui.StyleHint, h, width)...)
+	}
+	top := m.cardsAbove(p.list, cards, calm, width, height)
 	if b, ok := m.selectedBan(); ok && !banLiftable(b) {
 		bottom = m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBanRange), width)
 	} else {
@@ -324,9 +311,6 @@ func (m *Model) bansView(width, height int) string {
 	}
 	if height-minListRows < len(top)+len(bottom)+1 {
 		bottom = nil
-	}
-	if height-minListRows < len(top) {
-		top = top[:max(height-minListRows, 0)]
 	}
 	if len(bottom) > 0 {
 		bottom = append([]string{""}, bottom...)

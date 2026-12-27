@@ -114,7 +114,7 @@ func TestStationsExplainAHostServiceThatCannotBeReached(t *testing.T) {
 	toStationsPage(t, m, nil)
 	m.hostStations = nil
 	send(m, "R")
-	if screen := flat(m.render()); !strings.Contains(screen, "does not reach the host service") {
+	if screen := flat(m.render()); !strings.Contains(screen, "no way to reach the host service") {
 		t.Fatalf("the page:\n%s", screen)
 	}
 }

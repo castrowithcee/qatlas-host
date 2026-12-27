@@ -31,7 +31,7 @@ func TestControlRouteShowsTheWaysAndTheReasonOfBoth(t *testing.T) {
 	contains(t, m, "Over qrelay", "bob/web/ssh", "Way used last", "direct")
 	send(m, "esc", "down", "enter")
 	contains(t, m, "Both ways failed", "qrelay does not let this control station connect", "qrelay said: no right assigned to this user",
-		"usermod -aG qrelay-users qhost", "sudo systemctl restart qhost")
+		"may not use qrelay", "restarts the host service")
 	send(m, "esc", "end", "enter")
 	contains(t, m, "Address", "Over qrelay", "alice/laptop/ssh")
 	if strings.Contains(m.render(), "Port    ") && strings.Contains(m.render(), "Port    0") {

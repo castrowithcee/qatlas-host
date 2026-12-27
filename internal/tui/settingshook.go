@@ -52,11 +52,11 @@ func (m *Model) hookBody(info HookServiceInfo, width int) []string {
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textHookBody, deploysetup.DefaultHookListen), width)
 	}
 	if info.Problem != "" {
-		return m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textHookProblem, kittui.Escape(info.Problem)), width)
+		return m.wrapped(detailIndent, m.formStyle(kittui.StyleFail), t.Lookup(textHookProblem, kittui.Escape(info.Problem)), width)
 	}
 	lines := []string{m.line(detailIndent, kittui.StyleText, t.Lookup(textHookCount, info.Hooks), width)}
 	if !hookListenLocal(info.Listen) {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textHookProxy), width)...)
+		lines = append(lines, m.wrapped(detailIndent, m.formStyle(kittui.StyleWarn), t.Lookup(textHookProxy), width)...)
 	}
 	return lines
 }

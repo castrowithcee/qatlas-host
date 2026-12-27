@@ -21,7 +21,7 @@ func (m *View) profileHead(width int) []string {
 		out := m.moveTitle(t.Lookup(textProfHostsTitle), width)
 		out = m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textProfHostsNote), width)
 		if u.list != nil && len(u.list.Ticked()) > 0 {
-			out = m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textMoveTicked, len(u.list.Ticked())), width)
+			out = m.say(out, detailMargin, kittui.StyleText, t.Lookup(textMoveTicked, len(u.list.Ticked())), width)
 		}
 		return append(out, "")
 	}
@@ -30,8 +30,6 @@ func (m *View) profileHead(width int) []string {
 	switch {
 	case u.loading:
 		out = m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textProfRepoReading), width)
-	case u.prof.repoErr != nil:
-		out = m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textProfRepoFailed, m.controlError(u.prof.repoErr)), width)
 	}
 	return append(out, "")
 }
@@ -49,10 +47,7 @@ func (m *View) profilePreviewLines(width int) []string {
 	var refused profileProblem
 	switch {
 	case errors.As(u.err, &refused):
-		out = m.say(append(out, ""), detailMargin, kittui.StyleFail, t.Lookup(textProfRefused, kittui.Escape(refused.Error())), width)
-		return m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textCtlNextStep, t.Lookup(textProfRefusedNext)), width)
-	case u.err != nil:
-		out = m.profileFailure(append(out, ""), width)
+		return out
 	}
 	if p.text == "" {
 		if u.err == nil {
@@ -76,12 +71,6 @@ func (m *View) profilePreviewLines(width int) []string {
 	return append(m.say(out, detailIndent, kittui.StyleText, strings.TrimRight(strings.ReplaceAll(p.text, "\t", "    "), "\r\n"), width), "")
 }
 
-func (m *View) profileFailure(out []string, width int) []string {
-	why, next := m.ctlFailure(m.mv.err)
-	out = m.say(out, detailMargin, kittui.StyleFail, why, width)
-	return m.say(out, detailMargin, kittui.StyleWarn, m.Text().Lookup(textCtlNextStep, next), width)
-}
-
 // profileResultLines are what became of the profile on each host.
 func (m *View) profileResultLines(width int) []string {
 	t, u := m.Text(), m.mv
@@ -91,15 +80,6 @@ func (m *View) profileResultLines(width int) []string {
 	case u.loading:
 		return m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textProfSending, len(p.ready())), width)
 	case u.err != nil:
-		var command profileCommandFailed
-		if errors.As(u.err, &command) {
-			out = m.say(out, detailMargin, kittui.StyleFail, command.Error(), width)
-		} else {
-			out = m.profileFailure(out, width)
-		}
-		if !nothingSent(u.err) {
-			out = m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textProfMayHave), width)
-		}
 		return out
 	}
 	out = m.say(out, detailMargin, kittui.StyleText, p.sum(t), width)

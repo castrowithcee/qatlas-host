@@ -72,23 +72,6 @@ func dirPaths(dirs []control.DirInfo) []string {
 	return paths
 }
 
-// dataDirSection is the finding in the detail: the paths with the proposed owners and the way to create them.
-func (m *Model) dataDirSection(stack string, width int) []string {
-	f, ok := m.dataDirFinding(stack)
-	if !ok {
-		return nil
-	}
-	t := m.text
-	return m.framed(t.Lookup(textDetailDataDirs), "", width, 0, func(width int) []string {
-		var lines []string
-		for _, d := range f.Dirs {
-			text := dirText(t, d)
-			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, text, width))
-		}
-		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textDataDirsHint), width)...)
-	})
-}
-
 // dirText is a missing directory with the owner it proposes, or why there is none.
 func dirText(t kittui.Translator, d control.DirInfo) string {
 	switch {

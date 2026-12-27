@@ -83,7 +83,7 @@ func TestTakeoverReasonsAreGermanAndAnUnknownCodeShowsTheReportText(t *testing.T
 }
 
 func TestFirewallPageNamesAnUnclearRuleAndOffersNoTakeover(t *testing.T) {
-	for lang, want := range map[i18n.Lang]string{i18n.English: "because it would have to guess", i18n.German: "weil es raten müsste"} {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "It would have to guess", i18n.German: "Es müsste raten"} {
 		reason := map[i18n.Lang]string{i18n.English: "Qatlas Host cannot read this rule to the end", i18n.German: "Qatlas Host kann diese Regel nicht bis zum Ende lesen"}[lang]
 		m, f := takeoverModel(t, lang, true)
 		s := flat(m.render())

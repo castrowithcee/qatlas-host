@@ -55,7 +55,7 @@ func (m *Model) followLines(width int) []string {
 		return nil
 	}
 	if m.set.follow.FollowHost {
-		return m.wrapped(2, kittui.StyleWarn, m.text.Lookup(textFollowOn), width)
+		return m.wrapped(2, kittui.StyleText, m.text.Lookup(textFollowOn), width)
 	}
 	return m.wrapped(2, kittui.StyleHint, m.text.Lookup(textFollowOff), width)
 }

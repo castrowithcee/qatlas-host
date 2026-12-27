@@ -118,7 +118,7 @@ func (m *Model) profileSourceLines(width int) []string {
 	out := []string{m.heading(textSourceHeading, width)}
 	switch {
 	case p.srcErr != nil:
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textSourceUnreachable, m.serviceText(p.srcErr)), width)...)
+		out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCardNotRead), width))
 	case !p.src.Set:
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textSourceNone), width)...)
 	default:
@@ -138,9 +138,6 @@ func (m *Model) sourceDetail(res control.ProfileSourceResult, width int) []strin
 		out = append(out, m.line(detailIndent, kittui.StyleText, t.Lookup(textSourceState, short(res.Commit), m.sourceTime(res.FetchedAt)), width))
 	} else {
 		out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textSourceNotRead), width))
-	}
-	if res.Error != "" {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textSourceError, m.sourceTime(res.CheckedAt), res.Error), width)...)
 	}
 	misfit := 0
 	for _, f := range res.Files {

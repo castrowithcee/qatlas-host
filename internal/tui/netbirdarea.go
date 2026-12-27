@@ -87,9 +87,6 @@ func (m *Model) netbirdPanel(width int) []string {
 		if len(rows) > 0 {
 			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, strings.Join(rows, "\n"), w)...)
 		}
-		if m.nb.err != nil {
-			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textNetReadFailed), w)...)
-		}
 		return out
 	})
 }

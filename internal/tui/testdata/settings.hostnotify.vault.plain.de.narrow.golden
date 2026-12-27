@@ -3,15 +3,15 @@
   Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
  hinzufügen • ändern • Zurück          Aktionen • Hilfe 
-    Zugangsdaten ohne Tresor: 2 Zugangsdaten des Hosts  
-    liegen unverschlüsselt. $ richtet einen Tresor ein, 
-    der sie verschlüsselt.                              
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ Zugangsdaten des Hosts liegen unverschlüsselt. │
+│     Zugangsdaten ohne Tresor: 2. $ richtet einen     │
+│     Tresor ein, der sie verschlüsselt.               │
+│     [ Tresor ($) ]                                   │
+╰──────────────────────────────────────────────────────╯
   NAME       TYP      EREIGNISSE  BERICHT  ZIEL         
   ─────────────────────────────────────────────         
 > host-hook  webhook  failed      täglich  -            
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

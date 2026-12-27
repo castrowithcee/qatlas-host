@@ -42,6 +42,7 @@ func (m *Model) focus() kittui.FocusZone {
 // setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
 func (m *Model) setZone(z kittui.FocusZone) {
 	m.zone = z
+	m.cards.marks.Mark("")
 	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.inbox.list, m.sec.an.list, m.sec.bn.list)
 	if m.set != nil {
 		lists = append(lists, m.set.credList, m.set.notifyList)

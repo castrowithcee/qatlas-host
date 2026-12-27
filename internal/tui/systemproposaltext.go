@@ -12,7 +12,6 @@ const (
 	textHostPropEmpty     kittui.TextID = "hostprop.empty"
 	textHostPropNoChannel kittui.TextID = "hostprop.nochannel"
 	textHostPropFailed    kittui.TextID = "hostprop.failed"
-	textHostPropStale     kittui.TextID = "hostprop.stale"
 	textHostPropQuestion  kittui.TextID = "hostprop.question"
 	textTitleHostProposal kittui.TextID = "title.hostproposal"
 
@@ -44,7 +43,6 @@ func proposalHostEnglish() map[kittui.TextID]string {
 		textHostPropEmpty:     "No proposals for the host yet. Proposals from agents, users and control stations appear here.",
 		textHostPropNoChannel: "The proposals cannot be read here: the interface does not reach the host service.",
 		textHostPropFailed:    "The proposals cannot be read: %s",
-		textHostPropStale:     "The host or a proposal changed since the list was read. Press {reload} to read it again.",
 		textHostPropQuestion:  "Proposal %s from %s",
 		textTitleHostProposal: "Proposal of a change to the host",
 
@@ -77,7 +75,6 @@ func proposalHostGerman() map[kittui.TextID]string {
 		textHostPropEmpty:     "Noch keine Vorschläge für den Host. Hier erscheinen die Vorschläge von Agenten, Benutzern und Leitstellen.",
 		textHostPropNoChannel: "Die Vorschläge lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
 		textHostPropFailed:    "Die Vorschläge lassen sich nicht lesen: %s",
-		textHostPropStale:     "Der Host oder ein Vorschlag hat sich geändert, seit die Liste gelesen wurde. Drücke {reload}, um sie neu zu lesen.",
 		textHostPropQuestion:  "Vorschlag %s von %s",
 		textTitleHostProposal: "Vorschlag einer Änderung am Host",
 

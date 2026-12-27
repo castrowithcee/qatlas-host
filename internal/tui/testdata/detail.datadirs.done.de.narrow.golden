@@ -6,19 +6,19 @@
                                        Aktionen • Hilfe 
   ╔═ Erledigt ═══════════════════════════════════ × ═╗ ▐
   ║ Datenordner für den Stack demo-stack angelegt.   ║ ▐
-  ║                                                  ║ ▐
-  ║ angelegt: data/db                                ║ ▐
-  ║ Elternordner: data                               ║ ▕
-  ║ bereits vorhanden: data/files                    ║ ▕
-╭─║ Lauf 20261031T100000Z-demo-stack bei Commit      ║╮▕
+╭─║                                                  ║╮▐
+│ ║ angelegt: data/db                                ║│▐
+│ ║ Elternordner: data                               ║│▕
+│ ║ bereits vorhanden: data/files                    ║│▕
+│ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║│▕
 │ ║ 222222222222 gestartet                           ║│▕
 │ ║                                                  ║│▕
 │ ║                                    > schließen < ║│▕
-│ ╚══════════════════════════════════════════════════╝│▕
-│ und rollt den Stack danach aus.                     │▕
-╰─────────────────────────────────────────────────────╯▕
+╰─╚══════════════════════════════════════════════════╝╯▕
+  Modus    automatisch                                 ▕
+  Zustand  Datenordner fehlen                          ▕
+  Befunde  1 Warnung                                   ▕
+                                                       ▕
 ╭─ Image-Versionen ───────────────────────────────────╮▕
 │ APP_VERSION  example/app                            │▕
 │   1.4.2 -> 1.5.0  Update verfügbar                  │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Container ─────────────────────────────────────────╮▕

@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"strconv"
 	"strings"
 
@@ -154,18 +155,20 @@ func (m *Model) routesView(width, height int) string {
 		m.fillRoutes()
 	}
 	if !p.read {
-		line := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textRtReading), width)
 		if p.err != nil {
-			line = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, t.Lookup(textRtFailed, p.err.Error())), width)
+			c := m.failedCard("routes.read", t.Lookup(textCardRoutesRead), p.err.Error(), false)
+			return strings.Join(m.cardsAbove(nil, []tuiparts.Card{c}, nil, width, height), "\n")
 		}
-		return strings.Join(line[:min(len(line), height)], "\n")
+		return strings.Join(m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textRtReading), width), "\n")
 	}
+	return m.cardsOver(p.list, m.routesCards(), width, height, func(height int) string { return m.routesBody(width, height) })
+}
+
+func (m *Model) routesBody(width, height int) string {
+	p, t := &m.sw.rt, m.text
 	tail := []string{""}
 	if r, ok := m.markedRow(); ok {
 		tail = append(tail, m.routeCard(r, width)...)
-	}
-	for _, n := range p.data.labels.Notes {
-		tail = append(tail, m.wrapped(detailMargin, kittui.StyleWarn, routefound.Clip(n), width)...)
 	}
 	// The list takes its rows and the two lines of its head, no more, so the card stands right below it.
 	listHeight := min(max(height-len(tail), min(7, height)), max(len(p.rows)+3, 4))

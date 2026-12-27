@@ -3,13 +3,13 @@
   Assessment SSH Firewall Unusual activity(First setup) 
 ────────────────────────────────────────────────────────
  menu • reload • quit • back             actions • help 
-╭─ First setup ────────────────────────────────────────╮
-│ Administrator with SSH key: demo-admin               │
-│ Login with the key tested: open                      │
-│ SSH: keys only, no login as root: open               │
-│ Password of root locked: open                        │
-│ SSH port (optional): 22                              │
-╰──────────────────────────────────────────────────────╯
+╭─ First setup ───────────────────────────────────────╮ 
+│ Administrator with SSH key: demo-admin              │ 
+│ Login with the key tested: open                     │ 
+│ SSH: keys only, no login as root: open              │ 
+│ Password of root locked: open                       │ 
+│ SSH port (optional): 22                             │ 
+╰─────────────────────────────────────────────────────╯ 
                                                         
   Next step                                             
                                                         
@@ -19,8 +19,8 @@
   here and goes on as soon as that login works.         
                                                         
   At the first login demo-admin must choose a new       
-  password. SSH may then close the connection, so log in
-  once more.                                            
+  password. SSH may then close the connection, so log   
+  in once more.                                         
                                                         
                                                         
                                                         

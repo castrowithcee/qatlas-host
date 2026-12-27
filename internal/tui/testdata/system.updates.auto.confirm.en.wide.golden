@@ -3,20 +3,20 @@
    Users   Groups   Folders ║   restart when an update needs one?                          ║ces                         
 ────────────────────────────║                                                              ║────────────────────────────
                             ║ The restart stops all services and all stacks of this host.  ║             actions • help 
-  Automatic updates are not ║ A late update run can hit the window of the deployment while ║                            
-  Package list refreshed 2 d║ it is still running. Runs with sudo, goes into the journal   ║                            
-  Restart needed for 1 packa║ and can be undone.                                           ║                            
-                            ║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║                            
-  PACKAGE      INSTALLED  AV║ of the host" of the schedule.                               ▐║                            
-  ──────────────────────────║ Qatlas Host writes three files of its own. Files of the     ▐║                            
-> libdemo1     1.2.3-1    1.║ system, such as the settings of the package, stay as they   ▐║                            
-  demo-tools   2.0-1      2.║ are:                                                        ▐║                            
-  demo-server  3.1-2      3.║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
-                            ║   f                                                         ▐║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║                            
-                            ║   onf                                                       ▐║                            
-                            ║ The package unattended-upgrades is not installed. It is     ▐║                            
+╭───────────────────────────║ A late update run can hit the window of the deployment while ║───────────────────────────╮
+│   ▾ ⚠ The host needs a res║ it is still running. Runs with sudo, goes into the journal   ║                           │
+│     1 package takes effect║ and can be undone.                                           ║ Press p to see which      │
+│     packages these are.   ║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║                           │
+│     [ restart host (B) ]  ║ of the host" of the schedule.                               ▐║                           │
+╰───────────────────────────║ Qatlas Host writes three files of its own. Files of the     ▐║───────────────────────────╯
+  Automatic updates are not ║ system, such as the settings of the package, stay as they   ▐║                            
+  Package list refreshed 2 d║ are:                                                        ▐║                            
+                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║                            
+  PACKAGE      INSTALLED  AV║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
+  ──────────────────────────║   f                                                         ▐║                            
+> libdemo1     1.2.3-1    1.║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║                            
+  demo-tools   2.0-1      2.║   onf                                                       ▐║                            
+  demo-server  3.1-2      3.║ The package unattended-upgrades is not installed. It is     ▐║                            
                             ║ installed now, from the package sources of this host.       ▐║                            
                             ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
                             ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            

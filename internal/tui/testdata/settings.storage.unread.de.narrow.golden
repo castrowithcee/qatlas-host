@@ -3,16 +3,16 @@
   ‹+1 Zeitplan Host-Kanäle(Speicher)Bereiche Profile    
 ────────────────────────────────────────────────────────
  aufräumen • Details • Menü • Zurück • Aktionen • Hilfe 
-  Deploy rootless:alice konnte nicht gelesen werden:    
-  keine Verbindung zum Dienst: not running. Seine       
-  Speicher werden nicht gezeigt.                        
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ Ein Dienst ließ sich nicht lesen.              │
+│     Deploy rootless:alice: keine Verbindung zum      │
+│     Dienst: not running. Seine Speicher werden nicht │
+│     gezeigt.                                         │
+│     [ Neu laden (R) ]                                │
+╰──────────────────────────────────────────────────────╯
   DIENST  NAME             GRÖßE  AUFBEWAHRUNG          
   ────────────────────────────────────────────          
 > Host    Usage history  1.0 KiB  keine                 
-                                                        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

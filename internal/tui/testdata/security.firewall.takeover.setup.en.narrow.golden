@@ -4,21 +4,21 @@
    ▸Rule║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║        
 ────────║   ufw on with the rules shown?                               ║────────
         ║                                                              ║ • help 
-╭─ Firew║ Runs with sudo, goes into the journal and can be undone.     ║──────╮▐
-│ Firewa║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║      │▐
-│ Who le║ rules, each for everyone, over IPv4 and IPv6, with the       ║      │▐
-│ Rules:║ comment "taken over from ...". nftables stays on, so for now ║      │▐
-│ Docker║ a connection must pass both firewalls. Nothing is turned off ║      │▐
-╰───────║ yet.                                                         ║──────╯▐
-╭─ Takin║ Before the time is up, log in anew from another terminal and ║over ─╮▐
-│ nftabl║ run sudo qhost host confirm <id> (the Overview lists it), or ║      │▐
-│   -> u║ Qatlas Host takes this step back. The deadline is 10m.       ║      │▐
-│ nftabl║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▐
-│   -> u║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▐
-│ nftabl║ $ ufw --force enable                                         ║      │▐
-│   -> n║ $ systemctl enable --now ufw.service                         ║      │▐
-╰───────║                                                              ║──────╯▐
-  Press ║                               > cancel <  [ yes, with sudo ] ║. Step ▕
-  1 turn╚══════════════════════════════════════════════════════════════╝rns    ▕
-  nftables off. If you do not log in anew and confirm within 10m, Qatlas Host  ▕
-  takes the step back. Each step can also be undone on Host > Changes.         ▕
+╭───────║ Runs with sudo, goes into the journal and can be undone.     ║──────╮▐
+│   ▾ ⓘ ║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║      │▐
+│     It║ rules, each for everyone, over IPv4 and IPv6, with the       ║n     │▐
+│     wi║ comment "taken over from ...". nftables stays on, so for now ║s     │▐
+│     of║ a connection must pass both firewalls. Nothing is turned off ║      │▐
+│     ta║ yet.                                                         ║s.    │▐
+│     [ ║ Before the time is up, log in anew from another terminal and ║      │▐
+╰───────║ run sudo qhost host confirm <id> (the Overview lists it), or ║──────╯▐
+╭─ Firew║ Qatlas Host takes this step back. The deadline is 10m.       ║──────╮▐
+│ Firewa║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▐
+│ Who le║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▐
+│ Rules:║ $ ufw --force enable                                         ║      │▐
+│ Docker║ $ systemctl enable --now ufw.service                         ║      │▕
+╰───────║                                                              ║──────╯▕
+╭─ Takin║                               > cancel <  [ yes, with sudo ] ║over ─╮▕
+│ nftabl╚══════════════════════════════════════════════════════════════╝      │▕
+│   -> ufw allow 22/tcp                                                       │▕
+│ nftables inet filter input (both): tcp dport 443 accept                     │▕

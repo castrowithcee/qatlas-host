@@ -104,14 +104,6 @@ func (m *Model) keptKeysOpen() bool {
 	return false
 }
 
-// keptKeysHint is the sentence above the list when copies are missing, with the way to make them.
-func (m *Model) keptKeysHint(width int) []string {
-	if !m.keptKeysOpen() {
-		return nil
-	}
-	return append(m.wrapped(detailMargin, kittui.StyleWarn, m.text.Lookup(textBkKeepKeysHint), width), "")
-}
-
 // keptKeysHints are the keys of the page that belong to the kept keys.
 func (m *Model) keptKeysHints() []kittui.Hint {
 	if !m.keptKeysOpen() {

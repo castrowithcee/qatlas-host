@@ -105,10 +105,10 @@ func TestAnomaliesAcceptAndCheckRunTheirCommands(t *testing.T) {
 
 func TestAnomaliesSayWhatTheComparisonLeftOut(t *testing.T) {
 	for want, c := range map[string]*control.HostProgramCheck{
-		"cannot be read":        {Unreadable: true},
-		"were not compared yet": {},
-		"failed: it took too":   {Outcome: "failed", Reason: "time-limit", Finished: at(30, 3, 0)},
-		"complete, 7 programs":  {Outcome: "complete", Compared: 7, Finished: at(30, 3, 0)},
+		"cannot be read":       {Unreadable: true},
+		"are not compared yet": {},
+		"it took too":          {Outcome: "failed", Reason: "time-limit", Finished: at(30, 3, 0)},
+		"complete, 7 programs": {Outcome: "complete", Compared: 7, Finished: at(30, 3, 0)},
 	} {
 		h := demoFindings(t)
 		h.res.ProgramCheck = c

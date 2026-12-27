@@ -3,6 +3,12 @@
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
  deploy • update • pause                 actions • help 
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ An engine of the host was not checked.         │
+│     Engine rootless:bob: its deploy service is not   │
+│     running.                                         │
+│     [ reload (R) ]                                   │
+╰──────────────────────────────────────────────────────╯
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABL ║
 ║           ─────────────────────────────────────────  ║
@@ -18,13 +24,7 @@
 │       [ ] wiki                            -       …  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Engine rootless:bob ────────────────────────────────╮
-│ engine rootless:bob was not checked: its deploy      │
-│ service is not running                               │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

@@ -3,11 +3,11 @@
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Menü • Neu laden • Beenden • Zurück                                                                   Aktionen • Hilfe 
-  Fehler: die Container-Engine ist nicht erreichbar. Starte sie und drücke dann R                                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ✗ Die Container lassen sich nicht lesen.                                                                         │
+│     Fehler: die Container-Engine ist nicht erreichbar. Starte sie und drücke dann R                                  │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

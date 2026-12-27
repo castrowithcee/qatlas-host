@@ -28,7 +28,7 @@ func TestHostChannelsShowTheStateOfTheVault(t *testing.T) {
 		res  control.VaultStatusResult
 		want string
 	}{
-		"locked":  {lockedStrict, "LOCKED, only a person opens it"},
+		"locked":  {lockedStrict, "only a person opens it. The credentials"},
 		"plain":   {plainVault, "Credentials without a vault: 2"},
 		"none":    {control.VaultStatusResult{State: control.VaultNone}, "Vault: not set up"},
 		"open":    {control.VaultStatusResult{State: control.VaultOpen}, "Vault: open."},

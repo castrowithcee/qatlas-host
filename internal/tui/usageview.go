@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"math"
 	"strings"
 	"time"
@@ -32,6 +33,16 @@ type usagePanel struct {
 // usageView draws the page: the values and periods as chips, a hint where the history is missing and a chart per
 // series of the chosen value. Charts that do not fit scroll.
 func (m *Model) usageView(width, height int) string {
+	var cards []tuiparts.Card
+	if p := &m.sys.use; p.period().span != 0 && !liveOnly(p.shownMetric()) && !m.historyHint() && p.err != nil {
+		c := m.pageCard("usage.history", kittui.NoticeWarning, textCardUsage, m.text.Lookup(textUsageHistoryUnread))
+		c.Button = reloadButton()
+		cards = []tuiparts.Card{c}
+	}
+	return m.cardsOver(nil, cards, width, height, func(height int) string { return m.usageBody(width, height) })
+}
+
+func (m *Model) usageBody(width, height int) string {
 	p := &m.sys.use
 	metric := p.shownMetric()
 	var lines []string
@@ -80,9 +91,9 @@ func (m *Model) usageNote() (string, kittui.TextStyle) {
 	case p.period().span == 0:
 		return "", kittui.StyleHint
 	case m.historyHint():
-		return m.text.Lookup(textUsageHistoryOff), kittui.StyleWarn
+		return m.text.Lookup(textUsageHistoryOff), kittui.StyleText
 	case p.err != nil:
-		return m.text.Lookup(textUsageHistoryUnread), kittui.StyleWarn
+		return "", kittui.StyleHint
 	case p.res == nil:
 		return m.text.Lookup(textUsageHistoryReading), kittui.StyleHint
 	}

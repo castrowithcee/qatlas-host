@@ -8,6 +8,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The view Changes of a stack folder in the Stacks area: the uncommitted changes as source.changes lists them, the
@@ -331,34 +332,35 @@ func (m *Model) stackChangesView(c *stackChanges, width, height int) string {
 	if c.diff != nil {
 		return m.diffView(c.diff, width, height)
 	}
-	head := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textChangesOf, c.folder.Path), width)}
-	if !c.read.loaded {
-		head = append(head, m.partLines(c.read, width)...)
-	}
-	if c.hasConflict() {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, m.conflictWarning(c), width)...)
-	}
-	if c.res.Truncated {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textChangesCut), width)...)
-	}
-	head = append(head, "")
-	foot := append([]string{""}, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textChangesNote), width)...)
-	view := m.listView(c.list, width, max(height-len(head)-len(foot), 1), len(head))
-	out := strings.Split(strings.Join(append(append(head, view), foot...), "\n"), "\n")
-	return strings.Join(out[:min(len(out), height)], "\n")
+	return m.cardsOver(c.list, m.changesCards(c), width, height, func(height int) string {
+		head := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textChangesOf, c.folder.Path), width)}
+		if !c.read.loaded {
+			head = append(head, m.partLines(c.read, width)...)
+		}
+		head = append(head, "")
+		foot := append([]string{""}, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textChangesNote), width)...)
+		view := m.listView(c.list, width, max(height-len(head)-len(foot), 1), len(head))
+		out := strings.Split(strings.Join(append(append(head, view), foot...), "\n"), "\n")
+		return strings.Join(out[:min(len(out), height)], "\n")
+	})
 }
 
-// diffView draws the diff: the file, a note where it is cut, then the text or why there is none.
+// diffView draws the diff: the file, then the text or why there is none; a card says that it is cut.
 func (m *Model) diffView(d *changeDiff, width, height int) string {
-	lines := []string{m.line(detailMargin, kittui.StyleActive, d.file, width)}
+	var cards []tuiparts.Card
 	if d.truncated {
-		lines = append(lines, m.line(detailMargin, kittui.StyleWarn, m.text.Lookup(textDiffCut), width))
+		cards = []tuiparts.Card{m.pageCard("diff.cut", kittui.NoticeWarning, textCardListCut, m.text.Lookup(textDiffCut))}
 	}
+	return m.cardsOver(nil, cards, width, height, func(height int) string { return m.diffBody(d, width, height) })
+}
+
+func (m *Model) diffBody(d *changeDiff, width, height int) string {
+	lines := []string{m.line(detailMargin, kittui.StyleActive, d.file, width)}
 	switch {
 	case d.reading:
 		lines = append(lines, m.line(detailMargin, kittui.StyleHint, m.text.Lookup(textDetailLoading), width))
 	case d.text == nil:
-		lines = append(append(lines, ""), m.wrapped(detailMargin, kittui.StyleFail, d.note, width)...)
+		lines = append(append(lines, ""), m.wrapped(detailMargin, kittui.StyleText, d.note, width)...)
 	default:
 		y, rows := len(lines), max(height-len(lines), 1)
 		view, targets := d.text.View(m.styles, width, rows)

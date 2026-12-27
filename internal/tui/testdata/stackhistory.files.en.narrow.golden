@@ -3,16 +3,16 @@
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
  search • diff • menu • reload • back    actions • help 
+╭──────────────────────────────────────────────────────╮
+│     ⚠ The list is not complete.                      │
+│     More files changed than are listed.              │
+╰──────────────────────────────────────────────────────╯
   Files of commit 111111111111: Add the demo stack      
-  More files changed than are listed.                   
                                                         
   FILE                     KIND                         
   ────────────────────────────────                      
 > demo-stack/compose.yaml  new                          
   demo-stack/old.txt       deleted                      
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

@@ -6,19 +6,19 @@
  Log • update • zurück auf Stand davor • Datenordner anlegen • Einstellungen entfernen • Zurück        Aktionen • Hilfe 
   demo-stack                                                                                                           ▐
                                                                                                                        ▐
-  Modus    automatisch                                                                                                 ▐
-  Zustand  Datenordner fehlen                                                                                          ▐
-  Befunde  1 Warnung                                                                                                   ▐
-                                                                                                                       ▕
-╭─ Fehlende Datenordner ──────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ data/db  Besitzer 1000:1000                                                                                         │▕
-│ data/files  Besitzer 1000:1000                                                                                      │▕
-│ Der Stack wartet, bis diese Ordner existieren. D legt sie mit dem bestätigten Besitzer und Modus an und rollt den   │▕
-│ Stack danach aus.                                                                                                   │▕
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
+│   ▾ ⚠ Dem Stack fehlen Datenordner.                                                                                 │▐
+│     data/db  Besitzer 1000:1000                                                                                     │▕
+│     data/files  Besitzer 1000:1000                                                                                  │▕
+│     Der Stack wartet, bis diese Ordner existieren. D legt sie mit dem bestätigten Besitzer und Modus an und rollt   │▕
+│     den Stack danach aus.                                                                                           │▕
+│     [ Datenordner anlegen (D) ]                                                                                     │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+  Modus    automatisch                                                                                                 ▕
+  Zustand  Datenordner fehlen                                                                                          ▕
+  Befunde  1 Warnung                                                                                                   ▕
+                                                                                                                       ▕
 ╭─ Image-Versionen ───────────────────────────────────────────────────────────────────────────────────────────────────╮▕
 │ APP_VERSION  example/app                                                                                            │▕
 │   1.4.2 -> 1.5.0  Update verfügbar                                                                                  │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Container ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Keine Container dieses Stacks. Sein Deploy legt sie an.                                                             │▕

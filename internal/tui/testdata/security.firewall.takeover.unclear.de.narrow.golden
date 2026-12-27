@@ -4,21 +4,21 @@
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
  Port-Grund • Menü • Neu laden • Beenden • Zurück              Aktionen • Hilfe 
+╭─────────────────────────────────────────────────────────────────────────────╮▐
+│   ▾ ⚠ Qatlas Host übernimmt die Firewall von nftables nicht.                │▐
+│     Es müsste raten, was die unten markierten Regeln bedeuten, darum wurde  │▐
+│     nichts geändert. Ändere diese Regeln selbst oder lass die Firewall, wie │▐
+│     sie ist, dann bewertet Qatlas Host sie nur.                             │▐
+╰─────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Firewall ──────────────────────────────────────────────────────────────────╮▐
 │ Firewall: nftables                                                          │▐
 │ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur │▐
 │ Regeln: gelesen                                                             │▐
 │ Docker nutzt: Docker ist nicht installiert                                  │▐
-╰─────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Firewall nach ufw übernehmen ──────────────────────────────────────────────╮▐
-│ nftables inet filter input (both): jump demo-chain                          │▐
-│   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum Ende     │▐
-│   lesen, etwa einen Sprung in eine andere Kette oder eine Bedingung, die es │▐
-│   nicht kennt                                                               │▐
-│ nftables inet filter input (both): tcp dport 22 accept                      │▐
-│   -> ufw allow 22/tcp                                                       │▕
-│ nftables inet filter input (both): tcp dport 443 accept                     │▕
-│   -> ufw allow 443/tcp                                                      │▕
-│ nftables inet filter input (both): ct state established accept              │▕
-│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch      │▕
 ╰─────────────────────────────────────────────────────────────────────────────╯▕
+╭─ Firewall nach ufw übernehmen ──────────────────────────────────────────────╮▕
+│ nftables inet filter input (both): jump demo-chain                          │▕
+│   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum Ende     │▕
+│   lesen, etwa einen Sprung in eine andere Kette oder eine Bedingung, die es │▕
+│   nicht kennt                                                               │▕
+│ nftables inet filter input (both): tcp dport 22 accept                      │▕

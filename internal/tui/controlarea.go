@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -109,7 +110,7 @@ func (s controlShell) Now() time.Time                    { return s.m.now() }
 func (s controlShell) Ctx() context.Context              { return s.m.ctx }
 func (s controlShell) Source() controlview.Reader        { return s.m.hosts }
 func (s controlShell) Deliver(apply func()) tea.Msg      { return controlMsg{apply} }
-func (s controlShell) Leave()                            { s.m.setZone(s.m.above()) }
+func (s controlShell) Leave()                            { s.m.leaveTop() }
 func (s controlShell) Warn(text string)                  { s.m.warn(text) }
 func (s controlShell) Note(text string)                  { s.m.info(text) }
 func (s controlShell) WarnAbout(id, text string)         { s.m.warnAs(id, text) }
@@ -122,6 +123,10 @@ func (s controlShell) Back(list *kittui.List, msg tea.KeyPressMsg) { s.m.back(li
 
 func (s controlShell) ListView(list *kittui.List, width, height, y int) string {
 	return s.m.listView(list, width, height, y)
+}
+
+func (s controlShell) CardsOver(list *kittui.List, cards []tuiparts.Card, width, height int, draw func(height int) string) string {
+	return s.m.cardsOver(list, cards, width, height, draw)
 }
 
 func (s controlShell) ScrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string {

@@ -2,8 +2,6 @@ package controlview
 
 import (
 	"fmt"
-	"slices"
-	"strings"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -14,8 +12,10 @@ import (
 
 // controlHostView draws the view of the opened host, scrolled.
 func (m *View) controlHostView(width, height int) string {
-	area := tuiparts.ScrollArea(&m.scroll, m.keys)
-	return m.ScrollPart(area, m.controlHostLines(area.ContentWidth(width)), nil, width, height, 0)
+	return m.CardsOver(nil, m.hostCards(), width, height, func(height int) string {
+		area := tuiparts.ScrollArea(&m.scroll, m.keys)
+		return m.ScrollPart(area, m.controlHostLines(area.ContentWidth(width)), nil, width, height, 0)
+	})
 }
 
 // controlHostLines is the whole view of a host: its state with the cause and the next step, what it reported, and
@@ -24,7 +24,7 @@ func (m *View) controlHostLines(width int) []string {
 	t := m.Text()
 	h, ok := m.byID[m.openID]
 	if !ok {
-		return m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlGone), width)
+		return nil
 	}
 	lines := []string{"  " + m.Styles().TitleLine(controlHostLabel(h), "", max(width-2, 1)), ""}
 	panel := func(title kittui.TextID, build func(width int) []string) {
@@ -75,20 +75,8 @@ func (m *View) controlStateLines(h control.HostEntry, w int) []string {
 	case waiting(h):
 		fields = append(fields, field{t.Lookup(textCtlFAdmission), m.admissionWord(h.Admission), kittui.StyleWarn})
 	}
-	out := m.panelFields(fields, w)
-	reason, next := m.reasonText(h.Reason)
-	if slices.Contains(relayReasons, h.Reason) {
-		// With an address both ways failed. What qrelay said is text of another program, shown as text only.
-		if h.Address != "" {
-			reason = t.Lookup(textCtlWhyBoth) + " " + strings.ToLower(reason[:1]) + reason[1:]
-		}
-		if h.ReasonDetail != "" {
-			reason += " " + t.Lookup(textCtlRelaySaid, kittui.Escape(h.ReasonDetail))
-		}
-	}
-	out = append(out, "")
-	out = append(out, m.wrapped(detailIndent, kittui.StyleText, reason, w)...)
-	return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textCtlNextStep, next), w)...)
+	// Why it does not answer stands on a card.
+	return m.panelFields(fields, w)
 }
 
 func (m *View) controlReadingLines(h control.HostEntry, w int) []string {
