@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  rollback                                                                                                        p-0030
+  rollback                                                                                                       p-0030 
                                                                                                                         
   why proposed: The update of the demo app broke the login.                                                             
                                                                                                                         

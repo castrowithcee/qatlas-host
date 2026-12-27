@@ -246,7 +246,6 @@ func (m *Model) silentServices() []string {
 
 // inboxView draws the page: the open proposal, or the services that do not answer above the list of the others.
 func (m *Model) inboxView(width, height int) string {
-	m.scrollNote = ""
 	if m.pv.open {
 		return m.proposalDetailView(width, height)
 	}

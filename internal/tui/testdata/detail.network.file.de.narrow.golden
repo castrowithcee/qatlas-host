@@ -4,44 +4,44 @@
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
  Log • update • Zurück                 Aktionen • Hilfe 
-  demo-stack                                            
-                                                        
-  Modus    automatisch                                  
-  Zustand  deployt                                      
-  Befunde  1 Warnung                                    
-                                                        
-╭─ Image-Versionen ────────────────────────────────────╮
-│ APP_VERSION  example/app                             │
-│   1.4.2 -> 1.5.0  Update verfügbar                   │
-╰──────────────────────────────────────────────────────╯
-╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks. Sein Deploy legt sie  │
-│ an.                                                  │
-╰──────────────────────────────────────────────────────╯
-╭─ Netz ───────────────────────────────────────────────╮
-│ qhost-proxy-demo-stack  Datei von Qatlas Host        │
-│ Dienste: app                                         │
-│ Datei: /var/lib/qhost/join/demo-stack.yaml           │
-│ Um den Beitritt stattdessen in der Compose-Datei zu  │
-│ halten, diese Zeilen dort einfügen:                  │
-│   services:                                          │
-│     app:                                             │
-│       networks:                                      │
-│         - qhost-proxy-demo-stack                     │
-╰──────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                          │
-│   Quelle example/app                                 │
-│   1.5.0  Spring release  2026-10-29                  │
-│     Adds a dark theme.                               │
-│                                                      │
-│     - faster start                                   │
-│     - fixes the upload limit                         │
-│   1.4.3  2026-10-20                                  │
-│     Fixes a crash on empty input.                    │
-│   mehr unter https://example.invalid/app/releases    │
-╰──────────────────────────────────────────────────────╯
-╭─ Geheimnisse ────────────────────────────────────────╮
-│ API_SIGNING_KEY                                      │
-────────────────────────────────────────────────────────
-                                                   39/85
+  demo-stack                                           ▐
+                                                       ▐
+  Modus    automatisch                                 ▐
+  Zustand  deployt                                     ▐
+  Befunde  1 Warnung                                   ▐
+                                                       ▐
+╭─ Image-Versionen ───────────────────────────────────╮▐
+│ APP_VERSION  example/app                            │▐
+│   1.4.2 -> 1.5.0  Update verfügbar                  │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Container ─────────────────────────────────────────╮▐
+│ Keine Container dieses Stacks. Sein Deploy legt sie │▐
+│ an.                                                 │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Netz ──────────────────────────────────────────────╮▐
+│ qhost-proxy-demo-stack  Datei von Qatlas Host       │▐
+│ Dienste: app                                        │▐
+│ Datei: /var/lib/qhost/join/demo-stack.yaml          │▐
+│ Um den Beitritt stattdessen in der Compose-Datei zu │▐
+│ halten, diese Zeilen dort einfügen:                 │▐
+│   services:                                         │▕
+│     app:                                            │▕
+│       networks:                                     │▕
+│         - qhost-proxy-demo-stack                    │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Changelog ─────────────────────────────────────────╮▕
+│ APP_VERSION  1.4.2 -> 1.5.0                         │▕
+│   Quelle example/app                                │▕
+│   ▾ 1.5.0  Spring release  2026-10-29               │▕
+│     Adds a dark theme.                              │▕
+│                                                     │▕
+│     - faster start                                  │▕
+│     - fixes the upload limit                        │▕
+│   ▸ 1.4.3  2026-10-20                               │▕
+│   mehr unter https://example.invalid/app/releases   │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Geheimnisse ───────────────────────────────────────╮▕
+│ API_SIGNING_KEY                                     │▕
+│ DB_PASSWORD                                         │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Webhooks ──────────────────────────────────────────╮▕

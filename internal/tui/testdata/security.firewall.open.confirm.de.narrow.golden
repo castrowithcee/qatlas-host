@@ -4,18 +4,18 @@
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
                                                                Aktionen • Hilfe 
-╭─ Firew╔═ Host ändern ════════════════════════════════════════════ × ═╗───────╮
-│ Firewa║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║       │
-│ Wer si║   Grund: demo blog                                           ║       │
-│ Regeln║                                                              ║       │
-│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║       │
-╰───────║ machen.                                                      ║───────╯
-╭─ Errei║ $ ufw allow 8080/tcp comment 'demo blog'                     ║─── 4 ─╮
-│ 22/tcp║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║       │
-│ 8443/t║   < <content>                                                ║web se │
-│ 5432/t║                                                              ║       │
-│ 9090/t║                              > abbrechen <  [ ja, mit sudo ] ║gelass │
-╰───────╚══════════════════════════════════════════════════════════════╝───────╯
+╭─ Firew╔═ Host ändern ════════════════════════════════════════════ × ═╗──────╮ 
+│ Firewa║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║      │ 
+│ Wer si║   Grund: demo blog                                           ║      │ 
+│ Regeln║                                                              ║      │ 
+│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
+╰───────║ machen.                                                      ║──────╯ 
+╭─ Errei║ $ ufw allow 8080/tcp comment 'demo blog'                     ║── 4 ─╮ 
+│ 22/tcp║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║      │ 
+│ 8443/t║   < <content>                                                ║web s │ 
+│ 5432/t║                                                              ║      │ 
+│ 9090/t║                              > abbrechen <  [ ja, mit sudo ] ║gelas │ 
+╰───────╚══════════════════════════════════════════════════════════════╝──────╯ 
                                                                                 
                                                                                 
                                                                                 

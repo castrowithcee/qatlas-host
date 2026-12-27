@@ -3,38 +3,38 @@
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
  cancel • yes, do it                     actions • help 
-  ⚠ Does the stack demo-stack go on, into the folder    
-    /srv/stacks-example/demo-stack, once you have read  
-    what it may do on this host?                        
-                                                        
-  Nothing was changed so far. Anyone can make an        
-  archive, and its stack runs with the rights its files 
-  ask for. Read every line, above all the warnings.     
-  Scroll with the arrow keys.                           
-                                                        
-    Stack demo-stack, folder /srv/stacks-example/demo-  
-    stack                                               
-    The folder joins the source /srv/stacks-example in  
-    one commit, which is pushed to                      
-    ssh://git.example.test/ops/stacks.git.              
-    Archive /home/ada/demo-stack.tar.age, 5.0 MiB,      
-    written 2026-11-02T09:00:00Z by Qatlas Host v1.2.3  
-    on amd64.                                           
-    The stack stood still while it was exported.        
-    SHA-256 of the file:                                
-    abababababababababababababababababababababababababab
-    abababababab                                        
-                                                        
-  WARNING: What the stack may do on this host           
-    Anyone can make an archive. Read every line before  
-    you confirm.                                        
-    !! web: privileged true (full control over this     
-    host)                                               
-    !! web mounts /var/run/docker.sock, which reaches   
-    the socket of the container engine (full control    
-    over this host)                                     
-    ! db mounts the folder /etc/hosts of this host      
-    (read-only)                                         
-    ! The setting backup.command runs this command: "sh"
-────────────────────────────────────────────────────────
-                                                   33/74
+  ⚠ Does the stack demo-stack go on, into the folder   ▐
+    /srv/stacks-example/demo-stack, once you have read ▐
+    what it may do on this host?                       ▐
+                                                       ▐
+  Nothing was changed so far. Anyone can make an       ▐
+  archive, and its stack runs with the rights its files▐
+  ask for. Read every line, above all the warnings.    ▐
+  Scroll with the arrow keys.                          ▐
+                                                       ▐
+    Stack demo-stack, folder /srv/stacks-example/demo- ▐
+    stack                                              ▐
+    The folder joins the source /srv/stacks-example in ▐
+    one commit, which is pushed to                     ▐
+    ssh://git.example.test/ops/stacks.git.             ▐
+    Archive /home/ada/demo-stack.tar.age, 5.0 MiB,     ▐
+    written 2026-11-02T09:00:00Z by Qatlas Host v1.2.3 ▐
+    on amd64.                                          ▕
+    The stack stood still while it was exported.       ▕
+    SHA-256 of the file:                               ▕
+    abababababababababababababababababababababababababa▕
+    babababababab                                      ▕
+                                                       ▕
+  WARNING: What the stack may do on this host          ▕
+    Anyone can make an archive. Read every line before ▕
+    you confirm.                                       ▕
+    !! web: privileged true (full control over this    ▕
+    host)                                              ▕
+    !! web mounts /var/run/docker.sock, which reaches  ▕
+    the socket of the container engine (full control   ▕
+    over this host)                                    ▕
+    ! db mounts the folder /etc/hosts of this host     ▕
+    (read-only)                                        ▕
+    ! The setting backup.command runs this command:    ▕
+    "sh" "-c" "echo hi"                                ▕
+    ! web: cap_add NET_ADMIN                           ▕

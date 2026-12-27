@@ -84,12 +84,6 @@ func (m *Model) logPart(view *kittui.LogView, targets []kittui.Target, width, he
 	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: height}, log: view, targets: targets})
 }
 
-// textPart registers the scrolled text drawn at row y of the workspace for the wheel. The wheel moves the
-// text only; the focus stays where it is.
-func (m *Model) textPart(scroll func(steps int), width, height, y int) {
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: height}, scroll: scroll})
-}
-
 // partTargets are the targets of the registered parts as the screen shows them, and the parts themselves
 // moved to their place on the screen.
 func (m *Model) partTargets(room kittui.Rect) (targets []kittui.Target, parts []mousePart) {

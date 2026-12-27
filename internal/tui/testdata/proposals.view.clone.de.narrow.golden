@@ -3,22 +3,22 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Stack-Ordner                                                            p-0004
-                                                                                
-  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy them. 
-                                                                                
-  von          ben (1002)                                                       
-  eingereicht  10-30 09:00                                                      
-  läuft ab     11-13 09:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    Pfad: /srv/new-example                                                      
-    Adresse: ssh://git.example.test/demo/stacks.git                             
-                                                                                
-  Wirkung bei Anwendung jetzt                                                   
-                                                                                
-    Ordner: /srv/new-example                                                    
-    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines    
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/29
+  Stack-Ordner                                                           p-0004▐
+                                                                               ▐
+  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy them.▐
+                                                                               ▐
+  von          ben (1002)                                                      ▐
+  eingereicht  10-30 09:00                                                     ▐
+  läuft ab     11-13 09:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Vorgeschlagen                                                                ▐
+    Pfad: /srv/new-example                                                     ▐
+    Adresse: ssh://git.example.test/demo/stacks.git                            ▐
+                                                                               ▕
+  Wirkung bei Anwendung jetzt                                                  ▕
+                                                                               ▕
+    Ordner: /srv/new-example                                                   ▕
+    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines   ▕
+    Repositorys)                                                               ▕
+    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                   ▕

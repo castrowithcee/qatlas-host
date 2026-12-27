@@ -5,8 +5,8 @@
  cancel • continue                                                                                       actions • help 
   ⚠ Remove the stack shop from this host after its handover to host-b? Read the whole effect below.                     
                                                                                                                         
-  The other host reported the first run of the stack. Look at it there before you go on. Removing cannot be undone. Next
-  you type the name and decide for each open port.                                                                      
+  The other host reported the first run of the stack. Look at it there before you go on. Removing cannot be undone.     
+  Next you type the name and decide for each open port.                                                                 
   Proposal p-0032, kind stack-handover-remove, from station office, submitted 2026-10-30 13:00, expires 2026-11-06      
   13:00:                                                                                                                
     stack:    shop                                                                                                      

@@ -3,22 +3,22 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  mit Remote • Dateien wählen • abbrechen • ja, ausführen                                               Aktionen • Hilfe 
-  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                                                    
-                                                                                                                        
-  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn seine Liste unverändert ist.
-  Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports doppelt    
-  belegen. Qatlas Host warnt nur.                                                                                       
-                                                                                                                        
-    Ordner: /srv/files-example                                                                                          
-    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                             
-    Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
-    der Dienst kann ihn schreiben: nein                                                                                 
-    Rechte werden gesetzt: ja                                                                                           
-                                                                                                                        
-  Dateien des ersten Commits (2)                                                                                        
-    demo/.env                                                                                                           
-    demo/compose.yaml                                                                                                   
-                                                                                                                        
-  Unklare Dateien (2), Daten oder ein Secret können darin liegen                                                        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                   17/41
+  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                                                   ▐
+                                                                                                                       ▐
+  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn seine Liste unverändert    ▐
+  ist. Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports      ▐
+  doppelt belegen. Qatlas Host warnt nur.                                                                              ▐
+                                                                                                                       ▐
+    Ordner: /srv/files-example                                                                                         ▐
+    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                            ▐
+    Eigentümer: root, Gruppe: root, Modus: 0755                                                                        ▐
+    der Dienst kann ihn schreiben: nein                                                                                ▕
+    Rechte werden gesetzt: ja                                                                                          ▕
+                                                                                                                       ▕
+  Dateien des ersten Commits (2)                                                                                       ▕
+    demo/.env                                                                                                          ▕
+    demo/compose.yaml                                                                                                  ▕
+                                                                                                                       ▕
+  Unklare Dateien (2), Daten oder ein Secret können darin liegen                                                       ▕
+    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine gewählte Datei mit Secret-   ▕
+    Inhalt wird vor jedem Push weiter geprüft.                                                                         ▕

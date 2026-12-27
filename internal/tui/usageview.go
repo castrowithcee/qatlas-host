@@ -62,17 +62,15 @@ func (m *Model) usageView(width, height int) string {
 		}
 	}
 	lines = append(lines, "")
-	body := m.usagePanels(metric, width, max(height-len(lines), 0))
-	p.total, p.rows = len(body), max(height-len(lines), 0)
-	p.top = max(min(p.top, p.total-p.rows), 0)
-	if p.total > p.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", len(lines)+p.top+p.rows, len(lines)+p.total)
+	// The chips stay where they are; the wheel scrolls the charts from anywhere on the page.
+	area := m.scrollArea(&p.view)
+	rows := max(height-len(lines), 0)
+	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: height}, targets: targets, click: m.usageClick, scroll: area.Wheel})
+	if rows > 0 {
+		body := m.usagePanels(metric, area.ContentWidth(width), rows)
+		lines = append(lines, m.scrollPart(area, body, nil, width, rows, len(lines)))
 	}
-	lines = append(lines, body[p.top:min(p.top+p.rows, len(body))]...)
-	lines = lines[:min(len(lines), height)]
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: height}, targets: targets, click: m.usageClick,
-		scroll: func(steps int) { p.top = wheeled(p.top, p.total, p.rows, steps) }})
-	return strings.Join(lines, "\n")
+	return strings.Join(lines[:min(len(lines), height)], "\n")
 }
 
 // usageNote is the line about the history of the period shown, empty when the chart shows it or live is chosen.

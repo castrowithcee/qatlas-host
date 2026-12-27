@@ -114,14 +114,13 @@ type model struct {
 	toHost bool
 	latest string // the newer release, empty while none is known
 
-	// What the last drawing left: the screen, its targets, the part of the page the wheel turns and the scrolled position.
-	screen   string
-	mouse    *kittui.MouseMap
-	clicks   kittui.Clicks
-	ptr      tuiparts.Pointer
-	body     []kittui.Target
-	wheel    func(steps int)
-	position string
+	// What the last drawing left: the screen, its targets, and the part of the page the wheel turns.
+	screen string
+	mouse  *kittui.MouseMap
+	clicks kittui.Clicks
+	ptr    tuiparts.Pointer
+	body   []kittui.Target
+	wheel  func(steps int)
 }
 
 func newModel(c config) (*model, error) {

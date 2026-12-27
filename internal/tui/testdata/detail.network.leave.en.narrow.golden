@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
                                          actions • help 
-  ╔═ End the join ═══════════════════════════════ × ═╗  
-  ║ ⚠ End the join of the stack demo-stack to its    ║  
-  ║   proxy network?                                 ║  
-  ║                                                  ║  
-  ║ The running containers of the stack are          ║  
-  ║ disconnected from the network immediately, and   ║  
-╭─║ the network is removed. The service keeps its    ║─╮
-│ ║ other networks.                                  ║ │
-│ ║                                                  ║ │
-╰─║                       > cancel <  [!yes, do it ] ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
-│ No containers of this stack. Deploying it creates    │
-│ them.                                                │
-╰──────────────────────────────────────────────────────╯
-╭─ Network ────────────────────────────────────────────╮
-│ qhost-proxy-demo-stack  Qatlas Host file             │
-────────────────────────────────────────────────────────
-                                                   16/84
+  ╔═ End the join ═══════════════════════════════ × ═╗ ▐
+  ║ ⚠ End the join of the stack demo-stack to its    ║ ▐
+  ║   proxy network?                                 ║ ▐
+  ║                                                  ║ ▐
+  ║ The running containers of the stack are          ║ ▕
+  ║ disconnected from the network immediately, and   ║ ▕
+╭─║ the network is removed. The service keeps its    ║╮▕
+│ ║ other networks.                                  ║│▕
+│ ║                                                  ║│▕
+╰─║                       > cancel <  [!yes, do it ] ║╯▕
+╭─╚══════════════════════════════════════════════════╝╮▕
+│ No containers of this stack. Deploying it creates   │▕
+│ them.                                               │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Network ───────────────────────────────────────────╮▕
+│ qhost-proxy-demo-stack  Qatlas Host file            │▕
+│ Services: app                                       │▕
+│ File: /var/lib/qhost/join/demo-stack.yaml           │▕

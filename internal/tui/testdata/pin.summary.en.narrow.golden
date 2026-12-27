@@ -9,8 +9,8 @@
     pinned                                              
                                                         
   mail-relay  failed                                    
-    the service refused the request: the stack has local
-    changes                                             
+    the service refused the request: the stack has      
+    local changes                                       
                                                         
   wiki  ok                                              
     pinned                                              

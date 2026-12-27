@@ -4,13 +4,13 @@
    ▸Rege║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║        
 ────────║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║────────
         ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║• Hilfe 
-╭─ Firew║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║───────╮
-│ Firewa║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║       │
-│ Wer si║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║       │
-│ Regeln║                                                              ║       │
-│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║       │
-│ Firewa║ machen.                                                      ║i durc │
-╰───────║ $ ufw allow '<port>/<protocol>' comment 'published by        ║───────╯
+╭─ Firew║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║──────╮ 
+│ Firewa║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║      │ 
+│ Wer si║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║      │ 
+│ Regeln║                                                              ║      │ 
+│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
+│ Firewa║ machen.                                                      ║i dur │ 
+╰───────║ $ ufw allow '<port>/<protocol>' comment 'published by        ║──────╯ 
   Docker║   Docker'                                                    ║orbei,  
   darum ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║en      
   Contai║   < <content>                                                ║by      
@@ -18,7 +18,7 @@
   lassen║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║ ufw    
   erlaub║ $ ufw reload                                                 ║ bis du 
   ihn öf║                                                              ║        
-╭─ Errei║                              > abbrechen <  [ ja, mit sudo ] ║─── 2 ─╮
-│ 22/tcp╚══════════════════════════════════════════════════════════════╝       │
-│ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen              │
-╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Errei║                              > abbrechen <  [ ja, mit sudo ] ║── 2 ─╮ 
+│ 22/tcp╚══════════════════════════════════════════════════════════════╝      │ 
+│ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen             │ 
+╰─────────────────────────────────────────────────────────────────────────────╯ 

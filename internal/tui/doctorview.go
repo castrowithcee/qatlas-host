@@ -224,7 +224,6 @@ func (m *Model) doctorFooter(common []kittui.Hint) []kittui.Hint {
 
 // doctorPane draws the findings in the workspace and registers them for the mouse.
 func (m *Model) doctorPane(width, height int) string {
-	m.scrollNote = ""
 	v := m.dv.view
 	view, targets := v.View(m.styles, width, height)
 	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: height}, targets: targets, scroll: v.Wheel,

@@ -40,7 +40,8 @@ func flat(screen string) string {
 		}
 		page.WriteString(line + " ")
 	}
-	return strings.Join(strings.Fields(strings.ReplaceAll(page.String()+window.String(), "║", " ")), " ")
+	// Frames and scroll bars stand between the wrapped parts of a text.
+	return strings.Join(strings.Fields(strings.NewReplacer("║", " ", "│", " ", "▐", " ", "▕", " ").Replace(page.String()+window.String())), " ")
 }
 
 // packageDir is the folder of the package; TestScreens runs in another one.

@@ -2,23 +2,23 @@
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
  Profil senden • Menü • Neu laden • Beenden • Zurück           Aktionen • Hilfe 
-  web-host-traefik senden                                                       
-                                                                                
-    Ebene  Rolle                                                                
-                                                                                
-  Hosts                                                                         
-    web.example.org: nimmt das Profil als Vorschlag an                          
-    spare.example.org: nimmt das Profil als Vorschlag an                        
-    far.example.org: nimmt das Profil als Vorschlag an                          
-                                                                                
-  Inhalt des Profils                                                            
-    format: 1                                                                   
-                                                                                
-    recipes:                                                                    
-      - docker                                                                  
-      - traefik                                                                 
-      - fail2ban                                                                
-                                                                                
-    firewall:                                                                   
-────────────────────────────────────────────────────────────────────────────────
-                                                                           18/29
+  web-host-traefik senden                                                      ▐
+                                                                               ▐
+    Ebene  Rolle                                                               ▐
+                                                                               ▐
+  Hosts                                                                        ▐
+    web.example.org: nimmt das Profil als Vorschlag an                         ▐
+    spare.example.org: nimmt das Profil als Vorschlag an                       ▐
+    far.example.org: nimmt das Profil als Vorschlag an                         ▐
+                                                                               ▐
+  Inhalt des Profils                                                           ▐
+    format: 1                                                                  ▐
+                                                                               ▐
+    recipes:                                                                   ▐
+      - docker                                                                 ▐
+      - traefik                                                                ▕
+      - fail2ban                                                               ▕
+                                                                               ▕
+    firewall:                                                                  ▕
+      ports:                                                                   ▕
+        - port: 22                                                             ▕

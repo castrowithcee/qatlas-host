@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  update to a version                                                                                             p-0030
+  update to a version                                                                                            p-0030 
                                                                                                                         
   why proposed: The new major version fixes the export we need.                                                         
                                                                                                                         

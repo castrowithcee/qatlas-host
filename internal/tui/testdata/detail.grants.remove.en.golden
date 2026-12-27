@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
                                                                  actions • help 
-  demo-s╔═ Withdraw a grant ═══════════════════════════════════════ × ═╗        
-        ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║        
-  mode  ║   stack)?                                                    ║        
-  state ║                                                              ║        
-  findin║ The user and every agent under the account need sudo for     ║        
-        ║ this again.                                                  ║        
-╭─ Image║ $ sudo qhost grant remove --confirm --output json --         ║───────╮
-│ APP_VE║   g-0a1b2c3d                                                 ║       │
-│   1.4.║                                                              ║       │
-╰───────║                               > cancel <  [!yes, with sudo ] ║───────╯
-╭─ Conta╚══════════════════════════════════════════════════════════════╝───────╮
-│ No containers of this stack. Deploying it creates them.                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   source example/app                                                         │
-────────────────────────────────────────────────────────────────────────────────
-                                                                           16/69
+  demo-s╔═ Withdraw a grant ═══════════════════════════════════════ × ═╗       ▐
+        ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║       ▐
+  mode  ║   stack)?                                                    ║       ▐
+  state ║                                                              ║       ▐
+  findin║ The user and every agent under the account need sudo for     ║       ▐
+        ║ this again.                                                  ║       ▕
+╭─ Image║ $ sudo qhost grant remove --confirm --output json --         ║──────╮▕
+│ APP_VE║   g-0a1b2c3d                                                 ║      │▕
+│   1.4.║                                                              ║      │▕
+╰───────║                               > cancel <  [!yes, with sudo ] ║──────╯▕
+╭─ Conta╚══════════════════════════════════════════════════════════════╝──────╮▕
+│ No containers of this stack. Deploying it creates them.                     │▕
+╰─────────────────────────────────────────────────────────────────────────────╯▕
+╭─ Changelog ─────────────────────────────────────────────────────────────────╮▕
+│ APP_VERSION  1.4.2 -> 1.5.0                                                 │▕
+│   source example/app                                                        │▕
+│   ▾ 1.5.0  Spring release  2026-10-29                                       │▕
+│     Adds a dark theme.                                                      │▕

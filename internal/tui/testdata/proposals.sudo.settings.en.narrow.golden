@@ -31,8 +31,8 @@
        - before: "manual"                               
        + after:  "automatic"                            
                                                         
-    !! The backup command runs on the host later, before
-    each update. Read every word of it.                 
+    !! The backup command runs on the host later,       
+    before each update. Read every word of it.          
                                                         
     $ sudo qhost proposal approve p-0011 --fingerprint  
       fp-p-0011 --confirm --output json                 

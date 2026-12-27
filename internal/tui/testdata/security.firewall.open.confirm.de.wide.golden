@@ -4,18 +4,18 @@
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        Aktionen • Hilfe 
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: ufw                                                                                                        │
-│ Wer sie führt: Qatlas Host kann sie führen                                                                           │
-│ Regeln: gelesen                                                                                                      │
-│ Docker nutzt: Docker ist nicht installiert                                                                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
-│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
-│ 8443/tcp  0.0.0.0         ╔═ Host ändern ════════════════════════════════════════════ × ═╗mo shop                    │
-│ 5432/tcp  192.0.2.10      ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                           │
-│ 9090/tcp  any             ║   Grund: demo blog                                           ║o cache, not running yet   │
-╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Firewall: ufw                                                                                                       │ 
+│ Wer sie führt: Qatlas Host kann sie führen                                                                          │ 
+│ Regeln: gelesen                                                                                                     │ 
+│ Docker nutzt: Docker ist nicht installiert                                                                          │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+╭─ Erreichbare Ports ───────────────────────────────────────────────────────────────────────────────────────────── 4 ─╮ 
+│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                          │ 
+│ 8443/tcp  0.0.0.0         ╔═ Host ändern ════════════════════════════════════════════ × ═╗mo shop                   │ 
+│ 5432/tcp  192.0.2.10      ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                          │ 
+│ 9090/tcp  any             ║   Grund: demo blog                                           ║o cache, not running yet  │ 
+╰───────────────────────────║                                                              ║──────────────────────────╯ 
                             ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                             ║ machen.                                                      ║                            
                             ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            

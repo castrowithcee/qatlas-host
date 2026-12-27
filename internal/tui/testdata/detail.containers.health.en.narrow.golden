@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
  log • update • back to before update • clear settings • back    actions • help 
-  demo-stack                                                                    
-                                                                                
-  mode      automatic                                                           
-  state     deployed                                                            
-  findings  1 warning                                                           
-                                                                                
-╭─ Image versions ─────────────────────────────────────────────────────────────╮
-│ APP_VERSION  example/app                                                     │
-│   1.4.2 -> 1.5.0  update available                                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────────────────────────────────────────────────╮
-│ demo-stack-app-1  ok                                                         │
-│   example.invalid/app:1.4.2  3h2m                                            │
-│   shell command: curl --fail --silent --show-error http://localhost:8080/re… │
-│   last result 2030-01-02 03:04:06, exit code 1: line 1                       │
-│ demo-stack-db-1  unhealthy                                                   │
-────────────────────────────────────────────────────────────────────────────────
-                                                                           16/75
+  demo-stack                                                                   ▐
+                                                                               ▐
+  mode      automatic                                                          ▐
+  state     deployed                                                           ▐
+  findings  1 warning                                                          ▕
+                                                                               ▕
+╭─ Image versions ────────────────────────────────────────────────────────────╮▕
+│ APP_VERSION  example/app                                                    │▕
+│   1.4.2 -> 1.5.0  update available                                          │▕
+╰─────────────────────────────────────────────────────────────────────────────╯▕
+╭─ Containers ────────────────────────────────────────────────────────────────╮▕
+│ demo-stack-app-1  ok                                                        │▕
+│   example.invalid/app:1.4.2  3h2m                                           │▕
+│   shell command: curl --fail --silent --show-error http://localhost:8080/r… │▕
+│   last result 2030-01-02 03:04:06, exit code 1: line 1                      │▕
+│ demo-stack-db-1  unhealthy                                                  │▕
+│   example.invalid/db:16  1m                                                 │▕
+│   command: pg_isready -h localhost                                          │▕

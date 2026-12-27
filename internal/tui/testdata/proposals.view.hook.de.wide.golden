@@ -6,8 +6,8 @@
   ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                                           
                                                                                                                         
   Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den Vorschlag und das, worauf er  
-  wirkt, noch einmal und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom Gezeigten
-  ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                               
+  wirkt, noch einmal und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom          
+  Gezeigten ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                     
   Begründung: disk is filling up                                                                                        
                                                                                                                         
   von          ana (1001)                                                                                               
@@ -20,8 +20,8 @@
     starten.                                                                                                            
                                                                                                                         
   Wirkung bei Anwendung jetzt                                                                                           
-    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet, ist also kurz nicht erreichbar, und ein
-    Aufruf in diesem Moment geht verloren. Weicht seine Unit-Datei von der dieses Programms ab, wird die Datei neu      
+    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet, ist also kurz nicht erreichbar, und    
+    ein Aufruf in diesem Moment geht verloren. Weicht seine Unit-Datei von der dieses Programms ab, wird die Datei neu  
     geschrieben und systemd lädt seine Units zuerst neu. Hooks, Geheimnisse und Adresse bleiben, wie sie sind.          
                                                                                                                         
                                                                                                                         

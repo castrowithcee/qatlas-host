@@ -189,7 +189,7 @@ func (m *model) frameSpec() kittui.FrameSpec {
 	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
 		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
-		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.footerHints()), Position: m.position}
+		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.footerHints())}
 	if mark, ok := m.msgs.Inbox.Mark(m.text); ok {
 		spec.Status = append(spec.Status, mark)
 	}
@@ -214,7 +214,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 
 // workspace draws the page into the room and leaves its targets in m.body.
 func (m *model) workspace(room kittui.Rect) string {
-	m.body, m.wheel, m.position = nil, nil, ""
+	m.body, m.wheel = nil, nil
 	inside := !m.onNav() && (!m.windows.Active() || m.menuOpen())
 	m.start.SetFocused(inside)
 	m.ctl.SetFocused(inside)
@@ -243,13 +243,9 @@ func (m *model) refresh() {
 		return
 	}
 	frame := kittui.NewFrame(m.pageKeys(), m.text)
-	m.position = ""
 	spec := m.frameSpec()
-	room := tuiparts.RoomWithPosition(frame, spec, func(r kittui.Rect) string {
-		m.workspace(r)
-		return m.position
-	})
-	spec.Workspace, spec.Position = m.workspace(room), m.position
+	room := frame.Workspace(spec)
+	spec.Workspace = m.workspace(room)
 	view, targets := m.windows.Draw(m.styles, frame, spec)
 	if m.windows.Active() {
 		// A dialog in the workspace names its scroll keys in the footer only once it was drawn.

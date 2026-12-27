@@ -7,9 +7,9 @@
   ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                                                     
                                                                                                                         
   Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je Schritt (update.major stepwise). 
-  Beobachte den Stack danach: Ein Ausfall in der Beobachtungszeit setzt das Update zurück, und eine Migration nach einer
-  Major-Version kann spät fehlschlagen. Die Obergrenze in den Update-Regeln bleibt unverändert. Die Prüfung dieses      
-  Stacks belegt nur, dass die Container laufen. Ein Erfolg belegt keine gelungene Migration.                            
+  Beobachte den Stack danach: Ein Ausfall in der Beobachtungszeit setzt das Update zurück, und eine Migration nach      
+  einer Major-Version kann spät fehlschlagen. Die Obergrenze in den Update-Regeln bleibt unverändert. Die Prüfung       
+  dieses Stacks belegt nur, dass die Container laufen. Ein Erfolg belegt keine gelungene Migration.                     
                                                                                                                         
   demo-stack                                                                                                            
     APP_VERSION  example/app                                                                                            

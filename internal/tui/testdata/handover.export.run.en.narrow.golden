@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
         ╔═ Handover: export ═══════════════════════════════════════ × ═╗ • help 
-  stack ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║  p-0030
+  stack ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║ p-0030 
         ║   host-b now?                                                ║        
   from  ║                                                              ║        
   submit║ Yes runs the command shown. It stops the stack, exports it   ║        

@@ -157,14 +157,12 @@ type Model struct {
 	detailFrom kittui.AreaID
 	detail     detailState
 	// pick is the choice of a secret or a backup the detail shows.
-	pick *picker
-	// scrollNote is the position in the detail, empty while it fits.
-	scrollNote string
-	runsList   *kittui.List
-	runTones   map[string]kittui.TextStyle
-	runByID    map[kittui.ItemID]runRow
-	runData    []runRow
-	ownRuns    stackRuns
+	pick     *picker
+	runsList *kittui.List
+	runTones map[string]kittui.TextStyle
+	runByID  map[kittui.ItemID]runRow
+	runData  []runRow
+	ownRuns  stackRuns
 	// runsOnly limits the Runs area to the chosen stack.
 	runsOnly bool
 	log      runLog
@@ -759,7 +757,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actHeld, actAdmit, actAdmitAll, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actProfileCompare, actProfileExport, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, controlview.ActCtlDevice, controlview.ActCtlMove, controlview.ActCtlMoves, controlview.ActCtlMoveCancel, controlview.ActCtlProfile, actBackupKeepKeys,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actHeld, actAdmit, actAdmitAll, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actNotesCollapse, actNotesExpand, actProfileSource, actProfileSourceRemove, actProfileTake, actProfileCompare, actProfileExport, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, controlview.ActCtlDevice, controlview.ActCtlMove, controlview.ActCtlMoves, controlview.ActCtlMoveCancel, controlview.ActCtlProfile, actBackupKeepKeys,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actRecipeCorrect, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actClear, actProgramCheck, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actGuideNext, actGuideAgain, actRights:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
@@ -826,19 +824,11 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			}
 		}
 		if m.area == areaDetail && m.pick == nil {
-			if id == actUp && m.detail.top <= 0 {
-				m.setZone(m.above())
-				return nil
-			}
 			m.scrollDetail(id)
 			return nil
 		}
 		if m.area == areaContainers && m.ctv.open {
-			if id == actUp && m.ctv.top <= 0 {
-				m.setZone(m.above())
-				return nil
-			}
-			m.ctv.top = scrolled(m.ctv.top, m.ctv.total, m.ctv.rows, id)
+			m.scrollText(&m.ctv.scroll, id)
 			return nil
 		}
 		if m.area == areaControl && m.ctl.Open() {
@@ -846,11 +836,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			return nil
 		}
 		if m.proposalsPage() && m.pv.open {
-			if id == actUp && m.pv.top <= 0 {
-				m.setZone(m.above())
-				return nil
-			}
-			m.pv.top = scrolled(m.pv.top, m.pv.total, m.pv.rows, id)
+			m.scrollText(&m.pv.scroll, id)
 			return nil
 		}
 	}
@@ -1134,17 +1120,7 @@ func (m *Model) render() string {
 	}
 	spec := m.frameSpec()
 	room := m.frame().Workspace(spec)
-	scrolls := m.scrolls()
-	if scrolls {
-		room = tuiparts.RoomWithPosition(m.frame(), spec, func(r kittui.Rect) string {
-			m.workspace(r.Width, r.Height)
-			return m.scrollNote
-		})
-	}
 	spec.Workspace = m.workspace(room.Width, room.Height)
-	if scrolls {
-		spec.Position = m.scrollNote
-	}
 	view, targets, windows := m.drawScreen(spec)
 	switch {
 	case windows:
@@ -1203,7 +1179,6 @@ func (m *Model) workspace(width, height int) string {
 		return view
 	}
 	if m.setupShown() {
-		m.scrollNote = ""
 		return m.setupView(width, height)
 	}
 	if m.area == areaContainers {
@@ -1215,7 +1190,6 @@ func (m *Model) workspace(width, height int) string {
 	switch m.area {
 	case areaDetail:
 		if m.pick != nil {
-			m.scrollNote = ""
 			return m.pickView(width, height)
 		}
 		return m.detailView(width, height)
