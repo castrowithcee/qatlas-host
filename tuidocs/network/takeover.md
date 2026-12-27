@@ -6,11 +6,11 @@ screens: ["title:title.vpntakeover"]
 ---
 # VPNs found on this host
 
-The tab VPN looks for VPNs that qhost does not lead and lists them in the panel **Found on this host**. Looking changes nothing, and a private key is never read, shown or logged. NetBird and Tailscale have their own panels; the panel here adds Headscale, which qhost only shows.
+The tab VPN looks for VPNs that Qatlas Host does not lead and lists them in the panel **Found on this host**. Looking changes nothing, and a private key is never read, shown or logged. NetBird and Tailscale have their own panels; the panel here adds Headscale, which Qatlas Host only shows.
 
-For each WireGuard it shows the interface, whether it is up, its role (hub, member or other), the port, the addresses and each peer with its public key, allowed addresses, endpoint and last contact. The configurations in `/etc/wireguard/` and the peers can only be read by root: without root the panel shows the interfaces with their addresses and says that sudo shows more, so start qhost with `sudo`.
+For each WireGuard it shows the interface, whether it is up, its role (hub, member or other), the port, the addresses and each peer with its public key, allowed addresses, endpoint and last contact. The configurations in `/etc/wireguard/` and the peers can only be read by root: without root the panel shows the interfaces with their addresses and says that sudo shows more, so start Qatlas Host with `sudo`.
 
-Under each WireGuard the panel says whether qhost can take it over, or why not. It fits the model of qhost when it is a hub on the first address of a private IPv4 network with peers of single addresses, or a member with the hub at a DNS name as its only peer. A host that has a hub or a membership of qhost takes nothing over.
+Under each WireGuard the panel says whether Qatlas Host can take it over, or why not. It fits the model of Qatlas Host when it is a hub on the first address of a private IPv4 network with peers of single addresses, or a member with the hub at a DNS name as its only peer. A host that has a hub or a membership of Qatlas Host takes nothing over.
 
 {vpntakeover} (take over WireGuard) asks for it. A member is asked at once. For a hub, and where several fit, a form asks which one and the DNS name the members reach the hub by (required for a hub, it must point to this host, and a member takes none); each wrong entry is refused at its field. The question shows every command, and only `y` runs it with sudo.
 

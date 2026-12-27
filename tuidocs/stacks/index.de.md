@@ -4,7 +4,7 @@ keywords: [Stacks, Stack-Ordner, Git, Klonen, Deploy-Schlüssel, Deploy-Dienst]
 ---
 # Stacks
 
-Deployment > Stacks listet die Stacks des Hosts unter den Stack-Ordnern, in denen sie liegen. Ein Stack-Ordner ist ein Ordner mit Compose-Dateien, aus dem qhost ausrollt, entweder ein Klon eines Git-Repositorys oder ein lokales Repository.
+Deployment > Stacks listet die Stacks des Hosts unter den Stack-Ordnern, in denen sie liegen. Ein Stack-Ordner ist ein Ordner mit Compose-Dateien, aus dem Qatlas Host ausrollt, entweder ein Klon eines Git-Repositorys oder ein lokales Repository.
 
 - Die Liste zeigt jeden Ordner mit seinen Stacks und lässt dich Ordner hinzufügen, abrufen und lösen.
 - Das Hinzufügen eines Ordners ist eine kurze Folge von Fragen. Vor der letzten ändert sich nichts.

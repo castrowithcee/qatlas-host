@@ -8,4 +8,4 @@ keywords: [vergleichen, Konflikte, Plan, Auswahl]
 
 Darunter nennt der Plan jeden Teil des Hosts. {choose} schaltet Teile an und aus, {yes} übernimmt den Plan: Die späteren Schritte gehen dann von deiner Auswahl aus, auch in einer neuen Anmeldung. Einzelne Einträge kannst du in jedem Schritt noch an- und abhaken.
 
-Bis du qhost verlässt, zeigen die späteren Schritte die Konflikte, die für sie zählen. Auf der Kommandozeile: `sudo qhost backup compare`.
+Bis du Qatlas Host verlässt, zeigen die späteren Schritte die Konflikte, die für sie zählen. Auf der Kommandozeile: `sudo qhost backup compare`.

@@ -8,6 +8,6 @@ keywords: [SSH, Host-Schlüssel, Fingerabdruck, bestätigen, Frist]
 
 Von den Einstellungen kommen nur harmlose. Die Härtung und der Port dieses Servers bleiben.
 
-Die Änderung hat eine Frist von 10 Minuten. Lass diese Sitzung offen, melde dich in einem zweiten Terminal neu über SSH an, starte dort qhost, öffne diese Seite und bestätige mit {enter}. Ohne das kommen die jetzigen Schlüssel und Einstellungen von selbst zurück. Danach sind die ersetzten Schlüssel gelöscht.
+Die Änderung hat eine Frist von 10 Minuten. Lass diese Sitzung offen, melde dich in einem zweiten Terminal neu über SSH an, starte dort Qatlas Host, öffne diese Seite und bestätige mit {enter}. Ohne das kommen die jetzigen Schlüssel und Einstellungen von selbst zurück. Danach sind die ersetzten Schlüssel gelöscht.
 
 Auf der Kommandozeile: `sudo qhost backup restore-ssh`, dann `sudo qhost host confirm`.

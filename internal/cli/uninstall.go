@@ -80,7 +80,7 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"Each open order that would take a change of the journal back after its deadline has its timer qhost-revert-<id>.timer stopped, and that\n" +
 			"timer, its service, its link in timers.target.wants and its stamp in /var/lib/systemd/timers are deleted; these changes then stay.\n" +
 			"Where the webhook receiver is set up, it is stopped and disabled too, and its unit, /etc/tmpfiles.d/qhost-hook.conf and\n" +
-			"/run/qhost-hook are deleted; with --purge also /etc/qhost-hook and the user and group qhost-hook.\n" + uninstallFirewallHelp,
+			"/run/qhost-hook are deleted; with --purge also /etc/qhost-hook and the user and group qhost-hook.\n" + uninstallFirewallHelp + uninstallUserHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if uninstaller.euid() != 0 {
@@ -139,6 +139,11 @@ func emitUninstall(c *cobra.Command, program *cobracli.Program, purge bool, step
 		{Name: "steps", Value: steps},
 	}})
 }
+
+// uninstallUserHelp describes the command of a user installation, which the manpage of a release does not show.
+const uninstallUserHelp = "\n\nA qhost installed for one user with install-user.sh ('qhost help qhost') is removed with 'qhost uninstall --confirm'\n" +
+	"without root: the program, its manpages and documents and the PATH line of the installer. The vault of your own\n" +
+	"control station stays unless --delete-vault is given, which asks once more and cannot be undone."
 
 // uninstallFirewallHelp is the part of the help on the firewall for containers.
 const uninstallFirewallHelp = "Where the firewall for containers is on (see 'qhost help host-admin'), its block goes from /etc/ufw/after.rules and\n" +

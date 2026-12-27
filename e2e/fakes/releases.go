@@ -4,7 +4,10 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
+	"fmt"
 	"hash/fnv"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -12,11 +15,15 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 )
 
-const (
-	releaseRoot      = "/srv/releases"
-	argusReleaseRoot = "/srv/argus-releases"
+const argusReleaseRoot = "/srv/argus-releases"
+
+// releaseRoot and releaseScheme differ for runReleasesLocal.
+var (
+	releaseRoot   = "/srv/releases"
+	releaseScheme = "https"
 )
 
 // deployRepo and argusRepo are the repositories whose releases come from the directories under releaseRoot and
@@ -92,6 +99,21 @@ var (
 // github.com from the same data under /srv/releases.
 func runReleases() error {
 	return serveTLS(":443", http.HandlerFunc(serveReleases))
+}
+
+// runReleasesLocal serves the releases below dir over plain HTTP on a free loopback port and prints its address.
+func runReleasesLocal(args []string) error {
+	if len(args) != 1 {
+		return errors.New("usage: fakes releases-local <directory>")
+	}
+	releaseRoot, releaseScheme = args[0], "http"
+	releaseRoots[deployRepo] = releaseRoot
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		return err
+	}
+	fmt.Println(l.Addr())
+	return (&http.Server{Handler: http.HandlerFunc(serveReleases), ReadHeaderTimeout: 10 * time.Second}).Serve(l)
 }
 
 func serveReleases(w http.ResponseWriter, r *http.Request) {
@@ -188,7 +210,7 @@ func releasesOf(repo, host string) ([]apiRelease, bool) {
 		rel := apiRelease{
 			TagName: tag, Name: "qhost " + tag, Prerelease: strings.Contains(tag, "-"),
 			Body:        "Invented test release " + tag + ".",
-			HTMLURL:     "https://" + host + "/" + repo + "/releases/tag/" + tag,
+			HTMLURL:     releaseScheme + "://" + host + "/" + repo + "/releases/tag/" + tag,
 			PublishedAt: "2026-04-01T10:00:00Z",
 		}
 		entries, _ := os.ReadDir(filepath.Join(root, tag))
@@ -199,8 +221,8 @@ func releasesOf(repo, host string) ([]apiRelease, bool) {
 			}
 			rel.Assets = append(rel.Assets, apiAsset{
 				Name:        e.Name(),
-				URL:         "https://" + host + "/repos/" + repo + "/releases/assets/" + strconv.FormatUint(uint64(assetID32(tag, e.Name())), 10),
-				BrowserURL:  "https://" + host + "/" + repo + "/releases/download/" + tag + "/" + e.Name(),
+				URL:         releaseScheme + "://" + host + "/repos/" + repo + "/releases/assets/" + strconv.FormatUint(uint64(assetID32(tag, e.Name())), 10),
+				BrowserURL:  releaseScheme + "://" + host + "/" + repo + "/releases/download/" + tag + "/" + e.Name(),
 				Size:        info.Size(),
 				ContentType: "application/octet-stream",
 			})
