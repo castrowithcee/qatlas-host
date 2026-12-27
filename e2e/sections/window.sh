@@ -773,7 +773,7 @@ scenario_tui() {
 	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
 	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
 	tui_send Right
-	tui_wait 'start view' 10
+	tui_wait 'Start and controls' 10
 	tui_send Left
 	tui_wait 'CURRENT' 10
 	tui_tabs_focused || fail "the tab line lost the focus while switching: $(tui_screen)"
@@ -824,17 +824,16 @@ scenario_tui() {
 	tui_has 'STARTED' || fail "the second Escape in Runs left the page: $(tui_screen)"
 	log 'scenario: the arrows and Escape led between the lines and the content'
 
-	step 'Settings > General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
+	step 'Settings > General: Deutsch applies and is stored at once, keeps it after a restart, and English is chosen back'
 	tui_area platform/general
-	tui_wait 'start view' 10
+	tui_wait 'Start and controls' 10
 	# The language names stand only in the language field, so they are matched without its frame.
 	tui_wait 'English' 10
 	tui_send Tab
 	tui_wait '> language' 10
 	tui_next_choice
 	tui_wait 'Deutsch' 10
-	tui_send C-s
-	tui_wait 'Die Einstellungen sind gespeichert.' 10
+	tui_wait 'Start und Bedienung' 10
 	# The German main point line drops its icons when it is too wide; Übersicht stands in it in German only.
 	tui_wait 'Übersicht' 10
 	tui_send Escape
@@ -842,7 +841,7 @@ scenario_tui() {
 	tui_area deployment/stacks
 	tui_wait 'Läufe' 10
 	tui_wait_action 'Registries prüfen' 10
-	log 'scenario: the interface switched to Deutsch when the General page was saved:'
+	log 'scenario: the interface switched to Deutsch as soon as it was chosen on General:'
 	tui_excerpt 'Qatlas Host' 4
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -853,13 +852,12 @@ scenario_tui() {
 	tui_wait 'Überwachung' 30
 	tui_wait_action Beenden 10
 	tui_area platform/general
-	tui_wait 'Startansicht' 10
+	tui_wait 'Start und Bedienung' 10
 	tui_send Tab
 	tui_wait '> Sprache' 10
 	tui_prev_choice
 	tui_wait 'English' 10
-	tui_send C-s
-	tui_wait 'The settings are saved.' 10
+	tui_wait 'Start and controls' 10
 	tui_send Escape
 	tui_wait 'Schedule' 10
 	tui_area deployment/stacks
@@ -874,8 +872,6 @@ scenario_tui() {
 	tui_walk_down 'the Navigation field' grep -qF '> navigation'
 	tui_next_choice
 	tui_wait '│ path line' 10
-	tui_send C-s
-	tui_wait 'The settings are saved.' 10
 	tui_wait 'Settings ▾ ›' 10
 	tui_has "$tui_icon_deployment Deployment" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
@@ -893,10 +889,8 @@ scenario_tui() {
 	tui_wait '│ path line' 10
 	tui_prev_choice
 	tui_wait '│ tabs' 10
-	tui_send C-s
-	tui_wait 'The settings are saved.' 10
 	tui_wait "$tui_icon_deployment Deployment" 10
-	log 'scenario: the path line stayed after the restart of the interface and tabs were saved back'
+	log 'scenario: the path line stayed after the restart of the interface and tabs were chosen back'
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape

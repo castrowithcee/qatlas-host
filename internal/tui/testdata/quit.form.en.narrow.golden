@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network Deployment[Settings]  
- (General)Schedule Host channels Storage Areas Profiles 
+  ‹+4 Monitoring Software Network[Deployment]Settings   
+ (Stacks)Changes Runs Containers Proposals +6›          
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
                                          actions • help 
-                     ╔════════════════════════════════╗▐
-●> theme             ║ catppuccin mocha             ▾ ║▐
-  ╔═ Quit ═══════════════════════════════════════ × ═╗║▐
-  ║ ⚠ Quit anyway?                                   ║╝▐
-  ║                                                  ║ ▐
-  ║ Quitting now loses or breaks off what is listed. ║ ▐
-  ║ The open form has changes that are not saved.    ║ ▐
-  ║ They are lost.                                   ║╮▕
-  ║                                                  ║│▕
-  ║                               > Stay <  [!Quit ] ║╯▕
-  ╚══════════════════════════════════════════════════╝╮▕
-   start view        │ Deployment                   ▾ │▕
-                     ╰────────────────────────────────╯▕
-                     ╭────────────────────────────────╮▕
-   navigation        │ tabs                         ▾ │▕
-                     ╰────────────────────────────────╯▕
-                                                       ▕
+  Set a secret                                          
+  ╔═ Quit ═══════════════════════════════════════ × ═╗  
+  ║ ⚠ Quit anyway?                                   ║╗ 
+> ║                                                  ║║ 
+  ║ Quitting now loses or breaks off what is listed. ║╝ 
+  ║ The open form has changes that are not saved.    ║  
+  ║ They are lost.                                   ║  
+  ║                                                  ║╮ 
+  ║                               > Stay <  [!Quit ] ║│ 
+  ╚══════════════════════════════════════════════════╝╯ 
                                                         
-● 1 unsaved change                 [ discard ]  [ save ]
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+● not saved yet                    [ discard ]  [ save ]

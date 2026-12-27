@@ -76,15 +76,29 @@ func TestTheSubtabIsKeptWhileTheAreaIsLeft(t *testing.T) {
 	contains(t, m, "registry.docker.io")
 }
 
-func TestUnsavedGeneralChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testing.T) {
+// changeHostPage opens Settings > Host and changes the switch of free proposals without saving it.
+func changeHostPage(t *testing.T, m *Model) {
+	t.Helper()
+	send(m, "go:settings")
+	readSwitch(m, demoFreeProposals(t, false))
+	toHostPage(m)
+	toGeneralField(t, m, fieldFreeCmds)
+	send(m, "pick:prev") // off to on
+}
+
+func TestUnsavedHostChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testing.T) {
 	m := newSubtabModel(t)
-	send(m, toGeneral...)
-	send(m, "pick:next") // a new theme
+	changeHostPage(t, m)
 	if !m.set.form.form.Changed() {
 		t.Fatal("the form is unchanged")
 	}
 	for _, key := range []string{"up", "esc"} {
-		send(m, key)
+		// up goes through the fields above the changed one before it leaves the form.
+		for range 5 {
+			if m.modal == nil {
+				send(m, key)
+			}
+		}
 		if m.modal == nil {
 			t.Fatalf("%s left a changed form without a question", key)
 		}
@@ -101,17 +115,16 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testin
 	}
 }
 
-func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
+func TestUnsavedHostChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 	m := newSubtabModel(t)
-	send(m, toGeneral...)
-	send(m, "pick:next")
+	changeHostPage(t, m)
 	x, y := cellOf(t, m, "Schedule")
 	clickAt(m, x, y)
-	if m.modal == nil || m.set.page != pageGeneral {
+	if m.modal == nil || m.set.page != pageHost {
 		t.Fatalf("a click changed the page without a question: page %q", m.set.page)
 	}
 	send(m, "n")
-	if m.set.page != pageGeneral || m.set.form == nil || !m.set.form.form.Changed() {
+	if m.set.page != pageHost || m.set.form == nil || !m.set.form.form.Changed() {
 		t.Fatal("cancelling did not keep the form")
 	}
 	wantZone(t, m, kittui.ZoneForm)
@@ -124,15 +137,14 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 
 	// The arrows ask the same where the sub-tab line holds the focus over a changed form.
 	m = newSubtabModel(t)
-	send(m, toGeneral...)
-	send(m, "pick:next")
+	changeHostPage(t, m)
 	m.setZone(kittui.ZoneSubtabs)
 	send(m, "right")
-	if m.modal == nil || m.set.page != pageGeneral {
+	if m.modal == nil || m.set.page != pageHost {
 		t.Fatalf("an arrow changed the page without a question: page %q", m.set.page)
 	}
 	send(m, "n")
-	if m.set.page != pageGeneral || !m.set.form.form.Changed() {
+	if m.set.page != pageHost || !m.set.form.form.Changed() {
 		t.Fatal("cancelling did not keep the form")
 	}
 	send(m, "right", "y")
@@ -141,10 +153,9 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 	}
 }
 
-func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
+func TestUnsavedHostChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	m := newSubtabModel(t)
-	send(m, toGeneral...)
-	send(m, "pick:next")
+	changeHostPage(t, m)
 	x, y := cellOf(t, m, "◎ Host")
 	clickAt(m, x, y)
 	if m.modal == nil || m.area != areaSettings {
@@ -159,9 +170,9 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	if m.area != areaSystem {
 		t.Fatalf("area %s", m.area)
 	}
-	// The General form does not show in the other areas.
+	// The Host form does not show in the other areas.
 	if m.set.form != nil {
-		t.Fatal("the General form stayed open outside its area")
+		t.Fatal("the Host form stayed open outside its area")
 	}
 }
 

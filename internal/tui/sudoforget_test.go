@@ -171,7 +171,6 @@ func TestTheIdleTimeIsChosenInGeneralAndHandedToTheStore(t *testing.T) {
 		send(c.m, "down")
 	}
 	send(c.m, "pick:next")
-	send(c.m, save...)
 	if len(c.set) == 0 || c.set[len(c.set)-1] != 10 || c.m.sudo.Minutes != 10 {
 		t.Fatalf("store got %v, minutes %d", c.set, c.m.sudo.Minutes)
 	}
@@ -182,7 +181,6 @@ func TestTheIdleTimeIsChosenInGeneralAndHandedToTheStore(t *testing.T) {
 		send(c.m, "down")
 	}
 	send(c.m, "pick:next")
-	send(c.m, save...)
 	if c.set[len(c.set)-1] != 10 || c.m.sudo.Minutes != 10 {
 		t.Fatalf("store got %v, minutes %d", c.set, c.m.sudo.Minutes)
 	}

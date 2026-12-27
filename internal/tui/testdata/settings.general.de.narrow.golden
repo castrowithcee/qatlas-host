@@ -2,23 +2,23 @@
   ‹+5 Software Netzwerk Deployment[Einstellungen]       
  (Allgemein)Zeitplan Host-Kanäle Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
- Auswählen • verwerfen                 Aktionen • Hilfe 
-                      ╔═══════════════════════════════╗▐
- > Theme              ║ terminal                    ▾ ║▐
-                      ╚═══════════════════════════════╝▐
-                      Farben der Oberfläche. Der Wert  ▐
-                      terminal übernimmt die Ihres     ▐
-                      Terminals.                       ▐
-                      ╭───────────────────────────────╮▕
-   Sprache            │ English                     ▾ │▕
-                      ╰───────────────────────────────╯▕
-                      ╭───────────────────────────────╮▕
-   Startansicht       │ Deployment                  ▾ │▕
-                      ╰───────────────────────────────╯▕
-                      ╭───────────────────────────────╮▕
-   Navigation         │ Reiter                      ▾ │▕
-                      ╰───────────────────────────────╯▕
+ Auswählen • Zurück                    Aktionen • Hilfe 
+Jede Änderung gilt sofort, ohne Speichern.              
+                                                        
+Darstellung                                            ▐
+                   ╔══════════════════════════════════╗▐
+> Theme            ║ terminal                       ▾ ║▐
+                   ╚══════════════════════════════════╝▐
+                   Farben der Oberfläche. Der Wert     ▐
+                   terminal übernimmt die Ihres        ▐
+                   Terminals.                          ▐
+                   ╭──────────────────────────────────╮▕
+  Sprache          │ English                        ▾ │▕
+                   ╰──────────────────────────────────╯▕
+                   ╭──────────────────────────────────╮▕
+  Symbole          │ Unicode                        ▾ │▕
+                   ╰──────────────────────────────────╯▕
+                   ╭──────────────────────────────────╮▕
+  Auslastungszeile │ aus                            ▾ │▕
+                   ╰──────────────────────────────────╯▕
                                                        ▕
-                                                        
-                                                        
-                                                        

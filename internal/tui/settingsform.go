@@ -137,9 +137,19 @@ func (k formKind) changesSaved() bool {
 }
 
 func (m *Model) newSettingsForm(kind formKind, title kittui.TextID, fields []kittui.FormField) *settingsForm {
+	return m.newSectionForm(kind, title, nil, fields)
+}
+
+// newSectionForm is newSettingsForm with named sections; every field names one of them.
+func (m *Model) newSectionForm(kind formKind, title kittui.TextID, sections []kittui.FormSection, fields []kittui.FormField) *settingsForm {
 	// The buttons of a form with one field stand always: without them tab, which the hints name, leads nowhere.
-	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Creates: !kind.changesSaved(), ButtonsBelow: len(fields) == 1,
-		Buttons: []kittui.FormButton{{Action: actSave, Label: textKeySave, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.pageKeys(), m.text)
+	spec := kittui.FormSpec{Fields: fields, Sections: sections, Keys: formKeys(), Creates: !kind.changesSaved(), ButtonsBelow: len(fields) == 1,
+		Buttons: []kittui.FormButton{{Action: actSave, Label: textKeySave, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}
+	if kind == formGeneral {
+		// The preferences of the device take effect at once, so there is nothing to save.
+		spec.Keys.Save, spec.Buttons, spec.Apply = "", nil, m.applyGeneral
+	}
+	form, err := kittui.NewForm(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.fail(err.Error())
 		return nil
@@ -213,8 +223,8 @@ func (m *Model) submitForm() tea.Cmd {
 	v := f.form.Values()
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	switch f.kind {
-	case formGeneral:
-		return m.submitGeneral(f)
+	case formHost:
+		return m.submitHost(f)
 	case formFolder:
 		return m.submitFolderForm(f, text("path"))
 	case formFolderURL:
@@ -385,6 +395,8 @@ func (m *Model) dropForm() {
 	m.set.form = nil
 	m.fsKeepFile()
 }
+
+func (m *Model) settingsBusy() bool { return m.set.busy }
 
 // formBlocked says the open form takes no input: a write of the service is under way. The General form stays
 // usable, as saving it reaches no service.
