@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/engine"
@@ -141,7 +140,7 @@ func (x *Executor) awaitHealthy(ctx context.Context, st stacks.Stack, log Logger
 func (d *Deployer) StartExcept(ctx context.Context, st stacks.Stack, off []string, log *engine.Log) error {
 	groups, err := d.Exec.startGroups(ctx, st, log, func(c Container) bool {
 		// A container of `docker compose run` did its work once.
-		return !slices.Contains(off, c.ID) && !strings.Contains(c.Labels, "com.docker.compose.oneoff=True")
+		return !slices.Contains(off, c.ID) && isOwn(c)
 	})
 	if err != nil {
 		return err

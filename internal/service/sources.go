@@ -628,6 +628,11 @@ func (s *sourceSet) StackAction(ctx context.Context, name, action string) error 
 	return routedErr(s, name, func(e *engine.Engine) error { return e.StackAction(ctx, name, action) })
 }
 
+// StartRecreating is engine.Engine.StartRecreating of the engine that has the stack.
+func (s *sourceSet) StartRecreating(ctx context.Context, name string) error {
+	return routedErr(s, name, func(e *engine.Engine) error { return e.StartRecreating(ctx, name) })
+}
+
 func (s *sourceSet) StackSettings(ctx context.Context, name string) (*stacks.Rules, error) {
 	return routed(s, name, func(e *engine.Engine) (*stacks.Rules, error) { return e.StackSettings(ctx, name) })
 }

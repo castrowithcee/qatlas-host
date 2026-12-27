@@ -310,7 +310,10 @@ func (f *fakeBackend) stackAction(call, stack string, stopped bool) (control.Sta
 	return control.StackActionResult{Stack: stack, Action: call, Stopped: stopped}, nil
 }
 
-func (f *fakeBackend) StackStart(_ context.Context, stack string) (control.StackActionResult, error) {
+func (f *fakeBackend) StackStart(_ context.Context, stack string, recreate bool) (control.StackActionResult, error) {
+	if recreate {
+		return f.stackAction("recreate", stack, false)
+	}
 	return f.stackAction("start", stack, false)
 }
 
