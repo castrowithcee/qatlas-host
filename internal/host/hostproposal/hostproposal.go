@@ -38,7 +38,7 @@ var notProposable = map[string]string{
 	hostchange.ActionServiceStop:           "stopping a service is decided by a person; it can cut the connection or stop other services",
 	hostchange.ActionServiceEnable:         "starting a service at boot is decided by a person, not proposed",
 	hostchange.ActionServiceDisable:        "a service that no longer starts at boot is decided by a person, not proposed",
-	hostchange.ActionStateAside:            "a stored state file is set aside by a person, through qhost doctor --fix",
+	hostchange.ActionStateAside:            "a stored state file is set aside by a person, through qhost doctor",
 	hostchange.ActionHostReboot:            "restarting the host stops every service and stack and is decided by a person; it cannot be undone",
 	hostchange.ActionRecipeTakeOver:        "taking over a tool that is already there is decided by a person; it changes who leads that tool",
 	hostchange.ActionRecipeCorrect:         "applying the corrections of a release to a tool restarts its service or stack and is decided by a person",

@@ -217,13 +217,15 @@ Example:
 
 - Each finding has a severity (ok, info, warning, error or unchecked), what was examined, the cause and the next step.
 - Checks cover the host service, deploy service and instances, webhook receiver, Docker engines, stack folders, owners, SELinux labels, transitions, stored state and program.
-- Without --fix it changes nothing. A check whose prerequisite has a finding is not run and shows as unchecked.
+- At a terminal it then shows the repairs, asks once and repairs after a yes. A check whose prerequisite has a finding is not run and shows as unchecked.
 - Without sudo, checks that need root show as unchecked.
 - Exit code 0 when no finding is an error, 3 when one is, 1 when the command fails, 2 for a wrong use.
-- --fix [<finding>...] repairs the findings that offer a repair, as root. It shows the plan and stops without --confirm (exit 2).
+- --confirm repairs without a question, for agents and scripts. Without a terminal and without it, nothing changes.
+- Repairs need root; findings named by ID restrict the report and the repairs to them.
 
 Example:
-  sudo qhost doctor --fix --confirm`,
+  sudo qhost doctor
+  sudo qhost doctor --confirm --output json    # in a script`,
 
 	"grant": `A standing grant lets a person with root allow a user one action for one stack of a deploy service.
 

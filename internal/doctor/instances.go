@@ -71,7 +71,7 @@ func (e Env) instanceChecks(inst deploysetup.Instance, id string) []kit.Check {
 		"credential store of "+inst.Unit(), areaInstances), inst.Unit())
 	limits := e.limitsCheck(id+"-limits", "limits of the running containers of "+inst.Unit(), areaInstances, InstanceTarget(user))
 	return []kit.Check{
-		e.restartAfter(plan(area("unit", "template unit", func(context.Context) ([]kit.Finding, error) { return e.checkTemplate(inst) })), inst.Unit()),
+		e.restartAfter(plan(area("unit", "template unit", func(context.Context) ([]kit.Finding, error) { return e.checkTemplate(inst, id+"-unit") })), inst.Unit()),
 		plan(syscheck.NewState(area("active", "state in systemd", nil), syscheck.StateSpec{
 			Service: strings.TrimSuffix(inst.Unit(), ".service"), Query: e.Query, Runner: e.Run,
 		})),
@@ -92,7 +92,7 @@ func (e Env) instanceChecks(inst deploysetup.Instance, id string) []kit.Check {
 }
 
 // checkTemplate compares the template unit the instances share with the one of this release.
-func (e Env) checkTemplate(inst deploysetup.Instance) ([]kit.Finding, error) {
+func (e Env) checkTemplate(inst deploysetup.Instance, id string) ([]kit.Finding, error) {
 	got, err := os.ReadFile(filepath.Join(e.Root, deploysetup.TemplatePath()))
 	cause := "the template unit differs from the unit embedded in this release"
 	switch {
@@ -104,7 +104,7 @@ func (e Env) checkTemplate(inst deploysetup.Instance) ([]kit.Finding, error) {
 		return nil, nil
 	}
 	return []kit.Finding{{Severity: kit.SeverityError, Subject: deploysetup.TemplatePath(), Cause: cause,
-		NextStep: "Run 'sudo qhost doctor --fix' or 'sudo qhost deploy-service setup --rootless " + inst.User() + "'."}}, nil
+		NextStep: "Run 'sudo qhost doctor " + id + "' or 'sudo qhost deploy-service setup --rootless " + inst.User() + "'."}}, nil
 }
 
 func (e Env) checkLinger(inst deploysetup.Instance) ([]kit.Finding, error) {

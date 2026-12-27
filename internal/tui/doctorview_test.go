@@ -26,7 +26,7 @@ func (f *fakeChecks) run(_ context.Context, ids ...string) (kitdoctor.Report, er
 		Subject: "unit of the deploy service"}
 	if !f.repaired {
 		unit.Severity, unit.Cause = kitdoctor.SeverityError, "the unit differs from the one of this release"
-		unit.NextStep = "Run sudo qhost doctor --fix deploy-unit."
+		unit.NextStep = "Run sudo qhost doctor deploy-unit."
 		unit.Repair = &kitdoctor.Repair{Summary: "Write the unit of this release.", NeedsRoot: true,
 			Display: []string{"write /etc/systemd/system/qhost-deploy.service"}}
 	}

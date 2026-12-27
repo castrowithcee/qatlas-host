@@ -9,7 +9,7 @@ const (
 	wayGrantNoCover  = "a grant covers only a container of its own stack; run the command as root, or add a grant for the stack of this container with 'qhost grant add'"
 	wayGrantEnded    = "the grant for this ended before its turn came, so it did not begin"
 	wayRightEnded    = "the right to this update ended, so this step did not begin"
-	wayGrantsFile    = "the grants file cannot be read and is left unchanged; no grant counts until 'sudo qhost doctor --fix' sets it aside"
+	wayGrantsFile    = "the grants file cannot be read and is left unchanged; no grant counts until 'sudo qhost doctor' sets it aside"
 	wayPushRemote    = "; 'qhost source remote' points the folder at another remote"
 	wayGitUnsafe     = "; for a folder of the system engine 'sudo qhost source secure' makes its .git root-only"
 	wayRepoBound     = "the stack folder is already bound to another repository; 'qhost source remove' unbinds it first"

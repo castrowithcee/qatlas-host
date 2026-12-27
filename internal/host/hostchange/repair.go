@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-// ActionDoctorFix is the action of the journal entry of a repair that 'qhost doctor --fix' ran.
+// ActionDoctorFix is the action of the journal entry of a repair that 'qhost doctor' ran.
 const ActionDoctorFix = "doctor.fix"
 
 const notReversibleRepair = "a repair of the doctor brings the host to the state of this release and keeps no previous state"

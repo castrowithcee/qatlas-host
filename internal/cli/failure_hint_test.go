@@ -119,7 +119,7 @@ func TestFailureOfRefusalHintFitsTheCode(t *testing.T) {
 func TestFailureOfRefusalsNameTheirWay(t *testing.T) {
 	for _, tc := range []struct{ code, way string }{
 		{control.CodeNotRoot, "qhost grant add"},
-		{control.CodeGrantsUnreadable, "sudo qhost doctor --fix"},
+		{control.CodeGrantsUnreadable, "sudo qhost doctor"},
 		{control.CodeNoRepo, "qhost source add"},
 		{control.CodeRunActive, "qhost stack runs"},
 		{control.CodeUnreadable, "qhost stack check"},

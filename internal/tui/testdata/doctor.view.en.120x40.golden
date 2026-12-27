@@ -13,7 +13,7 @@
 │ ID: deploy-unit                                                                                                      │
 │ Area: deploy service                                                                                                 │
 │ Cause: the unit differs from the one of this release                                                                 │
-│ Next step: Run sudo qhost doctor --fix deploy-unit.                                                                  │
+│ Next step: Run sudo qhost doctor deploy-unit.                                                                        │
 │ Repair: Write the unit of this release.                                                                              │
 │   - write /etc/systemd/system/qhost-deploy.service                                                                   │
 │ The repair needs root.                                                                                               │

@@ -110,7 +110,8 @@ func (e Env) refusalFinding(r control.StateRefusal, slugs slugger, sc stateScope
 		}
 		return e.asideRepair(file, sc.service)
 	}
-	fix := "or set it aside with 'sudo qhost doctor --fix', which keeps it."
+	id := sc.id + "." + slugs.of(file)
+	fix := "or set it aside with 'sudo qhost doctor " + id + "', which keeps it."
 	if sc.byHand {
 		fix = "or, with the service stopped, move it away by hand: the service then starts without its channels."
 	}
@@ -120,16 +121,16 @@ func (e Env) refusalFinding(r control.StateRefusal, slugs slugger, sc stateScope
 		if !r.Present {
 			cause = fmt.Sprintf("the file has no format number (field %q), this version reads %d", r.Field, r.Expected)
 		}
-		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file, Cause: cause,
+		return kit.Finding{ID: id, Severity: kit.SeverityError, Subject: file, Cause: cause,
 			NextStep: "Use the qhost version that wrote the file, " + fix,
 			Repair:   aside()}
 	case control.StateRefusalDamaged:
-		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
+		return kit.Finding{ID: id, Severity: kit.SeverityError, Subject: file,
 			Cause:    "the file is damaged: it holds no JSON object, so this version cannot read it",
 			NextStep: "Restore the file from a copy, " + fix,
 			Repair:   aside()}
 	case control.StateRefusalUnreadable:
-		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
+		return kit.Finding{ID: id, Severity: kit.SeverityError, Subject: file,
 			Cause:    "the file cannot be read: " + strip(r.Reason),
 			NextStep: "Fix the access to the file, then run 'qhost doctor' again."}
 	}

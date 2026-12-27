@@ -12,7 +12,7 @@ import (
 )
 
 // repairable are the checks whose findings keep or gain a repair. Every repair needs root and runs only after the
-// confirmation of 'qhost doctor --fix'; a check not listed here reports only.
+// confirmation of 'qhost doctor'; a check not listed here reports only.
 var repairable = map[string]bool{
 	"host-run-dir": true, "host-state-dir": true,
 	"deploy-unit": true, "deploy-active": true, "deploy-rule": true, "deploy-channel": true, "deploy-channel-files": true,

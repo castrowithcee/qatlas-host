@@ -104,7 +104,7 @@ func setAside(ctx context.Context, src, dst string) error {
 	return nil
 }
 
-// recordRepair journals a repair of 'qhost doctor --fix' and hands it to the action log of the host service; an
+// recordRepair journals a repair of 'qhost doctor' and hands it to the action log of the host service; an
 // error is a warning of the command, since the repair stands.
 func recordRepair(_ context.Context, a kit.Applied) error {
 	journal, err := changeEnv.openJournal()
@@ -177,7 +177,8 @@ func init() {
 // doctorLong is the help text of 'qhost doctor'.
 const doctorLong = "doctor checks the host without asking a service that may not run: it reads files and asks systemd. It reports\n" +
 	"each finding with its severity (ok, info, warning, error or unchecked), what was examined, the cause and the\n" +
-	"next step, as a table or with --output json. Without --fix it changes nothing.\n\n" +
+	"next step, as a table or with --output json. At a terminal it then shows the repairs, asks once\n" +
+	"and repairs after a yes; with --confirm it repairs without a question.\n\n" +
 	"The checks, in this order:\n" +
 	"  host service   the unit is installed, equal to the one of this release, valid and not hidden by a complete\n" +
 	"                 unit under /etc/systemd/system; systemd reports the service active; /run/qhost belongs to\n" +
@@ -280,11 +281,13 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"Exit codes: 0 when no finding has the severity error, also with warnings and unchecked checks; 3 when at\n" +
 	"least one has; 1 when the command itself fails; 2 for a wrong use. The report is on standard output, so a\n" +
 	"script reads the severity column.\n\n" +
-	"--fix [<finding>...] repairs the findings that offer a repair, or only those named, as root. It shows the\n" +
-	"plan on standard error, for each finding the sentence and the exact commands, and stops there without\n" +
-	"--confirm (exit code 2). With --confirm it asks at the terminal, which --yes answers, as 'deploy-service\n" +
-	"setup' does; it then runs the repairs, runs the checks again and writes the report of that run. A repair\n" +
-	"that needs root is not run without it. Every repair that ran is written to the journal of the changes\n" +
+	"Repairs: finding IDs as arguments restrict the report and the repairs to those findings. At a terminal (standard\n" +
+	"input, output and error), without --output json and without --agent, doctor writes the report, shows on standard\n" +
+	"error for each repair the sentence and the exact commands, and asks once; after a no it changes nothing.\n" +
+	"--confirm repairs without a question and writes only the report of the state after the repairs, as agents and\n" +
+	"scripts need it, for example 'sudo qhost doctor --confirm --output json'. Otherwise it only reports. After\n" +
+	"repairs it runs the checks again. A repair that needs root is not run without it; the command names the sudo\n" +
+	"call that runs it. Every repair that ran is written to the journal of the changes\n" +
 	"of the host and to the action log of the host service; with the host service not running that is a\n" +
 	"warning, and the repair stands. A repair that restarts a deploy service first waits up to 10 minutes for its\n" +
 	"run to end, and changes nothing if a run still works then. The repairs:\n" +
@@ -330,7 +333,7 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   restarts and starts afresh\n" +
 	"  station runner   the units as 'qhost update migrate' writes them; a file of permissions in doubt is set aside as\n" +
 	"                   under 'stored state', without a restart, and nothing is permitted until you permit it again\n" +
-	"A finding without a repair is not named by --fix; naming it is a wrong use."
+	"A finding without a repair is only reported, also when it is named."
 
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {
 	cmd := &cobra.Command{

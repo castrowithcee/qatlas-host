@@ -48,7 +48,7 @@ func (e Env) socketUnits(id, missing string, units ...unitContent) func(context.
 				continue
 			}
 			out = append(out, kit.Finding{ID: id, Severity: kit.SeverityError, Subject: u.path, Cause: cause,
-				NextStep: "Run 'sudo qhost doctor --fix' or 'sudo qhost update migrate'."})
+				NextStep: "Run 'sudo qhost doctor " + id + "' or 'sudo qhost update migrate'."})
 		}
 		return out, nil
 	}

@@ -44,7 +44,7 @@ func TestMigrateEndsWithAWarningNamingTheDoctorForAnErrorFinding(t *testing.T) {
 	useHealthyHost(t, true, "later-step")
 	code, _, stderr := run(t, "update", "migrate")
 	if code != 0 || !strings.Contains(stderr, "transitions.later-step") || !strings.Contains(stderr, "sudo qhost doctor") ||
-		strings.Contains(stderr, "--fix") {
+		strings.Contains(stderr, "repairs") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 }
@@ -54,7 +54,7 @@ func TestWarningNamesTheRepairWhereTheDoctorOffersOne(t *testing.T) {
 	useHealthyHost(t, true, "later-step")
 	withDoctorEnv(t, func(env *doctor.Env) { env.ApplyTransition = func(context.Context, string) error { return nil } })
 	code, _, stderr := run(t, "update", "migrate")
-	if code != 0 || !strings.Contains(stderr, "sudo qhost doctor --fix") {
+	if code != 0 || !strings.Contains(stderr, "it repairs what it can after a question") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 	if strings.Contains(stderr, "transition later-step: applied") {

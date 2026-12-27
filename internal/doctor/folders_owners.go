@@ -60,7 +60,7 @@ func (e Env) unownedFinding(sc folderScope, id, dir string, keep []string, found
 	f := kit.Finding{ID: id, Severity: kit.SeverityError, Subject: dir,
 		Cause: strings.Join(names, ", ") + " carry an owner or group without an account; an account created later would inherit the number, " +
 			"with write access in the folder and read access to secrets.env",
-		NextStep: "Run 'sudo qhost doctor --fix', which gives the number to " + sc.ownerName() + ", or give the entries away with chown -h."}
+		NextStep: "Run 'sudo qhost doctor " + id + "', which gives the number to " + sc.ownerName() + ", or give the entries away with chown -h."}
 	uid, gid, err := e.folderOwner(sc)
 	if err != nil {
 		f.NextStep = "Give the entries to an existing account with chown -h; the owner of the folders cannot be read: " + err.Error()

@@ -128,14 +128,14 @@ func (e Env) examineEntry(sc credScope, en credEntry, slug string) (*kit.Finding
 	switch {
 	case info.Mode()&fs.ModeSymlink != 0:
 		return bad("the entry is a symbolic link, which the service refuses and does not start; qhost never follows it",
-			"Set the link aside with 'sudo qhost doctor --fix', which keeps it, then set the value again.", e.linkAside(sc, en.path))
+			"Set the link aside with 'sudo qhost doctor "+sc.id+"."+slug+"', which keeps it, then set the value again.", e.linkAside(sc, en.path))
 	case info.IsDir() != en.dir || !info.IsDir() && !info.Mode().IsRegular():
 		return bad("the entry has the wrong type, which the service refuses and does not start",
 			"Move the entry out of the store; qhost does not touch it.", nil)
 	}
 	if st, ok := info.Sys().(*syscall.Stat_t); ok && !en.dir && st.Nlink > 1 {
 		return bad(fmt.Sprintf("the file has %d names, so it may be reachable from outside the store, and the service refuses it and does not start", st.Nlink),
-			"Replace it with a private copy with 'sudo qhost doctor --fix'; another name of the old file may remain outside the store, and qhost does not touch it.",
+			"Replace it with a private copy with 'sudo qhost doctor "+sc.id+"."+slug+"'; another name of the old file may remain outside the store, and qhost does not touch it.",
 			e.copyRepair(sc, en.path))
 	}
 	return e.ownerAndMode(sc, en, slug)

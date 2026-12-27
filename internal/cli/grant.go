@@ -111,7 +111,7 @@ func newGrantList(program *cobracli.Program, state *notRunning) *cobra.Command {
 			}
 			if res.Problem != "" {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the grants file cannot be read, so no grant counts: " + plainText(res.Problem),
-					NextStep: "Run 'sudo qhost doctor --fix' to set the grants file aside; qhost never rewrites it."}
+					NextStep: "Run 'sudo qhost doctor' to set the grants file aside; qhost never rewrites it."}
 			}
 			return nil
 		},
