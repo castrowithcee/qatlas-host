@@ -17,8 +17,8 @@
                                                                                 
                                                                                 
                                                                                 
+  many failed logins: 203.0.113.9 12 attempts                                   
                                                                                 
-                                                                                
-  Every minute Qatlas Host looks for unusual logins, new administrators, new SSH
-  keys and newly opened ports, and sends each finding to your notification      
-  channels.                                                                     
+  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports,    
+  services and cron jobs every few minutes and compares the program files once a
+  day.                                                                          

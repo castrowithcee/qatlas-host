@@ -344,12 +344,17 @@ func (m *Model) overviewRunLines() []ovLine {
 	return out
 }
 
-// securitySection is a card per urgency with the number of open findings of the assessment, with a line that says so
-// while the checks that need root did not run. It is left out until the assessment was read. Both open the Assessment page.
+// securitySection is the open suspicions and findings of the security watch, and a card per urgency with the number of
+// open findings of the assessment, with a line that says so while the checks that need root did not run. It is left out
+// while neither has anything to show. The cards and that line open the Assessment page.
 func (m *Model) securitySection(_ []stackRow, _ bool) (ovSection, bool) {
 	a := &m.sec.as
+	s := ovSection{area: areaSecurity, title: textAreaSecurity}
+	if l := m.securityWatchLines(); len(l) > 0 {
+		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovLines, lines: l})
+	}
 	if !a.read {
-		return ovSection{}, false
+		return s, len(s.groups) > 0
 	}
 	t, o := m.text, a.rep.Open
 	card := func(key string, title kittui.TextID, n int, tone kittui.TextStyle) ovCard {
@@ -358,9 +363,9 @@ func (m *Model) securitySection(_ []stackRow, _ bool) (ovSection, bool) {
 		}
 		return ovCard{key: key, title: t.Lookup(title), value: strconv.Itoa(n), tone: tone, area: areaSecurity}
 	}
-	s := ovSection{area: areaSecurity, title: textAreaSecurity, groups: []ovGroup{{rank: rankCards, kind: ovCards, cards: []ovCard{
+	s.groups = append(s.groups, ovGroup{rank: rankCards, kind: ovCards, cards: []ovCard{
 		card("sec:critical", textOvAsCritical, o.Critical, kittui.StyleFail), card("sec:important", textOvAsImportant, o.Important, kittui.StyleWarn),
-		card("sec:note", textOvAsNote, o.Note, kittui.StyleText)}}}}
+		card("sec:note", textOvAsNote, o.Note, kittui.StyleText)}})
 	if !a.rep.CheckedWithRoot {
 		s.groups = append(s.groups, ovGroup{rank: rankCards, kind: ovLines, lines: []ovLine{{key: "sec:root", label: t.Lookup(textOvAsNotChecked),
 			word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(textOvAsRootHint), tone: kittui.StyleWarn, area: areaSecurity}}})
