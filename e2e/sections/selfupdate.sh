@@ -724,14 +724,15 @@ scenario_security_watch() {
 	step 'failed logins and then a successful one from the same address are exactly one suspicion of a break-in'
 	bi_addr=127.0.0.20
 	bi_ssh="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -b $bi_addr -i /home/$admin/.ssh/id_ed25519"
-	# A newer sshd refuses an address that fails too fast before it logs the failure; its penalty of 5 s expires in between.
-	bi_pause=0
-	if docker exec "$host" sshd -T 2>/dev/null | grep -q '^persourcepenalties.*authfail'; then bi_pause=6; fi
-	for _ in $(seq 1 10); do
-		sleep "$bi_pause"
-		# sshd logs a key refused for an account that does not exist as a failed login.
-		if as_admin "$bi_ssh e2e-nobody@$bi_addr true 2>/dev/null"; then fail 'the login of an account that does not exist succeeded'; fi
+	# Only a refused password is a failed login to sshd; a refused key of an unknown account leaves no such line. Two
+	# connections with five tries each stay below the penalty with which a newer sshd refuses an address.
+	docker exec "$host" sh -ec "printf '#!/bin/sh\necho wrong\n' >/usr/local/bin/e2e-askpass; chmod 755 /usr/local/bin/e2e-askpass"
+	for _ in 1 2; do
+		if as_admin "SSH_ASKPASS=/usr/local/bin/e2e-askpass SSH_ASKPASS_REQUIRE=force ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o PubkeyAuthentication=no -o PreferredAuthentications=password -o NumberOfPasswordPrompts=5 -b $bi_addr $sw_user@$bi_addr true 2>/dev/null"; then
+			fail 'a login with a wrong password succeeded'
+		fi
 	done
+	docker exec "$host" rm -f /usr/local/bin/e2e-askpass
 	as_admin "$bi_ssh $sw_user@$bi_addr true" || fail "the SSH login of $sw_user from $bi_addr failed"
 	wait_for "the suspicion of a break-in from $bi_addr" 150 bi_suspected "$sw_user" "$bi_addr"
 	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
