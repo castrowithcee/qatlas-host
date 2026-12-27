@@ -23,7 +23,10 @@ The interface has a main point for each job on the host. Deployment and Control 
 - {help} or {help.f9} opens the help of the screen. Back closes it and returns to the screen you left.
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all main points and their pages in every navigation form.
+- The actions of a page stand in the bar at the top, where a click runs one. What does not fit there stays in the action overview ({keys}).
+- In lists and tables a click marks a row and a double click opens it.
+- A short notice at the lower right says what happened. Warnings and errors also stay in the messages ({messages}), whose number stands in the header.
 
-The header shows the running version of qhost at the top right. A state beside it asks for a reaction, and a click on it opens the page where you deal with it. When a newer stable release exists, "<version> available" stands beside it, and a click on it starts the self-update like {update}. The interface looks for it at start and then at most once a day, in the background and without a message when it fails, has no network or is a development build. Turn the check off in Settings > General or with the environment variable `QHOST_NO_UPDATE_CHECK=1`, which wins.
+The header shows the running version of qhost next to the name of the product. A state at the top right asks for a reaction, and a click on it opens the page where you deal with it. When a newer stable release exists, the version becomes "Update <running> → <newer>", and a click on it starts the self-update like {update}. The interface looks for it at start and then at most once a day, in the background and without a message when it fails, has no network or is a development build. Turn the check off in Settings > General or with the environment variable `QHOST_NO_UPDATE_CHECK=1`, which wins.
 
 {keys} or {keys.f4} opens the action overview. Under This screen it explains the keys of the screen in a sentence each, under Everywhere the keys that act on every screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.
