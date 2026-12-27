@@ -146,6 +146,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"cli/hostproposal.go", "opens the terminal device to ask a question; it stores nothing"},
 	{"cli/source_move_run.go", "puts back the .gitignore of a moved folder as it was, a file in git's format"},
 	{"compose/pullversions.go", "a temporary env file with the image versions of a pull for Docker Compose, removed after it"},
+	{"host/persistence/read.go", "none: it opens folders through nofollow to read units and cron jobs and writes nothing"},
 	{"host/roothelper/revert.go", "the service and timer units of the orders that take a change back, in systemd format; they hold only a journal id"},
 	{"controlsetup/controlsetup.go", "the empty key file of the control station account, in OpenSSH format, and a rule for systemd; the stations in the file are never written here"},
 	{"credentials/credentials.go", "deploy keys in OpenSSH format and raw secret values, which are no document"},
