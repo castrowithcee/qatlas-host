@@ -2,7 +2,12 @@ package tui
 
 import (
 	"context"
+	"strings"
 	"testing"
+
+	"github.com/charmbracelet/x/ansi"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -18,9 +23,13 @@ func (d dumpsBackend) BackupDumps(context.Context, string) (control.BackupDumpsL
 }
 
 func dumpsModel(t *testing.T, st control.DumpStackState) *Model {
+	return dumpsModelIn(t, "en", st)
+}
+
+func dumpsModelIn(t *testing.T, lang string, st control.DumpStackState) *Model {
 	st.Stack = "demo-stack"
 	b := dumpsBackend{demoBackend(), control.BackupDumpsLastResult{Finished: at(30, 3, 10), Stacks: []control.DumpStackState{st}}}
-	m := newTestModel(t, goldenLangs["en"], b, wideWidth, detailRows)
+	m := newTestModel(t, goldenLangs[lang], b, wideWidth, detailRows)
 	send(m, "enter")
 	return m
 }
@@ -41,6 +50,29 @@ func TestDetailShowsHowTheDataIsSavedConsistently(t *testing.T) {
 			send(m, "end") // the lines are the last of the detail
 			contains(t, m, tc.want...)
 		})
+	}
+}
+
+func TestDetailShowsEveryDumpWayWithoutAFormatError(t *testing.T) {
+	for lang := range goldenLangs {
+		for way, tc := range map[string]struct {
+			id    kittui.TextID
+			kinds []string
+		}{
+			control.DumpWayDump:    {textDumpWayDump, []string{"mariadb", "redis"}},
+			control.DumpWayCommand: {textDumpWayCommand, nil},
+			control.DumpWayStop:    {textDumpWayStop, nil},
+			control.DumpWayFiles:   {textDumpWayFiles, nil},
+		} {
+			t.Run(lang+"/"+way, func(t *testing.T) {
+				m := dumpsModelIn(t, lang, control.DumpStackState{Way: way, Kinds: tc.kinds})
+				want := strings.Replace(m.text.Lookup(tc.id), "%s", "mariadb, redis", 1)
+				got := strings.Join(strings.Fields(ansi.Strip(strings.Join(m.dumpLines(wideWidth), " "))), " ")
+				if !strings.HasPrefix(got, want) || strings.Contains(got, "%!") {
+					t.Errorf("got %q, want it to start with %q", got, want)
+				}
+			})
+		}
 	}
 }
 

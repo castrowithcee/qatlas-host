@@ -117,10 +117,14 @@ func (m *Model) dumpLines(width int) []string {
 		return nil
 	}
 	style := kittui.StyleText
-	if s.Way == control.DumpWayFiles {
+	var args []any // only the dump text names the databases
+	switch s.Way {
+	case control.DumpWayDump:
+		args = []any{strings.Join(s.Kinds, ", ")}
+	case control.DumpWayFiles:
 		style = kittui.StyleHint
 	}
-	out := m.wrapped(detailIndent, style, t.Lookup(way, strings.Join(s.Kinds, ", ")), width)
+	out := m.wrapped(detailIndent, style, t.Lookup(way, args...), width)
 	if s.Way == control.DumpWayFiles {
 		return out
 	}
