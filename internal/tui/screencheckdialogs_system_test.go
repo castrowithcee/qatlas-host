@@ -104,7 +104,7 @@ func hostSettingDialogCases() []screenCase {
 		{id: "title:title.displayname", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			m.backend.(*fakeBackend).setDisplayName(DisplayNameInfo{})
 			readSwitch(m, demoFreeProposals(t, false))
-			send(m, "go:settings")
+			toHostPage(m)
 			// The field is the one the name is typed into; the keys lead to it at any size.
 			for range 40 {
 				if m.set.form.form.Focused() == fieldDisplayName {
@@ -121,7 +121,7 @@ func hostSettingDialogCases() []screenCase {
 		})},
 		{id: "title:title.freeswitch", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			readSwitch(m, demoFreeProposals(t, false))
-			send(m, "go:settings")
+			toHostPage(m)
 			for range 40 {
 				if m.set.form.form.Focused() == fieldFreeCmds {
 					break

@@ -189,8 +189,7 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	toGeneralField(t, m, uiprefs.FieldUsageLine)
 	send(m, "pick:next")         // off
 	send(m, "down", "pick:prev") // footer: one line
-	send(m, save...)
-	if len(s.calls) != 1 || s.calls[0].UsageLine || s.calls[0].FooterRows != 1 {
+	if len(s.calls) != 2 || s.calls[1].UsageLine || s.calls[1].FooterRows != 1 {
 		t.Fatalf("saved %+v, want the line off and one footer row", s.calls)
 	}
 	if m.usage.on || m.prefs.FooterRows != 1 {

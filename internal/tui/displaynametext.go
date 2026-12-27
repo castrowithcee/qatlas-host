@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the display name of the host in Settings > General.
+// The texts of the display name of the host in Settings > Host.
 const (
 	textFieldDisplayName  kittui.TextID = "field.displayname"
 	textHintDisplayName   kittui.TextID = "hint.displayname"

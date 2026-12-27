@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
-  (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
+   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile    
 ────────────────────────────────────────────────────────────────────────────────
  Auswählen • verwerfen                                         Aktionen • Hilfe 
-                          ╭───────────────────────────────────────────────────╮▕
-   Auf Updates prüfen     │ aus                                             ▾ │▕
-                          ╰───────────────────────────────────────────────────╯▕
-                          ╭───────────────────────────────────────────────────╮▕
-   Freie Vorschläge       │ aus                                             ▾ │▕
-                          ╰───────────────────────────────────────────────────╯▕
-                          ╔═══════════════════════════════════════════════════╗▕
- > Verlauf der Auslastung ║ an                                              ▾ ║▕
-                          ╚═══════════════════════════════════════════════════╝▕
+Vorschläge                                                                     ▕
+                    ╭─────────────────────────────────────────────────────────╮▕
+   Freie Vorschläge │ aus                                                   ▾ │▕
+                    ╰─────────────────────────────────────────────────────────╯▐
+Verlauf der Auslastung                                                         ▐
+                          ╔═══════════════════════════════════════════════════╗▐
+ > Verlauf der Auslastung ║ an                                              ▾ ║▐
+                          ╚═══════════════════════════════════════════════════╝▐
                           zeichnet die Last des Hosts auf. Mit aus endet das   ▐
                           Aufzeichnen, vorhandene Daten altern aus             ▐
                           ╭───────────────────────────────────────────────────╮▐
    Rohwerte behalten      │ 1d                                                │▐
                           ╰───────────────────────────────────────────────────╯▐
-                          ╭───────────────────────────────────────────────────╮▕
-   Minuten behalten       │ 7d                                                │▕
+                          ╭───────────────────────────────────────────────────╮▐
+   Minuten behalten       │ 7d                                                │▐
                           ╰───────────────────────────────────────────────────╯▕
+                                                                               ▕
                                                                                 
                                                                                 

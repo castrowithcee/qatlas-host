@@ -16,7 +16,7 @@ Die Standards sind 85 Prozent Warnung und 95 Prozent kritisch für Plattenplatz 
 
 Plattenplatz und Inodes werden je Dateisystem für sich gemessen. Die Last ist die der letzten Minute geteilt durch die Zahl der Kerne: 1 heißt, jeder Kern ist ausgelastet.
 
-Die Plattenvorhersage liest den Stundenverlauf jedes Dateisystems (Einstellungen > Allgemein hält ihn), schätzt aus dem Trend der letzten zwei Wochen, in wie vielen Tagen die Platte voll ist, und warnt, wenn das weniger Tage sind als der Horizont, standardmäßig 7, einstellbar von 1 bis 90. Kurze Spitzen verschieben den Trend nicht. Sie braucht mindestens zwei Tage Verlauf und ruht, solange der Verlauf aus ist.
+Die Plattenvorhersage liest den Stundenverlauf jedes Dateisystems (Einstellungen > Host hält ihn), schätzt aus dem Trend der letzten zwei Wochen, in wie vielen Tagen die Platte voll ist, und warnt, wenn das weniger Tage sind als der Horizont, standardmäßig 7, einstellbar von 1 bis 90. Kurze Spitzen verschieben den Trend nicht. Sie braucht mindestens zwei Tage Verlauf und ruht, solange der Verlauf aus ist.
 
 - {up} und {down} markieren eine Zeile, {enter} oder {edit} ändert sie.
 - {reload} liest die Einstellungen neu.

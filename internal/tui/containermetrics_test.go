@@ -33,7 +33,7 @@ func (f *fakeMetricsBackend) ContainerMetricsSettings(ctx context.Context) (cont
 
 const day = 86400
 
-// toMetricsField opens General with the settings read and the cursor on the first field of the container metrics,
+// toMetricsField opens Host with the settings read and the cursor on the first field of the container metrics,
 // which follows the four fields of the usage history.
 func toMetricsField(t *testing.T, m *Model, b *fakeMetricsBackend, engines ...string) {
 	t.Helper()
@@ -88,7 +88,7 @@ func TestContainerMetricsSeveralServicesNameTheirInstance(t *testing.T) {
 		t.Fatalf("%d fields read", n)
 	}
 	send(m, "down")
-	contains(t, m, "Keep container metrics (system)", "Keep container metrics (rootless:alice)", "30d")
+	contains(t, m, "Keep container metrics", "(system)", "(rootless:alice)", "30d")
 }
 
 func TestContainerMetricsMissingForAnOldServiceOrNoService(t *testing.T) {

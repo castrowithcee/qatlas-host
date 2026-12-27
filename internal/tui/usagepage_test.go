@@ -117,6 +117,7 @@ func TestUsagePageDropsAnOvertakenAnswer(t *testing.T) {
 func TestUsagePageShowsLiveValuesWithoutHistory(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toUsage(m, usageFake(t, control.NewError(control.CodeNoHistory, "off")))
+	m.free.hist = histState{known: true}
 	screen := flat(m.render())
 	if !strings.Contains(screen, "History is off") || !strings.Contains(screen, "42 %") {
 		t.Fatalf("no hint or no live value:\n%s", m.render())
@@ -124,7 +125,7 @@ func TestUsagePageShowsLiveValuesWithoutHistory(t *testing.T) {
 	m.mouseOn = true
 	m.render()
 	clickOn(t, m, "History is off")
-	if m.area != areaSettings || m.set.page != pageGeneral {
+	if m.area != areaSettings || m.set.page != pageHost {
 		t.Fatalf("the hint led to %s/%s", m.area, m.set.page)
 	}
 }

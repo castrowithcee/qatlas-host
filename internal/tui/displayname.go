@@ -11,10 +11,10 @@ import (
 )
 
 // The display name of the host is a setting of the whole host, not a preference of this device: it sits in
-// Settings > General after the switch for free proposals and is read together with it. It is the file only root
+// Settings > Host and is read with the switch for free proposals. It is the file only root
 // writes, so a change runs like the others there: `sudo qhost host display-name set|clear` after a question.
 
-// fieldDisplayName is the field of the General form that holds the name; it exists once the file was read.
+// fieldDisplayName is the field of the Host form that holds the name; it exists once the file was read.
 const fieldDisplayName = "displayname"
 
 // DisplayNameBackend is the part of the Backend, which a Backend may leave out, for the display name of the host. DisplayName reads the file; it
@@ -46,7 +46,7 @@ func readDisplayName(ctx context.Context, b Backend) displayRead {
 	return displayRead{known: err == nil, info: info}
 }
 
-// displayNameFields is the field of the General form: the name, or a read-only line naming the broken file.
+// displayNameFields is the field of the Host form: the name, or a read-only line naming the broken file.
 func (m *Model) displayNameFields() []kittui.FormField {
 	d := m.free.display
 	switch {
@@ -95,7 +95,7 @@ func (m *Model) askDisplayName(args []string, then func()) {
 			}
 			m.msgs.Settle("displayname")
 			m.free.display = displayRead{known: true, info: DisplayNameInfo{Name: *v.Name}}
-			m.refreshGeneral()
+			m.refreshHost()
 			m.done(t.Lookup(textDisplaySaved))
 			return nil
 		}})
