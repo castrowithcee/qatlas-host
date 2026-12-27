@@ -38,13 +38,13 @@ tui_subtab_click() {
 # menu draws in a frame (│, or ║ in other charsets), a marked row starts with '>' and an area with pages shows a
 # triangle before its title.
 tui_area_marked() {
-	grep -qE "[│║] > *(▾ |▸ )?($1) *[│║]"
+	grep -qE "[│║] > *(▾ |▸ )?($1) *(▐|▕)?[│║]"
 }
 
 # tui_area_folded tells whether the marked row of the open menu is the area title matched by the pattern $1 with a
 # triangle, that is with pages.
 tui_area_folded() {
-	grep -qE "[│║] > *(▾|▸) ($1) *[│║]"
+	grep -qE "[│║] > *(▾|▸) ($1) *(▐|▕)?[│║]"
 }
 
 # tui_menu_open tells whether the menu of all areas is on the screen, by its title in either language.
