@@ -47,6 +47,10 @@ const (
 	textOvReasonLimitNear   kittui.TextID = "overview.reason.limitnear"
 	textOvReasonUncommitted kittui.TextID = "overview.reason.uncommitted"
 	textOvReasonNotReady    kittui.TextID = "overview.reason.notready"
+	textOvBreakIn           kittui.TextID = "overview.breakin"
+	textOvBreakInWho        kittui.TextID = "overview.breakin.who"
+	textOvBreakInMore       kittui.TextID = "overview.breakin.more"
+	textOvFindings          kittui.TextID = "overview.findings"
 )
 
 func overviewEnglish() map[kittui.TextID]string {
@@ -96,6 +100,10 @@ func overviewEnglish() map[kittui.TextID]string {
 		textOvReasonLimitNear:   "near a limit, see the stack",
 		textOvReasonUncommitted: "uncommitted",
 		textOvReasonNotReady:    "not ready",
+		textOvBreakIn:           "Break-in suspected",
+		textOvBreakInWho:        "%s from %s",
+		textOvBreakInMore:       "%d more",
+		textOvFindings:          "Open findings",
 	}
 }
 
@@ -146,5 +154,9 @@ func overviewGerman() map[kittui.TextID]string {
 		textOvReasonLimitNear:   "nahe am Limit, siehe Stack",
 		textOvReasonUncommitted: "nicht committet",
 		textOvReasonNotReady:    "nicht bereit",
+		textOvBreakIn:           "Einbruchsverdacht",
+		textOvBreakInWho:        "%s von %s",
+		textOvBreakInMore:       "%d weitere",
+		textOvFindings:          "Offene Funde",
 	}
 }

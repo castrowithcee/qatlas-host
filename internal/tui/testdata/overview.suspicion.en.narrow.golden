@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
+ [Overview]Host Security Backups Monitoring Software +3›
+  (Overview)  Proposals                                 
+────────────────────────────────────────────────────────
+ open • menu • reload • quit • back      actions • help 
+  Host ─────────────────────────────────────────────────
+> Host service        reachable                         
+  Proposals           -                                 
+  Security ─────────────────────────────────────────────
+  Break-in suspected  ⚠ deploy from 203.0.113.9         
+  Open findings       ⚠ 5                               
+  Monitoring ───────────────────────────────────────────
+╭─ CPU ──────────╮ ╭─ Load ─────────╮ ╭─ Memory ───────╮
+│      42 %      │ │      1.00      │ │      25 %      │
+│                │ │    4 cores     │ │  2.0/8.0 GiB   │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Swap ───────────────────╮ ╭─ /srv/example ──────────╮
+│            -             │ │          95 %           │
+│                          │ │     95.0/100.0 GiB      │
+╰──────────────────────────╯ ╰─────────────────────────╯
+  Deployment ───────────────────────────────────────────
+╭─ Running ──────╮ ╭─ Stopped ──────╮ ╭─ Paused ───────╮
+│       4        │ │       0        │ │       1        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Findings ─────╮ ╭─ Updates ──────╮ ╭─ Unhealthy ────╮
+│       3        │ │       2        │ │       0        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Proposals ──────────────────────────────────────────╮
+│                          0                           │
+╰──────────────────────────────────────────────────────╯
+  Services                                              
+  Deploy service      reachable                         
+  Attention                                             
+  photo-album         rollback                          
+  demo-stack          ⚠ warnings                        
+  wiki                ⚠ warnings                        
+  Recent runs                                           
+  web-shop            10-30 15:00  running              
+  demo-stack          10-30 14:02  succeeded            
+  web-shop            10-30 12:00  rolled back          

@@ -702,11 +702,11 @@ scenario_security_watch() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area security/anomalies
-	tui_wait 'login from a new place' 15
-	tui_wait "$sw_addr" 15
+	tui_wait 'WHAT HAPPENED' 15
 	tui_send /
 	tui_type "$sw_addr"
 	tui_send Enter
+	tui_wait 'login from a new place' 15
 	tui_wait_action 'M mark known' 10
 	tui_send M
 	tui_wait 'Mark as known' 10
@@ -740,7 +740,27 @@ scenario_security_watch() {
 		fail "the login from $bi_addr is not one suspicion: $out"
 	bi_id=$(printf '%s' "$out" | jq -r --arg a "$bi_addr" '.[] | select(.kind == "break-in-suspicion" and .address == $a) | .id')
 	if as_admin "qhost host security clear $bi_id 'e2e test' 2>&1"; then fail 'host security clear worked without sudo'; fi
-	as_admin "sudo qhost host security clear $bi_id 'e2e test'" || fail 'host security clear failed'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area security/anomalies
+	tui_wait 'BREAK-IN SUSPECTED' 15
+	tui_send /
+	tui_type "$bi_addr"
+	tui_send Enter
+	tui_wait_action 'x clear suspicion' 10
+	tui_send x
+	tui_wait 'Clear suspicion' 10
+	tui_type 'e2e test'
+	tui_send C-s
+	tui_wait "sudo qhost host security clear --output json -- $bi_id 'e2e test'" 10
+	tui_send y
+	tui_wait 'is cleared.' 30
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
 	if bi_suspected "$sw_user" "$bi_addr"; then fail 'the suspicion is still listed after it was cleared'; fi
 	docker exec "$host" userdel -r "$sw_user" >/dev/null 2>&1 || true
 	scenario_security_traces
