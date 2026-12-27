@@ -12,7 +12,7 @@ The change has a time limit of 10 minutes. The page then shows until when it is 
 
 1. Leave this session open.
 2. Log in again over SSH from a second terminal.
-3. Start qhost there and open this page. It stands at this step.
+3. Start Qatlas Host there and open this page. It stands at this step.
 4. {enter} confirms.
 
 Without that everything is taken back by itself, also when your session ends. Same on the command line: `sudo qhost backup restore-firewall`, then `sudo qhost host confirm`.

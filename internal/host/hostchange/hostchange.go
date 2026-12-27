@@ -4,7 +4,7 @@
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
-// action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
+// action of fail2ban.go, the end of a session in session_end.go, the block of an address in address_block.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
 // backup target actions of backup_targets.go, the profile actions of profile_assign.go, the area action of area.go and the actions of the WireGuard hub,
 // its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
 // export and the import of a stack in stack_export.go and stack_import.go.
@@ -167,12 +167,19 @@ func Argf(format string, a ...any) error { return &ArgumentError{fmt.Sprintf(for
 type RefusedError struct {
 	Msg, Override string
 	Changed       []FileChange
+	// Moot says that the host is already as the change would leave it.
+	Moot bool
 }
 
 func (e *RefusedError) Error() string { return e.Msg }
 
 // Refusef builds a RefusedError.
 func Refusef(format string, a ...any) error { return &RefusedError{Msg: fmt.Sprintf(format, a...)} }
+
+// nothingToChangef builds the RefusedError of a change that has nothing left to do.
+func nothingToChangef(format string, a ...any) error {
+	return &RefusedError{Msg: "nothing to change: " + fmt.Sprintf(format, a...), Moot: true}
+}
 
 // RefusePermanentf builds a RefusedError that only root lifts, with the option permanent, for a change that
 // could not be undone exactly.
@@ -298,6 +305,8 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		func(r *Registry) error { return registerTmuxConfigAction(r, DefaultUserHost().Accounts) },
 		registerFail2banActions,
 		registerCrowdSecActions,
+		func(r *Registry) error { return RegisterSessionActions(r, DefaultLoginHost()) },
+		func(r *Registry) error { return RegisterAddressActions(r, DefaultAddressHost()) },
 		registerRebootAction,
 		func(r *Registry) error { return RegisterAutoUpdateActions(r, DefaultAutoHost()) },
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },

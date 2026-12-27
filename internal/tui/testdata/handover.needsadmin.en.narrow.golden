@@ -3,22 +3,22 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
  resolve • menu • reload • quit • back                           actions • help 
-  stack handover: in                          m-00000000000000000000000000000002
-                                                                                
-  stack            shop                                                         
-  other host       host-a                                                       
-  station          office                                                       
-  state            needs-admin                                                  
-  key fingerprint  SHA256:demodemodemodemodemodemodemodemodemodemodem           
-  SHA-256          abababababababababababababababababababababababababababababab…
-  received         2.0 KiB of 2.0 KiB                                           
-  created          10-30 08:00                                                  
-  expires          10-31 08:00                                                  
-                                                                                
-  Compare the fingerprint and the checksum with what the other host shows in    
-  Deployment > Proposals or in 'qhost stack handover list'. They must be the    
-  same.                                                                         
-                                                                                
-  Note: the import broke off                                                    
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/22
+  stack handover: in                         m-00000000000000000000000000000002▐
+                                                                               ▐
+  stack            shop                                                        ▐
+  other host       host-a                                                      ▐
+  station          office                                                      ▐
+  state            needs-admin                                                 ▐
+  key fingerprint  SHA256:demodemodemodemodemodemodemodemodemodemodem          ▐
+  SHA-256          abababababababababababababababababababababababababababababa…▐
+    abababababababababababababababababababababababababababababababab           ▐
+  received         2.0 KiB of 2.0 KiB                                          ▐
+  created          10-30 08:00                                                 ▐
+  expires          10-31 08:00                                                 ▐
+                                                                               ▐
+  Compare the fingerprint and the checksum with what the other host shows in   ▐
+  Deployment > Proposals or in 'qhost stack handover list'. They must be the   ▐
+  same.                                                                        ▐
+                                                                               ▕
+  Note: the import broke off                                                   ▕
+                                                                               ▕

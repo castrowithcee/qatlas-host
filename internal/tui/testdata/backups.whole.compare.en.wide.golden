@@ -10,8 +10,8 @@
   Findings                                                                                                              
     Possible conflict: Peak memory was 9.2 GiB in 90 days, this server has 4.0 GiB: it may not be enough.               
       What you can do: Add memory or swap, or start fewer stacks at the same time.                                      
-    Note: The snapshot comes from another server, so a restore to the old place leaves out the parts of /etc that belong
-    to that server.                                                                                                     
+    Note: The snapshot comes from another server, so a restore to the old place leaves out the parts of /etc that       
+    belong to that server.                                                                                              
                                                                                                                         
   What fits                                                                                                             
     - disk /: up to 3.0 GiB saved, 80.0 GiB free                                                                        

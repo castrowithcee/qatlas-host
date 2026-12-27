@@ -336,7 +336,6 @@ func (m *Model) containerLogErrorText(err error) string {
 
 // containerLogPane draws the log: its title, a line for a failed read or a read still under way, and the view.
 func (m *Model) containerLogPane(width, height int) string {
-	m.scrollNote = ""
 	l := &m.clog
 	title, note := l.name, ""
 	if l.stack != "" {

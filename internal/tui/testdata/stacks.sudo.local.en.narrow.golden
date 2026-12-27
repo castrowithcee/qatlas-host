@@ -9,8 +9,8 @@
   Yes makes the changes listed below.                   
                                                         
     folder: /srv/repo-example                           
-    case: local (a repository without a remote, deployed
-    as it is)                                           
+    case: local (a repository without a remote,         
+    deployed as it is)                                  
     owner: qhost, group: qhost, mode: 0755              
     the service can write it: yes                       
     permissions are set: no                             
@@ -24,8 +24,8 @@
     service, which restarts once.                       
                                                         
     $ sudo qhost source add --expect-effect             
-      sha256:example-effect-for-tests-only-0000000000000
-      000000000000000 --yes --output json --            
+      sha256:example-effect-for-tests-only-000000000000 
+      0000000000000000 --yes --output json --           
       /srv/repo-example                                 
                                                         
                                                         

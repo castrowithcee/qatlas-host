@@ -22,6 +22,8 @@ const DefaultSocket = "/run/qhost-helper.sock"
 const (
 	TaskAuthEvents = "auth-events"
 	TaskSSHKeys    = "ssh-keys"
+	// TaskAdmins lists the administrators who can still log in, with the ways in they have.
+	TaskAdmins = "admins"
 	// TaskOOMEvents lists the processes the kernel ended because the memory was full.
 	TaskOOMEvents = "oom-events"
 	// TaskFail2banBans lists the addresses fail2ban blocks, by jail.

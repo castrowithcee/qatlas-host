@@ -1,20 +1,35 @@
 ---
 title: Auffälligkeiten
-keywords: [Auffälligkeiten, Einbruch, Verdacht, klären, Fund, Dienst, Cronjob, Root-Konto, Programmdateien, vergleichen, Anmeldung, neuer Ort, Herkunft, bekannt, root, fehlgeschlagene Anmeldungen, Administrator, SSH-Schlüssel, Port, sudo]
+keywords: [Auffälligkeiten, Gegenmaßnahme, Vorschlag, Adresse sperren, Konto sperren, Sitzung beenden, Einbruch, Verdacht, klären, Fund, Dienst, Cronjob, Root-Konto, Programmdateien, vergleichen, Anmeldung, neuer Ort, Herkunft, bekannt, root, fehlgeschlagene Anmeldungen, Administrator, SSH-Schlüssel, Port, sudo]
 ---
 # Auffälligkeiten
 
-Was der Sicherheitswächter des Hosts gefunden hat, von oben nach unten in drei Blöcken. Jeder Fund geht auch an deine Benachrichtigungskanäle. Beim ersten Blick auf einen Host lernt qhost nur, was normal ist, und meldet nichts.
+Was der Sicherheitswächter des Hosts gefunden hat, von oben nach unten in drei Blöcken. Jeder Fund geht auch an deine Benachrichtigungskanäle. Beim ersten Blick auf einen Host lernt Qatlas Host nur, was normal ist, und meldet nichts.
 
 1. **Einbruchsverdacht**: Jemand hat sich angemeldet, nachdem es viele Fehlversuche gab oder seine Adresse gesperrt war. Der Verdacht bleibt stehen, bis ein Administrator ihn mit einem Grund klärt.
-2. **Offene Funde**: ein Dienst, Timer oder Cronjob, den weder ein Paket noch qhost eingerichtet hat, ein neues Konto mit Root-Rechten, eine neue vorgeladene Bibliothek und Programmdateien, die nicht mehr zu ihrem Paket passen. Ein Fund bleibt stehen, bis du ihn als bekannt markierst, auch wenn die Sache selbst weg ist („nicht mehr vorhanden“, „weicht nicht mehr ab“).
+2. **Offene Funde**: ein Dienst, Timer oder Cronjob, den weder ein Paket noch Qatlas Host eingerichtet hat, ein neues Konto mit Root-Rechten, eine neue vorgeladene Bibliothek und Programmdateien, die nicht mehr zu ihrem Paket passen. Ein Fund bleibt stehen, bis du ihn als bekannt markierst, auch wenn die Sache selbst weg ist („nicht mehr vorhanden“, „weicht nicht mehr ab“).
 3. **Verlauf**: Anmeldungen von einem neuen Ort, viele fehlgeschlagene Anmeldungen, Anmeldungen als root, neue Administratoren, neue SSH-Schlüssel und neu geöffnete Ports, die neuesten zuerst.
+
+## Was du bei einem Einbruchsverdacht tun kannst
+
+Unter einem Verdacht stehen die Gegenmaßnahmen, die Qatlas Host vorschlägt, in der Reihenfolge, in der sie am besten laufen, jede mit ihrem Stand. Ohne deine Bestätigung passiert nichts. Es gibt vier:
+
+- **Sitzung beenden**: trennt genau diese eine Anmeldung und alle Programme, die sie gestartet hat, auch solche, die im Hintergrund weiterlaufen, etwa tmux. Das Konto wird nicht gesperrt, und die Person kann sich erneut anmelden. Das lässt sich nicht rückgängig machen.
+- **Adresse sperren**: fail2ban oder CrowdSec weist die Adresse 24 Stunden lang ab, und das lässt sich zurücknehmen. Eine von dort offene Anmeldung verliert ihre Verbindung, ihre Programme laufen aber weiter, bis du die Sitzung beendest. Dieselbe Person kann von einer anderen Adresse kommen.
+- **Konto sperren**: Niemand kann sich mehr an diesem Konto anmelden, weder mit Passwort noch mit SSH-Schlüssel. Eine schon offene Anmeldung bleibt bestehen, und Dienste des Kontos laufen weiter.
+- **Neuen SSH-Schlüssel entfernen**: nimmt einen Schlüssel weg, der nach der verdächtigen Anmeldung dazugekommen ist. Ältere Schlüssel bleiben, und eine offene Anmeldung bleibt auch.
+
+Was Qatlas Host nicht vorschlägt, steht mit dem Grund unter dem markierten Verdacht. Ohne fail2ban und CrowdSec kann nichts eine Adresse sperren; {recipeinstall} installiert fail2ban.
+
+Du kannst dich nicht selbst aussperren: Die Adresse deiner eigenen Anmeldung wird nicht gesperrt und deine eigene Sitzung nicht beendet. Das Konto des letzten Administrators, der sich noch anmelden kann, wird nicht gesperrt, und seine letzten Schlüssel werden nicht entfernt. Ein neuer Schlüssel zählt dabei nicht als Zugang, denn er kann dem Angreifer gehören. Läuft die Oberfläche in tmux, kann Qatlas Host nicht feststellen, welche Anmeldung du gerade benutzt. Dann gelten alle deine Sitzungen als deine eigenen, und keine davon wird beendet. Melde dich ohne tmux neu an, um eine davon zu beenden.
+
+- {approve} auf einem Verdacht führt nach einer Rückfrage alle seine offenen Vorschläge aus, auf der Zeile eines Vorschlags nur diesen. Lehnt eine Schutzregel einen ab, ändert er nichts, und die anderen laufen trotzdem.
 
 Jede Zeile zeigt die Zeit, was geschah, das Konto (bei einem Fund, als wer er läuft), die Adresse, Datei oder das Paket und bei Anmeldungen, ob der Ort bekannt ist. Ein Ort ist die Adresse, von der eine Anmeldung kam. Die Liste kürzt lange Zeilen, die markierte Zeile steht darunter ganz.
 
 Darunter steht, wann die Programmdateien zuletzt verglichen wurden und wie das ausging. Der Vergleich läuft einmal am Tag. Die Seite warnt, wenn das Ergebnis zu alt ist, fehlt oder nicht lesbar ist. Er findet die üblichen Veränderungen, nicht jeden Angriff: Wer auf diesem Host root ist, kann auch die Prüfsummen der Pakete ändern, sodass der Vergleich nichts bemerkt.
 
-Die Seite liest beim Öffnen ohne root: Ein Administrator in der Gruppe qhost darf die Liste lesen. Läuft der Host-Dienst nicht, sagt die Seite das, und `qhost doctor` findet die Ursache.
+Die Seite liest beim Öffnen ohne root: Ein Administrator in der Gruppe `qhost` darf die Liste lesen. Läuft der Host-Dienst nicht, sagt die Seite das, und `qhost doctor` findet die Ursache.
 
 Jede Änderung fragt vorher, zeigt den genauen Befehl, und {yes} führt ihn mit sudo aus. sudo fragt auf dem Terminal selbst nach deinem Passwort, die Oberfläche sieht es nie.
 

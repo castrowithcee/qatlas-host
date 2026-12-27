@@ -79,6 +79,10 @@ const (
 	OperationProposalApprove  = "proposal.approve"
 	OperationProposalReject   = "proposal.reject"
 	OperationProposalResult   = "proposal.result"
+	// OperationProposalOwnSubmit and OperationProposalOwnWithdraw are a proposal that qhost made by itself and one it took
+	// back. No request leads to them.
+	OperationProposalOwnSubmit   = "proposal.own-submit"
+	OperationProposalOwnWithdraw = "proposal.own-withdraw"
 	// OperationUsageRead is a read of the current load of the host.
 	OperationUsageRead = "usage.read"
 	// OperationProposalCommands is a change of the switch for proposals of free commands.
@@ -144,7 +148,7 @@ const (
 var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
 	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
-	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
+	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalOwnSubmit: true, OperationProposalOwnWithdraw: true, OperationProposalCommands: true, OperationUsageRead: true,
 	OperationUsageHistorySettings: true, OperationResourceAlertsSettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,

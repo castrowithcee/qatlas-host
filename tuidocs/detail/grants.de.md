@@ -11,7 +11,7 @@ Eine Freigabe erlaubt einem Benutzer und jedem Agenten, der unter seinem Konto a
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
 - {grantremove} öffnet die Liste der Freigaben, und die Wahl einer Freigabe öffnet ihre Frage. {yes} entzieht sie, und der Benutzer und jeder Agent brauchen dafür wieder sudo, oder die Leitstelle eine Freigabe. {no} oder {enter} bricht ab.
 
-Ein Benutzer braucht Zugang zu qhost, um eine Freigabe zu halten. Ohne so einen Benutzer und ohne so eine Leitstelle sagt eine Meldung das. Alle Aktionen an allen Stacks einer rootless Instanz erlaubst du einer Leitstelle in ihren Berechtigungen unter Host > Leitstellen.
+Ein Benutzer braucht Zugang zu Qatlas Host, um eine Freigabe zu halten. Ohne so einen Benutzer und ohne so eine Leitstelle sagt eine Meldung das. Alle Aktionen an allen Stacks einer rootless Instanz erlaubst du einer Leitstelle in ihren Berechtigungen unter Host > Leitstellen.
 Dieselbe Aktion erneut freizugeben ersetzt den Ablauf.
 Das Feld Freigaben markiert eine Freigabe als gültig oder nennt den Grund, warum nicht: abgelaufen, der Stack fehlt, das Konto hat sich geändert, der Schlüssel der Leitstelle ist getauscht oder die Leitstelle ist nicht gekoppelt.
 

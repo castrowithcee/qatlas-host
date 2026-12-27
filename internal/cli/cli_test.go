@@ -63,6 +63,31 @@ func TestHelpTopic(t *testing.T) {
 	}
 }
 
+// The manpages of a release are written by the program of a host, so they describe the user installation too.
+func TestManpagesDescribeBothInstallations(t *testing.T) {
+	dir := t.TempDir()
+	if code, _, stderr := run(t, "manpage", "--dir", dir); code != 0 {
+		t.Fatalf("manpage = %d, %s", code, stderr)
+	}
+	for page, wants := range map[string][]string{
+		"qhost-update.1":    {"sudo qhost", "install-user.sh", "without root"},
+		"qhost-uninstall.1": {"needs root", "install-user.sh", "--delete-vault"},
+		"qhost-control.1":   {"without root"},
+	} {
+		body, err := os.ReadFile(filepath.Join(dir, page))
+		if err != nil {
+			t.Fatal(err)
+		}
+		// Roff escapes hyphens.
+		text := strings.ReplaceAll(string(body), `\-`, "-")
+		for _, want := range wants {
+			if !strings.Contains(text, want) {
+				t.Errorf("%s lacks %q", page, want)
+			}
+		}
+	}
+}
+
 func TestManpage(t *testing.T) {
 	dir := t.TempDir()
 	if code, _, stderr := run(t, "manpage", "--dir", dir); code != 0 {

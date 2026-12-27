@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  stack folder                                                                                                    p-0005
+  stack folder                                                                                                   p-0005 
                                                                                                                         
   why proposed: The demo stacks live in this folder and should be deployed from it.                                     
                                                                                                                         

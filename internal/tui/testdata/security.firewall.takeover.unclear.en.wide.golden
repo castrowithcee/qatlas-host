@@ -4,30 +4,30 @@
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  port reason • menu • reload • quit • back                                                               actions • help 
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: nftables                                                                                                   │
-│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                    │
-│ Rules: read                                                                                                          │
-│ Docker uses: Docker is not installed                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Taking the firewall over into ufw ──────────────────────────────────────────────────────────────────────────────────╮
-│ nftables inet filter input (both): jump demo-chain                                                                   │
-│   -> cannot be taken over: Qatlas Host cannot read this rule to the end, such as a jump to another chain or a match  │
-│   it does not know                                                                                                   │
-│ nftables inet filter input (both): tcp dport 22 accept                                                               │
-│   -> ufw allow 22/tcp                                                                                                │
-│ nftables inet filter input (both): tcp dport 443 accept                                                              │
-│   -> ufw allow 443/tcp                                                                                               │
-│ nftables inet filter input (both): ct state established accept                                                       │
-│   -> not needed: ufw blocks incoming connections by default too                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Firewall: nftables                                                                                                  │ 
+│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                   │ 
+│ Rules: read                                                                                                         │ 
+│ Docker uses: Docker is not installed                                                                                │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+╭─ Taking the firewall over into ufw ─────────────────────────────────────────────────────────────────────────────────╮ 
+│ nftables inet filter input (both): jump demo-chain                                                                  │ 
+│   -> cannot be taken over: Qatlas Host cannot read this rule to the end, such as a jump to another chain or a match │ 
+│   it does not know                                                                                                  │ 
+│ nftables inet filter input (both): tcp dport 22 accept                                                              │ 
+│   -> ufw allow 22/tcp                                                                                               │ 
+│ nftables inet filter input (both): tcp dport 443 accept                                                             │ 
+│   -> ufw allow 443/tcp                                                                                              │ 
+│ nftables inet filter input (both): ct state established accept                                                      │ 
+│   -> not needed: ufw blocks incoming connections by default too                                                     │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
   Qatlas Host does not take this firewall over, because it would have to guess what the rules above mean. Nothing was   
   changed. Change those rules yourself, or keep the firewall as it is: Qatlas Host then only assesses it.               
   Qatlas Host does not lead this firewall, so it does not open or close ports. You can still note why a port is open:   
   Qatlas Host keeps the note in its own file.                                                                           
-╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 1 ─╮
-│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Ports that can be reached ───────────────────────────────────────────────────────────────────────────────────── 1 ─╮ 
+│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                            │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         

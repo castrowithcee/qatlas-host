@@ -10,7 +10,7 @@ import (
 	"os"
 )
 
-const usage = "usage: fakes releases|webhook|mail|demoapp|healthcheck|htpasswd|files"
+const usage = "usage: fakes releases|releases-local|webhook|mail|demoapp|healthcheck|htpasswd|files"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -21,6 +21,8 @@ func main() {
 	switch os.Args[1] {
 	case "releases":
 		err = runReleases()
+	case "releases-local":
+		err = runReleasesLocal(os.Args[2:])
 	case "webhook":
 		err = runWebhook()
 	case "mail":

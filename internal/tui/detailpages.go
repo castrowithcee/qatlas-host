@@ -244,5 +244,5 @@ func (m *Model) detailFooter(common []kittui.Hint) []kittui.Hint {
 		}
 		return append(append(own, kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}), common...)
 	}
-	return append(append(append(own, m.detailHints()...), common...), scrollHints()...)
+	return append(append(append(append(own, m.detailHints()...), m.noteHints()...), common...), scrollHints()...)
 }

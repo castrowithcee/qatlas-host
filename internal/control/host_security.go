@@ -53,6 +53,9 @@ type HostSuspicion struct {
 	Failures int       `json:"failures,omitempty"`
 	BannedBy string    `json:"banned_by,omitempty"`
 	Reason   string    `json:"reason"`
+	// Proposals are the countermeasures that qhost proposed, in the order they are best applied, Gaps those it did not.
+	Proposals []HostCountermeasure    `json:"proposals,omitempty"`
+	Gaps      []HostCountermeasureGap `json:"gaps,omitempty"`
 }
 
 // HostTraceFinding is one open finding: a new way a program runs again by itself or with the rights of root that

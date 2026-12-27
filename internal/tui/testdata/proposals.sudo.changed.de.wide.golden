@@ -3,7 +3,7 @@
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        Aktionen • Hilfe 
-  Stack-Ordner                                                                                                    p-0005
+  Stack-Ordner                                                                                                   p-0005 
                                                                                                                         
   Begründung: The demo stacks live in this folder and should be deployed from it.                                       
                                                                                                                         

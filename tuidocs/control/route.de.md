@@ -13,6 +13,6 @@ Ein gekoppelter Host wird direkt unter seiner Adresse und seinem SSH-Port erreic
 - Nur über qrelay ist nötig, wenn die Adresse im Token von hier aus zu einem anderen Rechner führt, etwa eine private Adresse, die im eigenen Netz ein anderer Rechner hat. Sonst antwortet zuerst dieser Rechner mit einem falschen Host-Schlüssel, und die Verbindung endet dort. Mit dieser Wahl wird keine direkte Adresse behalten.
 - qrelay entfernen lässt den direkten Weg. Bei einem Host ohne direkte Adresse wird es abgelehnt.
 
-Die Liste zeigt den zuletzt genutzten Weg in der Spalte Weg, die Ansicht eines Hosts im Feld Kopplung. Verbindet qrelay nicht, nennt die Ursache den nächsten Schritt. Ist eine Adresse gesetzt, sind beide Wege gescheitert. Läuft der Host-Dienst als Benutzer qhost, braucht dieser die Gruppe qrelay-users und ein Recht aus `sudo qrelay right assign`, und der Dienst muss einmal neu gestartet werden.
+Die Liste zeigt den zuletzt genutzten Weg in der Spalte Weg, die Ansicht eines Hosts im Feld Kopplung. Verbindet qrelay nicht, nennt die Ursache den nächsten Schritt. Ist eine Adresse gesetzt, sind beide Wege gescheitert. Läuft der Host-Dienst als Benutzer `qhost`, braucht dieser die Gruppe qrelay-users und ein Recht aus `sudo qrelay right assign`, und der Dienst muss einmal neu gestartet werden.
 
 Einzelheiten: `qhost control route --help`, `qhost control redeem --help`.

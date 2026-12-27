@@ -15,6 +15,6 @@ This tab lists the stored credentials by name and storage time: registry logins 
 - {reload} reads the list again.
 
 {instance} appears only where several services exist. Without a default one, choose first, because the keys act on the instance shown.
-A deleted credential cannot be recovered, and qhost then works anonymously for that service.
+A deleted credential cannot be recovered, and Qatlas Host then works anonymously for that service.
 
 Details: `qhost help credentials`, `man qhost-credential`.

@@ -84,6 +84,8 @@ func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 		return runVPNDeviceStep(c)
 	case stepVPNMove:
 		return runVPNMoveStep(c)
+	case stepEndSession:
+		return nil, runEndSession(ctx, c, systemSessionOps())
 	case stepReleaseInstall, stepReleaseRemove:
 		return nil, runReleaseStep(ctx, c)
 	}

@@ -4,18 +4,18 @@
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
                                                                  actions • help 
-╭─ Firew╔═ Change the host ════════════════════════════════════════ × ═╗───────╮
-│ Firewa║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║       │
-│ Who le║   Reason: demo blog                                          ║       │
-│ Rules:║                                                              ║       │
-│ Docker║ Runs with sudo, goes into the journal and can be undone.     ║       │
-╰───────║ $ ufw allow 8080/tcp comment 'demo blog'                     ║───────╯
-╭─ Ports║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║─── 4 ─╮
-│ 22/tcp║   < <content>                                                ║       │
-│ 8443/t║                                                              ║server │
-│ 5432/t║                               > cancel <  [ yes, with sudo ] ║       │
-│ 9090/t╚══════════════════════════════════════════════════════════════╝hrough │
-╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Firew╔═ Change the host ════════════════════════════════════════ × ═╗──────╮ 
+│ Firewa║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║      │ 
+│ Who le║   Reason: demo blog                                          ║      │ 
+│ Rules:║                                                              ║      │ 
+│ Docker║ Runs with sudo, goes into the journal and can be undone.     ║      │ 
+╰───────║ $ ufw allow 8080/tcp comment 'demo blog'                     ║──────╯ 
+╭─ Ports║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║── 4 ─╮ 
+│ 22/tcp║   < <content>                                                ║      │ 
+│ 8443/t║                                                              ║serve │ 
+│ 5432/t║                               > cancel <  [ yes, with sudo ] ║      │ 
+│ 9090/t╚══════════════════════════════════════════════════════════════╝hroug │ 
+╰─────────────────────────────────────────────────────────────────────────────╯ 
                                                                                 
                                                                                 
                                                                                 

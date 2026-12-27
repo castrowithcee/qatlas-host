@@ -17,7 +17,7 @@
     compose.yaml                                                                
     .env                                                                        
                                                                                 
-  Ausgelassen (1), von den Stacks nicht gebraucht, per .gitignore von Git ausge…
+  Ausgelassen (1), von den Stacks nicht gebraucht, per .gitignore von Git ausg… 
     data: bind-mount                                                            
                                                                                 
   Sperren (1), der Umzug geht so nicht                                          

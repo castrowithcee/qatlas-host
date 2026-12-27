@@ -65,9 +65,9 @@ type modal struct {
 	// picks, where set, are the entries of the body that a person switches; bodyAt is the line where the body starts.
 	picks  *sheetPicks
 	bodyAt int
-	// top is the first shown line of a modal that fills the workspace; total and rows are what the last
-	// drawing found.
-	top, total, rows int
+	// view scrolls a modal that fills the workspace; rows is the height it was drawn in last.
+	view *kittui.ScrollArea
+	rows int
 }
 
 func (md *modal) sheet() bool { return md.kind != modalAsk }

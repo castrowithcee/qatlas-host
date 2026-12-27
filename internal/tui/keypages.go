@@ -100,6 +100,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actStackDetail:    {onContainers, onRuns},
 	actRestore:        {onDetail},
 	actVault:          {onHostNotify},
+	actNotesCollapse:  {onDetail},
+	actNotesExpand:    {onDetail},
 	actHookAdd:        {onDetail},
 	actHookRemove:     {onDetail},
 	actGrantAdd:       {onDetail},
@@ -125,7 +127,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actMoveUp:         {onDetail},
 	actMoveDown:       {onDetail},
 	actACL:            {onFolders},
-	actApprove:        {onProposals, onHostProposals, onInbox},
+	actApprove:        {onProposals, onHostProposals, onInbox, onAnomalies},
 	actHostReboot:     {onUpdates},
 	actRebootList:     {onUpdates},
 	actReject:         {onProposals, onHostProposals, onInbox},
@@ -162,7 +164,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Going on and doing a step again act on the restore of a whole host only.
 	actGuideNext: {onWhole}, actGuideAgain: {onWhole},
 	// The recipe actions act on Software only.
-	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware}, actRecipeCorrect: {onSoftware},
+	actRecipeInstall: {onSoftware, onAnomalies}, actRecipeTakeOver: {onSoftware}, actRecipeCorrect: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
 	// Joining a hub, taking an answer, adding a device, taking a WireGuard over and removing a member act on Network > VPN only.

@@ -2,10 +2,12 @@ package tui
 
 import (
 	"slices"
+	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -104,7 +106,7 @@ func (m *Model) handoverLines(width int) []string {
 	if h.Engine != "" && m.multiEngine() {
 		fields = append(fields, field{t.Lookup(textPropFieldEngine), h.Engine, kittui.StyleText})
 	}
-	lines = append(lines, m.fieldLines(fields, width)...)
+	lines = append(lines, m.wholeValueLines(fields, width)...)
 	if h.Fingerprint != "" || h.SHA256 != "" {
 		lines = append(lines, "")
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textHovCompare), width)...)
@@ -228,7 +230,7 @@ func (m *Model) handoverContentLines(width int) []string {
 	case control.ProposalKindStackHandoverImport:
 		fields = append(fields, field{t.Lookup(textHovFieldSum), f.compare, kittui.StyleWarn})
 	}
-	lines := m.fieldLines(fields, width)
+	lines := m.wholeValueLines(fields, width)
 	if f.compare != "" {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textHovCompare), width)...)
 	}
@@ -252,4 +254,17 @@ func (m *Model) proposalState() string {
 		return "handover"
 	}
 	return "preview"
+}
+
+// wholeValueLines are fieldLines in which a value that a person compares is never cut: one that does not fit its line
+// stands whole below it.
+func (m *Model) wholeValueLines(fields []field, width int) []string {
+	var lines []string
+	for i, line := range m.fieldLines(fields, width) {
+		lines = append(lines, line)
+		if f := fields[i]; f.tone == kittui.StyleWarn && !strings.Contains(ansi.Strip(line), f.value) {
+			lines = append(lines, m.wrapped(detailIndent, f.tone, f.value, width)...)
+		}
+	}
+	return lines
 }

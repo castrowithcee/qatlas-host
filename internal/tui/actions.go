@@ -3,7 +3,6 @@ package tui
 import (
 	"context"
 	"errors"
-	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -291,29 +290,16 @@ func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 }
 
 func (md *modal) scroll(id kittui.ActionID) {
-	page := max(md.rows-1, 1)
-	switch id {
-	case actUp:
-		md.top--
-	case actDown:
-		md.top++
-	case actPageUp:
-		md.top -= page
-	case actPageDown:
-		md.top += page
-	case actFirst:
-		md.top = 0
-	case actLast:
-		md.top = md.total
-	default:
-		return
+	if md.view != nil {
+		md.view.Act(id)
 	}
-	md.top = max(min(md.top, md.total-md.rows), 0)
 }
 
-// wheel scrolls a sheet by the notches of the wheel and stops at both ends.
+// wheel scrolls a sheet by the notches of the wheel.
 func (md *modal) wheel(steps int) {
-	md.top = max(min(md.top+steps*kittui.WheelTextLines, md.total-md.rows), 0)
+	if md.view != nil {
+		md.view.Wheel(steps)
+	}
 }
 
 func (m *Model) answer(answer kittui.ActionID) tea.Cmd {
@@ -481,7 +467,7 @@ func (m *Model) finish() tea.Cmd {
 	if r.plan.kind != kindCheckAll {
 		m.setTickedStacks(again)
 	}
-	m.detail = detailState{gen: m.detail.gen + 1}
+	m.detail = detailState{gen: m.detail.gen + 1, folds: m.detail.folds}
 	if r.plan.kind == kindUpdate {
 		// The result of an update stands in its progress view.
 		m.endProgress(r)
@@ -663,25 +649,22 @@ func (m *Model) modalFooter() []kittui.Hint {
 		kittui.Hint{Action: actDown, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation})
 }
 
-// modalView draws a preview or summary in width by height cells, scrolled to its first shown line.
+// modalView draws a preview or summary in width by height cells, scrolled.
 func (m *Model) modalView(width, height int) string {
 	md := m.modal
+	area := m.scrollArea(&md.view)
+	inner := area.ContentWidth(width)
 	var lines []string
 	switch md.kind {
 	case modalPreview:
-		lines = m.previewLines(width)
+		lines = m.previewLines(inner)
 	case modalSheet:
-		lines = m.sheetLines(width)
+		lines = m.sheetLines(inner)
 	default:
-		lines = m.summaryLinesOf(width)
+		lines = m.summaryLinesOf(inner)
 	}
-	md.total, md.rows = len(lines), height
-	md.top = max(min(md.top, md.total-md.rows), 0)
-	m.scrollNote = ""
-	if md.total > md.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", md.top+md.rows, md.total)
-	}
-	return strings.Join(lines[md.top:min(md.top+height, len(lines))], "\n")
+	md.rows = height
+	return m.scrollPart(area, lines, md.pickTargets(inner), width, height, 0)
 }
 
 // questionLines are the warning glyph with the question, and the sentence on what follows.

@@ -138,7 +138,8 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"on standard input as {\"password\": \"...\"}. --fingerprint binds the run to the proposal as you reviewed it\n" +
 	"with 'qhost proposal show'; without it you are asked at the terminal, which a user.create proposal does\n" +
 	"not allow because standard input holds the password. Without --confirm the command shows the proposal\n" +
-	"and stops with exit code 2, without a question and without taking the approval. Only a person at a\n" +
+	"and stops with exit code 2, without a question and without taking the approval. A proposal of Qatlas Host itself that\n" +
+	"has nothing left to change ends with the result unchanged and exit code 0. Only a person at a\n" +
 	"terminal may apply a proposal: --agent and a process without a terminal are refused.\n\n" +
 	stationProfileApplyHelp
 

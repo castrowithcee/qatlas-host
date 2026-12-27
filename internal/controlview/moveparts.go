@@ -1,7 +1,6 @@
 package controlview
 
 import (
-	"fmt"
 	"strings"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -14,16 +13,10 @@ func joinLines(lines []string, height int) string {
 	return strings.Join(lines[:max(min(len(lines), height), 0)], "\n")
 }
 
-// drawText draws a page of a move that is a text, scrolled to its first shown line.
-func (m *View) drawText(lines []string, width, height int) string {
-	u := m.mv
-	u.total, u.rows = len(lines), height
-	u.top = max(min(u.top, u.total-u.rows), 0)
-	if u.total > u.rows {
-		m.ScrollNote(fmt.Sprintf("%d/%d", u.top+u.rows, u.total))
-	}
-	m.TextPart(func(steps int) { u.top = tuiparts.Wheeled(u.top, u.total, u.rows, steps) }, width, height, 0)
-	return strings.Join(lines[u.top:min(u.top+height, len(lines))], "\n")
+// drawText draws a page of a move that is a text, scrolled; build gives its lines in the width beside the scroll bar.
+func (m *View) drawText(build func(width int) []string, width, height int) string {
+	area := tuiparts.ScrollArea(&m.mv.scroll, m.keys)
+	return m.ScrollPart(area, build(area.ContentWidth(width)), nil, width, height, 0)
 }
 
 // moveTitle is the head line of a page of a move and the empty line below it.

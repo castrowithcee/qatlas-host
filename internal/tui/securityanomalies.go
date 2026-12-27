@@ -176,7 +176,13 @@ func (m *Model) anomalyNotes(width, room int) []string {
 		room -= len(block) + 1
 		return append([]string{""}, block...)
 	}
-	check, marked, explain = fits(check), fits(marked), fits(explain)
+	// The countermeasures that are not proposed come before the comparison: they are what to do now.
+	if r, ok := m.markedAnomalyRow(); ok && r.suspicion != nil && len(r.suspicion.Gaps) > 0 {
+		marked, check = fits(marked), fits(check)
+		explain = fits(explain)
+	} else {
+		check, marked, explain = fits(check), fits(marked), fits(explain)
+	}
 	return slices.Concat(marked, check, explain)
 }
 

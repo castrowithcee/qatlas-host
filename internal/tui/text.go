@@ -130,7 +130,6 @@ const (
 	textChangelogSource  kittui.TextID = "changelog.source"
 	textChangelogLink    kittui.TextID = "changelog.link"
 	textChangelogOmitted kittui.TextID = "changelog.omitted"
-	textChangelogMore    kittui.TextID = "changelog.more"
 	textBackupsNone      kittui.TextID = "backups.none"
 	textBackupIncomplete kittui.TextID = "backups.incomplete"
 	textKeyTick                        = tuiparts.TextKeyTick
@@ -325,8 +324,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], mergeGerman())
 	maps.Copy(c[i18n.English], hookEnglish())
 	maps.Copy(c[i18n.German], hookGerman())
-	maps.Copy(c[i18n.English], joinTexts(hostBackupsEnglish(), scheduleEnglish(), storageEnglish(), areasEnglish(), profilesEnglish(), profileDriftEnglish(), profileAdminEnglish(), profileRootEnglish(), profileExportEnglish(), profileSSHEnglish(), profileFirewallEnglish(), profileSourceEnglish(), profileTakeEnglish(), revertEnglish(), securityEnglish(), securitySSHPortEnglish(), securitySSHVPNEnglish(), firstSetupEnglish(), firstSetupOptEnglish(), firstSetupMoreEnglish(), firstSetupFileEnglish(), firstSetupProfileEnglish(), assessEnglish(), assessFindingsEnglish(), firewallEnglish(), firewallPortsEnglish(), firewallContainersEnglish(), firewallTakeoverEnglish(), firewallReasonEnglish(), backupTargetsEnglish(), vpnEnglish(), vpnMemberEnglish(), vpnDeviceEnglish(), vpnTakeOverEnglish(), vpnMoveEnglish(), netShowEnglish(), logsEnglish(), anomaliesEnglish(), securityFindingsEnglish(), firewallBansEnglish(), backupRegularEnglish(), resourcesEnglish(), blockedPortEnglish(), batchEnglish(), proposalDeviceEnglish(), profileOfferEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(hostBackupsGerman(), scheduleGerman(), storageGerman(), areasGerman(), profilesGerman(), profileDriftGerman(), profileAdminGerman(), profileRootGerman(), profileExportGerman(), profileSSHGerman(), profileFirewallGerman(), profileSourceGerman(), profileTakeGerman(), revertGerman(), securityGerman(), securitySSHPortGerman(), securitySSHVPNGerman(), firstSetupGerman(), firstSetupOptGerman(), firstSetupMoreGerman(), firstSetupFileGerman(), firstSetupProfileGerman(), assessGerman(), assessFindingsGerman(), firewallGerman(), firewallPortsGerman(), firewallContainersGerman(), firewallTakeoverGerman(), firewallReasonGerman(), backupTargetsGerman(), vpnGerman(), vpnMemberGerman(), vpnDeviceGerman(), vpnTakeOverGerman(), vpnMoveGerman(), netShowGerman(), logsGerman(), anomaliesGerman(), securityFindingsGerman(), firewallBansGerman(), backupRegularGerman(), resourcesGerman(), blockedPortGerman(), batchGerman(), proposalDeviceGerman(), profileOfferGerman()))
+	maps.Copy(c[i18n.English], joinTexts(hostBackupsEnglish(), scheduleEnglish(), storageEnglish(), areasEnglish(), profilesEnglish(), profileDriftEnglish(), profileAdminEnglish(), profileRootEnglish(), profileExportEnglish(), profileSSHEnglish(), profileFirewallEnglish(), profileSourceEnglish(), profileTakeEnglish(), revertEnglish(), securityEnglish(), securitySSHPortEnglish(), securitySSHVPNEnglish(), firstSetupEnglish(), firstSetupOptEnglish(), firstSetupMoreEnglish(), firstSetupFileEnglish(), firstSetupProfileEnglish(), assessEnglish(), assessFindingsEnglish(), firewallEnglish(), firewallPortsEnglish(), firewallContainersEnglish(), firewallTakeoverEnglish(), firewallReasonEnglish(), backupTargetsEnglish(), vpnEnglish(), vpnMemberEnglish(), vpnDeviceEnglish(), vpnTakeOverEnglish(), vpnMoveEnglish(), netShowEnglish(), logsEnglish(), anomaliesEnglish(), anomalyMeasuresEnglish(), securityFindingsEnglish(), firewallBansEnglish(), backupRegularEnglish(), resourcesEnglish(), blockedPortEnglish(), batchEnglish(), proposalDeviceEnglish(), profileOfferEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(hostBackupsGerman(), scheduleGerman(), storageGerman(), areasGerman(), profilesGerman(), profileDriftGerman(), profileAdminGerman(), profileRootGerman(), profileExportGerman(), profileSSHGerman(), profileFirewallGerman(), profileSourceGerman(), profileTakeGerman(), revertGerman(), securityGerman(), securitySSHPortGerman(), securitySSHVPNGerman(), firstSetupGerman(), firstSetupOptGerman(), firstSetupMoreGerman(), firstSetupFileGerman(), firstSetupProfileGerman(), assessGerman(), assessFindingsGerman(), firewallGerman(), firewallPortsGerman(), firewallContainersGerman(), firewallTakeoverGerman(), firewallReasonGerman(), backupTargetsGerman(), vpnGerman(), vpnMemberGerman(), vpnDeviceGerman(), vpnTakeOverGerman(), vpnMoveGerman(), netShowGerman(), logsGerman(), anomaliesGerman(), anomalyMeasuresGerman(), securityFindingsGerman(), firewallBansGerman(), backupRegularGerman(), resourcesGerman(), blockedPortGerman(), batchGerman(), proposalDeviceGerman(), profileOfferGerman()))
 	maps.Copy(c[i18n.English], detailHookEnglish())
 	maps.Copy(c[i18n.German], detailHookGerman())
 	maps.Copy(c[i18n.English], detailGrantEnglish())
@@ -477,7 +476,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textChangelogSource:  "source %s",
 			textChangelogLink:    "more at %s",
 			textChangelogOmitted: "%d more releases left out",
-			textChangelogMore:    "… %d more lines",
 			textBackupsNone:      "No backups.",
 			textBackupIncomplete: "incomplete",
 
@@ -666,7 +664,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textChangelogSource:  "Quelle %s",
 			textChangelogLink:    "mehr unter %s",
 			textChangelogOmitted: "%d weitere Releases ausgelassen",
-			textChangelogMore:    "… %d weitere Zeilen",
 			textBackupsNone:      "Keine Backups.",
 			textBackupIncomplete: "unvollständig",
 

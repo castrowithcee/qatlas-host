@@ -16,7 +16,7 @@ A second control station, on a server or on your own computer, does not need a t
 
 On each host an administrator compares the key and applies the proposal under Overview > Proposals. Until then the host stands in the list as **waiting for admission**, with the state the list named last, and its view shows the next step. The next query after the approval gets in. This device cannot see whether an open proposal was rejected: for the present state repeat steps 2 and 3. Step 2 never sends a proposal twice.
 
-A host that gave the coupled control station only the role read, or that has an earlier version of qhost, takes the new device only with a token of its own: make the invitation there and pair the new device with it under Host > Control stations.
+A host that gave the coupled control station only the role read, or that has an earlier version of Qatlas Host, takes the new device only with a token of its own: make the invitation there and pair the new device with it under Host > Control stations.
 
 Permissions and kept backup keys do not go along. A host that keeps its backup keys with control stations encrypts them for the new device anew. To take a device away again, remove its control station on each host under Host > Control stations. The other devices stay.
 

@@ -61,29 +61,47 @@ func crowdsecUnbanAddress(args []string) (string, error) {
 
 // crowdsecDecision is the part of a decision in the output of 'cscli decisions list -o json' that is read.
 type crowdsecDecision struct {
+	ID       int64  `json:"id"`
 	Duration string `json:"duration"`
+	Scenario string `json:"scenario"`
 	Scope    string `json:"scope"`
 	Type     string `json:"type"`
 	Value    string `json:"value"`
 }
 
-// crowdsecBanLeft reads the ban decisions for exactly address and returns the time the longest has left; found is
-// false when there is none. A decision whose time left cannot be read counts with crowdsecUndoFallback.
+// crowdsecBan is a ban decision in force with the time it has left.
+type crowdsecBan struct {
+	crowdsecDecision
+	left time.Duration
+}
+
+// crowdsecBanLeft returns the time the longest ban of exactly address has left; found is false when there is none.
 func crowdsecBanLeft(ctx context.Context, address string) (left time.Duration, found bool, err error) {
+	list, err := crowdsecBans(ctx, address)
+	for _, b := range list {
+		found, left = true, max(left, b.left)
+	}
+	return left, found, err
+}
+
+// crowdsecBans reads the ban decisions for exactly address. A decision whose time left cannot be read counts with
+// crowdsecUndoFallback.
+func crowdsecBans(ctx context.Context, address string) ([]crowdsecBan, error) {
 	argv := []string{"cscli", "decisions", "list", "--ip", address, "-o", "json"}
 	out, errOut, err := cscli(ctx, argv[1:]...)
 	switch {
 	case errors.Is(err, exec.ErrNotFound):
-		return 0, false, Refusef("CrowdSec is not installed on this host")
+		return nil, Refusef("CrowdSec is not installed on this host")
 	case err != nil:
-		return 0, false, Refusef("CrowdSec does not answer, so it is not running or not set up: %v", cscliFailure(argv, errOut, err, nil))
+		return nil, Refusef("CrowdSec does not answer, so it is not running or not set up: %v", cscliFailure(argv, errOut, err, nil))
 	}
 	var alerts []struct {
 		Decisions []crowdsecDecision `json:"decisions"`
 	}
 	if json.Unmarshal(out, &alerts) != nil {
-		return 0, false, fmt.Errorf("the output of '%s' is not the expected JSON", strings.Join(argv, " "))
+		return nil, fmt.Errorf("the output of '%s' is not the expected JSON", strings.Join(argv, " "))
 	}
+	var bans []crowdsecBan
 	for _, a := range alerts {
 		for _, d := range a.Decisions {
 			if !strings.EqualFold(d.Scope, "ip") || d.Type != "ban" {
@@ -99,10 +117,10 @@ func crowdsecBanLeft(ctx context.Context, address string) (left time.Duration, f
 			case rest <= 0:
 				continue // expired
 			}
-			found, left = true, max(left, rest)
+			bans = append(bans, crowdsecBan{d, rest})
 		}
 	}
-	return left, found, nil
+	return bans, nil
 }
 
 func planCrowdSecUnban(args []string) (Plan, error) {

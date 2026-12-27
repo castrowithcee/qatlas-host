@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                  actions • help 
-  grant removal                                                           p-0051
+  grant removal                                                          p-0051 
                                                                                 
   from       ana (1001)                                                         
   submitted  10-30 14:00                                                        
@@ -16,9 +16,9 @@
   Effect if applied now                                                         
     The grant g-0123abcd is removed. User ana can no longer take the action     
     stack.restart for the stack demo without sudo. A person can grant it again. 
-    WARNING: Afterwards ana needs sudo for the action stack.restart on the stack
-    demo, in the terminal interface, on the command line and over MCP. The same 
-    holds for every agent under this account.                                   
+    WARNING: Afterwards ana needs sudo for the action stack.restart on the      
+    stack demo, in the terminal interface, on the command line and over MCP.    
+    The same holds for every agent under this account.                          
                                                                                 
                                                                                 
                                                                                 

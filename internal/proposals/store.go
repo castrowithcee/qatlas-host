@@ -42,7 +42,7 @@ func readRecord(path string) (record, error) {
 	if err != nil {
 		return record{}, err
 	}
-	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema, 1, 2, 3, 4); err != nil {
+	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema, 1, 2, 3, 4, 5); err != nil {
 		return record{}, err
 	}
 	var r record
@@ -115,7 +115,7 @@ func (s *Store) save(r record) error {
 		return err
 	}
 	if old, err := os.ReadFile(s.path(r.ID)); err == nil {
-		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema, 1, 2, 3, 4); err != nil {
+		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema, 1, 2, 3, 4, 5); err != nil {
 			return err
 		}
 	}
@@ -140,8 +140,10 @@ func (s *Store) save(r record) error {
 func schemaOf(r record) int {
 	var c control.ProposalStationProfile
 	switch {
-	case r.Kind == control.ProposalKindStationProfile && json.Unmarshal(r.Content, &c) == nil && c.Order != "":
+	case r.Origin != "":
 		return recordSchema
+	case r.Kind == control.ProposalKindStationProfile && json.Unmarshal(r.Content, &c) == nil && c.Order != "":
+		return 5
 	case r.Outcome != nil:
 		return 4
 	}

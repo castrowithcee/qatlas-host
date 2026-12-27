@@ -3,19 +3,19 @@
   (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Einstellungen • entfernen • Menü • Neu laden • Beenden • Zurück                                       Aktionen • Hilfe 
-╭─ Teststack ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Betreibt einen Testcontainer als Stack. Nur für Tests.                                                               │
-│                                                                                                                      │
-│ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen stoppt den Stack, seine     │
-│ Volumes und Daten bleiben.                                                                                           │
-│                                                                                                                      │
-│ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-stack/.env                                │
-│                                                                                                                      │
-│ Einstellungen                                                                                                        │
-│ Image (image): registry.example/demo:1 (Standard)                                                                    │
-│ Begrüßung (greeting): hi                                                                                             │
-│ Token (token): geheim, im Tresor und nie angezeigt                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Teststack ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Betreibt einen Testcontainer als Stack. Nur für Tests.                                                              │ 
+│                                                                                                                     │ 
+│ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen stoppt den Stack, seine    │ 
+│ Volumes und Daten bleiben.                                                                                          │ 
+│                                                                                                                     │ 
+│ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-stack/.env                               │ 
+│                                                                                                                     │ 
+│ Einstellungen                                                                                                       │ 
+│ Image (image): registry.example/demo:1 (Standard)                                                                   │ 
+│ Begrüßung (greeting): hi                                                                                            │ 
+│ Token (token): geheim, im Tresor und nie angezeigt                                                                  │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         

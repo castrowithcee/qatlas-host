@@ -210,21 +210,14 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 		return err
 	}
 	res, applyErr := changeEnv.liveRunner(journal, c.ErrOrStderr()).Apply(c.Context(), content.Action, args, secret)
-	result := control.ProposalResultArgs{ID: id, Fingerprint: first.Fingerprint, Applied: applyErr == nil && res.Entry.Result == hostchange.ResultApplied}
-	var refusal *hostchange.RefusedError
-	switch {
-	case errors.As(applyErr, &refusal):
-		result.Message = proposalRefusal(refusal)
-	case applyErr != nil:
-		result.Message = applyErr.Error()
-	case !result.Applied:
-		result.Message = res.Entry.Error
-	}
+	result := proposalResult(first.ProposalInfo, res, applyErr)
 	resultErr := proposalCallTo(c, state, true, control.ProposalResultCommand, result, &control.ProposalInfo{})
 
 	extra := output.Field{Name: "proposal_id", Value: id}
 	var reportErr error
-	if applyErr != nil {
+	if result.Moot {
+		reportErr = finishMoot(c, program, content.Action, result.Message, extra)
+	} else if applyErr != nil {
 		if refused, ok := refusedChange(c, program, content.Action, applyErr, extra); ok {
 			reportErr = refused
 		} else {
@@ -234,9 +227,9 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 		reportErr = finishChange(c, program, res, extra)
 	}
 	if resultErr != nil {
-		note := "the change was applied, but its result could not be kept on the proposal"
-		if !result.Applied {
-			note = "the change did not stand, and its result could not be kept on the proposal"
+		note := "the change did not stand, and its result could not be kept on the proposal"
+		if result.Applied {
+			note = "the change was applied, but its result could not be kept on the proposal"
 		}
 		_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: %s\n", note)
 		if reportErr == nil {
@@ -245,6 +238,31 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 		}
 	}
 	return reportErr
+}
+
+// proposalResult is what the host service keeps of the run of a proposal. Where nothing is left to do, a proposal that qhost
+// made by itself is over without a failure: its other proposals may have done it already.
+func proposalResult(p control.ProposalInfo, res hostchange.Result, applyErr error) control.ProposalResultArgs {
+	result := control.ProposalResultArgs{ID: p.ID, Fingerprint: p.Fingerprint, Applied: applyErr == nil && res.Entry.Result == hostchange.ResultApplied}
+	var refusal *hostchange.RefusedError
+	switch {
+	case errors.As(applyErr, &refusal) && refusal.Moot && p.Origin == control.ProposalOriginQhost:
+		result.Moot, result.Message = true, refusal.Msg
+	case errors.As(applyErr, &refusal):
+		result.Message = proposalRefusal(refusal)
+	case applyErr != nil:
+		result.Message = applyErr.Error()
+	case !result.Applied:
+		result.Message = res.Entry.Error
+	}
+	return result
+}
+
+// finishMoot reports a proposal that had nothing left to change.
+func finishMoot(c *cobra.Command, program *cobracli.Program, action, why string, extra output.Field) error {
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "journal_id", Value: ""},
+		{Name: "action", Value: action}, {Name: "result", Value: hostchange.ResultUnchanged}, {Name: "error", Value: ""},
+		{Name: "warning", Value: why}, extra}})
 }
 
 // proposalPassword is the initial password of the proposal where its action takes one: a placeholder for the
@@ -307,6 +325,9 @@ func readProposalPassword(secrets *redact.Redactor) (string, error) {
 func showHostProposal(w io.Writer, p control.ProposalInfo, action string, plan hostchange.Plan, keys []string) {
 	_, _ = fmt.Fprintf(w, "Proposal %s, action %s, from %s, submitted %s, expires %s:\n",
 		plainText(p.ID), shortText(action), shortText(submitterOf(p)), proposalTime(p.Submitted), proposalTime(p.Expires))
+	if p.Origin == control.ProposalOriginQhost {
+		_, _ = fmt.Fprintf(w, "  Reason: %s\n", plainText(p.Reason))
+	}
 	_, _ = fmt.Fprintf(w, "  %s\n", plainText(plan.Sentence))
 	for _, cmd := range plan.Commands {
 		_, _ = fmt.Fprintf(w, "    %s\n", plainText(cmd.Display()))

@@ -24,8 +24,8 @@
     Ordner data                                                                                                         
                                                                                                                         
   Routen und Ports des alten Hosts (7)                                                                                  
-    Sie werden eingerichtet, sobald der Stack läuft. Scheitert etwas davon, bleibt der Import bestehen, und das Ergebnis
-    nennt es mit dem Befehl.                                                                                            
+    Sie werden eingerichtet, sobald der Stack läuft. Scheitert etwas davon, bleibt der Import bestehen, und das         
+    Ergebnis nennt es mit dem Befehl.                                                                                   
     Route a.example.org zum Dienst web: wird eingerichtet                                                               
       Die Domain hat keinen DNS-Eintrag. Das Zertifikat gelingt erst, wenn einer auf diesen Host zeigt. Qatlas Host     
       setzt keine DNS-Einträge.                                                                                         

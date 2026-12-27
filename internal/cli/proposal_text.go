@@ -18,6 +18,9 @@ func proposalFields(format output.Format, p control.ProposalInfo) []output.Field
 		{Name: "submitter", Value: text(format, submitterOf(p))}, {Name: "submitter_uid", Value: p.SubmitterUID},
 		{Name: "submitted", Value: proposalTime(p.Submitted)}, {Name: "expires", Value: proposalTime(p.Expires)},
 	}
+	if p.Origin != "" {
+		fields = append(fields, output.Field{Name: "origin", Value: text(format, p.Origin)}, output.Field{Name: "suspicion", Value: p.Suspicion})
+	}
 	if p.Station != "" {
 		fields = append(fields, output.Field{Name: "station", Value: text(format, p.Station)})
 	}
@@ -31,8 +34,11 @@ func proposalFields(format output.Format, p control.ProposalInfo) []output.Field
 }
 
 // submitterOf names who submitted p: the control station when it came from one, whose account name says nothing about
-// which, else the user.
+// which, qhost itself when it made the proposal, else the user.
 func submitterOf(p control.ProposalInfo) string {
+	if p.Origin == control.ProposalOriginQhost {
+		return control.ProposalQhostName
+	}
 	if p.Station != "" {
 		return "control station " + p.Station
 	}

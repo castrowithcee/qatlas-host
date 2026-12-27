@@ -64,3 +64,24 @@ func TestHostSecurityShowListsSuspicionsFirstAndClearSendsTheReason(t *testing.T
 		t.Fatalf("code %d, sent %+v, stderr %q", code, got, stderr)
 	}
 }
+
+func TestHostSecurityShowListsTheProposalsBelowTheirSuspicion(t *testing.T) {
+	useHostFixture(t, 0)
+	startFakeService(t, fakeHandlers{})
+	startFakeHostService(t, fakeHandlers{control.HostSecurityCommand: func(json.RawMessage) any {
+		return control.HostSecurityResult{Suspicions: []control.HostSuspicion{{ID: 3, User: "demo", Address: "192.0.2.7", Reason: "12 failed logins",
+			Proposals: []control.HostCountermeasure{{ID: "h-0123456789abcdef", Action: "user.lock", Args: []string{"demo"}, State: control.ProposalWithdrawn, Message: "nothing to change"}},
+			Gaps:      []control.HostCountermeasureGap{{Action: "address.block", Reason: control.GapNoBlockingTool}, {Action: "user.lock", Reason: control.GapLastAdmin}}}}}
+	}})
+	_, stdout, _ := run(t, "host", "security", "show", "--output", "json")
+	rows := rowsOf(t, stdout)
+	if len(rows) != 4 || rows[1]["kind"] != "countermeasure" || rows[1]["id"] != rows[0]["id"] ||
+		rows[1]["detail"] != "proposal h-0123456789abcdef, withdrawn: user.lock demo (nothing to change)" {
+		t.Fatalf("rows = %v", rows)
+	}
+	for i, want := range []string{"software install fail2ban", "another administrator"} {
+		if detail, _ := rows[i+2]["detail"].(string); rows[i+2]["kind"] != "countermeasure-missing" || !strings.Contains(detail, want) {
+			t.Fatalf("row %d = %v", i+2, rows[i+2])
+		}
+	}
+}
