@@ -8,6 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -109,11 +110,15 @@ func DetectRecipes(ctx context.Context, env pkgmgr.Env, st recipe.State) (map[st
 	return out, failed
 }
 
-// packages reads the installed packages for the detection of the recipes.
+// packages reads the installed packages and releases for the detection of the recipes.
 type packages struct{ env pkgmgr.Env }
 
 func (p packages) Installed(ctx context.Context, names []string) (map[string]string, error) {
 	return pkgmgr.Installed(ctx, p.env, names)
+}
+
+func (p packages) Release(ctx context.Context, rel recipe.Release, user string) (recipe.ReleaseFound, error) {
+	return toolrelease.Find(ctx, p.env.FS, rel, user), nil
 }
 
 func (s State) doneOptional(step Step) bool {

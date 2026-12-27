@@ -80,8 +80,16 @@ release_trust() {
 
 # release_test_recipe adds the test recipes to the release build of the source tree $1: recipes.go with the package
 # of test_recipe_package and the image of test_stack_image, also as the client image of the NetBird recipe, in the directory $2, and the overlay.json of
-# release_trust extended by it, and traefik.go and caddy.go with the images of the proxy recipes in the registry of the environment. Only the test releases of the end-to-end tests carry them, never a real release.
+# release_trust extended by it, traefik.go and caddy.go with the images of the proxy recipes in the registry of the
+# environment, and argus.go with the key of the test releases of Qatlas Argus, $work/keys/argus, made once.
+# Only the test releases of the end-to-end tests carry them, never a real release.
 release_test_recipe() {
+	if [ ! -f "${work:-}/keys/argus" ]; then
+		ssh-keygen -q -t ed25519 -N '' -C "${prefix:-}-argus-test-key" -f "${work:-}/keys/argus"
+	fi
+	sed "s|^var extraArgusKey string\$|var extraArgusKey = \"$(cut -d ' ' -f 1,2 "${work:-}/keys/argus.pub")\"|" \
+		"$1/internal/software/recipes/argus.go" >"$2/argus.go"
+	grep -q '^var extraArgusKey = "ssh-ed25519 ' "$2/argus.go" || fail "cannot add the test key to the key list of Argus of $1"
 	sed -e "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
 		-e "s|^var testImage string\$|var testImage = \"$test_stack_image\"|" \
 		-e "s|^var netbirdImage = .*\$|var netbirdImage = \"$test_netbird_image\"|" \
@@ -96,9 +104,9 @@ release_test_recipe() {
 	grep -q "^var traefikImage = \"$test_traefik_image\"\$" "$2/traefik.go" || fail "cannot set the image of the Traefik recipe in the build of $1"
 	sed "s|^var caddyImage = .*\$|var caddyImage = \"$test_caddy_image\"|" "$1/internal/software/recipes/caddy.go" >"$2/caddy.go"
 	grep -q "^var caddyImage = \"$test_caddy_image\"\$" "$2/caddy.go" || fail "cannot set the image of the Caddy recipe in the build of $1"
-	printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
+	printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s","%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
 		"$1/internal/software/recipes/recipes.go" "$2/recipes.go" "$1/internal/software/recipes/traefik.go" "$2/traefik.go" \
-		"$1/internal/software/recipes/caddy.go" "$2/caddy.go" >"$2/overlay.json"
+		"$1/internal/software/recipes/caddy.go" "$2/caddy.go" "$1/internal/software/recipes/argus.go" "$2/argus.go" >"$2/overlay.json"
 }
 
 # release_make builds the release $4 from the source tree $1 with the configuration $2 and the overlay $3 into

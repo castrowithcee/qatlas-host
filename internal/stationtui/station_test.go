@@ -263,7 +263,7 @@ func TestEveryProposalReachesTheStation(t *testing.T) {
 		want      control.ControlProposeArgs
 	}{
 		{"S", "demo-app.service", control.ControlProposeArgs{Host: host, RestartService: "demo-app.service"}},
-		{"p", "", control.ControlProposeArgs{Host: host, Recipe: "*"}}, // the first of the list
+		{"p", "", control.ControlProposeArgs{Host: host, Recipe: "*"}}, // the first of the list without a setting
 		{"ctrl+r", "", stack(control.StackActionRestart)},
 		{"u", "", stack(control.StackActionUpdate)},
 		{"a", "", stack(control.StackActionDeploy)},
@@ -271,6 +271,9 @@ func TestEveryProposalReachesTheStation(t *testing.T) {
 		u.p.Press(c.key)
 		if c.text != "" {
 			paste(u.p, c.text)
+		}
+		if c.want.Recipe != "" {
+			u.p.Press("right")
 		}
 		u.p.Press("f2", "y")
 		if len(st.proposed) != i+1 {

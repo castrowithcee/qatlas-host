@@ -1,0 +1,19 @@
+# qhost profile "test-server", format version 1. This is a role: the purpose of the host, a server that runs
+# the tests of your projects with Qatlas Argus.
+#
+# Use it with the base "secure-base", or print it with "qhost profile show test-server" and change your copy.
+# A role replaces a building block of the base as a whole, so this one names fail2ban again: without it the
+# host would lose it. The firewall stays the one of the base, because the tests need no open port. It has no
+# "admin" entry on purpose, because a profile that qhost ships cannot hold your SSH key.
+
+format: 1
+
+# argus goes to ~/.local of the administrator who confirms the change. For another user, install it before with
+# "sudo qhost software install argus user=<name>"; the profile then keeps it. It gets projects with git and runs
+# their tests with make. A project that uses just needs just itself, which qhost does not install: not every
+# supported system has a package of it. The service of argus is set up by that user with "qargus service install".
+recipes:
+  - git
+  - make
+  - argus
+  - fail2ban

@@ -83,3 +83,17 @@ func TestShippedBaseAloneOpensNoPort(t *testing.T) {
 		t.Fatalf("actions %v, firewall %s", actionIDs(p.Actions), status(p, "firewall"))
 	}
 }
+
+// The role for a test server keeps the firewall of the base and what bans addresses.
+func TestShippedTestServerInstallsArgusWithItsTools(t *testing.T) {
+	p := shippedPlan(t, readyState(), fileInput(), "secure-base", "test-server")
+	var got []string
+	for _, a := range p.Actions {
+		if isRecipeAction(a) {
+			got = append(got, a.ID+" "+a.Args[0])
+		}
+	}
+	if !slices.Equal(got, []string{"recipe.install git", "recipe.install make", "recipe.install argus", "recipe.install fail2ban"}) || len(openedPorts(p)) != 0 {
+		t.Fatalf("actions %q, ports %v, open %+v", got, openedPorts(p), p.Open)
+	}
+}

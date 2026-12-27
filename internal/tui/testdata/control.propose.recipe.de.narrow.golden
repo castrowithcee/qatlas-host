@@ -7,7 +7,7 @@ Schlägt vor, ein Software-Rezept zu installieren oder
 das auf dem Host installierte einzustellen.             
                                                         
                    ╔═══════════════════════════════════╗
-> Rezept           ║ borg                            ▾ ║
+> Rezept           ║ argus                           ▾ ║
                    ╚═══════════════════════════════════╝
                    Angeboten werden nur Rezepte, die    
                    sich von hier installieren oder      

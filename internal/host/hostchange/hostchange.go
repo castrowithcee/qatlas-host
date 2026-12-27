@@ -120,6 +120,9 @@ type Plan struct {
 	// NeedsRevertAfter refuses the change without a deadline: it is safe only when the root helper takes it back
 	// unless a new login confirms it.
 	NeedsRevertAfter bool
+	// NoRevertAfter is the reason the root helper cannot take the change back, so that it gets no deadline; empty means it
+	// can.
+	NoRevertAfter string
 	// Redact lists further values that must never appear in an error text, beyond the command secrets: a
 	// password inside a larger standard input, for example.
 	Redact [][]byte

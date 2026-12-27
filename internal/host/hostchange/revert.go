@@ -1,6 +1,7 @@
 package hostchange
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -41,8 +42,8 @@ func CheckRevertAfter(p Plan) error {
 		return nil
 	case p.RevertAfter < MinRevertAfter || p.RevertAfter > MaxRevertAfter:
 		return Argf("the deadline to take the change back must be between %s and %s", MinRevertAfter, MaxRevertAfter)
-	case p.NotReversible != "":
-		return Argf("this change cannot be taken back after a deadline: %s", p.NotReversible)
+	case p.NotReversible+p.NoRevertAfter != "":
+		return Argf("this change cannot be taken back after a deadline: %s", cmp.Or(p.NotReversible, p.NoRevertAfter))
 	}
 	return nil
 }

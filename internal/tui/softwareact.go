@@ -70,7 +70,9 @@ func (m *Model) canTakeOver(r recipeRow) bool {
 
 func (m *Model) canConfigure(r recipeRow) bool {
 	d := r.det
-	return d.Entry != nil && d.Status != recipe.Missing && d.Status != recipe.Partial && len(r.rec.Settings) > 0
+	// A release has nothing to set up after its install.
+	_, release := r.rec.Release()
+	return !release && d.Entry != nil && d.Status != recipe.Missing && d.Status != recipe.Partial && len(r.rec.Settings) > 0
 }
 
 func (m *Model) canRemove(r recipeRow) bool {
@@ -134,7 +136,8 @@ func (m *Model) openRecipeForm(r recipeRow, a recipeAct) tea.Cmd {
 	secret := false
 	for _, s := range r.rec.Settings {
 		secret = secret || s.Secret()
-		fields = append(fields, tuiparts.SettingField(s.Kind, s.Key, s.Label.In(lang), s.Help.In(lang), m.storedOrDefault(r, s), s.Choices))
+		field := tuiparts.SettingField(s.Kind, s.Key, s.Label.In(lang), s.Help.In(lang), m.storedOrDefault(r, s), s.Choices)
+		fields = append(fields, m.releaseUserField(r.rec, s, field))
 	}
 	form := m.newSettingsForm(formRecipe, textTitleRecipe, fields)
 	if form == nil {
@@ -174,8 +177,8 @@ func (m *Model) submitRecipe(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		switch {
 		case s.Secret() && val.Text != "":
 			secret[s.Key] = val.Text
-		case !s.Secret() && tuiparts.SettingValue(s.Kind, val) != "":
-			plain[s.Key] = tuiparts.SettingValue(s.Kind, val)
+		case !s.Secret() && formSettingValue(s, val) != "":
+			plain[s.Key] = formSettingValue(s, val)
 		}
 	}
 	check := r.rec.CheckSecrets
@@ -253,7 +256,7 @@ func (m *Model) recipeLead(r recipeRow, a recipeAct, plain, secret map[string]st
 	if a.key == actRemove && container {
 		note = textRcpRemoveStackNote
 	}
-	lead := []kittui.DialogLine{{Text: t.Lookup(note)}}
+	lead := []kittui.DialogLine{{Text: t.Lookup(recipeText(r.rec, note))}}
 	if a.key == actRecipeCorrect {
 		return append(lead, m.correctionLead(r.pending)...)
 	}
