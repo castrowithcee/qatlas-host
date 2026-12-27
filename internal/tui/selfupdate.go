@@ -31,11 +31,11 @@ var selfUpdateArgs = []string{"update", "--confirm", "--yes", "--output", "json"
 // beginSelfUpdate checks for a newer release of qhost off the event loop; the installation is asked afterwards.
 func (m *Model) beginSelfUpdate() tea.Cmd {
 	if m.selfCheck == nil {
-		m.warn(m.text.Lookup(textSelfUpdateNone))
+		m.info(m.text.Lookup(textSelfUpdateNone))
 		return nil
 	}
 	if m.settingsBusy() || m.busy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.info(m.text.Lookup(textSelfUpdateChecking))
@@ -52,10 +52,12 @@ func (m *Model) applySelfUpdateCheck(msg selfUpdateMsg) {
 	m.msgs.Drop()
 	switch {
 	case msg.err != nil:
-		m.say(kittui.MessageError, m.errorText(msg.err))
+		m.msgs.Report(m.now(), "selfupdate.check", kittui.MessageError, m.errorText(msg.err))
 	case !msg.status.Available:
+		m.msgs.Settle("selfupdate.check")
 		m.done(t.Lookup(textSelfUpdateCurrent, msg.status.Installed))
 	default:
+		m.msgs.Settle("selfupdate.check")
 		m.askSelfUpdate(msg.status)
 	}
 }
@@ -91,10 +93,12 @@ func (m *Model) selfUpdated(r sudoRun) tea.Cmd {
 	}
 	switch {
 	case !r.decode(&v):
-		m.say(kittui.MessageError, m.errorText(sudoProblem(r.problem)))
+		m.msgs.Report(m.now(), "selfupdate.run", kittui.MessageError, m.errorText(sudoProblem(r.problem)))
 	case !v.Updated:
+		m.msgs.Settle("selfupdate.run")
 		m.done(t.Lookup(textSelfUpdateCurrent, v.Version))
 	default:
+		m.msgs.Settle("selfupdate.run")
 		m.updatedTo = v.Version
 		m.askQuestion(kittui.DialogSpec{Title: textTitleSelfUpdate, Question: t.Lookup(textSelfUpdateDone, v.Version),
 			Consequence: t.Lookup(textSelfUpdateRestart),

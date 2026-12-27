@@ -220,9 +220,10 @@ func (m *Model) fsWriteAreas(changes []fsAreaChange) tea.Cmd {
 // deploy service, goes on with its setup.
 func (msg fsAreasMsg) step(m *Model) tea.Cmd {
 	if msg.err != nil {
-		m.fail(msg.err.Error())
+		m.failAs("setup.areas", msg.err.Error())
 		return nil
 	}
+	m.msgs.Settle("setup.areas")
 	m.fsLeave(firstsetup.StepAreas)
 	m.readChoice()
 	cmds := []tea.Cmd{m.readFirstSetup()}

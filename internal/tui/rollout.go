@@ -170,7 +170,7 @@ func rolloutArgs(groups []changeGroup) []string {
 // askRollout asks once for all groups: every stack with its files, what follows and the exact command.
 func (m *Model) askRollout(groups []changeGroup) {
 	if m.busy() || m.settingsBusy() || m.sys.busy {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	t, args := m.text, rolloutArgs(groups)
@@ -334,9 +334,10 @@ func (m *Model) endRollout(gen int, out []byte, err error) tea.Cmd {
 	if !slices.ContainsFunc(r.items, func(it rolloutItem) bool { return it.state != "" }) {
 		// Nothing began, as without a password: the ticks stay and the line says why.
 		r.open = false
-		m.fail(r.problem)
+		m.failAs("rollout", r.problem)
 		return m.readChangesPage()
 	}
+	m.msgs.Settle("rollout")
 	for i := range r.items {
 		it := &r.items[i]
 		if it.result == "" {

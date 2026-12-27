@@ -4,6 +4,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The pages of the key table, as page names them. An action with pages acts there only, and its key is free on
@@ -51,15 +52,16 @@ const (
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
 // question and the standard actions of the kit stay without pages.
 var actionPages = map[kittui.ActionID][]string{
-	actUpdate:   {onStacks, onDetail, onControl},
-	actCheck:    {onStacks, onDetail},
-	actDeploy:   {onStacks, onControl},
-	actPause:    {onStacks},
-	actUnpause:  {onStacks},
-	actPin:      {onStacks},
-	actUnpin:    {onStacks},
-	actResume:   {onStacks},
-	actCheckAll: {onStacks},
+	tuiparts.ActRemoveAll: {tuiparts.MessagesPage},
+	actUpdate:             {onStacks, onDetail, onControl},
+	actCheck:              {onStacks, onDetail},
+	actDeploy:             {onStacks, onControl},
+	actPause:              {onStacks},
+	actUnpause:            {onStacks},
+	actPin:                {onStacks},
+	actUnpin:              {onStacks},
+	actResume:             {onStacks},
+	actCheckAll:           {onStacks},
 	// Stacks starts, stops and restarts the containers of a stack, Containers those of the marked container.
 	actStackStart:   {onStacks, onContainers},
 	actStackStop:    {onStacks, onContainers},
@@ -210,7 +212,12 @@ func (m *Model) page() string {
 }
 
 // pageKeys is the view of the key table the screen reads its keys from.
-func (m *Model) pageKeys() *kittui.Keymap { return m.keys.Page(m.page()) }
+func (m *Model) pageKeys() *kittui.Keymap {
+	if m.msgs.window != nil {
+		return m.keys.Page(tuiparts.MessagesPage)
+	}
+	return m.keys.Page(m.page())
+}
 
 // frame draws the screen with the keys of its page.
 func (m *Model) frame() *kittui.Frame { return kittui.NewFrame(m.pageKeys(), m.text) }

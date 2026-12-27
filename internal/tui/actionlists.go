@@ -10,7 +10,7 @@ import (
 var overviewLeftOut = []kittui.ActionID{actUp, actDown, actLeft, actRight, actFirst, actLast, actPageUp, actPageDown}
 
 // everywhereActions are the actions of "Everywhere" in their order.
-var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actWork, actReload, actSelfUpdate,
+var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actWork, kittui.ActionInbox, actReload, actSelfUpdate,
 	actQuit, actForceQuit, actBack, kittui.ActionActions}
 
 // stacksListActions act on the Stacks list as a whole, stackActions on the ticked stacks or else the marked one.
@@ -63,6 +63,7 @@ func (m *Model) screenHints() (hints []kittui.Hint, row, stacks kittui.TextID) {
 	if m.modal != nil {
 		hints = m.modal.dialog.Hints()
 	}
+
 	// Where tab moves the focus to the next part of the screen, shift+tab moves it back.
 	if i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actNext && h.Label == textKeyZone }); i >= 0 {
 		hints = slices.Insert(hints, i+1, kittui.Hint{Action: actPrev, Label: textKeyZone})
@@ -129,7 +130,7 @@ func (m *Model) actsEverywhere(id kittui.ActionID, hinted map[kittui.ActionID]bo
 	case actBack:
 		// A question answers esc itself.
 		return m.modal == nil
-	case actCommand:
+	case actCommand, kittui.ActionInbox:
 		return m.modal == nil && m.input() != kittui.InputText
 	case actWork:
 		return m.modal == nil && !(m.area == areaRuns && m.log.open && m.log.view.FilterOpen())

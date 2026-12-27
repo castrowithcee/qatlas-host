@@ -187,7 +187,7 @@ func (m *Model) chosenName() string { return m.rows[m.chosen].name }
 // toggleStackOnly limits the runs to the chosen stack or lifts the limit.
 func (m *Model) toggleStackOnly() {
 	if !m.runsOnly && m.chosenName() == "" {
-		m.warn(m.text.Lookup(textRunsNoStack))
+		m.info(m.text.Lookup(textRunsNoStack))
 		return
 	}
 	m.runsOnly = !m.runsOnly

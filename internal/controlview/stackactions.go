@@ -81,7 +81,7 @@ func (m *View) openCtlStack(id kittui.ActionID) tea.Cmd {
 	p := stackProposals[id]
 	stacks := m.offeredStacks(id)
 	if len(stacks) == 0 {
-		m.Warn(m.Text().Lookup(p.none))
+		m.Note(m.Text().Lookup(p.none))
 		return nil
 	}
 	choices := make([]kittui.Choice, len(stacks))

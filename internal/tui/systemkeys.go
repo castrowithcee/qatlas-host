@@ -81,7 +81,7 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		return nil, false
 	}
 	if s.busy {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil, true
 	}
 	return act(), true

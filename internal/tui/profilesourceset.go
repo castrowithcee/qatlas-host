@@ -53,13 +53,14 @@ func (m *Model) askSourceProbe(flow *profileSourceFlow) {
 
 func (m *Model) sourceProbed(flow *profileSourceFlow, r sudoRun) tea.Cmd {
 	if !r.decode(&flow.probe) || flow.probe.Fingerprint == "" {
-		m.fail(r.problem)
+		m.failAs("profile.source", r.problem)
 		return nil
 	}
 	if flow.probe.Changed {
 		m.sourceHostKeyChanged(flow)
 		return nil
 	}
+	m.msgs.Settle("profile.source")
 	m.askSourceSet(flow)
 	return nil
 }
@@ -128,7 +129,7 @@ func (m *Model) sourceSet(r sudoRun, remote bool) tea.Cmd {
 	t := m.text
 	var res profileSourceAnswer
 	if !r.decode(&res) || !res.Set {
-		m.fail(r.problem)
+		m.failAs("profile.source", r.problem)
 		return nil
 	}
 	if remote {
@@ -146,7 +147,7 @@ func (m *Model) askSourceRemove() {
 		done: func(r sudoRun) tea.Cmd {
 			var res profileSourceAnswer
 			if !r.decode(&res) {
-				m.fail(r.problem)
+				m.failAs("profile.source", r.problem)
 				return nil
 			}
 			m.done(t.Lookup(textDoneSourceRemoved))
@@ -165,7 +166,7 @@ func (m *Model) askSourceFetch() {
 		var res profileSourceAnswer
 		// A source that cannot be read ends the command with a failure but still prints its state with the error.
 		if !r.decode(&res) {
-			m.fail(r.problem)
+			m.failAs("profile.source", r.problem)
 			return nil
 		}
 		if res.Error != "" {

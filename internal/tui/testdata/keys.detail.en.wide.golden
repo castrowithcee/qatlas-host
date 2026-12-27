@@ -28,7 +28,7 @@
 │   1.4.3  2026-10-2║   X          move check          Shows what moving the stack to another host▐║                   │
 │     Fixes a crash ║                                  takes along and what stops it. It only     ▐║                   │
 │   more at https://║                                  reads.                                     ▐║                   │
-╰───────────────────║   Q          export              Writes the stack into one new encrypted    ▐║───────────────────╯
+╰───────────────────║   Q          export              Writes the stack into one new encrypted    ▕║───────────────────╯
 ╭─ Secrets ─────────║                                  file, to move it to another host: asks for ▕║───────────────────╮
 │ API_SIGNING_KEY   ║                                  the file, checks the stack, shows a        ▕║                   │
 │ DB_PASSWORD       ║                                  passphrase once and asks for its last      ▕║                   │

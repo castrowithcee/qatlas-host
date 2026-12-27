@@ -186,15 +186,15 @@ func (m *Model) proposalAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	m.decideShown()
 	switch {
 	case m.settingsBusy():
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 	case !m.pv.loaded || m.pv.info.State != control.ProposalOpen:
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 	case m.euid() == 0 && m.folders == nil && !isKindProposal(m.pv.info.Kind):
-		m.warn(m.text.Lookup(textPropCannotApprove))
+		m.info(m.text.Lookup(textPropCannotApprove))
 	case id == actReject:
 		return m.openForm(m.proposalRejectForm()), true
 	case !m.canApprove():
-		m.warn(m.text.Lookup(textPropCannotApprove))
+		m.info(m.text.Lookup(textPropCannotApprove))
 	default:
 		return m.approveProposal(), true
 	}

@@ -72,7 +72,7 @@ func (m *Model) openDetailFiles() tea.Cmd {
 	}
 	info, ok := m.stackInfo(stack)
 	if !ok || info.SourceDir == "" {
-		m.warn(m.text.Lookup(textStackFilesNoFolder, stack))
+		m.info(m.text.Lookup(textStackFilesNoFolder, stack))
 		return nil
 	}
 	f := control.SourceStatus{Path: info.SourceDir, Engine: info.Engine}
@@ -93,7 +93,7 @@ func (m *Model) openDetailFiles() tea.Cmd {
 func (m *Model) openStackFiles(f control.SourceStatus, dir []string) tea.Cmd {
 	s := &m.sf
 	if m.activeEdit() != nil {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.stackViewOf(f.Path)
@@ -223,7 +223,7 @@ func (m *Model) stacksAction(id kittui.ActionID) (tea.Cmd, bool) {
 	case act == nil:
 		return nil, false
 	case m.sys.busy:
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil, true
 	}
 	return act(), true

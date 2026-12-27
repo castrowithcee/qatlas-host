@@ -127,19 +127,19 @@ func (m *Model) adoptMultiAction(id kittui.ActionID) (cmd tea.Cmd, ok bool) {
 func (m *Model) beginAdoptMulti() tea.Cmd {
 	switch {
 	case m.busy() || m.settingsBusy():
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	case m.folders == nil && m.euid() == 0:
-		m.warn(m.text.Lookup(textFoldersNone))
+		m.info(m.text.Lookup(textFoldersNone))
 		return nil
 	case len(m.foreignSources()) == 0:
-		m.warn(m.text.Lookup(textMultiNone))
+		m.info(m.text.Lookup(textMultiNone))
 		return nil
 	}
 	targets := m.multiTargets()
 	switch len(targets) {
 	case 0:
-		m.warn(m.text.Lookup(textMultiNoTarget))
+		m.info(m.text.Lookup(textMultiNoTarget))
 		return nil
 	case 1:
 		return m.previewMulti(targets[0])
@@ -365,7 +365,7 @@ func (m *Model) keepTicksMovable() {
 		if err := m.adm.list.SetTicked(keep); err != nil {
 			m.fail(err.Error())
 		}
-		m.warn(m.text.Lookup(textMultiLocked))
+		m.info(m.text.Lookup(textMultiLocked))
 	}
 }
 
@@ -387,7 +387,7 @@ func (m *Model) multiOpen(id kittui.ItemID) tea.Cmd {
 			continue
 		}
 		if word, _, _ := m.multiState(r); r.lock != nil || r.prev == nil {
-			m.warn(word)
+			m.info(word)
 			return nil
 		}
 		flow := &moveFlow{src: r.src, into: m.adm.into}

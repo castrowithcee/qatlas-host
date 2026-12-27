@@ -71,6 +71,9 @@ func (m *Model) doctorConfirming() bool { return m.doctorShown() && m.dv.view.Co
 // coverInput is the input focus of a view that covers the area: a container log, the findings or a form of the
 // Backups, the Security or the Control area, and of the pages with an input of their own.
 func (m *Model) coverInput() (kittui.InputFocus, bool) {
+	if m.msgs.window != nil {
+		return kittui.InputNavigation, true
+	}
 	switch {
 	case m.doctorShown():
 		return m.dv.view.Input(), true
@@ -101,7 +104,7 @@ func (m *Model) coverPane(width, height int) (string, bool) {
 // match it. An open form asks first whether to discard its changes, as leaving the area does.
 func (m *Model) openDoctor(filter string) tea.Cmd {
 	if m.dv.check == nil {
-		m.warn(m.text.Lookup(textDoctorNone))
+		m.info(m.text.Lookup(textDoctorNone))
 		return nil
 	}
 	if m.formShown() {

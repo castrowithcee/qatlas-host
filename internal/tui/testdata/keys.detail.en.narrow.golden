@@ -17,7 +17,7 @@
 ╭─║   G          check registries                   ▐║─╮
 │ ║              Looks for newer images of the stack▐║ │
 │ ║              at the registries.                 ▐║ │
-╰─║   e          edit                               ▐║─╯
+╰─║   e          edit                               ▕║─╯
 ╭─║              Edits the selected item.           ▕║─╮
 │ ║   b          backup                             ▕║ │
 │ ║              Opens the backup settings of the   ▕║ │

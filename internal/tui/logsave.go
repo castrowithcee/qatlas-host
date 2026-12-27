@@ -85,9 +85,10 @@ func (m *Model) saveLog(v *heldLogView, kind, subject string) {
 func (m *Model) saveText(name, text string) {
 	path, err := saveLogFile(name, []byte(text))
 	if err != nil {
-		m.warn(m.text.Lookup(textLogSaveFailed, err.Error()))
+		m.warnAs("savelog:"+name, m.text.Lookup(textLogSaveFailed, err.Error()))
 		return
 	}
+	m.msgs.Settle("savelog:" + name)
 	m.done(m.text.Lookup(textLogSaved, path))
 }
 

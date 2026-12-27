@@ -160,11 +160,11 @@ func (m *Model) askRootlessUser() tea.Cmd {
 func (m *Model) askSetup(user string) tea.Cmd {
 	plan, err := m.deploy.Plan(m.ctx, user)
 	if err != nil {
-		m.fail(m.text.Lookup(textErrHost, err.Error()))
+		m.failAs("setup.plan:"+user, m.text.Lookup(textErrHost, err.Error()))
 		return nil
 	}
 	if len(plan.Commands) == 0 && (user != "" || m.deploy.Installed()) {
-		m.warn(m.text.Lookup(textSetupNothing))
+		m.info(m.text.Lookup(textSetupNothing))
 		return nil
 	}
 	var details []kittui.DialogLine
@@ -208,7 +208,7 @@ func (m *Model) askSetup(user string) tea.Cmd {
 // command runs them as root itself.
 func (m *Model) askSetupSudo(user, question, consequence string, lead []kittui.DialogLine) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	args := []string{"deploy-service", "setup"}

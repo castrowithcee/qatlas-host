@@ -27,7 +27,7 @@ func (m *Model) openUserDelete() tea.Cmd {
 		return nil
 	}
 	if msg := m.selfGuard(u, textSelfDelete, true); msg != "" {
-		m.warn(msg)
+		m.info(msg)
 		return nil
 	}
 	f := m.userForm(formUserDelete, textTitleDeleteUser, userForm{user: u}, []kittui.FormField{

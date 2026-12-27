@@ -47,7 +47,7 @@ func (m *Model) applyProfileOffer(res control.ProposalShowResult, approve bool) 
 	if approve {
 		switch {
 		case !open:
-			m.warn(m.text.Lookup(textPropNotOpen))
+			m.info(m.text.Lookup(textPropNotOpen))
 			return nil
 		case err != nil:
 			m.fail(m.text.Lookup(textHostPropBad, err.Error()))
@@ -105,7 +105,7 @@ type profileOffer struct {
 func (m *Model) approveProfileOffer(info control.ProposalInfo) tea.Cmd {
 	m.decide(propRef{host: true, id: info.ID})
 	if len(m.rev.list) > 0 {
-		m.warn(m.text.Lookup(textOfferOrderOpen))
+		m.info(m.text.Lookup(textOfferOrderOpen))
 		return m.readRevert()
 	}
 	args := []string{"host", "apply", "--proposal", info.ID, "--fingerprint", info.Fingerprint, "--output", "json"}
@@ -142,7 +142,7 @@ func (m *Model) showProfileOffer(o *profileOffer) tea.Cmd {
 func (m *Model) openProfileOffer(o *profileOffer) {
 	t := m.text
 	if m.modal != nil || m.set.form != nil || m.settingsBusy() {
-		m.warn(t.Lookup(textActionBusy))
+		m.info(t.Lookup(textActionBusy))
 		return
 	}
 	ask, what := textAskOffer, textWhatOffer

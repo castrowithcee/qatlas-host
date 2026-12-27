@@ -202,12 +202,12 @@ func (m *Model) openGrantForm() tea.Cmd {
 		return nil
 	}
 	if !m.detail.gr.loaded {
-		m.warn(m.text.Lookup(textDetailLoading))
+		m.info(m.text.Lookup(textDetailLoading))
 		return nil
 	}
 	stations, hostCtx := m.hostStations, m.ctx
 	if stations == nil && len(m.grantUsers()) == 0 {
-		m.warn(m.text.Lookup(textGrantsNoUsers))
+		m.info(m.text.Lookup(textGrantsNoUsers))
 		return nil
 	}
 	ctx := m.engineCtx(m.stackEngineOf(stack))
@@ -245,7 +245,7 @@ func (m *Model) grantFormFor(read grantSetupRead) tea.Cmd {
 		m.warn(m.text.Lookup(textGrantsStationsUnread, read.stationsErr.Error()))
 	}
 	if len(who) == 0 {
-		m.warn(m.text.Lookup(textGrantsNoUsers))
+		m.info(m.text.Lookup(textGrantsNoUsers))
 		return nil
 	}
 	for _, a := range control.GrantActions {
@@ -354,7 +354,7 @@ func decodeGrantAdded(g control.Grant) func(sudoRun) (any, bool) {
 // root; as root the command runs without sudo.
 func (m *Model) askDetailGrantSudo(a sudoAsk, op settingOp, name string, decode func(sudoRun) (any, bool)) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	var gen int
@@ -378,11 +378,11 @@ func (m *Model) openGrantPick() tea.Cmd {
 	}
 	d := &m.detail
 	if !d.gr.loaded {
-		m.warn(m.text.Lookup(textDetailLoading))
+		m.info(m.text.Lookup(textDetailLoading))
 		return nil
 	}
 	if len(d.grants.Grants) == 0 {
-		m.warn(m.text.Lookup(textGrantsNoneToRemove))
+		m.info(m.text.Lookup(textGrantsNoneToRemove))
 		return nil
 	}
 	items := make([]kittui.ListItem, len(d.grants.Grants))

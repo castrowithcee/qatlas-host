@@ -331,6 +331,11 @@ func (m *Model) pressed(msg tea.KeyPressMsg) tea.Cmd {
 	if m.navOpen() {
 		return m.navKeyOpen(msg)
 	}
+	if m.cmdline == nil {
+		if cmd, taken := m.messagesKey(msg); taken {
+			return cmd
+		}
+	}
 	if cmd, taken := m.commandKey(msg); taken {
 		return cmd
 	}

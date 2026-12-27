@@ -251,9 +251,10 @@ func (m *Model) storageCleaned(r sudoRun) tea.Cmd {
 	t := m.text
 	var rows []cleanedStore
 	if !r.decode(&rows) {
-		m.fail(r.problem)
+		m.failAs("storage.clean", r.problem)
 		return nil
 	}
+	m.msgs.Settle("storage.clean")
 	var total int64
 	details := make([]string, len(rows))
 	for i, row := range rows {

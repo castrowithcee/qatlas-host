@@ -27,6 +27,13 @@ const (
 	ActStackUpdate  kittui.ActionID = "stackupdate"
 	ActDeploy       kittui.ActionID = "deploy"
 	ActStackRestart kittui.ActionID = "stackrestart"
+	ActRemoveAll    kittui.ActionID = "messages.removeall"
+)
+
+// MessagesPage is the page of the key table of the window of the messages, and MessagesScreen its screen in the help.
+const (
+	MessagesPage   = "window/messages"
+	MessagesScreen = "messages"
 )
 
 // Act is an own action of the key table.
@@ -53,6 +60,7 @@ func CommonActions() []kittui.Action {
 		Std(kittui.ActionForceQuit, kittui.TextKeyQuit),
 		Std(kittui.ActionQuit, kittui.TextKeyQuit),
 		Std(kittui.ActionReload, kittui.TextKeyReload),
+		kittui.InboxAction(kittui.LevelLetter, "!"),
 		Act(ActUp, kittui.LevelMove, kittui.TextKeyUp, "up"),
 		Act(ActDown, kittui.LevelMove, kittui.TextKeyDown, "down"),
 		Act(ActLeft, kittui.LevelMove, kittui.TextKeyLeft, "left"),
@@ -70,6 +78,17 @@ func CommonActions() []kittui.Action {
 func ListKeys() kittui.ListKeys {
 	return kittui.ListKeys{Up: ActUp, Down: ActDown, PageUp: ActPageUp, PageDown: ActPageDown, First: ActFirst,
 		Last: ActLast, Left: ActLeft, Right: ActRight, Enter: ActEnter, Search: kittui.ActionSearch, Back: kittui.ActionBack}
+}
+
+// InboxKeys are the keys of the window of the messages.
+func InboxKeys() kittui.InboxKeys {
+	return kittui.InboxKeys{Back: kittui.ActionBack, Up: ActUp, Down: ActDown, Enter: ActEnter, Remove: kittui.ActionDelete,
+		RemoveAll: ActRemoveAll, PageUp: ActPageUp, PageDown: ActPageDown, First: ActFirst, Last: ActLast}
+}
+
+// RemoveAllAction is the key of the window of the messages that takes every one out; it acts on MessagesPage only.
+func RemoveAllAction() kittui.Action {
+	return Act(ActRemoveAll, kittui.LevelLetter, kittui.TextInboxRemoveAll, "A")
 }
 
 // HelpKeys are the keys of the help.

@@ -255,10 +255,10 @@ func (m *Model) openFolderChange() tea.Cmd {
 	case shown == nil:
 		return nil
 	case gitPath(shown.Path) || gitPath(realPath(*shown)):
-		m.warn(m.text.Lookup(textFileGitReadOnly, shown.Path))
+		m.info(m.text.Lookup(textFileGitReadOnly, shown.Path))
 		return nil
 	default:
-		m.warn(m.text.Lookup(textFolderOnlyDir))
+		m.info(m.text.Lookup(textFolderOnlyDir))
 		return nil
 	}
 	var users, groups []string

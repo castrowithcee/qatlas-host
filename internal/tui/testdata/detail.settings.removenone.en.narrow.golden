@@ -14,11 +14,11 @@
 │ APP_VERSION  example/app                                                     │
 │   1.4.2 -> 1.5.0  update available                                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Containers ───────────────────────╭────────────────────────────────────────╮╮
-│ No containers of this stack. Deploy│ ⚠ warning: The stack demo-stack has no ││
-╰────────────────────────────────────│   settings. It is already deploy only. │╯
-╭─ Changelog ────────────────────────│   Nothing was removed.                 │╮
-│ APP_VERSION  1.4.2 -> 1.5.0        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
-│   source example/app               ╰────────────────────────────────────────╯│
+╭─ Containers ─────────────────────╭──────────────────────────────────────────╮╮
+│ No containers of this stack. Depl│ ● The stack demo-stack has no settings.  ││
+╰──────────────────────────────────│   It is already deploy only. Nothing was │╯
+╭─ Changelog ──────────────────────│   removed.                               │╮
+│ APP_VERSION  1.4.2 -> 1.5.0      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
+│   source example/app             ╰──────────────────────────────────────────╯│
 ────────────────────────────────────────────────────────────────────────────────
                                                                            16/68

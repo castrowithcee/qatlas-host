@@ -67,7 +67,7 @@ func (m *Model) submitTake(f *settingsForm, v map[kittui.FieldID]kittui.FormValu
 func (m *Model) applyProfileFile(layer profile.Layer, res control.ProfileSourceFileResult, err error) tea.Cmd {
 	t := m.text
 	if err != nil {
-		m.fail(m.serviceText(err))
+		m.failAs("profile.take:"+string(layer), m.serviceText(err))
 		return nil
 	}
 	if !res.Fits {
@@ -76,7 +76,7 @@ func (m *Model) applyProfileFile(layer profile.Layer, res control.ProfileSourceF
 	}
 	now, err := os.ReadFile(filepath.Join(profilesDir(), layer.File()))
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		m.fail(t.Lookup(textProblemProfileFile))
+		m.failAs("profile.take:"+string(layer), t.Lookup(textProblemProfileFile))
 		return nil
 	}
 	label := m.layerLabel(layer)
@@ -86,9 +86,10 @@ func (m *Model) applyProfileFile(layer profile.Layer, res control.ProfileSourceF
 	p, refusal := m.planHost(a)
 	if refusal != "" {
 		a.wipe()
-		m.fail(refusal)
+		m.failAs("profile.take:"+string(layer), refusal)
 		return nil
 	}
+	m.msgs.Settle("profile.take:" + string(layer))
 	consequence := t.Lookup(textWhatProfileTake, label)
 	if slices.Contains(m.set.profilePage.assigned, layer) {
 		consequence += " " + t.Lookup(textWhatProfileReplace, label)

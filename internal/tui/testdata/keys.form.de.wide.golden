@@ -25,17 +25,17 @@
                     ║                                  aus, jeweils über den Namen.                ║──────────────────╮ 
    Andere Datenbank ║   F3         laufende Arbeit     Listet die laufende Arbeit und wie die      ║                ▾ │ 
                     ║                                  letzte Arbeit endete.                       ║──────────────────╯ 
-                    ║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║──────────────────╮ 
-   Aufbewahren (Anza║                                  Rückfrage.                                  ║                  │ 
-                    ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║──────────────────╯ 
-                    ║                                  was offen ist.                              ║──────────────────╮ 
-   Höchstalter (Tage║   k/F4       Aktionen            Listet die Aktionen dieses Bildschirms und  ║                  │ 
-                    ║                                  die überall gültigen auf, jede mit Taste    ║──────────────────╯ 
+                    ║   !          Meldungen           Zeigt die Meldungen mit ihren Details.      ║──────────────────╮ 
+   Aufbewahren (Anza║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║                  │ 
+                    ║                                  Rückfrage.                                  ║──────────────────╯ 
+                    ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║──────────────────╮ 
+   Höchstalter (Tage║                                  was offen ist.                              ║                  │ 
+                    ║   k/F4       Aktionen            Listet die Aktionen dieses Bildschirms und  ║──────────────────╯ 
+                    ║                                  die überall gültigen auf, jede mit Taste    ║                    
                     ║                                  und einem Satz.                             ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                                   ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

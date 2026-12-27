@@ -272,7 +272,7 @@ func (m *Model) stationButtons() []kittui.Hint {
 func (m *Model) askStationRemove() tea.Cmd {
 	s, ok := m.selectedStation()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	m.askHost(hostAsk{id: hostchange.ActionControlRemove, args: []string{s.ID}, danger: true,

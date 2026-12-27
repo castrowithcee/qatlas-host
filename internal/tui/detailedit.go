@@ -55,7 +55,7 @@ func (m *Model) detailStack() (string, bool) {
 // detailBusy reports whether another change is under way; the interface then takes none.
 func (m *Model) detailBusy() bool {
 	if m.busy() || m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return true
 	}
 	return false
@@ -181,7 +181,7 @@ func (m *Model) openSecretPick() tea.Cmd {
 	}
 	d := &m.detail
 	if !d.sec.loaded || len(d.secrets.Keys) == 0 {
-		m.warn(m.text.Lookup(textSecretsNoneToDelete))
+		m.info(m.text.Lookup(textSecretsNoneToDelete))
 		return nil
 	}
 	items := make([]kittui.ListItem, len(d.secrets.Keys))
@@ -212,7 +212,7 @@ func (m *Model) openBackupPick() tea.Cmd {
 	d := &m.detail
 	choices := restorable(d.backups.Backups)
 	if !d.bk.loaded || len(choices) == 0 {
-		m.warn(m.text.Lookup(textBackupsNoneToRestore))
+		m.info(m.text.Lookup(textBackupsNoneToRestore))
 		return nil
 	}
 	items := make([]kittui.ListItem, len(choices))

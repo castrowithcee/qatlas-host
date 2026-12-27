@@ -149,7 +149,7 @@ func (m *Model) pickChange(id string) tea.Cmd {
 		a.self = u.UID == m.humanUID()
 	case chgAdminOff:
 		if msg := m.selfGuard(u, textSelfAdmin, true); msg != "" {
-			m.warn(msg)
+			m.info(msg)
 			return nil
 		}
 		a.id, a.args, a.question = hostchange.ActionUserSetAdmin, append(a.args, "off"), t.Lookup(textAskAdminOff, u.Name)
@@ -209,7 +209,7 @@ func (m *Model) userGroupsForm(u hostadmin.User, add bool) *settingsForm {
 
 func (m *Model) userKeyRemoveForm(u hostadmin.User) *settingsForm {
 	if len(u.SSHKeys) == 0 {
-		m.warn(m.text.Lookup(textNoKeys, u.Name))
+		m.info(m.text.Lookup(textNoKeys, u.Name))
 		return nil
 	}
 	var choices []kittui.Choice

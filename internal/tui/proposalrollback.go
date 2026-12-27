@@ -96,7 +96,7 @@ func (m *Model) rollbackDataLines(eff *kindEffect, restore bool) []kittui.Dialog
 // is Cancel, and restoring the data is red.
 func (m *Model) askRollbackData(eff *kindEffect, shown *proposalCtx) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	t := m.text
@@ -155,7 +155,7 @@ func (m *Model) confirmProposalRollback(eff *kindEffect, shown *proposalCtx, dat
 		return
 	}
 	if m.settingsBusy() {
-		m.warn(t.Lookup(textActionBusy))
+		m.info(t.Lookup(textActionBusy))
 		return
 	}
 	var gen int

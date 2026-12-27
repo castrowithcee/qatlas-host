@@ -154,9 +154,9 @@ func (m *Model) askHandoverResolve() tea.Cmd {
 	h, ok := m.prop.hov[m.pv.hov]
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textHovGone))
+		m.info(m.text.Lookup(textHovGone))
 	case !m.handoverResolvable():
-		m.warn(m.needsAdminWayOrNone(h))
+		m.info(m.needsAdminWayOrNone(h))
 	default:
 		f := &handoverFlow{id: h.ID, stack: h.Stack, peer: h.Peer, engine: h.Engine}
 		form := m.newSettingsForm(formHandoverResolve, textTitleHovResolve, []kittui.FormField{

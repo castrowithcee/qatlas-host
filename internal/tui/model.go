@@ -150,7 +150,7 @@ type Model struct {
 	snap            snapshot
 	loaded, loading bool
 	// msgs takes every message to the person.
-	msgs tuiparts.Messages
+	msgs messageState
 	// chosen is the stack the detail shows, detailFrom the area it was opened from and esc returns to.
 	chosen     kittui.ItemID
 	detailFrom kittui.AreaID

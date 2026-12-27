@@ -28,7 +28,11 @@ func overviewKeys() kittui.ActionOverviewKeys { return tuiparts.OverviewKeys() }
 func (m *Model) openActionOverview() {
 	keys := m.pageKeys()
 	spec := kittui.ActionOverviewSpec{Keys: overviewKeys(), CloseOutside: true, Hints: m.footerHints()}
-	spec.Screen, spec.Everywhere = m.overviewLists(keys)
+	if v := m.msgs.window; v != nil {
+		spec.Hints, spec.Screen, spec.Everywhere = v.Hints(), windowRows(v.Hints()), []kittui.ActionID{actHelp}
+	} else {
+		spec.Screen, spec.Everywhere = m.overviewLists(keys)
+	}
 	o, err := kittui.NewActionOverview(spec, keys, m.text)
 	if err != nil {
 		m.fail(err.Error())
@@ -56,4 +60,14 @@ func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
 		return m.actionClick(act)
 	}
 	return nil
+}
+
+// windowRows are the rows of the action overview of a window, whose hints name what acts in it.
+func windowRows(hints []kittui.Hint) (rows []kittui.ActionOverviewRow) {
+	for _, h := range hints {
+		if h.Kind != kittui.HintNavigation && h.Action != actBack {
+			rows = append(rows, kittui.ActionOverviewRow{Action: h.Action, Name: h.Label})
+		}
+	}
+	return rows
 }

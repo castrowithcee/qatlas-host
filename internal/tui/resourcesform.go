@@ -134,9 +134,10 @@ func (m *Model) askResources(k resourcealert.Kind, args []string) {
 		done: func(r sudoRun) tea.Cmd {
 			var v map[string]any
 			if !r.decode(&v) {
-				m.fail(r.problem)
+				m.failAs("resources:"+string(k), r.problem)
 				return nil
 			}
+			m.msgs.Settle("resources:" + string(k))
 			m.done(t.Lookup(textResSaved))
 			return m.readResources()
 		}})

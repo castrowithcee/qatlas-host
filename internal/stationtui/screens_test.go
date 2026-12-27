@@ -96,6 +96,7 @@ func screens(t *testing.T) []tuitest.Screen {
 		page("start", absent, false), page("start/locked", existing, false, "esc"),
 		page("control", existing, true), page("control/host", existing, true, "enter"), page("control/group", existing, true, "home"),
 		{ID: "platform", Open: at("", absent, false, "up", "right", "down"), Settings: true},
+		{ID: "messages", Window: true, Open: at("", existing, true, "!")},
 		window("discard", absent, false, "up", "right", "down", "enter", "down", "enter", "esc"),
 		window("stationsetup", absent, false, "enter"), window("stationunlock", existing, false),
 		window("stationreset", existing, false, "esc", "down", "enter"), window("stationrecovery", absent, false, "enter", "new"),
@@ -144,7 +145,7 @@ func TestHelpCoverage(t *testing.T) {
 		known[string(a.ID)] = true
 	}
 	ids := []string{"start", string(areaControl), string(areaPlatform), "control/moveselect", "control/movetarget", "control/movepreview",
-		"control/moveprogress", "control/moves", "control/profilehosts", "control/profilepick", "control/profilepreview", "control/profileresult"}
+		"control/moveprogress", "control/moves", "control/profilehosts", "control/profilepick", "control/profilepreview", "control/profileresult", "messages"}
 	checked := screens(t)
 	for id := range catalog()[i18n.English] {
 		if name, is := strings.CutPrefix(string(id), "title."); is {

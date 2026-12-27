@@ -16,7 +16,7 @@
 ╰─║              Entfernt alle Einstellungen des    ▐║─╯
 ╭─║              Stacks, nach Rückfrage.            ▐║─╮
 │ ║   G          Registries prüfen                  ▐║ │
-│ ║              Sucht in den Registries nach       ▐║ │
+│ ║              Sucht in den Registries nach       ▕║ │
 ╰─║              neueren Images des Stacks.         ▕║─╯
 ╭─║   e          ändern                             ▕║─╮
 │ ║              Bearbeitet den gewählten Eintrag.  ▕║ │

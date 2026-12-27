@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (╔═ Aktionen ═══════════════════════════════════ × ═╗  
-  ║ / suchen…                                        ║  
-──║                                                  ║──
- A║ Dieser Bildschirm                                ║e 
-  ║ > enter      Öffnen oder bestä…                  ║  
+  ╔═ Aktionen ═══════════════════════════════════ × ═╗  
+ (║ / suchen…                                        ║  
+  ║                                                  ║  
+──║ Dieser Bildschirm                                ║──
+ A║ > enter      Öffnen oder bestä…                  ║e 
   ║ >            Öffnet die Auswahl des Feldes oder  ║  
   ║ >            übernimmt den markierten Eintrag.   ║  
   ║   tab        nächstes Feld                       ║  
   ║              Wechselt zum nächsten Feld des      ║  
-  ║              Formulars.                          ║╗ 
- >║   shift+tab  voriges Feld                        ║║ 
-  ║              Wechselt zum vorigen Feld des       ║║ 
-  ║              Formulars.                          ║╝ 
-  ║   ctrl+s     speichern                           ║  
+  ║              Formulars.                          ║  
+  ║   shift+tab  voriges Feld                        ║╗ 
+ >║              Wechselt zum vorigen Feld des       ║║ 
+  ║              Formulars.                          ║║ 
+  ║   ctrl+s     speichern                           ║╝ 
   ║              Speichert Ihre Änderungen.          ║  
   ║   space      markieren                           ║  
   ║              Öffnet die Auswahl des Feldes.      ║  
-  ║                                                  ║╮ 
-  ║ Überall                                          ║│ 
-  ║   ?/F9       Hilfe                               ║╯ 
-  ║              Öffnet die Hilfe mit Themen und den ║╮ 
-  ║              Tasten dieses Bildschirms.          ║│ 
+  ║                                                  ║  
+  ║ Überall                                          ║╮ 
+  ║   ?/F9       Hilfe                               ║│ 
+  ║              Öffnet die Hilfe mit Themen und den ║╯ 
+  ║              Tasten dieses Bildschirms.          ║╮ 
   ║   :          Befehle                             ║│ 
   ║              Öffnet eine Seite oder führt eine   ║│ 
   ║              Aktion aus, jeweils über den Namen. ║│ 
-  ║   F3         laufende Arbeit                     ║╯ 
-  ║              Listet die laufende Arbeit und wie  ║╮ 
-  ║              die letzte Arbeit endete.           ║│ 
-  ║   ctrl+c     Beenden                             ║╯ 
-  ║              Beendet das Programm sofort, ohne   ║╮ 
-  ║              Rückfrage.                          ║│ 
-  ║   esc        Zurück                              ║╯ 
-  ║              Geht einen Schritt zurück oder      ║╮ 
-  ║              schließt, was offen ist.            ║│ 
-  ║   k/F4       Aktionen                            ║│ 
-  ║              Listet die Aktionen dieses          ║╯ 
-  ║              Bildschirms und die überall         ║╮ 
-  ║              gültigen auf, jede mit Taste und    ║│ 
-  ║              einem Satz.                         ║╯ 
+  ║   F3         laufende Arbeit                     ║│ 
+  ║              Listet die laufende Arbeit und wie  ║╯ 
+  ║              die letzte Arbeit endete.           ║╮ 
+  ║   !          Meldungen                           ║│ 
+  ║              Zeigt die Meldungen mit ihren       ║╯ 
+  ║              Details.                            ║╮ 
+  ║   ctrl+c     Beenden                             ║│ 
+  ║              Beendet das Programm sofort, ohne   ║╯ 
+  ║              Rückfrage.                          ║╮ 
+  ║   esc        Zurück                              ║│ 
+  ║              Geht einen Schritt zurück oder      ║│ 
+  ║              schließt, was offen ist.            ║╯ 
+  ║   k/F4       Aktionen                            ║╮ 
+  ║              Listet die Aktionen dieses          ║│ 
+  ║              Bildschirms und die überall         ║╯ 
+  ║              gültigen auf, jede mit Taste und    ║  
+  ║              einem Satz.                         ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
                                                         

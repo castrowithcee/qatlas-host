@@ -1,6 +1,7 @@
 package tuiparts
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -73,5 +74,39 @@ func TestAClickClosesTheToast(t *testing.T) {
 	s.Tell(now, kittui.MessageResult, "saved")
 	if !s.Click(kittui.MouseResult{Item: kittui.ItemToast}) || s.Toast().Text != "" {
 		t.Fatal("a click does not close the toast")
+	}
+}
+
+func TestOnlyProblemsStayInTheInboxUntilTheirCauseIsGone(t *testing.T) {
+	var s Messages
+	titles := func() (got []string) {
+		for _, e := range s.Inbox.Entries() {
+			got = append(got, e.Title)
+		}
+		slices.Sort(got)
+		return got
+	}
+	s.Tell(now, kittui.MessageResult, "saved")
+	s.Tell(now, kittui.MessageStatus, "nothing ticked")
+	if got := titles(); len(got) != 0 {
+		t.Fatalf("a success or information stays: %q", got)
+	}
+	s.Tell(now, kittui.MessageWarning, "careful")
+	s.Tell(now, kittui.MessageWarning, "careful")
+	s.Join(now, kittui.MessageError, "broken")
+	s.Report(now, "fetch:a", kittui.MessageError, "no answer")
+	s.Report(now, "fetch:a", kittui.MessageError, "refused")
+	if got := titles(); !slices.Equal(got, []string{"broken", "careful", "refused"}) {
+		t.Fatalf("messages %q", got)
+	}
+	s.Settle("fetch:a")
+	if got := titles(); !slices.Equal(got, []string{"broken", "careful"}) || s.Toast().Text != "" {
+		t.Fatalf("after the cause is gone: %q, toast %q", got, s.Toast().Text)
+	}
+	known := s.Known()
+	s.Hold(now, "service", kittui.MessageError, "host demo-one is down")
+	s.Forget(known)
+	if got := titles(); !slices.Equal(got, []string{"broken", "careful"}) {
+		t.Fatalf("after Forget: %q", got)
 	}
 }

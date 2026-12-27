@@ -175,9 +175,10 @@ func (m *Model) toggleUsage() tea.Cmd {
 	next := m.prefs
 	next.UsageLine = !next.UsageLine
 	if err := m.savePrefs(next); err != nil {
-		m.fail(t.Lookup(textGeneralSaveFailed, err.Error()))
+		m.failAs("usage.save", t.Lookup(textGeneralSaveFailed, err.Error()))
 		return nil
 	}
+	m.msgs.Settle("usage.save")
 	m.prefs = next
 	if f := m.set.form; f != nil && f.kind == formGeneral {
 		m.set.form = m.generalForm()

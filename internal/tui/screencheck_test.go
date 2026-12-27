@@ -9,13 +9,13 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
-
 	"github.com/castrowithcee/qatlas-kit/exteditor"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/tuitest"
 
 	"github.com/castrowithcee/qatlas-host/internal/datadir"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
 
@@ -67,7 +67,7 @@ func screenCases() []screenCase {
 	cases = append(cases, handoverDialogCases()...)
 	cases = append(cases, vpnDialogCases()...)
 	cases = append(cases, rolloutDialogCases()...)
-	return withRoutePage(withRestoreOffer(cases))
+	return withRoutePage(withRestoreOffer(append(cases, screenCase{id: tuiparts.MessagesScreen, window: true, open: pressKeys("!")})))
 }
 
 // openPlace leads the model to the area or the sub-tab the screen ID of a page names.
@@ -199,6 +199,8 @@ func (m *Model) shownHints() []kittui.Hint {
 		return m.cmdline.Hints()
 	case m.helpOpen:
 		return m.helpPart().Hints()
+	case m.msgs.window != nil:
+		return m.msgs.window.Hints()
 	case m.modal != nil && !m.modal.sheet():
 		return m.modal.dialog.Hints()
 	}

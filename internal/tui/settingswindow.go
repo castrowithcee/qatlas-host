@@ -86,7 +86,7 @@ func (m *Model) openOwnWindowForm(engine string) tea.Cmd {
 	}
 	w, ok := m.windowOf(engine)
 	if !ok || w.err != nil {
-		m.warn(m.text.Lookup(textWindowNotRead))
+		m.info(m.text.Lookup(textWindowNotRead))
 		return nil
 	}
 	f := m.windowFields(formWindow, textTitleWindowOwn, w.res)
@@ -137,11 +137,11 @@ func (m *Model) askWindowReset() tea.Cmd {
 	engine := m.windowTarget()
 	w, ok := m.windowOf(engine)
 	if !ok || w.err != nil {
-		m.warn(m.text.Lookup(textWindowNotRead))
+		m.info(m.text.Lookup(textWindowNotRead))
 		return nil
 	}
 	if w.res.Origin != control.WindowOriginOwn {
-		m.warn(m.text.Lookup(textWindowNoOwn, engine))
+		m.info(m.text.Lookup(textWindowNoOwn, engine))
 		return nil
 	}
 	ctx := m.engineCtx(engine)

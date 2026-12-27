@@ -23,13 +23,13 @@ func (m *Model) askFolderRemote() tea.Cmd {
 	f, ok := m.selectedFolder()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case f.Kind == control.SourceKindRemote:
-		m.warn(m.text.Lookup(textFolderHasRemote))
+		m.info(m.text.Lookup(textFolderHasRemote))
 		return nil
 	case m.settingsBusy():
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.set.add = &addFlow{res: control.SourceInspectResult{Path: f.Path, Case: control.SourceCaseLocal}, remote: true}

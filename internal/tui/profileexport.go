@@ -46,11 +46,12 @@ func (m *Model) exportAsRoot(admin string) tea.Cmd {
 		}
 		switch ok := r.decode(&res); {
 		case ok && res.Profile != "":
+			m.msgs.Settle("profile.export")
 			m.showProfileExport(res.Profile)
 		case ok && len(res.Admins) > 0 && admin == "":
 			return m.openForm(m.exportAdminForm(res.Admins))
 		default:
-			m.fail(r.problem)
+			m.failAs("profile.export", r.problem)
 		}
 		return nil
 	})

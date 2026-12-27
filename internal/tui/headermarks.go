@@ -18,6 +18,9 @@ const (
 func (m *Model) marks() []kittui.StatusMark {
 	t := m.text
 	marks := m.workMarks()
+	if mark, ok := m.msgs.Inbox.Mark(t); ok {
+		marks = append(marks, mark)
+	}
 	if !m.loaded || !m.deployShown() {
 		return marks
 	}
@@ -39,6 +42,9 @@ func (m *Model) markClick(id kittui.ActionID) (cmd tea.Cmd, ok bool) {
 	switch id {
 	case actSelfUpdate:
 		return m.beginSelfUpdate(), true // also while a field takes text
+	case kittui.ActionInbox:
+		m.openMessages()
+		return nil, true
 	case actMarkPoll:
 		return m.openTab(areaDeployment, kittui.TabID(areaStacks)), true
 	case actMarkChanges:

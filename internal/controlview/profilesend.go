@@ -178,7 +178,7 @@ func (m *View) keepProfileTicks() {
 	_ = u.list.SetTicked(keep)
 	if id, ok := u.list.Selected(); ok {
 		if _, why := m.profileRefusal(u.hosts[id]); why != "" {
-			m.Warn(why)
+			m.Note(why)
 		}
 	}
 }
@@ -194,7 +194,7 @@ func (m *View) chooseProfile() tea.Cmd {
 		hosts = append(hosts, u.hosts[id].Name)
 	}
 	if len(hosts) == 0 {
-		m.Warn(m.Text().Lookup(textProfTickOne))
+		m.Note(m.Text().Lookup(textProfTickOne))
 		return nil
 	}
 	u.prof.hosts = hosts
@@ -274,13 +274,16 @@ func (m *View) profileDone(u *moveUI, gen int, res control.ProfileProposeResult,
 			u.prof.answers[i] = res.Hosts[j]
 		}
 	}
+	if err == nil {
+		m.Settle("ctl.profile")
+	}
 	if m.current(gen) {
 		u.loading, u.err = false, err
 	} else {
 		t := m.Text()
 		if err != nil {
 			why, _ := m.ctlFailure(err)
-			m.Warn(t.Lookup(textProfFailed) + " " + why + " " + t.Lookup(textProfMayHave))
+			m.WarnAbout("ctl.profile", t.Lookup(textProfFailed)+" "+why+" "+t.Lookup(textProfMayHave))
 		} else {
 			m.Note(u.prof.sum(t))
 		}

@@ -40,7 +40,7 @@ func (m *Model) beforeInstall(install func() tea.Cmd, drop func()) tea.Cmd {
 		return m.offerUpdate(m.rel.latest, install, drop)
 	case m.rel.asking:
 		drop()
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	m.rel.asking = true
@@ -67,7 +67,7 @@ func (h releaseHintMsg) step(m *Model) tea.Cmd {
 	}
 	if m.modal != nil || m.set.form != nil || m.busy() || m.settingsBusy() {
 		h.drop()
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	return m.offerUpdate(h.latest, h.install, h.drop)

@@ -43,10 +43,10 @@ func (m *Model) askFolderRekey() tea.Cmd {
 	}
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	case f.Kind != control.SourceKindRemote:
-		m.warn(m.text.Lookup(textRekeyLocal))
+		m.info(m.text.Lookup(textRekeyLocal))
 		return nil
 	}
 	t, flow := m.text, &rekeyFlow{url: f.URL, engine: f.Engine, path: f.Path}

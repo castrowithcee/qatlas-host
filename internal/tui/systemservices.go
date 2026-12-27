@@ -333,11 +333,11 @@ func (m *Model) askServiceAction(id kittui.ActionID) tea.Cmd {
 	}
 	t := m.text
 	if s.Own {
-		m.warn(t.Lookup(textSvcOwnNote, s.Unit))
+		m.info(t.Lookup(textSvcOwnNote, s.Unit))
 		return nil
 	}
 	if !serviceApplies(s, id) {
-		m.warn(t.Lookup(textSvcNotNow, s.Unit))
+		m.info(t.Lookup(textSvcNotNow, s.Unit))
 		return nil
 	}
 	v := serviceVerbs[id]

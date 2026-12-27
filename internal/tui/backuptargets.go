@@ -237,7 +237,7 @@ func (m *Model) backupTargetsAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 	name, target, ok := m.selectedBackupTarget()
 	switch {
 	case !ok:
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 	case id == actBackupCheck:
 		m.askBackupCheck(name, target)
 	case id == actBackupSnapshots:

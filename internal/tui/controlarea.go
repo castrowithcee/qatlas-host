@@ -112,7 +112,9 @@ func (s controlShell) Deliver(apply func()) tea.Msg      { return controlMsg{app
 func (s controlShell) ScrollNote(note string)            { s.m.scrollNote = note }
 func (s controlShell) Leave()                            { s.m.setZone(s.m.above()) }
 func (s controlShell) Warn(text string)                  { s.m.warn(text) }
-func (s controlShell) Note(text string)                  { s.m.say(kittui.MessageWarning, text) }
+func (s controlShell) Note(text string)                  { s.m.info(text) }
+func (s controlShell) WarnAbout(id, text string)         { s.m.warnAs(id, text) }
+func (s controlShell) Settle(id string)                  { s.m.msgs.Settle(id) }
 func (s controlShell) Fail(err error)                    { s.m.fail(err.Error()) }
 func (s controlShell) DropForm()                         { s.m.dropForm() }
 func (s controlShell) Problems(ps ...kittui.FormProblem) { s.m.set.form.problems(ps...) }

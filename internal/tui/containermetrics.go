@@ -124,9 +124,10 @@ func (m *Model) askMetrics(args []string, then func()) {
 			defer then()
 			var v map[string]any
 			if !r.decode(&v) {
-				m.fail(r.problem)
+				m.failAs("metrics", r.problem)
 				return nil
 			}
+			m.msgs.Settle("metrics")
 			m.done(t.Lookup(textMetricsSaved))
 			return m.readFreeSwitch()
 		}})

@@ -118,7 +118,7 @@ func deleteSteps(u hostadmin.User, del hostAsk) []hostAsk {
 // with running processes. handled is false where the plain question follows.
 func (m *Model) pickLock(u hostadmin.User) (handled bool, cmd tea.Cmd) {
 	if msg := m.selfGuard(u, textSelfLock, true); msg != "" {
-		m.warn(msg)
+		m.info(msg)
 		return true, nil
 	}
 	if len(m.userProcesses(u)) > 0 {

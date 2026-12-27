@@ -97,8 +97,14 @@ func (s shell) Warn(text string) {
 	s.m.say(kittui.MessageWarning, s.m.text.Lookup(kittui.TextWarning, text))
 }
 
+func (s shell) WarnAbout(id, text string) {
+	s.m.msgs.Report(s.m.now(), id, kittui.MessageWarning, s.m.text.Lookup(kittui.TextWarning, text))
+}
+
+func (s shell) Settle(id string) { s.m.msgs.Settle(id) }
+
 func (s shell) Note(text string) {
-	s.m.say(kittui.MessageWarning, text)
+	s.m.say(kittui.MessageStatus, text)
 }
 
 func (s shell) OpenForm(f *controlview.Form) {

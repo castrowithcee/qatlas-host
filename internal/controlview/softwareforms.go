@@ -79,7 +79,7 @@ func (m *View) openCtlRecipe() tea.Cmd {
 		choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(name), Label: dataLabel(label)})
 	}
 	if len(choices) == 0 {
-		m.Warn(t.Lookup(textCtlNoRecipes))
+		m.Note(t.Lookup(textCtlNoRecipes))
 		return nil
 	}
 	return m.openCtlForm(formCtlRecipe, textTitleCtlRecipe, lead, []kittui.FormField{

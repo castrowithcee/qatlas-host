@@ -6,6 +6,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // keyNote is the one-sentence explanation, English and German, of an own action of the key table. Standard
@@ -16,6 +17,7 @@ type keyNote struct {
 }
 
 var keyNotes = []keyNote{
+	{tuiparts.ActRemoveAll, "Removes every message.", "Entfernt alle Meldungen."},
 	{actUp, "Moves the selection up.", "Bewegt die Auswahl nach oben."},
 	{actDown, "Moves the selection down.", "Bewegt die Auswahl nach unten."},
 	{actLeft, "Moves to the previous tab or value.", "Wechselt zum vorigen Tab oder Wert."},

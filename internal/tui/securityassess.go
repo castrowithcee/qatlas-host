@@ -128,10 +128,11 @@ func (m *Model) reloadAssess() tea.Cmd {
 		done: func(r sudoRun) tea.Cmd {
 			var rep assess.Report
 			if r.decode(&rep) && !rep.CheckedAt.IsZero() {
+				m.msgs.Settle("read.assess")
 				m.sec.as.rep, m.sec.as.read = rep, true
 				m.fillAssess()
 			} else {
-				m.fail(r.problem)
+				m.failAs("read.assess", r.problem)
 			}
 			return nil
 		}})

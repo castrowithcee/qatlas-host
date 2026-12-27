@@ -59,9 +59,10 @@ func (msg stackRunsMsg) applyTo(m *Model) {
 		return
 	}
 	if msg.err != nil {
-		m.say(kittui.MessageError, m.errorText(msg.err))
+		m.msgs.Report(m.now(), "stackruns", kittui.MessageError, m.errorText(msg.err))
 		return
 	}
+	m.msgs.Settle("stackruns")
 	s.loaded, s.runs = true, msg.res.Runs
 	m.rebuildRuns()
 }

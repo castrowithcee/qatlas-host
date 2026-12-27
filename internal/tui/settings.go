@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
-
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -357,7 +356,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	if msg.gen != s.gen || !s.busy {
 		return nil
 	}
-	s.finish()
+	m.finishSetting(msg)
 	defer m.noteLabelWarning(s.add)
 	var decided *proposalDone
 	if d, ok := msg.res.(proposalDone); ok {
@@ -383,7 +382,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		if s.form != nil && s.form.kind == formProposalSecrets {
 			s.form = nil
 		}
-		m.fail(t.Lookup(textPropChanged))
+		m.failAs(msg.cause(), t.Lookup(textPropChanged))
 		m.applyProposal(res.msg)
 		return nil
 	case kindApplied:
@@ -431,7 +430,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.reloadNow())
 	case listChanged:
 		s.add = nil
-		m.fail(t.Lookup(textFolderListChanged, res.path))
+		m.failAs(msg.cause(), t.Lookup(textFolderListChanged, res.path))
 		return nil
 	case stateChanged:
 		s.add = nil
@@ -558,7 +557,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 	if msg.op == opStackSettingsRemove {
 		var remote *control.Error
 		if errors.As(msg.err, &remote) && remote.Code == control.CodeNoSettings {
-			m.warn(m.text.Lookup(textSettingsNone, msg.name))
+			m.info(m.text.Lookup(textSettingsNone, msg.name))
 			return nil
 		}
 	}
@@ -576,7 +575,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 		s.form.problem(text, m.text.Lookup(textFormRetry))
 		return nil
 	}
-	m.fail(text)
+	m.failAs(msg.cause(), text)
 	return nil
 }
 
@@ -599,7 +598,7 @@ func (m *Model) ask(title kittui.TextID, question, consequence string, details [
 // gives its lines for a width. Without yes it only tells, and its one answer closes it.
 func (m *Model) askSheet(title kittui.TextID, question, consequence string, body func(int) []string, answers []kittui.Answer, yes func() tea.Cmd) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Answers: answers, Default: actNo,
@@ -636,7 +635,7 @@ func (m *Model) tell(title kittui.TextID, text string, details []string) {
 func (m *Model) askCredentialDelete() tea.Cmd {
 	c, ok := m.selectedCredential()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.settingsCtx()
@@ -651,7 +650,7 @@ func (m *Model) askCredentialDelete() tea.Cmd {
 func (m *Model) askNotifyRemove() tea.Cmd {
 	c, ok := m.selectedChannel()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.settingsCtx()
@@ -666,7 +665,7 @@ func (m *Model) askNotifyRemove() tea.Cmd {
 func (m *Model) askNotifyTest() tea.Cmd {
 	c, ok := m.selectedChannel()
 	if !ok {
-		m.warn(m.text.Lookup(textChooseOne))
+		m.info(m.text.Lookup(textChooseOne))
 		return nil
 	}
 	ctx := m.settingsCtx()

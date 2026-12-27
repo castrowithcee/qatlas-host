@@ -21,7 +21,7 @@ func (m *View) openPreview(id kittui.ItemID) tea.Cmd {
 		return nil
 	}
 	if why := m.hostRefusal(h); why != "" {
-		m.Warn(why)
+		m.Note(why)
 		return nil
 	}
 	u.target, u.preview = h.Name, nil

@@ -138,6 +138,9 @@ func (m *model) openOverview() {
 			spec.Screen = append(spec.Screen, row)
 		}
 	}
+	if m.input() != kittui.InputText {
+		spec.Everywhere = append(spec.Everywhere, kittui.ActionInbox)
+	}
 	o, err := kittui.NewActionOverview(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.failed(err)
@@ -193,6 +196,7 @@ func (m *model) commands() []kittui.Command {
 		{textCmdRekey, actRekey, controlview.TextKeyRekey, open},
 		{textCmdPassphrase, actPassphrase, textKeyPassphrase, open},
 		{textCmdLock, kittui.ActionLock, kittui.TextKeyLock, open},
+		{textCmdMessages, kittui.ActionInbox, kittui.TextCommandInbox, kittui.Always},
 		{textCmdHelp, kittui.ActionHelp, kittui.TextKeyHelp, kittui.Always},
 		{textCmdQuit, kittui.ActionQuit, kittui.TextKeyQuit, kittui.Always},
 	} {
@@ -212,7 +216,7 @@ func (m *model) openCommandLine() {
 			m.openArea(c.Area)
 			return nil
 		}
-		if c.Action != kittui.ActionLock && c.Action != kittui.ActionHelp && c.Action != kittui.ActionQuit && c.Action != actHost {
+		if c.Action != kittui.ActionLock && c.Action != kittui.ActionHelp && c.Action != kittui.ActionInbox && c.Action != kittui.ActionQuit && c.Action != actHost {
 			m.openArea(areaControl)
 		}
 		return m.run(c.Action)

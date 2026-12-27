@@ -113,6 +113,7 @@ func TestHoldsFindsAStringInAnUnexportedFieldOfTheModel(t *testing.T) {
 		t.Fatal("the search does not see a string held by the model")
 	}
 	m.msgs.Drop()
+	m.msgs.Inbox.Clear()
 	if modelHolds(m, hookSecret) {
 		t.Fatal("the search finds a string that is not held")
 	}

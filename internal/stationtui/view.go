@@ -190,6 +190,9 @@ func (m *model) frameSpec() kittui.FrameSpec {
 		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
 		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.footerHints()), Position: m.position}
+	if mark, ok := m.msgs.Inbox.Mark(m.text); ok {
+		spec.Status = append(spec.Status, mark)
+	}
 	if m.busy != "" {
 		word := m.text.Lookup(m.busy)
 		spec.Status = append(spec.Status, kittui.StatusMark{Kind: kittui.StatusBusy, Text: word, Short: []string{word}})

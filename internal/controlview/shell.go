@@ -52,7 +52,9 @@ type Shell interface {
 	Leave()
 	Back(list *kittui.List, msg tea.KeyPressMsg)
 
-	// Fail, Warn and Note show a line below the view.
+	// Fail and Warn show a problem, Note an information. WarnAbout is Warn about the cause id, which Settle takes back.
+	WarnAbout(id, text string)
+	Settle(id string)
 	Fail(err error)
 	Warn(text string)
 	Note(text string)

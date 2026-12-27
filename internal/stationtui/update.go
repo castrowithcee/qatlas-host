@@ -60,9 +60,10 @@ func (m *model) askUpdate() {
 func (m *model) takeUpdated(err error) {
 	m.busy = ""
 	if err != nil {
-		m.say(kittui.MessageError, m.text.Lookup(kittui.TextError, m.text.Lookup(textUpdateFailed, err.Error())))
+		m.msgs.Report(m.now(), "update", kittui.MessageError, m.text.Lookup(kittui.TextError, m.text.Lookup(textUpdateFailed, err.Error())))
 		return
 	}
+	m.msgs.Settle("update")
 	m.latest = ""
 	m.say(kittui.MessageResult, m.text.Lookup(textUpdated))
 }

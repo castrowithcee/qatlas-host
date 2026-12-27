@@ -124,7 +124,7 @@ func (m *Model) openFolderChanges(v *fileView, commit bool) (tea.Cmd, bool) {
 	case !ok:
 		return nil, false
 	case !m.folderChanged(f):
-		m.warn(m.text.Lookup(textChangesFolderClean, f.Path))
+		m.info(m.text.Lookup(textChangesFolderClean, f.Path))
 		return nil, true
 	case stack != "":
 		return m.openChangesPage(&changesWant{engine: f.Engine, folder: f.Path, stack: stack, commit: commit}), true

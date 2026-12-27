@@ -44,10 +44,11 @@ func (m *Model) applyDiagnose(msg diagnoseMsg) {
 	m.diagnosing = false
 	switch {
 	case msg.err != nil:
-		m.warn(m.text.Lookup(textDiagFailed, msg.err.Error()))
+		m.warnAs("diagnose", m.text.Lookup(textDiagFailed, msg.err.Error()))
 	case msg.problems > 0:
-		m.warn(m.text.Lookup(textDiagPartial, msg.path, msg.problems))
+		m.warnAs("diagnose", m.text.Lookup(textDiagPartial, msg.path, msg.problems))
 	default:
+		m.msgs.Settle("diagnose")
 		m.done(m.text.Lookup(textDiagSaved, msg.path))
 	}
 }

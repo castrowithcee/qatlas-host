@@ -89,7 +89,7 @@ func (m *View) hostAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case !ok || !canPropose(h) || m.proposer() == nil:
 		return nil, true
 	case m.props.sending:
-		m.Warn(m.Text().Lookup(textActionBusy))
+		m.Note(m.Text().Lookup(textActionBusy))
 		return nil, true
 	}
 	switch id {
@@ -129,7 +129,7 @@ func (m *View) openCtlWithdraw() tea.Cmd {
 		choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(p.ID), Label: dataLabel(label)})
 	}
 	if len(choices) == 0 {
-		m.Warn(m.Text().Lookup(textCtlNoOpen))
+		m.Note(m.Text().Lookup(textCtlNoOpen))
 		return nil
 	}
 	return m.openCtlForm(formCtlWithdraw, textTitleCtlWithdraw, textLeadCtlWithdraw,

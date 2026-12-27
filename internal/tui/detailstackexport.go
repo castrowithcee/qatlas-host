@@ -66,7 +66,7 @@ func (m *Model) openStackExport() tea.Cmd {
 		return nil
 	}
 	if _, can := m.backend.(MoveCheckBackend); !can {
-		m.warn(m.text.Lookup(textExportNoService))
+		m.info(m.text.Lookup(textExportNoService))
 		return nil
 	}
 	suggest := stack + stackarchive.Suffix

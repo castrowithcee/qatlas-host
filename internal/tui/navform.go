@@ -4,9 +4,10 @@ import (
 	"slices"
 
 	tea "charm.land/bubbletea/v2"
-
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // navigations are the navigation forms the interface offers, in the order the field shows them.
@@ -31,7 +32,9 @@ func navForm(name string) kittui.NavForm {
 const actMenu = kittui.ActionMenu
 
 // navActions are the actions the navigation forms add to the key table.
-func navActions() []kittui.Action { return []kittui.Action{std(actMenu, kittui.TextKeyMenu)} }
+func navActions() []kittui.Action {
+	return []kittui.Action{std(actMenu, kittui.TextKeyMenu), kittui.InboxAction(kittui.LevelLetter, "!"), tuiparts.RemoveAllAction()}
+}
 
 func pathNavKeys() kittui.PathNavKeys {
 	return kittui.PathNavKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
@@ -266,7 +269,7 @@ func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 		}
 		return nil
 	}
-	return m.mouse(msg, res)
+	return m.overlayMouse(msg, res)
 }
 
 // usageBarClick reports whether res is a click on a value of the usage line while the screen takes clicks.

@@ -14,11 +14,11 @@
 │ APP_VERSION  example/app                                                     │
 │   1.4.2 -> 1.5.0  Update verfügbar                                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Container ───────────────────────╭─────────────────────────────────────────╮╮
-│ Keine Container dieses Stacks. Sei│ ⚠ Warnung: Der Stack demo-stack hat     ││
-╰───────────────────────────────────│   keine Einstellungen. Er ist schon nur │╯
-╭─ Changelog ───────────────────────│   Deploy. Es wurde nichts entfernt.     │╮
-│ APP_VERSION  1.4.2 -> 1.5.0       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
-│   Quelle example/app              ╰─────────────────────────────────────────╯│
+╭─ Container ───────────────────────────╭─────────────────────────────────────╮╮
+│ Keine Container dieses Stacks. Sein De│ ● Der Stack demo-stack hat keine    ││
+╰───────────────────────────────────────│   Einstellungen. Er ist schon nur   │╯
+╭─ Changelog ───────────────────────────│   Deploy. Es wurde nichts entfernt. │╮
+│ APP_VERSION  1.4.2 -> 1.5.0           │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
+│   Quelle example/app                  ╰─────────────────────────────────────╯│
 ────────────────────────────────────────────────────────────────────────────────
                                                                            16/69

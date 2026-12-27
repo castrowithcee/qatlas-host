@@ -60,7 +60,7 @@ func commandKind(id kittui.ActionID) kittui.CommandKind {
 // it. Elsewhere the reason names the area it belongs to, when there is one.
 func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(kittui.Context) (bool, string) {
 	return func(kittui.Context) (bool, string) {
-		if id == actDoctor || id == actSelfUpdate {
+		if id == actDoctor || id == actSelfUpdate || id == kittui.ActionInbox {
 			return true, ""
 		}
 		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) {
@@ -154,6 +154,10 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	}
 	if c.Area != "" {
 		return m.areaClick(c.Area)
+	}
+	if c.Action == kittui.ActionInbox {
+		m.openMessages()
+		return nil
 	}
 	if c.Action == actDoctor {
 		return m.openDoctor("")

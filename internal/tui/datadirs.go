@@ -120,12 +120,12 @@ func (m *Model) openDataDirForm() tea.Cmd {
 	}
 	finding, ok := m.dataDirFinding(stack)
 	if !ok {
-		m.warn(m.text.Lookup(textDataDirsNone))
+		m.info(m.text.Lookup(textDataDirsNone))
 		return nil
 	}
 	dir, ok := m.snap.stacks.StackDir(stack)
 	if !ok {
-		m.warn(m.text.Lookup(textDataDirsNoFolder))
+		m.info(m.text.Lookup(textDataDirsNoFolder))
 		return nil
 	}
 	f := m.newSettingsForm(formDataDirs, textTitleDataDirs, []kittui.FormField{
@@ -176,7 +176,7 @@ func (m *Model) submitDataDirs(f *settingsForm, ownerText, modeText string) tea.
 // the form gave. The command makes the directories and then starts a run of the stack, as the call as root does.
 func (m *Model) askDataDirsSudo(stack string, req datadir.Request, details []string) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	var gen int

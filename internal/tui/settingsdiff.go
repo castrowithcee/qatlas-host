@@ -113,7 +113,7 @@ func (m *Model) askSettingsChange(f *settingsForm, title kittui.TextID, question
 // askLines is ask with detail lines of their own style.
 func (m *Model) askLines(title kittui.TextID, question, consequence string, lines []kittui.DialogLine, destructive bool, yes func() tea.Cmd) {
 	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return
 	}
 	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: lines,

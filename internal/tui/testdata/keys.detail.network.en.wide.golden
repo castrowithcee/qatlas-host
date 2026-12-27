@@ -25,7 +25,7 @@
 │   services:       ║                                  stack.                                     ▐║                   │
 │     app:          ║   z          grant               Allows a user or a control station to run  ▐║                   │
 │       networks:   ║                                  an action on the stack.                    ▐║                   │
-│         - qhost-pr║   X          move check          Shows what moving the stack to another host▐║                   │
+│         - qhost-pr║   X          move check          Shows what moving the stack to another host▕║                   │
 ╰───────────────────║                                  takes along and what stops it. It only     ▕║───────────────────╯
 ╭─ Changelog ───────║                                  reads.                                     ▕║───────────────────╮
 │ APP_VERSION  1.4.2║   Q          export              Writes the stack into one new encrypted    ▕║                   │

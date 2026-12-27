@@ -121,7 +121,7 @@ func (m *Model) commitChosen() tea.Cmd {
 	}
 	groups := m.chosenChanges()
 	if len(groups) == 0 {
-		m.warn(m.text.Lookup(textChgNoneTicked))
+		m.info(m.text.Lookup(textChgNoneTicked))
 		return nil
 	}
 	m.askRollout(groups)

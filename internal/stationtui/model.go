@@ -409,6 +409,8 @@ func (m *model) run(action kittui.ActionID) tea.Cmd {
 		m.openOverview()
 	case kittui.ActionCommand:
 		m.openCommandLine()
+	case kittui.ActionInbox:
+		m.openMessages()
 	case kittui.ActionMenu:
 		m.openPath(m.pathnav.OpenOverview(m.frameSpec()))
 	case kittui.ActionSave:

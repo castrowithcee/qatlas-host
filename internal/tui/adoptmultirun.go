@@ -53,7 +53,7 @@ func multiMoveArgs(into string, dirs []string) []string {
 func (m *Model) askMultiMove() tea.Cmd {
 	rows := m.tickedRows()
 	if len(rows) == 0 {
-		m.warn(m.text.Lookup(textMultiNoneTicked))
+		m.info(m.text.Lookup(textMultiNoneTicked))
 		return nil
 	}
 	return m.withOver(m.adm.engine, len(rows), func(note string) tea.Cmd { m.askMultiRows(rows, note); return nil })

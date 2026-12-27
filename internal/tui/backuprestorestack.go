@@ -44,7 +44,7 @@ func (m *Model) openBackupRestoreStack() tea.Cmd {
 		if m.down != downNone {
 			cause = textBkrStackNoAnswer
 		}
-		m.warn(m.text.Lookup(cause))
+		m.info(m.text.Lookup(cause))
 		return nil
 	}
 	f := m.newSettingsForm(formBackupRestoreStack, textTitleBkRestoreStack,

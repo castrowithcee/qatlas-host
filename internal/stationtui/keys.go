@@ -44,6 +44,7 @@ func keyTable(host bool) []kittui.Action {
 	if host {
 		add(nil, tuiparts.Act(actHost, kittui.LevelLetter, textKeyHost, "H"))
 	}
+	add([]string{tuiparts.MessagesPage}, tuiparts.Std(kittui.ActionDelete, kittui.TextInboxRemove), tuiparts.RemoveAllAction())
 	add([]string{onControl}, slices.Concat(controlview.OwnKeys(), controlview.SharedKeys(), []kittui.Action{
 		tuiparts.Std(kittui.ActionNew, controlview.TextKeyPair), tuiparts.Std(kittui.ActionCopy, kittui.TextKeyCopy),
 		tuiparts.Act(actRekey, kittui.LevelLetter, controlview.TextKeyRekey, "K"),

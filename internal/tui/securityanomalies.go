@@ -195,9 +195,10 @@ func (m *Model) askKnown() tea.Cmd {
 		done: func(r sudoRun) tea.Cmd {
 			var res control.HostSecurityKnownResult
 			if !r.decode(&res) || res.Address == "" {
-				m.fail(r.problem)
+				m.failAs("known:"+a.Address, r.problem)
 				return nil
 			}
+			m.msgs.Settle("known:" + a.Address)
 			m.done(t.Lookup(textAnoMarked, kittui.Escape(res.Address)))
 			return m.readAnomalies()
 		}})

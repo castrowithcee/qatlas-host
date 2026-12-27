@@ -54,13 +54,13 @@ func (m *Model) openBackupAdopt() tea.Cmd {
 	t, r := m.text, &m.bk.reg
 	switch {
 	case !m.bk.read || !r.read:
-		m.warn(t.Lookup(textBkrReading))
+		m.info(t.Lookup(textBkrReading))
 		return nil
 	case len(r.foreign.Findings) == 0:
-		m.warn(t.Lookup(textBkfNone))
+		m.info(t.Lookup(textBkfNone))
 		return nil
 	case r.res.Enabled:
-		m.warn(t.Lookup(textBkfIsOn))
+		m.info(t.Lookup(textBkfIsOn))
 		return nil
 	case r.placeProblem != "":
 		m.warn(t.Lookup(textBkrNoPlaceWarn, r.placeProblem))

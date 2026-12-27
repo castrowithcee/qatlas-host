@@ -103,7 +103,7 @@ func (m *Model) removeStackKey() (tea.Cmd, bool) {
 	}
 	t := m.text
 	if rootlessEngine(engine) {
-		m.warn(t.Lookup(textStackRemoveRootless, stack, engine))
+		m.info(t.Lookup(textStackRemoveRootless, stack, engine))
 		return nil, true
 	}
 	if m.detailBusy() {

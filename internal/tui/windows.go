@@ -27,7 +27,7 @@ func (m *Model) openWindows() []any {
 	if lv := m.filteringLogView(); lv != nil {
 		parts = append(parts, lv)
 	}
-	if m.helpOpen {
+	if m.helpOpen && m.msgs.window == nil {
 		parts = append(parts, m.helpPart())
 	}
 	if m.navOpen() {
@@ -35,6 +35,12 @@ func (m *Model) openWindows() []any {
 	}
 	if m.doctorConfirming() {
 		parts = append(parts, m.dv.view)
+	}
+	if m.msgs.window != nil {
+		parts = append(parts, m.msgs.window)
+		if m.helpOpen {
+			parts = append(parts, m.helpPart())
+		}
 	}
 	if m.cmdline != nil {
 		parts = append(parts, m.cmdline)
@@ -64,7 +70,8 @@ func (m *Model) drawScreen(spec kittui.FrameSpec) (view string, targets []kittui
 func (m *Model) newWindows(parts []any) (*kittui.WindowStack, error) {
 	spec := kittui.WindowStackSpec{ForceQuit: actForceQuit, OnForceQuit: m.quit, Back: actBack}
 	if n := len(parts); n > 0 {
-		if _, dialog := parts[n-1].(*kittui.Dialog); dialog {
+		switch parts[n-1].(type) {
+		case *kittui.Dialog, *kittui.InboxView:
 			spec.Help, spec.Overview = actHelp, overviewKeys()
 			spec.NewHelp = func(...string) *kittui.Help { return nil }
 		}

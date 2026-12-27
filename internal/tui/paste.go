@@ -12,6 +12,7 @@ func (m *Model) paste(msg tea.PasteMsg) tea.Cmd {
 		m.cmdline.Paste(text)
 	case m.helpOpen:
 		m.helpPart().Paste(text)
+	case m.msgs.window != nil:
 	case m.doctorShown():
 		m.dv.view.Paste(text)
 	case m.modal != nil:

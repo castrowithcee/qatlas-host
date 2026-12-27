@@ -100,8 +100,11 @@ func (m *Model) applyPreview(msg previewMsg) tea.Cmd {
 	if needsRoot(msg.err) {
 		// An older service reads the changelog for root only, and so does the update behind it: say so at once.
 		m.modal = nil
-		m.warn(m.serviceText(msg.err))
+		m.warnAs("changelog:"+msg.stack, m.serviceText(msg.err))
 		return nil
+	}
+	if msg.err == nil {
+		m.msgs.Settle("changelog:" + msg.stack)
 	}
 	offered := md.offersYes()
 	e.res, e.err, e.done = msg.res, msg.err, true

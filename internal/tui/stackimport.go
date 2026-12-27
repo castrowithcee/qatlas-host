@@ -59,7 +59,7 @@ type importPreviewMsg struct {
 // openStackImport opens the form of the import; it works on a page without a stack folder too.
 func (m *Model) openStackImport() tea.Cmd {
 	if _, ok := m.backend.(StackImportBackend); !ok {
-		m.warn(m.text.Lookup(textImportNoBackend))
+		m.info(m.text.Lookup(textImportNoBackend))
 		return nil
 	}
 	fields := []kittui.FormField{

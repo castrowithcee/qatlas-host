@@ -109,7 +109,7 @@ func (m *Model) limitsAction(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	l, ok := m.limitsOf(m.windowTarget())
 	if !ok {
-		m.warn(m.text.Lookup(textLimitsNotRead))
+		m.info(m.text.Lookup(textLimitsNotRead))
 		return nil, true
 	}
 	return m.openLimitsForm(l.engine, l.res), true

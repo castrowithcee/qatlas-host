@@ -167,7 +167,7 @@ func (m *Model) targets() (names, engines []string) {
 // beginAction asks for the confirmation of an action. Nothing reaches the service before the answer.
 func (m *Model) beginAction(kind actionKind) tea.Cmd {
 	if m.busy() {
-		m.warn(m.text.Lookup(textActionBusy))
+		m.info(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	if !m.loaded {
@@ -178,7 +178,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		p.engines = m.engines()
 	} else {
 		if p.stacks, p.engines = m.targets(); len(p.stacks) == 0 {
-			m.warn(m.text.Lookup(textActionNoStack))
+			m.info(m.text.Lookup(textActionNoStack))
 			return nil
 		}
 	}
@@ -187,7 +187,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		// refuses the whole action rather than leaving a ticked stack out unseen.
 		for i, name := range p.stacks {
 			if !m.resumable(p.engineAt(i), name) {
-				m.warn(m.text.Lookup(textActionNotResumable, name))
+				m.info(m.text.Lookup(textActionNotResumable, name))
 				return nil
 			}
 		}
@@ -200,7 +200,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		}
 		for i, name := range p.stacks {
 			if stopped[stackRef{p.engineAt(i), name}] {
-				m.warn(m.text.Lookup(textActionStopped, name))
+				m.info(m.text.Lookup(textActionStopped, name))
 				return nil
 			}
 		}

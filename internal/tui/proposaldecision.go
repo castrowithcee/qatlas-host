@@ -250,11 +250,11 @@ func (m *Model) hostDecisionHints(info control.ProposalInfo) []kittui.Hint {
 // askHostApprove reads the proposal info again and goes on to its approval.
 func (m *Model) askHostApprove(info control.ProposalInfo) tea.Cmd {
 	if info.State != control.ProposalOpen {
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 		return nil
 	}
 	if info.Kind == control.ProposalKindCommand && !m.free.enabled {
-		m.warn(m.text.Lookup(textFreeSwitchOff))
+		m.info(m.text.Lookup(textFreeSwitchOff))
 		return nil
 	}
 	return m.readHostProposal(info.ID, true)
@@ -263,7 +263,7 @@ func (m *Model) askHostApprove(info control.ProposalInfo) tea.Cmd {
 // askHostReject asks to reject the proposal info of the host.
 func (m *Model) askHostReject(info control.ProposalInfo) tea.Cmd {
 	if info.State != control.ProposalOpen {
-		m.warn(m.text.Lookup(textPropNotOpen))
+		m.info(m.text.Lookup(textPropNotOpen))
 		return nil
 	}
 	t, id := m.text, info.ID
