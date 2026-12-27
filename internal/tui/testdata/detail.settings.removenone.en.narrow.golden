@@ -20,5 +20,5 @@
 ╭─ Changelog ──────────────────────│ ● The stack demo-stack has no settings.  │▕
 │ APP_VERSION  1.4.2 -> 1.5.0      │   It is already deploy only. Nothing was │▕
 │   source example/app             │   removed.                               │▕
-│   1.5.0  Spring release  2026-10-│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+│   ▾ 1.5.0  Spring release  2026-1│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
 │     Adds a dark theme.           ╰──────────────────────────────────────────╯▕

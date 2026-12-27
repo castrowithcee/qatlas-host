@@ -21,21 +21,20 @@
 ╭─ Changelog ─────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▐
 │   Quelle example/app                                │▐
-│   1.5.0  Spring release  2026-10-29                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29               │▐
 │     Adds a dark theme.                              │▐
 │                                                     │▐
 │ ╔═ Webhook anlegen ════════════════════════════ × ═╗│▐
 │ ║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║│▐
 │ ║                                                  ║│▐
 │ ║ Es entsteht eine geheime Adresse. Sie wird       ║│▐
-│ ║ danach einmal gezeigt und ist nicht wieder       ║│▐
-╰─║ lesbar.                                          ║╯▐
-╭─║ $ sudo qhost hook add --output json --           ║╮▐
+╰─║ danach einmal gezeigt und ist nicht wieder       ║╯▐
+╭─║ lesbar.                                          ║╮▐
+│ ║ $ sudo qhost hook add --output json --           ║│▐
 │ ║   demo-stack                                     ║│▐
-│ ║                                                  ║│▐
-╰─║                  > abbrechen <  [ ja, mit sudo ] ║╯▐
-╭─╚══════════════════════════════════════════════════╝╮▐
-│ Kein Webhook für diesen Stack. h legt einen an.     │▐
+╰─║                                                  ║╯▐
+╭─║                  > abbrechen <  [ ja, mit sudo ] ║╮▐
+│ ╚══════════════════════════════════════════════════╝│▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Freigaben ─────────────────────────────────────────╮▐
 │ Eine Freigabe gilt für den Benutzer und für jeden   │▐
@@ -50,8 +49,8 @@
 │   10-23 03:10  11.0 MiB                             │▐
 │ 20261016T031000Z-89abcdef                           │▐
 │   0 B  unvollständig                                │▐
-╰─────────────────────────────────────────────────────╯▕
-╭─ Letzte Läufe ──────────────────────────────────────╮▕
+╰─────────────────────────────────────────────────────╯▐
+╭─ Letzte Läufe ──────────────────────────────────────╮▐
 │ erfolgreich  10-30 14:02  update  48s               │▕
 │   20261030T140200Z-0000000c                         │▕
 │ fehlgeschlagen  10-29 02:00  poll  850ms            │▕
@@ -62,3 +61,4 @@
 │ Deploy  geht                                        │▕
 │   Compose starts the stack from compose.yaml        │▕
 │ Update  geht, automatisch                           │▕
+│   the maintenance window updates APP_VERSION by     │▕

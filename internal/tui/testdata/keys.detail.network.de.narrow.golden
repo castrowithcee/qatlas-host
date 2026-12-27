@@ -14,7 +14,7 @@
 │ ║              seinem letzten Update zurück.      ▐║│▐
 │ ║   s          Einstellungen ent…                 ▐║│▐
 ╰─║              Entfernt alle Einstellungen des    ▐║╯▐
-╭─║              Stacks, nach Rückfrage.            ▐║╮▐
+╭─║              Stacks, nach Rückfrage.            ▕║╮▐
 │ ║   G          Registries prüfen                  ▕║│▐
 │ ║              Sucht in den Registries nach       ▕║│▐
 ╰─║              neueren Images des Stacks.         ▕║╯▐
@@ -39,9 +39,9 @@
 │ ║              Löscht den gewählten Eintrag nach  ▕║│▕
 │ ║              einer Rückfrage.                   ▕║│▕
 │ ║   o          Backup einspielen                  ▕║│▕
-│ ║              Stellt die Daten einer Sicherung   ▕║│▕
-╰─║              des Stacks wieder her.             ▕║╯▕
-╭─║   z          freigeben                          ▕║╮▕
+╰─║              Stellt die Daten einer Sicherung   ▕║╯▕
+╭─║              des Stacks wieder her.             ▕║╮▕
+│ ║   z          freigeben                          ▕║│▕
 │ ║                                                  ║│▕
-│ ║ enter ausführen  / Suchen  esc/k Schließen       ║│▕
-╰─╚══════════════════════════════════════════════════╝╯▕
+╰─║ enter ausführen  / Suchen  esc/k Schließen       ║╯▕
+╭─╚══════════════════════════════════════════════════╝╮▕

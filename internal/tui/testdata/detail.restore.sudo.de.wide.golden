@@ -20,13 +20,12 @@
 ╭─ Changelog ───────────────║ gestartet. Das lässt sich nicht rückgängig machen.           ║──────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.║ 10-23 03:10                                                  ║                          │▐
 │   Quelle example/app      ║ 11.0 MiB                                                     ║                          │▐
-│   1.5.0  Spring release  2║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▐
+│   ▾ 1.5.0  Spring release ║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▐
 │     Adds a dark theme.    ║   demo-stack 20261023T031000Z-4567cdef                       ║                          │▐
 │                           ║                                                              ║                          │▕
 │     - faster start        ║                              > abbrechen <  [!ja, mit sudo ] ║                          │▕
 │     - fixes the upload lim╚══════════════════════════════════════════════════════════════╝                          │▕
-│   1.4.3  2026-10-20                                                                                                 │▕
-│     Fixes a crash on empty input.                                                                                   │▕
+│   ▸ 1.4.3  2026-10-20                                                                                               │▕
 │   mehr unter https://example.invalid/app/releases                                                                   │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
 ╭─ Geheimnisse ───────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
@@ -38,3 +37,4 @@
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
 ╭─ Freigaben ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                         │▕
+│ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                                                   │▕

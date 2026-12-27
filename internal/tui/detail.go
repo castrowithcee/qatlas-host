@@ -20,8 +20,6 @@ import (
 const (
 	// detailRuns is how many of the last runs of a stack the detail shows.
 	detailRuns = 5
-	// changelogBodyLines is how many lines of one release note are shown.
-	changelogBodyLines = 30
 	// detailIndent is the indent of a section's content, and detailMargin that of a heading.
 	detailMargin = 2
 	detailIndent = 4
@@ -58,6 +56,14 @@ type detailState struct {
 	// tab is the page shown, read whether its form page has read its settings.
 	tab  detailTab
 	read bool
+	// folds is what the person folded in the release notes, by version; it outlives the stack shown.
+	folds map[string]*kittui.Collapsible
+	// notes are the title lines of the versions in the last drawing, height that of its view. noteCursor is the
+	// marked one, and noteShow brings it into sight with the next drawing.
+	notes      []noteRef
+	height     int
+	noteCursor string
+	noteShow   bool
 }
 
 type changelogMsg struct {
@@ -76,7 +82,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 	}
 	d := &m.detail
 	if d.stack != r.name || d.engine != r.engine {
-		*d = detailState{stack: r.name, engine: r.engine, gen: d.gen + 1}
+		*d = detailState{stack: r.name, engine: r.engine, gen: d.gen + 1, folds: d.folds}
 	} else if !force {
 		return nil
 	}
@@ -115,12 +121,21 @@ func (m *Model) detailView(width, height int) string {
 	d := &m.detail
 	area := m.scrollArea(&d.scroll)
 	var lines []string
+	d.notes, d.height = nil, height
 	if m.formTab() {
 		lines = m.detailTabLines(area.ContentWidth(width))
 	} else {
 		lines = m.detailLines(r, area.ContentWidth(width))
 	}
-	return m.scrollPart(area, lines, nil, width, height, 0)
+	if d.noteShow {
+		d.noteShow = false
+		if i := slices.IndexFunc(d.notes, func(n noteRef) bool { return n.id == d.noteCursor }); i >= 0 {
+			area.Show(d.notes[i].line)
+		}
+	}
+	view := m.scrollPart(area, lines, m.noteTargets(), width, height, 0)
+	m.parts[len(m.parts)-1].click = m.noteClick
+	return view
 }
 
 // line is text in a style at an indent, cut to the width.
@@ -154,7 +169,12 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	lines = append(lines, m.stoppedOutsideSection(r, width)...)
 	lines = append(lines, m.findingSections(r, width)...)
 	section := func(key kittui.TextID, build func(width int) []string) {
+		first, base := len(m.detail.notes), len(lines)
 		lines = append(lines, m.framed(m.text.Lookup(key), "", width, 0, build)...)
+		// The versions of the section count from its first line, below the border of its panel.
+		for i := first; i < len(m.detail.notes); i++ {
+			m.detail.notes[i].line += base + 1
+		}
 	}
 	section(textDetailVersions, func(w int) []string { return m.versionAndSourceLines(r, w) })
 	if images := m.fingerprintsOf(r.engine, r.name); len(images) > 0 {
@@ -403,11 +423,11 @@ func (m *Model) changelogLines(width int) []string {
 	if note, ready := m.partNote(d.cl, width); !ready {
 		return note
 	}
-	return m.changelogItemLines(d.changelog, width)
+	return m.changelogItemLines(d.changelog, width, m.foldRelease("changelog"))
 }
 
 // changelogItemLines is the release notes of one stack's changelog result.
-func (m *Model) changelogItemLines(res control.ChangelogResult, width int) []string {
+func (m *Model) changelogItemLines(res control.ChangelogResult, width int, release releaseBlock) []string {
 	t := m.text
 	hint := func(text string) []string { return m.wrapped(detailIndent, kittui.StyleHint, text, width) }
 	switch {
@@ -432,9 +452,10 @@ func (m *Model) changelogItemLines(res control.ChangelogResult, width int) []str
 			}
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, reason, width)...)
 		}
-		for _, rel := range it.Releases {
-			out = append(out, m.line(detailIndent+2, kittui.StyleActive, m.releaseHead(rel), width))
-			out = append(out, m.bodyLines(rel.Body, detailIndent+4, width)...)
+		for i, rel := range it.Releases {
+			out = append(out, release(len(out), it.Variable, i, rel, width, func(indent, width int) []string {
+				return m.bodyLines(rel.Body, indent, width)
+			})...)
 		}
 		if it.Omitted > 0 {
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textChangelogOmitted, it.Omitted), width)...)
@@ -446,18 +467,13 @@ func (m *Model) changelogItemLines(res control.ChangelogResult, width int) []str
 	return out
 }
 
-// bodyLines is the text of a release note, at most changelogBodyLines lines of it.
+// bodyLines is the text of a release note.
 func (m *Model) bodyLines(body string, indent, width int) []string {
 	body = strings.TrimSpace(body)
 	if body == "" {
 		return nil
 	}
-	lines := m.wrapped(indent, kittui.StyleText, body, width)
-	if len(lines) > changelogBodyLines {
-		more := len(lines) - changelogBodyLines
-		lines = append(lines[:changelogBodyLines], m.line(indent, kittui.StyleHint, m.text.Lookup(textChangelogMore, more), width))
-	}
-	return lines
+	return m.wrapped(indent, kittui.StyleText, body, width)
 }
 
 func (m *Model) secretLines(width int) []string {

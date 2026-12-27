@@ -20,13 +20,13 @@
 ╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
 │   source example/app                                                                                                │▐
-│   1.5.0  Spring release                                                                                             │▐
+│   ▾ 1.5.0  Spring release                                                                                           │▐
 │     Adds a dark theme.                                                                                              │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
 ╭─ Major ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
 │ APP_VERSION  1.5.0 -> 2.0.0                                                                                         │▕
 │   source example/app                                                                                                │▕
-│   2.0.0  Big release                                                                                                │▕
+│   ▾ 2.0.0  Big release                                                                                              │▕
 │     more at https://example.invalid/app/releases/2.0.0                                                              │▕
 │     From the release notes, written by the project and not checked by Qatlas Host:                                  │▕
 │       excerpt only, read the full notes                                                                             │▕

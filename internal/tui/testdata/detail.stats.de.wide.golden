@@ -4,11 +4,11 @@
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Log • update • zurück auf Stand davor • Einstellungen entfernen • Registries prüfen • Zurück          Aktionen • Hilfe 
+│     Adds a dark theme.                                                                                              │▕
 │                                                                                                                     │▕
 │     - faster start                                                                                                  │▕
 │     - fixes the upload limit                                                                                        │▕
-│   1.4.3  2026-10-20                                                                                                 │▕
-│     Fixes a crash on empty input.                                                                                   │▕
+│ > ▸ 1.4.3  2026-10-20                                                                                               │▕
 │   mehr unter https://example.invalid/app/releases                                                                   │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
 ╭─ Geheimnisse ───────────────────────────────────────────────────────────────────────────────────────────────────────╮▕

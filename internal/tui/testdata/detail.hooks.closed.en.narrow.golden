@@ -21,13 +21,12 @@
 ╭─ Changelog ─────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▐
 │   source example/app                                │▐
-│   1.5.0  Spring release  2026-10-29                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29               │▐
 │     Adds a dark theme.                              │▐
 │                                                     │▐
 │     - faster start                                  │▐
 │     - fixes the upload limit                        │▐
-│   1.4.3  2026-10-20                                 │▐
-│     Fixes a crash on empty input.                   │▐
+│   ▸ 1.4.3  2026-10-20                               │▐
 │   more at https://example.invalid/app/releases      │▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Secrets ───────────────────────────────────────────╮▐
@@ -51,7 +50,7 @@
 │   0 B  incomplete                                   │▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Last runs ─────────────────────────────────────────╮▐
-│ succeeded  10-30 14:02  update  48s                 │▕
+│ succeeded  10-30 14:02  update  48s                 │▐
 │   20261030T140200Z-0000000c                         │▕
 │ failed  10-29 02:00  poll  850ms                    │▕
 │   20261029T020000Z-00000010                         │▕
@@ -62,3 +61,4 @@
 │   Compose starts the stack from compose.yaml        │▕
 │ Update  works, automatic                            │▕
 │   the maintenance window updates APP_VERSION by     │▕
+│   itself                                            │▕

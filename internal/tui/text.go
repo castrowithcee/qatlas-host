@@ -130,7 +130,6 @@ const (
 	textChangelogSource  kittui.TextID = "changelog.source"
 	textChangelogLink    kittui.TextID = "changelog.link"
 	textChangelogOmitted kittui.TextID = "changelog.omitted"
-	textChangelogMore    kittui.TextID = "changelog.more"
 	textBackupsNone      kittui.TextID = "backups.none"
 	textBackupIncomplete kittui.TextID = "backups.incomplete"
 	textKeyTick                        = tuiparts.TextKeyTick
@@ -477,7 +476,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textChangelogSource:  "source %s",
 			textChangelogLink:    "more at %s",
 			textChangelogOmitted: "%d more releases left out",
-			textChangelogMore:    "… %d more lines",
 			textBackupsNone:      "No backups.",
 			textBackupIncomplete: "incomplete",
 
@@ -666,7 +664,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textChangelogSource:  "Quelle %s",
 			textChangelogLink:    "mehr unter %s",
 			textChangelogOmitted: "%d weitere Releases ausgelassen",
-			textChangelogMore:    "… %d weitere Zeilen",
 			textBackupsNone:      "Keine Backups.",
 			textBackupIncomplete: "unvollständig",
 

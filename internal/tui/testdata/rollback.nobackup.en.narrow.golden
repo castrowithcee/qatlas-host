@@ -8,7 +8,7 @@
   ║ The stack is pinned afterwards, so no update or  ║ ▐
   ║ window moves it on. Choose what happens to its   ║ ▐
   ║ data.                                            ║ ▐
-  ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║ ▕
+  ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║ ▐
   ║ DB_VERSION: 16.2 -> 16.1                         ║ ▕
 ╭─║ With data: Everything written since this update  ║╮▕
 │ ║ is lost.                                         ║│▕
@@ -21,4 +21,4 @@
 ╭─╚══════════════════════════════════════════════════╝╮▕
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▕
 │   source example/app                                │▕
-│   1.5.0  Spring release  2026-10-29                 │▕
+│   ▾ 1.5.0  Spring release  2026-10-29               │▕

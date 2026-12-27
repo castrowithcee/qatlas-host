@@ -116,6 +116,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 		return m.openMoveCheck
 	case actStatsPeriod:
 		return m.openNextStatsPeriod
+	case actEnter, actNotesCollapse, actNotesExpand:
+		return m.noteOpener(id)
 	}
 	return nil
 }

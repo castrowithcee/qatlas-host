@@ -467,7 +467,7 @@ func (m *Model) finish() tea.Cmd {
 	if r.plan.kind != kindCheckAll {
 		m.setTickedStacks(again)
 	}
-	m.detail = detailState{gen: m.detail.gen + 1}
+	m.detail = detailState{gen: m.detail.gen + 1, folds: m.detail.folds}
 	if r.plan.kind == kindUpdate {
 		// The result of an update stands in its progress view.
 		m.endProgress(r)

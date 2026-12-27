@@ -8,7 +8,7 @@
                                                        ▐
   mode      automatic                                  ▐
   state     deployed                                   ▐
-  findings  1 warning                                  ▕
+  findings  1 warning                                  ▐
                                                        ▕
 ╭─ Image versions ────────────────────────────────────╮▕
 │ APP_VERSION  example/app                            │▕
@@ -21,4 +21,4 @@
 ╭─ Changelog ──│ ✓ Backup 20261023T031000Z-4567cdef   │▕
 │ APP_VERSION  │   restored for the stack demo-stack. │▕
 │   source exam│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-│   1.5.0  Spri╰──────────────────────────────────────╯▕
+│   ▾ 1.5.0  Sp╰──────────────────────────────────────╯▕
