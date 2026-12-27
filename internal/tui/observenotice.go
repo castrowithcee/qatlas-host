@@ -46,6 +46,9 @@ func (m *Model) withObserve(consequence, action string, stacks, engines []string
 // planConsequence is the consequence of a plan's question with the observation warning of its action.
 func (m *Model) planConsequence(p plan) string {
 	c := m.text.Lookup(kindTexts[p.kind].consequence)
+	if p.recreate {
+		c = m.text.Lookup(textWhatStartRecreate)
+	}
 	if action, ok := planObserveActions[p.kind]; ok {
 		engines := make([]string, len(p.stacks))
 		for i := range p.stacks {
