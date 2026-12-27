@@ -43,3 +43,24 @@ func TestHostSecurityKnownSendsTheAddressAndNeedsRoot(t *testing.T) {
 		t.Fatalf("code %d, sent %+v, stdout %q, stderr %q", code, got, stdout, stderr)
 	}
 }
+
+func TestHostSecurityShowListsSuspicionsFirstAndClearSendsTheReason(t *testing.T) {
+	useHostFixture(t, 0)
+	var got control.HostSecurityClearArgs
+	startFakeService(t, fakeHandlers{})
+	startFakeHostService(t, fakeHandlers{control.HostSecurityCommand: func(json.RawMessage) any {
+		return control.HostSecurityResult{Suspicions: []control.HostSuspicion{{ID: 3, User: "demo", Address: "192.0.2.7", Reason: "a ban by fail2ban in the 24 hours before"}},
+			Anomalies: []control.HostAnomaly{{ID: 9, Kind: "port-opened"}}}
+	}, control.HostSecurityClearCommand: func(raw json.RawMessage) any {
+		_ = json.Unmarshal(raw, &got)
+		return control.HostSecurityClearResult{ID: got.ID}
+	}})
+	_, stdout, _ := run(t, "host", "security", "show", "--output", "json")
+	if rows := rowsOf(t, stdout); len(rows) != 2 || rows[0]["kind"] != "break-in-suspicion" || rows[0]["detail"] != "a ban by fail2ban in the 24 hours before" {
+		t.Fatalf("rows = %v", rows)
+	}
+	code, _, stderr := run(t, "host", "security", "clear", "3", "was me")
+	if code != 0 || got.ID != 3 || got.Reason != "was me" {
+		t.Fatalf("code %d, sent %+v, stderr %q", code, got, stderr)
+	}
+}

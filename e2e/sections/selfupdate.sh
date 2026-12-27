@@ -651,6 +651,12 @@ sw_event_listed() {
 			'[.[] | select(.kind == "login-new-origin" and .user == $u and .address == $a and .known == $k)] | length == 1' >/dev/null
 }
 
+# bi_suspected succeeds when host security show lists an open suspicion of a break-in of the user $1 from the address $2.
+bi_suspected() {
+	as_admin 'qhost --output json host security show' |
+		jq -e --arg u "$1" --arg a "$2" '[.[] | select(.kind == "break-in-suspicion" and .user == $u and .address == $a)] | length == 1' >/dev/null
+}
+
 # scenario_security_watch proves the security watch of the host service after the update. The watch looks once a
 # minute, and its first look only learns the logins there are, so a login that falls into that look raises nothing:
 # each try logs in from another address of the loopback range, bound with -b since the kernel would pick 127.0.0.1 as
@@ -714,6 +720,27 @@ scenario_security_watch() {
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true
+
+	step 'failed logins and then a successful one from the same address are exactly one suspicion of a break-in'
+	bi_addr=127.0.0.20
+	bi_ssh="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -b $bi_addr -i /home/$admin/.ssh/id_ed25519"
+	# A newer sshd refuses an address that fails too fast before it logs the failure; its penalty of 5 s expires in between.
+	bi_pause=0
+	if docker exec "$host" sshd -T 2>/dev/null | grep -q '^persourcepenalties.*authfail'; then bi_pause=6; fi
+	for _ in $(seq 1 10); do
+		sleep "$bi_pause"
+		# sshd logs a key refused for an account that does not exist as a failed login.
+		if as_admin "$bi_ssh e2e-nobody@$bi_addr true 2>/dev/null"; then fail 'the login of an account that does not exist succeeded'; fi
+	done
+	as_admin "$bi_ssh $sw_user@$bi_addr true" || fail "the SSH login of $sw_user from $bi_addr failed"
+	wait_for "the suspicion of a break-in from $bi_addr" 150 bi_suspected "$sw_user" "$bi_addr"
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e --arg a "$bi_addr" '[.[] | select(.kind == "break-in-suspicion" and .address == $a)] | length == 1' >/dev/null ||
+		fail "the login from $bi_addr is not one suspicion: $out"
+	bi_id=$(printf '%s' "$out" | jq -r --arg a "$bi_addr" '.[] | select(.kind == "break-in-suspicion" and .address == $a) | .id')
+	if as_admin "qhost host security clear $bi_id 'e2e test' 2>&1"; then fail 'host security clear worked without sudo'; fi
+	as_admin "sudo qhost host security clear $bi_id 'e2e test'" || fail 'host security clear failed'
+	if bi_suspected "$sw_user" "$bi_addr"; then fail 'the suspicion is still listed after it was cleared'; fi
 	docker exec "$host" userdel -r "$sw_user" >/dev/null 2>&1 || true
 	log "scenario: the watch reported the login of $sw_user from $sw_addr (try $sw_try), the page listed it and marked its origin as known through sudo"
 }
