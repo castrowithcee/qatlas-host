@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // areaSecurity holds what protects the host from the outside: the assessment, SSH (how people may log in, and the
@@ -52,6 +53,8 @@ type securityState struct {
 	fwSec kittui.NavSectionID
 	port  sshPortState
 	setup setupState
+	// sshScroll scrolls the page SSH.
+	sshScroll *kittui.ScrollArea
 }
 
 // securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
@@ -158,7 +161,7 @@ func (m *Model) sshHardenable() bool {
 	return m.sec.page == secSSH && !(m.sec.read && m.sec.eff.Hardened())
 }
 
-// securityView draws the SSH settings and what the button does.
+// securityView draws the page shown.
 func (m *Model) securityView(width, height int) string {
 	switch m.sec.page {
 	case secAssess:
@@ -170,6 +173,22 @@ func (m *Model) securityView(width, height int) string {
 	case secSetup:
 		return m.fsView(width, height)
 	}
+	return m.cardsText(&m.sec.sshScroll, m.sshCards(), width, height, m.sshLines)
+}
+
+// sshCards are the cards of the page SSH: the settings are not read, and the steps of a change that wait.
+func (m *Model) sshCards() []tuiparts.Card {
+	switch s := m.sec; {
+	case s.read:
+		return append(m.sshPortCards(), m.sshVPNCards()...)
+	case m.euid() != 0 && !s.reading:
+		return []tuiparts.Card{{ID: "ssh.unread", Kind: kittui.NoticeInfo, Title: m.text.Lookup(textCardSSHRead), Text: m.text.Lookup(textCardSSHReadDo), Button: reloadButton()}}
+	}
+	return nil
+}
+
+// sshLines are the settings of SSH, what the hardening does, the port and who reaches SSH.
+func (m *Model) sshLines(width int) []string {
 	t, s := m.text, m.sec
 	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
 	switch {
@@ -200,14 +219,10 @@ func (m *Model) securityView(width, height int) string {
 		return out
 	})
 	explain := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecExplain, sshRevertAfter), width)
-	if m.euid() != 0 && !s.read && !s.reading {
-		explain = append(explain, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecNeedRoot), width)...)
-	}
 	if s.read {
 		lines = append(append(lines, ""), m.sshPageLines(width)...)
 	}
-	lines = append(append(lines, ""), explain...)
-	return strings.Join(lines[:min(len(lines), height)], "\n")
+	return append(append(lines, ""), explain...)
 }
 
 // securityHints are the keys of the area: the hardening, while it is offered.
@@ -240,10 +255,11 @@ func (m *Model) securityFooter(common []kittui.Hint) []kittui.Hint {
 	if m.bansShown() {
 		return m.bansFooter(common)
 	}
-	if m.firewallShown() {
-		return append(append(m.firewallHints(), common...), scrollHints()...)
+	hints := append(m.securityHints(), common...)
+	if m.sec.page != secAssess {
+		hints = append(hints, scrollHints()...)
 	}
-	return append(m.securityHints(), common...)
+	return hints
 }
 
 func (m *Model) securityButtons() []kittui.Hint {

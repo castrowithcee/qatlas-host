@@ -8,7 +8,7 @@ screens: [security/assess]
 
 Lists what needs attention on the host to keep it safe, most urgent first, and gives a score that sums it up. The score never stands alone: it is the number above the list, and what counts is the list.
 
-The first panel shows the score (100 means nothing is open), how many findings are open as critical, important and notes, when the checks ran and whether root was there, and which checks could not say anything. Critical findings weigh most in the score, so a pile of notes cannot hide a critical one. A check that needs root and ran without it says so and adds nothing to the score. Below it the list has one group per urgency, then the accepted findings. The marked finding is explained under the list: one sentence on why it matters and, where qhost can fix it, what the fix runs.
+The first panel shows the score (100 means nothing is open), how many findings are open as critical, important and notes, when the checks ran and whether root was there. A card above it names the checks that have no full result. Critical findings weigh most in the score, so a pile of notes cannot hide a critical one. A check that needs root and ran without it says so and adds nothing to the score. Below it the list has one group per urgency, then the accepted findings. The marked finding is explained under the list: one sentence on why it matters and, where qhost can fix it, what the fix runs.
 
 The checks cover SSH (login with a password or as root), the firewall (on, blocking everything that is not opened), ports without a reason, container ports that Docker opens around the firewall, security updates and a needed restart, automatic updates, a tool that bans attackers, users with administrator rights and sudo without a password.
 

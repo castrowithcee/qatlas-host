@@ -3,20 +3,20 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Liste auffrischen • alle einspielen • Sicherheit einspielen • Neustart-Pakete • Zurück                Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Der Host braucht einen Neustart.                                                                               │
+│     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter. Drücke p, um zu sehen,      │
+│     welche Pakete das sind.                                                                                          │
+│     [ Host neu starten (B) ]                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Automatische Updates sind nicht eingerichtet.                                                                         
   Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
-  Neustart nötig für 1 Paket.                                                                                           
                                                                                                                         
   PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
   ──────────────────────────────────────────────────────────────────────────                                            
 > libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                                                       
   demo-tools   2.0-1        2.1-1      Update                                                                           
   demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

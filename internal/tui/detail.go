@@ -58,12 +58,8 @@ type detailState struct {
 	read bool
 	// folds is what the person folded in the release notes, by version; it outlives the stack shown.
 	folds map[string]*kittui.Collapsible
-	// notes are the title lines of the versions in the last drawing, height that of its view. noteCursor is the
-	// marked one, and noteShow brings it into sight with the next drawing.
-	notes      []noteRef
-	height     int
-	noteCursor string
-	noteShow   bool
+	// marks are the title lines of the versions, for the keys and the mouse.
+	marks tuiparts.FoldMarks
 }
 
 type changelogMsg struct {
@@ -121,19 +117,14 @@ func (m *Model) detailView(width, height int) string {
 	d := &m.detail
 	area := m.scrollArea(&d.scroll)
 	var lines []string
-	d.notes, d.height = nil, height
+	d.marks.Reset(height)
 	if m.formTab() {
 		lines = m.detailTabLines(area.ContentWidth(width))
 	} else {
 		lines = m.detailLines(r, area.ContentWidth(width))
 	}
-	if d.noteShow {
-		d.noteShow = false
-		if i := slices.IndexFunc(d.notes, func(n noteRef) bool { return n.id == d.noteCursor }); i >= 0 {
-			area.Show(d.notes[i].line)
-		}
-	}
-	view := m.scrollPart(area, lines, m.noteTargets(), width, height, 0)
+	d.marks.Scroll(area)
+	view := m.scrollPart(area, lines, d.marks.Targets(), width, height, 0)
 	m.parts[len(m.parts)-1].click = m.noteClick
 	return view
 }
@@ -169,12 +160,10 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	lines = append(lines, m.stoppedOutsideSection(r, width)...)
 	lines = append(lines, m.findingSections(r, width)...)
 	section := func(key kittui.TextID, build func(width int) []string) {
-		first, base := len(m.detail.notes), len(lines)
+		first, base := m.detail.marks.Len(), len(lines)
 		lines = append(lines, m.framed(m.text.Lookup(key), "", width, 0, build)...)
 		// The versions of the section count from its first line, below the border of its panel.
-		for i := first; i < len(m.detail.notes); i++ {
-			m.detail.notes[i].line += base + 1
-		}
+		m.detail.marks.Shift(first, base+1)
 	}
 	section(textDetailVersions, func(w int) []string { return m.versionAndSourceLines(r, w) })
 	if images := m.fingerprintsOf(r.engine, r.name); len(images) > 0 {

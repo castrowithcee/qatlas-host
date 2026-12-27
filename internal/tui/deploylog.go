@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
 
@@ -201,20 +202,19 @@ func (m *Model) logServiceLine(width int) []string {
 // deployLogView draws the page of a deploy service in width by height cells.
 func (m *Model) deployLogView(width, height int) string {
 	p, t := &m.sys.hlog, m.text
-	head := m.logServiceLine(width)
+	calm := m.logServiceLine(width)
 	d := p.dep[p.svc]
 	switch {
 	case d == nil || !d.read:
-		head = append(head, m.line(detailMargin, kittui.StyleHint, t.Lookup(textLogReading), width))
+		calm = append(calm, m.line(detailMargin, kittui.StyleHint, t.Lookup(textLogReading), width))
+		return strings.Join(calm[:min(len(calm), height)], "\n")
 	case d.err != nil:
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, m.deployLogNote(p.svc, d.err), width)...)
-	default:
-		head = append(head, "")
-		head = head[:min(len(head), max(height-minListRows, 0))]
-		view := m.listView(p.dlist, width, max(height-len(head), 1), len(head))
-		return strings.Join(append(head, view), "\n")
+		card := m.failedCard("log.deploy.failed", t.Lookup(textCardDeployLog), m.deployLogNote(p.svc, d.err), false)
+		return strings.Join(m.cardsAbove(nil, []tuiparts.Card{card}, calm, width, height), "\n")
 	}
-	return strings.Join(head[:min(len(head), height)], "\n")
+	head := m.cardsAbove(p.dlist, nil, append(calm, ""), width, height)
+	view := m.listView(p.dlist, width, max(height-len(head), 1), len(head))
+	return strings.Join(append(head, view), "\n")
 }
 
 // saveShownLog saves the entries of the service the log page shows as a file; ok is false when it shows none.

@@ -14,7 +14,6 @@ const (
 	textSecRoot      kittui.TextID = "sec.root"
 	textSecPubkey    kittui.TextID = "sec.pubkey"
 	textSecExplain   kittui.TextID = "sec.explain"
-	textSecNeedRoot  kittui.TextID = "sec.needroot"
 	textAskSSH       kittui.TextID = "ask.ssh"
 	textAskSSHFile   kittui.TextID = "ask.sshfile"
 	textAskSSHBack   kittui.TextID = "ask.sshback"
@@ -33,7 +32,6 @@ func securityEnglish() map[kittui.TextID]string {
 		textSecRoot:      "Login as root",
 		textSecPubkey:    "Login with a key",
 		textSecExplain:   "These are the settings the SSH server uses now, and a hardening is taken back unless a new login confirms it within %s.",
-		textSecNeedRoot:  "Reading them needs root: press R and give your sudo password.",
 		textAskSSH:       "Harden SSH: keys only, no login as root?",
 		textAskSSHFile:   "Qatlas Host writes %s with:",
 		textAskSSHBack: "Before you close this session, log in anew with your key from another terminal and run sudo qhost host confirm. " +
@@ -54,7 +52,6 @@ func securityGerman() map[kittui.TextID]string {
 		textSecRoot:      "Anmeldung als root",
 		textSecPubkey:    "Anmeldung mit Schlüssel",
 		textSecExplain:   "Das sind die Einstellungen, die der SSH-Server jetzt benutzt, und ein Härten wird zurückgenommen, wenn es nicht innerhalb von %s eine neue Anmeldung bestätigt.",
-		textSecNeedRoot:  "Zum Lesen ist root nötig: Drücke R und gib dein sudo-Passwort ein.",
 		textAskSSH:       "SSH härten: nur Schlüssel, keine Anmeldung als root?",
 		textAskSSHFile:   "Qatlas Host schreibt %s mit:",
 		textAskSSHBack: "Melde dich vor dem Schließen dieser Sitzung mit deinem Schlüssel aus einem anderen Terminal neu an und führe sudo qhost host confirm aus. " +

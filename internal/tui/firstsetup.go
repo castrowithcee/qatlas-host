@@ -69,6 +69,7 @@ type setupState struct {
 	// profile says that setup was a shipped profile, not a file, so the texts name it so.
 	profile  bool
 	fileOpen []firstsetup.OpenPoint
+	scroll   *kittui.ScrollArea
 }
 
 type setupPhase int

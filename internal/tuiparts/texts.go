@@ -42,6 +42,7 @@ const (
 	TextServiceNoAccess kittui.TextID = "hostlog.noaccess"
 
 	TextAreaPlatform kittui.TextID = "area.platform"
+	TextCardsHidden  kittui.TextID = "cards.hidden"
 )
 
 // Pair is a text in English and German.
@@ -83,6 +84,7 @@ var texts = map[kittui.TextID]Pair{
 	TextServiceNoAccess: {"Qatlas Host is reserved for administrators (sudo).", "Qatlas Host ist Administratoren vorbehalten (sudo)."},
 
 	TextAreaPlatform: {"Settings", "Einstellungen"},
+	TextCardsHidden:  {"More notices need a taller window: %d.", "Weitere Hinweise brauchen ein höheres Fenster: %d."},
 }
 
 // Texts are the shared texts in lang.

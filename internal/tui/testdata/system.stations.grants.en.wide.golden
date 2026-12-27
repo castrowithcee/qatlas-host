@@ -3,6 +3,11 @@
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  turn on • menu • reload • quit • back                                                                   actions • help 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Some grants or runs of this control station are missing here.                                                  │
+│     rootless:away was not asked: not running. Its grants and runs are not shown.                                     │
+│     [ reload (R) ]                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Permissions of the control station lab                                                                                
                                                                                                                         
   PERMISSION                        STATE        UNTIL                                                                  
@@ -20,16 +25,11 @@
                                                                                                                         
     Turn on to let this control station run every action on every stack of rootless:demo, also later ones, without an   
     approval. Only an admin with sudo on this host allows this.                                                         
-    rootless:away was not asked: not running. Its grants and runs are not shown.                                        
                                                                                                                         
   Run without an approval                                                                                               
     2026-10-29 09:00  restart the stack: shop (system)  done                                                            
     2026-10-27 08:15  service.restart  done                                                                             
     2026-10-26 08:15  service.restart  unclear                                                                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

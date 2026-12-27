@@ -47,7 +47,7 @@ func TestSSHVPNOpensAtAnyTimeWithoutADeadline(t *testing.T) {
 	m, f := sshPortModel(t, i18n.English, sshVPNJSON("vpn", revertID), orders)
 	tall(m)
 	s := shown(m)
-	lacks(t, "page", s, "closed, waits for confirmation", "Time left: 7 min left", "sudo qhost host confirm "+revertID, "open SSH to everyone")
+	lacks(t, "page", s, "closed, waits for confirmation", "Time left: 7 min left", "Open a new SSH login through the VPN, start Qatlas Host there", "open SSH to everyone")
 	send(m, "O", "y")
 	if got := applyActions(f); len(got) != 1 || got[0] != hostchange.ActionSSHOpenExternal+" 192.0.2.0/24" {
 		t.Fatalf("applied %q", got)

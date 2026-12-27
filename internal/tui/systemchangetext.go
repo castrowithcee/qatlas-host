@@ -18,10 +18,8 @@ const (
 	textColUser   kittui.TextID = "col.user"
 	textColAction kittui.TextID = "col.action"
 
-	textJournalHint    kittui.TextID = "journal.hint"
 	textJournalReading kittui.TextID = "journal.reading"
 	textJournalEmpty   kittui.TextID = "journal.empty"
-	textJournalStale   kittui.TextID = "journal.stale"
 	textJrnApplied     kittui.TextID = "journal.applied"
 	textJrnFailed      kittui.TextID = "journal.failed"
 	textJrnRestored    kittui.TextID = "journal.restored"
@@ -44,11 +42,8 @@ const (
 
 	textLogReading      kittui.TextID = "hostlog.reading"
 	textLogEmpty        kittui.TextID = "hostlog.empty"
-	textLogNoChannel    kittui.TextID = "hostlog.nochannel"
 	textLogNotRunning                 = tuiparts.TextServiceDown
 	textLogNoAccess                   = tuiparts.TextServiceNoAccess
-	textLogFailed       kittui.TextID = "hostlog.failed"
-	textLogStale        kittui.TextID = "hostlog.stale"
 	textLogSuccess      kittui.TextID = "hostlog.success"
 	textLogFailure      kittui.TextID = "hostlog.failure"
 	textLogFailureCode  kittui.TextID = "hostlog.failurecode"
@@ -59,7 +54,6 @@ const (
 	textChainDamaged    kittui.TextID = "chain.damaged"
 	textChainBroken     kittui.TextID = "chain.broken"
 	textChainMore       kittui.TextID = "chain.more"
-	textChainFailed     kittui.TextID = "chain.failed"
 	textChainUnparsable kittui.TextID = "chain.unparsable"
 	textChainGenesis    kittui.TextID = "chain.genesis"
 	textChainMissing    kittui.TextID = "chain.missing"
@@ -77,10 +71,8 @@ func changesEnglish() map[kittui.TextID]string {
 		textColUser:   "user",
 		textColAction: "action",
 
-		textJournalHint:    "The latest changes of the host are in a journal that only root can read. Press {reload} to read it through sudo.",
 		textJournalReading: "Reading the journal...",
 		textJournalEmpty:   "The journal holds no change yet.",
-		textJournalStale:   "The host was changed since the journal was read. Press {reload} to read it again.",
 		textJrnApplied:     "done",
 		textJrnFailed:      "failed",
 		textJrnRestored:    "restored",
@@ -101,12 +93,9 @@ func changesEnglish() map[kittui.TextID]string {
 		textNotRestoredAgain: "The change is not reverted. It is tried once more at %s. To revert it now, run sudo qhost host undo %s.",
 		textNotRestoredEnded: "The change is not reverted and no further attempt follows. Run sudo qhost host undo %s.",
 
-		textLogReading:   "Reading the action log...",
-		textLogEmpty:     "The action log holds no entry yet.",
-		textLogNoChannel: "The action log cannot be read here: the interface has no way to reach the host service.",
+		textLogReading: "Reading the action log...",
+		textLogEmpty:   "The action log holds no entry yet.",
 
-		textLogFailed:       "The action log cannot be read: %s",
-		textLogStale:        "The host was changed since the action log was read. Press {reload} to read it again.",
 		textLogSuccess:      "success",
 		textLogFailure:      "failure",
 		textLogFailureCode:  "failure: %s",
@@ -117,7 +106,6 @@ func changesEnglish() map[kittui.TextID]string {
 		textChainDamaged:    "%d unreadable lines are documented and leave it intact.",
 		textChainBroken:     "Chain of hashes broken on %s, line %d: %s.",
 		textChainMore:       "Further days are broken too.",
-		textChainFailed:     "The chain of hashes cannot be checked: %s",
 		textChainUnparsable: "the line is no log entry",
 		textChainGenesis:    "the first entry does not start the chain",
 		textChainMissing:    "entries are missing without a retention cut",
@@ -136,10 +124,8 @@ func changesGerman() map[kittui.TextID]string {
 		textColUser:   "Benutzer",
 		textColAction: "Aktion",
 
-		textJournalHint:    "Die letzten Änderungen am Host stehen in einem Journal, das nur root lesen kann. Drücke {reload}, um es über sudo zu lesen.",
 		textJournalReading: "Das Journal wird gelesen...",
 		textJournalEmpty:   "Das Journal enthält noch keine Änderung.",
-		textJournalStale:   "Der Host wurde geändert, seit das Journal gelesen wurde. Drücke {reload}, um es neu zu lesen.",
 		textJrnApplied:     "erledigt",
 		textJrnFailed:      "fehlgeschlagen",
 		textJrnRestored:    "zurückgesetzt",
@@ -160,12 +146,9 @@ func changesGerman() map[kittui.TextID]string {
 		textNotRestoredAgain: "Die Änderung ist nicht zurückgenommen. Um %s wird es einmal erneut versucht. Sofort zurücknehmen: sudo qhost host undo %s.",
 		textNotRestoredEnded: "Die Änderung ist nicht zurückgenommen, und es folgt kein weiterer Versuch. Führe sudo qhost host undo %s aus.",
 
-		textLogReading:   "Das Aktionsprotokoll wird gelesen...",
-		textLogEmpty:     "Das Aktionsprotokoll enthält noch keinen Eintrag.",
-		textLogNoChannel: "Das Aktionsprotokoll lässt sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
+		textLogReading: "Das Aktionsprotokoll wird gelesen...",
+		textLogEmpty:   "Das Aktionsprotokoll enthält noch keinen Eintrag.",
 
-		textLogFailed:       "Das Aktionsprotokoll lässt sich nicht lesen: %s",
-		textLogStale:        "Der Host wurde geändert, seit das Aktionsprotokoll gelesen wurde. Drücke {reload}, um es neu zu lesen.",
 		textLogSuccess:      "Erfolg",
 		textLogFailure:      "Fehler",
 		textLogFailureCode:  "Fehler: %s",
@@ -176,7 +159,6 @@ func changesGerman() map[kittui.TextID]string {
 		textChainDamaged:    "%d unlesbare Zeilen sind dokumentiert und lassen sie intakt.",
 		textChainBroken:     "Kette der Hashes gebrochen am %s, Zeile %d: %s.",
 		textChainMore:       "Weitere Tage sind ebenfalls gebrochen.",
-		textChainFailed:     "Die Kette der Hashes lässt sich nicht prüfen: %s",
 		textChainUnparsable: "Die Zeile ist kein Protokolleintrag",
 		textChainGenesis:    "Der erste Eintrag beginnt die Kette nicht",
 		textChainMissing:    "Einträge fehlen ohne dokumentierten Schnitt der Aufbewahrung",

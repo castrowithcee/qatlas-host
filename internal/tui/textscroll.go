@@ -35,3 +35,12 @@ func (m *Model) scrollText(at **kittui.ScrollArea, id kittui.ActionID) {
 		m.setZone(m.above())
 	}
 }
+
+// scrollMarks is scrollText for a text with title lines that fold, between which up and down also move.
+func (m *Model) scrollMarks(at **kittui.ScrollArea, marks *tuiparts.FoldMarks, id kittui.ActionID) {
+	if marks.Len() == 0 || id != actUp && id != actDown {
+		m.scrollText(at, id)
+	} else if !marks.Move(id, m.scrollArea(at)) && id == actUp {
+		m.setZone(m.above())
+	}
+}

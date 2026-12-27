@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The Unusual activity page lists what the security watch of the host service found, newest first. The list is read
@@ -86,7 +87,7 @@ func (m *Model) readAnomalies() tea.Cmd {
 	if p.list == nil {
 		l, err := newAnomalyList(m.keys.Page(onAnomalies), m.text)
 		if err != nil {
-			p.problem = m.anomalyProblem(err)
+			p.problem = m.hostCause(err)
 			return nil
 		}
 		p.list, p.byID = l, map[kittui.ItemID]control.HostAnomaly{}
@@ -107,7 +108,7 @@ func (m *Model) applyAnomalies(msg anomaliesMsg) {
 	}
 	p.reading = false
 	if msg.err != nil {
-		p.problem = m.anomalyProblem(msg.err)
+		p.problem = m.hostCause(msg.err)
 		return
 	}
 	p.problem, p.read, p.items = "", true, msg.res.Anomalies
@@ -122,9 +123,6 @@ func (m *Model) applyAnomalies(msg anomaliesMsg) {
 		m.fail(err.Error())
 	}
 }
-
-// anomalyProblem is why the read failed, in words a person without admin training understands.
-func (m *Model) anomalyProblem(err error) string { return m.serviceProblem(err, textAnoFailed) }
 
 // anomalyCells are the cells of a row: time, what happened, user, where from or what, and whether the origin is known.
 func (m *Model) anomalyCells(a control.HostAnomaly) []string {
@@ -212,7 +210,7 @@ func (m *Model) anomaliesView(width, height int) string {
 		var lines []string
 		switch {
 		case p.problem != "":
-			lines = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, p.problem), width)
+			lines = m.cardsAbove(nil, []tuiparts.Card{m.failedCard("anomalies.failed", t.Lookup(textCardAnoFailed), p.problem, false)}, nil, width, height)
 		case p.reading:
 			lines = []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textSecReading), width)}
 		default:

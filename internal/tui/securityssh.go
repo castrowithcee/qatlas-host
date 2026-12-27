@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The SSH port is moved in steps the page leads through, so that nobody needs to know the action IDs: n opens the form
@@ -180,7 +181,7 @@ func (m *Model) askSSHFinish() tea.Cmd {
 	return nil
 }
 
-// sshPortLines is the section of the page about the port: where SSH listens, what to do next and what to know first.
+// sshPortLines is the section of the page about the port: where SSH listens and how a move works.
 func (m *Model) sshPortLines(width int) []string {
 	t, p := m.text, m.sec.port
 	step := m.portStep()
@@ -208,27 +209,40 @@ func (m *Model) sshPortLines(width int) []string {
 			hint(t.Lookup(textSecPortSuggest, p.suggested), kittui.StyleText)
 		}
 		hint(t.Lookup(textSecPortIdle, sshRevertAfter), kittui.StyleHint)
-	case portWaiting:
-		if left := m.revertLeft(*m.portOrder()); left == "" {
-			hint(t.Lookup(textSecPortLate), kittui.StyleWarn)
-		} else {
-			hint(t.Lookup(textSecPortLeft, left), kittui.StyleWarn)
+		hint(t.Lookup(textSecPortProvider), kittui.StyleHint)
+		if !p.fwLeads {
+			hint(t.Lookup(textSecPortForeignFW), kittui.StyleHint)
 		}
-		hint(t.Lookup(textSecPortWaiting, strconv.Itoa(p.trial), p.trialID), kittui.StyleText)
-	case portUnfinished:
-		hint(m.unfinishedText(m.portOrder().At), kittui.StyleWarn)
-	case portConfirmed:
-		hint(t.Lookup(textSecPortConfirmed, strconv.Itoa(p.loginPort)), kittui.StyleText)
-	default:
+	case portElsewhere:
 		hint(t.Lookup(textSecPortElsewhere), kittui.StyleHint)
 	}
-	if step != portConfirmed && step != portUnfinished {
-		hint(t.Lookup(textSecPortProvider), kittui.StyleWarn)
-		if !p.fwLeads {
-			hint(t.Lookup(textSecPortForeignFW), kittui.StyleWarn)
-		}
-	}
 	return lines
+}
+
+// sshPortCards is the step of a move of the port that waits for the person.
+func (m *Model) sshPortCards() []tuiparts.Card {
+	t, p := m.text, m.sec.port
+	card := tuiparts.Card{ID: "ssh.port", Kind: kittui.NoticeWarning, Button: pageButton(actAdd, m.sshPortLabel())}
+	switch m.portStep() {
+	case portWaiting:
+		left := m.revertLeft(*m.portOrder())
+		if left == "" {
+			card.Title, card.Text, card.Button = t.Lookup(textCardPortLate, p.trial), t.Lookup(textCardPortLateDo), kittui.Hint{}
+			break
+		}
+		card.Title = t.Lookup(textCardPortWait, p.trial)
+		card.Text = t.Lookup(textSecPortLeft, left) + "\n" + t.Lookup(textCardPortWaitDo, p.trial) + "\n" + t.Lookup(textCardPortProvider)
+		if !p.fwLeads {
+			card.Text += " " + t.Lookup(textCardPortForeign)
+		}
+	case portUnfinished:
+		card.Kind, card.Title, card.Text = kittui.NoticeError, t.Lookup(textCardPortBad), m.unfinishedText(m.portOrder().At)
+	case portConfirmed:
+		card.Title, card.Text = t.Lookup(textCardPortFinish), t.Lookup(textCardPortFinishDo, p.loginPort)
+	default:
+		return nil
+	}
+	return []tuiparts.Card{card}
 }
 
 // submitSecurityForm submits the forms of Security: the reason of an accepted finding, the new port of SSH and the forms of

@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Services lists the systemd services of the host, failed ones first, and shows one with its description,
@@ -393,14 +394,14 @@ func (m *Model) servicesView(width, height int) string {
 	if !p.read {
 		var lines []string
 		if p.err != nil {
-			lines = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, t.Lookup(textSvcFailed, p.err.Error())), width)
+			lines = m.cardsAbove(nil, []tuiparts.Card{m.failedCard("services.failed", t.Lookup(textCardSvcFailed), p.err.Error(), false)}, nil, width, height)
 		} else {
 			lines = []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textSvcReading), width)}
 		}
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
 	if p.open != nil {
-		return strings.Join(m.framed(p.open.unit, "", width, height, func(w int) []string { return m.serviceLines(p.open, w, height-2) }), "\n")
+		return m.serviceView(p.open, width, height)
 	}
 	var note []string
 	if s, ok := m.selectedService(); ok && s.Own && height-minListRows >= 2 {
@@ -411,13 +412,29 @@ func (m *Model) servicesView(width, height int) string {
 	return strings.Join(append([]string{view}, note...), "\n")
 }
 
+// serviceView draws the view of one service: a card where it is gone or its log could not be read, and its facts.
+func (m *Model) serviceView(v *serviceView, width, height int) string {
+	t := m.text
+	var cards []tuiparts.Card
+	switch {
+	case v.gone:
+		cards = append(cards, tuiparts.Card{ID: "service.gone", Kind: kittui.NoticeWarning, Title: t.Lookup(textSvcGone, v.unit), Text: t.Lookup(textCardSvcGoneDo)})
+	case v.logState == logDenied:
+		cards = append(cards, tuiparts.Card{ID: "service.log", Kind: kittui.NoticeWarning, Title: t.Lookup(textCardSvcLog), Text: t.Lookup(textCardSvcLogDo), Button: reloadButton()})
+	case v.logState == logFailed:
+		cards = append(cards, m.failedCard("service.log.failed", t.Lookup(textCardSvcLogFailed), v.logErr, false))
+	}
+	head := m.cardsAbove(nil, cards, nil, width, height)
+	if rows := height - len(head); !v.gone && rows > 2 {
+		head = append(head, m.framed(v.unit, "", width, rows, func(w int) []string { return m.serviceLines(v, w, rows-2) })...)
+	}
+	return strings.Join(head, "\n")
+}
+
 // serviceLines are the lines of the view of one service in a panel of rows lines: its facts, then the last lines
 // of its log that fit.
 func (m *Model) serviceLines(v *serviceView, width, rows int) []string {
 	t := m.text
-	if v.gone {
-		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textSvcGone, v.unit), width)
-	}
 	s := v.svc
 	since := t.Lookup(textSvcUnknown)
 	if !s.Since.IsZero() {
@@ -425,7 +442,7 @@ func (m *Model) serviceLines(v *serviceView, width, rows int) []string {
 	}
 	var lines []string
 	if s.Own {
-		lines = append(m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textSvcOwnNote, s.Unit), width), "")
+		lines = append(m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textSvcOwnNote, s.Unit), width), "")
 	}
 	field := func(head kittui.TextID, value string) {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(head)+": "+value, width)...)
@@ -440,10 +457,7 @@ func (m *Model) serviceLines(v *serviceView, width, rows int) []string {
 	switch v.logState {
 	case logReading:
 		body = []string{t.Lookup(textSvcLogRead)}
-	case logDenied:
-		body, style = []string{t.Lookup(textSvcLogDenied)}, kittui.StyleWarn
-	case logFailed:
-		body, style = []string{t.Lookup(textSvcLogFailed, v.logErr)}, kittui.StyleWarn
+	case logDenied, logFailed: // a card says why
 	default:
 		if len(v.log) == 0 {
 			body = []string{t.Lookup(textSvcLogEmpty)}

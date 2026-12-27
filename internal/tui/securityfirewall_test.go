@@ -58,9 +58,10 @@ func TestFirewallPageShowsWhatIsSeenWithoutRootAndSaysSo(t *testing.T) {
 	if *reads != 1 || len(f.reqs) != 0 || m.modal != nil {
 		t.Fatalf("reads %d, requests %v, modal %v: the page must read on its own without sudo", *reads, f.reqs, m.modal)
 	}
+	openCards(m)
 	screen := flat(m.render())
 	for _, w := range []string{"ufw", "Qatlas Host can lead it", "not read, they need root", "22/tcp", "container web (docker)", "unknown",
-		"only root reads its rules", "read them with sudo",
+		"The rules of the firewall are not read yet.", "Only root can read them", "Ports of containers are missing here.",
 		"The deploy service of the rootless:alice engine could not be asked (connection refused)", "Containers of Docker engines without a deploy service are not read."} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
@@ -106,9 +107,10 @@ func TestFirewallPageReadsAgainInProcessAsRootAndAnswersGerman(t *testing.T) {
 
 func TestFirewallNotesAreShownInGermanWithTheirValues(t *testing.T) {
 	m, _, _ := firewallModel(t, i18n.German, 1000, fwLocalJSON, "")
+	openCards(m)
 	screen := flat(m.render())
 	for _, w := range []string{"Der Deploy-Dienst der Engine rootless:alice konnte nicht gefragt werden (connection refused)",
-		"Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.", "Ob die Firewall einen Port durchlässt, ist unbekannt"} {
+		"Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.", "darum ist unbekannt, welche Ports die Firewall durchlässt"} {
 		if !strings.Contains(screen, w) {
 			t.Errorf("the page lacks %q:\n%s", w, screen)
 		}

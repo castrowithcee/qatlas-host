@@ -270,6 +270,7 @@ type Model struct {
 	// parts are the widgets the last workspace drawing registered, in workspace cells; mouseParts are those of
 	// the frame on the screen, in screen cells.
 	parts, mouseParts []mousePart
+	cards             pageCards
 	// quitNotes are the lines Run writes to the terminal after the end: what goes on or broke off.
 	quitNotes []string
 }
@@ -890,7 +891,7 @@ func (m *Model) above() kittui.FocusZone {
 // not handled at its first row, and a text without a scroll position never handles it.
 func (m *Model) topEdge(handled bool, msg tea.KeyPressMsg) {
 	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actUp && !handled {
-		m.setZone(m.above())
+		m.leaveTop()
 	}
 }
 
@@ -1169,6 +1170,7 @@ func (m *Model) resizeView() string {
 // workspace draws the content of the active area in width by height cells.
 func (m *Model) workspace(width, height int) string {
 	m.parts = nil
+	m.newCardDrawing()
 	if m.modal != nil && m.modal.sheet() {
 		return m.modalView(width, height)
 	}

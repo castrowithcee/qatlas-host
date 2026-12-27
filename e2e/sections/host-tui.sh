@@ -1209,20 +1209,20 @@ scenario_tui_reboot_needed() {
 	: >"$tui_log"
 	case $host_os in
 	rocky*)
-		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='Restart needed'
+		rn_pkg=linux-firmware rn_overview='Host restart'
 		[ -z "$(package_version "$rn_pkg")" ] || fail "the simulated host has $rn_pkg already"
 		docker exec "$host" sh -ec 'd=$(mktemp -d); printf "Name: linux-firmware\nVersion: 1.0\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n" >"$d/p.spec"
 			rpmbuild -bb --quiet --define "_topdir $d" "$d/p.spec" >/dev/null 2>&1; rpm -i "$d"/RPMS/noarch/*.rpm; rm -rf "$d"' ||
 			fail 'cannot install the package that needs a restart'
 		;;
 	*)
-		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates='Restart needed for 1 package'
+		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg
 		docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
 			fail 'cannot make the restart marker'
 		;;
 	esac
 
-	step 'the Overview names the restart and its package, Host > Updates shows the package and the button'
+	step 'the Overview names the restart and its package, Host > Updates shows its card and lists the package'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -1230,7 +1230,7 @@ scenario_tui_reboot_needed() {
 	tui_wait "Host restart" 15
 	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
-	tui_wait "$rn_updates" 15
+	tui_wait 'The host needs a restart.' 15
 	tui_wait_action 'restart host' 10
 	case $host_os in
 	rocky*) ;;

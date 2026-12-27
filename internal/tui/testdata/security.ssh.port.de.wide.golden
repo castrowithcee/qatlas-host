@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                  ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
+>  Bewertung  (SSH)  Firewall   Auffälligkeiten   Ersteinrichtung                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Portwechsel bestätigen • Menü • Neu laden • Beenden • Zurück                                          Aktionen • Hilfe 
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine Bestätigung.                                              │ 
+│     Restzeit: noch 7 Min.                                                                                           │ 
+│     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas Host und bestätige auf dieser Seite. Nur eine │ 
+│     Anmeldung über den neuen Port kann bestätigen. Ohne sie nimmt der Host die Änderung von selbst zurück, und SSH  │ 
+│     behält den alten Port.                                                                                          │ 
+│     Kommt diese Anmeldung nicht durch, sperrt womöglich eine Firewall deines Anbieters den Port. Gib ihn auch dort  │ 
+│     frei. Qatlas Host führt die Firewall dieses Hosts nicht, gib den Port darum auch dort selbst frei.              │ 
+│     [ Portwechsel bestätigen (n) ]                                                                                  │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+╭─ SSH ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Anmeldung mit Passwort: no                                                                                          │ 
+│ Anmeldung mit getippter Antwort (keyboard-interactive): no                                                          │ 
+│ Anmeldung als root: no                                                                                              │ 
+│ Anmeldung mit Schlüssel: yes                                                                                        │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                                                                                                                        
+╭─ Port ──────────────────────────────────────────────────────────────────────────── Änderung wartet auf Bestätigung ─╮ 
+│ SSH lauscht auf Port: 22, 40222                                                                                     │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                                                                                                                        
+  Das sind die Einstellungen, die der SSH-Server jetzt benutzt, und ein Härten wird zurückgenommen, wenn es nicht       
+  innerhalb von 10m eine neue Anmeldung bestätigt.                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                            ╭─────────────────────────────────────────╮ 
+                                                                            │ ⚠ Warnung: Eine Änderung an diesem Host │ 
+                                                                            │   wird um 10-30 15:07 zurückgenommen,   │ 
+                                                                            │   wenn du sie nicht in einer neuen SSH- │ 
+                                                                            │   Anmeldung bestätigst (nicht in tmux   │ 
+                                                                            │   oder screen). Öffne die Übersicht im  │ 
+                                                                            │   Menü (m), um sie zu sehen.            │ 
+                                                                            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+                                                                            ╰─────────────────────────────────────────╯ 

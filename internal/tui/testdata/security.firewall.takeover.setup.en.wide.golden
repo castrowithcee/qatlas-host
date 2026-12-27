@@ -4,32 +4,32 @@
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Firewall: nftables                                                                                                  │ 
-│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                   │ 
-│ Rules: read                                                                                                         │ 
-│ Docker uses: Docker is not╔═ Change the host ════════════════════════════════════════ × ═╗                          │ 
-╰───────────────────────────║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────────────────────────╯ 
-╭─ Taking the firewall over ║   ufw on with the rules shown?                               ║y rule can be taken over ─╮ 
-│ nftables inet filter input║                                                              ║                          │ 
-│   -> ufw allow 22/tcp     ║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
-│ nftables inet filter input║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║                          │ 
-│   -> ufw allow 443/tcp    ║ rules, each for everyone, over IPv4 and IPv6, with the       ║                          │ 
-│ nftables inet filter input║ comment "taken over from ...". nftables stays on, so for now ║                          │ 
-│   -> not needed: ufw block║ a connection must pass both firewalls. Nothing is turned off ║                          │ 
-╰───────────────────────────║ yet.                                                         ║──────────────────────────╯ 
-  Press N to take nftables o║ Before the time is up, log in anew from another terminal and ║n with the rules above      
-  while nftables stays on. S║ run sudo qhost host confirm <id> (the Overview lists it), or ║within 10m, Qatlas Host     
-  takes the step back. Each ║ Qatlas Host takes this step back. The deadline is 10m.       ║                            
-  Qatlas Host does not lead ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║ note why a port is open:   
-  Qatlas Host keeps the note║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║                            
-╭─ Ports that can be reached║ $ ufw --force enable                                         ║────────────────────── 1 ─╮ 
-│ 22/tcp    0.0.0.0         ║ $ systemctl enable --now ufw.service                         ║                          │ 
-╰───────────────────────────║                                                              ║──────────────────────────╯ 
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│   ▾ ⓘ Qatlas Host can take over the firewall of nftables.                                                           │ 
+│     It takes two steps, each with its own question. Step 1 turns ufw on with the rules below while nftables stays   │ 
+│     on. Step 2 turns nftables off. If you do not log in anew and confirm within 10m, Qatlas Host takes the step     │ 
+│     back. Each step can al╔═ Change the host ════════════════════════════════════════ × ═╗                          │ 
+│     [ take over firewall (║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║                          │ 
+╰───────────────────────────║   ufw on with the rules shown?                               ║──────────────────────────╯ 
+╭─ Firewall ────────────────║                                                              ║──────────────────────────╮ 
+│ Firewall: nftables        ║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
+│ Who leads it: another tool║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║                          │ 
+│ Rules: read               ║ rules, each for everyone, over IPv4 and IPv6, with the       ║                          │ 
+│ Docker uses: Docker is not║ comment "taken over from ...". nftables stays on, so for now ║                          │ 
+╰───────────────────────────║ a connection must pass both firewalls. Nothing is turned off ║──────────────────────────╯ 
+╭─ Taking the firewall over ║ yet.                                                         ║y rule can be taken over ─╮ 
+│ nftables inet filter input║ Before the time is up, log in anew from another terminal and ║                          │ 
+│   -> ufw allow 22/tcp     ║ run sudo qhost host confirm <id> (the Overview lists it), or ║                          │ 
+│ nftables inet filter input║ Qatlas Host takes this step back. The deadline is 10m.       ║                          │ 
+│   -> ufw allow 443/tcp    ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║                          │ 
+│ nftables inet filter input║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║                          │ 
+│   -> not needed: ufw block║ $ ufw --force enable                                         ║                          │ 
+╰───────────────────────────║ $ systemctl enable --now ufw.service                         ║──────────────────────────╯ 
+  Qatlas Host does not lead ║                                                              ║ note why a port is open:   
+  Qatlas Host keeps the note║                               > cancel <  [ yes, with sudo ] ║                            
+╭─ Ports that can be reached╚══════════════════════════════════════════════════════════════╝────────────────────── 1 ─╮ 
+│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                            │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -40,7 +40,7 @@ func (m *Model) footerHints() []kittui.Hint {
 			rest[i].Kind = kittui.HintNavigation
 		}
 	}
-	return m.withBack(append(buttons, rest...))
+	return m.withBack(m.cardHints(append(buttons, rest...)))
 }
 
 // withBack keeps the way back in the action bar at every width: a hint that already uses its key never gives way, else a

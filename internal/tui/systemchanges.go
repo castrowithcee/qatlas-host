@@ -12,6 +12,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Changes lists the latest changes of the host from the journal, which only root can read. It is read
@@ -262,23 +263,22 @@ func (m *Model) afterHostChange() tea.Cmd {
 	return m.showSystemPage()
 }
 
-// changesView draws the changes page in width by height cells: a note above the list where the journal is not read
+// changesView draws the changes page in width by height cells: a card above the list where the journal is not read
 // or older than the host, the list, and the undo of the marked entry below it.
 func (m *Model) changesView(width, height int) string {
 	j, t := &m.sys.jrnl, m.text
 	if !j.read {
-		text := t.Lookup(textJournalHint)
 		if j.reading {
-			text = t.Lookup(textJournalReading)
+			return m.line(detailMargin, kittui.StyleHint, t.Lookup(textJournalReading), width)
 		}
-		lines := m.wrapped(detailMargin, kittui.StyleHint, text, width)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+		card := tuiparts.Card{ID: "journal.unread", Kind: kittui.NoticeInfo, Title: t.Lookup(textCardJournal), Text: t.Lookup(textCardJournalDo), Button: reloadButton()}
+		return strings.Join(m.cardsAbove(nil, []tuiparts.Card{card}, nil, width, height), "\n")
 	}
-	var head []string
+	var cards []tuiparts.Card
 	if j.stale && m.euid() != 0 {
-		head = append(m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textJournalStale), width), "")
-		head = head[:min(len(head), max(height-minListRows, 0))]
+		cards = append(cards, m.staleCard("journal.stale"))
 	}
+	head := m.cardsAbove(j.list, cards, nil, width, height)
 	var detail []string
 	if e, ok := m.selectedJournal(); ok {
 		if room := height - len(head) - minListRows; room >= 3 {

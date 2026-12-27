@@ -17,7 +17,6 @@ const (
 	textBanEmpty        kittui.TextID = "ban.empty"
 	textBanExplain      kittui.TextID = "ban.explain"
 	textBanRange        kittui.TextID = "ban.range"
-	textBanFailed       kittui.TextID = "ban.failed"
 	textBanNoTool       kittui.TextID = "ban.notool"
 	textBanNotInstalled kittui.TextID = "ban.notinstalled"
 	textBanNotRunning   kittui.TextID = "ban.notrunning"
@@ -47,12 +46,11 @@ func firewallBansEnglish() map[kittui.TextID]string {
 		textBanEmpty:        "No address is blocked right now.",
 		textBanExplain:      "These addresses are blocked by fail2ban or CrowdSec right now.",
 		textBanRange:        "This is a range of addresses that CrowdSec blocks. Qatlas Host lifts single addresses only, because lifting a range would also lift other bans inside it. To lift it, run: sudo cscli decisions delete --range",
-		textBanFailed:       "The blocked addresses could not be read: %s",
 		textBanNoTool:       "Neither fail2ban nor CrowdSec is installed, so nothing blocks attackers on this host. You can install one on the Software page.",
 		textBanNotInstalled: "%s is not installed, so it blocks nothing here.",
 		textBanNotRunning:   "%s is not running or cannot be read, so its bans are not listed.",
 		textBanNoReadKey:    "Qatlas Host has no read key that %s accepts, so its bans are not listed. Install it with Qatlas Host or take it over on the Software page.",
-		textBanVaultLocked:  "The read key for %s is in the vault of the host service, which is locked, so its bans are not listed. Unlock it with: sudo qhost vault unlock",
+		textBanVaultLocked:  "The read key for %s is in the vault of the host service, which is locked, so its bans are not listed. Settings > Host channels opens it.",
 		textBanBoth:         "fail2ban and CrowdSec both run on this host. Both read the same logins, so both can block the same address. Lifting a ban in one tool leaves the ban of the other.",
 		textBanSkipped:      "%d jails, lines or decisions could not be read and are left out.",
 		textBanTruncated:    "The list is not complete.",
@@ -78,12 +76,11 @@ func firewallBansGerman() map[kittui.TextID]string {
 		textBanEmpty:        "Gerade ist keine Adresse gesperrt.",
 		textBanExplain:      "Diese Adressen sperren fail2ban oder CrowdSec gerade.",
 		textBanRange:        "Das ist ein Adressbereich, den CrowdSec sperrt. Qatlas Host hebt nur einzelne Adressen auf, weil das Aufheben eines Bereichs auch andere Sperren darin aufhöbe. Zum Aufheben führe aus: sudo cscli decisions delete --range",
-		textBanFailed:       "Die gesperrten Adressen konnten nicht gelesen werden: %s",
 		textBanNoTool:       "Weder fail2ban noch CrowdSec ist installiert, darum sperrt auf diesem Host nichts Angreifer aus. Du kannst eines davon auf der Seite Software installieren.",
 		textBanNotInstalled: "%s ist nicht installiert und sperrt hier nichts.",
 		textBanNotRunning:   "%s läuft nicht oder lässt sich nicht lesen, darum stehen seine Sperren nicht in der Liste.",
 		textBanNoReadKey:    "Qatlas Host hat keinen Leseschlüssel, den %s annimmt, darum stehen seine Sperren nicht in der Liste. Installiere es mit Qatlas Host oder übernimm es auf der Seite Software.",
-		textBanVaultLocked:  "Der Leseschlüssel für %s liegt im Tresor des Host-Dienstes, der geschlossen ist, darum stehen seine Sperren nicht in der Liste. Öffne ihn mit: sudo qhost vault unlock",
+		textBanVaultLocked:  "Der Leseschlüssel für %s liegt im Tresor des Host-Dienstes, der geschlossen ist, darum stehen seine Sperren nicht in der Liste. Einstellungen > Host-Kanäle öffnet ihn.",
 		textBanBoth:         "fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen dieselben Anmeldungen und können dieselbe Adresse sperren. Wer die Sperre in einem Werkzeug aufhebt, lässt die Sperre des anderen bestehen.",
 		textBanSkipped:      "%d Jails, Zeilen oder Entscheidungen konnten nicht gelesen werden und fehlen.",
 		textBanTruncated:    "Die Liste ist nicht vollständig.",
