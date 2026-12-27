@@ -163,7 +163,7 @@ func TestGoldenControlDirect(t *testing.T) {
 				"control.direct.ask":        {demoPermHosts, seq(keys("S"), typed("demo-app.service"), keys("f2"))},
 				"control.host.permits.all":  {demoAllPermHosts, keys("end")},
 				"control.direct.updates":    {demoAllPermHosts, keys("I")},
-				"control.direct.recipe":     {demoAllPermHosts, keys("p")},
+				"control.direct.recipe":     {demoAllPermHosts, chooseRecipe("borg", false)},
 				"control.direct.recipe.set": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("f2"))},
 				"control.direct.recipe.ask": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("f2", "f2"))},
 			} {

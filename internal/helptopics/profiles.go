@@ -9,7 +9,7 @@ func init() {
 const profilesShort = `A profile is a YAML file that says what a host should look like. It starts with the version of its format, and older versions stay readable.
 
 - qhost profile template prints a commented template to fill in, in English or German (--language de).
-- qhost profile list names the profiles that come with qhost: the base secure-base and the roles web-host-traefik and web-host-caddy. qhost profile show <name> prints one as a file to change. The first setup offers them too, once an administrator exists.
+- qhost profile list names the profiles that come with qhost: the base secure-base and the roles web-host-traefik, web-host-caddy and test-server. qhost profile show <name> prints one as a file to change. The first setup offers them too, once an administrator exists.
 - qhost profile check <file> says per entry whether it fits, differs from this host or does not fit the format. Updates, recipes and purpose areas are compared with the host, with sudo also the administrator, SSH and the firewall. No network, nothing changes.
 - qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
 - qhost profile compare shows where the host differs from it, with the change that fixes each difference. sudo qhost profile apply runs those changes after --confirm.
@@ -90,7 +90,7 @@ Profile source:
 - A new state never has an effect by itself. status shows each layer taken from the source as unchanged, new-state-available (the file differs from the profile of the layer), removed-in-source (the layer keeps its profile) or unknown.
 
 Shipped profiles:
-- qhost brings a base and roles in the binary. secure-base: hardened SSH (the port stays 22), the firewall on with nothing more open, automatic updates and the recipe fail2ban. web-host-traefik and web-host-caddy: the recipes docker, the proxy and fail2ban, and the ports 22, 80 and 443 with a reason each. A role replaces a block of the base as a whole, so it names fail2ban and the SSH port again.
+- qhost brings a base and roles in the binary. secure-base: hardened SSH (the port stays 22), the firewall on with nothing more open, automatic updates and the recipe fail2ban. web-host-traefik and web-host-caddy: the recipes docker, the proxy and fail2ban, and the ports 22, 80 and 443 with a reason each. A role replaces a block of the base as a whole, so it names fail2ban and the SSH port again. test-server: the recipes git, make, argus and fail2ban, for a server that runs the tests of your projects with Qatlas Argus; the firewall stays the one of the base. argus goes to ~/.local of the administrator who confirms the change; for another user, install it before with sudo qhost software install argus user=<name>, and the profile keeps it. A project that uses just needs just itself: no recipe installs it, because not every supported system has a package of it.
 - None of them holds an administrator, a key or a password. They carry no admin on purpose, so the first setup asks for one first.
 - qhost profile list lists them, qhost profile show <name> prints one as a commented file (--language de for German), which you can save, change and assign. Choosing them in the first setup changes nothing before the overview is confirmed.
 

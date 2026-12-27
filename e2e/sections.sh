@@ -52,6 +52,7 @@ host-setup     scenario_host_setup_file
 host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
+argus          scenario_argus
 control-software scenario_control_software
 control-device scenario_control_device
 epel           scenario_epel
@@ -197,6 +198,7 @@ host-tui       install
 host-setup     install
 host-resources install
 software       install
+argus          install
 control-software install
 control-device install
 epel           install
@@ -254,6 +256,7 @@ firewalld
 firewalld-containers
 host-setup
 software
+argus
 control-software
 control-device
 epel
