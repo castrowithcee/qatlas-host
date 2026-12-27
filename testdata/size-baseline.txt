@@ -300,11 +300,11 @@ file internal/tui/actions.go 733
 file internal/tui/backend.go 542
 file internal/tui/detail.go 538
 file internal/tui/fakebackend_test.go 1190
-file internal/tui/folders.go 757
+file internal/tui/folders.go 738
 file internal/tui/model.go 1234
-file internal/tui/settings.go 794
+file internal/tui/settings.go 793
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
-file internal/tui/systemproposals.go 541
+file internal/tui/systemproposals.go 540
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/text.go permanent: text catalog of the terminal interface, pure data
 len architecture_test.go:TestArchitecture 193
