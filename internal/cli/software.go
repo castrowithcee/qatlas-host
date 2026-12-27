@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/toolrelease"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -50,6 +51,10 @@ func (r softwareReader) Installed(ctx context.Context, names []string) (map[stri
 	return pkgmgr.Installed(ctx, r.env, names)
 }
 
+func (r softwareReader) Release(ctx context.Context, rel recipe.Release, user string) (recipe.ReleaseFound, error) {
+	return toolrelease.Find(ctx, r.env.FS, rel, user), nil
+}
+
 func init() {
 	tools.Register("software.list", func(ctx context.Context, _ json.RawMessage) (json.RawMessage, error) {
 		if err := hostEnv.requireAdmin(); err != nil {
@@ -75,13 +80,13 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 	cmd := &cobra.Command{
 		Use:   "software",
 		Short: "List, install, set up, remove and take over the tools of the recipes",
-		Long: "A recipe installs and sets up one tool from fixed steps: packages, files from a template, a service and a\n" +
-			"check. The commands list, show and bans read the host live and change nothing; install, configure, correct, remove,\n" +
-			"take-over, switch and unban change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
-			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
-			"install installs only the missing packages, configure writes the files again with new settings, correct\n" +
-			"brings a tool that is installed already to what this release of qhost sets up, with its stored settings, remove\n" +
-			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
+		Long: "A recipe installs and sets up one tool from fixed steps: packages or the signed release of the tool, files from a\n" +
+			"template, a service and a check. The commands list, show and bans read the host live and change nothing; install,\n" +
+			"configure, correct, remove, take-over, switch and unban change it as root. Each shows the sentence and the exact\n" +
+			"commands first and changes nothing without --confirm (exit code 2), and each is a journal entry that\n" +
+			"'sudo qhost host undo' takes back. install installs only what is missing, configure writes the files again with new\n" +
+			"settings, correct brings a tool that is installed already to what this release of qhost sets up, with its stored\n" +
+			"settings, remove removes only what qhost installed, and take-over only records that qhost leads a tool that is\n" +
 			"already there. A file of a recipe changed by hand is never overwritten or removed\n" +
 			"silently: install, configure, correct, remove and switch refuse, show the file and its difference, and go on only with\n" +
 			"--replace-changed=<version>:<path> for exactly the content shown.\n" +
@@ -102,7 +107,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 			"Install the tool of a recipe, or a collection such as web-host, and set it up (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "configure", hostchange.ActionRecipeConfigure, true,
 			"Change the settings of a tool that qhost leads (needs root)"),
-		newSoftwareCorrectCommand(program, state, secrets),
+		newSoftwareCorrectCommand(program, state, secrets), newSoftwareAsUserCommand(),
 		newSoftwareChangeCommand(program, state, secrets, "remove", hostchange.ActionRecipeRemove, false,
 			"Remove a tool that qhost leads (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "take-over", hostchange.ActionRecipeTakeOver, true,

@@ -111,7 +111,7 @@ func screens(t *testing.T) []tuitest.Screen {
 		window("ctlshowkeys", existing, true, "enter", "s"), window("ctlkeysshown", existing, true, "enter", "s", "y"),
 		window("ctlupdates", existing, true, "enter", "I"), window("ctlrecipe", existing, true, "enter", "p"),
 		window("ctlservice", existing, true, "enter", "S"), permitted("ctldirectservice", "S"), permitted("ctldirectupdates", "I"),
-		window("ctlrecipeset", existing, true, "enter", "p", "enter", "down", "enter", "down", "enter", "down", "enter", "ctrl+s"), window("ctlwithdraw", existing, true, "enter", "x"),
+		window("ctlrecipeset", existing, true, "enter", "p", "enter", "down", "down", "enter", "down", "enter", "down", "enter", "ctrl+s"), window("ctlwithdraw", existing, true, "enter", "x"),
 		window("ctlstrestart", existing, true, "enter", "ctrl+r"), window("ctlstupdate", existing, true, "enter", "u"),
 		window("ctlstdeploy", existing, true, "enter", "a"),
 	}, append(moveScreens(page, window, existing), permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))...)

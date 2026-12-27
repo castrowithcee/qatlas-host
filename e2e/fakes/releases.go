@@ -14,11 +14,20 @@ import (
 	"strings"
 )
 
-const releaseRoot = "/srv/releases"
+const (
+	releaseRoot      = "/srv/releases"
+	argusReleaseRoot = "/srv/argus-releases"
+)
 
-// deployRepo is the repository whose releases come from the directories under releaseRoot (one directory per
-// tag holding the release assets); every other repository answers with the invented lists below.
-const deployRepo = "castrowithcee/qatlas-host"
+// deployRepo and argusRepo are the repositories whose releases come from the directories under releaseRoot and
+// argusReleaseRoot (one directory per tag holding the release assets); every other repository answers with the
+// invented lists below.
+const (
+	deployRepo = "castrowithcee/qatlas-host"
+	argusRepo  = "castrowithcee/qatlas-argus"
+)
+
+var releaseRoots = map[string]string{deployRepo: releaseRoot, argusRepo: argusReleaseRoot}
 
 type apiAsset struct {
 	Name        string `json:"name"`
@@ -132,7 +141,7 @@ func serveAPI(w http.ResponseWriter, r *http.Request, repo, latest, tag, assetID
 		for _, rel := range releases {
 			for _, a := range rel.Assets {
 				if strconv.FormatUint(uint64(assetID32(rel.TagName, a.Name)), 10) == assetID {
-					serveFile(w, r, filepath.Join(releaseRoot, rel.TagName, a.Name))
+					serveFile(w, r, filepath.Join(releaseRoots[repo], rel.TagName, a.Name))
 					return
 				}
 			}
@@ -168,11 +177,12 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 // releasesOf returns the releases of repo, newest first. Asset URLs point back at host, so a client that
 // only trusts its configured origin follows them.
 func releasesOf(repo, host string) ([]apiRelease, bool) {
-	if repo != deployRepo {
+	root, ok := releaseRoots[repo]
+	if !ok {
 		list, ok := inventedReleases[repo]
 		return list, ok
 	}
-	tags := tagDirs()
+	tags := tagDirs(root)
 	out := make([]apiRelease, 0, len(tags))
 	for _, tag := range tags {
 		rel := apiRelease{
@@ -181,7 +191,7 @@ func releasesOf(repo, host string) ([]apiRelease, bool) {
 			HTMLURL:     "https://" + host + "/" + repo + "/releases/tag/" + tag,
 			PublishedAt: "2026-04-01T10:00:00Z",
 		}
-		entries, _ := os.ReadDir(filepath.Join(releaseRoot, tag))
+		entries, _ := os.ReadDir(filepath.Join(root, tag))
 		for _, e := range entries {
 			info, err := e.Info()
 			if err != nil || !info.Mode().IsRegular() {
@@ -209,8 +219,8 @@ func assetID32(tag, name string) uint32 {
 }
 
 // tagDirs lists the release directories, newest version first.
-func tagDirs() []string {
-	entries, _ := os.ReadDir(releaseRoot)
+func tagDirs(root string) []string {
+	entries, _ := os.ReadDir(root)
 	var tags []string
 	for _, e := range entries {
 		if e.IsDir() {
@@ -253,7 +263,7 @@ func parseTag(tag string) ([3]int, bool) {
 
 // latestTag is the newest stable tag.
 func latestTag() string {
-	for _, t := range tagDirs() {
+	for _, t := range tagDirs(releaseRoot) {
 		if !strings.Contains(t, "-") {
 			return t
 		}

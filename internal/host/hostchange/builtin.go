@@ -41,6 +41,7 @@ var builtinSteps = map[string]bool{
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 	stepStackRestoreCreate: true, stepStackRestoreFirst: true,
+	stepReleaseInstall: true, stepReleaseRemove: true,
 	stepOwnersCheck: true, stepOwnersStage: true, stepOwnersData: true, stepOwnersClear: true,
 	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepRestorePackages: true, stepRestoreRecipes: true, stepRestoreAccounts: true, stepRestoreData: true, stepRestoreServices: true, stepRestoreQhost: true, stepRestoreDeploy: true, stepRestoreStacks: true, stepRestoreSSHKeys: true, stepRestoreStations: true, stepRestoreCopy: true, stepStackExport: true, stepStackImport: true,
 }

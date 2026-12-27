@@ -127,6 +127,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"host/hostchange/backup_restore_services_system.go", "/etc/hosts, a file of the system in its own format"},
 	{"host/hostchange/stack_import_into.go", "the files of an imported stack and an ignore file in git's format, in a hidden folder of its source until the deploy service takes them"},
 	{"host/hostchange/stack_import_rootless.go", "the files of an imported stack for a rootless engine, as stack_import_step.go and stack_import_into.go put them"},
+	{"host/toolrelease/job.go", "the program and the manpages of a tool, as its verified release holds them; qhost never reads them back as state"},
 	{"host/hostchange/stack_import_step.go", "the files of an imported stack as its archive holds them, and the dumps the deploy service loads"},
 	{"stackimport/definitions.go", "the definition files of an archive in a private folder that is deleted once the preview is read"},
 	{"stackarchive/owners.go", "nothing: it reads the owners and ACLs for the archive that write.go writes"},
