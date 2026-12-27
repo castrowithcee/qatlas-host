@@ -21,21 +21,20 @@
 ╭─ Changelog ─────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▐
 │   Quelle example/app                                │▐
-│   1.5.0  Spring release  2026-10-29                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29               │▐
 │     Adds a dark theme.                              │▐
 │                                                     │▐
 │     - faster start                                  │▐
 │ ╔═ Webhook entfernen ══════════════════════════ × ═╗│▐
 │ ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack   ║│▐
 │ ║   entfernen?                                     ║│▐
-│ ║                                                  ║│▐
-╰─║ Seine Adresse wirkt nach spätestens zehn         ║╯▐
-╭─║ Sekunden nicht mehr. Das lässt sich nicht        ║╮▐
+╰─║                                                  ║╯▐
+╭─║ Seine Adresse wirkt nach spätestens zehn         ║╮▐
+│ ║ Sekunden nicht mehr. Das lässt sich nicht        ║│▐
 │ ║ rückgängig machen.                               ║│▐
-│ ║                                                  ║│▐
-╰─║                 > abbrechen <  [!ja, ausführen ] ║╯▐
-╭─╚══════════════════════════════════════════════════╝╮▐
-│ h-a1b2c3d0  2026-01-02 03:04                        │▐
+╰─║                                                  ║╯▐
+╭─║                 > abbrechen <  [!ja, ausführen ] ║╮▐
+│ ╚══════════════════════════════════════════════════╝│▐
 │ h-a1b2c3d1  -                                       │▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Freigaben ─────────────────────────────────────────╮▐
@@ -49,8 +48,8 @@
 │   10-30 14:01  12.0 MiB                             │▐
 │ 20261023T031000Z-4567cdef                           │▐
 │   10-23 03:10  11.0 MiB                             │▐
-│ 20261016T031000Z-89abcdef                           │▕
-│   0 B  unvollständig                                │▕
+│ 20261016T031000Z-89abcdef                           │▐
+│   0 B  unvollständig                                │▐
 ╰─────────────────────────────────────────────────────╯▕
 ╭─ Letzte Läufe ──────────────────────────────────────╮▕
 │ erfolgreich  10-30 14:02  update  48s               │▕
@@ -62,3 +61,4 @@
 ╭─ Funktionen ────────────────────────────────────────╮▕
 │ Deploy  geht                                        │▕
 │   Compose starts the stack from compose.yaml        │▕
+│ Update  geht, automatisch                           │▕

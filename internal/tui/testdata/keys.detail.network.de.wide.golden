@@ -21,8 +21,8 @@
 │ qhost-proxy-demo-s║                                  der Stack gut läuft.                       ▐║                  │▐
 │ Dienste: app      ║   I          Dateien             Öffnet die Dateien des Stack-Ordners.      ▐║                  │▐
 │ Datei: /var/lib/qh║   n          hinzufügen          Legt einen neuen Eintrag an.               ▐║                  │▐
-│ Um den Beitritt st║   delete/d   entfernen           Löscht den gewählten Eintrag nach einer    ▐║                  │▐
-│   services:       ║                                  Rückfrage.                                 ▐║                  │▐
+│ Um den Beitritt st║   delete/d   entfernen           Löscht den gewählten Eintrag nach einer    ▕║                  │▐
+│   services:       ║                                  Rückfrage.                                 ▕║                  │▐
 │     app:          ║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks▕║                  │▐
 │       networks:   ║                                  wieder her.                                ▕║                  │▐
 │         - qhost-pr║   z          freigeben           Erlaubt einem Benutzer oder einer          ▕║                  │▐
@@ -30,18 +30,18 @@
 ╭─ Changelog ───────║                                  auszuführen.                               ▕║──────────────────╮▕
 │ APP_VERSION  1.4.2║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen  ▕║                  │▕
 │   Quelle example/a║                                  anderen Host mitnimmt und was ihn aufhält. ▕║                  │▕
-│   1.5.0  Spring re║                                  Das liest nur.                             ▕║                  │▕
+│   ▾ 1.5.0  Spring ║                                  Das liest nur.                             ▕║                  │▕
 │     Adds a dark th║   Q          Export              Schreibt den Stack in eine neue            ▕║                  │▕
 │                   ║                                  verschlüsselte Datei, um ihn auf einen     ▕║                  │▕
 │     - faster start║                                  anderen Host zu ziehen: fragt nach der     ▕║                  │▕
 │     - fixes the up║                                  Datei, prüft den Stack, zeigt einmal eine  ▕║                  │▕
-│   1.4.3  2026-10-2║                                  Passphrase und fragt nach ihrer letzten    ▕║                  │▕
-│     Fixes a crash ║                                  Gruppe, dann fragt es nochmals. Der Stack  ▕║                  │▕
-│   mehr unter https║                                  wird angehalten, wenn du ihn nicht         ▕║                  │▕
-╰───────────────────║                                  weiterlaufen lässt.                        ▕║──────────────────╯▕
-╭─ Geheimnisse ─────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des  ▕║──────────────────╮▕
-│ API_SIGNING_KEY   ║                                  Bildschirms.                               ▕║                  │▕
-│ DB_PASSWORD       ║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des   ▕║                  │▕
-╰───────────────────║                                                                              ║──────────────────╯▕
-╭─ Webhooks ────────║ enter ausführen  / Suchen  esc/k Schließen                                   ║──────────────────╮▕
-│ Kein Webhook-Empfä╚══════════════════════════════════════════════════════════════════════════════╝                  │▕
+│   ▸ 1.4.3  2026-10║                                  Passphrase und fragt nach ihrer letzten    ▕║                  │▕
+│   mehr unter https║                                  Gruppe, dann fragt es nochmals. Der Stack  ▕║                  │▕
+╰───────────────────║                                  wird angehalten, wenn du ihn nicht         ▕║──────────────────╯▕
+╭─ Geheimnisse ─────║                                  weiterlaufen lässt.                        ▕║──────────────────╮▕
+│ API_SIGNING_KEY   ║   enter      Öffnen oder bestä…  Klappt die Release-Notes der markierten    ▕║                  │▕
+│ DB_PASSWORD       ║                                  Version ein oder aus.                      ▕║                  │▕
+╰───────────────────║   -          Alle einklappen     Klappt die Release-Notes aller Versionen in▕║──────────────────╯▕
+╭─ Webhooks ────────║                                                                              ║──────────────────╮▕
+│ Kein Webhook-Empfä║ enter ausführen  / Suchen  esc/k Schließen                                   ║                  │▕
+╰───────────────────╚══════════════════════════════════════════════════════════════════════════════╝──────────────────╯▕

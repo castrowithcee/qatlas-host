@@ -21,13 +21,12 @@
 ╭─ Changelog ─────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▐
 │   source example/app                                │▐
-│   1.5.0  Spring release  2026-10-29                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29               │▐
 │     Adds a dark theme.                              │▐
 │                                                     │▐
 │     - faster start                                  │▐
 │     - fixes the upload limit                        │▐
-│   1.4.3  2026-10-20                                 │▐
-│     Fixes a crash on empty input.                   │▐
+│   ▸ 1.4.3  2026-10-20                               │▐
 │   more at https://example.invalid/app/releases      │▐
 ╰─────────────────────────────────────────────────────╯▐
 ╭─ Secrets ───────────────────────────────────────────╮▐
@@ -49,8 +48,8 @@
 │   10-30 14:01  12.0 MiB                             │▐
 │ 20261023T031000Z-4567cdef                           │▐
 │   10-23 03:10  11.0 MiB                             │▐
-│ 20261016T031000Z-89abcdef                           │▕
-│   0 B  incomplete                                   │▕
+│ 20261016T031000Z-89abcdef                           │▐
+│   0 B  incomplete                                   │▐
 ╰─────────────────────────────────────────────────────╯▕
 ╭─ Last runs ─────────────────────────────────────────╮▕
 │ succeeded  10-30 14:02  update  48s                 │▕
@@ -62,3 +61,4 @@
 ╭─ Functions ─────────────────────────────────────────╮▕
 │ Deploy  works                                       │▕
 │   Compose starts the stack from compose.yaml        │▕
+│ Update  works, automatic                            │▕

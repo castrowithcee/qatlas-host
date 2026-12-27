@@ -20,21 +20,20 @@
 ╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
 │   source example/app                                                                                                │▐
-│   1.5.0  Spring release  2026-10-29                                                                                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▐
 │     Adds a dark theme.                                                                                              │▐
 │                                                                                                                     │▐
 │     - faster start                                                                                                  │▐
 │     - fixes the upload limit                                                                                        │▐
-│   1.4.3  2026-10-20                                                                                                 │▐
-│     Fixes a crash on empty╔═ Add a webhook ══════════════════════════════════════════ × ═╗                          │▐
-│   more at https://example.║ ⚠ Give the stack demo-stack a webhook?                       ║                          │▐
+│   ▸ 1.4.3  2026-10-20                                                                                               │▐
+│   more at https://example.╔═ Add a webhook ══════════════════════════════════════════ × ═╗                          │▐
+╰───────────────────────────║ ⚠ Give the stack demo-stack a webhook?                       ║──────────────────────────╯▐
+╭─ Secrets ─────────────────║                                                              ║──────────────────────────╮▐
+│ API_SIGNING_KEY           ║ A secret address is created. It is shown once after this and ║                          │▐
+│ DB_PASSWORD               ║ cannot be read again.                                        ║                          │▐
 ╰───────────────────────────║                                                              ║──────────────────────────╯▐
-╭─ Secrets ─────────────────║ A secret address is created. It is shown once after this and ║──────────────────────────╮▐
-│ API_SIGNING_KEY           ║ cannot be read again.                                        ║                          │▐
-│ DB_PASSWORD               ║                                                              ║                          │▐
-╰───────────────────────────║                                   > cancel <  [ yes, do it ] ║──────────────────────────╯▐
-╭─ Webhooks ────────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
-│ No webhook for this stack. h adds one.                                                                              │▐
+╭─ Webhooks ────────────────║                                   > cancel <  [ yes, do it ] ║──────────────────────────╮▐
+│ No webhook for this stack.╚══════════════════════════════════════════════════════════════╝                          │▐
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Grants ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ A grant applies to the user and to every agent working under the account of the user.                               │▐
@@ -55,10 +54,11 @@
 │   20261029T020000Z-00000010                                                                                         │▐
 │   compose pull failed: registry unreachable                                                                         │▐
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Functions ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Deploy  works                                                                                                       │▕
+╭─ Functions ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
+│ Deploy  works                                                                                                       │▐
 │   Compose starts the stack from compose.yaml                                                                        │▕
 │ Update  works, automatic                                                                                            │▕
 │   the maintenance window updates APP_VERSION by itself                                                              │▕
 │ Rollback with data  works                                                                                           │▕
 │   a failed run goes back to the previous commit and restores the backup it made before the change                   │▕
+│ Backup  works                                                                                                       │▕

@@ -20,13 +20,12 @@
 ╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
 │   Quelle example/app                                                                                                │▐
-│   1.5.0  Spring release  2026-10-29                                                                                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▐
 │     Adds a dark theme.                                                                                              │▐
 │                                                                                                                     │▐
 │     - faster start                                                                                                  │▐
 │     - fixes the upload limit                                                                                        │▐
-│   1.4.3  2026-10-20                                                                                                 │▐
-│     Fixes a crash on empty input.                                                                                   │▐
+│   ▸ 1.4.3  2026-10-20                                                                                               │▐
 │   mehr unter https://example.invalid/app/releases                                                                   │▐
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Geheimnisse ───────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
@@ -55,10 +54,11 @@
 │   20261029T020000Z-00000010                                                                                         │▐
 │   compose pull failed: registry unreachable                                                                         │▐
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Funktionen ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Deploy  geht                                                                                                        │▕
+╭─ Funktionen ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
+│ Deploy  geht                                                                                                        │▐
 │   Compose starts the stack from compose.yaml                                                                        │▕
 │ Update  geht, automatisch                                                                                           │▕
 │   the maintenance window updates APP_VERSION by itself                                                              │▕
 │ Rollback mit Daten  geht                                                                                            │▕
 │   a failed run goes back to the previous commit and restores the backup it made before the change                   │▕
+│ Backup  geht                                                                                                        │▕

@@ -20,21 +20,20 @@
 ╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
 │   Quelle example/app                                                                                                │▐
-│   1.5.0  Spring release  2026-10-29                                                                                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▐
 │     Adds a dark theme.                                                                                              │▐
 │                                                                                                                     │▐
 │     - faster start                                                                                                  │▐
 │     - fixes the upload limit                                                                                        │▐
-│   1.4.3  2026-10-20       ╔═ Webhook entfernen ══════════════════════════════════════ × ═╗                          │▐
-│     Fixes a crash on empty║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║                          │▐
-│   mehr unter https://examp║                                                              ║                          │▐
-╰───────────────────────────║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║──────────────────────────╯▐
-╭─ Geheimnisse ─────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║──────────────────────────╮▐
-│ API_SIGNING_KEY           ║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                          │▐
-│ DB_PASSWORD               ║                                                              ║                          │▐
-╰───────────────────────────║                              > abbrechen <  [!ja, mit sudo ] ║──────────────────────────╯▐
-╭─ Webhooks ────────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
-│ h-a1b2c3d0  2026-01-02 03:04                                                                                        │▐
+│   ▸ 1.4.3  2026-10-20     ╔═ Webhook entfernen ══════════════════════════════════════ × ═╗                          │▐
+│   mehr unter https://examp║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║                          │▐
+╰───────────────────────────║                                                              ║──────────────────────────╯▐
+╭─ Geheimnisse ─────────────║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║──────────────────────────╮▐
+│ API_SIGNING_KEY           ║ mehr. Das lässt sich nicht rückgängig machen.                ║                          │▐
+│ DB_PASSWORD               ║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                          │▐
+╰───────────────────────────║                                                              ║──────────────────────────╯▐
+╭─ Webhooks ────────────────║                              > abbrechen <  [!ja, mit sudo ] ║──────────────────────────╮▐
+│ h-a1b2c3d0  2026-01-02 03:╚══════════════════════════════════════════════════════════════╝                          │▐
 │ h-a1b2c3d1  -                                                                                                       │▐
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Freigaben ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
@@ -54,11 +53,12 @@
 │   20261030T140200Z-0000000c                                                                                         │▐
 │ fehlgeschlagen  10-29 02:00  poll  850ms                                                                            │▐
 │   20261029T020000Z-00000010                                                                                         │▐
-│   compose pull failed: registry unreachable                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+│   compose pull failed: registry unreachable                                                                         │▐
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Funktionen ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
 │ Deploy  geht                                                                                                        │▕
 │   Compose starts the stack from compose.yaml                                                                        │▕
 │ Update  geht, automatisch                                                                                           │▕
 │   the maintenance window updates APP_VERSION by itself                                                              │▕
 │ Rollback mit Daten  geht                                                                                            │▕
+│   a failed run goes back to the previous commit and restores the backup it made before the change                   │▕

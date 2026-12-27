@@ -20,13 +20,12 @@
 ╭─ Changelog ───────────────║ cannot be undone.                                            ║──────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.║ 10-23 03:10                                                  ║                          │▐
 │   source example/app      ║ 11.0 MiB                                                     ║                          │▐
-│   1.5.0  Spring release  2║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▐
+│   ▾ 1.5.0  Spring release ║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▐
 │     Adds a dark theme.    ║   demo-stack 20261023T031000Z-4567cdef                       ║                          │▐
 │                           ║                                                              ║                          │▕
 │     - faster start        ║                               > cancel <  [!yes, with sudo ] ║                          │▕
 │     - fixes the upload lim╚══════════════════════════════════════════════════════════════╝                          │▕
-│   1.4.3  2026-10-20                                                                                                 │▕
-│     Fixes a crash on empty input.                                                                                   │▕
+│   ▸ 1.4.3  2026-10-20                                                                                               │▕
 │   more at https://example.invalid/app/releases                                                                      │▕
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
 ╭─ Secrets ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
@@ -38,3 +37,4 @@
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
 ╭─ Grants ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
 │ A grant applies to the user and to every agent working under the account of the user.                               │▕
+│ No grants for this stack. z grants an action on it.                                                                 │▕

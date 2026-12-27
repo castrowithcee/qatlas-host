@@ -56,7 +56,7 @@ func TestATextThatJustFitsHasNoScrollBar(t *testing.T) {
 	}
 	m := open(height)
 	screen := m.render()
-	send(m, "down", "end")
+	send(m, "pgdown", "end") // down would mark a version
 	if m.render() != screen || offsetOf(m, &m.detail.scroll) != 0 {
 		t.Fatalf("a text that fits scrolls:\n%s", m.render())
 	}

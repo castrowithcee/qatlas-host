@@ -21,15 +21,14 @@
 ╭─ Changelog ─────────────────────────────────────────╮▐
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▐
 │   source example/app                                │▐
-│   1.5.0  Spring release  2026-10-29                 │▐
+│   ▾ 1.5.0  Spring release  2026-10-29               │▐
 │     Adds a dark theme.                              │▐
 │                                                     │▐
 │     - faster start                                  │▐
 │     - fixes the upload limit                        │▐
-│   1.4.3  2026-10-20                                 │▐
-│     Fixes a crash on empty input.                   │▐
-│   more at https://example.invalid/app/releases      │▕
-╰─────────────────────────────────────────────────────╯▕
+│   ▸ 1.4.3  2026-10-20                               │▐
+│   more at https://example.invalid/app/releases      │▐
+╰─────────────────────────────────────────────────────╯▐
 ╭─ Secrets ───────────────────────────────────────────╮▕
 │ API_SIGNING_KEY                                     │▕
 │ DB_PASSWORD                                         │▕
@@ -45,3 +44,4 @@
 ╰─────────────────────────────────────────────────────╯▕
 ╭─ Backups ───────────────────────────────────────────╮▕
 │ error: the service refused the request: the service │▕
+│ is busy                                             │▕

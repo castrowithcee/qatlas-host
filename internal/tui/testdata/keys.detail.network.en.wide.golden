@@ -23,25 +23,25 @@
 │ File: /var/lib/qho║   delete/d   remove              Deletes the selected item, after asking.   ▐║                  │▐
 │ To keep the join i║   o          restore backup      Brings back the data of a backup of the    ▐║                  │▐
 │   services:       ║                                  stack.                                     ▐║                  │▐
-│     app:          ║   z          grant               Allows a user or a control station to run  ▐║                  │▐
-│       networks:   ║                                  an action on the stack.                    ▐║                  │▐
+│     app:          ║   z          grant               Allows a user or a control station to run  ▕║                  │▐
+│       networks:   ║                                  an action on the stack.                    ▕║                  │▐
 │         - qhost-pr║   X          move check          Shows what moving the stack to another host▕║                  │▐
 ╰───────────────────║                                  takes along and what stops it. It only     ▕║──────────────────╯▕
 ╭─ Changelog ───────║                                  reads.                                     ▕║──────────────────╮▕
 │ APP_VERSION  1.4.2║   Q          export              Writes the stack into one new encrypted    ▕║                  │▕
 │   source example/a║                                  file, to move it to another host: asks for ▕║                  │▕
-│   1.5.0  Spring re║                                  the file, checks the stack, shows a        ▕║                  │▕
+│   ▾ 1.5.0  Spring ║                                  the file, checks the stack, shows a        ▕║                  │▕
 │     Adds a dark th║                                  passphrase once and asks for its last      ▕║                  │▕
 │                   ║                                  group, then asks again. The stack stops    ▕║                  │▕
 │     - faster start║                                  unless you keep it running.                ▕║                  │▕
-│     - fixes the up║   tab        next field          Moves the focus to the next part of the    ▕║                  │▕
-│   1.4.3  2026-10-2║                                  screen.                                    ▕║                  │▕
-│     Fixes a crash ║   shift+tab  previous field      Moves the focus to the previous part of the▕║                  │▕
-│   more at https://║                                  screen.                                    ▕║                  │▕
-╰───────────────────║   M          take versions of …  Takes the versions of another stack over   ▕║──────────────────╯▕
-╭─ Secrets ─────────║                                  into this one.                             ▕║──────────────────╮▕
-│ API_SIGNING_KEY   ║   Z          remove stack        Removes the stack for good after you typed ▕║                  │▕
-│ DB_PASSWORD       ║                                  its name: containers, volumes, folder,     ▕║                  │▕
-╰───────────────────║                                                                              ║──────────────────╯▕
-╭─ Webhooks ────────║ enter run  / search  esc/k close                                             ║──────────────────╮▕
-│ No webhook receive╚══════════════════════════════════════════════════════════════════════════════╝                  │▕
+│     - fixes the up║   enter      open or confirm     Folds or unfolds the release notes of the  ▕║                  │▕
+│   ▸ 1.4.3  2026-10║                                  marked version.                            ▕║                  │▕
+│   more at https://║   -          Collapse all        Folds the release notes of every version in▕║                  │▕
+╰───────────────────║                                  the detail.                                ▕║──────────────────╯▕
+╭─ Secrets ─────────║   *          Expand all          Unfolds the release notes of every version ▕║──────────────────╮▕
+│ API_SIGNING_KEY   ║                                  in the detail.                             ▕║                  │▕
+│ DB_PASSWORD       ║   tab        next field          Moves the focus to the next part of the    ▕║                  │▕
+╰───────────────────║                                  screen.                                    ▕║──────────────────╯▕
+╭─ Webhooks ────────║                                                                              ║──────────────────╮▕
+│ No webhook receive║ enter run  / search  esc/k close                                             ║                  │▕
+╰───────────────────╚══════════════════════════════════════════════════════════════════════════════╝──────────────────╯▕

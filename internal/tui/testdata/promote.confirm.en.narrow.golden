@@ -8,7 +8,7 @@
   ║ The stack is stopped, backed up if it has backup ║ ▐
   ║ rules, its .env gets the new versions in one     ║ ▐
   ║ commit, which is pushed, and the stack starts    ║ ▐
-  ║ and is checked. A failing run is rolled back.    ║ ▕
+  ║ and is checked. A failing run is rolled back.    ║ ▐
   ║ Only the images both stacks run are set.         ║ ▕
 ╭─║ Source mail-relay at commit 89abcdef0123: last   ║╮▕
 │ ║ run succeeded, healthy.                          ║│▕
@@ -21,4 +21,4 @@
 ╭─ Changelog ─────────────────────────────────────────╮▕
 │ APP_VERSION  1.4.2 -> 1.5.0                         │▕
 │   source example/app                                │▕
-│   1.5.0  Spring release  2026-10-29                 │▕
+│   ▾ 1.5.0  Spring release  2026-10-29               │▕

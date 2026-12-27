@@ -13,11 +13,11 @@
 │ Images (1): 180.0 MiB, Layer, die Images teilen,    │▕
 │ zählen je Image                                     │▕
 │ Letztes Backup: 1.0 GiB                             │▕
-│ Nächstes Backup erwartet: 1.0 GiB (letztes Backup)  │▕
+│ Nächstes Backup erwartet: 1.0 GiB (letztes Backup)  │▐
 │ Frei am Ablageort der Backups: 48.0 GiB             │▐
 │ Gemessen 10-30 14:30                                │▐
 ╰─────────────────────────────────────────────────────╯▐
-╭─ Letzte Läufe ──────────────────────────────────────╮▐
+╭─ Letzte Läufe ──────────────────────────────────────╮▕
 │ erfolgreich  10-30 14:02  update  48s               │▕
 │   20261030T140200Z-0000000c                         │▕
 │ fehlgeschlagen  10-29 02:00  poll  850ms            │▕

@@ -15,7 +15,7 @@
 │ ║              Removes all settings of the stack  ▐║│▐
 ╰─║              after asking.                      ▐║╯▐
 ╭─║   G          check registries                   ▐║╮▐
-│ ║              Looks for newer images of the stack▐║│▐
+│ ║              Looks for newer images of the stack▕║│▐
 │ ║              at the registries.                 ▕║│▐
 ╰─║   e          edit                               ▕║╯▐
 ╭─║              Edits the selected item.           ▕║╮▐
@@ -39,9 +39,9 @@
 │ ║   o          restore backup                     ▕║│▕
 │ ║              Brings back the data of a backup of▕║│▕
 │ ║              the stack.                         ▕║│▕
-│ ║   z          grant                              ▕║│▕
-╰─║              Allows a user or a control station ▕║╯▕
-╭─║              to run an action on the stack.     ▕║╮▕
+╰─║   z          grant                              ▕║╯▕
+╭─║              Allows a user or a control station ▕║╮▕
+│ ║              to run an action on the stack.     ▕║│▕
 │ ║                                                  ║│▕
-│ ║ enter run  / search  esc/k close                 ║│▕
-╰─╚══════════════════════════════════════════════════╝╯▕
+╰─║ enter run  / search  esc/k close                 ║╯▕
+╭─╚══════════════════════════════════════════════════╝╮▕

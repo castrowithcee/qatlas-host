@@ -16,7 +16,7 @@
 ╰─║              after asking.                      ▐║╯▐
 ╭─║   G          check registries                   ▐║╮▐
 │ ║              Looks for newer images of the stack▐║│▐
-│ ║              at the registries.                 ▐║│▐
+│ ║              at the registries.                 ▕║│▐
 ╰─║   e          edit                               ▕║╯▐
 ╭─║              Edits the selected item.           ▕║╮▐
 │ ║   b          backup                             ▕║│▐
@@ -28,20 +28,20 @@
 │ ║   H          checks                             ▕║│▐
 │ ║              Opens the checks that decide       ▕║│▐
 │ ║              whether the stack runs well.       ▕║│▕
-│ ║   I          files                              ▕║│▕
-╰─║              Opens the files of the stack       ▕║╯▕
-╭─║              folder.                            ▕║╮▕
+╰─║   I          files                              ▕║╯▕
+╭─║              Opens the files of the stack       ▕║╮▕
+│ ║              folder.                            ▕║│▕
 │ ║   n          add                                ▕║│▕
-│ ║              Creates a new item.                ▕║│▕
-╰─║   delete/d   remove                             ▕║╯▕
-╭─║              Deletes the selected item, after   ▕║╮▕
+╰─║              Creates a new item.                ▕║╯▕
+╭─║   delete/d   remove                             ▕║╮▕
+│ ║              Deletes the selected item, after   ▕║│▕
 │ ║              asking.                            ▕║│▕
-│ ║   o          restore backup                     ▕║│▕
-╰─║              Brings back the data of a backup of▕║╯▕
-╭─║              the stack.                         ▕║╮▕
+╰─║   o          restore backup                     ▕║╯▕
+╭─║              Brings back the data of a backup of▕║╮▕
+│ ║              the stack.                         ▕║│▕
 │ ║   z          grant                              ▕║│▕
 │ ║              Allows a user or a control station ▕║│▕
-│ ║              to run an action on the stack.     ▕║│▕
-╰─║                                                  ║╯▕
-╭─║ enter run  / search  esc/k close                 ║╮▕
+╰─║              to run an action on the stack.     ▕║╯▕
+╭─║                                                  ║╮▕
+│ ║ enter run  / search  esc/k close                 ║│▕
 │ ╚══════════════════════════════════════════════════╝│▕
