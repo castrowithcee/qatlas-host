@@ -11,7 +11,9 @@ import (
 )
 
 // notCut are the reversible actions without an invented host in cutHosts, each with the reason.
-var notCut = map[string]string{}
+var notCut = map[string]string{
+	ActionCrowdSecUnban: "refuses a deadline; TestCrowdSecUnbanUndoThatStoppedRunsAgain stops its undo",
+}
 
 // TestEveryReversibleActionIsStoppedAnywhere keeps a new reversible action from coming without the proof that a deadline
 // takes it back from every point at which its process can end: a host in cutHosts, or a reason in notCut.

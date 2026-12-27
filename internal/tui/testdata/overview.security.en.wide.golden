@@ -10,7 +10,7 @@
 ╭─ Critical findings ──────────────────╮ ╭─ Important findings ────────────────╮ ╭─ Notes ─────────────────────────────╮
 │                  1                   │ │                  2                  │ │                  0                  │
 ╰──────────────────────────────────────╯ ╰─────────────────────────────────────╯ ╰─────────────────────────────────────╯
-  Checks that need root did not run  ⚠ open Security > Assessment and press r                                           
+  Checks that need root did not run  ⚠ open Security > Assessment and press R                                           
   Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ CPU ────────────────╮ ╭─ Load ──────────────╮ ╭─ Memory ────────────╮ ╭─ Swap ──────────────╮ ╭─ /srv/example ──────╮
 │         42 %         │ │        1.00         │ │        25 %         │ │          -          │ │        95 %         │
