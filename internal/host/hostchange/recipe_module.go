@@ -1,7 +1,6 @@
 package hostchange
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 
@@ -42,24 +41,17 @@ func (a recipeActions) moduleRemoveParts(rec recipe.Recipe, files *recipeFiles) 
 		if !ok {
 			continue
 		}
-		st, err := readRecipeState()
+		path := recipe.ModulePath(m.Name)
+		part, ok, err := ownRemovePart(path, files)
 		if err != nil {
 			return nil, err
 		}
-		path := recipe.ModulePath(m.Name)
-		if _, ours := st.Files[path]; !ours {
+		if !ok {
 			continue
 		}
-		run := &stackRun{}
-		part := stackRemoveFilesPart([]string{path}, run, files)
 		part.kind = partModuleRemove
 		part.plan.Sentence = files.sentence(fmt.Sprintf("Remove %s, so that this host no longer loads the kernel module %s at boot "+
 			"for %s. The loaded module stays: qhost unloads none, because something else may use it.", path, m.Name, rec.Name), path)
-		capture := part.plan.Capture
-		part.plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
-			run.existing = existingOf([]string{path})
-			return capture(ctx)
-		}
 		parts = append(parts, part)
 	}
 	return parts, nil

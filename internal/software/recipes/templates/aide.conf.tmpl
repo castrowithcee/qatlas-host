@@ -1,0 +1,59 @@
+# Written by qhost.
+# If you change this file by hand, qhost shows the difference and asks before it replaces or removes it.
+# The configuration of AIDE that comes with the package is not read and not changed.
+
+database_in=file:/var/lib/qhost-aide/aide.db
+database_out=file:/var/lib/qhost-aide/aide.db.new
+gzip_dbout=yes
+report_url=stdout
+
+# Content, type, permissions, owner and links. No times and no inode numbers.
+Files = ftype+p+u+g+l+sha256
+
+# Logs, caches, temporary files, container data, backups and the state of qhost.
+!/var/log(/.*)?$
+!/var/cache(/.*)?$
+!/var/tmp(/.*)?$
+!/var/backups(/.*)?$
+!/var/lib/docker(/.*)?$
+!/var/lib/containerd(/.*)?$
+!/var/lib/containers(/.*)?$
+!/opt/containerd(/.*)?$
+!/var/lib/qhost(-[a-z-]+)?(/.*)?$
+!/etc/qhost(-deploy)?(/.*)?$
+!/(root|home/[^/]+)/\.local/share/(docker|containers)(/.*)?$
+!/(root|home/[^/]+)/\.cache(/.*)?$
+!/(dev|proc|sys|run|tmp)(/.*)?$
+
+# Rewritten while a host runs normally, by the system itself.
+!/etc/mtab$
+!/etc/resolv\.conf(\.[^/]*)?$
+!/etc/adjtime$
+!/etc/\.pwd\.lock$
+!/etc/\.updated$
+# ldconfig rebuilds it after updates; no package holds it.
+!/etc/ld\.so\.cache$
+!/etc/lvm/(archive|backup)(/.*)?$
+!/boot/grub2?/grubenv$
+# Python compiles these anew after updates; no package holds them.
+!/usr/(.*/)?__pycache__(/.*)?$
+{{- range pathRegexps (index . "exclude")}}
+!{{.}}(/.*)?$
+{{- end}}
+
+/boot Files
+/etc Files
+/usr Files
+/bin Files
+/sbin Files
+/lib Files
+/lib32 Files
+/lib64 Files
+/libx32 Files
+/opt Files
+/root/\.ssh Files
+/root/\.(bashrc|bash_profile|bash_login|bash_logout|profile|zshrc)$ Files
+/var/spool/cron Files
+{{- range pathRegexps (index . "include")}}
+{{.}}(/.*)?$ Files
+{{- end}}

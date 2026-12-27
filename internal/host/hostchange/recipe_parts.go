@@ -43,6 +43,8 @@ type recipeRun struct {
 	entry     *recipe.Entry
 	installed []string
 	removable []string
+	// unscheduled is what the state file keeps of the schedules of packages that the change switched off.
+	unscheduled []recipe.Unscheduled
 	// enableDeploy says the install may set up the deploy service first, which a container recipe needs.
 	enableDeploy bool
 }
@@ -64,7 +66,7 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 			return Plan{}, nil
 		}
 		return inverseFileWrite(ps.State)
-	case partRefresh, partVerify, partProxyDown, partProxyNetwork, partModuleLoad:
+	case partRefresh, partVerify, partProxyDown, partProxyNetwork, partModuleLoad, partOwnData:
 		return Plan{}, nil
 	case partPkgInstall, partPkgRemove:
 		return a.inversePackages(ps)
@@ -74,6 +76,8 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 		return inverseLogin(ps)
 	case partModuleRemove:
 		return inverseModuleRemove(ps.State)
+	case partOwnRemove, partUnschedule, partReschedule:
+		return inverseOwn(ps)
 	case partCRB:
 		return inverseCRB(ps)
 	case partStackHead, partStackFolder, partStackCommit, partStackHalt, partStackFiles, partStackSecrets:

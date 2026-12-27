@@ -310,7 +310,7 @@ var zoneBefore = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<zone>\n  <short>P
 func cutHosts() map[string]func(t *testing.T) cutHost {
 	out := deadlineCutHosts()
 	for _, more := range []map[string]func(t *testing.T) cutHost{userCutHosts(), fileCutHosts(), firewallCutHosts(), firewallSetupCutHosts(),
-		reasonCutHosts(), serviceCutHosts(), backupCutHosts(), recipeCutHosts(), releaseCutHosts(), stackCutHosts(), vpnCutHosts()} {
+		reasonCutHosts(), serviceCutHosts(), backupCutHosts(), recipeCutHosts(), ownCutHosts(), releaseCutHosts(), stackCutHosts(), vpnCutHosts()} {
 		maps.Copy(out, more)
 	}
 	return out
