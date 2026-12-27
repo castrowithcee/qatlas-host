@@ -4,28 +4,28 @@
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: nftables                                                                                                   │
-│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                    │
-│ Rules: read                                                                                                          │
-│ Docker uses: Docker is not╔═ Change the host ════════════════════════════════════════ × ═╗                           │
-╰───────────────────────────║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║───────────────────────────╯
-╭─ Taking the firewall over ║   ufw on with the rules shown?                               ║ry rule can be taken over ─╮
-│ nftables inet filter input║                                                              ║                           │
-│   -> ufw allow 22/tcp     ║ Runs with sudo, goes into the journal and can be undone.     ║                           │
-│ nftables inet filter input║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║                           │
-│   -> ufw allow 443/tcp    ║ rules, each for everyone, over IPv4 and IPv6, with the       ║                           │
-│ nftables inet filter input║ comment "taken over from ...". nftables stays on, so for now ║                           │
-│   -> not needed: ufw block║ a connection must pass both firewalls. Nothing is turned off ║                           │
-╰───────────────────────────║ yet.                                                         ║───────────────────────────╯
-  Press N to take nftables o║ Before the time is up, log in anew from another terminal and ║n with the rules above while
-  nftables stays on. Step 2 ║ run sudo qhost host confirm <id> (the Overview lists it), or ║ 10m, Qatlas Host takes the 
-  step back. Each step can a║ Qatlas Host takes this step back. The deadline is 10m.       ║                            
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Firewall: nftables                                                                                                  │ 
+│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                   │ 
+│ Rules: read                                                                                                         │ 
+│ Docker uses: Docker is not╔═ Change the host ════════════════════════════════════════ × ═╗                          │ 
+╰───────────────────────────║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────────────────────────╯ 
+╭─ Taking the firewall over ║   ufw on with the rules shown?                               ║y rule can be taken over ─╮ 
+│ nftables inet filter input║                                                              ║                          │ 
+│   -> ufw allow 22/tcp     ║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
+│ nftables inet filter input║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║                          │ 
+│   -> ufw allow 443/tcp    ║ rules, each for everyone, over IPv4 and IPv6, with the       ║                          │ 
+│ nftables inet filter input║ comment "taken over from ...". nftables stays on, so for now ║                          │ 
+│   -> not needed: ufw block║ a connection must pass both firewalls. Nothing is turned off ║                          │ 
+╰───────────────────────────║ yet.                                                         ║──────────────────────────╯ 
+  Press N to take nftables o║ Before the time is up, log in anew from another terminal and ║n with the rules above      
+  while nftables stays on. S║ run sudo qhost host confirm <id> (the Overview lists it), or ║within 10m, Qatlas Host     
+  takes the step back. Each ║ Qatlas Host takes this step back. The deadline is 10m.       ║                            
   Qatlas Host does not lead ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║ note why a port is open:   
   Qatlas Host keeps the note║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║                            
-╭─ Ports that can be reached║ $ ufw --force enable                                         ║─────────────────────── 1 ─╮
-│ 22/tcp    0.0.0.0         ║ $ systemctl enable --now ufw.service                         ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Ports that can be reached║ $ ufw --force enable                                         ║────────────────────── 1 ─╮ 
+│ 22/tcp    0.0.0.0         ║ $ systemctl enable --now ufw.service                         ║                          │ 
+╰───────────────────────────║                                                              ║──────────────────────────╯ 
                             ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         

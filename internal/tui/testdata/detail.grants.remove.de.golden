@@ -4,21 +4,21 @@
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
                                                                Aktionen • Hilfe 
-  demo-s╔═ Freigabe entziehen ═════════════════════════════════════ × ═╗        
-        ║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║        
-  Modus ║   stack)?                                                    ║        
-  Zustan║                                                              ║        
-  Befund║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║        
-        ║ dafür wieder sudo.                                           ║        
-╭─ Image║ $ sudo qhost grant remove --confirm --output json --         ║───────╮
-│ APP_VE║   g-0a1b2c3d                                                 ║       │
-│   1.4.║                                                              ║       │
-╰───────║                              > abbrechen <  [!ja, mit sudo ] ║───────╯
-╭─ Conta╚══════════════════════════════════════════════════════════════╝───────╮
-│ Keine Container dieses Stacks. Sein Deploy legt sie an.                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   Quelle example/app                                                         │
-────────────────────────────────────────────────────────────────────────────────
-                                                                           16/70
+  demo-s╔═ Freigabe entziehen ═════════════════════════════════════ × ═╗       ▐
+        ║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║       ▐
+  Modus ║   stack)?                                                    ║       ▐
+  Zustan║                                                              ║       ▐
+  Befund║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║       ▐
+        ║ dafür wieder sudo.                                           ║       ▕
+╭─ Image║ $ sudo qhost grant remove --confirm --output json --         ║──────╮▕
+│ APP_VE║   g-0a1b2c3d                                                 ║      │▕
+│   1.4.║                                                              ║      │▕
+╰───────║                              > abbrechen <  [!ja, mit sudo ] ║──────╯▕
+╭─ Conta╚══════════════════════════════════════════════════════════════╝──────╮▕
+│ Keine Container dieses Stacks. Sein Deploy legt sie an.                     │▕
+╰─────────────────────────────────────────────────────────────────────────────╯▕
+╭─ Changelog ─────────────────────────────────────────────────────────────────╮▕
+│ APP_VERSION  1.4.2 -> 1.5.0                                                 │▕
+│   Quelle example/app                                                        │▕
+│   1.5.0  Spring release  2026-10-29                                         │▕
+│     Adds a dark theme.                                                      │▕

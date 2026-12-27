@@ -156,14 +156,12 @@ type Model struct {
 	detailFrom kittui.AreaID
 	detail     detailState
 	// pick is the choice of a secret or a backup the detail shows.
-	pick *picker
-	// scrollNote is the position in the detail, empty while it fits.
-	scrollNote string
-	runsList   *kittui.List
-	runTones   map[string]kittui.TextStyle
-	runByID    map[kittui.ItemID]runRow
-	runData    []runRow
-	ownRuns    stackRuns
+	pick     *picker
+	runsList *kittui.List
+	runTones map[string]kittui.TextStyle
+	runByID  map[kittui.ItemID]runRow
+	runData  []runRow
+	ownRuns  stackRuns
 	// runsOnly limits the Runs area to the chosen stack.
 	runsOnly bool
 	log      runLog
@@ -823,19 +821,11 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			}
 		}
 		if m.area == areaDetail && m.pick == nil {
-			if id == actUp && m.detail.top <= 0 {
-				m.setZone(m.above())
-				return nil
-			}
-			m.scrollDetail(id)
+			m.scrollText(&m.detail.scroll, id)
 			return nil
 		}
 		if m.area == areaContainers && m.ctv.open {
-			if id == actUp && m.ctv.top <= 0 {
-				m.setZone(m.above())
-				return nil
-			}
-			m.ctv.top = scrolled(m.ctv.top, m.ctv.total, m.ctv.rows, id)
+			m.scrollText(&m.ctv.scroll, id)
 			return nil
 		}
 		if m.area == areaControl && m.ctl.Open() {
@@ -843,11 +833,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			return nil
 		}
 		if m.proposalsPage() && m.pv.open {
-			if id == actUp && m.pv.top <= 0 {
-				m.setZone(m.above())
-				return nil
-			}
-			m.pv.top = scrolled(m.pv.top, m.pv.total, m.pv.rows, id)
+			m.scrollText(&m.pv.scroll, id)
 			return nil
 		}
 	}
@@ -1140,17 +1126,7 @@ func (m *Model) render() string {
 	}
 	spec := m.frameSpec()
 	room := m.frame().Workspace(spec)
-	scrolls := m.scrolls()
-	if scrolls {
-		room = tuiparts.RoomWithPosition(m.frame(), spec, func(r kittui.Rect) string {
-			m.workspace(r.Width, r.Height)
-			return m.scrollNote
-		})
-	}
 	spec.Workspace = m.workspace(room.Width, room.Height)
-	if scrolls {
-		spec.Position = m.scrollNote
-	}
 	view, targets, windows := m.drawScreen(spec)
 	switch {
 	case windows:
@@ -1209,7 +1185,6 @@ func (m *Model) workspace(width, height int) string {
 		return view
 	}
 	if m.setupShown() {
-		m.scrollNote = ""
 		return m.setupView(width, height)
 	}
 	if m.area == areaContainers {
@@ -1221,7 +1196,6 @@ func (m *Model) workspace(width, height int) string {
 	switch m.area {
 	case areaDetail:
 		if m.pick != nil {
-			m.scrollNote = ""
 			return m.pickView(width, height)
 		}
 		return m.detailView(width, height)

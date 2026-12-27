@@ -3,22 +3,22 @@
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
  with a… • choose… • cancel • yes, do… • actions • help 
-  ⚠ Start a git repository in /srv/files-example and    
-    take it over?                                       
-                                                        
-  Yes looks at the folder once more and makes the       
-  changes listed below only if its list is unchanged.   
-  Containers of these stacks already run, so deploying  
-  would create duplicate containers and take their ports
-  twice. Qatlas Host only warns.                        
-                                                        
-    folder: /srv/files-example                          
-    case: files (files without a repository: a first    
-    commit takes the listed files)                      
-    owner: root, group: root, mode: 0755                
-    the service can write it: no                        
-    permissions are set: yes                            
-                                                        
-  Files of the first commit (2)                         
-────────────────────────────────────────────────────────
-                                                   17/53
+  ⚠ Start a git repository in /srv/files-example and   ▐
+    take it over?                                      ▐
+                                                       ▐
+  Yes looks at the folder once more and makes the      ▐
+  changes listed below only if its list is unchanged.  ▐
+  Containers of these stacks already run, so deploying ▐
+  would create duplicate containers and take their     ▐
+  ports twice. Qatlas Host only warns.                 ▕
+                                                       ▕
+    folder: /srv/files-example                         ▕
+    case: files (files without a repository: a first   ▕
+    commit takes the listed files)                     ▕
+    owner: root, group: root, mode: 0755               ▕
+    the service can write it: no                       ▕
+    permissions are set: yes                           ▕
+                                                       ▕
+  Files of the first commit (2)                        ▕
+    demo/.env                                          ▕
+    demo/compose.yaml                                  ▕

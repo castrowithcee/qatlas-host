@@ -3,7 +3,7 @@
   ‹+2 Runs Containers(Proposals)| Credentials +5›       
 ────────────────────────────────────────────────────────
                                          actions • help 
-  stack folder                                    p-0005
+  stack folder                                   p-0005 
                                                         
   why proposed: The demo stacks live in this folder and 
   should be deployed from it.                           

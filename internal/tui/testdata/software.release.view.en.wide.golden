@@ -3,17 +3,17 @@
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  remove • menu • reload • quit • back                                                                    actions • help 
-╭─ Qatlas Argus ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Installs Qatlas Argus (qargus) for one user, which makes a codebase and its tests visible and runs the tests on this │
-│ host. Qatlas Host checks the signature of the release. qargus updates itself and sets up its service itself.         │
-│                                                                                                                      │
-│ Installed and led by Qatlas Host. Removing it removes only the program and manual page Qatlas Host installed. The    │
-│ tool updates itself.                                                                                                 │
-│                                                                                                                      │
-│ Repository: castrowithcee/qatlas-argus                                                                               │
-│ User: ben                                                                                                            │
-│ Program: /home/ben/.local/bin/qargus                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Qatlas Argus ──────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Installs Qatlas Argus (qargus) for one user, which makes a codebase and its tests visible and runs the tests on     │ 
+│ this host. Qatlas Host checks the signature of the release. qargus updates itself and sets up its service itself.   │ 
+│                                                                                                                     │ 
+│ Installed and led by Qatlas Host. Removing it removes only the program and manual page Qatlas Host installed. The   │ 
+│ tool updates itself.                                                                                                │ 
+│                                                                                                                     │ 
+│ Repository: castrowithcee/qatlas-argus                                                                              │ 
+│ User: ben                                                                                                           │ 
+│ Program: /home/ben/.local/bin/qargus                                                                                │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         

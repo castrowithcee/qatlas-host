@@ -4,44 +4,44 @@
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
  Log • Zurück                          Aktionen • Hilfe 
-  mail-relay                                            
-                                                        
-  Modus    manuell                                      
-  Zustand  Container ausgefallen                        
-  Befunde  keine                                        
-  Ausfall  nicht gesund: mail-relay-relay-1, seit 10-30…
-                                                        
-╭─ Image-Versionen ────────────────────────────────────╮
-│ RELAY_VERSION  example/relay                         │
-│   3.1  aktuell                                       │
-╰──────────────────────────────────────────────────────╯
-╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks. Sein Deploy legt sie  │
-│ an.                                                  │
-╰──────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────╮
-│ Nie auf Updates geprüft, daher gibt es keine         │
-│ Release-Notes.                                       │
-╰──────────────────────────────────────────────────────╯
-╭─ Geheimnisse ────────────────────────────────────────╮
-│ Keine Geheimnisse.                                   │
-╰──────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────╮
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn      │
-│ unter Deployment > Webhooks ein.                     │
-╰──────────────────────────────────────────────────────╯
-╭─ Freigaben ──────────────────────────────────────────╮
-│ Eine Freigabe gilt für den Benutzer und für jeden    │
-│ Agenten, der unter seinem Konto arbeitet.            │
-│ Keine Freigaben für diesen Stack. z gibt eine Aktion │
-│ darauf frei.                                         │
-╰──────────────────────────────────────────────────────╯
-╭─ Backups ────────────────────────────────────────────╮
-│ Keine Backups.                                       │
-╰──────────────────────────────────────────────────────╯
-╭─ Letzte Läufe ───────────────────────────────────────╮
-│ erfolgreich  10-28 03:10  poll  31s                  │
-│   20261028T031000Z-0000000e                          │
-│   qhost/example-host/mail-relay/20261028T031000Z-00… │
-────────────────────────────────────────────────────────
-                                                   39/43
+  mail-relay                                           ▐
+                                                       ▐
+  Modus    manuell                                     ▐
+  Zustand  Container ausgefallen                       ▐
+  Befunde  keine                                       ▐
+  Ausfall  nicht gesund: mail-relay-relay-1, seit 10-3…▐
+                                                       ▐
+╭─ Image-Versionen ───────────────────────────────────╮▐
+│ RELAY_VERSION  example/relay                        │▐
+│   3.1  aktuell                                      │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Container ─────────────────────────────────────────╮▐
+│ Keine Container dieses Stacks. Sein Deploy legt sie │▐
+│ an.                                                 │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Changelog ─────────────────────────────────────────╮▐
+│ Nie auf Updates geprüft, daher gibt es keine        │▐
+│ Release-Notes.                                      │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Geheimnisse ───────────────────────────────────────╮▐
+│ Keine Geheimnisse.                                  │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Webhooks ──────────────────────────────────────────╮▐
+│ Kein Webhook-Empfänger eingerichtet. Richte ihn     │▐
+│ unter Deployment > Webhooks ein.                    │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Freigaben ─────────────────────────────────────────╮▐
+│ Eine Freigabe gilt für den Benutzer und für jeden   │▐
+│ Agenten, der unter seinem Konto arbeitet.           │▐
+│ Keine Freigaben für diesen Stack. z gibt eine       │▐
+│ Aktion darauf frei.                                 │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Backups ───────────────────────────────────────────╮▐
+│ Keine Backups.                                      │▐
+╰─────────────────────────────────────────────────────╯▐
+╭─ Letzte Läufe ──────────────────────────────────────╮▐
+│ erfolgreich  10-28 03:10  poll  31s                 │▐
+│   20261028T031000Z-0000000e                         │▐
+│   qhost/example-host/mail-relay/20261028T031000Z-0… │▐
+╰─────────────────────────────────────────────────────╯▕
+╭─ Funktionen ────────────────────────────────────────╮▕

@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"fmt"
 	"strings"
 	"testing"
 
@@ -96,29 +95,28 @@ func TestDetailDropsAnswersOfAStackThatWasLeft(t *testing.T) {
 }
 
 func TestDetailScrollsAndKeepsItsPlace(t *testing.T) {
-	// This width and height leave the counter room at the end of the second footer line.
 	m := newTestModel(t, i18n.English, demoBackend(), footerWidth, 16)
 	send(m, "enter")
 	first := m.render()
-	if !strings.Contains(first, "demo-stack") || !strings.Contains(first, fmt.Sprintf("/%d", m.detail.total)) {
+	if !strings.Contains(first, "demo-stack") || !barShown(m) {
 		t.Fatalf("top:\n%s", first)
 	}
 	send(m, "down", "down")
-	if m.detail.top != 2 {
-		t.Fatalf("top %d", m.detail.top)
+	if top := offsetOf(m, &m.detail.scroll); top != 2 {
+		t.Fatalf("top %d", top)
 	}
 	send(m, "end")
-	last := m.render()
-	if !strings.Contains(last, "secrets-env-not-ignored") || !strings.Contains(last, fmt.Sprintf("%d/%[1]d", m.detail.total)) {
+	if last := m.render(); !strings.Contains(last, "secrets-env-not-ignored") {
 		t.Fatalf("end:\n%s", last)
 	}
+	end := offsetOf(m, &m.detail.scroll)
 	send(m, "down", "pgdown")
-	if m.detail.top != m.detail.total-m.detail.rows {
-		t.Fatalf("scrolled past the end: top %d of %d", m.detail.top, m.detail.total)
+	if top := offsetOf(m, &m.detail.scroll); top != end {
+		t.Fatalf("scrolled past the end: top %d of %d", top, end)
 	}
 	send(m, "home", "up")
-	if m.detail.top != 0 {
-		t.Fatalf("top %d", m.detail.top)
+	if top := offsetOf(m, &m.detail.scroll); top != 0 {
+		t.Fatalf("top %d", top)
 	}
 }
 
@@ -479,8 +477,8 @@ func TestNarrowAndWideLayoutsKeepTheirWidth(t *testing.T) {
 	}
 }
 
-func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testing.T) {
-	const width, rows = footerWidth, 16 // see TestDetailScrollsAndKeepsItsPlace
+func TestDetailSectionsStandInClosedPanelsAndTheOffsetFollowsTheScroll(t *testing.T) {
+	const width, rows = footerWidth, 16
 	tall := newTestModel(t, i18n.English, demoBackend(), width, 120)
 	send(tall, "enter")
 	tall.render()
@@ -506,20 +504,19 @@ func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testi
 	m.mouseOn = true
 	send(m, "enter")
 	m.render()
-	total, rowsShown := m.detail.total, m.detail.rows
-	for top := 0; top <= total-rowsShown; top++ {
-		if m.detail.top != top {
-			t.Fatalf("top %d, want %d", m.detail.top, top)
+	for top := 0; ; top++ {
+		if at := offsetOf(m, &m.detail.scroll); at != top {
+			t.Fatalf("top %d, want %d", at, top)
 		}
-		if want := fmt.Sprintf("%d/%d", top+rowsShown, total); !strings.Contains(shown(m), want) || m.scrollNote != want {
-			t.Fatalf("at %d: note %q, want %q", top, m.scrollNote, want)
+		if send(m, "down"); offsetOf(m, &m.detail.scroll) == top {
+			break
 		}
-		send(m, "down")
+		m.render()
 	}
 	// The wheel takes the whole area, a border row included.
 	send(m, "home")
 	wheelAt(m, 10, 6, tea.MouseWheelDown)
-	if m.detail.top != kittui.WheelTextLines {
-		t.Fatalf("wheel moved to %d", m.detail.top)
+	if top := offsetOf(m, &m.detail.scroll); top != kittui.WheelTextLines {
+		t.Fatalf("wheel moved to %d", top)
 	}
 }

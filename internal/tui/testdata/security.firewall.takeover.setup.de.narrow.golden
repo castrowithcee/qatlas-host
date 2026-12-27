@@ -4,21 +4,21 @@
    ▸Rege║   den gezeigten Regeln einschalten?                          ║        
 ────────║                                                              ║────────
         ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║• Hilfe 
-╭─ Firew║ machen.                                                      ║───────╮
-│ Firewa║ Qatlas Host schaltet ufw ein und legt die Regeln von         ║       │
-│ Wer si║ nftables als ufw-Regeln an, je für alle, über IPv4 und IPv6, ║e nur  │
-│ Regeln║ mit dem Kommentar "taken over from ...". nftables bleibt an, ║       │
-│ Docker║ darum muss eine Verbindung vorerst beide Firewalls           ║       │
-╰───────║ passieren. Noch wird nichts abgeschaltet.                    ║───────╯
-╭─ Firew║ Melde dich vor Ablauf der Frist aus einem anderen Terminal   ║ehmen ─╮
-│ nftabl║ neu an und führe sudo qhost host confirm <id> aus (die       ║       │
-│   -> u║ Übersicht nennt sie), sonst nimmt Qatlas Host diesen Schritt ║       │
-│ nftabl║ zurück. Die Frist beträgt 10m.                               ║       │
-│   -> u║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║       │
-│ nftabl║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║       │
-│   -> n║ $ ufw --force enable                                         ║       │
-╰───────║ $ systemctl enable --now ufw.service                         ║───────╯
-  Drücke║                                                              ║er      
-  Rückfr║                              > abbrechen <  [ ja, mit sudo ] ║ables an
-────────╚══════════════════════════════════════════════════════════════╝────────
-                                                                           16/25
+╭─ Firew║ machen.                                                      ║──────╮▐
+│ Firewa║ Qatlas Host schaltet ufw ein und legt die Regeln von         ║      │▐
+│ Wer si║ nftables als ufw-Regeln an, je für alle, über IPv4 und IPv6, ║e nur │▐
+│ Regeln║ mit dem Kommentar "taken over from ...". nftables bleibt an, ║      │▐
+│ Docker║ darum muss eine Verbindung vorerst beide Firewalls           ║      │▐
+╰───────║ passieren. Noch wird nichts abgeschaltet.                    ║──────╯▐
+╭─ Firew║ Melde dich vor Ablauf der Frist aus einem anderen Terminal   ║hmen ─╮▐
+│ nftabl║ neu an und führe sudo qhost host confirm <id> aus (die       ║      │▐
+│   -> u║ Übersicht nennt sie), sonst nimmt Qatlas Host diesen Schritt ║      │▐
+│ nftabl║ zurück. Die Frist beträgt 10m.                               ║      │▐
+│   -> u║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▐
+│ nftabl║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▐
+│   -> n║ $ ufw --force enable                                         ║      │▐
+╰───────║ $ systemctl enable --now ufw.service                         ║──────╯▕
+  Drücke║                                                              ║er     ▕
+  Rückfr║                              > abbrechen <  [ ja, mit sudo ] ║ables  ▕
+  an ble╚══════════════════════════════════════════════════════════════╝n und  ▕
+  bestätigst innerhalb von 10m, nimmt Qatlas Host den Schritt zurück. Jeden    ▕

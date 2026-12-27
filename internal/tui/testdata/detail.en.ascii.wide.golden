@@ -4,11 +4,11 @@ Qatlas Host  v1.2.3                                                             
    >Overview   Update rules   Backup   Compose   Check                                                                  
 ------------------------------------------------------------------------------------------------------------------------
  log | update | back to before update | clear settings | check registries | update rules | back          actions | help 
-  demo-stack                                                                                                            
-                                                                                                                        
-  mode      automatic                                                                                                   
-  state     deployed                                                                                                    
-  findings  1 warning                                                                                                   
-                                                                                                                        
-+- Image versions -----------------------------------------------------------------------------------------------------+
-                                                                                                                    7/66
+  demo-stack                                                                                                           #
+                                                                                                                       |
+  mode      automatic                                                                                                  |
+  state     deployed                                                                                                   |
+  findings  1 warning                                                                                                  |
+                                                                                                                       |
++- Image versions ----------------------------------------------------------------------------------------------------+|
+| APP_VERSION  example/app                                                                                            ||

@@ -12,16 +12,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
-// controlHostView draws the view of the opened host, scrolled to the first shown line.
+// controlHostView draws the view of the opened host, scrolled.
 func (m *View) controlHostView(width, height int) string {
-	lines := m.controlHostLines(width)
-	m.total, m.rows = len(lines), height
-	m.top = max(min(m.top, m.total-m.rows), 0)
-	if m.total > m.rows {
-		m.ScrollNote(fmt.Sprintf("%d/%d", m.top+m.rows, m.total))
-	}
-	m.TextPart(func(steps int) { m.top = tuiparts.Wheeled(m.top, m.total, m.rows, steps) }, width, height, 0)
-	return strings.Join(lines[m.top:min(m.top+height, len(lines))], "\n")
+	area := tuiparts.ScrollArea(&m.scroll, m.keys)
+	return m.ScrollPart(area, m.controlHostLines(area.ContentWidth(width)), nil, width, height, 0)
 }
 
 // controlHostLines is the whole view of a host: its state with the cause and the next step, what it reported, and

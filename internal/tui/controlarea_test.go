@@ -277,11 +277,9 @@ func TestControlHostViewDrawsForeignTextAsText(t *testing.T) {
 func TestControlHostViewScrollsAndKeepsAfterRefresh(t *testing.T) {
 	m := controlModel(t, i18n.English, demoHosts(), narrowWidth, 12)
 	send(m, "enter")
-	m.render()
-	top := m.scrollNote
+	first, scrolls := m.render(), barShown(m)
 	send(m, "pgdown")
-	m.render()
-	if top == "" || m.scrollNote == top {
+	if !scrolls || m.render() == first {
 		t.Fatal("the view did not scroll")
 	}
 	send(m, "R")

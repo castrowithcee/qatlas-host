@@ -71,15 +71,15 @@ func (md *modal) pick(id kittui.ActionID) bool {
 }
 
 func (md *modal) headShown(i int) bool {
-	y := md.bodyAt + md.picks.rows[i].top - md.top
+	y := md.bodyAt + md.picks.rows[i].top - md.view.Offset()
 	return y >= 0 && y < md.rows
 }
 
 // showPick scrolls so far that the entry is in sight as a whole, or from its heading on.
 func (md *modal) showPick(i int) {
 	r := md.picks.rows[i]
-	if first := md.bodyAt + r.top; first < md.top || first+r.height > md.top+md.rows {
-		md.top = first
+	if first, top := md.bodyAt+r.top, md.view.Offset(); first < top || first+r.height > top+md.rows {
+		md.view.SetOffset(first)
 	}
 }
 
@@ -95,8 +95,20 @@ func (md *modal) clickPick(item string) bool {
 	return true
 }
 
-// sheetTargets are what takes a click while a sheet is open: its actions and the help in the action bar, the toast, and the headings of
-// its entries in room.
+// pickTargets are the clicks on the headings of the entries, counted from the first line of the sheet.
+func (md *modal) pickTargets(width int) []kittui.Target {
+	if md.picks == nil {
+		return nil
+	}
+	targets := make([]kittui.Target, len(md.picks.rows))
+	for i, r := range md.picks.rows {
+		targets[i] = kittui.Target{Rect: kittui.Rect{Y: md.bodyAt + r.top, Width: width, Height: 1}, Zone: kittui.ZoneRows, Item: pickItem + strconv.Itoa(i)}
+	}
+	return targets
+}
+
+// sheetTargets are what takes a click while a sheet is open: its actions and the help in the action bar, the toast, and
+// its scroll bar and the headings of its entries in room.
 func (m *Model) sheetTargets(frame []kittui.Target, room kittui.Rect) []kittui.Target {
 	md := m.modal
 	takes := []kittui.ActionID{actHelp, actHelpF9, kittui.ActionActions, kittui.ActionActionsF4}
@@ -109,14 +121,10 @@ func (m *Model) sheetTargets(frame []kittui.Target, room kittui.Rect) []kittui.T
 			targets = append(targets, t)
 		}
 	}
-	if md.picks == nil {
-		return targets
-	}
-	for i, r := range md.picks.rows {
-		if md.headShown(i) {
-			at := kittui.Rect{X: room.X, Y: room.Y + md.bodyAt + r.top - md.top, Width: room.Width, Height: 1}
-			targets = append(targets, kittui.Target{Rect: at, Zone: kittui.ZoneRows, Item: pickItem + strconv.Itoa(i)})
-		}
+	if md.sheet() {
+		// Under a question the parts are those of the page beneath.
+		parts, _ := m.partTargets(room)
+		targets = append(targets, parts...)
 	}
 	return targets
 }

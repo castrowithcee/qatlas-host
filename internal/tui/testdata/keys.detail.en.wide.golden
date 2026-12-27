@@ -4,44 +4,44 @@
    ▸Overview   Updat║ This screen                                                                 ▐║                    
 ────────────────────║ > l          log                 Shows the output of the container, or of   ▐║────────────────────
  log • update • back║ >                                the whole stack.                           ▐║     actions • help 
-  demo-stack        ║   u          update              Moves the stack to the newest versions its ▐║                    
-                    ║                                  rules allow.                               ▐║                    
-  mode      automati║   B          back to before up…  Returns the stack to the state before its  ▐║                    
-  state     deployed║                                  last update.                               ▐║                    
-  findings  1 warnin║   s          clear settings      Removes all settings of the stack after    ▐║                    
-                    ║                                  asking.                                    ▐║                    
-╭─ Image versions ──║   G          check registries    Looks for newer images of the stack at the ▐║───────────────────╮
-│ APP_VERSION  examp║                                  registries.                                ▐║                   │
-│   1.4.2 -> 1.5.0  ║   e          edit                Edits the selected item.                   ▐║                   │
-╰───────────────────║   b          backup              Opens the backup settings of the stack.    ▐║───────────────────╯
-╭─ Containers ──────║   p          compose             Opens the compose file settings of the     ▐║───────────────────╮
-│ No containers of t║                                  stack.                                     ▐║                   │
-╰───────────────────║   H          checks              Opens the checks that decide whether the   ▐║───────────────────╯
-╭─ Changelog ───────║                                  stack runs well.                           ▐║───────────────────╮
-│ APP_VERSION  1.4.2║   I          files               Opens the files of the stack folder.       ▐║                   │
-│   source example/a║   n          add                 Creates a new item.                        ▐║                   │
-│   1.5.0  Spring re║   delete/d   remove              Deletes the selected item, after asking.   ▐║                   │
-│     Adds a dark th║   o          restore backup      Brings back the data of a backup of the    ▐║                   │
-│                   ║                                  stack.                                     ▐║                   │
-│     - faster start║   z          grant               Allows a user or a control station to run  ▐║                   │
-│     - fixes the up║                                  an action on the stack.                    ▐║                   │
-│   1.4.3  2026-10-2║   X          move check          Shows what moving the stack to another host▐║                   │
-│     Fixes a crash ║                                  takes along and what stops it. It only     ▐║                   │
-│   more at https://║                                  reads.                                     ▐║                   │
-╰───────────────────║   Q          export              Writes the stack into one new encrypted    ▕║───────────────────╯
-╭─ Secrets ─────────║                                  file, to move it to another host: asks for ▕║───────────────────╮
-│ API_SIGNING_KEY   ║                                  the file, checks the stack, shows a        ▕║                   │
-│ DB_PASSWORD       ║                                  passphrase once and asks for its last      ▕║                   │
-╰───────────────────║                                  group, then asks again. The stack stops    ▕║───────────────────╯
-╭─ Webhooks ────────║                                  unless you keep it running.                ▕║───────────────────╮
-│ No webhook receive║   tab        next field          Moves the focus to the next part of the    ▕║                   │
-╰───────────────────║                                  screen.                                    ▕║───────────────────╯
-╭─ Grants ──────────║   shift+tab  previous field      Moves the focus to the previous part of the▕║───────────────────╮
-│ A grant applies to║                                  screen.                                    ▕║                   │
-│ No grants for this║   M          take versions of …  Takes the versions of another stack over   ▕║                   │
-╰───────────────────║                                  into this one.                             ▕║───────────────────╯
-╭─ Backups ─────────║   Z          remove stack        Removes the stack for good after you typed ▕║───────────────────╮
-│ 20261030T140100Z-0║                                  its name: containers, volumes, folder,     ▕║                   │
-│   10-30 14:01  12.║                                                                              ║                   │
-────────────────────║ enter run  / search  esc/k close                                             ║────────────────────
-                    ╚══════════════════════════════════════════════════════════════════════════════╝               39/66
+  demo-stack        ║   u          update              Moves the stack to the newest versions its ▐║                   ▐
+                    ║                                  rules allow.                               ▐║                   ▐
+  mode      automati║   B          back to before up…  Returns the stack to the state before its  ▐║                   ▐
+  state     deployed║                                  last update.                               ▐║                   ▐
+  findings  1 warnin║   s          clear settings      Removes all settings of the stack after    ▐║                   ▐
+                    ║                                  asking.                                    ▐║                   ▐
+╭─ Image versions ──║   G          check registries    Looks for newer images of the stack at the ▐║──────────────────╮▐
+│ APP_VERSION  examp║                                  registries.                                ▐║                  │▐
+│   1.4.2 -> 1.5.0  ║   e          edit                Edits the selected item.                   ▐║                  │▐
+╰───────────────────║   b          backup              Opens the backup settings of the stack.    ▐║──────────────────╯▐
+╭─ Containers ──────║   p          compose             Opens the compose file settings of the     ▐║──────────────────╮▐
+│ No containers of t║                                  stack.                                     ▐║                  │▐
+╰───────────────────║   H          checks              Opens the checks that decide whether the   ▐║──────────────────╯▐
+╭─ Changelog ───────║                                  stack runs well.                           ▐║──────────────────╮▐
+│ APP_VERSION  1.4.2║   I          files               Opens the files of the stack folder.       ▐║                  │▐
+│   source example/a║   n          add                 Creates a new item.                        ▐║                  │▐
+│   1.5.0  Spring re║   delete/d   remove              Deletes the selected item, after asking.   ▐║                  │▐
+│     Adds a dark th║   o          restore backup      Brings back the data of a backup of the    ▐║                  │▐
+│                   ║                                  stack.                                     ▐║                  │▐
+│     - faster start║   z          grant               Allows a user or a control station to run  ▐║                  │▐
+│     - fixes the up║                                  an action on the stack.                    ▐║                  │▐
+│   1.4.3  2026-10-2║   X          move check          Shows what moving the stack to another host▐║                  │▐
+│     Fixes a crash ║                                  takes along and what stops it. It only     ▐║                  │▐
+│   more at https://║                                  reads.                                     ▐║                  │▐
+╰───────────────────║   Q          export              Writes the stack into one new encrypted    ▕║──────────────────╯▐
+╭─ Secrets ─────────║                                  file, to move it to another host: asks for ▕║──────────────────╮▕
+│ API_SIGNING_KEY   ║                                  the file, checks the stack, shows a        ▕║                  │▕
+│ DB_PASSWORD       ║                                  passphrase once and asks for its last      ▕║                  │▕
+╰───────────────────║                                  group, then asks again. The stack stops    ▕║──────────────────╯▕
+╭─ Webhooks ────────║                                  unless you keep it running.                ▕║──────────────────╮▕
+│ No webhook receive║   tab        next field          Moves the focus to the next part of the    ▕║                  │▕
+╰───────────────────║                                  screen.                                    ▕║──────────────────╯▕
+╭─ Grants ──────────║   shift+tab  previous field      Moves the focus to the previous part of the▕║──────────────────╮▕
+│ A grant applies to║                                  screen.                                    ▕║                  │▕
+│ No grants for this║   M          take versions of …  Takes the versions of another stack over   ▕║                  │▕
+╰───────────────────║                                  into this one.                             ▕║──────────────────╯▕
+╭─ Backups ─────────║   Z          remove stack        Removes the stack for good after you typed ▕║──────────────────╮▕
+│ 20261030T140100Z-0║                                  its name: containers, volumes, folder,     ▕║                  │▕
+│   10-30 14:01  12.║                                                                              ║                  │▕
+│ 20261023T031000Z-4║ enter run  / search  esc/k close                                             ║                  │▕
+│   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                  │▕

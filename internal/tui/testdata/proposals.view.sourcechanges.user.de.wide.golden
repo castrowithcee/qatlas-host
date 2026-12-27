@@ -3,7 +3,7 @@
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  lokale Änderungen                                                                                               p-0030
+  lokale Änderungen                                                                                              p-0030 
                                                                                                                         
   Begründung: Our bot changed the version of the demo stack.                                                            
                                                                                                                         
@@ -23,8 +23,8 @@
     betroffene Stacks: demo-stack                                                                                       
     Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen Dateien neu aus.                                   
     Der Commit wird nach einer Prüfung auf Secrets ins Remote des Ordners gepusht, falls er eines hat.                  
-    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese Oberfläche als root oder führe sudo
-    qhost source diff aus.                                                                                              
+    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese Oberfläche als root oder führe     
+    sudo qhost source diff aus.                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         

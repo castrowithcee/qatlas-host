@@ -4,17 +4,17 @@
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: nftables                                                                                                   │
-│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                    │
-│ Rules: read               ╔═ Change the host ════════════════════════════════════════ × ═╗                           │
-│ Docker uses: Docker is not║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║                           │
-╰───────────────────────────║   nftables off?                                              ║───────────────────────────╯
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Firewall: nftables                                                                                                  │ 
+│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                   │ 
+│ Rules: read               ╔═ Change the host ════════════════════════════════════════ × ═╗                          │ 
+│ Docker uses: Docker is not║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║                          │ 
+╰───────────────────────────║   nftables off?                                              ║──────────────────────────╯ 
   Qatlas Host does not lead ║                                                              ║ note why a port is open:   
   Qatlas Host keeps the note║ Runs with sudo, goes into the journal and can be undone.     ║                            
-╭─ Ports that can be reached║ Step 1 is done: ufw is on next to nftables. Open another     ║─────────────────────── 1 ─╮
-│ 22/tcp    0.0.0.0         ║ terminal now and check that you can still log in.            ║                           │
-╰───────────────────────────║ Qatlas Host deletes the rules of nftables for incoming       ║───────────────────────────╯
+╭─ Ports that can be reached║ Step 1 is done: ufw is on next to nftables. Open another     ║────────────────────── 1 ─╮ 
+│ 22/tcp    0.0.0.0         ║ terminal now and check that you can still log in.            ║                          │ 
+╰───────────────────────────║ Qatlas Host deletes the rules of nftables for incoming       ║──────────────────────────╯ 
                             ║ connections and keeps its services from loading them at the  ║                            
                             ║ next start. From then on ufw alone decides which connections ║                            
                             ║ come in. Answer no to keep both firewalls on. Step 2 then    ║                            

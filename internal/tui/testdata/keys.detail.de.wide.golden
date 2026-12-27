@@ -4,44 +4,44 @@
    ▸Übersicht   Upda║ Dieser Bildschirm                                                           ▐║                    
 ────────────────────║ > l          Log                 Zeigt die Ausgabe des Containers oder des  ▐║────────────────────
  Log • update • zurü║ >                                ganzen Stacks.                             ▐║   Aktionen • Hilfe 
-  demo-stack        ║   u          update              Setzt den Stack auf die neuesten Versionen,▐║                    
-                    ║                                  die seine Regeln erlauben.                 ▐║                    
-  Modus    automatis║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem   ▐║                    
-  Zustand  deployt  ║                                  letzten Update zurück.                     ▐║                    
-  Befunde  1 Warnung║   s          Einstellungen ent…  Entfernt alle Einstellungen des Stacks,    ▐║                    
-                    ║                                  nach Rückfrage.                            ▐║                    
-╭─ Image-Versionen ─║   G          Registries prüfen   Sucht in den Registries nach neueren Images▐║───────────────────╮
-│ APP_VERSION  examp║                                  des Stacks.                                ▐║                   │
-│   1.4.2 -> 1.5.0  ║   e          ändern              Bearbeitet den gewählten Eintrag.          ▐║                   │
-╰───────────────────║   b          Backup              Öffnet die Sicherungseinstellungen des     ▐║───────────────────╯
-╭─ Container ───────║                                  Stacks.                                    ▐║───────────────────╮
-│ Keine Container di║   p          Compose             Öffnet die Compose-Einstellungen des       ▐║                   │
-╰───────────────────║                                  Stacks.                                    ▐║───────────────────╯
-╭─ Changelog ───────║   H          Prüfung             Öffnet die Prüfungen, die entscheiden, ob  ▐║───────────────────╮
-│ APP_VERSION  1.4.2║                                  der Stack gut läuft.                       ▐║                   │
-│   Quelle example/a║   I          Dateien             Öffnet die Dateien des Stack-Ordners.      ▐║                   │
-│   1.5.0  Spring re║   n          hinzufügen          Legt einen neuen Eintrag an.               ▐║                   │
-│     Adds a dark th║   delete/d   entfernen           Löscht den gewählten Eintrag nach einer    ▐║                   │
-│                   ║                                  Rückfrage.                                 ▐║                   │
-│     - faster start║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks▐║                   │
-│     - fixes the up║                                  wieder her.                                ▐║                   │
-│   1.4.3  2026-10-2║   z          freigeben           Erlaubt einem Benutzer oder einer          ▕║                   │
-│     Fixes a crash ║                                  Leitstelle, eine Aktion auf dem Stack      ▕║                   │
-│   mehr unter https║                                  auszuführen.                               ▕║                   │
-╰───────────────────║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen  ▕║───────────────────╯
-╭─ Geheimnisse ─────║                                  anderen Host mitnimmt und was ihn aufhält. ▕║───────────────────╮
-│ API_SIGNING_KEY   ║                                  Das liest nur.                             ▕║                   │
-│ DB_PASSWORD       ║   Q          Export              Schreibt den Stack in eine neue            ▕║                   │
-╰───────────────────║                                  verschlüsselte Datei, um ihn auf einen     ▕║───────────────────╯
-╭─ Webhooks ────────║                                  anderen Host zu ziehen: fragt nach der     ▕║───────────────────╮
-│ Kein Webhook-Empfä║                                  Datei, prüft den Stack, zeigt einmal eine  ▕║                   │
-╰───────────────────║                                  Passphrase und fragt nach ihrer letzten    ▕║───────────────────╯
-╭─ Freigaben ───────║                                  Gruppe, dann fragt es nochmals. Der Stack  ▕║───────────────────╮
-│ Eine Freigabe gilt║                                  wird angehalten, wenn du ihn nicht         ▕║                   │
-│ Keine Freigaben fü║                                  weiterlaufen lässt.                        ▕║                   │
-╰───────────────────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des  ▕║───────────────────╯
-╭─ Backups ─────────║                                  Bildschirms.                               ▕║───────────────────╮
-│ 20261030T140100Z-0║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des   ▕║                   │
-│   10-30 14:01  12.║                                                                              ║                   │
-────────────────────║ enter ausführen  / Suchen  esc/k Schließen                                   ║────────────────────
-                    ╚══════════════════════════════════════════════════════════════════════════════╝               39/66
+  demo-stack        ║   u          update              Setzt den Stack auf die neuesten Versionen,▐║                   ▐
+                    ║                                  die seine Regeln erlauben.                 ▐║                   ▐
+  Modus    automatis║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem   ▐║                   ▐
+  Zustand  deployt  ║                                  letzten Update zurück.                     ▐║                   ▐
+  Befunde  1 Warnung║   s          Einstellungen ent…  Entfernt alle Einstellungen des Stacks,    ▐║                   ▐
+                    ║                                  nach Rückfrage.                            ▐║                   ▐
+╭─ Image-Versionen ─║   G          Registries prüfen   Sucht in den Registries nach neueren Images▐║──────────────────╮▐
+│ APP_VERSION  examp║                                  des Stacks.                                ▐║                  │▐
+│   1.4.2 -> 1.5.0  ║   e          ändern              Bearbeitet den gewählten Eintrag.          ▐║                  │▐
+╰───────────────────║   b          Backup              Öffnet die Sicherungseinstellungen des     ▐║──────────────────╯▐
+╭─ Container ───────║                                  Stacks.                                    ▐║──────────────────╮▐
+│ Keine Container di║   p          Compose             Öffnet die Compose-Einstellungen des       ▐║                  │▐
+╰───────────────────║                                  Stacks.                                    ▐║──────────────────╯▐
+╭─ Changelog ───────║   H          Prüfung             Öffnet die Prüfungen, die entscheiden, ob  ▐║──────────────────╮▐
+│ APP_VERSION  1.4.2║                                  der Stack gut läuft.                       ▐║                  │▐
+│   Quelle example/a║   I          Dateien             Öffnet die Dateien des Stack-Ordners.      ▐║                  │▐
+│   1.5.0  Spring re║   n          hinzufügen          Legt einen neuen Eintrag an.               ▐║                  │▐
+│     Adds a dark th║   delete/d   entfernen           Löscht den gewählten Eintrag nach einer    ▐║                  │▐
+│                   ║                                  Rückfrage.                                 ▐║                  │▐
+│     - faster start║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks▐║                  │▐
+│     - fixes the up║                                  wieder her.                                ▐║                  │▐
+│   1.4.3  2026-10-2║   z          freigeben           Erlaubt einem Benutzer oder einer          ▕║                  │▐
+│     Fixes a crash ║                                  Leitstelle, eine Aktion auf dem Stack      ▕║                  │▐
+│   mehr unter https║                                  auszuführen.                               ▕║                  │▐
+╰───────────────────║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen  ▕║──────────────────╯▐
+╭─ Geheimnisse ─────║                                  anderen Host mitnimmt und was ihn aufhält. ▕║──────────────────╮▕
+│ API_SIGNING_KEY   ║                                  Das liest nur.                             ▕║                  │▕
+│ DB_PASSWORD       ║   Q          Export              Schreibt den Stack in eine neue            ▕║                  │▕
+╰───────────────────║                                  verschlüsselte Datei, um ihn auf einen     ▕║──────────────────╯▕
+╭─ Webhooks ────────║                                  anderen Host zu ziehen: fragt nach der     ▕║──────────────────╮▕
+│ Kein Webhook-Empfä║                                  Datei, prüft den Stack, zeigt einmal eine  ▕║                  │▕
+╰───────────────────║                                  Passphrase und fragt nach ihrer letzten    ▕║──────────────────╯▕
+╭─ Freigaben ───────║                                  Gruppe, dann fragt es nochmals. Der Stack  ▕║──────────────────╮▕
+│ Eine Freigabe gilt║                                  wird angehalten, wenn du ihn nicht         ▕║                  │▕
+│ Keine Freigaben fü║                                  weiterlaufen lässt.                        ▕║                  │▕
+╰───────────────────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des  ▕║──────────────────╯▕
+╭─ Backups ─────────║                                  Bildschirms.                               ▕║──────────────────╮▕
+│ 20261030T140100Z-0║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des   ▕║                  │▕
+│   10-30 14:01  12.║                                                                              ║                  │▕
+│ 20261023T031000Z-4║ enter ausführen  / Suchen  esc/k Schließen                                   ║                  │▕
+│   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                  │▕

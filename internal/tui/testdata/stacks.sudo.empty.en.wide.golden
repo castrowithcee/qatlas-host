@@ -17,8 +17,8 @@
                                                                                                                         
   Changes after yes                                                                                                     
     The folder is created with owner root:root and mode 0755.                                                           
-    A git repository is started in the folder on branch main with one commit over an empty tree and no remote, and bound
-    as a local stack folder. No file is written.                                                                        
+    A git repository is started in the folder on branch main with one commit over an empty tree and no remote, and      
+    bound as a local stack folder. No file is written.                                                                  
     No permission changes: the service can write already.                                                               
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
                                                                                                                         
