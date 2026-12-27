@@ -156,7 +156,15 @@ func TestStackActionCountsItsClaimOfTheSlot(t *testing.T) {
 // creatingDeployer is a fakeDeployer that can create the containers a start misses.
 type creatingDeployer struct {
 	*fakeDeployer
-	missing bool
+	missing, gone bool
+}
+
+func (d *creatingDeployer) NetworkGone(context.Context, stacks.Stack, *Log) (bool, error) {
+	return d.gone, nil
+}
+
+func (d *creatingDeployer) Recreate(ctx context.Context, st stacks.Stack, _ *Log) error {
+	return d.do(ctx, "recreate", st)
 }
 
 func (d *creatingDeployer) MissingContainers(context.Context, stacks.Stack, *Log) (bool, error) {
@@ -205,6 +213,58 @@ func TestStartCreatesMissingContainersOnlyFromTheDeployedState(t *testing.T) {
 		t.Fatal("a refused start cleared the mark")
 	}
 	// the way out is the deploy by a person
+	if _, err := r.eng.FirstRun(ctx, "web"); err != nil {
+		t.Fatalf("deploy: %v", err)
+	}
+	r.eng.Wait()
+}
+
+func TestStartRecreatesContainersOnlyForAGoneNetworkAndWhenAllowed(t *testing.T) {
+	ctx := context.Background()
+	r := newRig(t, "web")
+	r.deployAll()
+	dep := &creatingDeployer{fakeDeployer: r.dep}
+	r.cfg.Deployer = dep
+	r.eng = r.start()
+	stop := func() {
+		t.Helper()
+		if err := r.eng.StackAction(ctx, "web", ActionStop); err != nil {
+			t.Fatal(err)
+		}
+	}
+	last := func() []string { s := r.dep.stepsOf("web"); return s[len(s)-2:] }
+
+	stop()
+	if err := r.eng.StartRecreating(ctx, "web"); err != nil || !slices.Equal(last(), []string{"start", "check"}) {
+		t.Fatalf("network present: %v, %v", last(), err)
+	}
+	dep.gone = true
+	for _, missing := range []bool{false, true} {
+		dep.missing = missing
+		stop()
+		if err := r.eng.StackAction(ctx, "web", ActionStart); !errors.Is(err, ErrStartRecreates) || last()[1] != "stop" {
+			t.Fatalf("not allowed: %v, %v", last(), err)
+		}
+		if r.stack("web").Stopped == nil {
+			t.Fatal("a refused start cleared the mark")
+		}
+		if err := r.eng.StartRecreating(ctx, "web"); err != nil || !slices.Equal(last(), []string{"recreate", "check"}) {
+			t.Fatalf("allowed: %v, %v", last(), err)
+		}
+		if r.stack("web").Stopped != nil {
+			t.Fatal("the start kept the mark")
+		}
+	}
+
+	dep.missing = false
+	stop()
+	r.copy.set(func(f *fakeCopy) {
+		f.head, f.remote = commit(2), commit(2)
+		f.folders[[2]string{commit(1), commit(2)}] = []string{"web"}
+	})
+	if err := r.eng.StartRecreating(ctx, "web"); !errors.Is(err, ErrStartNeedsDeploy) || last()[1] != "stop" {
+		t.Fatalf("changed since: %v, %v", last(), err)
+	}
 	if _, err := r.eng.FirstRun(ctx, "web"); err != nil {
 		t.Fatalf("deploy: %v", err)
 	}

@@ -81,7 +81,8 @@ type Backend interface {
 	// Resume clears the pause a failed rollback left on a stack.
 	Resume(ctx context.Context, stack string) (control.ResumeResult, error)
 	// StackStart, StackStop and StackRestart act on the containers of a stack and return when the service is done.
-	StackStart(ctx context.Context, stack string) (control.StackActionResult, error)
+	// StackStart starts the stack; recreate allows new containers when a network of the existing ones is gone.
+	StackStart(ctx context.Context, stack string, recreate bool) (control.StackActionResult, error)
 	StackStop(ctx context.Context, stack string) (control.StackActionResult, error)
 	StackRestart(ctx context.Context, stack string) (control.StackActionResult, error)
 	// ContainerStart, ContainerStop and ContainerRestart act on one container, named by its ID, and return when
@@ -326,21 +327,21 @@ func (b *ChannelBackend) Resume(ctx context.Context, stack string) (res control.
 	return res, err
 }
 
-func (b *ChannelBackend) stackAction(ctx context.Context, command, stack string) (res control.StackActionResult, err error) {
-	err = client.Do(ctx, b.endpoint, control.StackActionTimeout, command, control.StackActionArgs{Stack: stack}, &res)
+func (b *ChannelBackend) stackAction(ctx context.Context, command string, args control.StackActionArgs) (res control.StackActionResult, err error) {
+	err = client.Do(ctx, b.endpoint, control.StackActionTimeout, command, args, &res)
 	return res, err
 }
 
-func (b *ChannelBackend) StackStart(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return b.stackAction(ctx, control.StackStartCommand, stack)
+func (b *ChannelBackend) StackStart(ctx context.Context, stack string, recreate bool) (control.StackActionResult, error) {
+	return b.stackAction(ctx, control.StackStartCommand, control.StackActionArgs{Stack: stack, Recreate: recreate})
 }
 
 func (b *ChannelBackend) StackStop(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return b.stackAction(ctx, control.StackStopCommand, stack)
+	return b.stackAction(ctx, control.StackStopCommand, control.StackActionArgs{Stack: stack})
 }
 
 func (b *ChannelBackend) StackRestart(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return b.stackAction(ctx, control.StackRestartCommand, stack)
+	return b.stackAction(ctx, control.StackRestartCommand, control.StackActionArgs{Stack: stack})
 }
 
 func (b *ChannelBackend) containerAction(ctx context.Context, command, id string) (res control.ContainerActionResult, err error) {

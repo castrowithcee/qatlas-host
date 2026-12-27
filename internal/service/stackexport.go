@@ -394,7 +394,7 @@ func (x *stackExport) undo(ctx context.Context, st stacks.Stack, start bool) err
 	}
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), control.StackActionTimeout)
 	defer cancel()
-	serr := routedErr(x.d.c.eng, st.Name, func(e *engine.Engine) error { return e.StartHeld(ctx, st) })
+	serr := routedErr(x.d.c.eng, st.Name, func(e *engine.Engine) error { return e.StartHeld(ctx, st, false) })
 	if serr != nil {
 		x.d.c.log.Error("the stack did not start again after a failed export", "stack", st.Name, "error", x.failed(st.Name, serr).Error())
 		return errors.Join(err, errors.New("the stack did not start again: "+serr.Error()+"; start it with 'sudo qhost stack start "+st.Name+"'"))

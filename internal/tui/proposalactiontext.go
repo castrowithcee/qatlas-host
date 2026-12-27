@@ -20,7 +20,7 @@ func proposalActionEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPropKindAction: "stack action",
 		textPropActionStart: "Stack %s: its stopped containers are started, the stopped mark is cleared and the check of the stack runs. " +
-			"Missing containers are created from the last rollout. A stack that was never deployed fails.",
+			"Missing containers are created from the last rollout. If a network of the stopped stack is gone, network and containers are created anew, and volumes and data stay. A stack that was never deployed fails.",
 		textPropActionStop: "Stack %s: its containers are stopped but not removed, and it is marked stopped. " +
 			"It is offline until someone starts it, and new commits, the maintenance window and updates leave it stopped.",
 		textPropActionRestart: "Stack %s: its containers are restarted, so it is briefly unavailable, and the check of the stack runs. " +
@@ -43,7 +43,7 @@ func proposalActionGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPropKindAction: "Stack-Aktion",
 		textPropActionStart: "Stack %s: Seine gestoppten Container werden gestartet, die Stopp-Markierung wird gelöscht und die Prüfung des Stacks läuft. " +
-			"Fehlende Container werden aus dem letzten Rollout angelegt. Ein Stack, der nie ausgerollt wurde, schlägt fehl.",
+			"Fehlende Container werden aus dem letzten Rollout angelegt. Fehlt ein Netzwerk des gestoppten Stacks, werden Netzwerk und Container neu erzeugt, Volumes und Daten bleiben. Ein Stack, der nie ausgerollt wurde, schlägt fehl.",
 		textPropActionStop: "Stack %s: Seine Container werden gestoppt, aber nicht entfernt, und er wird als gestoppt markiert. " +
 			"Er ist offline, bis jemand ihn startet, und neue Commits, das Wartungsfenster und Updates lassen ihn gestoppt.",
 		textPropActionRestart: "Stack %s: Seine Container werden neu gestartet, er ist also kurz nicht erreichbar, und die Prüfung des Stacks läuft. " +

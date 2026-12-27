@@ -493,18 +493,6 @@ func (b *engineBackend) Resume(ctx context.Context, stack string) (control.Resum
 	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.ResumeResult, error) { return c.Resume(ctx, stack) })
 }
 
-func (b *engineBackend) StackStart(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.StackActionResult, error) { return c.StackStart(ctx, stack) })
-}
-
-func (b *engineBackend) StackStop(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.StackActionResult, error) { return c.StackStop(ctx, stack) })
-}
-
-func (b *engineBackend) StackRestart(ctx context.Context, stack string) (control.StackActionResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.StackActionResult, error) { return c.StackRestart(ctx, stack) })
-}
-
 func (b *engineBackend) ContainerStart(ctx context.Context, id string) (control.ContainerActionResult, error) {
 	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.ContainerActionResult, error) { return c.ContainerStart(ctx, id) })
 }
