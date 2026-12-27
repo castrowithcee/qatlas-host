@@ -58,8 +58,8 @@ type softwareState struct {
 	list    *kittui.List
 	lang    i18n.Lang
 	open    string
-	// view is the scroll position of the open recipe or collection.
-	view textScroll
+	// view scrolls the open recipe or collection.
+	view *kittui.ScrollArea
 	// page is the sub-tab shown; the zero value is the recipes.
 	page softwarePage
 	// rt is the Routes page.
@@ -276,7 +276,7 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 	}
 	open, handled := p.list.Update(msg)
 	if open != "" {
-		p.open, p.view = string(open), textScroll{}
+		p.open, p.view = string(open), nil
 		return nil, true
 	}
 	if !handled && id == actUp {
@@ -298,10 +298,8 @@ func (m *Model) recipeViewKey(id kittui.ActionID) (handled bool) {
 	switch {
 	case id == actBack:
 		p.open = ""
-	case id == actUp && p.view.top == 0:
-		m.setZone(m.above())
 	case scrollKey(id):
-		p.view.top = scrolled(p.view.top, p.view.total, p.view.rows, id)
+		m.scrollText(&p.view, id)
 	default:
 		return false
 	}
@@ -332,7 +330,6 @@ func (m *Model) softwareButtons() []kittui.Hint {
 
 // softwareView draws the list, or the view of one recipe.
 func (m *Model) softwareView(width, height int) string {
-	m.scrollNote = ""
 	if m.sw.page == swRoutes {
 		return m.routesView(width, height)
 	}
@@ -349,19 +346,21 @@ func (m *Model) softwareView(width, height int) string {
 	}
 	var warn []string
 	if p.err != nil {
-		warn = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textRcpStaleRead), width)
+		warn = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textRcpStaleRead), max(width-1, 0))
 	}
 	if c, ok := m.selectedCollection(); ok && p.open != "" {
-		lines := append(warn, m.framed(c.Title.In(string(m.lang)), m.collectionState(c), width, 0, func(w int) []string {
+		area := m.scrollArea(&p.view)
+		lines := append(warn, m.framed(c.Title.In(string(m.lang)), m.collectionState(c), area.ContentWidth(width), 0, func(w int) []string {
 			return m.collectionLines(c, w)
 		})...)
-		return m.scrollText(&p.view, lines, width, height)
+		return m.scrollPart(area, lines, nil, width, height, 0)
 	}
 	if r, ok := m.selectedRecipe(); ok && p.open != "" {
-		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), "", width, 0, func(w int) []string {
+		area := m.scrollArea(&p.view)
+		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), "", area.ContentWidth(width), 0, func(w int) []string {
 			return m.recipeLines(r, w)
 		})...)
-		return m.scrollText(&p.view, lines, width, height)
+		return m.scrollPart(area, lines, nil, width, height, 0)
 	}
 	p.open = ""
 	p.list.SetFocused(m.focus() == kittui.ZoneRows)

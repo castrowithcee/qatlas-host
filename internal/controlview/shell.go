@@ -43,11 +43,10 @@ type Shell interface {
 	// AreaOn takes whether the control station is on there and reports whether the view left the screen for that.
 	AreaOn(on bool) (left bool)
 
-	// ListView and TextPart draw a list and register a scrolled text for the mouse, at row y of the workspace.
+	// ListView draws a list and ScrollPart the lines of a text that scrolls, at row y of the workspace, and register them
+	// for the mouse. targets count from the first cell of the first line.
 	ListView(list *kittui.List, width, height, y int) string
-	TextPart(scroll func(steps int), width, height, y int)
-	// ScrollNote is the position of the scrolled text, empty where the whole of it shows.
-	ScrollNote(note string)
+	ScrollPart(area *kittui.ScrollArea, lines []string, targets []kittui.Target, width, height, y int) string
 	// Leave moves the focus to the line above the view, Back is esc in list.
 	Leave()
 	Back(list *kittui.List, msg tea.KeyPressMsg)

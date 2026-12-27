@@ -5,7 +5,8 @@
  abbrechen • weiter                                                                                    Aktionen • Hilfe 
   ⚠ Ein Repository nach /srv/new-example klonen?                                                                        
                                                                                                                         
-  Als Nächstes werden die SSH-Adresse abgefragt und der Hostschlüssel gezeigt. Vor der letzten Frage ändert sich nichts.
+  Als Nächstes werden die SSH-Adresse abgefragt und der Hostschlüssel gezeigt. Vor der letzten Frage ändert sich        
+  nichts.                                                                                                               
                                                                                                                         
     Ordner: /srv/new-example                                                                                            
     Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)                               
@@ -19,6 +20,5 @@
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.                                        
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         

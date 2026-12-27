@@ -46,23 +46,8 @@ func approveNotifyChannel(c *cobra.Command, program *cobracli.Program, state *no
 	add := control.NotifyAddArgs{Name: content.Name, Type: content.Type, Events: content.Events, Host: content.Host,
 		Port: content.Port, Security: content.Security, User: content.User, From: content.From, To: content.To,
 		ChatID: content.ChatID, BaseURL: content.BaseURL}
-	var values []string
-	if o.asks() {
-		values, err = readSecrets(c, add.Name, secretPrompts(add))
-	} else {
-		values, err = readSecretsJSON(secretPrompts(add), secrets)
-	}
-	if err != nil {
+	if err := readChannelSecrets(c, o, &add, secrets); err != nil {
 		return err
-	}
-	for _, v := range values {
-		secrets.Add(v)
-	}
-	switch len(values) {
-	case 2:
-		add.Secret, add.Key = values[0], values[1]
-	case 1:
-		add.Secret = values[0]
 	}
 
 	// Last look before anything changes: the proposal and the state must be what was shown.
@@ -143,4 +128,28 @@ func channelEffect(c *cobra.Command, state *notRunning, content control.Proposal
 	out.WriteString("Effect: the channel would be added; no channel of this name exists now.\n" +
 		"You enter its secret parts next; the proposal holds none.\n")
 	return out.String(), nil
+}
+
+// readChannelSecrets asks the person for the secret parts of the channel. A run bound to a fingerprint reads them from
+// standard input instead, with --confirm or where that is no terminal.
+func readChannelSecrets(c *cobra.Command, o approveOptions, add *control.NotifyAddArgs, secrets *redact.Redactor) (err error) {
+	var values []string
+	if o.asks() || o.yes.Asks() && stdinIsTerminal() {
+		values, err = readSecrets(c, add.Name, secretPrompts(*add))
+	} else {
+		values, err = readSecretsJSON(secretPrompts(*add), secrets)
+	}
+	if err != nil {
+		return err
+	}
+	for _, v := range values {
+		secrets.Add(v)
+	}
+	switch len(values) {
+	case 2:
+		add.Secret, add.Key = values[0], values[1]
+	case 1:
+		add.Secret = values[0]
+	}
+	return nil
 }

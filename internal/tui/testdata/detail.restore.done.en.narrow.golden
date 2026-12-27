@@ -4,21 +4,21 @@
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
  log • update • back                     actions • help 
-  demo-stack                                            
-                                                        
-  mode      automatic                                   
-  state     deployed                                    
-  findings  1 warning                                   
-                                                        
-╭─ Image versions ─────────────────────────────────────╮
-│ APP_VERSION  example/app                             │
-│   1.4.2 -> 1.5.0  update available                   │
-╰──────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────────────────────────╮
-│ No containers╭──────────────────────────────────────╮│
-│ them.        │ ✓ Backup 20261023T031000Z-4567cdef   ││
-╰──────────────│   restored for the stack demo-stack. │╯
-╭─ Changelog ──│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │╮
-│ APP_VERSION  ╰──────────────────────────────────────╯│
-────────────────────────────────────────────────────────
-                                                   16/73
+  demo-stack                                           ▐
+                                                       ▐
+  mode      automatic                                  ▐
+  state     deployed                                   ▐
+  findings  1 warning                                  ▐
+                                                       ▕
+╭─ Image versions ────────────────────────────────────╮▕
+│ APP_VERSION  example/app                            │▕
+│   1.4.2 -> 1.5.0  update available                  │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Containers ────────────────────────────────────────╮▕
+│ No containers of this stack. Deploying it creates   │▕
+│ them.                                               │▕
+╰──────────────╭──────────────────────────────────────╮▕
+╭─ Changelog ──│ ✓ Backup 20261023T031000Z-4567cdef   │▕
+│ APP_VERSION  │   restored for the stack demo-stack. │▕
+│   source exam│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+│   ▾ 1.5.0  Sp╰──────────────────────────────────────╯▕

@@ -8,6 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
@@ -37,7 +38,7 @@ func newVPNSSHCloseCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"If the VPN stops working, nobody can log in over the network any more: only the console of your provider gets you back in.\n" +
 			"The change is taken back after 10 minutes (--revert-after sets another time) unless you confirm it: open a new SSH login\n" +
 			"through the VPN and run 'sudo qhost host confirm <journal-id>' there. A login from outside the VPN cannot confirm.\n" +
-			"Without --confirm it shows the sentence and the commands and exits with code 2. 'qhost vpn ssh open' or 'sudo qhost host undo'\n" +
+			"It shows the sentence and the commands and asks; --confirm skips the question. 'qhost vpn ssh open' or 'sudo qhost host undo'\n" +
 			"let everyone in again.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -52,8 +53,7 @@ func newVPNSSHCloseCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			if err != nil {
 				return hostError("vpn ssh close", err)
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionSSHCloseExternal, network.String()}, revertAfter, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionSSHCloseExternal, network.String()}, question: "Let only the VPN reach the SSH server of this host?", revertAfter: revertAfter})
 		},
 	}
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a login through the VPN confirms it (default 10m)")
@@ -70,7 +70,7 @@ func newVPNSSHOpenCommand(program *cobracli.Program, secrets *redact.Redactor) *
 		Long: "Runs the action " + hostchange.ActionSSHOpenExternal + " as root: adds the ufw or firewalld rule that lets everyone in on the port of the SSH server\n" +
 			"and deletes the rule that lets only the VPN in. It works at any time, has no deadline and needs no confirmation. The network\n" +
 			"is that of your VPN; --network names it when the VPN is gone. Only a rule that 'qhost vpn ssh close' made is deleted.\n" +
-			"Without --confirm it shows the sentence and the commands and exits with code 2.",
+			"It shows the sentence and the commands and asks; --confirm skips the question.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("vpn ssh open"); err != nil {
@@ -88,8 +88,7 @@ func newVPNSSHOpenCommand(program *cobracli.Program, secrets *redact.Redactor) *
 				}
 				network = n.String()
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionSSHOpenExternal, network}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionSSHOpenExternal, network}, question: "Let everyone reach the SSH server of this host again?"})
 		},
 	}
 	cmd.Flags().StringVar(&network, "network", "", "network of the rule that closed SSH (default: the network of the VPN)")

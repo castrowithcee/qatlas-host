@@ -143,7 +143,6 @@ func TestTheSwitchInGeneralIsSavedAndAMissingKeyMeansOn(t *testing.T) {
 	send(m, toGeneral...)
 	toGeneralField(t, m, uiprefs.FieldReleaseCheck)
 	send(m, "pick:next")
-	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].ReleaseCheck || m.prefs.ReleaseCheck {
 		t.Fatalf("saved %+v", s.calls)
 	}

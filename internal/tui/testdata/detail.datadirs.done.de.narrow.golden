@@ -4,21 +4,21 @@
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
                                        Aktionen • Hilfe 
-  ╔═ Erledigt ═══════════════════════════════════ × ═╗  
-  ║ Datenordner für den Stack demo-stack angelegt.   ║  
-  ║                                                  ║  
-  ║ angelegt: data/db                                ║  
-  ║ Elternordner: data                               ║  
-  ║ bereits vorhanden: data/files                    ║  
-╭─║ Lauf 20261031T100000Z-demo-stack bei Commit      ║─╮
-│ ║ 222222222222 gestartet                           ║ │
-│ ║                                                  ║ │
-│ ║                                    > schließen < ║ │
-│ ╚══════════════════════════════════════════════════╝ │
-│ und rollt den Stack danach aus.                      │
-╰──────────────────────────────────────────────────────╯
-╭─ Image-Versionen ────────────────────────────────────╮
-│ APP_VERSION  example/app                             │
-│   1.4.2 -> 1.5.0  Update verfügbar                   │
-────────────────────────────────────────────────────────
-                                                   16/81
+  ╔═ Erledigt ═══════════════════════════════════ × ═╗ ▐
+  ║ Datenordner für den Stack demo-stack angelegt.   ║ ▐
+  ║                                                  ║ ▐
+  ║ angelegt: data/db                                ║ ▐
+  ║ Elternordner: data                               ║ ▕
+  ║ bereits vorhanden: data/files                    ║ ▕
+╭─║ Lauf 20261031T100000Z-demo-stack bei Commit      ║╮▕
+│ ║ 222222222222 gestartet                           ║│▕
+│ ║                                                  ║│▕
+│ ║                                    > schließen < ║│▕
+│ ╚══════════════════════════════════════════════════╝│▕
+│ und rollt den Stack danach aus.                     │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Image-Versionen ───────────────────────────────────╮▕
+│ APP_VERSION  example/app                            │▕
+│   1.4.2 -> 1.5.0  Update verfügbar                  │▕
+╰─────────────────────────────────────────────────────╯▕
+╭─ Container ─────────────────────────────────────────╮▕

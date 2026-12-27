@@ -17,8 +17,8 @@
        + after:  "-c"                                                                                                   
     !! backup.command[2]                                                                                                
        - before: -                                                                                                      
-       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-
-       of-the-command"                                                                                                  
+       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                                        
+       https://backup.example.test/upload/end-of-the-command"                                                           
        backup.paths[0]                                                                                                  
        - before: -                                                                                                      
        + after:  "data"                                                                                                 

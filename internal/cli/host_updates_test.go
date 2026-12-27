@@ -73,7 +73,7 @@ func TestHostUpdatesWithoutAPackageListNamesTheSourceAndTheNextStep(t *testing.T
 	}
 	code, out, errOut := run(t, "host", "updates", "--output", "json")
 	if code != 0 || errOut != "" || !strings.Contains(out, `"list_missing":"demo-baseos"`) || strings.Contains(out, `"updates"`) ||
-		!strings.Contains(out, "sudo qhost host apply packages.refresh --confirm") || strings.Contains(out, "Cache-only") {
+		!strings.Contains(out, "sudo qhost host apply packages.refresh'.") || strings.Contains(out, "Cache-only") {
 		t.Errorf("code %d, stderr %q, output:\n%s", code, errOut, out)
 	}
 	if _, out, _ := run(t, "host", "updates", "--output", "table"); !strings.Contains(out, "unknown") || strings.Contains(out, "none") {

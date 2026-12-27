@@ -25,7 +25,7 @@ Example:
 
 	"vpn hub setup": `setup makes this host the hub of your own WireGuard network, reachable as the DNS name you give.
 
-- It installs the recipe wireguard first when WireGuard is missing. Each step shows its sentence and commands; without --confirm nothing changes (exit code 2).
+- It installs the recipe wireguard first when WireGuard is missing. Each step shows its sentence and commands, then asks; --confirm skips the question.
 - The network defaults to 10.99.0.0/24 and must not overlap a route of this host. The port defaults to 51820/udp.
 - The private key of the hub is made here, kept only in /etc/wireguard/qhost0.conf (root only) and never shown.
 - Admins: it turns on IPv4 forwarding in /etc/sysctl.d, adds one ufw route rule inside the network, or the policy qhost-vpn where firewalld leads the firewall, opens the port with the reason WireGuard, starts wg-quick@qhost0 and writes /etc/qhost/vpn.json.
@@ -46,7 +46,7 @@ Example:
 
 - It stops the interface, deletes the forwarding rule of the firewall, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped, and a port that was open before a takeover stays open.
 - Forwarding stays on and WireGuard stays installed. Members can no longer connect, unless the hub was moved first with export and import and the DNS name points to the new host; a new hub makes a new key.
-- It cannot be undone. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
+- It cannot be undone. It shows the plan and asks; --confirm skips the question. Run it with sudo.
 
 Example:
   sudo qhost vpn hub remove`,
@@ -56,14 +56,14 @@ Example:
 - The package holds the private key of the hub, its DNS name, network, port and every host and device with its internet setting. Only the password you choose opens it (at least 12 characters, asked twice at the terminal, never an argument).
 - The file is new, belongs to you and has mode 0600. Nothing changes on this host: the hub keeps running until you remove it.
 - Whoever has the file and the password can run your hub: keep them apart and delete the file after the move. An agent cannot run it.
-- Admins: the action vpn.hub-export reads the key as root; PBKDF2-HMAC-SHA256 with 600000 iterations, then AES-256-GCM. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
+- Admins: the action vpn.hub-export reads the key as root; PBKDF2-HMAC-SHA256 with 600000 iterations, then AES-256-GCM. It shows the plan and asks; --confirm skips the question. Run it with sudo.
 
 Example:
   sudo qhost vpn hub export ./hub-move.pkg`,
 
 	"vpn hub import": `import makes this host the hub from a moving package, so that no member and no device changes.
 
-- It asks for the password, opens the package, shows what it holds and sets this host up like 'hub setup' does, but with the key and members of the old hub. Without --confirm nothing changes (exit code 2).
+- It asks for the password, opens the package, shows what it holds and sets this host up like 'hub setup' does, but with the key and members of the old hub. It asks before anything changes; --confirm skips the question.
 - It refuses a host that is a hub or a member already. WireGuard is installed first when it is missing.
 - Afterwards it says whether the DNS name points to this host. Point the DNS name here, check it with 'qhost vpn hub dns', then run 'sudo qhost vpn hub remove' on the old hub, which deletes its key.
 - 'sudo qhost host undo' takes the import back. An agent cannot run it. Run it with sudo.
@@ -150,7 +150,7 @@ Example:
 
 	"vpn join": `join makes this host a member of the hub with the invitation from the hub.
 
-- It installs the recipe wireguard first when WireGuard is missing. Each step shows its sentence and commands; without --confirm nothing changes (exit code 2).
+- It installs the recipe wireguard first when WireGuard is missing. Each step shows its sentence and commands, then asks; --confirm skips the question.
 - The private key of this host is made here, kept only in /etc/wireguard/qhost0.conf (root only) and never leaves this host.
 - It starts wg-quick@qhost0 with the hub as its peer and shows the answer to paste on the hub. An expired invitation is refused.
 - 'sudo qhost host undo' takes the join back. Run it with sudo.
@@ -180,7 +180,7 @@ Example:
 - A hub needs --dns-name. Key, address, port and peers stay; the configuration moves to /etc/wireguard/qhost0.conf and wg-quick@qhost0 starts, so the VPN is down for a moment.
 - A hub gets forwarding, the firewall rule and the open port like setup, and its peers become members. A port that is open already stays as it is, also when the hub is removed.
 - Peers that the running interface has but its file does not hold are refused: save them first with wg-quick save <interface>.
-- Without --confirm it shows the plan and exits with code 2. 'sudo qhost host undo' puts the old name and unit back. Run it with sudo.
+- It shows the plan and asks; --confirm skips the question. 'sudo qhost host undo' puts the old name and unit back. Run it with sudo.
 
 Example:
   sudo qhost vpn take-over wg0 --dns-name vpn.example.org`,

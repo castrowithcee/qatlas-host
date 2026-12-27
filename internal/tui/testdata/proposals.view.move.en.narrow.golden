@@ -3,22 +3,22 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                  actions • help 
-  move into a source                                                      p-0015
-                                                                                
-  from       ana (1001)                                                         
-  submitted  10-30 15:00                                                        
-  expires    11-13 15:00                                                        
-  state      open                                                               
-                                                                                
-  Proposed                                                                      
-    stack: web                                                                  
-    folder: /srv/example/web                                                    
-    source: /srv/stacks                                                         
-    target: /srv/stacks/web                                                     
-                                                                                
-  Effect if applied now                                                         
-    The project web moves from /srv/example/web into the source /srv/stacks and 
-    gets the folder /srv/stacks/web.                                            
-    While it moves it is stopped for a short time, then started again from the  
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/20
+  move into a source                                                     p-0015▐
+                                                                               ▐
+  from       ana (1001)                                                        ▐
+  submitted  10-30 15:00                                                       ▐
+  expires    11-13 15:00                                                       ▐
+  state      open                                                              ▐
+                                                                               ▐
+  Proposed                                                                     ▐
+    stack: web                                                                 ▐
+    folder: /srv/example/web                                                   ▐
+    source: /srv/stacks                                                        ▐
+    target: /srv/stacks/web                                                    ▐
+                                                                               ▐
+  Effect if applied now                                                        ▐
+    The project web moves from /srv/example/web into the source /srv/stacks and▐
+    gets the folder /srv/stacks/web.                                           ▐
+    While it moves it is stopped for a short time, then started again from the ▐
+    new folder. If a step fails, everything is taken back.                     ▐
+    It publishes port 80 or 443. Other stacks that are reached through it may  ▕

@@ -11,18 +11,21 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// toDisplayNameField opens General with the name read and the cursor on the field of the display name.
+// toDisplayNameField opens Host with the name read and the cursor on the field of the display name.
 func toDisplayNameField(t *testing.T, m *Model, b *fakeBackend, info DisplayNameInfo) {
 	t.Helper()
 	b.setDisplayName(info)
 	readSwitch(m, demoFreeProposals(t, false))
 	m.savePrefs = func(uiprefs.Prefs) error { return nil }
-	send(m, "go:settings")
+	toHostPage(m)
+	if info.Problem != "" {
+		send(m, "pgup") // the read-only line takes no focus, so its section is paged to
+		return
+	}
 	for i := 0; i < 40 && !strings.Contains(flat(m.render()), "> Display name"); i++ {
 		send(m, "down")
 	}
-	// A read-only field takes no focus; the form then stands on the last field.
-	if info.Problem == "" && !strings.Contains(flat(m.render()), "> Display name") {
+	if !strings.Contains(flat(m.render()), "> Display name") {
 		t.Fatalf("no field Display name:\n%s", m.render())
 	}
 }
@@ -97,7 +100,7 @@ func TestDisplayNameRefusesAnInvalidNameBeforeAsking(t *testing.T) {
 
 func TestDisplayNameWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{Problem: "the display name file cannot be used: /etc/qhost-deploy/display-name.json is malformed"})
-	contains(t, m, "display-name.json is malformed")
+	contains(t, m, "display-name.json is", "malformed")
 	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.reqs)

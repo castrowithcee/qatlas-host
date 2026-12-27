@@ -3,7 +3,7 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Webhook entfernen                                                       h-0060
+  Webhook entfernen                                                      h-0060 
                                                                                 
   von          ana (1001)                                                       
   eingereicht  10-30 15:00                                                      
@@ -17,8 +17,8 @@
     Der Webhook h-0a1b2c3d des Stacks demo wird aus dem Webhook-Empfänger       
     entfernt. Seine geheime Adresse liefert danach binnen zehn Sekunden 404 und 
     lässt sich nicht zurückholen. Ein Mensch kann einen neuen Webhook anlegen.  
-    WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den Stack demo
-    danach nicht mehr. Weitere Webhooks des Stacks, die bleiben: 1.             
+    WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den Stack     
+    demo danach nicht mehr. Weitere Webhooks des Stacks, die bleiben: 1.        
                                                                                 
                                                                                 
                                                                                 

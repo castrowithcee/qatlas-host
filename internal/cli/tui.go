@@ -80,8 +80,8 @@ func newTUICommand() *cobra.Command {
 			"The sub-tabs of an area are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
 			"tab lead into the content, and up in its first row or field, at the top of a text, or esc lead back to\n" +
-			"the sub-tab line, and up or esc again to the tab line. Leaving the General form with unsaved changes,\n" +
-			"or choosing another sub-tab or area, first asks whether to discard them. Click a sub-tab to choose it.\n\n" +
+			"the sub-tab line, and up or esc again to the tab line. Leaving a form with unsaved changes\n" +
+			"first asks whether to discard them; General saves each change at once. Click a sub-tab to choose it.\n\n" +
 			"In Deployment > Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
 			"after another: u update, a deploy, p pause, P unpause, y pin, Y unpin, g resume (only for a stack paused\n" +
 			"after a failed rollback), G asking the registries about the stack and K about all stacks. Every action first asks:\n" +

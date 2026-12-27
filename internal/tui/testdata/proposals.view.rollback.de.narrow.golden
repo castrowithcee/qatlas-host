@@ -3,22 +3,22 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Rückweg                                                                 p-0030
-                                                                                
-  Begründung: The update of the demo app broke the login.                       
-                                                                                
-  von          ana (1001)                                                       
-  eingereicht  10-30 18:00                                                      
-  läuft ab     11-13 18:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    Stack: demo                                                                 
-    Update-Lauf: r-0001                                                         
-                                                                                
-  Wirkung bei Anwendung jetzt                                                   
-    Der Stack demo würde auf den Stand vor dem Update-Lauf r-0001 zurückgehen.  
-    Diese Versionen würden gesetzt:                                             
-       APP_VERSION: 2.0.0 -> 1.9.0                                              
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/22
+  Rückweg                                                                p-0030▐
+                                                                               ▐
+  Begründung: The update of the demo app broke the login.                      ▐
+                                                                               ▐
+  von          ana (1001)                                                      ▐
+  eingereicht  10-30 18:00                                                     ▐
+  läuft ab     11-13 18:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Vorgeschlagen                                                                ▐
+    Stack: demo                                                                ▐
+    Update-Lauf: r-0001                                                        ▐
+                                                                               ▐
+  Wirkung bei Anwendung jetzt                                                  ▐
+    Der Stack demo würde auf den Stand vor dem Update-Lauf r-0001 zurückgehen. ▐
+    Diese Versionen würden gesetzt:                                            ▐
+       APP_VERSION: 2.0.0 -> 1.9.0                                             ▕
+       DB_VERSION: 16.2 -> 16.1                                                ▕
+    Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und    ▕

@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -52,7 +53,7 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"works there until the host is moved, at its next contact while the purpose area control is on, or by the next rekey.\n" +
 			"An old key is deleted once no host holds it. The output names each host with its result and, for an open one, the\n" +
 			"reason and the next step. Both sides record the swap in their action log with the id of the station, never a key.\n" +
-			"It first shows what it will do; without --confirm it stops there with exit code 2.\n\n" +
+			"It first shows what it will do, then asks; --confirm skips the question, for scripts and agents.\n\n" +
 			"If the key is lost or may be in the hands of someone else, rekey does not help: whoever has the old key could swap it\n" +
 			"too. Instead, on each coupled host run 'qhost control list' and remove this station with 'sudo qhost control remove <id>',\n" +
 			"then make a new token there with 'sudo qhost control invite' and redeem it here with 'sudo qhost control redeem'." + ownHelp,
@@ -63,20 +64,23 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return err
 			}
 			defer b.Close()
-			if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-				_, _ = fmt.Fprintln(c.ErrOrStderr(), "Swap the SSH key of this host as a control station: make a new key, keep the old one "+
+			w := c.ErrOrStderr()
+			show := func() error {
+				_, err := fmt.Fprintln(w, "Swap the SSH key of this host as a control station: make a new key, keep the old one "+
 					"until no host holds it, and have each coupled host take the new key in place of the old one.")
-				return unconfirmed
-			}
-			if err := b.Open(c, false); err != nil {
 				return err
 			}
-			var res control.RekeyResult
-			if err := b.Run(c.Context(), control.RekeyTimeout, control.ControlRekeyCommand, nil, &res); err != nil {
-				return b.Failure(err)
-			}
-			_, _ = fmt.Fprintln(c.ErrOrStderr(), onThisHost(b, rekeySummary(res)))
-			return output.Encode(c.OutOrStdout(), program.Format(), rekeyCollection(b, res.Hosts))
+			return clitext.ConsentOf(program, gate).Change(w, "Swap the key of this control station on every coupled host now?", show, func() error {
+				if err := b.Open(c, false); err != nil {
+					return err
+				}
+				var res control.RekeyResult
+				if err := b.Run(c.Context(), control.RekeyTimeout, control.ControlRekeyCommand, nil, &res); err != nil {
+					return b.Failure(err)
+				}
+				_, _ = fmt.Fprintln(w, onThisHost(b, rekeySummary(res)))
+				return output.Encode(c.OutOrStdout(), program.Format(), rekeyCollection(b, res.Hosts))
+			})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

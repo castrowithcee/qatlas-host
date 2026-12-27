@@ -29,13 +29,13 @@ func demoHistory(t *testing.T) *fakeUsageHistory {
 		settings: control.HostUsageHistorySettings{Enabled: true, RawSeconds: 86400, MinuteSeconds: 7 * 86400, HourSeconds: 365 * 86400}}
 }
 
-// toHistoryField opens General with the settings read and the cursor on the field of the usage history.
+// toHistoryField opens Host with the settings read and the cursor on the field of the usage history.
 func toHistoryField(t *testing.T, m *Model, h *fakeUsageHistory) {
 	t.Helper()
 	m.hostProps = h
 	drain(m, m.readFreeSwitch())
 	m.savePrefs = func(uiprefs.Prefs) error { return nil }
-	send(m, "go:settings")
+	toHostPage(m)
 	if h.err != nil {
 		toGeneralField(t, m, fieldFreeCmds) // the broken line below takes no focus
 		return
@@ -54,12 +54,6 @@ func TestGoldenSettingsUsageHistory(t *testing.T) {
 func TestGoldenSettingsUsageHistoryQuestion(t *testing.T) {
 	goldenSystem(t, "settings.history.ask", func(t *testing.T, m *Model) {
 		toHistoryField(t, m, demoHistory(t))
-		if m.lang == i18n.German { // saving the form applies its language
-			m.prefs.Language = uiprefs.LanguageGerman
-			m.set.form = m.generalForm()
-			send(m, "go:settings")
-			toGeneralField(t, m, fieldHistory)
-		}
 		send(m, "pick:next", "down", "down", "down")
 		send(m, clearAndType(4, "730d")...)
 		send(m, "ctrl+s")
@@ -73,8 +67,9 @@ func TestGoldenSettingsUsageHistoryBroken(t *testing.T) {
 			"Fix or remove the file; until then the host service runs without a history")
 		m.hostProps = h
 		drain(m, m.readFreeSwitch())
-		send(m, "go:settings")
+		toHostPage(m)
 		toGeneralField(t, m, fieldFreeCmds)
+		send(m, "pgdown")
 	})
 }
 
@@ -153,6 +148,7 @@ func TestUsageHistoryWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	h := demoHistory(t)
 	h.err = control.NewError(control.CodeNoHistory, "the settings file /var/lib/qhost/usage-history.json of the usage history cannot be used")
 	toHistoryField(t, m, h)
+	send(m, "pgdown") // the read-only line takes no focus
 	screen := flat(m.render())
 	if !strings.Contains(screen, "/var/lib/qhost/usage-history.json") || strings.Contains(screen, "Keep raw values") {
 		t.Fatalf("the form does not name the file or still offers fields:\n%s", screen)

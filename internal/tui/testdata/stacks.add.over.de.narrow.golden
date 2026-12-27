@@ -6,10 +6,10 @@
   ⚠ Den Klon /srv/clone-example mit der Adresse         
     ssh://git.example.test/ops/stacks.git übernehmen?   
                                                         
-  Erst jetzt wird der Hostschlüssel gespeichert, und die
-  unten aufgeführten Änderungen werden vorgenommen. Das 
-  überschreitet die Grenze für Stacks insgesamt (21,    
-  höchstens 20). Du kannst es trotzdem bestätigen.      
+  Erst jetzt wird der Hostschlüssel gespeichert, und    
+  die unten aufgeführten Änderungen werden vorgenommen. 
+  Das überschreitet die Grenze für Stacks insgesamt     
+  (21, höchstens 20). Du kannst es trotzdem bestätigen. 
     Host: example.test                                  
     Schlüsseltyp: ssh-ed25519                           
     Fingerabdruck:                                      

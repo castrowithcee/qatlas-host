@@ -3,7 +3,7 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Freigabe entfernen                                                      p-0051
+  Freigabe entfernen                                                     p-0051 
                                                                                 
   von          ana (1001)                                                       
   eingereicht  10-30 14:00                                                      
@@ -18,7 +18,7 @@
     stack.restart für den Stack demo danach nicht mehr ohne sudo ausführen. Ein 
     Mensch kann sie erneut erteilen.                                            
     WARNUNG: Danach braucht ana für die Aktion stack.restart auf dem Stack demo 
-    wieder sudo, in der Terminal-Oberfläche, auf der Kommandozeile und über MCP.
-    Das gilt auch für jeden Agenten unter diesem Konto.                         
+    wieder sudo, in der Terminal-Oberfläche, auf der Kommandozeile und über     
+    MCP. Das gilt auch für jeden Agenten unter diesem Konto.                    
                                                                                 
                                                                                 

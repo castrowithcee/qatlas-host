@@ -13,7 +13,7 @@ import (
 )
 
 // Each deploy service keeps the history of the container resources of its stacks and the retention of its hourly
-// values. The field sits in Settings > General after the usage history of the host, one per service, and is read
+// values. The field sits in Settings > Host after the usage history of the host, one per service, and is read
 // with the free switch. Changing it is `sudo qhost container metrics-settings set` on that service's instance.
 
 // fieldMetrics is the start of the ID of a field; the engine follows it.
@@ -74,7 +74,7 @@ func (m *Model) metricsLabel(engine string) kittui.TextID {
 	return kittui.TextID(m.text.Lookup(textFieldMetrics))
 }
 
-// metricsFields are the fields of the General form: a text field per service, or a read-only line naming the
+// metricsFields are the fields of the Host form: a text field per service, or a read-only line naming the
 // broken file.
 func (m *Model) metricsFields() []kittui.FormField {
 	var out []kittui.FormField

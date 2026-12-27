@@ -6,9 +6,10 @@
   ⚠ Take over the clone /srv/clone-example with the     
     address ssh://git.example.test/ops/stacks.git?      
                                                         
-  Only now the host key is stored and the changes listed
-  below are made. This goes over the limit of stacks in 
-  total (21, at most 20). You can confirm it anyway.    
+  Only now the host key is stored and the changes       
+  listed below are made. This goes over the limit of    
+  stacks in total (21, at most 20). You can confirm it  
+  anyway.                                               
     host: example.test                                  
     key type: ssh-ed25519                               
     fingerprint:                                        
@@ -22,7 +23,6 @@
     group write; the owner stays                        
     The folder is added to the systemd drop-in of the   
     service, which restarts once.                       
-                                                        
                                                         
                                                         
                                                         

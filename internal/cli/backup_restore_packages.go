@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore"
@@ -29,9 +30,10 @@ const backupRestorePackagesLong = "restore-packages brings the package sources a
 	"description of the old host in the snapshot and lists every entry: the files of foreign package sources (of\n" +
 	"Debian, Ubuntu or the RHEL family) and the packages chosen there by hand. state says whether an entry is new\n" +
 	"here, present or unusable; selected says whether the step takes it over; reason says why not.\n\n" +
-	"With --confirm it runs the action backup.restore-packages as root: it sets up the selected sources, each after\n" +
+	"After your yes it runs the action backup.restore-packages as root: it sets up the selected sources, each after\n" +
 	"its signing keys, and then installs the selected packages, and reports each entry as applied, present or skipped\n" +
-	"with the reason. Without --confirm it changes nothing and stops with exit code 2.\n\n" +
+	"with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2).\n\n" +
 	"What is here is never replaced: a file of the same name, a source that is set up already, an installed package.\n" +
 	"No package is removed. A package that no source offers is named and the others are installed. A source that the\n" +
 	"package lists cannot be loaded with is removed again. Not taken over are sources of the distribution, sources\n" +
@@ -105,45 +107,74 @@ func (s *restoreStepRun) run(c *cobra.Command, program *cobracli.Program, target
 	if err := requireRoot("backup " + s.use); err != nil {
 		return err
 	}
-	unconfirmed := s.gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-	if s.list && unconfirmed == nil {
+	yes := clitext.ConsentOf(program, s.gate)
+	if s.list && yes.Given() {
 		return usageFailure("--list changes nothing and takes no --confirm", "Leave one of both out.")
 	}
-	entries, err := s.step(c.Context(), target, snapshot)
+	entries, err := s.entries(c, yes, target, snapshot)
 	if err != nil {
-		if unconfirmed == nil {
-			noteGuided(c, s.begin(c, target, snapshot).Fail(err.Error()))
-		}
-		return restoreReadFailure(err)
-	}
-	if entries, err = s.choice.Apply(entries); err != nil {
-		return usageFailure(err.Error(), "Run the command without --confirm to list the entries with their ids.")
+		return err
 	}
 	if s.list {
 		return printRestoreEntries(c, program, entries)
 	}
-	chosen, action := hostrestore.Chosen(entries), hostrestore.Action(s.action, target, snapshot, entries)
-	switch {
-	case len(chosen) == 0:
+	if len(hostrestore.Chosen(entries)) == 0 {
 		results := hostrestore.Results(entries, nil)
-		if unconfirmed == nil {
+		if yes.Given() {
 			noteGuided(c, s.begin(c, target, snapshot).Finish(hostchange.Entry{}, entries, results))
 		}
 		return printRestoreResults(c, program, results)
-	case unconfirmed != nil:
-		if err := printRestoreEntries(c, program, entries); err != nil {
-			return err
-		}
-		def, _ := changeEnv.registry().Lookup(s.action)
-		return previewChange(c, program, def, action, s.revertAfter, unconfirmed)
 	}
-	var input []byte
+	cc := changeCommand{c: c, program: program, yes: yes}
+	change := hostChange{args: hostrestore.Action(s.action, target, snapshot, entries), revertAfter: s.revertAfter}
 	if s.opts.secret != nil {
-		if input, err = s.opts.secret(c, chosen); err != nil {
+		change.input = func() ([]byte, error) { return s.opts.secret(c, hostrestore.Chosen(entries)) }
+	}
+	show := func() error {
+		if change.shown != nil { // the server changed since the entries were read
+			if entries, err = s.entries(c, yes, target, snapshot); err != nil {
+				return err
+			}
+			change.args = hostrestore.Action(s.action, target, snapshot, entries)
+		}
+		if err := showRestoreEntries(c, program, yes, entries); err != nil {
 			return err
 		}
+		return cc.show(&change, true)
 	}
-	return s.apply(c, program, action, input, entries)
+	run := func() error {
+		if def, _ := changeEnv.registry().Lookup(s.action); s.opts.secret != nil {
+			if err := cc.readInput(&change, def); err != nil {
+				return err
+			}
+		}
+		return s.apply(c, program, change, entries)
+	}
+	return yes.Change(c.ErrOrStderr(), "Bring the selected entries of the snapshot "+snapshot+" back to this server?", show, run)
+}
+
+// entries reads the entries of the step with the choice of the person.
+func (s *restoreStepRun) entries(c *cobra.Command, yes clitext.Consent, target, snapshot string) ([]hostrestore.Entry, error) {
+	entries, err := s.step(c.Context(), target, snapshot)
+	if err != nil {
+		if yes.Given() {
+			noteGuided(c, s.begin(c, target, snapshot).Fail(err.Error()))
+		}
+		return nil, restoreReadFailure(err)
+	}
+	if entries, err = s.choice.Apply(entries); err != nil {
+		return nil, usageFailure(err.Error(), "Run the command without --confirm to list the entries with their ids.")
+	}
+	return entries, nil
+}
+
+// showRestoreEntries prints the entries before the plan. For a person who is asked they go to standard error, so that
+// standard output has only the results.
+func showRestoreEntries(c *cobra.Command, program *cobracli.Program, yes clitext.Consent, entries []hostrestore.Entry) error {
+	if !yes.Asks() {
+		return printRestoreEntries(c, program, entries)
+	}
+	return output.Encode(c.ErrOrStderr(), output.FormatTable, output.Collection{Columns: hostrestore.EntryColumns, Rows: outputRows(hostrestore.EntryRows(entries))})
 }
 
 // begin tells the guided restore, when one leads this snapshot, that the step runs.
@@ -177,7 +208,8 @@ func restoreReadFailure(err error) error {
 }
 
 // apply runs the action of the step and reports each entry.
-func (s *restoreStepRun) apply(c *cobra.Command, program *cobracli.Program, action []string, secret []byte, entries []hostrestore.Entry) error {
+func (s *restoreStepRun) apply(c *cobra.Command, program *cobracli.Program, change hostChange, entries []hostrestore.Entry) error {
+	action := change.args
 	guide := s.begin(c, action[1], action[2])
 	journal, err := changeEnv.openJournal()
 	if err != nil {
@@ -187,9 +219,12 @@ func (s *restoreStepRun) apply(c *cobra.Command, program *cobracli.Program, acti
 	var out bytes.Buffer
 	runner := changeEnv.liveRunner(journal, &out)
 	runner.RevertAfter = s.revertAfter
-	res, err := runner.Apply(c.Context(), action[0], action[1:], secret)
+	res, err := applyAsShown(c.Context(), runner, action, change.secret, change.shown)
 	if err != nil {
 		noteGuided(c, guide.Fail(err.Error()))
+		if errors.Is(err, hostchange.ErrPlanChanged) {
+			return clitext.ErrShownChanged
+		}
 		if refused, ok := refusedChange(c, program, action[0], err); ok {
 			return refused
 		}

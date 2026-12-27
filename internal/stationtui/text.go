@@ -69,13 +69,8 @@ const (
 	textUpdated      kittui.TextID = "selfupdate.done"
 	textUpdateFailed kittui.TextID = "selfupdate.failed"
 
-	textGeneralSaved      kittui.TextID = "general.saved"
 	textGeneralCannotSave kittui.TextID = "general.cannotsave"
 	textGeneralSaveFailed kittui.TextID = "general.savefailed"
-	textTitleDiscard      kittui.TextID = "title.discard"
-	textAskDiscard        kittui.TextID = "ask.discard"
-	textWhatDiscard       kittui.TextID = "what.discard"
-	textAnswerDiscard     kittui.TextID = "answer.discard"
 
 	textCmdOpen       kittui.TextID = "cmd.open"
 	textCmdLocked     kittui.TextID = "cmd.locked"
@@ -168,13 +163,8 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textUpdated:      {"Qatlas Host is updated. Quit and open it again to use the new release.", "Qatlas Host ist aktualisiert. Beende die Oberfläche und öffne sie neu, um das neue Release zu nutzen."},
 	textUpdateFailed: {"Qatlas Host was not updated: %s", "Qatlas Host wurde nicht aktualisiert: %s"},
 
-	textGeneralSaved:      {"The settings are saved.", "Die Einstellungen sind gespeichert."},
 	textGeneralCannotSave: {"The settings cannot be saved here: this device has no place for them.", "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür."},
 	textGeneralSaveFailed: {"The settings could not be saved: %s", "Die Einstellungen konnten nicht gespeichert werden: %s"},
-	textTitleDiscard:      {"Discard the changes", "Änderungen verwerfen"},
-	textAskDiscard:        {"Discard the changes you have not saved?", "Die nicht gespeicherten Änderungen verwerfen?"},
-	textWhatDiscard:       {"The form goes back to the values in force.", "Das Formular geht zurück auf die geltenden Werte."},
-	textAnswerDiscard:     {"discard", "verwerfen"},
 
 	textCmdOpen:       {"Open %s", "%s öffnen"},
 	textCmdLocked:     {"The control station is locked.", "Die Leitstelle ist gesperrt."},

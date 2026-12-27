@@ -8,7 +8,7 @@
   Jeder Stack wird gesichert, per Commit geändert und   
   Schritt für Schritt ausgerollt, ein Stack nach dem    
   anderen. Ein fehlgeschlagener Schritt wird            
-  ╔═ Aktionen ═══════════════════════════════════ × ═╗er
+  ╔═ Aktionen ═══════════════════════════════════ × ═╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  
   ║ Dieser Bildschirm                                ║  

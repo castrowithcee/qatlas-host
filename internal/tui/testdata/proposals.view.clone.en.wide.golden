@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  stack folder                                                                                                    p-0004
+  stack folder                                                                                                   p-0004 
                                                                                                                         
   why proposed: Clone the shared demo stacks \x1b[31mso the team can deploy them.                                       
                                                                                                                         

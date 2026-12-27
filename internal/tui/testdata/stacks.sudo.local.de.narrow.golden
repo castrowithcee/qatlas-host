@@ -24,8 +24,8 @@
     eingetragen, der einmal neu startet.                
                                                         
     $ sudo qhost source add --expect-effect             
-      sha256:example-effect-for-tests-only-0000000000000
-      000000000000000 --yes --output json --            
+      sha256:example-effect-for-tests-only-000000000000 
+      0000000000000000 --yes --output json --           
       /srv/repo-example                                 
                                                         
                                                         

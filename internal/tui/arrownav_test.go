@@ -130,7 +130,7 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	send(m, "enter")
 	wantZone(t, m, kittui.ZoneDetail)
 	send(m, "down")
-	if m.detail.top == 0 {
+	if offsetOf(m, &m.detail.scroll) == 0 {
 		t.Fatal("the detail did not scroll")
 	}
 	send(m, "up")
@@ -149,7 +149,7 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 		t.Fatal("no container view")
 	}
 	send(m, "down")
-	if m.ctv.top == 0 {
+	if offsetOf(m, &m.ctv.scroll) == 0 {
 		t.Fatal("the view did not scroll")
 	}
 	send(m, "up")

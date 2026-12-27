@@ -17,9 +17,9 @@ import (
 // word for word with their control characters escaped, never words them differently and never hands them to a
 // shell of its own: running one is `sudo qhost proposal run`, which takes the id and the fingerprint of the
 // proposal as it was shown and the argument list as it is. The switch that allows these proposals is turned
-// with `sudo qhost proposal commands enable|disable` from Settings > General.
+// with `sudo qhost proposal commands enable|disable` from Settings > Host.
 
-// fieldFreeCmds is the field of the General form that holds the switch; it exists only once the switch was read.
+// fieldFreeCmds is the field of the Host form that holds the switch; it exists only once the switch was read.
 const fieldFreeCmds = "freecmds"
 
 // The two values of that field.
@@ -58,20 +58,13 @@ func (m *Model) readFreeSwitch() tea.Cmd {
 	}
 }
 
-// applyFreeSwitch takes a read of the switch. The General form shows it, so a form without unsaved changes is
-// built again.
+// applyFreeSwitch takes a read of the switch and of the settings read with it.
 func (m *Model) applyFreeSwitch(msg freeSwitchMsg) {
 	m.free = freeSwitch{known: msg.err == nil, enabled: msg.err == nil && msg.res.Enabled, hist: msg.hist, metrics: msg.metrics, display: msg.display}
-	m.refreshGeneral()
+	m.refreshHost()
 }
 
-func (m *Model) refreshGeneral() {
-	if f := m.set.form; f != nil && f.kind == formGeneral && !f.form.Changed() {
-		m.set.form = m.generalForm()
-	}
-}
-
-// freeSwitchField is the field of the General form for the switch.
+// freeSwitchField is the field of the Host form for the switch.
 func (m *Model) freeSwitchField() kittui.FormField {
 	value := freeChoiceOff
 	if m.free.enabled {
@@ -108,7 +101,7 @@ func (m *Model) askFreeSwitch(on bool, then func()) {
 			}
 			m.msgs.Settle("freeswitch")
 			m.free.known, m.free.enabled = true, enabled
-			m.refreshGeneral()
+			m.refreshHost()
 			if enabled {
 				m.done(t.Lookup(textFreeSwitchedOn))
 			} else {

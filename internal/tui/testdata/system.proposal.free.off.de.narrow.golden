@@ -3,22 +3,22 @@
   Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
  schließen                                                     Aktionen • Hilfe 
-  Vorschlag h-0005 von ben                                                      
-                                                                                
-  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen >         
-  Allgemein ein.                                                                
-  ⚠ ungeprüft, keine berechnete Wirkung, kein Rückgängig                        
-                                                                                
-  von          ben (1001)                                                       
-  eingereicht  10-30 18:00                                                      
-  läuft ab     11-13 18:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Begründung des Einreichers, wie geschrieben                                   
-    > Restart the demo app after the config change.                             
-                                                                                
-  Befehle des Einreichers, wie geschrieben                                      
-     1. systemctl restart demo-app.service                                      
-     2. echo cleanup done                                                       
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/20
+  Vorschlag h-0005 von ben                                                     ▐
+                                                                               ▐
+  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen > Host   ▐
+  ein.                                                                         ▐
+  ⚠ ungeprüft, keine berechnete Wirkung, kein Rückgängig                       ▐
+                                                                               ▐
+  von          ben (1001)                                                      ▐
+  eingereicht  10-30 18:00                                                     ▐
+  läuft ab     11-13 18:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Begründung des Einreichers, wie geschrieben                                  ▐
+    > Restart the demo app after the config change.                            ▐
+                                                                               ▐
+  Befehle des Einreichers, wie geschrieben                                     ▐
+     1. systemctl restart demo-app.service                                     ▐
+     2. echo cleanup done                                                      ▐
+     3. rm -f /var/tmp/demo-cache.tmp                                          ▐
+                                                                               ▕

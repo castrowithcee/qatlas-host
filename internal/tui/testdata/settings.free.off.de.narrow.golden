@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
-  (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
+   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile    
 ────────────────────────────────────────────────────────────────────────────────
  Auswählen • verwerfen                                         Aktionen • Hilfe 
-                       ╭──────────────────────────────────────────────────────╮▕
-   Editor              │ leer                                                 │▕
-                       ╰──────────────────────────────────────────────────────╯▕
-                       ╭──────────────────────────────────────────────────────╮▕
-   Auf Updates prüfen  │ aus                                                ▾ │▕
-                       ╰──────────────────────────────────────────────────────╯▕
-                       ╔══════════════════════════════════════════════════════╗▕
- > Freie Vorschläge    ║ aus                                                ▾ ║▕
-                       ╚══════════════════════════════════════════════════════╝▕
-                       Agenten dürfen Befehle vorschlagen, die Qatlas Host     ▕
-                       nicht prüft und nicht rückgängig machen kann            ▐
-                       ╭──────────────────────────────────────────────────────╮▐
-   Anzeigename         │ leer                                                 │▐
-                       ╰──────────────────────────────────────────────────────╯▐
-                       ╭──────────────────────────────────────────────────────╮▐
-   sudo vergessen nach │ 5 min                                              ▾ │▐
-                       ╰──────────────────────────────────────────────────────╯▐
+Name                                                                            
+               ╭──────────────────────────────────────────────────────────────╮ 
+   Anzeigename │ leer                                                         │ 
+               ╰──────────────────────────────────────────────────────────────╯ 
+Vorschläge                                                                      
+                    ╔═════════════════════════════════════════════════════════╗ 
+ > Freie Vorschläge ║ aus                                                   ▾ ║ 
+                    ╚═════════════════════════════════════════════════════════╝ 
+                    Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht   
+                    prüft und nicht rückgängig machen kann                      
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
                                                                                 
                                                                                 
