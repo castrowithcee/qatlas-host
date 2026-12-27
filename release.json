@@ -1,11 +1,11 @@
 {
   "package": ".",
-  "versionVariable": "github.com/castrowithcee/qatlas-host/internal/cli.version",
-  "targets": ["linux/amd64", "linux/arm64"],
+  "versionVariable": "github.com/castrowithcee/qatlas-host/internal/buildinfo.Version",
+  "targets": ["linux/amd64", "linux/arm64", "darwin/amd64", "darwin/arm64"],
   "manpageCommand": ["go", "run", ".", "manpage", "--dir", "{dir}"],
   "files": [
-    {"source": "packaging/qhost-deploy.service", "path": "lib/systemd/system/qhost-deploy.service"},
-    {"source": "packaging/update.json", "path": "share/qhost/update.json"}
+    {"source": "packaging/qhost-deploy.service", "path": "lib/systemd/system/qhost-deploy.service", "serviceOnly": true},
+    {"source": "packaging/update.json", "path": "share/qhost/update.json", "serviceOnly": true}
   ],
   "installer": {
     "displayName": "Qatlas Host",
@@ -17,5 +17,8 @@
     "addInstallingUser": true,
     "writableConfig": false,
     "postInstall": ["update", "postinstall"]
+  },
+  "userInstall": {
+    "nextStep": "Next: run qhost to open your own control station."
   }
 }
