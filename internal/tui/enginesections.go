@@ -278,12 +278,10 @@ func (m *Model) stackSectionsView(width, height int) string {
 	t := m.text
 	inner := max(width-tuiparts.PanelChrome, 1)
 	need := make([]int, len(m.secs))
-	notes := make([][]string, len(m.secs))
 	for i, s := range m.secs {
-
 		switch {
 		case s.list == nil:
-			need[i] = len(notes[i]) + 2
+			need[i] = 2
 		case s.shown == 0:
 			need[i] = 4
 		default:
@@ -300,18 +298,11 @@ func (m *Model) stackSectionsView(width, height int) string {
 			continue
 		}
 		var body []string
-		switch {
-		case s.list == nil:
-			body = notes[i]
-		default:
-			// A service that failed after an earlier read showed data: the note stays above that data.
-			if s.reason != "" {
-				body = notes[i][:1]
-			}
-			rows := max(h-2-len(body), 1)
+		if s.list != nil {
+			rows := max(h-2, 1)
 			view, targets := s.list.View(m.styles, inner, rows)
-			body = append(body, strings.Split(view, "\n")...)
-			m.parts = append(m.parts, mousePart{rect: kittui.Rect{X: 2, Y: y + 1 + len(body) - rows, Width: inner, Height: rows}, list: s.list,
+			body = strings.Split(view, "\n")
+			m.parts = append(m.parts, mousePart{rect: kittui.Rect{X: 2, Y: y + 1, Width: inner, Height: rows}, list: s.list,
 				targets: kittui.OffsetTargets(targets, 2, 0), click: m.listClick(s.list)})
 		}
 		out = append(out, m.styles.Panel(t.Lookup(textEngineHeading, s.engine), "", body, width, h, focused && s.list == m.list)...)
