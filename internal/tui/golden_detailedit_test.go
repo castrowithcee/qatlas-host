@@ -12,15 +12,15 @@ func TestGoldenDetailSecretForm(t *testing.T) {
 }
 
 func TestGoldenDetailSecretFormProblem(t *testing.T) {
-	goldenScreens(t, "detail.secret.problem", detailEditRows+6, settingsBackend, seq(toSecretForm, keys("f2"))...)
+	goldenScreens(t, "detail.secret.problem", detailEditRows+6, settingsBackend, seq(toSecretForm, keys("ctrl+s"))...)
 }
 
 func TestGoldenDetailSecretQuestion(t *testing.T) {
-	goldenScreens(t, "detail.secret.confirm", detailEditRows, settingsBackend, seq(secretFormKeys(), keys("f2"))...)
+	goldenScreens(t, "detail.secret.confirm", detailEditRows, settingsBackend, seq(secretFormKeys(), keys("ctrl+s"))...)
 }
 
 func TestGoldenDetailSecretDone(t *testing.T) {
-	goldenScreens(t, "detail.secret.done", detailEditRows, settingsBackend, seq(secretFormKeys(), keys("f2", "y"))...)
+	goldenScreens(t, "detail.secret.done", detailEditRows, settingsBackend, seq(secretFormKeys(), keys("ctrl+s", "y"))...)
 }
 
 func TestGoldenDetailSecretChoice(t *testing.T) {
@@ -65,22 +65,22 @@ func TestGoldenDetailDataDirsForm(t *testing.T) {
 func TestGoldenDetailDataDirsProblem(t *testing.T) {
 	asRoot(t)
 	goldenScreens(t, "detail.datadirs.problem", detailEditRows+6, dataDirBackend,
-		seq(toDataDirs, keys("backspace", "backspace", "x", "f2"))...)
+		seq(toDataDirs, keys("backspace", "backspace", "x", "ctrl+s"))...)
 }
 
 func TestGoldenDetailDataDirsQuestion(t *testing.T) {
 	asRoot(t)
-	goldenScreens(t, "detail.datadirs.confirm", detailEditRows, dataDirBackend, seq(toDataDirs, keys("f2"))...)
+	goldenScreens(t, "detail.datadirs.confirm", detailEditRows, dataDirBackend, seq(toDataDirs, keys("ctrl+s"))...)
 }
 
 func TestGoldenDetailDataDirsDone(t *testing.T) {
 	asRoot(t)
-	goldenScreens(t, "detail.datadirs.done", detailEditRows, dataDirBackend, seq(toDataDirs, keys("f2", "y"))...)
+	goldenScreens(t, "detail.datadirs.done", detailEditRows, dataDirBackend, seq(toDataDirs, keys("ctrl+s", "y"))...)
 }
 
 func TestGoldenDetailDataDirsSudoQuestion(t *testing.T) {
 	oldEuid := defaultEuid
 	defaultEuid = func() int { return 1000 }
 	t.Cleanup(func() { defaultEuid = oldEuid })
-	goldenScreens(t, "detail.datadirs.sudo", detailEditRows, dataDirBackend, seq(toDataDirs, keys("f2"))...)
+	goldenScreens(t, "detail.datadirs.sudo", detailEditRows, dataDirBackend, seq(toDataDirs, keys("ctrl+s"))...)
 }

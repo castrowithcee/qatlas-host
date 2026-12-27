@@ -12,7 +12,7 @@ func TestGoldenSettingsFocusedSubtabLine(t *testing.T) {
 }
 
 func TestGoldenSettingsGeneralDiscardQuestion(t *testing.T) {
-	goldenScreens(t, "settings.general.discard", settingsRows, settingsBackend, seq(toGeneral, keys("right", "up"))...)
+	goldenScreens(t, "settings.general.discard", settingsRows, settingsBackend, seq(toGeneral, keys("pick:next", "up"))...)
 }
 
 func TestGoldenSettingsGeneralForm(t *testing.T) {
@@ -40,11 +40,11 @@ func TestGoldenSettingsCredentialForm(t *testing.T) {
 }
 
 func TestGoldenSettingsCredentialFormProblem(t *testing.T) {
-	goldenScreens(t, "settings.creds.problem", settingsRows+6, settingsBackend, seq(toCreds, keys("n", "f2"))...)
+	goldenScreens(t, "settings.creds.problem", settingsRows+6, settingsBackend, seq(toCreds, keys("n", "ctrl+s"))...)
 }
 
 func TestGoldenSettingsCredentialQuestion(t *testing.T) {
-	goldenScreens(t, "settings.creds.confirm", settingsRows, settingsBackend, seq(registryFormKeys(), keys("f2"))...)
+	goldenScreens(t, "settings.creds.confirm", settingsRows, settingsBackend, seq(registryFormKeys(), keys("ctrl+s"))...)
 }
 
 func TestGoldenSettingsCredentialDeleteQuestion(t *testing.T) {
@@ -60,7 +60,7 @@ func TestGoldenSettingsSchedule(t *testing.T) {
 }
 
 func TestGoldenSettingsScheduleQuestion(t *testing.T) {
-	goldenScreens(t, "settings.schedule.confirm", settingsRows, settingsBackend, seq(toSchedule, retype("02:30"), keys("f2"))...)
+	goldenScreens(t, "settings.schedule.confirm", settingsRows, settingsBackend, seq(toSchedule, retype("02:30"), keys("ctrl+s"))...)
 }
 
 func TestGoldenSettingsNotifications(t *testing.T) {
@@ -80,7 +80,7 @@ func TestGoldenSettingsNotifyForm(t *testing.T) {
 }
 
 func webhookFormKeys() []string {
-	return seq(toNotify, keys("n"), typed("deploy-hook"), keys("f2"), typed(hiddenA), keys("down"), typed(hiddenB))
+	return seq(toNotify, keys("n"), typed("deploy-hook"), keys("ctrl+s"), typed(hiddenA), keys("down"), typed(hiddenB))
 }
 
 func TestGoldenSettingsNotifyWebhookForm(t *testing.T) {
@@ -89,12 +89,12 @@ func TestGoldenSettingsNotifyWebhookForm(t *testing.T) {
 
 func TestGoldenSettingsNotifySMTPForm(t *testing.T) {
 	goldenScreens(t, "settings.notify.smtp", settingsRows+8, settingsBackend,
-		seq(toNotify, keys("n"), typed("alerts"), keys("down", "right", "right", "right", "f2"), typed("mail.example.test"),
+		seq(toNotify, keys("n"), typed("alerts"), keys("down", "pick:next", "pick:next", "pick:next", "ctrl+s"), typed("mail.example.test"),
 			keys("down", "down", "down", "down"), typed(hiddenA))...)
 }
 
 func TestGoldenSettingsNotifyQuestion(t *testing.T) {
-	goldenScreens(t, "settings.notify.confirm", settingsRows, settingsBackend, seq(webhookFormKeys(), keys("f2"))...)
+	goldenScreens(t, "settings.notify.confirm", settingsRows, settingsBackend, seq(webhookFormKeys(), keys("ctrl+s"))...)
 }
 
 func TestGoldenSettingsNotifyTestQuestion(t *testing.T) {

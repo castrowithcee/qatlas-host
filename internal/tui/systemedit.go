@@ -148,7 +148,7 @@ func (m *Model) applyEdit(msg tea.Msg) tea.Cmd {
 		}
 	case exteditor.FailedMsg:
 		m.endEdit()
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textEditFailed, e.path, msg.Err.Error()))
+		m.fail(t.Lookup(textEditFailed, e.path, msg.Err.Error()))
 	case exteditor.ChangedMsg:
 		zeroAll(e.text)
 		e.text = msg.Text
@@ -181,7 +181,7 @@ func (m *Model) applyEditRead(e *fileEdit, msg editReadMsg) tea.Cmd {
 				read, ok := decodeHostFile(r.out)
 				if !ok || e.view.edit != e {
 					m.endEdit()
-					m.failure = t.Lookup(kittui.TextError, t.Lookup(textFolderFailed, e.path, r.problem))
+					m.fail(t.Lookup(textFolderFailed, e.path, r.problem))
 					return nil
 				}
 				e.viaSudo = true
@@ -190,7 +190,7 @@ func (m *Model) applyEditRead(e *fileEdit, msg editReadMsg) tea.Cmd {
 			drop: m.endEdit})
 	default:
 		m.endEdit()
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textFolderFailed, e.path, msg.err.Error()))
+		m.fail(t.Lookup(textFolderFailed, e.path, msg.err.Error()))
 	}
 	return nil
 }
@@ -232,7 +232,7 @@ func (m *Model) launchEditor(e *fileEdit) tea.Cmd {
 		Text: e.text, MaxSize: hostchange.MaxFileContent, Target: e.target})
 	if err != nil {
 		m.endEdit()
-		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textEditFailed, e.path, err.Error()))
+		m.fail(m.text.Lookup(textEditFailed, e.path, err.Error()))
 		return nil
 	}
 	return cmd
@@ -256,7 +256,7 @@ func (m *Model) askQuestion(spec kittui.DialogSpec, yes func() tea.Cmd, drop fun
 	dialog, err := m.newDialog(spec)
 	if err != nil {
 		drop()
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(spec.Title), dialog: dialog, yes: yes, drop: drop}

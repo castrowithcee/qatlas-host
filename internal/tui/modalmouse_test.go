@@ -15,13 +15,13 @@ import (
 func TestAClickOnAnAnswerActsLikeItsKey(t *testing.T) {
 	m, b := newMouseModel(t)
 	send(m, "a")
-	x, y := cellOf(t, m, "enter cancel ]")
+	x, y := cellOf(t, m, "cancel")
 	clickAt(m, x, y)
 	if m.modal != nil || len(b.actions()) != 0 {
 		t.Fatalf("cancel by click: modal=%v calls=%v", m.modal != nil, b.actions())
 	}
 	send(m, "a")
-	x, y = cellOf(t, m, "yes, do it")
+	x, y = cellOf(t, m, "yes, do it ]")
 	clickAt(m, x, y)
 	if got := b.actions(); !slices.Equal(got, []string{"deploy:demo-stack"}) {
 		t.Fatalf("calls = %v", got)
@@ -36,12 +36,13 @@ func TestAClickOnADestructiveAnswerTakesTheFollowUpQuestion(t *testing.T) {
 		return nil
 	})
 	m.render()
-	x, y := cellOf(t, m, "[ yes, do it ]")
+	x, y := cellOf(t, m, "yes, do it ]")
 	clickAt(m, x, y)
-	if m.modal == nil || !strings.Contains(m.render(), "Really remove it?") || followed != 0 {
+	if m.modal == nil || !strings.Contains(shown(m), "Really remove it?") || followed != 0 {
 		t.Fatalf("the follow-up question did not come:\n%s", m.render())
 	}
-	x, y = cellOf(t, m, "[ yes, do it ]")
+	m.clicks = kittui.Clicks{} // else the second click is a double click
+	x, y = cellOf(t, m, "yes, do it ]")
 	clickAt(m, x, y)
 	if followed != 1 || m.modal != nil {
 		t.Fatalf("followed = %d", followed)
@@ -64,7 +65,7 @@ func TestAClickOutsideTheDialogClosesItAndActsOnNothingBeneath(t *testing.T) {
 	}
 }
 
-func TestADialogWithTextInputTakesNoClick(t *testing.T) {
+func TestAClickAnswersADialogWithTextInput(t *testing.T) {
 	m, _ := newMouseModel(t)
 	d, err := kittui.NewDialog(kittui.DialogSpec{Title: textAnswerYes, Question: "Name?",
 		Input:   &kittui.DialogInput{},
@@ -72,12 +73,10 @@ func TestADialogWithTextInputTakesNoClick(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m.modal = &modal{kind: modalAsk, dialog: d, yes: func() tea.Cmd { t.Fatal("answered"); return nil }}
-	m.render()
-	x, y := cellOf(t, m, "[ yes, do it ]")
-	clickAt(m, x, y)
-	if m.modal == nil {
-		t.Fatal("a click answered a dialog that captures text")
+	m.modal = &modal{kind: modalAsk, dialog: d}
+	clickOn(t, m, "cancel ]")
+	if m.modal != nil {
+		t.Fatalf("a click did not answer a dialog whose field has the focus:\n%s", m.render())
 	}
 }
 
@@ -88,7 +87,7 @@ func TestAFooterAnswerInTheNarrowFallbackIsClickable(t *testing.T) {
 		m.mouseOn = true
 		send(m, "a")
 		m.render()
-		x, y := cellOf(t, m, "[ y ")
+		x, y := cellOf(t, m, "yes")
 		clickAt(m, x, y)
 		if got := b.actions(); !slices.Equal(got, []string{"deploy:demo-stack"}) {
 			t.Fatalf("width %d: calls = %v", width, got)
@@ -101,7 +100,7 @@ func TestASheetFooterAnswerCanBeClicked(t *testing.T) {
 	cmd := press(m, "u")
 	drain(m, cmd)
 	m.render()
-	x, y := cellOf(t, m, "y yes, do it")
+	x, y := cellOf(t, m, "yes, do it")
 	clickAt(m, x, y)
 	if got := b.actions(); !slices.Equal(got, []string{"update:demo-stack"}) {
 		t.Fatalf("calls = %v", got)

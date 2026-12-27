@@ -74,7 +74,7 @@ func TestProposalApproveCloneCarriesTheContextThroughTheHandSteps(t *testing.T) 
 		t.Fatal("no address step in the Proposals area")
 	}
 	contains(t, m, proposalURL)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Trust this host key for", proposalURL, fingerprint)
 	if len(b.proposalApproves) != 0 {
 		t.Fatal("the host key was taken for the approval")
@@ -109,7 +109,7 @@ func TestProposalApproveTheAddressIsChangeableAndThePathIsNot(t *testing.T) {
 		send(m, "backspace")
 	}
 	send(m, typed(other)...)
-	send(m, "f2", "y", "y")
+	send(m, "ctrl+s", "y", "y")
 	if len(b.repoSet) != 1 || b.repoSet[0].URL != other || b.repoSet[0].Dir != cloneDir {
 		t.Fatalf("binds = %+v", b.repoSet)
 	}
@@ -143,13 +143,13 @@ func TestProposalApproveRefusesAChangedProposalOrEffect(t *testing.T) {
 		}, keys("y"), ""},
 		{"permission plan of a clone", 1, func(b *fakeBackend) {
 			b.host.plans[cloneDir] = NewPermPlan(2, []string{"2 paths change"}, "plan")
-		}, keys("y", "y", "f2", "y"), "2 paths change"},
+		}, keys("y", "y", "ctrl+s", "y"), "2 paths change"},
 		{"case at the last question", 1, func(b *fakeBackend) {
 			r := b.inspects[cloneDir]
 			r.Case = control.SourceCaseReject
 			r.Reason = "now a repository of another project"
 			b.inspects[cloneDir] = r
-		}, keys("y", "y", "f2", "y"), "now a repository of another project"},
+		}, keys("y", "y", "ctrl+s", "y"), "now a repository of another project"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			b := approveBackend()
@@ -184,7 +184,7 @@ func TestProposalApproveRefusedByTheServiceAppliesNothing(t *testing.T) {
 	if len(b.sourceAdds) != 0 || len(b.proposalResults) != 0 || len(b.host.changes()) != 0 {
 		t.Fatalf("applied after a refusal: adds %v, results %v, host %v", b.sourceAdds, b.proposalResults, b.host.changes())
 	}
-	if m.failure == "" {
+	if toldFailure(m) == "" {
 		t.Fatal("no message")
 	}
 }
@@ -201,7 +201,7 @@ func TestProposalApproveFailedApplyKeepsTheFailureOnTheProposal(t *testing.T) {
 	if r.Applied || r.Message != "the working copy is not clean" || r.ID != "p-0005" || r.Fingerprint != "fp-p-0005" {
 		t.Fatalf("result = %+v", r)
 	}
-	if m.failure == "" {
+	if toldFailure(m) == "" {
 		t.Fatal("the failure is not shown")
 	}
 }
@@ -214,8 +214,8 @@ func TestProposalApproveResultNotKeptIsSaid(t *testing.T) {
 	if len(b.sourceAdds) != 1 {
 		t.Fatalf("adds = %v", b.sourceAdds)
 	}
-	if !strings.Contains(m.failure, "could not be kept on the proposal") {
-		t.Fatalf("failure = %q", m.failure)
+	if !strings.Contains(toldFailure(m), "could not be kept on the proposal") {
+		t.Fatalf("failure = %q", toldFailure(m))
 	}
 }
 
@@ -237,7 +237,7 @@ func TestProposalRejectWithReason(t *testing.T) {
 		t.Fatal("no form")
 	}
 	send(m, typed("not this host")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Reject proposal p-0005?")
 	noProposalChange(t, b)
 	send(m, "y")
@@ -253,7 +253,7 @@ func TestProposalRejectWithReason(t *testing.T) {
 func TestProposalRejectWithoutReasonAndWithTooLongOne(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "x", "f2", "y")
+	send(m, "x", "ctrl+s", "y")
 	if len(b.proposalRejects) != 1 || b.proposalRejects[0].Reason != "" {
 		t.Fatalf("rejects = %+v", b.proposalRejects)
 	}
@@ -261,7 +261,7 @@ func TestProposalRejectWithoutReasonAndWithTooLongOne(t *testing.T) {
 	m = proposalOpen(t, b, true, 0)
 	send(m, "x")
 	send(m, typed(strings.Repeat("x", 301))...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "at most 300 characters")
 	if m.modal != nil || len(b.proposalRejects) != 0 {
 		t.Fatal("a too long reason went on")
@@ -300,7 +300,7 @@ func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
 			t.Run(name+"."+size, func(t *testing.T) {
 				b := approveBackend()
 				m := proposalModel(t, lang, b, true, dim[0], dim[1])
-				send(m, "go:proposals", "down", "enter", "y", "y", "f2", "y")
+				send(m, "go:proposals", "down", "enter", "y", "y", "ctrl+s", "y")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "proposals.approve.clone."+name+"."+size+".golden", screen+"\n")

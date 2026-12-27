@@ -28,8 +28,8 @@ type Options struct {
 	// Deploy sets up the deploy service on the host; nil means the interface cannot offer it.
 	Deploy  DeploySetup
 	In, Out *os.File
-	// Prefs are the device-local preferences; PrefsWarnings the problems found while loading them, of which the
-	// first is shown at start.
+	// Prefs are the device-local preferences; PrefsWarnings the problems found while loading them, which the
+	// interface shows at start.
 	Prefs         uiprefs.Prefs
 	PrefsWarnings []string
 	// SavePrefs writes the preferences to the device; nil when this device has no place for them.

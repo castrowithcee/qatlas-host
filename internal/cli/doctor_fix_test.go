@@ -39,17 +39,17 @@ func useFixableHost(t *testing.T) (f *changeFixture, made *int) {
 	return f, &n
 }
 
-func TestDoctorFixWithoutConfirmShowsThePlanAndChangesNothing(t *testing.T) {
+func TestDoctorWithoutConfirmAndWithoutATerminalOnlyReports(t *testing.T) {
 	f, made := useFixableHost(t)
-	code, _, stderr := run(t, "doctor", "--fix")
-	if code != 2 || *made != 0 || len(f.audited) != 0 || !strings.Contains(stderr, "transitions.later-step") {
-		t.Fatalf("code %d, made %d, audited %v\n%s", code, *made, f.audited, stderr)
+	code, stdout, _ := run(t, "doctor")
+	if code != 3 || *made != 0 || len(f.audited) != 0 || !strings.Contains(stdout, "transitions.later-step") {
+		t.Fatalf("code %d, made %d, audited %v\n%s", code, *made, f.audited, stdout)
 	}
 }
 
 func TestDoctorFixWithConfirmRepairsChecksAgainAndRecords(t *testing.T) {
 	f, made := useFixableHost(t)
-	code, stdout, stderr := run(t, "doctor", "--fix", "--confirm", "--yes", "--output", "json")
+	code, stdout, stderr := run(t, "doctor", "--confirm", "--output", "json")
 	if code != 0 || *made != 1 {
 		t.Fatalf("code %d, made %d\n%s", code, *made, stderr)
 	}
@@ -69,7 +69,7 @@ func TestDoctorFixWithConfirmRepairsChecksAgainAndRecords(t *testing.T) {
 		t.Errorf("stderr %s", stderr)
 	}
 	// A second run finds nothing: the transition runs exactly once.
-	if code, _, stderr := run(t, "doctor", "--fix", "--confirm", "--yes"); code != 0 || *made != 1 || !strings.Contains(stderr, "nothing to repair") {
+	if code, _, stderr := run(t, "doctor", "--confirm"); code != 0 || *made != 1 || len(f.audited) != 1 {
 		t.Fatalf("code %d, made %d\n%s", code, *made, stderr)
 	}
 }
@@ -77,7 +77,7 @@ func TestDoctorFixWithConfirmRepairsChecksAgainAndRecords(t *testing.T) {
 func TestDoctorFixWarnsWhenTheHostServiceIsNotReachable(t *testing.T) {
 	f, made := useFixableHost(t)
 	f.auditEr = errors.New("the host service is not running")
-	code, _, stderr := run(t, "doctor", "--fix", "--confirm", "--yes")
+	code, _, stderr := run(t, "doctor", "--confirm")
 	if code != 0 || *made != 1 || !strings.Contains(stderr, "warning: the repair of transitions.later-step ran, but recording it failed") ||
 		!strings.Contains(stderr, "the host service is not running") {
 		t.Fatalf("code %d, made %d\n%s", code, *made, stderr)

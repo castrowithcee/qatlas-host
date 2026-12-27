@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals(Changes)Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  TIME              BY    CHANGE                                RESULT  UNDO    
-  ──────────────────────────────────────────────────────────────────────────────
-  2026-11-02 09:00  ada   Change /srv/media: owner cleo, grou…  done    possible
-> 2026-11-01 17:00  ada   Delete the user ben together with i…  done    -       
-  2026-1╔═ Host ═══════════════════════════════════════════════════════╗-       
-        ║ Not undone: Delete the user ben together with its home and   ║        
-        ║ mail spool.                                                  ║        
+                                                                 actions • help 
+  TIME              BY    CHANGE                               RESULT  UNDO     
+  ───────────────────────────────────────────────────────────────────────────── 
+  2026-1╔═ Host ═══════════════════════════════════════════════════ × ═╗ossible 
+> 2026-1║ Not undone: Delete the user ben together with its home and   ║        
+  2026-1║ mail spool.                                                  ║        
         ║                                                              ║        
         ║ This change cannot be undone, as a deleted home or an undo   ║        
         ║ itself.                                                      ║        
         ║                                                              ║        
-        ║ [ enter close ]                                              ║        
-        ║ n/esc/enter close                                            ║        
+        ║                                                    > close < ║        
         ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+                                                                                
                                                                                 
                                                                                 
 ╭─ 20261101T170000.000000Z-d4e5f6 ─────────────────────────────────────────────╮
 │ This change cannot be undone, as a deleted home or an undo itself.           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                     2/3

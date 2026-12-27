@@ -121,9 +121,11 @@ func screenRow(id kittui.ActionID, label, row, stacks kittui.TextID) (kittui.Act
 // actions its hints name.
 func (m *Model) actsEverywhere(id kittui.ActionID, hinted map[kittui.ActionID]bool) bool {
 	switch id {
-	case actHelp, actForceQuit, kittui.ActionActions:
-		// f9, ctrl+c and k or f4 act in every state.
+	case actHelp, kittui.ActionActions:
+		// f9 and k or f4 act in every state.
 		return true
+	case actForceQuit:
+		return m.helpFocus() != kittui.InputText // ctrl+c copies there
 	case actBack:
 		// A question answers esc itself.
 		return m.modal == nil

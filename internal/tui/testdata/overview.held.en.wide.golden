@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
   [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Overview)  Proposals                                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ open • menu • reload • quit • back                                                                      actions • help 
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > Host service                           -                                                                              
   Proposals                              -                                                                              
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter open ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                 

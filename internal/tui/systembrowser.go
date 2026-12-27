@@ -71,7 +71,7 @@ func (m *Model) fileBrowser(v *fileView) *kittui.FileBrowser {
 		b, err := kittui.NewFileBrowser(kittui.FileBrowserSpec{Keys: fileBrowserKeys(), Actions: actions, RootLabel: v.rules.rootLabel},
 			m.pageKeys(), m.text)
 		if err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 		v.browser = b
@@ -415,7 +415,7 @@ func (m *Model) browserView(v *fileView, width, height int) string {
 	}
 	b.SetFocused(m.focus() == kittui.ZoneRows)
 	view, targets := b.View(m.styles, width, height)
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: height}, targets: targets, scroll: b.Wheel,
+	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: height}, files: v, targets: targets, scroll: b.Wheel,
 		click: func(res kittui.MouseResult) tea.Cmd {
 			r, _ := b.Click(res)
 			m.setZone(kittui.ZoneRows)

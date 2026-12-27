@@ -263,7 +263,7 @@ func (setupTickMsg) step(m *Model) tea.Cmd {
 func (msg setupSessionMsg) step(m *Model) tea.Cmd {
 	s := &m.sec.setup
 	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, msg.err.Error())
+		m.fail(msg.err.Error())
 	}
 	if msg.found {
 		s.tested, s.since = true, time.Time{}

@@ -208,7 +208,7 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 	t := m.text
 	secret, err := json.Marshal(hostchange.StackImportInput{Passphrase: d.passphrase})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	args := p.ActionArgs(!p.HostChecked)
@@ -216,7 +216,7 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 	ask, askArgs := textAskImport, []any{kittui.Escape(p.Stack), kittui.Escape(p.Folder)}
 	switch {
 	case p.Into.Path != "" && !p.HostChecked:
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textImportIntoNoService))
+		m.fail(t.Lookup(textImportIntoNoService))
 		return nil
 	case p.Into.Path != "":
 		ask, askArgs = textAskImportInto, append(askArgs, kittui.Escape(p.Into.Path))

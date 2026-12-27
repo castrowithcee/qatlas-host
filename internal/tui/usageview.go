@@ -64,6 +64,9 @@ func (m *Model) usageView(width, height int) string {
 	body := m.usagePanels(metric, width, max(height-len(lines), 0))
 	p.total, p.rows = len(body), max(height-len(lines), 0)
 	p.top = max(min(p.top, p.total-p.rows), 0)
+	if p.total > p.rows {
+		m.scrollNote = fmt.Sprintf("%d/%d", len(lines)+p.top+p.rows, len(lines)+p.total)
+	}
 	lines = append(lines, body[p.top:min(p.top+p.rows, len(body))]...)
 	lines = lines[:min(len(lines), height)]
 	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Width: width, Height: height}, targets: targets, click: m.usageClick,

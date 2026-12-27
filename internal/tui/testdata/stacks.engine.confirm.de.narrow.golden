@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ mit Remote • abbrechen • ja, ausführen                        Aktionen • Hilfe 
   ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?            
                                                                                 
   Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen   
@@ -19,6 +20,5 @@
     Rechte werden gesetzt: ja                                                   
                                                                                 
   Dateien des ersten Commits (2)                                                
-    demo/.env                                                                   
-[ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ ? Hilfe ]      
-[ k Aktionen ]                                               ↑/↓ Scrollen  18/45
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/45

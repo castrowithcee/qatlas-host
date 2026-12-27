@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ schließen                                                                                             Aktionen • Hilfe 
   Der Stack demo-stack lässt sich noch nicht importieren.                                                               
                                                                                                                         
   Nichts wurde geändert. Räume aus dem Weg, was gegen den Import steht, und starte ihn dann erneut.                     
@@ -35,6 +36,5 @@
                                                                                                                         
   Daten                                                                                                                 
     12.0 MiB insgesamt                                                                                                  
-    Ordner data                                                                                                         
-    Volume demo-stack_db                                                                                                
-[ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]                                                 ↑/↓ Scrollen  35/54
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   33/54

@@ -1,16 +1,17 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Handover: where the stack goes                                                                                        
                                                                                                                         
-         ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Into   ║ a new stack folder of its own                                                                             ▾ ║
-         ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Into   ║ a new stack folder of its own                                                                            ▾ ║ 
+         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
          A new stack folder of its own, or a source that exists, where the stack becomes a folder in one commit.        
-         ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Folder │ empty                                                                                                       │
-         ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+         ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Folder │ empty                                                                                                      │ 
+         ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

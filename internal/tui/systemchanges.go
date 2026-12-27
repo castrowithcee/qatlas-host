@@ -132,7 +132,7 @@ func (m *Model) fillJournal() {
 			SearchText: e.Action})
 	}
 	if err := j.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

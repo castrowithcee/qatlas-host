@@ -135,7 +135,7 @@ func (m *Model) applyBans(msg bansMsg) {
 		}
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if mark != "" {

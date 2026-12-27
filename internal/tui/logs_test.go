@@ -162,12 +162,12 @@ func TestLogsFilterFormReadsWithTheFilter(t *testing.T) {
 		t.Fatalf("f opens no filter form:\n%s", m.render())
 	}
 	// Service, severity (warnings and errors), since with a value qhost does not take.
-	send(m, seq(typed("ssh"), keys("down", "right", "right", "down"), typed("yesterday"), keys("f2"))...)
+	send(m, seq(typed("ssh"), keys("down", "pick:next", "pick:next", "down"), typed("yesterday"), keys("ctrl+s"))...)
 	if len(logsArgs(f)) != 1 || !strings.Contains(flat(m.render()), `"yesterday" is neither a duration`) {
 		t.Fatalf("the form took a period qhost refuses:\n%s", m.render())
 	}
 	send(m, seq(keys("backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace", "backspace"),
-		typed("2h"), keys("down", "down"), typed("refused"), keys("f2"))...)
+		typed("2h"), keys("down", "down"), typed("refused"), keys("ctrl+s"))...)
 	got := logsArgs(f)
 	want := []string{"logs", "--full", "--since=2h", "--service=ssh", "--level=warning", "--text=refused", "--page=1", "--page-size=100", "--output", "json"}
 	if len(got) != 2 || !slices.Equal(got[1], want) {

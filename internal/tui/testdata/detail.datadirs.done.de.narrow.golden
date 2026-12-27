@@ -1,24 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-  demo-stack                                            
-                                                        
-  Modus    automatisch                                  
-  ╔═ Erledigt ═══════════════════════════════════════╗  
+                                       Aktionen • Hilfe 
+  ╔═ Erledigt ═══════════════════════════════════ × ═╗  
   ║ Datenordner für den Stack demo-stack angelegt.   ║  
   ║                                                  ║  
-╭─║ angelegt: data/db                                ║─╮
-│ ║ Elternordner: data                               ║ │
-│ ║ bereits vorhanden: data/files                    ║ │
-│ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║ │
+  ║ angelegt: data/db                                ║  
+  ║ Elternordner: data                               ║  
+  ║ bereits vorhanden: data/files                    ║  
+╭─║ Lauf 20261031T100000Z-demo-stack bei Commit      ║─╮
 │ ║ 222222222222 gestartet                           ║ │
 │ ║                                                  ║ │
-╰─║ [ enter schließen ]                              ║─╯
-╭─║ n/esc/enter schließen                            ║─╮
+│ ║                                    > schließen < ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-│   1.4.2 -> 1.5.0  Update verfügbar                   │
+│ und rollt den Stack danach aus.                      │
 ╰──────────────────────────────────────────────────────╯
-╭─ Container ──────────────────────────────────────────╮
-[ ? Hilfe ] [ k Aktionen ]                         18/81
+╭─ Image-Versionen ────────────────────────────────────╮
+│ APP_VERSION  example/app                             │
+│   1.4.2 -> 1.5.0  Update verfügbar                   │
+────────────────────────────────────────────────────────
+                                                   16/81

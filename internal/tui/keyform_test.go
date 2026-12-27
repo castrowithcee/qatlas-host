@@ -83,8 +83,8 @@ func TestPastedKeyIsStoredAndNeverShown(t *testing.T) {
 	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
 	noKeyText(t, m.render(), key)
-	contains(t, m, "(hidden; lines: ", "Private key")
-	sendKeyChecked(t, m, key, "f2")
+	contains(t, m, "(hidden, lines: ", "Private key")
+	sendKeyChecked(t, m, key, "ctrl+s")
 	contains(t, m, "Store the private key as the deploy", "deploy key: none -> new key")
 	if len(b.actions()) != 0 {
 		t.Fatalf("something was sent before the answer: %v", b.actions())
@@ -115,7 +115,7 @@ func TestKeyIsStoredFromAFile(t *testing.T) {
 	send(m, toKey...)
 	sendKeyChecked(t, m, key, "e", "down", "down")
 	sendKeyChecked(t, m, key, typed(path)...)
-	sendKeyChecked(t, m, key, "f2", "y")
+	sendKeyChecked(t, m, key, "ctrl+s", "y")
 	if len(b.keyArgs) != 1 || b.keyArgs[0].Key != key {
 		t.Fatalf("the service got %+v", b.keyArgs)
 	}
@@ -154,7 +154,7 @@ func TestKeyFormRefusesWhatIsNoSingleKeySource(t *testing.T) {
 				send(m, "down")
 				send(m, typed(c.path)...)
 			}
-			send(m, "f2")
+			send(m, "ctrl+s")
 			contains(t, m, c.want)
 			noKeyText(t, m.render(), key)
 			if len(b.actions()) != 0 || b.called("keyshow") != shown {
@@ -179,7 +179,7 @@ func TestKeyViewIsForTheMarkedFolderAlone(t *testing.T) {
 	if _, ok := m.set.form.form.Values()["folder"]; ok {
 		t.Fatal("the form offers a folder choice")
 	}
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + second}) {
 		t.Fatalf("calls = %v", got)
 	}
@@ -204,7 +204,7 @@ func TestReplacingAKeyAsksFirstAndOnlyYesReplaces(t *testing.T) {
 	send(m, toKey...)
 	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
-	sendKeyChecked(t, m, key, "f2")
+	sendKeyChecked(t, m, key, "ctrl+s")
 	contains(t, m, "Replace the existing deploy key?", "stops working at once", "deploy key: "+fingerprint, "-> new key")
 	if len(b.actions()) != 0 {
 		t.Fatalf("something was sent before the answer: %v", b.actions())
@@ -213,7 +213,7 @@ func TestReplacingAKeyAsksFirstAndOnlyYesReplaces(t *testing.T) {
 	if len(b.actions()) != 0 || *b.key != old || m.set.form == nil {
 		t.Fatalf("cancel changed something: %v %+v", b.actions(), b.key)
 	}
-	sendKeyChecked(t, m, key, "f2", "y")
+	sendKeyChecked(t, m, key, "ctrl+s", "y")
 	if len(b.keyArgs) != 1 || !b.keyArgs[0].Replace || b.keyArgs[0].Key != key {
 		t.Fatalf("the service got %+v", b.keyArgs)
 	}
@@ -227,7 +227,7 @@ func TestReplacingAGeneratedKeyAsksToo(t *testing.T) {
 	b.key = &control.KeyResult{PublicKey: "ssh-ed25519 AAAAoldexample old", Fingerprint: fingerprint}
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
-	send(m, "e", "right", "f2")
+	send(m, "e", "pick:next", "ctrl+s")
 	contains(t, m, "Replace the existing deploy key?", "deploy key: "+fingerprint, "-> new key")
 	send(m, "y")
 	if len(b.keyArgs) != 1 || !b.keyArgs[0].Replace {
@@ -251,7 +251,7 @@ func TestRefusedKeyIsShownAtTheKeyField(t *testing.T) {
 			send(m, toKey...)
 			send(m, "e", "down")
 			paste(m, key)
-			sendKeyChecked(t, m, key, "f2", "y")
+			sendKeyChecked(t, m, key, "ctrl+s", "y")
 			contains(t, m, c.want)
 			if m.set.form == nil || m.set.form.kind != formKey {
 				t.Fatal("the form was dropped")
@@ -322,7 +322,7 @@ func TestKeyPageSaveWithoutChangeIsRefused(t *testing.T) {
 	b := keyBackend()
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	contains(t, m, "Paste the private key or give the path")
 	if len(b.actions()) != 0 || m.modal != nil {
 		t.Fatalf("an unchanged save reached the service: %v", b.actions())

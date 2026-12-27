@@ -59,7 +59,7 @@ func (c *sudoClock) fire(cmd tea.Cmd, d time.Duration) tea.Cmd {
 
 func TestSudoIsForgottenAfterTheIdleTimeAndNothingShows(t *testing.T) {
 	c := newSudoClock(t, 5)
-	notice, result, failure := c.m.notice, c.m.result, c.m.failure
+	notice, result, failure := toldNotice(c.m), toldResult(c.m), toldFailure(c.m)
 	cmd := c.m.sudoArm()
 	if len(c.waits) != 1 || c.waits[0] != 5*time.Minute {
 		t.Fatalf("waits %v", c.waits)
@@ -71,7 +71,7 @@ func TestSudoIsForgottenAfterTheIdleTimeAndNothingShows(t *testing.T) {
 	if msg := forget(); msg != nil || c.calls != 1 {
 		t.Fatalf("msg %v, calls %d", msg, c.calls)
 	}
-	if c.m.notice != notice || c.m.result != result || c.m.failure != failure {
+	if toldNotice(c.m) != notice || toldResult(c.m) != result || toldFailure(c.m) != failure {
 		t.Fatal("the interface says something after forgetting")
 	}
 	// A quiet interface calls sudo once: later messages arm nothing until the next input.
@@ -170,7 +170,7 @@ func TestTheIdleTimeIsChosenInGeneralAndHandedToTheStore(t *testing.T) {
 	for c.m.set.form != nil && string(c.m.set.form.form.Focused()) != fieldSudoForget {
 		send(c.m, "down")
 	}
-	send(c.m, "right")
+	send(c.m, "pick:next")
 	send(c.m, save...)
 	if len(c.set) == 0 || c.set[len(c.set)-1] != 10 || c.m.sudo.Minutes != 10 {
 		t.Fatalf("store got %v, minutes %d", c.set, c.m.sudo.Minutes)
@@ -181,7 +181,7 @@ func TestTheIdleTimeIsChosenInGeneralAndHandedToTheStore(t *testing.T) {
 	for c.m.set.form != nil && string(c.m.set.form.form.Focused()) != fieldSudoForget {
 		send(c.m, "down")
 	}
-	send(c.m, "right")
+	send(c.m, "pick:next")
 	send(c.m, save...)
 	if c.set[len(c.set)-1] != 10 || c.m.sudo.Minutes != 10 {
 		t.Fatalf("store got %v, minutes %d", c.set, c.m.sudo.Minutes)

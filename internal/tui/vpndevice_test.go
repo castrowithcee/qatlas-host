@@ -47,7 +47,7 @@ func TestVPNDeviceShowsTheConfigurationOnceAndForgetsTheKey(t *testing.T) {
 	conf := deviceConf(t, deviceDemoPrivate, "")
 	m, f := deviceModel(t, i18n.English, conf)
 	fillDevice(m, "phone")
-	send(m, keys("f2")...)
+	send(m, keys("ctrl+s")...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Add the device phone") || !strings.Contains(s, "wg genkey") || strings.Contains(s, "forwards the internet") {
 		t.Fatalf("no question:\n%s", s)
 	}
@@ -61,7 +61,7 @@ func TestVPNDeviceShowsTheConfigurationOnceAndForgetsTheKey(t *testing.T) {
 	}
 	assertDeviceText(t, m, capture)
 	send(m, "n")
-	if s := flat(m.render()); m.modal != nil || strings.Contains(s, deviceDemoPrivate) || strings.Contains(m.failure, deviceDemoPrivate) {
+	if s := flat(m.render()); m.modal != nil || strings.Contains(s, deviceDemoPrivate) || strings.Contains(toldFailure(m), deviceDemoPrivate) {
 		t.Fatalf("the key outlived the screen:\n%s", s)
 	}
 }
@@ -97,7 +97,7 @@ func assertDeviceText(t *testing.T, m *Model, capture *bytes.Buffer) {
 
 func TestVPNDeviceWithAnOwnKeyShowsNoPrivateKey(t *testing.T) {
 	m, f := deviceModel(t, i18n.German, deviceConf(t, "", ""))
-	send(m, seq(keys("D"), typed("phone"), keys("tab", "right", "tab"), typed(vpnDemoKey), keys("f2"))...)
+	send(m, seq(keys("D"), typed("phone"), keys("tab", "pick:next", "tab"), typed(vpnDemoKey), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "mit dem eingefügten öffentlichen Schlüssel") {
 		t.Fatalf("no question:\n%s", s)
 	}
@@ -118,10 +118,10 @@ func TestVPNDeviceChecksTheInputAtTheFields(t *testing.T) {
 		want string
 	}{
 		"name":     {nil, "Phone 1", "not a name for a member"},
-		"no key":   {[]string{"tab", "right", "tab"}, "not-a-key", "not a public WireGuard key"},
+		"no key":   {[]string{"tab", "pick:next", "tab"}, "not-a-key", "not a public WireGuard key"},
 		"key sent": {[]string{"tab", "tab"}, vpnDemoKey, "belongs to the choice that the app made the key"},
-		"dns":      {[]string{"tab", "tab", "tab", "right", "tab"}, "dns.example", "not the IP address of a DNS server"},
-		"no dns":   {[]string{"tab", "tab", "tab", "right"}, "", "needs the IP address of a DNS server"},
+		"dns":      {[]string{"tab", "tab", "tab", "pick:next", "tab"}, "dns.example", "not the IP address of a DNS server"},
+		"no dns":   {[]string{"tab", "tab", "tab", "pick:next"}, "", "needs the IP address of a DNS server"},
 		"dns only": {[]string{"tab", "tab", "tab", "tab"}, "9.9.9.9", "belongs to the choice with the internet only"},
 	} {
 		m, f := deviceModel(t, i18n.English, "")
@@ -129,7 +129,7 @@ func TestVPNDeviceChecksTheInputAtTheFields(t *testing.T) {
 		if name == "name" {
 			first = tc.typ
 		}
-		send(m, seq(keys("D"), typed(first), keys(tc.keys...), typed(tc.typ), keys("f2"))...)
+		send(m, seq(keys("D"), typed(first), keys(tc.keys...), typed(tc.typ), keys("ctrl+s"))...)
 		if name == "name" {
 			send(m, keys()...)
 		}
@@ -141,7 +141,7 @@ func TestVPNDeviceChecksTheInputAtTheFields(t *testing.T) {
 
 func TestVPNDeviceWithInternetSaysThatTheHubForwards(t *testing.T) {
 	m, f := deviceModel(t, i18n.English, deviceConf(t, deviceDemoPrivate, "9.9.9.9"))
-	send(m, seq(keys("D"), typed("phone"), keys("tab", "tab", "tab", "right", "tab"), typed("9.9.9.9"), keys("f2"))...)
+	send(m, seq(keys("D"), typed("phone"), keys("tab", "tab", "tab", "pick:next", "tab"), typed("9.9.9.9"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "forwards the internet traffic of the device") {
 		t.Fatalf("no note on the internet:\n%s", s)
 	}
@@ -155,21 +155,21 @@ func TestVPNDeviceFileKeepsTheRulesOfTheCommandLine(t *testing.T) {
 	conf := deviceConf(t, deviceDemoPrivate, "")
 	m, _ := deviceModel(t, i18n.English, conf)
 	fillDevice(m, "phone")
-	send(m, seq(keys("f2"), keys("y"), keys("y"))...)
+	send(m, seq(keys("ctrl+s"), keys("y"), keys("y"))...)
 	dir := t.TempDir()
 	taken := filepath.Join(dir, "taken.conf")
 	if err := os.WriteFile(taken, []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	send(m, seq(typed(taken), keys("enter"))...)
-	if s := flat(m.render()); !strings.Contains(s, "exists already") || !strings.Contains(s, "Give another path") {
+	if s := shown(m); !strings.Contains(s, "exists already") || !strings.Contains(s, "Give another path") {
 		t.Fatalf("an existing file was not refused:\n%s", s)
 	}
 	if b, _ := os.ReadFile(taken); string(b) != "x" {
 		t.Fatal("wrote over a file")
 	}
 	send(m, keys("esc", "pgdown")...)
-	if s := flat(m.render()); !strings.Contains(s, "PrivateKey = "+deviceDemoPrivate) {
+	if s := shown(m); !strings.Contains(s, "PrivateKey = "+deviceDemoPrivate) {
 		t.Fatalf("backing out lost the configuration:\n%s", s)
 	}
 	path := filepath.Join(dir, "phone.conf")
@@ -180,11 +180,11 @@ func TestVPNDeviceFileKeepsTheRulesOfTheCommandLine(t *testing.T) {
 		t.Fatalf("file: %v %q %v", err, got, fi)
 	}
 	send(m, keys("pgdown")...)
-	if s := flat(m.render()); !strings.Contains(s, "Saved to "+path) {
+	if s := shown(m); !strings.Contains(s, "Saved to "+path) {
 		t.Fatalf("no note on the file:\n%s", s)
 	}
 	send(m, "n")
-	if m.modal != nil || strings.Contains(flat(m.render()), deviceDemoPrivate) {
+	if m.modal != nil || strings.Contains(shown(m), deviceDemoPrivate) {
 		t.Fatal("the key outlived the screen")
 	}
 }
@@ -198,7 +198,7 @@ func TestVPNDeviceIsListedAsADeviceAndRemovedLikeAMember(t *testing.T) {
 	if s := flat(m.render()); !strings.Contains(s, "phone 10.99.0.4 device (the VPN and the internet)") || !strings.Contains(s, "add device") {
 		t.Fatalf("the device is not marked:\n%s", s)
 	}
-	send(m, seq(keys("x"), keys("right"), keys("f2"))...)
+	send(m, seq(keys("x"), keys("pick:next"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Remove the device phone from the VPN") {
 		t.Fatalf("no question:\n%s", s)
 	}

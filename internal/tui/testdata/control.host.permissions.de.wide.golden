@@ -1,7 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ Typ des Host-Keys                       ssh-ed25519                                                                  │
+ Updates einspielen • Rezept • Einen Dienst neu starten • Stack neu starten • Zurück                   Aktionen • Hilfe 
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
 │ Rolle                                   anfragen                                                                     │
 │ Gekoppelt seit                          2026-10-20 08:00:00                                                          │
@@ -40,5 +40,5 @@
 │ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                                                   │
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ I Updates einspielen ] [ p Rezept ] [ S Einen Dienst neu starten ] [ ctrl+r Stack neu starten ]                       
-[ u Stack aktualisieren ] [ a Stack ausrollen ] [ x Zurückziehen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]            
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   79/79

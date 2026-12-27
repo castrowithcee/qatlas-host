@@ -38,7 +38,7 @@ func handoverDialogCases() []screenCase {
 		{id: "title:title.hovimport", window: true, backend: handoverBackend, open: func(t *testing.T, m *Model) {
 			personHost(m)
 			m.root = (&fakeRoot{stderr: hovImportEffect + "Effect fingerprint: " + hovEffectFP + "\n", runErr: errors.New("exit status 2")}).hook()
-			send(m, seq(keys("go:proposals"), slices.Repeat(keys("down"), hovFirstRow+1), keys("enter", "y", "f2", "y"))...)
+			send(m, seq(keys("go:proposals"), slices.Repeat(keys("down"), hovFirstRow+1), keys("enter", "y", "ctrl+s", "y"))...)
 		}},
 		{id: "title:title.hovimportinto", window: true, backend: handoverBackend, open: dialog(seq(keys("go:proposals"), slices.Repeat(keys("down"), hovFirstRow+1), keys("enter", "y"))...)},
 		{id: "title:title.hovremove", window: true, backend: handoverBackend, open: handoverEffectOpen(hovFirstRow+2, hovRemoveEffect)},

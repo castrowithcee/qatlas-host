@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+2 Runs Containers(Proposals)| Credentials +5›       
 ────────────────────────────────────────────────────────
+ with a remote • cancel • yes, do it     actions • help 
   ⚠ Why proposed: “The demo stacks live in this folder  
     and should be deployed from it.” Approve proposal p-
     0005 and apply these changes to /srv/files-example? 
@@ -35,6 +36,5 @@
       works: deploy                                     
       does not work: backup                             
       warning secrets-env-not-ignored: secrets.env is   
-      not listed in .gitignore                          
-[ y yes, do it ] [ w with a remote ]                    
-[ n/esc/enter cancel ] [ ? help ] [ k actions ]    34/55
+────────────────────────────────────────────────────────
+                                                   33/55

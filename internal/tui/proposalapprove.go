@@ -275,9 +275,8 @@ func (m *Model) proposalDecided(d *proposalDone) tea.Cmd {
 	m.decided()
 	m.set.add = nil
 	if d.resultErr != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textPropResultLost, m.serviceText(d.resultErr)))
+		m.fail(m.text.Lookup(textPropResultLost, m.serviceText(d.resultErr)))
 	}
-	m.keep = m.failure
 	return tea.Batch(m.reloadNow(), m.readProposal(), m.rereadHostProposals())
 }
 

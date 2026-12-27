@@ -1,28 +1,25 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   Backup   ▸Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Compose files of a stack                                                                                              
                                                                                                                         
   Compose files of the stack demo-stack. Update rules, backup and check stay as they are.                               
                                                                                                                         
-        ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Files ║ compose.prod.yaml, compose.yaml                                                                              ║
-        ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-        in merge order, relative to the stack folder. Empty uses the files Compose finds itself                         
+         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+●> Files ║ compose.prod.yaml, compose.yaml                                       was: compose.yaml, compose.prod.yaml ║ 
+         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
+         in merge order, relative to the stack folder. Empty uses the files Compose finds itself                        
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Done ═══════════════════════════════════════════════════════╗                            
+                            ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
                             ║ Compose files of the stack demo-stack saved.                 ║                            
                             ║                                                              ║                            
                             ║ commit: 222222222222                                         ║                            
                             ║                                                              ║                            
-                            ║ [ enter close ]                                              ║                            
-                            ║ n/esc/enter close                                            ║                            
+                            ║                                                    > close < ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -36,5 +33,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                  [ discard ]  [ save ] 

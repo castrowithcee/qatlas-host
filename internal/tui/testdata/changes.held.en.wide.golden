@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                             ⠋ Run web-shop 19:00:30  ● uncommitted
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ commit • all ready • folder • files • search • tick • menu • reload • quit • back                       actions • help 
   The changes of /srv/local-example could not be read: cannot open the repository                                       
       STACK                FOLDER               FILES  STATE                                                            
       ──────────────────────────────────────────────────────────────                                                    
@@ -15,10 +16,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 ╭─ wiki ─────────────────────────────────────────────────────────────────────────────────────────────── run under way ─╮
 │ /srv/stacks-example                                                                                                  │
 │ invented detail of run-active                                                                                        │
 │ N opens the folder, where a change is discarded and a conflict settled.                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ esc back ] [ m menu ]           
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                                     4/5

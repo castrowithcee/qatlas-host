@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
 > ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Instanz • vorherige Seite • nächste Seite • Menü • Neu laden • Beenden • Zurück                       Aktionen • Hilfe 
   Instanz: system                                                                                                       
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Diese Version des Deploy-Dienstes hat keine Grenzen zum Einstellen.                                                  │
@@ -26,5 +27,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ I Instanz ] [ ← vorherige Seite ] [ → nächste Seite ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        

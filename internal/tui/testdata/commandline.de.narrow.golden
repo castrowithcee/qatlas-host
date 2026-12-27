@@ -1,14 +1,14 @@
-◆ ╔═ Befehle ════════════════════════════════════════╗.3
+◆ ╔═ Befehle ════════════════════════════════════ × ═╗42
   ║ : Befehl suchen oder ausführen…                  ║  
  (║                                                  ║  
-──║ > go übersicht    Den Bereich Übersicht öffnen   ║──
-  ║   go host         Den Bereich Host öffnen        ║E 
-  ║   go sicherheit   Den Bereich Sicherheit öffnen  ║──
-> ║   go backups      Den Bereich Backups öffnen     ║u…
-  ║   go überwachung  Den Bereich Überwachung öffn…  ║  
-  ║   go software     Den Bereich Software öffnen    ║  
-  ║   go netzwerk     Den Bereich Netzwerk öffnen    ║er
-  ║ 1-7 von 148                                      ║  
-  ║                                                  ║u…
-[ ║ enter Öffnen oder bestätigen  esc Zurück         ║] 
-[ ╚══════════════════════════════════════════════════╝  
+──║ > go übersicht    Den Bereich Übersicht öffnen  ▐║──
+ d║   go host         Den Bereich Host öffnen       ▕║e 
+  ║   go sicherheit   Den Bereich Sicherheit öffnen ▕║E 
+  ║   go backups      Den Bereich Backups öffnen    ▕║─ 
+> ║   go überwachung  Den Bereich Überwachung öffn… ▕║… 
+  ║   go software     Den Bereich Software öffnen   ▕║  
+  ║   go netzwerk     Den Bereich Netzwerk öffnen   ▕║  
+  ║   go deployment   Den Bereich Deployment öffnen ▕║… 
+  ║                                                  ║  
+  ║ enter Öffnen oder bestätigen  esc Zurück         ║… 
+  ╚══════════════════════════════════════════════════╝  

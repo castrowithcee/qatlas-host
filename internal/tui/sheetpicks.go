@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 
@@ -94,11 +95,20 @@ func (md *modal) clickPick(item string) bool {
 	return true
 }
 
-// sheetTargets are what takes a click while a sheet is open: its keys and the help key in the footer, and the headings of
+// sheetTargets are what takes a click while a sheet is open: its actions and the help in the action bar, the toast, and the headings of
 // its entries in room.
 func (m *Model) sheetTargets(frame []kittui.Target, room kittui.Rect) []kittui.Target {
 	md := m.modal
-	targets := answerTargets(append(md.hints(), m.helpHint()), frame)
+	takes := []kittui.ActionID{actHelp, actHelpF9, kittui.ActionActions, kittui.ActionActionsF4}
+	for _, h := range md.hints() {
+		takes = append(takes, h.Action)
+	}
+	var targets []kittui.Target
+	for _, t := range frame {
+		if t.Item == kittui.ItemToast || slices.Contains(takes, t.Action) {
+			targets = append(targets, t)
+		}
+	}
 	if md.picks == nil {
 		return targets
 	}

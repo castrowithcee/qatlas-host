@@ -153,7 +153,7 @@ func (m *Model) openFolderOfChange() (tea.Cmd, bool) {
 	return cmd, true
 }
 
-// changesPageHints are the main actions of the page, which the footer shows as buttons.
+// changesPageHints are the main actions of the page, which stand first in the action bar.
 func (m *Model) changesPageHints() []kittui.Hint {
 	c := &m.chg
 	if c.diff != nil || m.shownRollout() != nil || c.list == nil || len(c.groups) == 0 {
@@ -178,20 +178,6 @@ func (m *Model) changesPageFooter(common []kittui.Hint) []kittui.Hint {
 		enter = textKeyDiff
 	}
 	return m.listFooter(c.list, len(c.groups), enter, append([]kittui.Hint{{Action: actToggle, Label: textKeyTick, Priority: 1}}, common...))
-}
-
-// changesPagePosition is the position of the marked row, where the list shows.
-func (m *Model) changesPagePosition() string {
-	if m.area == areaControl {
-		return m.ctl.Position()
-	}
-	if m.area != areaChanges {
-		return ""
-	}
-	if m.setupShown() || m.chg.list == nil || m.chg.diff != nil || m.shownRollout() != nil {
-		return ""
-	}
-	return m.chg.list.Position()
 }
 
 // changesPageView draws the progress of a commit, a diff, or the list with what could not be read above it and the

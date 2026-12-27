@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+                                         actions • help 
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -13,20 +14,20 @@
 │ Cores                 4                              │
 │ Load 1/5/15 min       0.50 / 0.40 / 0.30             │
 │ Memory                2.0 GiB / 8.0 GiB  25 %        │
-│ Swap                  0 B / 2.0 GiB  0 %             │
-│ Alerts                2                              │
-│ ╔═ Restart a stack ════════════════════════════════╗ │
+│ ╔═ Restart a stack ════════════════════════════ × ═╗ │
 │ ║ ⚠ Restart the stack shop on web.example.org now? ║ │
 │ ║                                                  ║ │
 │ ║ It runs directly on web.example.org, without an  ║ │
-╰─║ approval there. It is sent once.                 ║─╯
-╭─║ $ sudo qhost control propose restart-stack shop  ║─╮
-│ ║   --engine=system --host=web.example.org         ║ │
-╰─║   --confirm --output json --direct-only          ║─╯
-╭─║                                                  ║─╮
-│ ║ [ yes, with sudo ]  [ enter cancel ]             ║ │
-│ ║ y yes, with sudo  n/esc/enter cancel             ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ║ approval there. It is sent once.                 ║ │
+│ ║ $ sudo qhost control propose restart-stack shop  ║ │
+╰─║   --engine=system --host=web.example.org         ║─╯
+╭─║   --confirm --output json --direct-only          ║─╮
+│ ║                                                  ║ │
+╰─║                   > cancel <  [ yes, with sudo ] ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  failing                                        │
 │   direct: restart, restart containers, check for     │
@@ -39,6 +40,5 @@
 │ mail  rootless:alice  blocked                        │
 │   4.1                                                │
 ╰──────────────────────────────────────────────────────╯
-╭─ Pairing ────────────────────────────────────────────╮
-│ Address                         web.example.org      │
-[ ? help ] [ k actions ]                           40/91
+────────────────────────────────────────────────────────
+                                                   38/91

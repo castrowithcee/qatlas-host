@@ -35,13 +35,13 @@ func TestControlStackActionsRunDirectlyWherePermitted(t *testing.T) {
 		ask  string
 		args []string
 	}{
-		{keys("ctrl+r", "f2"), "Restart the stack shop on web.example.org now?",
+		{keys("ctrl+r", "ctrl+s"), "Restart the stack shop on web.example.org now?",
 			[]string{"control", "propose", "restart-stack", "shop", "--engine=system", "--host=web.example.org", "--confirm", "--output", "json", "--direct-only"}},
-		{keys("u", "f2"), "Update the stack shop on web.example.org now?",
+		{keys("u", "ctrl+s"), "Update the stack shop on web.example.org now?",
 			[]string{"control", "propose", "update-stack", "shop", "--engine=system", "--host=web.example.org", "--confirm", "--output", "json", "--direct-only"}},
-		{keys("t", "right", "f2"), "Restart the container shop-db-1 of the stack shop",
+		{keys("t", "pick:next", "ctrl+s"), "Restart the container shop-db-1 of the stack shop",
 			[]string{"control", "propose", "restart-container", "shop", "shop-db-1", "--engine=system", "--host=web.example.org", "--confirm", "--output", "json"}},
-		{keys("G", "f2"), "Check the stack shop on web.example.org for updates now?",
+		{keys("G", "ctrl+s"), "Check the stack shop on web.example.org for updates now?",
 			[]string{"control", "propose", "check-stack", "shop", "--engine=system", "--host=web.example.org", "--confirm", "--output", "json"}},
 	} {
 		h := demoStackPermHosts()
@@ -64,7 +64,7 @@ func TestControlStackOutcomes(t *testing.T) {
 	} {
 		h := demoStackPermHosts()
 		m, f := directModel(t, i18n.English, h, wideWidth, 80)
-		send(m, "ctrl+r", "f2")
+		send(m, "ctrl+r", "ctrl+s")
 		f.report = report
 		send(m, "y")
 		contains(t, m, want)
@@ -84,7 +84,7 @@ func TestControlStackWithoutPermissionIsProposed(t *testing.T) {
 	old.allowedErr = &control.Error{Code: control.CodeCoupledUnsupported, Message: "unsupported"}
 	for name, h := range map[string]*fakePermHosts{"gone": gone, "other": other, "earlier release": old} {
 		m, f := directModel(t, i18n.English, h, wideWidth, 80)
-		send(m, "ctrl+r", "f2")
+		send(m, "ctrl+r", "ctrl+s")
 		contains(t, m, "Propose to web.example.org to restart the stack shop?", "Nothing changes on web.example.org")
 		send(m, "y")
 		if len(f.execs)+len(f.bgs) != 0 || len(h.proposed) != 1 || h.proposed[0].Stack != "shop" {
@@ -103,14 +103,14 @@ func TestControlStackActionsWithoutProposalNeedThePermission(t *testing.T) {
 	m, f := directModel(t, i18n.English, h, wideWidth, 80)
 	for _, key := range []string{"t", "G"} {
 		send(m, key)
-		if m.set.form != nil || !strings.Contains(flat(m.render()), "has to allow it first") {
+		if m.set.form != nil || !strings.Contains(shown(m), "has to allow it first") {
 			t.Fatalf("%s: form %v:\n%s", key, m.set.form != nil, m.render())
 		}
 	}
 	gone := demoStackPermHosts()
 	gone.fresh = control.StationStackAllowedResult{Stacks: []control.StationStackAllowed{}}
 	m, f = directModel(t, i18n.English, gone, wideWidth, 80)
-	send(m, "G", "f2")
+	send(m, "G", "ctrl+s")
 	contains(t, m, "Nothing ran on web.example.org", "Nothing was sent")
 	if len(f.execs) != 0 || len(gone.proposed) != 0 {
 		t.Fatalf("ran %v, proposed %v", f.execs, gone.proposed)
@@ -128,7 +128,7 @@ func TestControlStackDirectNarrow(t *testing.T) {
 	for name, lang := range goldenLangs {
 		for size, width := range goldenSizes {
 			m, _ := directModel(t, lang, demoStackPermHosts(), width, 44)
-			send(m, "ctrl+r", "f2")
+			send(m, "ctrl+r", "ctrl+s")
 			screen := m.render()
 			checkScreen(t, screen, width, 44)
 			checkGolden(t, "control.direct.stack."+name+"."+size+".golden", screen+"\n")

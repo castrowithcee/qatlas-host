@@ -1,17 +1,18 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk Deployment[Einstellungen]       
   Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
+ verwerfen                             Aktionen • Hilfe 
   Tresor öffnen                                         
                                                         
-                     ╭─────────────────────────────────╮
-  Öffnen mit         │ Wiederherstellungsschlüssel   ▾ │
-                     ╰─────────────────────────────────╯
-                     ╔═════════════════════════════════╗
-> Passphrase oder    ║ ••••••••••••••••••••••••_       ║
-  Wiederherstellungs ║                                 ║
-  schlüssel          ║                                 ║
-                     ╚═════════════════════════════════╝
+                     ╭────────────────────────────────╮ 
+  Öffnen mit         │ Wiederherstellungsschlüssel  ▾ │ 
+                     ╰────────────────────────────────╯ 
+                     ╔════════════════════════════════╗ 
+> Passphrase oder    ║ ••••••••••••••••••••••••_      ║ 
+  Wiederherstellungs ║                                ║ 
+  schlüssel          ║                                ║ 
+                     ╚════════════════════════════════╝ 
                      verborgen, hier eingefügt und nie  
                      auf dem Server gespeichert         
                                                         
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
-[ F4 Aktionen ]                        tab Nächstes Feld
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

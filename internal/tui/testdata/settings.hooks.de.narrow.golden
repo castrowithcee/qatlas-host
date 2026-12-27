@@ -1,14 +1,15 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
 > ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
 ────────────────────────────────────────────────────────
+ vorherige Seite • Zurück              Aktionen • Hilfe 
 ╭─ Webhooks ─────────────────────────────────── läuft ─╮
 │ Hooks: 2                                             │
 ╰──────────────────────────────────────────────────────╯
                                                         
-          ╭────────────────────────────────────────────╮
-  Adresse │ 127.0.0.1:8480                             │
-          ╰────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────╮ 
+   Adresse │ 127.0.0.1:8480                           │ 
+           ╰──────────────────────────────────────────╯ 
                                                         
                                                         
                                                         
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ ← vorherige Seite ] [ → nächste Seite ] [ esc Zurück ]
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

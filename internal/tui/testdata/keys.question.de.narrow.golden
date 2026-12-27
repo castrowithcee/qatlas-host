@@ -1,25 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen             Aktionen • Hilfe 
   ⚠ Update von demo-stack ausführen?                    
                                                         
   Jeder Stack wird gesichert, per Commit geändert und   
   Schritt für Schritt ausgerollt, ein Stack nach dem    
   anderen. Ein fehlgeschlagener Schritt wird            
-  zurückgerollt. Die gezeigten Versionen stammen aus der
-  letzten Prüfung, der Dienst fragt die Registries      
-  ╔═ Aktionen ═══════════════════════════════════════╗  
+  ╔═ Aktionen ═══════════════════════════════════ × ═╗er
   ║ / suchen…                                        ║  
   ║                                                  ║  
   ║ Dieser Bildschirm                                ║  
-  ║ > y       ja, ausführen                          ║  
-  ║ >         Bestätigt die Frage.                   ║  
-  ║   n/esc   abbrechen                              ║  
-  ║           Lehnt die Frage ab.                    ║  
+  ║ > n/esc   abbrechen                              ║  
+  ║ >         Lehnt die Frage ab.                    ║  
   ║   enter   Öffnen oder bestä…                     ║  
   ║           Gibt die vorgewählte Antwort auf die   ║  
   ║           Frage.                                 ║  
+  ║   y       ja, ausführen                          ║  
+  ║           Bestätigt die Frage.                   ║  
   ║                                                  ║  
   ║ Überall                                          ║  
   ║   ?/F9    Hilfe                                  ║  
@@ -43,5 +42,6 @@
                                                         
                                                         
                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen
+                                                        
+                                                        
+                                                        

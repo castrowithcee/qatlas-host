@@ -134,13 +134,13 @@ func TestRepairAsksFirstAndRunsNothingWithoutYes(t *testing.T) {
 	}
 }
 
-func TestRepairWithoutRootRunsDoctorFixThroughSudoAndShowsTheNewState(t *testing.T) {
+func TestRepairWithoutRootRunsTheDoctorThroughSudoAndShowsTheNewState(t *testing.T) {
 	m, c, f := doctorModel(t, i18n.English, 1000, wideWidth, 30)
 	openDoctorByCommand(m)
 	send(m, doctorRepairKey)
 	c.repaired = true
 	send(m, "y")
-	want := []string{"sudo-fake", "-n", "qhost-fake", "doctor", "--fix", "deploy-unit", "--confirm", "--yes", "--output", "json"}
+	want := []string{"sudo-fake", "-n", "qhost-fake", "doctor", "deploy-unit", "--confirm", "--output", "json"}
 	if len(f.bgs) != 1 || !slices.Equal(f.bgs[0].Args, want) {
 		t.Fatalf("commands %v, want one run of %v", f.bgs, want)
 	}
@@ -156,13 +156,13 @@ func TestRepairWithoutRootRunsDoctorFixThroughSudoAndShowsTheNewState(t *testing
 	}
 }
 
-func TestRepairAsRootRunsDoctorFixDirectly(t *testing.T) {
+func TestRepairAsRootRunsTheDoctorDirectly(t *testing.T) {
 	m, c, f := doctorModel(t, i18n.English, 0, wideWidth, 30)
 	openDoctorByCommand(m)
 	send(m, doctorRepairKey)
 	c.repaired = true
 	send(m, "y")
-	want := []string{"qhost-fake", "doctor", "--fix", "deploy-unit", "--confirm", "--yes", "--output", "json"}
+	want := []string{"qhost-fake", "doctor", "deploy-unit", "--confirm", "--output", "json"}
 	if len(f.bgs) != 1 || !slices.Equal(f.bgs[0].Args, want) {
 		t.Fatalf("commands %v, want one run of %v", f.bgs, want)
 	}

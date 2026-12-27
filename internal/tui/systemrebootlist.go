@@ -56,7 +56,7 @@ func (m *Model) openRestartList() tea.Cmd {
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 		Keys: dialogScrollKeys()})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleRebootList), dialog: dialog}

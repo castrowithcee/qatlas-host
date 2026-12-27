@@ -1,21 +1,20 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
-      HOST                 STATE                KEY SWAP
-      ──────────────────────────────────────────────────
+                                         actions • help 
+      HOST                 STATE               KEY SWAP 
+      ───────────────────────────────────────────────── 
   ▾ ■ Customers (1)                                     
-      web.example.org      reachable            -       
+      web.example.org      reachable           -        
   ▾ ■ Family (1)                                        
-      db.example.org:2222  unreachable: host …  -       
+      db.example.org:2222  unreachable: host…  -        
   ▾ ■ Without a group (1)                               
->     new.example.org      not checked yet      -       
+>     new.example.org      not checked yet     -        
                                                         
                                                         
                                                         
                                                         
-                                                        
-                                                        
-  ╔═ Group of the host ══════════════════════════════╗  
+  ╔═ Group of the host ══════════════════════════ × ═╗  
   ║ ⚠ Put the host new.example.org into the group    ║  
   ║   Customers?                                     ║  
   ║                                                  ║  
@@ -24,9 +23,11 @@
   ║ $ sudo qhost control group set --output json     ║  
   ║   --host=new.example.org -- Customers            ║  
   ║                                                  ║  
-  ║ [ yes, with sudo ]  [ enter cancel ]             ║  
-  ║ y yes, with sudo  n/esc/enter cancel             ║  
+  ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
                                                         
                                                         
                                                         
@@ -41,4 +42,3 @@
   This host asks every host in the list over SSH every 5
   minutes only fixed read questions and changes nothing 
   on its own.                                           
-[ ? help ] [ k actions ]                             3/3

@@ -78,7 +78,7 @@ func (m *Model) backupRegularButtons() []kittui.Hint {
 		out = append(out, pageButton(actBackupAdopt, textKeyBkAdopt))
 	}
 	if m.regularOn() {
-		out = append(out, pageButton(actBackupNow, textKeyBkNow), dangerButton(actBackupOff, textKeyBkOff))
+		out = append(out, pageButton(actBackupNow, textKeyBkNow), pageButton(actBackupOff, textKeyBkOff))
 	}
 	return out
 }

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
 ────────────────────────────────────────────────────────────────────────────────
-  …                                                                             
-                      ╭────────────────────────────────────────────────────────╮
-  Auf Updates prüfen  │ aus                                                  ▾ │
-                      ╰────────────────────────────────────────────────────────╯
-                      ╔════════════════════════════════════════════════════════╗
-> Freie Vorschläge    ║ aus                                                  ▾ ║
-                      ╚════════════════════════════════════════════════════════╝
-                      Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht 
-                      prüft und nicht rückgängig machen kann                    
-                      ╭────────────────────────────────────────────────────────╮
-  Anzeigename         │ leer                                                   │
-                      ╰────────────────────────────────────────────────────────╯
-                      ╭────────────────────────────────────────────────────────╮
-  sudo vergessen nach │ 5 min                                                ▾ │
-                      ╰────────────────────────────────────────────────────────╯
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
+                       ╭──────────────────────────────────────────────────────╮▕
+   Editor              │ leer                                                 │▕
+                       ╰──────────────────────────────────────────────────────╯▕
+                       ╭──────────────────────────────────────────────────────╮▕
+   Auf Updates prüfen  │ aus                                                ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▕
+                       ╔══════════════════════════════════════════════════════╗▕
+ > Freie Vorschläge    ║ aus                                                ▾ ║▕
+                       ╚══════════════════════════════════════════════════════╝▕
+                       Agenten dürfen Befehle vorschlagen, die Qatlas Host     ▕
+                       nicht prüft und nicht rückgängig machen kann            ▐
+                       ╭──────────────────────────────────────────────────────╮▐
+   Anzeigename         │ leer                                                 │▐
+                       ╰──────────────────────────────────────────────────────╯▐
+                       ╭──────────────────────────────────────────────────────╮▐
+   sudo vergessen nach │ 5 min                                              ▾ │▐
+                       ╰──────────────────────────────────────────────────────╯▐
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

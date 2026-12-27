@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele  (Regelmäßiges Backup)  Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ einschalten • durchsuchen • zurückholen • Stack zurückholen • vergleichen • jetzt sichern • Zurück    Aktionen • Hilfe 
 ╭─ Regelmäßiges Backup ──────────────────────────────────────────────────────────────────────────────── eingeschaltet ─╮
 │ Ziel: disk (restic)                                                                                                  │
 │ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                                                               │
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ E einschalten ] [ b durchsuchen ] [ F zurückholen ] [ s Stack zurückholen ] [ P vergleichen ] [ B jetzt sichern ]     
-[ D ausschalten ] [ X exportieren ] [ I Datei einspielen ] [ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]      
+                                                                                                                        

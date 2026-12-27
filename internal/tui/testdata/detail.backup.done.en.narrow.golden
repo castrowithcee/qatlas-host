@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   ▸Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Backup of a stack                                                             
                                                                                 
-  Backup of the stack demo-stack. Update rules, check and compose files stay as 
-  they are.                                                                     
+  Backup╔═ Done ═══════════════════════════════════════════════════ × ═╗stay as 
+  they a║ Backup of the stack demo-stack saved.                        ║        
+        ║                                                              ║        
+        ║ commit: 222222222222                                         ║──────╮▕
+   Other║                                                              ║    ▾ │▕
+        ║                                                    > close < ║──────╯▕
+        ╚══════════════════════════════════════════════════════════════╝══════╗▕
+●> Keep (number)          ║ 5_                                         was: 3 ║▕
+                          ╚═══════════════════════════════════════════════════╝▕
+                          the newest backups kept, at least 1. Empty keeps 7   ▐
+                          unless an age is set                                 ▐
+                          ╭───────────────────────────────────────────────────╮▐
+   Maximum age (days)     │ 30                                                │▐
+                          ╰───────────────────────────────────────────────────╯▐
                                                                                 
-  …     ╔═ Done ═══════════════════════════════════════════════════════╗        
-        ║ Backup of the stack demo-stack saved.                        ║═══════╗
-> Keep (║                                                              ║       ║
-        ║ commit: 222222222222                                         ║═══════╝
-        ║                                                              ║s 7     
-        ║ [ enter close ]                                              ║        
-        ║ n/esc/enter close                                            ║───────╮
-  Maximu╚══════════════════════════════════════════════════════════════╝       │
-                         ╰─────────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● 1 unsaved change                                         [ discard ]  [ save ]

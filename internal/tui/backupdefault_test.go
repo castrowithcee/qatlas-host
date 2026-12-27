@@ -33,7 +33,7 @@ func TestBackupFormStartsFromTheEffectiveDefaultAndSavesItAsOwn(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
 	contains(t, m, "Default backup: data directories: data, volumes: app-data, keep the newest 3", "[x] app-data", "[ ] db-data")
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}
@@ -47,7 +47,7 @@ func TestBackupSwitchOffWithoutListsSavesOnlyTheSwitch(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
-	send(m, "right", "f2") // the switch is the first field: on to off
+	send(m, "pick:next", "ctrl+s") // the switch is the first field: on to off
 	contains(t, m, "backup.enabled")
 	send(m, "y")
 	off := false
@@ -62,9 +62,9 @@ func TestBackupSwitchOnWithAListLeavesTheSwitchOut(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
 	contains(t, m, "off")
-	send(m, "left", "down", "enter", "n")
+	send(m, "pick:prev", "down", "enter", "n")
 	send(m, typed("data")...)
-	send(m, "f2", "esc", "f2", "y")
+	send(m, "ctrl+s", "esc", "ctrl+s", "y")
 	want := &control.StackBackupSettings{Paths: []string{"data"}, Retention: &control.StackRetentionSettings{Keep: defaultKeep}}
 	if len(b.settingsSets) != 1 || !reflect.DeepEqual(b.settingsSets[0].Settings.Backup, want) {
 		t.Fatalf("sets %+v", b.settingsSets)

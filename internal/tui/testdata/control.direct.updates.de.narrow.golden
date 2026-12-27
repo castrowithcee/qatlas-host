@@ -1,18 +1,19 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Auswählen • verwerfen                 Aktionen • Hilfe 
   Updates einspielen                                    
                                                         
-Spielt Updates direkt ein, weil der Host es erlaubt. Der
-Grund geht nur mit einem Vorschlag mit.                 
+Spielt Updates direkt ein, weil der Host es erlaubt.    
+Der Grund geht nur mit einem Vorschlag mit.             
                                                         
-                   ╔═══════════════════════════════════╗
-> Updates          ║ alle Updates                    ▾ ║
-                   ╚═══════════════════════════════════╝
+                   ╔══════════════════════════════════╗ 
+> Updates          ║ alle Updates                   ▾ ║ 
+                   ╚══════════════════════════════════╝ 
                    Der Host wird nie neu gestartet.     
-                   ╭───────────────────────────────────╮
-  Grund (optional) │ leer                              │
-                   ╰───────────────────────────────────╯
+                   ╭──────────────────────────────────╮ 
+  Grund (optional) │ leer                             │ 
+                   ╰──────────────────────────────────╯ 
                                                         
                                                         
                                                         
@@ -39,6 +40,5 @@ Grund geht nur mit einem Vorschlag mit.
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
-[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

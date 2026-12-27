@@ -120,7 +120,7 @@ func (m *Model) askRollbackData(eff *kindEffect, shown *proposalCtx) {
 	spec.Details, spec.Answers = details, answers
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, on: map[kittui.ActionID]func() tea.Cmd{

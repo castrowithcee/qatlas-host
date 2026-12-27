@@ -10,18 +10,10 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// setMouse replaces the map with the targets of the frame just drawn. The map is off while a key or text is
-// captured and while the preference is off; a nil map acts on nothing. An open form and the open help are the
-// exceptions for text: the fields of the form and the hits of the help search are the targets, and the input
-// filter keeps mouse reports out of the text.
+// setMouse replaces the map with the targets of the frame just drawn. The map is off while a key is captured and while
+// the preference is off; a nil map acts on nothing.
 func (m *Model) setMouse(targets []kittui.Target) {
-	in := m.input()
-	on := in == kittui.InputNavigation || in == kittui.InputText && (m.formShown() || m.helpOpen)
-	if m.modal != nil && !m.helpOpen {
-		// The dialog decides, not the form behind it: its own text input takes no click.
-		on = m.modal.dialog.Input() == kittui.InputNavigation
-	}
-	m.mouseMap = kittui.NewMouseMap(targets, m.mouseOn && on)
+	m.mouseMap = kittui.NewMouseMap(targets, m.mouseOn && m.input() != kittui.InputKeyCapture, &m.clicks)
 }
 
 // formShown reports whether a form of the Settings, Stacks, Proposals or System area or of the detail is open.
@@ -60,6 +52,8 @@ type mousePart struct {
 	click   func(kittui.MouseResult) tea.Cmd // a click on a target of the part, as a list or a file browser takes it
 	log     *kittui.LogView
 	form    *kittui.Form
+	text    *kittui.TextView // set for a paste, as files is
+	files   *fileView
 	scroll  func(steps int) // a scrolled text; it takes the wheel only
 	targets []kittui.Target
 }
@@ -123,10 +117,23 @@ func (m *Model) partAt(x, y int) (mousePart, bool) {
 	return mousePart{}, false
 }
 
-// overlayOpen reports whether the period form covers the screen. Its targets are the only ones in the map
-// then, and they are not acted on yet. A question or sheet has modalMouse, the help helpMouse.
+// overlayOpen reports whether the period form covers the screen. A question or sheet has modalMouse, the help helpMouse.
 func (m *Model) overlayOpen() bool {
 	return m.filteringLogView() != nil
+}
+
+// filterMouse is the mouse while the period form of a log is open: only the form takes clicks and the wheel.
+func (m *Model) filterMouse(lv *kittui.LogView, res kittui.MouseResult) tea.Cmd {
+	if res.WheelSteps != 0 {
+		lv.Wheel(res.WheelSteps)
+		return nil
+	}
+	lv.Click(res)
+	if m.clogShown() {
+		return m.afterContainerLogKey()
+	}
+	m.refeedFilteredLog()
+	return nil
 }
 
 // formClick acts on a click in the open settings form; a click on a list field opens its editor like Enter.
@@ -142,49 +149,32 @@ func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
 	return cmd
 }
 
-// mouse acts on one mouse event. A click takes the way of the key it stands for, so the mouse can never do more
+// mouse acts on what a mouse event hit, at the cell of msg. A click takes the way of the key it stands for, so the mouse can never do more
 // than a key does; a click on an area tab shows the area directly, as a letter typed into a field would be text.
-func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
-	res := m.mouseMap.Handle(msg)
+func (m *Model) mouse(msg tea.MouseMsg, res kittui.MouseResult) tea.Cmd {
+	if lv := m.filteringLogView(); lv != nil && !m.helpOpen && m.modal == nil && (res.Handled || res.Missed) {
+		return m.filterMouse(lv, res)
+	}
+	if click := m.unfolded(); click != nil && res.WheelSteps == 0 && (res.Handled || res.Missed) {
+		return click(res)
+	}
 	if !res.Handled {
 		return nil
 	}
 	if m.doctorConfirming() {
 		return m.doctorMouse(res)
 	}
-	if m.modal != nil {
+	if m.modal != nil && !m.helpOpen {
 		return m.modalMouse(res)
-	}
-	if m.overlayOpen() {
-		return nil
 	}
 	if m.helpOpen {
 		return m.helpMouse(res)
 	}
 	at := msg.Mouse()
 	switch {
-	case res.WheelSteps != 0:
+	case res.WheelSteps != 0 || res.Item != "":
 		if p, ok := m.partAt(at.X, at.Y); ok {
-			switch {
-			case p.list != nil:
-				m.activateList(p.list)
-				p.list.Wheel(res.WheelSteps)
-			case p.log != nil:
-				p.log.Wheel(res.WheelSteps)
-			case p.scroll != nil:
-				p.scroll(res.WheelSteps)
-			case p.form != nil && m.formTakesMouse(p.form):
-				p.form.Wheel(res.WheelSteps)
-			}
-		}
-	case res.Item != "":
-		if p, ok := m.partAt(at.X, at.Y); ok {
-			switch {
-			case p.click != nil:
-				return p.click(res)
-			case p.form != nil && m.formTakesMouse(p.form):
-				return m.formClick(p.form, res)
-			}
+			return m.partMouse(p, res)
 		}
 	case res.Tab != "":
 		return m.tabClick(res.Area, res.Tab, res.Section)
@@ -203,11 +193,32 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	return nil
 }
 
+// partMouse gives a turn of the wheel or a click on an item to the part it hit.
+func (m *Model) partMouse(p mousePart, res kittui.MouseResult) tea.Cmd {
+	wheel, form := res.WheelSteps != 0, p.form != nil && m.formTakesMouse(p.form)
+	switch {
+	case !wheel && p.click != nil:
+		return p.click(res)
+	case !wheel && form:
+		return m.formClick(p.form, res)
+	case !wheel:
+	case p.list != nil:
+		m.activateList(p.list)
+		p.list.Wheel(res.WheelSteps)
+	case p.log != nil:
+		p.log.Wheel(res.WheelSteps)
+	case p.scroll != nil:
+		p.scroll(res.WheelSteps)
+	case form:
+		p.form.Wheel(res.WheelSteps)
+	}
+	return nil
+}
+
 // areaClick shows an area for a click on its tab, a choice of the path overlay and the command of the area. It
 // never presses a key for the area: a focused text field would take that as typing.
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
 	m.sel.Clear()
-	m.notice, m.result, m.keep = "", "", ""
 	return m.enterArea(area)
 }
 
@@ -226,30 +237,50 @@ func (m *Model) modalMouse(res kittui.MouseResult) tea.Cmd {
 	if md.clickPick(res.Item) {
 		return nil
 	}
-	if res.Action == actHelp || md.pickAction(res.Action) {
+	if m.openBar(res.Action) {
+		return nil
+	}
+	if md.pickAction(res.Action) {
 		if key, ok := m.keyOf(res.Action); ok {
 			return m.press(key)
 		}
 	}
 	if answer, _ := md.dialog.Click(res); answer != "" {
-		m.notice, m.result = "", ""
 		return m.answer(answer)
 	}
 	return nil
 }
 
-// answerTargets are the targets of ts that give one of hints; the rest of a frame behind a dialog or the help
-// takes no click.
-func answerTargets(hints []kittui.Hint, ts []kittui.Target) []kittui.Target {
-	var out []kittui.Target
-	for _, h := range hints {
-		for _, t := range ts {
-			if t.Action == h.Action {
-				out = append(out, t)
-			}
-		}
+// openBar opens the help or the action overview for a click on its button in the action bar; false for any other action.
+func (m *Model) openBar(id kittui.ActionID) bool {
+	switch id {
+	case actHelp, actHelpF9:
+		m.openHelp()
+	case kittui.ActionActions, kittui.ActionActionsF4:
+		m.openActionOverview()
+	default:
+		return false
 	}
-	return out
+	return true
+}
+
+// unfolded is the click of the open form while it shows a list of values or a calendar, nil otherwise. A click beside
+// either closes it, so the form gets every click then, wherever it lies.
+func (m *Model) unfolded() func(kittui.MouseResult) tea.Cmd {
+	if !m.formShown() || m.modal != nil || m.helpOpen || m.formBlocked() {
+		return nil
+	}
+	f := m.set.form
+	switch e := f.editor; {
+	case e == nil && f.form.Unfolded():
+		return func(res kittui.MouseResult) tea.Cmd {
+			cmd, _ := m.formAct(f.form.Click(res))
+			return cmd
+		}
+	case e != nil && e.entry != nil && e.entry.Unfolded():
+		return func(res kittui.MouseResult) tea.Cmd { return m.entryClick(e, res) }
+	}
+	return nil
 }
 
 // formTakesMouse reports whether form is the open form and takes input now, as for the keyboard.
@@ -257,11 +288,11 @@ func (m *Model) formTakesMouse(form *kittui.Form) bool {
 	return m.formShown() && m.set.form.form == form && !m.formBlocked() && m.modal == nil
 }
 
-// rowClick marks the clicked row and gives the rows the focus. A second click on the marked row opens it by
-// pressing the key that opens a row, so it takes the checks of that key.
+// rowClick marks the clicked row and gives the rows the focus. A double click opens the row by pressing the key that
+// opens one, so it takes the checks of that key.
 func (m *Model) rowClick(list *kittui.List, res kittui.MouseResult) tea.Cmd {
 	m.activateList(list)
-	open, _ := list.Click(res) // reads the focus as it was before this click
+	open, _ := list.Click(res)
 	if slices.Contains(m.zones(), kittui.ZoneRows) {
 		m.setZone(kittui.ZoneRows)
 	}
@@ -287,7 +318,15 @@ func (m *Model) helpMouse(res kittui.MouseResult) tea.Cmd {
 
 // press runs one key press; the keyboard and the mouse both come here.
 func (m *Model) press(msg tea.KeyPressMsg) tea.Cmd {
+	if text, copied := m.sel.CopyKey(msg); copied {
+		return m.toClipboard(text)
+	}
 	m.sel.Clear()
+	cmd := m.pressed(msg)
+	return tea.Batch(cmd, m.fieldCopy())
+}
+
+func (m *Model) pressed(msg tea.KeyPressMsg) tea.Cmd {
 	m.yesPressed = m.keys.Is(msg, actYes, kittui.InputNavigation)
 	if m.navOpen() {
 		return m.navKeyOpen(msg)
@@ -313,16 +352,13 @@ func (m *Model) pressName(name string) tea.Cmd {
 	return nil
 }
 
-// keyOf is a key press that triggers the action under the input focus of the screen.
+// keyOf is a key press that triggers the action, or its second way, under the input focus of the screen.
 func (m *Model) keyOf(id kittui.ActionID) (tea.KeyPressMsg, bool) {
-	focus := m.input()
-	for _, a := range m.pageKeys().Actions() {
-		if a.ID != id {
-			continue
-		}
-		for _, name := range a.DefaultKeys {
+	focus, keys := m.helpFocus(), m.pageKeys()
+	for _, way := range append([]kittui.ActionID{id}, keys.SecondWays(id)...) {
+		for _, name := range keys.Keys(way) {
 			if msg, ok := parseKey(name); ok {
-				if got, ok := m.pageKeys().Match(msg, focus); ok && got == id {
+				if got, ok := keys.Match(msg, focus); ok && got == way {
 					return msg, true
 				}
 			}

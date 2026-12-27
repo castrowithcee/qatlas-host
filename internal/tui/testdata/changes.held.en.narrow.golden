@@ -1,7 +1,8 @@
-◆ Qatlas Host            ⠋ Run web-shop 19:00:30  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Run web-shop 19:00:30
   ‹+4 Monitoring Software Network[Deployment]Settings   
   Stacks(Changes)Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ commit • all ready • folder • back      actions • help 
   The changes of /srv/local-example could not be read:  
   cannot open the repository                            
       STACK                FILES  STATE                 
@@ -14,11 +15,10 @@
                                                         
                                                         
                                                         
+                                                        
 ╭─ wiki ─────────────────────────────── run under way ─╮
 │ /srv/stacks-example                                  │
 │ invented detail of run-active                        │
 │ N opens the folder, where a change is discarded and  │
 │ a conflict settled.                                  │
 ╰──────────────────────────────────────────────────────╯
-[ + commit ] [ a all ready ] [ N folder ]               
-[ enter files ] [ esc back ] [ ? help ] [ k actions ]   

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
-  Update rules of a stack                                                       
+                                                                 actions • help 
+  Update╔═ Update rules of a stack ════════════════════════════════ × ═╗        
+        ║ ⚠ Save the update rules of the stack demo-stack?             ║        
+  Rules ║                                                              ║ they   
+  are.  ║ A commit with the new rules is created in the stack          ║        
+        ║ repository and pushed to its remote. The rules act on the    ║        
+        ║ next update.                                                 ║══════╗▐
+●> Mode ║ update.mode: "automatic" -> "manual"                         ║matic ║▐
+        ║ $ sudo qhost stack settings set --file - --output json --    ║══════╝▐
+        ║   demo-stack                                                 ║anual  ▕
+        ║                                                              ║       ▕
+        ║                               > cancel <  [ yes, with sudo ] ║──────╮▕
+   Ceili╚══════════════════════════════════════════════════════════════╝    ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
+                          ╭───────────────────────────────────────────────────╮▕
+   Major jump             │ direct                                          ▾ │▕
+                          ╰───────────────────────────────────────────────────╯▕
                                                                                 
-  Rules ╔═ Update rules of a stack ════════════════════════════════════╗ they   
-  are.  ║ ⚠ Save the update rules of the stack demo-stack?             ║        
-        ║                                                              ║        
-        ║ A commit with the new rules is created in the stack          ║═══════╗
-> Mode  ║ repository and pushed to its remote. The rules act on the    ║     ▾ ║
-        ║ next update.                                                 ║═══════╝
-        ║ update.mode: "automatic" -> "manual"                         ║nual    
-        ║ $ sudo qhost stack settings set --file - --output json --    ║        
-        ║   demo-stack                                                 ║───────╮
-  Ceilin║                                                              ║     ▾ │
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
-  …     ║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● 1 unsaved change                                         [ discard ]  [ save ]

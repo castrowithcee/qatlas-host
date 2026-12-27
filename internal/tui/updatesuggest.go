@@ -313,7 +313,7 @@ func (m *Model) openAt(e *listEditor, index int) {
 		return
 	}
 	if j := index - len(e.entries); j < len(e.sug.shown) {
-		if form := m.entryForm(e, e.sug.shown[j]); form != nil {
+		if form := m.entryForm(e, e.sug.shown[j], -1); form != nil {
 			e.entry, e.editing = form, -1
 		}
 	}

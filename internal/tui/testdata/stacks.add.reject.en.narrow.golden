@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ close                                   actions • help 
   /srv/reject-example cannot be taken over.             
                                                         
   Nothing was changed.                                  
@@ -21,4 +22,3 @@
                                                         
                                                         
                                                         
-[ n/esc/enter close ] [ ? help ] [ k actions ]          

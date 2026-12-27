@@ -46,7 +46,7 @@ func approveChannelSteps(t *testing.T, m *Model) {
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenB)...)
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	contains(t, m, "Approve proposal p-0013 and add the channel deploy-hook (webhook)?")
 }
 
@@ -124,8 +124,8 @@ func TestChannelApproveRefusesAChangedProposalOrAChannelOfTheName(t *testing.T) 
 			if len(b.proposalApproves) != 0 || len(b.adds) != 0 || len(b.proposalResults) != 0 {
 				t.Fatalf("something was applied: %v %v", b.proposalActs, b.adds)
 			}
-			if !strings.Contains(m.failure, "changed since it was shown, so nothing was applied") {
-				t.Fatalf("failure = %q", m.failure)
+			if !strings.Contains(toldFailure(m), "changed since it was shown, so nothing was applied") {
+				t.Fatalf("failure = %q", toldFailure(m))
 			}
 			if !m.pv.open || m.set.form != nil {
 				t.Fatal("the view was left or the secret form kept")
@@ -161,8 +161,8 @@ func TestChannelFailedAddIsKeptAsFailedResultWithoutTheSecret(t *testing.T) {
 	if len(b.proposalApproves) != 1 || len(b.adds) != 0 {
 		t.Fatalf("approves %v adds %v", b.proposalApproves, b.adds)
 	}
-	if !strings.Contains(m.failure, "cannot reach ***") || strings.Contains(m.failure, hiddenA) || strings.Contains(m.failure, hiddenB) {
-		t.Fatalf("failure = %q", m.failure)
+	if !strings.Contains(toldFailure(m), "cannot reach ***") || strings.Contains(toldFailure(m), hiddenA) || strings.Contains(toldFailure(m), hiddenB) {
+		t.Fatalf("failure = %q", toldFailure(m))
 	}
 	if m.set.form != nil {
 		t.Fatal("the secret form was kept")
@@ -184,7 +184,7 @@ func TestChannelSecretsAreCheckedLikeTheChannelForm(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, true, channelHookRow)
 	send(m, "y")
-	send(m, "a", "down", "b", "f2")
+	send(m, "a", "down", "b", "ctrl+s")
 	contains(t, m, "4 to 8192 characters")
 	if m.modal != nil || len(b.proposalActs) != 0 {
 		t.Fatal("asked with a value that is too short")
@@ -197,7 +197,7 @@ func TestChannelSMTPAsksForThePasswordOnlyWithAUser(t *testing.T) {
 	send(m, "y")
 	contains(t, m, "Password")
 	sendHidden(t, m, []string{hiddenA}, typed(hiddenA)...)
-	sendHidden(t, m, []string{hiddenA}, "f2", "y")
+	sendHidden(t, m, []string{hiddenA}, "ctrl+s", "y")
 	if len(b.adds) != 1 || b.adds[0].Secret != hiddenA || b.adds[0].Key != "" || b.adds[0].Host != "mail."+strings.Repeat("long-label.", 12)+"example.test" {
 		t.Fatalf("adds = %+v", b.adds)
 	}
@@ -221,7 +221,7 @@ func TestChannelSMTPAsksForThePasswordOnlyWithAUser(t *testing.T) {
 func TestChannelProposalRejectWorks(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, true, channelHookRow)
-	send(m, "x", "f2", "y")
+	send(m, "x", "ctrl+s", "y")
 	if len(b.proposalRejects) != 1 || b.proposalRejects[0].ID != "p-0013" || len(b.proposalApproves) != 0 || len(b.adds) != 0 {
 		t.Fatalf("rejects = %+v", b.proposalRejects)
 	}

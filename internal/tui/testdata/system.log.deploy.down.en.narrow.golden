@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes(Log)Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ service • menu • reload • quit • back                           actions • help 
   Service: deploy, engine rootless:alice                                        
   The deploy service of engine rootless:alice is not set up or not running.     
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ I service ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]        
-[ k actions ]                                                                   
+                                                                                

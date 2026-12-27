@@ -38,7 +38,7 @@ func (m *Model) beginSelfUpdate() tea.Cmd {
 		m.warn(m.text.Lookup(textActionBusy))
 		return nil
 	}
-	m.result = m.text.Lookup(textSelfUpdateChecking)
+	m.info(m.text.Lookup(textSelfUpdateChecking))
 	ctx, check := m.ctx, m.selfCheck
 	return func() tea.Msg {
 		st, err := check(ctx)
@@ -49,12 +49,12 @@ func (m *Model) beginSelfUpdate() tea.Cmd {
 // applySelfUpdateCheck says that qhost is current, or asks to install the newer release.
 func (m *Model) applySelfUpdateCheck(msg selfUpdateMsg) {
 	t := m.text
-	m.result = ""
+	m.msgs.Drop()
 	switch {
 	case msg.err != nil:
-		m.failure = m.errorText(msg.err)
+		m.say(kittui.MessageError, m.errorText(msg.err))
 	case !msg.status.Available:
-		m.result = t.Lookup(textSelfUpdateCurrent, msg.status.Installed)
+		m.done(t.Lookup(textSelfUpdateCurrent, msg.status.Installed))
 	default:
 		m.askSelfUpdate(msg.status)
 	}
@@ -91,9 +91,9 @@ func (m *Model) selfUpdated(r sudoRun) tea.Cmd {
 	}
 	switch {
 	case !r.decode(&v):
-		m.failure = m.errorText(sudoProblem(r.problem))
+		m.say(kittui.MessageError, m.errorText(sudoProblem(r.problem)))
 	case !v.Updated:
-		m.result = t.Lookup(textSelfUpdateCurrent, v.Version)
+		m.done(t.Lookup(textSelfUpdateCurrent, v.Version))
 	default:
 		m.updatedTo = v.Version
 		m.askQuestion(kittui.DialogSpec{Title: textTitleSelfUpdate, Question: t.Lookup(textSelfUpdateDone, v.Version),

@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+4 Proposals |(Credentials)Maintenance window +4›    
 ────────────────────────────────────────────────────────
+                                         actions • help 
   Set a credential                                      
                                                         
-                ╭──────────────────────────────────────╮
-  Credential    │ registry login                     ▾ │
-  ╔═ Set a credential ═══════════════════════════════╗─╯
-  ║ ⚠ Store the credential                           ║─╮
-  ║   registry.registry.example.test-5000?           ║ │
-  ║                                                  ║─╯
-  ║ The service stores the value and never shows it  ║─╮
-  ║ again. A credential of that name is replaced.    ║ │
-  ║                                                  ║─╯
-  ║ [ yes, do it ]  [ enter cancel ]                 ║═╗
-> ║ y yes, do it  n/esc/enter cancel                 ║ ║
-  ╚══════════════════════════════════════════════════╝═╝
+  ╔═ Set a credential ═══════════════════════════ × ═╗╮ 
+  ║ ⚠ Store the credential                           ║│ 
+  ║   registry.registry.example.test-5000?           ║╯ 
+  ║                                                  ║╮ 
+  ║ The service stores the value and never shows it  ║│ 
+  ║ again. A credential of that name is replaced.    ║╯ 
+  ║                                                  ║╮ 
+  ║                       > cancel <  [ yes, do it ] ║│ 
+  ╚══════════════════════════════════════════════════╝╯ 
+                ╔═════════════════════════════════════╗ 
+> Token         ║ ••••••••••••••••••••••••_           ║ 
+                ╚═════════════════════════════════════╝ 
                 hidden: the registry token, or the      
                 GitHub token                            
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ ? help ] [ k actions ]                                
+● not saved yet                    [ discard ]  [ save ]

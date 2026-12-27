@@ -253,7 +253,7 @@ func (m *model) takeVault(msg vaultMsg) tea.Cmd {
 	}
 	m.form.Close()
 	if msg.station == nil {
-		m.message = &kittui.Message{Kind: kittui.MessageResult, Text: m.text.Lookup(textPassphraseChanged)}
+		m.say(kittui.MessageResult, m.text.Lookup(textPassphraseChanged))
 		return nil
 	}
 	m.phase, m.station, m.session, m.live, m.stop = phaseOpen, msg.station, msg.session, msg.live, msg.stop
@@ -281,7 +281,7 @@ func (m *model) vaultFailed(msg vaultMsg) tea.Cmd {
 		m.phase = phaseLocked
 		m.form.Close()
 		m.failed(m.buildStart())
-		m.message = &kittui.Message{Kind: kittui.MessageError, Text: cause}
+		m.say(kittui.MessageError, cause)
 		return nil
 	}
 	msg.form.SetProblems([]kittui.FormProblem{{Field: field, Cause: cause, NextStep: m.text.Lookup(tuiparts.TextFormFix)}})
@@ -320,7 +320,7 @@ func (m *model) lock() tea.Cmd {
 		return cmd
 	}
 	m.area, m.zone = areaControl, kittui.ZoneRows
-	m.message = &kittui.Message{Kind: kittui.MessageResult, Text: m.text.Lookup(textLocked)}
+	m.say(kittui.MessageResult, m.text.Lookup(textLocked))
 	return cmd
 }
 

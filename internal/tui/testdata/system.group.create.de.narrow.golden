@@ -1,14 +1,15 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer(Gruppen)Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                     Aktionen • Hilfe 
   Neue Gruppe                                                                   
                                                                                 
 Das System gibt der Gruppe eine reguläre Gruppennummer.                         
                                                                                 
-       ╔═══════════════════════════════════════════════════════════════════════╗
-> Name ║ crew_                                                                 ║
-       ╚═══════════════════════════════════════════════════════════════════════╝
+       ╔══════════════════════════════════════════════════════════════════════╗ 
+> Name ║ crew_                                                                ║ 
+       ╚══════════════════════════════════════════════════════════════════════╝ 
        Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                         
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@ Das System gibt der Gruppe eine reguläre Gruppennummer.
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                 
+                                                   [ Verwerfen ]  [ speichern ] 

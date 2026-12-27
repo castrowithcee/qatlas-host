@@ -17,7 +17,7 @@ import (
 
 func (m *model) buildWindows() (err error) {
 	m.windows, err = kittui.NewWindowStack(kittui.WindowStackSpec{ForceQuit: kittui.ActionForceQuit, OnForceQuit: func() tea.Cmd { return tea.Quit },
-		Back: kittui.ActionBack, Help: kittui.ActionHelp, NewHelp: m.newHelp, Overview: overviewKeys(), OverviewCloseOutside: true}, m.keys, m.text)
+		Back: kittui.ActionBack, Help: kittui.ActionHelp, NewHelp: m.newHelp, Overview: tuiparts.OverviewKeys(), OverviewCloseOutside: true}, m.keys, m.text)
 	return err
 }
 
@@ -34,20 +34,17 @@ func (m *model) buildLines() (err error) {
 	return err
 }
 
-func overviewKeys() kittui.ActionOverviewKeys {
-	return kittui.ActionOverviewKeys{Up: tuiparts.ActUp, Down: tuiparts.ActDown, PageUp: tuiparts.ActPageUp, PageDown: tuiparts.ActPageDown,
-		First: tuiparts.ActFirst, Last: tuiparts.ActLast, Enter: tuiparts.ActEnter, Search: kittui.ActionSearch, Back: kittui.ActionBack,
-		Overview: kittui.ActionActions}
-}
+// say tells the person what happened; text carries the word of its kind.
+func (m *model) say(kind kittui.MessageKind, text string) { m.msgs.Tell(m.now(), kind, text) }
 
 func (m *model) failed(err error) {
 	if err != nil {
-		m.message = &kittui.Message{Kind: kittui.MessageError, Text: m.text.Lookup(kittui.TextError, err.Error())}
+		m.say(kittui.MessageError, m.text.Lookup(kittui.TextError, err.Error()))
 	}
 }
 
 func (m *model) warn(id kittui.TextID) {
-	m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: m.text.Lookup(id)}
+	m.say(kittui.MessageWarning, m.text.Lookup(id))
 }
 
 // openDialog opens a dialog under the help page of its title. answer says with done whether it closes.
@@ -61,15 +58,8 @@ func (m *model) openDialog(spec kittui.DialogSpec, answer func(kittui.ActionID) 
 // frame.
 func (m *model) openWholeDialog(spec kittui.DialogSpec, answer func(kittui.ActionID) (cmd tea.Cmd, done bool)) {
 	if d := m.newDialog(spec); d != nil {
-		m.windows.Open(wholeDialog{d}, answer).Screen(tuiparts.TitleScreen(spec.Title))
+		m.windows.Open(tuiparts.WholeDialog{Dialog: d}, answer).Screen(tuiparts.TitleScreen(spec.Title))
 	}
-}
-
-// wholeDialog never fits over the screen, so the window stack puts it into the workspace.
-type wholeDialog struct{ *kittui.Dialog }
-
-func (wholeDialog) Overlay(kittui.Styles, string, int, int, kittui.Rect) (string, []kittui.Target, bool) {
-	return "", nil, false
 }
 
 // newDialog is a dialog of spec that scrolls, nil where spec makes none.
@@ -86,7 +76,7 @@ func (m *model) newDialog(spec kittui.DialogSpec) *kittui.Dialog {
 
 // openWindowForm opens a form in a window; save gets it on save and closes it with m.form where the values are taken.
 func (m *model) openWindowForm(title, lead kittui.TextID, fields []kittui.FormField, save func(*kittui.Form) tea.Cmd) {
-	form, err := kittui.NewForm(kittui.FormSpec{Title: title, Lead: lead, Fields: fields, Keys: tuiparts.FormKeys(), Buttons: []kittui.FormButton{
+	form, err := kittui.NewForm(kittui.FormSpec{Title: title, Lead: lead, Fields: fields, Keys: tuiparts.FormKeys(), Creates: true, Buttons: []kittui.FormButton{
 		{Action: kittui.ActionSave, Label: textKeyContinue, Primary: true}, {Action: kittui.ActionBack, Label: kittui.TextKeyDiscard}}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failed(err)
@@ -138,11 +128,11 @@ func (m *model) openHelp() {
 }
 
 func (m *model) openOverview() {
-	spec := kittui.ActionOverviewSpec{Keys: overviewKeys(), CloseOutside: true}
+	spec := kittui.ActionOverviewSpec{Keys: tuiparts.OverviewKeys(), CloseOutside: true, Hints: m.footerHints()}
 	for _, h := range unique(m.footerHints()) {
 		row := kittui.ActionOverviewRow{Action: h.Action, Name: h.Label}
 		switch h.Action {
-		case kittui.ActionLock, actHost, kittui.ActionMenu, kittui.ActionCommand, kittui.ActionHelp, kittui.ActionQuit:
+		case kittui.ActionLock, kittui.ActionUpdate, actHost, kittui.ActionMenu, kittui.ActionCommand, kittui.ActionHelp, kittui.ActionQuit:
 			spec.Everywhere = append(spec.Everywhere, h.Action)
 		default:
 			spec.Screen = append(spec.Screen, row)
@@ -154,7 +144,7 @@ func (m *model) openOverview() {
 		return
 	}
 	m.windows.Open(o, func(act kittui.ActionID) (tea.Cmd, bool) {
-		if act == kittui.ActionBack || act == kittui.ActionActions {
+		if !o.Chosen() {
 			return nil, true
 		}
 		return m.runHint(act), true

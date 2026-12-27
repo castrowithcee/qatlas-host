@@ -88,7 +88,7 @@ func commandModel(t *testing.T, lang i18n.Lang, st commandState) *Model {
 
 // rendered is the screen without the message line, which a refused key sets.
 func rendered(m *Model) string {
-	m.notice, m.result, m.keep = "", "", ""
+	m.msgs.Drop()
 	return m.render()
 }
 
@@ -125,8 +125,8 @@ func TestCommandLineBuildsInBothLanguages(t *testing.T) {
 	for name, lang := range goldenLangs {
 		m := newTestModel(t, lang, demoBackend(), wideWidth, 30)
 		send(m, ":")
-		if m.cmdline == nil || m.failure != "" {
-			t.Errorf("%s: command line not built: %q", name, m.failure)
+		if m.cmdline == nil || toldFailure(m) != "" {
+			t.Errorf("%s: command line not built: %q", name, toldFailure(m))
 		}
 	}
 }

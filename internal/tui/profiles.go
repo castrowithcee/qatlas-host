@@ -145,7 +145,7 @@ func (m *Model) profileHints() []kittui.Hint {
 	}
 	hints := []kittui.Hint{{Action: actAdd, Label: textKeyProfileAssign, Priority: 3}}
 	if len(m.set.profilePage.assigned) > 0 {
-		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3, Button: kittui.ButtonDanger})
+		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3})
 	}
 	if _, _, ok := m.driftStep(); ok {
 		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyProfileApply, Priority: 3})

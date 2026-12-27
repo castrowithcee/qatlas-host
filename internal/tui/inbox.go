@@ -169,7 +169,7 @@ func (m *Model) fillInbox() {
 	in.list.SetNote(note, false)
 	in.list.SetEmpty(m.text.Lookup(empty))
 	if err := in.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	in.top, in.settled = "", !m.inboxPending()
 	if len(items) > 0 {

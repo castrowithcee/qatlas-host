@@ -50,7 +50,7 @@ func (m *Model) exportAsRoot(admin string) tea.Cmd {
 		case ok && len(res.Admins) > 0 && admin == "":
 			return m.openForm(m.exportAdminForm(res.Admins))
 		default:
-			m.failure = m.text.Lookup(kittui.TextError, r.problem)
+			m.fail(r.problem)
 		}
 		return nil
 	})
@@ -135,7 +135,7 @@ func (m *Model) saveExport(f *settingsForm, path string, replace bool) {
 		return
 	}
 	m.dropForm()
-	m.result = m.text.Lookup(textProfileSaved, kittui.Escape(strconv.Quote(path)))
+	m.done(m.text.Lookup(textProfileSaved, kittui.Escape(strconv.Quote(path))))
 }
 
 const (

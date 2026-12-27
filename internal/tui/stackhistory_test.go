@@ -60,7 +60,7 @@ func TestHistoryOpensFromTheBrowser(t *testing.T) {
 	m.euid, m.mouseOn = func() int { return 1000 }, true
 	fakeStackFiles(m)
 	send(m, "up", "I")
-	contains(t, m, "h history")
+	contains(t, m, "history")
 	send(m, "h")
 	if m.shownHistory() == nil {
 		t.Fatalf("@ in the browser did not open the history:\n%s", m.render())
@@ -126,8 +126,8 @@ func TestHistoryDiffAsksForSudoWithoutRoot(t *testing.T) {
 		t.Fatalf("commands %q, want %q", got, want)
 	}
 	contains(t, m, "-image: example.invalid/app:1.4.2", "+image: example.invalid/app:1.5.0")
-	if b.calls["sourceshow"] != 0 || strings.Contains(m.failure+m.notice+m.result, "image:") {
-		t.Fatalf("the service was called or a message quotes the diff: %v %q", b.calls, m.failure+m.notice+m.result)
+	if b.calls["sourceshow"] != 0 || strings.Contains(toldFailure(m)+toldNotice(m)+toldResult(m), "image:") {
+		t.Fatalf("the service was called or a message quotes the diff: %v %q", b.calls, toldFailure(m)+toldNotice(m)+toldResult(m))
 	}
 	send(m, "esc")
 	if m.sf.history.diff != nil || m.shownHistory() == nil {

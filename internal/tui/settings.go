@@ -351,7 +351,7 @@ func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, er
 }
 
 // applySetting takes the answer of a write. A failure goes under the field of an open form, else to the
-// message line; a success closes the form and says what was done.
+// toast; a success closes the form and says what was done.
 func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	s := m.set
 	if msg.gen != s.gen || !s.busy {
@@ -383,8 +383,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		if s.form != nil && s.form.kind == formProposalSecrets {
 			s.form = nil
 		}
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPropChanged))
-		m.keep = m.failure
+		m.fail(t.Lookup(textPropChanged))
 		m.applyProposal(res.msg)
 		return nil
 	case kindApplied:
@@ -432,7 +431,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.reloadNow())
 	case listChanged:
 		s.add = nil
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textFolderListChanged, res.path))
+		m.fail(t.Lookup(textFolderListChanged, res.path))
 		return nil
 	case stateChanged:
 		s.add = nil
@@ -577,7 +576,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 		s.form.problem(text, m.text.Lookup(textFormRetry))
 		return nil
 	}
-	m.failure = m.text.Lookup(kittui.TextError, text)
+	m.fail(text)
 	return nil
 }
 
@@ -611,16 +610,16 @@ func (m *Model) askSheet(title kittui.TextID, question, consequence string, body
 	}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalSheet, screen: titleScreen(title), dialog: dialog, yes: yes, question: question, consequence: consequence, body: body}
 }
 
-// tell reports the result of a change: a calm notice dialog when there are details, else the message line.
+// tell reports the result of a change: a calm notice dialog when there are details, else a message.
 func (m *Model) tell(title kittui.TextID, text string, details []string) {
 	if len(details) == 0 {
-		m.result = text
+		m.done(text)
 		return
 	}
 	dialog, err := m.newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true,
@@ -628,7 +627,7 @@ func (m *Model) tell(title kittui.TextID, text string, details []string) {
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog}
@@ -783,14 +782,6 @@ func (m *Model) settingsInput() kittui.InputFocus {
 		return l.Input()
 	}
 	return kittui.InputNavigation
-}
-
-// settingsPosition is the position text of the header.
-func (m *Model) settingsPosition() string {
-	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		return l.Position()
-	}
-	return ""
 }
 
 // secretDetails are the lines under a secret change: when it applies and, for a key that also stands in .env, the warning.

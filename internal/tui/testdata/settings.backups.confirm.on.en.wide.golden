@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks(Backups)Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Backups on this host are off for all stacks, so a rollback restores only the commit.                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Backups on this host ═══════════════════════════════════════╗                            
+                            ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
                             ║ ⚠ Switch the backups of all stacks on this host on again?    ║                            
                             ║                                                              ║                            
                             ║ A run that changes a stack saves its data first again,       ║                            
                             ║ unless the stack switched its own backups off.               ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [ yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

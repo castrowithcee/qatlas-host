@@ -1,6 +1,7 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
+ Profil senden • Menü • Neu laden • Beenden • Zurück           Aktionen • Hilfe 
   web-host-traefik senden                                                       
                                                                                 
     Ebene  Rolle                                                                
@@ -19,6 +20,5 @@
       - fail2ban                                                                
                                                                                 
     firewall:                                                                   
-      ports:                                                                    
-[ enter Profil senden ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] 
-[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  19/29
+────────────────────────────────────────────────────────────────────────────────
+                                                                           18/29

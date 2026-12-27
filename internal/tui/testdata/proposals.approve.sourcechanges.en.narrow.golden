@@ -1,7 +1,8 @@
-◆ Qatlas Host                         ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted
+◆ Qatlas Host  v1.2.3                         ⠋ Run web-shop 0:42  ● uncommitted
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                             actions • help 
   ⚠ Why proposed: “Our bot changed the version of the demo stack.” Approve      
     proposal p-0030 and DELETE the local changes of these files?                
                                                                                 
@@ -19,6 +20,5 @@
     back.                                                                       
     Only root sees the diff of the files, because it can hold secrets. Open this
     interface as root, or run sudo qhost source diff.                           
-                                                                                
-    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm      
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]           19/20
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/20

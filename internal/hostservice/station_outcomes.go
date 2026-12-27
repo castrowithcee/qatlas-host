@@ -7,6 +7,8 @@ import (
 	"strings"
 	"time"
 
+	kit "github.com/castrowithcee/qatlas-kit/auditlog"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
@@ -100,8 +102,13 @@ func (o *stationOrders) settle(ctx context.Context, out stationrun.Outcome) bool
 	// The action log holds changes, and an order that found nothing to do made none.
 	if !logged && out.Reason != control.OrderReasonNothing {
 		for _, e := range o.entries(out) {
-			if err := o.s.audit.Append(e); err != nil {
-				o.s.log.Warn("cannot write the action log", "error", err.Error())
+			err := o.s.audit.Append(e)
+			if err == nil {
+				continue
+			}
+			o.s.log.Warn("cannot write the action log", "error", err.Error())
+			// With this error the entry is in the log, so another try would write it twice.
+			if _, written := errors.AsType[*kit.RetentionError](err); !written {
 				return false
 			}
 		}

@@ -51,14 +51,14 @@ func TestAClickOnATabSwitchesTheArea(t *testing.T) {
 
 func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 	m, b := newMouseModel(t)
-	x, y := cellOf(t, m, "? help")
+	x, y := cellOf(t, m, "help")
 	clickAt(m, x, y)
 	if !m.helpOpen {
 		t.Fatal("the footer hint did not open the help")
 	}
 	press(m, "esc")
 	m.render()
-	x, y = cellOf(t, m, "a deploy")
+	x, y = cellOf(t, m, "deploy")
 	clickAt(m, x, y)
 	if m.modal == nil {
 		t.Fatal("the footer key did not open the question")
@@ -70,7 +70,7 @@ func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 
 func TestATargetOfAnEarlierFrameDoesNotAct(t *testing.T) {
 	m, _ := newMouseModel(t)
-	x, y := cellOf(t, m, "K check all")
+	x, y := cellOf(t, m, "check all")
 	send(m, "go:runs")
 	clickAt(m, x, y)
 	if m.modal != nil {
@@ -95,14 +95,6 @@ func TestTheMouseMapIsOffWhereTheMouseMustNotAct(t *testing.T) {
 	if m.View().MouseMode != tea.MouseModeCellMotion {
 		t.Error("the preference on does not ask for the mouse")
 	}
-
-	press(m, "/") // the search line captures text
-	m.render()
-	clickAt(m, x, y)
-	if m.area != areaStacks {
-		t.Error("a click acted while text was captured")
-	}
-	press(m, "esc")
 
 	m.Update(tea.WindowSizeMsg{Width: minWidth - 1, Height: minHeight})
 	m.render()
@@ -135,7 +127,7 @@ func TestAClickOnAZoneFocusesIt(t *testing.T) {
 	m.mouseMap = kittui.NewMouseMap([]kittui.Target{
 		{Rect: kittui.Rect{X: 0, Y: 5, Width: 40, Height: 5}, Zone: kittui.ZoneRows},
 		{Rect: kittui.Rect{X: 0, Y: 12, Width: 40, Height: 5}, Zone: kittui.ZoneDetail},
-	}, true)
+	}, true, &m.clicks)
 	m.Update(tea.MouseClickMsg{X: 2, Y: 6, Button: tea.MouseLeft})
 	if m.focus() != kittui.ZoneRows {
 		t.Fatalf("focus = %s", m.focus())
@@ -366,22 +358,17 @@ func TestAStaleRowAndTheWheelOfAnOpenQuestionDoNotAct(t *testing.T) {
 	}
 }
 
-func TestTheHelpInTheWorkAreaKeepsItsCloseKeyClickable(t *testing.T) {
+func TestAClickBesideTheHelpClosesItAndActsOnNothingBeneath(t *testing.T) {
 	m, _ := newMouseModel(t)
-	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: 10}) // too short for the help as an overlay
-	send(m, "?")
-	m.render()
 	x, y := cellOf(t, m, "Runs")
+	send(m, "?")
 	clickAt(m, x, y)
-	if m.area != areaStacks {
-		t.Fatalf("a click on a tab beneath the help changed the area to %s", m.area)
+	if m.area != areaStacks || m.helpOpen {
+		t.Fatalf("area %s, help open %v", m.area, m.helpOpen)
 	}
-	if !m.helpOpen {
-		t.Fatal("a click on a tab beneath the help closed it")
-	}
-	x, y = cellOf(t, m, "esc")
-	clickAt(m, x, y)
+	send(m, "?")
+	clickOn(t, m, "×")
 	if m.helpOpen {
-		t.Fatal("the close key of the help did not close it")
+		t.Fatal("the cross of the help did not close it")
 	}
 }

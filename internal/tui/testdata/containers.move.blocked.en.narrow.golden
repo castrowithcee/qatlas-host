@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ close                                                           actions • help 
   The project legacy-blog cannot be moved into /srv/stacks-example.             
                                                                                 
   Nothing was changed.                                                          
@@ -37,4 +38,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ n/esc/enter close ] [ ? help ] [ k actions ]                        ↑/↓ scroll

@@ -1,6 +1,7 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
+ Umzug starten • Menü • Neu laden • Beenden • Zurück           Aktionen • Hilfe 
   2 Stacks vergleichen: web.example.org nach spare.example.org                  
                                                                                 
   Stacks                                                                        
@@ -19,6 +20,5 @@
     Der Bedarf an Arbeitsspeicher und CPU ist für web unbekannt.                
       Grundlage: keine Lastwerte dieser Stacks auf der Quelle                   
     A rule of a later release.                                                  
-      Grundlage: something new                                                  
-[ enter Umzug starten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] 
-[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  19/25
+────────────────────────────────────────────────────────────────────────────────
+                                                                           18/25

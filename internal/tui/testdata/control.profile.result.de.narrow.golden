@@ -1,6 +1,7 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
+ Menü • Neu laden • Beenden • Zurück                           Aktionen • Hilfe 
   Ergebnis für web-host-traefik                                                 
                                                                                 
   Hosts mit dem Vorschlag: 1 von 3.                                             
@@ -20,5 +21,4 @@
   Nichts wird von selbst wiederholt. Hake beim nächsten Versuch nur die         
   fehlenden Hosts an, denn jeder angehakte Host bekommt einen neuen Vorschlag.  
                                                                                 
-[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]             
-[ k Aktionen ]                                                      ↑/↓ Scrollen
+                                                                                

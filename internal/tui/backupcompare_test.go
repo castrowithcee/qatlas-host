@@ -84,7 +84,7 @@ func TestBackupCompareChoosesOnlyWhatTheAdminMayTurnAndChangesNothing(t *testing
 		t.Fatalf("the form lists a part that cannot be turned or lacks one that can:\n%s", screen)
 	}
 	send(m, "space") // turns the first part, Cron jobs, off
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.set.form != nil || !strings.Contains(flat(m.render()), "[ ] Cron jobs and timers of accounts: take over") {
 		t.Fatalf("the choice did not reach the sheet:\n%s", m.render())
 	}

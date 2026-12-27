@@ -120,7 +120,7 @@ func TestWebhooksAddressChangeAsksWithTheProxyNoteForANonLocalAddress(t *testing
 	m, f := sudoDetailModel(t, i18n.English, b, 160, 30)
 	f.report = `{"set_up":true,"changed":true,"steps":1,"unit":"qhost-hook.service","listen":"0.0.0.0:8481"}`
 	send(m, typeAddress("127.0.0.1:8480", "0.0.0.0:8481")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	args := []string{"hook-service", "setup", "--listen", "0.0.0.0:8481", "--confirm", "--yes", "--output", "json"}
 	if !shows(m.render(), sudoCommand(args)) {
 		t.Fatalf("the question lacks the command:\n%s", m.render())
@@ -135,7 +135,7 @@ func TestWebhooksAddressChangeAsksWithTheProxyNoteForANonLocalAddress(t *testing
 func TestWebhooksAddressChangeForALocalAddressHasNoProxyNote(t *testing.T) {
 	m := newTestModel(t, i18n.English, hookBackend(hookRunning)(), 160, 30)
 	send(m, typeAddress("127.0.0.1:8480", "127.0.0.1:9001")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Let the webhook receiver listen on 127.0.0.1:9001?")
 	if strings.Contains(m.render(), "reverse proxy") {
 		t.Fatalf("a local address names the proxy:\n%s", m.render())
@@ -153,7 +153,7 @@ func TestWebhooksAddressFormRefusesWhatCannotBeUsed(t *testing.T) {
 			b := hookBackend(hookRunning)()
 			m := newTestModel(t, i18n.English, b, 160, 30)
 			send(m, typeAddress("127.0.0.1:8480", tt.addr)...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 			contains(t, m, tt.want)
 			if len(b.actions()) != 0 {
 				t.Fatalf("the service was called: %v", b.actions())
@@ -195,7 +195,7 @@ func TestGoldenSettingsWebhooksAddressForm(t *testing.T) {
 
 func TestGoldenSettingsWebhooksAddressQuestion(t *testing.T) {
 	goldenScreens(t, "settings.hooks.confirm", settingsRows, hookBackend(hookRunning),
-		seq(typeAddress("127.0.0.1:8480", "0.0.0.0:8480"), keys("f2"))...)
+		seq(typeAddress("127.0.0.1:8480", "0.0.0.0:8480"), keys("ctrl+s"))...)
 }
 
 func TestGoldenSudoWebhooksSetupQuestion(t *testing.T) {
@@ -204,7 +204,7 @@ func TestGoldenSudoWebhooksSetupQuestion(t *testing.T) {
 
 func TestGoldenSudoWebhooksAddressQuestion(t *testing.T) {
 	goldenSudoSettings(t, "settings.hooks.confirm.sudo", hookBackend(hookRunning),
-		seq(typeAddress("127.0.0.1:8480", "0.0.0.0:8480"), keys("f2"))...)
+		seq(typeAddress("127.0.0.1:8480", "0.0.0.0:8480"), keys("ctrl+s"))...)
 }
 
 func TestWebhooksPageIsTheFormWithTheFocusOutside(t *testing.T) {
@@ -236,7 +236,7 @@ func TestWebhooksPageWithoutReceiverShowsTheEmptyFormAndSetsUpFromTheFooter(t *t
 	if got := m.set.form.form.Values()["listen"].Text; got != "" {
 		t.Fatalf("the form is not empty: %q", got)
 	}
-	clickOn(t, m, "[ n set up receiver ]")
+	clickOn(t, m, " set up receiver ")
 	contains(t, m, "Set up the webhook receiver on 127.0.0.1:8480?")
 	send(m, "y")
 	if got := b.actions(); !slices.Equal(got, []string{"hooksetup:"}) {
@@ -247,7 +247,7 @@ func TestWebhooksPageWithoutReceiverShowsTheEmptyFormAndSetsUpFromTheFooter(t *t
 func TestWebhooksSetupTakesTheAddressOfTheForm(t *testing.T) {
 	b := hookBackend(HookServiceInfo{})()
 	m := newTestModel(t, i18n.English, b, wideWidth, 30)
-	send(m, seq(toHooks, keys("down"), typed("127.0.0.1:9001"), keys("f2"))...)
+	send(m, seq(toHooks, keys("down"), typed("127.0.0.1:9001"), keys("ctrl+s"))...)
 	contains(t, m, "Set up the webhook receiver on 127.0.0.1:9001?")
 	send(m, "y")
 	if got := b.actions(); !slices.Equal(got, []string{"hooksetup:127.0.0.1:9001"}) {

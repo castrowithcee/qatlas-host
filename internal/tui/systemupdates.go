@@ -116,7 +116,7 @@ func (m *Model) fillUpdates() {
 		items[i] = kittui.ListItem{ID: id, Cells: []string{u.Package, orNone(t, u.Installed), orNone(t, u.Available), status}}
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

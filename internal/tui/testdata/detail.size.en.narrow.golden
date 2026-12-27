@@ -1,10 +1,9 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-╰──────────────────────────────────────────────────────╯
-╭─ Size ───────────────────────────────────────────────╮
+ log • update • back                     actions • help 
 │ Data (data/): 12.0 MiB                               │
 │ Volume db: at least 2.0 GiB                          │
 │ Images (1): 180.0 MiB, layers that images share      │
@@ -20,5 +19,6 @@
 │ failed  10-29 02:00  poll  850ms                     │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
-[ l log ] [ u update ] [ B back to before update ]      
-[ esc back ] [ ? help ] [ k actions ]                   
+╰──────────────────────────────────────────────────────╯
+────────────────────────────────────────────────────────
+                                                   64/83

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ clone a repository • cancel • create empty                                                              actions • help 
   ⚠ Create /srv/empty-example as an empty stack folder, or clone a repository into it?                                  
                                                                                                                         
   Yes makes the changes listed below and sets no remote. Add one later on its row. The other answer asks for the SSH    
@@ -21,4 +22,3 @@
     No permission changes: the service can write already.                                                               
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
                                                                                                                         
-[ y create empty ] [ w clone a repository ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                   ↑/↓ scroll

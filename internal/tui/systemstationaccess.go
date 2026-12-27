@@ -141,7 +141,7 @@ func (m *Model) askStationAccess(engine string) tea.Cmd {
 				if !(sudoRun{out: out}).decode(&v) || v.Engine != engine || v.On != on {
 					m.stationFailed(textStationAccessFailed, out, err)
 				} else {
-					m.result = t.Lookup(textStationAccessDone, kittui.Escape(engine))
+					m.done(t.Lookup(textStationAccessDone, kittui.Escape(engine)))
 				}
 				return m.readStationAccess()
 			})

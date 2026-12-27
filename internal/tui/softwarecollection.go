@@ -231,7 +231,7 @@ func (m *Model) askCollectionOver(c recipe.Collection, choice, plain map[string]
 	if members == nil {
 		var err error
 		if members, err = c.PlanWith(m.sw.found.reg, m.find, choice, plain); err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 	}
@@ -279,7 +279,7 @@ func (m *Model) askCollection(c recipe.Collection, choice, plain map[string]stri
 		}
 		plan, err := m.hostRegistry().Describe(action, stepArgs, nil)
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return false
 		}
 		for _, cmd := range plan.Commands {

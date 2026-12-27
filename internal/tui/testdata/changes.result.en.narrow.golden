@@ -1,14 +1,15 @@
-◆ Qatlas Host            ⠋ Run web-shop 19:00:30  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Run web-shop 19:00:30
   ‹+4 Monitoring Software Network[Deployment]Settings   
   Stacks(Changes)Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ search • log • follow • close           actions • help 
   Commit and roll out       finished: 1 succeeded, 2 not
                                                         
   STACK        RESULT       REASON                      
-  ──────────────────────────────────────────────────────
-  demo-stack   succeeded                                
-> mail-relay   rolled back  the container exited        
-  shop         not started  changed since it was select…
+  ───────────────────────────────────────────────────── 
+  demo-stack   succeeded                               ▐
+> mail-relay   rolled back  the container exited       ▐
+  shop         not started  changed since it was selec…▕
 ╭─ mail-relay ─────────────────────────── rolled back ─╮
 │ /srv/stacks-example                                  │
 │ Commit 222222222222                                  │
@@ -19,6 +20,5 @@
   step   run mail-relay at 222222222222 (commit)        
   result rolled-back                                    
                                                         
-[ L on ]  [ / ]  [ w off ]  [ t off ]     lines 1-2 of 2
-[ enter log ] [ / search ] [ L follow ] [ w wrap lines ]
-[ esc close ] [ q quit ] [ ? help ] [ k actions ]       
+                                                        
+[ following ]  [ search ]                 lines 1-2 of 2

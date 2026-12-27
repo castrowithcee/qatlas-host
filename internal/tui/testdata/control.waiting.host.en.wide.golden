@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ group • way • menu • reload • quit • back                                                               actions • help 
   db.example.org:2222                                                                                                   
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -31,4 +32,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ g group ] [ o way ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                ↑/↓ scroll

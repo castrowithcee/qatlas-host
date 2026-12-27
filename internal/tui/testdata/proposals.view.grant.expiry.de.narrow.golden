@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Ablauf • Menü • Neu laden • Zurück     Aktionen • Hilfe 
   Dauerfreigabe                                                           p-0020
                                                                                 
   von          ana (1001)                                                       
@@ -19,6 +20,5 @@
   Wirkung bei Anwendung jetzt                                                   
     Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                         
     Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                 
-    Backup des Stacks: eingerichtet                                             
-[ y freigeben ] [ x ablehnen ] [ e Ablauf ] [ esc Zurück ] [ m Menü ]           
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  18/21
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/21

@@ -1,20 +1,20 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Gruppe • Weg • Zurück                 Aktionen • Hilfe 
   Schlüsseltausch offen: Ein Host nimmt noch nur einen  
   älteren Schlüssel dieser Leitstelle an. Er wird beim  
   nächsten Kontakt nachgezogen, solange der Zweckbereich
   Leitstelle an ist, oder beim nächsten Tausch des      
   Schlüssels unter Host > Leitstellen.                  
                                                         
-  HOST                 ZUSTAND           SCHLÜSSELTAUSCH
-  ──────────────────────────────────────────────────────
-> web.example.org      erreichbar        offen          
-  db.example.org:2222  nicht erreichba…  -              
-  new.example.org      noch nicht abge…  -              
+  HOST                 ZUSTAND          SCHLÜSSELTAUSCH 
+  ───────────────────────────────────────────────────── 
+> web.example.org      erreichbar       offen           
+  db.example.org:2222  nicht erreichb…  -               
+  new.example.org      noch nicht abg…  -               
+                                                        
                                                         
   Dieser Host stellt jedem Host der Liste alle 5 Minuten
   per SSH nur feste Lesefragen und ändert von sich aus  
   nichts.                                               
-[ g Gruppe ] [ o Weg ] [ enter Details ] [ esc Zurück ] 
-[ ? Hilfe ] [ k Aktionen ]                              

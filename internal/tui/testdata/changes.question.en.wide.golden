@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                             ⠋ Run web-shop 19:00:30  ● uncommitted
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Commit 4 changes one after the other and roll each out?                                                             
                                                                                                                         
   Each entry gets a commit of its own, which is pushed where the folder has a remote. The next one starts when its run  
@@ -19,6 +20,5 @@
     shared/app.env  modified                                                                                            
                                                                                                                         
   Other files  /srv/stacks-example                                                                                      
-    README.md  modified                                                                                                 
-                                                                                                                        
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                       ↑/↓ scroll  19/24
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   17/24

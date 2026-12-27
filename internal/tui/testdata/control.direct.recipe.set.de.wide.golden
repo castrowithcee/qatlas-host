@@ -1,17 +1,18 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                                                             Aktionen • Hilfe 
   Einstellungen eines Rezepts                                                                                           
                                                                                                                         
 Diese Leitstelle weiß nicht, was für caddy auf dem Host gerade eingestellt ist. Die Felder zeigen die Voreinstellungen, 
 und was du speicherst, ersetzt dort jede Einstellung. Es läuft direkt, weil der Host es erlaubt.                        
                                                                                                                         
-                           ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
-> E-Mail für Let's Encrypt ║ _                                                                                         ║
-                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+                           ╔══════════════════════════════════════════════════════════════════════════════════════════╗ 
+> E-Mail für Let's Encrypt ║ _                                                                                        ║ 
+                           ╚══════════════════════════════════════════════════════════════════════════════════════════╝ 
                            An diese Adresse schreibt Let's Encrypt, wenn ein Zertifikat abläuft und nicht erneuert      
-                           wurde. Sie ist kein Geheimnis und steht im Caddyfile des Stacks. Leer lassen, um ohne Adresse
-                           zu registrieren.                                                                             
+                           wurde. Sie ist kein Geheimnis und steht im Caddyfile des Stacks. Leer lassen, um ohne        
+                           Adresse zu registrieren.                                                                     
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -40,5 +41,4 @@ und was du speicherst, ersetzt dort jede Einstellung. Es läuft direkt, weil der
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                           [ Verwerfen ]  [ speichern ] 

@@ -64,7 +64,7 @@ func TestFolderAddClonesAnEmptyFolderAfterTheChoice(t *testing.T) {
 		t.Fatal("no address asked for the clone")
 	}
 	send(m, typed(repoURL)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if !slices.Equal(b.inspectURLs, []string{"", repoURL}) {
 		t.Fatalf("inspections with the addresses %q, want one without and one with %q", b.inspectURLs, repoURL)
 	}
@@ -86,8 +86,8 @@ func TestFolderAddOfAnEmptyFolderChangesNothingWithoutYes(t *testing.T) {
 	for name, keySeq := range map[string][]string{
 		"cancel":        keys("n"),
 		"enter":         keys("enter"),
-		"address form":  seq(keys("w"), typed(repoURL), keys("f2", "n")),
-		"last question": seq(keys("w"), typed(repoURL), keys("f2", "y", "n")),
+		"address form":  seq(keys("w"), typed(repoURL), keys("ctrl+s", "n")),
+		"last question": seq(keys("w"), typed(repoURL), keys("ctrl+s", "y", "n")),
 	} {
 		t.Run(name, func(t *testing.T) {
 			b := emptyBackend()
@@ -135,7 +135,7 @@ func TestFolderAddOfAnEmptyFolderWithoutRootClonesWithTheAddressInspected(t *tes
 	send(m, addKeys(emptyDir)...)
 	send(m, "w")
 	send(m, typed(repoURL)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	inspect := []string{"source", "inspect", "--url", repoURL, "--output", "json", "--", emptyDir}
 	wantCommands(t, m, f, inspectArgs(emptyDir), inspect)
 	showsCommand(t, m, probeArgs(repoURL))
@@ -158,8 +158,8 @@ func TestFolderListShowsAnEmptySourceWithoutStacks(t *testing.T) {
 	send(m, toFolders...)
 	onFolder(t, m, emptyDir)
 	contains(t, m, emptyDir, "local")
-	if m.failure != "" {
-		t.Fatalf("failure %q", m.failure)
+	if toldFailure(m) != "" {
+		t.Fatalf("failure %q", toldFailure(m))
 	}
 }
 

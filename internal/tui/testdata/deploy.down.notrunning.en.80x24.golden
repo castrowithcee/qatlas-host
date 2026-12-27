@@ -2,6 +2,7 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ show findings • menu • reload • quit                            actions • help 
   The deploy service is set up, but it is not running.                          
   O opens the findings of the doctor with the cause and a repair.               
                                                                                 
@@ -21,4 +22,3 @@
                                                                                 
                                                                                 
                                                                                 
-[ O show findings ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ] 

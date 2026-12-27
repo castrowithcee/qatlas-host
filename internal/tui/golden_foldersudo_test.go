@@ -47,13 +47,13 @@ func localReplies(t *testing.T, b *fakeBackend) map[string]string {
 
 func TestGoldenSudoFolderProbe(t *testing.T) {
 	goldenSudoFolder(t, "stacks.sudo.probe", cloneReplies, func(m *Model, _ *fakeRoot) {
-		send(m, seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2"))...)
+		send(m, seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s"))...)
 	})
 }
 
 func TestGoldenSudoFolderClone(t *testing.T) {
 	goldenSudoFolder(t, "stacks.sudo.clone", cloneReplies, func(m *Model, _ *fakeRoot) {
-		send(m, seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "y", "y"))...)
+		send(m, seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("ctrl+s", "y", "y"))...)
 	})
 }
 
@@ -93,7 +93,7 @@ func TestGoldenSudoAdopt(t *testing.T) {
 				if !m.ctList.Select(kittui.ItemID("legacy-blog-db-1")) {
 					t.Fatal("the container of the foreign project is not in the list")
 				}
-				send(m, "n", "f2")
+				send(m, "n", "ctrl+s")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "containers.adopt.sudo."+name+"."+size+".golden", screen+"\n")

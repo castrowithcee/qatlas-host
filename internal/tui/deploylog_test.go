@@ -107,8 +107,8 @@ func TestLogFilterAndSaveWorkOnTheChosenService(t *testing.T) {
 		t.Errorf("the filter does not work on the entries of the chosen instance:\n%s", screen)
 	}
 	send(m, "enter", "A")
-	if !strings.Contains(m.result, "Log saved to") {
-		t.Fatalf("result %q, notice %q: the log was not saved", m.result, m.notice)
+	if !strings.Contains(toldResult(m), "Log saved to") {
+		t.Fatalf("result %q, notice %q: the log was not saved", toldResult(m), toldNotice(m))
 	}
 	files, _ := filepath.Glob(filepath.Join(home, "*", "qhost-actionlog-*"))
 	if len(files) == 0 {
@@ -159,8 +159,8 @@ func TestLogDeployNoteForInstanceThatIsDown(t *testing.T) {
 		b.errs = map[string]error{"deploylog:" + aliceEngine: c.err}
 		send(m, "I", "I")
 		screen := flat(m.render())
-		if !strings.Contains(screen, c.want) || m.failure != "" {
-			t.Errorf("%s: want %q, failure %q:\n%s", name, c.want, m.failure, screen)
+		if !strings.Contains(screen, c.want) || toldFailure(m) != "" {
+			t.Errorf("%s: want %q, failure %q:\n%s", name, c.want, toldFailure(m), screen)
 		}
 		send(m, "I")
 		if !strings.Contains(m.render(), "folder.set-permissions") {

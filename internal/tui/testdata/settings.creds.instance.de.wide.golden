@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ hinzufügen • entfernen • Instanz • Menü • Neu laden • Beenden • Zurück                                Aktionen • Hilfe 
   Instanz: system                                                                                                       
   NAME                GESPEICHERT                                                                                       
   ────────────────────────────────────                                                                                  
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n hinzufügen ] [ d entfernen ] [ I Instanz ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
-[ k Aktionen ]                                                                                                       1/1
+                                                                                                                        

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   demo-stack                                                                                                            
-                                                                                                                        
-  mode      automatic                                                                                                   
-  state     deployed                                                                                                    
-  findings  1 warning       ╔═ End the join ═══════════════════════════════════════════════╗                            
-                            ║ ⚠ End the join of the stack demo-stack to its proxy network? ║                            
-╭─ Image versions ──────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ The running containers of the stack are disconnected from    ║                           │
-│   1.4.2 -> 1.5.0  update a║ the network immediately, and the network is removed. The     ║                           │
-╰───────────────────────────║ service keeps its other networks.                            ║───────────────────────────╯
-╭─ Containers ──────────────║                                                              ║───────────────────────────╮
-│ No containers of this stac║ [ yes, do it ]  [ enter cancel ]                             ║                           │
-╰───────────────────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╯
-╭─ Network ─────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+                            ╔═ End the join ═══════════════════════════════════════════ × ═╗                            
+  mode      automatic       ║ ⚠ End the join of the stack demo-stack to its proxy network? ║                            
+  state     deployed        ║                                                              ║                            
+  findings  1 warning       ║ The running containers of the stack are disconnected from    ║                            
+                            ║ the network immediately, and the network is removed. The     ║                            
+╭─ Image versions ──────────║ service keeps its other networks.                            ║───────────────────────────╮
+│ APP_VERSION  example/app  ║                                                              ║                           │
+│   1.4.2 -> 1.5.0  update a║                                   > cancel <  [!yes, do it ] ║                           │
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ No containers of this stack. Deploying it creates them.                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Network ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ qhost-proxy-demo-stack  Qatlas Host file                                                                             │
 │ Services: app                                                                                                        │
-│ File: /var/lib/qhost/join/demo-stack.yaml                                                                            │
-│ To keep the join in the compose file instead, merge these lines into it:                                             │
-[ ? help ] [ k actions ]                                                                                           18/76
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   16/76

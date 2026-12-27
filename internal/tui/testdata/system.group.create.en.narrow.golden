@@ -1,14 +1,15 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   New group                                                                     
                                                                                 
 The system gives the group a regular group number.                              
                                                                                 
-       ╔═══════════════════════════════════════════════════════════════════════╗
-> Name ║ crew_                                                                 ║
-       ╚═══════════════════════════════════════════════════════════════════════╝
+       ╔══════════════════════════════════════════════════════════════════════╗ 
+> Name ║ crew_                                                                ║ 
+       ╚══════════════════════════════════════════════════════════════════════╝ 
        Lower-case letters, digits, _ and -, at most 32.                         
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@ The system gives the group a regular group number.
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+                                                          [ discard ]  [ save ] 

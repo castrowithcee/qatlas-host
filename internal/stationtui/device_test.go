@@ -62,7 +62,7 @@ func newStation(t *testing.T) person {
 	u := person{t, start(t, english, testConfig(t, english, filepath.Join(t.TempDir(), "control"), nil))}
 	u.p.Press("enter")
 	paste(u.p, passphrase, passphrase)
-	u.p.Press("f2", "y")
+	u.p.Press("ctrl+s", "y")
 	u.sees("No host is coupled", "add device")
 	return u
 }
@@ -103,10 +103,10 @@ func (u person) step(name string) {
 	}
 	for range 2 {
 		if string(form.Values()["step"].Choice) != name {
-			u.p.Press("right")
+			u.p.Press("enter", "down", "enter")
 		}
 	}
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 }
 
 // TestAddDevice brings a second control station to a host with real SSH and two real vaults.
@@ -117,12 +117,12 @@ func TestAddDevice(t *testing.T) {
 
 	device.step("name")
 	paste(device.p, "Lap Top")
-	device.p.Press("f2")
+	device.p.Press("ctrl+s")
 	device.reads("starts with a letter or digit")
 	device.p.Press("esc")
 	device.step("name")
 	paste(device.p, "laptop")
-	device.p.Press("f2", "y")
+	device.p.Press("ctrl+s", "y")
 	device.reads("This device is laptop", devicetext.RequestPrefix, "SHA256:")
 	request := device.copies()
 	req, err := devicetext.DecodeRequest(request)
@@ -143,7 +143,7 @@ func TestAddDevice(t *testing.T) {
 	old.p.Press("esc")
 	old.step("propose")
 	paste(old.p, request)
-	old.p.Press("f2", "right", "right", "f2")
+	old.p.Press("ctrl+s", "enter", "down", "down", "enter", "ctrl+s")
 	old.reads("No host gets a proposal now", "applied: "+host.Address)
 	if host.DeviceRequests() != 1 {
 		t.Fatalf("%d proposals were sent", host.DeviceRequests())
@@ -155,14 +155,14 @@ func (u person) proposesDevice(host *pairclienttest.Invited, request, fingerprin
 	u.Helper()
 	u.step("propose")
 	paste(u.p, "no text")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.reads("This text cannot be used")
 	paste(u.p, devicetext.Wrap(request))
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.reads("laptop", fingerprint[:30], "please choose") // the key wraps
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.reads("Choose the role the device gets")
-	u.p.Press("right", "right", "f2")
+	u.p.Press("enter", "down", "down", "enter", "ctrl+s")
 	u.reads("Propose the device laptop with the role propose? Hosts that get the proposal: 1.", "gets the proposal: "+host.Address)
 	u.misses("sudo", "qhost control")
 	if host.DeviceRequests() != 0 {
@@ -178,7 +178,7 @@ func (u person) takesList(host *pairclienttest.Invited, list string) {
 	u.Helper()
 	u.step("list")
 	paste(u.p, list)
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.reads("Take over the hosts of this list? New ones: 1.", "new: "+host.Address)
 	u.p.Press("y")
 	u.reads("The list is taken over", "open: "+host.Address, "Next step")

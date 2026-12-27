@@ -26,10 +26,10 @@ func (m *Model) applyHostChannel(msg hostProposalMsg) tea.Cmd {
 	r, t := *msg.channel, m.text
 	switch {
 	case r.err != nil:
-		m.failure = t.Lookup(kittui.TextError, m.hostProposalError(r.err, textHostPropFailed))
+		m.fail(m.hostProposalError(r.err, textHostPropFailed))
 		return nil
 	case r.bad || r.kind == nil:
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPropContentBad))
+		m.fail(t.Lookup(textPropContentBad))
 		return nil
 	}
 	eff, info := r.kind, r.res.ProposalInfo

@@ -191,7 +191,7 @@ func openInterface(c *cobra.Command) error {
 func interfaceOptions(backend tui.Backend, in, out *os.File) (tui.Options, error) {
 	hostChannel := tui.NewHostChannel(hostEndpoint())
 	opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-		HostLog: hostChannel, HostStations: hostChannel, StationGrants: stationgate.System(), HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostProfiles: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1", RestorePending: restorePending}
+		HostLog: hostChannel, HostStations: hostChannel, StationGrants: stationgate.System(), HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostProfiles: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: noReleaseCheck(), RestorePending: restorePending}
 	if hostEnv.euid() == 0 {
 		opts.ProfileRoot = profileAsRoot{}
 	}

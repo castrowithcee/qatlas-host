@@ -92,7 +92,8 @@ func contains(t *testing.T, m *Model, want ...string) {
 	t.Helper()
 	screen := m.render()
 	for _, w := range want {
-		if !strings.Contains(screen, w) {
+		// A window and a toast wrap their text.
+		if !strings.Contains(screen, w) && !strings.Contains(shown(m), w) {
 			t.Fatalf("the screen lacks %q:\n%s", w, screen)
 		}
 	}
@@ -150,11 +151,11 @@ func TestDeployKeyIsGeneratedFromTheFormAndShown(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
 	contains(t, m, "No deploy key yet")
-	send(m, "e", "right", "esc", "y")
+	send(m, "e", "pick:next", "esc", "y")
 	if m.set.form == nil || m.set.form.form.Changed() || len(b.actions()) != 0 {
 		t.Fatalf("a discarded form acted: %v", b.actions())
 	}
-	send(m, "e", "right", "f2", "y")
+	send(m, "e", "pick:next", "ctrl+s", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + stackDir}) {
 		t.Fatalf("calls = %v", got)
 	}
@@ -207,7 +208,7 @@ func TestCredentialIsSetWithADerivedNameAndNeverShown(t *testing.T) {
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	contains(t, m, strings.Repeat("•", 24))
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	contains(t, m, "registry.registry.example.test-5000")
 	if len(b.credSets) != 0 {
 		t.Fatal("stored before the confirmation")
@@ -224,11 +225,11 @@ func TestGitHubTokenCredentialTakesOnlyTheToken(t *testing.T) {
 	m := newSettingsModel(t, b)
 	hidden := []string{hiddenA}
 	send(m, toCreds...)
-	send(m, "n", "right")
+	send(m, "n", "pick:next")
 	// The registry fields stay empty and are not asked for.
 	sendHidden(t, m, hidden, "down", "down", "down")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	contains(t, m, "github.com")
 	sendHidden(t, m, hidden, "y")
 	if len(b.credSets) != 1 || b.credSets[0] != (control.CredentialSetArgs{Name: "github.com", Value: hiddenA}) {
@@ -240,7 +241,7 @@ func TestCredentialFormRefusesWhatCannotBeStored(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toCreds...)
-	send(m, "n", "f2")
+	send(m, "n", "ctrl+s")
 	contains(t, m, "no registry host", "user is required", "4 to 8192")
 	send(m, "esc", "n", "down")
 	send(m, typed("reg.example.test")...)
@@ -248,7 +249,7 @@ func TestCredentialFormRefusesWhatCannotBeStored(t *testing.T) {
 	send(m, typed("al:ice")...)
 	send(m, "down")
 	send(m, typed(hiddenA)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "holds no colon")
 	if m.modal != nil || len(b.credSets) != 0 {
 		t.Fatal("a refused form went on")
@@ -288,12 +289,12 @@ func TestWebhookChannelIsAddedWithMaskedSecrets(t *testing.T) {
 	send(m, "n")
 	sendHidden(t, m, hidden, typed("deploy-hook")...)
 	// The type is a webhook, and the first event is ticked.
-	sendHidden(t, m, hidden, "down", "down", "space", "f2")
+	sendHidden(t, m, hidden, "down", "down", "space", "ctrl+s")
 	contains(t, m, "Webhook URL", "Signing key")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenB)...)
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	contains(t, m, "deploy-hook")
 	if len(b.adds) != 0 {
 		t.Fatal("added before the confirmation")
@@ -318,12 +319,12 @@ func TestSMTPChannelTakesItsSettings(t *testing.T) {
 	send(m, toNotify...)
 	send(m, "n")
 	send(m, typed("alerts")...)
-	send(m, "down", "right", "right", "right", "f2")
+	send(m, "down", "pick:next", "pick:next", "pick:next", "ctrl+s")
 	contains(t, m, "SMTP host", "Password")
 	send(m, typed("mail.example.test")...)
 	send(m, "down")
 	send(m, typed("2525")...)
-	send(m, "down", "right", "down") // tls
+	send(m, "down", "pick:next", "down") // tls
 	send(m, typed("qd")...)
 	send(m, "down")
 	send(m, typed(hiddenA)...)
@@ -331,7 +332,7 @@ func TestSMTPChannelTakesItsSettings(t *testing.T) {
 	send(m, typed("qhost@example.test")...)
 	send(m, "down")
 	send(m, typed("ops@example.test, dev@example.test")...)
-	sendHidden(t, m, hidden, "f2", "y")
+	sendHidden(t, m, hidden, "ctrl+s", "y")
 	if len(b.adds) != 1 {
 		t.Fatalf("adds = %+v", b.adds)
 	}
@@ -348,14 +349,14 @@ func TestChannelFormsRefuseWhatTheServiceWouldRefuse(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toNotify...)
-	send(m, "n", "f2")
+	send(m, "n", "ctrl+s")
 	contains(t, m, "1 to 32 characters")
 	send(m, typed("Bad Name")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "1 to 32 characters")
 	send(m, "esc", "y", "n")
 	send(m, typed("hook")...)
-	send(m, "down", "right", "f2", "f2") // slack without a URL
+	send(m, "down", "pick:next", "ctrl+s", "ctrl+s") // slack without a URL
 	contains(t, m, "4 to 8192")
 	if m.modal != nil || len(b.adds) != 0 {
 		t.Fatal("a refused channel went on")
@@ -363,11 +364,11 @@ func TestChannelFormsRefuseWhatTheServiceWouldRefuse(t *testing.T) {
 	// A password without a user is refused for smtp.
 	send(m, "esc", "y", "n")
 	send(m, typed("mail")...)
-	send(m, "down", "right", "right", "right", "f2")
+	send(m, "down", "pick:next", "pick:next", "pick:next", "ctrl+s")
 	send(m, typed("mail.example.test")...)
 	send(m, "down", "down", "down", "down")
 	send(m, typed(hiddenA)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "password needs a user")
 	noLeak(t, m.render(), hiddenA)
 }
@@ -403,7 +404,7 @@ func TestServiceFailuresOfSettingsAreShownWithoutAValue(t *testing.T) {
 	send(m, typed("alice")...)
 	send(m, "down")
 	send(m, typed(hiddenA)...)
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	contains(t, m, "the credential store refused the write")
 	if m.set.form == nil {
 		t.Fatal("the form was dropped by a failed write")
@@ -433,7 +434,7 @@ func TestWritesRefuseAKeyWhileOneIsUnderWay(t *testing.T) {
 	send(m, toFolders...)
 	send(m, "n")
 	send(m, typed(stackDir)...)
-	cmd := press(m, "f2")
+	cmd := press(m, "ctrl+s")
 	if !m.set.busy {
 		t.Fatal("no write under way")
 	}
@@ -543,7 +544,7 @@ func TestScheduleDaysInUILanguage(t *testing.T) {
 			send(m, "backspace")
 		}
 		send(m, typed("mon")...)
-		send(m, "f2")
+		send(m, "ctrl+s")
 		contains(t, m, c.want)
 	}
 }

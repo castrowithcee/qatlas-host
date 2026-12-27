@@ -72,9 +72,9 @@ func TestBackupsStandBetweenSecurityAndNetwork(t *testing.T) {
 
 func TestBackupTargetListShowsNoSecretAndOffersTheActions(t *testing.T) {
 	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
-	screen := flat(m.render())
+	screen := shown(m)
 	for _, want := range []string{"disk folder restic /mnt/backup/restic none", "offsite SFTP restic sftp:u100@192.0.2.10:restic password",
-		"t check", "s show key", "d remove"} {
+		"check", "show key", "remove"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the list lacks %q:\n%s", want, screen)
 		}
@@ -87,18 +87,18 @@ func TestBackupTargetSetupShowsTheKeyOnceAndNeedsItsLastGroup(t *testing.T) {
 		t.Fatal(err)
 	}
 	m, f := backupModel(t, i18n.English, wideWidth, 40, backuptarget.NewState(), key)
-	send(m, seq(keys("n"), typed("usb"), keys("f2"), typed("/mnt/usb/restic"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("usb"), keys("ctrl+s"), typed("/mnt/usb/restic"), keys("ctrl+s"))...)
 	if screen := m.render(); !strings.Contains(screen, key) || !strings.Contains(flat(screen), "Save this key now") {
 		t.Fatalf("the key form does not show the key:\n%s", screen)
 	}
-	send(m, seq(typed("zzzz"), keys("f2"))...)
+	send(m, seq(typed("zzzz"), keys("ctrl+s"))...)
 	if m.modal != nil || !strings.Contains(flat(m.render()), "This is not the last group of the key") {
 		t.Fatalf("a wrong group went on:\n%s", m.render())
 	}
 	for range 4 {
 		send(m, "backspace")
 	}
-	send(m, seq(typed(backuptarget.ConfirmPart(key)), keys("f2"))...)
+	send(m, seq(typed(backuptarget.ConfirmPart(key)), keys("ctrl+s"))...)
 	if m.modal == nil || m.set.form != nil {
 		t.Fatalf("no question, or the key form stays open:\n%s", m.render())
 	}
@@ -136,7 +136,7 @@ func checkBackupAddRun(t *testing.T, m *Model, f *fakeRoot, key string) {
 func TestBackupTargetKeyGoesWithItsForm(t *testing.T) {
 	key := placeholderBackupKey
 	m, f := backupModel(t, i18n.English, wideWidth, 40, backuptarget.NewState(), key)
-	send(m, seq(keys("n"), typed("usb"), keys("f2"), typed("/mnt/usb/restic"), keys("f2"), keys("esc"))...)
+	send(m, seq(keys("n"), typed("usb"), keys("ctrl+s"), typed("/mnt/usb/restic"), keys("ctrl+s"), keys("esc"))...)
 	if m.set.form != nil || m.modal != nil || strings.Contains(m.render(), key) || len(f.reqs) != 0 {
 		t.Fatalf("the key outlived its form, or something ran:\n%s", m.render())
 	}
@@ -152,8 +152,8 @@ func TestBackupTargetWithBorgCarriesItsToolAndShowsItInTheList(t *testing.T) {
 	if screen := flat(m.render()); !strings.Contains(screen, "vault folder borg /mnt/backup/borg none") {
 		t.Fatalf("the list lacks the borg target:\n%s", screen)
 	}
-	send(m, seq(keys("n"), typed("usb"), keys("down", "down", "right", "f2"), typed("/mnt/usb/restic"), keys("f2"))...)
-	send(m, seq(typed(backuptarget.ConfirmPart(placeholderBackupKey)), keys("f2"))...)
+	send(m, seq(keys("n"), typed("usb"), keys("down", "down", "pick:next", "ctrl+s"), typed("/mnt/usb/restic"), keys("ctrl+s"))...)
+	send(m, seq(typed(backuptarget.ConfirmPart(placeholderBackupKey)), keys("ctrl+s"))...)
 	send(m, "y")
 	want := []string{"usb", "local", "path=/mnt/usb/restic", "tool=borg"}
 	if len(f.bgs) != 1 || !slices.Equal(f.bgs[0].Args[len(f.bgs[0].Args)-len(want):], want) {
@@ -163,7 +163,7 @@ func TestBackupTargetWithBorgCarriesItsToolAndShowsItInTheList(t *testing.T) {
 
 func TestBackupTargetRefusesBorgForS3AndRESTServers(t *testing.T) {
 	m, f := backupModel(t, i18n.English, wideWidth, 40, backuptarget.NewState(), placeholderBackupKey)
-	send(m, seq(keys("n"), typed("cloud"), keys("down", "right", "right", "right", "down", "right", "f2"))...)
+	send(m, seq(keys("n"), typed("cloud"), keys("down", "pick:next", "pick:next", "pick:next", "down", "pick:next", "ctrl+s"))...)
 	if m.set.form == nil || m.set.form.kind != formBackupTarget || !strings.Contains(flat(m.render()), "borg cannot keep a repository") || len(f.reqs) != 0 {
 		t.Fatalf("borg on S3 was not refused:\n%s", m.render())
 	}
@@ -172,11 +172,11 @@ func TestBackupTargetRefusesBorgForS3AndRESTServers(t *testing.T) {
 func TestBackupTargetSFTPPasswordStaysMasked(t *testing.T) {
 	password := randomSecret(t)
 	m, f := backupModel(t, i18n.English, wideWidth, 40, backuptarget.NewState(), placeholderBackupKey)
-	send(m, seq(keys("n"), typed("box"), keys("down", "right", "right", "f2"), typed("192.0.2.10"), keys("down", "down"),
+	send(m, seq(keys("n"), typed("box"), keys("down", "pick:next", "pick:next", "ctrl+s"), typed("192.0.2.10"), keys("down", "down"),
 		typed("u100"), keys("down"), typed("restic"), keys("down"), typed(password))...)
 	noLeak(t, m.render(), password)
-	send(m, "f2")
-	send(m, seq(typed(backuptarget.ConfirmPart(placeholderBackupKey)), keys("f2"))...)
+	send(m, "ctrl+s")
+	send(m, seq(typed(backuptarget.ConfirmPart(placeholderBackupKey)), keys("ctrl+s"))...)
 	noLeak(t, m.render(), password)
 	send(m, "y")
 	if len(f.stdins) != 1 {
@@ -194,11 +194,11 @@ func TestBackupTargetSFTPPasswordStaysMasked(t *testing.T) {
 
 func TestBackupTargetAccessFormRefusesWhatTheActionWould(t *testing.T) {
 	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
-	send(m, seq(keys("n"), typed("disk"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("disk"), keys("ctrl+s"))...)
 	if !strings.Contains(flat(m.render()), "There is a target with this name already.") {
 		t.Fatalf("a taken name went on:\n%s", m.render())
 	}
-	send(m, seq(keys("backspace", "backspace", "backspace", "backspace"), typed("rel"), keys("f2"), typed("relative/path"), keys("f2"))...)
+	send(m, seq(keys("backspace", "backspace", "backspace", "backspace"), typed("rel"), keys("ctrl+s"), typed("relative/path"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.set.form == nil || m.set.form.kind != formBackupAccess || !strings.Contains(screen, "clean absolute folder") {
 		t.Fatalf("a relative folder went on:\n%s", screen)
 	}
@@ -216,7 +216,7 @@ func TestBackupTargetShowKeyRunsThroughSudoAndForgetsTheKey(t *testing.T) {
 	if !slices.Equal(f.lastArgs(t), []string{"target", "show-key", "--confirm", "--output", "json", "--", "disk"}) {
 		t.Fatalf("arguments %q", f.lastArgs(t))
 	}
-	if screen := m.render(); !strings.Contains(screen, key) || strings.Contains(m.failure+m.notice+m.result, key) {
+	if screen := m.render(); !strings.Contains(screen, key) || strings.Contains(toldFailure(m)+toldNotice(m)+toldResult(m), key) {
 		t.Fatalf("the key is not shown, or it reached a message line:\n%s", screen)
 	}
 	send(m, "esc")
@@ -285,7 +285,7 @@ func TestGoldenBackupTargetKeyForm(t *testing.T) {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m, _ := backupModel(t, lang, dim[0], dim[1], backuptarget.NewState(), placeholderBackupKey)
-				send(m, seq(keys("n"), typed("usb"), keys("f2"), typed("/mnt/usb/restic"), keys("f2"))...)
+				send(m, seq(keys("n"), typed("usb"), keys("ctrl+s"), typed("/mnt/usb/restic"), keys("ctrl+s"))...)
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "backups.key."+name+"."+size+".golden", screen+"\n")

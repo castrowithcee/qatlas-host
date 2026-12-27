@@ -32,20 +32,20 @@ func TestAdoptTakesOverAFoundBackupWithTheKeyOnStandardInputOnly(t *testing.T) {
 	f.report = appliedReport(hostchange.ActionBackupAdopt)
 	send(m, "W")
 	if m.set.form == nil || m.set.form.kind != formBackupAdopt {
-		t.Fatalf("no form: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no form: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
-	send(m, seq(keys("down"), typed("old"), keys("f2"))...)
+	send(m, seq(keys("down"), typed("old"), keys("ctrl+s"))...)
 	if m.set.form == nil || m.set.form.kind != formBackupAccess {
 		t.Fatalf("no access form:\n%s", m.render())
 	}
-	send(m, seq(typed("/srv/repo"), keys("f2"))...)
+	send(m, seq(typed("/srv/repo"), keys("ctrl+s"))...)
 	if m.set.form == nil || m.set.form.kind != formBackupAdoptKey {
 		t.Fatalf("no key form:\n%s", m.render())
 	}
-	send(m, seq(typed(key), keys("f2"))...)
+	send(m, seq(typed(key), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	if m.modal == nil || !strings.Contains(screen, "Take over the backup aa0123456789") || !strings.Contains(screen, "starts it again") {
-		t.Fatalf("no question: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no question: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
 	noLeak(t, m.render(), key)
 	send(m, "y")
@@ -66,19 +66,19 @@ func TestAdoptGivesBorgItsToolAndRefusesItOnS3AndASwitchedOnBackup(t *testing.T)
 	key := randomSecret(t)
 	m, f := adoptModel(t, i18n.English, control.HostBackupResult{})
 	f.report = appliedReport(hostchange.ActionBackupAdopt)
-	send(m, "W", "right", "down")
-	send(m, seq(typed("old"), keys("down", "right", "right", "right", "f2"))...)
+	send(m, "W", "pick:next", "down")
+	send(m, seq(typed("old"), keys("down", "pick:next", "pick:next", "pick:next", "ctrl+s"))...)
 	if m.set.form == nil || m.set.form.kind != formBackupAdopt || !strings.Contains(flat(m.render()), "taken over by a folder on this host or an SSH server") {
 		t.Fatalf("borg went on to S3:\n%s", m.render())
 	}
-	send(m, seq(keys("left", "left", "left", "f2"), typed("/srv/borg"), keys("f2"), typed(key), keys("f2"))...)
+	send(m, seq(keys("pick:prev", "pick:prev", "pick:prev", "ctrl+s"), typed("/srv/borg"), keys("ctrl+s"), typed(key), keys("ctrl+s"))...)
 	send(m, "y")
 	if len(f.bgs) != 1 || !slices.Contains(f.bgs[0].Args, "tool=borg") || !slices.Contains(f.bgs[0].Args, "bb0123456789") {
 		t.Fatalf("runs %+v:\n%s", f.bgs, m.render())
 	}
 	m, _ = adoptModel(t, i18n.English, regularOn())
 	send(m, "W")
-	if m.set.form != nil || !strings.Contains(m.notice, "Switch it off first") {
-		t.Fatalf("form while on: %q", m.notice)
+	if m.set.form != nil || !strings.Contains(toldNotice(m), "Switch it off first") {
+		t.Fatalf("form while on: %q", toldNotice(m))
 	}
 }

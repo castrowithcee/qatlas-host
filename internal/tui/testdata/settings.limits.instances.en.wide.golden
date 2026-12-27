@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
 > Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups(Limits)      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ instance • previous page • next page • menu • reload • quit • back                                      actions • help 
   Instance: system                                                                                                      
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ This version of the deploy service has no limits to set.                                                             │
@@ -26,5 +27,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ I instance ] [ ← previous page ] [ → next page ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]           
-[ k actions ]                                                                                                           
+                                                                                                                        

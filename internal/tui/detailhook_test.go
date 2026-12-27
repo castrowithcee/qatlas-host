@@ -108,11 +108,11 @@ func modelHolds(m *Model, needle string) bool {
 
 func TestHoldsFindsAStringInAnUnexportedFieldOfTheModel(t *testing.T) {
 	m := newTestModel(t, i18n.English, settingsBackend(), wideWidth, 24)
-	m.failure = "x " + hookSecret + " y"
+	m.fail("x " + hookSecret + " y")
 	if !modelHolds(m, hookSecret) {
 		t.Fatal("the search does not see a string held by the model")
 	}
-	m.failure = ""
+	m.msgs.Drop()
 	if modelHolds(m, hookSecret) {
 		t.Fatal("the search finds a string that is not held")
 	}
@@ -169,8 +169,8 @@ func TestHookAddWithoutReceiverOnlyWarns(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, hookRows)
 	send(m, toDetail...)
 	send(m, "h")
-	if m.modal != nil || len(b.actions()) != 0 || m.notice == "" {
-		t.Fatalf("modal %v actions %v notice %q", m.modal != nil, b.actions(), m.notice)
+	if m.modal != nil || len(b.actions()) != 0 || toldNotice(m) == "" {
+		t.Fatalf("modal %v actions %v notice %q", m.modal != nil, b.actions(), toldNotice(m))
 	}
 }
 
@@ -256,8 +256,8 @@ func TestHookAddThroughSudoWithoutAnAnswerFailsWithoutADialog(t *testing.T) {
 	f.report = `{"removed":true}`
 	send(m, toDetail...)
 	send(m, "h", "y")
-	if m.modal != nil || m.failure == "" {
-		t.Fatalf("modal %v failure %q", m.modal != nil, m.failure)
+	if m.modal != nil || toldFailure(m) == "" {
+		t.Fatalf("modal %v failure %q", m.modal != nil, toldFailure(m))
 	}
 }
 
@@ -268,8 +268,8 @@ func TestHookAddFailureShowsNoSecret(t *testing.T) {
 	m.euid = func() int { return 0 }
 	send(m, toDetail...)
 	send(m, "h", "y")
-	if m.failure == "" || modelHolds(m, "FAKE-SECRET") {
-		t.Fatalf("failure %q", m.failure)
+	if toldFailure(m) == "" || modelHolds(m, "FAKE-SECRET") {
+		t.Fatalf("failure %q", toldFailure(m))
 	}
 }
 
@@ -319,7 +319,7 @@ func TestHookRemoveWithoutHooksOnlyWarns(t *testing.T) {
 	m := newTestModel(t, i18n.English, hookStackFor(hookRunning, nil, "webhook")(), wideWidth, hookRows)
 	send(m, toDetail...)
 	send(m, "j")
-	if m.pick != nil || m.modal != nil || m.notice == "" {
+	if m.pick != nil || m.modal != nil || toldNotice(m) == "" {
 		t.Fatal("a choice or question opened without a hook")
 	}
 }

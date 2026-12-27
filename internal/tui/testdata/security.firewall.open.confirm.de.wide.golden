@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Firewall: ufw                                                                                                        │
 │ Wer sie führt: Qatlas Host kann sie führen                                                                           │
@@ -11,20 +12,17 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
 │ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
-│ 8443/tcp  0.0.0.0         Host: demo-web (www)  durchgelassen  Grund: web server of the demo shop                    │
-│ 5432/tcp  192.0.2.10      Host: postgres (postgres)  gesperrt                                                        │
-│ 9090/tcp  any             ╔═ Host ändern ════════════════════════════════════════════════╗o cache, not running yet   │
-╰───────────────────────────║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║───────────────────────────╯
-                            ║   Grund: demo blog                                           ║                            
-                            ║                                                              ║                            
+│ 8443/tcp  0.0.0.0         ╔═ Host ändern ════════════════════════════════════════════ × ═╗mo shop                    │
+│ 5432/tcp  192.0.2.10      ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                           │
+│ 9090/tcp  any             ║   Grund: demo blog                                           ║o cache, not running yet   │
+╰───────────────────────────║                                                              ║───────────────────────────╯
                             ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                             ║ machen.                                                      ║                            
                             ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            
                             ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
                             ║   < <content>                                                ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

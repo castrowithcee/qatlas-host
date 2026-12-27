@@ -1,19 +1,17 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+6 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
+                                         actions • help 
   This instance sends through its own channels below,   
   not through those of the host.                        
   NAME      TYPE     EVENTS              TARGET         
-  ──────────────────────────────────────────────────────
-  ops-hook  webhook  failed,rolled-back  -              
-> ╔═ Notifications ══════════════════════════════════╗t…
+  ╔═ Notifications ══════════════════════════════ × ═╗─ 
   ║ ⚠ Remove the channel ops-mail?                   ║  
-  ║                                                  ║  
+> ║                                                  ║… 
   ║ The channel and its stored secrets are deleted.  ║  
   ║                                                  ║  
-  ║ [ yes, do it ]  [ enter cancel ]                 ║  
-  ║ y yes, do it  n/esc/enter cancel                 ║  
+  ║                       > cancel <  [!yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
@@ -21,4 +19,6 @@
                                                         
                                                         
                                                         
-[ ? help ] [ k actions ]                             2/2
+                                                        
+                                                        
+                                                        

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Umschalten • verwerfen                                        Aktionen • Hilfe 
   Backup eines Stacks                                                           
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-  …                                                                             
-                           ╔═══════════════════════════════════════════════════╗
-> Volumes                  ║ >[x] app-data  [x] old-volume (!)  [ ] db-data    ║
-                           ╚═══════════════════════════════════════════════════╝
-                           (!) ist gespeichert, steht aber nicht in den Compose-
-                           Dateien. Leertaste hakt ab                           
-                           [!] der Dienst hat die Anfrage abgelehnt: stack      
-                           settings: backup.volumes[1]: "old volume" is not a   
-                           volume name - Korrigiere das Feld.                   
-  …                                                                             
+                            ╔═════════════════════════════════════════════════╗▕
+ > Volumes                  ║ >[x] app-data  [x] old-volume (!)  [ ] db-data  ║▕
+                            ╚═════════════════════════════════════════════════╝▐
+                            (!) ist gespeichert, steht aber nicht in den       ▐
+                            Compose-Dateien. Leertaste hakt ab                 ▐
+                            [!] der Dienst hat die Anfrage abgelehnt: stack    ▐
+                            settings: backup.volumes[1]: "old volume" is not a ▐
+                            volume name: Korrigiere das Feld.                  ▕
+                            ╭─────────────────────────────────────────────────╮▕
+   Befehl                   │ pg_dump, --clean                                │▕
+                            ╰─────────────────────────────────────────────────╯▕
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]             
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]

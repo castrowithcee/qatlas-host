@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   Update rules   Backup   ▸Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
-  Compose files of a stack                                                      
-                                                                                
-  Compose files of the stack demo-stack. Update rules, backup and check stay as 
-  they a╔═ Compose files of a stack ═══════════════════════════════════╗        
+                                                                 actions • help 
+  Compos╔═ Compose files of a stack ═══════════════════════════════ × ═╗        
         ║ ⚠ Save the compose files of the stack demo-stack?            ║        
-        ║                                                              ║═══════╗
-> Files ║ A commit with the new settings is created in the stack       ║       ║
-        ║ repository and pushed to its remote. The files act on the    ║═══════╝
-        ║ next deployment.                                             ║es      
-        ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║        
-        ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║        
-        ║                                                              ║        
-        ║ [ yes, do it ]  [ enter cancel ]                             ║        
-        ║ y yes, do it  n/esc/enter cancel                             ║        
+  Compos║                                                              ║stay as 
+  they a║ A commit with the new settings is created in the stack       ║        
+        ║ repository and pushed to its remote. The files act on the    ║        
+        ║ next deployment.                                             ║══════╗ 
+●> Files║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║      ║ 
+        ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║      ║ 
+        ║                                                              ║══════╝ 
+        ║                                   > cancel <  [ yes, do it ] ║les     
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                          [ discard ]  [ save ] 

@@ -35,7 +35,7 @@ func keyTable(host bool) []kittui.Action {
 		}
 	}
 	add(nil, tuiparts.Std(kittui.ActionLock, kittui.TextKeyLock), tuiparts.Std(kittui.ActionMenu, kittui.TextKeyMenu),
-		tuiparts.Std(kittui.ActionSave, tuiparts.TextKeySave),
+		tuiparts.Std(kittui.ActionSave, tuiparts.TextKeySave), tuiparts.Std(kittui.ActionUpdate, textKeyUpdate),
 		tuiparts.Act(tuiparts.ActNext, kittui.LevelMove, tuiparts.TextKeyNext, "tab"),
 		tuiparts.Act(tuiparts.ActPrev, kittui.LevelMove, tuiparts.TextKeyPrev, "shift+tab"),
 		tuiparts.Act(tuiparts.ActToggle, kittui.LevelMove, tuiparts.TextKeyTick, "space"),

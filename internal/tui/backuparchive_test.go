@@ -58,9 +58,9 @@ func TestRegularBackupExportAsksWithTheFileAndSaysWhatTheArchiveHolds(t *testing
 	f.report = appliedReport(hostchange.ActionBackupExport)
 	send(m, "X")
 	if m.set.form == nil || m.set.form.kind != formBackupExport || !strings.Contains(flat(m.render()), "0600") {
-		t.Fatalf("no form or no word on the mode: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no form or no word on the mode: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
-	send(m, seq(typed("/srv/out.zip"), keys("f2"))...)
+	send(m, seq(typed("/srv/out.zip"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Export all of it of the snapshot a1b2c3d4", "/srv/out.zip", "secrets of the host", "scp"} {
 		if m.modal == nil || !strings.Contains(screen, want) {
@@ -74,7 +74,7 @@ func TestRegularBackupExportAsksWithTheFileAndSaysWhatTheArchiveHolds(t *testing
 	}
 	m, _ = regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	send(m, "X")
-	send(m, keys("f2")...)
+	send(m, keys("ctrl+s")...)
 	if m.modal != nil || m.set.form == nil {
 		t.Errorf("an export without a file was asked:\n%s", m.render())
 	}
@@ -92,19 +92,20 @@ func TestRegularBackupImportShowsWhatTheArchiveHoldsThenAsksTheRestore(t *testin
 	f.report = appliedReport(hostchange.ActionBackupImportFiles)
 	send(m, "I")
 	if m.set.form == nil || m.set.form.kind != formBackupImport {
-		t.Fatalf("no form: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no form: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
-	send(m, seq(typed(file), keys("f2"))...)
-	screen := flat(m.render())
+	send(m, seq(typed(file), keys("ctrl+s"))...)
+	tall(m)
+	screen := shown(m)
 	if m.set.form == nil || m.set.form.kind != formBackupImportPick || !strings.Contains(screen, "2 files") {
 		t.Fatalf("the archive is not summarised:\n%s", screen)
 	}
 	send(m, "enter")
-	if screen = flat(m.render()); !strings.Contains(screen, "/etc/hosts (file)") || !strings.Contains(screen, "/srv/app/a (file)") {
+	if screen = shown(m); !strings.Contains(screen, "/etc/hosts (file)") || !strings.Contains(screen, "/srv/app/a (file)") {
 		t.Fatalf("the entries are not offered:\n%s", screen)
 	}
-	send(m, seq(keys("enter"), keys("f2"))...)
-	screen = flat(m.render())
+	send(m, seq(keys("enter"), keys("ctrl+s"))...)
+	screen = shown(m)
 	if m.modal == nil || !strings.Contains(screen, "Restore all of the archive from the archive file") || !strings.Contains(screen, "overwritten") {
 		t.Fatalf("no question:\n%s", screen)
 	}
@@ -114,7 +115,7 @@ func TestRegularBackupImportRefusesAnArchiveThatIsNoneAndAStackWithoutPlanner(t 
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	standInArchive(t, m, nil)
 	send(m, "I")
-	send(m, seq(typed(filepath.Join(t.TempDir(), "gone.tar")), keys("f2"))...)
+	send(m, seq(typed(filepath.Join(t.TempDir(), "gone.tar")), keys("ctrl+s"))...)
 	if m.set.form == nil || m.set.form.kind != formBackupImport || m.modal != nil {
 		t.Fatalf("a missing file went on:\n%s", m.render())
 	}
@@ -129,11 +130,11 @@ func TestRegularBackupImportStackNamesTheStackPartsAndPassesTheFile(t *testing.T
 	standInArchive(t, m, []string{"way=files", "folder=/srv/stacks/shop/data"})
 	f.report = appliedReport(hostchange.ActionBackupImportStack)
 	send(m, "I")
-	send(m, seq(typed(file), keys("f2"))...)
+	send(m, seq(typed(file), keys("ctrl+s"))...)
 	if m.set.form == nil || m.set.form.kind != formBackupImportPick {
 		t.Fatalf("no choice:\n%s", m.render())
 	}
-	send(m, seq(keys("tab", "tab"), typed("shop"), keys("f2"))...)
+	send(m, seq(keys("tab", "tab"), typed("shop"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	if m.modal == nil || !strings.Contains(screen, "Den Stack shop aus der Archivdatei") || !strings.Contains(screen, "/srv/stacks/shop/data") {
 		t.Fatalf("the question lacks the stack or its folder:\n%s", screen)

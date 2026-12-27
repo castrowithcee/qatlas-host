@@ -124,10 +124,10 @@ func (m *Model) askMetrics(args []string, then func()) {
 			defer then()
 			var v map[string]any
 			if !r.decode(&v) {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.fail(r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textMetricsSaved)
+			m.done(t.Lookup(textMetricsSaved))
 			return m.readFreeSwitch()
 		}})
 }

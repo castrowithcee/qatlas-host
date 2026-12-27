@@ -73,7 +73,7 @@ func (m *Model) offerSecretsDeploy(p string) {
 	ask := func() {
 		stack, engine, ok := m.secretsStack(p)
 		if !ok {
-			m.result = t.Lookup(textSecretsNextDeploy, p)
+			m.done(t.Lookup(textSecretsNextDeploy, p))
 			return
 		}
 		m.askQuestion(kittui.DialogSpec{Title: textTitleSecretsSaved, Question: t.Lookup(textAskDeploySecrets, p, stack),

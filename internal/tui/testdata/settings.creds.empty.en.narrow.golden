@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+4 Proposals |(Credentials)Maintenance window +4›    
 ────────────────────────────────────────────────────────
+ add • remove • menu • reload • back     actions • help 
   No credentials stored, so registries and GitHub are   
   queried without login. n adds one.                    
                                                         
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ n add ] [ d remove ] [ esc back ] [ m menu ]          
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

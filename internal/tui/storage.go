@@ -150,7 +150,7 @@ func (m *Model) setStores(reads storageList) {
 		}
 	}
 	if err := s.storeList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -190,7 +190,7 @@ func (m *Model) showStore(service string, st control.StorageInfo) {
 		Details: lines, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actStorageClean, Label: textKeyStorageClean}},
 		Default: actNo, Keys: dialogScrollKeys()})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleStorageEntry), dialog: dialog,
@@ -251,7 +251,7 @@ func (m *Model) storageCleaned(r sudoRun) tea.Cmd {
 	t := m.text
 	var rows []cleanedStore
 	if !r.decode(&rows) {
-		m.failure = t.Lookup(kittui.TextError, r.problem)
+		m.fail(r.problem)
 		return nil
 	}
 	var total int64

@@ -174,7 +174,7 @@ func TestRefusedUpdateLeadsToTheChanges(t *testing.T) {
 	b.updateRuns = map[string]control.StackUpdateRun{"demo-stack": {Name: "demo-stack", Error: "the stack has local changes"}}
 	m, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
 	send(m, "u", "y")
-	containsFlat(t, m, "refused: the stack has local changes", "N changes")
+	containsFlat(t, m, "refused: the stack has local changes", "changes")
 	send(m, "N")
 	wantChangesPage(t, m, "demo-stack")
 }
@@ -194,8 +194,8 @@ func TestRefusedSettingLeadsToTheChanges(t *testing.T) {
 	}
 	clean, _ := uncommittedModel(t, i18n.English, demoBackend(), true, wideWidth)
 	clean.settingFailed(settingMsg{name: "demo-stack", err: control.NewError(control.CodeLocalChanges, "commit or discard them first")})
-	if clean.modal != nil || !strings.Contains(clean.failure, "commit or discard them first") {
-		t.Fatalf("a refusal without known changes is not a line: %q", clean.failure)
+	if clean.modal != nil || !strings.Contains(toldFailure(clean), "commit or discard them first") {
+		t.Fatalf("a refusal without known changes is not a line: %q", toldFailure(clean))
 	}
 }
 
@@ -215,8 +215,8 @@ func TestErrorCodeOfSudoAndService(t *testing.T) {
 func TestSavedHintNamesTheCommitKey(t *testing.T) {
 	m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 	m.afterStackWrite(stackDir + "/demo-stack/.env")
-	if !strings.Contains(m.result, "Saved, not committed yet. + commits the folder.") {
-		t.Fatalf("result %q", m.result)
+	if !strings.Contains(toldResult(m), "Saved, not committed yet. + commits the folder.") {
+		t.Fatalf("result %q", toldResult(m))
 	}
 }
 

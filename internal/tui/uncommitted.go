@@ -203,7 +203,7 @@ func (m *Model) askLocalChanges(text, stack string) bool {
 // hintCommit says after a save in a stack folder that nothing is committed yet; the hint stands once the result of
 // the save is closed.
 func (m *Model) hintCommit() {
-	say := func() { m.result = m.text.Lookup(textSavedUncommitted, commitKey) }
+	say := func() { m.done(m.text.Lookup(textSavedUncommitted, commitKey)) }
 	md := m.modal
 	if md == nil {
 		say()

@@ -119,7 +119,7 @@ func (m *Model) applyAnomalies(msg anomaliesMsg) {
 		items = append(items, kittui.ListItem{ID: id, Cells: m.anomalyCells(a)})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -195,10 +195,10 @@ func (m *Model) askKnown() tea.Cmd {
 		done: func(r sudoRun) tea.Cmd {
 			var res control.HostSecurityKnownResult
 			if !r.decode(&res) || res.Address == "" {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.fail(r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textAnoMarked, kittui.Escape(res.Address))
+			m.done(t.Lookup(textAnoMarked, kittui.Escape(res.Address)))
 			return m.readAnomalies()
 		}})
 	return nil
@@ -285,14 +285,4 @@ func (m *Model) sectionBack(msg tea.KeyPressMsg) tea.Cmd {
 		m.setZone(m.above())
 	}
 	return nil
-}
-
-func (m *Model) sectionPosition() string {
-	if m.area != areaSecurity {
-		return m.systemPosition()
-	}
-	if l := m.securityList(); l != nil {
-		return l.Position()
-	}
-	return ""
 }

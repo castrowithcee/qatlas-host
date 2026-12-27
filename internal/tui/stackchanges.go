@@ -141,7 +141,7 @@ func (m *Model) openChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColFile}, {Title: textColKind},
 			{Title: textColStack, Flex: true}}, Keys: listKeys(), Search: kittui.SearchByKey, Empty: textChangesNone}, m.pageKeys(), m.text)
 		if err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 		l.SetFocused(true)
@@ -211,7 +211,7 @@ func (m *Model) fillChanges() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(ch.Path), Cells: []string{ch.Path, changeKind(t, ch.Kind), ch.Stack}}
 	}
 	if err := c.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -315,7 +315,7 @@ func (m *Model) changesButtons(c *stackChanges) []kittui.Hint {
 		out = append(out, pageButton(actCommit, textKeyCommit))
 	}
 	if _, ok := m.selectedChange(); ok && !merge {
-		out = append(out, dangerButton(actRemove, textKeyDiscard))
+		out = append(out, pageButton(actRemove, textKeyDiscard))
 	}
 	out = append(out, m.resolveButtons(c)...)
 	if c.hasConflict() {
@@ -362,7 +362,7 @@ func (m *Model) diffView(d *changeDiff, width, height int) string {
 	default:
 		y, rows := len(lines), max(height-len(lines), 1)
 		view, targets := d.text.View(m.styles, width, rows)
-		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: rows}, targets: targets,
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: rows}, text: d.text, targets: targets,
 			scroll: d.text.Wheel, click: func(res kittui.MouseResult) tea.Cmd { d.text.Click(res); return nil }})
 		lines = append(lines, view)
 	}

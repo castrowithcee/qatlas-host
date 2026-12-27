@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ add device • moves • menu • back        actions • help 
   No host is coupled to this control station. To couple 
   one, open Host > Control stations and choose 'pair    
   with a host'. If another control station of yours is  
@@ -10,5 +11,4 @@
   minutes only fixed read questions and changes nothing 
   on its own.                                           
                                                         
-[ A add device ] [ V moves ] [ esc back ] [ m menu ]    
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

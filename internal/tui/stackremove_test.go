@@ -66,13 +66,13 @@ func TestStackRemoveReadsThePlanThenAsksTheNameAndThePorts(t *testing.T) {
 	}
 	contains(t, m, "Name of the stack", "8080/tcp")
 	send(m, typed("demo")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "This is not the name of the stack.")
 	if len(commandsOf(f)) != 1 {
 		t.Fatalf("the removal ran without the exact name: %v", commandsOf(f))
 	}
 	send(m, typed("-stack")...)
-	send(m, "tab", "right", "f2")
+	send(m, "tab", "pick:next", "ctrl+s")
 	args := []string{"stack", "remove", "--confirm-stack", "demo-stack", "--fingerprint", removeFingerprint, "--close-port", "8080/tcp",
 		"--output", "json", "--", "demo-stack"}
 	showsCommand(t, m, args)
@@ -88,7 +88,7 @@ func TestStackRemoveKeepsPortsOpenByDefault(t *testing.T) {
 	m, f := removeModel(t, i18n.English, removePlan("demo-stack"), control.StackRemoveResult{Stack: "demo-stack", Complete: true})
 	send(m, "Z", "y", "y")
 	send(m, typed("demo-stack")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	want := []string{"stack", "remove", "--confirm-stack", "demo-stack", "--fingerprint", removeFingerprint, "--output", "json", "--", "demo-stack"}
 	showsCommand(t, m, want)
 	send(m, "y")
@@ -115,7 +115,7 @@ func TestStackRemoveNamesTheOpenPartsAndOffersTheSameWayAgain(t *testing.T) {
 	m, f := removeModel(t, i18n.English, removePlan("demo-stack"), result)
 	send(m, "Z", "y", "y")
 	send(m, typed("demo-stack")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	f.runErr = errors.New("exit status 1") // the command prints the parts and fails
 	send(m, "y")
 	contains(t, m, "is not completely removed", "route (shop.example.test: busy)", "Run the removal again?")
@@ -144,7 +144,7 @@ func TestStackRemoveIsRefusedForARootlessEngine(t *testing.T) {
 	m.rows[id] = r
 	contains(t, m, "demo-stack")
 	send(m, "Z")
-	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.render(), "Only stacks of the system engine can be removed") {
+	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(shown(m), "Only stacks of the system engine can be removed") {
 		t.Fatalf("not refused:\n%s", m.render())
 	}
 }

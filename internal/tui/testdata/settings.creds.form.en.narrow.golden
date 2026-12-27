@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+4 Proposals |(Credentials)Maintenance window +4›    
 ────────────────────────────────────────────────────────
+ discard                                 actions • help 
   Set a credential                                      
                                                         
-                ╭──────────────────────────────────────╮
-  Credential    │ registry login                     ▾ │
-                ╰──────────────────────────────────────╯
-                ╭──────────────────────────────────────╮
-  Registry host │ Registry.Example.test:5000           │
-                ╰──────────────────────────────────────╯
-                ╭──────────────────────────────────────╮
-  Registry user │ alice                                │
-                ╰──────────────────────────────────────╯
-                ╔══════════════════════════════════════╗
-> Token         ║ ••••••••••••••••••••••••_            ║
-                ╚══════════════════════════════════════╝
+                ╭─────────────────────────────────────╮ 
+  Credential    │ registry login                    ▾ │ 
+                ╰─────────────────────────────────────╯ 
+                ╭─────────────────────────────────────╮ 
+  Registry host │ Registry.Example.test:5000          │ 
+                ╰─────────────────────────────────────╯ 
+                ╭─────────────────────────────────────╮ 
+  Registry user │ alice                               │ 
+                ╰─────────────────────────────────────╯ 
+                ╔═════════════════════════════════════╗ 
+> Token         ║ ••••••••••••••••••••••••_           ║ 
+                ╚═════════════════════════════════════╝ 
                 hidden: the registry token, or the      
                 GitHub token                            
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]  
+● not saved yet                    [ discard ]  [ save ]

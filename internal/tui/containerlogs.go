@@ -83,7 +83,7 @@ func (m *Model) openServiceLog() (cmd tea.Cmd, ok bool) {
 	}
 	view, err := m.newLogView(kittui.LogFilter{})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil, true
 	}
 	m.clog = containerLog{open: true, area: m.area, service: true, view: view, gen: m.clog.gen + 1}
@@ -132,7 +132,7 @@ func serviceLogText(e control.ServiceLogEntry) string {
 func (m *Model) showContainerLog(name, stack, engine string) tea.Cmd {
 	view, err := m.newLogView(kittui.LogFilter{})
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.clog = containerLog{open: true, area: m.area, name: name, stack: stack, engine: engine, view: view, gen: m.clog.gen + 1}
@@ -260,7 +260,7 @@ func (m *Model) containerLogKey(msg tea.KeyPressMsg) tea.Cmd {
 	l := &m.clog
 	if l.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
-		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+		if m.pageKeys().Is(msg, actForceQuit, l.view.Input()) {
 			return m.quit()
 		}
 		l.view.Update(msg)

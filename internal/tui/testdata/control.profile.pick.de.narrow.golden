@@ -1,18 +1,19 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
+ wählen • Suchen • Menü • Neu laden • Beenden • Zurück         Aktionen • Hilfe 
   Profil wählen. Angehakte Hosts: 1                                             
                                                                                 
   Du siehst seinen Inhalt, bevor etwas gesendet wird.                           
                                                                                 
   PROFIL            QUELLE          EBENE      BESCHREIBUNG                     
-  ──────────────────────────────────────────────────────────────────────────────
-> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes S…
-  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik:…
-  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: P…
+  ───────────────────────────────────────────────────────────────────────────── 
+> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes … 
+  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik… 
+  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: … 
   roles/web.yaml    Git-Repository  -                                           
-  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: it hold…
-  Andere Datei      Datei           -          Eine Datei, deren Pfad du angibst
+  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: it hol… 
+  Andere Datei      Datei           -          Eine Datei, deren Pfad du angib… 
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ enter wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]         
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                     1/6
+                                                                                

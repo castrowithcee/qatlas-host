@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
  [Übersicht]Host Sicherheit Backups Überwachung +4›     
   (Übersicht)  Vorschläge                               
 ────────────────────────────────────────────────────────
+ öffnen • Menü • Neu laden • Zurück    Aktionen • Hilfe 
   Host ─────────────────────────────────────────────────
 > Host-Dienst    erreichbar                             
   Vorschläge     -                                      
@@ -36,5 +37,4 @@
   web-shop       10-30 15:00  läuft                     
   demo-stack     10-30 14:02  erfolgreich               
   web-shop       10-30 12:00  zurückgerollt             
-[ enter öffnen ] [ esc Zurück ] [ m Menü ]              
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+  photo-album    10-29 03:10  Rollback fehlgeschlagen   

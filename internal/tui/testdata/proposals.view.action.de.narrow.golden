@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             v1.2.3
+◆ Qatlas Host  v1.2.3                                                           
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
   Stack-Aktion                                                            p-0024
                                                                                 
   von          ana (1001)                                                       
@@ -19,6 +20,5 @@
     wartet oder Images lädt, endet als gescheitert und der Stack läuft          
     unverändert weiter. Ein Lauf, der den Stack schon gestoppt hat oder weiter  
     ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs        
-    wiederhergestellt, und ein Commit, der den Stack-Ordner zurücksetzt, wird in
-[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/21
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/21

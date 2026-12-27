@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Automatic updates run without Qatlas Host, through unattended-upgrades.       
-  Package list refreshed 2 days ago. Newer updates are not shown.               
-  Restart needed for 1 package.                                                 
-        ╔═ Change the host ════════════════════════════════════════════╗        
-  PACKAG║ ⚠ Refresh the list of available packages?                    ║        
-  ──────║                                                              ║        
-> libdem║ The package manager asks the package sources, over the       ║        
-  demo-t║ network, which updates exist. Nothing is installed. Its      ║        
-  demo-s║ output shows here while it runs. If another update is        ║        
-        ║ running, it waits up to 10 minutes for it to finish.         ║        
-        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+  Packag╔═ Change the host ════════════════════════════════════════ × ═╗        
+  Restar║ ⚠ Refresh the list of available packages?                    ║        
+        ║                                                              ║        
+  PACKAG║ The package manager asks the package sources, over the       ║        
+  ──────║ network, which updates exist. Nothing is installed. Its      ║        
+> libdem║ output shows here while it runs. If another update is        ║        
+  demo-t║ running, it waits up to 10 minutes for it to finish.         ║        
+  demo-s║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
         ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
         ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ║                               > cancel <  [!yes, with sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                     1/3
+                                                                                
+                                                                                
+                                                                                

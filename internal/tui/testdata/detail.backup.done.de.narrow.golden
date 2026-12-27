@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   Backup eines Stacks                                                           
                                                                                 
-  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
-  bleiben unverändert.                                                          
+  Backup╔═ Erledigt ═══════════════════════════════════════════════ × ═╗en      
+  bleibe║ Backup des Stacks demo-stack gespeichert.                    ║        
+        ║                                                              ║        
+        ║ Commit: 222222222222                                         ║──────╮▕
+   Ander║                                                              ║    ▾ │▕
+        ║                                                > schließen < ║──────╯▕
+        ╚══════════════════════════════════════════════════════════════╝══════╗▕
+●> Aufbewahren (Anzahl)     ║ 5_                                    vorher: 3 ║▕
+                            ╚═════════════════════════════════════════════════╝▕
+                            so viele neueste Backups bleiben, mindestens 1.    ▐
+                            Leer behält 7, wenn kein Alter gesetzt ist         ▐
+                            ╭─────────────────────────────────────────────────╮▐
+   Höchstalter (Tage)       │ 30                                              │▐
+                            ╰─────────────────────────────────────────────────╯▐
                                                                                 
-  …     ╔═ Erledigt ═══════════════════════════════════════════════════╗        
-        ║ Backup des Stacks demo-stack gespeichert.                    ║═══════╗
-> Aufbew║                                                              ║       ║
-        ║ Commit: 222222222222                                         ║═══════╝
-        ║                                                              ║1. Leer 
-        ║ [ enter schließen ]                                          ║        
-        ║ n/esc/enter schließen                                        ║───────╮
-  Höchst╚══════════════════════════════════════════════════════════════╝       │
-                           ╰───────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ ? Hilfe ] [ k Aktionen ]                                                      
+● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]

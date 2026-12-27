@@ -181,7 +181,7 @@ func (m *Model) fillHostLog() {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(strconv.FormatUint(e.Seq, 10) + "@" + e.Time.UTC().Format(time.RFC3339Nano)), Cells: cells})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

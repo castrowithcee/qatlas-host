@@ -1,18 +1,20 @@
-◆ Qatlas Host           ⠋ Lauf web-shop 19:00:30  v1.2.3
+◆ Qatlas Host  v1.2.3           ⠋ Lauf web-shop 19:00:30
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   Stacks(Änderungen)Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ committen • alle bereiten • Zurück    Aktionen • Hilfe 
   Die Änderungen von /srv/local-example waren nicht     
   lesbar: cannot open the repository                    
       STACK                        DATEIEN  ZUSTAND     
-      ──────────────────────────────────────────────────
+      ───────────────────────────────────────────────── 
 > [x] ▾ demo-stack                 2        bereit      
   [x]     demo-stack/.env                   geändert    
   [x]     demo-stack/compose.yaml           geändert    
   [ ] ▸ mail-relay                 1        bereit      
   [ ] ▸ shop, shop-worker          1        bereit      
-  [ ] ▸ wiki                       1        Lauf im Gang
+  [ ] ▸ wiki                       1        Lauf im Ga… 
   [ ] ▸ Andere Dateien             1        bereit      
+                                                        
                                                         
 ╭─ demo-stack ──────────────────────────────── bereit ─╮
 │ /srv/stacks-example                                  │
@@ -20,5 +22,3 @@
 │ ihn bei einem Ordner mit Remote und rollt den Stack  │
 │ aus.                                                 │
 ╰──────────────────────────────────────────────────────╯
-[ + committen ] [ a alle bereiten ] [ enter Dateien ]   
-[ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]               

@@ -1,14 +1,14 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
  [Overview]Host Security Backups Monitoring Software +3›
   (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
+ open • menu • reload • quit • back      actions • help 
   Monitoring ───────────────────────────────────────────
-> CPU             42 %                                  
-  Load            1.00                                  
-  Memory          25 %                                  
-  Swap            -                                     
-  /srv/example    95 %                                  
-                                                        
-                                                        
-[ enter open ] [ esc back ] [ m menu ] [ R reload ]     
-[ q quit ] [ ? help ] [ k actions ]                     
+╔═ > CPU ════════╗ ╭─ Load ─────────╮ ╭─ Memory ───────╮
+║      42 %      ║ │      1.00      │ │      25 %      │
+║                ║ │    4 cores     │ │  2.0/8.0 GiB   │
+╚════════════════╝ ╰────────────────╯ ╰────────────────╯
+╭─ Swap ───────────────────╮ ╭─ /srv/example ──────────╮
+│            -             │ │          95 %           │
+│                          │ │     95.0/100.0 GiB      │
+╰──────────────────────────╯ ╰─────────────────────────╯

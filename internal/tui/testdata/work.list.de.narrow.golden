@@ -1,14 +1,14 @@
-◆ Qatlas Host          ⠋ Lauf mail-relay 1:42 +2  v1.2.3
+◆ Qatlas Host  v1.2.3          ⠋ Lauf mail-relay 1:42 +2
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-  3 laufend                                             
+ (╔═ Laufende Arbeit ════════════════════════════ × ═╗  
+──║ 3 laufend                                        ║──
+  ║                                                  ║e 
+  ║ Lauf mail-relay 1:42                             ║E 
+  ║ Lauf web-shop 0:42                               ║─ 
+> ║ Wartungsfenster 5:00                             ║… 
+  ║                                                  ║  
+  ║                                    > schließen < ║  
+  ╚══════════════════════════════════════════════════╝… 
+  [ ] web-shop     5.2.0,…  6.0.0 (n…  läuft    keine   
+  [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warn… 
                                                         
-  Lauf mail-relay 1:42                                  
-  Lauf web-shop 0:42                                    
-  Wartungsfenster 5:00                                  
-                                                        
-                                                        
-                                                        
-                                                        
-[ n/esc/enter schließen ] [ k Aktionen ]                

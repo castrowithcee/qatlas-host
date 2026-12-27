@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups(Limits)      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Limits for new stacks                                                                                                 
                                                                                                                         
-300 new stacks are held back. Before anything changes you see how many of them start.                                   
-                                                                                                                        
-                     ╭──────╔═ Change limits ══════════════════════════════════════════════╗───────────────────────────╮
-  Stacks in total    │ 400  ║ ⚠ Change the limits for new stacks?                          ║                           │
-                     ╰──────║                                                              ║───────────────────────────╯
-                     ╔══════║ After this 300 stacks start.                                 ║═══════════════════════════╗
-> New stacks at once ║ 300_ ║ Stacks in total: 256 -> 400                                  ║                           ║
-                     ╚══════║ New stacks at once: 10 -> 300                                ║═══════════════════════════╝
-                     new sta║                                                              ║ult 10                      
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
+300 new stacks are held back╔═ Change limits ══════════════════════════════════════════ × ═╗                            
+                            ║ ⚠ Change the limits for new stacks?                          ║                            
+                      ╭─────║                                                              ║──────────────────────────╮ 
+●  Stacks in total    │ 400 ║ After this 300 stacks start.                                 ║                 was: 256 │ 
+                      ╰─────║ Stacks in total: 256 -> 400                                  ║──────────────────────────╯ 
+                      ╔═════║ New stacks at once: 10 -> 300                                ║══════════════════════════╗ 
+●> New stacks at once ║ 300_║                                                              ║                  was: 10 ║ 
+                      ╚═════║                                   > cancel <  [ yes, do it ] ║══════════════════════════╝ 
+                      new st╚══════════════════════════════════════════════════════════════╝ault 10                     
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+● 2 unsaved changes                                                                                [ discard ]  [ save ]

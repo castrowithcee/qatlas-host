@@ -79,6 +79,21 @@ func HelpKeys() kittui.HelpKeys {
 		Outline: ActOutline, Enter: ActEnter, Search: kittui.ActionSearch}
 }
 
+// Bar are the main actions of a page as FrameSpec.Bar takes them, the most important first.
+func Bar(hints []kittui.Hint) []kittui.BarAction {
+	out := make([]kittui.BarAction, len(hints))
+	for i, h := range hints {
+		out[i] = kittui.BarAction{Action: h.Action, Label: h.Label}
+	}
+	return out
+}
+
+// OverviewKeys are the keys of the action overview.
+func OverviewKeys() kittui.ActionOverviewKeys {
+	return kittui.ActionOverviewKeys{Up: ActUp, Down: ActDown, PageUp: ActPageUp, PageDown: ActPageDown, First: ActFirst,
+		Last: ActLast, Enter: ActEnter, Search: kittui.ActionSearch, Back: kittui.ActionBack, Overview: kittui.ActionActions}
+}
+
 // FormKeys are the keys of a form.
 func FormKeys() kittui.FormKeys {
 	return kittui.FormKeys{Up: ActUp, Down: ActDown, Next: ActNext, Prev: ActPrev, PageUp: ActPageUp,
@@ -94,11 +109,11 @@ func ScrollHints() []kittui.Hint {
 	}
 }
 
-// KeepBack makes the way back stay in a footer that runs short and reports whether hints name it.
+// KeepBack makes the way back stay in an action bar that runs short and reports whether hints name it.
 func KeepBack(hints []kittui.Hint) bool {
 	i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == kittui.ActionBack })
 	if i >= 0 && hints[i].Kind == kittui.HintNormal {
-		hints[i].Kind = kittui.HintAlways
+		hints[i].Kind, hints[i].Priority = kittui.HintAlways, 0
 	}
 	return i >= 0
 }

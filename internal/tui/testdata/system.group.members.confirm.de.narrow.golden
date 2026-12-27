@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer(Gruppen)Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
       NAME         GID    MITGLIEDER                                            
-      ──────────────────────────────                                            
-  ▾ ■ Gruppen (5)                                                               
-      ad╔═ Host ändern ════════════════════════════════════════════════╗        
-      be║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
-      cl║   media entfernen.                                           ║        
->     me║                                                              ║        
-      ba║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
-  ▾ ■ Sy║ machen.                                                      ║        
-      ro║ $ gpasswd -a ada media                                       ║        
-      da║ $ gpasswd -a ben media                                       ║        
-      ad║ $ gpasswd -d cleo media                                      ║        
-      su║                                                              ║        
-      us║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-      qh║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-      do╚══════════════════════════════════════════════════════════════╝        
+      ──╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ▾ ■ Gr║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
+      ad║   media entfernen.                                           ║        
+      be║                                                              ║        
+      cl║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
+>     me║ machen.                                                      ║        
+      ba║ $ gpasswd -a ada media                                       ║        
+  ▾ ■ Sy║ $ gpasswd -a ben media                                       ║        
+      ro║ $ gpasswd -d cleo media                                      ║        
+      da║                                                              ║        
+      ad║                              > abbrechen <  [ ja, mit sudo ] ║        
+      su╚══════════════════════════════════════════════════════════════╝        
+      users        100                                                          
+      qhost        998    ada                                                   
+      docker       999    ada                                                   
       nogroup      65534  nobody                                                
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                  4/13

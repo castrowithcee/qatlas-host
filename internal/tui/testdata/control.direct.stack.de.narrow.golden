@@ -1,6 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   web.example.org                                       
                                                         
 ╭─ Zustand ────────────────────────────────────────────╮
@@ -13,20 +14,20 @@
 │ Kerne                    4                           │
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %     │
-│ Swap                     0 B / 2.0 GiB  0 %          │
-│ ╔═ Stack neu starten ══════════════════════════════╗ │
+│ ╔═ Stack neu starten ══════════════════════════ × ═╗ │
 │ ║ ⚠ Den Stack shop auf web.example.org jetzt neu   ║ │
 │ ║   starten?                                       ║ │
 │ ║                                                  ║ │
 │ ║ Es läuft direkt auf web.example.org, ohne        ║ │
-╰─║ Genehmigung dort. Es wird genau einmal gesendet. ║─╯
-╭─║ $ sudo qhost control propose restart-stack shop  ║─╮
-│ ║   --engine=system --host=web.example.org         ║ │
-╰─║   --confirm --output json --direct-only          ║─╯
-╭─║                                                  ║─╮
-│ ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║ │
-│ ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ║ Genehmigung dort. Es wird genau einmal gesendet. ║ │
+╰─║ $ sudo qhost control propose restart-stack shop  ║─╯
+╭─║   --engine=system --host=web.example.org         ║─╮
+│ ║   --confirm --output json --direct-only          ║ │
+╰─║                                                  ║─╯
+╭─║                  > abbrechen <  [ ja, mit sudo ] ║─╮
+│ ╚══════════════════════════════════════════════════╝ │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  gestört                                        │
 │   direkt: neu starten, Container neu starten, auf    │
@@ -39,6 +40,5 @@
 │ blog  rootless:alice  pausiert                       │
 │ mail  rootless:alice  gesperrt                       │
 │   4.1                                                │
-╰──────────────────────────────────────────────────────╯
-╭─ Kopplung ───────────────────────────────────────────╮
-[ ? Hilfe ] [ k Aktionen ]                         40/95
+────────────────────────────────────────────────────────
+                                                   38/95

@@ -44,7 +44,7 @@ func (m *Model) beforeInstall(install func() tea.Cmd, drop func()) tea.Cmd {
 		return nil
 	}
 	m.rel.asking = true
-	m.result = m.text.Lookup(textSelfUpdateChecking)
+	m.info(m.text.Lookup(textSelfUpdateChecking))
 	ctx, check := m.ctx, m.selfCheck
 	return func() tea.Msg {
 		latest, err := releasehint.Lookup(ctx, func(ctx context.Context) (string, bool, error) {
@@ -57,7 +57,8 @@ func (m *Model) beforeInstall(install func() tea.Cmd, drop func()) tea.Cmd {
 
 // step goes on with the installation unless the person has opened something else meanwhile.
 func (h releaseHintMsg) step(m *Model) tea.Cmd {
-	m.rel.asking, m.result = false, ""
+	m.rel.asking = false
+	m.msgs.Drop()
 	if h.err == nil {
 		m.rel.checked = true
 		if h.latest != "" {
@@ -86,7 +87,7 @@ func (m *Model) offerUpdate(latest string, install func() tea.Cmd, drop func()) 
 		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		drop()
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleReleaseHint), dialog: dialog,

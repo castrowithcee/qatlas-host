@@ -1,14 +1,14 @@
-◆ Qatlas Host            ⠋ Lauf web-shop 3:00:00  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Lauf web-shop 3:00:00
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Suchen • mitlaufen • Zurück           Aktionen • Hilfe 
   Dienstlog                                  alle Stufen
   INFO service started version=1.2.3                    
   DEBUG poll tick                                       
-  WARN maintenance window without a bound source window…
-  ERROR registry unreachable                            
-[ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 1-4 von 4
-Log gespeichert unter /home/demo/qhost/qhost-service-   
-qhost-20261030-180000.log                               
-[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ]             
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+  WARN maint╭─────────────────────────────────────────╮ 
+  ERROR regi│ ✓ Log gespeichert unter                 │ 
+            │   /home/demo/qhost/qhost-service-qhost- │ 
+            │   20261030-180000.log                   │ 
+            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+[ mitlaufend╰─────────────────────────────────────────╯4

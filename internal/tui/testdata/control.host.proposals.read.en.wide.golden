@@ -1,8 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
-│ Swap                  0 B / 2.0 GiB  0 %                                                                             │
+ group • way • show keys • menu • reload • quit • back                                                   actions • help 
 │ Alerts                2                                                                                              │
 │ Last backup           2026-10-28 03:05:00 ok                                                                         │
 │ Open updates          7 (2 security), restart                                                                        │
@@ -41,4 +40,5 @@
 │ removes this station under Host > Control stations and invites it again with the role propose. Then pair again under │
 │ Host > Control stations.                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     51/51
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   51/51

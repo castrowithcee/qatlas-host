@@ -36,7 +36,11 @@ func TestDetailShowsHowTheDataIsSavedConsistently(t *testing.T) {
 		"files":   {control.DumpStackState{Way: control.DumpWayFiles}, []string{"saves its files as they are"}},
 		"no run":  {control.DumpStackState{Way: control.DumpWayStop}, []string{"No run yet"}},
 	} {
-		t.Run(name, func(t *testing.T) { contains(t, dumpsModel(t, tc.st), tc.want...) })
+		t.Run(name, func(t *testing.T) {
+			m := dumpsModel(t, tc.st)
+			send(m, "end") // the lines are the last of the detail
+			contains(t, m, tc.want...)
+		})
 	}
 }
 
@@ -48,9 +52,9 @@ func TestBackupFormOffersTheDatabaseWaysAndNeedsTheCommandForOwnCommand(t *testi
 	m := newSettingsModel(t, b)
 	send(m, toDatabase...)
 	contains(t, m, "none: files as they are", "It needs a command", "The stack is down meanwhile")
-	send(m, "right")
+	send(m, "pick:next")
 	contains(t, m, "own command")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "needs a backup command")
 	if len(b.settingsSets) != 0 {
 		t.Fatal("saved without a command")
@@ -61,7 +65,7 @@ func TestBackupFormSavesTheShortStop(t *testing.T) {
 	b := backupBackend()
 	m := newSettingsModel(t, b)
 	send(m, toDatabase...)
-	send(m, "right", "right", "f2", "y")
+	send(m, "pick:next", "pick:next", "ctrl+s", "y")
 	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Backup.Database != "stop" {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}

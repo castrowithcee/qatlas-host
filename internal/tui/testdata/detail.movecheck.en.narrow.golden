@@ -1,8 +1,9 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
+ close                                   actions • help 
   What does moving the stack demo-stack to another host 
   take along, and what stops it?                        
                                                         
@@ -42,6 +43,5 @@
       called.                                           
       Concerns: hook-1                                  
                                                         
-  Routes that go along (1)                              
-    demo.example.org leads to the service web           
-[ n/esc/enter close ] [ ? help ] [ k actions ]     41/59
+────────────────────────────────────────────────────────
+                                                   39/59

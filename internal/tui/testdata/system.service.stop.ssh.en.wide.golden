@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   SERVICE             STATE    AT BOOT      DESCRIPTION                                                                 
   ───────────────────────────────────────────────────────────────────────────────────────────                           
   demo-batch.service  failed   when needed  Demo nightly batch job                                                      
@@ -11,9 +12,7 @@
   demo-idle.service   stopped  no           Demo idle service                                                           
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Stop ssh.service now?                                      ║                            
                             ║                                                              ║                            
                             ║ Stopping SSH can end your own connection if you are          ║                            
@@ -23,8 +22,7 @@
                             ║ be undone.                                                   ║                            
                             ║ $ systemctl stop -- ssh.service                              ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             4/5
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

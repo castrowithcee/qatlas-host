@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                     Aktionen • Hilfe 
   ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-  
     0030 freigeben und den Stack demo-stack auf diese Version aktualisieren?    
                                                                                 
@@ -19,6 +20,5 @@
     geänderte Datenbank. Lies die Release Notes, bevor du freigibst.            
     Schritte: Die neue Version wird geholt, der Stack wird gestoppt und         
     gesichert, wenn er Backup-Regeln hat, die Änderung der .env-Datei wird      
-    committet und gepusht, dann wird der Stack gestartet und geprüft. Ein       
-    Schritt, der fehlschlägt, wird zurückgesetzt.                               
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/23
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/23

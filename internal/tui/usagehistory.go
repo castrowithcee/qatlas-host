@@ -133,10 +133,10 @@ func (m *Model) askHistory(args []string, then func()) {
 			defer then()
 			var v map[string]any
 			if !r.decode(&v) {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.fail(r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textHistSaved)
+			m.done(t.Lookup(textHistSaved))
 			return m.readFreeSwitch()
 		}})
 }

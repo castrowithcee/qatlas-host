@@ -44,7 +44,7 @@ func TestDeleteWithProcessesLocksEndsAndDeletes(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	runningProcess(t, m, 4711, 1002, "sleep", "sleep 600")
 	toUser(t, m, "cleo")
-	send(m, "d", "f2")
+	send(m, "d", "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"4711 sleep 600", "usermod -L", "end-processes cleo", "userdel cleo"} {
 		if !strings.Contains(screen, want) {
@@ -68,7 +68,7 @@ func TestDeleteWithProcessesStopsAtARefusedStep(t *testing.T) {
 	}
 	runningProcess(t, m, 4711, 1002, "sleep", "sleep 600")
 	toUser(t, m, "cleo")
-	send(m, "d", "f2", "y")
+	send(m, "d", "ctrl+s", "y")
 	if got := appliedActions(f); !slices.Equal(got, []string{hostchange.ActionUserLock, hostchange.ActionUserEndProcesses}) {
 		t.Fatalf("actions %q", got)
 	}
@@ -81,7 +81,7 @@ func TestDeleteWithProcessesOfEngineUserIsRefusedBeforeAnything(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	runningProcess(t, m, 4711, 1002, "dockerd", "dockerd")
 	toUser(t, m, "cleo")
-	send(m, "d", "f2")
+	send(m, "d", "ctrl+s")
 	if m.modal != nil || len(appliedActions(f)) != 0 || !strings.Contains(flat(m.render()), "container engine") {
 		t.Fatalf("a user with an engine was offered the chain:\n%s", m.render())
 	}
@@ -92,7 +92,7 @@ func TestLockOffersEndingSessionsAsAChoiceNotTheDefault(t *testing.T) {
 	runningProcess(t, m, 4711, 1002, "sleep", "sleep 600")
 	toUser(t, m, "cleo")
 	pickChangeRow(t, m, chgLock)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if !strings.Contains(flat(m.render()), "Running sessions stay open until they end.") {
 		t.Fatalf("the default does not keep the sessions:\n%s", m.render())
 	}
@@ -103,7 +103,7 @@ func TestLockOffersEndingSessionsAsAChoiceNotTheDefault(t *testing.T) {
 	send(m, "esc")
 	toUser(t, m, "cleo")
 	pickChangeRow(t, m, chgLock)
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	if got := appliedActions(f)[1:]; !slices.Equal(got, []string{hostchange.ActionUserLock, hostchange.ActionUserEndProcesses}) {
 		t.Fatalf("actions %q", got)
 	}
@@ -121,6 +121,6 @@ func TestGoldenSystemDeleteWithProcessesConfirm(t *testing.T) {
 	goldenSystem(t, "system.user.delete.processes", func(t *testing.T, m *Model) {
 		runningProcess(t, m, 4711, 1002, "sleep", "sleep 600")
 		toUser(t, m, "cleo")
-		send(m, "d", "f2")
+		send(m, "d", "ctrl+s")
 	})
 }

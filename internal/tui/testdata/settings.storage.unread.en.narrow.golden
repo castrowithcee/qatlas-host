@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network Deployment[Settings]  
   General Schedule Host channels(Storage)Areas Profiles 
 ────────────────────────────────────────────────────────
+ clean up • details • menu • back        actions • help 
   Deploy rootless:alice could not be read: cannot talk  
   to the service: not running. Its stores are not shown.
   SERVICE  NAME              SIZE  RETENTION            
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ u clean up ] [ enter details ] [ esc back ] [ m menu ]
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]     1/1
+                                                        

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders(Proposals)Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, with sudo • tick • next change                    actions • help 
     [x] Change 1 of 5: updates, updates.auto-setup                              
       Set up automatic updates.                                                 
       This change cannot be undone.                                             
@@ -19,6 +20,5 @@
     [x] Change 3 of 5: firewall, firewall.close                                 
       ⚠ Access: this change decides who gets into this host.                    
       Close port 8080/tcp.                                                      
-      Port 8080 (tcp) can no longer be reached from outside.                    
-[ y yes, with sudo ] [ n/esc/enter cancel ] [ space tick ] [ tab next change ]  
-[ ? help ] [ k actions ]                                      ↑/↓ scroll  65/104
+────────────────────────────────────────────────────────────────────────────────
+                                                                          64/104

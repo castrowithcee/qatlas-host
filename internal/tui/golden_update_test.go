@@ -44,11 +44,11 @@ func TestGoldenUpdateEditorEntry(t *testing.T) {
 }
 
 func TestGoldenUpdateEditorEntryProblem(t *testing.T) {
-	goldenUpdate(t, "detail.update.entryproblem", settingsBackend, seq(toChangelog, keys("enter", "n", "down"), typed("nowhere"), keys("f2"))...)
+	goldenUpdate(t, "detail.update.entryproblem", settingsBackend, seq(toChangelog, keys("enter", "n", "down"), typed("nowhere"), keys("ctrl+s"))...)
 }
 
 func TestGoldenUpdateFieldProblem(t *testing.T) {
-	goldenUpdate(t, "detail.update.problem", updateBackend, seq(toObserve, keys("backspace", "backspace", "9", "9", "9", "9", "f2"))...)
+	goldenUpdate(t, "detail.update.problem", updateBackend, seq(toObserve, keys("backspace", "backspace", "9", "9", "9", "9", "ctrl+s"))...)
 }
 
 func TestGoldenUpdateServiceProblem(t *testing.T) {
@@ -56,16 +56,16 @@ func TestGoldenUpdateServiceProblem(t *testing.T) {
 		b := updateBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: update.tags.APP_VERSION: not an image variable of the stack")
 		return b
-	}, seq(toUpdateForm, keys("right", "f2", "y"))...)
+	}, seq(toUpdateForm, keys("pick:next", "ctrl+s", "y"))...)
 }
 
 func TestGoldenUpdateConfirm(t *testing.T) {
 	// The ceiling goes to major, which is marked.
-	goldenUpdate(t, "detail.update.confirm", updateBackend, seq(toUpdateForm, keys("down", "right", "right", "f2"))...)
+	goldenUpdate(t, "detail.update.confirm", updateBackend, seq(toUpdateForm, keys("down", "pick:next", "pick:next", "ctrl+s"))...)
 }
 
 func TestGoldenUpdateSame(t *testing.T) {
-	goldenUpdate(t, "detail.update.same", updateBackend, seq(toUpdateForm, keys("f2"))...)
+	goldenUpdate(t, "detail.update.same", updateBackend, seq(toUpdateForm, keys("ctrl+s"))...)
 }
 
 func TestGoldenUpdateConfirmLocal(t *testing.T) {
@@ -73,11 +73,11 @@ func TestGoldenUpdateConfirmLocal(t *testing.T) {
 		b := updateBackend()
 		b.status.Engine.Sources[0].Kind = control.SourceKindLocal
 		return b
-	}, seq(toUpdateForm, keys("right", "f2"))...)
+	}, seq(toUpdateForm, keys("pick:next", "ctrl+s"))...)
 }
 
 func TestGoldenUpdateDone(t *testing.T) {
-	goldenUpdate(t, "detail.update.done", updateBackend, seq(toObserve, keys("backspace", "backspace", "3", "0", "f2", "y"))...)
+	goldenUpdate(t, "detail.update.done", updateBackend, seq(toObserve, keys("backspace", "backspace", "3", "0", "ctrl+s", "y"))...)
 }
 
 func triggerBackend(trigger string, interval *int) func() *fakeBackend {
@@ -102,7 +102,7 @@ func TestGoldenUpdateTriggerWebhook(t *testing.T) {
 }
 
 func TestGoldenUpdateIntervalProblem(t *testing.T) {
-	goldenUpdate(t, "detail.update.intervalproblem", triggerBackend("interval", intp(45)), seq(toTrigger, keys("down", "backspace", "backspace", "2", "9", "f2"))...)
+	goldenUpdate(t, "detail.update.intervalproblem", triggerBackend("interval", intp(45)), seq(toTrigger, keys("down", "backspace", "backspace", "2", "9", "ctrl+s"))...)
 }
 
 func TestGoldenStacksTrigger(t *testing.T) {

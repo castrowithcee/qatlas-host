@@ -85,7 +85,7 @@ func (m *Model) openChanges() tea.Cmd {
 	list, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColChange}}, Keys: listKeys(),
 		Search: kittui.SearchByKey, Wrap: true, Empty: textUsersEmpty}, m.pageKeys(), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	var items []kittui.ListItem
@@ -93,7 +93,7 @@ func (m *Model) openChanges() tea.Cmd {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(id), Cells: []string{m.text.Lookup(changeTexts[id])}})
 	}
 	if err := list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	list.SetFocused(true)

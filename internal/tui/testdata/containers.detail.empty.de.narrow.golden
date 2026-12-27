@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ Log • restart • stop • start • Stack-Details • Zurück         Aktionen • Hilfe 
   demo-stack-app-1                                                              
                                                                                 
   Gruppe                                eigener Stack demo-stack                
@@ -19,6 +20,5 @@
 │ 9000/tcp                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-│ bind /srv/example/data:/data                                                 │
-[ l Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ]              
-[ a Stack-Details ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/31

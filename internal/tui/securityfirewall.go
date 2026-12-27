@@ -122,7 +122,7 @@ func (m *Model) reloadFirewall() tea.Cmd {
 		args: firewallArgs,
 		done: func(r sudoRun) tea.Cmd {
 			if !m.setFirewallRead(r) {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.fail(r.problem)
 			}
 			return nil
 		}})

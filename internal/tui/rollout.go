@@ -204,7 +204,7 @@ func (m *Model) askRollout(groups []changeGroup) {
 func (m *Model) startRollout(groups []changeGroup, args []string) tea.Cmd {
 	tail, err := m.newLogTail()
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	items := make([]rolloutItem, len(groups))
@@ -334,7 +334,7 @@ func (m *Model) endRollout(gen int, out []byte, err error) tea.Cmd {
 	if !slices.ContainsFunc(r.items, func(it rolloutItem) bool { return it.state != "" }) {
 		// Nothing began, as without a password: the ticks stay and the line says why.
 		r.open = false
-		m.failure = m.text.Lookup(kittui.TextError, r.problem)
+		m.fail(r.problem)
 		return m.readChangesPage()
 	}
 	for i := range r.items {

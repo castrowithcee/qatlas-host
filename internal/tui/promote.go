@@ -118,7 +118,7 @@ func (m *Model) applyPromoteCheck(msg promoteCheckMsg) {
 	t := m.text
 	switch {
 	case msg.err != nil:
-		m.failure = t.Lookup(kittui.TextError, m.serviceText(msg.err))
+		m.fail(m.serviceText(msg.err))
 	case len(msg.res.Steps) == 0:
 		m.warn(t.Lookup(textPromoteNothing, msg.target, msg.source))
 	default:
@@ -186,8 +186,7 @@ func (m *Model) promoteDone(res control.PromoteRunResult, done func(string, ...s
 	case res.Result == "not-ready":
 		m.warn(t.Lookup(textPromoteNotReady, res.Stack, res.Run))
 	case res.Result != "succeeded":
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPromoteFailed, res.Stack, res.Result, res.Run))
-		m.keep = m.failure
+		m.fail(t.Lookup(textPromoteFailed, res.Stack, res.Result, res.Run))
 	default:
 		parts := make([]string, len(res.Steps))
 		for i, s := range res.Steps {

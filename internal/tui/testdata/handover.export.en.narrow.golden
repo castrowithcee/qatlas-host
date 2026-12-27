@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • continue                                               actions • help 
   ⚠ Export the stack shop for the host host-b? Read the whole effect below.     
                                                                                 
   The stack stands still from the export until it runs on the other host or the 
@@ -19,6 +20,5 @@
     stack:    shop                                                              
     station:  office leads the handover and carries the archive, which it cannot
   read                                                                          
-    target:   host-b (the name the control station gives it; nothing proves it) 
-  Move check:                                                                   
-[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ] ↑/↓ scroll  19/23
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/23

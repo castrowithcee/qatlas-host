@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   Automatic updates run without Qatlas Host, through unattended-upgrades.                                               
   Package list refreshed 2 days ago. Newer updates are not shown.                                                       
   Restart needed for 1 package.                                                                                         
@@ -11,9 +12,7 @@
 > libdemo1     1.2.3-1    1.2.4-1    security                                                                           
   demo-tools   2.0-1      2.1-1      update                                                                             
   demo-server  3.1-2      3.2-1      held back: rolled out in stages                                                    
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Refresh the list of available packages?                    ║                            
                             ║                                                              ║                            
                             ║ The package manager asks the package sources, over the       ║                            
@@ -23,8 +22,7 @@
                             ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
                             ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                             1/3
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
  [Overview]Host Security Backups Monitoring Software +3›
   (Overview)  Proposals                                 
 ────────────────────────────────────────────────────────
+ open • menu • reload • quit • back      actions • help 
   Host ─────────────────────────────────────────────────
 > Host service    reachable                             
   Proposals       -                                     
@@ -36,5 +37,4 @@
   web-shop        10-30 12:00  rolled back              
   photo-album     10-29 03:10  rollback failed          
   demo-stack      10-29 02:00  failed                   
-[ enter open ] [ esc back ] [ m menu ] [ R reload ]     
-[ q quit ] [ ? help ] [ k actions ]                     
+                                                        

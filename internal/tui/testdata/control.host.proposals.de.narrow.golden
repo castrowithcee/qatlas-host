@@ -1,7 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
-│ blog  rootless:alice  pausiert                       │
+ Updates einspielen • Zurück           Aktionen • Hilfe 
 │ mail  rootless:alice  gesperrt                       │
 │   4.1                                                │
 ╰──────────────────────────────────────────────────────╯
@@ -40,5 +40,5 @@
 │ Warum eine Änderung fehlschlug, zeigt nur der Host   │
 │ selbst.                                              │
 ╰──────────────────────────────────────────────────────╯
-[ I Updates einspielen ] [ p Rezept ] [ esc Zurück ]    
-[ ? Hilfe ] [ k Aktionen ]                              
+────────────────────────────────────────────────────────
+                                                   72/72

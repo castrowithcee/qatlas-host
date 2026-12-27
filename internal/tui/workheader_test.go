@@ -48,8 +48,8 @@ func TestRunningWorkTakesNoRoomAtRest(t *testing.T) {
 		t.Fatalf("at rest: marks %v, pulses %d", marks, timersOf[m].pulses)
 	}
 	send(m, "f3")
-	if m.modal != nil || m.result != "Nothing is running." {
-		t.Fatalf("the list opened at rest: %q", m.result)
+	if m.modal != nil || toldResult(m) != "Nothing is running." {
+		t.Fatalf("the list opened at rest: %q", toldResult(m))
 	}
 }
 

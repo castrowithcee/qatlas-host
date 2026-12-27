@@ -1,16 +1,17 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
   (Targets)  Regular backup   Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Key of the repository of old                                                  
                                                                                 
 Type the key of the backups you saved when the repository was made. Qatlas Host 
-opens the repository with it, keeps it encrypted on this host and never shows it
-here. If it does not fit, nothing is set up.                                    
+opens the repository with it, keeps it encrypted on this host and never shows   
+it here. If it does not fit, nothing is set up.                                 
                                                                                 
-      ╔════════════════════════════════════════════════════════════════════════╗
-> Key ║ _                                                                      ║
-      ╚════════════════════════════════════════════════════════════════════════╝
+      ╔═══════════════════════════════════════════════════════════════════════╗ 
+> Key ║ _                                                                     ║ 
+      ╚═══════════════════════════════════════════════════════════════════════╝ 
       the key with all its groups and dashes                                    
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@ here. If it does not fit, nothing is set up.
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+                                                          [ discard ]  [ save ] 

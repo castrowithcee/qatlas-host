@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Einstellungen             
 >  Rezepte  (Routen)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Route anlegen • Route entfernen • Menü • Neu laden • Beenden • Zurück                                 Aktionen • Hilfe 
   DOMAIN              ZIEL                                  ZERTIFIKAT         STAND                                    
   ──────────────────────────────────────────────────────────────────────────────────────────                            
   app.example.org     Dienst web von Stack shop, Port 8080  vom Proxy erzeugt                                           
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n Route anlegen ] [ d Route entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]           
-[ k Aktionen ]                                                                                                          
+                                                                                                                        

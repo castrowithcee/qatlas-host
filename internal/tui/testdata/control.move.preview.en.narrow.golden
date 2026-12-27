@@ -1,6 +1,7 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   ‹+2 Security Backups Monitoring Software Network Deployment[Control]Settings  
 ────────────────────────────────────────────────────────────────────────────────
+ start move • menu • reload • quit • back                        actions • help 
   Compare 2 stacks: web.example.org to spare.example.org                        
                                                                                 
   Stacks                                                                        
@@ -19,6 +20,5 @@
     The need for memory and CPU is unknown for web.                             
       Based on no load history of these stacks on the source                    
     A rule of a later release.                                                  
-      Based on something new                                                    
-[ enter start move ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] 
-[ k actions ]                                                  ↑/↓ scroll  19/24
+────────────────────────────────────────────────────────────────────────────────
+                                                                           18/24

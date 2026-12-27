@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ log • start • adopt • stop • restart • menu • reload • quit • back                                      actions • help 
   legacy-blog-db-1                                                                                                      
                                                                                                                         
   group                             foreign project legacy-blog                                                         
@@ -36,5 +37,4 @@
 ╭─ Environment variables (names only) ─────────────────────────────────────────────────────────────────────────────────╮
 │ none                                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ l log ] [ s start ] [ n adopt ] [ esc back ] [ S stop ] [ ctrl+r restart ] [ m menu ] [ R reload ] [ q quit ]         
-[ ? help ] [ k actions ]                                                                                      ↑/↓ scroll
+                                                                                                                        

@@ -74,7 +74,7 @@ func (m *Model) logButtons() []kittui.Hint {
 func (m *Model) userButtons() []kittui.Hint {
 	out := []kittui.Hint{pageButton(actAdd, textKeyNewUser)}
 	if _, ok := m.selectedUser(); ok {
-		out = append(out, pageButton(actEdit, textKeyChange), dangerButton(actRemove, textKeyDelete))
+		out = append(out, pageButton(actEdit, textKeyChange), pageButton(actRemove, textKeyDelete))
 	}
 	return out
 }
@@ -82,7 +82,7 @@ func (m *Model) userButtons() []kittui.Hint {
 func (m *Model) groupButtons() []kittui.Hint {
 	out := []kittui.Hint{pageButton(actAdd, textKeyNewGroup)}
 	if _, ok := m.selectedGroup(); ok {
-		out = append(out, pageButton(actEdit, textKeyMembers), pageButton(actRename, textKeyRename), dangerButton(actRemove, textKeyDelete))
+		out = append(out, pageButton(actEdit, textKeyMembers), pageButton(actRename, textKeyRename), pageButton(actRemove, textKeyDelete))
 	}
 	return out
 }

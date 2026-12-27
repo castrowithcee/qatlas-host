@@ -105,10 +105,10 @@ func actedActions(t *testing.T, st commandState, keys *kittui.Keymap, listed map
 // keyActs presses msg and reports whether it changed the screen apart from the message line or started work, and
 // whether it changed anything at all.
 func keyActs(m *Model, msg tea.KeyPressMsg) (changed, answered bool) {
-	before, failure := rendered(m), m.failure
+	before, failure := rendered(m), toldFailure(m)
 	_, cmd := m.Update(msg)
 	started := ran(m, cmd)
-	message := m.notice != "" || m.result != "" || m.failure != failure
+	message := toldNotice(m) != "" || toldResult(m) != "" || toldFailure(m) != failure
 	changed = started || rendered(m) != before
 	return changed, changed || message
 }

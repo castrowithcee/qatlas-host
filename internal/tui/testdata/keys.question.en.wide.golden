@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Update demo-stack?                                                                                                  
                                                                                                                         
   Each stack is backed up, committed and deployed step by step, one stack after another. A failed step is rolled back.  
@@ -11,26 +12,23 @@
     APP_VERSION  example/app                                                                                            
       1.4.2 -> 1.5.0  update available                                                                                  
                                                                                                                         
-  Changelog                                                                                                             
-    APP_VERSION  1.4.2 -> 1.5.0                                                                                         
-      source example/app                                                                                                
-      1.5.0  Spring ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
-        Adds a dark ║ / search…                                                                    ║                    
-                    ║                                                                              ║                    
-        - faster sta║ This screen                                                                  ║                    
-        - fixes the ║ > y       yes, do it       Confirms the question.                            ║                    
-      1.4.3  2026-10║   n/esc   cancel           Declines the question.                            ║                    
-        Fixes a cras║   enter   open or confirm  Gives the preselected answer of the question.     ║                    
-      more at https:║                                                                              ║                    
-                    ║ Everywhere                                                                   ║                    
-                    ║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
-                    ║                            screen.                                           ║                    
+  Changelog         ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
+    APP_VERSION  1.4║ / search…                                                                    ║                    
+      source example║                                                                              ║                    
+      1.5.0  Spring ║ This screen                                                                  ║                    
+        Adds a dark ║ > n/esc   cancel           Declines the question.                            ║                    
+                    ║   enter   open or confirm  Gives the preselected answer of the question.     ║                    
+        - faster sta║   y       yes, do it       Confirms the question.                            ║                    
+        - fixes the ║                                                                              ║                    
+      1.4.3  2026-10║ Everywhere                                                                   ║                    
+        Fixes a cras║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
+      more at https:║                            screen.                                           ║                    
                     ║   ctrl+c  quit             Ends the program at once, without asking.         ║                    
                     ║   k/F4    actions          Lists the actions of this screen and those that   ║                    
                     ║                            work everywhere, each with its key and a          ║                    
                     ║                            sentence.                                         ║                    
                     ║                                                                              ║                    
-                    ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
+                    ║ enter run  / search  esc/k close                                             ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                                                                                                                         
                                                                                                                         
@@ -44,4 +42,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                              ↑/↓ scroll
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

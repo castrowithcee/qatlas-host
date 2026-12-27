@@ -185,7 +185,7 @@ func TestRoutesOffersARouteInPlaceOfLabelsThatDoNotWork(t *testing.T) {
 	markLabels(t, m, "legacy.example.org")
 	send(m, "enter")
 	contains(t, m, "Add a route", "legacy.example.org", "legacy", "9000")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Send the requests for legacy.example.org")
 	send(m, "y")
 	requestWith(t, f, "host", "apply", "--confirm", "--output", "json", "--", hostchange.ActionRouteAdd, "legacy.example.org", routes.CertACME,
@@ -195,7 +195,7 @@ func TestRoutesOffersARouteInPlaceOfLabelsThatDoNotWork(t *testing.T) {
 func TestRoutesNamesTheLabelsThatServeTheDomainOfANewRoute(t *testing.T) {
 	m, _ := routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
-	send(m, seq(typed("wiki.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("api"), keys("tab"), typed("3000"), keys("f2"))...)
+	send(m, seq(typed("wiki.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("api"), keys("tab"), typed("3000"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); !strings.Contains(screen, "labels of wiki/web already serve") {
 		t.Errorf("the question lacks the labels:\n%s", screen)
 	}
@@ -252,7 +252,7 @@ func TestRoutesAddsARouteThroughTheFormAndHostApply(t *testing.T) {
 	m, f := routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
 	contains(t, m, "Add a route", "Domain", "Stack", "Service", "Port", "Certificate")
-	send(m, seq(typed("new.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("api"), keys("tab"), typed("3000"), keys("f2"))...)
+	send(m, seq(typed("new.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("api"), keys("tab"), typed("3000"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Send the requests for new.example.org", "stack shop, port 3000?", "qhost-proxy-shop",
 		"next rollout", "Nothing in your compose files or the firewall changes"} {
@@ -268,7 +268,7 @@ func TestRoutesAddsARouteThroughTheFormAndHostApply(t *testing.T) {
 func TestRoutesAddsARouteToThePortOnTheHost(t *testing.T) {
 	m, f := routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
-	send(m, seq(typed("admin.example.org"), keys("tab", "right", "tab", "tab", "tab"), typed("9000"), keys("f2"))...)
+	send(m, seq(typed("admin.example.org"), keys("tab", "pick:next", "tab", "tab", "tab"), typed("9000"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Send the requests for admin.example.org to port 9000", "10.213.42.1", "10.213.42.0/24 only",
 		"reverse proxy route to <domain>"} {
@@ -284,14 +284,14 @@ func TestRoutesAddsARouteToThePortOnTheHost(t *testing.T) {
 func TestRoutesRefusesABadPortAndABadDomainInTheForm(t *testing.T) {
 	m, f := routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
-	send(m, seq(typed("x.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("0"), keys("f2"))...)
+	send(m, seq(typed("x.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("0"), keys("ctrl+s"))...)
 	contains(t, m, "Enter a port number from 1 to 65535")
 	if m.set.form == nil || len(f.reqs) != 0 {
 		t.Fatalf("a refused form ran %v", f.reqs)
 	}
 	m, f = routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
-	send(m, seq(typed("*.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("80"), keys("f2"))...)
+	send(m, seq(typed("*.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("80"), keys("ctrl+s"))...)
 	if m.modal != nil || m.set.form == nil || len(f.reqs) != 0 {
 		t.Fatalf("a wildcard domain went on:\n%s", m.render())
 	}

@@ -1,18 +1,19 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ verwerfen                                                                                             Aktionen • Hilfe 
   Changelog-Repositories                                                                                                
                                                                                                                         
-             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Variable   │ APP_VERSION                                                                                           ▾ │
-             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-             ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Repository ║ nowhere_                                                                                                ║
-             ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Variable   │ APP_VERSION                                                                                          ▾ │ 
+             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+             ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Repository ║ nowhere_                                                                                               ║ 
+             ╚════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
              owner/name auf GitHub                                                                                      
-             [!] Gib ein GitHub-Repository als owner/name an. - Korrigiere das Feld.                                    
+             [!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 übernehmen ]  [ esc Verwerfen ]                                                                                    
-[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ] [ F4 Aktionen ]                tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                          [ Verwerfen ]  [ übernehmen ] 

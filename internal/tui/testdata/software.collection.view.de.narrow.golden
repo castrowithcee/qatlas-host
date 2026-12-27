@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
   (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
+ installieren • Menü • Neu laden • Beenden • Zurück            Aktionen • Hilfe 
 ╭─ Web-Host ───────────────────────────────────────────── teilweise vorhanden ─╮
 │ Docker, ein Reverse-Proxy nach Wahl (Traefik oder Caddy) und fail2ban in     │
 │ einem Zug, in dieser Reihenfolge. Vorhandene Werkzeuge werden übernommen,    │
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ I installieren ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
-[ ? Hilfe ] [ k Aktionen ]                                                      
+                                                                                

@@ -60,6 +60,15 @@ const (
 	textBusyChange        kittui.TextID = "busy.change"
 	textBusyCommand       kittui.TextID = "busy.command"
 
+	textKeyUpdate    kittui.TextID = "key.selfupdate"
+	textTitleUpdate  kittui.TextID = "title.selfupdate"
+	textAskUpdate    kittui.TextID = "ask.selfupdate"
+	textWhatUpdate   kittui.TextID = "what.selfupdate"
+	textAnswerUpdate kittui.TextID = "answer.selfupdate"
+	textBusyUpdate   kittui.TextID = "busy.selfupdate"
+	textUpdated      kittui.TextID = "selfupdate.done"
+	textUpdateFailed kittui.TextID = "selfupdate.failed"
+
 	textGeneralSaved      kittui.TextID = "general.saved"
 	textGeneralCannotSave kittui.TextID = "general.cannotsave"
 	textGeneralSaveFailed kittui.TextID = "general.savefailed"
@@ -148,6 +157,15 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textBusyOpen:          {"opening", "wird geöffnet"},
 	textBusyChange:        {"changing", "wird geändert"},
 	textBusyCommand:       {"working", "läuft"},
+
+	textKeyUpdate:    {"update Qatlas Host", "Qatlas Host aktualisieren"},
+	textTitleUpdate:  {"Update Qatlas Host", "Qatlas Host aktualisieren"},
+	textAskUpdate:    {"Update Qatlas Host from %s to %s?", "Qatlas Host von %s auf %s aktualisieren?"},
+	textWhatUpdate:   {"The release is downloaded from GitHub and installed for the whole computer, and sudo asks for your password. The running interface keeps the old version until you open it again.", "Das Release wird von GitHub geladen und für den ganzen Rechner installiert, und sudo fragt nach deinem Passwort. Die laufende Oberfläche bleibt auf der alten Version, bis du sie neu öffnest."},
+	textAnswerUpdate: {"update", "aktualisieren"},
+	textBusyUpdate:   {"updating", "wird aktualisiert"},
+	textUpdated:      {"Qatlas Host is updated. Quit and open it again to use the new release.", "Qatlas Host ist aktualisiert. Beende die Oberfläche und öffne sie neu, um das neue Release zu nutzen."},
+	textUpdateFailed: {"Qatlas Host was not updated: %s", "Qatlas Host wurde nicht aktualisiert: %s"},
 
 	textGeneralSaved:      {"The settings are saved.", "Die Einstellungen sind gespeichert."},
 	textGeneralCannotSave: {"The settings cannot be saved here: this device has no place for them.", "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür."},

@@ -176,7 +176,7 @@ func TestStackSettingsAndGitAreOnlyRead(t *testing.T) {
 	send(m, "esc", "esc")
 	markStackEntry(t, m, ".git")
 	send(m, "d")
-	if m.modal != nil || !strings.Contains(flat(m.render()), "is only read here") {
+	if m.modal != nil || !strings.Contains(shown(m), "is only read here") {
 		t.Fatalf("d on .git asks:\n%s", m.render())
 	}
 	if len(f.reqs) != 0 {
@@ -229,7 +229,7 @@ func editStackFile(t *testing.T, m *Model, rel, text string) {
 	openStackEntries(t, m, rel)
 	send(m, "e")
 	if m.sf.view.edit == nil {
-		t.Fatalf("no edit of %s: %q\n%s", rel, m.notice, m.render())
+		t.Fatalf("no edit of %s: %q\n%s", rel, toldNotice(m), m.render())
 	}
 	edited(m, exteditor.ChangedMsg{Text: []byte(text)})
 	containsFlat(t, m, "Write the edited file", "back in place")
@@ -279,7 +279,7 @@ func TestSavingSecretsOffersToDeploy(t *testing.T) {
 	if got := commandsOf(f); !slices.Equal(got[len(got)-1], want) {
 		t.Fatalf("commands %v, want %v last", got, want)
 	}
-	noLeak(t, m.render()+m.failure+m.notice+m.result, stackSecretA, stackSecretB)
+	noLeak(t, m.render()+toldFailure(m)+toldNotice(m)+toldResult(m), stackSecretA, stackSecretB)
 }
 
 // The acceptance: a change in the data folder of a running container warns in the question but is not refused.
@@ -293,7 +293,7 @@ func TestDataFolderOfARunningContainerWarns(t *testing.T) {
 		openStackEntries(t, m, "demo-stack/data")
 		send(m, "n", "down")
 		send(m, typed("demo.txt")...)
-		send(m, "f2")
+		send(m, "ctrl+s")
 		screen := flat(m.render())
 		warned := strings.Contains(screen, "is the data folder of the running container demo-stack-app-1")
 		if m.modal == nil || warned != running {

@@ -1,8 +1,9 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
+ Port-Grund • Menü • Neu laden • Beenden • Zurück              Aktionen • Hilfe 
 ╭─ Firewall ───────────────────────────────────────────────────────────────────╮
 │ Firewall: nftables                                                           │
 │ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur  │
@@ -19,6 +20,5 @@
 │ nftables inet filter input (both): tcp dport 443 accept                      │
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
-│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch       │
-[ e Port-Grund ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]        
-[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  17/27
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/27

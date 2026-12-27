@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Automatische Updates                                                          
                                                                                 
 Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim Übernehmen   
@@ -10,15 +11,14 @@ Einrichten starten sie jeden Sonntag um 05:00 (UTC), im Platz „Updates des
 Hosts“ des Zeitplans. Vor Qatlas Host eingestellt: Der tägliche Lauf ist        
 eingeschaltet, der Timer apt-daily-upgrade.timer ist active.                    
                                                                                 
-                             ╔═════════════════════════════════════════════════╗
-> Installieren               ║ nur Sicherheitsupdates                        ▾ ║
-                             ╚═════════════════════════════════════════════════╝
+                             ╔════════════════════════════════════════════════╗ 
+> Installieren               ║ nur Sicherheitsupdates                       ▾ ║ 
+                             ╚════════════════════════════════════════════════╝ 
                              Sicherheitsupdates schließen bekannte Lücken und   
                              ändern selten, wie sich Software verhält. Alle     
                              Updates bringen auch neue Versionen.               
-  …                                                                             
-                                                                                
-                                                                                
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                             ╭────────────────────────────────────────────────╮ 
+  Host von selbst neu        │ nein                                         ▾ │ 
+  starten                    │                                                │ 
+                             ╰────────────────────────────────────────────────╯ 
+● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]

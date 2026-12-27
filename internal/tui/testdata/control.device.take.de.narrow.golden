@@ -1,13 +1,12 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
-      HOST                 ZUSTAND       SCHLÜSSELTAUSCH
-      ──────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
+      HOST                 ZUSTAND      SCHLÜSSELTAUSCH 
+      ───────────────────────────────────────────────── 
   ▾ ■ Customers (1)                                     
->     web.example.org      erreichbar    -              
-  ▾ ■ Family (1)                                        
-      db.example.org:2222  nicht errei…  -              
-  ╔═ Hosts übernehmen ═══════════════════════════════╗  
+>     web.example.org      erreichbar   -               
+  ╔═ Hosts übernehmen ═══════════════════════════ × ═╗  
   ║ ⚠ Die Hosts dieser Liste übernehmen? Neue: 2.    ║  
   ║                                                  ║  
   ║ Neue Hosts kommen mit ihrer Gruppe und warten    ║  
@@ -38,13 +37,14 @@
   ║ $ sudo qhost control device import --stdin       ║  
   ║   --output json --confirm                        ║  
   ║                                                  ║  
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
+  ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
                                                         
                                                         
                                                         
   Dieser Host stellt jedem Host der Liste alle 5 Minuten
   per SSH nur feste Lesefragen und ändert von sich aus  
   nichts.                                               
-[ ? Hilfe ] [ k Aktionen ]                           1/3

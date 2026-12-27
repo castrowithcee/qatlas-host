@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   RECIPE       STATE             VERSION  DESCRIPTION                                                                   
   ───────────────────────────────────────────────────────────────────────────────────────────                           
   Demo viewer  installed         2.0-1    An invented tool for the tests.                                               
@@ -9,9 +10,7 @@
 > Test tool    correction ready  1.0-1    Installs one test package. Only for tests.                                    
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Apply the correction of Test tool?                         ║                            
                             ║                                                              ║                            
                             ║ Runs with sudo, goes into the journal and can be undone.     ║                            
@@ -25,8 +24,7 @@
                             ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
                             ║   state>                                                     ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

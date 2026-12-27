@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
+ restore ticked • leave out • tick • menu • reload • back        actions • help 
   Step 12 of 18: Stacks with their data                                         
   Brings folders, volumes and databases of the stacks back and starts them.     
                                                                                 
@@ -18,7 +19,6 @@
 >     [ ] blog   runs here already: restoring it REPLACES its data              
                                                                                 
                                                                                 
+                                                                                
   left out unless you tick it                                                   
   runs here already: restoring it REPLACES its data                             
-[ enter restore ticked ] [ s leave out ] [ space tick ] [ esc back ] [ m menu ] 
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                

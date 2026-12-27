@@ -1,14 +1,15 @@
-◆ Qatlas Host                                 ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  v1.2.3  ● uncommitted
+◆ Qatlas Host  v1.2.3                                 ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  ● uncommitted
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ search • log • follow • wrap lines • timestamps • menu • reload • quit • close                          actions • help 
   Commit and roll out                                                                       finished: 1 succeeded, 2 not
                                                                                                                         
   STACK        RESULT       REASON                                                                                      
   ───────────────────────────────────────────────────────                                                               
-  demo-stack   succeeded                                                                                                
-> mail-relay   rolled back  the container exited                                                                        
-  shop         not started  changed since it was selected                                                               
+  demo-stack   succeeded                                                                                               ▐
+> mail-relay   rolled back  the container exited                                                                       ▐
+  shop         not started  changed since it was selected                                                              ▕
 ╭─ mail-relay ─────────────────────────────────────────────────────────────────────────────────────────── rolled back ─╮
 │ /srv/stacks-example                                                                                                  │
 │ Commit 222222222222                                                                                                  │
@@ -19,6 +20,5 @@
   step   run mail-relay at 222222222222 (commit)                                                                        
   result rolled-back                                                                                                    
                                                                                                                         
-[ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 1-2 of 2
-[ enter log ] [ / search ] [ L follow ] [ w wrap lines ] [ t timestamps ] [ esc close ] [ m menu ] [ R reload ]         
-[ q quit ] [ ? help ] [ k actions ]                                                                           ↑/↓ scroll
+                                                                                                                        
+[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]                                         lines 1-2 of 2

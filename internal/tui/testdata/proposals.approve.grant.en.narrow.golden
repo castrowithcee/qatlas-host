@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                             actions • help 
   ⚠ Approve proposal p-0020 and add this grant?                                 
                                                                                 
   Yes runs the command shown. It marks the proposal as approved and then adds   
@@ -19,6 +20,5 @@
     health check of the stack: not set up                                       
     !! An update started with this grant commits and pushes to the source of the
     stack.                                                                      
-                                                                                
-    $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires      
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]           19/20
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/20

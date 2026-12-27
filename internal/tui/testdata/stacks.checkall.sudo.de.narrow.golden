@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
       STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                
-      ──────────────────────────────────────────────────────────────            
-> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung              
-  [ ] ma╔═ Alle prüfen ════════════════════════════════════════════════╗        
-  [ ] ol║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
-  [ ] ph║                                                              ║        
-  [ ] we║ Dafür werden die Registries der Images angefragt, die        ║        
-  [ ] wi║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║        
-        ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
-        ║ ändert nichts an den Stacks.                                 ║        
+      ──╔═ Alle prüfen ════════════════════════════════════════════ × ═╗        
+> [ ] de║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
+  [ ] ma║                                                              ║        
+  [ ] ol║ Dafür werden die Registries der Images angefragt, die        ║        
+  [ ] ph║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║        
+  [ ] we║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
+  [ ] wi║ ändert nichts an den Stacks.                                 ║        
         ║ $ sudo qhost stack updates --refresh --output json           ║        
         ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ║                              > abbrechen <  [ ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   1/6
+                                                                                
+                                                                                
+                                                                                

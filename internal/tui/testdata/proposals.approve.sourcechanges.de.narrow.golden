@@ -1,7 +1,8 @@
-◆ Qatlas Host                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
+◆ Qatlas Host  v1.2.3                    ⠋ Lauf web-shop 0:42  ● nicht committet
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                     Aktionen • Hilfe 
   ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-   
     0030 freigeben und die lokalen Änderungen dieser Dateien LÖSCHEN?           
                                                                                 
@@ -19,6 +20,5 @@
     !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich   
     nicht zurückholen.                                                          
     Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne  
-    diese Oberfläche als root oder führe sudo qhost source diff aus.            
-                                                                                
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/21
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/21

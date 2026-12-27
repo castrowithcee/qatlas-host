@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
       ───────────────────────────────────────────────────────────────────                                               
   ▾ ■ Users (3)                                                                                                         
@@ -9,11 +10,9 @@
       ben        1001   yes, without Qatlas Host  no      unknown                                                       
       cleo       1002   no                        no      unknown  media                                                
   ▾ ■ System accounts (3)                                                                                               
-      root       0      no                        no      unknown                                                       
-      daemon     1      no                        no      unknown                                                       
-      nobody     65534  no  ╔═ Change the host ════════════════════════════════════════════╗                            
-                            ║ ⚠ Create the user dora with an initial password that must be ║                            
-                            ║   changed at the first login.                                ║                            
+      root       0      no  ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+      daemon     1      no  ║ ⚠ Create the user dora with an initial password that must be ║                            
+      nobody     65534  no  ║   changed at the first login.                                ║                            
                             ║                                                              ║                            
                             ║ Admin and Docker rights allow practically everything on this ║                            
                             ║ host. Runs with sudo, goes into the journal and can be       ║                            
@@ -25,9 +24,11 @@
                             ║ $ [builtin] authorized-keys-add dora < <ssh key              ║                            
                             ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [ yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
@@ -37,4 +38,3 @@
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                                                             1/6

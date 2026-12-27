@@ -30,7 +30,7 @@ func (m *Model) fillLogs() {
 		err = refill(&p.groups, groups, items)
 	}
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	failed, warned := t.Lookup(textLogsLvlError), t.Lookup(textLogsLvlWarning)
@@ -58,7 +58,7 @@ func (m *Model) fillLogs() {
 		err = refill(&p.entries, entries, items)
 	}
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

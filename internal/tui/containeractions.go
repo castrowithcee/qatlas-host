@@ -117,7 +117,7 @@ func (m *Model) applyContainerRead(msg ctReadMsg) {
 	}
 	dialog, err := m.containerDialog(msg.kind, msg.res)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: msg.kind.screen(), dialog: dialog, yes: func() tea.Cmd { return m.startContainerAction(msg.kind, msg.engine, msg.res) }}
@@ -243,7 +243,7 @@ func (m *Model) applyContainerDone(msg ctDoneMsg) tea.Cmd {
 		Consequence: t.Lookup(textSummaryNoteCt), Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}},
 		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	} else {
 		md.dialog, m.modal = dialog, md
 	}

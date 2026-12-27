@@ -1,13 +1,14 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
   (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
+ installieren • Details • Menü • Neu laden • Zurück            Aktionen • Hilfe 
   REZEPT           STAND        VERSION  BESCHREIBUNG                           
-  ──────────────────────────────────────────────────────────────────────────────
+  ───────────────────────────────────────────────────────────────────────────── 
   Demo-Editor      vorhanden    3.1-2    Ein erfundenes Werkzeug für die Tests. 
   Demo-Betrachter  installiert  2.0-1    Ein erfundenes Werkzeug für die Tests. 
-  Teststack        installiert           Betreibt einen Testcontainer als Stack…
-> Testwerkzeug     fehlt                 Installiert ein Testpaket. Nur für Tes…
+  Teststack        installiert           Betreibt einen Testcontainer als Stac… 
+> Testwerkzeug     fehlt                 Installiert ein Testpaket. Nur für Te… 
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ I installieren ] [ enter Details ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]  
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                        
+                                                                                

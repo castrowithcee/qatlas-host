@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, do it                                                                                     actions • help 
   ⚠ Let 12 new stacks in past the limit?                                                                                
                                                                                                                         
   After this 9 stacks start. 3 of them cannot start yet, the list of stacks then says why. The limits stay as they are. 
@@ -21,4 +22,3 @@
     $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest digest-of-the-list --engine    
       rootless:alice                                                                                                    
                                                                                                                         
-[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                              ↑/↓ scroll

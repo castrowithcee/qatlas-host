@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close • approve                                                                                         actions • help 
   ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                                                         
                                                                                                                         
   Yes runs the command shown. It marks the proposal as approved, reads the proposal and what it acts on again, and then 
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y approve ] [ n/esc/enter close ] [ ? help ] [ k actions ]                                                  ↑/↓ scroll

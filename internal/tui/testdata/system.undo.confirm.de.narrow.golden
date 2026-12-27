@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge(Änderungen)Protokoll Updates Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-  ZEIT              VON   ÄNDERUNG                ERGEBNIS            RÜCKGÄNGIG
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-1╔═ Host ändern ════════════════════════════════════════════════╗glich   
-  2026-1║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║        
-  2026-1║   group media; the owner gets read and write, the group      ║        
-        ║   read, everyone else nothing.                               ║        
-        ║                                                              ║        
+                                                               Aktionen • Hilfe 
+  ZEIT  ╔═ Host ändern ════════════════════════════════════════════ × ═╗KGÄNGIG 
+  ──────║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║─────── 
+> 2026-1║   group media; the owner gets read and write, the group      ║lich    
+  2026-1║   read, everyone else nothing.                               ║        
+  2026-1║                                                              ║        
         ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
         ║ selbst lässt sich nicht rückgängig machen.                   ║        
         ║ Restore the previous owner, group and permissions of the     ║        
         ║ folder /srv/media.                                           ║        
         ║ $ chown -h -- 1000:1000 /srv/media                           ║        
         ║ $ chmod -- 0755 /srv/media                                   ║        
-╭─ 20261║                                                              ║───────╮
-│ Rückgä║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║older  │
-│ /srv/m║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
-│ $ chow╚══════════════════════════════════════════════════════════════╝       │
+        ║                                                              ║        
+        ║                              > abbrechen <  [!ja, mit sudo ] ║        
+╭─ 20261╚══════════════════════════════════════════════════════════════╝───────╮
+│ Rückgängig: Restore the previous owner, group and permissions of the folder  │
+│ /srv/media.                                                                  │
+│ $ chown -h -- 1000:1000 /srv/media                                           │
 │ $ chmod -- 0755 /srv/media                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ ? Hilfe ] [ k Aktionen ]                                                   1/3

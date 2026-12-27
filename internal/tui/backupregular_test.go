@@ -54,9 +54,9 @@ func regularModel(t *testing.T, lang i18n.Lang, width, rows int, res control.Hos
 
 func TestRegularBackupPageShowsTheLastRunAndTheSnapshots(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
-	screen := flat(m.render())
+	screen := shown(m)
 	for _, want := range []string{"switched on", "Target: disk", "Time: sun 01:00 UTC", "ended well at 2026-03-04 01:00",
-		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "Weekly check: ended well", "read 5% of the data and restored 5 of 5", "a1b2c3d4", "E switch on", "B run now", "D switch off"} {
+		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "Weekly check: ended well", "read 5% of the data and restored 5 of 5", "a1b2c3d4", "switch on", "run now", "switch off"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}
@@ -90,9 +90,9 @@ func TestRegularBackupSwitchOnChoosesTheTargetAndAsksWithTheTimeOfTheSchedule(t 
 	f.report = appliedReport(hostchange.ActionBackupEnable)
 	send(m, "E")
 	if m.set.form == nil || m.set.form.kind != formBackupEnable {
-		t.Fatalf("no form: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no form: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "to the target offsite") ||
 		!strings.Contains(screen, "file-write /etc/systemd/system/qhost-backup.service") || !strings.Contains(screen, "at sun 01:00 UTC") {
 		t.Fatalf("the question lacks the target, the time or the command:\n%s", screen)
@@ -107,8 +107,8 @@ func TestRegularBackupSwitchOnChoosesTheTargetAndAsksWithTheTimeOfTheSchedule(t 
 func TestRegularBackupSwitchOffAndRunNowNeedASwitchedOnBackup(t *testing.T) {
 	m, f := regularModel(t, i18n.English, wideWidth, 40, control.HostBackupResult{})
 	send(m, "D")
-	if m.modal != nil || !strings.Contains(m.notice, "not switched on") {
-		t.Fatalf("off asked on a backup that is off: %q", m.notice)
+	if m.modal != nil || !strings.Contains(toldNotice(m), "not switched on") {
+		t.Fatalf("off asked on a backup that is off: %q", toldNotice(m))
 	}
 	m, f = regularModel(t, i18n.German, wideWidth, 40, regularOn())
 	f.report = appliedReport(hostchange.ActionBackupRun)
@@ -131,8 +131,8 @@ func TestRegularBackupNeedsATargetFirst(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, control.HostBackupResult{})
 	m.bk.st = backuptarget.NewState()
 	send(m, "E")
-	if m.set.form != nil || !strings.Contains(m.notice, "Set up a backup target") {
-		t.Fatalf("a form opened without a target: %q", m.notice)
+	if m.set.form != nil || !strings.Contains(toldNotice(m), "Set up a backup target") {
+		t.Fatalf("a form opened without a target: %q", toldNotice(m))
 	}
 }
 
@@ -257,9 +257,9 @@ func TestRegularBackupRestoreAsksWithThePathAndTheSnapshotAndNeedsOne(t *testing
 	f.report = appliedReport(hostchange.ActionBackupRestoreFiles)
 	send(m, "F")
 	if m.set.form == nil || m.set.form.kind != formBackupRestore {
-		t.Fatalf("no form: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no form: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
-	send(m, seq(typed("/etc/hosts"), keys("f2"))...)
+	send(m, seq(typed("/etc/hosts"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	if m.modal == nil || !strings.Contains(screen, "Restore /etc/hosts from the snapshot a1b2c3d4") || !strings.Contains(screen, "to its old place") ||
 		!strings.Contains(screen, "cp -a --remove-destination") {

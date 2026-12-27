@@ -1,6 +1,7 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   web.example.org                                       
                                                         
 ╭─ Zustand ────────────────────────────────────────────╮
@@ -13,20 +14,20 @@
 │ Kerne                    4                           │
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %     │
-│ Swap                     0 B / 2.0 GiB  0 %          │
-│ Alarme                   2                           │
-│ ╔═ Vorschlag: Stack aktualisieren ═════════════════╗ │
+│ ╔═ Vorschlag: Stack aktualisieren ═════════════ × ═╗ │
 │ ║ ⚠ Dem Host web.example.org vorschlagen, den      ║ │
 │ ║   Stack shop zu aktualisieren?                   ║ │
 │ ║                                                  ║ │
-╰─║ Auf web.example.org ändert sich nichts, bis dort ║─╯
-╭─║ ein Admin den Vorschlag übernimmt. Der Host      ║─╮
-│ ║ prüft ihn mit seinen eigenen Regeln und kann ihn ║ │
-╰─║ ablehnen.                                        ║─╯
-╭─║                                                  ║─╮
-│ ║ [ ja, Vorschlag senden ]  [ enter abbrechen ]    ║ │
-│ ║ y ja, Vorschlag senden  n/esc/enter abbrechen    ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ║ Auf web.example.org ändert sich nichts, bis dort ║ │
+│ ║ ein Admin den Vorschlag übernimmt. Der Host      ║ │
+╰─║ prüft ihn mit seinen eigenen Regeln und kann ihn ║─╯
+╭─║ ablehnen.                                        ║─╮
+│ ║                                                  ║ │
+╰─║          > abbrechen <  [ ja, Vorschlag senden ] ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────╮
 │ shop  gestört                                        │
 │   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2,   │
@@ -39,6 +40,5 @@
 │   4.1                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
-│ Adresse                                 web.example… │
-│ Port                                    22           │
-[ ? Hilfe ] [ k Aktionen ]                         40/72
+────────────────────────────────────────────────────────
+                                                   38/72

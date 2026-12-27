@@ -1,20 +1,21 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
 ────────────────────────────────────────────────────────
+ Auswählen • verwerfen                 Aktionen • Hilfe 
   Vorschlag: Updates einspielen                         
                                                         
-Schlägt vor, den Host zu aktualisieren, sobald ein Admin
-dort den Vorschlag übernimmt. Sicherheitsupdates allein 
-stehen nicht zur Wahl, weil sie nur direkt laufen und   
-der Host das nicht erlaubt.                             
+Schlägt vor, den Host zu aktualisieren, sobald ein      
+Admin dort den Vorschlag übernimmt. Sicherheitsupdates  
+allein stehen nicht zur Wahl, weil sie nur direkt       
+laufen und der Host das nicht erlaubt.                  
                                                         
-                   ╔═══════════════════════════════════╗
-> Updates          ║ alle Updates                    ▾ ║
-                   ╚═══════════════════════════════════╝
+                   ╔══════════════════════════════════╗ 
+> Updates          ║ alle Updates                   ▾ ║ 
+                   ╚══════════════════════════════════╝ 
                    Der Host wird nie neu gestartet.     
-                   ╭───────────────────────────────────╮
-  Grund (optional) │ leer                              │
-                   ╰───────────────────────────────────╯
+                   ╭──────────────────────────────────╮ 
+  Grund (optional) │ leer                             │ 
+                   ╰──────────────────────────────────╯ 
                                                         
                                                         
                                                         
@@ -25,6 +26,5 @@ der Host das nicht erlaubt.
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
-[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld
+                                                        
+● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]

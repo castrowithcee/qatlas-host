@@ -54,7 +54,7 @@ func TestCheckSavedWithoutChangeIsRefused(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Nothing differs from the saved settings")
 	if m.modal != nil || len(b.settingsSets) != 0 {
 		t.Fatal("a save without a change reached the confirmation or the service")
@@ -65,7 +65,7 @@ func TestCheckSavedWithAChangeListsOnlyThatChange(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	contains(t, m, "Save the check of the stack demo-stack?", "pushed to its remote", "check.containers: true -> false")
 	if screen := m.render(); strings.Contains(screen, "check.http") {
 		t.Fatalf("an unchanged field is listed:\n%s", screen)
@@ -91,7 +91,7 @@ func TestCheckConfirmationShowsAnAddressWithCredentialsOnlyAsChanged(t *testing.
 	send(m, toURL...)
 	send(m, backspaces(40)...)
 	send(m, typed("https://demo-user:demo-pass@example.test/up")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "check.http.url: changed")
 	// The form itself shows what is typed; the confirmation must not.
 	lines, _ := m.settingsChangeLines([]approval.Change{{Path: "check.http.url", Before: `"http://example.test/"`, After: `"https://demo-user:demo-pass@example.test/up"`}})
@@ -104,13 +104,13 @@ func TestCheckSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
-	send(m, "right") // container check off
+	send(m, "pick:next") // container check off
 	send(m, "down", "down")
 	send(m, backspaces(40)...)
 	send(m, typed("https://example.test/up")...)
 	send(m, downs(5)...)
 	send(m, "backspace", "backspace", "backspace", "2", "0", "4", "down", "backspace", "backspace", "backspace", "3", "0", "s")
-	send(m, "f2", "y")
+	send(m, "ctrl+s", "y")
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}
@@ -128,7 +128,7 @@ func TestCheckWithTheHTTPCheckOffDropsTheProbe(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toHTTP...)
-	send(m, "right", "f2")
+	send(m, "pick:next", "ctrl+s")
 	contains(t, m, "check.http.url:", "check.http.status:")
 	send(m, "y")
 	if got := b.settingsSets[0].Settings; got.Check != nil || got.Backup == nil {
@@ -158,7 +158,7 @@ func TestCheckRefusesLocalErrorsAtTheField(t *testing.T) {
 			m := newSettingsModel(t, b)
 			send(m, tc.to...)
 			send(m, tc.edit...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 			contains(t, m, tc.want)
 			if m.modal != nil || len(b.settingsSets) != 0 || string(m.set.form.form.Focused()) != tc.field {
 				t.Fatalf("a refused form reached the confirmation or the service, or the problem is not at %s", tc.field)
@@ -172,7 +172,7 @@ func TestCheckIgnoresTheProbeFieldsWhileTheProbeIsOff(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toStatus...)
 	send(m, backspaces(3)...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Nothing differs from the saved settings")
 	if m.modal != nil || len(b.settingsSets) != 0 {
 		t.Fatalf("the probe fields counted while the probe is off: %+v", b.settingsSets)
@@ -190,7 +190,7 @@ func TestCheckRefusesWhatTheServiceRefusesAtTheField(t *testing.T) {
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, msg)
 		m := newSettingsModel(t, b)
 		send(m, toCheckForm...)
-		send(m, "right", "f2", "y")
+		send(m, "pick:next", "ctrl+s", "y")
 		contains(t, m, "the service refused the request", "check.")
 		if m.set.form == nil || string(m.set.form.form.Focused()) != field {
 			t.Fatalf("%s: the problem is not at the %s field", msg, field)
@@ -203,7 +203,7 @@ func TestCheckShowsAnotherServiceRefusalAboveTheForm(t *testing.T) {
 	b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: update.mode: unknown")
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
-	send(m, "right", "f2", "y")
+	send(m, "pick:next", "ctrl+s", "y")
 	if m.set.form == nil || m.set.form.form.Focused() != "containers" {
 		t.Fatal("an unrelated refusal moved to a field")
 	}
@@ -213,7 +213,7 @@ func TestCheckShowsAnotherServiceRefusalAboveTheForm(t *testing.T) {
 func TestDetailOffersTheCheckFormAndTheRemoval(t *testing.T) {
 	m := newTestModel(t, i18n.English, updateBackend(), footerWidth, 40)
 	send(m, "enter")
-	contains(t, m, "H checks", "s clear settings")
+	contains(t, m, "checks", "clear settings")
 }
 
 func TestRemovingTheSettingsCallsTheServiceOnlyAfterTheQuestion(t *testing.T) {
@@ -263,7 +263,7 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	m := newTestModel(t, i18n.English, b, footerWidth, 40)
 	m.mouseOn = true
 	send(m, "enter")
-	x, y := cellOf(t, m, "H checks")
+	x, y := cellOf(t, m, "checks")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the click did not open the check form")
@@ -271,7 +271,7 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	// Esc leaves the form for the sub-tab line, where right wraps to the overview and its bar.
 	send(m, "esc", "right")
 	m.render()
-	x, y = cellOf(t, m, "s clear settings")
+	x, y = cellOf(t, m, "clear settings")
 	clickAt(m, x, y)
 	if m.modal == nil {
 		t.Fatal("the click did not open the question")
@@ -289,7 +289,7 @@ func TestCheckSavesTheResponseTexts(t *testing.T) {
 	send(m, typed("ready")...)
 	send(m, "down")
 	send(m, typed("in progress")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "check.http.contains", "ready", "check.http.excludes", "in progress")
 	send(m, "y")
 	if len(b.settingsSets) != 1 {
@@ -310,8 +310,8 @@ func TestCheckSavesAServiceInPlaceOfTheAddress(t *testing.T) {
 	send(m, typed("app")...)
 	send(m, "down")
 	send(m, typed("8080")...)
-	send(m, "down", "down", "right") // scheme https, the path stays /
-	send(m, "f2")
+	send(m, "down", "down", "pick:next") // scheme https, the path stays /
+	send(m, "ctrl+s")
 	contains(t, m, "check.http.service", "check.http.port", "check.http.scheme")
 	send(m, "y")
 	if len(b.settingsSets) != 1 {
@@ -328,9 +328,9 @@ func TestCheckRefusesBothFormsAndNeitherAndAWrongPort(t *testing.T) {
 		keys []string
 		want string
 	}{
-		"both":         {append(append(slices.Clone(toService), typed("app")...), "f2"), "either an address or a service"},
-		"neither":      {append(append(slices.Clone(toURL), backspaces(40)...), "f2"), "needs an address or a service"},
-		"port missing": {append(append(append(append(slices.Clone(toURL), backspaces(40)...), "down"), typed("app")...), "f2"), "port is a whole number"},
+		"both":         {append(append(slices.Clone(toService), typed("app")...), "ctrl+s"), "either an address or a service"},
+		"neither":      {append(append(slices.Clone(toURL), backspaces(40)...), "ctrl+s"), "needs an address or a service"},
+		"port missing": {append(append(append(append(slices.Clone(toURL), backspaces(40)...), "down"), typed("app")...), "ctrl+s"), "port is a whole number"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			b := updateBackend()

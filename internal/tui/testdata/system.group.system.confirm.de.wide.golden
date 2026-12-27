@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
       NAME         GID    MITGLIEDER                                                                                    
       ──────────────────────────────                                                                                    
   ▾ ■ Gruppen (5)                                                                                                       
@@ -11,19 +12,16 @@
       media        1003   cleo                                                                                          
       backup-ops   1004                                                                                                 
   ▾ ■ Systemgruppen (8)                                                                                                 
-      root         0      root                                                                                          
-      daemon       1      daemon                                                                                        
-      adm          4        ╔═ Host ändern ════════════════════════════════════════════════╗                            
-      sudo         27     ad║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
-      users        100      ║                                                              ║                            
-      qhost        998    ad║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
->     docker       999    ad║ praktisch root. Pakete oder Dienste können von einer         ║                            
-      nogroup      65534  no║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
-                            ║ im Journal und lässt sich rückgängig machen.                 ║                            
-                            ║ $ gpasswd -a ben docker                                      ║                            
+      root         0      ro╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+      daemon       1      da║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
+      adm          4        ║                                                              ║                            
+      sudo         27     ad║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
+      users        100      ║ praktisch root. Pakete oder Dienste können von einer         ║                            
+      qhost        998    ad║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
+>     docker       999    ad║ im Journal und lässt sich rückgängig machen.                 ║                            
+      nogroup      65534  no║ $ gpasswd -a ben docker                                      ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                         12/13
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

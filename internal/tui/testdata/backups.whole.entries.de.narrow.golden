@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
+ Angehaktes wiederherstellen • auslassen • Zurück              Aktionen • Hilfe 
   Schritt 5 von 18: Paketquellen und Pakete                                     
   Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren
   eigenen Quellen.                                                              
@@ -9,7 +10,7 @@
   Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.           
                                                                                 
           EINTRAG                   GUT ZU WISSEN                               
-          ──────────────────────────────────────────────────────────────────────
+          ───────────────────────────────────────────────────────────────────── 
   ▾ Paketquellen                                                                
 >     [x] demo.list                 repo.example.org                            
   ▾ Pakete                                                                      
@@ -17,8 +18,7 @@
   ▾ Schon hier, bleibt unverändert                                              
       [ ] restic                    dieser Server hat es schon                  
   ▾ Wird nicht übernommen                                                       
-      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pakete des …
+      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pakete des… 
+                                                                                
                                                                                 
   repo.example.org                                                              
-[ enter Angehaktes wiederherstellen ] [ s auslassen ] [ space markieren ]       
-[ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]         

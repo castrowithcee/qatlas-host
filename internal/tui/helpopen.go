@@ -13,7 +13,7 @@ import (
 func (m *Model) openHelp() {
 	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	help.OpenScreen(m.helpScreens()...)
@@ -27,7 +27,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		if act, handled := m.helpPart().Update(msg); handled {
 			return m.helpAnswer(act, &msg), true
 		}
-		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
+		if id, ok := m.pageKeys().Match(msg, m.helpPart().Input()); ok && (id == actQuit || id == actForceQuit) {
 			return m.quit(), true
 		}
 		return nil, true

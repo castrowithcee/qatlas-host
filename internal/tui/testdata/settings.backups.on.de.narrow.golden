@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
 ────────────────────────────────────────────────────────
+ ausschalten • Menü • Zurück           Aktionen • Hilfe 
 ╭─ Backups ────────────────────────────────────────────╮
 │ Backups auf diesem Host sind an, und die Daten eines │
 │ Stacks werden gesichert, bevor ein Lauf ihn ändert.  │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ e ausschalten ] [ esc Zurück ] [ m Menü ]             
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        

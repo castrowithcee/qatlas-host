@@ -224,6 +224,7 @@ var labelNotes = []labelNote{
 	{actEnter, textFilterKeep, "Keeps the filter and goes back to the list.", "Behält den Filter und kehrt zur Liste zurück."},
 	{actEnter, kittui.TextKeyNext, "Moves on to the next field of the form.", "Wechselt zum nächsten Feld des Formulars."},
 	{actEnter, kittui.TextKeyChoose, "Opens the choices of the field, or takes the marked entry.", "Öffnet die Auswahl des Feldes oder übernimmt den markierten Eintrag."},
+	{actToggle, kittui.TextKeyChoose, "Opens the choices of the field.", "Öffnet die Auswahl des Feldes."},
 	{actEnter, kittui.TextKeyEdit, "Edits the value of the field.", "Ändert den Wert des Feldes."},
 	{actEnter, kittui.TextKeyCalendar, "Opens the calendar to pick a date.", "Öffnet den Kalender, um ein Datum zu wählen."},
 	{actEnter, kittui.TextKeyNewLine, "Starts a new line in the field.", "Beginnt eine neue Zeile im Feld."},

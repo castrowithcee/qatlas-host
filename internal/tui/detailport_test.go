@@ -38,7 +38,7 @@ func TestBlockedPortFormAsksFirewallOpenWithPortAndReason(t *testing.T) {
 	m := newSettingsModel(t, blockedPortBackend(8080, 9000))
 	send(m, "enter", "P")
 	contains(t, m, "Open a blocked port", "8080/tcp", "Reason")
-	send(m, seq(keys("tab"), typed("demo blog"), keys("f2"))...)
+	send(m, seq(keys("tab"), typed("demo blog"), keys("ctrl+s"))...)
 	s := flat(m.render())
 	for _, w := range []string{"Open port 8080 (tcp) in the firewall for everyone?", "ufw allow 8080/tcp comment 'demo blog'"} {
 		if m.modal == nil || !strings.Contains(s, w) {
@@ -49,7 +49,7 @@ func TestBlockedPortFormAsksFirewallOpenWithPortAndReason(t *testing.T) {
 
 func TestBlockedPortFormRefusesAMissingReasonAtTheField(t *testing.T) {
 	m := newSettingsModel(t, blockedPortBackend(8080))
-	send(m, "enter", "P", "f2")
+	send(m, "enter", "P", "ctrl+s")
 	if m.modal != nil {
 		t.Fatal("a missing reason reached the question")
 	}

@@ -23,7 +23,7 @@ func TestRefusalThatPermanentLiftsAsksASecondTimeAndRunsWithPermanent(t *testing
 			m, f := systemModel(t, tt.lang, wideWidth, 40)
 			f.report = inexactReport
 			toUser(t, m, "cleo")
-			send(m, "d", "f2", "y")
+			send(m, "d", "ctrl+s", "y")
 			screen := flat(m.render())
 			if !strings.Contains(screen, tt.ask) || !strings.Contains(screen, tt.warned) || !strings.Contains(screen, "could not be undone exactly") {
 				t.Fatalf("the second question:\n%s", screen)
@@ -43,14 +43,14 @@ func TestSecondQuestionIsDroppedByNoAndNeverRepeated(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	f.report = inexactReport
 	toUser(t, m, "cleo")
-	send(m, "d", "f2", "y")
+	send(m, "d", "ctrl+s", "y")
 	runs := len(f.reqs)
 	send(m, "n")
 	if len(f.reqs) != runs {
 		t.Fatalf("no ran something: %v", f.reqs)
 	}
 	toUser(t, m, "cleo")
-	send(m, "d", "f2", "y", "y")
+	send(m, "d", "ctrl+s", "y", "y")
 	if screen := flat(m.render()); strings.Contains(screen, "Do it anyway?") || !strings.Contains(screen, "Not changed:") {
 		t.Fatalf("the refusal with permanent is asked again:\n%s", screen)
 	}
@@ -60,7 +60,7 @@ func TestRefusalWithoutAnOverrideIsNeverOffered(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	f.report = `{"journal_id":"","action":"user.delete","result":"refused","override":"","error":"cleo still has running processes; end them first"}`
 	toUser(t, m, "cleo")
-	send(m, "d", "f2", "y")
+	send(m, "d", "ctrl+s", "y")
 	if screen := flat(m.render()); strings.Contains(screen, "Do it anyway?") || !strings.Contains(screen, "Not changed: cleo still has running") {
 		t.Fatalf("screen:\n%s", screen)
 	}

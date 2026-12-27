@@ -22,7 +22,7 @@ func TestFormTabRunsOverFieldsThenButtons(t *testing.T) {
 			seen = append(seen, string(act))
 		}
 	}
-	if len(seen) < 2 || seen[0] != string(actSave) || seen[1] != string(actBack) {
+	if len(seen) < 2 || seen[0] != string(actBack) || seen[1] != string(actSave) {
 		t.Fatalf("buttons reached in order %v", seen)
 	}
 	contains(t, m, "save", "discard")
@@ -31,13 +31,13 @@ func TestFormTabRunsOverFieldsThenButtons(t *testing.T) {
 func TestEnterOnSaveSavesAndEnterOnDiscardClosesAnUnchangedForm(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toFolders...)
-	send(m, "n", "tab", "tab")
+	send(m, "n", "tab", "tab", "tab")
 	send(m, "enter") // Save with no values: refused with a problem, the form stays.
 	if !formOpen(m) || m.modal != nil {
 		t.Fatal("save of an empty form")
 	}
 	contains(t, m, "folder is required")
-	// Tab wraps from Save to Discard on the next press.
+	// Tab wraps from Save over the fields to Discard.
 	for {
 		if act, on := m.set.form.form.FocusedButton(); on && act == actBack {
 			break

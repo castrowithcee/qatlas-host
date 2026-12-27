@@ -264,17 +264,6 @@ func (m *Model) stackViewShown() bool {
 	return m.shownStackFiles() != nil || m.shownChanges() != nil || m.shownHistory() != nil || m.shownProgress() != nil || m.shownHeld() != nil
 }
 
-// stacksPosition is the position of the list in the Stacks area.
-func (m *Model) stacksPosition() string {
-	if v := m.shownHeld(); v != nil && m.shownProgress() == nil {
-		return v.list.Position()
-	}
-	if m.stackViewShown() {
-		return ""
-	}
-	return m.list.Position()
-}
-
 // reloadStackFiles reads what the browser shows again, as on R, with the mounts of the running containers; over it the
 // changes are read again.
 func (m *Model) reloadStackFiles() tea.Cmd {

@@ -1,17 +1,18 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                                                        actions • help 
   Install updates                                                                                                       
                                                                                                                         
 Installs updates directly, because the host permits it. The reason only goes with a proposal.                           
                                                                                                                         
-                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Updates           ║ all updates                                                                                    ▾ ║
-                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Updates           ║ all updates                                                                                   ▾ ║ 
+                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
                     The host is never restarted.                                                                        
-                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Reason (optional) │ empty                                                                                            │
-                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Reason (optional) │ empty                                                                                           │ 
+                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -40,5 +41,4 @@ Installs updates directly, because the host permits it. The reason only goes wit
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field
+● not saved yet                                                                                    [ discard ]  [ save ]

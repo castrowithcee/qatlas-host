@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Lauf abbrechen • Dienstlog • Zurück • Aktionen • Hilfe 
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
 > web-shop     10-30 15:00  läuft                       
@@ -10,5 +11,4 @@
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
   mail-relay   10-28 03:10  erfolgreich                 
-[ x Lauf abbrechen ] [ l Dienstlog ] [ f dieser Stack ] 
-[ enter Log ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ] 
+  wiki         10-27 03:10  erfolgreich                 

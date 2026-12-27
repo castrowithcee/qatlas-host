@@ -82,7 +82,7 @@ func TestOwnWindowChangeAsRootGoesToTheChosenInstance(t *testing.T) {
 	contains(t, m, "Own window of rootless:alice")
 	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("06:15")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "Set the own window of rootless:alice?")
 	send(m, "y")
 	if len(b.windows) != 1 || b.windows[0].Start != "06:15" || len(b.hostWindows) != 0 {
@@ -148,11 +148,11 @@ func TestWindowChangesWithoutRootRunTheCommands(t *testing.T) {
 		args    []string
 	}{
 		{"own", twoWindowsBackend, seq(toWindowPage, keys("I", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
-			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "rootless:alice"}},
+			typed("05:00"), keys("ctrl+s")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "rootless:alice"}},
 		{"reset", twoWindowsBackend, seq(toWindowPage, keys("I", "d")),
 			[]string{"window", "reset", "--output", "json", "--engine", "rootless:alice"}},
 		{"own of the only instance", settingsBackend, seq(toWindow, keys("n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
-			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "system"}},
+			typed("05:00"), keys("ctrl+s")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "system"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := tt.backend()
@@ -175,5 +175,5 @@ func TestWindowChangesWithoutRootRunTheCommands(t *testing.T) {
 
 func TestGoldenSudoWindowOfTwoInstancesQuestion(t *testing.T) {
 	goldenSudoSettings(t, "settings.window.instances.sudo", twoWindowsBackend,
-		seq(toWindowPage, keys("I", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:45"), keys("f2"))...)
+		seq(toWindowPage, keys("I", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:45"), keys("ctrl+s"))...)
 }

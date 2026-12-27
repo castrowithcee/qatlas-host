@@ -120,7 +120,7 @@ func (m *Model) submitResources(f *settingsForm, v map[kittui.FieldID]kittui.For
 	}
 	m.dropForm()
 	if args == nil {
-		m.result = m.text.Lookup(textResNothing)
+		m.info(m.text.Lookup(textResNothing))
 		return nil
 	}
 	m.askResources(k, append(append([]string{"host", "resource-alert-settings", "set"}, args...), "--output", "json"))
@@ -134,10 +134,10 @@ func (m *Model) askResources(k resourcealert.Kind, args []string) {
 		done: func(r sudoRun) tea.Cmd {
 			var v map[string]any
 			if !r.decode(&v) {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.fail(r.problem)
 				return nil
 			}
-			m.result = t.Lookup(textResSaved)
+			m.done(t.Lookup(textResSaved))
 			return m.readResources()
 		}})
 }

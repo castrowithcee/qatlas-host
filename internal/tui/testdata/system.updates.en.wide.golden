@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ refresh list • install all • install security • restart packages • restart host • back                  actions • help 
   Automatic updates run without Qatlas Host, through unattended-upgrades.                                               
   Package list refreshed 2 days ago. Newer updates are not shown.                                                       
   Restart needed for 1 package.                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ l refresh list ] [ I install all ] [ s install security ] [ p restart packages ] [ B restart host ]                   
-[ e automatic updates ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        1/3
+                                                                                                                        

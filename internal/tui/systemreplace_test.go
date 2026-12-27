@@ -31,8 +31,8 @@ func TestReplaceChoosesTheSourceInTheBrowserAndAsksForFileReplace(t *testing.T) 
 	f.report, f.reports = appliedReport("file"), nil
 	editEntry(t, m, "/etc/demo-app/logo.bin")
 	send(m, "y")
-	if m.sys.fold.files.replace == nil || !strings.Contains(m.notice, "Choose the file that replaces /etc/demo-app/logo.bin") {
-		t.Fatalf("no pick, notice %q", m.notice)
+	if m.sys.fold.files.replace == nil || !strings.Contains(toldNotice(m), "Choose the file that replaces /etc/demo-app/logo.bin") {
+		t.Fatalf("no pick, notice %q", toldNotice(m))
 	}
 	// The first esc clears the filter that marked the target, the next two go up to the root.
 	send(m, "esc", "esc", "esc")
@@ -72,8 +72,8 @@ func TestReplaceSourceMustBeARegularFileAndEscAtTheRootCancels(t *testing.T) {
 	m.sys.fold.files.replace = &fileReplace{path: "/etc/demo-app/logo.bin", size: 1}
 	mark(t, m, "motd")
 	send(m, "enter")
-	if !strings.Contains(m.notice, "is no regular file") || m.sys.fold.files.replace == nil || len(f.reqs) != 0 {
-		t.Fatalf("link accepted as source, notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "is no regular file") || m.sys.fold.files.replace == nil || len(f.reqs) != 0 {
+		t.Fatalf("link accepted as source, notice %q", toldNotice(m))
 	}
 	// The first esc clears the filter, the second goes up to the root and the third leaves it.
 	send(m, "esc", "esc", "esc")

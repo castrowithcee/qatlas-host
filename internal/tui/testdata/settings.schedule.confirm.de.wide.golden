@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
    Allgemein  (Zeitplan)  Host-Kanäle   Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
     Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC                                                           
       Backup: 01:00, so, noch nicht eingerichtet                                                                        
-      Deployment: 03:00, so, Dauer: 2h                                                                                  
-      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                                             
-                            ╔═ Zeitplan ändern ════════════════════════════════════════════╗                            
-           ╔════════════════║ ⚠ Den Zeitplan des Hosts ändern?                             ║═══════════════════════════╗
-> Anker    ║ 02:30_         ║                                                              ║                           ║
-           ╚════════════════║ Das Wartungsfenster folgt dem Platz des Deployments          ║═══════════════════════════╝
-           HH:MM, Beginn des║ innerhalb von Sekunden.                                      ║                            
-           ╭────────────────║ Anker: 01:00 -> 02:30                                        ║───────────────────────────╮
-  Abstand  │ 2h             ║                                                              ║                           │
-           ╰────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
-           ╭────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
-  Tage     │ sun            ╚══════════════════════════════════════════════════════════════╝                           │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  …                                                                                                                     
+      Deployment: 03:00, so,╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗                            
+      Updates des Hosts: 05:║ ⚠ Den Zeitplan des Hosts ändern?                             ║                            
+                            ║                                                              ║                            
+            ╔═══════════════║ Das Wartungsfenster folgt dem Platz des Deployments          ║══════════════════════════╗▐
+●> Anker    ║ 02:30_        ║ innerhalb von Sekunden.                                      ║            vorher: 01:00 ║▐
+            ╚═══════════════║ Anker: 01:00 -> 02:30                                        ║══════════════════════════╝▐
+            HH:MM, Beginn de║                                                              ║                           ▐
+            ╭───────────────║                             > abbrechen <  [ ja, ausführen ] ║──────────────────────────╮▐
+   Abstand  │ 2h            ╚══════════════════════════════════════════════════════════════╝                          │▐
+            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
+            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
+   Tage     │ sun                                                                                                     │▕
+            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+                                                                                                                       ▕
+                                                                                                                       ▕
                                                                                                                         
-                                                                                                                        
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+● 1 ungespeicherte Änderung                                                                 [ Verwerfen ]  [ speichern ]

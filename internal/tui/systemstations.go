@@ -151,7 +151,7 @@ func (m *Model) fillStations() {
 		p.byID[id] = s
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -262,7 +262,7 @@ func (m *Model) stationButtons() []kittui.Hint {
 		out = append(out, pageButton(actStationAccess, textKeyStationAccess))
 	}
 	if _, ok := m.selectedStation(); ok {
-		out = append(out, pageButton(actEnter, textKeyPermissions), dangerButton(actRemove, textKeyRemove))
+		out = append(out, pageButton(actEnter, textKeyPermissions), pageButton(actRemove, textKeyRemove))
 	}
 	return out
 }

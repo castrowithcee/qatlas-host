@@ -1,0 +1,113 @@
+package tui
+
+import (
+	"slices"
+
+	tea "charm.land/bubbletea/v2"
+
+	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
+
+// windowDrawer draws what stands over the page, the frame and the toast as the window stack of the kit does. The input
+// goes its own way, see press and pointer, so the stack is only drawn.
+type windowDrawer struct {
+	stack *kittui.WindowStack
+	parts []any
+}
+
+// openWindows are the parts over the page from the lowest to the uppermost.
+func (m *Model) openWindows() []any {
+	var parts []any
+	if m.modal != nil && !m.modal.sheet() {
+		parts = append(parts, m.modal.dialog)
+	}
+	if lv := m.filteringLogView(); lv != nil {
+		parts = append(parts, lv)
+	}
+	if m.helpOpen {
+		parts = append(parts, m.helpPart())
+	}
+	if m.navOpen() {
+		parts = append(parts, m.pnav)
+	}
+	if m.doctorConfirming() {
+		parts = append(parts, m.dv.view)
+	}
+	if m.cmdline != nil {
+		parts = append(parts, m.cmdline)
+	}
+	return parts
+}
+
+// drawScreen draws the frame of spec with everything that stands over it. windows says that something does; the
+// targets are then those of the uppermost part alone.
+func (m *Model) drawScreen(spec kittui.FrameSpec) (view string, targets []kittui.Target, windows bool) {
+	d, parts := &m.win, m.openWindows()
+	if d.stack == nil || !slices.Equal(d.parts, parts) {
+		stack, err := m.newWindows(parts)
+		if err != nil {
+			view, targets = m.frame().Render(m.styles, spec)
+			return view, targets, false
+		}
+		d.stack, d.parts = stack, parts
+	}
+	spec.Toast, spec.Now = m.msgs.Toast(), m.now()
+	view, targets = d.stack.Draw(m.styles, m.frame(), spec)
+	return view, targets, len(parts) > 0
+}
+
+// newWindows is a stack with parts open. The help and the action overview stand in the bar of a part in the workspace
+// where their keys act over it.
+func (m *Model) newWindows(parts []any) (*kittui.WindowStack, error) {
+	spec := kittui.WindowStackSpec{ForceQuit: actForceQuit, OnForceQuit: m.quit, Back: actBack}
+	if n := len(parts); n > 0 {
+		if _, dialog := parts[n-1].(*kittui.Dialog); dialog {
+			spec.Help, spec.Overview = actHelp, overviewKeys()
+			spec.NewHelp = func(...string) *kittui.Help { return nil }
+		}
+	}
+	stack, err := kittui.NewWindowStack(spec, m.pageKeys(), m.text)
+	if err != nil {
+		return nil, err
+	}
+	for _, part := range parts {
+		switch p := part.(type) {
+		case *kittui.Dialog:
+			if m.modal.full {
+				stack.Open(tuiparts.WholeDialog{Dialog: p}, nil)
+				continue
+			}
+			stack.Open(p, nil)
+		case *kittui.LogView:
+			stack.OpenLogFilter(p, func(kittui.LogFilter) tea.Cmd { return nil })
+		case *kittui.PathNav:
+			stack.OpenPathNav(p, func(kittui.PathChoice) tea.Cmd { return nil })
+		case *kitview.View:
+			stack.Open(repairQuestion{view: p}, nil)
+		case *kittui.CommandLine:
+			stack.OpenCommandLine(p, func(kittui.Command) tea.Cmd { return nil })
+		case kittui.Modal:
+			stack.Open(p, nil)
+		}
+	}
+	return stack, nil
+}
+
+// repairQuestion is the question of a repair in the findings view, as a window that is only drawn.
+type repairQuestion struct {
+	kittui.Modal
+	view *kitview.View
+}
+
+func (q repairQuestion) Overlay(styles kittui.Styles, screen string, width, height int, room kittui.Rect) (string, []kittui.Target, bool) {
+	return q.view.ModalOverlay(styles, screen, width, height, room)
+}
+
+func (q repairQuestion) View(styles kittui.Styles, width, height int) (string, []kittui.Target) {
+	return q.view.ModalView(styles, width, height)
+}
+
+func (q repairQuestion) Hints() []kittui.Hint { return q.view.Hints() }

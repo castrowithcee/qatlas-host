@@ -108,7 +108,7 @@ func (m *Model) backupList() *kittui.List {
 		{Title: textColBkTool}, {Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}, {Title: textColBkKept, Optional: true}}, Keys: listKeys(), Search: kittui.SearchNone,
 		Empty: textBkEmpty}, m.keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	b.list, b.lang = l, m.lang
@@ -148,7 +148,7 @@ func (m *Model) fillBackupTargets() {
 			string(target.Program()), kittui.Escape(target.Repository()), t.Lookup(backupLoginText(target)), m.keptKeysCell(name)}}
 	}
 	if err := l.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -217,7 +217,7 @@ func (m *Model) backupTargetsButtons() []kittui.Hint {
 	}
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		out = append(out, pageButton(actBackupCheck, textKeyBkCheck), pageButton(actBackupSnapshots, textKeyBkSnapshots), pageButton(actBackupShowKey, textKeyBkShowKey),
-			dangerButton(actRemove, textKeyRemove))
+			pageButton(actRemove, textKeyRemove))
 	}
 	return out
 }
@@ -298,7 +298,7 @@ func (m *Model) showBackupKey(name string) func(sudoRun) tea.Cmd {
 			Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
 			Keys: kittui.DialogKeys{Enter: actEnter}})
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 		m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleBkKeyShown), dialog: dialog}

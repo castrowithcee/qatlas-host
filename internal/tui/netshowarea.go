@@ -223,7 +223,7 @@ func (m *Model) fillNetDomains() {
 			{Title: textNSColDNS}, {Title: textNSColCert, Flex: true}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textNSEmpty},
 			m.keys.Page(onNetAddresses), t)
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		p.list, p.lang = l, m.lang
@@ -233,7 +233,7 @@ func (m *Model) fillNetDomains() {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(d.Name), Cells: []string{d.Name, m.netSources(d), t.Lookup(netDNSText[d.DNS]), m.netCertText(d)}})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if marked != "" {

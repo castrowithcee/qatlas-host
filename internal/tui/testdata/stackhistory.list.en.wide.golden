@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ files • search • diff • menu • reload • quit • back                                                     actions • help 
   History of /srv/stacks-example                                                                                        
                                                                                                                         
   DATE              AUTHOR       SUBJECT                                                                                
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter files ] [ / search ] [ D diff ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

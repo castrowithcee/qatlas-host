@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ with a remote • choose files • cancel • yes, do it                                                      actions • help 
   ⚠ Start a git repository in /srv/files-example and take it over?                                                      
                                                                                                                         
   Yes looks at the folder once more and makes the changes listed below only if its list is unchanged. Containers of     
@@ -19,6 +20,5 @@
     demo/compose.yaml                                                                                                   
                                                                                                                         
   Unclear files (2), data or a secret may be in them                                                                    
-    They stay out unless you choose them. Choosing replans the folder. A chosen file with secret content is still       
-    checked before anything is pushed.                                                                                  
-[ y yes, do it ] [ w with a remote ] [ c choose files ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]            19/41
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   17/41

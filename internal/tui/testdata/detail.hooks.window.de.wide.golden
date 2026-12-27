@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Log • update • zurück auf Stand davor • Einstellungen entfernen • Registries prüfen • Zurück          Aktionen • Hilfe 
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -59,6 +60,5 @@
 │ Deploy  geht                                                                                                         │
 │   Compose starts the stack from compose.yaml                                                                         │
 │ Update  geht, automatisch                                                                                            │
-│   the maintenance window updates APP_VERSION by itself                                                               │
-[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
-[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ esc Zurück ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   56/67

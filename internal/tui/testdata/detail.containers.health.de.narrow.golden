@@ -1,8 +1,9 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Log • update • zurück auf Stand davor • Zurück                Aktionen • Hilfe 
   demo-stack                                                                    
                                                                                 
   Modus    automatisch                                                          
@@ -19,6 +20,5 @@
 │   Shell-Kommando: curl --fail --silent --show-error http://localhost:8080/r… │
 │   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: line 1                  │
 │ demo-stack-db-1  ungesund                                                    │
-│   example.invalid/db:16  1m                                                  │
-[ l Log ] [ u update ] [ B zurück auf Stand davor ]                             
-[ s Einstellungen entfernen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]         
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/76

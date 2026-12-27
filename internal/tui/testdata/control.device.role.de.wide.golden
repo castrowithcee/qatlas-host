@@ -1,27 +1,28 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
   Rolle des neuen Geräts                                                                                                
                                                                                                                         
-Vergleiche Namen und Schlüssel mit dem, was das neue Gerät selbst zeigt. Als Nächstes fragt diese Leitstelle ihre Hosts,
-wie das Gerät dort steht, dafür kann sudo dein Passwort verlangen. Vorgeschlagen wird erst, wenn du bestätigst.         
+Vergleiche Namen und Schlüssel mit dem, was das neue Gerät selbst zeigt. Als Nächstes fragt diese Leitstelle ihre       
+Hosts, wie das Gerät dort steht, dafür kann sudo dein Passwort verlangen. Vorgeschlagen wird erst, wenn du bestätigst.  
                                                                                                                         
-                      ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Neues Gerät         │ laptop                                                                                         │
-                      ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-                      ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Sein Schlüssel      │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                                             │
-                      ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-                      ╔════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Rolle auf den Hosts ║ bitte wählen                                                                                 ▾ ║
-                      ╚════════════════════════════════════════════════════════════════════════════════════════════════╝
+                      ╭───────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Neues Gerät         │ laptop                                                                                        │ 
+                      ╰───────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                      ╭───────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Sein Schlüssel      │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                                            │ 
+                      ╰───────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                      ╔═══════════════════════════════════════════════════════════════════════════════════════════════╗ 
+> Rolle auf den Hosts ║ bitte wählen                                                                                ▾ ║ 
+                      ╚═══════════════════════════════════════════════════════════════════════════════════════════════╝ 
                       Lesen sieht nur an. Anfragen sendet auch Vorschläge, und nie mehr, als diese Leitstelle darf.     
-                      ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Hosts               │ alle Hosts                                                                                   ▾ │
-                      ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-                      ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Grund (optional)    │ leer                                                                                           │
-                      ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+                      ╭───────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Hosts               │ alle Hosts                                                                                  ▾ │ 
+                      ╰───────────────────────────────────────────────────────────────────────────────────────────────╯ 
+                      ╭───────────────────────────────────────────────────────────────────────────────────────────────╮ 
+  Grund (optional)    │ leer                                                                                          │ 
+                      ╰───────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -46,5 +47,4 @@ wie das Gerät dort steht, dafür kann sudo dein Passwort verlangen. Vorgeschlag
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                 tab Nächstes Feld  1/3
+● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]

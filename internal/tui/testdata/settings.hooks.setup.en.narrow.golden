@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
 > ‹+7 Notifications(Webhooks)Backups Limits             
 ────────────────────────────────────────────────────────
+                                         actions • help 
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ The webhook receiver is not set up. It lets a call   │
-│ of a secret address make Qatlas Host check a stack   │
-│ at once. A first setup listens only on this host, on │
-│ ╔═ Webhook receiver ═══════════════════════════════╗ │
+│ ╔═ Webhook receiver ═══════════════════════════ × ═╗ │
 │ ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
-╰─║                                                  ║─╯
-  ║ This creates the system user qhost-hook, its     ║  
-  ║ configuration and the unit qhost-hook.service    ║─╮
-  ║ and starts it. It changes nothing for the        ║ │
-  ║ stacks.                                          ║─╯
-  ║                                                  ║  
-  ║ [ yes, do it ]  [ enter cancel ]                 ║  
-  ║ y yes, do it  n/esc/enter cancel                 ║  
+│ ║                                                  ║ │
+│ ║ This creates the system user qhost-hook, its     ║ │
+╰─║ configuration and the unit qhost-hook.service    ║─╯
+  ║ and starts it. It changes nothing for the        ║  
+  ║ stacks.                                          ║╮ 
+  ║                                                  ║│ 
+  ║                       > cancel <  [ yes, do it ] ║╯ 
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ ? help ] [ k actions ]                                
+                                                        
+                                                        
+                                                        
+                                  [ discard ]  [ save ] 

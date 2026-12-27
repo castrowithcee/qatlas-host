@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -13,20 +14,20 @@
 │ Kerne                    4                                                                                           │
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
-│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
-│ Alarme                   2                                                                                           │
-│ Letztes Backup           2╔═ Stack neu starten ══════════════════════════════════════════╗                           │
-│ Offene Updates           7║ ⚠ Den Stack shop auf web.example.org jetzt neu starten?      ║                           │
-│ Neustart nötig           j║                                                              ║                           │
-│ Paketliste aktualisiert  2║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                           │
-╰───────────────────────────║ Es wird genau einmal gesendet.                               ║───────────────────────────╯
-╭─ Dateisysteme ────────────║ $ sudo qhost control propose restart-stack shop              ║───────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  4║   --engine=system --host=web.example.org --confirm --output  ║                           │
-╰───────────────────────────║   json --direct-only                                         ║───────────────────────────╯
-╭─ Alarme: Speicher voll, le║                                                              ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
-│ 2026-10-27 22:15:00  demo ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
-╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+│ Swap                     0╔═ Stack neu starten ══════════════════════════════════════ × ═╗                           │
+│ Alarme                   2║ ⚠ Den Stack shop auf web.example.org jetzt neu starten?      ║                           │
+│ Letztes Backup           2║                                                              ║                           │
+│ Offene Updates           7║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                           │
+│ Neustart nötig           j║ Es wird genau einmal gesendet.                               ║                           │
+│ Paketliste aktualisiert  2║ $ sudo qhost control propose restart-stack shop              ║                           │
+╰───────────────────────────║   --engine=system --host=web.example.org --confirm --output  ║───────────────────────────╯
+╭─ Dateisysteme ────────────║   json --direct-only                                         ║───────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  4║                                                              ║                           │
+╰───────────────────────────║                              > abbrechen <  [ ja, mit sudo ] ║───────────────────────────╯
+╭─ Alarme: Speicher voll, le╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ 2026-10-28 03:40:00  worker                                                                                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shop  gestört                                                                                                        │
 │   direkt: neu starten, Container neu starten, auf Updates prüfen, aktualisieren                                      │
@@ -39,6 +40,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
-│ Port                                    22                                                                           │
-│ Über qrelay                             -                                                                            │
-[ ? Hilfe ] [ k Aktionen ]                                                                                         40/82
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   38/82

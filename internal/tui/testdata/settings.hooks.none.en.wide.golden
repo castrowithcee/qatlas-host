@@ -1,15 +1,16 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
 > Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ set up receiver • previous page • next page • address • menu • reload • quit • back                     actions • help 
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host check a stack at once. A     │
 │ first setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
-          ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Address │ empty                                                                                                      │
-          ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+   Address │ empty                                                                                                    │ 
+           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -19,6 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ F2 save ]  [ esc discard ]                                                                                            
-[ n set up receiver ] [ ← previous page ] [ → next page ] [ e address ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] 
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                  [ discard ]  [ save ] 

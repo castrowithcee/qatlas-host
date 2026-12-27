@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
   ‹+6 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
+ discard                                 actions • help 
   Settings of the channel                               
                                                         
-              ╭────────────────────────────────────────╮
-  Webhook URL │ (entered, hidden)                      │
-              ╰────────────────────────────────────────╯
-              ╔════════════════════════════════════════╗
-> Signing key ║ ••••••••••••••••••••••••_              ║
-              ╚════════════════════════════════════════╝
+              ╭───────────────────────────────────────╮ 
+  Webhook URL │ (entered, hidden)                     │ 
+              ╰───────────────────────────────────────╯ 
+              ╔═══════════════════════════════════════╗ 
+> Signing key ║ ••••••••••••••••••••••••_             ║ 
+              ╚═══════════════════════════════════════╝ 
               hidden, signs every message               
-              ╭────────────────────────────────────────╮
-  Send logs   │ off                                  ▾ │
-              ╰────────────────────────────────────────╯
+              ╭───────────────────────────────────────╮ 
+  Send logs   │ off                                 ▾ │ 
+              ╰───────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]  
+● not saved yet                    [ discard ]  [ save ]

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups Folders(Proposals)Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ cancel • yes, with sudo • tick • next change                    actions • help 
   ⚠ Assign the profile of the control station office to the layer Role and run  
     the ticked changes?                                                         
                                                                                 
@@ -19,6 +20,5 @@
     >   harden: true                                                            
     >   port: 40222                                                             
     > firewall:                                                                 
-    >   ports: []                                                               
-[ y yes, with sudo ] [ n/esc/enter cancel ] [ space tick ] [ tab next change ]  
-[ ? help ] [ k actions ]                                      ↑/↓ scroll  18/103
+────────────────────────────────────────────────────────────────────────────────
+                                                                          17/103

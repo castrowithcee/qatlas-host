@@ -1,12 +1,13 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen • Zurück                                Aktionen • Hilfe 
   Fremdes Projekt übernehmen                                                    
                                                                                 
-                 ╔═════════════════════════════════════════════════════════════╗
-> Übernehmen als ║ eigene Quelle                                             ▾ ║
-                 ╚═════════════════════════════════════════════════════════════╝
+                 ╔════════════════════════════════════════════════════════════╗ 
+> Übernehmen als ║ eigene Quelle                                            ▾ ║ 
+                 ╚════════════════════════════════════════════════════════════╝ 
                  ╔════════════════════════════════════════════════╗hoben, wobei 
                  ║ > eigene Quelle                                ║             
                  ║   in die Quelle /srv/stacks-example verschoben ║             
@@ -36,5 +37,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ esc Zurück ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ] 
+                                                   [ Verwerfen ]  [ speichern ] 

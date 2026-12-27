@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   ‹+3 Containers Proposals |(Credentials)Maintenance window Notifications +3›   
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   Set a credential                                                              
                                                                                 
-                ╭──────────────────────────────────────────────────────────────╮
-  Credential    │ registry login                                             ▾ │
-        ╔═ Set a credential ═══════════════════════════════════════════╗───────╯
-        ║ ⚠ Store the credential registry.registry.example.test-5000?  ║───────╮
-  Regist║                                                              ║       │
-        ║ The service stores the value and never shows it again. A     ║───────╯
-        ║ credential of that name is replaced.                         ║───────╮
-  Regist║ $ sudo qhost credential set --output json --                 ║       │
-        ║   registry.registry.example.test-5000                        ║───────╯
-        ║                                                              ║═══════╗
-> Token ║ [ yes, with sudo ]  [ enter cancel ]                         ║       ║
-        ║ y yes, with sudo  n/esc/enter cancel                         ║═══════╝
-        ╚══════════════════════════════════════════════════════════════╝        
+        ╔═ Set a credential ═══════════════════════════════════════ × ═╗──────╮ 
+  Creden║ ⚠ Store the credential registry.registry.example.test-5000?  ║    ▾ │ 
+        ║                                                              ║──────╯ 
+        ║ The service stores the value and never shows it again. A     ║──────╮ 
+  Regist║ credential of that name is replaced.                         ║      │ 
+        ║ $ sudo qhost credential set --output json --                 ║──────╯ 
+        ║   registry.registry.example.test-5000                        ║──────╮ 
+  Regist║                                                              ║      │ 
+        ║                               > cancel <  [ yes, with sudo ] ║──────╯ 
+        ╚══════════════════════════════════════════════════════════════╝══════╗ 
+> Token         ║ ••••••••••••••••••••••••_                                   ║ 
+                ╚═════════════════════════════════════════════════════════════╝ 
+                hidden: the registry token, or the GitHub token                 
                                                                                 
                                                                                 
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ ? help ] [ k actions ]                                                        
+● not saved yet                                            [ discard ]  [ save ]

@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ send a profile • menu • reload • quit • back                                                            actions • help 
   Send web-host-traefik                                                                                                 
                                                                                                                         
     Layer  Role                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter send a profile ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]             ↑/↓ scroll

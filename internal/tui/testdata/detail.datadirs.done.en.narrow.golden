@@ -1,24 +1,24 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-  demo-stack                                            
-                                                        
-  ╔═ Done ═══════════════════════════════════════════╗  
+                                         actions • help 
+  ╔═ Done ═══════════════════════════════════════ × ═╗  
   ║ Data directories created for the stack demo-     ║  
   ║ stack.                                           ║  
   ║                                                  ║  
-╭─║ created: data/db                                 ║─╮
-│ ║ parent directories: data                         ║ │
-│ ║ already existing: data/files                     ║ │
+  ║ created: data/db                                 ║  
+  ║ parent directories: data                         ║  
+╭─║ already existing: data/files                     ║─╮
 │ ║ run 20261031T100000Z-demo-stack started at       ║ │
 │ ║ commit 222222222222                              ║ │
 │ ║                                                  ║ │
-╰─║ [ enter close ]                                  ║─╯
-╭─║ n/esc/enter close                                ║─╮
+│ ║                                        > close < ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-│   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────────────────────────╮
-[ ? help ] [ k actions ]                           18/80
+╭─ Image versions ─────────────────────────────────────╮
+│ APP_VERSION  example/app                             │
+│   1.4.2 -> 1.5.0  update available                   │
+────────────────────────────────────────────────────────
+                                                   16/80

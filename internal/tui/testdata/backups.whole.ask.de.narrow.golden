@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   Schritt 13 von 18: Offene Ports der Firewall                                  
-  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port    
-  wird geschlossen, und dein SSH-Zugang bleibt.                                 
-        ╔═ Schritt wiederherstellen ═══════════════════════════════════╗        
-  Mache ║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║        
-    Auft║   wiederherstellen?                                          ║        
-    Stac║                                                              ║        
-  Vergle║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║        
-        ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║        
-        ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║        
+  Öffnet╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗Port    
+  wird g║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║        
+        ║   wiederherstellen?                                          ║        
+  Mache ║                                                              ║        
+    Auft║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║        
+    Stac║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║        
+  Vergle║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║        
         ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║        
-  ▾ Port║   json --confirm                                             ║        
->     [x║                                                              ║        
-  ▾ Scho║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-      [ ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ║   json --confirm                                             ║        
+        ║                                                              ║        
+  ▾ Port║                              > abbrechen <  [ ja, mit sudo ] ║        
+>     [x╚══════════════════════════════════════════════════════════════╝        
+  ▾ Schon hier, bleibt unverändert                                              
+      [ ] 80/tcp                                                                
+                                                                                
                                                                                 
                                                                                 
   war auf dem alten Server offen                                                
-[ ? Hilfe ] [ k Aktionen ]                                                      

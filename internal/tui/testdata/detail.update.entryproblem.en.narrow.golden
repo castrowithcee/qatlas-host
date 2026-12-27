@@ -1,18 +1,19 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+ discard                                                         actions • help 
   Changelog repositories                                                        
                                                                                 
-             ╭─────────────────────────────────────────────────────────────────╮
-  Variable   │ APP_VERSION                                                   ▾ │
-             ╰─────────────────────────────────────────────────────────────────╯
-             ╔═════════════════════════════════════════════════════════════════╗
-> Repository ║ nowhere_                                                        ║
-             ╚═════════════════════════════════════════════════════════════════╝
+             ╭────────────────────────────────────────────────────────────────╮ 
+  Variable   │ APP_VERSION                                                  ▾ │ 
+             ╰────────────────────────────────────────────────────────────────╯ 
+             ╔════════════════════════════════════════════════════════════════╗ 
+> Repository ║ nowhere_                                                       ║ 
+             ╚════════════════════════════════════════════════════════════════╝ 
              owner/name on GitHub                                               
-             [!] Use a GitHub repository as owner/name. - Correct the field.    
+             [!] Use a GitHub repository as owner/name. Correct the field.      
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ F2 apply ]  [ esc discard ]                                                   
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field
+                                                         [ discard ]  [ apply ] 

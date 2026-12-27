@@ -1,9 +1,9 @@
-◆ Qatlas Host                                                           ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                           ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network  [Deployment]  Settings  
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications +3›      
    ▸Overview   Update rules   Backup   Compose   Check                                             
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-│   change                                                                                        │
+ log • update • back to before update • clear settings • check registries • back    actions • help 
 │ Backup  works                                                                                   │
 │   a backup saves the data directories data/db                                                   │
 │ Redact secrets  works                                                                           │
@@ -12,5 +12,5 @@
 │   secrets.env is not listed in .gitignore                                                       │
 │   To do: Add the line 'secrets.env' to the .gitignore.                                          │
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ]     
-[ e update rules ] [ b backup ] [ esc back ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]      
+───────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              67/67

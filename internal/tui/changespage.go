@@ -301,7 +301,7 @@ func (m *Model) fillChangesPage() {
 		}
 		l, err := m.newChangesList()
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		c.list = l
@@ -337,7 +337,7 @@ func (m *Model) fillChangesPage() {
 		}
 	}
 	if err := c.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	if marked != "" {
 		c.list.Select(marked)
@@ -355,7 +355,7 @@ func (m *Model) setChangeTicks() {
 		}
 	}
 	if err := c.list.SetTicked(ids); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 

@@ -99,7 +99,7 @@ func (m *Model) settingsChangeLines(changes []approval.Change) (lines []kittui.D
 func (m *Model) askSettingsChange(f *settingsForm, title kittui.TextID, question, consequence string, was, now any, edit settingsEdit) {
 	changes, err := approval.Diff(shownJSON(was), shownJSON(now))
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if len(changes) == 0 {
@@ -124,7 +124,7 @@ func (m *Model) askLines(title kittui.TextID, question, consequence string, line
 	}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes}

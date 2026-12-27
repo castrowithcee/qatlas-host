@@ -104,7 +104,7 @@ func TestFolderAddChoosesTheEngineOfTheContainersAndAppliesThereOnly(t *testing.
 	}
 	contains(t, m, "Engine", "rootless:alice (2 containers of the folder run here)", "preselected is the engine where containers")
 	noChange(t, b)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	if m.set.form != nil || m.modal == nil {
 		t.Fatalf("form %v, question %v\n%s", m.set.form, m.modal, m.render())
 	}
@@ -140,7 +140,7 @@ func TestFolderAddKeepsTheSystemEngineWithoutInspectingAgain(t *testing.T) {
 	if got := engineChoiceOf(t, m); got != control.EngineSystem {
 		t.Fatalf("preselected %q without containers elsewhere", got)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	says(t, m, "engine: system", "The folder belongs to the engine system.")
 	if !slices.Equal(b.inspectEngines, []string{""}) || m.modal == nil {
 		t.Fatalf("inspections for %q", b.inspectEngines)
@@ -157,11 +157,11 @@ func TestFolderAddWarnsWhenContainersRunInAnotherEngine(t *testing.T) {
 	b := twoEngineFolders()
 	m := newSettingsModel(t, b)
 	send(m, addKeys(filesDir)...)
-	send(m, "left")
+	send(m, "pick:prev")
 	if got := engineChoiceOf(t, m); got != control.EngineSystem {
 		t.Fatalf("the choice is %q", got)
 	}
-	send(m, "f2")
+	send(m, "ctrl+s")
 	says(t, m, "engine: system", "Containers of the folder run in the engine rootless:alice, not in system")
 	send(m, "y")
 	if !slices.Contains(b.engineLog, "sourceadd:"+filesDir+"@"+control.EngineSystem) {
@@ -189,8 +189,8 @@ func TestFolderAddWithoutRootNamesTheEngineInTheCommands(t *testing.T) {
 	if got := engineChoiceOf(t, m); got != control.EngineSystem {
 		t.Fatalf("preselected %q", got)
 	}
-	send(m, "right")
-	send(m, "f2")
+	send(m, "pick:next")
+	send(m, "ctrl+s")
 	inspect := []string{"source", "inspect", "--output", "json", "--engine", aliceEngine, "--", repoDir}
 	wantCommands(t, m, f, inspectArgs(repoDir), inspect)
 	add := []string{"source", "add", "--expect-effect", effectExample, "--yes", "--output", "json", "--engine", aliceEngine, "--", repoDir}
@@ -289,7 +289,7 @@ func TestProposalApproveWithoutRootNamesTheEngineInTheCommands(t *testing.T) {
 	m, f = sudoProposalOpen(t, i18n.English, engineProposals(), 0, map[string]string{
 		"proposal reject": `{"id":"p-0005","kind":"source-add","state":"rejected","submitter":"ana","submitter_uid":1001}`})
 	send(m, "x")
-	send(m, "f2")
+	send(m, "ctrl+s")
 	send(m, "y")
 	reject := commandsOf(f)
 	if len(reject) != 1 || !slices.Equal(reject[0], []string{"proposal", "reject", "p-0005", "--output", "json", "--engine", aliceEngine}) {
@@ -300,7 +300,7 @@ func TestProposalApproveWithoutRootNamesTheEngineInTheCommands(t *testing.T) {
 func TestProposalRejectIsAddressedToTheEngineOfTheSubmission(t *testing.T) {
 	b := engineProposals()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "x", "f2", "y")
+	send(m, "x", "ctrl+s", "y")
 	if !slices.Contains(b.proposalEngines, "reject:p-0005@"+aliceEngine) || len(b.proposalRejects) != 1 {
 		t.Fatalf("calls %v, rejects %v", b.proposalEngines, b.proposalRejects)
 	}
@@ -327,7 +327,7 @@ func TestGoldenFolderEngineChoice(t *testing.T) {
 }
 
 func TestGoldenFolderEngineConfirmation(t *testing.T) {
-	goldenEngineFlow(t, "stacks.engine.confirm", twoEngineFolders, func(m *Model) { send(m, seq(addKeys(filesDir), keys("f2"))...) })
+	goldenEngineFlow(t, "stacks.engine.confirm", twoEngineFolders, func(m *Model) { send(m, seq(addKeys(filesDir), keys("ctrl+s"))...) })
 }
 
 func TestGoldenProposalApproveEngineWarning(t *testing.T) {

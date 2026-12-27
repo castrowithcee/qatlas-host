@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ mit Remote • Dateien wählen • abbrechen • ja, ausführen                                               Aktionen • Hilfe 
   ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                                                    
                                                                                                                         
   Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn seine Liste unverändert ist.
@@ -19,6 +20,5 @@
     demo/compose.yaml                                                                                                   
                                                                                                                         
   Unklare Dateien (2), Daten oder ein Secret können darin liegen                                                        
-    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine gewählte Datei mit Secret-    
-    Inhalt wird vor jedem Push weiter geprüft.                                                                          
-[ y ja, ausführen ] [ w mit Remote ] [ c Dateien wählen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]     19/41
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   17/41

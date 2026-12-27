@@ -1,8 +1,9 @@
-◆ Qatlas Host            ⠋ Speichert und pusht nach example.test 0:03 +1  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Speichert und pusht nach example.test 0:03 +1
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Update-Regeln eines Stacks                                                    
                                                                                 
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
@@ -10,15 +11,14 @@
                                                                                 
   Speichert und pusht nach example.test … 3 s                                   
                                                                                 
-                          ╔════════════════════════════════════════════════════╗
-> Modus                   ║ manuell                                          ▾ ║
-                          ╚════════════════════════════════════════════════════╝
-                          automatisch aktualisiert im Wartungsfenster, manuell  
-                          nur auf Anforderung                                   
-  …                                                                             
-                                                                                
-                                                                                
-                                                                                
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                           ╔══════════════════════════════════════════════════╗▐
+●> Modus                   ║ manuell                   ▾  vorher: automatisch ║▐
+                           ╚══════════════════════════════════════════════════╝▕
+                           automatisch aktualisiert im Wartungsfenster, manuell▕
+                           nur auf Anforderung                                 ▕
+                           ╭──────────────────────────────────────────────────╮▕
+   Obergrenze              │ patch                                          ▾ │▕
+                           ╰──────────────────────────────────────────────────╯▕
+                                                                               ▕
+                                                                               ▕
+● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]

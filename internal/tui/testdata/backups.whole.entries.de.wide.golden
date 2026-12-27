@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Angehaktes wiederherstellen • auslassen • markieren • Menü • Neu laden • Beenden • Zurück             Aktionen • Hilfe 
   Schritt 5 von 18: Paketquellen und Pakete                                                                             
   Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen Quellen.                       
                                                                                                                         
@@ -35,6 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   repo.example.org                                                                                                      
-[ enter Angehaktes wiederherstellen ] [ s auslassen ] [ space markieren ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]     
-[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                                

@@ -1,35 +1,33 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Rückweg                                                                                                         p-0030
                                                                                                                         
   Begründung: The update of the demo app broke the login.                                                               
                                                                                                                         
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00  ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
-  Zustand      offen        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
-                            ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
-  Vorgeschlagen             ║   zurücksetzen? Danach ist er festgehalten.                  ║                            
-    Stack: demo             ║                                                              ║                            
-    Update-Lauf: r-0001     ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║                            
-                            ║ als freigegeben und setzt dann den Stack mit der gewählten   ║                            
-  Wirkung bei Anwendung jetz║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║                            
-    Der Stack demo würde auf║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║                            
-    Diese Versionen würden g║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║                            
-       APP_VERSION: 2.0.0 ->║ Vorschlag.                                                   ║                            
-       DB_VERSION: 16.2 -> 1║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
-    Danach ist der Stack auf║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║ster bewegt ihn weiter, bis 
-    du ihn freigibst.       ║ und das Backup dieses Updates wird eingespielt.              ║                            
-    Du wählst bei der Freiga║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║l, und keine ist vorgewählt.
-                            ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
-                            ║ rückgängig machen.                                           ║                            
+  von          ana (1001)   ╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗                            
+  eingereicht  10-30 18:00  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
+  läuft ab     11-13 18:00  ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
+  Zustand      offen        ║   zurücksetzen? Danach ist er festgehalten.                  ║                            
+                            ║                                                              ║                            
+  Vorgeschlagen             ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║                            
+    Stack: demo             ║ als freigegeben und setzt dann den Stack mit der gewählten   ║                            
+    Update-Lauf: r-0001     ║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║                            
+                            ║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║                            
+  Wirkung bei Anwendung jetz║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║                            
+    Der Stack demo würde auf║ Vorschlag.                                                   ║                            
+    Diese Versionen würden g║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
+       APP_VERSION: 2.0.0 ->║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║                            
+       DB_VERSION: 16.2 -> 1║ und das Backup dieses Updates wird eingespielt.              ║                            
+    Danach ist der Stack auf║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║ster bewegt ihn weiter, bis 
+    du ihn freigibst.       ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
+    Du wählst bei der Freiga║ rückgängig machen.                                           ║l, und keine ist vorgewählt.
                             ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                             ║   --restore-data --confirm --output json                     ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

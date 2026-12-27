@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ group • way • show keys • menu • back • actions • help 
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -43,6 +44,5 @@
 │ Group                           -                    │
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
-│                                                      │
-[ g group ] [ o way ] [ s show keys ] [ esc back ]      
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+────────────────────────────────────────────────────────
+                                                   42/63

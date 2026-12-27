@@ -13,11 +13,11 @@ const (
 	actMarkWindow  kittui.ActionID = "mark.window"
 )
 
-// marks are the status marks of the header: the running work, the release and the states of Deployment a person
+// marks are the status marks of the header: the running work and the states of Deployment a person
 // reacts to, which go with the area when it is hidden.
 func (m *Model) marks() []kittui.StatusMark {
 	t := m.text
-	marks := append(m.workMarks(), m.releaseMarks()...)
+	marks := m.workMarks()
 	if !m.loaded || !m.deployShown() {
 		return marks
 	}
@@ -29,7 +29,7 @@ func (m *Model) marks() []kittui.StatusMark {
 	// A closed window is no news; only the running maintenance is shown.
 	if w := m.snap.status.Window; w != nil && w.Open {
 		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderMaintenance),
-			Short: []string{t.Lookup(textHeaderMaintenanceS)}, Rank: kittui.MarkBeforeBack, Action: actMarkWindow})
+			Short: []string{t.Lookup(textHeaderMaintenanceS)}, Rank: kittui.MarkBeforeNormal, Action: actMarkWindow})
 	}
 	return marks
 }
@@ -37,6 +37,8 @@ func (m *Model) marks() []kittui.StatusMark {
 // markClick opens the page of a state of the header; false for any other action.
 func (m *Model) markClick(id kittui.ActionID) (cmd tea.Cmd, ok bool) {
 	switch id {
+	case actSelfUpdate:
+		return m.beginSelfUpdate(), true // also while a field takes text
 	case actMarkPoll:
 		return m.openTab(areaDeployment, kittui.TabID(areaStacks)), true
 	case actMarkChanges:

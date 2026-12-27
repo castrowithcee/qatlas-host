@@ -165,7 +165,7 @@ func (m *Model) fillHostProposals() {
 		p.byID[id] = it
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 	m.applyTicks(tickPageHost)
 }
@@ -271,7 +271,7 @@ func (m *Model) askHostProposal(approve bool) tea.Cmd {
 
 func (m *Model) readHostProposal(id string, approve bool) tea.Cmd {
 	if m.hostProps == nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(errNoHostProposals, textHostPropFailed))
+		m.fail(m.hostProposalError(errNoHostProposals, textHostPropFailed))
 		return nil
 	}
 	p := &m.sys.prop
@@ -293,7 +293,7 @@ func (m *Model) applyHostProposal(msg hostProposalMsg) tea.Cmd {
 		return m.applyHostChannel(msg)
 	}
 	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(msg.err, textHostPropFailed))
+		m.fail(m.hostProposalError(msg.err, textHostPropFailed))
 		return nil
 	}
 	if isHostChannelKind(msg.res.Kind) {
@@ -533,7 +533,7 @@ func (m *Model) runHostProposalReject(id string) tea.Cmd {
 		if err != nil {
 			m.hostFailed(out, err, true)
 		} else {
-			m.result = m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id)))
+			m.done(m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id))))
 		}
 		m.decided()
 		return m.rereadHostProposals()

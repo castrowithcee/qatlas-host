@@ -210,7 +210,7 @@ func (m *Model) runHandoverEffect(f *handoverFlow, args []string) tea.Cmd {
 			f.effectFP = ""
 		}
 		if len(f.effect) == 0 && f.effectFP == "" {
-			m.failure = m.text.Lookup(kittui.TextError, m.sudoProblem(out, err))
+			m.fail(m.sudoProblem(out, err))
 			return nil
 		}
 		m.showHandoverEffect(f)

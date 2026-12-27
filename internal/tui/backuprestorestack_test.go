@@ -35,9 +35,9 @@ func TestRegularBackupRestoreStackNamesEveryPlaceAndDatabase(t *testing.T) {
 	f.report = appliedReport(hostchange.ActionBackupRestoreStack)
 	send(m, "s")
 	if m.set.form == nil || m.set.form.kind != formBackupRestoreStack {
-		t.Fatalf("no form: %q %q\n%s", m.notice, m.failure, m.render())
+		t.Fatalf("no form: %q %q\n%s", toldNotice(m), toldFailure(m), m.render())
 	}
-	send(m, seq(typed("shop"), keys("f2"))...)
+	send(m, seq(typed("shop"), keys("ctrl+s"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Restore the stack shop from the snapshot a1b2c3d4", "/srv/stacks/shop/data, the volume shop_db", "postgresql in db", "stays stopped"} {
 		if m.modal == nil || !strings.Contains(screen, want) {
@@ -56,14 +56,14 @@ func TestRegularBackupRestoreStackSaysWhyThereIsNoDumpAndShowsARefusal(t *testin
 	m, _ := regularModel(t, i18n.German, wideWidth, 40, regularOn())
 	standInRestoreStack(t, m, []string{"way=" + control.DumpWayCommand, "volume=shop_db"}, nil)
 	send(m, "s")
-	send(m, seq(typed("shop"), keys("f2"))...)
+	send(m, seq(typed("shop"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "mit eigenem Befehl, darum gibt es keinen Dump") {
 		t.Fatalf("the question does not say why there is no dump:\n%s", screen)
 	}
 	m, _ = regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	standInRestoreStack(t, m, []string{"way=dump", "dump=postgresql/db/db.sql", "anonymous=yes"}, nil)
 	send(m, "s")
-	send(m, seq(typed("shop"), keys("f2"))...)
+	send(m, seq(typed("shop"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "no volume of its own") ||
 		!strings.Contains(screen, "postgresql in db") || !strings.Contains(screen, "volumes are not restored") {
 		t.Fatalf("the question of a stack with a dump only:\n%s", screen)
@@ -71,7 +71,7 @@ func TestRegularBackupRestoreStackSaysWhyThereIsNoDumpAndShowsARefusal(t *testin
 	m, _ = regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	standInRestoreStack(t, m, nil, errors.New("the deploy service of the system engine has no stack shop"))
 	send(m, "s")
-	send(m, seq(typed("shop"), keys("f2"))...)
+	send(m, seq(typed("shop"), keys("ctrl+s"))...)
 	if screen := flat(m.render()); m.modal != nil || m.set.form == nil || !strings.Contains(screen, "has no stack shop") {
 		t.Fatalf("the refusal is not shown in the form:\n%s", screen)
 	}

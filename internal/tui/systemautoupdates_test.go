@@ -89,11 +89,12 @@ func TestAutoUpdatesAskInPlainWordsAndRunTheSetup(t *testing.T) {
 	m.autoSrc = autoSource(demoAutoMissing(), nil)
 	useAutoRegistry(t, m)
 	toUpdatesPage(t, m, demoUpdates(), nil)
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	if m.modal == nil {
 		t.Fatalf("no confirmation:\n%s", m.render())
 	}
-	screen := flat(m.render())
+	tall(m)
+	screen := shown(m)
 	for _, want := range []string{"Set up automatic updates: security updates only,",
 		"They start on Sunday at 05:00 (UTC)", "Qatlas Host writes three files of its own", "52qhost-unattended-upgrades", "The package unattended-upgrades is not installed. It is installed now"} {
 		if !strings.Contains(screen, want) {
@@ -116,7 +117,7 @@ func TestAutoUpdatesPassInstallOnlyWhenThePackageIsMissing(t *testing.T) {
 	m.autoSrc = autoSource(demoAutoForeign(), nil)
 	useAutoRegistry(t, m)
 	toUpdatesPage(t, m, demoUpdates(), nil)
-	send(m, "e", "f2")
+	send(m, "e", "ctrl+s")
 	if screen := flat(m.render()); !strings.Contains(screen, "unattended-upgrades is already in use here. It stays in use") ||
 		strings.Contains(screen, "is installed now") {
 		t.Errorf("the takeover is not told apart from an installation:\n%s", screen)
@@ -133,7 +134,7 @@ func TestAutoUpdatesRestartIsOffByDefaultAndAsksWithItsConsequences(t *testing.T
 	m.autoSrc = autoSource(demoAutoForeign(), nil)
 	useAutoRegistry(t, m)
 	toUpdatesPage(t, m, demoUpdates(), nil)
-	send(m, "e", "down", "right", "f2")
+	send(m, "e", "down", "pick:next", "ctrl+s")
 	screen := flat(m.render())
 	for _, want := range []string{"restart when an update needs one?", "stops all services and all stacks",
 		"window of the deployment"} {
@@ -188,7 +189,7 @@ func TestGoldenSystemAutoUpdatesConfirm(t *testing.T) {
 		m.autoSrc = autoSource(demoAutoMissing(), nil)
 		useAutoRegistry(t, m)
 		toUpdatesPage(t, m, demoUpdates(), nil)
-		send(m, "e", "down", "right", "f2")
+		send(m, "e", "down", "pick:next", "ctrl+s")
 	})
 }
 

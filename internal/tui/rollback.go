@@ -105,7 +105,7 @@ func (m *Model) applyRollbackCheck(msg rollbackCheckMsg) {
 		return
 	}
 	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, m.serviceText(msg.err))
+		m.fail(m.serviceText(msg.err))
 		return
 	}
 	m.openRollbackDialog(msg.row, msg.res.Steps)
@@ -131,7 +131,7 @@ func (m *Model) openRollbackDialog(r runRow, steps []control.ReturnStepInfo) {
 	spec.Details, spec.Answers = details, answers
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.modal = &modal{kind: modalAsk, screen: titleScreen(spec.Title), dialog: dialog, on: map[kittui.ActionID]func() tea.Cmd{
@@ -201,8 +201,7 @@ func (m *Model) returnDone(res control.ReturnRunResult, done func(string, ...str
 	}
 	if res.Result != "succeeded" {
 		// The refresh that follows would wipe the failure, so it is kept.
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textRollbackFailed, res.Stack, res.Result, res.ReturnRun))
-		m.keep = m.failure
+		m.fail(t.Lookup(textRollbackFailed, res.Stack, res.Result, res.ReturnRun))
 		return m.reloadNow()
 	}
 	details := []string{t.Lookup(textRollbackPinned)}

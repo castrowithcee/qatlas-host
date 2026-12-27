@@ -43,11 +43,12 @@ func ordersModel(t *testing.T, lang i18n.Lang, width int, orders ...roothelper.O
 
 func TestRevertNoticeAtStartAndOverviewSection(t *testing.T) {
 	m, _ := revertModel(t, i18n.English, wideWidth, testNow.Add(8*time.Minute+20*time.Second))
-	if !strings.Contains(m.notice, "10-30 15:09") || !strings.Contains(m.notice, "new SSH login") {
-		t.Errorf("notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "10-30 15:09") || !strings.Contains(toldNotice(m), "new SSH login") {
+		t.Errorf("notice %q", toldNotice(m))
 	}
 	// The two lines of the notice and the sub-tabs leave the explanation one line less than it needs.
 	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: goldenRows + 1})
+	m.msgs.Drop()
 	screen := m.render()
 	for _, want := range []string{"Waiting for your confirmation", "9 min left", "enter: confirm", "tmux, screen"} {
 		if !strings.Contains(flat(screen), want) {
@@ -64,8 +65,8 @@ func TestRevertPastDeadlineIsBeingTakenBack(t *testing.T) {
 	}
 	m.ov.key = "revert:" + revertID
 	m.overviewOpen()
-	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.notice, "nothing left to confirm") {
-		t.Errorf("modal %v, requests %v, notice %q", m.modal, f.reqs, m.notice)
+	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(toldNotice(m), "nothing left to confirm") {
+		t.Errorf("modal %v, requests %v, notice %q", m.modal, f.reqs, toldNotice(m))
 	}
 }
 
@@ -83,8 +84,8 @@ func TestRevertConfirmHandsTheTerminalToSudo(t *testing.T) {
 	if len(f.execs) != 1 || f.execs[0].Args[0] != "sudo-fake" {
 		t.Errorf("not handed to sudo: %v", f.execs)
 	}
-	if !strings.Contains(m.result, "bleibt") {
-		t.Errorf("result %q", m.result)
+	if !strings.Contains(toldResult(m), "bleibt") {
+		t.Errorf("result %q", toldResult(m))
 	}
 }
 
@@ -93,7 +94,7 @@ func goldenRevert(t *testing.T, name string, left time.Duration) {
 		for size, width := range goldenSizes {
 			t.Run(lname+"."+size, func(t *testing.T) {
 				m, _ := revertModel(t, lang, width, testNow.Add(left))
-				m.notice = ""
+				m.msgs.Drop()
 				screen := m.render()
 				checkScreen(t, screen, width, goldenRows)
 				checkGolden(t, name+"."+lname+"."+size+".golden", screen+"\n")
@@ -109,8 +110,8 @@ func TestGoldenOverviewRevertOverdue(t *testing.T) {
 
 func TestUnfinishedChangeLeadsToTheJournalAndIsNotConfirmed(t *testing.T) {
 	m, f := ordersModel(t, i18n.English, wideWidth, unfinishedOrder())
-	if !strings.Contains(m.notice, "did not finish") || strings.Contains(m.notice, "confirm") {
-		t.Errorf("notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "did not finish") || strings.Contains(toldNotice(m), "confirm") {
+		t.Errorf("notice %q", toldNotice(m))
 	}
 	screen := flat(m.render())
 	if strings.Contains(screen, "Waiting for your confirmation") || strings.Contains(screen, "enter: confirm") ||
@@ -142,7 +143,7 @@ func TestGoldenOverviewUnfinishedChange(t *testing.T) {
 		for size, width := range goldenSizes {
 			t.Run(lname+"."+size, func(t *testing.T) {
 				m, _ := ordersModel(t, lang, width, unfinishedOrder())
-				m.notice = ""
+				m.msgs.Drop()
 				screen := m.render()
 				checkScreen(t, screen, width, goldenRows)
 				checkGolden(t, "overview.unfinished."+lname+"."+size+".golden", screen+"\n")

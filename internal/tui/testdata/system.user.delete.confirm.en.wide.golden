@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
       NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
       ───────────────────────────────────────────────────────────────────                                               
   ▾ ■ Users (3)                                                                                                         
@@ -12,9 +13,7 @@
       root       0      no                        no      unknown                                                       
       daemon     1      no                        no      unknown                                                       
       nobody     65534  no                        no      unknown                                                       
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Delete the user cleo together with the home and the mail   ║                            
                             ║   spool.                                                     ║                            
                             ║                                                              ║                            
@@ -22,9 +21,11 @@
                             ║ spool are deleted with all their files.                      ║                            
                             ║ $ userdel -r cleo                                            ║                            
                             ║                                                              ║                            
-                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
-                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ║                               > cancel <  [!yes, with sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +38,3 @@
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ ? help ] [ k actions ]                                                                                             3/6

@@ -40,7 +40,7 @@ func TestSecretIsSetAfterConfirmationAndNeverShown(t *testing.T) {
 	sendHidden(t, m, hidden, "down")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	contains(t, m, strings.Repeat("•", 24))
-	sendHidden(t, m, hidden, "f2")
+	sendHidden(t, m, hidden, "ctrl+s")
 	contains(t, m, "SERVICE_TOKEN", "demo-stack")
 	if len(b.secretSets) != 0 {
 		t.Fatal("stored before the confirmation")
@@ -50,7 +50,7 @@ func TestSecretIsSetAfterConfirmationAndNeverShown(t *testing.T) {
 	if len(b.secretSets) != 0 || m.set.form == nil {
 		t.Fatalf("sets %v, form %v", b.secretSets, m.set.form)
 	}
-	sendHidden(t, m, hidden, "f2", "y")
+	sendHidden(t, m, hidden, "ctrl+s", "y")
 	if want := []control.SecretSetArgs{{Stack: "demo-stack", Key: "SERVICE_TOKEN", Value: hiddenA}}; !slices.Equal(b.secretSets, want) {
 		t.Fatalf("sets %v", b.secretSets)
 	}
@@ -68,7 +68,7 @@ func TestSecretSetShowsTheEnvWarningWithoutTheValue(t *testing.T) {
 	m := newSettingsModel(t, b)
 	hidden := []string{hiddenA}
 	send(m, secretFormKeys()...)
-	sendHidden(t, m, hidden, "f2", "y")
+	sendHidden(t, m, hidden, "ctrl+s", "y")
 	containsFlat(t, m, "Secret SERVICE_TOKEN set", "SERVICE_TOKEN also stands in .env")
 }
 
@@ -79,7 +79,7 @@ func TestSecretFormRefusesWhatTheServiceWouldRefuse(t *testing.T) {
 	send(m, typed("1bad name")...)
 	send(m, "down")
 	send(m, typed("abc")...)
-	send(m, "f2")
+	send(m, "ctrl+s")
 	contains(t, m, "A name has up to 128 characters", "A value of 4 to 8192 characters")
 	if m.modal != nil || len(b.actions()) != 0 {
 		t.Fatal("a refused form reached the confirmation or the service")
@@ -92,7 +92,7 @@ func TestSecretFailureIsShownWithoutTheValue(t *testing.T) {
 	m := newSettingsModel(t, b)
 	hidden := []string{hiddenA}
 	send(m, secretFormKeys()...)
-	sendHidden(t, m, hidden, "f2", "y")
+	sendHidden(t, m, hidden, "ctrl+s", "y")
 	contains(t, m, "the key stands in .env")
 	if m.set.form == nil {
 		t.Fatal("the form was closed by a failure")

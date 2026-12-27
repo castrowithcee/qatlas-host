@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Ziel wählen • anhaken • Suchen • Menü • Neu laden • Beenden • Zurück                                  Aktionen • Hilfe 
   Stacks von web.example.org umziehen                                                                                   
                                                                                                                         
   Hake die Stacks an, die umziehen, und wähle dann das Ziel.                                                            
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ space anhaken ] [ enter Ziel wählen ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]
-[ k Aktionen ]                                                                                                       2/4
+                                                                                                                        

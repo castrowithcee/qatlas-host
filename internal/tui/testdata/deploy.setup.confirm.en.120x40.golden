@@ -2,6 +2,7 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         actions • help 
   The deploy service is not set up yet. O sets it up.                                                                   
                                                                                                                         
                                                                                                                         
@@ -9,9 +10,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Deploy service ═════════════════════════════════════════════╗                            
+                            ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
                             ║ ⚠ Set up the deploy service now?                             ║                            
                             ║                                                              ║                            
                             ║ It creates its channel and its unit and starts the service   ║                            
@@ -24,8 +23,7 @@
                             ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║                            
                             ║ $ systemctl enable --now qhost-deploy                        ║                            
                             ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ║                                   > cancel <  [ yes, do it ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? help ] [ k actions ]                                                                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

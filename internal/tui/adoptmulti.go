@@ -232,7 +232,7 @@ func (m *Model) openMulti(res multiPreviewed) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: m.multiColumns(), Keys: multiListKeys(), Search: kittui.SearchByKey, Ticks: true,
 		Empty: textMultiEmpty}, m.keys.Page(onContainers), m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	l.SetFocused(true)
@@ -306,7 +306,7 @@ func (m *Model) fillMulti() {
 		items[i] = kittui.ListItem{ID: r.id(), Cells: []string{dir, engineName(r.src.engine), countCell(r.running), word}}
 	}
 	if err := a.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -346,12 +346,12 @@ func (m *Model) tickMovable() {
 		ids = append(ids, r.id())
 	}
 	if err := m.adm.list.SetTicked(ids); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
 // keepTicksMovable unticks what cannot move: a project with a block stays visible and is never chosen. A tick it
-// takes back is said in the message line.
+// takes back is said in a message.
 func (m *Model) keepTicksMovable() {
 	if !m.adm.open {
 		return
@@ -363,7 +363,7 @@ func (m *Model) keepTicksMovable() {
 	}
 	if len(keep) != len(ticked) {
 		if err := m.adm.list.SetTicked(keep); err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 		}
 		m.warn(m.text.Lookup(textMultiLocked))
 	}
@@ -377,7 +377,7 @@ func (m *Model) multiUpdate(msg tea.KeyPressMsg) (open kittui.ItemID, handled bo
 }
 
 // multiOpen shows the preview of the project of the row the table opened, as the single takeover shows it, for a
-// project that has a preview; any other says in the message line why it cannot move.
+// project that has a preview; any other says in a message why it cannot move.
 func (m *Model) multiOpen(id kittui.ItemID) tea.Cmd {
 	if id == "" {
 		return nil
@@ -463,17 +463,6 @@ func (m *Model) ctBack(msg tea.KeyPressMsg) {
 	default:
 		m.back(m.ctList, msg)
 	}
-}
-
-// ctPosition is the position counter of the table or the list; the detail has none.
-func (m *Model) ctPosition() string {
-	switch {
-	case m.adm.open:
-		return m.adm.list.Position()
-	case m.ctv.open:
-		return ""
-	}
-	return m.ctList.Position()
 }
 
 // ctState is the state the Containers area covers its list with, for the help: the table or the detail.

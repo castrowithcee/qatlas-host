@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
-  Rückwe╔═ Vorschlag freigeben ════════════════════════════════════════╗  p-0030
-        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║        
-  Begrün║   Vorschlag p-0030 freigeben und den Stack demo              ║        
-        ║   zurücksetzen?                                              ║        
-  von   ║                                                              ║        
-  einger║ Wähle, was mit den Daten geschieht. Abbrechen ändert nichts. ║        
-  läuft ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║        
-  Zustan║ DB_VERSION: 16.2 -> 16.1                                     ║        
-        ║ Daten behalten: Die Daten bleiben, wie sie sind. Die ältere  ║        
-  Vorges║ Version versteht Daten, die eine neuere migriert hat,        ║        
-    Stac║ womöglich nicht.                                             ║        
-    Upda║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║        
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
+  ‹+2 Si╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗llungen 
+  ‹+1 Än║ ⚠ Begründung: „The update of the demo app broke the login.“  ║er +4›  
+────────║   Vorschlag p-0030 freigeben und den Stack demo              ║────────
+        ║   zurücksetzen?                                              ║• Hilfe 
+  Rückwe║                                                              ║  p-0030
+        ║ Wähle, was mit den Daten geschieht. Abbrechen ändert nichts. ║        
+  Begrün║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║        
+        ║ DB_VERSION: 16.2 -> 16.1                                     ║        
+  von   ║ Daten behalten: Die Daten bleiben, wie sie sind. Die ältere  ║        
+  einger║ Version versteht Daten, die eine neuere migriert hat,        ║        
+  läuft ║ womöglich nicht.                                             ║        
+  Zustan║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║        
         ║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║        
-  Wirkun║ Zeilen 1-7 von 11                                            ║        
-    Der ║                                                              ║gehen.  
-    Dies║ [ Daten wiederherstellen ]  [ Daten behalten ]               ║        
-       A║ [ enter abbrechen ]                                          ║        
-       D║ d Daten wiederhers…  v Daten behalten  n/esc/enter abbrechen ║        
-    Dana╚══════════════════════════════════════════════════════════════╝und kein
-[ ? Hilfe ] [ k Aktionen ]                                                 19/22
+  Vorges║ und das Backup dieses Updates wird eingespielt.              ║        
+    Stac║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║        
+    Upda║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║        
+        ║ rückgängig machen.                                           ║        
+  Wirkun║                                                              ║        
+    Der ║                            [ Daten behalten ]  > abbrechen < ║gehen.  
+    Dies║                                   [!Daten wiederherstellen ] ║        
+       A╚══════════════════════════════════════════════════════════════╝        
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/22

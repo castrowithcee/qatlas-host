@@ -1,18 +1,17 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                                               
   Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
   Neustart nötig für 1 Paket.                                                                                           
                                                                                                                         
-  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
-  ──────────────────────────────────────────────────────────────────────────                                            
-> libdemo1     1.2.3-1      ╔═ Host ändern ════════════════════════════════════════════════╗                            
-  demo-tools   2.0-1        ║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║                            
-  demo-server  3.1-2        ║                                                              ║                            
-                            ║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║                            
-                            ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║                            
+  PAKET        INSTALLIERT  ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ──────────────────────────║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║                            
+> libdemo1     1.2.3-1      ║                                                              ║                            
+  demo-tools   2.0-1        ║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║                            
+  demo-server  3.1-2        ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║                            
                             ║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║                            
                             ║ machen. Programme, die aktualisiert werden, starten          ║                            
                             ║ eventuell neu. Manche Updates wirken erst nach einem         ║                            
@@ -27,8 +26,7 @@
                             ║   Dpkg::Options::=--force-confold install --only-upgrade     ║                            
                             ║   libdemo1                                                   ║                            
                             ║                                                              ║                            
-                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
-                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
@@ -37,4 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ ? Hilfe ] [ k Aktionen ]                                                                                           1/3
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

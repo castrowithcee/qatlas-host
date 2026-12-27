@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
   (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Ziel hinzufügen • prüfen • Stände • Schlüssel zeigen • entfernen • Menü • Neu laden • Zurück          Aktionen • Hilfe 
                                                                                                                         
   NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON                                       
   ───────────────────────────────────────────────────────────────────────────────                                       
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n Ziel hinzufügen ] [ t prüfen ] [ b Stände ] [ s Schlüssel zeigen ] [ d entfernen ] [ esc Zurück ] [ m Menü ]        
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                
+                                                                                                                        

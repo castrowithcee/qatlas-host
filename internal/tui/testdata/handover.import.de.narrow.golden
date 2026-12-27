@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • weiter                                            Aktionen • Hilfe 
   ⚠ Den Stack shop vom Host host-a importieren? Lies unten die ganze Wirkung.   
                                                                                 
   Dem Archiv wird nicht vertraut: Es gelten die Vorschau und alle Prüfungen     
@@ -19,6 +20,5 @@
     stack:    shop                                                              
     source:   host-a (the name the control station gives it; nothing proves it) 
   Preview of the import:                                                        
-    folder: /srv/shop                                                           
-    route: shop.example.test                                                    
-[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]          19/21
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/21

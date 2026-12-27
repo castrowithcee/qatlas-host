@@ -11,6 +11,7 @@ func TestFolderAddNamesTheSELinuxLabelBeforeTheQuestion(t *testing.T) {
 	b.host.selinux = "enforcing"
 	m := newSettingsModel(t, b)
 	send(m, addKeys(filesDir)...)
+	tall(m)
 	contains(t, m, "SELinux is enforcing", "container_file_t")
 	noChange(t, b)
 }
@@ -34,7 +35,7 @@ func TestFolderAddShowsAMissingSELinuxLabelAsAWarning(t *testing.T) {
 	if len(b.sourceAdds) != 1 {
 		t.Fatalf("adds = %+v", b.sourceAdds)
 	}
-	if !strings.Contains(m.notice, "its SELinux label was not set: semanage is not installed") {
-		t.Fatalf("notice %q", m.notice)
+	if !strings.Contains(toldNotice(m), "its SELinux label was not set: semanage is not installed") {
+		t.Fatalf("notice %q", toldNotice(m))
 	}
 }

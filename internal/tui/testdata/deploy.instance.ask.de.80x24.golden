@@ -1,24 +1,24 @@
 ◆ Qatlas Host                                               ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
-      ST╔═ Deploy-Dienst ══════════════════════════════════════════════╗        
-      ──║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║        
-> [ ] de║   jetzt einrichten?                                          ║        
-  [ ] ma║                                                              ║        
-  [ ] ol║ Er läuft als demo_ops mit eigener Unit, eigenem Kanal und    ║        
-  [ ] ph║ eigenem Zustand, nutzt nur die Engine dieses Benutzers und   ║        
-  [ ] we║ startet beim Boot. Es wird kein Benutzer angelegt und keine  ║        
-  [ ] wi║ Gruppe geändert.                                             ║        
-        ║ ! demo_ops is an administrator: the damage of a taken-over   ║        
-        ║   instance is not limited.                                   ║        
+────────╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗────────
+        ║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║• Hilfe 
+      ST║   jetzt einrichten?                                          ║        
+      ──║                                                              ║        
+> [ ] de║ Er läuft als demo_ops mit eigener Unit, eigenem Kanal und    ║        
+  [ ] ma║ eigenem Zustand, nutzt nur die Engine dieses Benutzers und   ║        
+  [ ] ol║ startet beim Boot. Es wird kein Benutzer angelegt und keine  ║        
+  [ ] ph║ Gruppe geändert.                                             ║        
+  [ ] we║ ! demo_ops is an administrator: the damage of a taken-over   ║        
+  [ ] wi║   instance is not limited.                                   ║        
         ║ Diese Schritte laufen als root:                              ║        
         ║ $ loginctl enable-linger demo_ops                            ║        
         ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
         ║   0644)                                                      ║        
         ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
         ║                                                              ║        
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
+        ║                             > abbrechen <  [ ja, ausführen ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
-[ ? Hilfe ] [ k Aktionen ]                                                   1/6
+                                                                                
+                                                                                
+                                                                                

@@ -1,6 +1,7 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
 ────────────────────────────────────────────────────────────────────────────────
+ Umzug abbrechen • Menü • Neu laden • Beenden • Zurück         Aktionen • Hilfe 
   Umzug von web.example.org nach spare.example.org                              
                                                                                 
   läuft, begonnen 10-28 09:00, umgezogen 1 von 3, offen 2                       
@@ -19,6 +20,5 @@
                                                                                 
   Außerhalb von Qatlas Host zu tun                                              
     shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host um:    
-    shop.example.org                                                            
-[ X Umzug abbrechen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]   
-[ ? Hilfe ] [ k Aktionen ]                                   ↑/↓ Scrollen  19/21
+────────────────────────────────────────────────────────────────────────────────
+                                                                           18/21

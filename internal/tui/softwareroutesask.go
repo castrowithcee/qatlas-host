@@ -118,7 +118,7 @@ func (msg proposalLabelsMsg) applyTo(m *Model) {
 		lead = m.caddyWarning(msg.data)
 	}
 	if problem := m.confirmHostProposal(msg.d, "", lead); problem != "" {
-		m.failure = m.text.Lookup(kittui.TextError, problem)
+		m.fail(problem)
 	}
 }
 
@@ -128,7 +128,7 @@ func (m *Model) askProposal(d hostProposalDetail) tea.Cmd {
 		return cmd
 	}
 	if problem := m.confirmHostProposal(d, "", nil); problem != "" {
-		m.failure = m.text.Lookup(kittui.TextError, problem)
+		m.fail(problem)
 	}
 	return nil
 }

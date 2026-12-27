@@ -24,7 +24,7 @@ func heldCases() []screenCase {
 		{id: "deployment/stacks/held", backend: heldBackend, open: pressKeys("W")},
 		{id: "title:title.held.admit", window: true, backend: heldBackend, open: dialog("W", "down", "space", "l")},
 		{id: "title:title.stacklimits", window: true, backend: heldBackend, open: dialog("W", "e")},
-		{id: "title:title.stacklimits.set", window: true, backend: heldBackend, open: dialog("W", "e", "3", "f2")},
+		{id: "title:title.stacklimits.set", window: true, backend: heldBackend, open: dialog("W", "e", "3", "ctrl+s")},
 	}
 }
 
@@ -233,13 +233,13 @@ func TestAnOlderServiceHasNoHeldStacks(t *testing.T) {
 	}
 	m := newTestModel(t, i18n.English, b, wideWidth, heldRows)
 	send(m, "W")
-	if m.shownHeld() != nil || m.failure != "" || strings.Contains(m.render(), "held back") {
+	if m.shownHeld() != nil || toldFailure(m) != "" || strings.Contains(m.render(), "held back") {
 		t.Fatalf("an older service shows held back stacks:\n%s", m.render())
 	}
 	send(m, "tab:deployment/limits")
 	contains(t, m, "This version of the deploy service has no limits to set.")
 	send(m, "e")
-	if m.failure != "" || m.set.form != nil {
+	if toldFailure(m) != "" || m.set.form != nil {
 		t.Fatalf("the limits of an older service can be changed:\n%s", m.render())
 	}
 }

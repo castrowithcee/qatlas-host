@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
 > ‹+7 Notifications Webhooks Backups(Limits)            
 ────────────────────────────────────────────────────────
+ change limits • previous page • back    actions • help 
 ╭─ system ─────────────────────────────────────────────╮
 │ Stacks in total: at most 256 (default 256, highest   │
 │ 2000)                                                │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-[ e change limits ] [ ← previous page ] [ esc back ]    
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]        
+                                                        

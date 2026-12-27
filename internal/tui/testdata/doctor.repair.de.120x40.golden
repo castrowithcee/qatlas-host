@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       Aktionen • Hilfe 
   ✗ Fehler 1 · ⚠ Warnung 0 · ? nicht geprüft 0 · i Info 0 · ✓ ok 1                                                      
   SCHWERE   GEGENSTAND                  BEREICH         REPARATUR                                                       
   ──────────────────────────────────────────────────────────────────                                                    
@@ -12,18 +13,15 @@
 │ ID: deploy-unit                                                                                                      │
 │ Bereich: deploy service                                                                                              │
 │ Ursache: the unit differs from the one of this release                                                               │
-│ Nächster Schritt: Run sudo qhost doctor --fix deploy-unit.                                                           │
-│ Reparatur: Write the unit of this release.                                                                           │
-│   - write /etc/systemd/sys╔═ Reparatur ══════════════════════════════════════════════════╗                           │
-│ Die Reparatur braucht root║ ⚠ unit of the deploy service reparieren?                     ║                           │
-│                           ║                                                              ║                           │
-│                           ║ Diese Änderungen werden mit root-Rechten ausgeführt, danach  ║                           │
+│ Nächster Schritt: Run sudo╔═ Reparatur ══════════════════════════════════════════════ × ═╗                           │
+│ Reparatur: Write the unit ║ ⚠ unit of the deploy service reparieren?                     ║                           │
+│   - write /etc/systemd/sys║                                                              ║                           │
+│ Die Reparatur braucht root║ Diese Änderungen werden mit root-Rechten ausgeführt, danach  ║                           │
 │                           ║ läuft die Prüfung erneut.                                    ║                           │
 │                           ║ Write the unit of this release.                              ║                           │
 │                           ║ - write /etc/systemd/system/qhost-deploy.service             ║                           │
 │                           ║                                                              ║                           │
-│                           ║ [ Reparieren ]  [ Abbrechen ]                                ║                           │
-│                           ║ y Reparieren  n/esc Abbrechen                                ║                           │
+│                           ║                                [ Abbrechen ]  [!Reparieren ] ║                           │
 │                           ╚══════════════════════════════════════════════════════════════╝                           │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -36,5 +34,7 @@
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ y Reparieren ] [ n/esc Abbrechen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]                                          

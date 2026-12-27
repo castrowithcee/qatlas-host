@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Update-Regeln eines Stacks                                                    
                                                                                 
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
   unverändert.                                                                  
                                                                                 
-  …                                                                             
-                          ╔════════════════════════════════════════════════════╗
-> Auslöser                ║ Wartungsfenster                                  ▾ ║
-                          ╚════════════════════════════════════════════════════╝
-                          was Qatlas Host nach Updates suchen lässt: das        
-                          Wartungsfenster, eine regelmäßige Abfrage oder nur ein
-                          Webhook                                               
-  …                                                                             
+                           ╔══════════════════════════════════════════════════╗▕
+ > Auslöser                ║ Wartungsfenster                                ▾ ║▕
+                           ╚══════════════════════════════════════════════════╝▕
+                           was Qatlas Host nach Updates suchen lässt: das      ▕
+                           Wartungsfenster, eine regelmäßige Abfrage oder nur  ▐
+                           ein Webhook                                         ▐
+                           ╭──────────────────────────────────────────────────╮▐
+   Abstand (Sekunden)      │ 60                                               │▕
+                           ╰──────────────────────────────────────────────────╯▕
+                                                                               ▕
+                                                                               ▕
                                                                                 
                                                                                 
-                                                                                
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

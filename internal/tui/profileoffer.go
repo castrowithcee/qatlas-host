@@ -50,7 +50,7 @@ func (m *Model) applyProfileOffer(res control.ProposalShowResult, approve bool) 
 			m.warn(m.text.Lookup(textPropNotOpen))
 			return nil
 		case err != nil:
-			m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textHostPropBad, err.Error()))
+			m.fail(m.text.Lookup(textHostPropBad, err.Error()))
 			return nil
 		}
 		return m.approveProfileOffer(res.ProposalInfo)
@@ -168,7 +168,7 @@ func (m *Model) openOfferSheet(md *modal, spec kittui.DialogSpec) {
 	spec.Question, spec.Consequence, spec.Default, spec.Keys = md.question, md.consequence, actNo, kittui.DialogKeys{Enter: actEnter}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	md.kind, md.screen, md.dialog = modalSheet, titleScreen(spec.Title), dialog

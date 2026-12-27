@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-      NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ ei╔═ restart ════════════════════════════════════════════════════╗        
-      de║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
-      de║   (restart)?                                                 ║        
-  ▾ ■ ei║                                                              ║        
->     ex║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
-  ▾ ■ fr║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
-      le║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
-      le║ nicht erreichbar.                                            ║        
-  ▾ ■ fr║ Zustand: ok (running)                                        ║ (1)    
-      wi║ $ sudo qhost container restart --yes --output json --        ║4       
-        ║   feedfacecafe                                               ║        
-        ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+                                                               Aktionen • Hilfe 
+      NA╔═ restart ════════════════════════════════════════════════ × ═╗USTARTS 
+      ──║ ⚠ Container example-cache (einzelner Container) neu starten  ║─────── 
+  ▾ ■ ei║   (restart)?                                                 ║        
+      de║                                                              ║        
+      de║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+  ▾ ■ ei║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+>     ex║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
+  ▾ ■ fr║ nicht erreichbar.                                            ║        
+      le║ Zustand: ok (running)                                        ║        
+      le║ $ sudo qhost container restart --yes --output json --        ║        
+  ▾ ■ fr║   feedfacecafe                                               ║ (1)    
+      wi║                                                              ║        
+        ║                              > abbrechen <  [ ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   3/6
+                                                                                
+                                                                                
+                                                                                

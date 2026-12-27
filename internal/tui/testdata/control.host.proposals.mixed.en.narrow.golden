@@ -1,6 +1,7 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ install updates • recipe • back         actions • help 
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -86,5 +87,4 @@
                                                         
                                                         
                                                         
-[ I install updates ] [ p recipe ] [ esc back ]         
-[ ? help ] [ k actions ]                                
+                                                        

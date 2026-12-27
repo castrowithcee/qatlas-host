@@ -42,7 +42,7 @@ func TestVPNTabOffersTheSetupAndSaysWhatHappens(t *testing.T) {
 
 func TestVPNSetupFormAsksWithBothStepsWhenWireGuardIsMissing(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, vpnRead{})
-	send(m, seq(keys("n"), typed("vpn.example.org"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("vpn.example.org"), keys("ctrl+s"))...)
 	s := flat(m.render())
 	if m.modal == nil {
 		t.Fatalf("no question:\n%s", s)
@@ -64,7 +64,7 @@ func TestVPNSetupFormAsksWithBothStepsWhenWireGuardIsMissing(t *testing.T) {
 
 func TestVPNSetupFormWithWireGuardAsksForTheHubOnly(t *testing.T) {
 	m, f := vpnModel(t, i18n.English, vpnRead{wireGuardOn: true})
-	send(m, seq(keys("n"), typed("vpn.example.org"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("vpn.example.org"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal == nil || strings.Contains(s, "not installed") || !strings.Contains(s, "vpn-hub config-write") {
 		t.Fatalf("wrong question:\n%s", s)
 	}
@@ -80,12 +80,12 @@ func TestVPNSetupFormWithWireGuardAsksForTheHubOnly(t *testing.T) {
 
 func TestVPNSetupFormRefusesBadInputAtTheField(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{wireGuardOn: true})
-	send(m, seq(keys("n"), keys("f2"))...)
+	send(m, seq(keys("n"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "the DNS name of the hub is required") {
 		t.Fatalf("an empty name was not refused:\n%s", s)
 	}
 	m, _ = vpnModel(t, i18n.English, vpnRead{wireGuardOn: true})
-	send(m, seq(keys("n"), typed("203.0.113.9"), keys("f2"))...)
+	send(m, seq(keys("n"), typed("203.0.113.9"), keys("ctrl+s"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "is an IP address") {
 		t.Fatalf("an IP address was not refused:\n%s", s)
 	}

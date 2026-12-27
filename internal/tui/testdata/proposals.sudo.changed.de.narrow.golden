@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +5›     
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   Stack-Ordner                                    p-0005
                                                         
   Begründung: The demo stacks live in this folder and   
@@ -12,18 +13,15 @@
   läuft ab     11-13 16:00                              
   Zustand      offen                                    
                                                         
-  Vorgeschlagen                                         
-    Pfad: /srv/files-example                            
-  ╔═ Vorschlag freigeben ════════════════════════════╗  
+  ╔═ Vorschlag freigeben ════════════════════════ × ═╗  
   ║ Der Ordner /srv/files-example oder sein Remote   ║  
   ║ hat sich seit der Prüfung des Vorschlags         ║  
-  ║ geändert. Es wurde nichts angewendet.            ║e 
+  ║ geändert. Es wurde nichts angewendet.            ║  
   ║                                                  ║  
-  ║ Gib den Vorschlag erneut frei, um ihn im         ║  
+  ║ Gib den Vorschlag erneut frei, um ihn im         ║e 
   ║ aktuellen Stand zu prüfen.                       ║  
   ║                                                  ║  
-  ║ [ enter schließen ]                              ║  
-  ║ n/esc/enter schließen                            ║  
+  ║                                    > schließen < ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
@@ -37,4 +35,6 @@
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        
+                                                        
+                                                        

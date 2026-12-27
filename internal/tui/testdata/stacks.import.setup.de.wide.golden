@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                                   
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
   ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/demo-stack, nachdem du gelesen hast, was er auf diesem 
     Host darf?                                                                                                          
                                                                                                                         
@@ -57,4 +58,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Scrollen

@@ -27,23 +27,23 @@ func (m *Model) pageButtons() []kittui.Hint {
 	return m.areaButtons()
 }
 
-// footerHints are the hints of the footer: the main actions of the page with the first one as the primary button,
-// then the other keys. The main actions stay longer than the rest where the room runs short.
+// footerHints are the hints of the screen: the main actions of the page, which stand first in the action bar, then the
+// other keys.
 func (m *Model) footerHints() []kittui.Hint {
 	buttons := slices.Clone(m.pageButtons())
-	for i := range buttons {
-		buttons[i].Priority = 1
-	}
-	if len(buttons) > 0 && buttons[0].Button == kittui.ButtonNormal {
-		buttons[0].Button = kittui.ButtonPrimary
-	}
 	rest := slices.DeleteFunc(slices.Clone(m.footer()), func(h kittui.Hint) bool {
 		return slices.ContainsFunc(buttons, func(b kittui.Hint) bool { return b.Action == h.Action })
 	})
+	for i, h := range rest {
+		// A second key of a main action, such as enter, needs no button of its own.
+		if slices.ContainsFunc(buttons, func(b kittui.Hint) bool { return b.Label == h.Label }) {
+			rest[i].Kind = kittui.HintNavigation
+		}
+	}
 	return m.withBack(append(buttons, rest...))
 }
 
-// withBack keeps the way back in the footer at every width: a hint that already uses its key never gives way, else a
+// withBack keeps the way back in the action bar at every width: a hint that already uses its key never gives way, else a
 // button stands before the keys every screen has. Behind a question the key belongs to the question, and the list of
 // the stacks leads nowhere back.
 func (m *Model) withBack(hints []kittui.Hint) []kittui.Hint {
@@ -93,11 +93,6 @@ func pageButton(a kittui.ActionID, label kittui.TextID) kittui.Hint {
 	return kittui.Hint{Action: a, Label: label}
 }
 
-// dangerButton is the button of an action that destroys.
-func dangerButton(a kittui.ActionID, label kittui.TextID) kittui.Hint {
-	return kittui.Hint{Action: a, Label: label, Button: kittui.ButtonDanger}
-}
-
 // shownFiles is the place whose browser the workspace draws, nil while another page covers it.
 func (m *Model) shownFiles() *fileView {
 	var v *fileView
@@ -136,13 +131,16 @@ func (m *Model) actionClick(id kittui.ActionID) tea.Cmd {
 	if cmd, ok := m.markClick(id); ok {
 		return cmd
 	}
+	if m.openBar(id) {
+		return nil
+	}
 	if key, ok := m.keyOf(id); ok {
 		return m.press(key)
 	}
 	return nil
 }
 
-// browserClick runs a click on a button of the footer through the file browser that offers the action, as its
+// browserClick runs a click on a button of the action bar through the file browser that offers the action, as its
 // key does; false where no shown browser offers it.
 func (m *Model) browserClick(id kittui.ActionID) (tea.Cmd, bool) {
 	v := m.shownFiles()

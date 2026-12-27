@@ -12,7 +12,7 @@ import (
 func moveDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.stackexport", window: true, backend: moveCheckBackend(control.StackMoveCheckResult{}, nil), open: dialog("enter", "Q")},
-		{id: "title:title.stackexportkey", window: true, backend: moveCheckBackend(control.StackMoveCheckResult{}, nil), open: dialog("enter", "Q", "f2")},
+		{id: "title:title.stackexportkey", window: true, backend: moveCheckBackend(control.StackMoveCheckResult{}, nil), open: dialog("enter", "Q", "ctrl+s")},
 		{id: "title:title.stackimport", window: true, backend: importBackend(importPreviewOK(), nil), open: dialog("go:stacks", "Q")},
 		{id: "title:title.stackimportplan", window: true, backend: importBackend(importPreviewOK(), nil), open: func(_ *testing.T, m *Model) {
 			personHost(m)

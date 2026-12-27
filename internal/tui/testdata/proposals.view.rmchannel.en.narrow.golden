@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                             v1.2.3
+◆ Qatlas Host  v1.2.3                                                           
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ approve • reject • menu • reload • quit • back                  actions • help 
   channel removal                                                         p-0050
                                                                                 
   why proposed: the channel is not read any more                                
@@ -20,5 +21,4 @@
     to: the address kept in the credential store, which is not shown here. A    
     person can add the channel again.                                           
     WARNING: Afterwards these events reach no channel: failed.                  
-[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
-[ ? help ] [ k actions ]                                              ↑/↓ scroll
+                                                                                

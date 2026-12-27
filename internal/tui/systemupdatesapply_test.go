@@ -65,8 +65,8 @@ func TestUpdatesWithNothingToInstallSaySo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toUpdatesPage(t, m, ov, nil)
 	send(m, "I")
-	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.notice, "nothing to install") {
-		t.Fatalf("notice %q, modal %v", m.notice, m.modal)
+	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(toldNotice(m), "nothing to install") {
+		t.Fatalf("notice %q, modal %v", toldNotice(m), m.modal)
 	}
 }
 

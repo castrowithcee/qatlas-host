@@ -187,7 +187,7 @@ func (m *Model) askDriftStep(b profile.Source, step control.ProfileStep, passwor
 	}
 	secret, err := profilehost.Input(profileStep(step), []byte(password))
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return false
 	}
 	a := hostAsk{id: step.Action, args: step.Args, secret: secret,

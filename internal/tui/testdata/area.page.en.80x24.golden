@@ -2,6 +2,7 @@
   Overview Host Security Backups Monitoring Software Network[Settings]          
 >  General   Schedule   Host channels   Storage  (Areas)  Profiles              
 ────────────────────────────────────────────────────────────────────────────────
+ previous page • next page • show • menu • reload • back         actions • help 
 ╭─ Deployment ─────────────────────────────────────────────────────────────────╮
 │ Deployment is hidden, but a deploy service that is set up keeps deploying on │
 │ its schedule, and nothing is removed.                                        │
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-[ ← previous page ] [ → next page ] [ e show ] [ esc back ] [ m menu ]          
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                
+                                                                                

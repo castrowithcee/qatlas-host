@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ with a remote • cancel • yes, do it     actions • help 
   ⚠ Start a git repository in /srv/files-example and    
     take it over?                                       
                                                         
@@ -19,6 +20,5 @@
     permissions are set: yes                            
                                                         
   Files of the first commit (2)                         
-    demo/.env                                           
-[ y yes, do it ] [ w with a remote ]                    
-[ n/esc/enter cancel ] [ ? help ] [ k actions ]    18/46
+────────────────────────────────────────────────────────
+                                                   17/46

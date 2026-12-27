@@ -1,14 +1,14 @@
-◆ Qatlas Host            ⠋ Lauf web-shop 3:00:00  v1.2.3
+◆ Qatlas Host  v1.2.3            ⠋ Lauf web-shop 3:00:00
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   Stacks Änderungen(Läufe)Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Suchen • mitlaufen • Zurück           Aktionen • Hilfe 
   Dienstlog                                  alle Stufen
-  DEBUG poll tick                                       
-  WARN maintenance window without a bound source window…
-  ERROR registry unreachable                            
-[ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 2-4 von 4
-Diagnosepaket gespeichert unter /home/demo/qhost/qhost- 
-diagnose-demo-20261030-170000.tar.gz. Es enthält        
-Hostnamen und Pfade: prüfe es, bevor du es weitergibst. 
-[ / Suchen ] [ L mitlaufen ] [ T Zeitraum ]             
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+  INFO servi╭─────────────────────────────────────────╮ 
+  DEBUG poll│ ✓ Diagnosepaket gespeichert unter       │ 
+  WARN maint│   /home/demo/qhost/qhost-diagnose-demo- │ 
+  ERROR regi│   20261030-170000.tar.gz. Es enthält    │ 
+            │   Hostnamen und Pfade: prüfe es, bevor  │ 
+            │   du es weitergibst.                    │ 
+            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+[ mitlaufend╰─────────────────────────────────────────╯4

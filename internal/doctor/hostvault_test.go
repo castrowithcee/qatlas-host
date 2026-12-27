@@ -67,7 +67,7 @@ func TestMachineKeyFolderAndFileMustBeRootsAlone(t *testing.T) {
 	f.want("host-vault-key", kit.SeverityOK)
 
 	f.write(machineKeyFile, []byte("key"), 0o644)
-	if got := f.want("host-vault-key.file", kit.SeverityError); !strings.Contains(got.Cause, "mode is 0644, want 0600") {
+	if got := f.want("host-vault-key.file", kit.SeverityError); !strings.Contains(got.Cause, "mode is 0644 instead of 0600") {
 		t.Errorf("cause %q", got.Cause)
 	}
 	f.write(machineKeyFile, []byte("key"), 0o600)

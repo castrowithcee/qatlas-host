@@ -1,24 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
 ╭─ Backups ────────────────────────────────────────────╮
 │ Backups auf diesem Host sind an, und die Daten eines │
-│ Stacks werden gesichert, bevor ein Lauf ihn ändert.  │
-╰──────────────────────────────────────────────────────╯
-  ╔═ Backups auf diesem Host ════════════════════════╗  
-  ║ ⚠ Die Backups aller Stacks auf diesem Host       ║  
+│ ╔═ Backups auf diesem Host ════════════════════ × ═╗ │
+╰─║ ⚠ Die Backups aller Stacks auf diesem Host       ║─╯
   ║   ausschalten?                                   ║  
   ║                                                  ║  
   ║ Dann wird vor keinem Lauf eines Stacks auf       ║  
   ║ diesem Host mehr gesichert, und ein Rollback     ║  
   ║ nimmt nur den Commit zurück, nicht die Daten.    ║  
   ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        
+                                                        
+                                                        

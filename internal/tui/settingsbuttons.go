@@ -39,7 +39,7 @@ func (m *Model) credsButtons(ready bool) []kittui.Hint {
 	}
 	out := []kittui.Hint{pageButton(actAdd, textKeyAdd)}
 	if _, ok := m.selectedCredential(); ok {
-		out = append(out, dangerButton(actRemove, textKeyRemove))
+		out = append(out, pageButton(actRemove, textKeyRemove))
 	}
 	return out
 }
@@ -62,7 +62,7 @@ func (m *Model) notifyButtons(ready bool) []kittui.Hint {
 	out := []kittui.Hint{pageButton(actAdd, textKeyAdd)}
 	if _, ok := m.selectedChannel(); ok {
 		out = append(out, pageButton(actEdit, textKeyEdit), pageButton(actTest, textKeyTest),
-			dangerButton(actRemove, textKeyRemove))
+			pageButton(actRemove, textKeyRemove))
 	}
 	return out
 }

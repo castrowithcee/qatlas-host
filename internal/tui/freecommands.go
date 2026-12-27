@@ -103,15 +103,15 @@ func (m *Model) askFreeSwitch(on bool, then func()) {
 				enabled, ok = v["enabled"].(bool)
 			}
 			if !ok {
-				m.failure = t.Lookup(kittui.TextError, r.problem)
+				m.fail(r.problem)
 				return nil
 			}
 			m.free.known, m.free.enabled = true, enabled
 			m.refreshGeneral()
 			if enabled {
-				m.result = t.Lookup(textFreeSwitchedOn)
+				m.done(t.Lookup(textFreeSwitchedOn))
 			} else {
-				m.result = t.Lookup(textFreeSwitchedOff)
+				m.done(t.Lookup(textFreeSwitchedOff))
 			}
 			return nil
 		}})

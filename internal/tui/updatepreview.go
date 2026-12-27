@@ -54,7 +54,7 @@ func (m *Model) setPreviewDialog(md *modal) bool {
 	}
 	dialog, err := m.confirmDialog(md.plan, answers)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return false
 	}
 	md.dialog = dialog

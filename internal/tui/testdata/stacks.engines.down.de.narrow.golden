@@ -1,20 +1,21 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ deploy • update • pause               Aktionen • Hilfe 
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBA ║
-║           ────────────────────────────────────────── ║
-║   ▾ [ ] ■ /srv/stacks-example (2)  Klon            … ║
-║ >     [ ] mail-relay               -        -      … ║
-║       [ ] wiki                     -        -      … ║
+║           ─────────────────────────────────────────  ║
+║   ▾ [ ] ■ /srv/stacks-example (2)  Klon           …  ║
+║ >     [ ] mail-relay               -        -     …  ║
+║       [ ] wiki                     -        -     …  ║
 ╚══════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────╮
 │           STACK                           VERSION  V │
-│           ────────────────────────────────────────── │
-│   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal    … │
-│       [ ] photo-album                     -        … │
-│       [ ] wiki                            -        … │
+│           ─────────────────────────────────────────  │
+│   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal   …  │
+│       [ ] photo-album                     -       …  │
+│       [ ] wiki                            -       …  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Engine rootless:bob ────────────────────────────────╮
 │ Engine rootless:bob wurde nicht geprüft: its deploy  │
@@ -26,5 +27,4 @@
                                                         
                                                         
                                                         
-[ a deploy ] [ u update ] [ p pause ] [ enter Details ] 
-[ ? Hilfe ] [ k Aktionen ]                              
+                                                        

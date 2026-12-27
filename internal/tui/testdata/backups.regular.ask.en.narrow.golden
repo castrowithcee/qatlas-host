@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets  (Regular backup)  Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
-╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
-│ Target: disk (restic)                                                        │
-│ Time: ╔═ Change the host ════════════════════════════════════════════╗       │
-│ Last r║ ⚠ Start a backup to the target disk now, out of the          ║312.0  │
-│ MiB of║   schedule?                                                  ║       │
-│ Weekly║                                                              ║f the  │
-│ data a║ The system starts the backup unit in the background. It      ║       │
-│ Every ║ waits for its turn among the heavy tasks of the host, so it  ║lumes, │
-│ /var/l║ may begin later. It adds a snapshot and removes the          ║       │
-│ /usr/l║ snapshots beyond the retention. Its result shows on this     ║ys,    │
+                                                                 actions • help 
+╭─ Regul╔═ Change the host ════════════════════════════════════════ × ═╗ed on ─╮
+│ Target║ ⚠ Start a backup to the target disk now, out of the          ║       │
+│ Time: ║   schedule?                                                  ║       │
+│ Last r║                                                              ║312.0  │
+│ MiB of║ The system starts the backup unit in the background. It      ║       │
+│ Weekly║ waits for its turn among the heavy tasks of the host, so it  ║f the  │
+│ data a║ may begin later. It adds a snapshot and removes the          ║       │
+│ Every ║ snapshots beyond the retention. Its result shows on this     ║lumes, │
 │ /var/l║ page once it has ended. Reload the page to read it again.    ║       │
-│ descri║ $ systemctl start --no-block -- qhost-backup.service         ║ts,    │
-│ networ║                                                              ║       │
-│ instal║ [ yes, with sudo ]  [ enter cancel ]                         ║st.    │
-  SNAPSH║ y yes, with sudo  n/esc/enter cancel                         ║        
-  ──────╚══════════════════════════════════════════════════════════════╝        
+│ /usr/l║ $ systemctl start --no-block -- qhost-backup.service         ║ys,    │
+│ /var/l║                                                              ║       │
+│ descri║                               > cancel <  [!yes, with sudo ] ║ts,    │
+│ networ╚══════════════════════════════════════════════════════════════╝       │
+│ installed packages. Of /usr/local it leaves out the files of Qatlas Host.    │
+  SNAPSHOT  TIME              SIZE      NEW DATA                                
+  ───────────────────────────────────────────────                               
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                               
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
   c9d0e1f2  2026-03-02 01:00  -         -                                       
-[ ? help ] [ k actions ]                                                        

@@ -1,9 +1,10 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ Suchen • Zeilen umbrechen • Zurück    Aktionen • Hilfe 
   222222222222 Update the app image                     
-  diff --git a/demo-stack/compose.yaml b/demo-stack/com…
+  diff --git a/demo-stack/compose.yaml b/demo-stack/co… 
   index 1111111..2222222 100644                         
   --- a/demo-stack/compose.yaml                         
   +++ b/demo-stack/compose.yaml                         
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-[ / Suchen ]  [ w aus ]  [ # aus ]      Zeilen 1-7 von 7
-[ / Suchen ] [ w Zeilen umbrechen ] [ # Zeilennummern ] 
-[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 
+                                                        
+[ Suchen ]  [ Zeilen umbrechen aus ]    Zeilen 1-7 von 7

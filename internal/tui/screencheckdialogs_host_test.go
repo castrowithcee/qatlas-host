@@ -105,12 +105,12 @@ func watchDialogCases() []screenCase {
 			toResources(m, demoResources(t))
 			send(m, "enter")
 			send(m, clearAndType(2, "90")...)
-			send(m, "f2")
+			send(m, "ctrl+s")
 		})},
 		{id: "title:title.metrics", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toMetricsField(t, m, oneService(), "system")
 			send(m, "backspace", "backspace", "d")
-			send(m, "f2")
+			send(m, "ctrl+s")
 		})},
 		{id: "title:title.logsfilter", window: true, open: systemOpen(func(t *testing.T, m *Model) { logsGoldenSteps("R", "enter", "f")(t, m) })},
 		{id: "title:title.rekey", window: true, backend: foldersBackend, open: func(t *testing.T, m *Model) {
@@ -137,7 +137,7 @@ func watchDialogCases() []screenCase {
 			}
 			m.beforeInstall(func() tea.Cmd { return nil }, nil)
 		}},
-		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toGeneral, keys("right", "ctrl+c"))...)},
+		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toGeneral, keys("pick:next", "ctrl+c"))...)},
 	}
 }
 
@@ -147,7 +147,7 @@ func proposalDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "y")},
 		{id: "title:title.batchapprove", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "y")},
-		{id: "title:title.batchreject", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "x", "f2")},
+		{id: "title:title.batchreject", window: true, backend: kindsBackend, open: dialogAsRoot("go:proposals", "space", "x", "ctrl+s")},
 		{id: "title:title.batchresult", window: true, backend: kindsBackend, open: func(_ *testing.T, m *Model) {
 			rootHost(m)
 			m.root = (&fakeRoot{root: true, report: `{"id":"p-0001"}`}).hook()

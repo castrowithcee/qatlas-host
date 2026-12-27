@@ -163,7 +163,7 @@ func (m *Model) proposalIsOpen(ref propRef) bool {
 }
 
 // advanceProposal opens the next open proposal after a decision, once its result was read and nothing else is on the
-// screen. Without another one the view closes and the message line says so.
+// screen. Without another one the view closes and a message says so.
 func (m *Model) advanceProposal() tea.Cmd {
 	d := m.decision
 	if d == nil || !d.done || m.modal != nil || m.set.form != nil || m.set.busy || m.loading || m.stale {
@@ -208,11 +208,7 @@ func (m *Model) showNextProposal(d *propDecision) tea.Cmd {
 	if m.pv.open {
 		m.pv = proposalView{gen: m.pv.gen}
 	}
-	none := m.text.Lookup(textPropNoneLeft)
-	if m.result != "" {
-		none = m.result + " " + none
-	}
-	m.result = none
+	m.join(kittui.MessageResult, m.text.Lookup(textPropNoneLeft))
 	return nil
 }
 

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ restore from a backup • skip • setup file • shipped profile • menu • reload • quit • back               actions • help 
 ╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator with SSH key: demo-admin                                                                               │
 │ Login with the key tested: done                                                                                      │
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ enter restore from a backup ] [ s skip ] [ p setup file ] [ P shipped profile ] [ esc back ] [ m menu ] [ R reload ]  
-[ q quit ] [ ? help ] [ k actions ]                                                                                     
+                                                                                                                        

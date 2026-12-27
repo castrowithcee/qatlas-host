@@ -1,7 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+ install updates • recipe • restart a service • restart stack • update stack • deploy stack • back       actions • help 
 │ on that host and invite it again.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Permissions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -40,5 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.service                                                              │
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ I install updates ] [ p recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]                  
-[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ F send a profile ] [ esc back ] [ ? help ] [ k actions ]      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   88/88

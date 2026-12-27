@@ -151,7 +151,7 @@ func TestFilterTakesLettersAsText(t *testing.T) {
 		t.Fatalf("selected %q", id)
 	}
 	screen := m.render()
-	if strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "1/1 (6 total)") {
+	if strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "/ wik") {
 		t.Fatalf("filtered screen:\n%s", screen)
 	}
 	press(m, "esc")
@@ -196,13 +196,13 @@ func TestFailedRefreshKeepsTheRows(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
 	b.statusErr = fmt.Errorf("dial: %w", client.ErrNotRunning)
 	load(t, m)
-	screen := m.render()
+	screen := shown(m)
 	if !strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "error: the Qatlas Host service is not running: start it, then press R") {
 		t.Fatalf("screen:\n%s", screen)
 	}
 	b.statusErr = nil
 	load(t, m)
-	if strings.Contains(m.render(), "error:") {
+	if strings.Contains(shown(m), "error:") {
 		t.Fatal("a good refresh kept the error")
 	}
 }

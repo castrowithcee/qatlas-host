@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ group • way • send a profile • add device • details • search • moves • menu • reload • quit • back      actions • help 
   HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /            
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────            
 > web.example.org      reachable                      -                     1  v1.4.0   12 %    25 %    40 %            
@@ -14,7 +15,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
   own.                                                                                                                  
-[ g group ] [ o way ] [ F send a profile ] [ A add device ] [ enter details ] [ / search ] [ V moves ] [ esc back ]     
-[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                          1/3

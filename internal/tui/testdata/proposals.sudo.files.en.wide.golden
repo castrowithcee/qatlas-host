@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ with a remote • cancel • yes, do it                                                                     actions • help 
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and     
     apply these changes to /srv/files-example?                                                                          
                                                                                                                         
@@ -35,6 +36,5 @@
   Changes after yes                                                                                                     
     A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a 
     local stack folder.                                                                                                 
-    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and the first commit holds it.  
-    No other file in the folder is written.                                                                             
-[ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                   ↑/↓ scroll  35/40
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                   33/40

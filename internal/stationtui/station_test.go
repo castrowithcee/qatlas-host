@@ -53,7 +53,7 @@ func (u person) locked(host string) {
 	if m.station != nil || m.session != nil || m.live != nil || m.stop != nil || m.secret != nil || m.windows.Active() || m.form != nil || m.formOpen != nil {
 		u.Fatalf("the locked model still holds its station: %+v", m.vaultState)
 	}
-	if m.readHosts() != nil || m.ctl.Position() != "" {
+	if m.readHosts() != nil || m.position != "" {
 		u.Fatal("the locked model still reads hosts")
 	}
 }
@@ -69,7 +69,7 @@ func TestTheWholeWay(t *testing.T) {
 
 	u.p.Press("enter")
 	paste(u.p, passphrase, "another one")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("The two passphrases differ")
 	if _, err := os.Stat(dir); err == nil {
 		t.Fatal("a refused form made the station")
@@ -123,12 +123,12 @@ func (u person) pairs(host *pairclienttest.Invited) {
 	u.Helper()
 	u.p.Press("n")
 	paste(u.p, "no token")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("This is no pairing token")
 	u.p.Press("esc", "n")
 	paste(u.p, host.Token)
 	u.misses(host.Token)
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("Pair with the host at "+host.Address, host.Fingerprint)
 	u.misses("sudo", "qhost control")
 	u.p.Press("y")
@@ -142,22 +142,22 @@ func (u person) pairs(host *pairclienttest.Invited) {
 
 func (u person) changesGroupAndWay(*pairclienttest.Invited) {
 	u.Helper()
-	u.p.Press("g", "right", "tab")
+	u.p.Press("g", "enter", "down", "enter", "tab")
 	paste(u.p, "Family")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("into the group Family")
 	u.p.Press("y")
 	u.sees("Family (1)")
 	u.p.Press("r")
 	paste(u.p, " and friends")
-	u.p.Press("f2", "y")
+	u.p.Press("ctrl+s", "y")
 	u.sees("Family and friends (1)")
 
 	u.p.Press("o")
 	u.sees("Way to the host")
 	u.p.Press("tab")
 	paste(u.p, "anna", "server")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("over qrelay as")
 	u.p.Press("y")
 	u.misses("The way was not changed")
@@ -167,11 +167,11 @@ func (u person) proposes(*pairclienttest.Invited) {
 	u.Helper()
 	u.p.Press("enter", "I", "down")
 	paste(u.p, "monthly")
-	u.p.Press("f2", "y")
+	u.p.Press("ctrl+s", "y")
 	u.p.Press("esc", "end")
 	u.sees("Install all available updates", "open")
 	u.p.Press("x")
-	u.p.Press("f2", "y")
+	u.p.Press("ctrl+s", "y")
 	u.p.Press("esc", "end")
 	u.sees("withdrawn")
 }
@@ -190,15 +190,15 @@ func (u person) changesPassphrase(dir, key string, host *pairclienttest.Invited)
 	u.Helper()
 	u.p.Press("ctrl+l") // on the locked page the key asks for the passphrase
 	paste(u.p, "wrong")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("This passphrase does not open")
 	u.misses("wrong")
 	paste(u.p, passphrase)
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees(host.Address, "Family and friends (1)")
 	u.p.Press("P")
 	paste(u.p, passphrase, "a second one", "a second one")
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("The passphrase is changed")
 	u.p.Press("ctrl+l")
 	u.locked(host.Address)
@@ -207,7 +207,7 @@ func (u person) changesPassphrase(dir, key string, host *pairclienttest.Invited)
 	later.sees("Enter the passphrase of your control station")
 	later.p.Press("esc", "down", "enter")
 	paste(later.p, key, "a third one", "a third one")
-	later.p.Press("f2")
+	later.p.Press("ctrl+s")
 	later.sees(host.Address)
 	later.model().close()
 
@@ -226,7 +226,7 @@ func TestLockDropsWhatIsOnTheWay(t *testing.T) {
 	st := demoStation()
 	u := person{t, start(t, english, testConfig(t, english, dir, st))}
 	paste(u.p, passphrase)
-	u.p.Press("f2")
+	u.p.Press("ctrl+s")
 	u.sees("web.example.org")
 	m := u.model()
 	late := m.ctl.Read(true)
@@ -253,7 +253,7 @@ func TestEveryProposalReachesTheStation(t *testing.T) {
 	st := demoStation()
 	u := person{t, start(t, english, testConfig(t, english, existingDir(t), st))}
 	paste(u.p, passphrase)
-	u.p.Press("f2", "enter")
+	u.p.Press("ctrl+s", "enter")
 	const host = "web.example.org"
 	stack := func(action string) control.ControlProposeArgs {
 		return control.ControlProposeArgs{Host: host, Stack: "shop", Engine: control.EngineSystem, StackAction: action}
@@ -272,7 +272,7 @@ func TestEveryProposalReachesTheStation(t *testing.T) {
 		if c.text != "" {
 			paste(u.p, c.text)
 		}
-		u.p.Press("f2", "y")
+		u.p.Press("ctrl+s", "y")
 		if len(st.proposed) != i+1 {
 			t.Fatalf("%s sent %+v:\n%s", c.key, st.proposed, u.p.View())
 		}
@@ -295,7 +295,7 @@ func TestSettingsOfTheDevice(t *testing.T) {
 	c.Prefs.Start, c.Prefs.UsageLine = "deployment", false
 	c.SavePrefs = func(p uiprefs.Prefs) error { saved = append(saved, p); return nil }
 	u := person{t, start(t, english, c)}
-	u.p.Press("up", "right", "down", "tab", "enter", "down", "enter", "f2")
+	u.p.Press("up", "right", "down", "tab", "enter", "down", "enter", "ctrl+s")
 	if len(saved) != 1 || saved[0].Language != uiprefs.LanguageGerman || saved[0].Start != "deployment" || saved[0].UsageLine {
 		t.Fatalf("saved %+v", saved)
 	}

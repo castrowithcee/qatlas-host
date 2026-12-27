@@ -115,7 +115,7 @@ func (m *Model) showComparison(cmp control.SourceCompareResult) {
 		m.askSheet(title, t.Lookup(textAskRemoteDifferent, dir, cmp.Branch, url), t.Lookup(textWhatRemoteDifferent), final, answers, apply)
 	default:
 		m.set.add = nil
-		m.failure = t.Lookup(kittui.TextError, t.Lookup(textErrService, "unknown state "+cmp.State))
+		m.fail(t.Lookup(textErrService, "unknown state "+cmp.State))
 	}
 }
 

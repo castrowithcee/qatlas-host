@@ -156,7 +156,7 @@ func TestAClickOnAFolderRowMarksItAndTheKeysOfTheLineAct(t *testing.T) {
 	clickAt(m, x, y)
 	contains(t, m, "Release the stack folder "+localDir)
 	send(m, "n")
-	x, y = cellOf(t, m, "n add")
+	x, y = cellOf(t, m, "add")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formFolder {
 		t.Fatal("a click on the key to add did not open the form")
@@ -293,10 +293,10 @@ func folderKeyReaches(t *testing.T, st commandState, msg tea.KeyPressMsg) bool {
 	_, cmd := m.Update(msg)
 	started := ran(m, cmd)
 	none := m.text.Lookup(textActionNoStack)
-	if strings.Contains(m.notice, none) || strings.Contains(m.failure, none) {
+	if strings.Contains(toldNotice(m), none) || strings.Contains(toldFailure(m), none) {
 		return false
 	}
-	return started || m.notice != "" || rendered(m) != before
+	return started || toldNotice(m) != "" || rendered(m) != before
 }
 
 // namedActions are the actions of the hints.

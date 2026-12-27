@@ -94,11 +94,11 @@ func (s shell) Back(list *kittui.List, msg tea.KeyPressMsg) {
 func (s shell) Fail(err error) { s.m.failed(err) }
 
 func (s shell) Warn(text string) {
-	s.m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: s.m.text.Lookup(kittui.TextWarning, text)}
+	s.m.say(kittui.MessageWarning, s.m.text.Lookup(kittui.TextWarning, text))
 }
 
 func (s shell) Note(text string) {
-	s.m.message = &kittui.Message{Kind: kittui.MessageWarning, Text: text}
+	s.m.say(kittui.MessageWarning, text)
 }
 
 func (s shell) OpenForm(f *controlview.Form) {
@@ -186,7 +186,7 @@ func (s shell) ShowText(title kittui.TextID, question string, lines []kittui.Dia
 		if act != kittui.ActionCopy {
 			return nil, true
 		}
-		s.m.message = &kittui.Message{Kind: kittui.MessageResult, Text: s.m.text.Lookup(kittui.TextCopyHandedOver)}
+		s.m.say(kittui.MessageResult, s.m.text.Lookup(kittui.TextCopyHandedOver))
 		return tea.SetClipboard(text), false
 	})
 }

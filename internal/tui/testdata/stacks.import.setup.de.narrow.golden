@@ -1,8 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-                                                        
+ abbrechen • ja, ausführen             Aktionen • Hilfe 
   WARNUNG: Was der Stack auf diesem Host darf           
     Jeder kann ein Archiv erzeugen. Lies jede Zeile,    
     bevor du bestätigst.                                
@@ -56,5 +56,5 @@
     Port 9090 von web: bleibt geschlossen               
       Die Firewall des alten Hosts hatte ihn nicht      
       offen.                                            
-[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  73/73
+────────────────────────────────────────────────────────
+                                                   73/73

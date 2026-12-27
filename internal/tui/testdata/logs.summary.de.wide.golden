@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups  [Überwachung]  Software   Netzwerk   Deployment   Einstellungen             
    Auslastung  (Logs)  Alarme                                                                                           
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Filter • Einträge • Suchen • Menü • Neu laden • Beenden • Zurück                                      Aktionen • Hilfe 
   Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach Dienst gruppiert. enter zeigt alle Einträge  
   des markierten Dienstes.                                                                                              
   Gelesen mit: sudo qhost logs --output json                                                                            
@@ -10,6 +11,7 @@
   ────────────────────────────────────────────────────────────────────────────────────────                              
 > demo-failing.service       2          0  2026-03-02 09:00  Ein Dienst ist fehlgeschlagen                              
   demo-tool                  0          1  2026-03-01 12:00  -                                                          
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +38,3 @@
 │ rechtzeitig) oder start-limit-hit (es scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht  │
 │ im Log des Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ f Filter ] [ enter Einträge ] [ / Suchen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]        
-[ k Aktionen ]                                                                                                       1/2

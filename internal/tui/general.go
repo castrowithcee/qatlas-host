@@ -30,7 +30,7 @@ func (m *Model) generalForm() *settingsForm {
 		fields, err = settings.Fields(p)
 	}
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	// The switch belongs to the host, not to the preferences; it shows once the host service has answered.
@@ -122,10 +122,9 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 	m.prefs = next
 	cmds = append(cmds, m.usageCmd())
 	m.set.form = m.generalForm()
-	m.notice = ""
-	m.result = m.text.Lookup(textGeneralSaved)
+	m.done(m.text.Lookup(textGeneralSaved))
 	if startChanged {
-		m.result = m.text.Lookup(textGeneralSavedStart)
+		m.done(m.text.Lookup(textGeneralSavedStart))
 	}
 	return tea.Batch(cmds...)
 }
@@ -157,7 +156,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		sys, err = newSystem(m.keys, text)
 	}
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	s := m.set

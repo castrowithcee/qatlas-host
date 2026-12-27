@@ -1,7 +1,8 @@
-◆ Qatlas Host                                            ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded  v1.2.3
+◆ Qatlas Host  v1.2.3                                            ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ close                                                                                                   actions • help 
   stop finished: 1 ok, 0 failed                                                                                         
                                                                                                                         
   demo-stack-app-1  ok                                                                                                  
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n/esc/enter close ] [ ? help ] [ k actions ]                                                                ↑/↓ scroll

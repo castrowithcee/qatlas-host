@@ -1,21 +1,22 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
+ discard                                 actions • help 
   Propose to restart a service                          
                                                         
 Proposes to restart one service: it stops and starts    
 again when an administrator of the host applies the     
 proposal.                                               
                                                         
-                    ╔══════════════════════════════════╗
-> Service           ║ _                                ║
-                    ╚══════════════════════════════════╝
+                    ╔═════════════════════════════════╗ 
+> Service           ║ _                               ║ 
+                    ╚═════════════════════════════════╝ 
                     The full name of the service, such  
                     as nginx.service. It does not       
                     restart the host.                   
-                    ╭──────────────────────────────────╮
-  Reason (optional) │ empty                            │
-                    ╰──────────────────────────────────╯
+                    ╭─────────────────────────────────╮ 
+  Reason (optional) │ empty                           │ 
+                    ╰─────────────────────────────────╯ 
                                                         
                                                         
                                                         
@@ -26,5 +27,4 @@ proposal.
                                                         
                                                         
                                                         
-[ F2 save ]  [ esc discard ]                            
-[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]  
+● not saved yet                    [ discard ]  [ save ]

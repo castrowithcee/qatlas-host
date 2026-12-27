@@ -71,7 +71,7 @@ func (m *Model) openHistory(f control.SourceStatus) tea.Cmd {
 		l, err := newHistoryList([]kittui.Column{{Title: textColDate}, {Title: textColAuthor}, {Title: textColSubject, Flex: true}},
 			textHistoryNone, m)
 		if err != nil {
-			m.failure = m.text.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return nil
 		}
 		h.list = l
@@ -139,7 +139,7 @@ func (m *Model) fillHistory() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(c.ID), Cells: []string{when, c.Author, c.Subject}}
 	}
 	if err := h.list.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
@@ -167,7 +167,7 @@ func (m *Model) openCommitFiles() {
 	h, t := &m.sf.history, m.text
 	l, err := newHistoryList([]kittui.Column{{Title: textColFile}, {Title: textColKind, Flex: true}}, textHistoryFilesNone, m)
 	if err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	items := make([]kittui.ListItem, len(c.Paths))
@@ -184,7 +184,7 @@ func (m *Model) openCommitFiles() {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(p.Path), Cells: []string{p.Path, kind}}
 	}
 	if err := l.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	h.files, h.commit = l, c

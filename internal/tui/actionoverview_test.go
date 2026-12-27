@@ -1,20 +1,11 @@
 package tui
 
 import (
-	"regexp"
 	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 )
-
-// endsWithHint reports whether the hints of the footer line end with hint, apart from the right-aligned part
-// with the position, which a wider gap than the one between hints sets off.
-func endsWithHint(m *Model, hint string) bool {
-	return strings.HasSuffix(rightPart.Split(strings.TrimSpace(footerLine(m)), 2)[0], hint)
-}
-
-var rightPart = regexp.MustCompile(`\s{3,}`)
 
 func TestKAndF4OpenTheActionOverview(t *testing.T) {
 	for _, key := range []string{"k", "f4"} {
@@ -54,21 +45,23 @@ func TestKTypesInATextFieldAndF4OpensTheActionOverview(t *testing.T) {
 func TestAClickOnTheActionsHintOpensTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
-	if !endsWithHint(m, "[ k actions ]") {
-		t.Fatalf("the footer does not end with the keys hint: %q", footerLine(m))
+	if !strings.HasSuffix(strings.TrimSpace(barText(m)), "actions • help") {
+		t.Fatalf("the bar does not end with the action overview and the help: %q", barText(m))
 	}
-	x, y := cellOf(t, m, "k actions")
+	x, y := cellOf(t, m, "actions")
 	clickAt(m, x, y)
 	if m.actionOv == nil {
 		t.Fatal("the click did not open the action overview")
 	}
 }
 
-func TestTheFooterHintOfTheActionOverviewNamesF4InATextField(t *testing.T) {
+func TestTheActionBarKeepsTheActionOverviewInATextField(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
+	m.mouseOn = true
 	send(m, "/")
-	if !endsWithHint(m, "[ F4 actions ]") {
-		t.Fatalf("the footer in a text field: %q", footerLine(m))
+	clickOn(t, m, "actions • ")
+	if m.actionOv == nil {
+		t.Fatalf("the click did not open the action overview from a text field: %q", barText(m))
 	}
 }
 

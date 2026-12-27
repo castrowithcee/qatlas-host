@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
+ next step • do it again • menu • reload • quit • back           actions • help 
   Step 5 of 18: Package sources and packages                                    
   Installs the packages you had chosen on the old server, with their own        
   sources.                                                                      
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
+                                                                                
   no package source of this server offers it                                    
-[ enter next step ] [ a do it again ] [ esc back ] [ m menu ] [ R reload ]      
-[ q quit ] [ ? help ] [ k actions ]                                             

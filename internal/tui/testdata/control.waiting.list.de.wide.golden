@@ -1,6 +1,7 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
   Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Gruppe • Weg • Profil senden • Gerät hinzufügen • Details • Suchen • Umzüge • Menü • Zurück           Aktionen • Hilfe 
   Wartet auf Zulassung: Ein Host hat diese Leitstelle noch nicht zugelassen. Seine Ansicht zeigt den nächsten Schritt.  
                                                                                                                         
   HOST                 ZUSTAND                             SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER    
@@ -17,6 +18,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.   
-[ g Gruppe ] [ o Weg ] [ F Profil senden ] [ A Gerät hinzufügen ] [ enter Details ] [ / Suchen ] [ V Umzüge ]           
-[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                   1/3

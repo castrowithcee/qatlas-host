@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
+ with a remote • cancel • yes, do it                             actions • help 
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed   
     from it.” Approve proposal p-0005 and apply these changes to /srv/files-    
     example?                                                                    
@@ -19,6 +20,5 @@
     owner: root, group: root, mode: 0755                                        
     the service can write it: no                                                
     permissions are set: yes                                                    
-                                                                                
-[ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ]          
-[ k actions ]                                                  ↑/↓ scroll  18/46
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/46

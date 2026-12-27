@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
   (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
+ korrigieren • Einstellungen • entfernen • Menü • Zurück       Aktionen • Hilfe 
 ╭─ Testwerkzeug ───────────────────────────────────────────────────────────────╮
 │ Installiert ein Testpaket. Nur für Tests.                                    │
 │                                                                              │
@@ -20,5 +21,4 @@
 │ Begrüßung (greeting): hi                                                     │
 │ Modus (mode): loud                                                           │
 │ Token (token): geheim, im Tresor und nie angezeigt                           │
-[ F korrigieren ] [ e Einstellungen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] 
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                   18/19
+╰──────────────────────────────────────────────────────────────────────────────╯

@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen             Aktionen • Hilfe 
   ⚠ 300 neue Stacks trotz der Grenze zulassen?          
                                                         
   Danach starten 297 Stacks. 3 davon können noch nicht  
@@ -22,5 +23,4 @@
                                                         
                                                         
                                                         
-[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
-[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen
+                                                        

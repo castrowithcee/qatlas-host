@@ -1,24 +1,24 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
   ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
 ────────────────────────────────────────────────────────
+                                       Aktionen • Hilfe 
   Diese Instanz sendet über ihre eigenen Kanäle unten,  
   nicht über die des Hosts.                             
   NAME      TYP      EREIGNISSE          ZIEL           
-  ──────────────────────────────────────────────────────
-  ops-hook  webhook  failed,rolled-back  -              
-> ╔═ Benachrichtigungen ═════════════════════════════╗t…
+  ╔═ Benachrichtigungen ═════════════════════════ × ═╗─ 
   ║ ⚠ Den Kanal ops-mail entfernen?                  ║  
-  ║                                                  ║  
+> ║                                                  ║… 
   ║ Der Kanal und seine gespeicherten Geheimnisse    ║  
   ║ werden gelöscht.                                 ║  
   ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
                                                         
                                                         
                                                         
-[ ? Hilfe ] [ k Aktionen ]                           2/2
+                                                        
+                                                        
+                                                        

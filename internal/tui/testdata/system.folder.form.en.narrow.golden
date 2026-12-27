@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+ choose • discard                                                actions • help 
   Change /srv/media                                                             
                                                                                 
 Owner, group and what each may do. Read lets them open and list it, read and    
 write also change what it holds.                                                
                                                                                 
-  …                                                                             
-                      ╭────────────────────────────────────────────────────────╮
-  Group               │ media                                                ▾ │
-                      ╰────────────────────────────────────────────────────────╯
-                      ╔════════════════════════════════════════════════════════╗
-> Owner may           ║ read                                                 ▾ ║
-                      ╚════════════════════════════════════════════════════════╝
-                      nothing, read, or read and write.                         
-                      ╭────────────────────────────────────────────────────────╮
-  Group may           │ read                                                 ▾ │
-                      ╰────────────────────────────────────────────────────────╯
-  …                                                                             
+                       ╭──────────────────────────────────────────────────────╮▕
+   Group               │ media                                              ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▐
+                       ╔══════════════════════════════════════════════════════╗▐
+●> Owner may           ║ read                          ▾  was: read and write ║▐
+                       ╚══════════════════════════════════════════════════════╝▐
+                       nothing, read, or read and write.                       ▐
+                       ╭──────────────────────────────────────────────────────╮▐
+   Group may           │ read                                               ▾ │▕
+                       ╰──────────────────────────────────────────────────────╯▕
+                                                                               ▕
+                                                                               ▕
                                                                                 
-[ F2 save ]  [ esc discard ]                                                    
-[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           
+● 1 unsaved change                                         [ discard ]  [ save ]

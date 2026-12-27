@@ -1,17 +1,18 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ Auswählen • verwerfen                                         Aktionen • Hilfe 
   Übergabe: Wohin der Stack kommt                                               
                                                                                 
-         ╔═════════════════════════════════════════════════════════════════════╗
-> Wohin  ║ ein neuer Stack-Ordner für sich                                   ▾ ║
-         ╚═════════════════════════════════════════════════════════════════════╝
-         In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in
-         der der Stack in einem Commit zum Ordner wird.                         
-         ╭─────────────────────────────────────────────────────────────────────╮
-  Ordner │ leer                                                                │
-         ╰─────────────────────────────────────────────────────────────────────╯
+         ╔════════════════════════════════════════════════════════════════════╗ 
+> Wohin  ║ ein neuer Stack-Ordner für sich                                  ▾ ║ 
+         ╚════════════════════════════════════════════════════════════════════╝ 
+         In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle,   
+         in der der Stack in einem Commit zum Ordner wird.                      
+         ╭────────────────────────────────────────────────────────────────────╮ 
+  Ordner │ leer                                                               │ 
+         ╰────────────────────────────────────────────────────────────────────╯ 
                                                                                 
                                                                                 
                                                                                 
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ F2 speichern ]  [ esc Verwerfen ]                                             
-[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
-[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                
+● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]

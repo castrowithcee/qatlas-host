@@ -167,7 +167,7 @@ func (m *Model) newPicker(kind pickKind, stack string, title kittui.TextID, colu
 		err = list.SetItems(items)
 	}
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return nil
 	}
 	list.SetFocused(true)
@@ -366,7 +366,7 @@ func (m *Model) detailHints() []kittui.Hint {
 		kittui.Hint{Action: actAdd, Label: textKeySecretSet, Priority: 3},
 		kittui.Hint{Action: actRemove, Label: textKeySecretDelete, Priority: 3},
 		kittui.Hint{Action: actRestore, Label: textKeyRestore, Priority: 3})
-	// The webhook keys show only where they can act, so the footer keeps room on a stack without a receiver.
+	// The webhook keys show only where they can act, so the action bar keeps room on a stack without a receiver.
 	if d := &m.detail; d.hk.loaded && d.hooks.SetUp {
 		hints = append(hints, kittui.Hint{Action: actHookAdd, Label: textKeyHookAdd, Priority: 4})
 		if len(d.hooks.Hooks) > 0 {

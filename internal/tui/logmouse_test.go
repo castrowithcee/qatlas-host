@@ -149,17 +149,17 @@ func TestAClickOnALogButtonActsLikeItsKey(t *testing.T) {
 			if v.Following() {
 				t.Fatal("still following")
 			}
-			x, y := cellOf(t, m, "L follow")
+			x, y := cellOf(t, m, "follow")
 			clickAt(m, x, y)
 			if !v.Following() {
 				t.Fatal("the follow button did not resume following")
 			}
-			x, y = cellOf(t, m, "w wrap")
+			x, y = cellOf(t, m, "wrap")
 			clickAt(m, x, y)
-			if !strings.Contains(m.render(), "wrap lines on") {
+			if !strings.Contains(shown(m), "wrap lines on") {
 				t.Fatalf("the wrap button did nothing:\n%s", m.render())
 			}
-			x, y = cellOf(t, m, "/ search")
+			x, y = cellOf(t, m, "search")
 			clickAt(m, x, y)
 			if !v.Searching() || m.input() != kittui.InputText {
 				t.Fatal("the search button did not open the search like its key")
@@ -173,7 +173,7 @@ func TestATargetOfAnEarlierLogFrameDoesNothing(t *testing.T) {
 	m.mouseOn = true
 	fillLog(m.log.view.LogView, 60)
 	m.render()
-	x, y := cellOf(t, m, "w wrap")
+	x, y := cellOf(t, m, "wrap")
 	send(m, "esc") // the log closes; the frame on screen is the list of runs
 	clickAt(m, x, y)
 	if m.log.open {

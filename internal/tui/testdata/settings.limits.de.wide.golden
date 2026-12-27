@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
 > ‹+1 Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Limits)  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Grenzen ändern • vorherige Seite • nächste Seite • Menü • Neu laden • Beenden • Zurück                Aktionen • Hilfe 
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Stacks insgesamt: höchstens 256 (Voreinstellung 256, höchster Wert 2000)                                             │
 │ Neue Stacks auf einmal: höchstens 10 (Voreinstellung 10, höchster Wert 2000)                                         │
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ e Grenzen ändern ] [ ← vorherige Seite ] [ → nächste Seite ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]  
-[ ? Hilfe ] [ k Aktionen ]                                                                                              
+                                                                                                                        

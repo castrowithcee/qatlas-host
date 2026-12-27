@@ -1,8 +1,9 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
    Overview   Update rules   Backup   ▸Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ add • edit • remove • move up • move down • done                                                        actions • help 
   Compose files                                                                                                         
   A later file overrides an earlier one, and K and J change the order.                                                  
                                                                                                                         
@@ -37,4 +38,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add ] [ e edit ] [ d remove ] [ K move up ] [ J move down ] [ esc done ] [ ? help ] [ k actions ]                   

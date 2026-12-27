@@ -161,8 +161,8 @@ func TestStorageCleanFailureIsShown(t *testing.T) {
 	f.report = `{}`
 	send(m, toStorage...)
 	send(m, "u", "y")
-	if m.failure == "" {
-		t.Fatalf("no failure shown: %q %v\n%s", m.notice, f.reqs, m.render())
+	if toldFailure(m) == "" {
+		t.Fatalf("no failure shown: %q %v\n%s", toldNotice(m), f.reqs, m.render())
 	}
 }
 

@@ -164,7 +164,7 @@ func (m *Model) fetchDone(res control.RepoFetchResult, dir string, done func(str
 	if i := slices.IndexFunc(res.Sources, func(s control.RepoFetchSource) bool { return s.Dir == dir }); i >= 0 {
 		e := res.Sources[i]
 		if e.Error != "" {
-			m.failure = t.Lookup(kittui.TextError, t.Lookup(textFetchFailed, dir, e.Error))
+			m.fail(t.Lookup(textFetchFailed, dir, e.Error))
 			return
 		}
 		head, remote, newer = e.Head, e.RemoteHead, e.UpdatesAvailable

@@ -1,7 +1,8 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ clone a repo… • cancel • create empty • actions • help 
   ⚠ Create /srv/empty-example as an empty stack folder, 
     or clone a repository into it?                      
                                                         
@@ -36,5 +37,4 @@
       sha256:example-effect-for-tests-only-0000000000000
       000000000000000 --yes --output json --            
       /srv/empty-example                                
-[ y create empty ] [ w clone a repository ]             
-[ n/esc/enter cancel ] [ ? help ] [ k actions ]         
+                                                        

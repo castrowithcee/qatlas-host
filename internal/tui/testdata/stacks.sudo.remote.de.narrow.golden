@@ -1,8 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
-  und pusht ihn. Die Historie des Remotes bleibt        
+ abbrechen • setzen und pushen         Aktionen • Hilfe 
   erhalten und wird nie überschrieben.                  
                                                         
     Ordner: /srv/local-example                          
@@ -36,5 +36,5 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-[ y setzen und pushen ] [ n/esc/enter abbrechen ]       
-[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  41/41
+────────────────────────────────────────────────────────
+                                                   41/41

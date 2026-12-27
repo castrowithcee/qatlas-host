@@ -31,7 +31,7 @@ func savingModel(t *testing.T, lang i18n.Lang, width, rows int, b *fakeBackend, 
 	clock := &workClock{now: workStart}
 	clock.set(m)
 	send(m, toUpdateForm...)
-	send(m, "enter", "down", "enter", "f2")
+	send(m, "enter", "down", "enter", "ctrl+s")
 	return m, clock, press(m, "y")
 }
 
@@ -43,7 +43,7 @@ func TestFormShowsWhatItWorksOnAndLocksInput(t *testing.T) {
 			clock.now = workStart.Add(3 * time.Second)
 			contains(t, m, "Saving and pushing to example.test … 3 s")
 			before := m.render()
-			send(m, "down", "enter", "x", "esc", "f2", "tab")
+			send(m, "down", "enter", "x", "esc", "ctrl+s", "tab")
 			if after := m.render(); after != before {
 				t.Fatalf("input was taken while saving:\n%s\n---\n%s", before, after)
 			}

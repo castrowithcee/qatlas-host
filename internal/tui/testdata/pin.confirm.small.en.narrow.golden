@@ -1,14 +1,14 @@
-◆ Qatlas Host                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
   ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-  ⚠ Pin demo-stack?                                     
+ (╔═ pin ════════════════════════════════════════ × ═╗  
+──║ ⚠ Pin demo-stack?                                ║──
+  ║                                                  ║p 
+  ║ The maintenance window and update leave the      ║  
+  ║ image versions of the stack as they are until    ║─ 
+> ║ you unpin it.                                    ║g 
+  ║                                                  ║  
+  ║                       > cancel <  [ yes, do it ] ║  
+  ╚══════════════════════════════════════════════════╝  
+  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  none      
+  [ ] wiki         1.41.0   unchecked  pinn…  2 warnin… 
                                                         
-  The maintenance window and update leave the image     
-  versions of the stack as they are until you unpin it. 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-[ y yes, do it ] [ n/esc/enter cancel ] [ k actions ]   

@@ -1,7 +1,8 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
+ freigeben • ablehnen • Inhalt zeigen • Menü • Zurück          Aktionen • Hilfe 
   Stack-Einstellungen                                                     p-0011
                                                                                 
   von          ana (1001)                                                       
@@ -19,6 +20,5 @@
        + nachher: "-c"                                                          
     !! backup.command[2]                                                        
        - vorher:  -                                                             
-       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T                
-[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ space Inhalt zeigen ] [ m Menü ]
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  18/30
+────────────────────────────────────────────────────────────────────────────────
+                                                                           17/30

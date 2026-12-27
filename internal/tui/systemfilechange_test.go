@@ -37,7 +37,7 @@ func applied(t *testing.T, f *fakeRoot) []string {
 // fill replaces the name field of the open form with name and saves it.
 func fill(m *Model, name string) {
 	send(m, slices.Repeat([]string{"backspace"}, 40)...)
-	send(m, seq(typed(name), keys("f2"))...)
+	send(m, seq(typed(name), keys("ctrl+s"))...)
 }
 
 func TestNewCreatesAnEmptyFileOrAFolderAsRootActions(t *testing.T) {
@@ -59,7 +59,7 @@ func TestNewCreatesAnEmptyFileOrAFolderAsRootActions(t *testing.T) {
 				t.Fatalf("no form:\n%s", m.render())
 			}
 			if tc.folder {
-				send(m, "right")
+				send(m, "pick:next")
 			}
 			send(m, "down")
 			fill(m, tc.name)
@@ -181,7 +181,7 @@ func TestFolderQuestionNamesEntriesAndSizeUpToTheUndoLimit(t *testing.T) {
 		mark(t, m, "clips")
 		send(m, key)
 		if key == "c" {
-			send(m, "f2")
+			send(m, "ctrl+s")
 		}
 		screen := flat(m.render())
 		for _, want := range []string{tc.ask, "Entries: 40, size of the files: 10.0 MiB."} {
@@ -214,7 +214,7 @@ func TestFolderBeyondTheUndoLimitIsFinalAndPermanent(t *testing.T) {
 			mark(t, m, "media")
 			send(m, key)
 			if key == "c" {
-				send(m, "f2")
+				send(m, "ctrl+s")
 			}
 			containsFlat(t, m, "This is final", "the journal keeps nothing of it", "10 MiB")
 			send(m, "y")
@@ -296,7 +296,7 @@ func TestGitPathsOnlyRead(t *testing.T) {
 	for _, tc := range []struct{ entry, key string }{{".git", "r"}, {".git", "c"}, {".git", "d"}} {
 		mark(t, m, tc.entry)
 		send(m, tc.key)
-		if m.set.form != nil || m.modal != nil || !strings.Contains(flat(m.render()), "lies in a .git folder, which is only read here.") {
+		if m.set.form != nil || m.modal != nil || !strings.Contains(shown(m), "lies in a .git folder, which is only read here.") {
 			t.Fatalf("%s on %s:\n%s", tc.key, tc.entry, m.render())
 		}
 		send(m, "esc")
@@ -304,7 +304,7 @@ func TestGitPathsOnlyRead(t *testing.T) {
 	mark(t, m, ".git")
 	send(m, "enter")
 	send(m, "n")
-	if m.set.form != nil || !strings.Contains(flat(m.render()), "lies in a .git folder, which is only read here.") {
+	if m.set.form != nil || !strings.Contains(shown(m), "lies in a .git folder, which is only read here.") {
 		t.Fatalf("n in .git:\n%s", m.render())
 	}
 	if len(f.reqs) != 0 {

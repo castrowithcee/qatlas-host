@@ -213,7 +213,7 @@ func TestProposalListFailureShowsInTheArea(t *testing.T) {
 	if !strings.Contains(m.render(), "reserved for administrators") {
 		t.Errorf("no failure shown:\n%s", m.render())
 	}
-	if m.failure != "" {
-		t.Errorf("the failure of the proposals spoils the other areas: %q", m.failure)
+	if toldFailure(m) != "" {
+		t.Errorf("the failure of the proposals spoils the other areas: %q", toldFailure(m))
 	}
 }

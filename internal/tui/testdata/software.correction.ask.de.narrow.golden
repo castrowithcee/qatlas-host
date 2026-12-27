@@ -1,14 +1,13 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
   (Rezepte)  Routen                                                             
-────────────────────────────────────────────────────────────────────────────────
-  REZEPT╔═ Host ändern ════════════════════════════════════════════════╗        
-  ──────║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║────────
-  Demo-B║                                                              ║r die T…
-  Testst║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║er als …
-> Testwe║ machen.                                                      ║ Nur fü…
-        ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║        
-        ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║        
+────────╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
+        ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║• Hilfe 
+  REZEPT║                                                              ║        
+  ──────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─────── 
+  Demo-B║ machen.                                                      ║r die … 
+  Testst║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║er als… 
+> Testwe║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║ Nur f… 
         ║ sind.                                                        ║        
         ║   Das Werkzeug behält sein Log eine Woche.                   ║        
         ║   Startet neu: demo-tool.service                             ║        
@@ -18,7 +17,8 @@
         ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
         ║   state>                                                     ║        
         ║                                                              ║        
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ║                              > abbrechen <  [ ja, mit sudo ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
-[ ? Hilfe ] [ k Aktionen ]                                                      
+                                                                                
+                                                                                
+                                                                                

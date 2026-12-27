@@ -45,7 +45,7 @@ func (m *Model) fillFolderGroups(list *kittui.List, src []control.SourceStatus, 
 		groups = append(groups, kittui.ListGroup{Key: f.Path, Title: f.Path, Cells: cells, Keep: true})
 	}
 	if err := list.SetGroups(groups); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.holdUnshown(holdStacks, err)
 	}
 }
 

@@ -233,7 +233,6 @@ func (m *Model) usageBarAction() kittui.ActionID {
 // openUsagePage shows the page with the value of the usage line that was clicked.
 func (m *Model) openUsagePage(metric string) tea.Cmd {
 	m.sel.Clear()
-	m.notice, m.result, m.keep = "", "", ""
 	m.showUsageMetric(metric)
 	return m.showTab(areaMonitoring, kittui.TabID(pageUsage), false)
 }

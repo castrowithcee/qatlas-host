@@ -151,7 +151,7 @@ func (m *Model) showSoftware() tea.Cmd {
 // fillSoftware sets the rows of the list from what was read last, in the language of the interface. A list of
 // another language is built again on the marked recipe.
 func (m *Model) fillSoftware() {
-	p, t := &m.sw, m.text
+	p := &m.sw
 	marked := kittui.ItemID("")
 	if p.list != nil {
 		marked, _ = p.list.Selected()
@@ -159,7 +159,7 @@ func (m *Model) fillSoftware() {
 	if p.list == nil || p.lang != m.lang {
 		l, err := m.newSoftwareList()
 		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
+			m.fail(err.Error())
 			return
 		}
 		p.list, p.lang = l, m.lang
@@ -170,7 +170,7 @@ func (m *Model) fillSoftware() {
 			Cells: []string{r.rec.Title.In(string(m.lang)), m.recipeWord(r), recipeVersion(r), r.rec.Summary.In(string(m.lang))}})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	if marked != "" {

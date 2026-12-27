@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
 ────────────────────────────────────────────────────────────────────────────────
-      NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ ei╔═ stop ═══════════════════════════════════════════════════════╗        
->     de║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
-      de║   stoppen (stop)?                                            ║        
-  ▾ ■ ei║                                                              ║        
-      ex║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
-  ▾ ■ fr║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
-      le║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
-      le║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
-  ▾ ■ fr║ update oder das Wartungsfenster) kann den Container wieder   ║ (1)    
-      wi║ starten.                                                     ║4       
-        ║ Zustand: ok (running)                                        ║        
-        ║                                                              ║        
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
+                                                               Aktionen • Hilfe 
+      NA╔═ stop ═══════════════════════════════════════════════════ × ═╗USTARTS 
+      ──║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║─────── 
+  ▾ ■ ei║   stoppen (stop)?                                            ║        
+>     de║                                                              ║        
+      de║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
+  ▾ ■ ei║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
+      ex║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
+  ▾ ■ fr║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
+      le║ update oder das Wartungsfenster) kann den Container wieder   ║        
+      le║ starten.                                                     ║        
+  ▾ ■ fr║ Zustand: ok (running)                                        ║ (1)    
+      wi║                                                              ║        
+        ║                             > abbrechen <  [ ja, ausführen ] ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   1/6
+                                                                                
+                                                                                
+                                                                                

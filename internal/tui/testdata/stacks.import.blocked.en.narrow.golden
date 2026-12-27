@@ -1,7 +1,8 @@
-◆ Qatlas Host                                     v1.2.3
+◆ Qatlas Host  v1.2.3                                   
   ‹+4 Monitoring Software Network[Deployment]Settings   
  (Stacks)Changes Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
+ close                                   actions • help 
   The stack demo-stack cannot be imported yet.          
                                                         
   Nothing was changed. Resolve what stands against the  
@@ -35,6 +36,5 @@
     the socket of the container engine (full control    
     over this host)                                     
     ! db mounts the folder /etc/hosts of this host      
-    (read-only)                                         
-    ! The setting backup.command runs this command: "sh"
-[ n/esc/enter close ] [ ? help ] [ k actions ]     35/69
+────────────────────────────────────────────────────────
+                                                   33/69

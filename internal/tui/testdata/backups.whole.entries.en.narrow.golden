@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets   Regular backup  (Restore a host)                                   
 ────────────────────────────────────────────────────────────────────────────────
+ restore ticked • leave out • tick • menu • reload • back        actions • help 
   Step 5 of 18: Package sources and packages                                    
   Installs the packages you had chosen on the old server, with their own        
   sources.                                                                      
@@ -9,7 +10,7 @@
   Compare again (step 3) to see possible conflicts here.                        
                                                                                 
           ENTRY                   WHAT TO KNOW                                  
-          ──────────────────────────────────────────────────────────────────────
+          ───────────────────────────────────────────────────────────────────── 
   ▾ Package sources                                                             
 >     [x] demo.list               repo.example.org                              
   ▾ Packages                                                                    
@@ -17,8 +18,7 @@
   ▾ Here already, stays as it is                                                
       [ ] restic                  this server has it already                    
   ▾ Not taken over                                                              
-      [ ] linux-image-demo        kernel, drivers, boot loader and packages of …
+      [ ] linux-image-demo        kernel, drivers, boot loader and packages of… 
+                                                                                
                                                                                 
   repo.example.org                                                              
-[ enter restore ticked ] [ s leave out ] [ space tick ] [ esc back ] [ m menu ] 
-[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                

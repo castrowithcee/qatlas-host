@@ -166,7 +166,7 @@ func TestContainerGoneBeforeTheQuestionIsAWarning(t *testing.T) {
 	m := ctModel(t, b)
 	selectContainer(t, m, "demo-stack-app-1")
 	send(m, "s")
-	if m.modal != nil || !strings.Contains(m.render(), "this container no longer exists") || len(b.actions()) != 0 {
+	if m.modal != nil || !strings.Contains(shown(m), "this container no longer exists") || len(b.actions()) != 0 {
 		t.Errorf("modal=%v calls=%v:\n%s", m.modal != nil, b.actions(), m.render())
 	}
 }
@@ -177,7 +177,7 @@ func TestContainerActionIsRefusedWhileAnotherRuns(t *testing.T) {
 	selectContainer(t, m, "demo-stack-app-1")
 	m.run = &running{gen: 1, plan: plan{kind: kindStart, stacks: []string{"x"}}}
 	send(m, "s")
-	if m.modal != nil || !strings.Contains(m.render(), "Another action is still running") {
+	if m.modal != nil || !strings.Contains(shown(m), "Another action is still running") {
 		t.Errorf("busy:\n%s", m.render())
 	}
 }

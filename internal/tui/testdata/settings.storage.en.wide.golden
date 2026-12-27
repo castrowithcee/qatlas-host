@@ -1,7 +1,8 @@
-◆ Qatlas Host                                                                                ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
    General   Schedule   Host channels  (Storage)  Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ clean up • details • menu • reload • quit • back                                                        actions • help 
   SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                                              
   ─────────────────────────────────────────────────────────────────────────                                             
 > Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule                                               
@@ -21,4 +22,3 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ u clean up ] [ enter details ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]            1/4

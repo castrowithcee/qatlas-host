@@ -4,12 +4,15 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // helpPart is what the open help or action overview offers the screen.
 type helpPart interface {
 	kittui.Modal
 	Input() kittui.InputFocus
+	Paste(text string) bool
 }
 
 // helpPart is the open one of the help and the action overview.
@@ -20,16 +23,15 @@ func (m *Model) helpPart() helpPart {
 	return m.help
 }
 
+func overviewKeys() kittui.ActionOverviewKeys { return tuiparts.OverviewKeys() }
+
 func (m *Model) openActionOverview() {
 	keys := m.pageKeys()
-	spec := kittui.ActionOverviewSpec{
-		Keys: kittui.ActionOverviewKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
-			Last: actLast, Enter: actEnter, Search: actSearch, Back: actBack, Overview: kittui.ActionActions},
-		CloseOutside: true}
+	spec := kittui.ActionOverviewSpec{Keys: overviewKeys(), CloseOutside: true, Hints: m.footerHints()}
 	spec.Screen, spec.Everywhere = m.overviewLists(keys)
 	o, err := kittui.NewActionOverview(spec, keys, m.text)
 	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 		return
 	}
 	m.actionOv, m.helpOpen = o, true
@@ -42,12 +44,12 @@ func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
 	if act == "" {
 		return nil
 	}
-	overview := m.actionOv != nil
+	overview, chosen := m.actionOv != nil, m.actionOv != nil && m.actionOv.Chosen()
 	m.helpOpen, m.actionOv = false, nil
 	switch {
 	case !overview && act == kittui.ActionActions:
 		m.openActionOverview()
-	case overview && act != actBack && act != kittui.ActionActions:
+	case chosen:
 		if msg != nil && m.pageKeys().Is(*msg, act, kittui.InputNavigation) {
 			return m.press(*msg)
 		}

@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
+ committen • verwerfen • Zurück        Aktionen • Hilfe 
   Nicht committete Änderungen in /srv/stacks-example    
                                                         
   DATEI                    ART       STACK              
@@ -15,10 +16,9 @@
                                                         
                                                         
                                                         
+                                                        
   Ein Commit nimmt alle Dateien der Liste. secrets.env, 
   Datenordner und neue Dateien unter einem Bind-Mount,  
   der Daten enthält, gehören dem Host und sind nie Teil 
   davon. Neue Dateien in einem schreibgeschützt         
   eingebundenen Konfigurationsordner gehören dazu.      
-[ + committen ] [ d verwerfen ] [ enter Unterschied ]   
-[ / Suchen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]  

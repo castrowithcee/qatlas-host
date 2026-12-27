@@ -1,8 +1,9 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
+ abbrechen • ja, ausführen                                     Aktionen • Hilfe 
   ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                             
                                                                                 
   Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein  
@@ -19,6 +20,5 @@
                                                                                 
   Changelog                                                                     
     APP_VERSION  1.5.0 -> 2.0.0                                                 
-      Quelle example/app                                                        
-      2.0.0  Big release                                                        
-[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   18/23
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/23

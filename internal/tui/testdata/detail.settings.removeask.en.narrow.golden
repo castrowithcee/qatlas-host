@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview Host Security Backups Monitoring Software Network[Deployment]Settings
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
   demo-stack                                                                    
-                                                                                
-  mode      automatic                                                           
-  state     deployed                                                            
-  findin╔═ Remove the settings of a stack ═════════════════════════════╗        
-        ║ ⚠ Remove all settings of the stack demo-stack?               ║        
-╭─ Image║                                                              ║───────╮
-│ APP_VE║ A commit deletes the settings file of the stack, with update ║       │
-│   1.4.║ rules, backup, compose files and check, and is pushed to its ║       │
-╰───────║ remote. Afterwards the stack is deployed but never updated.  ║───────╯
-╭─ Conta║                                                              ║───────╮
-│ No con║ [ yes, do it ]  [ enter cancel ]                             ║       │
-╰───────║ y yes, do it  n/esc/enter cancel                             ║───────╯
-╭─ Chang╚══════════════════════════════════════════════════════════════╝───────╮
+        ╔═ Remove the settings of a stack ═════════════════════════ × ═╗        
+  mode  ║ ⚠ Remove all settings of the stack demo-stack?               ║        
+  state ║                                                              ║        
+  findin║ A commit deletes the settings file of the stack, with update ║        
+        ║ rules, backup, compose files and check, and is pushed to its ║        
+╭─ Image║ remote. Afterwards the stack is deployed but never updated.  ║───────╮
+│ APP_VE║                                                              ║       │
+│   1.4.║                                   > cancel <  [!yes, do it ] ║       │
+╰───────╚══════════════════════════════════════════════════════════════╝───────╯
+╭─ Containers ─────────────────────────────────────────────────────────────────╮
+│ No containers of this stack. Deploying it creates them.                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   source example/app                                                         │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-[ ? help ] [ k actions ]                                                   18/68
+────────────────────────────────────────────────────────────────────────────────
+                                                                           16/68

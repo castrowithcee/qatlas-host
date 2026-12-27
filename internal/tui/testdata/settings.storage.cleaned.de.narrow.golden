@@ -1,24 +1,24 @@
-◆ Qatlas Host                                       ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
   ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
    Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche   Profile           
 ────────────────────────────────────────────────────────────────────────────────
+                                                               Aktionen • Hilfe 
   DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG   
   ───────────────────────────────────────────────────────────────────────────   
-> Host           Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel   
-  Host           Host change records  4.0 KiB  -                 keine          
-  Deploy╔═ Erledigt ═══════════════════════════════════════════════════╗        
-  Deploy║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║räge    
-        ║                                                              ║        
-        ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║        
+> Host  ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗Regel   
+  Host  ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║        
+  Deploy║                                                              ║        
+  Deploy║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║räge    
         ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║        
         ║ 1.0M free, the file needs 3.0M)                              ║        
         ║ Deploy system, Action log: 1.0 KiB freigegeben               ║        
         ║                                                              ║        
-        ║ [ enter schließen ]                                          ║        
-        ║ n/esc/enter schließen                                        ║        
+        ║                                                > schließen < ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ ? Hilfe ] [ k Aktionen ]                                                   1/4
+                                                                                
+                                                                                
+                                                                                

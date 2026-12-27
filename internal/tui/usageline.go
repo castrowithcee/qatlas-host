@@ -169,23 +169,24 @@ func usageOf(mem *usage.Memory) hostmetrics.Usage {
 func (m *Model) toggleUsage() tea.Cmd {
 	t := m.text
 	if m.savePrefs == nil {
-		m.notice = t.Lookup(textGeneralCannotSave)
+		m.fail(t.Lookup(textGeneralCannotSave))
 		return nil
 	}
 	next := m.prefs
 	next.UsageLine = !next.UsageLine
 	if err := m.savePrefs(next); err != nil {
-		m.notice = t.Lookup(textGeneralSaveFailed, err.Error())
+		m.fail(t.Lookup(textGeneralSaveFailed, err.Error()))
 		return nil
 	}
 	m.prefs = next
 	if f := m.set.form; f != nil && f.kind == formGeneral {
 		m.set.form = m.generalForm()
 	}
-	m.notice, m.result = "", t.Lookup(textUsageHidden)
+	word := textUsageHidden
 	if next.UsageLine {
-		m.result = t.Lookup(textUsageShown)
+		word = textUsageShown
 	}
+	m.done(t.Lookup(word))
 	return m.usageCmd()
 }
 

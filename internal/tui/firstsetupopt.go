@@ -220,7 +220,7 @@ func (m *Model) fsWriteAreas(changes []fsAreaChange) tea.Cmd {
 // deploy service, goes on with its setup.
 func (msg fsAreasMsg) step(m *Model) tea.Cmd {
 	if msg.err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, msg.err.Error())
+		m.fail(msg.err.Error())
 		return nil
 	}
 	m.fsLeave(firstsetup.StepAreas)

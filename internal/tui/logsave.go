@@ -85,10 +85,10 @@ func (m *Model) saveLog(v *heldLogView, kind, subject string) {
 func (m *Model) saveText(name, text string) {
 	path, err := saveLogFile(name, []byte(text))
 	if err != nil {
-		m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(textLogSaveFailed, err.Error()))
+		m.warn(m.text.Lookup(textLogSaveFailed, err.Error()))
 		return
 	}
-	m.result = m.text.Lookup(textLogSaved, path)
+	m.done(m.text.Lookup(textLogSaved, path))
 }
 
 // saveOpenLog saves the log the active area shows; ok is false when none is shown.

@@ -1,7 +1,8 @@
-◆ Qatlas Host               ⠋ Lauf web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
   ‹+5 Software Netzwerk[Deployment]Einstellungen        
 > ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
 ────────────────────────────────────────────────────────
+ Empfänger einrichten • Zurück         Aktionen • Hilfe 
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ lässt den Aufruf einer geheimen Adresse Qatlas Host  │
@@ -10,15 +11,14 @@
 │ wenn unten keine andere Adresse steht.               │
 ╰──────────────────────────────────────────────────────╯
                                                         
-          ╭────────────────────────────────────────────╮
-  Adresse │ leer                                       │
-          ╰────────────────────────────────────────────╯
+           ╭──────────────────────────────────────────╮ 
+   Adresse │ leer                                     │ 
+           ╰──────────────────────────────────────────╯ 
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                     
-[ n Empfänger einrichten ] [ esc Zurück ]               
-[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]
+                                                        
+                           [ Verwerfen ]  [ speichern ] 

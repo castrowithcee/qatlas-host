@@ -1,7 +1,8 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:00  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
   Overview Host Security[Backups]Monitoring Software Network Deployment Settings
    Targets  (Regular backup)  Restore a host                                    
 ────────────────────────────────────────────────────────────────────────────────
+ switch on • import file • menu • reload • quit • back           actions • help 
 ╭─ Regular backup ────────────────────────────────────────────── switched off ─╮
 │ Target: none chosen yet                                                      │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                       │
@@ -15,10 +16,9 @@
 │ installed packages. Of /usr/local it leaves out the files of Qatlas Host.    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
+  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at
   No snapshot listed yet. The list fills after a run.                           
                                                                                 
                                                                                 
                                                                                 
                                                                                 
-[ E switch on ] [ I import file ] [ esc back ] [ m menu ] [ R reload ]          
-[ q quit ] [ ? help ] [ k actions ]                                             

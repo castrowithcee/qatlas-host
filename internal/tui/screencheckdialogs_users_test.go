@@ -91,7 +91,7 @@ func groupDialogCases() []screenCase {
 		{id: "title:title.stationinvite", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "n") })},
 		{id: "title:title.stationtoken", window: true, open: station(func(t *testing.T, m *Model) {
 			m.root = (&fakeRoot{report: inviteReport(demoPairToken(t, testNow.Add(time.Hour)))}).hook()
-			send(m, seq(keys("n"), typed("camp"), keys("f2", "y"))...)
+			send(m, seq(keys("n"), typed("camp"), keys("ctrl+s", "y"))...)
 		})},
 		{id: "title:title.stationpair", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "p") })},
 		{id: "title:title.hostproppassword", window: true, open: proposal(propCreate, "y")},

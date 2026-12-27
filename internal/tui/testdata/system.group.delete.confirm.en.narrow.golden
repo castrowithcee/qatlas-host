@@ -1,24 +1,24 @@
-◆ Qatlas Host                                        ⠋ Run web-shop 0:42  v1.2.3
+◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
   Overview[Host]Security Backups Monitoring Software Network Deployment Settings
   Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 actions • help 
       NAME        GID    MEMBERS                                                
       ──────────────────────────                                                
   ▾ ■ Groups (5)                                                                
-      ada         1000   ada                                                    
-      ben         1001   ben                                                    
-      cl╔═ Change the host ════════════════════════════════════════════╗        
-      me║ ⚠ Delete the group backup-ops.                               ║        
->     ba║                                                              ║        
-  ▾ ■ Sy║ Runs with sudo, goes into the journal and can be undone.     ║        
-      ro║ $ groupdel backup-ops                                        ║        
-      da║                                                              ║        
-      ad║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-      su║ y yes, with sudo  n/esc/enter cancel                         ║        
-      us╚══════════════════════════════════════════════════════════════╝        
+      ad╔═ Change the host ════════════════════════════════════════ × ═╗        
+      be║ ⚠ Delete the group backup-ops.                               ║        
+      cl║                                                              ║        
+      me║ Runs with sudo, goes into the journal and can be undone.     ║        
+>     ba║ $ groupdel backup-ops                                        ║        
+  ▾ ■ Sy║                                                              ║        
+      ro║                               > cancel <  [!yes, with sudo ] ║        
+      da╚══════════════════════════════════════════════════════════════╝        
+      adm         4                                                             
+      sudo        27     ada,ben                                                
+      users       100                                                           
       qhost       998    ada                                                    
       docker      999    ada                                                    
       nogroup     65534  nobody                                                 
                                                                                 
                                                                                 
-[ ? help ] [ k actions ]                                                    5/13

@@ -152,7 +152,7 @@ func (m *Model) fillServices() {
 		items = append(items, kittui.ListItem{ID: id, Cells: []string{s.Unit, m.serviceState(s), m.serviceBoot(s), desc}})
 	}
 	if err := p.list.SetItems(items); err != nil {
-		m.failure = t.Lookup(kittui.TextError, err.Error())
+		m.fail(err.Error())
 	}
 }
 
