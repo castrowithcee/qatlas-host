@@ -52,8 +52,9 @@ func (h *Helper) authEvents(ctx context.Context, raw json.RawMessage) (any, erro
 	}
 	res := AuthEvents{Events: []AuthEvent{}}
 	isRoot := h.rootCheck()
+	var pids []int // of the sshd process that wrote each event
 	err := h.Journal(ctx, since, func(line []byte) bool {
-		ev, ok := parseAuthEntry(line, isRoot)
+		ev, pid, ok := parseAuthEntry(line, isRoot)
 		if !ok {
 			return true
 		}
@@ -61,12 +62,13 @@ func (h *Helper) authEvents(ctx context.Context, raw json.RawMessage) (any, erro
 			res.Truncated = true
 			return false
 		}
-		res.Events = append(res.Events, ev)
+		res.Events, pids = append(res.Events, ev), append(pids, pid)
 		return true
 	})
 	if err != nil {
 		return nil, err
 	}
+	h.addSessions(ctx, res.Events, pids)
 	return res, nil
 }
 
@@ -87,24 +89,27 @@ func (h *Helper) rootCheck() func(string) bool {
 type journalEntry struct {
 	Message  json.RawMessage `json:"MESSAGE"`
 	Realtime string          `json:"__REALTIME_TIMESTAMP"`
+	// PID is set by journald, never by the process.
+	PID string `json:"_PID"`
 }
 
-// parseAuthEntry turns one JSON line of journalctl into an event; ok is false for any other entry.
-func parseAuthEntry(line []byte, isRoot func(string) bool) (AuthEvent, bool) {
+// parseAuthEntry turns one JSON line of journalctl into an event and the process that wrote it, 0 when it is unknown; ok
+// is false for any other entry.
+func parseAuthEntry(line []byte, isRoot func(string) bool) (ev AuthEvent, pid int, ok bool) {
 	var e journalEntry
 	if json.Unmarshal(line, &e) != nil {
-		return AuthEvent{}, false
+		return AuthEvent{}, 0, false
 	}
 	micros, err := strconv.ParseInt(e.Realtime, 10, 64)
 	msg, ok := messageText(e.Message)
 	if err != nil || !ok {
-		return AuthEvent{}, false
+		return AuthEvent{}, 0, false
 	}
 	m := sshdAuth.FindStringSubmatch(msg)
 	if m == nil {
-		return AuthEvent{}, false
+		return AuthEvent{}, 0, false
 	}
-	ev := AuthEvent{Time: time.UnixMicro(micros).UTC(), User: clean(m[2]), From: clean(m[4]), Success: m[1] == "Accepted"}
+	ev = AuthEvent{Time: time.UnixMicro(micros).UTC(), User: clean(m[2]), From: clean(m[4]), Success: m[1] == "Accepted"}
 	if m[3] != "" {
 		ev.User = clean(m[3])
 		ev.Root = isRoot(m[3])
@@ -112,7 +117,8 @@ func parseAuthEntry(line []byte, isRoot func(string) bool) (AuthEvent, bool) {
 	if keyFingerprint.MatchString(m[5]) {
 		ev.Fingerprint = m[5]
 	}
-	return ev, true
+	pid, _ = strconv.Atoi(e.PID)
+	return ev, pid, true
 }
 
 // messageText reads MESSAGE, which journalctl writes as a string, or as an array of bytes when it is not

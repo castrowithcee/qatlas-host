@@ -16,6 +16,8 @@ import (
 type windowDrawer struct {
 	stack *kittui.WindowStack
 	parts []any
+	// menu is the open context menu of an entry, nil while none is.
+	menu *kittui.ContextMenu
 }
 
 // openWindows are the parts over the page from the lowest to the uppermost.
@@ -44,6 +46,9 @@ func (m *Model) openWindows() []any {
 	}
 	if m.cmdline != nil {
 		parts = append(parts, m.cmdline)
+	}
+	if m.win.menu != nil && m.modal == nil {
+		parts = append(parts, m.win.menu)
 	}
 	return parts
 }

@@ -1,8 +1,9 @@
 // Package securitystore keeps what the security watch of the host service needs between two looks, in its own
 // SQLite database: the origins of logins, the last seen administrators, SSH keys and open ports, the history of the
-// anomalies and of the bans of the blocking tools, the failed logins of the last day, the suspicions of a break-in,
-// the traces of programs that run again by themselves, the programs that differ from their packages, and the findings
-// and the daily score of the security assessment, the history with a retention. The host service is its only writer.
+// anomalies and of the bans of the blocking tools, the failed logins of the last day, the suspicions of a break-in
+// with the countermeasures proposed for them, the traces of programs that run again by themselves, the programs that
+// differ from their packages, and the findings and the daily score of the security assessment, the history with a
+// retention. The host service is its only writer.
 package securitystore
 
 import (
@@ -25,7 +26,7 @@ import (
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 5
+const schemaVersion = 7
 
 // File is the database inside the state directory of the host service.
 const File = "security.db"
@@ -124,6 +125,9 @@ func (s *Store) Prune(ctx context.Context, now time.Time) error {
 		if _, err := s.db.ExecContext(ctx, q, cut); err != nil {
 			return err
 		}
+	}
+	if _, err := s.db.ExecContext(ctx, "DELETE FROM countermeasure WHERE suspicion NOT IN (SELECT id FROM suspicion)"); err != nil {
+		return err
 	}
 	return s.pruneFailures(ctx, now)
 }

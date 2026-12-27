@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"os"
 	"slices"
 	"strings"
 	"time"
@@ -13,15 +14,25 @@ import (
 )
 
 // maxStationStored bounds the proposals of one control station the store keeps, the closed ones included, so a station
-// that submits and withdraws without end cannot use up maxStored, which everybody shares.
+// that submits and withdraws without end cannot use up maxStored, which everybody shares. Of qhost itself the store
+// keeps as many, and drops its oldest closed ones for a new one.
 const maxStationStored = 100
 
-// Submitter is who submits, withdraws and lists proposals as their own: a user of the host, or one of the control
-// stations that share the account with the user ID UID.
+// Submitter is who submits, withdraws and lists proposals as their own: a user of the host, one of the control
+// stations that share the account with the user ID UID, or qhost itself.
 type Submitter struct {
 	UID uint32
 	// Station is the id of the control station, empty for a user of the host.
 	Station string
+	// Qhost says that the service itself submits, which no handler of a request may set. Suspicion is the suspicion of a
+	// break-in that its proposal answers.
+	Qhost     bool
+	Suspicion int64
+}
+
+// Qhost is the service itself as the submitter of an answer to a suspicion.
+func Qhost(suspicion int64) Submitter {
+	return Submitter{UID: uint32(os.Getuid()), Qhost: true, Suspicion: suspicion}
 }
 
 type submitterKey struct{}
@@ -40,6 +51,9 @@ func SubmitterOf(ctx context.Context) Submitter {
 
 // owns reports whether r is a proposal of by. A proposal of a control station whose coupling ended belongs to nobody.
 func (by Submitter) owns(r record) bool {
+	if by.Qhost || r.Origin != "" {
+		return by.Qhost && r.Origin == control.ProposalOriginQhost
+	}
 	return r.SubmitterUID == by.UID && r.Station == by.Station && !r.StationEnded
 }
 
@@ -67,8 +81,11 @@ func (s *Store) room(all []record, by Submitter) error {
 		}
 	}
 	who := "user"
-	if by.Station != "" {
+	switch {
+	case by.Station != "":
 		who = "control station"
+	case by.Qhost:
+		who = "host service"
 	}
 	switch {
 	case open >= control.ProposalMaxOpen:
@@ -101,7 +118,8 @@ func OnSubmitted(f func(Submission)) Option { return func(s *Store) { s.onSubmit
 // SubmitAs is Submit for the submitter by. The caller bounds the size of a.
 func (s *Store) SubmitAs(ctx context.Context, by Submitter, a control.ProposalSubmitArgs) (Owned, error) {
 	o, err := s.store(ctx, by, a)
-	if err == nil && s.onSubmitted != nil {
+	// qhost names its own proposals in the message on what they answer.
+	if err == nil && s.onSubmitted != nil && !by.Qhost {
 		s.announce(o)
 	}
 	return o, err
@@ -134,6 +152,9 @@ func (s *Store) store(ctx context.Context, by Submitter, a control.ProposalSubmi
 		return Owned{}, s.internal("read the proposals", err)
 	}
 	all = s.prune(all)
+	if by.Qhost {
+		all = s.dropOldest(all, by)
+	}
 	if err := s.room(all, by); err != nil {
 		return Owned{}, err
 	}
@@ -165,6 +186,38 @@ func (s *Store) WithdrawOwn(by Submitter, id string) (Owned, error) {
 	}
 	rec.State = control.ProposalWithdrawn
 	return s.owned(rec), nil
+}
+
+// dropOldest removes the oldest closed proposals of by until one more fits into maxStationStored, and returns the rest.
+func (s *Store) dropOldest(all []record, by Submitter) []record {
+	sortNewest(all)
+	slices.Reverse(all)
+	kept := 0
+	for _, r := range all {
+		if by.owns(r) {
+			kept++
+		}
+	}
+	return slices.DeleteFunc(all, func(r record) bool {
+		st := s.stateOf(r)
+		if kept < maxStationStored || !by.owns(r) || st == control.ProposalOpen || st == control.ProposalApproving || os.Remove(s.path(r.ID)) != nil {
+			return false
+		}
+		kept--
+		return true
+	})
+}
+
+// Retire withdraws the open proposal id of qhost itself, with why as its note. It reports whether it was open.
+func (s *Store) Retire(id, why string) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rec, err := s.find(id)
+	if err != nil || rec.Origin == "" || s.stateOf(rec) != control.ProposalOpen {
+		return false, err
+	}
+	rec.Message = Printable(why)
+	return true, s.transition(rec, control.ProposalWithdrawn)
 }
 
 // State returns the state of the proposal id as it is shown, empty when there is none.

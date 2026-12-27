@@ -161,13 +161,13 @@ type settingMsg struct {
 func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, error) {
 	s := &settingsState{page: pageGeneral}
 	var err error
-	s.credList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
+	s.credList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys.Page(onCreds), text)
 	if err != nil {
 		return nil, err
 	}
 	s.credList.SetFocused(true)
-	s.notifyList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
+	s.notifyList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
 		{Title: textColEvents, Optional: true}, {Title: textColReport, Optional: true}, {Title: textColTarget, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys.Page(onNotify), text)
 	if err != nil {
@@ -724,32 +724,27 @@ func (m *Model) settingsView(width, height int) string {
 	if s.form != nil {
 		return m.formView(width, height)
 	}
-	if list := s.activeList(); list != nil {
-		head := append(append(m.instanceLines(width), m.followLines(width)...), m.vaultLines(width)...)
-		height -= len(head)
-		if perInstance(s.page) && !m.instanceChosen() {
-			return strings.Join(head[:min(len(head), height+len(head))], "\n")
+	list := s.activeList()
+	return m.cardsOver(list, m.settingsCards(), width, height, func(height int) string {
+		if list != nil {
+			head := append(append(m.instanceLines(width), m.followLines(width)...), m.vaultLines(width)...)
+			height -= len(head)
+			if perInstance(s.page) && !m.instanceChosen() {
+				return strings.Join(head[:min(len(head), height+len(head))], "\n")
+			}
+			if p := s.pagePart(s.page); p != nil && (!p.loaded || p.err != nil) {
+				lines := append(head, m.partLines(*p, width)...)
+				return strings.Join(lines[:min(len(lines), height+len(head))], "\n")
+			}
+			if m.markedCard() {
+				list.SetFocused(false)
+			}
+			view := m.listView(list, width, height, len(head))
+			return strings.Join(append(head, view), "\n")
 		}
-		if p := s.pagePart(s.page); p != nil && (!p.loaded || p.err != nil) {
-			lines := append(head, m.partLines(*p, width)...)
-			return strings.Join(lines[:min(len(lines), height+len(head))], "\n")
-		}
-		view := m.listView(list, width, height, len(head))
-		return strings.Join(append(head, view), "\n")
-	}
-	lines := m.pageLines(width, height)
-	return strings.Join(lines[:min(len(lines), height)], "\n")
-}
-
-// partLines say why a page shows nothing yet.
-func (m *Model) partLines(p part, width int) []string {
-	switch {
-	case p.err != nil:
-		return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(p.err), width)
-	case p.loading:
-		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textDetailLoading), width)}
-	}
-	return nil
+		lines := m.pageLines(width, height)
+		return strings.Join(lines[:min(len(lines), height)], "\n")
+	})
 }
 
 // settingsTyped gives a key to the list of the page that has the text focus.

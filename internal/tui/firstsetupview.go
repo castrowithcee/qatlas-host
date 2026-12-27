@@ -10,28 +10,53 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/firstsetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
-// fsView draws the steps with what is done and, below them, the next step in a few sentences.
+// fsView draws the page of the first setup, a text that scrolls below its cards.
 func (m *Model) fsView(width, height int) string {
-	t, s := m.text, &m.sec.setup
 	phase, acts := m.fsNext()
+	return m.cardsText(&m.sec.setup.scroll, m.fsCards(phase), width, height, func(w int) []string { return m.fsLines(phase, acts, w) })
+}
+
+// fsCards are what stops the setup: the host cannot be read, a change did not finish, or the new port may be blocked
+// outside the host.
+func (m *Model) fsCards(phase setupPhase) []tuiparts.Card {
+	t := m.text
+	switch phase {
+	case setupFailed:
+		return []tuiparts.Card{m.failedCard("setup.failed", t.Lookup(textCardFsFailed), m.sec.setup.err, false)}
+	case setupUnfinished:
+		return []tuiparts.Card{{ID: "setup.unfinished", Kind: kittui.NoticeError, Title: t.Lookup(textCardFsUnfinished), Text: m.unfinishedText(m.fsTakenBackAt())}}
+	case setupPortLogin:
+		return []tuiparts.Card{{ID: "setup.provider", Kind: kittui.NoticeWarning, Title: t.Lookup(textCardFsProviderOut), Text: t.Lookup(textSecPortProvider)}}
+	}
+	return nil
+}
+
+// fsLines are the steps with what is done and, below them, the next step in a few sentences.
+func (m *Model) fsLines(phase setupPhase, acts []firstsetup.Action, width int) []string {
+	t, s := m.text, &m.sec.setup
 	var lines []string
 	if s.read {
 		lines = append(m.fsRows(width), "")
 	}
+	if phase == setupFailed || phase == setupUnfinished {
+		return lines
+	}
 	lines = append(lines, m.heading(textFsNext, width))
-	for i, text := range append(m.fsTexts(phase, acts), m.fsFileTexts(phase)...) {
+	texts := append(m.fsTexts(phase, acts), m.fsFileTexts(phase)...)
+	if phase == setupOffer && m.fsOffered() == firstsetup.StepPort {
+		texts = append(texts, t.Lookup(textSecPortProvider))
+	}
+	for i, text := range texts {
 		style := kittui.StyleText
 		if i > 0 {
 			style = kittui.StyleHint
 		}
 		lines = append(append(lines, ""), m.wrapped(detailMargin, style, text, width)...)
 	}
-	if phase == setupPortLogin || phase == setupOffer && m.fsOffered() == firstsetup.StepPort {
-		lines = append(append(lines, ""), m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textSecPortProvider), width)...)
-	}
-	return strings.Join(lines[:min(len(lines), height)], "\n")
+	return lines
 }
 
 // fsRows are the steps of the setup, each with whether it is done.
@@ -98,8 +123,6 @@ func (m *Model) fsTexts(phase setupPhase, acts []firstsetup.Action) []string {
 		return []string{t.Lookup(textFsOff)}
 	case setupReading:
 		return []string{t.Lookup(textSecReading)}
-	case setupFailed:
-		return []string{t.Lookup(textFsFailed, m.sec.setup.err)}
 	case setupAdmin:
 		return []string{t.Lookup(textFsAdmin), t.Lookup(textFsAdminThen)}
 	case setupWait:
@@ -116,8 +139,6 @@ func (m *Model) fsTexts(phase setupPhase, acts []firstsetup.Action) []string {
 		return []string{t.Lookup(textFsFwConfirm, m.fsSSHPorts()), t.Lookup(textFsFwConfirmThen)}
 	case setupOffer:
 		return m.fsOfferTexts(acts)
-	case setupUnfinished:
-		return []string{m.unfinishedText(m.fsTakenBackAt())}
 	}
 	return m.fsSummary()
 }

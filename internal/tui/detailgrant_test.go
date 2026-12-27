@@ -97,7 +97,7 @@ func TestGrantSectionProblemAndReadFailure(t *testing.T) {
 	b.grantProblem = "grants.json is not valid"
 	m := newTestModel(t, i18n.English, b, grantWidth, grantRows)
 	send(m, toDetail...)
-	contains(t, m, "none of them counts", "grants.json is not valid")
+	contains(t, m, "So none of them counts", "grants.json is not valid")
 	b = detailGrantBackend()
 	b.errs = map[string]error{"grantlist:demo-stack": errServiceBusy()}
 	m = newTestModel(t, i18n.English, b, grantWidth, grantRows)

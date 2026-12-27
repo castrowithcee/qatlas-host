@@ -17,9 +17,7 @@ const (
 	textAnoExplain    kittui.TextID = "ano.explain"
 	textAnoAttempts   kittui.TextID = "ano.attempts"
 	textAnoMarked     kittui.TextID = "ano.marked"
-	textAnoNotAdmin   kittui.TextID = "ano.notadmin"
 	textAnoNoChannel  kittui.TextID = "ano.nochannel"
-	textAnoFailed     kittui.TextID = "ano.failed"
 	textAnoKind       kittui.TextID = "ano.kind."
 )
 
@@ -37,9 +35,7 @@ func anomaliesEnglish() map[kittui.TextID]string {
 		textAnoExplain:                   "Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and cron jobs every few minutes and compares the program files once a day.",
 		textAnoAttempts:                  "%d attempts",
 		textAnoMarked:                    "%s is a known place now.",
-		textAnoNotAdmin:                  "Only administrators (the group qhost) may read this.",
 		textAnoNoChannel:                 "This interface has no way to reach the host service.",
-		textAnoFailed:                    "The findings could not be read: %s",
 		textAnoKind + "login-new-origin": "login from a new place",
 		textAnoKind + "login-root":       "login as root",
 		textAnoKind + "login-failures":   "many failed logins",
@@ -63,9 +59,7 @@ func anomaliesGerman() map[kittui.TextID]string {
 		textAnoExplain:                   "Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am Tag.",
 		textAnoAttempts:                  "%d Versuche",
 		textAnoMarked:                    "%s ist jetzt ein bekannter Ort.",
-		textAnoNotAdmin:                  "Nur Administratoren (die Gruppe qhost) dürfen das lesen.",
 		textAnoNoChannel:                 "Diese Oberfläche hat keinen Weg zum Host-Dienst.",
-		textAnoFailed:                    "Die Funde konnten nicht gelesen werden: %s",
 		textAnoKind + "login-new-origin": "Anmeldung von einem neuen Ort",
 		textAnoKind + "login-root":       "Anmeldung als root",
 		textAnoKind + "login-failures":   "viele fehlgeschlagene Anmeldungen",

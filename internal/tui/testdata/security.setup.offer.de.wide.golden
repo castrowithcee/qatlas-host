@@ -3,17 +3,17 @@
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Firewall einschalten • überspringen • Einrichtungsdatei • Profil von Qatlas Host • Menü • Zurück      Aktionen • Hilfe 
-╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
-│ Anmeldung mit dem Schlüssel getestet: erledigt                                                                       │
-│ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                                               │
-│ Passwort von root gesperrt: erledigt                                                                                 │
-│ SSH-Port (optional): 24680                                                                                           │
-│ Firewall: offen                                                                                                      │
-│ Automatische Sicherheitsupdates: offen                                                                               │
-│ Sperre bei Fehlanmeldungen: offen                                                                                    │
-│ Bereiche von Qatlas Host: offen                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Ersteinrichtung ───────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Administrator mit SSH-Schlüssel: demo-admin                                                                         │ 
+│ Anmeldung mit dem Schlüssel getestet: erledigt                                                                      │ 
+│ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                                              │ 
+│ Passwort von root gesperrt: erledigt                                                                                │ 
+│ SSH-Port (optional): 24680                                                                                          │ 
+│ Firewall: offen                                                                                                     │ 
+│ Automatische Sicherheitsupdates: offen                                                                              │ 
+│ Sperre bei Fehlanmeldungen: offen                                                                                   │ 
+│ Bereiche von Qatlas Host: offen                                                                                     │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
   Nächster Schritt                                                                                                      
                                                                                                                         

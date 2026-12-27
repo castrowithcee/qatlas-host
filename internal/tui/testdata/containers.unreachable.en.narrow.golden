@@ -3,11 +3,11 @@
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
  menu • reload • quit • back                                     actions • help 
-  error: the container engine is not reachable. Start it, then press R          
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+╭──────────────────────────────────────────────────────────────────────────────╮
+│     ✗ The containers cannot be read.                                         │
+│     error: the container engine is not reachable. Start it, then press R     │
+│     [ reload (R) ]                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
                                                                                 
                                                                                 

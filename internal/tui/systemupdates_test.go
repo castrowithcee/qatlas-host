@@ -47,7 +47,7 @@ func TestUpdatesShowSecurityFirstHeldWithReasonAndTheAgeOfTheList(t *testing.T) 
 	toUpdatesPage(t, m, demoUpdates(), nil)
 	screen := m.render()
 	for _, want := range []string{"libdemo1", "1.2.3-1", "1.2.4-1", "security", "held back: rolled out in stages",
-		"refreshed 2 days ago", "Restart needed for 1 package."} {
+		"refreshed 2 days ago", "The host needs a restart.", "1 package takes effect only after a restart."} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the updates page lacks %q:\n%s", want, screen)
 		}
@@ -68,7 +68,7 @@ func TestUpdatesSaySoOnASystemWithoutBackend(t *testing.T) {
 func TestUpdatesShowAFailedRead(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toUpdatesPage(t, m, pkgmgr.Overview{}, errors.New("apt is broken"))
-	if screen := m.render(); !strings.Contains(screen, "The updates cannot be read: apt is broken") {
+	if screen := flat(m.render()); !strings.Contains(screen, "The updates cannot be read. apt is broken") {
 		t.Errorf("the failure is not shown:\n%s", screen)
 	}
 }
@@ -119,4 +119,10 @@ func TestGoldenSystemUpdatesUnsupported(t *testing.T) {
 	goldenSystem(t, "system.updates.unsupported", func(t *testing.T, m *Model) {
 		toUpdatesPage(t, m, pkgmgr.Overview{Updates: []pkgmgr.Update{}}, nil)
 	})
+}
+
+// toUpdatesPageAgain reads the shown updates page anew, which now finds ov.
+func toUpdatesPageAgain(m *Model, ov pkgmgr.Overview) {
+	m.updatesSrc = func(context.Context) (pkgmgr.Overview, error) { return ov, nil }
+	send(m, "R")
 }

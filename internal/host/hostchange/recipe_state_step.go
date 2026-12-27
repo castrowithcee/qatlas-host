@@ -45,6 +45,8 @@ type recipeStateInput struct {
 	Settings map[string]string `json:"settings,omitempty"`
 	// Revision is the revision of the recipe that the host has after this change.
 	Revision int `json:"revision,omitempty"`
+	// Unscheduled is what the recipe switched off, for "set".
+	Unscheduled []recipe.Unscheduled `json:"unscheduled,omitempty"`
 	// Files is what this change wrote.
 	Files map[string]recipe.Written `json:"files,omitempty"`
 }
@@ -62,6 +64,11 @@ func (in recipeStateInput) check() error {
 	for _, p := range in.Packages {
 		if err := pkgmgr.ValidPackage(p); err != nil {
 			return err
+		}
+	}
+	for _, u := range in.Unscheduled {
+		if !u.Valid() {
+			return errors.New("the recorded schedule is not valid")
 		}
 	}
 	for path, w := range in.Files {
@@ -122,7 +129,8 @@ func applyRecipeState(st recipe.State, c Command) (recipe.State, error) {
 			version = recipeInstalledVersion(c.Argv[3])
 		}
 		return st.With(name, &recipe.Entry{Origin: in.Origin, Version: version,
-			Packages: in.Packages, Settings: in.Settings, Revision: in.Revision, Journal: []string{in.Journal}}), nil
+			Packages: in.Packages, Settings: in.Settings, Revision: in.Revision,
+			Unscheduled: in.Unscheduled, Journal: []string{in.Journal}}), nil
 	case c.Argv[1] == stateConfigure && len(c.Argv) == 3:
 		e, ok := st.Recipes[name]
 		if !ok {

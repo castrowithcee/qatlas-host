@@ -52,6 +52,9 @@ func TestBreakInNeedsTenFailuresInTheDayBefore(t *testing.T) {
 			r, w, _ := breakInRig(t)
 			r.failures(c.n, c.ago, attacker)
 			r.login(time.Minute, "demo", attacker, true, false)
+			begin := r.now.Add(-time.Minute + 123*time.Microsecond).UTC()
+			last := &r.events[len(r.events)-1]
+			last.Session, last.SessionStart = "42", begin
 			w.look(context.Background())
 			list := openSuspicions(t, w)
 			if !c.want {
@@ -64,7 +67,7 @@ func TestBreakInNeedsTenFailuresInTheDayBefore(t *testing.T) {
 			// The new origin of the same login is not reported on its own.
 			r.expect(t, notifier.EventBreakInSuspicion)
 			if len(list) != 1 || list[0].User != "demo" || list[0].Address != attacker || list[0].Failures != 10 ||
-				list[0].Reason() != "10 failed logins in the 24 hours before" {
+				list[0].Reason() != "10 failed logins in the 24 hours before" || list[0].Session != "42" || !list[0].SessionStart.Equal(begin) {
 				t.Fatalf("suspicions = %+v", list)
 			}
 		})

@@ -53,6 +53,9 @@ type HostSuspicion struct {
 	Failures int       `json:"failures,omitempty"`
 	BannedBy string    `json:"banned_by,omitempty"`
 	Reason   string    `json:"reason"`
+	// Proposals are the countermeasures that qhost proposed, in the order they are best applied, Gaps those it did not.
+	Proposals []HostCountermeasure    `json:"proposals,omitempty"`
+	Gaps      []HostCountermeasureGap `json:"gaps,omitempty"`
 }
 
 // HostTraceFinding is one open finding: a new way a program runs again by itself or with the rights of root that
@@ -97,6 +100,45 @@ type HostProgramCheck struct {
 	Unreadable  bool  `json:"unreadable,omitempty"`
 }
 
+// HostFileCheck is how the last look for changed system files went. It is there only where the software recipe aide is
+// installed. Outcome and Reason are as in HostProgramCheck. After failed the changes of the run before are still listed.
+type HostFileCheck struct {
+	Started  time.Time `json:"started,omitzero"`
+	Finished time.Time `json:"finished,omitzero"`
+	Outcome  string    `json:"outcome,omitempty"`
+	Reason   string    `json:"reason,omitempty"`
+	// Baseline is when the stored state was made. Compared counts the files, Explained the changes that an update of packages
+	// or qhost itself explains and that went into the stored state, Open those that nobody accepted.
+	Baseline   time.Time `json:"baseline,omitzero"`
+	Compared   int       `json:"compared,omitempty"`
+	Explained  int       `json:"explained,omitempty"`
+	Unread     int       `json:"unread,omitempty"`
+	Open       int       `json:"open,omitempty"`
+	AgeSeconds int64     `json:"age_seconds,omitempty"`
+	Stale      bool      `json:"stale,omitempty"`
+	Unreadable bool      `json:"unreadable,omitempty"`
+}
+
+// HostFileGroup are all open changes of one kind below one folder: new, changed or deleted system files that neither an
+// update nor qhost explains. ID, such as g3, names exactly these changes: when one comes or goes, the group has another one.
+// Since is when the latest was found, New counts those that the last run found first. Files are the first of them.
+type HostFileGroup struct {
+	ID     string           `json:"id"`
+	Folder string           `json:"folder"`
+	Kind   string           `json:"kind"`
+	Count  int              `json:"count"`
+	New    int              `json:"new,omitempty"`
+	Since  time.Time        `json:"since"`
+	Files  []HostFileChange `json:"files"`
+}
+
+// HostFileChange is one of these changes. ID, such as f12, names it with this content.
+type HostFileChange struct {
+	ID    string    `json:"id"`
+	Path  string    `json:"path"`
+	Since time.Time `json:"since"`
+}
+
 // HostSecurityAcceptArgs are the arguments of HostSecurityAcceptCommand: the ID of an open finding.
 type HostSecurityAcceptArgs struct {
 	ID int64 `json:"id"`
@@ -116,6 +158,9 @@ type HostSecurityResult struct {
 
 	Programs     []HostProgramFinding `json:"programs,omitempty"`
 	ProgramCheck *HostProgramCheck    `json:"program_check,omitempty"`
+
+	FileGroups []HostFileGroup `json:"file_groups,omitempty"`
+	FileCheck  *HostFileCheck  `json:"file_check,omitempty"`
 }
 
 // HostSecurityClearArgs are the arguments of HostSecurityClearCommand: the ID of an open suspicion and why it is

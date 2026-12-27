@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
@@ -46,8 +47,8 @@ const stackExportLong = "export runs the action stack.export as root and writes 
 	"stack running: its databases are dumped, but the files in the archive need not fit together. A stack with the setting\n" +
 	"backup.database command gets the output of its command in place of the dumps.\n" +
 	"What 'qhost stack move-check' lists as a block refuses the export before anything stops, and so does a volume with a\n" +
-	"driver or options of its own. The regular backup and the backups before updates are not touched. Without --confirm\n" +
-	"the command stops at the sentence with exit code 2. An agent cannot run it.\n" +
+	"driver or options of its own. The regular backup and the backups before updates are not touched. The command asks after the sentence;\n" +
+	"--confirm skips the question, for scripts. An agent cannot run it.\n" +
 	"The files of a stack of a rootless engine belong to numbers of the range of its user. The archive names that range and\n" +
 	"keeps the ACLs, and it goes only into a rootless engine of the other host, where every owner gets the number it has\n" +
 	"there. Root reads only what belongs to the range and follows no link on any level of a path: a file of another account\n" +
@@ -93,16 +94,9 @@ func newStackExportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 				r.Engine = t.id()
 				action = append(action, hostchange.StackExportEngine+r.Engine)
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed != nil {
-				return applyChange(c, program, secrets, action, 0, unconfirmed)
-			}
-			input, err := askStackPassphrase(c, r, secrets)
-			if err != nil {
-				return err
-			}
-			return applyChangeTo(c, program, secrets, action, 0, nil,
-				changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field { return nil }})
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Export the stack " + r.Stack + " to " + r.File + "?",
+				input:    func() ([]byte, error) { return askStackPassphrase(c, r, secrets) }})
 		},
 	}
 	cmd.Flags().BoolVar(&keep, "keep-running", false, "do not stop the stack; the files in the archive then need not fit together")

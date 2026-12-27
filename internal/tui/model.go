@@ -90,6 +90,7 @@ type config struct {
 	rel       releaseState
 	// sudo makes sudo forget its password; zero value leaves sudo alone.
 	sudo SudoForget
+	tips tuiparts.Tooltips
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
 	// hostStorage reads the stores of the host service; nil when the interface cannot reach it.
@@ -208,6 +209,8 @@ type Model struct {
 	mouseOn  bool
 	mouseMap *kittui.MouseMap
 	clicks   kittui.Clicks
+	ptr      tuiparts.Pointer
+	tips     tuiparts.Tooltips
 	win      windowDrawer
 	sel      kittui.TextSelection
 	// The System area: the users and groups read, and the way to run changes as root. hostReg describes the
@@ -270,6 +273,7 @@ type Model struct {
 	// parts are the widgets the last workspace drawing registered, in workspace cells; mouseParts are those of
 	// the frame on the screen, in screen cells.
 	parts, mouseParts []mousePart
+	cards             pageCards
 	// quitNotes are the lines Run writes to the terminal after the end: what goes on or broke off.
 	quitNotes []string
 }
@@ -296,7 +300,7 @@ func newModel(c config) (*Model, error) {
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		inbox: inboxState{tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]inboxRow{}},
 		ticks: map[string]map[propRef]string{},
-		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
+		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, tips: c.tips, orders: c.orders}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -332,7 +336,7 @@ func newModel(c config) (*Model, error) {
 
 // The three lists are built with the translator, so a change of language builds them again.
 func (m *Model) newStackList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: stackColumns(text, m.tones), Keys: stackListKeys(), Ticks: true,
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: stackColumns(text, m.tones), Keys: stackListKeys(), Ticks: true,
 		Search: kittui.SearchByKey, Empty: textStacksEmpty}, m.keys.Page(onStacks), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -341,7 +345,7 @@ func (m *Model) newStackList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) newRunsList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: runColumns(text, m.runTones), Keys: listKeys(),
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: runColumns(text, m.runTones), Keys: listKeys(),
 		Search: kittui.SearchByKey, Empty: textRunsEmpty}, m.keys.Page(onRuns), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -350,7 +354,7 @@ func (m *Model) newRunsList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: containerColumns(text, m.ctTones), Keys: listKeys(),
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: containerColumns(text, m.ctTones), Keys: listKeys(),
 		Search: kittui.SearchByKey, Empty: textCtEmpty}, m.keys.Page(onContainers), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -755,7 +759,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actHeld, actAdmit, actAdmitAll, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actNotesCollapse, actNotesExpand, actProfileSource, actProfileSourceRemove, actProfileTake, actProfileCompare, actProfileExport, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, controlview.ActCtlDevice, controlview.ActCtlMove, controlview.ActCtlMoves, controlview.ActCtlMoveCancel, controlview.ActCtlProfile, actBackupKeepKeys,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actRecipeCorrect, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actClear, actProgramCheck, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actGuideNext, actGuideAgain, actRights:
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actRecipeCorrect, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actClear, actProgramCheck, actFileCheck, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actGuideNext, actGuideAgain, actRights:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -890,7 +894,7 @@ func (m *Model) above() kittui.FocusZone {
 // not handled at its first row, and a text without a scroll position never handles it.
 func (m *Model) topEdge(handled bool, msg tea.KeyPressMsg) {
 	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actUp && !handled {
-		m.setZone(m.above())
+		m.leaveTop()
 	}
 }
 
@@ -1106,15 +1110,6 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	return spec
 }
 
-func (m *Model) View() tea.View {
-	v := tea.NewView(m.render())
-	v.AltScreen = true
-	if m.mouseOn {
-		v.MouseMode = tea.MouseModeCellMotion
-	}
-	return v
-}
-
 // render draws the whole screen in the size of the terminal.
 func (m *Model) render() string {
 	m.mouseMap, m.mouseParts = nil, nil
@@ -1169,6 +1164,7 @@ func (m *Model) resizeView() string {
 // workspace draws the content of the active area in width by height cells.
 func (m *Model) workspace(width, height int) string {
 	m.parts = nil
+	m.newCardDrawing()
 	if m.modal != nil && m.modal.sheet() {
 		return m.modalView(width, height)
 	}

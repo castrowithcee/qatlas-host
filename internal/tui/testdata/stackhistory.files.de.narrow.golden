@@ -3,17 +3,17 @@
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
  Suchen • Unterschied • Zurück         Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ Die Liste ist nicht vollständig.               │
+│     Es wurden mehr Dateien geändert, als aufgelistet │
+│     sind.                                            │
+╰──────────────────────────────────────────────────────╯
   Dateien des Commits 111111111111: Add the demo stack  
-  Es wurden mehr Dateien geändert, als aufgelistet sind.
                                                         
   DATEI                    ART                          
   ─────────────────────────────────                     
 > demo-stack/compose.yaml  neu                          
   demo-stack/old.txt       gelöscht                     
-                                                        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

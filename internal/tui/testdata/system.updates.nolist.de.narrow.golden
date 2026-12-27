@@ -3,13 +3,13 @@
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
  Liste auffrischen • automatische Updates • Suchen • Zurück    Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Die Paketliste der Quelle demo-baseos ist noch nicht geladen.          │
+│     Ohne sie ist nicht bekannt, welche Updates es gibt. Das Auffrischen      │
+│     fragt die Paketquellen über das Netzwerk und installiert nichts.         │
+│     [ Liste auffrischen (l) ]                                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
   Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.       
-  Die Paketliste der Quelle demo-baseos ist noch nicht geladen. Mit l auffrisch…
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 

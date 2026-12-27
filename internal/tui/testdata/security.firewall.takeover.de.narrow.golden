@@ -4,21 +4,21 @@
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
  Firewall übernehmen • Port-Grund • Menü • Zurück              Aktionen • Hilfe 
+╭─────────────────────────────────────────────────────────────────────────────╮▐
+│   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                │▐
+│     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1      │▐
+│     schaltet ufw mit den Regeln unten ein, während nftables an bleibt.      │▐
+│     Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und        │▐
+│     bestätigst innerhalb von 10m, nimmt Qatlas Host den Schritt zurück.     │▐
+│     Jeden Schritt kannst du auch unter Host > Änderungen rückgängig machen. │▐
+│     [ Firewall übernehmen (n) ]                                             │▐
+╰─────────────────────────────────────────────────────────────────────────────╯▐
 ╭─ Firewall ──────────────────────────────────────────────────────────────────╮▐
 │ Firewall: nftables                                                          │▐
-│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur │▐
-│ Regeln: gelesen                                                             │▐
-│ Docker nutzt: Docker ist nicht installiert                                  │▐
-╰─────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Firewall nach ufw übernehmen ─────────── jede Regel lässt sich übernehmen ─╮▐
-│ nftables inet filter input (both): tcp dport 22 accept                      │▐
-│   -> ufw allow 22/tcp                                                       │▐
-│ nftables inet filter input (both): tcp dport 443 accept                     │▐
-│   -> ufw allow 443/tcp                                                      │▐
-│ nftables inet filter input (both): ct state established accept              │▐
-│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch      │▐
+│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur │▕
+│ Regeln: gelesen                                                             │▕
+│ Docker nutzt: Docker ist nicht installiert                                  │▕
 ╰─────────────────────────────────────────────────────────────────────────────╯▕
-  Drücke N, um nftables in zwei Schritten zu übernehmen, jeder mit eigener     ▕
-  Rückfrage. Schritt 1 schaltet ufw mit den Regeln oben ein, während nftables  ▕
-  an bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und  ▕
-  bestätigst innerhalb von 10m, nimmt Qatlas Host den Schritt zurück. Jeden    ▕
+╭─ Firewall nach ufw übernehmen ─────────── jede Regel lässt sich übernehmen ─╮▕
+│ nftables inet filter input (both): tcp dport 22 accept                      │▕
+│   -> ufw allow 22/tcp                                                       │▕

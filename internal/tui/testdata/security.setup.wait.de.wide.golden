@@ -3,13 +3,13 @@
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Menü • Neu laden • Beenden • Zurück                                                                   Aktionen • Hilfe 
-╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
-│ Anmeldung mit dem Schlüssel getestet: offen                                                                          │
-│ SSH: nur Schlüssel, keine Anmeldung als root: offen                                                                  │
-│ Passwort von root gesperrt: offen                                                                                    │
-│ SSH-Port (optional): 22                                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Ersteinrichtung ───────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Administrator mit SSH-Schlüssel: demo-admin                                                                         │ 
+│ Anmeldung mit dem Schlüssel getestet: offen                                                                         │ 
+│ SSH: nur Schlüssel, keine Anmeldung als root: offen                                                                 │ 
+│ Passwort von root gesperrt: offen                                                                                   │ 
+│ SSH-Port (optional): 22                                                                                             │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
   Nächster Schritt                                                                                                      
                                                                                                                         
@@ -17,8 +17,8 @@
   admin an, zum Beispiel ssh demo-admin@<dieser Host>. Qatlas Host wartet hier und geht weiter, sobald diese Anmeldung  
   klappt.                                                                                                               
                                                                                                                         
-  Bei der ersten Anmeldung muss demo-admin ein neues Passwort wählen. SSH schließt danach eventuell die Verbindung, dann
-  melde dich noch einmal an.                                                                                            
+  Bei der ersten Anmeldung muss demo-admin ein neues Passwort wählen. SSH schließt danach eventuell die Verbindung,     
+  dann melde dich noch einmal an.                                                                                       
                                                                                                                         
                                                                                                                         
                                                                                                                         

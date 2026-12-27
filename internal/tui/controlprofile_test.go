@@ -180,7 +180,7 @@ func TestSendAProfileFromTheViewOfAHostAndItsRepository(t *testing.T) {
 	}
 	h.profiles.repoErr = client.ErrNotRunning
 	m = movesModel(t, i18n.English, h, wideWidth, 60, "F", "enter")
-	contains(t, m, "The Git repository for profiles cannot be read.", "secure-base")
+	contains(t, m, "The profiles of the source cannot be read.", "secure-base")
 }
 
 func TestAProfileFromAFileIsCheckedBeforeAnyHostIsAsked(t *testing.T) {

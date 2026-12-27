@@ -4,7 +4,7 @@
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
-// action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
+// action of fail2ban.go, the end of a session in session_end.go, the block of an address in address_block.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
 // backup target actions of backup_targets.go, the profile actions of profile_assign.go, the area action of area.go and the actions of the WireGuard hub,
 // its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
 // export and the import of a stack in stack_export.go and stack_import.go.
@@ -137,6 +137,9 @@ type Definition struct {
 	// PreviewSecret stands in for the secret input where a plan is only shown, never run; empty means
 	// DefaultPreviewSecret. Set it when Plan rejects that default, as for a structured input.
 	PreviewSecret []byte
+	// LooksWithoutSecret says that Capture and Resolve do not depend on the secret input, so that Look reads the state of
+	// the host with the placeholder, before a person gives the input.
+	LooksWithoutSecret bool
 	// Plan validates the arguments and builds the plan. It reads nothing from the host: the TUI calls it to
 	// show the confirmation before it asks for root.
 	Plan func(args []string, secret []byte) (Plan, error)
@@ -167,12 +170,19 @@ func Argf(format string, a ...any) error { return &ArgumentError{fmt.Sprintf(for
 type RefusedError struct {
 	Msg, Override string
 	Changed       []FileChange
+	// Moot says that the host is already as the change would leave it.
+	Moot bool
 }
 
 func (e *RefusedError) Error() string { return e.Msg }
 
 // Refusef builds a RefusedError.
 func Refusef(format string, a ...any) error { return &RefusedError{Msg: fmt.Sprintf(format, a...)} }
+
+// nothingToChangef builds the RefusedError of a change that has nothing left to do.
+func nothingToChangef(format string, a ...any) error {
+	return &RefusedError{Msg: "nothing to change: " + fmt.Sprintf(format, a...), Moot: true}
+}
 
 // RefusePermanentf builds a RefusedError that only root lifts, with the option permanent, for a change that
 // could not be undone exactly.
@@ -259,14 +269,18 @@ func (r *Registry) Preview(id string, args []string) (Plan, error) {
 	if !ok {
 		return Plan{}, fmt.Errorf("unknown action %q", id)
 	}
-	var secret []byte
-	if d.WantsSecret {
-		secret = d.PreviewSecret
-		if len(secret) == 0 {
-			secret = []byte(DefaultPreviewSecret)
-		}
+	return d.Plan(args, d.placeholder())
+}
+
+// placeholder stands in for the secret input of the action, nil for an action without one.
+func (d Definition) placeholder() []byte {
+	switch {
+	case !d.WantsSecret:
+		return nil
+	case len(d.PreviewSecret) > 0:
+		return d.PreviewSecret
 	}
-	return d.Plan(args, secret)
+	return []byte(DefaultPreviewSecret)
 }
 
 // Describe builds the plan of an action without running or reading anything.
@@ -298,6 +312,8 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		func(r *Registry) error { return registerTmuxConfigAction(r, DefaultUserHost().Accounts) },
 		registerFail2banActions,
 		registerCrowdSecActions,
+		func(r *Registry) error { return RegisterSessionActions(r, DefaultLoginHost()) },
+		func(r *Registry) error { return RegisterAddressActions(r, DefaultAddressHost()) },
 		registerRebootAction,
 		func(r *Registry) error { return RegisterAutoUpdateActions(r, DefaultAutoHost()) },
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },

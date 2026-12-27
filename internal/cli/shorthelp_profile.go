@@ -8,7 +8,7 @@ var profileShortHelp = map[string]string{
 - template prints a commented template to fill in, in English or German.
 - check and template use no network and no sudo, and nothing changes on the host.
 - assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
-- compare shows where the host differs from its assigned profiles, and apply brings it there after --confirm, with sudo.
+- compare shows where the host differs from its assigned profiles, and apply brings it there after a yes or with --confirm, with sudo.
 - source takes profiles from a Git repository, with or without a remote, and export prints this host as a profile, with sudo.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
 
@@ -39,18 +39,18 @@ Example:
 
 - The layers are base (what every host needs), role (the purpose of the host) and deviation (what only this host has differently).
 - The file is checked first, and a profile with a password or an entry that does not fit is refused. It is written to /etc/qhost/profile/<layer>.yaml.
-- It needs sudo and shows the commands first; without --confirm it changes nothing (exit code 2). An assigned profile changes nothing on the host by itself.
+- It needs sudo and shows the commands first and asks; --confirm skips the question. An assigned profile changes nothing on the host by itself.
 
 Example:
-  sudo qhost profile assign role web.yaml --confirm`,
+  sudo qhost profile assign role web.yaml`,
 
 	"profile unassign": `unassign takes the profile away from a layer.
 
-- It needs sudo and shows the commands first; without --confirm it changes nothing (exit code 2).
+- It needs sudo and shows the commands first and asks; --confirm skips the question.
 - The journal keeps the file, so that sudo qhost host undo puts it back.
 
 Example:
-  sudo qhost profile unassign deviation --confirm`,
+  sudo qhost profile unassign deviation`,
 
 	"profile show": `show merges the assigned profiles and prints each building block with the layer it comes from. With the name of a shipped profile it prints that profile as a file.
 
@@ -96,12 +96,12 @@ Examples:
 	"profile apply": `apply brings this host to its assigned profiles.
 
 - It runs the changes that compare shows, all or only those of one building block, each with its own journal entry and undo.
-- It needs sudo and shows every sentence and command first; without --confirm it changes nothing (exit code 2).
+- It needs sudo and shows every sentence and command first and asks; --confirm skips the question.
 - The first change that does not stand ends the run; the ones before it stay.
 - Every port that the profile does not name is closed in a step of its own, shown with its reason and what listens on it. The ports of SSH and of the VPN of qhost are never closed.
 - A new SSH port and a firewall that is turned on are taken back after 10 minutes (--revert-after sets another time) unless you confirm them from a new login, for the port on that port. The run ends there, and no other change of the profile runs until then.
 
 Examples:
   sudo qhost profile apply
-  sudo qhost profile apply updates --confirm`,
+  sudo qhost profile apply updates`,
 }

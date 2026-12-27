@@ -3,16 +3,28 @@
    Targets  (Regular backup)  Restore a host                                                                            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  switch on • browse • restore files • restore stack • compare • run now • switch off • export • back     actions • help 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ✗ The last backup failed.                                                                                        │
+│     Last run: failed at 2026-03-04 10:00 after 31s in the step backup                                                │
+│     Error: repository is locked, the target /mnt/backup/restic is not reachable                                      │
+│     [ run now (B) ]                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▸ ✗ The weekly check of the backup failed.                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ The regular backup needs your attention.                                                                       │
+│     The last run did not end well, so the newest data may not be saved. The Overview warns until a run ends well.    │
+│     [ run now (B) ]                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ The list of snapshots is old.                                                                                  │
+│     The list was not refreshed by the last run: the repository cannot be opened                                      │
+│     [ run now (B) ]                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Regular backup ─────────────────────────────────────────────────────────────────────────────────────── switched on ─╮
 │ Target: disk (restic)                                                                                                │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                                                               │
-│ Last run: failed at 2026-03-04 10:00 after 31s in the step backup                                                    │
-│ Error: repository is locked, the target /mnt/backup/restic is not reachable                                          │
-│ Weekly check: FAILED at 2026-03-04 07:00 after 12s in the step restoring the files (restore). It was set to read 5%  │
-│ of the data. 3 of 5 chosen files were restored intact. The backups may not be restorable, look at the repository     │
-│ soon.                                                                                                                │
-│ Check error: ciphertext verification failed                                                                          │
-│ ⚠ The last run did not end well, so the newest data may not be saved. The Overview warns until a run ends well.      │
 │ Every backup saves: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-deploy*, │
 │ /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,               │
 │ /var/lib/qhost-control-propose/.ssh/authorized_keys. It also saves a description of the host (host.json: system,     │
@@ -21,20 +33,8 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Snapshots as the last run saw them, at 2026-03-04 01:00                                                               
-  The list was not refreshed by the last run: the repository cannot be opened                                           
-  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first) change with: sudo qhost backup  
-  settings --help.                                                                                                      
   SNAPSHOT  TIME              SIZE      NEW DATA                                                                        
   ───────────────────────────────────────────────                                                                       
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                                                       
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                                                         
   c9d0e1f2  2026-03-02 01:00  -         -                                                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        

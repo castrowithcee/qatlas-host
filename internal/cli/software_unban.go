@@ -6,6 +6,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -17,13 +18,14 @@ func newSoftwareUnbanCommand(program *cobracli.Program, secrets *redact.Redactor
 		Short: "Lift the ban of an address in fail2ban or CrowdSec (needs root)",
 		Long: "unban lifts the ban of one address, as root, in the tool that the column Tool of 'qhost software bans' names.\n" +
 			"For fail2ban give the jail and the address: fail2ban-client lifts it in that jail, because the socket of\n" +
-			"fail2ban is open to root only; the undo bans the address again for the full ban time of the jail. For\n" +
-			"CrowdSec give the address: cscli deletes every ban decision for exactly that address, also one from the shared\n" +
-			"block list of CrowdSec; the undo bans it again with cscli for the time its ban had left. A range is not lifted\n" +
-			"by qhost, because cscli matches a range by what it contains, never exactly. Without --confirm it shows the\n" +
-			"sentence and the exact command and changes nothing (exit code 2). The change is a journal entry that\n" +
-			"'sudo qhost host undo' takes back. A tool that is not installed or not running, a jail that fail2ban does not\n" +
-			"know and an address that is not banned are refused with a message.",
+			"fail2ban is open to root only; the undo bans the address again for the full ban time of the jail, in the\n" +
+			"jail qhost-block of the action address.block for the time the block had left. For CrowdSec give the address:\n" +
+			"cscli deletes every ban decision for exactly that address, also one from the shared block list of CrowdSec;\n" +
+			"the undo bans it again with cscli for the time its ban had left. A range is not lifted by qhost, because\n" +
+			"cscli matches a range by what it contains, never exactly. It shows the sentence and the exact command\n" +
+			"and asks; --confirm skips the question. The change is a journal entry that 'sudo qhost host undo'\n" +
+			"takes back. A tool that is not installed or not running, a jail that fail2ban does not know and an address\n" +
+			"that is not banned are refused with a message.",
 		Args: func(_ *cobra.Command, args []string) error {
 			switch {
 			case len(args) == 3 && args[0] == control.BanToolFail2ban, len(args) == 2 && args[0] == control.BanToolCrowdSec:
@@ -40,8 +42,7 @@ func newSoftwareUnbanCommand(program *cobracli.Program, secrets *redact.Redactor
 			if args[0] == control.BanToolCrowdSec {
 				action = hostchange.ActionCrowdSecUnban
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, append([]string{action}, args[1:]...), 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: append([]string{action}, args[1:]...), question: "Lift the ban of " + args[len(args)-1] + " in " + args[0] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

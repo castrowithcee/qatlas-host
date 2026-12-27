@@ -44,9 +44,9 @@ func DefaultProfileHost() ProfileHost { return ProfileHost{} }
 // RegisterProfileActions adds the profile actions, reading the host through h.
 func RegisterProfileActions(r *Registry, h ProfileHost) error {
 	for _, d := range []Definition{
-		{ID: ActionProfileAssign, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planAssign, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
-		{ID: ActionProfileTake, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planTake, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
-		{ID: ActionProfileReceive, WantsSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planReceive, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
+		{ID: ActionProfileAssign, WantsSecret: true, LooksWithoutSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planAssign, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
+		{ID: ActionProfileTake, WantsSecret: true, LooksWithoutSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planTake, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
+		{ID: ActionProfileReceive, WantsSecret: true, LooksWithoutSecret: true, PreviewSecret: []byte(profilePreview), Plan: h.planReceive, Inverse: h.inverseAssign, CutOff: cutOff(cutOffProfile)},
 		{ID: ActionProfileUnassign, Plan: h.planUnassign, Inverse: h.inverseUnassign},
 	} {
 		if err := r.Register(d); err != nil {

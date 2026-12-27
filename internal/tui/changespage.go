@@ -286,7 +286,7 @@ func (m *Model) newChangesList() (*kittui.List, error) {
 			}
 			return kittui.StyleText
 		}})
-	return kittui.NewList(kittui.ListSpec{Columns: cols, Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true,
+	return kittui.NewList(kittui.ListSpec{Menu: true, Columns: cols, Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true,
 		Empty: textChangesNone}, m.keys.Page(onChanges), m.text)
 }
 

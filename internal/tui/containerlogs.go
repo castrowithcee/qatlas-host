@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"errors"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"strconv"
 	"strings"
 	"time"
@@ -350,7 +351,7 @@ func (m *Model) containerLogPane(width, height int) string {
 	lines := []string{"  " + m.styles.TitleLine(title, note, max(width-2, 1))}
 	switch {
 	case l.err != nil:
-		lines = append(lines, m.wrapped(2, kittui.StyleFail, m.containerLogErrorText(l.err), width)...)
+		lines = append(lines, m.cardsAbove(nil, []tuiparts.Card{m.failedCard("container.log", m.text.Lookup(textCardContainerLog), m.containerLogErrorText(l.err), false)}, nil, width, height-len(lines))...)
 	case !l.loaded:
 		lines = append(lines, m.line(2, kittui.StyleHint, m.text.Lookup(textLogLoading), width))
 	}

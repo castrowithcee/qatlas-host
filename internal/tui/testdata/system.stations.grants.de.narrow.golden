@@ -3,22 +3,22 @@
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
  einschalten • Menü • Neu laden • Beenden • Zurück             Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Einige Freigaben oder Ausführungen dieser Leitstelle fehlen hier.      │
+│     rootless:away wurde nicht gefragt: not running. Freigaben und            │
+│     Ausführungen dort fehlen.                                                │
+│     [ Neu laden (R) ]                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
   Berechtigungen der Leitstelle lab                                             
                                                                                 
   BERECHTIGUNG                        ZUSTAND              BIS                  
   ──────────────────────────────────────────────────────────────────            
-  stacks                              aus                  -                   ▕
-  updates                             aus                  -                   ▕
-  Zugang                              nie                  -                   ▐
-  shop: Stack neu starten (system)    an                   ohne Ende           ▐
-  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende           ▐
-  gone: Updates prüfen (system)       Stack fehlt          ohne Ende           ▐
+  gone: Updates prüfen (system)       Stack fehlt          ohne Ende           ▕
 > alle Stacks von rootless:demo       aus                  -                   ▐
                                                                                 
     Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von       
     rootless:demo, auch späteren, ohne Freigabe ausführen darf. Das erlaubt nur 
     ein Admin mit sudo auf diesem Host.                                         
-    rootless:away wurde nicht gefragt: not running. Freigaben und Ausführungen  
-    dort fehlen.                                                                
                                                                                 
   Ohne Freigabe ausgeführt                                                      
+    2026-10-29 09:00  Stack neu starten: shop (system)  erledigt                

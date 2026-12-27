@@ -170,22 +170,17 @@ func TestEnterOnAHintOrARunOpensTheStackDetail(t *testing.T) {
 	}
 }
 
-func TestAClickMarksAnItemAndASecondOneOpensIt(t *testing.T) {
+func TestOneClickOpensAnItemOfTheOverview(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
 	m.mouseOn = true
 	m.render()
 	x, y := cellOf(t, m, "photo-album")
 	clickAt(m, x+2, y)
-	if m.ov.key != "hint:/photo-album" || m.area != areaOverview {
-		t.Fatalf("first click: %s in %s", m.ov.key, m.area)
-	}
-	clickAt(m, x+2, y)
 	if m.area != areaDetail {
-		t.Fatalf("second click: area %s", m.area)
+		t.Fatalf("click: area %s", m.area)
 	}
 	send(m, "esc")
 	x, y = cellOf(t, m, "Updates")
-	clickAt(m, x, y+1)
 	clickAt(m, x, y+1)
 	if m.area != areaStacks {
 		t.Fatalf("card click: area %s", m.area)

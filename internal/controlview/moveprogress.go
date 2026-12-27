@@ -27,11 +27,7 @@ func (m *View) progressLines(width int) []string {
 	out = m.say(out, detailMargin, kittui.StyleText, t.Lookup(textMoveSummary, m.moveStateWord(move.State),
 		move.Started.In(m.Loc()).Format(lastRunLayout), moved, len(move.Stacks), open), width)
 	if move.State != control.MoveOver && !move.Background {
-		out = m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textMoveOnlyWhileOpen), width)
-	}
-	if f.err != nil {
-		why, _ := m.ctlFailure(f.err)
-		out = m.say(out, detailMargin, kittui.StyleFail, why, width)
+		out = m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textMoveOnlyWhileOpen), width)
 	}
 	for _, s := range move.Stacks {
 		out = m.progressStack(append(out, ""), move, s, width)

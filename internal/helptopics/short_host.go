@@ -11,6 +11,7 @@ const proposalsShort = `A proposal asks for a change of the setup or of the host
 - The kind source-changes names a stack folder, commit or discard, and its files as paths; the service binds it to the head and a hash of each file, and an approval after a change is refused with proposal-changed. Only root sees the diff.
 - The kind command (shell commands) is off until root turns it on with sudo qhost proposal commands enable, and nothing checks or undoes it.
 - A control station of the role propose may submit the kind host-change; its proposals name it as the submitter. It alone may submit station-device, which gives another device access: compare the key fingerprint before you apply it, and station-profile, which assigns a profile and matches the host: sudo qhost host apply --proposal <id> shows every change first.
+- Qatlas Host itself proposes countermeasures for a suspicion of a break-in; their submitter is "qhost itself", which nobody else can set. See qhost host security show.
 - At most 20 open proposals per submitter, 64 KiB each; an open proposal expires after 14 days.
 
 Examples:
@@ -37,14 +38,14 @@ The complete text is in the manual: man qhost.`
 const hostAdminShort = `The host commands read the local users, groups and folder permissions and change them through registered actions. Reading changes nothing; changing needs root.
 
 - Reading: qhost host users|user|groups|group|folder, and sudo qhost host file <path>; they run without sudo for root and the administrators of the group qhost.
-- Changing: sudo qhost host apply <action> [args...] --confirm. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
-- Every change is a journal entry with its undo: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
+- Changing: sudo qhost host apply <action> [args...]. It shows the sentence and the exact commands, then asks; --confirm skips the question, for scripts and agents. Without it nothing changes where nobody can answer (exit code 2).
+- Every change is a journal entry with its undo: sudo qhost host journal lists them, sudo qhost host undo <journal-id> takes one back.
 - Secrets, passwords and key texts are read from standard input only.
 - Nobody takes administrator rights from themselves or deletes the last administrator; the admin group (sudo, on RHEL wheel) and qhost are neither renamed nor deleted.
 
 Examples:
 - sudo qhost host apply user.lock anna
-- sudo qhost host apply user.lock anna --confirm
+- sudo qhost host apply user.lock anna
 
 The complete text is in the manual: man qhost.`
 

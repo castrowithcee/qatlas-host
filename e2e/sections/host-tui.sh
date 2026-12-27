@@ -112,6 +112,26 @@ scenario_tui_system() {
 	tui_send y
 	tui_wait "Done: Create the group $ts_group." 60
 	tui_send Enter
+
+	step 'a right click on the group opens its context menu, esc closes it, and a resting pointer shows a tooltip'
+	tui_wait "$ts_group" 10
+	tui_pointer 2 "$ts_group"
+	i=0
+	until tui_screen | grep -q '│.* delete .*│'; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "the right click opened no context menu: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_send Escape
+	i=0
+	while tui_screen | grep -q '│.* delete .*│'; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "esc did not close the context menu: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_pointer 35 'help'
+	tui_wait 'Opens the help with topics' 10
+	tui_pointer 35 "$ts_group"
 	docker exec "$host" getent group "$ts_group" >/dev/null || fail "the group $ts_group does not exist after the interface created it"
 
 	step 'the interface without sudo creates a user with an initial password in that group, through sudo -v and sudo -n'
@@ -1148,7 +1168,7 @@ scenario_free_command_proposal() {
 	[ -n "$fc_fp" ] && [ "$fc_fp" != null ] || fail 'proposal show gave no fingerprint'
 	docker exec "$host" test ! -e "$fc_dir/ready" || fail 'submitting the proposal ran the command'
 
-	step 'approve and host apply do not take the proposal, and run without --confirm runs nothing'
+	step 'approve and host apply do not take the proposal, and run runs nothing after a no'
 	if out=$(fc_tty "sudo qhost host apply --proposal $fc_id --fingerprint $fc_fp --confirm 2>&1"); then fail "host apply took a proposal of free commands: $out"; fi
 	printf '%s' "$out" | grep -qF 'proposal run' || fail "host apply does not point to proposal run: $out"
 	if out=$(as_admin "qhost proposal run $fc_id --fingerprint $fc_fp --confirm 2>&1"); then fail "proposal run worked without sudo: $out"; fi
@@ -1156,7 +1176,14 @@ scenario_free_command_proposal() {
 	if out=$(as_admin "sudo qhost proposal run $fc_id --fingerprint $fc_fp --confirm 2>&1"); then fail "proposal run worked without a terminal: $out"; fi
 	printf '%s' "$out" | grep -q 'needs a terminal' || fail "proposal run without a terminal gives the wrong refusal: $out"
 	docker exec "$host" test ! -e "$fc_dir/ready" || fail 'proposal run without a terminal created the file'
-	if out=$(fc_tty "sudo qhost proposal run $fc_id --fingerprint $fc_fp 2>&1"); then fail "proposal run without --confirm succeeded: $out"; fi
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost proposal run $fc_id --fingerprint $fc_fp; echo run-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for proposal run'
+	tui_wait '[y/N]' 60
+	tui_type n
+	tui_send Enter
+	tui_wait 'run-exit=2' 60
+	tui_tmux kill-server >/dev/null 2>&1 || true
 	if out=$(fc_tty "sudo qhost proposal run $fc_id --fingerprint wrong --confirm 2>&1"); then fail "proposal run took a wrong fingerprint: $out"; fi
 	docker exec "$host" test ! -e "$fc_dir/ready" || fail 'a refused run created the file'
 
@@ -1209,20 +1236,20 @@ scenario_tui_reboot_needed() {
 	: >"$tui_log"
 	case $host_os in
 	rocky*)
-		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='Restart needed'
+		rn_pkg=linux-firmware rn_overview='Host restart'
 		[ -z "$(package_version "$rn_pkg")" ] || fail "the simulated host has $rn_pkg already"
 		docker exec "$host" sh -ec 'd=$(mktemp -d); printf "Name: linux-firmware\nVersion: 1.0\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n" >"$d/p.spec"
 			rpmbuild -bb --quiet --define "_topdir $d" "$d/p.spec" >/dev/null 2>&1; rpm -i "$d"/RPMS/noarch/*.rpm; rm -rf "$d"' ||
 			fail 'cannot install the package that needs a restart'
 		;;
 	*)
-		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates='Restart needed for 1 package'
+		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg
 		docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
 			fail 'cannot make the restart marker'
 		;;
 	esac
 
-	step 'the Overview names the restart and its package, Host > Updates shows the package and the button'
+	step 'the Overview names the restart and its package, Host > Updates shows its card and lists the package'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -1230,7 +1257,7 @@ scenario_tui_reboot_needed() {
 	tui_wait "Host restart" 15
 	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
-	tui_wait "$rn_updates" 15
+	tui_wait 'The host needs a restart.' 15
 	tui_wait_action 'restart host' 10
 	case $host_os in
 	rocky*) ;;

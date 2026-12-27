@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"slices"
+
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -32,6 +34,8 @@ func (m *Model) generalForm() *settingsForm {
 		return nil
 	}
 	fields = append(fields, m.sudoField())
+	after := slices.IndexFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldRightClick })
+	fields = slices.Insert(fields, after+1, m.tips.Field())
 	for i := range fields {
 		fields[i].Section = generalSection(fields[i].ID)
 	}
@@ -101,8 +105,11 @@ func (m *Model) applyGeneral(id kittui.FieldID, v kittui.FormValue) (problems []
 	}
 	oldMinutes := m.sudo.Minutes
 	m.setSudoMinutes(m.takeSudoField(map[kittui.FieldID]kittui.FormValue{id: v}))
+	oldTips := m.tips.Off
+	m.tips.Change(m.tips.Take(id, v))
 	if err := m.savePrefs(next); err != nil {
 		m.setSudoMinutes(oldMinutes)
+		m.tips.Change(oldTips)
 		return refuse(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
 	}
 	m.set.instant.cmds = append(m.set.instant.cmds, m.applyPrefs(next), m.releaseCmd())

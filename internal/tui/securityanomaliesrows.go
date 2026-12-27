@@ -11,12 +11,20 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// anomalyRow is one row of the page; exactly one field is set.
+// anomalyRow is one row of the page; exactly one of suspicion, finding, program, anomaly, measure, files, file and more is
+// set.
 type anomalyRow struct {
 	suspicion *control.HostSuspicion
-	finding   *control.HostTraceFinding
-	program   *control.HostProgramFinding
-	anomaly   *control.HostAnomaly
+	// measure is a proposal for the suspicion of.
+	measure *control.HostCountermeasure
+	of      *control.HostSuspicion
+	finding *control.HostTraceFinding
+	program *control.HostProgramFinding
+	// files is a group of changed system files, file one of them, more the number that are not named.
+	files   *control.HostFileGroup
+	file    *control.HostFileChange
+	more    int
+	anomaly *control.HostAnomaly
 }
 
 // The ID prefixes keep the rows of the four lists apart, whose numbers are independent.
@@ -35,7 +43,11 @@ func (m *Model) setAnomalyRows() {
 		items = append(items, kittui.ListItem{ID: id, Cells: m.anomalyCells(r)})
 	}
 	for i := range p.res.Suspicions {
-		add(rowID("s", p.res.Suspicions[i].ID), anomalyRow{suspicion: &p.res.Suspicions[i]})
+		s := &p.res.Suspicions[i]
+		add(rowID("s", s.ID), anomalyRow{suspicion: s})
+		for j := range s.Proposals {
+			add(kittui.ItemID("m:"+s.Proposals[j].ID), anomalyRow{measure: &s.Proposals[j], of: s})
+		}
 	}
 	type open struct {
 		at time.Time
@@ -51,9 +63,16 @@ func (m *Model) setAnomalyRows() {
 		f := &p.res.Programs[i]
 		findings = append(findings, open{f.Time, rowID("p", f.ID), anomalyRow{program: f}})
 	}
+	for i := range p.res.FileGroups {
+		g := &p.res.FileGroups[i]
+		findings = append(findings, open{g.Since, kittui.ItemID("g:" + g.ID), anomalyRow{files: g}})
+	}
 	slices.SortStableFunc(findings, func(a, b open) int { return b.at.Compare(a.at) })
 	for _, f := range findings {
 		add(f.id, f.r)
+		if f.r.files != nil {
+			m.fileRows(f.r.files, add)
+		}
 	}
 	for i := range p.res.Anomalies {
 		add(rowID("a", p.res.Anomalies[i].ID), anomalyRow{anomaly: &p.res.Anomalies[i]})
@@ -68,12 +87,20 @@ func (m *Model) anomalyCells(r anomalyRow) []string {
 	t := m.text
 	stamp := func(at time.Time) string { return at.In(m.loc).Format("2006-01-02 15:04") }
 	switch {
+	case r.measure != nil:
+		return m.measureCells(*r.measure)
 	case r.suspicion != nil:
 		s := r.suspicion
 		return []string{stamp(s.Time), t.Lookup(textAnoSuspicion), s.User, s.Address + " " + m.suspicionReason(*s), ""}
 	case r.finding != nil:
 		f := r.finding
 		return []string{stamp(f.Time), m.anomalyKindText(textAnoFinding, f.Kind), f.User, m.findingDetail(*f), ""}
+	case r.files != nil:
+		return m.fileGroupCells(*r.files)
+	case r.file != nil:
+		return []string{"", t.Lookup(textAnoFileRow), "", r.file.Path, ""}
+	case r.more > 0:
+		return []string{"", "", "", t.Lookup(textAnoFilesMore, r.more), ""}
 	case r.program != nil:
 		f := r.program
 		return []string{stamp(f.Time), t.Lookup(textAnoProgram), "", m.programFindingDetail(*f), ""}
@@ -157,5 +184,9 @@ func (m *Model) markedAnomalyLines(width int) []string {
 	if c[2] != "" {
 		words += " " + c[2]
 	}
-	return m.wrapped(detailMargin, kittui.StyleText, kittui.Escape(words+": "+c[3]), width)
+	lines := m.wrapped(detailMargin, kittui.StyleText, kittui.Escape(words+": "+c[3]), width)
+	if r.suspicion != nil {
+		lines = append(lines, m.gapLines(*r.suspicion, width)...)
+	}
+	return lines
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 func newHostAuthEventsCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -22,11 +23,12 @@ func newHostAuthEventsCommand(program *cobracli.Program, state *notRunning) *cob
 			"host service has no right to read the log of the system, so it asks the root helper: a small locked-down\n" +
 			"process that systemd starts as root for this one read and that gives back only these fields and never a log\n" +
 			"line. Each attempt shows its time, the user, the address the client came from, the fingerprint of the key of\n" +
-			"a key login, whether it succeeded and whether it was for root. --since takes a duration back from now (90m,\n" +
-			"6h) or an RFC 3339 time; the default is 24 hours and the most is 31 days. The oldest attempts come first; if\n" +
-			"more follow, a warning says so and a later --since continues. The user and address come from the client and\n" +
-			"are shown with control characters replaced. Root and administrators in the group qhost may read; run it\n" +
-			"without sudo. The root helper is set up by sudo qhost update migrate, which every update runs.",
+			"a key login, whether it succeeded and whether it was for root, and for a login that is still open the ID and\n" +
+			"the beginning of its session, as 'qhost host apply session.end' takes them. --since takes a duration back\n" +
+			"from now (90m, 6h) or an RFC 3339 time; the default is 24 hours and the most is 31 days. The oldest attempts\n" +
+			"come first; if more follow, a warning says so and a later --since continues. The user and address come from\n" +
+			"the client and are shown with control characters replaced. Root and administrators in the group qhost may\n" +
+			"read; run it without sudo. The root helper is set up by sudo qhost update migrate, which every update runs.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			start, err := parseLogTime("--since", since, time.Now())
@@ -43,14 +45,18 @@ func newHostAuthEventsCommand(program *cobracli.Program, state *notRunning) *cob
 			}
 			rows := []output.Row{}
 			for _, e := range res.Events {
+				start := ""
+				if !e.SessionStart.IsZero() {
+					start = hostchange.SessionStart(e.SessionStart)
+				}
 				rows = append(rows, output.Row{"time": e.Time.UTC().Format(time.RFC3339), "user": e.User, "from": e.From,
-					"fingerprint": e.Fingerprint, "success": e.Success, "root": e.Root})
+					"fingerprint": e.Fingerprint, "success": e.Success, "root": e.Root, "session": e.Session, "session_start": start})
 			}
 			if res.Truncated {
 				_, _ = fmt.Fprintln(c.ErrOrStderr(), "warning: more attempts follow; run the command again with --since set to the time of the last one")
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-				Columns: []string{"time", "user", "from", "success", "root", "fingerprint"}, Rows: rows})
+				Columns: []string{"time", "user", "from", "success", "root", "fingerprint", "session", "session_start"}, Rows: rows})
 		},
 	}
 	cmd.Flags().StringVar(&since, "since", "", "start: a duration back from now or an RFC 3339 time (default 24h, at most 31 days)")

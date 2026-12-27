@@ -231,7 +231,7 @@ func (m *View) buildMoveList() {
 func (m *View) moveList(columns []kittui.Column, ticks bool, empty kittui.TextID) (*kittui.List, error) {
 	keys := tuiparts.ListKeys()
 	keys.Toggle = tuiparts.ActToggle
-	l, err := kittui.NewList(kittui.ListSpec{Columns: columns, Keys: keys, Search: kittui.SearchByKey, Empty: empty, Ticks: ticks},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: columns, Keys: keys, Search: kittui.SearchByKey, Empty: empty, Ticks: ticks},
 		m.keys, m.Text())
 	if err == nil {
 		l.SetFocused(true)
@@ -280,6 +280,11 @@ func (m *View) moveFooter(common []kittui.Hint) []kittui.Hint {
 
 // drawMove draws the shown page: a list below its head, or a scrolled text.
 func (m *View) drawMove(width, height int) string {
+	return m.CardsOver(m.mv.list, m.moveCards(), width, height, func(height int) string { return m.drawMovePage(width, height) })
+}
+
+// drawMovePage draws the page of the move shown.
+func (m *View) drawMovePage(width, height int) string {
 	u := m.mv
 	switch u.page {
 	case movePagePreview:

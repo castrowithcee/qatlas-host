@@ -18,7 +18,7 @@ Example:
 
 	"host apply": `apply runs one registered action as root: it records the previous state in the journal, runs the commands, checks the result and restores the previous state if the change or its check fails.
 
-- It first shows the sentence and the commands on standard error; without --confirm it stops there with exit code 2 and changes nothing. A protection rule refuses a change before anything runs.
+- It first shows the sentence and the commands on standard error, then asks; --confirm skips the question, for scripts and agents. A protection rule refuses a change before anything runs.
 - A change that would lose a change made by hand to a file of a recipe refuses and shows the difference; --replace-changed=<version>:<path> gives up exactly that content.
 - A secret input (a password, an SSH key) is read from standard input only, never from an argument; file.write takes its content, up to 1 MiB, the same way.
 - With --proposal it applies an open host-change proposal: it checks it again, applies nothing if it differs from what was shown, and keeps the result on the proposal. --fingerprint binds the run to the proposal as you reviewed it.
@@ -26,15 +26,15 @@ Example:
 - Only a person at a terminal may apply a proposal; --agent and a process without a terminal are refused.
 
 Example:
-  sudo qhost host apply --proposal <id> --confirm`,
+  sudo qhost host apply --proposal <id>`,
 
 	"host undo": `undo runs the inverse of a reversible change as root, with the same protection rules, check and restore as 'host apply'.
 
 - It records the undo as a new journal entry and reports it to the action log.
-- It first shows the sentence and the commands on standard error; without --confirm it stops there with exit code 2 and changes nothing.
+- It first shows the sentence and the commands on standard error, then asks; --confirm skips the question, for scripts and agents.
 
 Example:
-  sudo qhost host undo <journal-id> --confirm`,
+  sudo qhost host undo <journal-id>`,
 
 	"host journal": `journal lists the latest changes of the host, newest first, with what an undo of each would do.
 
@@ -148,11 +148,22 @@ Example:
 
 - The first look on a host only learns what is there and raises no alarm.
 - show lists what was found, newest first, with time, kind, user, address, detail and whether the origin of a login from a new address is known now; --limit takes 1 to 1000.
+- Below an open suspicion of a break-in, countermeasure names each proposal that Qatlas Host made for it with ID and state, countermeasure-missing what it did not propose and why. Apply one with sudo qhost host apply --proposal <id>; clear <id> <reason> closes the suspicion and withdraws the open ones.
 - Once a day the programs are compared with their packages: program-changed names a file that differs, program-check the last comparison. It finds the usual changes, not every attack, since root can change the checksums too. accept <id> marks a finding as known and needs sudo.
+- With the software recipe aide, all system files are compared with a stored state once a day: system-files-changed names what neither an update nor Qatlas Host changed, file-check the last run. accept takes a file (f12) or a group (g3). The stored state lies on this host, so root can change it too.
 - known <address> marks a client address as a known origin, so that a later login from it is no longer a new origin. It needs sudo; show needs no sudo for an administrator in the group qhost.
 
 Example:
   qhost host security show --limit 20`,
+
+	"host security accept": `accept marks one finding of show as known. It needs sudo.
+
+- A number, such as 12, names a changed program file or a new program that starts by itself.
+- For changed system files the ID is that of one file, such as f12, or of a whole group, such as g3. accept takes exactly what the last run of the check saw into the stored state.
+- A file that changed again since then stays open and gets a new ID with the next run.
+
+Example:
+  sudo qhost host security accept g3`,
 
 	"host security check": `check compares the programs, libraries and kernel modules of the host with the checksums of their packages now. It needs sudo.
 
@@ -163,6 +174,16 @@ Example:
 
 Example:
   sudo qhost host security check`,
+
+	"host security check-files": `check-files looks for changed system files with AIDE now. It needs sudo and the software recipe aide.
+
+- The same runs by itself once a day. The first run makes the stored state and reports nothing.
+- What an update of packages or Qatlas Host itself changed goes into the stored state without a message. Any other change stays open until accept takes it over.
+- The stored state lies on this host: who has the rights of root can change it too.
+- It never runs beside another heavy task and waits while packages are being installed. It does not wait for the end; state is started, waiting or running as with check.
+
+Example:
+  sudo qhost host security check-files`,
 
 	"host usage": `usage asks the host service for the current load and changes nothing.
 

@@ -166,7 +166,7 @@ func testConfig(t testing.TB, env tuitest.Env, dir string, st *fakeStation) conf
 		t.Fatal(err)
 	}
 	prefs := uiprefs.Default(schema)
-	prefs.Language, prefs.MouseEnabled = uiprefs.LanguageEnglish, true
+	prefs.Language, prefs.MouseEnabled, prefs.RightClick = uiprefs.LanguageEnglish, true, true
 	if env.Language == i18n.German {
 		prefs.Language = uiprefs.LanguageGerman
 	}

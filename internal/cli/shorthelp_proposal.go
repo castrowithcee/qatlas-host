@@ -52,7 +52,7 @@ Example:
 
 - Right before anything is changed the proposal and its effect are worked out again; if either differs from what you saw, nothing is applied and the new effect is shown.
 - Only a person at a terminal may approve: there is no --yes, and --agent and input that is no terminal are refused. Run it with sudo. A proposal of the host is applied with 'sudo qhost host apply --proposal <id>' instead.
-- --fingerprint approves without a question, bound to the proposal as you reviewed it with 'proposal show'. Without --confirm it shows the effect and stops with exit code 2, taking no approval.
+- --fingerprint approves without a question, bound to the proposal as you reviewed it with 'proposal show'. Without --confirm it shows the effect and asks once; where nobody can answer it stops with exit code 2, taking no approval.
 - --url replaces the proposed address, --expires sets the last day of a grant, --keep-data or --restore-data is the data choice a rollback needs, --engine picks the window of an engine.
 - The handover of a stack to another host: the export stops the stack and encrypts it for the key shown; the import shows the preview of 'stack import' and takes --folder or --into; the removal asks for the name of the stack like 'stack remove' and takes --close-port. Compare the fingerprint and the checksum with 'qhost stack handover list' on the other host.
 
@@ -78,13 +78,13 @@ Example:
 
 	"proposal run": `run is the only way the commands of a proposal of the kind command run, and only while the switch of 'qhost proposal commands' is on.
 
-- It shows the commands and the reason as text of the submitter. Without --confirm it stops there and runs nothing.
+- It shows the commands and the reason as text of the submitter. It then asks; where nobody can answer it runs nothing.
 - With --confirm and the fingerprint as you reviewed it (or an answer at the terminal) it runs the commands one after the other with /bin/sh -c as root, each with a time limit (--timeout, 5 minutes by default, at most 1 hour). The first one that does not exit with 0 ends the run.
 - Output is cut at 64 KiB. The commands, exit codes and the human behind sudo go to the journal, not to be undone.
 - Needs sudo and a person at a terminal: --agent is refused.
 
 Example:
-  sudo qhost proposal run <id> --fingerprint <fingerprint> --confirm`,
+  sudo qhost proposal run <id> --fingerprint <fingerprint>`,
 }
 
 // repoShortHelp is the short form of the commands under 'repo'.

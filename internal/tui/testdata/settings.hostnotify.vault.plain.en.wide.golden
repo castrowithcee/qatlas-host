@@ -3,14 +3,14 @@
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  add • edit • send test • remove • vault • menu • reload • quit • back                                   actions • help 
-    Credentials without a vault: 2 credential(s) of the host lie unencrypted. $ sets up a vault that encrypts them.     
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Credentials of the host lie unencrypted.                                                                       │
+│     Credentials without a vault: 2. $ sets up a vault that encrypts them.                                            │
+│     [ vault ($) ]                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
   ──────────────────────────────────────────                                                                            
 > host-hook  webhook  failed  daily   -                                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

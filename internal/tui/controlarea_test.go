@@ -294,7 +294,7 @@ func TestControlHostViewOfAHostThatWentSaysSo(t *testing.T) {
 	send(m, "enter")
 	h.res.Hosts = nil
 	send(m, "R")
-	contains(t, m, "no longer in the list")
+	contains(t, m, "The host is not there any more.")
 }
 
 func TestControlHelpPageExists(t *testing.T) {

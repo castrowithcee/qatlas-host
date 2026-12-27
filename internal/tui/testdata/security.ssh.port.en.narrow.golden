@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3                           ⠋ Run web-shop 0:42  ⚠ 1 message
+  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
+>  Assessment  (SSH)  Firewall   Unusual activity   First setup                 
+────────────────────────────────────────────────────────────────────────────────
+ confirm port change • menu • reload • quit • back               actions • help 
+╭─────────────────────────────────────────────────────────────────────────────╮▐
+│   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.            │▐
+│     Deadline: 7 min left.                                                   │▐
+│     Open a new SSH login through port 40222, start Qatlas Host there and    │▐
+│     confirm on this page. Only a login through the new port can confirm.    │▐
+│     Without it the host takes the change back by itself, and SSH keeps the  │▐
+│     old port.                                                               │▐
+│     If that login does not come through, a firewall of your provider may    │▐
+│     block the port. Open it there too. Qatlas Host does not lead the        │▐
+│     firewall of this host, so open the port there yourself as well.         │▐
+│     [ confirm port change (n) ]                                             │▐
+╰────────────────────────────────────╭────────────────────────────────────────╮▐
+╭─ SSH ──────────────────────────────│ ⚠ warning: A change to this host is    │▐
+│ Login with a password: no          │   taken back at 10-30 15:07 unless you │▐
+│ Login with a typed answer (keyboard│   confirm it from a new SSH login (not │▕
+│ Login as root: no                  │   tmux or screen). Open the Overview   │▕
+│ Login with a key: yes              │   from the menu (m) to see it.         │▕
+╰────────────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+                                     ╰────────────────────────────────────────╯▕

@@ -6,7 +6,7 @@ keywords: [Vorschläge, Übersicht, freigeben, ablehnen, filtern, Bereich, Absen
 
 Übersicht > Vorschläge listet die Vorschläge des Host-Dienstes und aller Deploy-Dienste an einer Stelle. Host > Vorschläge und Deployment > Vorschläge zeigen dieselben Vorschläge, je für ihren Bereich.
 
-Offene Vorschläge stehen zuerst, der früher ablaufende oben. Eine Zeile zeigt Bereich, Art, Absender, die Begründung als dessen Text, den Ablauf und den Zustand.
+Offene Vorschläge stehen zuerst, der früher ablaufende oben. Eine Zeile zeigt Bereich, Art, Absender („Qatlas Host selbst“ bei einer Gegenmaßnahme nach einem Einbruchsverdacht), die Begründung als dessen Text, den Ablauf und den Zustand.
 
 - {up} und {down} wählen eine Zeile, {search} filtert nach deiner Eingabe und {back} hebt das auf.
 - {enter} öffnet den Vorschlag so wie in seinem Bereich.

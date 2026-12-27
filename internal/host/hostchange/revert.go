@@ -136,7 +136,7 @@ func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error
 			return Result{}, fmt.Errorf("note the second attempt: %w", err)
 		}
 	}
-	res, err := r.undoLocked(ctx, journalID, true)
+	res, err := r.undoLocked(ctx, journalID, true, nil)
 	if err != nil {
 		r.recordRevertError(e)
 	}

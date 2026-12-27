@@ -113,7 +113,9 @@ func (m *Model) tailscaleView(width, height int) string {
 		}
 		lines = append(lines, m.netbirdPanel(width)...)
 	}
-	return strings.Join(lines[:min(len(lines), height)], "\n")
+	return m.cardsOver(nil, m.vpnCards(), width, height, func(height int) string {
+		return strings.Join(lines[:min(len(lines), height)], "\n")
+	})
 }
 
 // tailscalePanel is the panel with the state of Tailscale, what it means and what the client reports.
@@ -137,9 +139,6 @@ func (m *Model) tailscalePanel(width int) []string {
 		add(textNetVersion, s.Version)
 		if len(rows) > 0 {
 			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, strings.Join(rows, "\n"), w)...)
-		}
-		if m.ts.err != nil {
-			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textNetReadFailed), w)...)
 		}
 		return out
 	})

@@ -3,6 +3,16 @@
    Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  clear suspicion • compare programs • search • menu • reload • quit • back                               actions • help 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ The last comparison of the program files is incomplete.                                                        │
+│     Run of 2026-10-27 03:10: some programs could not be read.                                                        │
+│     [ compare programs (G) ]                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ The comparison of the program files is old.                                                                    │
+│     That is 84 hours ago, so the daily comparison seems to be missing.                                               │
+│     [ compare programs (G) ]                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   TIME              WHAT HAPPENED                 USER    FROM OR DETAIL                                    KNOWN PLACE 
   ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 > 2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 failed logins before, banned by…              
@@ -24,17 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
   BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)                                  
-                                                                                                                        
-  Last comparison of the program files: 2026-10-27 03:10, incomplete: some programs could not be read.                  
-  That is 84 hours ago, so the daily comparison seems to be missing.                                                    
                                                                                                                         
   Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and cron jobs every few minutes   
   and compares the program files once a day.                                                                            

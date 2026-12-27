@@ -3,15 +3,18 @@
    Rezepte  (Routen)                                                            
 ────────────────────────────────────────────────────────────────────────────────
  Route anlegen • Route stattdessen • Menü • Zurück             Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Nicht jede Route ließ sich lesen.                                      │
+│     the stacks could not be read: no answer                                  │
+│     [ Neu laden (R) ]                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
   DOMAIN              ZIEL                     ZERTIFIKAT         STAND         
   ───────────────────────────────────────────────────────────────────────────── 
-  app.example.org     Dienst web von Stack s…  vom Proxy erzeugt                
-  blog.example.org    Dienst web von Stack b…  Let's Encrypt      ersetzt       
-  blog.example.org    Labels von blog/web                         aktiv         
-  files.example.org   Labels von files/web                        nicht prüfbar 
-> legacy.example.org  Labels von legacy/web                       nicht aktiv   
-  wiki.example.org    Labels von wiki/web                         aktiv         
-                                                                                
+  app.example.org     Dienst web von Stack s…  vom Proxy erzeugt               ▐
+  blog.example.org    Dienst web von Stack b…  Let's Encrypt      ersetzt      ▐
+  blog.example.org    Labels von blog/web                         aktiv        ▐
+  files.example.org   Labels von files/web                        nicht prüfbar▐
+> legacy.example.org  Labels von legacy/web                       nicht aktiv  ▕
                                                                                 
 ╭─ legacy.example.org ─────────────────────────────────────────────────────────╮
 │ Labels von legacy/web. Gefunden in: laufender Container legacy-web-1         │
@@ -19,6 +22,3 @@
 │ · das Label traefik.enable=true fehlt                                        │
 │ Du kannst stattdessen eine Route in Qatlas Host anlegen.                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-  the stacks could not be read: no answer                                       
-  Routen aus Labels stammen von den Stacks und Containern selbst, und Qatlas    
-  Host lässt sie in Ruhe.                                                       

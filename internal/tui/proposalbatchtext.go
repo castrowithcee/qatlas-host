@@ -12,6 +12,7 @@ const (
 	textAskBatchOne       kittui.TextID = "ask.batchapproveone"
 	textAskBatchRejectOne kittui.TextID = "ask.batchrejectone"
 	textWhatBatchApprove  kittui.TextID = "what.batchapprove"
+	textWhatBatchOwn      kittui.TextID = "batch.what.own"
 	textWhatBatchReject   kittui.TextID = "what.batchreject"
 	textBatchNone         kittui.TextID = "batch.none"
 	textBatchFrom         kittui.TextID = "batch.from"
@@ -28,6 +29,7 @@ const (
 	textBatchApproved     kittui.TextID = "batch.approved"
 	textBatchRejected     kittui.TextID = "batch.rejected"
 	textBatchFailed       kittui.TextID = "batch.failed"
+	textBatchRefused      kittui.TextID = "batch.refused"
 	textBatchSkipped      kittui.TextID = "batch.skipped"
 	textBatchExcluded     kittui.TextID = "batch.excluded"
 	textBatchNotTried     kittui.TextID = "batch.nottried"
@@ -44,6 +46,7 @@ func batchEnglish() map[kittui.TextID]string {
 		textAskBatchOne:       "Approve %d proposal?",
 		textAskBatchRejectOne: "Reject %d proposal?",
 		textWhatBatchApprove:  "Each one is applied as root in the order shown. The first failure stops the rest, which stays open.",
+		textWhatBatchOwn:      "Each one is applied as root in the order shown. One that a safety rule refuses changes nothing, and the others still run. Any other failure stops the rest.",
 		textWhatBatchReject:   "They are closed as rejected and nothing on the host changes. The reason, if you give one, is shown to the submitters.",
 		textBatchNone:         "None of them can be decided here.",
 		textBatchFrom:         "From %s",
@@ -60,6 +63,7 @@ func batchEnglish() map[kittui.TextID]string {
 		textBatchApproved:     "approved: %s",
 		textBatchRejected:     "rejected: %s",
 		textBatchFailed:       "failed: %s",
+		textBatchRefused:      "Refused, nothing changed: %s",
 		textBatchSkipped:      "skipped: %s",
 		textBatchExcluded:     "not included: %s",
 		textBatchNotTried:     "not attempted: %s",
@@ -77,6 +81,7 @@ func batchGerman() map[kittui.TextID]string {
 		textAskBatchOne:       "%d Vorschlag freigeben?",
 		textAskBatchRejectOne: "%d Vorschlag ablehnen?",
 		textWhatBatchApprove:  "Jeder wird als root in der gezeigten Reihenfolge angewendet. Der erste Fehler hält den Rest an, er bleibt offen.",
+		textWhatBatchOwn:      "Jeder wird als root in der gezeigten Reihenfolge angewendet. Lehnt eine Schutzregel einen ab, ändert er nichts, und die anderen laufen trotzdem. Jeder andere Fehler hält den Rest an.",
 		textWhatBatchReject:   "Sie werden als abgelehnt geschlossen und am Host ändert sich nichts. Eine Begründung sehen die Einreicher.",
 		textBatchNone:         "Keinen davon kannst du hier entscheiden.",
 		textBatchFrom:         "Von %s",
@@ -93,6 +98,7 @@ func batchGerman() map[kittui.TextID]string {
 		textBatchApproved:     "freigegeben: %s",
 		textBatchRejected:     "abgelehnt: %s",
 		textBatchFailed:       "gescheitert: %s",
+		textBatchRefused:      "Abgelehnt, nichts geändert: %s",
 		textBatchSkipped:      "übersprungen: %s",
 		textBatchExcluded:     "nicht enthalten: %s",
 		textBatchNotTried:     "nicht versucht: %s",

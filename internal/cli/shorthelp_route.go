@@ -24,18 +24,18 @@ Example:
 - Targets: stack <stack> <service> <port>, or host <port>. --cert acme (default, Let's Encrypt) or internal (made by the proxy).
 - A stack target makes the service join the network qhost-proxy-<stack> with the proxy. That takes effect at the next rollout of the stack ('qhost stack deploy <stack>') and of the proxy.
 - The proxy reaches the service as <service>.<stack>.qhost, so equal service names in two stacks stay apart.
-- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- It shows the sentence and the exact commands, then asks; --confirm skips the question.
 - sudo qhost host undo <journal-id> takes the change back.
 
 Example:
-  sudo qhost route add app.example.org stack shop web 8080 --confirm`,
+  sudo qhost route add app.example.org stack shop web 8080`,
 
 	"route remove": `remove runs the action route.remove of host apply as root: it removes the route and its file for the proxy.
 
 - When it was the last route to a stack, the proxy leaves the network of that stack at its next rollout. The app and its network stay.
-- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- It shows the sentence and the exact commands, then asks; --confirm skips the question.
 - sudo qhost host undo <journal-id> takes the change back.
 
 Example:
-  sudo qhost route remove app.example.org --confirm`,
+  sudo qhost route remove app.example.org`,
 }

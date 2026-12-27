@@ -4,26 +4,26 @@
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  open port • menu • reload • quit • back                                                                 actions • help 
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│   ▾ ⚠ The rules of the firewall are not read yet.                                                                   │ 
+│     Only root can read them, so it is unknown which ports the firewall lets through. Reading them runs through sudo │ 
+│     and changes nothing.                                                                                            │ 
+│     [ reload (R) ]                                                                                                  │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│   ▸ ⚠ Ports of containers are missing here.                                                                         │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
 │ Firewall: ufw                                                                                                       │ 
 │ Who leads it: Qatlas Host can lead it                                                                               │ 
 │ Rules: not read, they need root                                                                                     │ 
 │ Docker uses: iptables                                                                                               │ 
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-  The deploy service of the rootless:alice engine could not be asked (connection refused), so its container ports are   
-  not shown.                                                                                                            
   Containers of Docker engines without a deploy service are not read.                                                   
-  Whether the firewall lets a port through is unknown, because only root reads its rules. Press R to read them with     
-  sudo, which changes nothing.                                                                                          
 ╭─ Ports that can be reached ───────────────────────────────────────────────────────────────────────────────────── 2 ─╮ 
 │ 22/tcp    0.0.0.0         host: sshd (root)  unknown                                                                │ 
 │ 8080/tcp  0.0.0.0         container web (docker)  unknown                                                           │ 
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

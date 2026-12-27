@@ -17,8 +17,9 @@ func (w *securityWatch) lookBans(ctx context.Context) {
 	res, err := w.hooks.Bans(ctx)
 	w.warn("bans", "the bans cannot be read for the history of the report", err)
 	readable := map[string]bool{}
+	w.banTools = map[string]string{}
 	for _, t := range res.Tools {
-		readable[t.Tool] = t.State == control.BanStateOK
+		readable[t.Tool], w.banTools[t.Tool] = t.State == control.BanStateOK, t.State
 	}
 	active := make([]securitystore.Ban, 0, len(res.Bans))
 	for _, b := range res.Bans {

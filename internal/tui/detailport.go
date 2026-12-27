@@ -40,26 +40,6 @@ func (m *Model) warningWord(r stackRow, reason kittui.TextID) string {
 	return m.text.Lookup(reason, ports)
 }
 
-// findingSections are the marks above the panels that ask for an action: missing data directories and blocked ports.
-func (m *Model) findingSections(r stackRow, width int) []string {
-	return append(m.dataDirSection(r.name, width), m.blockedPortSection(r, width)...)
-}
-
-// blockedPortSection is the finding in the detail: the ports and how to open them.
-func (m *Model) blockedPortSection(r stackRow, width int) []string {
-	if len(r.blocked) == 0 {
-		return nil
-	}
-	t := m.text
-	return m.framed(t.Lookup(textDetailBlockedPorts), "", width, 0, func(width int) []string {
-		var lines []string
-		for _, n := range r.blocked {
-			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, t.Lookup(textBlockedPortLine, n), width))
-		}
-		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textBlockedPortHint), width)...)
-	})
-}
-
 // openStackPortForm opens the form that opens one blocked port of the stack of the detail.
 func (m *Model) openStackPortForm() tea.Cmd {
 	stack, ok := m.detailStack()

@@ -22,12 +22,12 @@ const backupRestoreFirewallLong = "restore-firewall opens the ports of the old s
 	"port that everyone could reach there. They are opened with the firewall of this server, ufw or firewalld, also\n" +
 	"when the old one had another. A rule that is no plain opening of a port is listed with the reason and not taken\n" +
 	"over. Run this step last, when what listens on the ports is back.\n\n" +
-	"With --confirm it runs the action backup.restore-firewall as root. Without --confirm it changes nothing and\n" +
-	"stops with exit code 2.\n\n" +
+	"After your yes it runs the action backup.restore-firewall as root. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2).\n\n" +
 	"Every rule that is here stays, and no port is closed. How SSH of this server is reached never changes. The SSH\n" +
 	"port of the old server is left out unless you name it with --add, when SSH does not listen there here. A port\n" +
 	"that a rule here blocks for everyone stays blocked. Without a firewall that is on, the step refuses: turn one on\n" +
-	"with 'sudo qhost host apply firewall.enable --confirm' and confirm it first.\n\n" +
+	"with 'sudo qhost host apply firewall.enable' and confirm it first.\n\n" +
 	"All ports are one change with a deadline. Log in anew and confirm it with 'sudo qhost host confirm <id>', or it\n" +
 	"is taken back after 10 minutes, also when your session ends or the server restarts: exactly the ports this step\n" +
 	"opened are closed and the reasons are as before. --revert-after sets another time from 1m to 24h.\n\n" +

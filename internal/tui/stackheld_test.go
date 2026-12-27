@@ -184,7 +184,7 @@ func TestAChangedListIsShownAgain(t *testing.T) {
 		b.heldBy[""][0].Count = 3
 		send(m, "y")
 		contains(t, m, "The held back stacks changed meanwhile")
-		contains(t, m, "3 new stacks wait for your decision")
+		contains(t, m, "3 new stacks are held back since")
 		if m.modal != nil || len(m.sf.held.list.Ticked()) != 0 {
 			t.Fatalf("%s: a question or a tick stays:\n%s", code, m.render())
 		}

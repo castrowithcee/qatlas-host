@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 )
 
 func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -23,6 +24,9 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			"from a new address is known now. known marks an address as a known origin, so that a later login from it is\n" +
 			"no longer a new origin. A successful login from an address that failed at least 10 times or was banned in the\n" +
 			"24 hours before is a suspicion of a break-in: show lists the open ones first, and clear closes one with a reason.\n" +
+			"For each the host service proposes countermeasures by itself, and nothing runs before a person approves it: show\n" +
+			"lists them below the suspicion with the ID and state of the proposal, in the order they are best applied, and names\n" +
+			"those it did not propose with the reason. clear withdraws the open ones. See 'qhost help proposals'.\n" +
 			"Every few minutes it also looks for new or changed services, timers and cron jobs that neither a package nor\n" +
 			"qhost brought, further accounts with UID 0 and entries in /etc/ld.so.preload. show lists the open findings after\n" +
 			"the suspicions, and accept marks one as known for this content of the file.\n" +
@@ -30,7 +34,11 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			"lists those that differ as program-changed, with their package, and the last comparison as program-check, and\n" +
 			"accept marks one as known. check starts the comparison now. It finds the usual changes, not every attack: who\n" +
 			"has the rights of root can change the checksums of the packages too.\n" +
-			"show needs no sudo for an administrator in the group qhost; known, clear, accept and check need sudo.",
+			"With the software recipe aide, all system files are compared with a stored state once a day. show lists the changes\n" +
+			"that neither an update nor qhost made as system-files-changed, one row for a folder with the ID of the group and one\n" +
+			"for each of its first files, and the last run as file-check. accept takes a file (f12) or a group (g3) into the stored\n" +
+			"state, and check-files starts the look now. The stored state is on this host, so root can change it too.\n" +
+			"show needs no sudo for an administrator in the group qhost; known, clear, accept, check and check-files need sudo.",
 	}
 	var limit int
 	show := &cobra.Command{
@@ -60,7 +68,7 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 				{Name: "address", Value: res.Address}, {Name: "changed", Value: res.Changed}}})
 		},
 	}
-	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state), newHostSecurityCheckCommand(program))
+	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state), newHostSecurityCheckCommand(program), newHostSecurityCheckFilesCommand(program))
 	return group
 }
 
@@ -102,12 +110,19 @@ func findingRow(x control.HostTraceFinding) output.Row {
 func newHostSecurityAcceptCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return &cobra.Command{
 		Use:   "accept <id>",
-		Short: "Mark a finding as known, such as a changed program file or a new program that starts by itself (needs root)",
-		Args:  exactlyOne("id"),
+		Short: "Mark a finding as known, such as a changed file or a new program that starts by itself (needs root)",
+		Long: "accept marks one finding of show as known: a changed program file or a new program that starts by itself by its number.\n" +
+			"For changed system files the ID is that of one file, such as f12, or of a whole group, such as g3. accept then takes\n" +
+			"exactly what the last run of the check saw into the stored state. A file that changed again since gets a new ID with the\n" +
+			"next run and stays open.",
+		Args: exactlyOne("id"),
 		RunE: func(c *cobra.Command, args []string) error {
+			if filecheck.IsID(args[0]) {
+				return acceptFiles(c, program, args[0])
+			}
 			id, err := strconv.ParseInt(args[0], 10, 64)
 			if err != nil {
-				return fmt.Errorf("the ID is the number that 'qhost host security show' lists")
+				return fmt.Errorf("the ID is what 'qhost host security show' lists, such as 12, f12 or g3")
 			}
 			var res control.HostSecurityAcceptResult
 			if err := hostCall(c, state, control.HostSecurityAcceptCommand, control.HostSecurityAcceptArgs{ID: id}, &res); err != nil {

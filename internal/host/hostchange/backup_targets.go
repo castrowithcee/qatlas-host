@@ -53,8 +53,8 @@ func registerBackupActions(r *Registry) error {
 		}
 	}
 	for _, d := range []Definition{
-		{ID: ActionBackupAddTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAdd, Inverse: inverseBackupAdd},
-		{ID: ActionBackupAttachTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAttach, Inverse: inverseBackupAdd},
+		{ID: ActionBackupAddTarget, WantsSecret: true, LooksWithoutSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAdd, Inverse: inverseBackupAdd},
+		{ID: ActionBackupAttachTarget, WantsSecret: true, LooksWithoutSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAttach, Inverse: inverseBackupAdd},
 		{ID: ActionBackupListSnapshots, Plan: byName(planBackupListSnapshots)},
 		{ID: ActionBackupCheckTarget, Plan: byName(planBackupCheck)},
 		{ID: ActionBackupShowKey, Plan: byName(planBackupShowKey)},

@@ -148,8 +148,8 @@ func TestProposalsPageSaysWhyItCannotRead(t *testing.T) {
 		err  error
 		want string
 	}{
-		{client.ErrNotRunning, "The host service is not running."},
-		{errors.New("boom"), "The proposals cannot be read: boom"},
+		{client.ErrNotRunning, "The host service is not running, and this interface cannot start it."},
+		{errors.New("boom"), "The proposals cannot be read. boom"},
 	} {
 		m, _ := systemModel(t, i18n.English, wideWidth, 40)
 		h := demoHostProposals(t)
@@ -162,7 +162,7 @@ func TestProposalsPageSaysWhyItCannotRead(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	m.setZone(kittui.ZoneSubtabs)
 	send(m, "right", "right", "right")
-	if screen := flat(m.render()); !strings.Contains(screen, "does not reach the host service") {
+	if screen := flat(m.render()); !strings.Contains(screen, "no way to reach the host service") {
 		t.Errorf("no note about the missing channel:\n%s", screen)
 	}
 }

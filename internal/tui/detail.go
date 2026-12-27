@@ -3,7 +3,6 @@ package tui
 import (
 	"slices"
 	"strings"
-	"time"
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
@@ -58,12 +57,10 @@ type detailState struct {
 	read bool
 	// folds is what the person folded in the release notes, by version; it outlives the stack shown.
 	folds map[string]*kittui.Collapsible
-	// notes are the title lines of the versions in the last drawing, height that of its view. noteCursor is the
-	// marked one, and noteShow brings it into sight with the next drawing.
-	notes      []noteRef
-	height     int
-	noteCursor string
-	noteShow   bool
+	// marks are the title lines of the versions, for the keys and the mouse.
+	marks tuiparts.FoldMarks
+	// carding is set while the overview is drawn, whose cards stand for what its sections could not read.
+	carding bool
 }
 
 type changelogMsg struct {
@@ -121,19 +118,16 @@ func (m *Model) detailView(width, height int) string {
 	d := &m.detail
 	area := m.scrollArea(&d.scroll)
 	var lines []string
-	d.notes, d.height = nil, height
+	d.marks.Reset(height)
 	if m.formTab() {
 		lines = m.detailTabLines(area.ContentWidth(width))
 	} else {
+		d.carding = true
 		lines = m.detailLines(r, area.ContentWidth(width))
+		d.carding = false
 	}
-	if d.noteShow {
-		d.noteShow = false
-		if i := slices.IndexFunc(d.notes, func(n noteRef) bool { return n.id == d.noteCursor }); i >= 0 {
-			area.Show(d.notes[i].line)
-		}
-	}
-	view := m.scrollPart(area, lines, m.noteTargets(), width, height, 0)
+	d.marks.Scroll(area)
+	view := m.scrollPart(area, lines, d.marks.Targets(), width, height, 0)
 	m.parts[len(m.parts)-1].click = m.noteClick
 	return view
 }
@@ -163,18 +157,20 @@ func (m *Model) framed(title, note string, width, rows int, build func(width int
 // detailLines is the whole detail of a stack in width cells.
 func (m *Model) detailLines(r stackRow, width int) []string {
 	lines := []string{"  " + m.styles.TitleLine(r.name, "", max(width-2, 1)), ""}
+	// The cards stand at the top and share the marks of the release notes, which the keys for all of them leave alone.
+	first, base := m.detail.marks.Len(), len(lines)
+	m.detail.marks.CardsStay = true
+	look := m.cardLook(width)
+	look.Focused = m.focus() == kittui.ZoneDetail
+	lines = append(lines, m.cards.cards.Rows(look, &m.detail.marks, m.detailCards(r))...)
+	m.detail.marks.Shift(first, base)
 	lines = append(lines, m.summaryLines(r, width)...)
 	lines = append(lines, "")
-	lines = append(lines, m.stoppedSection(r, width)...)
-	lines = append(lines, m.stoppedOutsideSection(r, width)...)
-	lines = append(lines, m.findingSections(r, width)...)
 	section := func(key kittui.TextID, build func(width int) []string) {
-		first, base := len(m.detail.notes), len(lines)
+		first, base := m.detail.marks.Len(), len(lines)
 		lines = append(lines, m.framed(m.text.Lookup(key), "", width, 0, build)...)
 		// The versions of the section count from its first line, below the border of its panel.
-		for i := first; i < len(m.detail.notes); i++ {
-			m.detail.notes[i].line += base + 1
-		}
+		m.detail.marks.Shift(first, base+1)
 	}
 	section(textDetailVersions, func(w int) []string { return m.versionAndSourceLines(r, w) })
 	if images := m.fingerprintsOf(r.engine, r.name); len(images) > 0 {
@@ -195,28 +191,6 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	section(textDetailRuns, func(w int) []string { return m.runLines(r.engine, r.name, w) })
 	section(textDetailCapabilities, func(w int) []string { return m.capabilityLines(r.name, w) })
 	return lines
-}
-
-// stoppedSection is the mark of a stack stopped through qhost, since when, and how to lift it.
-func (m *Model) stoppedSection(r stackRow, width int) []string {
-	if r.state != stateStopped {
-		return nil
-	}
-	t := m.text
-	var since time.Time
-	for i, st := range m.snap.status.Engine.Stacks {
-		if st.Name == r.name && inEngine(st.Engine, r.engine) && st.Stopped != nil && primary(m.snap.status.Engine.Stacks, i) {
-			since = st.Stopped.Since
-		}
-	}
-	return m.framed(t.Lookup(textDetailStopped), "", width, 0, func(width int) []string {
-		var lines []string
-		if !since.IsZero() {
-			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, t.Lookup(textStoppedSince, since.In(m.loc).Format(lastRunLayout)), width))
-		}
-		lines = append(lines, m.handoverStopLines(r, width)...)
-		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textStoppedHint), width)...)
-	})
 }
 
 // summaryLines are the update mode, the state and the findings of the stack as the Stacks area has them.
@@ -281,28 +255,6 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	return out
 }
 
-// repairOf is the automatic repair the status reports for a stack, nil when it reports none.
-func (m *Model) repairOf(engine, stack string) *control.RepairInfo {
-	for i, st := range m.snap.status.Engine.Stacks {
-		if st.Name == stack && inEngine(st.Engine, engine) && primary(m.snap.status.Engine.Stacks, i) {
-			return st.Repair
-		}
-	}
-	return nil
-}
-
-// repairText is the repair state as one line: halted, or the attempts made and the next one due.
-func (m *Model) repairText(r control.RepairInfo) (kittui.TextStyle, string) {
-	t := m.text
-	switch {
-	case r.Halted != nil:
-		return kittui.StyleFail, t.Lookup(textRepairHalted, r.Halted.Since.In(m.loc).Format(lastRunLayout), r.Attempts, r.Max)
-	case !r.Next.IsZero():
-		return kittui.StyleWarn, t.Lookup(textRepairNext, r.Attempts, r.Max, r.Next.In(m.loc).Format(lastRunLayout))
-	}
-	return kittui.StyleWarn, t.Lookup(textRepairAttempts, r.Attempts, r.Max)
-}
-
 // versionItem is one image version variable of a stack.
 type versionItem struct {
 	variable, image, current, selected, next, major, status, err string
@@ -347,9 +299,6 @@ func (m *Model) versionLines(engine, stack string, width int) []string {
 	t := m.text
 	items, checkErr := m.versionItems(engine, stack)
 	var out []string
-	if checkErr != "" {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textAvailError)+": "+checkErr, width)...)
-	}
 	if len(items) == 0 && checkErr == "" {
 		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textDetailNoImages), width)}
 	}
@@ -410,6 +359,8 @@ func (m *Model) pair(indent int, text, word string, tone kittui.TextStyle, width
 // section state lines: loading, error or nothing to say yet.
 func (m *Model) partNote(p part, width int) (note []string, ready bool) {
 	switch {
+	case p.err != nil && m.detail.carding:
+		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textCardNotRead), width)}, false
 	case p.err != nil:
 		return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(p.err), width), false
 	case !p.loaded:

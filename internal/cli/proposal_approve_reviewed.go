@@ -15,19 +15,22 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
 // approveOptions are the flags of 'proposal approve'. Without reviewed the person is asked at the terminal; with it
-// the run is bound to the proposal as it was reviewed and asks nothing.
+// the run is bound to the proposal as it was reviewed and asks only for a missing --confirm.
 type approveOptions struct {
 	url string
 	// engine names the deploy service that stores the proposal, when several do.
 	engine string
 	// reviewed is the fingerprint of the proposal as the person reviewed it.
 	reviewed string
-	// unconfirmed is the error of the missing --confirm; nil when it was given.
-	unconfirmed error
+	// yes is --confirm, or the answer of the person for a run with reviewed.
+	yes clitext.Consent
+	// planOnly shows the proposal and its effect to a caller that asks for itself.
+	planOnly bool
 	// hostKey, expectEffect, expectState and expectCommit bind a source-add proposal to the state that was shown.
 	hostKey, expectEffect, expectState, expectCommit string
 	// include is the choice of unclear files of a source-add proposal.
@@ -59,8 +62,11 @@ func (o approveOptions) check() error {
 		return nil
 	}
 	fix := "Run 'sudo qhost proposal approve <id>' to be asked, or add --fingerprint of the proposal you reviewed."
-	if o.unconfirmed == nil {
+	if o.yes.Given() {
 		return usageFailure("--confirm belongs to --fingerprint", fix)
+	}
+	if o.planOnly {
+		return usageFailure("--plan belongs to --fingerprint", fix)
 	}
 	if o.hostKey != "" || o.expectEffect != "" || o.expectState != "" || o.expectCommit != "" {
 		return usageFailure("--host-key-fingerprint, --expect-effect, --expect-state and --expect-commit belong to --fingerprint", fix)
@@ -77,14 +83,14 @@ func (o approveOptions) onlyForSourceAdd(id string) error {
 	return nil
 }
 
-// decide asks at the terminal, or, bound to a reviewed fingerprint, ends a run without --confirm after the proposal
-// and its effect were shown. With --confirm the reviewed fingerprint is the approval.
+// decide asks at the terminal. Bound to a reviewed fingerprint, --confirm is the approval, and without it a run where
+// nobody can answer ends after the proposal and its effect were shown.
 func (o approveOptions) decide(c *cobra.Command, question string) error {
 	switch {
 	case o.asks():
 		return askApproval(c, question)
-	case o.unconfirmed != nil:
-		return o.unconfirmed
+	case !o.yes.Given():
+		return o.yes.Ask(question)
 	}
 	return nil
 }
@@ -96,10 +102,29 @@ func notReviewed(id string) error {
 		NextStep: "Review it with 'qhost proposal show " + plainText(id) + "' and run the command again."}
 }
 
-// approveSourceAddReviewed applies a source-add proposal without a question. The host key is confirmed by
+// decideSource gets the yes for a folder that was shown, with the fingerprint that --expect-effect takes.
+func (o approveOptions) decideSource(w io.Writer, sa *sourceAdd, id string) error {
+	if o.yes.Given() {
+		return nil
+	}
+	if e, err := newSourceEffect(sa.res, sa.perms); err == nil {
+		_, _ = fmt.Fprintf(w, "Effect fingerprint of the folder: %s\n", e.fingerprint)
+	}
+	return o.yes.Ask(approveSourceQuestion(sa.res, id))
+}
+
+func approveSourceQuestion(res control.SourceInspectResult, id string) string {
+	question := "Approve proposal " + id + " and apply these changes?"
+	if warn := conflictConsequence(res); warn != "" {
+		question = warn + " " + question
+	}
+	return question
+}
+
+// approveSourceAddReviewed applies a source-add proposal without a question about its parts. The host key is confirmed by
 // --host-key-fingerprint or was pinned before, the folder and the remote must be in the state --expect-effect,
 // --expect-state and --expect-commit name, and a folder without deploy key is refused rather than given one.
-// Without --confirm it stops after showing the effect.
+// Without --confirm it asks once after showing the effect, or stops there where nobody can answer.
 func approveSourceAddReviewed(c *cobra.Command, program *cobracli.Program, state *notRunning, shown control.ProposalShowResult,
 	content control.ProposalSourceAdd, url, rerun string, o approveOptions) error {
 	id, notice := shown.ID, c.ErrOrStderr()
@@ -145,11 +170,8 @@ func approveSourceAddReviewed(c *cobra.Command, program *cobracli.Program, state
 		}
 		_, _ = fmt.Fprintf(notice, "Deploy key of the folder: %s\n", key.Fingerprint)
 	}
-	if o.unconfirmed != nil {
-		if e, err := newSourceEffect(sa.res, sa.perms); err == nil {
-			_, _ = fmt.Fprintf(notice, "Effect fingerprint of the folder: %s\n", e.fingerprint)
-		}
-		return o.unconfirmed
+	if err := o.decideSource(notice, sa, id); err != nil {
+		return err
 	}
 
 	// Last look before anything changes: the proposal and its effect must be what was shown.

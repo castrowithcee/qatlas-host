@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Control stations > Permissions shows what one station may run without an approval: every group of this
@@ -69,7 +70,7 @@ func newStationPermList(keys *kittui.Keymap, text kittui.Translator) (*kittui.Li
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColPermGroup}, {Title: textColState, Tone: tone}, {Title: textColPermUntil}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textPermEmpty}, keys, text)
 	if err != nil {
@@ -220,33 +221,34 @@ func (m *Model) permissionsButtons() []kittui.Hint {
 // permissionsView draws the view in width by height cells: the groups, what the marked one allows and the runs.
 func (m *Model) permissionsView(v *stationView, width, height int) string {
 	t := m.text
-	out := []string{m.line(detailMargin, kittui.StyleText, t.Lookup(textPermTitle, v.id), width)}
+	title := m.line(detailMargin, kittui.StyleText, t.Lookup(textPermTitle, v.id), width)
+	var out []string
 	switch {
 	case !v.read:
-		out = append(out, m.line(detailMargin, kittui.StyleHint, t.Lookup(textStationReading), width))
+		out = []string{title, m.line(detailMargin, kittui.StyleHint, t.Lookup(textStationReading), width)}
 	case v.err != nil:
-		out = append(out, m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textPermUnreadable, v.err.Error()), width)...)
-		out = append(append(out, ""), m.stationRunLines(v, width)...)
+		cards := append([]tuiparts.Card{m.failedCard("permissions.failed", t.Lookup(textCardPermFailed), v.err.Error(), false)}, m.stationMissing(v)...)
+		out = m.cardsAbove(nil, cards, []string{title, ""}, width, height)
+		out = append(out, m.stationRunLines(v, width)...)
 	default:
-		out = m.permissionRows(v, out, width, height)
+		out = m.permissionRows(v, title, width, height)
 	}
 	lines := strings.Split(strings.Join(out, "\n"), "\n")
 	return strings.Join(lines[:min(len(lines), height)], "\n")
 }
 
-// permissionRows adds to head the groups, what the marked one allows and the runs.
-func (m *Model) permissionRows(v *stationView, head []string, width, height int) []string {
-	t := m.text
+// permissionRows are the title, the groups, what the marked one allows and the runs.
+func (m *Model) permissionRows(v *stationView, title string, width, height int) []string {
+	calm := []string{title}
 	if v.role != control.StationRolePropose {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textPermRoleRead), width)...)
+		calm = append(calm, m.wrapped(detailMargin, kittui.StyleHint, m.text.Lookup(textPermRoleRead), width)...)
 	}
-	head = append(head, "")
+	head := m.cardsAbove(v.list, m.stationMissing(v), append(calm, ""), width, height)
 	// The list takes its column titles, the line below them and a row for each entry; a long one scrolls and leaves
 	// room for the sentence and the runs.
 	view := m.listView(v.list, width, max(min(len(v.held)+len(v.rows)+3, height-len(head)-stationBelowRows), 4), len(head))
 	out := append(append(head, view), "")
 	out = append(out, m.permissionSentence(v, width)...)
-	out = append(out, m.stationUnasked(v, width)...)
 	return append(append(out, ""), m.stationRunLines(v, width)...)
 }
 

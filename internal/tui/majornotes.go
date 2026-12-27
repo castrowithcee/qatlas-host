@@ -81,7 +81,7 @@ func (m *Model) majorNoteLines(res control.ChangelogResult, variable string, wid
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textChangelogSource, it.Source), width)...)
 		}
 		if len(it.Releases) == 0 {
-			out = append(out, m.wrapped(detailIndent+2, kittui.StyleWarn, t.Lookup(textMajorUnread), width)...)
+			out = append(out, m.wrapped(detailIndent+2, m.carded(kittui.StyleWarn), t.Lookup(textMajorUnread), width)...)
 			if it.Reason != "" {
 				out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, it.Reason, width)...)
 			}
@@ -99,7 +99,7 @@ func (m *Model) majorNoteLines(res control.ChangelogResult, variable string, wid
 		}
 	}
 	if len(out) == 0 {
-		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textMajorUnread), width)
+		return m.wrapped(detailIndent, m.carded(kittui.StyleWarn), t.Lookup(textMajorUnread), width)
 	}
 	return out
 }

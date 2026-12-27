@@ -3,20 +3,20 @@
   Stacks(Changes)Runs Containers Proposals +6›          
 ────────────────────────────────────────────────────────
  commit • all ready • folder • back      actions • help 
-  The changes of /srv/local-example could not be read:  
-  cannot open the repository                            
+╭──────────────────────────────────────────────────────╮
+│   ▾ ✗ Not every folder gives its changes.            │
+│     The changes of /srv/local-example could not be   │
+│     read: cannot open the repository                 │
+│     [ reload (R) ]                                   │
+╰──────────────────────────────────────────────────────╯
       STACK                        FILES  STATE         
       ───────────────────────────────────────────────── 
-> [x] ▾ demo-stack                 2      ready         
-  [x]     demo-stack/.env                 modified      
-  [x]     demo-stack/compose.yaml         modified      
-  [ ] ▸ mail-relay                 1      ready         
-  [ ] ▸ shop, shop-worker          1      ready         
-  [ ] ▸ wiki                       1      run under way 
-  [ ] ▸ Other files                1      ready         
-                                                        
-                                                        
-                                                        
+> [x] ▾ demo-stack                 2      ready        ▐
+  [x]     demo-stack/.env                 modified     ▐
+  [x]     demo-stack/compose.yaml         modified     ▐
+  [ ] ▸ mail-relay                 1      ready        ▐
+  [ ] ▸ shop, shop-worker          1      ready        ▐
+  [ ] ▸ wiki                       1      run under way▕
 ╭─ demo-stack ───────────────────────────────── ready ─╮
 │ /srv/stacks-example                                  │
 │ + commits these files as one commit, pushes it where │

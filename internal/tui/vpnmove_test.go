@@ -290,7 +290,7 @@ func TestVPNMoveDNSCheckThatFailsSaysSo(t *testing.T) {
 		return netshow.NameCheck{}, errors.New("no interfaces")
 	}
 	send(m, "N")
-	if s := flat(m.render()); !strings.Contains(s, "could not be checked: no interfaces") {
+	if s := flat(m.render()); !strings.Contains(s, "could not be checked.") || !strings.Contains(s, "no interfaces") {
 		t.Fatalf("no failure:\n%s", s)
 	}
 }

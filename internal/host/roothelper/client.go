@@ -49,6 +49,13 @@ func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	return res, err
 }
 
+// Admins asks for the administrators who can still log in.
+func (c Client) Admins(ctx context.Context) (Admins, error) {
+	var res Admins
+	err := c.call(ctx, TaskAdmins, nil, &res)
+	return res, err
+}
+
 // Persistence asks for what makes a program run again by itself or with the rights of root.
 func (c Client) Persistence(ctx context.Context) (persistence.Report, error) {
 	var res persistence.Report

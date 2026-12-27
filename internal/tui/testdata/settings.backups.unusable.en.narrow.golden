@@ -3,16 +3,16 @@
   ‹+7 Notifications Webhooks(Backups)Limits             
 ────────────────────────────────────────────────────────
  menu • reload • quit • back             actions • help 
-╭─ Backups ────────────────────────────────────────────╮
-│ The backup switch of this host cannot be used: the   │
-│ host backup file cannot be used: /etc/qhost-         │
-│ deploy/backup.json is malformed. The file is left as │
-│ it is. Fix it or move it aside.                      │
+╭──────────────────────────────────────────────────────╮
+│   ▾ ✗ The backup switch of this host cannot be used. │
+│     the host backup file cannot be used: /etc/qhost- │
+│     deploy/backup.json is malformed. The file is     │
+│     left as it is. Fix it or move it aside.          │
+│     [ reload (R) ]                                   │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
+╭─ Backups ────────────────────────────────────────────╮
+│ The choice cannot be changed here.                   │
+╰──────────────────────────────────────────────────────╯
                                                         
                                                         
                                                         

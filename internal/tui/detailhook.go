@@ -70,7 +70,7 @@ func (m *Model) hookSectionLines(r stackRow, width int) []string {
 		out = append(out, m.line(detailIndent, kittui.StyleText, h.ID+"  "+created, width))
 	}
 	if r.trigger == "window" || r.trigger == "" {
-		out = append(out, hint(textHooksWindow, kittui.StyleWarn)...)
+		out = append(out, hint(textHooksWindow, kittui.StyleText)...)
 	}
 	return out
 }

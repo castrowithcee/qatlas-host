@@ -5,6 +5,8 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // general opens Settings > General of a station that does not exist yet; saves records what was written.
@@ -46,4 +48,20 @@ func TestAChangeOfTheLanguageKeepsTheFocus(t *testing.T) {
 		t.Fatalf("the focus is on %q", got)
 	}
 	u.sees("Sprache")
+}
+
+func TestTheTooltipSwitchIsInForceAndToldToTheStore(t *testing.T) {
+	var saves []uiprefs.Prefs
+	u := general(t, &saves, nil)
+	for range 10 {
+		if u.model().general.Focused() == tuiparts.FieldTooltips {
+			break
+		}
+		u.p.Press("down")
+	}
+	u.sees("tooltips")
+	u.p.Press("enter", "down", "enter")
+	if !u.model().Tooltips.Off || !u.model().ptr.Tip.Off || len(saves) != 1 {
+		t.Fatalf("off %v after %d saves", u.model().Tooltips.Off, len(saves))
+	}
 }

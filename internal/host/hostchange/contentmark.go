@@ -156,6 +156,9 @@ func (m *contentMark) tells(key []byte, path string, now io.ReaderAt, size int64
 
 // setMark records the mark of the content that the change writes.
 func (st *fileState) setMark(ctx context.Context, content io.ReaderAt, size int64) error {
+	if looksOnly(ctx) {
+		return nil // a mark needs the key of the host, which this would make
+	}
 	key, err := contentKeyOf(ctx, true)
 	if err != nil {
 		return err

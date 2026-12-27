@@ -18,8 +18,9 @@ const backupRestoreAccountsLong = "restore-accounts brings the accounts and grou
 	"passwd, group, shadow, gshadow, subuid and subgid in the snapshot and lists every entry. state says whether an\n" +
 	"entry is new here, present or unusable; selected says whether the step takes it over; detail says what it gets,\n" +
 	"with ADMINISTRATOR RIGHTS first where it could become root here; reason says what differs or why it is left out.\n\n" +
-	"With --confirm it runs the action backup.restore-accounts as root and reports each entry as applied, present or\n" +
-	"skipped with the reason. Without --confirm it changes nothing and stops with exit code 2. An account that fails is\n" +
+	"After your yes it runs the action backup.restore-accounts as root and reports each entry as applied, present or\n" +
+	"skipped with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2). An account that fails is\n" +
 	"removed again and does not hold back the others.\n\n" +
 	"A missing account gets its old number, groups, shell, home and password; a locked one stays locked, and an empty\n" +
 	"password is never taken over. A number that is taken here is replaced by a free one. qhost keeps the old and the\n" +

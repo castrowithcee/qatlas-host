@@ -15,7 +15,7 @@ import (
 // search of a list that was there before.
 func (m *Model) fillLogs() {
 	p, t := &m.sys.logs, m.text
-	groups, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	groups, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColService}, {Title: textColErrors, Right: true}, {Title: textColWarnings, Right: true},
 		{Title: textColLast, Optional: true}, {Title: textColMeaning, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogsNoGroups}, m.keys.Page(onLogs), t)
@@ -43,7 +43,7 @@ func (m *Model) fillLogs() {
 		}
 		return kittui.StyleText
 	}
-	entries, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	entries, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColLevel, Tone: tone}, {Title: textColService, Optional: true},
 		{Title: textColMessage, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogsNoEntries}, m.keys.Page(onLogs), t)
@@ -154,6 +154,14 @@ func (m *Model) logsView(width, height int) string {
 		lines := m.wrapped(detailMargin, kittui.StyleHint, text, width)
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
+	var cards []tuiparts.Card
+	if p.showFull && p.full.Truncated || !p.showFull && p.sum.Truncated {
+		cards = []tuiparts.Card{offer(m.pageCard("logs.cut", kittui.NoticeWarning, textCardListCut, t.Lookup(textLogsTruncated)), m.logsHints(), actStackOnly)}
+	}
+	return m.cardsOver(l, cards, width, height, func(height int) string { return m.logsBody(l, width, height) })
+}
+
+func (m *Model) logsBody(l *kittui.List, width, height int) string {
 	head, detail := m.logsHead(width), []string(nil)
 	head = head[:min(len(head), max(height-minListRows, 0))]
 	if room := height - len(head) - minListRows; room >= 3 {
@@ -172,21 +180,15 @@ func (m *Model) logsView(width, height int) string {
 func (m *Model) logsHead(width int) []string {
 	p, t := &m.sys.logs, m.text
 	var lines []string
-	truncated := false
 	if p.showFull {
 		f := p.full
 		lines = m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textLogsFullHead, f.Page.Page, f.Pages, f.Total, m.logsFilterText()), width)
-		truncated = f.Truncated
 	} else {
 		s := p.sum
 		lines = m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textLogsSumHead, s.Errors, s.Warnings,
 			m.logsTime(s.Since, false), m.logsTime(s.Until, false)), width)
-		truncated = s.Truncated
 	}
 	lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textLogsReadWith, m.logsCommand(p.showFull)), width)...)
-	if truncated {
-		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textLogsTruncated), width)...)
-	}
 	return append(lines, "")
 }
 

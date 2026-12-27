@@ -65,7 +65,7 @@ func TestProfilesPageNamesWhereTheHostDiffersAndWhatIsOnlyShown(t *testing.T) {
 		t.Errorf("a change is offered for a difference without one:\n%s", m.render())
 	}
 	m, _ = driftModel(t, i18n.English, &fakeCompare{err: errors.New("demo failure")})
-	contains(t, m, "did not compare", "demo failure", "updates, from the layer Base")
+	contains(t, m, "The profiles are not compared with the host.", "demo failure", "updates, from the layer Base")
 }
 
 func TestProfilesPageAsksBeforeItBringsTheHostToTheProfileAndComparesAgain(t *testing.T) {

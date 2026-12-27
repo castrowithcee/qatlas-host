@@ -3,8 +3,12 @@
   Stacks(Änderungen)Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
  committen • alle bereiten • Zurück    Aktionen • Hilfe 
-  Die Änderungen von /srv/local-example waren nicht     
-  lesbar: cannot open the repository                    
+╭──────────────────────────────────────────────────────╮
+│   ▾ ✗ Nicht jeder Ordner liefert seine Änderungen.   │
+│     Die Änderungen von /srv/local-example waren      │
+│     nicht lesbar: cannot open the repository         │
+│     [ Neu laden (R) ]                                │
+╰──────────────────────────────────────────────────────╯
       STACK                DATEIEN  ZUSTAND             
       ──────────────────────────────────────────        
   [ ] ▸ demo-stack         2        bereit              
@@ -12,10 +16,6 @@
   [ ] ▸ shop, shop-worker  1        bereit              
 > [ ] ▸ wiki               1        Lauf im Gang        
   [ ] ▸ Andere Dateien     1        bereit              
-                                                        
-                                                        
-                                                        
-                                                        
 ╭─ wiki ──────────────────────────────── Lauf im Gang ─╮
 │ /srv/stacks-example                                  │
 │ invented detail of run-active                        │

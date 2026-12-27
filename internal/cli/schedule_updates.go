@@ -22,8 +22,8 @@ func schedulePlaces(s schedule.Schedule) []schedule.Place {
 	return s.PlacesWith(backupHost().TimerExists(), updatesHost().TimerDropInExists())
 }
 
-// moveTimers moves the timers qhost set up, of the regular backup, of the automatic updates and of the comparison of the
-// installed programs, to their time in s. record is called for each timer that was touched, for the action log.
+// moveTimers moves the timers qhost set up, of the regular backup, of the automatic updates, of the comparison of the
+// installed programs and of the look for changed system files, to their time in s. record is called for each timer that was touched, for the action log.
 func moveTimers(ctx context.Context, s schedule.Schedule, record func(action string, err error)) error {
 	var errs []error
 	moved := func(attempted bool, err error, action, what string) {
@@ -50,5 +50,7 @@ func moveTimers(ctx context.Context, s schedule.Schedule, record func(action str
 	}
 	attempted, err := rescheduleProgramCheck(ctx, s)
 	moved(attempted, err, control.LocalScheduleProgramCheck, "the comparison of the installed programs")
+	attempted, err = rescheduleFileCheck(ctx, s)
+	moved(attempted, err, control.LocalScheduleFileCheck, "the look for changed system files")
 	return errors.Join(errs...)
 }

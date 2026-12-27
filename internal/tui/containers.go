@@ -327,27 +327,37 @@ func (m *Model) containersView(width, height int) string {
 	case m.ctv.open:
 		return m.containerDetailView(width, height)
 	case !m.ct.loaded && m.ct.err != nil:
-		return strings.Join(m.wrapped(2, kittui.StyleFail, m.containerErrorText(m.ct.err), width), "\n")
+		return strings.Join(m.cardsAbove(nil, m.containersCards(), nil, width, height), "\n")
 	case !m.ct.loaded:
 		return m.note(m.text.Lookup(textCtLoading), width)
 	}
-	// Without root the one line that says engines without a deploy service were not looked for stays below.
-	var note []string
-	if m.ct.unread {
-		note = m.wrapped(2, kittui.StyleHint, m.text.Lookup(textCtNoSudo), width)
-		height = max(height-len(note), 1)
+	var list *kittui.List
+	if len(m.ct.secs) == 0 {
+		list = m.ctList
 	}
-	var view string
-	if len(m.ct.secs) > 0 {
-		view = m.ctSectionsView(width, height)
-	} else {
-		view = m.listView(m.ctList, width, height, 0)
-	}
-	return strings.Join(append([]string{view}, note...), "\n")
+	return m.cardsOver(list, m.containersCards(), width, height, func(height int) string {
+		// Without root the one line that says engines without a deploy service were not looked for stays below.
+		var note []string
+		if m.ct.unread {
+			note = m.wrapped(2, kittui.StyleHint, m.text.Lookup(textCtNoSudo), width)
+			height = max(height-len(note), 1)
+		}
+		var view string
+		if len(m.ct.secs) > 0 {
+			view = m.ctSectionsView(width, height)
+		} else {
+			view = m.listView(m.ctList, width, height, 0)
+		}
+		return strings.Join(append([]string{view}, note...), "\n")
+	})
 }
 
 func (m *Model) containerDetailView(width, height int) string {
 	area := m.scrollArea(&m.ctv.scroll)
+	if v := &m.ctv; v.err != nil {
+		c := m.failedCard("container.read", m.text.Lookup(textCardContainers), v.name+": "+m.containerErrorText(v.err), false)
+		return strings.Join(m.cardsAbove(nil, []tuiparts.Card{c}, nil, width, height), "\n")
+	}
 	return m.scrollPart(area, m.containerLines(area.ContentWidth(width)), nil, width, height, 0)
 }
 
@@ -369,9 +379,6 @@ func (m *Model) fieldLines(fields []field, width int) []string {
 func (m *Model) containerLines(width int) []string {
 	t, v := m.text, &m.ctv
 	lines := []string{"  " + m.styles.TitleLine(v.name, "", max(width-2, 1)), ""}
-	if v.err != nil {
-		return append(lines, m.wrapped(detailMargin, kittui.StyleFail, m.containerErrorText(v.err), width)...)
-	}
 	if !v.loaded {
 		return append(lines, m.line(detailMargin, kittui.StyleHint, t.Lookup(textDetailLoading), width))
 	}

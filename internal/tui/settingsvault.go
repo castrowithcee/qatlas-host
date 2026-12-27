@@ -2,7 +2,6 @@ package tui
 
 import (
 	"context"
-	"errors"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -90,13 +89,7 @@ func (m *Model) vaultLines(width int) []string {
 	if s.page != pageHostNotify {
 		return nil
 	}
-	var remote *control.Error
-	switch {
-	case s.vault.err != nil && errors.As(s.vault.err, &remote) && remote.Code == control.CodeUnknownCommand:
-		return nil
-	case s.vault.err != nil:
-		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textVaultUnreadable, m.errorText(s.vault.err)), width)
-	case !s.vault.loaded:
+	if s.vault.err != nil || !s.vault.loaded {
 		return nil
 	}
 	lines := m.vaultStateLines(width)
@@ -109,10 +102,8 @@ func (m *Model) vaultLines(width int) []string {
 func (m *Model) vaultStateLines(width int) []string {
 	t, info := m.text, m.set.vaultInfo
 	switch {
-	case info.State == control.VaultLocked:
-		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textVaultLocked, m.vaultReason(info.Reason)), width)
-	case info.State == control.VaultNone && info.Plain > 0:
-		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textVaultPlain, info.Plain), width)
+	case info.State == control.VaultLocked, info.State == control.VaultNone && info.Plain > 0:
+		return nil
 	case info.State == control.VaultNone:
 		return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textVaultNone), width)
 	case info.Strict:

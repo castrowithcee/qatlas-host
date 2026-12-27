@@ -19,7 +19,7 @@ func blockedPortBackend(ports ...int) *fakeBackend {
 func TestBlockedPortIsShownInTheDetailWithTheButton(t *testing.T) {
 	m := newSettingsModel(t, blockedPortBackend(8080, 9000))
 	send(m, "enter")
-	contains(t, m, "Ports the firewall blocks", "Port 8080/tcp", "Port 9000/tcp", "does not let it through", "P opens one", "open port")
+	contains(t, m, "The firewall blocks ports of the stack.", "Port 8080/tcp", "Port 9000/tcp", "does not let it through", "P opens one", "open port")
 }
 
 func TestNoBlockedPortShowsNoHintAndNoButton(t *testing.T) {

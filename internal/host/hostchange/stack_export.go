@@ -142,7 +142,7 @@ var stackExport StackExporter = noStackExport{}
 func SetStackExport(s StackExporter) { stackExport = s }
 
 func registerStackExportAction(r *Registry) error {
-	return r.Register(Definition{ID: ActionStackExport, WantsSecret: true, PreviewSecret: stackExportPreview, Plan: planStackExport})
+	return r.Register(Definition{ID: ActionStackExport, WantsSecret: true, LooksWithoutSecret: true, PreviewSecret: stackExportPreview, Plan: planStackExport})
 }
 
 func parseStackExport(args []string) (StackExportRequest, error) {

@@ -4,6 +4,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/json"
+	"errors"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -61,10 +62,10 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterAutoUpdateActions(r, hostchange.AutoHost{Env: debian}); err != nil {
 		t.Fatal(err)
 	}
-	if err := hostchange.RegisterRouteActions(r); err != nil {
+	if err := errors.Join(hostchange.RegisterSessionActions(r, hostchange.LoginHost{}), hostchange.RegisterAddressActions(r, hostchange.AddressHost{})); err != nil {
 		t.Fatal(err)
 	}
-	if err := hostchange.RegisterBackupRunActions(r, hostchange.BackupHost{Root: missing, Env: debian}); err != nil {
+	if err := errors.Join(hostchange.RegisterRouteActions(r), hostchange.RegisterBackupRunActions(r, hostchange.BackupHost{Root: missing, Env: debian})); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -123,6 +124,8 @@ func TestProposableActionsPass(t *testing.T) {
 		"crowdsec collections":              {hostchange.ActionRecipeConfigure, []string{"crowdsec", "collections=ssh"}, nil},
 		"automatic updates without restart": {hostchange.ActionUpdatesAutoSetup, []string{"security", "no-reboot", "mon,tue", "03:00", "local", "install"}, nil},
 		"regular backup on":                 {hostchange.ActionBackupEnable, []string{"disk", "mon,tue", "01:00", "local"}, nil},
+		"end of a session":                  {hostchange.ActionSessionEnd, []string{"demo-user", "42", "2026-01-02T15:04:05.123456Z"}, nil},
+		"block of an address":               {hostchange.ActionAddressBlock, []string{"192.0.2.7", "24h"}, nil},
 		"regular backup now":                {hostchange.ActionBackupRun, nil, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)

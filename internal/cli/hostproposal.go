@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"slices"
 
 	"github.com/spf13/cobra"
 
@@ -16,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
@@ -102,8 +102,7 @@ type hostProposalApproval struct {
 	// effect and without belong to a profile: the effect that the preview showed and the changes to leave out.
 	effect  string
 	without []int
-	// unconfirmed is the error of the missing --confirm; nil when it was given.
-	unconfirmed error
+	yes     clitext.Consent
 }
 
 // applyHostProposal applies an open proposal of the host by the rules of its kind.
@@ -125,153 +124,7 @@ func applyHostProposal(c *cobra.Command, program *cobracli.Program, state *notRu
 	if o.effect != "" || len(o.without) > 0 {
 		return usageFailure("--expect-effect and --without belong to a proposal of the kind "+control.ProposalKindStationProfile, "Run the command without them.")
 	}
-	return applyProposal(c, program, state, secrets, first, o.reviewed, o.replace, o.unconfirmed)
-}
-
-// applyProposal applies the open proposal first, which holds one action of the host: the same check as when it was
-// submitted, the sentence and the commands shown, the approval bound to the fingerprint that was shown, and the change
-// made by the runner of 'host apply' with its journal, protection rules and report. The result is kept on the proposal.
-//
-// replace are the arguments that give up changes made by hand to files of a recipe; only a person gives them, never
-// the proposal. A refusal for such a change is found before the approval, so the proposal stays open.
-//
-// A non-nil unconfirmed (no --confirm) makes it a preview: the proposal is checked and shown, then that error ends
-// the command before any question, the password on standard input, the journal or the approval.
-func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, first control.ProposalShowResult, reviewed string, replace []string, unconfirmed error) error {
-	id := first.ID
-	again := "Review it with 'qhost proposal show " + plainText(id) + "' and run the command again."
-	changed := func() error {
-		return &cli.Failure{Code: output.CodeInvalidRequest, Usage: true, NextStep: again,
-			Message: "the proposal is not the one that was shown; nothing was applied"}
-	}
-	content, err := hostChangeOf(first, id)
-	if err != nil {
-		return err
-	}
-	if reviewed != "" && reviewed != first.Fingerprint {
-		return changed()
-	}
-	check := hostproposal.New(changeEnv.registry())
-	keys, err := checkHostProposal(check, first, content)
-	if err == nil && !slices.Equal(keys, content.Keys) {
-		err = errors.New("its SSH keys are not in canonical form")
-	}
-	if err != nil {
-		return usageFailure("the proposal does not pass the check of proposals: "+shortText(err.Error()),
-			"Reject it with 'sudo qhost proposal reject "+plainText(id)+"'.")
-	}
-	password, err := proposalPassword(content.Action, id, reviewed, secrets, unconfirmed)
-	if err != nil {
-		return err
-	}
-	plan, secret, err := check.Plan(content.Action, content.Args, keys, password)
-	defer clear(secret)
-	if err != nil {
-		var arg *hostchange.ArgumentError
-		if errors.As(err, &arg) && password != "" {
-			return usageFailure(err.Error(), "Provide a valid initial password on standard input.")
-		}
-		return usageFailure("the proposal cannot be applied: "+shortText(err.Error()), "Reject it with 'sudo qhost proposal reject "+plainText(id)+"'.")
-	}
-	showHostProposal(c.ErrOrStderr(), first.ProposalInfo, content.Action, plan, keys)
-	showLabelNote(c, append([]string{content.Action}, content.Args...))
-	if unconfirmed != nil {
-		return unconfirmed
-	}
-	if reviewed == "" {
-		if !stdinIsTerminal() {
-			return usageFailure("there is no terminal to ask; pass --fingerprint of the proposal you reviewed",
-				"Review the proposal with 'qhost proposal show "+plainText(id)+"', then pass its fingerprint with --fingerprint.")
-		}
-		if err := askApproval(c, "Apply proposal "+plainText(id)+" to the host?"); err != nil {
-			return err
-		}
-	}
-	journal, err := changeEnv.openJournal()
-	if err != nil {
-		return changeFailed(fmt.Errorf("host apply: %w", err))
-	}
-
-	// Last look before anything changes: the proposal must be the one that was shown.
-	now, err := openHostProposal(c, state, id)
-	if err != nil {
-		return err
-	}
-	if now.Fingerprint != first.Fingerprint {
-		return changed()
-	}
-	args := append(slices.Clone(content.Args), replace...)
-	if err := refuseChangedProposal(c, program, journal, content.Action, args, secret, id); err != nil {
-		return err
-	}
-	// The host service takes the approval before anything is applied, and only for the fingerprint that was shown.
-	if err := proposalCallTo(c, state, true, control.ProposalApproveCommand,
-		control.ProposalApproveArgs{ID: id, Fingerprint: first.Fingerprint}, &control.ProposalInfo{}); err != nil {
-		return err
-	}
-	res, applyErr := changeEnv.liveRunner(journal, c.ErrOrStderr()).Apply(c.Context(), content.Action, args, secret)
-	result := control.ProposalResultArgs{ID: id, Fingerprint: first.Fingerprint, Applied: applyErr == nil && res.Entry.Result == hostchange.ResultApplied}
-	var refusal *hostchange.RefusedError
-	switch {
-	case errors.As(applyErr, &refusal):
-		result.Message = proposalRefusal(refusal)
-	case applyErr != nil:
-		result.Message = applyErr.Error()
-	case !result.Applied:
-		result.Message = res.Entry.Error
-	}
-	resultErr := proposalCallTo(c, state, true, control.ProposalResultCommand, result, &control.ProposalInfo{})
-
-	extra := output.Field{Name: "proposal_id", Value: id}
-	var reportErr error
-	if applyErr != nil {
-		if refused, ok := refusedChange(c, program, content.Action, applyErr, extra); ok {
-			reportErr = refused
-		} else {
-			reportErr = changeFailed(fmt.Errorf("host apply: %w", applyErr))
-		}
-	} else {
-		reportErr = finishChange(c, program, res, extra)
-	}
-	if resultErr != nil {
-		note := "the change was applied, but its result could not be kept on the proposal"
-		if !result.Applied {
-			note = "the change did not stand, and its result could not be kept on the proposal"
-		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: %s\n", note)
-		if reportErr == nil {
-			return &cli.Failure{Code: output.CodeRuntime, Message: note, Cause: resultErr,
-				NextStep: "Run 'qhost proposal show " + plainText(id) + "' to see its state."}
-		}
-	}
-	return reportErr
-}
-
-// proposalPassword is the initial password of the proposal where its action takes one: a placeholder for the
-// preview, else read from standard input.
-func proposalPassword(action, id, reviewed string, secrets *redact.Redactor, unconfirmed error) (string, error) {
-	switch {
-	case !hostproposal.NeedsPassword(action):
-		return "", nil
-	case unconfirmed != nil:
-		return hostchange.DefaultPreviewSecret, nil
-	case reviewed == "":
-		return "", usageFailure("the initial password comes on standard input, so there is no question here; pass --fingerprint",
-			"Review the proposal with 'qhost proposal show "+plainText(id)+"', then pass its fingerprint with --fingerprint.")
-	}
-	return readProposalPassword(secrets)
-}
-
-// refuseChangedProposal is the refusal of a proposal that would lose a change made by hand; nil otherwise. It is
-// found before the approval, so the proposal stays open.
-func refuseChangedProposal(c *cobra.Command, program *cobracli.Program, journal *hostchange.Journal, action string, args []string,
-	secret []byte, id string) error {
-	refused := changeEnv.liveRunner(journal, c.ErrOrStderr()).ChangedByHand(c.Context(), action, args, secret)
-	if refused == nil {
-		return nil
-	}
-	refusal, _ := refusedChange(c, program, action, refused, output.Field{Name: "proposal_id", Value: id})
-	return refusal
+	return (&hostProposalRun{c: c, program: program, state: state, secrets: secrets, first: first, o: o}).apply()
 }
 
 // readProposalPassword reads the initial password of user.create from standard input, as {"password": "..."}.
@@ -307,6 +160,9 @@ func readProposalPassword(secrets *redact.Redactor) (string, error) {
 func showHostProposal(w io.Writer, p control.ProposalInfo, action string, plan hostchange.Plan, keys []string) {
 	_, _ = fmt.Fprintf(w, "Proposal %s, action %s, from %s, submitted %s, expires %s:\n",
 		plainText(p.ID), shortText(action), shortText(submitterOf(p)), proposalTime(p.Submitted), proposalTime(p.Expires))
+	if p.Origin == control.ProposalOriginQhost {
+		_, _ = fmt.Fprintf(w, "  Reason: %s\n", plainText(p.Reason))
+	}
 	_, _ = fmt.Fprintf(w, "  %s\n", plainText(plan.Sentence))
 	for _, cmd := range plan.Commands {
 		_, _ = fmt.Fprintf(w, "    %s\n", plainText(cmd.Display()))

@@ -4,12 +4,12 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  search • follow • period • wrap lines • timestamps • save log • menu • reload • quit • back             actions • help 
   demo-stack-app-1                                                                                                      
-  error: the container engine is not reachable. Start it, then press R                                                  
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ✗ The log cannot be read.                                                                                        │
+│     error: the container engine is not reachable. Start it, then press R                                             │
+│     [ reload (R) ]                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 No lines yet.                                                                                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -74,7 +74,9 @@ func (m *Model) stacksEmpty(width, height int) string {
 
 // keyView draws the deploy key of the folder the key view was opened for.
 func (m *Model) keyView(width, height int) string {
-	return strings.Join(m.framed(m.text.Lookup(textTitleKey), "", width, height, m.keyLines), "\n")
+	return m.cardsOver(nil, m.readCards("key.read", m.set.key, textCardKeyRead), width, height, func(height int) string {
+		return strings.Join(m.framed(m.text.Lookup(textTitleKey), "", width, height, m.keyLines), "\n")
+	})
 }
 
 // stacksFooter is the key line of the Stacks area: the keys of the marked row, and adding a folder in every case.

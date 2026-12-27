@@ -11,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Updates lists the software updates the host offers. It reads them directly like the other System
@@ -47,7 +48,7 @@ func newUpdatesList(keys *kittui.Keymap, text kittui.Translator, tones map[strin
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColPackage}, {Title: textColInstalled}, {Title: textColAvailable},
 		{Title: textColStatus, Flex: true, Tone: tone}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUpdEmpty}, keys, text)
@@ -149,25 +150,48 @@ func (m *Model) ageText(d time.Duration) string {
 	return m.text.Lookup(textUpdAgeDays, int(d.Hours()/24))
 }
 
-// updatesHead are the lines above the list: the age of the package list and a restart that is due, a line each.
-// restart is the index of the line that opens the list of packages, -1 where there is none.
-func (m *Model) updatesHead(width int) (head []string, restart int) {
+// oldListAge is the age from which a package list asks for a refresh: the sources offer new updates every few days.
+const oldListAge = 7 * 24 * time.Hour
+
+// updatesCards are the cards of the page: a package list that is missing, a restart that is due, an old list and what is
+// wrong with the automatic updates.
+func (m *Model) updatesCards() []tuiparts.Card {
 	p, t := &m.sys.upd, m.text
-	age, style := t.Lookup(textUpdAgeUnknown), kittui.StyleText
+	var cards []tuiparts.Card
+	add := func(id string, title, text string, button kittui.Hint) {
+		cards = append(cards, tuiparts.Card{ID: id, Kind: kittui.NoticeWarning, Title: title, Text: text, Button: button})
+	}
+	if p.err != nil {
+		cards = append(cards, m.failedCard("updates.failed", t.Lookup(textCardUpdFailed), p.err.Error(), true))
+	}
+	refresh := pageButton(actUpdatesRefresh, textKeyUpdRefresh)
+	if p.noList != "" {
+		add("updates.nolist", t.Lookup(textCardUpdNoList, p.noList), t.Lookup(textCardUpdNoListDo), refresh)
+	}
+	if p.ov.Reboot.Required {
+		add("updates.reboot", t.Lookup(textCardReboot), m.rebootNote(p.ov.Reboot), pageButton(actHostReboot, textKeyHostReboot))
+	}
+	if p.noList == "" && p.listOld() {
+		add("updates.old", t.Lookup(textCardUpdOld, m.ageText(p.ov.ListAge)), t.Lookup(textCardUpdOldDo), refresh)
+	}
+	return append(cards, m.autoCards()...)
+}
+
+func (p *updatesPage) listOld() bool { return !p.ov.ListUpdated.IsZero() && p.ov.ListAge >= oldListAge }
+
+// updatesHead are the calm lines above the list: the automatic updates and the age of the package list, unless a card
+// says it.
+func (m *Model) updatesHead(width int) []string {
+	p, t := &m.sys.upd, m.text
+	head := m.autoLines(width)
 	switch {
-	case p.noList != "":
-		age, style = t.Lookup(textUpdNoList, p.noList), kittui.StyleWarn
-	case !p.ov.ListUpdated.IsZero():
-		age = t.Lookup(textUpdAge, m.ageText(p.ov.ListAge))
+	case p.noList != "" || p.listOld():
+	case p.ov.ListUpdated.IsZero():
+		head = append(head, m.line(detailMargin, kittui.StyleText, t.Lookup(textUpdAgeUnknown), width))
+	default:
+		head = append(head, m.line(detailMargin, kittui.StyleText, t.Lookup(textUpdAge, m.ageText(p.ov.ListAge)), width))
 	}
-	head, restart = []string{m.line(detailMargin, style, age, width)}, -1
-	if r := p.ov.Reboot; r.Required {
-		if len(r.Packages) > 0 {
-			restart = len(head)
-		}
-		head = append(head, m.line(detailMargin, kittui.StyleWarn, m.rebootNote(r), width))
-	}
-	return append(head, ""), restart
+	return append(head, "")
 }
 
 // updatesList is the list the page shows, nil while there is none to show.
@@ -184,25 +208,16 @@ func (m *Model) updatesView(width, height int) string {
 	var lines []string
 	switch {
 	case p.err != nil && !p.read:
-		lines = m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width)
+		card := m.failedCard("updates.failed", t.Lookup(textCardUpdFailed), p.err.Error(), false)
+		lines = m.cardsAbove(nil, []tuiparts.Card{card}, nil, width, height)
 	case !p.read:
 		lines = m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textUpdReading), width)
 	case !p.ov.Supported:
 		lines = m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textUpdUnsupported), width)
+	case p.noList != "":
+		lines = m.cardsAbove(nil, m.updatesCards(), m.updatesHead(width), width, height)
 	default:
-		head, restart := m.updatesHead(width)
-		above := m.autoLines(width)
-		if p.err != nil {
-			above = append(m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width), above...)
-		}
-		head = append(above, head...)
-		head = head[:min(len(head), max(height-minListRows, 0))]
-		if row := len(above) + restart; restart >= 0 && row < len(head) {
-			m.restartPart(width, row)
-		}
-		if p.noList != "" {
-			return strings.Join(head, "\n")
-		}
+		head := m.cardsAbove(p.list, m.updatesCards(), m.updatesHead(width), width, height)
 		return strings.Join(append(head, m.listView(p.list, width, max(height-len(head), 1), len(head))), "\n")
 	}
 	return strings.Join(lines[:min(len(lines), height)], "\n")

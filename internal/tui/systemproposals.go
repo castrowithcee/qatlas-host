@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Proposals lists the proposals of changes to the host that administrators submitted. It reads them from
@@ -93,7 +94,7 @@ func newHostProposalList(keys *kittui.Keymap, text kittui.Translator, tones map[
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColProposal}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true}, {Title: textColSubmitted},
 		{Title: textColExpires, Optional: true}, {Title: textColState, Tone: tone}},
 		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textHostPropEmpty}, keys, text)
@@ -191,23 +192,19 @@ func (m *Model) hostProposalError(err error, failed kittui.TextID) string {
 // hostProposalsView draws the proposals page in width by height cells.
 func (m *Model) hostProposalsView(width, height int) string {
 	p, t := &m.sys.prop, m.text
-	var head []string
+	var cards []tuiparts.Card
 	switch {
-	case p.err != nil && len(p.items) == 0:
-		lines := m.wrapped(detailMargin, kittui.StyleFail, m.hostProposalError(p.err, textHostPropFailed), width)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+	case p.err != nil:
+		cards = append(cards, m.failedCard("proposals.failed", t.Lookup(textCardPropFailed), m.hostCause(p.err), len(p.items) > 0))
 	case !p.read:
 		return m.line(detailMargin, kittui.StyleHint, t.Lookup(textHostPropReading), width)
-	case p.err != nil:
-		head = m.wrapped(detailMargin, kittui.StyleFail, m.hostProposalError(p.err, textHostPropFailed), width)
 	case p.stale:
-		head = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textHostPropStale), width)
+		cards = append(cards, m.staleCard("proposals.stale"))
 	}
-	if len(head) > 0 {
-		head = append(head, "")
+	if p.err != nil && len(p.items) == 0 {
+		return strings.Join(m.cardsAbove(nil, cards, nil, width, height), "\n")
 	}
-	head = append(head, m.tickedHead(width)...)
-	head = head[:min(len(head), max(height-minListRows, 0))]
+	head := m.cardsAbove(p.list, cards, m.tickedHead(width), width, height)
 	view := m.listView(p.list, width, max(height-len(head), 1), len(head))
 	return strings.Join(append(head, view), "\n")
 }

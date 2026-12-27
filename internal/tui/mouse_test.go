@@ -92,7 +92,7 @@ func TestTheMouseMapIsOffWhereTheMouseMustNotAct(t *testing.T) {
 		t.Error("the preference off still asks for the mouse")
 	}
 	m.mouseOn = true
-	if m.View().MouseMode != tea.MouseModeCellMotion {
+	if m.View().MouseMode != tea.MouseModeAllMotion {
 		t.Error("the preference on does not ask for the mouse")
 	}
 

@@ -250,7 +250,7 @@ func TestSavingInTheStackFolderShowsTheUncommittedChanges(t *testing.T) {
 		t.Fatalf("arguments %q", got)
 	}
 	send(m, "enter")
-	containsFlat(t, m, "This folder has uncommitted changes")
+	containsFlat(t, m, "The folder has uncommitted changes.")
 	send(m, "esc", "esc", "esc", "esc")
 	// The row of the folder carries the short note; the panel below it says what it means.
 	row := func(l string) bool { return strings.Contains(l, stackDir+" (") && strings.Contains(l, "uncommitted") }

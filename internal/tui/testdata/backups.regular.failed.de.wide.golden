@@ -3,17 +3,26 @@
    Ziele  (Regelmäßiges Backup)  Host wiederherstellen                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  einschalten • durchsuchen • zurückholen • Stack zurückholen • vergleichen • jetzt sichern • Zurück    Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ✗ Das letzte Backup ist gescheitert.                                                                             │
+│     Letzter Lauf: fehlgeschlagen um 2026-03-04 10:00 nach 31s im Schritt backup                                      │
+│     Fehler: repository is locked, the target /mnt/backup/restic is not reachable                                     │
+│     [ jetzt sichern (B) ]                                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▸ ✗ Die wöchentliche Prüfung des Backups ist gescheitert.                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▸ ⚠ Das regelmäßige Backup braucht deine Aufmerksamkeit.                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Die Liste der Stände ist alt.                                                                                  │
+│     Der letzte Lauf hat die Liste nicht erneuert: the repository cannot be opened                                    │
+│     [ jetzt sichern (B) ]                                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Regelmäßiges Backup ──────────────────────────────────────────────────────────────────────────────── eingeschaltet ─╮
 │ Ziel: disk (restic)                                                                                                  │
 │ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                                                               │
-│ Letzter Lauf: fehlgeschlagen um 2026-03-04 10:00 nach 31s im Schritt backup                                          │
-│ Fehler: repository is locked, the target /mnt/backup/restic is not reachable                                         │
-│ Wöchentliche Prüfung: FEHLGESCHLAGEN um 2026-03-04 07:00 nach 12s im Schritt Dateien wiederherstellen (restore). Sie │
-│ sollte 5% der Daten lesen, 3 von 5 gewählten Dateien wurden unversehrt wiederhergestellt. Die Backups lassen sich    │
-│ womöglich nicht wiederherstellen, sieh bald im Repository nach.                                                      │
-│ Fehler der Prüfung: ciphertext verification failed                                                                   │
-│ ⚠ Der letzte Lauf endete nicht gut, die neuesten Daten sind womöglich nicht gesichert. Die Übersicht warnt, bis ein  │
-│ Lauf gut endet.                                                                                                      │
 │ Jedes Backup sichert: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-       │
 │ deploy*, /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,      │
 │ /var/lib/qhost-control-propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts (host.json: System,     │
@@ -22,7 +31,6 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Stände, wie der letzte Lauf sie sah, um 2026-03-04 01:00                                                              
-  Der letzte Lauf hat die Liste nicht erneuert: the repository cannot be opened                                         
   Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12 monatliche Stände) ändern sich mit:    
   sudo qhost backup settings --help.                                                                                    
   STAND     ZEIT              GRÖßE     NEUE DATEN                                                                      
@@ -30,11 +38,3 @@
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                                                       
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                                                         
   c9d0e1f2  2026-03-02 01:00  -         -                                                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
