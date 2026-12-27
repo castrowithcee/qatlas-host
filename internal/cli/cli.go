@@ -12,12 +12,12 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/buildinfo"
 	"github.com/castrowithcee/qatlas-host/internal/helptopics"
 )
 
-// version is overridden at build time with
-// -ldflags "-X github.com/castrowithcee/qatlas-host/internal/cli.version=<v>".
-var version = "dev"
+// version is that of the release build; tests replace it.
+var version = buildinfo.Version
 
 // Run executes the command line against the given streams and returns the process exit code. It never
 // terminates the process, so callers and tests share the same path.
