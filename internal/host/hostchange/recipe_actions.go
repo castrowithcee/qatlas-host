@@ -181,7 +181,8 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		}
 	}
 	state, err := statePlan(stateSet, rec.Name, versionPackage(rec), func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values, Revision: rec.Revision, Files: files.marks()}
+		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values, Revision: rec.Revision, Files: files.marks(),
+			Unscheduled: run.unscheduled}
 	})
 	if err != nil {
 		return Plan{}, err
@@ -235,10 +236,10 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return append(parts, refresh), err
 	case recipe.EPEL:
 		return a.epelParts(rec, st, values, files)
-	case recipe.File:
+	case recipe.File, recipe.OwnFile:
 		return files.stepParts(s, values)
-	case recipe.Merge:
-		return nil, nil // only a take-over merges
+	case recipe.Merge, recipe.OwnData, recipe.Unschedule:
+		return a.scheduleParts(s, run), nil
 	case recipe.Service:
 		p, err := a.serviceUpPart(st.Unit)
 		return []recipePart{p}, err
@@ -316,7 +317,7 @@ func (a recipeActions) configureParts(rec recipe.Recipe, values map[string]strin
 	for _, s := range rec.Steps {
 		var ps []recipePart
 		switch st := s.(type) {
-		case recipe.File:
+		case recipe.File, recipe.OwnFile:
 			ps, err = files.stepParts(s, values)
 		case recipe.Space:
 			ps = []recipePart{spacePart(st, values)}
@@ -353,62 +354,8 @@ func wantLed(rec recipe.Recipe, partial bool) func(recipe.Detection) error {
 	}
 }
 
-func (a recipeActions) planRemove(args []string) (Plan, error) {
-	rec, _, files, err := a.parseFiles(ActionRecipeRemove, args, true)
-	if err != nil {
-		return Plan{}, err
-	}
-	if p, ok, err := a.planRelease(ActionRecipeRemove, rec, nil); ok {
-		return p, err
-	}
-	run := &recipeRun{}
-	parts, tail, err := a.removeParts(rec, run, files)
-	if err != nil {
-		return Plan{}, err
-	}
-	state, err := statePlan(stateDelete, rec.Name, "", nil)
-	if err != nil {
-		return Plan{}, err
-	}
-	parts = append(parts, recipePart{partState, state})
-	return composePlan(describe(rec, "Remove", nil, tail, parts), files.checked(a.guard(rec, run, wantLed(rec, true))), parts), nil
-}
-
-// removeParts are the parts that undo the blocks of the recipe, and the closing sentence of the action.
-func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun, files *recipeFiles) ([]recipePart, string, error) {
-	if _, ok := rec.Stack(); ok {
-		const stays = "The volumes and the data the stack keeps in its folder stay, and so does its folder."
-		if p, isProxy := proxyOf(rec.Name); isProxy {
-			return proxyRemoveParts(rec, p, files), stays, nil
-		}
-		modules, err := a.moduleRemoveParts(rec, files)
-		return append(stackRemoveParts(rec, files), modules...), stays, err
-	}
-	var parts []recipePart
-	for _, s := range rec.Steps {
-		switch s.(type) {
-		case recipe.TailscaleUp:
-			parts = append(parts, logoutPart(run))
-		case recipe.CrowdSecReader:
-			parts = append(parts, readerRemovePart(rec))
-		}
-	}
-	units := rec.Units()
-	for i := len(units) - 1; i >= 0; i-- {
-		p, err := a.serviceDownPart(units[i], run)
-		if err != nil {
-			return nil, "", err
-		}
-		parts = append(parts, p)
-	}
-	pk, err := a.pkgRemovePart(rec, run)
-	tail := "Only what qhost installed is removed: for a recipe it took over, that is nothing, and it only ends its lead. " +
-		"Configuration files and package sources that qhost wrote stay, so a later install finds them."
-	return append(parts, pk), tail, err
-}
-
 func (a recipeActions) planTakeOver(args []string) (Plan, error) {
-	rec, values, err := a.parse(ActionRecipeTakeOver, args, false)
+	rec, values, files, err := a.parseFiles(ActionRecipeTakeOver, args, false)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -418,8 +365,11 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	if _, ok := rec.Stack(); ok {
 		return Plan{}, Refusef("%s is a container recipe: install it as a stack of the deployment, it is not taken over", rec.Name)
 	}
+	files.install = true // a file of qhost that is there without a trace of it is not overwritten
+	run := &recipeRun{}
 	state, err := statePlan(stateSet, rec.Name, rec.Packages()[0], func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginTakenOver, Journal: EntryID(ctx), Settings: values, Revision: rec.Revision}
+		return recipeStateInput{Origin: recipe.OriginTakenOver, Journal: EntryID(ctx), Settings: values, Revision: rec.Revision,
+			Files: files.marks(), Unscheduled: run.unscheduled}
 	})
 	if err != nil {
 		return Plan{}, err
@@ -428,6 +378,15 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
 	for _, step := range rec.Steps {
 		switch st := step.(type) {
+		case recipe.Unschedule:
+			parts = append(parts, a.unschedulePart(st, run)...)
+		case recipe.OwnFile:
+			ps, err := files.stepParts(st, values)
+			if err != nil {
+				return Plan{}, err
+			}
+			parts = append(parts, ps...)
+			tail = "No package changes: qhost writes its own configuration beside the one of the tool, switches off the daily check of the package and records that it leads the tool from now on. The configuration and data of the tool stay."
 		case recipe.Merge:
 			ps, err := mergeParts(rec, st, pkgmgr.BackendName(a.env), values)
 			if err != nil {
@@ -442,7 +401,7 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 		}
 	}
 	parts = append(parts, recipePart{partState, state})
-	guard := a.guard(rec, &recipeRun{}, func(d recipe.Detection) error {
+	guard := a.guard(rec, run, func(d recipe.Detection) error {
 		switch {
 		case d.Entry != nil && !d.Stale:
 			return Refusef("%s is led by qhost already", rec.Name)
@@ -451,7 +410,7 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 		}
 		return nil
 	})
-	return composePlan(describe(rec, "Take over", values, tail, parts), guard, parts), nil
+	return composePlan(describe(rec, "Take over", values, tail, parts), files.checked(guard), parts), nil
 }
 
 // describe is the sentence of a recipe action: the title, what the parts do, the settings without a secret.

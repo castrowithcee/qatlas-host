@@ -13,7 +13,7 @@
 │                          0                           │
 ╰──────────────────────────────────────────────────────╯
   Checks that need    ⚠ open Security > Assessment and  
-  root did not run    press r                           
+  root did not run    press R                           
   Monitoring ───────────────────────────────────────────
 ╭─ CPU ──────────╮ ╭─ Load ─────────╮ ╭─ Memory ───────╮
 │      42 %      │ │      1.00      │ │      25 %      │

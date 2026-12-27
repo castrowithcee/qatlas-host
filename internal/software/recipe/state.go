@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"maps"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -17,8 +18,9 @@ const (
 	// StatePath is the state file of the recipes: root:qhost, 0640. It does not exist before the first recipe.
 	StatePath = "/etc/qhost/recipes.json"
 	// StateFormat is the format number of the state file. Format 1 has neither Files nor a revision in its entries and is
-	// read as it is.
-	StateFormat = 2
+	// read as it is. A file is written in format 2 while no entry has Unscheduled, so that a release before it reads it.
+	StateFormat = 3
+	plainFormat = 2
 )
 
 // Origin says how qhost came to lead a tool.
@@ -41,6 +43,8 @@ type Entry struct {
 	Settings map[string]string `json:"settings,omitempty"`
 	// Revision is the Recipe.Revision that the host has; 0 in an entry of a release that did not record it.
 	Revision int `json:"revision,omitempty"`
+	// Unscheduled is the schedule of a package that qhost switched off and puts back when the recipe is removed.
+	Unscheduled []Unscheduled `json:"unscheduled,omitempty"`
 	// Journal holds the IDs of the journal entries of the changes that wrote this entry, the newest last.
 	Journal []string `json:"journal,omitempty"`
 }
@@ -58,7 +62,7 @@ type State struct {
 }
 
 // NewState is an empty state.
-func NewState() State { return State{Format: StateFormat, Recipes: map[string]Entry{}} }
+func NewState() State { return State{Format: plainFormat, Recipes: map[string]Entry{}} }
 
 // ReadState reads the state file of the host; a host without one has an empty state.
 func ReadState() (State, error) {
@@ -78,7 +82,7 @@ func ParseState(data []byte) (State, error) {
 	if len(bytes.TrimSpace(data)) == 0 {
 		return NewState(), nil
 	}
-	if err := formatnum.CheckJSON(StatePath, "format", data, StateFormat, 1); err != nil {
+	if err := formatnum.CheckJSON(StatePath, "format", data, StateFormat, plainFormat, 1); err != nil {
 		return State{}, err
 	}
 	var s State
@@ -91,7 +95,7 @@ func ParseState(data []byte) (State, error) {
 		s.Recipes = map[string]Entry{}
 	}
 	for name, e := range s.Recipes {
-		if !NamePattern.MatchString(name) || (e.Origin != OriginInstalled && e.Origin != OriginTakenOver) || e.Revision < 0 {
+		if !NamePattern.MatchString(name) || (e.Origin != OriginInstalled && e.Origin != OriginTakenOver) || e.Revision < 0 || slices.ContainsFunc(e.Unscheduled, func(u Unscheduled) bool { return !u.Valid() }) {
 			return State{}, fmt.Errorf("%s holds an entry that is not valid", StatePath)
 		}
 	}
@@ -105,7 +109,12 @@ func ParseState(data []byte) (State, error) {
 
 // Marshal writes the state in its stable form.
 func (s State) Marshal() ([]byte, error) {
-	s.Format = StateFormat
+	s.Format = plainFormat
+	for _, e := range s.Recipes {
+		if len(e.Unscheduled) > 0 {
+			s.Format = StateFormat
+		}
+	}
 	b, err := json.MarshalIndent(s, "", "  ")
 	return append(b, '\n'), err
 }
@@ -113,7 +122,7 @@ func (s State) Marshal() ([]byte, error) {
 // With returns a copy of the state with the entry set; a nil entry removes it. The files of a removed package recipe
 // stay on the host and in the state, those of a container recipe go.
 func (s State) With(name string, e *Entry) State {
-	out := State{Format: StateFormat, Recipes: maps.Clone(s.Recipes), Files: maps.Clone(s.Files)}
+	out := State{Format: plainFormat, Recipes: maps.Clone(s.Recipes), Files: maps.Clone(s.Files)}
 	if out.Recipes == nil {
 		out.Recipes = map[string]Entry{}
 	}

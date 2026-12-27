@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -65,6 +66,10 @@ type securityHooks struct {
 	Persistence func(ctx context.Context) (persistence.Report, error)
 	// Programs reads the last daily comparison of the installed programs with their packages, false when there is none.
 	Programs func(now time.Time) (programcheck.Report, bool, error)
+	// Files reads the last daily look for changed system files, false when there is none. FilesOn tells whether the software
+	// recipe for it is installed.
+	Files   func(now time.Time) (filecheck.Report, bool, error)
+	FilesOn func() bool
 	// Ports lists the protocol and port of every socket that waits for connections, with its address.
 	Ports func() []securityPort
 	// Assess makes the security assessment; nil turns the assessment and the report off. Schedule reads the
@@ -142,6 +147,7 @@ func (w *securityWatch) look(ctx context.Context) {
 	// After the logins, so a suspicion of this look makes its findings urgent.
 	w.lookPersistence(ctx)
 	w.lookPrograms(ctx)
+	w.lookFiles(ctx)
 	// After the keys, so a key of this look is proposed for removal at once.
 	w.answer(ctx)
 }

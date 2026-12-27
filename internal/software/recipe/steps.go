@@ -32,6 +32,8 @@ type Package struct {
 	// RPMOrdered has dnf install the packages one after the other in the order of Names, each in a transaction of its
 	// own: within one transaction rpm orders only by dependencies, which a script of a package may not declare.
 	RPMOrdered bool
+	// NoRecommends has apt leave out what the packages only recommend, such as a mail server.
+	NoRecommends bool
 }
 
 // Source adds a package source with its signing key, for apt in the deb822 format and for dnf as a .repo file.

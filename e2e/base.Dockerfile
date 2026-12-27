@@ -3,6 +3,9 @@
 
 # Release of the Rocky Linux host target; a global argument must precede the first FROM.
 ARG ROCKY=9
+# Options of every curl call below: a timeout or a transient HTTP error (408, 429, 500, 502, 503, 504) is retried for
+# about five minutes, any other error fails at once. Not a .curlrc, which would stay on the simulated host.
+ARG CURL_RETRY="--retry 8 --retry-max-time 300 --connect-timeout 15 --max-time 120"
 
 # A copy of what installing CrowdSec fetches from the internet, for the section crowdsec, which serves it on the
 # simulated host under the real names. The package source of CrowdSec on packagecloud.io keeps its index as packagecloud
@@ -14,15 +17,17 @@ ARG ROCKY=9
 # crowdsecurity/whitelists.
 FROM debian:12 AS crowdsec-mirror
 
+ARG CURL_RETRY
+
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); m=/srv/e2e-crowdsec; repo=crowdsec/crowdsec/debian; dist=$repo/dists/bookworm; \
 	mkdir -p "$m/$dist"; cd "$m"; \
-	curl -fsSL -o crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey; \
-	curl -fsSL -o "$dist/InRelease" "https://packagecloud.io/$dist/InRelease"; \
+	curl $CURL_RETRY -fsSL -o crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey; \
+	curl $CURL_RETRY -fsSL -o "$dist/InRelease" "https://packagecloud.io/$dist/InRelease"; \
 	sed -n '/^SHA256:/,/^[^ ]/p' "$dist/InRelease" | awk -v d="main/binary-$arch/" 'index($3, d) == 1 { print $1, $3 }' | \
 	while read -r sum file; do \
-		curl -fsSL --create-dirs -o "$dist/$file" "https://packagecloud.io/$dist/$file"; \
+		curl $CURL_RETRY -fsSL --create-dirs -o "$dist/$file" "https://packagecloud.io/$dist/$file"; \
 		echo "$sum  $dist/$file" | sha256sum -c --quiet; \
 		mkdir -p "$dist/${file%/*}/by-hash/SHA256"; cp "$dist/$file" "$dist/${file%/*}/by-hash/SHA256/$sum"; \
 	done; \
@@ -34,24 +39,26 @@ RUN set -eu; \
 	apt-get update -qq; \
 	for pkg in crowdsec crowdsec-firewall-bouncer-nftables; do \
 		file=$(apt-cache show --no-all-versions "$pkg" | sed -n 's/^Filename: //p'); \
-		curl -fsSL --create-dirs -o "$repo/$file" "https://packagecloud.io/$repo/$file"; \
+		curl $CURL_RETRY -fsSL --create-dirs -o "$repo/$file" "https://packagecloud.io/$repo/$file"; \
 	done; \
 	(cd /tmp && apt-get download -qq crowdsec crowdsec-firewall-bouncer-nftables && rm -f ./*.deb); \
 	ver=$(apt-cache show --no-all-versions crowdsec | sed -n 's/^Version: //p'); \
-	curl -fsSL -o latest https://version.crowdsec.net/latest; \
+	curl $CURL_RETRY -fsSL -o latest https://version.crowdsec.net/latest; \
 	branch=master; \
 	[ "$(printf '%s\n' "$(jq -r .name latest)" "v$ver" | sort -V | tail -n 1)" = "v$ver" ] || branch=v$ver; \
 	index=crowdsecurity/$branch/.index.json; \
-	curl -fsSL --create-dirs -o "$index" "https://cdn-hub.crowdsec.net/$index?with_content=true"; \
+	curl $CURL_RETRY -fsSL --create-dirs -o "$index" "https://cdn-hub.crowdsec.net/$index?with_content=true"; \
 	jq -r '. as $idx | def items($t; $n): [$t, $n], ($idx[$t][$n] as $i | ("parsers", "postoverflows", "scenarios", "contexts", "appsec-configs", "appsec-rules", "collections") as $k | ($i[$k] // [])[] as $s | items($k; $s)); [items("collections"; "crowdsecurity/linux"), items("parsers"; "crowdsecurity/whitelists")] | unique[] as [$t, $n] | $idx[$t][$n].content' "$index" >/tmp/hub-items; \
 	sed -n 's/^[[:space:]-]*source_url:[[:space:]]*//p' /tmp/hub-items | sort -u | while read -r url; do \
 		case $url in https://hub-data.crowdsec.net/*) ;; *) echo "a data file outside hub-data.crowdsec.net: $url" >&2; exit 1 ;; esac; \
-		curl -fsSL --create-dirs -o "${url#https://hub-data.crowdsec.net/}" "$url"; \
+		curl $CURL_RETRY -fsSL --create-dirs -o "${url#https://hub-data.crowdsec.net/}" "$url"; \
 	done; \
 	chmod -R a+rX "$m"
 
 # Simulated Linux host: systemd as init, Docker CE, and the tools an administrator expects.
 FROM debian:12 AS host
+
+ARG CURL_RETRY
 
 ENV container=docker DEBIAN_FRONTEND=noninteractive
 
@@ -59,7 +66,7 @@ RUN apt-get update \
 	&& apt-get install -y --no-install-recommends systemd systemd-sysv dbus ca-certificates curl tmux git \
 		openssh-client openssh-server sudo acl unattended-upgrades apt-utils ufw \
 	&& install -m 0755 -d /etc/apt/keyrings \
-	&& curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc \
+	&& curl $CURL_RETRY -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc \
 	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian bookworm stable" \
 		>/etc/apt/sources.list.d/docker.list \
 	&& apt-get update \
@@ -84,7 +91,7 @@ RUN apt-get update \
 # Another, tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that
 # answers 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit
 # that only sleeps. It is not installed either; the recipe tailscale installs it.
-# The packages of the recipe fail2ban and those of Debian that the firewall bouncer of CrowdSec depends on sit there
+# The packages of the recipes fail2ban and aide and those of Debian that the firewall bouncer of CrowdSec depends on sit there
 # too, not installed: only those the image lacks are downloaded, so no installed package gets an update, and with
 # the recommendations, as apt installs them.
 RUN set -eu; \
@@ -94,6 +101,8 @@ RUN set -eu; \
 	cache=/tmp/qhost-e2e-debs; mkdir -p "$cache/partial"; chown _apt "$cache/partial"; \
 	apt-get update -qq; \
 	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
+	mv "$cache"/*.deb "$repo/pool/updates/"; \
+	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" aide >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" borgbackup cron >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
@@ -216,7 +225,8 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
 # package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
-# package of the distribution, nor make, another stand-in, for the section argus, nor wireguard-tools, the real one; systemd-resolved, which it needs, is in the image. restic,
+# package of the distribution, nor make, another stand-in, for the section argus, nor wireguard-tools and aide with what it
+# lacks of the image, the real ones; systemd-resolved, which it needs, is in the image. restic,
 # borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see
 # below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
@@ -275,6 +285,8 @@ RUN set -eu; \
 	rpm -i "$old"/*.rpm; \
 	dnf download --destdir "$repo" wireguard-tools; \
 	rpm -i --test "$repo"/wireguard-tools-*.rpm; \
+	aide=$(mktemp -d); dnf download --resolve --destdir "$aide" aide; \
+	rpm -i --test "$aide"/*.rpm; mv "$aide"/*.rpm "$repo"/; rmdir "$aide"; \
 	createrepo_c -q "$repo"; \
 	printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<updates>' \
 		'<update from="qhost-e2e" status="stable" type="security" version="1">' \

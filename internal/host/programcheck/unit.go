@@ -48,9 +48,9 @@ const (
 // Systemctl runs systemctl with the arguments and returns its output.
 type Systemctl func(ctx context.Context, args ...string) ([]byte, error)
 
-// Look asks systemd what the unit does. It needs no root.
-func Look(ctx context.Context, systemctl Systemctl) (State, error) {
-	out, err := systemctl(ctx, "show", "-p", "LoadState", "-p", "ActiveState", "-p", "Job", "--", ServiceUnit)
+// Look asks systemd what a unit such as ServiceUnit does. It needs no root.
+func Look(ctx context.Context, systemctl Systemctl, unit string) (State, error) {
+	out, err := systemctl(ctx, "show", "-p", "LoadState", "-p", "ActiveState", "-p", "Job", "--", unit)
 	if err != nil {
 		return "", err
 	}
@@ -60,7 +60,7 @@ func Look(ctx context.Context, systemctl Systemctl) (State, error) {
 		values[k] = v
 	}
 	if values["LoadState"] != "loaded" {
-		return "", fmt.Errorf("%s is not set up", ServiceUnit)
+		return "", fmt.Errorf("%s is not set up", unit)
 	}
 	if s := values["ActiveState"]; s == "activating" || s == "deactivating" {
 		return Running, nil
@@ -71,13 +71,13 @@ func Look(ctx context.Context, systemctl Systemctl) (State, error) {
 	return Idle, nil
 }
 
-// Start asks systemd for a run now and does not wait for it. It returns what the unit did before: only when that is Idle a
+// Start asks systemd for a run of the unit now and does not wait for it. It returns what the unit did before: only when that is Idle a
 // run was asked for, otherwise the one that is there goes on.
-func Start(ctx context.Context, systemctl Systemctl) (State, error) {
-	before, err := Look(ctx, systemctl)
+func Start(ctx context.Context, systemctl Systemctl, unit string) (State, error) {
+	before, err := Look(ctx, systemctl, unit)
 	if err != nil || before != Idle {
 		return before, err
 	}
-	_, err = systemctl(ctx, "start", "--no-block", "--", ServiceUnit)
+	_, err = systemctl(ctx, "start", "--no-block", "--", unit)
 	return Idle, err
 }

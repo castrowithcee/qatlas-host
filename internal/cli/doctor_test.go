@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/doctor"
+	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/packaging"
@@ -27,6 +28,11 @@ func writeProgramCheckUnits(t *testing.T, write func(path string, data []byte, m
 	write(deploysetup.HeavyTurnUnitPath(), packaging.HeavyTurnUnit, 0o644)
 	write(programcheck.ServicePath, packaging.ProgramCheckUnit, 0o644)
 	write(programcheck.TimerPath, []byte(timer), 0o644)
+	if timer, _, err = deploysetup.FileCheckTimer(schedule.Default()); err != nil {
+		t.Fatal(err)
+	}
+	write(filecheck.ServicePath, packaging.FileCheckUnit, 0o644)
+	write(filecheck.TimerPath, []byte(timer), 0o644)
 }
 
 // useHealthyHost makes 'qhost doctor' read a copy of a healthy host below a temporary root with a faked systemd;

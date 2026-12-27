@@ -65,6 +65,7 @@ traefik-routes scenario_traefik_labels
 traefik-labels scenario_label_routes
 traefik-labels scenario_label_state
 fail2ban       scenario_fail2ban
+aide           scenario_aide
 web-host       scenario_web_host
 crowdsec       scenario_crowdsec
 vpn            scenario_vpn_takeover
@@ -208,6 +209,7 @@ docker-stack   install
 traefik-routes install
 traefik-labels install
 fail2ban       install
+aide           install
 web-host       install
 crowdsec       install
 vpn            install
@@ -264,6 +266,7 @@ tailscale
 docker
 traefik-routes
 fail2ban
+aide
 web-host
 crowdsec
 backups

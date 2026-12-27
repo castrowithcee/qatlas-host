@@ -10,7 +10,7 @@
 # stack from its local backup by hand and in the rollback of a failed run and from an archive file without labels, moves a stack with a folder, a volume and a
 # database through an encrypted archive into a folder of its own and into the source it came from, sets up the
 # firewall for containers under firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with
-# its recipe and requires a ban in its own nftables table, runs the regular backup with restic and its weekly check
+# its recipe and requires a ban in its own nftables table, looks for changed system files with AIDE from its recipe, runs the regular backup with restic and its weekly check
 # (e2e/lib/selinux-backup.sh), sets up the collection Web host with Caddy, then Traefik, gets
 # an answer through each, also for the labels of a stack through Traefik, and removes them and fail2ban, installs CrowdSec with its recipe and requires a decision in the nftables
 # table of its bouncer, also after a reload of firewalld, installs NetBird without a setup key (the checks of the proxies
@@ -591,6 +591,20 @@ check_fail2ban() {
 	log 'fail2ban runs confined and bans in its own nftables table next to firewalld'
 }
 
+# aide_done succeeds when the look for changed system files is over.
+aide_done='grep -q "\"outcome\":\"\(complete\|incomplete\|failed\)\"" /var/lib/qhost-aide/result.json'
+
+# check_aide installs the recipe aide and requires one complete look for changed system files with AIDE.
+check_aide() {
+	log 'installing the recipe aide in the VM and looking for changed system files'
+	out=$(vm 'qhost --output json software install aide --confirm 2>&1') || fail "software install aide failed: $out"
+	vm 'qhost host security check-files 2>&1' >/dev/null || fail 'host security check-files failed'
+	wait_vm 'the look for changed system files' 900 "$aide_done"
+	vm 'grep -q "\"outcome\":\"complete\"" /var/lib/qhost-aide/result.json' ||
+		fail "the look for changed system files is not complete: $(vm 'cat /var/lib/qhost-aide/result.json; journalctl --no-pager -n 30 -u qhost-file-check' 2>&1)"
+	log 'AIDE looked at the system files under SELinux'
+}
+
 # check_crowdsec installs the recipe CrowdSec next to the running firewalld and requires that its bouncer blocks an address
 # in its own nftables table, which a reload of firewalld leaves as it is. An empty login for the central API of CrowdSec
 # keeps the package from registering this VM there.
@@ -689,6 +703,7 @@ check_vpn
 check_restore
 check_move
 check_fail2ban
+check_aide
 check_regular_backup
 check_web_host
 check_crowdsec

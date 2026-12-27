@@ -89,6 +89,10 @@ func (s Schedule) ProgramCheck() int {
 	return (s.HostUpdates().Start + int(min(s.Gap, DefaultGap)/time.Minute)) % minutesDay
 }
 
+// FileCheck returns the start of the look for changed system files: half an hour after ProgramCheck, for which it waits in the
+// line of heavy tasks when that takes longer.
+func (s Schedule) FileCheck() int { return (s.ProgramCheck() + 30) % minutesDay }
+
 func (s Schedule) place(name string, n int) Place {
 	at := s.Anchor + n*int(s.Gap/time.Minute)
 	return Place{Name: name, Start: at % minutesDay, Days: rotate(s.Days, at/minutesDay)}

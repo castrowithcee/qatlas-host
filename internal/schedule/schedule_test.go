@@ -244,5 +244,8 @@ func TestTheProgramCheckFollowsTheUpdates(t *testing.T) {
 		if got := s.ProgramCheck(); got != want || got == s.Anchor {
 			t.Errorf("gap %s: %d, want %d", gap, got, want)
 		}
+		if got := s.FileCheck(); got != want+30 || got == s.Anchor {
+			t.Errorf("gap %s: the look for changed files at %d", gap, got)
+		}
 	}
 }

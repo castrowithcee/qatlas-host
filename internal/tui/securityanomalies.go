@@ -54,6 +54,9 @@ func newAnomalyList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 	no, breakIn := text.Lookup(textNo), text.Lookup(textAnoSuspicion)
 	findings := []string{text.Lookup(textAnoFinding + "unit"), text.Lookup(textAnoFinding + "cron"),
 		text.Lookup(textAnoFinding + "root-account"), text.Lookup(textAnoFinding + "preload"), text.Lookup(textAnoProgram)}
+	for _, kind := range []string{"new", "changed", "deleted"} {
+		findings = append(findings, text.Lookup(textAnoFileKind+kittui.TextID(kind)))
+	}
 	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textAnoColWhat, Tone: func(cell string) kittui.TextStyle {
 			switch {
@@ -156,17 +159,18 @@ func (m *Model) anomaliesView(width, height int) string {
 		}
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
-	return m.cardsOver(p.list, m.checkCards(), width, height, func(height int) string {
+	return m.cardsOver(p.list, slices.Concat(m.checkCards(), m.fileCheckCards()), width, height, func(height int) string {
 		note := m.anomalyNotes(width, height-minListRows)
 		view := m.listView(p.list, width, height-len(note), 0)
 		return strings.Join(append([]string{view}, note...), "\n")
 	})
 }
 
-// anomalyNotes are the lines under the list in at most room lines: the comparison of the program files stays longest,
-// then the marked entry, then what the watch does. A block that does not fit is left out whole.
+// anomalyNotes are the lines under the list in at most room lines: the comparison of the program files and the look for
+// changed system files stay longest, then the marked entry, then what the watch does. A block that does not fit is left
+// out whole.
 func (m *Model) anomalyNotes(width, room int) []string {
-	check := m.programCheckLines(width)
+	check, files := m.programCheckLines(width), m.fileCheckLines(width)
 	marked := m.markedAnomalyLines(width)
 	explain := m.wrapped(detailMargin, kittui.StyleHint, m.text.Lookup(textAnoExplain), width)
 	fits := func(block []string) []string {
@@ -178,12 +182,12 @@ func (m *Model) anomalyNotes(width, room int) []string {
 	}
 	// The countermeasures that are not proposed come before the comparison: they are what to do now.
 	if r, ok := m.markedAnomalyRow(); ok && r.suspicion != nil && len(r.suspicion.Gaps) > 0 {
-		marked, check = fits(marked), fits(check)
+		marked, check, files = fits(marked), fits(check), fits(files)
 		explain = fits(explain)
 	} else {
-		check, marked, explain = fits(check), fits(marked), fits(explain)
+		check, files, marked, explain = fits(check), fits(files), fits(marked), fits(explain)
 	}
-	return slices.Concat(marked, check, explain)
+	return slices.Concat(marked, check, files, explain)
 }
 
 // anomaliesFooter is the key line of the page.
