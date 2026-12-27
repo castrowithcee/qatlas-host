@@ -23,7 +23,9 @@ Die Oberfläche hat einen Hauptpunkt für jede Aufgabe am Host. Deployment und L
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet in jeder Navigationsform das Menü mit allen Hauptpunkten und ihren Seiten.
 - Die Aktionen einer Seite stehen in der Leiste oben, ein Klick führt eine aus. Was dort nicht passt, bleibt in der Aktionsübersicht ({keys}).
-- In Listen und Tabellen markiert ein Klick eine Zeile, ein Doppelklick öffnet sie.
+- In Listen und Tabellen markiert ein Klick eine Zeile, ein Doppelklick öffnet sie. In der Übersicht öffnet ein Klick.
+- Ein Rechtsklick, ein Klick mit Alt oder ein langes Drücken auf einen Eintrag einer Liste, einer Tabelle oder des Dateibrowsers markiert ihn und öffnet sein Kontextmenü mit den Aktionen, die gerade auf ihn wirken. Jede davon steht auch in der Aktionsübersicht ({keys}). Unter Einstellungen > Allgemein schaltest du den Rechtsklick ab, wenn dein Terminal oder Multiplexer ein eigenes Menü hat. Die beiden anderen Wege bleiben.
+- Bei eingeschalteter Maus ist unter dem Zeiger hervorgehoben, was ein Klick träfe, und ein Tooltip daneben sagt, was der Klick tut, und nennt seine Taste. Unter Einstellungen > Allgemein schaltest du die Tooltips ab.
 - Ein kurzer Hinweis unten rechts sagt, was passiert ist. Warnungen und Fehler bleiben außerdem in den Meldungen ({messages}), deren Anzahl im Kopf steht.
 
 Der Kopf zeigt neben dem Produktnamen die laufende Version von Qatlas Host. Ein Zustand oben rechts verlangt eine Reaktion, und ein Klick darauf öffnet die Seite, auf der du dich darum kümmerst. Gibt es ein neueres stabiles Release, wird aus der Version „Update <laufend> → <neu>“, und ein Klick darauf startet das Selbst-Update wie {update}. Die Oberfläche sucht beim Start und danach höchstens einmal am Tag nach einem neueren Release, im Hintergrund und ohne Meldung bei Fehler, ohne Netz oder in einem Entwicklungs-Build. Schalte die Prüfung in Einstellungen > Allgemein oder mit der Umgebungsvariable `QHOST_NO_UPDATE_CHECK=1` ab, die Vorrang hat.

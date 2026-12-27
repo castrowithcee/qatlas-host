@@ -24,7 +24,9 @@ The interface has a main point for each job on the host. Deployment and Control 
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all main points and their pages in every navigation form.
 - The actions of a page stand in the bar at the top, where a click runs one. What does not fit there stays in the action overview ({keys}).
-- In lists and tables a click marks a row and a double click opens it.
+- In lists and tables a click marks a row and a double click opens it. In the Overview one click opens.
+- A right click, a click with Alt or a long press on an entry of a list, a table or the file browser marks it and opens its context menu with the actions that act on it now. Each of them stands in the action overview ({keys}) too. Settings > General switches the right click off for a terminal or multiplexer with a menu of its own; the other two ways stay.
+- With the mouse on, what a click would act on is highlighted under the pointer, and a tooltip beside it says what the click does and names its key. Settings > General switches the tooltips off.
 - A short notice at the lower right says what happened. Warnings and errors also stay in the messages ({messages}), whose number stands in the header.
 
 The header shows the running version of Qatlas Host next to the name of the product. A state at the top right asks for a reaction, and a click on it opens the page where you deal with it. When a newer stable release exists, the version becomes "Update <running> → <newer>", and a click on it starts the self-update like {update}. The interface looks for it at start and then at most once a day, in the background and without a message when it fails, has no network or is a development build. Turn the check off in Settings > General or with the environment variable `QHOST_NO_UPDATE_CHECK=1`, which wins.

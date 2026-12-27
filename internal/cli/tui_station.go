@@ -40,7 +40,7 @@ func openStationInterface(in, out *os.File) (host bool, err error) {
 		loadPrefs(&device, schema)
 		host, err = runStationTUI(stationtui.Options{In: in, Out: out, Dir: dir, Version: version, OffersHost: true,
 			SelfUpdate: stationUpdate(),
-			Prefs:      device.Prefs, PrefsWarnings: device.PrefsWarnings, SavePrefs: device.SavePrefs})
+			Prefs:      device.Prefs, PrefsWarnings: device.PrefsWarnings, SavePrefs: device.SavePrefs, Tooltips: device.Tooltips})
 	}
 	if err != nil {
 		return false, &cli.Failure{Code: output.CodeRuntime, Message: "the interface of your own control station failed: " + err.Error(),

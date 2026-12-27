@@ -12,7 +12,7 @@ import (
 )
 
 // deviceFields are the preferences this interface has. The others of the file belong to the interface of a host and stay.
-var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldNavigation, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldFooter}
+var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldNavigation, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldRightClick, uiprefs.FieldFooter}
 
 // buildGeneral makes the form of Settings > General with the preferences in force.
 func (m *model) buildGeneral() error {
@@ -27,6 +27,8 @@ func (m *model) buildGeneral() error {
 	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool {
 		return !slices.Contains(deviceFields, f.ID) && (f.ID != uiprefs.FieldReleaseCheck || m.SelfUpdate == nil)
 	})
+	after := slices.IndexFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldRightClick })
+	fields = slices.Insert(fields, after+1, m.Tooltips.Field())
 	keys := tuiparts.FormKeys()
 	keys.Save = "" // the preferences of the device take effect at once
 	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: keys, Apply: m.applyGeneral}, m.keys.Page(onGeneral), m.text)
@@ -59,7 +61,10 @@ func (m *model) applyGeneral(id kittui.FieldID, v kittui.FormValue) []kittui.For
 	if len(problems) > 0 {
 		return problems
 	}
+	oldTips := m.Tooltips.Off
+	m.Tooltips.Change(m.Tooltips.Take(id, v))
 	if err := m.SavePrefs(next); err != nil {
+		m.Tooltips.Change(oldTips)
 		return refuse(t.Lookup(textGeneralSaveFailed, err.Error()))
 	}
 	relang := uiprefs.Language(next.Language) != uiprefs.Language(m.prefs.Language)

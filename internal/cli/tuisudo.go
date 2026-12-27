@@ -11,11 +11,11 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/tui"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // sudoKey is the key of tui.yaml that holds the idle time after which the interface makes sudo forget the password.
-// uiprefs does not know it: loading ignores it and a save of an older binary drops it, which leaves the default.
-const sudoKey = "sudo_forget_minutes"
+const sudoKey = tuiparts.SudoForgetKey
 
 // runCommand runs a command to its end; a variable so a test never runs the real sudo.
 var runCommand = (*exec.Cmd).Run
@@ -54,20 +54,21 @@ func loadSudoMinutes(path string) (int, []string) {
 	return tui.DefaultSudoMinutes, []string{fmt.Sprintf("%s: %s %v is not one of %v, using %d", path, sudoKey, v, tui.SudoMinutes, tui.DefaultSudoMinutes)}
 }
 
-// prefsStore saves the preferences together with the idle time, which a save of uiprefs alone would drop.
+// prefsStore saves the preferences together with what uiprefs does not know, which a save of it alone would drop.
 type prefsStore struct {
-	path    string
-	schema  uiprefs.Schema
-	minutes int
+	path        string
+	schema      uiprefs.Schema
+	minutes     int
+	tooltipsOff bool
 }
 
 func (s *prefsStore) save(p uiprefs.Prefs) error {
-	schema := s.schema
-	schema.WriteKeys = map[string]any{sudoKey: s.minutes}
-	return uiprefs.Save(s.path, p, schema)
+	return tuiparts.SavePrefs(s.path, p, s.schema, map[string]any{sudoKey: s.minutes, tuiparts.TooltipsKey: !s.tooltipsOff})
 }
 
 func (s *prefsStore) setMinutes(n int) { s.minutes = n }
+
+func (s *prefsStore) setTooltips(off bool) { s.tooltipsOff = off }
 
 // loadPrefs gives opts the preferences of the device, the way to save them and the way to make sudo forget.
 func loadPrefs(opts *tui.Options, schema uiprefs.Schema) {
@@ -80,8 +81,10 @@ func loadPrefs(opts *tui.Options, schema uiprefs.Schema) {
 	}
 	opts.Prefs, opts.PrefsWarnings = uiprefs.Load(path, schema)
 	minutes, warns := loadSudoMinutes(path)
-	store := &prefsStore{path: path, schema: schema, minutes: minutes}
-	opts.PrefsWarnings = append(opts.PrefsWarnings, warns...)
+	off, tipWarns := tuiparts.LoadTooltips(path)
+	store := &prefsStore{path: path, schema: schema, minutes: minutes, tooltipsOff: off}
+	opts.PrefsWarnings = append(append(opts.PrefsWarnings, warns...), tipWarns...)
+	opts.Tooltips = tuiparts.Tooltips{Off: off, Set: store.setTooltips}
 	opts.SavePrefs = store.save
 	opts.Sudo.Minutes, opts.Sudo.SetMinutes = minutes, store.setMinutes
 }

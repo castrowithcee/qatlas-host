@@ -118,6 +118,7 @@ type model struct {
 	screen string
 	mouse  *kittui.MouseMap
 	clicks kittui.Clicks
+	ptr    tuiparts.Pointer
 	body   []kittui.Target
 	wheel  func(steps int)
 }
@@ -216,7 +217,12 @@ func (m *model) Init() tea.Cmd {
 }
 
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	cmd := tea.Batch(m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
+	m.ptr.Tip.Off = m.Tooltips.Off
+	quiet, tip := m.ptr.Update(msg)
+	if quiet {
+		return m, tip
+	}
+	cmd := tea.Batch(tip, m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
 	if !slices.Contains(m.zones(), m.zone) {
 		m.zone = m.workZone()
 	}
@@ -346,6 +352,8 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 	}
 	res := m.mouse.Handle(msg)
 	switch {
+	case res.Menu:
+		return m.openContextMenu(res)
 	case m.unfoldedClick(res):
 		act, _ := m.general.Click(res)
 		return m.generalAnswer(act)

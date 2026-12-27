@@ -68,7 +68,7 @@ func (m *Model) fileBrowser(v *fileView) *kittui.FileBrowser {
 		if v.rules.rights != nil {
 			actions = append(actions, kittui.FormButton{Action: actRights, Label: textKeyRights})
 		}
-		b, err := kittui.NewFileBrowser(kittui.FileBrowserSpec{Keys: fileBrowserKeys(), Actions: actions, RootLabel: v.rules.rootLabel},
+		b, err := kittui.NewFileBrowser(kittui.FileBrowserSpec{Menu: true, Keys: fileBrowserKeys(), Actions: actions, RootLabel: v.rules.rootLabel},
 			m.pageKeys(), m.text)
 		if err != nil {
 			m.fail(err.Error())

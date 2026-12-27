@@ -60,7 +60,7 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 		}
 		return kittui.StyleWarn
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColCtlHost}, {Title: textColCtlState, Tone: tone},
 		{Title: textColCtlKeySwap, Tone: func(cell string) kittui.TextStyle {
 			if cell == text.Lookup(textCtlSwapOpen) {

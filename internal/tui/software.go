@@ -194,7 +194,7 @@ func (m *Model) newSoftwareList() (*kittui.List, error) {
 		}
 		return kittui.StyleText
 	}
-	return kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	return kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColRecipe}, {Title: textColRcpState, Tone: tone}, {Title: textColRcpVersion},
 		{Title: textColRcpSummary, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textRcpEmpty}, m.keys.Page(onSoftware), t)

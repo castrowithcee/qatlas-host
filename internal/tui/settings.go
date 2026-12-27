@@ -161,13 +161,13 @@ type settingMsg struct {
 func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, error) {
 	s := &settingsState{page: pageGeneral}
 	var err error
-	s.credList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
+	s.credList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys.Page(onCreds), text)
 	if err != nil {
 		return nil, err
 	}
 	s.credList.SetFocused(true)
-	s.notifyList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
+	s.notifyList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
 		{Title: textColEvents, Optional: true}, {Title: textColReport, Optional: true}, {Title: textColTarget, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys.Page(onNotify), text)
 	if err != nil {
