@@ -155,6 +155,7 @@ const (
 	textEventBreakInSuspicion  kittui.TextID = "event.breakinsuspicion"
 	textEventAutostartAdded    kittui.TextID = "event.autostartadded"
 	textEventRootAccessAdded   kittui.TextID = "event.rootaccessadded"
+	textEventProgramChanged    kittui.TextID = "event.programchanged"
 	textEventBackupFailed      kittui.TextID = "event.backupfailed"
 	textEventBackupDone        kittui.TextID = "event.backupdone"
 	textEventBackupCheckFailed kittui.TextID = "event.backupcheckfailed"
@@ -457,6 +458,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventBreakInSuspicion:  "break-in-suspicion",
 		textEventAutostartAdded:    "autostart-added",
 		textEventRootAccessAdded:   "root-access-added",
+		textEventProgramChanged:    "program-changed",
 		textEventBackupFailed:      "backup-failed",
 		textEventBackupDone:        "backup-done",
 		textEventBackupCheckFailed: "backup-check-failed",
@@ -762,6 +764,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventBreakInSuspicion:  "break-in-suspicion (Verdacht auf Einbruch)",
 		textEventAutostartAdded:    "autostart-added (neues Programm mit Autostart)",
 		textEventRootAccessAdded:   "root-access-added (neuer Zugang mit Root-Rechten)",
+		textEventProgramChanged:    "program-changed (Programmdateien verändert)",
 		textEventBackupFailed:      "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:        "backup-done (Backup erledigt)",
 		textEventBackupCheckFailed: "backup-check-failed (Prüfung der Backups fehlgeschlagen, sofort)",

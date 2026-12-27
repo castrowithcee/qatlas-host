@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
@@ -38,7 +39,7 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		s.log.Error("the security store cannot be opened, the service goes on without the security watch", "error", err)
 		return func() {}
 	}
-	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Persistence: s.helper.Persistence, Admins: adminNames, Ports: listeningPorts,
+	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Persistence: s.helper.Persistence, Programs: readProgramCheck, Admins: adminNames, Ports: listeningPorts,
 		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{}}
 	if cfg.security != nil {
 		hooks = *cfg.security
@@ -55,6 +56,10 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		wg.Go(func() { a.run(ctx) })
 	}
 	return func() { wg.Wait(); _ = store.Close() }
+}
+
+func readProgramCheck(now time.Time) (programcheck.Report, bool, error) {
+	return programcheck.Read(programcheck.ResultPath, now)
 }
 
 // readSchedule returns the read of the schedule of the host from its files.
@@ -127,7 +132,16 @@ func (s *server) securityRead(c *call) (any, error) {
 		s.log.Error("the findings cannot be read", "error", err)
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
-	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list))}
+	programs, err := s.security.store.OpenProgramFindings(context.Background())
+	if err != nil {
+		s.log.Error("the findings cannot be read", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list)), ProgramCheck: s.security.programCheck()}
+	for _, x := range programs {
+		res.Programs = append(res.Programs, control.HostProgramFinding{ID: x.ID, Time: x.Time, Path: maskText(x.Path),
+			Package: maskText(x.Target), Gone: x.Gone})
+	}
 	for _, x := range open {
 		res.Suspicions = append(res.Suspicions, control.HostSuspicion{ID: x.ID, Time: x.Time, User: maskText(x.User),
 			Address: maskText(x.Address), Failures: x.Failures, BannedBy: maskText(x.BannedBy), Reason: maskText(x.Reason())})
@@ -226,7 +240,7 @@ func (w *securityWatch) storageInfo(ctx context.Context) (control.StorageInfo, e
 	}
 	info := control.StorageInfo{Key: storeSecurity, Name: "Security anomalies, findings and known origins", SizeBytes: size,
 		Retention: control.StorageRetention{Seconds: int64(securitystore.Retention / time.Second),
-			Detail: "anomalies, cleared suspicions, fixed findings and the score history; failed logins for 25 hours; open suspicions, known origins, administrators, keys, ports, programs that run by themselves and open findings are kept"}}
+			Detail: "anomalies, cleared suspicions, fixed findings and the score history; failed logins for 25 hours; open suspicions, known origins, administrators, keys, ports, programs that run by themselves and open findings, also of changed program files, are kept"}}
 	if t, ok, err := w.store.Oldest(ctx); err != nil {
 		return info, err
 	} else if ok {

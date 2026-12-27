@@ -148,6 +148,7 @@ Example:
 
 - The first look on a host only learns what is there and raises no alarm.
 - show lists what was found, newest first, with time, kind, user, address, detail and whether the origin of a login from a new address is known now; --limit takes 1 to 1000.
+- Once a day the programs are compared with their packages: program-changed names a file that differs, program-check the last comparison. It finds the usual changes, not every attack, since root can change the checksums too. accept <id> marks a finding as known and needs sudo.
 - known <address> marks a client address as a known origin, so that a later login from it is no longer a new origin. It needs sudo; show needs no sudo for an administrator in the group qhost.
 
 Example:
@@ -156,6 +157,7 @@ Example:
 	"host security check": `check compares the programs, libraries and kernel modules of the host with the checksums of their packages now. It needs sudo.
 
 - The same comparison runs by itself once a day, a while after the updates of the schedule. It changes nothing on the host.
+- It finds the usual changes, not every attack: who has the rights of root can change the checksums of the packages too.
 - It never runs beside a backup, a deployment in the maintenance window or the updates of the host, and it waits while packages are being installed.
 - check does not wait for the end. state is started, waiting when an earlier start still waits for its turn, or running when a run is under way; then no second one starts.
 

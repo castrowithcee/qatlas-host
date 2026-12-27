@@ -26,7 +26,10 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			"Every few minutes it also looks for new or changed services, timers and cron jobs that neither a package nor\n" +
 			"qhost brought, further accounts with UID 0 and entries in /etc/ld.so.preload. show lists the open findings after\n" +
 			"the suspicions, and accept marks one as known for this content of the file.\n" +
-			"check starts the daily comparison of the installed programs with their packages now.\n" +
+			"Once a day the programs, libraries and kernel modules are compared with the checksums of their packages. show\n" +
+			"lists those that differ as program-changed, with their package, and the last comparison as program-check, and\n" +
+			"accept marks one as known. check starts the comparison now. It finds the usual changes, not every attack: who\n" +
+			"has the rights of root can change the checksums of the packages too.\n" +
 			"show needs no sudo for an administrator in the group qhost; known, clear, accept and check need sudo.",
 	}
 	var limit int
@@ -39,20 +42,8 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			if err := hostCall(c, state, control.HostSecurityCommand, control.HostSecurityArgs{Limit: limit}, &res); err != nil {
 				return err
 			}
-			rows := []output.Row{}
-			for _, x := range res.Suspicions {
-				rows = append(rows, output.Row{"id": x.ID, "time": x.Time.UTC().Format(time.RFC3339), "kind": "break-in-suspicion",
-					"user": x.User, "address": x.Address, "detail": x.Reason, "count": x.Failures, "known": false})
-			}
-			for _, x := range res.Findings {
-				rows = append(rows, findingRow(x))
-			}
-			for _, a := range res.Anomalies {
-				rows = append(rows, output.Row{"id": a.ID, "time": a.Time.UTC().Format(time.RFC3339), "kind": a.Kind, "user": a.User,
-					"address": a.Address, "detail": a.Detail, "count": a.Count, "known": a.Known})
-			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-				Columns: []string{"id", "time", "kind", "user", "address", "detail", "count", "known"}, Rows: rows})
+				Columns: []string{"id", "time", "kind", "user", "address", "detail", "count", "known"}, Rows: securityRows(res)})
 		},
 	}
 	show.Flags().IntVar(&limit, "limit", 0, "the most anomalies to list, 1 to 1000 (default 200)")
@@ -111,7 +102,7 @@ func findingRow(x control.HostTraceFinding) output.Row {
 func newHostSecurityAcceptCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return &cobra.Command{
 		Use:   "accept <id>",
-		Short: "Mark a finding of a program that runs by itself or with the rights of root as known (needs root)",
+		Short: "Mark a finding as known, such as a changed program file or a new program that starts by itself (needs root)",
 		Args:  exactlyOne("id"),
 		RunE: func(c *cobra.Command, args []string) error {
 			id, err := strconv.ParseInt(args[0], 10, 64)
