@@ -33,7 +33,7 @@ func (m *Model) heldPageView(v *heldView, width, height int) string {
 	return strings.Join(out[:min(len(out), height)], "\n")
 }
 
-// heldTyped gives a key to the list; enter and a second click tick the marked stack, as there is nothing to open.
+// heldTyped gives a key to the list; enter and a double click tick the marked stack, as there is nothing to open.
 func (m *Model) heldTyped(v *heldView, msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	open, handled := v.list.Update(msg)
 	if open != "" {

@@ -25,7 +25,7 @@ func (k actionKind) screen() string {
 }
 
 // helpScreens are the screen IDs of what the interface shows, the most specific first. It mirrors the branches
-// of footer, so the help opened from a screen shows the page of the keys the footer names.
+// of footer, so the help opened from a screen shows the page of the keys the screen offers.
 func (m *Model) helpScreens() []string {
 	var ids []string
 	if m.msgs.window != nil {

@@ -1,0 +1,14 @@
+◆ Qatlas Host  v1.2.3                                                                  ⠋ Run web-shop 0:42  ✗ 2 messages
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
+────────────────────────────╔═ Messages ═══════════════════════════════════════════════ × ═╗────────────────────────────
+ details • search • tick • a║ > ✗ error: cannot reach git.example.test        error  15:00 ║             actions • help 
+      STACK        CURRENT  ║     dial tcp 192.0.2.10:443: connection refused              ║        FINDINGS            
+      ──────────────────────║   ⚠ warning: the folder was not fetched       warning  15:00 ║──────────────────          
+> [ ] demo-stack   1.4.2    ║     The last successful fetch is 2 hours old.                ║        1 warning           
+  [ ] mail-relay   3.1      ║                                                              ║        none                
+  [ ] old-tool     -        ║ [ remove ]  [ remove all ]  [ close ]                        ║        none                
+  [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
+  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
+                                                                                                                        

@@ -131,6 +131,18 @@ func TestSetupFileEachPasteNeedsItsOwnConfirmationAndListsWhatStaysOpen(t *testi
 	}
 }
 
+func TestSetupFileReadTakesBackTheMessageOfTheFailedOne(t *testing.T) {
+	m, _ := setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: withAdmin(freshHost()), login: 22})
+	pasteFile(t, m, []byte("admin: ["))
+	if len(m.msgs.Inbox.Entries()) != 1 {
+		t.Fatalf("the failed reading left %v", m.msgs.Inbox.Entries())
+	}
+	pasteFile(t, m, setupFile(t, fileAdminNo, fileSSH))
+	if left := m.msgs.Inbox.Entries(); len(left) != 0 || m.modal == nil {
+		t.Fatalf("the read file left %v:\n%s", left, m.render())
+	}
+}
+
 func TestSetupFileWithoutPasswordAsksAndShowsARandomOneOnce(t *testing.T) {
 	m, f := setupModel(t, i18n.English, wideWidth, 80, 0, &fakeSetup{st: freshHost()})
 	pasteFile(t, m, setupFile(t, fileAdminNo, fileSSH))

@@ -1,0 +1,14 @@
+◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop  ✗ 2
+  ‹+5 Software Netzwerk[Deployment]Einstellungen        
+ (╔═ Meldungen ══════════════════════════════════ × ═╗  
+──║ > ✗ Fehler: cannot reach           Fehler  15:00 ║──
+ D║ >   git.example.test                             ║e 
+  ║     dial tcp 192.0.2.10:443: connection refused  ║E 
+  ║   ⚠ Warnung: the folder was not   Warnung  15:00 ║─ 
+> ║     fetched                                      ║… 
+  ║     The last successful fetch is 2 hours old.    ║  
+  ║                                                  ║  
+  ║ [ entfernen ]  [ alle entfernen ]  [ Schließen ] ║… 
+  ╚══════════════════════════════════════════════════╝  
+  [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warn… 
+                                                        

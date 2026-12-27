@@ -86,7 +86,7 @@ func commandModel(t *testing.T, lang i18n.Lang, st commandState) *Model {
 	return m
 }
 
-// rendered is the screen without the message line, which a refused key sets.
+// rendered is the screen without the toast, which a refused key sets.
 func rendered(m *Model) string {
 	m.msgs.Drop()
 	return m.render()
@@ -132,7 +132,7 @@ func TestCommandLineBuildsInBothLanguages(t *testing.T) {
 }
 
 // A command runs through the key of its action: the screen after the command is the screen after the key. Where
-// the view does not offer the action, its key changes nothing but the message line.
+// the view does not offer the action, its key changes nothing but the toast.
 func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 	saveInto(t)
 	saveDiagnoseTo(t, nil)

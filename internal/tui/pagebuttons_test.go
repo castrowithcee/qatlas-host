@@ -30,7 +30,7 @@ func TestTheFileBrowserShowsItsActionsInTheFooterAndAClickRunsThem(t *testing.T)
 	}
 }
 
-// buttonNames reads the actions of the footer of the frame in the order of their weight.
+// buttonNames reads the actions of the action bar in the order of their weight.
 func buttonNames(m *Model) []string {
 	var out []string
 	for _, a := range m.pageButtons() {
