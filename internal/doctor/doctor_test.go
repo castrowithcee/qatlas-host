@@ -40,7 +40,7 @@ func newFixture(t *testing.T) *fixture {
 	f.write(HostUnitPath, packaging.HostUnit, 0o644)
 	f.write(deploysetup.HelperSocketPath(), packaging.HelperSocketUnit, 0o644)
 	f.write(deploysetup.HelperTemplatePath(), packaging.HelperServiceUnit, 0o644)
-	for _, r := range deploysetup.StationRunners() {
+	for _, r := range append(deploysetup.StationRunners(), deploysetup.BreakInReaction()) {
 		f.write(r.SocketPath, r.SocketUnit, 0o644)
 		f.write(r.TemplatePath, r.TemplateUnit, 0o644)
 	}
@@ -164,7 +164,7 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 30 || r.HasError() {
+	if len(r.Findings) != 32 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

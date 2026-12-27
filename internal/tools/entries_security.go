@@ -4,6 +4,8 @@ func init() {
 	entries = append(entries,
 		hostCmd("security.accept", ClassChange, "Mark an open finding of security.read as known, named by its ID, for this content of the file.",
 			object([]string{"id"}, props{"id": integer()}), "host security accept"),
+		local("host.security.reaction", ClassRead, ScopeHost, "Show whether Qatlas Host answers a suspicion of a break-in after a login by itself, and for how long it then blocks the address.",
+			none, "host security reaction show"),
 		local("host.security.check", ClassRoot, ScopeHost, "Start the comparison of the installed programs with their packages now, unless a run is there already.",
 			none, "host security check"),
 		local("host.security.check-files", ClassRoot, ScopeHost, "Start the look for changed system files with AIDE now, unless a run is there already. Needs the software recipe aide.",

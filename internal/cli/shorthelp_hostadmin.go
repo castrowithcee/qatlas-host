@@ -156,6 +156,33 @@ Example:
 Example:
   qhost host security show --limit 20`,
 
+	"host security reaction": `With the automatic reaction on, Qatlas Host ends the login of a suspicion of a break-in and blocks its address for a while, at once and without asking. It is off until you switch it on.
+
+- on [--duration <time>] switches it on or changes how long an address is blocked, from 1m to 24h, at first 1h. off switches it off. Both need sudo and ask first; show needs no sudo for an administrator in the group qhost.
+- It never hits an address marked as known and answers at most 10 suspicions in an hour. Accounts and SSH keys wait for you as proposals.
+- It can lock you out too, for example after many mistyped passwords. Mark your own addresses first with sudo qhost host security known <address>.
+- The block ends by itself. sudo qhost host undo <id> lifts it before; host security show names the change.
+
+Example:
+  sudo qhost host security reaction on --duration 2h`,
+
+	"host security reaction on": `on lets Qatlas Host end the login of a suspicion and block its address without asking. It needs sudo.
+
+- --duration is how long an address is blocked: a number with the unit s, m or h, from 1m to 24h. Without it the time stays as it was set before, at first 1 hour.
+- It says what Qatlas Host then does by itself and asks; --confirm skips the question. This can lock you out too, so mark your own addresses as known first.
+- sudo qhost host undo takes the change back.
+
+Example:
+  sudo qhost host security reaction on --duration 2h`,
+
+	"host security reaction off": `off lets Qatlas Host only report a suspicion and propose what to do. It needs sudo.
+
+- Blocks that stand end at their time.
+- It asks; --confirm skips the question. sudo qhost host undo takes the change back.
+
+Example:
+  sudo qhost host security reaction off`,
+
 	"host security accept": `accept marks one finding of show as known. It needs sudo.
 
 - A number, such as 12, names a changed program file or a new program that starts by itself.

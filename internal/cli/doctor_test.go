@@ -64,7 +64,7 @@ func useHealthyHost(t *testing.T, root bool, pending ...string) {
 	write(doctor.HostUnitPath, packaging.HostUnit, 0o644)
 	write(deploysetup.HelperSocketPath(), packaging.HelperSocketUnit, 0o644)
 	write(deploysetup.HelperTemplatePath(), packaging.HelperServiceUnit, 0o644)
-	for _, r := range deploysetup.StationRunners() {
+	for _, r := range append(deploysetup.StationRunners(), deploysetup.BreakInReaction()) {
 		write(r.SocketPath, r.SocketUnit, 0o644)
 		write(r.TemplatePath, r.TemplateUnit, 0o644)
 	}

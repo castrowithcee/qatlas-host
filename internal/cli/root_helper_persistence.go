@@ -65,7 +65,7 @@ func fixedUnitFiles() map[string]string {
 		hostvault.DropInPath:             hostvault.DropInContent,
 		backuprun.CheckTimerPath:         backuprun.CheckTimer(),
 	}
-	for _, r := range deploysetup.StationRunners() {
+	for _, r := range append(deploysetup.StationRunners(), deploysetup.BreakInReaction()) {
 		out[r.TemplatePath] = string(r.TemplateUnit)
 	}
 	return out

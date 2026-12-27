@@ -9,13 +9,20 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// countermeasureRows are the rows below a suspicion, with its ID: one for each proposal that qhost made for it, in the
+// countermeasureRows are the rows below a suspicion, with its ID: one for each change that qhost made by itself, one for each proposal that qhost made for it, in the
 // order they are best applied, and one for each countermeasure it did not propose, with the reason.
 func countermeasureRows(x control.HostSuspicion) []output.Row {
 	var rows []output.Row
 	row := func(kind, detail string) {
 		rows = append(rows, output.Row{"id": x.ID, "time": x.Time.UTC().Format(time.RFC3339), "kind": kind, "user": x.User,
 			"address": x.Address, "detail": detail, "count": 0, "known": false})
+	}
+	for _, r := range x.Reactions {
+		detail := "done by itself: " + strings.Join(append([]string{r.Action}, r.Args...), " ")
+		if !r.Until.IsZero() {
+			detail += ", until " + r.Until.UTC().Format(time.RFC3339) + "; sudo qhost host undo " + r.JournalID + " lifts the block"
+		}
+		row("reaction", detail)
 	}
 	for _, p := range x.Proposals {
 		detail := "proposal " + p.ID + ", " + p.State + ": " + strings.Join(append([]string{p.Action}, p.Args...), " ")

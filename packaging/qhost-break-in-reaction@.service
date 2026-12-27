@@ -1,0 +1,46 @@
+[Unit]
+Description=qhost reaction to a suspicion of a break-in, one login for one connection
+
+[Service]
+ExecStart=/usr/local/bin/qhost break-in-reaction
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# Above the time the program gives a run.
+RuntimeMaxSec=6min
+# The host service keeps the known addresses in the folder of its channel, which is open to its group. So root needs no
+# capability to read them.
+SupplementaryGroups=qhost
+# nft reads the table of the block only with this capability. Everything else belongs to root or goes through a socket.
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+# The journal of the host changes and which logins were answered.
+StateDirectory=qhost-host/journal qhost-host/break-in-reactions
+StateDirectoryMode=0700
+# The jail of the block in fail2ban, and the database that cscli opens for writing also to read the bouncers.
+ReadWritePaths=-/etc/fail2ban
+ReadWritePaths=-/var/lib/crowdsec/data
+UMask=0077
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+# cscli speaks to CrowdSec on this host, and the firewall and the addresses are read from the kernel. No PrivateNetwork,
+# which has a firewall of its own; nothing but this host can be reached.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=localhost
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM

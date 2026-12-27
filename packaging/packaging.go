@@ -74,3 +74,12 @@ var StationRunnerNetSocketUnit []byte
 
 //go:embed qhost-station-runner-net@.service
 var StationRunnerNetServiceUnit []byte
+
+// BreakInReactionSocketUnit is the socket unit of the reaction to a suspicion of a break-in, BreakInReactionServiceUnit the
+// template unit it starts for each connection. The program writes both, as those of the root helper.
+//
+//go:embed qhost-break-in-reaction.socket
+var BreakInReactionSocketUnit []byte
+
+//go:embed qhost-break-in-reaction@.service
+var BreakInReactionServiceUnit []byte

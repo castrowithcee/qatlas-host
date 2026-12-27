@@ -3,6 +3,7 @@ package roothelper
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"regexp"
 	"strconv"
 	"strings"
@@ -51,25 +52,49 @@ func (h *Helper) authEvents(ctx context.Context, raw json.RawMessage) (any, erro
 		return nil, errInvalid
 	}
 	res := AuthEvents{Events: []AuthEvent{}}
+	var err error
+	res.Events, err = h.logins(ctx, since, func(AuthEvent) bool { return true }, func() bool {
+		res.Truncated = true
+		return false
+	})
+	if err != nil {
+		return nil, err
+	}
+	return res, nil
+}
+
+// Logins reads the logins since a time that keep takes, with the session of each successful one, for a part of qhost that
+// runs as root itself and judges a login like the watch does. keep sees every login; more than maxEvents taken is an error.
+func (h *Helper) Logins(ctx context.Context, since time.Time, keep func(AuthEvent) bool) ([]AuthEvent, error) {
+	full := false
+	events, err := h.logins(ctx, since, keep, func() bool { full = true; return false })
+	if err == nil && full {
+		err = errors.New("too many logins match")
+	}
+	return events, err
+}
+
+// logins collects what keep takes. full is asked for each one beyond maxEvents and ends the read with false.
+func (h *Helper) logins(ctx context.Context, since time.Time, keep func(AuthEvent) bool, full func() bool) ([]AuthEvent, error) {
+	events := []AuthEvent{}
 	isRoot := h.rootCheck()
 	var pids []int // of the sshd process that wrote each event
 	err := h.Journal(ctx, since, func(line []byte) bool {
 		ev, pid, ok := parseAuthEntry(line, isRoot)
-		if !ok {
+		if !ok || !keep(ev) {
 			return true
 		}
-		if len(res.Events) == maxEvents {
-			res.Truncated = true
-			return false
+		if len(events) == maxEvents {
+			return full()
 		}
-		res.Events, pids = append(res.Events, ev), append(pids, pid)
+		events, pids = append(events, ev), append(pids, pid)
 		return true
 	})
 	if err != nil {
 		return nil, err
 	}
-	h.addSessions(ctx, res.Events, pids)
-	return res, nil
+	h.addSessions(ctx, events, pids)
+	return events, nil
 }
 
 // rootCheck reports whether a user name belongs to root or another account with UID 0, by passwd.

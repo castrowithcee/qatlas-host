@@ -4,7 +4,6 @@ import (
 	"cmp"
 	"context"
 	"errors"
-	"net/netip"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -17,6 +16,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/breakin"
+	"github.com/castrowithcee/qatlas-host/internal/host/breakinrun"
 	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
@@ -45,12 +46,15 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{},
 		WaysIn: s.helper.Admins, Sessions: func(ctx context.Context) ([]loginsession.Session, error) {
 			return loginsession.List(ctx, loginsession.System)
-		}}
+		}, Reaction: readReaction, React: breakinrun.Client{}.React}
 	if cfg.security != nil {
 		hooks = *cfg.security
 	}
-	w := &securityWatch{store: store, hooks: hooks, now: now, log: s.log, proposals: s.proposals, recordOwn: func(action string, start time.Time) {
+	w := &securityWatch{store: store, knownPath: filepath.Join(cfg.Endpoint.Dir, breakinrun.KnownFile), hooks: hooks, now: now, log: s.log, proposals: s.proposals, recordOwn: func(action string, start time.Time) {
 		s.record(auditlog.Fields{ClientUID: uint32(os.Getuid()), Action: action}, start, "")
+	}, recordChange: func(f auditlog.Fields, start time.Time, code string) {
+		f.ClientUID = uint32(os.Getuid())
+		s.record(f, start, code)
 	}}
 	a := &securityAssessor{store: store, hooks: hooks, now: now, log: s.log, warned: map[string]bool{}}
 	if s.notify != nil {
@@ -152,6 +156,7 @@ func (s *server) securityRead(c *call) (any, error) {
 	}
 	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list)), ProgramCheck: s.security.programCheck()}
 	res.FileCheck, res.FileGroups = s.security.fileCheck()
+	res.Reaction = s.security.reactionSetting()
 	for _, x := range programs {
 		res.Programs = append(res.Programs, control.HostProgramFinding{ID: x.ID, Time: x.Time, Path: maskText(x.Path),
 			Package: maskText(x.Target), Gone: x.Gone})
@@ -179,9 +184,14 @@ func (s *server) suspicions(open []securitystore.Suspicion) (out []control.HostS
 	if err != nil {
 		return nil, err
 	}
+	reacted, err := s.security.reactions(context.Background())
+	if err != nil {
+		s.log.Error("the reactions cannot be read", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
 	for _, x := range open {
 		out = append(out, control.HostSuspicion{ID: x.ID, Time: x.Time, User: maskText(x.User), Address: maskText(x.Address), Failures: x.Failures,
-			BannedBy: maskText(x.BannedBy), Reason: maskText(x.Reason()), Proposals: made[x.ID], Gaps: gaps[x.ID]})
+			BannedBy: maskText(x.BannedBy), Reason: maskText(x.Reason()), Proposals: made[x.ID], Gaps: gaps[x.ID], Reactions: reacted[x.ID]})
 	}
 	return out, nil
 }
@@ -193,7 +203,7 @@ func (s *server) securityKnown(c *call) (any, error) {
 	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
-	key, ok := originKey(a.Address)
+	key, ok := breakin.OriginKey(a.Address)
 	if !ok {
 		return nil, control.NewError(control.CodeInvalid, "the address is not an IP address")
 	}
@@ -205,6 +215,7 @@ func (s *server) securityKnown(c *call) (any, error) {
 		s.log.Error("the origin cannot be marked as known", "error", err)
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
+	s.security.shareKnown(context.Background())
 	return control.HostSecurityKnownResult{Address: key, Changed: changed}, nil
 }
 
@@ -250,16 +261,6 @@ func (s *server) securityAccept(c *call) (any, error) {
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
 	return control.HostSecurityAcceptResult{ID: a.ID}, nil
-}
-
-// originKey is the form an address is stored in, so that the spellings of one IPv6 address are one origin. An
-// address that is no IP address, which sshd does not print, is not an origin.
-func originKey(from string) (string, bool) {
-	addr, err := netip.ParseAddr(from)
-	if err != nil {
-		return "", false
-	}
-	return addr.Unmap().String(), true
 }
 
 // storageInfo is the entry of the store in the storage overview.

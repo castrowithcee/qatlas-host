@@ -56,6 +56,24 @@ type HostSuspicion struct {
 	// Proposals are the countermeasures that qhost proposed, in the order they are best applied, Gaps those it did not.
 	Proposals []HostCountermeasure    `json:"proposals,omitempty"`
 	Gaps      []HostCountermeasureGap `json:"gaps,omitempty"`
+	// Reactions are the countermeasures that qhost took by itself.
+	Reactions []HostReaction `json:"reactions,omitempty"`
+}
+
+// HostReaction is a change that the automatic reaction made: JournalID is its entry in the journal of the host changes,
+// which undoes a block, and Until the end of a block.
+type HostReaction struct {
+	Action    string    `json:"action"`
+	Args      []string  `json:"args,omitempty"`
+	JournalID string    `json:"journal_id,omitempty"`
+	Until     time.Time `json:"until,omitzero"`
+}
+
+// HostReactionSetting says whether qhost answers a suspicion after a login by itself, and for how long it then blocks the
+// address.
+type HostReactionSetting struct {
+	On           bool  `json:"on"`
+	BlockSeconds int64 `json:"block_seconds"`
 }
 
 // HostTraceFinding is one open finding: a new way a program runs again by itself or with the rights of root that
@@ -161,6 +179,8 @@ type HostSecurityResult struct {
 
 	FileGroups []HostFileGroup `json:"file_groups,omitempty"`
 	FileCheck  *HostFileCheck  `json:"file_check,omitempty"`
+	// Reaction is the switch of the automatic reaction, nil while it cannot be read.
+	Reaction *HostReactionSetting `json:"reaction,omitempty"`
 }
 
 // HostSecurityClearArgs are the arguments of HostSecurityClearCommand: the ID of an open suspicion and why it is

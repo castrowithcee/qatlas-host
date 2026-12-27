@@ -196,7 +196,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out := append(append(append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...), backupUnits()...), programCheckPaths()...)
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir)
-	out = append(append(out, stationRunnerUnits()...), stationPermissions, deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
+	out = append(append(append(out, socketRunnerUnits()...), rootSettings...), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
 		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir, deploysetup.ProxySocketTmpfilesConf, traefikfilter.Dir,
 		control.StationShell)
 	for _, a := range control.StationAccounts() {
@@ -335,7 +335,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		command("systemctl", "stop", "qhost-heavy-turn@*.service")
 		reload = true
 	}
-	for _, name := range append(stationSockets(units), deploysetup.HelperSocket, hookService, deployService, hostService) {
+	for _, name := range append(runnerSockets(units), deploysetup.HelperSocket, hookService, deployService, hostService) {
 		ok, err := exists(units[name])
 		if err != nil {
 			return Plan{}, err
@@ -348,7 +348,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planOrders(&plan, exists, file); err != nil {
 		return Plan{}, err
 	}
-	for _, p := range append(stationRunnerUnits(), hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()) {
+	for _, p := range append(socketRunnerUnits(), hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()) {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}

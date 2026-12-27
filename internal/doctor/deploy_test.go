@@ -67,7 +67,7 @@ func TestHealthyDeployService(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 44 {
+	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 46 {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

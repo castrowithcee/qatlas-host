@@ -157,9 +157,24 @@ func reasonCutHosts() map[string]func(t *testing.T) cutHost {
 				{Port: 443, Protocol: "tcp", Reason: "stays"}, {Port: 8443, Protocol: "tcp", Reason: "goes"}})), 0o640)
 			return voluntary(r, w.root, ActionFirewallReasonRemove, "", "8443", "tcp")
 		},
+	}
+}
+
+func securityCutHosts() map[string]func(t *testing.T) cutHost {
+	return map[string]func(t *testing.T) cutHost{
 		"security.accept": func(t *testing.T) cutHost {
 			w, r := newSecurityFixture(t)
 			return voluntary(r, w.root, ActionSecurityAccept, "", "ssh.password", "VPN only")
+		},
+		"security.reaction": func(t *testing.T) cutHost {
+			w, r := newSecurityFixture(t)
+			return voluntary(r, w.root, ActionSecurityReaction, "", "on")
+		},
+		"security.reaction, longer": func(t *testing.T) cutHost {
+			w, r := newSecurityFixture(t)
+			res, err := r.Apply(t.Context(), ActionSecurityReaction, []string{"on"}, nil)
+			applied(t, res, err)
+			return voluntary(r, w.root, ActionSecurityReaction, "", "on", "24h")
 		},
 		"security.unaccept": func(t *testing.T) cutHost {
 			w, r := newSecurityFixture(t)

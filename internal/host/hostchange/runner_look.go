@@ -100,7 +100,7 @@ func (r *Runner) begin(ctx context.Context, j *job) (context.Context, Entry, fun
 	}
 	return ctx, Entry{
 		ID: id, Time: now, Action: j.action, Args: j.args, Sentence: j.plan.Sentence,
-		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID, Station: r.Station,
+		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID, Station: r.Station, Automatic: r.Automatic,
 		Reversible: j.reversible && j.undoOf == "", NotReversible: j.plan.NotReversible, Previous: prev,
 		Check: CheckNone, UndoOf: j.undoOf,
 	}, scrubber(j.plan.Commands, j.plan.Redact, j.secret), nil

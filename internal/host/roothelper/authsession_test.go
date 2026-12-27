@@ -84,3 +84,24 @@ func TestTheJournalIsAskedForTheProcessOfALogin(t *testing.T) {
 		t.Fatalf("%v %v", journalArgs(testNow), kernelJournalArgs(testNow))
 	}
 }
+
+// Logins is for the parts of qhost that run as root themselves: it sees every login and gives those taken their session.
+func TestLoginsKeepsTheTakenOnesWithTheirSession(t *testing.T) {
+	f := newFixture(t)
+	at := testNow.Add(-time.Minute)
+	for i := range maxEvents + 1 {
+		f.lines = append(f.lines, authLine(at.Add(-time.Hour), 600+i, "Failed password for demo-admin from 192.0.2.10 port 50000 ssh2"))
+	}
+	f.lines = append(f.lines, authLine(at, 700, "Accepted password for demo-admin from 192.0.2.10 port 50000 ssh2"))
+	f.helper.Sessions = func(context.Context) ([]loginsession.Session, error) {
+		return []loginsession.Session{{ID: "42", User: "demo-admin", Start: at.Add(time.Second), Leader: 700, Class: "user"}}, nil
+	}
+	seen := 0
+	got, err := f.helper.Logins(t.Context(), at.Add(-24*time.Hour), func(e AuthEvent) bool { seen++; return e.Success })
+	if err != nil || seen != maxEvents+2 || len(got) != 1 || got[0].Session != "42" {
+		t.Fatalf("saw %d, took %+v, %v", seen, got, err)
+	}
+	if _, err := f.helper.Logins(t.Context(), at.Add(-24*time.Hour), func(AuthEvent) bool { return true }); err == nil {
+		t.Error("a list that ends early is no error")
+	}
+}

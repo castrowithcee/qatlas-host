@@ -24,6 +24,9 @@ type LoginHost struct {
 	PID  int
 	// Sessions lists the sessions of systemd-logind.
 	Sessions func(ctx context.Context) ([]loginsession.Session, error)
+	// Nobody says that no person is behind the change, because a unit of the system runs it by itself. Then no login is an
+	// own one; otherwise every login could be.
+	Nobody bool
 }
 
 // DefaultLoginHost finds the login of this process.
@@ -50,6 +53,9 @@ func (o ownLogin) has(id string) bool {
 
 // own finds the own login among the sessions.
 func (h LoginHost) own(ctx context.Context, sessions []loginsession.Session) ownLogin {
+	if h.Nobody {
+		return ownLogin{}
+	}
 	above := h.above()
 	from, fromErr := LoginAddr(h.Proc, h.PID)
 	// The process that opened the session of a login is above everything that runs in the login. A session that is closing
@@ -136,6 +142,9 @@ func (h LoginHost) clientAddr(pid int) (netip.Addr, bool) {
 
 // refuseOwnAddress refuses a block of the address when the own login of the person came from it or may have.
 func (h LoginHost) refuseOwnAddress(ctx context.Context, addr netip.Addr) error {
+	if h.Nobody {
+		return nil
+	}
 	sessions, err := h.Sessions(ctx)
 	if err != nil {
 		// Without logind only a login over SSH that this process runs in is certain.

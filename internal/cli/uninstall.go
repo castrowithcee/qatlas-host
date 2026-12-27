@@ -45,11 +45,13 @@ func manpageNames(root *cobra.Command) []string {
 }
 
 // uninstallSocketsHelp is what the help of uninstall says about the socket units and the permissions of the stations.
-var uninstallSocketsHelp = "The sockets of the station runners and of the root helper are stopped and disabled first, and their units\n" +
+var uninstallSocketsHelp = "The sockets of the station runners, of the reaction to a suspicion of a break-in and of the root helper are stopped and disabled first, and their units\n" +
 	"qhost-station-runner.socket, " + ownunits.Template(ownunits.StationRunner) + ",\n" +
-	"qhost-station-runner-net.socket, " + ownunits.Template(ownunits.StationRunnerNet) + ", qhost-helper.socket and qhost-helper@.service\n" +
+	"qhost-station-runner-net.socket, " + ownunits.Template(ownunits.StationRunnerNet) + ",\n" +
+	"qhost-break-in-reaction.socket, " + ownunits.Template(ownunits.BreakInReaction) + ", qhost-helper.socket and qhost-helper@.service\n" +
 	"are deleted with the others. What the control stations may run without an approval,\n" +
-	"/etc/qhost/station-permissions.json, is deleted with their accounts, also without --purge.\n"
+	"/etc/qhost/station-permissions.json, and the setting of the automatic reaction, /etc/qhost/break-in-reaction.json,\n" +
+	"are deleted too, also without --purge.\n"
 
 func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 	var purge bool

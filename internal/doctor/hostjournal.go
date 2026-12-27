@@ -12,13 +12,15 @@ import (
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/breakinrun"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
 )
 
 const (
 	areaHostChanges = "host changes"
-	// journalParent holds the journal, the log of the transitions and the used orders of the control stations.
+	// journalParent holds the journal, the log of the transitions, the used orders of the control stations and
+	// the answered suspicions.
 	journalParent = "/var/lib/qhost-host"
 )
 
@@ -43,7 +45,7 @@ func (e Env) journalSpecs() []syscheck.PathSpec {
 		return nil
 	}
 	specs = append(specs, syscheck.PathSpec{ID: "parent", Path: journalParent, Dir: true, Owner: "root", Mode: info.Mode() &^ 0o022})
-	for _, d := range []string{"journal", "transitions", path.Base(stationrun.DefaultDir)} {
+	for _, d := range []string{"journal", "transitions", path.Base(stationrun.DefaultDir), path.Base(breakinrun.DefaultDir)} {
 		p := path.Join(journalParent, d)
 		if _, err := os.Lstat(filepath.Join(e.Root, p)); err == nil {
 			specs = append(specs, syscheck.PathSpec{ID: d, Path: p, Dir: true, Owner: "root", Mode: fs.ModeDir | 0o700})

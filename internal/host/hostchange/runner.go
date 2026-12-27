@@ -58,7 +58,9 @@ type Runner struct {
 	SudoUID int
 	// Station is the id of the control station whose signed order this run carries out; empty for a run by hand.
 	Station string
-	Record  Recorder
+	// Automatic marks the changes of this run as made by qhost itself, see Entry.Automatic.
+	Automatic bool
+	Record    Recorder
 	// RevertAfter is the deadline the admin chose for this change; zero keeps the one of the plan.
 	RevertAfter time.Duration
 	// OrderRevert sets up the order that takes back the change of a journal id at the given time, or moves the one that is
