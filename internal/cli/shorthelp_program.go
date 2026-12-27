@@ -62,6 +62,7 @@ Examples:
 - Stack folders, their data and the containers are never touched, and containers keep running. If a deletion would reach a bound stack folder, nothing is changed.
 - Deploy service instances for rootless engines and the webhook receiver are removed too; users, homes and rootless engines stay.
 - It needs root and first shows what it will do, then asks; --confirm with --yes skips the question. A stopped removal continues when run again.
+- A qhost installed for one user needs no root: 'qhost uninstall' keeps the vault of your own control station unless --delete-vault is given.
 
 Example:
   sudo qhost uninstall`,
@@ -73,6 +74,7 @@ Example:
 - The new program then runs the transitions of its release; if one fails they are taken back and the previous program is put back. 'sudo qhost doctor' names the cause.
 - It needs root and first shows what it would replace, then asks; --confirm with --yes skips the question. The service restarts afterwards.
 - To update the image versions of stacks use 'qhost stack update'.
+- A qhost installed for one user updates with 'qhost update', without root and without a service.
 
 Example:
   sudo qhost update`,

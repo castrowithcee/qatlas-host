@@ -73,7 +73,9 @@ func TestEveryCommandWithConfirmOfTheProgramForMacOSAsksAtATerminal(t *testing.T
 		t.Fatal(err)
 	}
 	cases := confirmCases(t)
-	if paths, known := asktest.Paths(root), slices.Sorted(maps.Keys(cases)); !slices.Equal(paths, known) {
+	// internal/userinstall tests the commands that both programs take from it.
+	paths := slices.DeleteFunc(asktest.Paths(root), func(path string) bool { return path == "update" || path == "uninstall" })
+	if known := slices.Sorted(maps.Keys(cases)); !slices.Equal(paths, known) {
 		t.Fatalf("give every command with --confirm a command line in confirmCases\ncommands %q\nknown    %q", paths, known)
 	}
 	for path, c := range cases {
