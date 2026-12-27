@@ -51,7 +51,7 @@ func readSwitch(m *Model, h *fakeHostProposals) {
 func TestGoldenSettingsFreeSwitchOff(t *testing.T) {
 	goldenSystem(t, "settings.free.off", func(t *testing.T, m *Model) {
 		readSwitch(m, demoFreeProposals(t, false))
-		send(m, "go:settings")
+		toHostPage(m)
 		toGeneralField(t, m, fieldFreeCmds)
 	})
 }
@@ -59,7 +59,7 @@ func TestGoldenSettingsFreeSwitchOff(t *testing.T) {
 func TestGoldenSettingsFreeSwitchOn(t *testing.T) {
 	goldenSystem(t, "settings.free.on", func(t *testing.T, m *Model) {
 		readSwitch(m, demoFreeProposals(t, true))
-		send(m, "go:settings")
+		toHostPage(m)
 		toGeneralField(t, m, fieldFreeCmds)
 	})
 }
@@ -184,7 +184,7 @@ func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 		t.Fatalf("the view of the proposal offers a yes while the switch is off:\n%s", m.render())
 	}
 	screen := flat(m.render())
-	if !strings.Contains(screen, "unchecked, no computed effect, no undo") || !strings.Contains(screen, "Settings > General") {
+	if !strings.Contains(screen, "unchecked, no computed effect, no undo") || !strings.Contains(screen, "Settings > Host") {
 		t.Fatalf("the view lacks the notice or the name of the switch:\n%s", screen)
 	}
 	send(m, "y")
@@ -254,19 +254,11 @@ func TestFreeProposalIsMarkedInTheListInTheWarningTone(t *testing.T) {
 	}
 }
 
-func TestFreeSwitchIsAFieldOfGeneralOnlyOnceItWasRead(t *testing.T) {
-	m, _ := systemModel(t, i18n.English, wideWidth, 40)
-	send(m, "go:settings")
-	if strings.Contains(m.render(), "Free proposals") {
-		t.Fatalf("the switch shows without having been read:\n%s", m.render())
-	}
-}
-
 func TestFreeSwitchOnAsksWithTheConsequenceAndRunsEnableOverSudo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, false))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "go:settings")
+	toHostPage(m)
 	toGeneralField(t, m, fieldFreeCmds)
 	contains(t, m, "Free proposals", "does not check and cannot undo")
 	f.report = `{"enabled":true}`
@@ -294,7 +286,7 @@ func TestFreeSwitchOffRunsDisableOverSudo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, true))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "go:settings")
+	toHostPage(m)
 	toGeneralField(t, m, fieldFreeCmds)
 	f.report = `{"enabled":false}`
 	send(m, "pick:next", "ctrl+s", "y")
@@ -311,7 +303,8 @@ func TestFreeSwitchUnchangedAsksNothing(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, true))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "go:settings", "down", "ctrl+s")
+	toHostPage(m)
+	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving without a change of the switch asked or ran something: %v", f.reqs)
 	}

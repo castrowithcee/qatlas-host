@@ -41,7 +41,6 @@ const (
 	textKeyPrevPage            kittui.TextID = "key.prevpage"
 	textKeyNextPage            kittui.TextID = "key.nextpage"
 	textPageGeneral            kittui.TextID = "page.general"
-	textGeneralSaved           kittui.TextID = "general.saved"
 	textGeneralSavedStart      kittui.TextID = "general.saved.start"
 	textGeneralCannotSave      kittui.TextID = "general.cannotsave"
 	textGeneralSaveFailed      kittui.TextID = "general.savefailed"
@@ -351,8 +350,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textKeyPrevPage:        "previous page",
 		textKeyNextPage:        "next page",
 		textPageGeneral:        "General",
-		textGeneralSaved:       "The settings are saved.",
-		textGeneralSavedStart:  "The settings are saved. The start view applies from the next start.",
+		textGeneralSavedStart:  "The start view applies from the next start.",
 		textGeneralCannotSave:  "The settings cannot be saved here: this device has no place for them.",
 		textGeneralSaveFailed:  "The settings could not be saved: %s",
 		textCredsEmpty:         "No credentials stored, so registries and GitHub are queried without login. {new} adds one.",
@@ -658,8 +656,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textKeyPrevPage:        "vorherige Seite",
 		textKeyNextPage:        "nächste Seite",
 		textPageGeneral:        "Allgemein",
-		textGeneralSaved:       "Die Einstellungen sind gespeichert.",
-		textGeneralSavedStart:  "Die Einstellungen sind gespeichert. Die Startansicht gilt ab dem nächsten Start.",
+		textGeneralSavedStart:  "Die Startansicht gilt ab dem nächsten Start.",
 		textGeneralCannotSave:  "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür.",
 		textGeneralSaveFailed:  "Die Einstellungen konnten nicht gespeichert werden: %s",
 		textCredsEmpty:         "Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung abgefragt. {new} legt eine an.",

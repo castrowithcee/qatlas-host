@@ -145,7 +145,7 @@ func watchDialogCases() []screenCase {
 			}
 			m.beforeInstall(func() tea.Cmd { return nil }, nil)
 		}},
-		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toGeneral, keys("pick:next", "ctrl+c"))...)},
+		{id: "title:title.quit", window: true, backend: settingsBackend, open: dialog(seq(toSecretForm, typed("SERVICE_TOKEN"), keys("esc", "ctrl+c"))...)},
 	}
 }
 
