@@ -92,7 +92,7 @@ func newServiceList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColService}, {Title: textColState, Tone: tone}, {Title: textColBoot},
 		{Title: textColDesc, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textSvcEmpty}, keys, text)

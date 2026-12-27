@@ -334,7 +334,7 @@ func newModel(c config) (*Model, error) {
 
 // The three lists are built with the translator, so a change of language builds them again.
 func (m *Model) newStackList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: stackColumns(text, m.tones), Keys: stackListKeys(), Ticks: true,
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: stackColumns(text, m.tones), Keys: stackListKeys(), Ticks: true,
 		Search: kittui.SearchByKey, Empty: textStacksEmpty}, m.keys.Page(onStacks), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -343,7 +343,7 @@ func (m *Model) newStackList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) newRunsList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: runColumns(text, m.runTones), Keys: listKeys(),
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: runColumns(text, m.runTones), Keys: listKeys(),
 		Search: kittui.SearchByKey, Empty: textRunsEmpty}, m.keys.Page(onRuns), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -352,7 +352,7 @@ func (m *Model) newRunsList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: containerColumns(text, m.ctTones), Keys: listKeys(),
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: containerColumns(text, m.ctTones), Keys: listKeys(),
 		Search: kittui.SearchByKey, Empty: textCtEmpty}, m.keys.Page(onContainers), text)
 	if err == nil {
 		l.SetFocused(true)

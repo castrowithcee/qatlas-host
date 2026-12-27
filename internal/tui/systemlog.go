@@ -89,7 +89,7 @@ func newHostLogList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColUser}, {Title: textColAction}, {Title: textColResult, Tone: tone},
 		{Title: textColChange, Flex: true, Optional: true}, {Title: textColCaller, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogEmpty}, keys, text)

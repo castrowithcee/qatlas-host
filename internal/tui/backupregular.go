@@ -123,7 +123,7 @@ func (m *Model) backupSnapshotList() *kittui.List {
 	if hosts {
 		columns = slices.Insert(columns, 1, kittui.Column{Title: textColBkrHost})
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: columns, Keys: listKeys(), Search: kittui.SearchNone, Empty: textBkrSnapEmpty}, m.keys, m.text)
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: columns, Keys: listKeys(), Search: kittui.SearchNone, Empty: textBkrSnapEmpty}, m.keys, m.text)
 	if err != nil {
 		m.fail(err.Error())
 		return nil

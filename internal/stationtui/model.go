@@ -347,6 +347,8 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 	}
 	res := m.mouse.Handle(msg)
 	switch {
+	case res.Menu:
+		return m.openContextMenu(res)
 	case m.unfoldedClick(res):
 		act, _ := m.general.Click(res)
 		return m.generalAnswer(act)

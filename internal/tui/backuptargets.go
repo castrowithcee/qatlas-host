@@ -104,7 +104,7 @@ func (m *Model) backupList() *kittui.List {
 	if b.list != nil && b.lang == m.lang {
 		return b.list
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColBkKind},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColBkKind},
 		{Title: textColBkTool}, {Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}, {Title: textColBkKept, Optional: true}}, Keys: listKeys(), Search: kittui.SearchNone,
 		Empty: textBkEmpty}, m.keys, m.text)
 	if err != nil {

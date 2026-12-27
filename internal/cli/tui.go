@@ -135,7 +135,7 @@ func newTUICommand() *cobra.Command {
 			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +
 			"The actions of a page stand in the action bar at the top; its buttons name no key, and k opens the overview of\n" +
 			"actions with their keys. The mouse works too: click a tab, an action or a button, or a row, and turn the wheel\n" +
-			"to scroll. A click does what the key does, so every action still asks first. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
+			"to scroll. One click opens an Overview entry; a right click, alt+click or long press opens a list entry's menu. A click does what the key does, so every action still asks first. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
 			"A small icon stands before the product name and before each area on the tab line. Settings > General\n" +
 			"chooses them under Icons: unicode (the default), nerdfont (needs a Nerd Font patched terminal font) or\n" +
 			"none. A terminal without Unicode shows no icons.\n\n" +
@@ -151,7 +151,7 @@ func newTUICommand() *cobra.Command {
 			"(O; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, O opens the findings of the doctor on the deploy service instead.\n" +
 			"The command :doctor opens the findings of every check of qhost doctor on every page; the repair action in the bar at the top repairs the marked finding after a question with its plan, through sudo qhost doctor without root, and R checks again. The service log in Host names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
-			"the defaults. Change them in Settings > General (theme, start area, language, icons and mouse)\n" +
+			"the defaults. Change them in Settings > General (theme, start area, language, icons, mouse and right click)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error { return openInterface(c) },

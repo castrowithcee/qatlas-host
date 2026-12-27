@@ -149,10 +149,8 @@ func newScreenModel(t *testing.T, env tuitest.Env, b *fakeBackend) *Model {
 	return m
 }
 
-// open is the program on the screen of c, as tuitest.Screen.Open wants it.
-func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
-	// Check hands out the *testing.T of the subtest, which the test helpers of this package ask for.
-	tt := t.(*testing.T)
+// openModel is a model led to the screen of c and drawn.
+func (c screenCase) openModel(tt *testing.T, env tuitest.Env) *Model {
 	tt.Helper()
 	backend := c.backend
 	if backend == nil {
@@ -173,6 +171,15 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 	if !slices.Contains(m.helpScreens(), c.id) {
 		tt.Fatalf("%s: the model shows %v, not this screen", env, m.helpScreens())
 	}
+	return m
+}
+
+// open is the program on the screen of c, as tuitest.Screen.Open wants it.
+func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
+	// Check hands out the *testing.T of the subtest, which the test helpers of this package ask for.
+	tt := t.(*testing.T)
+	tt.Helper()
+	m := c.openModel(tt, env)
 	return tuitest.Start(t, screenModel{m}, env, tuitest.Options{
 		Mouse:    func(m tea.Model) *kittui.MouseMap { return m.(*Model).mouseMap },
 		Keys:     func(m tea.Model) *kittui.Keymap { return m.(*Model).pageKeys() },

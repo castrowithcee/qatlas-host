@@ -161,7 +161,7 @@ func (m *Model) submitSecret(f *settingsForm, key, value string) tea.Cmd {
 
 func (m *Model) newPicker(kind pickKind, stack string, title kittui.TextID, columns []kittui.Column, empty kittui.TextID,
 	items []kittui.ListItem) *picker {
-	list, err := kittui.NewList(kittui.ListSpec{Columns: columns, Keys: listKeys(), Search: kittui.SearchByKey, Empty: empty},
+	list, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: columns, Keys: listKeys(), Search: kittui.SearchByKey, Empty: empty},
 		m.pageKeys(), m.text)
 	if err == nil {
 		err = list.SetItems(items)

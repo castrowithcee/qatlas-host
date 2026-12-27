@@ -20,7 +20,7 @@ func (m *Model) guideList() *kittui.List {
 	if g.list != nil && g.lang == m.lang {
 		return g.list
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColGdStep}, {Title: textColGdState}, {Title: textColGdNote, Flex: true}},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColGdStep}, {Title: textColGdState}, {Title: textColGdNote, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textGdReading}, m.keys, m.text)
 	if err != nil {
 		m.fail(err.Error())

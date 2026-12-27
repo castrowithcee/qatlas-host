@@ -13,6 +13,7 @@ import (
 // setMouse replaces the map with the targets of the frame just drawn. The map is off while a key is captured and while
 // the preference is off; a nil map acts on nothing.
 func (m *Model) setMouse(targets []kittui.Target) {
+	m.clicks.NoRightClick = !m.prefs.RightClick
 	m.mouseMap = kittui.NewMouseMap(targets, m.mouseOn && m.input() != kittui.InputKeyCapture, &m.clicks)
 }
 
@@ -328,6 +329,9 @@ func (m *Model) press(msg tea.KeyPressMsg) tea.Cmd {
 
 func (m *Model) pressed(msg tea.KeyPressMsg) tea.Cmd {
 	m.yesPressed = m.keys.Is(msg, actYes, kittui.InputNavigation)
+	if cmd, taken := m.menuKey(msg); taken {
+		return cmd
+	}
 	if m.navOpen() {
 		return m.navKeyOpen(msg)
 	}

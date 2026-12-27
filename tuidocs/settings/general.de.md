@@ -1,17 +1,17 @@
 ---
 title: Allgemein
-keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Theme, Design, Sprache, Maus, Symbole, Editor, Navigation, sudo, Passwort]
+keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Theme, Design, Sprache, Maus, Rechtsklick, Kontextmenü, Symbole, Editor, Navigation, sudo, Passwort]
 ---
 # Allgemein
 
-Dieser Reiter ist ein Formular mit den Voreinstellungen dieses Geräts in den Abschnitten Darstellung (Theme, Sprache, Symbole, Auslastungszeile, Fußzeile), Start und Bedienung (Startansicht, Navigation, Maus, Editor) und Updates und sudo (Prüfung auf Updates, sudo vergessen nach). Bis auf sudo vergessen nach sind diese Felder in jedem Qatlas-Werkzeug gleich. Was für den ganzen Host gilt, steht unter Einstellungen > Host.
+Dieser Reiter ist ein Formular mit den Voreinstellungen dieses Geräts in den Abschnitten Darstellung (Theme, Sprache, Symbole, Auslastungszeile, Fußzeile), Start und Bedienung (Startansicht, Navigation, Maus, Rechtsklick, Editor) und Updates und sudo (Prüfung auf Updates, sudo vergessen nach). Bis auf sudo vergessen nach sind diese Felder in jedem Qatlas-Werkzeug gleich. Was für den ganzen Host gilt, steht unter Einstellungen > Host.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {enter} öffnet die Liste eines Felds mit Auswahl, darin markieren {up} und {down} einen Wert und {enter} übernimmt ihn. Textfelder nehmen Eingaben.
 - Eine Auswahl gilt und speichert sofort, ein Text, sobald {enter} ihn übernimmt oder du das Feld verlässt. Es gibt nichts zu speichern. Die Startansicht gilt ab dem nächsten Start.
 - {back} führt ohne Rückfrage zur Reiterzeile zurück.
 
-Bei eingeschalteter Maus markierst du Text wie im Terminal mit gedrückter Umschalttaste.
+Bei eingeschalteter Maus markierst du Text wie im Terminal mit gedrückter Umschalttaste. Mit Rechtsklick öffnet die rechte Taste das Kontextmenü eines Eintrags. Ausgeschaltet öffnen es ein Klick mit Alt und ein langes Drücken weiter. Bei ausgeschalteter Maus wirkt keines davon.
 
 Auslastungszeile zeigt oder blendet die Zeile unter dem Kopf mit CPU, RAM, Swap, der vollsten Platte, GPU und Netzwerk aus, alle zwei Sekunden gemessen, und misst nichts, solange sie aus ist. Werte ab 80 % sind als Warnung markiert, ab 95 % als Fehler. Fußzeile legt fest, wie viele Zeilen der Text unten im Bild belegen darf, etwa die Position in einer langen Ansicht: bis zu zwei (Vorgabe) oder eine. Die Aktionen einer Seite stehen nicht dort, sondern in der Leiste oben, und was dort nicht passt, führt die Aktionsübersicht. Auf Updates prüfen (standardmäßig an) lässt die Oberfläche beim Start und danach höchstens einmal am Tag bei GitHub nach einem neueren stabilen Release fragen und zeigt es im Kopf an; `QHOST_NO_UPDATE_CHECK=1` schaltet die Prüfung ab, was das Formular auch sagt.
 

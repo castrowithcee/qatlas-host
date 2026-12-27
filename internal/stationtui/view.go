@@ -215,7 +215,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 // workspace draws the page into the room and leaves its targets in m.body.
 func (m *model) workspace(room kittui.Rect) string {
 	m.body, m.wheel, m.position = nil, nil, ""
-	inside := !m.onNav() && !m.windows.Active()
+	inside := !m.onNav() && (!m.windows.Active() || m.menuOpen())
 	m.start.SetFocused(inside)
 	m.ctl.SetFocused(inside)
 	m.general.SetFocused(inside)
@@ -257,6 +257,7 @@ func (m *model) refresh() {
 		targets = append(targets, kittui.OffsetTargets(m.body, room.X, room.Y)...)
 	}
 	m.screen = m.styles.Paint(view, m.width, m.height)
+	m.clicks.NoRightClick = !m.prefs.RightClick
 	m.mouse = kittui.NewMouseMap(targets, m.prefs.MouseEnabled && m.input() != kittui.InputKeyCapture, &m.clicks)
 }
 

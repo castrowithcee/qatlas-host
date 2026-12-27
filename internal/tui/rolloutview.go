@@ -92,7 +92,7 @@ func (m *Model) fillRollout() {
 	if r.list == nil {
 		keys := listKeys()
 		keys.Search = "" // the search is the one of the log
-		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColStack}, {Title: textColResult, Tone: func(cell string) kittui.TextStyle {
+		l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColStack}, {Title: textColResult, Tone: func(cell string) kittui.TextStyle {
 			return r.tones[cell]
 		}}, {Title: textColReason, Flex: true}}, Keys: keys, Search: kittui.SearchNone, Empty: textChangesNone}, m.keys.Page(onChanges), t)
 		if err != nil {

@@ -93,7 +93,7 @@ func newHostProposalList(keys *kittui.Keymap, text kittui.Translator, tones map[
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColProposal}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true}, {Title: textColSubmitted},
 		{Title: textColExpires, Optional: true}, {Title: textColState, Tone: tone}},
 		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textHostPropEmpty}, keys, text)

@@ -61,7 +61,7 @@ func testConfig(lang i18n.Lang, b Backend, charset kittui.CharsetMode) config {
 	return config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
 		profile: kittui.ProfileNone, charset: charset, start: areaDeployment, loc: time.UTC, rel: releaseState{version: "v1.2.3"},
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
-			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
+			Language: uiprefs.LanguageEnglish, MouseEnabled: true, RightClick: true},
 		// The System area reads the invented account files and has no way to run anything as root.
 		accounts: testAccounts(false), hostStorage: hostStorageOf(b)}
 }

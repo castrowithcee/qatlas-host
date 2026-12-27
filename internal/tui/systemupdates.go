@@ -47,7 +47,7 @@ func newUpdatesList(keys *kittui.Keymap, text kittui.Translator, tones map[strin
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColPackage}, {Title: textColInstalled}, {Title: textColAvailable},
 		{Title: textColStatus, Flex: true, Tone: tone}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUpdEmpty}, keys, text)

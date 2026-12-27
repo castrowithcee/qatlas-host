@@ -209,7 +209,7 @@ func (m *Model) openNextHeld() (tea.Cmd, bool) {
 func (m *Model) openHeld(src control.SourceStatus) tea.Cmd {
 	keys := listKeys()
 	keys.Toggle = actToggle
-	l, err := kittui.NewList(kittui.ListSpec{Keys: keys, Search: kittui.SearchByKey, Ticks: true, AllRow: true, Empty: textHeldEmpty,
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Keys: keys, Search: kittui.SearchByKey, Ticks: true, AllRow: true, Empty: textHeldEmpty,
 		Columns: []kittui.Column{{Title: textColStack}, {Title: textColMultiFolder, Optional: true},
 			{Title: textColHeldState, Flex: true, Tone: m.heldTone}}}, m.pageKeys(), m.text)
 	if err != nil {

@@ -93,7 +93,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		ids = append(ids, string(a.ID))
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
-		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true, ReleaseCheck: true,
+		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true, ReleaseCheck: true, RightClick: true,
 		Rewrite: rewritePrefs}, nil
 }
 
