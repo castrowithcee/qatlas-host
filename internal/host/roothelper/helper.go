@@ -63,6 +63,7 @@ type task func(h *Helper, ctx context.Context, args json.RawMessage) (any, error
 
 // tasks is the fixed list of the helper.
 var tasks = map[string]task{
+	TaskAdmins:       (*Helper).admins,
 	TaskAuthEvents:   (*Helper).authEvents,
 	TaskFail2banBans: (*Helper).fail2banBans,
 	TaskOOMEvents:    (*Helper).oomEvents,

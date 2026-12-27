@@ -32,6 +32,8 @@ type UserHost struct {
 	Proc string
 	// Root is the prefix of the paths that tell a deploy instance and linger of a user; empty is the real root.
 	Root string
+	// SSH reads how the SSH server lets people log in; nil counts as one that takes passwords.
+	SSH func(ctx context.Context) (hostadmin.SSHEffective, error)
 	// lookup replaces the passwd lookup of the owner checks in tests, whose files all belong to one user.
 	lookup accountLookup
 }
@@ -41,6 +43,7 @@ func DefaultUserHost() UserHost {
 	return UserHost{
 		Accounts: hostadmin.NewHost(true), GShadow: "/etc/gshadow", HomeBase: "/home", MailDir: "/var/mail",
 		Lastlog: "/var/log/lastlog", Lastlog2: "/var/lib/lastlog/lastlog2.db", Proc: "/proc",
+		SSH: hostadmin.ReadSSHEffective,
 	}
 }
 

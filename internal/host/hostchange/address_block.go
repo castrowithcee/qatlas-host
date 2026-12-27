@@ -212,7 +212,7 @@ func (h AddressHost) captureTool(ctx context.Context, addr netip.Addr, long time
 
 // alreadyBlocked refuses a block that ends no later than the one that stands, or hardly later.
 func alreadyBlocked(tool string, addr netip.Addr, left time.Duration) error {
-	return Refusef("nothing to change: %s already blocks %s for another %s, and qhost does not shorten a block", tool, addr, left.Round(time.Second))
+	return nothingToChangef("%s already blocks %s for another %s, and qhost does not shorten a block", tool, addr, left.Round(time.Second))
 }
 
 func (h AddressHost) sealBlock(ctx context.Context, state *blockState) error {

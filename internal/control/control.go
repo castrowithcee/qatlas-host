@@ -1903,7 +1903,11 @@ type ProposalInfo struct {
 	SubmitterName string `json:"submitter_name"`
 	// Station is the id of the control station that submitted the proposal over the account SubmitterName; empty for a
 	// user of the host.
-	Station   string    `json:"station,omitempty"`
+	Station string `json:"station,omitempty"`
+	// Origin is ProposalOriginQhost for a proposal of qhost itself, else empty; Suspicion is the suspicion of a break-in
+	// that such a proposal answers.
+	Origin    string    `json:"origin,omitempty"`
+	Suspicion int64     `json:"suspicion,omitempty"`
 	Submitted time.Time `json:"submitted"`
 	Expires   time.Time `json:"expires"`
 	// Reason is the text of the submitter on why the change is proposed; the service keeps it printable and at most
@@ -1963,18 +1967,10 @@ type ProposalResultArgs struct {
 	Fingerprint string `json:"fingerprint"`
 	Applied     bool   `json:"applied"`
 	Retry       bool   `json:"retry,omitempty"`
-	Message     string `json:"message,omitempty"`
+	// Moot says that nothing was left to change, with Message as the reason: the proposal is withdrawn, not failed.
+	Moot    bool   `json:"moot,omitempty"`
+	Message string `json:"message,omitempty"`
 	// Profile is the outcome of the run of a ProposalKindStationProfile, only with Applied. It may also follow a report
 	// of Applied alone, once.
 	Profile *ProposalProfileOutcome `json:"profile,omitempty"`
-}
-
-// TurnedAwayForNow says err is the refusal of a change that may pass later: the working copy is busy, a run is
-// active or the stack has local changes. Any other refusal is final for the proposal.
-func TurnedAwayForNow(err error) bool {
-	var e *Error
-	if !errors.As(err, &e) {
-		return false
-	}
-	return e.Code == CodeBusy || e.Code == CodeRunActive || e.Code == CodeLocalChanges
 }

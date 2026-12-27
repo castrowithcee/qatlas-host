@@ -167,12 +167,19 @@ func Argf(format string, a ...any) error { return &ArgumentError{fmt.Sprintf(for
 type RefusedError struct {
 	Msg, Override string
 	Changed       []FileChange
+	// Moot says that the host is already as the change would leave it.
+	Moot bool
 }
 
 func (e *RefusedError) Error() string { return e.Msg }
 
 // Refusef builds a RefusedError.
 func Refusef(format string, a ...any) error { return &RefusedError{Msg: fmt.Sprintf(format, a...)} }
+
+// nothingToChangef builds the RefusedError of a change that has nothing left to do.
+func nothingToChangef(format string, a ...any) error {
+	return &RefusedError{Msg: "nothing to change: " + fmt.Sprintf(format, a...), Moot: true}
+}
 
 // RefusePermanentf builds a RefusedError that only root lifts, with the option permanent, for a change that
 // could not be undone exactly.

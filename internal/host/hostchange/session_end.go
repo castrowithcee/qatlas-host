@@ -83,7 +83,7 @@ func (h LoginHost) planEndSession(args []string) (Plan, error) {
 				return nil, err
 			}
 			if !there {
-				return nil, Refusef("nothing to change: session %s of %s has ended already", ref.ID, ref.User)
+				return nil, nothingToChangef("session %s of %s has ended already", ref.ID, ref.User)
 			}
 			if err := h.refuseOwnSession(ctx, ref.ID, sessions); err != nil {
 				return nil, err

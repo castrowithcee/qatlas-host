@@ -15,6 +15,7 @@ var taskCaps = map[string][]int{
 	// The socket of fail2ban belongs to root, so its owner opens it without a capability.
 	TaskFail2banBans: nil,
 	TaskSSHKeys:      {unix.CAP_DAC_READ_SEARCH},
+	TaskAdmins:       {unix.CAP_DAC_READ_SEARCH}, // the shadow file and the keys of the users
 	TaskPersistence:  {unix.CAP_DAC_READ_SEARCH}, // the units and crontabs of the users
 	TaskRevert:       revertCaps,                 // unlike the reading tasks it changes the host, see revertCaps
 	// The key file and its folder belong to root, so their owner writes them without a capability; the owner of

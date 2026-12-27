@@ -110,7 +110,7 @@ func newProposalList(program *cobracli.Program, state *notRunning) *cobra.Comman
 		Short: "List the proposals of all services, newest first",
 		Long: "list shows every proposal of the host service and of every deploy service with its id, kind, service, engine,\n" +
 			"state, submitter and times. A proposal of a control station names it as the submitter, such as 'control station\n" +
-			"office'. The engine is that of the deploy service that stores the proposal; a proposal of\n" +
+			"office', and one that Qatlas Host made by itself for a suspicion of a break-in names 'qhost itself'. The engine is that of the deploy service that stores the proposal; a proposal of\n" +
 			"the host has none. An open proposal past its time shows as expired. A service that is not running or not\n" +
 			"set up is named on standard error and the proposals of the others are listed; it fails only when none answers.",
 		Args: cobra.NoArgs,

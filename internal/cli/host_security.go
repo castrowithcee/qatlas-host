@@ -23,6 +23,9 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			"from a new address is known now. known marks an address as a known origin, so that a later login from it is\n" +
 			"no longer a new origin. A successful login from an address that failed at least 10 times or was banned in the\n" +
 			"24 hours before is a suspicion of a break-in: show lists the open ones first, and clear closes one with a reason.\n" +
+			"For each the host service proposes countermeasures by itself, and nothing runs before a person approves it: show\n" +
+			"lists them below the suspicion with the ID and state of the proposal, in the order they are best applied, and names\n" +
+			"those it did not propose with the reason. clear withdraws the open ones. See 'qhost help proposals'.\n" +
 			"Every few minutes it also looks for new or changed services, timers and cron jobs that neither a package nor\n" +
 			"qhost brought, further accounts with UID 0 and entries in /etc/ld.so.preload. show lists the open findings after\n" +
 			"the suspicions, and accept marks one as known for this content of the file.\n" +

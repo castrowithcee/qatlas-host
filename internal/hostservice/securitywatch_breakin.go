@@ -4,6 +4,7 @@ import (
 	"context"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 )
@@ -21,18 +22,31 @@ func (w *securityWatch) suspect(ctx context.Context, e roothelper.AuthEvent) (*s
 	// A ban is seen up to one look after it began.
 	banned, err := w.store.BannedBy(ctx, e.From, from, e.Time.Add(securityInterval))
 	w.warn("store", "the security store cannot be read", err)
-	if failures < failThreshold && banned == "" {
-		return nil, false
-	}
 	x := securitystore.Suspicion{Time: e.Time, User: e.User, Address: e.From, Failures: failures, BannedBy: banned,
 		Session: e.Session, SessionStart: e.SessionStart}
+	if failures < failThreshold && banned == "" {
+		return nil, w.follow(ctx, x) != 0
+	}
 	added, err := w.store.AddSuspicion(ctx, x)
 	w.warn("store", "the security store cannot be written", err)
+	id := w.follow(ctx, x)
 	if !added && err == nil {
 		return nil, true
 	}
-	return &securitystore.Anomaly{Time: e.Time, Kind: securitystore.KindBreakInSuspicion, User: e.User, Address: e.From,
+	return &securitystore.Anomaly{ID: id, Time: e.Time, Kind: securitystore.KindBreakInSuspicion, User: e.User, Address: e.From,
 		Detail: x.Reason(), Count: failures}, true
+}
+
+// follow gives the session of a login to the open suspicion of its account and address, also when it is a further login,
+// so that the session that is open now is proposed to be ended. It returns the suspicion, 0 when none is open.
+func (w *securityWatch) follow(ctx context.Context, x securitystore.Suspicion) int64 {
+	id, err := w.store.FollowSuspicion(ctx, x)
+	if err == nil && id != 0 && x.Session != "" {
+		m := hostproposal.EndSession(x.User, x.Session, x.SessionStart)
+		err = w.store.KeepCountermeasure(ctx, securitystore.Countermeasure{Suspicion: id, Action: m.Action, Args: m.Args})
+	}
+	w.warn("store", "the security store cannot be written", err)
+	return id
 }
 
 // learnFailures records the failed logins of the window before now on a host that did not keep them yet. It reports

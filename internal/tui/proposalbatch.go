@@ -265,6 +265,7 @@ func (m *Model) applyBatchPlan(msg batchPlanMsg) {
 		m.batch = nil
 		return
 	}
+	orderBatch(b.items, msg.reads)
 	ready := 0
 	for i, it := range b.items {
 		m.batchCheck(b, it, msg.reads[i])
@@ -404,7 +405,7 @@ func (m *Model) batchRan(b *propBatch, it *batchItem, out []byte, err error) tea
 	report, ok := parseReport(out)
 	hostChange := !b.reject && it.info.Kind == control.ProposalKindHostChange
 	switch {
-	case hostChange && ok && report.Result != hostchange.ResultApplied:
+	case hostChange && ok && report.Result != hostchange.ResultApplied && report.Result != hostchange.ResultUnchanged:
 		it.verdict, it.why = batchFailed, report.Error
 	case err != nil, hostChange && !ok:
 		it.verdict, it.why = batchFailed, m.sudoProblem(out, err)

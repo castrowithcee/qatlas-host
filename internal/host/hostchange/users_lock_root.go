@@ -31,7 +31,7 @@ func (u userActions) planLockRoot(permanent bool) (Plan, error) {
 				return nil, err
 			}
 			if hashLocked(st.Hash) {
-				return nil, Refusef("nothing to change: the password of root is locked already")
+				return nil, nothingToChangef("the password of root is locked already")
 			}
 			if err := u.guardRootLock(); err != nil {
 				return nil, err

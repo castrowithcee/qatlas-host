@@ -6,16 +6,19 @@ import (
 	"net/netip"
 	"slices"
 	"strconv"
+	"sync"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
+	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/programcheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/proposals"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/security/assess"
 )
@@ -71,6 +74,10 @@ type securityHooks struct {
 	// Bans reads the blocked addresses and Updates the pending updates for the report; nil leaves them out.
 	Bans    func(ctx context.Context) (control.SoftwareBansResult, error)
 	Updates func(ctx context.Context) (pkgmgr.Overview, error)
+	// Sessions lists the login sessions and WaysIn the administrators who can still log in, for the countermeasures of a
+	// suspicion.
+	Sessions func(ctx context.Context) ([]loginsession.Session, error)
+	WaysIn   func(ctx context.Context) (roothelper.Admins, error)
 	// Line is the line of heavy tasks the report takes its turn in; nil takes none.
 	Line *heavy.Line
 }
@@ -96,6 +103,16 @@ type securityWatch struct {
 	alerted map[string]time.Time
 	// persistenceAt is the last look at the traces, busySince since when looks were skipped for changes on the host.
 	persistenceAt, busySince time.Time
+	// banTools holds the state of each blocking tool as the last look read it.
+	banTools map[string]string
+	// proposals keeps the countermeasures that the watch proposes; nil proposes none. recordOwn writes the action log.
+	proposals *proposals.Store
+	recordOwn func(action string, start time.Time)
+	// settled says that no suspicion is open and none left an open proposal behind.
+	settled bool
+	// gaps are the countermeasures not proposed, by suspicion, as the last look left them.
+	gapMu sync.Mutex
+	gaps  map[int64][]control.HostCountermeasureGap
 }
 
 func (w *securityWatch) run(ctx context.Context) {
@@ -125,6 +142,8 @@ func (w *securityWatch) look(ctx context.Context) {
 	// After the logins, so a suspicion of this look makes its findings urgent.
 	w.lookPersistence(ctx)
 	w.lookPrograms(ctx)
+	// After the keys, so a key of this look is proposed for removal at once.
+	w.answer(ctx)
 }
 
 // warn logs a condition once until it is over.
@@ -167,10 +186,17 @@ func (w *securityWatch) report(ctx context.Context, a securitystore.Anomaly) {
 		a, err = w.store.Add(ctx, a)
 		w.warn("store", "the security store cannot be written", err)
 	}
-	if w.submit != nil {
-		w.submit(notifier.Event{Type: a.Kind, User: a.User, Address: a.Address, Detail: a.Detail, Count: a.Count, Time: a.Time,
-			Subject: notifier.Subject{Area: "security", Name: a.Kind + " " + a.Address + a.User + a.Detail}})
+	if w.submit == nil {
+		return
 	}
+	ev := notifier.Event{Type: a.Kind, User: a.User, Address: a.Address, Detail: a.Detail, Count: a.Count, Time: a.Time,
+		Subject: notifier.Subject{Area: "security", Name: a.Kind + " " + a.Address + a.User + a.Detail}}
+	if a.Kind == securitystore.KindBreakInSuspicion {
+		// The message says that the proposals are ready, so they are made before it goes out.
+		w.answer(ctx)
+		ev.Proposals, ev.NoBlockingTool = w.readyAnswers(a.ID)
+	}
+	w.submit(ev)
 }
 
 // lookAuth reads the logins since the cursor, a second and the number of events of that second already handled,

@@ -62,7 +62,7 @@ func (u userActions) captureLock(ctx context.Context, name string, permanent boo
 	if err != nil {
 		return nil, err
 	}
-	if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
+	if u.isPerson(ctx, usr) {
 		return nil, Refusef("you cannot lock yourself" + wayOtherAdminActs)
 	}
 	var st lockState
@@ -76,9 +76,12 @@ func (u userActions) captureLock(ctx context.Context, name string, permanent boo
 		return nil, err
 	}
 	if hashLocked(st.Hash) && usr.Expired != nil && *usr.Expired {
-		return nil, Refusef("nothing to change: %s is locked already", name)
+		return nil, nothingToChangef("%s is locked already", name)
 	}
 	if err := u.guardRevoke(ctx, usr); err != nil {
+		return nil, err
+	}
+	if err := u.guardWayIn(ctx, usr); err != nil {
 		return nil, err
 	}
 	if permanent {
