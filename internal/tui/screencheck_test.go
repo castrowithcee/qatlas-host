@@ -195,9 +195,10 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 
 // screenState is the view and, under an open form, its values and focus: at the smallest size a form does not fit, so
 // a key that changes it leaves no mark on the screen, and a program that took such a key is not the untouched one.
+// The highlight under the pointer is left out: a click leaves it behind and a key does not.
 func screenState(tm tea.Model) string {
 	m := tm.(*Model)
-	state := m.View().Content
+	state := m.render()
 	if m.formShown() {
 		f := m.set.form
 		state += fmt.Sprint(f.form.Values(), f.form.Focused(), f.editor != nil)

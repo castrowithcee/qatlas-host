@@ -117,14 +117,14 @@ scenario_tui_system() {
 	tui_wait "$ts_group" 10
 	tui_pointer 2 "$ts_group"
 	i=0
-	until tui_screen | grep -q '║.* delete '; do
+	until tui_screen | grep -q '│.* delete .*│'; do
 		i=$((i + 1))
 		[ "$i" -lt 40 ] || fail "the right click opened no context menu: $(tui_screen)"
 		sleep 0.25
 	done
 	tui_send Escape
 	i=0
-	while tui_screen | grep -q '║.* delete '; do
+	while tui_screen | grep -q '│.* delete .*│'; do
 		i=$((i + 1))
 		[ "$i" -lt 40 ] || fail "esc did not close the context menu: $(tui_screen)"
 		sleep 0.25
