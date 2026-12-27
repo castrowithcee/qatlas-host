@@ -10,7 +10,6 @@ const (
 	textColStatus    kittui.TextID = "col.status"
 
 	textUpdReading     kittui.TextID = "updates.reading"
-	textUpdFailed      kittui.TextID = "updates.failed"
 	textUpdUnsupported kittui.TextID = "updates.unsupported"
 	textUpdEmpty       kittui.TextID = "updates.empty"
 	textUpdNoList      kittui.TextID = "updates.nolist"
@@ -51,7 +50,6 @@ func updatesEnglish() map[kittui.TextID]string {
 		textColStatus:    "status",
 
 		textUpdReading:     "Reading the available updates...",
-		textUpdFailed:      "The updates cannot be read: %s",
 		textUpdUnsupported: "Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian, or dnf, such as Rocky Linux and AlmaLinux, are shown so far.",
 		textUpdEmpty:       "No updates are available. The software of this host is up to date, as far as its package list knows.",
 		textUpdNoList:      "The package list of the source %s is not loaded yet. Press l to refresh it.",
@@ -65,11 +63,11 @@ func updatesEnglish() map[kittui.TextID]string {
 		textUpdAgeMinutes:  "%d minutes ago",
 		textUpdAgeHours:    "%d hours ago",
 		textUpdAgeDays:     "%d days ago",
-		textUpdReboot:      "Restart needed for %d packages.",
-		textUpdRebootOne:   "Restart needed for 1 package.",
-		textUpdRebootPlain: "Restart needed to use software that is already installed.",
+		textUpdReboot:      "%d packages take effect only after a restart.",
+		textUpdRebootOne:   "1 package takes effect only after a restart.",
+		textUpdRebootPlain: "Software that is already installed takes effect only after a restart.",
 
-		textUpdRebootKernel: "Restart needed: a newer system kernel is installed than the one that runs.",
+		textUpdRebootKernel: "A newer system kernel is installed than the one that runs.",
 		textKeyRebootList:   "restart packages",
 		textTitleRebootList: "Restart needed",
 		textUpdRebootAsk:    "%d packages need a restart of the host.",
@@ -93,7 +91,6 @@ func updatesGerman() map[kittui.TextID]string {
 		textColStatus:    "Status",
 
 		textUpdReading:     "Die verfügbaren Updates werden gelesen...",
-		textUpdFailed:      "Die Updates lassen sich nicht lesen: %s",
 		textUpdUnsupported: "Updates werden auf diesem System noch nicht unterstützt. Bisher werden nur Systeme mit der Paketverwaltung apt gezeigt, etwa Ubuntu und Debian, oder dnf, etwa Rocky Linux und AlmaLinux.",
 		textUpdEmpty:       "Es sind keine Updates verfügbar. Die Software dieses Hosts ist auf dem Stand, den seine Paketliste kennt.",
 		textUpdNoList:      "Die Paketliste der Quelle %s ist noch nicht geladen. Mit l auffrischen.",
@@ -107,11 +104,11 @@ func updatesGerman() map[kittui.TextID]string {
 		textUpdAgeMinutes:  "vor %d Minuten",
 		textUpdAgeHours:    "vor %d Stunden",
 		textUpdAgeDays:     "vor %d Tagen",
-		textUpdReboot:      "Neustart nötig für %d Pakete.",
-		textUpdRebootOne:   "Neustart nötig für 1 Paket.",
-		textUpdRebootPlain: "Neustart nötig, um bereits installierte Software zu nutzen.",
+		textUpdReboot:      "%d Pakete wirken erst nach einem Neustart.",
+		textUpdRebootOne:   "1 Paket wirkt erst nach einem Neustart.",
+		textUpdRebootPlain: "Bereits installierte Software wirkt erst nach einem Neustart.",
 
-		textUpdRebootKernel: "Neustart nötig: Ein neuerer System-Kernel ist installiert, als gerade läuft.",
+		textUpdRebootKernel: "Ein neuerer System-Kernel ist installiert, als gerade läuft.",
 		textKeyRebootList:   "Neustart-Pakete",
 		textTitleRebootList: "Neustart nötig",
 		textUpdRebootAsk:    "%d Pakete brauchen einen Neustart des Hosts.",

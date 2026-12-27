@@ -64,12 +64,12 @@ func TestAnomaliesAcceptAGroupAndAFileAndStartTheCheck(t *testing.T) {
 
 func TestAnomaliesSayHowTheLookForSystemFilesWent(t *testing.T) {
 	for want, c := range map[string]*control.HostFileCheck{
-		"cannot be read":       {Unreadable: true},
-		"were not checked yet": {},
-		"runs since":           {Outcome: "started", Started: at(30, 3, 0)},
-		"failed: AIDE is":      {Outcome: "failed", Reason: "aide", Finished: at(30, 3, 0)},
-		"incomplete: some":     {Outcome: "incomplete", Reason: "unread", Finished: at(30, 3, 0)},
-		"84 hours ago":         {Outcome: "complete", Finished: at(27, 3, 0), Stale: true, AgeSeconds: 84 * 3600},
+		"cannot be read":              {Unreadable: true},
+		"are not checked yet":         {},
+		"runs since":                  {Outcome: "started", Started: at(30, 3, 0)},
+		"AIDE is missing":             {Outcome: "failed", Reason: "aide", Finished: at(30, 3, 0)},
+		"system files is incomplete.": {Outcome: "incomplete", Reason: "unread", Finished: at(30, 3, 0)},
+		"84 hours ago":                {Outcome: "complete", Finished: at(27, 3, 0), Stale: true, AgeSeconds: 84 * 3600},
 	} {
 		h := demoFiles(t)
 		h.res.FileCheck = c

@@ -229,7 +229,7 @@ func (m *Model) previewMulti(target control.SourceStatus) tea.Cmd {
 
 // openMulti shows the table for the answer of the previews.
 func (m *Model) openMulti(res multiPreviewed) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: m.multiColumns(), Keys: multiListKeys(), Search: kittui.SearchByKey, Ticks: true,
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: m.multiColumns(), Keys: multiListKeys(), Search: kittui.SearchByKey, Ticks: true,
 		Empty: textMultiEmpty}, m.keys.Page(onContainers), m.text)
 	if err != nil {
 		m.fail(err.Error())

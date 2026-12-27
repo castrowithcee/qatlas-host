@@ -4,6 +4,11 @@
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Port-Grund • Menü • Neu laden • Beenden • Zurück                                                      Aktionen • Hilfe 
+╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│   ▾ ⚠ Qatlas Host übernimmt die Firewall von nftables nicht.                                                        │ 
+│     Es müsste raten, was die unten markierten Regeln bedeuten, darum wurde nichts geändert. Ändere diese Regeln     │ 
+│     selbst oder lass die Firewall, wie sie ist, dann bewertet Qatlas Host sie nur.                                  │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
 │ Firewall: nftables                                                                                                  │ 
 │ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur                                         │ 
@@ -21,16 +26,11 @@
 │ nftables inet filter input (both): ct state established accept                                                      │ 
 │   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch                                              │ 
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-  Qatlas Host übernimmt diese Firewall nicht, weil es raten müsste, was die Regeln oben bedeuten. Es wurde nichts       
-  geändert. Ändere diese Regeln selbst oder lass die Firewall, wie sie ist: Qatlas Host bewertet sie dann nur.          
   Qatlas Host führt diese Firewall nicht und öffnet oder schließt darum keine Ports. Du kannst aber festhalten, warum   
   ein Port offen ist: Qatlas Host bewahrt die Notiz in einer eigenen Datei auf.                                         
 ╭─ Erreichbare Ports ───────────────────────────────────────────────────────────────────────────────────────────── 1 ─╮ 
 │ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                          │ 
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

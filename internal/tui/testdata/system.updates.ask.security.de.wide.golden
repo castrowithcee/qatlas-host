@@ -3,20 +3,20 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        Aktionen • Hilfe 
-  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                                               
-  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
-  Neustart nötig für 1 Paket.                                                                                           
-                                                                                                                        
-  PAKET        INSTALLIERT  ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ──────────────────────────║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║                            
-> libdemo1     1.2.3-1      ║                                                              ║                            
-  demo-tools   2.0-1        ║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║                            
-  demo-server  3.1-2        ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║                            
-                            ║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║                            
-                            ║ machen. Programme, die aktualisiert werden, starten          ║                            
-                            ║ eventuell neu. Manche Updates wirken erst nach einem         ║                            
-                            ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║                            
-                            ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║                            
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Der Host braucht einen Neustart.                                                                               │
+│     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter. Drücke p, um zu sehen,      │
+│     welche Pakete das sind.                                                                                          │
+│     [ Host neu starten (B)╔═ Host ändern ════════════════════════════════════════════ × ═╗                           │
+╰───────────────────────────║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║───────────────────────────╯
+  Automatische Updates laufe║                                                              ║                            
+  Paketliste vor 2 Tagen auf║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║                            
+                            ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║                            
+  PAKET        INSTALLIERT  ║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║                            
+  ──────────────────────────║ machen. Programme, die aktualisiert werden, starten          ║                            
+> libdemo1     1.2.3-1      ║ eventuell neu. Manche Updates wirken erst nach einem         ║                            
+  demo-tools   2.0-1        ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║                            
+  demo-server  3.1-2        ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║                            
                             ║ gerade ein anderes Update, wartet sie bis zu 10 Minuten      ║                            
                             ║ darauf.                                                      ║                            
                             ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            

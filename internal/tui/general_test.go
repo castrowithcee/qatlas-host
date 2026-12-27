@@ -262,23 +262,23 @@ func TestGeneralSavesAnExistingFileUnchanged(t *testing.T) {
 	}
 }
 
-// A file with bindings on keys the interface now keeps for its own actions, or with the setting of a context menu it
-// does not have, loads with a warning for each and every default.
+// A file with bindings on keys the interface now keeps for its own actions loads with a warning and every default;
+// the settings it names besides hold.
 func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
 	schema, err := PrefsSchema()
 	if err != nil {
 		t.Fatal(err)
 	}
 	path := t.TempDir() + "/tui.yaml"
-	const file = "keys:\n  update: ctrl+s\n  back: f2\n  help: delete\nright_click: true\nfooter: 1\n"
+	const file = "keys:\n  update: ctrl+s\n  back: f2\n  help: delete\nright_click: false\nfooter: 1\n"
 	if err := os.WriteFile(path, []byte(file), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	prefs, warnings := uiprefs.Load(path, schema)
 	want := uiprefs.Default(schema)
-	want.FooterRows = 1
-	if len(warnings) != 2 || !reflect.DeepEqual(prefs, want) {
-		t.Fatalf("loaded %+v with %q, want %+v and two warnings", prefs, warnings, want)
+	want.FooterRows, want.RightClick = 1, false
+	if len(warnings) != 1 || !reflect.DeepEqual(prefs, want) {
+		t.Fatalf("loaded %+v with %q, want %+v and one warning", prefs, warnings, want)
 	}
 	c := testConfig(i18n.English, demoBackend(), kittui.CharsetUnicode)
 	c.prefs, c.warnings = prefs, warnings
@@ -286,10 +286,8 @@ func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, key := range []string{"keys", "right_click"} {
-		if !strings.Contains(toldNotice(m), key) {
-			t.Errorf("the start does not tell of %s: %q", key, toldNotice(m))
-		}
+	if !strings.Contains(toldNotice(m), "keys") {
+		t.Errorf("the start does not tell of the keys: %q", toldNotice(m))
 	}
 	if k, ok := m.pageKeys().KeyLabel(actSave); !ok || k != "ctrl+s" {
 		t.Errorf("save is on %q", k)
@@ -313,7 +311,7 @@ func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
 			t.Errorf("the page lacks the field %s", f.ID)
 		}
 	}
-	if len(common) != 10 || len(values) <= len(common) {
+	if len(common) != 11 || len(values) <= len(common) {
 		t.Errorf("%d common fields of %d", len(common), len(values))
 	}
 }

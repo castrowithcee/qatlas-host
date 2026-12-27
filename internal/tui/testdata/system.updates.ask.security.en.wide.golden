@@ -3,20 +3,20 @@
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-  Automatic updates run without Qatlas Host, through unattended-upgrades.                                               
-  Package list refreshed 2 days ago. Newer updates are not shown.                                                       
-  Restart needed for 1 package.                                                                                         
-                                                                                                                        
-  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
-  ──────────────────────────╔═ Change the host ════════════════════════════════════════ × ═╗                            
-> libdemo1     1.2.3-1    1.║ ⚠ Install the security updates listed below?                 ║                            
-  demo-tools   2.0-1      2.║                                                              ║                            
-  demo-server  3.1-2      3.║ Only these packages are updated, nothing else. This can take ║                            
-                            ║ several minutes, and the previous versions are not kept, so  ║                            
-                            ║ it cannot be undone. Programs that are updated may restart.  ║                            
-                            ║ Some updates only take effect after the host restarts, and   ║                            
-                            ║ this page says so afterwards. The output of the package      ║                            
-                            ║ manager shows here while it runs. If another update is       ║                            
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ The host needs a restart.                                                                                      │
+│     1 package takes effect only after a restart. Until then the old versions keep running. Press p to see which      │
+│     packages these are.                                                                                              │
+│     [ restart host (B) ]                                                                                             │
+╰───────────────────────────╔═ Change the host ════════════════════════════════════════ × ═╗───────────────────────────╯
+  Automatic updates run with║ ⚠ Install the security updates listed below?                 ║                            
+  Package list refreshed 2 d║                                                              ║                            
+                            ║ Only these packages are updated, nothing else. This can take ║                            
+  PACKAGE      INSTALLED  AV║ several minutes, and the previous versions are not kept, so  ║                            
+  ──────────────────────────║ it cannot be undone. Programs that are updated may restart.  ║                            
+> libdemo1     1.2.3-1    1.║ Some updates only take effect after the host restarts, and   ║                            
+  demo-tools   2.0-1      2.║ this page says so afterwards. The output of the package      ║                            
+  demo-server  3.1-2      3.║ manager shows here while it runs. If another update is       ║                            
                             ║ running, it waits up to 10 minutes for it to finish.         ║                            
                             ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
                             ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            

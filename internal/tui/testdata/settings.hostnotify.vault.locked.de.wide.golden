@@ -3,15 +3,15 @@
    Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  hinzufügen • ändern • Test senden • entfernen • Tresor • Menü • Neu laden • Beenden • Zurück          Aktionen • Hilfe 
-    Tresor: GESPERRT, nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht nutzbar, seine Kanäle können     
-    nicht senden. $ öffnet ihn mit Passphrase oder Wiederherstellungsschlüssel.                                         
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ✗ Der Tresor ist gesperrt.                                                                                       │
+│     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht nutzbar, seine Kanäle können nicht senden. $    │
+│     öffnet ihn mit Passphrase oder Wiederherstellungsschlüssel.                                                      │
+│     [ Tresor ($) ]                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
   ─────────────────────────────────────────────                                                                         
 > host-hook  webhook  failed      täglich  -                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

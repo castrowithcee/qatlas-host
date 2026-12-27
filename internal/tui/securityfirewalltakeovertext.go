@@ -64,9 +64,9 @@ func firewallTakeoverEnglish() map[kittui.TextID]string {
 		textFwTakeover:    "Taking the firewall over into ufw",
 		textFwTakeReady:   "every rule can be taken over",
 		textFwTakeUnclear: "cannot be taken over: %s",
-		textFwTakeAbort: "Qatlas Host does not take this firewall over, because it would have to guess what the rules above mean. Nothing was changed. " +
-			"Change those rules yourself, or keep the firewall as it is: Qatlas Host then only assesses it.",
-		textFwTakeHow: "Press N to take %s over in two steps, each with its own question. Step 1 turns ufw on with the rules above while %s stays on. " +
+		textFwTakeAbort: "It would have to guess what the rules marked below mean, so nothing was changed. " +
+			"Change those rules yourself, or keep the firewall as it is, then Qatlas Host only assesses it.",
+		textFwTakeHow: "It takes two steps, each with its own question. Step 1 turns ufw on with the rules below while %s stays on. " +
 			"Step 2 turns %s off. If you do not log in anew and confirm within %s, Qatlas Host takes the step back. Each step can also be undone on Host > Changes.",
 		textFwTakePlesk: "Plesk leads this firewall now. After the takeover Qatlas Host leads it through ufw, and the firewall of Plesk must not be used any more, " +
 			"because what it sets up would come on top of ufw.",
@@ -88,9 +88,9 @@ func firewallTakeoverGerman() map[kittui.TextID]string {
 		textFwTakeover:    "Firewall nach ufw übernehmen",
 		textFwTakeReady:   "jede Regel lässt sich übernehmen",
 		textFwTakeUnclear: "nicht übernehmbar: %s",
-		textFwTakeAbort: "Qatlas Host übernimmt diese Firewall nicht, weil es raten müsste, was die Regeln oben bedeuten. Es wurde nichts geändert. " +
-			"Ändere diese Regeln selbst oder lass die Firewall, wie sie ist: Qatlas Host bewertet sie dann nur.",
-		textFwTakeHow: "Drücke N, um %s in zwei Schritten zu übernehmen, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit den Regeln oben ein, während %s an bleibt. " +
+		textFwTakeAbort: "Es müsste raten, was die unten markierten Regeln bedeuten, darum wurde nichts geändert. " +
+			"Ändere diese Regeln selbst oder lass die Firewall, wie sie ist, dann bewertet Qatlas Host sie nur.",
+		textFwTakeHow: "Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit den Regeln unten ein, während %s an bleibt. " +
 			"Schritt 2 schaltet %s ab. Meldest du dich nicht neu an und bestätigst innerhalb von %s, nimmt Qatlas Host den Schritt zurück. Jeden Schritt kannst du auch unter Host > Änderungen rückgängig machen.",
 		textFwTakePlesk: "Plesk führt diese Firewall jetzt. Nach der Übernahme führt Qatlas Host sie über ufw, und die Firewall von Plesk darf nicht mehr genutzt werden, " +
 			"weil das, was sie einrichtet, zu ufw hinzukäme.",

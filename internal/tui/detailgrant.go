@@ -145,9 +145,6 @@ func (m *Model) grantSectionLines(width int) []string {
 	if slices.ContainsFunc(d.grants.Grants, func(g control.GrantInfo) bool { return g.Station != "" }) {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textGrantsNoteStation), width)...)
 	}
-	if d.grants.Problem != "" {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textGrantsProblem, d.grants.Problem), width)...)
-	}
 	if len(d.grants.Grants) == 0 {
 		return append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textGrantsNone), width)...)
 	}

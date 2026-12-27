@@ -3,21 +3,21 @@
   ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
 ────────────────────────────────────────────────────────
  Administrator anlegen • Zurück        Aktionen • Hilfe 
-╭─ Ersteinrichtung ────────────────────────────────────╮
-│ Administrator mit SSH-Schlüssel: offen               │
-│ Anmeldung mit dem Schlüssel getestet: offen          │
-│ SSH: nur Schlüssel, keine Anmeldung als root: offen  │
-│ Passwort von root gesperrt: offen                    │
-│ SSH-Port (optional): 22                              │
-╰──────────────────────────────────────────────────────╯
+╭─ Ersteinrichtung ───────────────────────────────────╮ 
+│ Administrator mit SSH-Schlüssel: offen              │ 
+│ Anmeldung mit dem Schlüssel getestet: offen         │ 
+│ SSH: nur Schlüssel, keine Anmeldung als root: offen │ 
+│ Passwort von root gesperrt: offen                   │ 
+│ SSH-Port (optional): 22                             │ 
+╰─────────────────────────────────────────────────────╯ 
                                                         
   Nächster Schritt                                      
                                                         
   Lege den Administrator an, als der du ab jetzt        
   arbeitest: ein Benutzer mit sudo, einem Passwort und  
   deinem SSH-Schlüssel. Lässt du das Passwort leer,     
-  erzeugt Qatlas Host ein zufälliges und zeigt es einmal
-  an.                                                   
+  erzeugt Qatlas Host ein zufälliges und zeigt es       
+  einmal an.                                            
                                                         
   Danach meldest du dich in einer neuen Sitzung mit     
   deinem Schlüssel als dieser Benutzer an, um es zu     

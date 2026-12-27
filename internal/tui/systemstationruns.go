@@ -67,9 +67,6 @@ func (m *Model) stationRunsOf(v *stationView) []stationRun {
 func (m *Model) stationRunLines(v *stationView, width int) []string {
 	t := m.text
 	out := []string{m.line(detailMargin, kittui.StyleText, t.Lookup(textRunsTitle), width)}
-	if v.runsErr != nil {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textRunsUnreadable, v.runsErr.Error()), width)...)
-	}
 	runs := m.stationRunsOf(v)
 	if len(runs) == 0 && v.runsErr == nil {
 		return append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textRunsNone), width))

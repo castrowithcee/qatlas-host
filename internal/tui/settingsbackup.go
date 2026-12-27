@@ -51,9 +51,9 @@ func (m *Model) hostBackupLines(width int) []string {
 	body, style := t.Lookup(textHostBackupsOnBody), kittui.StyleText
 	switch {
 	case info.Problem != "":
-		body, style = t.Lookup(textHostBackupsProblem, kittui.Escape(info.Problem)), kittui.StyleFail
+		body, style = t.Lookup(textCardNotUsable), kittui.StyleHint
 	case info.Off:
-		body, style = t.Lookup(textHostBackupsOffBody), kittui.StyleWarn
+		body, style = t.Lookup(textHostBackupsOffBody), kittui.StyleText
 	}
 	return m.framed(t.Lookup(textPageBackups), "", width, 0, func(width int) []string { return m.wrapped(detailIndent, style, body, width) })
 }

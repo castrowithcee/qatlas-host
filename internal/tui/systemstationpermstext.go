@@ -25,7 +25,6 @@ const (
 	textPermAccess     kittui.TextID = "stationperm.access"
 	textPermAccessWhy  kittui.TextID = "stationperm.accesswhy"
 	textPermRoleRead   kittui.TextID = "stationperm.roleread"
-	textPermUnreadable kittui.TextID = "stationperm.unreadable"
 
 	textRunsTitle      kittui.TextID = "stationperm.runs"
 	textRunsNone       kittui.TextID = "stationperm.runsnone"
@@ -82,7 +81,6 @@ func stationPermsEnglish() map[kittui.TextID]string {
 			"always need an approval, because whoever may grant access can give itself every other right.",
 		textPermRoleRead: "This control station has the role read and only looks, so nothing can be turned on. To change that, remove it and " +
 			"invite it again with the role propose.",
-		textPermUnreadable:        "The permissions cannot be read: %s",
 		permGroupText("services"): "Restart services, except those for access and protection, such as SSH.",
 		permGroupText("updates"):  "Install updates as root. Never a restart of the host. Automatic updates stay a proposal.",
 		permGroupText("recipes"):  "Install and set up software from a fixed list, as root. Never with a secret, and no port is opened.",
@@ -136,7 +134,6 @@ func stationPermsGerman() map[kittui.TextID]string {
 			"Leitstellen brauchen immer eine Freigabe, denn wer Zugang vergeben darf, kann sich jedes andere Recht selbst holen.",
 		textPermRoleRead: "Diese Leitstelle hat die Rolle lesen und schaut nur zu, deshalb lässt sich nichts einschalten. Zum Ändern " +
 			"entferne sie und lade sie mit der Rolle anfragen neu ein.",
-		textPermUnreadable:        "Die Berechtigungen lassen sich nicht lesen: %s",
 		permGroupText("services"): "Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.",
 		permGroupText("updates"):  "Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts. Automatische Updates bleiben ein Vorschlag.",
 		permGroupText("recipes"):  "Software aus einer festen Liste mit root-Rechten installieren und einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.",

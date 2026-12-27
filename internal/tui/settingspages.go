@@ -1,5 +1,7 @@
 package tui
 
+import kittui "github.com/castrowithcee/qatlas-kit/tui"
+
 // pageLines are the lines of the pages that are text.
 func (m *Model) pageLines(width, height int) []string {
 	switch m.set.page {
@@ -53,6 +55,17 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.profiles
 	case pageLimits:
 		return &s.limits
+	}
+	return nil
+}
+
+// partLines say why a page shows nothing yet.
+func (m *Model) partLines(p part, width int) []string {
+	switch {
+	case p.err != nil:
+		return nil
+	case p.loading:
+		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textDetailLoading), width)}
 	}
 	return nil
 }

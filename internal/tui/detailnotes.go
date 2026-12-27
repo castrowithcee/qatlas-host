@@ -2,7 +2,6 @@ package tui
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -14,7 +13,7 @@ import (
 )
 
 // The release notes of the stack detail fold per version. The page has no focus on single lines, so it keeps the
-// title line the keys act on itself.
+// title line the keys act on itself, in tuiparts.FoldMarks.
 
 // The keys that fold and unfold every version of the detail.
 const (
@@ -33,14 +32,6 @@ const (
 	notePad    = detailIndent
 	noteColumn = tuiparts.PanelChrome/2 + notePad - detailIndent
 )
-
-// noteRef is the title line of one version as last drawn: its line in the page and the targets of its rows,
-// counted from that line.
-type noteRef struct {
-	id      string
-	line    int
-	targets []kittui.Target
-}
 
 // releaseBlock draws one release of a component, index 0 being the newest. at is the line it starts at in the
 // section, and body its text at an indent within a width.
@@ -78,8 +69,8 @@ func (m *Model) foldRelease(section string) releaseBlock {
 			d.folds = map[string]*kittui.Collapsible{}
 		}
 		d.folds[id] = fold
-		rows, targets := fold.Rows(m.styles, inner, d.noteCursor == id && m.focus() == kittui.ZoneDetail)
-		d.notes = append(d.notes, noteRef{id: id, line: at, targets: targets})
+		rows, targets := fold.Rows(m.styles, inner, d.marks.Marked(id) && m.focus() == kittui.ZoneDetail)
+		d.marks.Add(tuiparts.FoldMark{ID: id, Line: at, Targets: kittui.OffsetTargets(targets, noteColumn, 0), Fold: fold})
 		for i := range rows {
 			rows[i] = strings.Repeat(" ", notePad) + rows[i]
 		}
@@ -87,129 +78,38 @@ func (m *Model) foldRelease(section string) releaseBlock {
 	}
 }
 
-// noteTargets are the targets of the versions, counted from the first line of the page.
-func (m *Model) noteTargets() []kittui.Target {
-	var out []kittui.Target
-	for _, n := range m.detail.notes {
-		out = append(out, kittui.OffsetTargets(n.targets, noteColumn, n.line)...)
-	}
-	return out
-}
-
 // noteClick folds the version whose title line was clicked and marks it.
 func (m *Model) noteClick(res kittui.MouseResult) tea.Cmd {
 	m.setZone(kittui.ZoneDetail)
-	for _, n := range m.detail.notes {
-		if m.detail.folds[n.id].Click(res) {
-			m.detail.noteCursor = n.id
-			break
-		}
+	if m.detail.marks.Click(res) {
+		return nil
+	}
+	if id := m.cards.cards.Click(res); id != "" {
+		return m.actionClick(id)
 	}
 	return nil
 }
 
-// noteShown reports whether the title line of the version i was in sight in the last drawing.
-func (m *Model) noteShown(i int) bool {
-	d := &m.detail
-	top := m.scrollArea(&d.scroll).Offset()
-	return i >= 0 && d.notes[i].line >= top && d.notes[i].line < top+d.height
-}
-
-// markedNote is the index of the marked version, -1 where none is marked in sight.
-func (m *Model) markedNote() int {
-	i := slices.IndexFunc(m.detail.notes, func(n noteRef) bool { return n.id == m.detail.noteCursor })
-	if !m.noteShown(i) {
-		return -1
-	}
-	return i
-}
-
-// moveNote marks the next version in sight in the direction of id, else scrolls one line; it reports whether
-// anything changed.
-func (m *Model) moveNote(id kittui.ActionID) bool {
-	d := &m.detail
-	dir := 1
-	if id == actUp {
-		dir = -1
-	}
-	step := func() bool {
-		next := m.markedNote()
-		if next >= 0 {
-			next += dir
-		} else {
-			// Nothing is marked in sight: the first one in sight in the direction of the move.
-			for i := range d.notes {
-				if dir < 0 {
-					i = len(d.notes) - 1 - i
-				}
-				if m.noteShown(i) {
-					next = i
-					break
-				}
-			}
-		}
-		if next < 0 || next >= len(d.notes) || !m.noteShown(next) {
-			return false
-		}
-		d.noteCursor = d.notes[next].id
-		return true
-	}
-	// Up with nothing marked only scrolls, so that it still leads from the top to the line above.
-	if (dir > 0 || m.markedNote() >= 0) && step() {
-		return true
-	}
-	if !m.scrollArea(&d.scroll).Act(id) {
-		return false
-	}
-	step()
-	return true
-}
-
 // scrollDetail runs a scroll key on the overview of the detail, where up and down also move between the versions.
 func (m *Model) scrollDetail(id kittui.ActionID) {
-	if m.formTab() || len(m.detail.notes) == 0 || id != actUp && id != actDown {
+	if m.formTab() {
 		m.scrollText(&m.detail.scroll, id)
-	} else if !m.moveNote(id) && id == actUp {
-		m.setZone(m.above())
+		return
 	}
-}
-
-// toggleNote folds the marked version; without one in sight the first from the top of the view, which comes into
-// sight.
-func (m *Model) toggleNote() {
-	d := &m.detail
-	i := m.markedNote()
-	if i < 0 {
-		top := m.scrollArea(&d.scroll).Offset()
-		if i = slices.IndexFunc(d.notes, func(n noteRef) bool { return n.line >= top }); i < 0 {
-			i = len(d.notes) - 1
-		}
-	}
-	d.noteCursor, d.noteShow = d.notes[i].id, true
-	d.folds[d.noteCursor].Toggle()
-}
-
-// foldNotes folds or unfolds every version of the detail; a marked one in sight stays in sight.
-func (m *Model) foldNotes(open bool) {
-	d := &m.detail
-	d.noteShow = m.markedNote() >= 0
-	for _, n := range d.notes {
-		if f := d.folds[n.id]; f.Open() != open {
-			f.Toggle()
-		}
-	}
+	m.scrollMarks(&m.detail.scroll, &m.detail.marks, id)
 }
 
 // noteOpener folds versions for a key of the overview; nil where the key has nothing to fold.
 func (m *Model) noteOpener(id kittui.ActionID) func() tea.Cmd {
-	if m.formTab() || len(m.detail.notes) == 0 {
+	if m.formTab() || m.detail.marks.Len() == 0 {
 		return nil
 	}
 	return func() tea.Cmd {
+		area := m.scrollArea(&m.detail.scroll)
 		if id == actEnter {
-			m.toggleNote()
+			m.detail.marks.Toggle(area)
 		} else {
-			m.foldNotes(id == actNotesExpand)
+			m.detail.marks.ToggleAll(id == actNotesExpand, area)
 		}
 		return nil
 	}
@@ -226,7 +126,7 @@ func (m *Model) noteHints() []kittui.Hint {
 		count += releaseCount(d.major)
 	}
 	var out []kittui.Hint
-	if count > 0 {
+	if count > 0 || d.marks.Len() > 0 {
 		out = append(out, kittui.Hint{Action: actEnter, Label: kittui.TextSectionsFold, Priority: 3})
 	}
 	if count > 1 {

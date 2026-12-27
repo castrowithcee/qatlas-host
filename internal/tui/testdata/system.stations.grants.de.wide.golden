@@ -3,6 +3,11 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  einschalten • Menü • Neu laden • Beenden • Zurück                                                     Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Einige Freigaben oder Ausführungen dieser Leitstelle fehlen hier.                                              │
+│     rootless:away wurde nicht gefragt: not running. Freigaben und Ausführungen dort fehlen.                          │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Berechtigungen der Leitstelle lab                                                                                     
                                                                                                                         
   BERECHTIGUNG                        ZUSTAND              BIS                                                          
@@ -20,16 +25,11 @@
                                                                                                                         
     Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von rootless:demo, auch späteren, ohne Freigabe   
     ausführen darf. Das erlaubt nur ein Admin mit sudo auf diesem Host.                                                 
-    rootless:away wurde nicht gefragt: not running. Freigaben und Ausführungen dort fehlen.                             
                                                                                                                         
   Ohne Freigabe ausgeführt                                                                                              
     2026-10-29 09:00  Stack neu starten: shop (system)  erledigt                                                        
     2026-10-27 08:15  service.restart  erledigt                                                                         
     2026-10-26 08:15  service.restart  unklar                                                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

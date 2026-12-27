@@ -3,6 +3,11 @@
 > ‹+7 Notifications Webhooks Backups(Limits)            
 ────────────────────────────────────────────────────────
  instance • previous page • back         actions • help 
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ New stacks wait for your decision.             │
+│     12 new stacks are held back. Decide about them   │
+│     in Deployment > Stacks.                          │
+╰──────────────────────────────────────────────────────╯
   Instance: system                                      
 ╭─ system ─────────────────────────────────────────────╮
 │ This version of the deploy service has no limits to  │
@@ -14,15 +19,10 @@
 │ New stacks at once: at most 10 (default 10, highest  │
 │ 2000)                                                │
 │ known stacks: 20                                     │
-│ ⚠ 12 new stacks are held back. Decide about them in  │
-│ Deployment > Stacks.                                 │
 ╰──────────────────────────────────────────────────────╯
     When new stacks from Git go over a limit, none of   
     them starts until you decide. Known stacks keep     
     running.                                            
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

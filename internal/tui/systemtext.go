@@ -29,7 +29,6 @@ const (
 	textGroupRegularGroups kittui.TextID = "system.group.groups"
 	textGroupSystemGroups  kittui.TextID = "system.group.sysgroups"
 	textSystemLoading      kittui.TextID = "system.loading"
-	textSystemReadFailed   kittui.TextID = "system.readfailed"
 
 	textAdminNoAccess kittui.TextID = "system.admin.noaccess"
 	textLoginActive   kittui.TextID = "system.login.active"
@@ -243,7 +242,6 @@ func systemEnglish() map[kittui.TextID]string {
 		textGroupRegularGroups: "Groups",
 		textGroupSystemGroups:  "System groups",
 		textSystemLoading:      "Reading the users and groups of the host...",
-		textSystemReadFailed:   "the users and groups cannot be read: %s",
 
 		textAdminNoAccess: "yes, without Qatlas Host",
 		textLoginActive:   "active",
@@ -456,7 +454,6 @@ func systemGerman() map[kittui.TextID]string {
 		textGroupRegularGroups: "Gruppen",
 		textGroupSystemGroups:  "Systemgruppen",
 		textSystemLoading:      "Benutzer und Gruppen des Hosts werden gelesen...",
-		textSystemReadFailed:   "Benutzer und Gruppen lassen sich nicht lesen: %s",
 
 		textAdminNoAccess: "ja, ohne Qatlas Host",
 		textLoginActive:   "aktiv",

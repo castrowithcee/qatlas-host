@@ -56,7 +56,7 @@ func (m *Model) fillGuideSnapshots() {
 			items = append(items, kittui.ListItem{ID: kittui.ItemID(name), Cells: []string{kittui.Escape(name), kittui.Escape(m.bk.st.Targets[name].Repository())}})
 		}
 	}
-	if l := m.newGuideList(kittui.ListSpec{Columns: columns}); l != nil {
+	if l := m.newGuideList(kittui.ListSpec{Menu: true, Columns: columns}); l != nil {
 		m.setGuideItems(l, items)
 	}
 }

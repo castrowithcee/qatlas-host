@@ -74,7 +74,7 @@ func (m *Model) placeName(name string) string {
 func (m *Model) scheduleLines(width int) []string {
 	s, t := m.set.sched, m.text
 	if s.Problem != "" {
-		return m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textScheduleProblem, kittui.Escape(s.Problem)), width)
+		return m.wrapped(detailIndent, m.formStyle(kittui.StyleFail), t.Lookup(textScheduleProblem, kittui.Escape(s.Problem)), width)
 	}
 	if len(s.Places) == 0 {
 		return nil

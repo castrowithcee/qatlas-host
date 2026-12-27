@@ -3,13 +3,13 @@
   Users Groups Folders Proposals Changes(Log)Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
  service • menu • reload • quit • back                           actions • help 
+╭──────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ✗ The action log of this deploy service cannot be read.                  │
+│     The deploy service of engine rootless:alice is not set up or not         │
+│     running.                                                                 │
+│     [ reload (R) ]                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
   Service: deploy, engine rootless:alice                                        
-  The deploy service of engine rootless:alice is not set up or not running.     
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 

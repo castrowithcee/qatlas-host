@@ -2,17 +2,17 @@
   ‹+5 Software Network Deployment[Control]Settings      
 ────────────────────────────────────────────────────────
  group • way • send a profile • back     actions • help 
-  Waiting for admission: a host has not let this control
-  station in yet. Its view shows the next step.         
-                                                        
+╭──────────────────────────────────────────────────────╮
+│     ⚠ A host has not let this control station in     │
+│       yet.                                           │
+│     Its view shows the next step.                    │
+│     [ reload (R) ]                                   │
+╰──────────────────────────────────────────────────────╯
   HOST                 STATE                   KEY SWAP 
   ───────────────────────────────────────────────────── 
 > web.example.org      reachable               -        
   db.example.org:2222  waiting for admission…  -        
   new.example.org      unreachable: no conne…  -        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

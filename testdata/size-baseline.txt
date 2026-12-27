@@ -296,7 +296,6 @@ file internal/service/sourceremote.go 635
 file internal/service/sources.go 710
 file internal/tui/actions.go 733
 file internal/tui/backend.go 542
-file internal/tui/detail.go 538
 file internal/tui/fakebackend_test.go 1190
 file internal/tui/folders.go 738
 file internal/tui/model.go 1234

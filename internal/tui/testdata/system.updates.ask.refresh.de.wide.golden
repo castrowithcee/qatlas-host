@@ -3,20 +3,20 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ Der Host braucht einen Neustart.                                                                               │
+│     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter. Drücke p, um zu sehen,      │
+│     welche Pakete das sind.                                                                                          │
+│     [ Host neu starten (B) ]                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                                               
   Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
-  Neustart nötig für 1 Paket.                                                                                           
-                                                                                                                        
-  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
-  ──────────────────────────────────────────────────────────────────────────                                            
-> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                                                       
-  demo-tools   2.0-1        2.1-1      Update                                                                           
-  demo-server  3.1-2        ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
-                            ║                                                              ║                            
-                            ║ Die Paketverwaltung fragt die Paketquellen über das          ║                            
-                            ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
-                            ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
+                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  PAKET        INSTALLIERT  ║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
+  ──────────────────────────║                                                              ║                            
+> libdemo1     1.2.3-1      ║ Die Paketverwaltung fragt die Paketquellen über das          ║                            
+  demo-tools   2.0-1        ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
+  demo-server  3.1-2        ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
                             ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
                             ║ Minuten darauf.                                              ║                            
                             ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            

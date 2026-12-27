@@ -3,7 +3,11 @@
   Stacks(Änderungen)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  committen • alle bereiten • Ordner • Dateien • Suchen • markieren • Menü • Neu laden • Zurück         Aktionen • Hilfe 
-  Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository                                  
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ✗ Nicht jeder Ordner liefert seine Änderungen.                                                                   │
+│     Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository                             │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
       STACK                ORDNER               DATEIEN  ZUSTAND                                                        
       ───────────────────────────────────────────────────────────────                                                   
   [ ] ▸ demo-stack         /srv/stacks-example  2        bereit                                                         
@@ -11,10 +15,6 @@
   [ ] ▸ shop, shop-worker  /srv/stacks-example  1        bereit                                                         
 > [ ] ▸ wiki               /srv/stacks-example  1        Lauf im Gang                                                   
   [ ] ▸ Andere Dateien     /srv/stacks-example  1        bereit                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
 ╭─ wiki ──────────────────────────────────────────────────────────────────────────────────────────────── Lauf im Gang ─╮

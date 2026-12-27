@@ -6,7 +6,7 @@ screens: [detail]
 ---
 # Stack detail
 
-The detail is the view of one stack and stands under Deployment > Stacks, whichever page you opened it from. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Resource use, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. Containers stopped or removed outside Qatlas Host are named there with the time, and {stackstart} in Stacks brings them back. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
+The detail is the view of one stack and stands under Deployment > Stacks, whichever page you opened it from. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Resource use, Size, Last runs and Functions. Cards at the top show, while they apply, a stopped stack, containers stopped or removed outside Qatlas Host with the time ({stackstart} in Stacks brings them back), missing data directories, blocked ports, a failure, a halted repair and what the page could not read. {notescollapse} and {notesexpand} leave the cards as they are. A repair, an observation and skipped versions also stand in the facts below the title. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to where you opened it from.
 - The Changelog and Major panels hold one section per version, with its whole text. The newest version of each component is open, the older ones are folded. {up} and {down} also move between the title lines, {enter} or a click on a title folds or unfolds one, {notescollapse} folds all and {notesexpand} unfolds all. Qatlas Host keeps what you folded until you quit.
@@ -17,8 +17,8 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 
 - {updatemajor} updates once to the newest version beyond the rules. It works only while such a version is known. The ceiling stays.
 - {removesettings} removes all settings of the stack.
-- {datadirs} creates the missing data directories. It works only while the panel lists some.
-- {openport} opens a port of the stack that the firewall blocks, after a reason and a question. It works only while the panel Ports the firewall blocks lists some.
+- {datadirs} creates the missing data directories. It works only while its card shows.
+- {openport} opens a port of the stack that the firewall blocks, after a reason and a question. It works only while the card about blocked ports shows.
 - {new} sets a secret and {delete} deletes one.
 - {stackupdate} updates the stack within its limit. It works only while an update is available.
 - {check} asks the registries about this stack. It changes nothing in the stack.

@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The automatic updates on Host > Updates: the page shows what is set up, and e sets them up or takes over what
@@ -98,31 +99,55 @@ func (m *Model) rebootWord(on bool) string {
 	return m.text.Lookup(textAutoRebootOff)
 }
 
-// autoLines is what was found in one sentence, and a second one while the schedule cannot be read.
-func (m *Model) autoLines(width int) []string {
+// autoCards are what is wrong with the automatic updates: their setting or the schedule cannot be read, or those qhost
+// set up do not run.
+func (m *Model) autoCards() []tuiparts.Card {
 	t, p := m.text, m.sys.upd.auto
-	line := func(style kittui.TextStyle, text string) string { return m.line(detailMargin, style, text, width) }
 	switch {
 	case p.err != nil:
-		return m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textAutoFailed, p.err.Error()), width)
+		return []tuiparts.Card{m.failedCard("auto.failed", t.Lookup(textCardAutoFailed), p.err.Error(), false)}
 	case !p.auto.Supported:
-		return []string{line(kittui.StyleText, t.Lookup(textAutoNone))}
+		return nil
+	}
+	var cards []tuiparts.Card
+	if p.off() {
+		cards = append(cards, tuiparts.Card{ID: "auto.off", Kind: kittui.NoticeWarning, Title: t.Lookup(textAutoStOwnOff),
+			Text: t.Lookup(textCardAutoOffDo), Button: pageButton(actEdit, textKeyAutoUpdates)})
+	}
+	if _, placed := p.autoPlace(); !placed {
+		text := t.Lookup(textCardAutoNoPlDo)
+		if p.sched.Problem != "" {
+			text += "\n" + p.sched.Problem
+		}
+		cards = append(cards, tuiparts.Card{ID: "auto.noplace", Kind: kittui.NoticeWarning, Title: t.Lookup(textCardAutoNoPlace), Text: text, Button: reloadButton()})
+	}
+	return cards
+}
+
+// off says that qhost set the automatic updates up and they do not run.
+func (p autoPage) off() bool { return p.auto.Own != nil && !p.auto.Active }
+
+// autoLines is what was found in one sentence; none where a card says it.
+func (m *Model) autoLines(width int) []string {
+	t, p := m.text, m.sys.upd.auto
+	switch {
+	case p.err != nil, p.auto.Supported && p.off():
+		return nil
+	case !p.auto.Supported:
+		return []string{m.line(detailMargin, kittui.StyleText, t.Lookup(textAutoNone), width)}
 	}
 	found := m.autoFound()
-	place, placed := p.autoPlace()
 	text := t.Lookup(found.short, found.shortArgs...)
-	if a := p.auto; a.Own != nil && a.Active && placed {
-		days := m.dayPhrase(place.Days)
-		text = t.Lookup(textAutoLineOwn, m.selectWord(a.Own.Select), days, place.Start, p.sched.Zone, m.restartWord(a.Own.Reboot))
-		if detailMargin+lipgloss.Width(text) > width {
-			text = t.Lookup(textAutoLineOwnShort, days, place.Start, p.sched.Zone)
+	if a := p.auto; a.Own != nil {
+		if place, placed := p.autoPlace(); placed {
+			days := m.dayPhrase(place.Days)
+			text = t.Lookup(textAutoLineOwn, m.selectWord(a.Own.Select), days, place.Start, p.sched.Zone, m.restartWord(a.Own.Reboot))
+			if detailMargin+lipgloss.Width(text) > width {
+				text = t.Lookup(textAutoLineOwnShort, days, place.Start, p.sched.Zone)
+			}
 		}
 	}
-	out := []string{line(found.style, text)}
-	if !placed {
-		out = append(out, line(kittui.StyleWarn, t.Lookup(textAutoNoPlace, p.sched.Problem)))
-	}
-	return out
+	return []string{m.line(detailMargin, kittui.StyleText, text, width)}
 }
 
 // autoLead is everything found, for the form of the automatic updates: the state, the time of their place and what
@@ -147,7 +172,6 @@ func (m *Model) autoLead() kittui.TextID {
 // autoState is what was found, as the line of the page and the sentences of the form.
 type autoState struct {
 	short, full     kittui.TextID
-	style           kittui.TextStyle
 	shortArgs, args []any
 }
 
@@ -157,15 +181,15 @@ func (m *Model) autoFound() autoState {
 	pkg := []any{a.Package}
 	switch {
 	case a.Own != nil && a.Active:
-		return autoState{textAutoStOwn, textAutoOwn, kittui.StyleText, nil, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
+		return autoState{textAutoStOwn, textAutoOwn, nil, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
 	case a.Own != nil:
-		return autoState{textAutoStOwnOff, textAutoOwnOff, kittui.StyleWarn, nil, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
+		return autoState{textAutoStOwnOff, textAutoOwnOff, nil, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
 	case !a.Installed:
-		return autoState{textAutoStMissing, textAutoMissing, kittui.StyleText, nil, pkg}
+		return autoState{textAutoStMissing, textAutoMissing, nil, pkg}
 	case a.Active:
-		return autoState{textAutoStForeign, textAutoForeign, kittui.StyleText, pkg, pkg}
+		return autoState{textAutoStForeign, textAutoForeign, pkg, pkg}
 	}
-	return autoState{textAutoStIdle, textAutoIdle, kittui.StyleText, nil, pkg}
+	return autoState{textAutoStIdle, textAutoIdle, nil, pkg}
 }
 
 func (m *Model) restartWord(on bool) string {

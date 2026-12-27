@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"slices"
 	"strconv"
 	"time"
 
@@ -10,6 +9,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The changed system files of the Unusual activity page: a row for each group of one folder and kind, under it a row for
@@ -71,43 +71,63 @@ func (m *Model) askFileCheck() tea.Cmd {
 	return nil
 }
 
-// fileCheckLines say when the system files were looked at last, how it ended and whether that result can be trusted.
+// fileCheckLines say when the system files were looked at last and how it ended. What makes that result untrustworthy
+// stands on a card.
 func (m *Model) fileCheckLines(width int) []string {
 	c, t := m.sec.an.res.FileCheck, m.text
-	if c == nil {
+	if c == nil || c.Unreadable {
 		return nil
 	}
-	warn := func(text string) []string { return m.wrapped(detailMargin, kittui.StyleWarn, text, width) }
+	switch c.Outcome {
+	case "started":
+		return m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFilesStarted, m.fileCheckStamp(c)), width)
+	case "complete":
+		text := t.Lookup(textFilesComplete, m.fileCheckStamp(c), strconv.Itoa(c.Compared), strconv.Itoa(c.Explained))
+		return m.wrapped(detailMargin, kittui.StyleHint, text, width)
+	}
+	return nil
+}
+
+// fileCheckCards are what makes the last look for changed system files untrustworthy.
+func (m *Model) fileCheckCards() []tuiparts.Card {
+	c, t := m.sec.an.res.FileCheck, m.text
+	if c == nil || !m.sec.an.read {
+		return nil
+	}
+	hints := m.anomalyHints()
+	card := func(id string, kind kittui.NoticeKind, title kittui.TextID, text string) tuiparts.Card {
+		return offer(m.pageCard(id, kind, title, text), hints, actFileCheck)
+	}
 	switch {
 	case c.Unreadable:
-		return warn(t.Lookup(textFilesUnreadable))
+		return []tuiparts.Card{reloadable(m.pageCard("files.unreadable", kittui.NoticeError, textFilesUnreadable, t.Lookup(textCardChkReadDo)))}
 	case c.Outcome == "":
-		return warn(t.Lookup(textFilesNever))
+		return []tuiparts.Card{card("files.never", kittui.NoticeWarning, textFilesNever, t.Lookup(textFilesNeverDo))}
 	}
+	reason := c.Reason
+	if id := textFilesReason + kittui.TextID(c.Reason); m.knowsText(id) {
+		reason = t.Lookup(id)
+	}
+	ran := t.Lookup(textCardChkRanDo, m.fileCheckStamp(c), kittui.Escape(reason))
+	var cards []tuiparts.Card
+	switch c.Outcome {
+	case "started", "complete":
+	case "incomplete":
+		cards = append(cards, card("files.incomplete", kittui.NoticeWarning, textFilesIncomplete, ran))
+	default:
+		cards = append(cards, card("files.failed", kittui.NoticeError, textFilesFailed, ran))
+	}
+	if c.Stale {
+		cards = append(cards, card("files.stale", kittui.NoticeWarning, textFilesStale, t.Lookup(textFilesStaleDo, int(time.Duration(c.AgeSeconds)*time.Second/time.Hour))))
+	}
+	return cards
+}
+
+// fileCheckStamp is when the look ended, or started while it has not.
+func (m *Model) fileCheckStamp(c *control.HostFileCheck) string {
 	at := c.Finished
 	if at.IsZero() {
 		at = c.Started
 	}
-	stamp := at.In(m.loc).Format("2006-01-02 15:04")
-	reason := c.Reason
-	if _, ok := t.Find(textFilesReason + kittui.TextID(c.Reason)); ok {
-		reason = t.Lookup(textFilesReason + kittui.TextID(c.Reason))
-	}
-	reason = kittui.Escape(reason)
-	var lines []string
-	switch c.Outcome {
-	case "started":
-		lines = m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFilesStarted, stamp), width)
-	case "complete":
-		text := t.Lookup(textFilesComplete, stamp, strconv.Itoa(c.Compared), strconv.Itoa(c.Explained))
-		lines = m.wrapped(detailMargin, kittui.StyleHint, text, width)
-	case "incomplete":
-		lines = warn(t.Lookup(textFilesIncomplete, stamp, reason))
-	default:
-		lines = warn(t.Lookup(textFilesFailed, stamp, reason))
-	}
-	if c.Stale {
-		lines = slices.Concat(lines, warn(t.Lookup(textFilesStale, int(time.Duration(c.AgeSeconds)*time.Second/time.Hour))))
-	}
-	return lines
+	return at.In(m.loc).Format("2006-01-02 15:04")
 }

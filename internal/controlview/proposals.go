@@ -266,11 +266,6 @@ func (m *View) controlProposalLines(h control.HostEntry, w int) []string {
 	}
 	out := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropNote), w)
 	out = append(out, m.ctlOrderRows(w)...)
-	if pr.err != nil {
-		why, next := m.ctlFailure(pr.err)
-		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleFail, why, w)...)
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textCtlNextStep, next), w)...)
-	}
 	switch {
 	case !pr.read:
 		return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropReading), w)...)

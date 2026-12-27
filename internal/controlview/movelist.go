@@ -88,16 +88,14 @@ func (m *View) movesHead(width int) []string {
 	out := m.moveTitle(t.Lookup(textMovesTitle), width)
 	switch {
 	case u.err != nil:
-		why, next := m.ctlFailure(u.err)
-		out = m.say(out, detailMargin, kittui.StyleFail, why, width)
-		return m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textCtlNextStep, next), width)
+		return out
 	case u.loading && len(u.moves) == 0:
 		return m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textMoveReading), width)
 	case len(u.moves) == 0:
 		return m.say(out, detailMargin, kittui.StyleText, t.Lookup(textMoveNone), width)
 	}
 	if m.drives() {
-		out = append(m.say(out, detailMargin, kittui.StyleWarn, t.Lookup(textMoveOnlyWhileOpen), width), "")
+		out = append(m.say(out, detailMargin, kittui.StyleHint, t.Lookup(textMoveOnlyWhileOpen), width), "")
 	}
 	return out
 }

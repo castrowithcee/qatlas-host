@@ -65,7 +65,7 @@ func (m *Model) limitLines(width int) []string {
 			case refusedWith(l.err, control.CodeUnknownCommand):
 				return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textLimitsOld), width)
 			case l.err != nil:
-				return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(l.err), width)
+				return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textCardNotRead), width)}
 			}
 			return m.limitValues(l.res, width)
 		})...)
@@ -83,10 +83,6 @@ func (m *Model) limitValues(r control.StackLimitsResult, width int) []string {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textLimitValue, t.Lookup(l.label), l.now, l.def, r.Highest), width)...)
 	}
 	lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textLimitsKnown, r.Known), width)...)
-	if r.Held > 0 {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+
-			plural(t, r.Held, textLimitsHeldOne, textLimitsHeldMany), width)...)
-	}
 	return lines
 }
 

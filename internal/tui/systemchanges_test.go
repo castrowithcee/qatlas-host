@@ -56,7 +56,7 @@ func TestChangesWithoutRootReadTheJournalOnlyOnReload(t *testing.T) {
 	if len(f.reqs) != 0 {
 		t.Fatalf("the journal was read without being asked for: %v", f.reqs)
 	}
-	if screen := flat(m.render()); !strings.Contains(screen, "only root can read. Press R to read it through sudo.") {
+	if screen := flat(m.render()); !strings.Contains(screen, "They are in a journal that only root can read.") {
 		t.Fatalf("no hint how to read the journal:\n%s", screen)
 	}
 	readChanges(t, m, f)
@@ -117,7 +117,7 @@ func TestUndoAsksWithTheSentenceAndTheCommandsAndRunsHostUndo(t *testing.T) {
 	if e, _ := m.selectedJournal(); e.undoable() || e.Result != hostchange.ResultUndone {
 		t.Errorf("the undone entry is still offered: %+v", e)
 	}
-	if !strings.Contains(flat(m.render()), "The host was changed since the journal was read.") {
+	if !strings.Contains(flat(m.render()), "The host was changed since this page was read.") {
 		t.Errorf("the page does not say that the journal is older than the host:\n%s", m.render())
 	}
 }

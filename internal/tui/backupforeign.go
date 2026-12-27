@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"strings"
 	"time"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -24,7 +23,7 @@ var foreignTriggerTexts = map[string]kittui.TextID{
 func (m *Model) backupForeignLines(width int) []string {
 	r, t := &m.bk.reg, m.text
 	res := r.foreign
-	if !r.foreignRead || (len(res.Findings) == 0 && len(res.Unreadable) == 0) {
+	if !r.foreignRead || len(res.Findings) == 0 {
 		return nil
 	}
 	out := []string{""}
@@ -43,9 +42,6 @@ func (m *Model) backupForeignLines(width int) []string {
 			out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkfItem, f.Tool, t.Lookup(foreignTriggerTexts[f.Trigger]), f.Source, repo, sched, last), width)...)
 		}
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textBkfNote), width)...)
-	}
-	if len(res.Unreadable) > 0 {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkfUnreadable, strings.Join(res.Unreadable, ", ")), width)...)
 	}
 	return out
 }

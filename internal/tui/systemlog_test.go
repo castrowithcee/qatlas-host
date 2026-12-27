@@ -117,7 +117,7 @@ func TestLogExplainsAHostServiceThatCannotBeReached(t *testing.T) {
 		err  error
 		want string
 	}{
-		"not running": {client.ErrNotRunning, "The host service is not running. Start it with sudo systemctl start qhost."},
+		"not running": {client.ErrNotRunning, "The host service is not running, and this interface cannot start it."},
 		"no access":   {control.ErrNotAdmin(), "Qatlas Host is reserved for administrators (sudo)."},
 	} {
 		m, _ := systemModel(t, i18n.English, wideWidth, 40)
@@ -129,7 +129,7 @@ func TestLogExplainsAHostServiceThatCannotBeReached(t *testing.T) {
 	}
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	toLogPage(t, m)
-	if screen := flat(m.render()); !strings.Contains(screen, "the interface has no way to reach the host service") {
+	if screen := flat(m.render()); !strings.Contains(screen, "This interface has no way to reach the host service") {
 		t.Errorf("an interface without a host channel does not say so:\n%s", screen)
 	}
 }

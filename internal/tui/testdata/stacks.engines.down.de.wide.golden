@@ -3,6 +3,11 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  deploy • update • pause • Registries prüfen • Alle prüfen • Details • Suchen • markieren              Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Eine Engine des Hosts wurde nicht geprüft.                                                                     │
+│     Engine rootless:bob: its deploy service is not running.                                                          │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  LETZTER LAUF             BEFUNDE            ║
 ║           ─────────────────────────────────────────────────────────────────────────────────────────────────────────  ║
@@ -18,12 +23,7 @@
 │       [ ] wiki                            -        -          keiner       deployt  keine                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Engine rootless:bob ────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Engine rootless:bob wurde nicht geprüft: its deploy service is not running                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

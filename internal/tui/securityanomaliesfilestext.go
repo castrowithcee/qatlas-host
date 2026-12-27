@@ -22,11 +22,13 @@ const (
 	textAnoFilesMore     kittui.TextID = "ano.files.more"
 	textFilesUnreadable  kittui.TextID = "ano.files.unreadable"
 	textFilesNever       kittui.TextID = "ano.files.never"
+	textFilesNeverDo     kittui.TextID = "ano.files.never.do"
 	textFilesStarted     kittui.TextID = "ano.files.since"
 	textFilesComplete    kittui.TextID = "ano.files.complete"
 	textFilesIncomplete  kittui.TextID = "ano.files.incomplete"
 	textFilesFailed      kittui.TextID = "ano.files.failed"
 	textFilesStale       kittui.TextID = "ano.files.stale"
+	textFilesStaleDo     kittui.TextID = "ano.files.stale.do"
 	textFilesReason      kittui.TextID = "ano.files.reason."
 )
 
@@ -51,13 +53,15 @@ func anomalyFilesEnglish() map[kittui.TextID]string {
 		textAnoFileCount:                     "(%d files)",
 		textAnoOneFile:                       "(1 file)",
 		textAnoFilesMore:                     "and %d more files",
-		textFilesUnreadable:                  "The result of the last check of the system files cannot be read. See the log of the host service.",
-		textFilesNever:                       "The system files were not checked yet.",
+		textFilesUnreadable:                  "The last check of the system files cannot be read.",
+		textFilesNever:                       "The system files are not checked yet.",
+		textFilesNeverDo:                     "A check runs once a day.",
 		textFilesStarted:                     "A check of the system files runs since %s.",
 		textFilesComplete:                    "Last check of the system files: %s, complete, %s files compared, %s changes explained.",
-		textFilesIncomplete:                  "Last check of the system files: %s, incomplete: %s.",
-		textFilesFailed:                      "Last check of the system files: %s, failed: %s.",
-		textFilesStale:                       "That is %d hours ago, so the daily check seems to be missing.",
+		textFilesIncomplete:                  "The last check of the system files is incomplete.",
+		textFilesFailed:                      "The last check of the system files failed.",
+		textFilesStale:                       "The check of the system files is old.",
+		textFilesStaleDo:                     "That is %d hours ago, so the daily check seems to be missing.",
 		textFilesReason + "unread":           "some files could not be read",
 		textFilesReason + "too-many":         "too many files changed to list them all",
 		textFilesReason + "aide":             "AIDE is missing or could not run",
@@ -90,13 +94,15 @@ func anomalyFilesGerman() map[kittui.TextID]string {
 		textAnoFileCount:                     "(%d Dateien)",
 		textAnoOneFile:                       "(1 Datei)",
 		textAnoFilesMore:                     "und %d weitere Dateien",
-		textFilesUnreadable:                  "Das Ergebnis der letzten Prüfung der Systemdateien ist nicht lesbar. Sieh ins Protokoll des Host-Dienstes.",
-		textFilesNever:                       "Die Systemdateien wurden noch nicht geprüft.",
+		textFilesUnreadable:                  "Die letzte Prüfung der Systemdateien lässt sich nicht lesen.",
+		textFilesNever:                       "Die Systemdateien sind noch nicht geprüft.",
+		textFilesNeverDo:                     "Eine Prüfung läuft einmal am Tag.",
 		textFilesStarted:                     "Eine Prüfung der Systemdateien läuft seit %s.",
 		textFilesComplete:                    "Letzte Prüfung der Systemdateien: %s, vollständig, %s Dateien verglichen, %s Änderungen erklärt.",
-		textFilesIncomplete:                  "Letzte Prüfung der Systemdateien: %s, unvollständig: %s.",
-		textFilesFailed:                      "Letzte Prüfung der Systemdateien: %s, fehlgeschlagen: %s.",
-		textFilesStale:                       "Das ist %d Stunden her, die tägliche Prüfung scheint zu fehlen.",
+		textFilesIncomplete:                  "Die letzte Prüfung der Systemdateien ist unvollständig.",
+		textFilesFailed:                      "Die letzte Prüfung der Systemdateien ist gescheitert.",
+		textFilesStale:                       "Die Prüfung der Systemdateien ist alt.",
+		textFilesStaleDo:                     "Das ist %d Stunden her, die tägliche Prüfung scheint zu fehlen.",
 		textFilesReason + "unread":           "einige Dateien ließen sich nicht lesen",
 		textFilesReason + "too-many":         "zu viele Dateien sind geändert, um alle aufzulisten",
 		textFilesReason + "aide":             "AIDE fehlt oder ließ sich nicht ausführen",

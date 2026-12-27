@@ -6,7 +6,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textKeyAutoUpdates kittui.TextID = "key.autoupdates"
 
-	textAutoFailed       kittui.TextID = "autoupdates.failed"
 	textAutoNone         kittui.TextID = "autoupdates.unsupported"
 	textAutoStOwn        kittui.TextID = "autoupdates.state.own"
 	textAutoStOwnOff     kittui.TextID = "autoupdates.state.ownoff"
@@ -54,7 +53,6 @@ func autoUpdatesEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyAutoUpdates: "automatic updates",
 
-		textAutoFailed:       "The setting of the automatic updates cannot be read: %s",
 		textAutoNone:         "Qatlas Host cannot set up automatic updates on this system yet.",
 		textAutoStOwn:        "Automatic updates are set up by Qatlas Host.",
 		textAutoStOwnOff:     "Automatic updates are set up by Qatlas Host, but not running.",
@@ -103,7 +101,6 @@ func autoUpdatesGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyAutoUpdates: "automatische Updates",
 
-		textAutoFailed:       "Die Einstellung der automatischen Updates lässt sich nicht lesen: %s",
 		textAutoNone:         "Automatische Updates kann Qatlas Host auf diesem System noch nicht einrichten.",
 		textAutoStOwn:        "Automatische Updates sind von Qatlas Host eingerichtet.",
 		textAutoStOwnOff:     "Automatische Updates sind von Qatlas Host eingerichtet, laufen aber nicht.",

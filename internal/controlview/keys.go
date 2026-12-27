@@ -68,6 +68,7 @@ func Texts(lang i18n.Lang) map[kittui.TextID]string {
 	maps.Copy(all, tuiparts.Pick(moveTexts(), lang))
 	maps.Copy(all, tuiparts.Pick(deviceTexts, lang))
 	maps.Copy(all, tuiparts.Pick(profileTexts, lang))
+	maps.Copy(all, tuiparts.Pick(cardTexts, lang))
 	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish, ctlDirectEnglish, ctlStackDirectEnglish}
 	if lang == i18n.German {
 		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman, ctlDirectGerman, ctlStackDirectGerman}

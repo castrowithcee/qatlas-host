@@ -3,13 +3,13 @@
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  refresh list • automatic updates • search • menu • reload • quit • back                                 actions • help 
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ⚠ The package list of the source demo-baseos is not loaded yet.                                                  │
+│     Without it nobody can tell which updates exist. Refreshing asks the package sources over the network and         │
+│     installs nothing.                                                                                                │
+│     [ refresh list (l) ]                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Automatic updates run without Qatlas Host, through unattended-upgrades.                                               
-  The package list of the source demo-baseos is not loaded yet. Press l to refresh it.                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

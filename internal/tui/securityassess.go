@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/security/assess"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The Assessment page of the Security area lists what needs attention on the host, most urgent first, each finding
@@ -229,7 +230,7 @@ func (m *Model) fillAssess() {
 }
 
 func (m *Model) newAssessList() (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColAsFinding}, {Title: textColAsNote, Flex: true, Optional: true, Dimmed: true}},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColAsFinding}, {Title: textColAsNote, Flex: true, Optional: true, Dimmed: true}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textAsEmpty, Outline: true}, m.keys.Page(onAssess), m.text)
 	if err == nil {
 		l.SetGrouped(true)
@@ -274,8 +275,11 @@ func (m *Model) findingWhy(f assess.Finding) string {
 	return f.Why
 }
 
-// listKey is a key of the content of Software, of the Changes, or of the Firewall or Assessment page.
+// listKey is a key of a card, or of the content of Software, of the Changes, or of the Assessment page.
 func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool) {
+	if m.cardKey(id) {
+		return nil, true
+	}
 	if cmd, handled := m.changesPageKey(id, msg); handled {
 		return cmd, true
 	}
@@ -284,9 +288,6 @@ func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool)
 	}
 	if cmd, handled := m.netShowKey(id, msg); handled {
 		return cmd, true
-	}
-	if m.firewallKey(id) {
-		return nil, true
 	}
 	return m.assessKey(id, msg)
 }
@@ -307,7 +308,7 @@ func (m *Model) assessKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, boo
 	}
 	_, handled := s.list.Update(msg)
 	if !handled && id == actUp {
-		m.setZone(m.above())
+		m.leaveTop()
 		return nil, true
 	}
 	return nil, handled
@@ -329,7 +330,8 @@ func (m *Model) assessView(width, height int) string {
 		})
 		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
-	top := m.assessSummary(width)
+	s.list.SetFocused(m.focus() == kittui.ZoneRows)
+	top := m.cardsAbove(s.list, m.assessCards(), m.assessSummary(width), width, height)
 	detail := m.assessDetail(width)
 	room := height - len(top)
 	if room-len(detail) >= 4 {
@@ -337,13 +339,31 @@ func (m *Model) assessView(width, height int) string {
 	} else {
 		detail = nil
 	}
-	s.list.SetFocused(m.focus() == kittui.ZoneRows)
 	view := m.listView(s.list, width, max(room, 1), len(top))
 	return strings.Join(slices.Concat(top, strings.Split(view, "\n"), detail), "\n")
 }
 
-// assessSummary is the frame with the score, the open findings by urgency, when and how the checks ran, and what no check
-// could say.
+// assessCards say which checks could not tell everything.
+func (m *Model) assessCards() []tuiparts.Card {
+	r, t := m.sec.as.rep, m.text
+	var gaps []string
+	for _, c := range r.Checks {
+		if c.State != assess.StateOK && c.State != assess.StateFindings {
+			gaps = append(gaps, fmt.Sprintf("%s (%s)", t.Lookup(textAsCheck+kittui.TextID(c.ID)), t.Lookup(textAsState+kittui.TextID(c.State))))
+		}
+	}
+	if len(gaps) == 0 {
+		return nil
+	}
+	card := tuiparts.Card{ID: "assess.gaps", Kind: kittui.NoticeWarning, Title: t.Lookup(textCardAsGaps), Text: t.Lookup(textAsGaps, strings.Join(gaps, ", "))}
+	if !r.CheckedWithRoot && m.euid() != 0 {
+		card.Text += " " + t.Lookup(textCardAsRoot)
+		card.Button = reloadButton()
+	}
+	return []tuiparts.Card{card}
+}
+
+// assessSummary is the frame with the score, the open findings by urgency, and when and how the checks ran.
 func (m *Model) assessSummary(width int) []string {
 	r, t := m.sec.as.rep, m.text
 	style := kittui.StyleText
@@ -361,12 +381,6 @@ func (m *Model) assessSummary(width int) []string {
 			strings.Repeat(" ", detailIndent) + m.styles.Render(style, t.Lookup(textAsOpen, r.Open.Critical, r.Open.Important, r.Open.Note)),
 			strings.Repeat(" ", detailIndent) + t.Lookup(textAsChecked, r.CheckedAt.In(m.loc).Format(assessLayout), with),
 		}
-		var gaps []string
-		for _, c := range r.Checks {
-			if c.State != assess.StateOK && c.State != assess.StateFindings {
-				gaps = append(gaps, fmt.Sprintf("%s (%s)", t.Lookup(textAsCheck+kittui.TextID(c.ID)), t.Lookup(textAsState+kittui.TextID(c.State))))
-			}
-		}
 		if b := m.sec.as.bans; b.known {
 			id, args := textAsBans, []any{b.n}
 			if b.failed {
@@ -374,10 +388,7 @@ func (m *Model) assessSummary(width int) []string {
 			}
 			out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(id, args...), width)...)
 		}
-		if len(gaps) > 0 {
-			out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textAsGaps, strings.Join(gaps, ", ")), width)...)
-		}
-		if !r.CheckedWithRoot && m.euid() != 0 {
+		if !r.CheckedWithRoot && m.euid() != 0 && len(m.assessCards()) == 0 {
 			out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textAsNeedRoot), width)...)
 		}
 		return out

@@ -3,8 +3,11 @@
    Übersicht  (Vorschläge (3))                                                                                          
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • filtern • Details • Suchen • markieren • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
-  Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer                                  
-                                                                                                                        
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⚠ Nicht jeder Dienst liefert seine Vorschläge.                                                                   │
+│     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer                             │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
       BEREICH              ART              VON  BEGRÜNDUNG                                 LÄUFT AB     ZUSTAND        
       ─────────────────────────────────────────────────────────────────────────────────────────────────────────────     
 > [ ] Host                 Host-Änderung    ada  -                                          11-13 09:00  offen          
@@ -12,9 +15,6 @@
   [ ] Host                 Host-Änderung    ben  Cleo needs to build images for the demo …  11-13 16:00  offen          
   [ ] Host                 Host-Änderung    ada  -                                          11-12 12:00  angewendet     
   [ ] Host                 Host-Änderung    ben  -                                          11-11 08:00  abgelehnt      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

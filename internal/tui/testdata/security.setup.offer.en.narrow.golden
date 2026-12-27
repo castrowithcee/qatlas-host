@@ -3,17 +3,17 @@
   Assessment SSH Firewall Unusual activity(First setup) 
 ────────────────────────────────────────────────────────
  turn on firewall • skip • back          actions • help 
-╭─ First setup ────────────────────────────────────────╮
-│ Administrator with SSH key: demo-admin               │
-│ Login with the key tested: done                      │
-│ SSH: keys only, no login as root: done               │
-│ Password of root locked: done                        │
-│ SSH port (optional): 24680                           │
-│ Firewall: open                                       │
-│ Automatic security updates: open                     │
-│ Blocking of failed logins: open                      │
-│ Parts of Qatlas Host: open                           │
-╰──────────────────────────────────────────────────────╯
+╭─ First setup ───────────────────────────────────────╮ 
+│ Administrator with SSH key: demo-admin              │ 
+│ Login with the key tested: done                     │ 
+│ SSH: keys only, no login as root: done              │ 
+│ Password of root locked: done                       │ 
+│ SSH port (optional): 24680                          │ 
+│ Firewall: open                                      │ 
+│ Automatic security updates: open                    │ 
+│ Blocking of failed logins: open                     │ 
+│ Parts of Qatlas Host: open                          │ 
+╰─────────────────────────────────────────────────────╯ 
                                                         
   Next step                                             
                                                         

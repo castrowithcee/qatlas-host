@@ -207,7 +207,7 @@ func (m *Model) guideStepList() *kittui.List {
 
 func (m *Model) fillGuideEntries() {
 	s := &m.bk.guide.step
-	l := m.newGuideList(kittui.ListSpec{Ticks: true, Outline: true, Columns: []kittui.Column{{Title: textColGdEntry}, {Title: textColGdKnow, Flex: true}}})
+	l := m.newGuideList(kittui.ListSpec{Menu: true, Ticks: true, Outline: true, Columns: []kittui.Column{{Title: textColGdEntry}, {Title: textColGdKnow, Flex: true}}})
 	if l == nil {
 		return
 	}
@@ -248,7 +248,7 @@ func guideMissed(r guided.Result) bool { return r.Chosen && r.Status == hostchan
 
 func (m *Model) fillGuideResults() {
 	results := slices.Clone(m.guideStepView(m.bk.guide.open).Results)
-	l := m.newGuideList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColGdEntry}, {Title: textColGdResult}, {Title: textColGdKnow, Flex: true}}})
+	l := m.newGuideList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColGdEntry}, {Title: textColGdResult}, {Title: textColGdKnow, Flex: true}}})
 	if l == nil {
 		return
 	}

@@ -3,13 +3,13 @@
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Administrator anlegen • Einrichtungsdatei • Menü • Neu laden • Beenden • Zurück                       Aktionen • Hilfe 
-╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Administrator mit SSH-Schlüssel: offen                                                                               │
-│ Anmeldung mit dem Schlüssel getestet: offen                                                                          │
-│ SSH: nur Schlüssel, keine Anmeldung als root: offen                                                                  │
-│ Passwort von root gesperrt: offen                                                                                    │
-│ SSH-Port (optional): 22                                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Ersteinrichtung ───────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Administrator mit SSH-Schlüssel: offen                                                                              │ 
+│ Anmeldung mit dem Schlüssel getestet: offen                                                                         │ 
+│ SSH: nur Schlüssel, keine Anmeldung als root: offen                                                                 │ 
+│ Passwort von root gesperrt: offen                                                                                   │ 
+│ SSH-Port (optional): 22                                                                                             │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                         
   Nächster Schritt                                                                                                      
                                                                                                                         

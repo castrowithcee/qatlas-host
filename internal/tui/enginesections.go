@@ -280,9 +280,7 @@ func (m *Model) stackSectionsView(width, height int) string {
 	need := make([]int, len(m.secs))
 	notes := make([][]string, len(m.secs))
 	for i, s := range m.secs {
-		if s.reason != "" {
-			notes[i] = m.wrapped(0, kittui.StyleWarn, t.Lookup(textEngineNotChecked, s.engine, s.reason), inner)
-		}
+
 		switch {
 		case s.list == nil:
 			need[i] = len(notes[i]) + 2

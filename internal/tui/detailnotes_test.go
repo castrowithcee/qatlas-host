@@ -75,17 +75,19 @@ func TestDownReachesAVersionInALowViewAndFoldsIt(t *testing.T) {
 	m := newTestModel(t, i18n.English, notesBackend(), wideWidth, 30)
 	send(m, "enter")
 	for range 200 {
-		if m.detail.noteCursor != "" {
+		if m.detail.marks.Current(m.detail.scroll) >= 0 {
 			break
 		}
 		send(m, "down")
 	}
-	if m.markedNote() != 0 {
+	if m.detail.marks.Current(m.detail.scroll) != 0 {
 		t.Fatalf("no version is marked in sight:\n%s", m.render())
 	}
 	send(m, "enter")
-	if m.detail.folds[m.detail.noteCursor].Open() {
-		t.Fatal("enter did not fold the marked version")
+	for id, fold := range m.detail.folds {
+		if m.detail.marks.Marked(id) && fold.Open() {
+			t.Fatal("enter did not fold the marked version")
+		}
 	}
 	contains(t, m, "1.5.0", "1.4.3")
 }

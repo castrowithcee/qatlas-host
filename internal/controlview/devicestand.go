@@ -168,9 +168,9 @@ func standLines(t kittui.Translator, rows []deviceRow, stand func(deviceRow) dev
 // controlWaitingLines say how this control station stands on a host that has not let it in.
 func (m *View) controlWaitingLines(h control.HostEntry, w int) []string {
 	t, s := m.Text(), m.admissionStand(h.Admission)
-	out := append([]string{""}, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlWaitWhy), w)...)
-	if s.next == "" {
-		return out
+	// Where there is a next step, a card says why the host waits and what to do.
+	if s.next != "" {
+		return nil
 	}
-	return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textCtlNextStep, s.next), w)...)
+	return append([]string{""}, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlWaitWhy), w)...)
 }

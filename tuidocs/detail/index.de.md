@@ -4,7 +4,7 @@ keywords: [Stack-Details, Versionen, Backups, Webhooks, Freigaben, Update-Regeln
 ---
 # Stack-Details
 
-Die Details sind die Ansicht eines Stacks und stehen unter Deployment > Stacks, aus welcher Seite du sie auch geöffnet hast. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Netz, Changelog, Major, Secrets, Webhooks, Freigaben, Backups, Auslastung, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen. Außerhalb von Qatlas Host gestoppte oder gelöschte Container stehen dort mit Zeitpunkt, und {stackstart} in Stacks bringt sie zurück. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
+Die Details sind die Ansicht eines Stacks und stehen unter Deployment > Stacks, aus welcher Seite du sie auch geöffnet hast. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Netz, Changelog, Major, Secrets, Webhooks, Freigaben, Backups, Auslastung, Größe, Letzte Läufe und Funktionen. Oben zeigen Karten, solange sie zutreffen, einen gestoppten Stack, außerhalb von Qatlas Host gestoppte oder gelöschte Container mit Zeitpunkt ({stackstart} in Stacks bringt sie zurück), fehlende Datenordner, gesperrte Ports, einen Ausfall, eine angehaltene Reparatur und was die Seite nicht lesen konnte. {notescollapse} und {notesexpand} lassen die Karten, wie sie sind. Eine Reparatur, eine Beobachtung und übersprungene Versionen stehen auch in den Angaben unter dem Titel. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern, und {up} ganz oben führt zur Unterreiter-Zeile. {reload} liest alles neu. {back} führt zurück dorthin, wo du sie geöffnet hast.
 - Die Felder Changelog und Major halten je Version einen Abschnitt mit ihrem ganzen Text. Die neueste Version jeder Komponente ist offen, die älteren sind eingeklappt. {up} und {down} wechseln auch zwischen den Titelzeilen, {enter} oder ein Klick auf einen Titel klappt einen ein oder aus, {notescollapse} klappt alle ein und {notesexpand} alle aus. Qatlas Host behält, was du geklappt hast, bis du es beendest.
@@ -15,8 +15,8 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 
 - {updatemajor} aktualisiert einmalig auf die neueste Version außerhalb der Regeln. Es geht nur, solange eine solche Version bekannt ist. Die Obergrenze bleibt.
 - {removesettings} entfernt alle Einstellungen des Stacks.
-- {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.
-- {openport} gibt einen Port des Stacks frei, den die Firewall sperrt, nach einem Grund und einer Frage. Es wirkt nur, solange das Feld Ports, die die Firewall sperrt, welche listet.
+- {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange ihre Karte steht.
+- {openport} gibt einen Port des Stacks frei, den die Firewall sperrt, nach einem Grund und einer Frage. Es wirkt nur, solange die Karte zu den gesperrten Ports steht.
 - {new} setzt ein Secret und {delete} löscht eines.
 - {stackupdate} aktualisiert den Stack innerhalb seiner Obergrenze. Es wirkt nur, solange ein Update verfügbar ist.
 - {check} fragt die Registries für diesen Stack ab. Es ändert nichts am Stack.

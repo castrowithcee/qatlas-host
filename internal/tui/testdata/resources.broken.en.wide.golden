@@ -3,12 +3,12 @@
    Usage   Logs  (Alerts)                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  change • search • menu • reload • quit • back                                                           actions • help 
-    error: the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot be used (invalid). Fix or
-    remove the file; until then the watch for scarce resources does not run                                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ▾ ✗ The resources cannot be read.                                                                                  │
+│     the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot be used (invalid). Fix or    │
+│     remove the file; until then the watch for scarce resources does not run                                          │
+│     [ reload (R) ]                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

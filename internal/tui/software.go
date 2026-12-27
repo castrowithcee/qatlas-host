@@ -2,6 +2,10 @@ package tui
 
 import (
 	"context"
+	"fmt"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+	"maps"
+	"slices"
 	"strings"
 	"time"
 
@@ -194,7 +198,7 @@ func (m *Model) newSoftwareList() (*kittui.List, error) {
 		}
 		return kittui.StyleText
 	}
-	return kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	return kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColRecipe}, {Title: textColRcpState, Tone: tone}, {Title: textColRcpVersion},
 		{Title: textColRcpSummary, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textRcpEmpty}, m.keys.Page(onSoftware), t)
@@ -338,16 +342,59 @@ func (m *Model) softwareView(width, height int) string {
 		m.fillSoftware()
 	}
 	if !p.read {
-		line := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textRcpReading), width)
 		if p.err != nil {
-			line = m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(kittui.TextError, t.Lookup(textRcpFailed, p.err.Error())), width)
+			c := m.failedCard("software.read", t.Lookup(textCardSoftware), p.err.Error(), false)
+			return strings.Join(m.cardsAbove(nil, []tuiparts.Card{c}, nil, width, height), "\n")
 		}
-		return strings.Join(line[:min(len(line), height)], "\n")
+		return strings.Join(m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textRcpReading), width), "\n")
 	}
-	var warn []string
+	var list *kittui.List
+	if p.open == "" {
+		list = p.list
+	}
+	return m.cardsOver(list, m.softwareCards(), width, height, func(height int) string { return m.softwareBody(width, height) })
+}
+
+// softwareCards say that the recipes are old, or what the recipe shown is missing.
+func (m *Model) softwareCards() []tuiparts.Card {
+	p, t := &m.sw, m.text
+	var cards []tuiparts.Card
 	if p.err != nil {
-		warn = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textRcpStaleRead), max(width-1, 0))
+		c := m.pageCard("software.stale", kittui.NoticeWarning, textCardSoftwareOld, t.Lookup(textCardStaleShown))
+		c.Button = reloadButton()
+		cards = append(cards, c)
 	}
+	if p.open == "" {
+		return cards
+	}
+	if _, ok := m.selectedCollection(); ok {
+		return cards
+	}
+	r, ok := m.selectedRecipe()
+	if !ok {
+		return cards
+	}
+	if r.det.Stale || r.det.Status == recipe.Partial {
+		id := textCardRcpPartial
+		if r.det.Stale {
+			id = textCardRcpStale
+		}
+		state, _ := m.recipeState(r)
+		cards = append(cards, offer(m.pageCard(fmt.Sprintf("recipe.state %q", r.rec.Name), kittui.NoticeWarning, id, state), m.recipeHints(), actRecipeInstall))
+	}
+	if len(r.det.TooOld) > 0 {
+		var lines []string
+		for _, pkg := range slices.Sorted(maps.Keys(r.det.TooOld)) {
+			lines = append(lines, t.Lookup(textRcpTooOld, pkg, r.det.TooOld[pkg]))
+		}
+		cards = append(cards, m.pageCard(fmt.Sprintf("recipe.old %q", r.rec.Name), kittui.NoticeWarning, textCardRcpOld, strings.Join(lines, "\n")))
+	}
+	return cards
+}
+
+func (m *Model) softwareBody(width, height int) string {
+	p := &m.sw
+	var warn []string
 	if c, ok := m.selectedCollection(); ok && p.open != "" {
 		area := m.scrollArea(&p.view)
 		lines := append(warn, m.framed(c.Title.In(string(m.lang)), m.collectionState(c), area.ContentWidth(width), 0, func(w int) []string {

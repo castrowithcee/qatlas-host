@@ -3,11 +3,11 @@
    Benutzer   Gruppen   Ordner   Vorschläge  (Änderungen)  Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Menü • Neu laden • Beenden • Zurück                                                                   Aktionen • Hilfe 
-  Die letzten Änderungen am Host stehen in einem Journal, das nur root lesen kann. Drücke R, um es über sudo zu lesen.  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│     ⓘ Die Änderungen am Host sind noch nicht gelesen.                                                                │
+│     Sie stehen in einem Journal, das nur root lesen kann. Das Lesen läuft über sudo und ändert nichts.               │
+│     [ Neu laden (R) ]                                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

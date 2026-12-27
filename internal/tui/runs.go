@@ -2,6 +2,7 @@ package tui
 
 import (
 	"cmp"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"slices"
 	"strings"
 	"time"
@@ -405,7 +406,7 @@ func (m *Model) logPane(width, height int) string {
 	lines := []string{"  " + m.styles.TitleLine(l.row.stack, state+"  "+id, max(width-2, 1))}
 	switch {
 	case l.err != nil:
-		lines = append(lines, m.wrapped(2, kittui.StyleFail, m.errorText(l.err), width)...)
+		lines = append(lines, m.cardsAbove(nil, []tuiparts.Card{m.failedCard("run.log", m.text.Lookup(textCardRunLog), m.cardError(l.err), false)}, nil, width, height-len(lines))...)
 	case !l.loaded:
 		lines = append(lines, m.line(2, kittui.StyleHint, m.text.Lookup(textLogLoading), width))
 	}

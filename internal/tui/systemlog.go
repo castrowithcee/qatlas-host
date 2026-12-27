@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Log shows the action log of the host service, newest first, under the result of the check of its chain
@@ -89,7 +90,7 @@ func newHostLogList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColUser}, {Title: textColAction}, {Title: textColResult, Tone: tone},
 		{Title: textColChange, Flex: true, Optional: true}, {Title: textColCaller, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogEmpty}, keys, text)
@@ -185,47 +186,16 @@ func (m *Model) fillHostLog() {
 	}
 }
 
-// hostLogError is the sentence of a failed call to the host service.
-func (m *Model) hostLogError(err error, failed kittui.TextID) string {
-	t := m.text
-	var remote *control.Error
-	switch {
-	case errors.Is(err, errNoHostLog):
-		return t.Lookup(textLogNoChannel)
-	case errors.Is(err, client.ErrNotRunning):
-		return t.Lookup(textLogNotRunning)
-	case errors.Is(err, client.ErrNoAccess),
-		errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
-		return t.Lookup(textLogNoAccess)
-	case errors.As(err, &remote):
-		return t.Lookup(failed, remote.Message)
-	}
-	return t.Lookup(failed, err.Error())
-}
-
-// chainLine is the result of the check of the chain in words, with its style.
+// chainLine is the result of the check of the chain in words, with its style; empty where a card says it.
 func (m *Model) chainLine() (string, kittui.TextStyle) {
 	p, t := &m.sys.hlog, m.text
 	switch {
 	case p.verifying:
 		return t.Lookup(textChainChecking), kittui.StyleHint
-	case p.chainErr != nil:
-		return m.hostLogError(p.chainErr, textChainFailed), kittui.StyleFail
-	case p.chain == nil:
+	case p.chainErr != nil, p.chain == nil, !p.chain.Intact:
 		return "", kittui.StyleHint
 	}
 	c := *p.chain
-	if !c.Intact {
-		text := t.Lookup(textChainBroken, "?", 0, "?")
-		if len(c.Problems) > 0 {
-			pr := c.Problems[0]
-			text = t.Lookup(textChainBroken, pr.Date, pr.Line, m.chainProblem(pr.Code))
-		}
-		if c.MoreProblems || len(c.Problems) > 1 {
-			text += " " + t.Lookup(textChainMore)
-		}
-		return text, kittui.StyleFail
-	}
 	if len(c.Days) == 0 {
 		return t.Lookup(textChainNone), kittui.StyleOK
 	}
@@ -239,6 +209,43 @@ func (m *Model) chainLine() (string, kittui.TextStyle) {
 		text += " " + t.Lookup(textChainDamaged, damaged)
 	}
 	return text, kittui.StyleOK
+}
+
+// chainCard says that the chain is broken, or cannot be checked while the log itself can be read.
+func (m *Model) chainCard() (tuiparts.Card, bool) {
+	p, t := &m.sys.hlog, m.text
+	switch {
+	case p.verifying:
+	case p.chainErr != nil:
+		return m.failedCard("log.chain.failed", t.Lookup(textCardChainFailed), m.hostCause(p.chainErr), false), p.err == nil
+	case p.chain != nil && !p.chain.Intact:
+		text := t.Lookup(textChainBroken, "?", 0, "?")
+		if c := *p.chain; len(c.Problems) > 0 {
+			pr := c.Problems[0]
+			text = t.Lookup(textChainBroken, pr.Date, pr.Line, m.chainProblem(pr.Code))
+		}
+		if p.chain.MoreProblems || len(p.chain.Problems) > 1 {
+			text += " " + t.Lookup(textChainMore)
+		}
+		return tuiparts.Card{ID: "log.chain.broken", Kind: kittui.NoticeError, Title: t.Lookup(textCardChainBroken), Text: text + "\n" + t.Lookup(textCardChainDo)}, true
+	}
+	return tuiparts.Card{}, false
+}
+
+// hostLogCards are the cards of the log page of the host.
+func (m *Model) hostLogCards() []tuiparts.Card {
+	p := &m.sys.hlog
+	var cards []tuiparts.Card
+	if p.err != nil {
+		cards = append(cards, m.failedCard("log.failed", m.text.Lookup(textCardLogFailed), m.hostCause(p.err), len(p.entries) > 0))
+	}
+	if card, ok := m.chainCard(); ok {
+		cards = append(cards, card)
+	}
+	if p.err == nil && p.read && p.stale {
+		cards = append(cards, m.staleCard("log.stale"))
+	}
+	return cards
 }
 
 // chainProblem is a problem code of the check in words; an unknown code stays as it is.
@@ -256,33 +263,30 @@ func (m *Model) chainProblem(code string) string {
 	return code
 }
 
-// hostLogView draws the log page in width by height cells: the result of the check of the chain, a note where the
-// log is older than the host, and the entries.
+// hostLogView draws the log page in width by height cells: its cards, the result of the check of the chain and
+// the entries.
 func (m *Model) hostLogView(width, height int) string {
 	p, t := &m.sys.hlog, m.text
 	if p.svc != "" {
 		return m.deployLogView(width, height)
 	}
-	head := m.logServiceLine(width)
+	calm := m.logServiceLine(width)
 	if text, style := m.chainLine(); text != "" {
-		head = append(head, m.wrapped(detailMargin, style, text, width)...)
+		calm = append(calm, m.wrapped(detailMargin, style, text, width)...)
 	}
+	list := p.list
 	switch {
 	case p.err != nil && len(p.entries) == 0:
-		lines := append(head, m.wrapped(detailMargin, kittui.StyleFail, m.hostLogError(p.err, textLogFailed), width)...)
-		return strings.Join(lines[:min(len(lines), height)], "\n")
+		list = nil
 	case !p.read:
-		lines := append(head, m.line(detailMargin, kittui.StyleHint, t.Lookup(textLogReading), width))
-		return strings.Join(lines[:min(len(lines), height)], "\n")
-	case p.err != nil:
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, m.hostLogError(p.err, textLogFailed), width)...)
-	case p.stale:
-		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textLogStale), width)...)
+		list, calm = nil, append(calm, m.line(detailMargin, kittui.StyleHint, t.Lookup(textLogReading), width))
+	case len(calm) > 0:
+		calm = append(calm, "")
 	}
-	if len(head) > 0 {
-		head = append(head, "")
+	head := m.cardsAbove(list, m.hostLogCards(), calm, width, height)
+	if list == nil {
+		return strings.Join(head, "\n")
 	}
-	head = head[:min(len(head), max(height-minListRows, 0))]
 	view := m.listView(p.list, width, max(height-len(head), 1), len(head))
 	return strings.Join(append(head, view), "\n")
 }

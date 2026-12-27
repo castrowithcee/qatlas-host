@@ -3,6 +3,12 @@
  (Stacks)Änderungen Läufe Container Vorschläge +6›      
 ────────────────────────────────────────────────────────
  deploy • update • pause               Aktionen • Hilfe 
+╭──────────────────────────────────────────────────────╮
+│   ▾ ⚠ Eine Engine des Hosts wurde nicht geprüft.     │
+│     Engine rootless:bob: its deploy service is not   │
+│     running.                                         │
+│     [ Neu laden (R) ]                                │
+╰──────────────────────────────────────────────────────╯
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBA ║
 ║           ─────────────────────────────────────────  ║
@@ -18,13 +24,7 @@
 │       [ ] wiki                            -       …  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Engine rootless:bob ────────────────────────────────╮
-│ Engine rootless:bob wurde nicht geprüft: its deploy  │
-│ service is not running                               │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

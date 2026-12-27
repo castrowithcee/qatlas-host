@@ -313,7 +313,7 @@ func TestRoutesShowsTheReasonWhenTheyCannotBeRead(t *testing.T) {
 	m, _ := softwareModel(t, i18n.English, wideWidth, 30)
 	m.sw.rt.src = func(context.Context) (routeRead, error) { return routeRead{}, errors.New("boom") }
 	send(m, "tab:software/routes")
-	contains(t, m, "The routes could not be read: boom")
+	contains(t, m, "The routes cannot be read.", "boom")
 }
 
 func TestRoutesHasNoRemoveWithoutARoute(t *testing.T) {

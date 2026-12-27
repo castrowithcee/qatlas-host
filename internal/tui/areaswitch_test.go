@@ -156,9 +156,9 @@ func TestShowingWithAServiceOnlyShows(t *testing.T) {
 func TestAreasPageWithAnUnusableFileOffersNoSwitch(t *testing.T) {
 	d := instanceDeploy()
 	d.areaProblem = "the purpose areas file cannot be used: /etc/qhost/areas.json is malformed"
-	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, true)
+	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, 30, true)
 	toAreasPage(t, m)
-	contains(t, m, "cannot be used", "is malformed")
+	containsFlat(t, m, "cannot be used", "is malformed")
 	send(m, "e")
 	if m.modal != nil || len(d.areaWrites) != 0 {
 		t.Fatalf("the key opened a question or wrote: %v", d.areaWrites)

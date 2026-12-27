@@ -10,31 +10,31 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// The packages that ask for the restart of the host. Host > Updates counts them in one line, which a click or p
-// opens as a list.
+// The packages that ask for the restart of the host. A card on Host > Updates counts them, p opens them
+// as a list.
 
 // restartPackages says the page holds packages that ask for a restart.
 func (p *updatesPage) restartPackages() bool {
 	return p.ov.Reboot.Required && len(p.ov.Reboot.Packages) > 0
 }
 
-// rebootNote is the one line about a restart that is due.
+// rebootNote says why the restart is due and which key lists the packages.
 func (m *Model) rebootNote(r pkgmgr.Reboot) string {
+	t := m.text
+	why := t.Lookup(textUpdRebootPlain)
 	switch {
 	case len(r.Packages) == 1:
-		return m.text.Lookup(textUpdRebootOne)
+		why = t.Lookup(textUpdRebootOne)
 	case len(r.Packages) > 1:
-		return m.text.Lookup(textUpdReboot, len(r.Packages))
+		why = t.Lookup(textUpdReboot, len(r.Packages))
 	case r.Reason == "kernel":
-		return m.text.Lookup(textUpdRebootKernel)
+		why = t.Lookup(textUpdRebootKernel)
 	}
-	return m.text.Lookup(textUpdRebootPlain)
-}
-
-// restartPart makes the line about the restart at row y of the workspace open the list on a click.
-func (m *Model) restartPart(width, y int) {
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: 1},
-		targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: 1}, Zone: kittui.ZoneRows, Action: actRebootList}}})
+	why += " " + t.Lookup(textCardRebootUntil)
+	if len(r.Packages) > 0 {
+		why += " " + t.Lookup(textCardRebootList)
+	}
+	return why
 }
 
 // restartListAction is p on the updates page; nil for another key or while no package asks for a restart.

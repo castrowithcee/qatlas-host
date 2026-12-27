@@ -9,7 +9,6 @@ const (
 	textAskFirewall       kittui.TextID = "ask.firewall"
 	textWhatFirewall      kittui.TextID = "what.firewall"
 	textFwNotRead         kittui.TextID = "fw.notread"
-	textFwNeedRoot        kittui.TextID = "fw.needroot"
 	textFwFirewall        kittui.TextID = "fw.firewall"
 	textFwControl         kittui.TextID = "fw.control"
 	textFwRules           kittui.TextID = "fw.rules"
@@ -34,7 +33,6 @@ func firewallEnglish() map[kittui.TextID]string {
 		textAskFirewall:       "Read the firewall and the ports that can be reached? The rules of the firewall are readable for root only.",
 		textWhatFirewall:      "sudo asks for your password. Nothing is changed.",
 		textFwNotRead:         "Not read yet.",
-		textFwNeedRoot:        "Whether the firewall lets a port through is unknown, because only root reads its rules. Press R to read them with sudo, which changes nothing.",
 		textFwFirewall:        "Firewall",
 		textFwControl:         "Who leads it",
 		textFwRules:           "Rules",
@@ -82,7 +80,6 @@ func firewallGerman() map[kittui.TextID]string {
 		textAskFirewall:       "Die Firewall und die erreichbaren Ports lesen? Die Regeln der Firewall darf nur root lesen.",
 		textWhatFirewall:      "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
 		textFwNotRead:         "Noch nicht gelesen.",
-		textFwNeedRoot:        "Ob die Firewall einen Port durchlässt, ist unbekannt, denn ihre Regeln liest nur root. R liest sie mit sudo und ändert nichts.",
 		textFwFirewall:        "Firewall",
 		textFwControl:         "Wer sie führt",
 		textFwRules:           "Regeln",

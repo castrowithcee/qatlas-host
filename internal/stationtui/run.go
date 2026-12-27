@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/ownstation"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // SelfUpdate is the way to a newer release. The interface starts no program itself, so the command comes from outside.
@@ -39,6 +40,8 @@ type Options struct {
 	PrefsWarnings []string
 	// SavePrefs writes the preferences; nil when this device has no place for them.
 	SavePrefs func(uiprefs.Prefs) error
+	// Tooltips is whether tooltips show and how the device store learns a change.
+	Tooltips tuiparts.Tooltips
 	// SelfUpdate installs a newer release; nil where qhost cannot update itself or must not look for one.
 	SelfUpdate *SelfUpdate
 	// OffersHost offers to administer this computer instead, for a Linux host that is not set up yet.
@@ -57,7 +60,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: hostAreas, DefaultArea: hostAreas[0], DefaultNavigation: uiprefs.NavigationTabs,
 		Navigations: []string{uiprefs.NavigationTabs, uiprefs.NavigationPathLine, uiprefs.NavigationPathHeader, uiprefs.NavigationHeaderChoice},
-		UsageLine:   true, ReleaseCheck: true}, nil
+		UsageLine:   true, ReleaseCheck: true, RightClick: true}, nil
 }
 
 // Open is Run on the station and the preferences of this user, for a computer qhost never administers.
@@ -71,8 +74,13 @@ func Open(in, out *os.File, version string) error {
 		return err
 	}
 	file := uiprefs.Path(filepath.Dir(dir))
-	o := Options{In: in, Out: out, Dir: dir, Version: version, SavePrefs: func(p uiprefs.Prefs) error { return uiprefs.Save(file, p, schema) }}
+	off, warns := tuiparts.LoadTooltips(file)
+	o := Options{In: in, Out: out, Dir: dir, Version: version, Tooltips: tuiparts.Tooltips{Off: off, Set: func(v bool) { off = v }},
+		SavePrefs: func(p uiprefs.Prefs) error {
+			return tuiparts.SavePrefs(file, p, schema, map[string]any{tuiparts.TooltipsKey: !off})
+		}}
 	o.Prefs, o.PrefsWarnings = uiprefs.Load(file, schema)
+	o.PrefsWarnings = append(o.PrefsWarnings, warns...)
 	_, err = Run(o)
 	return err
 }

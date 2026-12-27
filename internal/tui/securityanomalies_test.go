@@ -77,7 +77,7 @@ func TestAnomaliesPageSaysWhenTheServiceIsNotReachable(t *testing.T) {
 	}
 	h.err = control.NewError(control.CodeNotAdmin, "not an administrator")
 	send(m, "R")
-	if screen := flat(m.render()); !strings.Contains(screen, "Only administrators") {
+	if screen := flat(m.render()); !strings.Contains(screen, "reserved for administrators") {
 		t.Fatalf("no message for a person without the right:\n%s", screen)
 	}
 }

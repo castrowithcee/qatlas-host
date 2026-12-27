@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"slices"
 	"strings"
 	"unicode"
@@ -92,7 +93,7 @@ func (m *Model) fillRollout() {
 	if r.list == nil {
 		keys := listKeys()
 		keys.Search = "" // the search is the one of the log
-		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColStack}, {Title: textColResult, Tone: func(cell string) kittui.TextStyle {
+		l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColStack}, {Title: textColResult, Tone: func(cell string) kittui.TextStyle {
 			return r.tones[cell]
 		}}, {Title: textColReason, Flex: true}}, Keys: keys, Search: kittui.SearchNone, Empty: textChangesNone}, m.keys.Page(onChanges), t)
 		if err != nil {
@@ -158,7 +159,8 @@ func (m *Model) rolloutView(r *changeRollout, width, height int) string {
 	}
 	head := []string{"  " + m.styles.TitleLine(t.Lookup(textTitleRollout), state, max(width-2, 1)), ""}
 	if r.problem != "" {
-		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, r.problem, width)...)
+		c := m.pageCard("rollout.problem", kittui.NoticeError, textCardRollout, r.problem)
+		head = append(m.cardsAbove(nil, []tuiparts.Card{c}, nil, width, max(height-minProgressLog, 0)), head...)
 	}
 	foot := m.rolloutPanel(r, width)
 	rows := len(r.rows) + listHead

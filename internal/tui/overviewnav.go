@@ -147,19 +147,15 @@ func (m *Model) overviewOpen() tea.Cmd {
 	return cmd
 }
 
-// overviewClick marks the clicked item, and opens it when it was marked already, as a click on a list row does.
+// overviewClick opens the clicked item: no other action acts on an entry of the overview.
 func (m *Model) overviewClick(res kittui.MouseResult) tea.Cmd {
 	i := slices.IndexFunc(m.ov.items, func(it ovItem) bool { return it.key == res.Item })
 	if i < 0 {
 		return nil
 	}
-	again := i == m.ov.idx && m.focus() == kittui.ZoneRows
 	m.ov.pick(i)
 	m.setZone(kittui.ZoneRows)
-	if again {
-		return m.overviewOpen()
-	}
-	return nil
+	return m.overviewOpen()
 }
 
 // keyFromOverview presses a key and, when it is esc that led from the content of the area opened from the overview
