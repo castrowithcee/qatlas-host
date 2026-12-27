@@ -17,6 +17,8 @@ const (
 	// formKey is the deploy key page: the key of the stack folder it shows, stored or generated.
 	formKey     formKind = formDataDirs + 1
 	formGeneral formKind = formKey + 1
+	// formHost is Settings > Host, with a number none of the kinds counted up from here reaches.
+	formHost formKind = 980
 )
 
 // maxKeyBytes is the largest private key the service takes. The terminal interface may not import the

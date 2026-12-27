@@ -39,7 +39,16 @@ func screenCases() []screenCase {
 	for _, a := range areas() {
 		cases = append(cases, screenCase{id: string(a.ID), settings: a.ID == areaPlatform})
 		for _, tab := range a.Tabs {
-			cases = append(cases, screenCase{id: string(a.ID) + "/" + string(tab.ID), settings: a.ID == areaPlatform && tab.ID == "general"})
+			c := screenCase{id: string(a.ID) + "/" + string(tab.ID), settings: a.ID == areaPlatform && tab.ID == "general"}
+			if a.ID == areaPlatform && tab.ID == kittui.TabID(pageHost) {
+				// The page stands only once a setting of the host was read.
+				c.open = func(t *testing.T, m *Model) {
+					m.hostProps = demoHistory(t)
+					drain(m, m.readFreeSwitch())
+					send(m, "tab:platform/host")
+				}
+			}
+			cases = append(cases, c)
 		}
 	}
 	cases = append(cases, stateCases()...)

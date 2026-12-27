@@ -193,13 +193,10 @@ func (s *settingsState) activeList() *kittui.List {
 
 func (m *Model) settingsBusy() bool { return m.set.busy }
 
-// showPage fills the page shown: the General page is its form, the others read what they show.
+// showPage fills the page shown: General and Host are their forms, the others read what they show.
 func (m *Model) showPage(force bool) tea.Cmd {
-	if m.set.page == pageGeneral {
-		if m.set.form == nil {
-			return m.openForm(m.generalForm())
-		}
-		return nil
+	if m.set.page == pageGeneral || m.set.page == pageHost {
+		return m.openOwnPage()
 	}
 	return m.loadPage(force)
 }
@@ -561,7 +558,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 			return nil
 		}
 	}
-	if s.form != nil && s.form.kind != formGeneral {
+	if s.form != nil && !s.form.ownSettings() {
 		if p, ok := m.keyProblem(s.form, msg); ok {
 			s.form.problems(p)
 			return nil

@@ -16,9 +16,9 @@ import (
 
 // The settings of the usage history (on or off, and how long each resolution is kept) are read from the host
 // service and changed with `sudo qhost host usage-history-settings set`, as the switch for free proposals is. They
-// sit in Settings > General after that switch and are read together with it.
+// sit in Settings > Host after that switch and are read together with it.
 
-// The fields of the General form for the usage history.
+// The fields of the Host form for the usage history.
 const (
 	fieldHistory        = "history"
 	fieldHistoryRaw     = "history.raw"
@@ -62,7 +62,7 @@ func readHistory(ctx context.Context, h HostProposals) histState {
 	return histState{}
 }
 
-// historyFields are the fields of the General form: four, or one read-only line naming the broken file.
+// historyFields are the fields of the Host form: four, or one read-only line naming the broken file.
 func (m *Model) historyFields() []kittui.FormField {
 	h := m.free.hist
 	if h.broken != "" {

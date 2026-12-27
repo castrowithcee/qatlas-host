@@ -773,7 +773,7 @@ scenario_tui() {
 	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
 	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
 	tui_send Right
-	tui_wait 'start view' 10
+	tui_wait 'Start and controls' 10
 	tui_send Left
 	tui_wait 'CURRENT' 10
 	tui_tabs_focused || fail "the tab line lost the focus while switching: $(tui_screen)"
@@ -826,7 +826,7 @@ scenario_tui() {
 
 	step 'Settings > General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
 	tui_area platform/general
-	tui_wait 'start view' 10
+	tui_wait 'Start and controls' 10
 	# The language names stand only in the language field, so they are matched without its frame.
 	tui_wait 'English' 10
 	tui_send Tab
@@ -853,7 +853,7 @@ scenario_tui() {
 	tui_wait 'Überwachung' 30
 	tui_wait_action Beenden 10
 	tui_area platform/general
-	tui_wait 'Startansicht' 10
+	tui_wait 'Start und Bedienung' 10
 	tui_send Tab
 	tui_wait '> Sprache' 10
 	tui_prev_choice

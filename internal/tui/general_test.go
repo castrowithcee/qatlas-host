@@ -62,10 +62,10 @@ func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	if m.set.page != pageGeneral {
 		t.Fatalf("the first page is %q", m.set.page)
 	}
-	contains(t, m, "General", "theme", "start view", "language", "mouse", "terminal", "Host", "English", "off",
+	contains(t, m, "General", "Appearance", "Start and controls", "Updates and sudo", "theme", "language", "terminal", "English",
 		"Interface colors.")
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	contains(t, m, "Clicks and the wheel in the program.")
+	contains(t, m, "start view", "mouse", "off", "Clicks and the wheel in the program.")
 }
 
 func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
@@ -95,7 +95,7 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 		t.Fatalf("theme %q mouse %v lang %v", m.theme, m.mouseOn, m.lang)
 	}
 	// The form and the message are in the new language in the next frame.
-	contains(t, m, "Allgemein", "Sprache", "Maus", "Deutsch", "Die Einstellungen sind gespeichert.")
+	contains(t, m, "Allgemein", "Sprache", "Darstellung", "Start und Bedienung", "Deutsch", "Die Einstellungen sind gespeichert.")
 	send(m, "esc")
 	contains(t, m, "Allgemein", "Zeitplan")
 }

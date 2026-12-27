@@ -217,9 +217,14 @@ func (m *Model) usageFooter(own, common []kittui.Hint) []kittui.Hint {
 	return append(own, common...)
 }
 
-// openHistorySetting shows Settings > General, which holds the setting of the history.
+// openHistorySetting shows Settings > Host, which holds the setting of the history, or General while the host
+// service has not answered and there is no such page.
 func (m *Model) openHistorySetting() tea.Cmd {
-	return m.showTab(areaPlatform, kittui.TabID(pageGeneral), false)
+	page := pageHost
+	if m.pageHidden(page) {
+		page = pageGeneral
+	}
+	return m.showTab(areaPlatform, kittui.TabID(page), false)
 }
 
 // usageBarAction is what a click on a value of the usage line triggers; none where Monitoring is hidden.

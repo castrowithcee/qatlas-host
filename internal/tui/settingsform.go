@@ -135,8 +135,13 @@ func (k formKind) changesSaved() bool {
 }
 
 func (m *Model) newSettingsForm(kind formKind, title kittui.TextID, fields []kittui.FormField) *settingsForm {
+	return m.newSectionForm(kind, title, nil, fields)
+}
+
+// newSectionForm is newSettingsForm with named sections; every field names one of them.
+func (m *Model) newSectionForm(kind formKind, title kittui.TextID, sections []kittui.FormSection, fields []kittui.FormField) *settingsForm {
 	// The buttons of a form with one field stand always: without them tab, which the hints name, leads nowhere.
-	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Creates: !kind.changesSaved(), ButtonsBelow: len(fields) == 1,
+	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Sections: sections, Keys: formKeys(), Creates: !kind.changesSaved(), ButtonsBelow: len(fields) == 1,
 		Buttons: []kittui.FormButton{{Action: actSave, Label: textKeySave, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.fail(err.Error())
@@ -211,8 +216,8 @@ func (m *Model) submitForm() tea.Cmd {
 	v := f.form.Values()
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	switch f.kind {
-	case formGeneral:
-		return m.submitGeneral(f)
+	case formGeneral, formHost:
+		return m.submitOwnSettings(f)
 	case formFolder:
 		return m.submitFolderForm(f, text("path"))
 	case formFolderURL:

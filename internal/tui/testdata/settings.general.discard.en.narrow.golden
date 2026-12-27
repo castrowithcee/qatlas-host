@@ -3,22 +3,22 @@
  (General)Schedule Host channels Storage Areas Profiles 
 ────────────────────────────────────────────────────────
                                          actions • help 
-                     ╔════════════════════════════════╗▐
-●> theme             ║ catppuccin mocha             ▾ ║▐
-                     ║ was: terminal                  ║▐
+Appearance                                             ▐
+              ╔═══════════════════════════════════════╗▐
+●> theme      ║ catppuccin mocha     ▾  was: terminal ║▐
   ╔═ Discard the changes ════════════════════════ × ═╗╝▐
-  ║ ⚠ Discard the changes to this form?              ║ ▐
+  ║ ⚠ Discard the changes to this form?              ║s▐
   ║                                                  ║ ▐
-  ║ The changes you made here are lost.              ║ ▐
-  ║                                                  ║╮▕
-  ║                       > cancel <  [!yes, do it ] ║│▕
-  ╚══════════════════════════════════════════════════╝╯▕
-                     ╭────────────────────────────────╮▕
-   start view        │ Deployment                   ▾ │▕
-                     ╰────────────────────────────────╯▕
-                     ╭────────────────────────────────╮▕
-   navigation        │ tabs                         ▾ │▕
-                     ╰────────────────────────────────╯▕
+  ║ The changes you made here are lost.              ║╮▐
+  ║                                                  ║│▕
+  ║                       > cancel <  [!yes, do it ] ║╯▕
+  ╚══════════════════════════════════════════════════╝╮▕
+   icons      │ Unicode                             ▾ │▕
+              ╰───────────────────────────────────────╯▕
+              ╭───────────────────────────────────────╮▕
+   usage line │ off                                 ▾ │▕
+              ╰───────────────────────────────────────╯▕
+                                                       ▕
                                                        ▕
                                                         
 ● 1 unsaved change                 [ discard ]  [ save ]

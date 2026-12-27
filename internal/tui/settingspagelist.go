@@ -7,6 +7,7 @@ type settingsPage string
 
 const (
 	pageGeneral    settingsPage = "general"
+	pageHost       settingsPage = "host"
 	pageCreds      settingsPage = "credentials"
 	pageSchedule   settingsPage = "schedule"
 	pageWindow     settingsPage = "window"
@@ -29,6 +30,7 @@ type settingsEntry struct {
 // title.
 var settingsPages = []settingsEntry{
 	{pageGeneral, textPageGeneral},
+	{pageHost, textPageHostSettings},
 	{pageCreds, textPageCreds},
 	{pageSchedule, textPageSchedule},
 	{pageWindow, textPageWindow},

@@ -1,8 +1,6 @@
 package tui
 
 import (
-	"cmp"
-
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -33,14 +31,33 @@ func (m *Model) generalForm() *settingsForm {
 		m.fail(err.Error())
 		return nil
 	}
-	// The switch belongs to the host, not to the preferences; it shows once the host service has answered.
-	if m.free.known {
-		fields = append(fields, m.freeSwitchField())
+	fields = append(fields, m.sudoField())
+	for i := range fields {
+		fields[i].Section = generalSection(fields[i].ID)
 	}
-	fields = append(fields, m.historyFields()...)
-	fields = append(fields, m.metricsFields()...)
-	fields = append(fields, m.displayNameFields()...)
-	return m.newSettingsForm(formGeneral, textPageGeneral, append(fields, m.sudoField()))
+	return m.newSectionForm(formGeneral, textPageGeneral, []kittui.FormSection{
+		{ID: sectionLook, Title: textSectionLook},
+		{ID: sectionControls, Title: textSectionControls},
+		{ID: sectionUpkeep, Title: textSectionUpkeep},
+	}, fields)
+}
+
+// The sections of the General form.
+const (
+	sectionLook     kittui.SectionID = "look"
+	sectionControls kittui.SectionID = "controls"
+	sectionUpkeep   kittui.SectionID = "upkeep"
+)
+
+// generalSection is the section a field of General stands in; a field not named here belongs to the controls.
+func generalSection(id kittui.FieldID) kittui.SectionID {
+	switch id {
+	case uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldIcons, uiprefs.FieldUsageLine, uiprefs.FieldFooter:
+		return sectionLook
+	case uiprefs.FieldReleaseCheck, fieldSudoForget:
+		return sectionUpkeep
+	}
+	return sectionControls
 }
 
 // submitGeneral writes the chosen values with the rest of the preferences unchanged. It reaches no service, so
@@ -53,13 +70,6 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 		return nil
 	}
 	v := f.form.Values()
-	histArgs, cause := m.historyChange(v)
-	metricsArgs, metricsCause := m.metricsChange(v)
-	nameArgs, nameCause := m.displayNameChange(v)
-	if cause = cmp.Or(cause, metricsCause, nameCause); cause != "" {
-		f.problem(cause, t.Lookup(textFormFix))
-		return nil
-	}
 	settings, err := m.generalSettings()
 	if err != nil {
 		f.problem(err.Error(), t.Lookup(textFormRetry))
@@ -78,30 +88,7 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 		return nil
 	}
 	cmd := m.applyPrefs(next)
-	cmd = tea.Batch(cmd, m.releaseCmd())
-	var asks []func(then func())
-	if c := string(v[fieldFreeCmds].Choice); c != "" && (c == freeChoiceOn) != m.free.enabled {
-		asks = append(asks, func(then func()) { m.askFreeSwitch(c == freeChoiceOn, then) })
-	}
-	if histArgs != nil {
-		asks = append(asks, func(then func()) { m.askHistory(histArgs, then) })
-	}
-	for _, args := range metricsArgs {
-		asks = append(asks, func(then func()) { m.askMetrics(args, then) })
-	}
-	if nameArgs != nil {
-		asks = append(asks, func(then func()) { m.askDisplayName(nameArgs, then) })
-	}
-	askInOrder(asks)
-	return cmd
-}
-
-// askInOrder runs the questions of one save one after the other: each starts the next once it ended, however it
-// ended, so that none is lost.
-func askInOrder(asks []func(then func())) {
-	if len(asks) > 0 {
-		asks[0](func() { askInOrder(asks[1:]) })
-	}
+	return tea.Batch(cmd, m.releaseCmd())
 }
 
 // applyPrefs makes saved preferences effective at once, except the start area, which only the next start reads.

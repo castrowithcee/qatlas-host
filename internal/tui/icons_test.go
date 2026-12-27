@@ -111,7 +111,8 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	if m.prefs.Icons != uiprefs.IconsNerdFont || !strings.Contains(m.render(), nerdFontIcons.areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the nerd font icons are not shown at once:\n%s", m.render())
 	}
-	send(m, "down", "down", "down", "down", "pick:next") // none
+	toGeneralField(t, m, uiprefs.FieldIcons)
+	send(m, "pick:next") // none
 	send(m, save...)
 	if len(s.calls) != 2 || s.calls[1].Icons != uiprefs.IconsNone || iconsOn(m.render()) {
 		t.Fatalf("none is not saved or shown: %+v\n%s", s.calls, m.render())

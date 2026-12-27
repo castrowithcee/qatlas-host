@@ -3,22 +3,22 @@
  (Allgemein)Zeitplan Host-Kanäle Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
                                        Aktionen • Hilfe 
-                      ╔═══════════════════════════════╗▐
-●> Theme              ║ catppuccin mocha            ▾ ║▐
-                      ║ vorher: terminal              ║▐
-  ╔═ Änderungen verwerfen ═══════════════════════ × ═╗╝▐
-  ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║ ▐
-  ║                                                  ║ ▐
-  ║ Die Änderungen, die Sie hier gemacht haben,      ║ ▐
-  ║ gehen verloren.                                  ║╮▕
-  ║                                                  ║│▕
-  ║                 > abbrechen <  [!ja, ausführen ] ║╯▕
-  ╚══════════════════════════════════════════════════╝╮▕
-   Startansicht       │ Deployment                  ▾ │▕
-                      ╰───────────────────────────────╯▕
-                      ╭───────────────────────────────╮▕
-   Navigation         │ Reiter                      ▾ │▕
-                      ╰───────────────────────────────╯▕
+Darstellung                                            ▐
+                    ╔═════════════════════════════════╗▐
+●> Theme            ║ catppuccin mocha              ▾ ║▐
+  ╔═ Änderungen verwerfen ═══════════════════════ × ═╗║▐
+  ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║╝▐
+  ║                                                  ║ ▕
+  ║ Die Änderungen, die Sie hier gemacht haben,      ║ ▕
+  ║ gehen verloren.                                  ║ ▕
+  ║                                                  ║╮▕
+  ║                 > abbrechen <  [!ja, ausführen ] ║│▕
+  ╚══════════════════════════════════════════════════╝╯▕
+                    ╭─────────────────────────────────╮▕
+   Symbole          │ Unicode                       ▾ │▕
+                    ╰─────────────────────────────────╯▕
+                                                       ▕
+                                                       ▕
                                                         
 ● 1 ungespeicherte Änderung                             
                             [ Verwerfen ]  [ speichern ]
