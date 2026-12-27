@@ -253,8 +253,8 @@ lbl_stack() {
       - traefik.enable=true
       - traefik.http.routers.$1.rule=Host(\`$2\`)
 "
-		for label in ${3:-}; do
-			extra="$extra      - traefik.$label
+		for route_label in ${3:-}; do
+			extra="$extra      - traefik.$route_label
 "
 		done
 	fi
